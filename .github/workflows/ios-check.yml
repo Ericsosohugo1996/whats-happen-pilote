@@ -1,0 +1,29 @@
+name: Appli iPhone - vérification
+# Construit l'appli iPhone sur un Mac GitHub, SANS compte Apple, pour vérifier que tout compile.
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Installer les outils
+        working-directory: ios-app
+        run: npm install --no-audit --no-fund
+      - name: Créer le projet iPhone
+        working-directory: ios-app
+        run: |
+          npx cap add ios
+          ./scripts/patch-ios.sh
+          npx cap sync ios
+      - name: Compiler (simulateur, sans signature)
+        working-directory: ios-app/ios/App
+        run: |
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          xcodebuild $TARGET -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 60
