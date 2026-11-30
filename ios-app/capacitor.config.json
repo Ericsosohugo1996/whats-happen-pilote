@@ -1,0 +1,25 @@
+{
+  "appId": "fr.whazup.app",
+  "appName": "Whazup",
+  "webDir": "www",
+  "backgroundColor": "#FBF6EE",
+  "server": {
+    "url": "https://whazup.fr",
+    "allowNavigation": ["whazup.fr", "*.whazup.fr", "*.firebaseapp.com", "*.googleapis.com", "*.gstatic.com"],
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "appendUserAgent": "WhazupIOS",
+    "scheme": "Whazup"
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com", "apple.com"]
+    },
+    "FirebaseMessaging": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}

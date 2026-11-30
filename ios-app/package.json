@@ -1,0 +1,14 @@
+{
+  "name": "whazup-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enveloppe native iPhone de Whazup (Capacitor)",
+  "dependencies": {
+    "@capacitor/core": "7.4.3",
+    "@capacitor/cli": "7.4.3",
+    "@capacitor/ios": "7.4.3",
+    "@capacitor-firebase/authentication": "7.3.1",
+    "@capacitor-firebase/messaging": "7.3.1",
+    "firebase": "11.2.0"
+  }
+}
