@@ -76,8 +76,16 @@ async function main() {
   let q = db.collection("users").where("fcmToken", ">", "");
   const snap = await q.get();
   let sent = 0, skipped = 0, failed = 0, removed = 0;
+  // ONLY_UID=latest : cible l'utilisateur dont le jeton a été renouvelé le plus récemment (test)
+  let latestId = null;
+  if (ONLY_UID.toLowerCase() === "latest") {
+    let best = -1;
+    snap.docs.forEach(function (d) { const t = Number(d.data().fcmTokenAt || 0); if (t > best) { best = t; latestId = d.id; } });
+    console.log("[test] cible : compte au jeton le plus récent (" + (best > 0 ? new Date(best).toISOString() : "?") + ")");
+  }
   for (const doc of snap.docs) {
-    if (ONLY_UID && !doc.id.startsWith(ONLY_UID)) continue;
+    if (latestId) { if (doc.id !== latestId) continue; }
+    else if (ONLY_UID && !doc.id.toLowerCase().startsWith(ONLY_UID.toLowerCase())) continue;
     const u = doc.data();
     const prefs = u.prefs || {};
     const optedOut = u.weekendPush === false || (prefs.reminders && prefs.reminders.weekend === false);
