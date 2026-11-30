@@ -18,7 +18,7 @@ jobs:
         working-directory: ios-app
         run: |
           npx cap add ios
-          ./scripts/patch-ios.sh
+          bash ./scripts/patch-ios.sh
           npx cap sync ios
       - name: Compiler (simulateur, sans signature)
         working-directory: ios-app/ios/App
