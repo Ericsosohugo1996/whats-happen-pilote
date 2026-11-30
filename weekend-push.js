@@ -79,9 +79,10 @@ async function main() {
   for (const doc of snap.docs) {
     if (ONLY_UID && doc.id !== ONLY_UID) continue;
     const u = doc.data();
-    if (u.weekendPush === false || !u.pushCity) { skipped++; continue; }
+    if (u.weekendPush === false) { console.log("[ignoré] " + doc.id.slice(0, 6) + "… : désactivé par l'utilisateur"); skipped++; continue; }
+    if (!u.pushCity) { console.log("[ignoré] " + doc.id.slice(0, 6) + "… : pas encore de ville enregistrée (appli pas rouverte depuis la mise à jour ?) — dernier jeton : " + (u.fcmTokenAt ? new Date(u.fcmTokenAt).toISOString() : "?")); skipped++; continue; }
     const msg = buildMessage(u.pushCity, now);
-    if (!msg) { skipped++; continue; }
+    if (!msg) { console.log("[ignoré] " + doc.id.slice(0, 6) + "… : ville « " + u.pushCity + " » avec moins de " + MIN_EVENTS + " sorties ce week-end"); skipped++; continue; }
     if (DRY) { console.log("[DRY] " + doc.id.slice(0, 6) + "… →", msg.title, "|", msg.body); sent++; continue; }
     try {
       await admin.messaging().send({
