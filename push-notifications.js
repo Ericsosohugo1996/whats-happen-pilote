@@ -96,3 +96,63 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("Erreur messagerie push (premier plan) :", e);
   }
 });
+
+// ---- Bandeau d'accueil « Ton week-end » : propose d'activer les notifications ----
+// Visible seulement si le navigateur sait faire des notifications et que l'utilisateur n'a encore
+// ni accepté ni refusé. « Plus tard » le masque 30 jours. Pour tout annuler : supprimer ce bloc.
+(function () {
+  "use strict";
+  var KEY = "wh_wkbanner_until";
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function eligible() {
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) return false;
+    if (Notification.permission !== "default") return false;
+    return Number(lsGet(KEY) || 0) < Date.now();
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    "#wz-wk{order:2;display:flex;align-items:center;gap:12px;margin:0 16px 12px;width:calc(100% - 32px);box-sizing:border-box;padding:12px 14px;border:1px solid #EADFD2;border-radius:16px;background:#fff;font-family:inherit}" +
+    "#wz-wk .wk-i{font-size:22px;line-height:1}#wz-wk .wk-t{flex:1;min-width:0}#wz-wk b{display:block;font-size:15px;color:#14213D}" +
+    "#wz-wk small{display:block;font-size:12.5px;color:#6B7280;margin-top:1px}" +
+    "#wz-wk .wk-go{border:0;border-radius:999px;background:#E85D3D;color:#fff;font-weight:800;font-size:14px;padding:9px 14px;cursor:pointer;font-family:inherit}" +
+    "#wz-wk .wk-no{border:0;background:none;color:#6B7280;font-size:12.5px;padding:6px 4px;cursor:pointer;font-family:inherit}" +
+    "body.wz-nocity #wz-wk{display:none !important}";
+  document.head.appendChild(css);
+
+  function remove() { var e = document.getElementById("wz-wk"); if (e && e.parentNode) e.parentNode.removeChild(e); }
+  function activate() {
+    var p;
+    try { p = Notification.requestPermission(); } catch (e) { return remove(); }
+    Promise.resolve(p).then(function (perm) {
+      if (perm === "granted") {
+        try {
+          if (typeof auth !== "undefined" && auth.currentUser) {
+            db.collection("users").doc(auth.currentUser.uid).set({ weekendPush: true, prefs: { reminders: { weekend: true } } }, { merge: true });
+          }
+        } catch (e) {}
+        setTimeout(__syncPushCity, 2500);
+      }
+    }).then(remove, remove);
+  }
+  function paint() {
+    try {
+      if (!eligible()) return remove();
+      var host = document.getElementById("view-discover");
+      var anchor = document.getElementById("wz-ba") || document.getElementById("sc-surprise");
+      if (!host || !anchor || anchor.parentNode !== host) return;
+      var b = document.getElementById("wz-wk");
+      if (!b) {
+        b = document.createElement("div"); b.id = "wz-wk";
+        b.innerHTML = '<span class="wk-i">🔔</span><span class="wk-t"><b>Ton week-end, chaque jeudi</b><small>Le meilleur du week-end, à 18h.</small></span>' +
+          '<button type="button" class="wk-go">Activer</button><button type="button" class="wk-no">Plus tard</button>';
+        b.querySelector(".wk-go").addEventListener("click", activate);
+        b.querySelector(".wk-no").addEventListener("click", function () { lsSet(KEY, String(Date.now() + 30 * 86400000)); remove(); });
+      }
+      if (b.previousElementSibling !== anchor || b.parentNode !== host) host.insertBefore(b, anchor.nextSibling);
+    } catch (e) {}
+  }
+  function start() { paint(); setInterval(paint, 2000); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 2000); });
+  else setTimeout(start, 2000);
+})();

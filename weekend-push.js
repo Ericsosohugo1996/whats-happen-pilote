@@ -79,7 +79,10 @@ async function main() {
   for (const doc of snap.docs) {
     if (ONLY_UID && doc.id !== ONLY_UID) continue;
     const u = doc.data();
-    if (u.weekendPush === false) { console.log("[ignoré] " + doc.id.slice(0, 6) + "… : désactivé par l'utilisateur"); skipped++; continue; }
+    const prefs = u.prefs || {};
+    const optedOut = u.weekendPush === false || (prefs.reminders && prefs.reminders.weekend === false);
+    if (!u.pushCity && prefs.city) u.pushCity = prefs.city; // ville choisie à l'accueil
+    if (optedOut) { console.log("[ignoré] " + doc.id.slice(0, 6) + "… : l'utilisateur a refusé le rappel du week-end"); skipped++; continue; }
     if (!u.pushCity) { console.log("[ignoré] " + doc.id.slice(0, 6) + "… : pas encore de ville enregistrée (appli pas rouverte depuis la mise à jour ?) — dernier jeton : " + (u.fcmTokenAt ? new Date(u.fcmTokenAt).toISOString() : "?")); skipped++; continue; }
     const msg = buildMessage(u.pushCity, now);
     if (!msg) { console.log("[ignoré] " + doc.id.slice(0, 6) + "… : ville « " + u.pushCity + " » avec moins de " + MIN_EVENTS + " sorties ce week-end"); skipped++; continue; }
