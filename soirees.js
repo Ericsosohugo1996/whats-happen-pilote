@@ -305,9 +305,17 @@
     function viewer(p) {
       var v = document.createElement("div"); v.id = "wz-so-v";
       var canDel = p.ownerUid === u.uid || isOwner;
-      v.innerHTML = '<img src="' + esc(p.photoUrl) + '" alt=""><div class="so-note" style="color:#fff;opacity:.8">Photo de ' + esc(p.ownerName || "un participant") + '</div><div class="vb"><button id="v-x">Fermer</button>' + (canDel ? '<button class="del" id="v-d">Supprimer</button>' : "") + '</div>';
+      v.innerHTML = '<img src="' + esc(p.photoUrl) + '" alt=""><div class="so-note" style="color:#fff;opacity:.8">Photo de ' + esc(p.ownerName || "un participant") + '</div><div class="vb"><button id="v-x">Fermer</button>' + (p.ownerUid !== u.uid ? '<button id="v-r">Signaler</button>' : "") + (canDel ? '<button class="del" id="v-d">Supprimer</button>' : "") + '</div>';
       document.body.appendChild(v);
       v.querySelector("#v-x").onclick = function () { v.remove(); };
+      var rp = v.querySelector("#v-r");
+      if (rp) rp.onclick = function () {   // signalement : e-mail pré-rempli vers l'éditeur (App Store 1.2 : pouvoir signaler un contenu)
+        var sub = "Signalement Whazup : photo de soirée";
+        var body = "Bonjour,\n\nJe souhaite signaler une photo dans une soirée partagée.\n" +
+          "Soirée : " + (s.name || "") + "\nIdentifiant de la soirée : " + id + "\nIdentifiant de la photo : " + (p._id || "") + "\n\n" +
+          "Motif (contenu inapproprié, photo de moi sans mon accord, autre) :\n\n";
+        location.href = "mailto:whazup.contact@gmail.com?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
+      };
       var d = v.querySelector("#v-d");
       if (d) d.onclick = async function () {
         if (!confirm("Supprimer cette photo de la soirée ?")) return;
