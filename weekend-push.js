@@ -77,7 +77,7 @@ async function main() {
   const snap = await q.get();
   let sent = 0, skipped = 0, failed = 0, removed = 0;
   for (const doc of snap.docs) {
-    if (ONLY_UID && doc.id !== ONLY_UID) continue;
+    if (ONLY_UID && !doc.id.startsWith(ONLY_UID)) continue;
     const u = doc.data();
     const prefs = u.prefs || {};
     const optedOut = u.weekendPush === false || (prefs.reminders && prefs.reminders.weekend === false);
