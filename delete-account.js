@@ -56,6 +56,38 @@
     return Promise.resolve(); // compte anonyme : pas de ré-authentification possible
   }
 
+  // Soirées partagées : photos de l'utilisateur supprimées ; il quitte la soirée ; s'il en était
+  // l'organisateur et qu'il reste du monde, la soirée passe au membre suivant ; s'il était seul, elle disparaît.
+  function delSoirees(db, storage, uid, failures) {
+    return db.collection("soirees").where("members", "array-contains", uid).get().then(function (snap) {
+      var chain = Promise.resolve();
+      snap.forEach(function (sd) {
+        chain = chain.then(function () {
+          var s = sd.data(), sref = sd.ref;
+          var others = (s.members || []).filter(function (m) { return m !== uid; });
+          return sref.collection("photos").get().then(function (ps) {
+            var jobs = [];
+            ps.forEach(function (pd) {
+              var d = pd.data();
+              if (d.ownerUid === uid || others.length === 0) {
+                jobs.push(pd.ref.delete().then(function () {
+                  if (d.photoUrl) return storage.refFromURL(d.photoUrl).delete().catch(function () {});
+                }).catch(function (e) { failures.push("soirée photo : " + (e && e.code || e)); }));
+              }
+            });
+            return Promise.all(jobs);
+          }).then(function () {
+            if (others.length === 0) return sref.delete().catch(function (e) { failures.push("soirée : " + (e && e.code || e)); });
+            var upd = { members: firebase.firestore.FieldValue.arrayRemove(uid) };
+            if (s.ownerUid === uid) { upd.ownerUid = others[0]; upd.ownerName = "un ami"; }
+            return sref.update(upd).catch(function (e) { failures.push("soirée (départ) : " + (e && e.code || e)); });
+          });
+        }).catch(function (e) { failures.push("soirée (lecture) : " + (e && e.code || e)); });
+      });
+      return chain;
+    }).catch(function (e) { failures.push("soirées (lecture) : " + (e && e.code || e)); });
+  }
+
   function deleteEverything(user) {
     var db = firebase.firestore();
     var storage = firebase.storage();
@@ -87,6 +119,7 @@
       .then(function () { return delQuery(db.collection("friendRequests").where("toUid", "==", uid), failures, "friendRequests(reçues)"); })
       .then(function () { return delQuery(db.collection("pendingFriendInvites").where("fromUid", "==", uid), failures, "pendingFriendInvites"); })
       .then(function () { return delQuery(db.collection("outingProposals").where("fromUid", "==", uid), failures, "outingProposals"); })
+      .then(function () { return delSoirees(db, storage, uid, failures); })
       // 4) Profils puis document principal
       .then(function () { return delDoc(db.collection("publicProfiles").doc(uid), failures, "publicProfiles"); })
       .then(function () { return delDoc(db.collection("profilePhotos").doc(uid), failures, "profilePhotos"); })
@@ -148,7 +181,7 @@
     panel.className = "hidden";
     panel.innerHTML =
       "<b>Supprimer définitivement ton compte ?</b>" +
-      "Tes favoris, souvenirs (photos comprises), amis, demandes et propositions seront effacés. Cette action est irréversible." +
+      "Tes favoris, souvenirs (photos comprises), photos de soirées partagées, amis, demandes et propositions seront effacés. Cette action est irréversible." +
       '<input type="password" id="wz-del-pass" placeholder="Ton mot de passe" autocomplete="current-password" style="display:none">' +
       '<div id="wz-del-msg" role="status"></div>' +
       '<button type="button" id="wz-del-go">Oui, tout supprimer</button>' +
