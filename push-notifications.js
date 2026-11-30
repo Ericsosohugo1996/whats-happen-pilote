@@ -11,6 +11,30 @@
 // → Configuration Web Push → « Générer une paire de clés ») ci-dessous.
 const FCM_VAPID_KEY = "BHZqP1TH4g9DUqHd4hIgzAcriAVmPYEQiusRUrdFed9ATQFHnQ_PAqepoQUQLWwOVduM0j4MtL6r06cKlhwSl1o";
 
+// Ville utilisée pour la notification hebdomadaire « Ton week-end » : la ville suivie si
+// il y en a une, sinon la ville actuellement affichée.
+function __pushCityKey(){
+  try {
+    var c = localStorage.getItem("wh_followed_city") || (typeof state !== "undefined" && state.city) || "";
+    return /^[a-z0-9-]+$/.test(c) ? c : null;
+  } catch (e) { return null; }
+}
+// Met à jour la ville enregistrée quand l'utilisateur suit une autre ville.
+function __syncPushCity(){
+  try {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    if (typeof auth === "undefined" || !auth.currentUser) return;
+    var c = __pushCityKey();
+    if (c) db.collection("users").doc(auth.currentUser.uid).set({ pushCity: c }, { merge: true });
+  } catch (e) {}
+}
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof setFollowedCity === "function") {
+    var __origSetFollowed = setFollowedCity;
+    window.setFollowedCity = function (k) { var r = __origSetFollowed.apply(this, arguments); setTimeout(__syncPushCity, 300); return r; };
+  }
+});
+
 async function __registerPushToken(){
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   if (!("serviceWorker" in navigator)) return;
@@ -27,7 +51,7 @@ async function __registerPushToken(){
     const user = auth.currentUser;
     if (!user) return;
     await db.collection("users").doc(user.uid).set(
-      { fcmToken: token, fcmTokenAt: Date.now(), fcmLang: (typeof currentLang !== "undefined" ? currentLang.value : "fr") },
+      { fcmToken: token, fcmTokenAt: Date.now(), fcmLang: (typeof currentLang !== "undefined" ? currentLang.value : "fr"), pushCity: __pushCityKey() },
       { merge: true }
     );
   } catch (err) {
