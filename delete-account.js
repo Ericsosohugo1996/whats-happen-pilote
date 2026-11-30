@@ -47,6 +47,9 @@
       var cred = firebase.auth.EmailAuthProvider.credential(user.email, password);
       return user.reauthenticateWithCredential(cred);
     }
+    if (window.__wzNative && window.__wzNative.on && (providers.indexOf("apple.com") !== -1 || providers.indexOf("google.com") !== -1)) {
+      return window.__wzNative.credential(providers.indexOf("apple.com") !== -1 ? "apple.com" : "google.com").then(function (c) { return user.reauthenticateWithCredential(c); });
+    }
     if (providers.indexOf("google.com") !== -1) {
       return user.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
     }

@@ -9,6 +9,7 @@
 //
 // Pour activer : coller la clé VAPID (Firebase Console → Paramètres du projet → Cloud Messaging
 // → Configuration Web Push → « Générer une paire de clés ») ci-dessous.
+(function(){ try { if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) { var sc = document.createElement("script"); sc.src = "native-ios.js"; document.head.appendChild(sc); } } catch (e) {} })();
 const FCM_VAPID_KEY = "BHZqP1TH4g9DUqHd4hIgzAcriAVmPYEQiusRUrdFed9ATQFHnQ_PAqepoQUQLWwOVduM0j4MtL6r06cKlhwSl1o";
 
 // Ville utilisée pour la notification hebdomadaire « Ton week-end » : la ville suivie si
@@ -22,7 +23,8 @@ function __pushCityKey(){
 // Met à jour la ville enregistrée quand l'utilisateur suit une autre ville.
 function __syncPushCity(){
   try {
-    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    var NAT = window.__wzNative && window.__wzNative.on;
+    if (NAT ? window.__wzNative.pushStatus() !== "granted" : (!("Notification" in window) || Notification.permission !== "granted")) return;
     if (typeof auth === "undefined" || !auth.currentUser) return;
     var c = __pushCityKey();
     if (c) db.collection("users").doc(auth.currentUser.uid).set({ pushCity: c }, { merge: true });
@@ -106,14 +108,18 @@ document.addEventListener("DOMContentLoaded", () => {
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function eligible() {
-    if (!("Notification" in window) || !("serviceWorker" in navigator)) return false;
-    if (Notification.permission !== "default") return false;
+    var NAT = window.__wzNative && window.__wzNative.on;
+    if (NAT) { if (window.__wzNative.pushStatus() !== "prompt") return false; }
+    else {
+      if (!("Notification" in window) || !("serviceWorker" in navigator)) return false;
+      if (Notification.permission !== "default") return false;
+    }
     return Number(lsGet(KEY) || 0) < Date.now();
   }
   var css = document.createElement("style");
   css.textContent =
-    "#wz-wk{order:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 16px 12px;width:calc(100% - 32px);box-sizing:border-box;padding:12px 14px;border:1px solid #EADFD2;border-radius:16px;background:#fff;font-family:inherit}" +
-    "#wz-wk .wk-i{font-size:22px;line-height:1}#wz-wk .wk-t{flex:1 1 170px;min-width:0}#wz-wk .wk-b{display:flex;align-items:center;gap:6px;margin-left:auto}#wz-wk b{display:block;font-size:15px;color:#14213D}" +
+    "#wz-wk{order:2;display:flex;align-items:center;gap:12px;margin:0 16px 12px;width:calc(100% - 32px);box-sizing:border-box;padding:12px 14px;border:1px solid #EADFD2;border-radius:16px;background:#fff;font-family:inherit}" +
+    "#wz-wk .wk-i{font-size:22px;line-height:1}#wz-wk .wk-t{flex:1;min-width:0}#wz-wk b{display:block;font-size:15px;color:#14213D}" +
     "#wz-wk small{display:block;font-size:12.5px;color:#6B7280;margin-top:1px}" +
     "#wz-wk .wk-go{border:0;border-radius:999px;background:#E85D3D;color:#fff;font-weight:800;font-size:14px;padding:9px 14px;cursor:pointer;font-family:inherit}" +
     "#wz-wk .wk-no{border:0;background:none;color:#6B7280;font-size:12.5px;padding:6px 4px;cursor:pointer;font-family:inherit}" +
@@ -123,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function remove() { var e = document.getElementById("wz-wk"); if (e && e.parentNode) e.parentNode.removeChild(e); }
   function activate() {
     var p;
-    try { p = Notification.requestPermission(); } catch (e) { return remove(); }
+    try { p = (window.__wzNative && window.__wzNative.on) ? window.__wzNative.pushRequest() : Notification.requestPermission(); } catch (e) { return remove(); }
     Promise.resolve(p).then(function (perm) {
       if (perm === "granted") {
         try {
@@ -144,8 +150,8 @@ document.addEventListener("DOMContentLoaded", () => {
       var b = document.getElementById("wz-wk");
       if (!b) {
         b = document.createElement("div"); b.id = "wz-wk";
-        b.innerHTML = '<span class="wk-i">🔔</span><span class="wk-t"><b>Ton week-end le jeudi</b><small>Le meilleur du week-end, à 18h.</small></span>' +
-          '<span class="wk-b"><button type="button" class="wk-go">Activer</button><button type="button" class="wk-no">Plus tard</button></span>';
+        b.innerHTML = '<span class="wk-i">🔔</span><span class="wk-t"><b>Ton week-end, chaque jeudi</b><small>Le meilleur du week-end, à 18h.</small></span>' +
+          '<button type="button" class="wk-go">Activer</button><button type="button" class="wk-no">Plus tard</button>';
         b.querySelector(".wk-go").addEventListener("click", activate);
         b.querySelector(".wk-no").addEventListener("click", function () { lsSet(KEY, String(Date.now() + 30 * 86400000)); remove(); });
       }
