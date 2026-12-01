@@ -35,6 +35,11 @@ $PB -c "Add :UIBackgroundModes array" "$IP" 2>/dev/null || true
 $PB -c "Add :UIBackgroundModes:0 string remote-notification" "$IP" 2>/dev/null || true
 $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$IP" 2>/dev/null || true
 $PB -c "Set :CFBundleDisplayName Whazup" "$IP" 2>/dev/null || true
+# Textes d'autorisation affichés par iOS (obligatoires pour Apple : position, appareil photo, photothèque)
+addstr() { $PB -c "Add :$1 string $2" "$IP" 2>/dev/null || $PB -c "Set :$1 $2" "$IP"; }
+addstr NSLocationWhenInUseUsageDescription "Whazup utilise ta position pour te montrer les sorties autour de toi et calculer ton trajet."
+addstr NSCameraUsageDescription "Whazup utilise l'appareil photo pour prendre des photos souvenirs et les ajouter à ton carnet ou à une soirée partagée."
+addstr NSPhotoLibraryUsageDescription "Whazup accède à ta photothèque pour que tu choisisses des photos à ajouter à ton carnet ou à une soirée partagée."
 
 # 3) Droits (notifications + connexion avec Apple)
 cat > "$APP/App.entitlements" <<'EN'
