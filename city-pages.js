@@ -11,6 +11,7 @@ const path = require("path");
 const SITE = "https://whazup.fr";
 const MIN_EVENTS = 15;          // page principale d'une ville : minimum de sorties
 const MIN_COMMUNE = 12;         // page principale d'une commune (hors grandes villes)
+const MIN_NA = 3;              // page « Nouvel An » : minimum de sorties (3 au lieu de 5, car c'est la recherche la plus demandée)
 const MIN_THEME = 5;            // page ciblée : minimum de sorties
 const MIN_PLACES = 5;           // page « à voir » : minimum de lieux
 const MAX_PLACES = 24;
@@ -32,7 +33,7 @@ const NOEL_EXC_RE = /recherche d.(artisans|exposants|cr[ée]ateurs)|appel (à|a)
 const NA_RE = /r[ée]veillon|nouvel.?an|saint.?sylvestre|\bnye\b|31 d[ée]cembre|countdown|new year/i;
 const THEMES = [
   ...(NOEL_SEASON ? [{ slug: "noel", label: "Noël", one: "marchés de Noël et sorties de Noël", long: NOEL_END, test: (e) => NOEL_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) }] : []),
-  ...(NA_SEASON ? [{ slug: "nouvel-an", label: "Nouvel An", one: "soirées et sorties du Nouvel An", long: NA_END, test: (e) => NA_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) }] : []),
+  ...(NA_SEASON ? [{ slug: "nouvel-an", label: "Nouvel An", one: "soirées et sorties du Nouvel An", long: NA_END, test: (e) => (NA_RE.test(String(e.title || "")) || (e.category === "Soirée" && e.date === NOW_D.getFullYear() + "-12-31")) && !NOEL_EXC_RE.test(String(e.title || "")) }] : []),
   ...(HW_SEASON ? [{ slug: "halloween", label: "Halloween", one: "soirées et sorties Halloween", test: (e) => /hallowe.?en/i.test(String(e.title || "")) }] : []),
   { slug: "soirees", label: "Soirées", one: "soirées", test: (e) => e.category === "Soirée" },
   { slug: "concerts", label: "Concerts", one: "concerts", test: (e) => e.category === "Musique" },
@@ -248,7 +249,7 @@ function main() {
       if (T.weekend) { sub = ev.filter((e) => e.date >= wkA && e.date <= wkB); from = wkA; to = wkB; }
       else if (T.long) { if (E.kind !== "ville") continue; const seenT = new Set(); sub = E.evLong.filter((e) => e.date <= T.long && T.test(e)).filter((e) => { const k = nameKey(e.title) + "|" + nameKey(String(e.place || "").split(",")[0]); if (seenT.has(k)) return false; seenT.add(k); return true; }); to = T.long; }   // un marché qui dure 20 jours n'apparaît qu'une fois (à sa première date)
       else sub = ev.filter(T.test);
-      if (sub.length < (T.weekend ? MIN_WEEKEND : MIN_THEME)) continue;
+      if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : MIN_THEME)) continue;
       tp.push({ T, sub, from, to });
     }
     const chips = (cur) => {
