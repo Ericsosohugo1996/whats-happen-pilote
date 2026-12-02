@@ -47,6 +47,22 @@
   function fmtDate(d) {
     try { return new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d || ""; }
   }
+  var MAX_MESSAGE = 200;
+  // Heure de rendez-vous « 20:30 » → « 20h30 » ; vide si absente ou invalide.
+  function fmtTime(t) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(t || ""));
+    return m ? (+m[1]) + "h" + m[2] : "";
+  }
+  // Ligne « date · à 20h30 · lieu » (heure et lieu seulement s'ils existent).
+  function whenWhere(s, withPlace) {
+    var t = fmtTime(s.time);
+    return esc(fmtDate(s.date)) + (t ? " · à " + esc(t) : "") + (withPlace && s.place ? " · " + esc(s.place) : "");
+  }
+  // Petit message de l'organisateur (vide si aucun).
+  function messageHtml(s) {
+    var m = String(s.message || "").trim().slice(0, MAX_MESSAGE);
+    return m ? '<div class="so-msg"><small>💬 Le mot de ' + esc(s.ownerName || "l'organisateur") + '</small>' + esc(m) + '</div>' : "";
+  }
   function openAccount() { var m = document.getElementById("account-modal"); if (m) m.classList.remove("hidden"); }
 
   // ---- générateur de QR code (qrcode-generator 1.4.4, licence MIT, © Kazuhiko Arase) ----
@@ -63,7 +79,8 @@
     "#wz-so .so-lab{font-size:12px;font-weight:800;color:#6B7280;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px}",
     "#wz-so input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:50px;text-align:left}",
     "#wz-so input[type=date]::-webkit-date-and-time-value{text-align:left}",
-    "#wz-so input[type=text],#wz-so input[type=date]{width:100%;box-sizing:border-box;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:#1A1A1A}",
+    "#wz-so input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:50px;text-align:left}",
+    "#wz-so input[type=text],#wz-so input[type=date],#wz-so input[type=time],#wz-so textarea{width:100%;box-sizing:border-box;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:#1A1A1A}",
     "#wz-so .so-btn{display:block;width:100%;box-sizing:border-box;background:#E8604C;color:#fff;font-weight:800;text-align:center;padding:15px;border:0;border-radius:16px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}",
     "#wz-so .so-btn.alt{background:#fff;color:#14213D;border:2px solid #14213D}",
     "#wz-so .so-btn[disabled]{opacity:.55}",
@@ -71,6 +88,11 @@
     "#wz-so .so-card b{display:block;font-size:18px}#wz-so .so-card span{font-size:13px;opacity:.85}",
     "#wz-so .so-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:700;font-size:15px}",
     "#wz-so .so-row input{width:22px;height:22px;accent-color:#E8604C;margin-left:auto}",
+    "#wz-so textarea{resize:vertical;min-height:84px;line-height:1.4}",
+    "#wz-so .so-count{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#6B7280;margin-top:4px}",
+    "#wz-so .so-count #so-count{flex:none;white-space:nowrap}",
+    "#wz-so .so-msg{background:#fff;border:1.5px solid #E5E7EB;border-left:4px solid #E8604C;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.45;color:#1A1A1A;white-space:pre-wrap;word-wrap:break-word}",
+    "#wz-so .so-msg small{display:block;font-size:12px;font-weight:800;color:#6B7280;margin-bottom:4px;white-space:normal}",
     "#wz-so .so-note{font-size:12.5px;color:#6B7280;line-height:1.4;margin-top:8px}",
     "#wz-so .so-hero{border-radius:18px;padding:16px;color:#fff;background:linear-gradient(135deg,#14213D,#2C3E6B);margin-bottom:12px}",
     "#wz-so .so-hero b{font-size:20px;display:block}#wz-so .so-hero span{font-size:13px;opacity:.88;display:block;margin-top:3px}",
@@ -138,7 +160,7 @@
     var o = document.createElement("div"); o.id = "wz-so-qr";
     o.innerHTML =
       '<div class="q-t">' + esc(s.name) + '</div>' +
-      '<div class="q-s">' + esc(fmtDate(s.date)) + (s.place ? " · " + esc(s.place) : "") + '</div>' +
+      '<div class="q-s">' + whenWhere(s, true) + '</div>' +
       '<div class="q-c">' + svg + '</div>' +
       '<div class="q-h">Scanne pour rejoindre la soirée 📸</div>' +
       '<div class="q-l">' + esc(link) + '</div>' +
@@ -164,7 +186,7 @@
       box.className = ""; box.innerHTML = "";
       arr.forEach(function (s) {
         var b = document.createElement("button"); b.className = "so-card";
-        b.innerHTML = "<b>" + esc(s.name) + "</b><span>" + esc(fmtDate(s.date)) + " · " + (s.members ? s.members.length : 1) + " personne" + ((s.members && s.members.length > 1) ? "s" : "") + "</span>";
+        b.innerHTML = "<b>" + esc(s.name) + "</b><span>" + whenWhere(s, false) + " · " + (s.members ? s.members.length : 1) + " personne" + ((s.members && s.members.length > 1) ? "s" : "") + "</span>";
         b.onclick = function () { albumScreen(s.id); };
         box.appendChild(b);
       });
@@ -178,10 +200,17 @@
     var r = frame("Nouvelle soirée", listScreen,
       '<div class="so-lab">Nom</div><input type="text" id="so-name" maxlength="60" placeholder="Anniversaire de Léa">' +
       '<div class="so-lab">Date</div><input type="date" id="so-date" value="' + iso + '">' +
+      '<div class="so-lab">Heure de rendez-vous (facultatif)</div><input type="time" id="so-time">' +
       '<div class="so-lab">Lieu (facultatif)</div><input type="text" id="so-place" maxlength="80" placeholder="Chez Léa, Paris 11e">' +
+      '<div class="so-lab">Petit message pour tes invités (facultatif)</div><textarea id="so-message" maxlength="' + MAX_MESSAGE + '" rows="3" placeholder="Ramène ta bonne humeur et un truc à grignoter !"></textarea><div class="so-count"><span>👀 Visible par toute personne qui a le lien de la soirée</span><span id="so-count">0 / ' + MAX_MESSAGE + '</span></div>' +
       '<div class="so-lab">Tes amis sur Whazup</div><div id="so-fr"><div class="so-note">Chargement…</div></div>' +
-      '<div class="so-note">🔒 Seules les personnes invitées voient l\'album. Tout le monde voit toutes les photos.</div>' +
+      '<div class="so-note">🔒 Seuls les invités voient l\'album. Chaque invité voit toutes les photos de la soirée.</div>' +
       '<button class="so-btn" id="so-go">Créer la soirée</button>');
+    var msgBox = r.querySelector("#so-message"), msgCount = r.querySelector("#so-count");
+    msgBox.oninput = function () {
+      if (msgBox.value.length > MAX_MESSAGE) msgBox.value = msgBox.value.slice(0, MAX_MESSAGE);
+      msgCount.textContent = msgBox.value.length + " / " + MAX_MESSAGE;
+    };
     var friends = [];
     try { friends = (window.__loadFriendsList ? await window.__loadFriendsList() : []) || []; } catch (e) {}
     var fr = r.querySelector("#so-fr");
@@ -199,6 +228,9 @@
       var name = r.querySelector("#so-name").value.trim();
       var date = r.querySelector("#so-date").value;
       var place = r.querySelector("#so-place").value.trim();
+      var time = r.querySelector("#so-time").value || "";
+      if (time && !/^\d{2}:\d{2}$/.test(time)) time = "";
+      var message = r.querySelector("#so-message").value.trim().slice(0, MAX_MESSAGE);
       if (!name) { toast("Donne un nom à la soirée."); return; }
       if (!date) { toast("Choisis la date de la soirée."); return; }
       var members = [u.uid];
@@ -206,8 +238,11 @@
       if (members.length > MAX_MEMBERS) { toast("50 personnes maximum par soirée."); return; }
       var btn = r.querySelector("#so-go"); btn.disabled = true; btn.textContent = "Création…";
       var id = newId();
+      var data = { ownerUid: u.uid, ownerName: myName(), name: name, date: date, place: place, members: members, createdAt: Date.now() };
+      if (time) data.time = time;          // champs ajoutés seulement s'ils sont remplis
+      if (message) data.message = message;
       try {
-        await DB().collection("soirees").doc(id).set({ ownerUid: u.uid, ownerName: myName(), name: name, date: date, place: place, members: members, createdAt: Date.now() });
+        await DB().collection("soirees").doc(id).set(data);
         albumScreen(id, true);
       } catch (e) { console.error(e); btn.disabled = false; btn.textContent = "Créer la soirée"; toast("Création impossible pour le moment."); }
     };
@@ -247,8 +282,9 @@
       var shown = tab === "mine" ? mine : photos;
       var nPeople = (s.members || []).length;
       var html =
-        '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + esc(fmtDate(s.date)) + (s.place ? " · " + esc(s.place) : "") + '</span>' +
+        '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + whenWhere(s, true) + '</span>' +
         '<span>' + nPeople + ' personne' + (nPeople > 1 ? "s" : "") + ' · ' + photos.length + ' photo' + (photos.length > 1 ? "s" : "") + '</span></div>' +
+        messageHtml(s) +
         '<button class="so-btn alt" id="so-inv" style="margin-top:0">🔗 Inviter quelqu\'un</button>' +
         '<button class="so-btn alt" id="so-qr" style="margin-top:10px">📱 Afficher le QR code</button>' +
         '<button class="so-link" id="so-copy" style="display:block;margin:8px auto 0">Copier seulement le lien</button>' +
@@ -369,8 +405,8 @@
       var u = realUser();
       if (!u) {
         var r = frame("Tu es invité(e) 🎉", closeAll,
-          '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + esc(fmtDate(s.date)) + '</span><span>Invitation de ' + esc(s.ownerName || "ton ami") + '</span></div>' +
-          '<div class="so-note" style="font-size:14px">Crée ton compte Whazup (gratuit) ou connecte-toi pour voir et ajouter les photos de la soirée.</div>' +
+          // Invité pas encore connecté : seulement nom, date, heure, lieu. Le mot de l'hôte s'affiche après la connexion.
+          '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + whenWhere(s, true) + '</span></div>' +
           '<button class="so-btn" id="so-login">Me connecter ou créer mon compte</button>');
         r.querySelector("#so-login").onclick = function () { closeAll(); openAccount(); };
         return;
