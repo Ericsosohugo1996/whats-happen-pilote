@@ -89,7 +89,7 @@
     "#wz-so .so-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:700;font-size:15px}",
     "#wz-so .so-row input{width:22px;height:22px;accent-color:#E8604C;margin-left:auto}",
     "#wz-so textarea{resize:vertical;min-height:84px;line-height:1.4}",
-    "#wz-so .so-count{font-size:12px;color:#6B7280;text-align:right;margin-top:4px}",
+    "#wz-so .so-count{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#6B7280;margin-top:4px}",
     "#wz-so .so-msg{background:#fff;border:1.5px solid #E5E7EB;border-left:4px solid #E8604C;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.45;color:#1A1A1A;white-space:pre-wrap;word-wrap:break-word}",
     "#wz-so .so-msg small{display:block;font-size:12px;font-weight:800;color:#6B7280;margin-bottom:4px;white-space:normal}",
     "#wz-so .so-note{font-size:12.5px;color:#6B7280;line-height:1.4;margin-top:8px}",
@@ -201,7 +201,7 @@
       '<div class="so-lab">Date</div><input type="date" id="so-date" value="' + iso + '">' +
       '<div class="so-lab">Heure de rendez-vous (facultatif)</div><input type="time" id="so-time">' +
       '<div class="so-lab">Lieu (facultatif)</div><input type="text" id="so-place" maxlength="80" placeholder="Chez Léa, Paris 11e">' +
-      '<div class="so-lab">Petit message pour tes invités (facultatif)</div><textarea id="so-message" maxlength="' + MAX_MESSAGE + '" rows="3" placeholder="Ramène ta bonne humeur et un truc à grignoter !"></textarea><div class="so-count" id="so-count">0 / ' + MAX_MESSAGE + '</div>' +
+      '<div class="so-lab">Petit message pour tes invités (facultatif)</div><textarea id="so-message" maxlength="' + MAX_MESSAGE + '" rows="3" placeholder="Ramène ta bonne humeur et un truc à grignoter !"></textarea><div class="so-count"><span>👀 Visible par tous les invités</span><span id="so-count">0 / ' + MAX_MESSAGE + '</span></div>' +
       '<div class="so-lab">Tes amis sur Whazup</div><div id="so-fr"><div class="so-note">Chargement…</div></div>' +
       '<div class="so-note">🔒 Seuls les invités voient l\'album. Chaque invité voit toutes les photos de la soirée.</div>' +
       '<button class="so-btn" id="so-go">Créer la soirée</button>');
@@ -404,9 +404,8 @@
       var u = realUser();
       if (!u) {
         var r = frame("Tu es invité(e) 🎉", closeAll,
-          '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + whenWhere(s, true) + '</span><span>Invitation de ' + esc(s.ownerName || "ton ami") + '</span></div>' +
-          messageHtml(s) +
-          '<div class="so-note" style="font-size:14px">Crée ton compte Whazup (gratuit) ou connecte-toi pour voir et ajouter les photos de la soirée.</div>' +
+          // Invité pas encore connecté : seulement nom, date, heure, lieu. Le mot de l'hôte s'affiche après la connexion.
+          '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + whenWhere(s, true) + '</span></div>' +
           '<button class="so-btn" id="so-login">Me connecter ou créer mon compte</button>');
         r.querySelector("#so-login").onclick = function () { closeAll(); openAccount(); };
         return;
