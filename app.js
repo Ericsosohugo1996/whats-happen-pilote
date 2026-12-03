@@ -8943,7 +8943,10 @@ document.addEventListener("DOMContentLoaded", () => {
     loadFromCloud(user);
     if (window.__authReadyResolve) { window.__authReadyResolve(); window.__authReadyResolve = null; }
   } else {
-    auth.signInAnonymously().catch(function(e){ console.error("Connexion anonyme impossible:", e); });
+    auth.signInAnonymously().catch(function(e){
+      console.error("Connexion anonyme impossible:", e);
+      if (window.__wzSoireeAuthFailed) window.__wzSoireeAuthFailed(e); // invité d'une soirée : écran de secours
+    });
   }
 });
  
@@ -9044,6 +9047,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .catch(err2 => showAccountError(translateAuthError(err2)));
         } else if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
           showAccountError(translateAuthError(err));
+          if (window.__wzSoireeAuthFailed) window.__wzSoireeAuthFailed(err); // invité d'une soirée : « ouvre dans Safari ou Chrome »
         }
       });
   };

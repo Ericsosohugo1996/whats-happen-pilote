@@ -21,13 +21,13 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   var toastTimer = null;
-  function toast(m) {
+  function toast(m, ms) {
     try {
       addCss();
       var t = document.getElementById("wz-so-toast");
       if (!t) { t = document.createElement("div"); t.id = "wz-so-toast"; document.body.appendChild(t); }
       t.textContent = m; t.style.opacity = "1";
-      clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.style.opacity = "0"; }, 3200);
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.style.opacity = "0"; }, ms || 3200);
     } catch (e) { try { alert(m); } catch (x) {} }
   }
   function realUser() { try { var u = AUTH().currentUser; return (u && !u.isAnonymous) ? u : null; } catch (e) { return null; } }
@@ -79,8 +79,13 @@
     "#wz-so .so-lab{font-size:12px;font-weight:800;color:#6B7280;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px}",
     "#wz-so input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:50px;text-align:left}",
     "#wz-so input[type=date]::-webkit-date-and-time-value{text-align:left}",
-    "#wz-so input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:50px;text-align:left}",
-    "#wz-so input[type=text],#wz-so input[type=date],#wz-so input[type=time],#wz-so textarea{width:100%;box-sizing:border-box;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:#1A1A1A}",
+    "#wz-so .so-time{display:flex;align-items:center;gap:8px}",
+    "#wz-so .so-time select{flex:1;min-width:0;height:50px;box-sizing:border-box;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:0 12px;font:inherit;font-size:16px;color:#1A1A1A}",
+    "#wz-so .so-time b{font-size:18px;color:#14213D}",
+    "#wz-so .so-warn{background:#FFF7E6;border:1.5px solid #F5C26B;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14.5px;line-height:1.45;color:#5C3D00}",
+    "#wz-so .so-warn b{display:block;margin-bottom:6px}",
+    "#wz-so .so-warn .so-url{display:block;font-size:12px;color:#6B7280;word-break:break-all;margin:6px 0 0;-webkit-user-select:all;user-select:all}",
+    "#wz-so input[type=text],#wz-so input[type=date],#wz-so textarea{width:100%;box-sizing:border-box;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:#1A1A1A}",
     "#wz-so .so-btn{display:block;width:100%;box-sizing:border-box;background:#E8604C;color:#fff;font-weight:800;text-align:center;padding:15px;border:0;border-radius:16px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}",
     "#wz-so .so-btn.alt{background:#fff;color:#14213D;border:2px solid #14213D}",
     "#wz-so .so-btn[disabled]{opacity:.55}",
@@ -194,17 +199,26 @@
   }
 
   // ---- création + invitation ----
+  // Choix de l'heure en 24 h, identique sur tous les téléphones (le champ « heure » natif
+  // s'affiche en AM/PM sur les téléphones réglés en anglais et n'existe pas partout).
+  function timeSelectHtml() {
+    var h = '<option value="">--</option>', m = "";
+    for (var i = 0; i < 24; i++) { var hh = String(i).padStart(2, "0"); h += '<option value="' + hh + '">' + hh + '</option>'; }
+    for (var j = 0; j < 60; j += 5) { var mm = String(j).padStart(2, "0"); m += '<option value="' + mm + '">' + mm + '</option>'; }
+    return '<div class="so-time"><select id="so-hour" aria-label="Heure">' + h + '</select><b>h</b><select id="so-min" aria-label="Minutes">' + m + '</select></div>';
+  }
+
   async function createScreen() {
     var u = realUser(); if (!u) return;
     var today = new Date(); var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
     var r = frame("Nouvelle soirée", listScreen,
       '<div class="so-lab">Nom</div><input type="text" id="so-name" maxlength="60" placeholder="Anniversaire de Léa">' +
       '<div class="so-lab">Date</div><input type="date" id="so-date" value="' + iso + '">' +
-      '<div class="so-lab">Heure de rendez-vous (facultatif)</div><input type="time" id="so-time">' +
+      '<div class="so-lab">Heure de rendez-vous (facultatif)</div>' + timeSelectHtml() + '' +
       '<div class="so-lab">Lieu (facultatif)</div><input type="text" id="so-place" maxlength="80" placeholder="Chez Léa, Paris 11e">' +
       '<div class="so-lab">Petit message pour tes invités (facultatif)</div><textarea id="so-message" maxlength="' + MAX_MESSAGE + '" rows="3" placeholder="Ramène ta bonne humeur et un truc à grignoter !"></textarea><div class="so-count"><span>👀 Visible par toute personne qui a le lien de la soirée</span><span id="so-count">0 / ' + MAX_MESSAGE + '</span></div>' +
       '<div class="so-lab">Tes amis sur Whazup</div><div id="so-fr"><div class="so-note">Chargement…</div></div>' +
-      '<div class="so-note">🔒 Seuls les invités voient l\'album. Chaque invité voit toutes les photos de la soirée.</div>' +
+      '<div class="so-note">🔒 Toute personne qui a le lien peut voir l\'album. Ne le partage qu\'avec tes invités.</div>' +
       '<button class="so-btn" id="so-go">Créer la soirée</button>');
     var msgBox = r.querySelector("#so-message"), msgCount = r.querySelector("#so-count");
     msgBox.oninput = function () {
@@ -228,8 +242,9 @@
       var name = r.querySelector("#so-name").value.trim();
       var date = r.querySelector("#so-date").value;
       var place = r.querySelector("#so-place").value.trim();
-      var time = r.querySelector("#so-time").value || "";
-      if (time && !/^\d{2}:\d{2}$/.test(time)) time = "";
+      var hour = r.querySelector("#so-hour").value, min = r.querySelector("#so-min").value;
+      var time = hour ? hour + ":" + (min || "00") : "";
+      if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) { toast("L'heure n'est pas valide : choisis-la à nouveau."); return; }
       var message = r.querySelector("#so-message").value.trim().slice(0, MAX_MESSAGE);
       if (!name) { toast("Donne un nom à la soirée."); return; }
       if (!date) { toast("Choisis la date de la soirée."); return; }
@@ -254,6 +269,18 @@
     try { if (navigator.share) { await navigator.share({ title: "Soirée " + s.name, text: "Rejoins la soirée « " + s.name + " » sur Whazup pour voir et partager les photos.", url: url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
     try { await navigator.clipboard.writeText(text); toast("✓ Lien d'invitation copié."); }
     catch (e) { try { prompt("Copie ce lien d'invitation :", url); } catch (x) {} }
+  }
+
+  // Efface le fichier d'une photo dans le stockage. Renvoie false si l'effacement a échoué
+  // (un fichier déjà absent compte comme effacé).
+  async function deleteFile(url) {
+    if (!url) return true;
+    try { await STORE().refFromURL(url).delete(); return true; }
+    catch (e) {
+      if (e && e.code === "storage/object-not-found") return true;
+      console.error("Fichier de photo non effacé :", e);
+      return false;
+    }
   }
 
   // ---- album ----
@@ -357,21 +384,29 @@
         if (!confirm("Supprimer cette photo de la soirée ?")) return;
         try {
           await DB().collection("soirees").doc(id).collection("photos").doc(p._id).delete();
-          try { await STORE().refFromURL(p.photoUrl).delete(); } catch (e) {}
+          var fileOk = await deleteFile(p.photoUrl);
           v.remove(); await load(); draw();
-        } catch (e) { console.error(e); toast("Suppression impossible."); }
+          if (!fileOk) toast("La photo est retirée de l'album, mais son fichier n'a pas pu être effacé. Écris-nous à whazup.contact@gmail.com pour qu'on le supprime.", 9000);
+        } catch (e) { console.error(e); toast("Suppression impossible. Réessaie dans un instant."); }
       };
     }
     async function removeAlbum() {
       if (!confirm("Supprimer la soirée « " + s.name + " » et toutes ses photos pour tout le monde ?")) return;
+      var fileFails = 0;
       try {
         for (var i = 0; i < photos.length; i++) {
           await DB().collection("soirees").doc(id).collection("photos").doc(photos[i]._id).delete();
-          try { await STORE().refFromURL(photos[i].photoUrl).delete(); } catch (e) {}
+          if (!(await deleteFile(photos[i].photoUrl))) fileFails++;
         }
         await DB().collection("soirees").doc(id).delete();
-        toast("Soirée supprimée."); listScreen();
-      } catch (e) { console.error(e); toast("Suppression impossible."); }
+        listScreen();
+        if (fileFails) toast("Soirée supprimée, mais " + fileFails + " fichier" + (fileFails > 1 ? "s photo n'ont" : " photo n'a") + " pas pu être effacé" + (fileFails > 1 ? "s" : "") + ". Écris-nous à whazup.contact@gmail.com pour qu'on s'en occupe.", 9000);
+        else toast("Soirée supprimée.");
+      } catch (e) {
+        console.error(e);
+        try { await load(); draw(); } catch (x) {}
+        toast("Suppression impossible : la soirée n'a été que partiellement supprimée. Réessaie dans un instant.", 6000);
+      }
     }
     draw();
     if (justCreated) {
@@ -393,10 +428,59 @@
   function pendingId() { try { return localStorage.getItem(PENDING) || ""; } catch (e) { return ""; } }
   function clearPending() { try { localStorage.removeItem(PENDING); } catch (e) {} }
 
-  var handling = false;
+  // Navigateur intégré à une appli (Instagram, Facebook, Messenger, WhatsApp, TikTok…) :
+  // la connexion Google y est souvent refusée. L'appli Whazup elle-même n'est pas concernée.
+  function inAppBrowser() {
+    try {
+      var ua = navigator.userAgent || "";
+      if (/WhazupIOS/i.test(ua) || window.Capacitor) return false;
+      if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|WhatsApp|Snapchat|TikTok|musical_ly|BytedanceWebview|LinkedInApp|Line\/|MicroMessenger|Pinterest/i.test(ua)) return true;
+      if (/Android/i.test(ua) && /; wv\)/.test(ua)) return true;
+      if (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//.test(ua)) return true;
+    } catch (e) {}
+    return false;
+  }
+  // Bloc « ouvre ce lien dans Safari ou Chrome » + bouton « Copier le lien ».
+  function openElsewhereHtml(id) {
+    return '<div class="so-warn"><b>Ouvre ce lien dans Safari ou Chrome pour rejoindre la soirée</b>' +
+      'Copie le lien ci-dessous, puis colle-le dans Safari ou Chrome.' +
+      '<span class="so-url">' + esc(LINK + id) + '</span>' +
+      '<button class="so-btn alt" id="so-copylink" style="margin-top:10px">📋 Copier le lien</button></div>';
+  }
+  function bindCopy(r, id) {
+    var b = r.querySelector("#so-copylink"); if (!b) return;
+    b.onclick = async function () {
+      try { await navigator.clipboard.writeText(LINK + id); toast("✓ Lien copié. Colle-le dans Safari ou Chrome."); }
+      catch (e) { try { prompt("Copie ce lien, puis colle-le dans Safari ou Chrome :", LINK + id); } catch (x) {} }
+    };
+  }
+  var INSTALL_NOTE = '<div class="so-note">📲 Si tu installes Whazup, rouvre ensuite le lien de la soirée pour la retrouver.</div>';
+
+  // Écran de secours : la connexion (anonyme ou Google) ou la lecture de la soirée a échoué.
+  // L'invité ne doit jamais rester devant un écran vide.
+  function fallbackScreen(id) {
+    id = id || pendingId(); if (!id) return;
+    var r = frame("Tu es invité(e) 🎉", closeAll,
+      '<div class="so-empty" style="padding:10px 0 0">On n\'arrive pas à ouvrir la soirée ici.</div>' +
+      openElsewhereHtml(id) +
+      '<button class="so-btn" id="so-login">Me connecter ou créer mon compte</button>' +
+      INSTALL_NOTE);
+    bindCopy(r, id);
+    r.querySelector("#so-login").onclick = function () { closeAll(); openAccount(); };
+  }
+  // Appelé par app.js quand la connexion anonyme ou Google échoue.
+  window.__wzSoireeAuthFailed = function () {
+    if (!pendingId()) return;
+    try { var m = document.getElementById("account-modal"); if (m) m.classList.add("hidden"); } catch (e) {}
+    fallbackScreen();
+  };
+
+  function currentAuthUser() { try { return AUTH().currentUser; } catch (e) { return null; } }
+
+  var handling = false, fails = 0, nextTry = 0;
   async function handlePending() {
     var id = pendingId(); if (!id || handling) return;
-    var cu = AUTH().currentUser; if (!cu) return; // la connexion (même anonyme) arrive juste après
+    var cu = currentAuthUser(); if (!cu) return; // la connexion (même anonyme) arrive juste après
     handling = true;
     try {
       var ref = DB().collection("soirees").doc(id), d = await ref.get();
@@ -407,8 +491,12 @@
         var r = frame("Tu es invité(e) 🎉", closeAll,
           // Invité pas encore connecté : seulement nom, date, heure, lieu. Le mot de l'hôte s'affiche après la connexion.
           '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + whenWhere(s, true) + '</span></div>' +
-          '<button class="so-btn" id="so-login">Me connecter ou créer mon compte</button>');
+          (inAppBrowser() ? openElsewhereHtml(id) : "") +
+          '<button class="so-btn" id="so-login">Me connecter ou créer mon compte</button>' +
+          INSTALL_NOTE);
+        bindCopy(r, id);
         r.querySelector("#so-login").onclick = function () { closeAll(); openAccount(); };
+        fails = 0;
         return;
       }
       if ((s.members || []).indexOf(u.uid) < 0) {
@@ -417,8 +505,15 @@
         toast("✓ Tu as rejoint la soirée « " + s.name + " »");
       }
       clearPending();
+      fails = 0;
       albumScreen(id);
-    } catch (e) { console.error(e); toast("Impossible de rejoindre la soirée pour le moment."); }
+    } catch (e) {
+      console.error(e);
+      // Nouvel essai plus tard (2 s, 4 s, 8 s… jusqu'à 1 min), sans perdre l'invitation.
+      fails++; nextTry = Date.now() + Math.min(60000, 1000 * Math.pow(2, fails));
+      if (!realUser()) fallbackScreen(id);
+      else if (fails === 1 || fails % 5 === 0) toast("Impossible de rejoindre la soirée pour le moment. Nouvel essai automatique…");
+    }
     finally { handling = false; }
   }
 
@@ -435,12 +530,20 @@
     tabs.parentNode.insertBefore(b, tabs);
   }
 
-  var pollN = 0;
+  // Tant qu'une invitation attend, on vérifie chaque seconde si la personne s'est connectée
+  // (pas de limite de durée : l'inscription peut prendre du temps). Sans connexion du tout
+  // au bout de 10 s, on affiche l'écran de secours au lieu de laisser un écran vide.
+  var startedAt = Date.now(), fallbackShown = false;
   var poll = setInterval(function () {
-    pollN++;
-    if (pollN > 240) return clearInterval(poll);          // 4 minutes au maximum
-    if (pendingId() && realUser() && !handling && !document.getElementById("wz-so")) handlePending();
+    if (!pendingId()) return clearInterval(poll);
+    if (!currentAuthUser()) {
+      if (!fallbackShown && Date.now() - startedAt > 10000 && !document.getElementById("wz-so")) { fallbackShown = true; fallbackScreen(); }
+      return;
+    }
+    if (realUser() && !handling && Date.now() >= nextTry && !document.getElementById("wz-so")) handlePending();
   }, 1000);
+  // Retour sur la page (après être allé chercher l'e-mail de confirmation, par exemple).
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && realUser() && Date.now() >= nextTry) handlePending(); });
   window.__wzOpenSoirees = listScreen;
   window.__wzSoireesHandlePending = handlePending;
   readParam();
