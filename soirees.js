@@ -107,6 +107,12 @@
     "#wz-so .so-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}",
     "#wz-so .so-grid button{padding:0;border:0;background:#EEF0F4;border-radius:8px;overflow:hidden;aspect-ratio:1;cursor:pointer}",
     "#wz-so .so-grid img{width:100%;height:100%;object-fit:cover;display:block}",
+    "#wz-so .so-rsvp{background:#fff;border:1.5px solid #E5E7EB;border-radius:16px;padding:12px 14px;margin-bottom:12px}",
+    "#wz-so .so-rsvp-b{display:flex;gap:6px}",
+    "#wz-so .so-rsvp-b button{flex:1;min-width:0;border:1.5px solid #E5E7EB;background:#F7F8FA;color:#14213D;border-radius:12px;padding:10px 4px;font-family:inherit;font-weight:800;font-size:13.5px;line-height:1.2;cursor:pointer}",
+    "#wz-so .so-rsvp-b button.on{background:#E8604C;border-color:#E8604C;color:#fff}",
+    "#wz-so .so-rsvp-sum{font-size:14px;font-weight:800;color:#14213D;margin-top:10px}",
+    "#wz-so .so-rsvp-n{font-size:13px;color:#4B5563;line-height:1.45;margin-top:4px;word-wrap:break-word}",
     "#wz-so .so-empty{text-align:center;color:#6B7280;padding:30px 10px;font-size:14px;line-height:1.5}",
     "#wz-so .so-link{background:none;border:0;color:#9BA5C2;text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer;margin-top:18px}",
     "#wz-so-qr{position:fixed;inset:0;z-index:100004;background:#fff;color:#14213D;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));font-family:inherit}",
@@ -175,6 +181,35 @@
     o.querySelector("#q-print").onclick = function () { try { window.print(); } catch (e) { toast("Impression impossible ici : fais une capture d'écran du QR code."); } };
   }
 
+  // ---- réponses des invités : soirees/{id}/reponses/{uid} = { statut, nom, maj } ----
+  var STATUTS = [
+    { k: "oui", btn: "Je viens !", ico: "✅", titre: "Viennent" },
+    { k: "peut-etre", btn: "Peut-être", ico: "🤔", titre: "Peut-être" },
+    { k: "non", btn: "Je ne peux pas", ico: "❌", titre: "Ne peuvent pas" }
+  ];
+  var MAX_NOM = 60;
+  // Réponses d'une soirée, rangées par uid.
+  async function loadReponses(id) {
+    var snap = await DB().collection("soirees").doc(id).collection("reponses").get(), out = {};
+    snap.docs.forEach(function (d) { out[d.id] = d.data(); });
+    return out;
+  }
+  // Décompte : seules comptent les réponses des membres actuels ; les autres membres sont « en attente ».
+  function tally(s, reps) {
+    var t = { oui: [], "peut-etre": [], non: [], attente: 0 };
+    (s.members || []).forEach(function (uid) {
+      var r = reps[uid];
+      if (r && t[r.statut]) t[r.statut].push(String(r.nom || "Un participant"));
+      else t.attente++;
+    });
+    return t;
+  }
+  function nVient(n) { return n + (n > 1 ? " viennent" : " vient"); }
+  function summary(t) {
+    return nVient(t.oui.length) + " · " + t["peut-etre"].length + " peut-être · " +
+      t.non.length + (t.non.length > 1 ? " ne peuvent pas" : " ne peut pas") + " · " + t.attente + " en attente";
+  }
+
   var openAfterLogin = false;
   // ---- liste des soirées ----
   async function listScreen() {
@@ -191,9 +226,13 @@
       box.className = ""; box.innerHTML = "";
       arr.forEach(function (s) {
         var b = document.createElement("button"); b.className = "so-card";
-        b.innerHTML = "<b>" + esc(s.name) + "</b><span>" + whenWhere(s, false) + " · " + (s.members ? s.members.length : 1) + " personne" + ((s.members && s.members.length > 1) ? "s" : "") + "</span>";
+        b.innerHTML = "<b>" + esc(s.name) + "</b><span>" + whenWhere(s, false) + " · " + (s.members ? s.members.length : 1) + " personne" + ((s.members && s.members.length > 1) ? "s" : "") + '<span class="so-come"></span></span>';
         b.onclick = function () { albumScreen(s.id); };
         box.appendChild(b);
+        // Nombre de personnes qui viennent, ajouté dès que les réponses sont chargées (rien si indisponible).
+        loadReponses(s.id).then(function (reps) {
+          var el = b.querySelector(".so-come"); if (el) el.textContent = " · ✅ " + nVient(tally(s, reps).oui.length);
+        }).catch(function (e) { console.warn("Réponses indisponibles :", e && e.code || e); });
       });
     } catch (e) { console.error(e); box.textContent = "Impossible de charger tes soirées pour l'instant."; }
   }
@@ -302,7 +341,51 @@
       photos.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
     }
     try { await load(); } catch (e) { console.error(e); }
+    var reps = {}, repsOk = true, answering = false;
+    async function loadReps() {
+      try { reps = await loadReponses(id); repsOk = true; }
+      catch (e) { console.error("Réponses indisponibles :", e); repsOk = false; }
+    }
+    await loadReps();
     var isOwner = s.ownerUid === u.uid;
+
+    // Bloc « Tu viens ? » : 3 boutons (réponse actuelle mise en évidence), résumé et noms par réponse.
+    function rsvpHtml() {
+      if (!repsOk) return '<div class="so-rsvp"><div class="so-note" style="margin:0">Les réponses ne sont pas disponibles pour le moment.</div></div>';
+      var mine = reps[u.uid] && reps[u.uid].statut, t = tally(s, reps);
+      var html = '<div class="so-rsvp"><div class="so-lab" style="margin-top:0">Tu viens ?</div><div class="so-rsvp-b">';
+      STATUTS.forEach(function (x) {
+        html += '<button type="button" data-st="' + x.k + '" class="' + (mine === x.k ? "on" : "") + '" aria-pressed="' + (mine === x.k) + '">' + esc(x.btn) + '</button>';
+      });
+      html += '</div><div class="so-rsvp-sum">' + esc(summary(t)) + '</div>';
+      STATUTS.forEach(function (x) {
+        if (t[x.k].length) html += '<div class="so-rsvp-n">' + x.ico + ' <b>' + esc(x.titre) + ' :</b> ' + t[x.k].map(esc).join(", ") + '</div>';
+      });
+      return html + '</div>';
+    }
+    async function answer(st) {
+      if (answering || (reps[u.uid] && reps[u.uid].statut === st)) return;
+      answering = true;
+      var prev = reps[u.uid], nom = String(myName() || "").trim().slice(0, MAX_NOM) || "Un participant";
+      reps[u.uid] = { statut: st, nom: nom };          // affichage immédiat
+      redrawKeepScroll();
+      try {
+        await DB().collection("soirees").doc(id).collection("reponses").doc(u.uid).set({ statut: st, nom: nom, maj: FV().serverTimestamp() });
+        toast(st === "oui" ? "✓ C'est noté, tu viens !" : st === "non" ? "✓ C'est noté, tu ne peux pas venir." : "✓ C'est noté : peut-être.");
+        await loadReps();
+      } catch (e) {
+        console.error(e);
+        if (prev) reps[u.uid] = prev; else delete reps[u.uid];
+        toast("Ta réponse n'a pas pu être enregistrée. Réessaie dans un instant.");
+      }
+      answering = false;
+      redrawKeepScroll();
+    }
+    function redrawKeepScroll() {
+      var r0 = document.getElementById("wz-so"), y = r0 ? r0.scrollTop : 0;
+      draw();
+      var r1 = document.getElementById("wz-so"); if (r1) r1.scrollTop = y;
+    }
 
     function draw() {
       var mine = photos.filter(function (p) { return p.ownerUid === u.uid; });
@@ -312,6 +395,7 @@
         '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + whenWhere(s, true) + '</span>' +
         '<span>' + nPeople + ' personne' + (nPeople > 1 ? "s" : "") + ' · ' + photos.length + ' photo' + (photos.length > 1 ? "s" : "") + '</span></div>' +
         messageHtml(s) +
+        rsvpHtml() +
         '<button class="so-btn alt" id="so-inv" style="margin-top:0">🔗 Inviter quelqu\'un</button>' +
         '<button class="so-btn alt" id="so-qr" style="margin-top:10px">📱 Afficher le QR code</button>' +
         '<button class="so-link" id="so-copy" style="display:block;margin:8px auto 0">Copier seulement le lien</button>' +
@@ -339,6 +423,7 @@
       rr.querySelector("#so-file").onchange = function (ev) { upload(ev.target.files, rr); };
       var del = rr.querySelector("#so-del");
       if (del) del.onclick = removeAlbum;
+      rr.querySelectorAll(".so-rsvp-b button").forEach(function (b) { b.onclick = function () { answer(b.getAttribute("data-st")); }; });
     }
     async function upload(files, rr) {
       files = Array.prototype.slice.call(files || []);
