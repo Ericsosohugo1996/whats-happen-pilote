@@ -897,7 +897,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (u && !u.isAnonymous) return; // avec un compte : comportement habituel
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     var id = state.currentEventId; if (!id) return;
-    if (state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
+    var fIds = (window.__wzEventIds && window.__wzFindEvent) ? window.__wzEventIds(window.__wzFindEvent(id)) : [];
+    if (fIds.some(function (i) { return state.favorites.has(i); })) fIds.forEach(function (i) { state.favorites.delete(i); }); // aussi les anciens identifiants
+    else if (state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
     saveFavorites(); openDetail(id); track("fav_guest");
     favNudge();
   }, true);

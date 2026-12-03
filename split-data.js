@@ -50,6 +50,15 @@ try {
     try { for (const e of JSON.parse(fs.readFileSync(path.join("data", "events", f), "utf8"))) if (e && e.id) PUBLISHED_IDS.add(e.id); } catch (e) {}
   }
 } catch (e) {}
+// protection des favoris : la fiche gardée garde la liste des identifiants des fiches retirées comme doublons
+// (« anciensIds »). L'appli s'en sert pour retrouver un favori, un « j'y suis allé » ou un lien partagé
+// qui pointe vers une fiche retirée. Aucun identifiant n'est modifié.
+function rememberOldId(keep, gone) {
+  if (!keep || !gone || gone.id == null || gone.id === keep.id) return;
+  const list = Array.isArray(keep.anciensIds) ? keep.anciensIds.slice() : [];
+  for (const x of [String(gone.id)].concat(Array.isArray(gone.anciensIds) ? gone.anciensIds : [])) if (x !== String(keep.id) && list.indexOf(x) < 0) list.push(x);
+  if (list.length) keep.anciensIds = list;
+}
 function dedupeSure(items, fq) {
   const titleToks = (t) => { let x = fq(t); for (let i = 0; i < 2; i++) x = x.replace(DUP_PREFIX, "").trim(); return new Set(x.split(" ").filter((w) => w && !DUP_STOP.has(w))); };
   const placeToks = (p) => new Set(fq(p).split(" ").filter((w) => w.length > 2 && !DUP_STOP.has(w) && !/^\d+$/.test(w)));
@@ -95,7 +104,7 @@ function dedupeSure(items, fq) {
     const noTime = (i) => (hm(items[i]) && hm(items[i]) !== "00:00" ? 0 : 1);
     g.sort((i, j) => score(items[j]) - score(items[i]) || pub(i) - pub(j) || noTime(i) - noTime(j) || (+items[i].createdAt || 9e15) - (+items[j].createdAt || 9e15) || i - j);
     const keep = items[g[0]];
-    for (const i of g.slice(1)) { drop.add(i); removed.push({ kept: keep, gone: items[i] }); }
+    for (const i of g.slice(1)) { drop.add(i); removed.push({ kept: keep, gone: items[i] }); rememberOldId(keep, items[i]); }
   }
   if (process.env.WZ_DEDUP_LOG) try {
     const slim = (e) => ({ id: e.id, source: e.source, city: e.city, date: e.date, time: e.time, title: e.title, place: e.place, score: score(e), createdAt: e.createdAt, published: PUBLISHED_IDS.has(e.id) });
@@ -269,11 +278,11 @@ for (const { kind, file } of SOURCES) {
       return false;
     });
     // 6) doublons exacts : même ville, même titre normalisé, même date, même lieu -> on garde la première fiche
-    const seen = new Set(), nDup = items.length;
+    const seen = new Map(), nDup = items.length;
     items = items.filter((ev) => {
       const k = safe(ev.city) + "|" + fq(ev.title) + "|" + ev.date + "|" + fq(ev.place);
-      if (seen.has(k)) return false;
-      seen.add(k); return true;
+      if (seen.has(k)) { rememberOldId(seen.get(k), ev); return false; }
+      seen.set(k, ev); return true;
     });
     const dups = nDup - items.length;
     // 7) doublons « très sûrs » (lot 2A) : même ville et même date ; même heure (ou heure absente / 00:00 d'un côté) ;

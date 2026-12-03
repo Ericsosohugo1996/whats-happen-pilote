@@ -95,7 +95,7 @@ async function checkInterestedEventsReminder(){
   const events = allEvents();
   interestDocs.forEach(id => {
     if (reminded.has(id)) return;
-    const ev = events.find(e => e.id === id);
+    const ev = events.find(e => e.id === id) || (window.__wzFindEvent ? window.__wzFindEvent(id) : null); // ou ancien identifiant
     if (!ev || ev.isPlace || !ev.date || !ev.time) return;
     const startAt = new Date(ev.date + "T" + ev.time + ":00").getTime();
     if (isNaN(startAt)) return;

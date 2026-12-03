@@ -13,7 +13,7 @@
     var r = base.apply(this, arguments);
     try {
       var old = document.getElementById("wz-sg-btn"); if (old) old.remove();
-      var ev = allEvents().find(function (e) { return e.id === id; });
+      var ev = allEvents().find(function (e) { return e.id === id; }) || (window.__wzFindEvent ? window.__wzFindEvent(id) : null); // ou ancien identifiant
       if (!ev || ev.source !== "shotgun" || !/^https:\/\//.test(ev.link || "")) return r;
       var host = document.querySelector("#view-detail .action-tiles");
       if (!host || !host.parentNode) return r;
