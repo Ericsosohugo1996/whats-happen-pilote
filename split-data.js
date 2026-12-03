@@ -138,8 +138,9 @@ for (const { kind, file } of SOURCES) {
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
-    // 1) annulés ou reportés (titre, sans tenir compte des majuscules ni des accents) ; « complet » : seulement compté
-    const CANCEL = /\b(annule|annulee|annules|annulees|annulation|annulations|reporte|reportee|reportes|reportees)\b/;
+    // 1) annulés (titre, sans tenir compte des majuscules ni des accents) : « annulé », « annulée », « annulés », « annulation ».
+    //    Les « reporté » restent affichés (souvent l'événement a bien lieu à sa nouvelle date) ; « complet » : seulement compté.
+    const CANCEL = /\b(annule|annulee|annules|annulation)\b/;
     const nCancel = items.length;
     items = items.filter((ev) => !CANCEL.test(fq(ev.title)));
     const cancelled = nCancel - items.length;
@@ -181,7 +182,7 @@ for (const { kind, file } of SOURCES) {
       seen.add(k); return true;
     });
     const dups = nDup - items.length;
-    console.log("qualité : textes nettoyés", txt, "| annulés/reportés retirés", cancelled, "| « complet » (gardés)", complet,
+    console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups,
       "| total", before, "->", items.length);
     for (const f of farAway.slice(0, 5)) console.log("   loin de sa ville :", f.id, "(" + f.city + ", " + f.km + " km)", String(f.title).slice(0, 60), "|", String(f.place || "").slice(0, 60));
