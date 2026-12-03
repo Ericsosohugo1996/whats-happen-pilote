@@ -150,7 +150,7 @@
     var dow = now.getDay(), toSat = (6 - dow + 7) % 7;
     var sat = iso(new Date(now.getTime() + toSat * 86400000)), sun = iso(new Date(now.getTime() + (toSat + 1) * 86400000));
     var okd = function (e) {
-      if (range === "tonight") { if (e.date !== today) return false; var m = /(\d{1,2})\s*[h:]/.exec(e.time || ""); return !m || +m[1] >= 17; }
+      if (range === "tonight") { if (typeof window.__wzIsTonight === "function") return window.__wzIsTonight(e); if (e.date !== today) return false; var m = /(\d{1,2})\s*[h:]/.exec(e.time || ""); return !!m && +m[1] >= 17; } // même règle « Ce soir » que l'accueil (lot 2A)
       if (range === "tomorrow") return e.date === tom;
       return e.date === sat || e.date === sun || (dow === 0 && e.date === today);
     };

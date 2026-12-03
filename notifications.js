@@ -1,3 +1,24 @@
+// date du jour à Paris et règle « Ce soir » (lot 2A) : mêmes règles partout, même si ce fichier se charge avant app.js
+window.__wzIsoDay = window.__wzIsoDay || function (n) {
+  n = n || 0;
+  if (typeof window.__wzParisIso === "function") return window.__wzParisIso(n);
+  try {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10);
+  } catch (e) { var l = new Date(); return new Date(Date.UTC(l.getFullYear(), l.getMonth(), l.getDate() + n)).toISOString().slice(0, 10); }
+};
+// « Ce soir » = aujourd'hui (Paris), début à 17 h ou après, ou heure de fin après 18 h (« 14:00-23:00 »).
+// Sans heure, ou à « 00:00 » (heure inconnue) : pas dans « Ce soir » (toujours visible dans « Aujourd'hui »).
+window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
+  if (!ev || ev.isPlace || ev.date !== (today || window.__wzIsoDay(0))) return false;
+  var t = String(ev.time || ""), re = /(\d{1,2})\s*[:h]\s*(\d{2})?/g, m, hm = [];
+  while ((m = re.exec(t)) && hm.length < 2) { var h = +m[1], mi = +(m[2] || 0); if (h < 24 && mi < 60) hm.push(h * 60 + mi); }
+  if (!hm.length || /^\s*00:00\s*$/.test(t)) return false;
+  if (hm[0] >= 17 * 60) return true;
+  if (hm.length > 1) { var end = hm[1] <= hm[0] ? hm[1] + 1440 : hm[1]; return end > 18 * 60; }
+  return false;
+};
 
 // ---- notifications simples : alerte quand de nouveaux événements apparaissent dans la ville suivie ----
 function getFollowedCity(){
@@ -103,7 +124,7 @@ function checkNearbyImminentEvents(){
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   if (!state.userPos || typeof haversineKm !== "function") return;
   const alerted = loadProximityAlerted();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = window.__wzIsoDay(0);
   const now = Date.now();
   const events = allEvents().filter(ev => !ev.isPlace && ev.date === today && ev.lat && ev.lng);
   events.forEach(ev => {

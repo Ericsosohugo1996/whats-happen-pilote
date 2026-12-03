@@ -1,4 +1,25 @@
 /* Whazup — Soirées rangées dans l'ordre : par jour, puis par heure (soirée d'abord), avec titres de jour. */
+// date du jour à Paris et règle « Ce soir » (lot 2A) : mêmes règles partout, même si ce fichier se charge avant app.js
+window.__wzIsoDay = window.__wzIsoDay || function (n) {
+  n = n || 0;
+  if (typeof window.__wzParisIso === "function") return window.__wzParisIso(n);
+  try {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10);
+  } catch (e) { var l = new Date(); return new Date(Date.UTC(l.getFullYear(), l.getMonth(), l.getDate() + n)).toISOString().slice(0, 10); }
+};
+// « Ce soir » = aujourd'hui (Paris), début à 17 h ou après, ou heure de fin après 18 h (« 14:00-23:00 »).
+// Sans heure, ou à « 00:00 » (heure inconnue) : pas dans « Ce soir » (toujours visible dans « Aujourd'hui »).
+window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
+  if (!ev || ev.isPlace || ev.date !== (today || window.__wzIsoDay(0))) return false;
+  var t = String(ev.time || ""), re = /(\d{1,2})\s*[:h]\s*(\d{2})?/g, m, hm = [];
+  while ((m = re.exec(t)) && hm.length < 2) { var h = +m[1], mi = +(m[2] || 0); if (h < 24 && mi < 60) hm.push(h * 60 + mi); }
+  if (!hm.length || /^\s*00:00\s*$/.test(t)) return false;
+  if (hm[0] >= 17 * 60) return true;
+  if (hm.length > 1) { var end = hm[1] <= hm[0] ? hm[1] + 1440 : hm[1]; return end > 18 * 60; }
+  return false;
+};
 (function () {
   "use strict";
   try { if (typeof CATEGORY_LABELS === "object") CATEGORY_LABELS["Soirée"] = "Soirées"; } catch (e) {}
@@ -101,11 +122,11 @@
   function passF(ev) {
     var md = mode();
     if (!md || ev.isPlace) return true;
-    var now = new Date(), t = now.toISOString().slice(0, 10), tm = new Date(now.getTime() + 86400000).toISOString().slice(0, 10);
-    if (F.when === "tonight" && ev.date !== t) return false;
+    var t = window.__wzIsoDay(0), tm = window.__wzIsoDay(1);
+    if (F.when === "tonight" && !window.__wzIsTonight(ev, t)) return false;
     if (F.when === "tomorrow" && ev.date !== tm) return false;
     if (F.when === "weekend") {
-      var wd = new Date(ev.date + "T12:00:00").getDay(), lim = new Date(now.getTime() + 7 * 86400000).toISOString().slice(0, 10);
+      var wd = new Date(ev.date + "T12:00:00").getDay(), lim = window.__wzIsoDay(7);
       if (!(ev.date >= t && ev.date <= lim && (wd === 5 || wd === 6 || wd === 0))) return false;
     }
     var txt = (ev.title || "") + " " + (ev.place || "");
@@ -129,7 +150,7 @@
           if (ev.category === "Divers" && !(cats && cats.has("Divers"))) return false;
           // aujourd'hui : on ne montre plus ce qui est déjà fini depuis plus de 2 h
           if (ev.isPlace || !ev.date || !ev.time) return true;
-          var n = new Date(), iso = new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+          var n = new Date(), iso = window.__wzIsoDay(0);
           if (ev.date !== iso) return true;
           var hh = parseInt(String(ev.time).split(":")[0], 10), mm = parseInt(String(ev.time).split(":")[1] || "0", 10);
           if (isNaN(hh)) return true;
@@ -208,8 +229,8 @@
 
   function dayTitle(iso) {
     var now = new Date();
-    var t = now.toISOString().slice(0, 10);
-    var tm = new Date(now.getTime() + 86400000).toISOString().slice(0, 10);
+    var t = window.__wzIsoDay(0);
+    var tm = window.__wzIsoDay(1);
     if (iso === t) return "Aujourd’hui";
     if (iso === tm) return "Demain";
     var dd = new Date(iso + "T12:00:00"), o = { weekday: "long", day: "numeric", month: "long" };

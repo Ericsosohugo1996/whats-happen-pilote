@@ -8031,6 +8031,27 @@ function parisIsoDate(days){
   return (__parisCache[days] = new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10));
 }
 window.__wzParisIso = parisIsoDate;
+// date du jour à Paris et règle « Ce soir » (lot 2A) : mêmes règles partout, même si ce fichier se charge avant app.js
+window.__wzIsoDay = window.__wzIsoDay || function (n) {
+  n = n || 0;
+  if (typeof window.__wzParisIso === "function") return window.__wzParisIso(n);
+  try {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10);
+  } catch (e) { var l = new Date(); return new Date(Date.UTC(l.getFullYear(), l.getMonth(), l.getDate() + n)).toISOString().slice(0, 10); }
+};
+// « Ce soir » = aujourd'hui (Paris), début à 17 h ou après, ou heure de fin après 18 h (« 14:00-23:00 »).
+// Sans heure, ou à « 00:00 » (heure inconnue) : pas dans « Ce soir » (toujours visible dans « Aujourd'hui »).
+window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
+  if (!ev || ev.isPlace || ev.date !== (today || window.__wzIsoDay(0))) return false;
+  var t = String(ev.time || ""), re = /(\d{1,2})\s*[:h]\s*(\d{2})?/g, m, hm = [];
+  while ((m = re.exec(t)) && hm.length < 2) { var h = +m[1], mi = +(m[2] || 0); if (h < 24 && mi < 60) hm.push(h * 60 + mi); }
+  if (!hm.length || /^\s*00:00\s*$/.test(t)) return false;
+  if (hm[0] >= 17 * 60) return true;
+  if (hm.length > 1) { var end = hm[1] <= hm[0] ? hm[1] + 1440 : hm[1]; return end > 18 * 60; }
+  return false;
+};
 
 // ---- filtering ----
 function matchesPeriod(ev, period){
@@ -8040,12 +8061,7 @@ function matchesPeriod(ev, period){
   const tomorrowIso = parisIsoDate(1);
   const weekLimit = parisIsoDate(7);
   if (period === "today") return ev.date === todayIso;
-  if (period === "tonight") {
-    if (ev.date !== todayIso) return false;
-    if (!ev.time) return true;
-    const h = parseInt(ev.time.split(":")[0], 10);
-    return h >= 18 || h < 4;
-  }
+  if (period === "tonight") return window.__wzIsTonight(ev, todayIso);
   if (period === "tomorrow") return ev.date === tomorrowIso;
   if (period === "week") return ev.date >= todayIso && ev.date <= weekLimit;
   if (period === "later") return ev.date > weekLimit;

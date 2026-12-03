@@ -1,4 +1,25 @@
 // home-v2.js — nouvelle page d'accueil Whazup (style « nuit festive »)
+// date du jour à Paris et règle « Ce soir » (lot 2A) : mêmes règles partout, même si ce fichier se charge avant app.js
+window.__wzIsoDay = window.__wzIsoDay || function (n) {
+  n = n || 0;
+  if (typeof window.__wzParisIso === "function") return window.__wzParisIso(n);
+  try {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10);
+  } catch (e) { var l = new Date(); return new Date(Date.UTC(l.getFullYear(), l.getMonth(), l.getDate() + n)).toISOString().slice(0, 10); }
+};
+// « Ce soir » = aujourd'hui (Paris), début à 17 h ou après, ou heure de fin après 18 h (« 14:00-23:00 »).
+// Sans heure, ou à « 00:00 » (heure inconnue) : pas dans « Ce soir » (toujours visible dans « Aujourd'hui »).
+window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
+  if (!ev || ev.isPlace || ev.date !== (today || window.__wzIsoDay(0))) return false;
+  var t = String(ev.time || ""), re = /(\d{1,2})\s*[:h]\s*(\d{2})?/g, m, hm = [];
+  while ((m = re.exec(t)) && hm.length < 2) { var h = +m[1], mi = +(m[2] || 0); if (h < 24 && mi < 60) hm.push(h * 60 + mi); }
+  if (!hm.length || /^\s*00:00\s*$/.test(t)) return false;
+  if (hm[0] >= 17 * 60) return true;
+  if (hm.length > 1) { var end = hm[1] <= hm[0] ? hm[1] + 1440 : hm[1]; return end > 18 * 60; }
+  return false;
+};
 // Ajoute : boutons Aujourd'hui / Ce soir / Demain / Ce week-end (avec le nombre de sorties),
 // phrase d'accroche sur la photo de la ville, prix lisible sur les cartes, icônes de la barre du bas.
 // Ne change AUCUNE donnée et ne remplace aucune fonction de l'appli : il ajoute seulement par-dessus.
@@ -32,13 +53,13 @@
     document.body.classList.add("wz-v2");
   } catch (e) {}
 
-  // ---- dates (même logique « UTC » que le reste de l'appli, pour rester cohérent) ----
+  // ---- dates : heure de Paris, comme app.js (lot 2A) ----
   var __isoC = {}, __isoT = 0, __dowC = {};
   function isoPlus(days) {
     var now = Date.now();
     if (now - __isoT > 1000) { __isoC = {}; __isoT = now; }
     var v = __isoC[days];
-    if (v === undefined) v = __isoC[days] = new Date(now + days * 86400000).toISOString().slice(0, 10);
+    if (v === undefined) v = __isoC[days] = window.__wzIsoDay(days);
     return v;
   }
   function dow(iso) { var v = __dowC[iso]; if (v === undefined) v = __dowC[iso] = new Date(iso + "T12:00:00").getDay(); return v; } // 0 = dimanche, 6 = samedi
@@ -57,9 +78,7 @@
     if (ev.isPlace) return true;
     var today = isoPlus(0);
     if (period === "wz-tonight") {
-      if (ev.date !== today || !ev.time) return false;
-      var h = parseInt(String(ev.time).split(":")[0], 10);
-      return h >= 18 || h < 4;
+      return window.__wzIsTonight(ev, today);
     }
     if (period === "wz-weekend") return weekendDates().indexOf(ev.date) !== -1;
     return null;

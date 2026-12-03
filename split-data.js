@@ -22,6 +22,88 @@ function safe(key) {
   return String(key || "autre").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
 }
 
+// centres des villes Whazup (lus dans app.js) : contrôle des coordonnées et ville la plus proche
+const CENTERS = {};
+try {
+  const src = fs.readFileSync("app.js", "utf8"), a = src.indexOf("const CITIES = {"), b = src.indexOf("\n};", a);
+  const re = /^\s*(\w+):\s*\{\s*name:\s*"[^"]*",\s*lat:\s*([-\d.]+),\s*lng:\s*([-\d.]+)/gm;
+  let m; while ((m = re.exec(src.slice(a, b)))) CENTERS[m[1]] = [+m[2], +m[3]];
+} catch (e) { console.log("centres des villes illisibles :", e.message); }
+const isMetro = (c) => c[0] >= 41 && c[0] <= 51.5 && c[1] >= -5.5 && c[1] <= 9.8;
+const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+// ville Whazup la plus proche d'un point : { key, d } (null si aucun centre connu)
+function nearestCity(lat, lng) {
+  let best = null;
+  for (const k in CENTERS) { const d = km(lat, lng, CENTERS[k][0], CENTERS[k][1]); if (!best || d < best.d) best = { key: k, d }; }
+  return best;
+}
+
+// ---- doublons « très sûrs » (lot 2A) ----
+const DUP_PREFIX = /^(exposition|expo|package vip|pack vip|package|vip|concert|spectacle|visite guidee|visite|conference|atelier|soiree|festival|theatre|humour|one man show|cinema|projection|marche de noel|marche)\b\s*/;
+const DUP_STOP = new Set("le la les de des du d l un une et a au aux en sur pour par avec the of and in at".split(" "));
+const DUP_GENERIC = new Set("marche hebdomadaire hebdo local provencal producteurs nocturne loto braderie vide grenier brocante bourse puces concert spectacle visite messe permanence atelier".split(" "));
+// identifiants déjà publiés (fichiers data/events/<ville>.json de la génération précédente, lus avant d'être réécrits)
+const PUBLISHED_IDS = new Set();
+try {
+  for (const f of fs.readdirSync(path.join("data", "events"))) {
+    if (!f.endsWith(".json") || f.endsWith(".soon.json")) continue;
+    try { for (const e of JSON.parse(fs.readFileSync(path.join("data", "events", f), "utf8"))) if (e && e.id) PUBLISHED_IDS.add(e.id); } catch (e) {}
+  }
+} catch (e) {}
+function dedupeSure(items, fq) {
+  const titleToks = (t) => { let x = fq(t); for (let i = 0; i < 2; i++) x = x.replace(DUP_PREFIX, "").trim(); return new Set(x.split(" ").filter((w) => w && !DUP_STOP.has(w))); };
+  const placeToks = (p) => new Set(fq(p).split(" ").filter((w) => w.length > 2 && !DUP_STOP.has(w) && !/^\d+$/.test(w)));
+  const jac = (a, b) => { if (!a.size || !b.size) return 0; let n = 0; for (const w of a) if (b.has(w)) n++; return n / (a.size + b.size - n); };
+  const sub = (a, set) => { if (!a.size) return false; for (const w of a) if (!set.has(w)) return false; return true; };
+  const hm = (ev) => String(ev.time || "").slice(0, 5);
+  const score = (ev) => {
+    const desc = String(ev.description || "");
+    return (desc.length >= 40 && !/import[ée] depuis datatourisme/i.test(desc) ? 1 : 0) + (ev.photo && !ev.photoGeneric ? 1 : 0) +
+      (ev.link || ev.ticket ? 1 : 0) + (hm(ev) && hm(ev) !== "00:00" ? 1 : 0) + (ev.price && !/^voir sur place$/i.test(String(ev.price).trim()) ? 1 : 0);
+  };
+  const groups = new Map();
+  items.forEach((ev, i) => { const k = safe(ev.city) + "|" + ev.date; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+  const par = new Map(), find = (x) => { while (par.has(x) && par.get(x) !== x) x = par.get(x); return x; };
+  const tt = [], pt = [];
+  for (const idx of groups.values()) {
+    if (idx.length < 2) continue;
+    for (const i of idx) { tt[i] = titleToks(items[i].title); pt[i] = placeToks(items[i].place); }
+    for (let x = 0; x < idx.length; x++) for (let y = x + 1; y < idx.length; y++) {
+      const i = idx[x], j = idx[y], a = items[i], b = items[j];
+      const J = jac(tt[i], tt[j]); if (J < 0.75) continue;
+      // un marché de Noël n'est jamais le doublon d'une fiche qui ne parle pas de Noël (marché hebdomadaire au même endroit)
+      const na = /\bnoel\b/.test(fq(a.title)), nb = /\bnoel\b/.test(fq(b.title));
+      if (na !== nb && /\bmarche de noel\b/.test(fq(na ? a.title : b.title))) continue;
+      const ha = hm(a), hb = hm(b);
+      if (ha && hb && ha !== hb && ha !== "00:00" && hb !== "00:00") continue;
+      if (![a.lat, a.lng, b.lat, b.lng].every((v) => isFinite(+v) && v !== null && v !== "")) continue;
+      const P = jac(pt[i], pt[j]); if (P < 0.5) continue;
+      const d = km(+a.lat, +a.lng, +b.lat, +b.lng);
+      const generic = sub(tt[i], DUP_GENERIC) || sub(tt[j], DUP_GENERIC);
+      if (generic ? d > 0.2 : !(d <= 0.3 || (P >= 0.7 && d <= 2))) continue;
+      if (!par.has(i)) par.set(i, i); if (!par.has(j)) par.set(j, j);
+      par.set(find(i), find(j));
+    }
+  }
+  const clusters = new Map();
+  for (const i of par.keys()) { const r = find(i); if (!clusters.has(r)) clusters.set(r, []); clusters.get(r).push(i); }
+  const drop = new Set(), removed = [];
+  for (const g of clusters.values()) {
+    // à égalité : l'identifiant déjà publié sur le site (il a pu être mis en favori), puis la fiche qui a une heure
+    // (souvent DATAtourisme, dont l'identifiant ne change jamais), puis la plus ancienne
+    const pub = (i) => (PUBLISHED_IDS.has(items[i].id) ? 0 : 1);
+    const noTime = (i) => (hm(items[i]) && hm(items[i]) !== "00:00" ? 0 : 1);
+    g.sort((i, j) => score(items[j]) - score(items[i]) || pub(i) - pub(j) || noTime(i) - noTime(j) || (+items[i].createdAt || 9e15) - (+items[j].createdAt || 9e15) || i - j);
+    const keep = items[g[0]];
+    for (const i of g.slice(1)) { drop.add(i); removed.push({ kept: keep, gone: items[i] }); }
+  }
+  if (process.env.WZ_DEDUP_LOG) try {
+    const slim = (e) => ({ id: e.id, source: e.source, city: e.city, date: e.date, time: e.time, title: e.title, place: e.place, score: score(e), createdAt: e.createdAt, published: PUBLISHED_IDS.has(e.id) });
+    fs.writeFileSync(process.env.WZ_DEDUP_LOG, JSON.stringify(removed.map((r) => ({ kept: slim(r.kept), gone: slim(r.gone) }))));
+  } catch (e) {}
+  return { items: items.filter((_, i) => !drop.has(i)), removed };
+}
+
 for (const { kind, file } of SOURCES) {
   if (!fs.existsSync(file)) { console.log("absent :", file); continue; }
   let items = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -88,6 +170,25 @@ for (const { kind, file } of SOURCES) {
       const fold2 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const have2 = new Set(items.map((e) => e.city + "|" + fold2(e.title) + "|" + e.date));
       let added2 = 0;
+      // lot 2A : la recherche Ticketmaster autour d'une ville (rayon 40 km) peut ranger une salle de Paris à Melun.
+      // Si une autre ville Whazup est plus proche d'au moins 10 km, on range l'événement dans la ville la plus proche.
+      // Seul le champ « city » change, jamais l'identifiant.
+      const movedTo = {}, movedEx = [];
+      if (Array.isArray(extra)) for (const e of extra) {
+        const c = CENTERS[safe(e.city)], lat = +e.lat, lng = +e.lng;
+        if (!c || !isFinite(lat) || !isFinite(lng) || (!lat && !lng)) continue;
+        let best = nearestCity(lat, lng); const d0 = km(lat, lng, c[0], c[1]);
+        // adresse à Paris (code postal 75xxx) : Paris, même si le centre de Créteil est plus près (bois de Vincennes…)
+        if (CENTERS.paris && /\b75\d{3}\b/.test(String(e.place || ""))) best = { key: "paris", d: km(lat, lng, CENTERS.paris[0], CENTERS.paris[1]) };
+        if (best && best.key !== safe(e.city) && d0 - best.d >= 10) {
+          movedTo[best.key] = (movedTo[best.key] || 0) + 1;
+          if (movedEx.length < 5) movedEx.push(e.id + " " + e.city + " -> " + best.key + " | " + String(e.place || "").slice(0, 60));
+          e.city = best.key;
+        }
+      }
+      const nMoved = Object.values(movedTo).reduce((x, y) => x + y, 0);
+      console.log("Ticketmaster : événements rangés dans la ville la plus proche :", nMoved, JSON.stringify(movedTo));
+      for (const x of movedEx) console.log("   ", x);
       if (Array.isArray(extra)) for (const e of extra) {
         const k = e.city + "|" + fold2(e.title) + "|" + e.date;
         if (have2.has(k)) continue;
@@ -156,14 +257,7 @@ for (const { kind, file } of SOURCES) {
     const tooFar = nFar - items.length;
     // 3) coordonnées à plus de 50 km du centre de la ville de rattachement (centres lus dans app.js).
     //    Les villes hors métropole (Basse-Terre…) ne sont pas contrôlées.
-    const centers = {};
-    try {
-      const src = fs.readFileSync("app.js", "utf8"), a = src.indexOf("const CITIES = {"), b = src.indexOf("\n};", a);
-      const re = /^\s*(\w+):\s*\{\s*name:\s*"[^"]*",\s*lat:\s*([-\d.]+),\s*lng:\s*([-\d.]+)/gm;
-      let m; while ((m = re.exec(src.slice(a, b)))) centers[m[1]] = [+m[2], +m[3]];
-    } catch (e) { console.log("centres des villes illisibles :", e.message); }
-    const metro = (c) => c[0] >= 41 && c[0] <= 51.5 && c[1] >= -5.5 && c[1] <= 9.8;
-    const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+    const centers = CENTERS, metro = isMetro;
     const farAway = [], noCenter = new Set();
     items = items.filter((ev) => {
       const c = centers[safe(ev.city)];
@@ -182,8 +276,15 @@ for (const { kind, file } of SOURCES) {
       seen.add(k); return true;
     });
     const dups = nDup - items.length;
+    // 7) doublons « très sûrs » (lot 2A) : même ville et même date ; même heure (ou heure absente / 00:00 d'un côté) ;
+    //    titres très proches (au moins 75 % de mots communs) ; nom de lieu proche (au moins 50 % de mots communs)
+    //    et lieu à moins de 300 m, ou à moins de 2 km si le nom du lieu est presque le même (70 %) ;
+    //    titres génériques (« Marché », « Loto »…) : lieu à moins de 200 m.
+    //    On garde la fiche la plus complète (description, vraie photo, lien, heure, prix) ; à égalité, la plus ancienne.
+    const dd = dedupeSure(items, fq);
+    items = dd.items;
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
-      "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups,
+      "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| total", before, "->", items.length);
     for (const f of farAway.slice(0, 5)) console.log("   loin de sa ville :", f.id, "(" + f.city + ", " + f.km + " km)", String(f.title).slice(0, 60), "|", String(f.place || "").slice(0, 60));
     if (noCenter.size) console.log("   villes sans centre connu (non contrôlées) :", [...noCenter].join(", "));
