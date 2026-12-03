@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const { nameMatches } = require("./photo-match.js");
 const { pickFor } = require("./type-photos.js");
-const { tidyText, tidyPlace } = require("./tidy-text.js");
+const { tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
 
 // les lieux passent AVANT les événements : on réutilise leurs photos pour les spectacles et concerts sans affiche
@@ -24,7 +24,7 @@ function safe(key) {
 
 for (const { kind, file } of SOURCES) {
   if (!fs.existsSync(file)) { console.log("absent :", file); continue; }
-  const items = JSON.parse(fs.readFileSync(file, "utf8"));
+  let items = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!Array.isArray(items)) { console.log("format inattendu :", file); continue; }
   // lieux OpenStreetMap (osm-places.js) : ils complètent les villes où DataTourisme n'a presque rien
   if (kind === "places" && fs.existsSync("osm-places.json")) {
@@ -125,6 +125,67 @@ for (const { kind, file } of SOURCES) {
       }
       console.log("événements OpenAgenda ajoutés :", added3);
     } catch (e) { console.log("openagenda-events.json illisible :", e.message); }
+  }
+  // ---- qualité des données (lot 1) : texte nettoyé, puis on écarte annulés, dates absurdes,
+  // coordonnées fausses et doublons exacts. Aucun identifiant n'est modifié.
+  if (kind === "events") {
+    const before = items.length;
+    const fq = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    // 5) texte : « &amp; » -> « & » et espaces doubles dans les titres, balises HTML retirées des descriptions
+    let txt = 0;
+    for (const ev of items) {
+      const t = cleanTitle(ev.title), d = cleanDescription(ev.description);
+      if (t !== ev.title || d !== ev.description) txt++;
+      ev.title = t; if (ev.description !== undefined) ev.description = d;
+    }
+    // 1) annulés ou reportés (titre, sans tenir compte des majuscules ni des accents) ; « complet » : seulement compté
+    const CANCEL = /\b(annule|annulee|annules|annulees|annulation|annulations|reporte|reportee|reportes|reportees)\b/;
+    const nCancel = items.length;
+    items = items.filter((ev) => !CANCEL.test(fq(ev.title)));
+    const cancelled = nCancel - items.length;
+    const complet = items.filter((ev) => /\bcomplets?\b/.test(fq(ev.title))).length;
+    // 4) dates à plus de 18 mois d'aujourd'hui (date de Paris) : erreurs de saisie (ex. 2062)
+    let todayParis;
+    try { todayParis = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { todayParis = new Date().toISOString().slice(0, 10); }
+    const [ty, tm, td] = todayParis.split("-").map(Number);
+    const maxDate = new Date(Date.UTC(ty, tm - 1 + 18, td)).toISOString().slice(0, 10);
+    const nFar = items.length;
+    items = items.filter((ev) => !ev.date || String(ev.date).slice(0, 10) <= maxDate);
+    const tooFar = nFar - items.length;
+    // 3) coordonnées à plus de 50 km du centre de la ville de rattachement (centres lus dans app.js).
+    //    Les villes hors métropole (Basse-Terre…) ne sont pas contrôlées.
+    const centers = {};
+    try {
+      const src = fs.readFileSync("app.js", "utf8"), a = src.indexOf("const CITIES = {"), b = src.indexOf("\n};", a);
+      const re = /^\s*(\w+):\s*\{\s*name:\s*"[^"]*",\s*lat:\s*([-\d.]+),\s*lng:\s*([-\d.]+)/gm;
+      let m; while ((m = re.exec(src.slice(a, b)))) centers[m[1]] = [+m[2], +m[3]];
+    } catch (e) { console.log("centres des villes illisibles :", e.message); }
+    const metro = (c) => c[0] >= 41 && c[0] <= 51.5 && c[1] >= -5.5 && c[1] <= 9.8;
+    const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+    const farAway = [], noCenter = new Set();
+    items = items.filter((ev) => {
+      const c = centers[safe(ev.city)];
+      if (!c) { noCenter.add(safe(ev.city)); return true; }
+      if (!metro(c) || !isFinite(ev.lat) || !isFinite(ev.lng)) return true;
+      const d = km(c[0], c[1], +ev.lat, +ev.lng);
+      if (d <= 50) return true;
+      farAway.push({ id: ev.id, city: ev.city, title: ev.title, km: Math.round(d), place: ev.place });
+      return false;
+    });
+    // 6) doublons exacts : même ville, même titre normalisé, même date, même lieu -> on garde la première fiche
+    const seen = new Set(), nDup = items.length;
+    items = items.filter((ev) => {
+      const k = safe(ev.city) + "|" + fq(ev.title) + "|" + ev.date + "|" + fq(ev.place);
+      if (seen.has(k)) return false;
+      seen.add(k); return true;
+    });
+    const dups = nDup - items.length;
+    console.log("qualité : textes nettoyés", txt, "| annulés/reportés retirés", cancelled, "| « complet » (gardés)", complet,
+      "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups,
+      "| total", before, "->", items.length);
+    for (const f of farAway.slice(0, 5)) console.log("   loin de sa ville :", f.id, "(" + f.city + ", " + f.km + " km)", String(f.title).slice(0, 60), "|", String(f.place || "").slice(0, 60));
+    if (noCenter.size) console.log("   villes sans centre connu (non contrôlées) :", [...noCenter].join(", "));
   }
   // photos des lieux (trouvées par enrich-photos.js) : on les ajoute aux lieux qui n'en ont pas
   if (kind === "places") {

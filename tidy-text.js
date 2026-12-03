@@ -36,4 +36,19 @@ function tidyPlace(s) {
     return letters(t).length >= 4 ? tidyText(t) + (run.endsWith(" ") ? " " : "") : run;
   });
 }
-module.exports = { tidyText, tidyPlace };
+// titre d'événement : « &amp; » -> « & », espaces doubles et espaces en bord supprimés
+function cleanTitle(s) {
+  if (typeof s !== "string") return s;
+  return s.replace(/&amp;/gi, "&").replace(/[ \t\u00a0]{2,}/g, " ").trim();
+}
+// description : balises HTML retirées (<p>, <br>…), entités courantes décodées, espaces doubles supprimés.
+// &lt; et &gt; restent tels quels exprès : on ne recrée jamais de balise.
+function cleanDescription(s) {
+  if (typeof s !== "string") return s;
+  return s
+    .replace(/<\s*(br|\/p|\/div|\/li|\/h[1-6])\b[^>]*>/gi, " ")
+    .replace(/<\/?[a-z][^>]*>/gi, "")
+    .replace(/&nbsp;/gi, " ").replace(/&quot;/gi, '"').replace(/&#0*39;|&apos;/gi, "'").replace(/&amp;/gi, "&")
+    .replace(/[ \t\u00a0]{2,}/g, " ").replace(/ +([,.;:!?)])/g, (m, c) => (/[;:!?]/.test(c) ? " " + c : c)).trim();
+}
+module.exports = { tidyText, tidyPlace, cleanTitle, cleanDescription };

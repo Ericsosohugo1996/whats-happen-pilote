@@ -7166,7 +7166,7 @@ function saveLoyalty(){
 }
 // Attribue les points de la journée si l'appli n'a pas déjà été ouverte aujourd'hui.
 function awardDailyLoyaltyPoints(){
-  const today = new Date().toISOString().slice(0, 10);
+  const today = parisIsoDate(0);
   if (state.loyalty.lastVisit !== today){
     state.loyalty.points += LOYALTY_POINTS_PER_VISIT;
     state.loyalty.lastVisit = today;
@@ -8008,13 +8008,37 @@ function saveLocalEvents(){
   localStorage.setItem("wh_local_events", JSON.stringify(state.localEvents));
 }
  
+// ---- date du jour à Paris ----
+// « Aujourd'hui » se calcule à l'heure de Paris, pas en UTC : entre minuit et 1 h (2 h en été),
+// l'heure UTC est encore la veille. parisIsoDate(0) = aujourd'hui, (1) = demain, (7) = dans 7 jours,
+// au format AAAA-MM-JJ. Résultat gardé une minute (la fonction est appelée pour chaque événement).
+// (var : utilisable même si une fonction plus haut dans le fichier l'appelle pendant le chargement)
+var __parisFmt = null, __parisCache = null, __parisCacheMin = -1;
+function parisIsoDate(days){
+  days = days || 0;
+  const now = Date.now(), min = Math.floor(now / 60000);
+  if (!__parisCache || min !== __parisCacheMin) { __parisCacheMin = min; __parisCache = {}; }
+  if (__parisCache[days]) return __parisCache[days];
+  let y, m, d;
+  try {
+    if (!__parisFmt) __parisFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
+    const parts = {};
+    __parisFmt.formatToParts(new Date(now)).forEach(p => { parts[p.type] = p.value; });
+    y = +parts.year; m = +parts.month; d = +parts.day;
+  } catch (e) {
+    const l = new Date(now); y = l.getFullYear(); m = l.getMonth() + 1; d = l.getDate(); // repli : heure du téléphone
+  }
+  return (__parisCache[days] = new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10));
+}
+window.__wzParisIso = parisIsoDate;
+
 // ---- filtering ----
 function matchesPeriod(ev, period){
   if (!period) return true;
   if (ev.isPlace) return true;
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const tomorrowIso = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-  const weekLimit = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  const todayIso = parisIsoDate(0);
+  const tomorrowIso = parisIsoDate(1);
+  const weekLimit = parisIsoDate(7);
   if (period === "today") return ev.date === todayIso;
   if (period === "tonight") {
     if (ev.date !== todayIso) return false;
@@ -8039,7 +8063,7 @@ function baseVisibleEvents(){
     .filter(ev => !state.selectedArrondissement || ev.arrondissement === state.selectedArrondissement);
 }
 function visibleEvents(){
-  const today = new Date().toISOString().slice(0, 10);
+  const today = parisIsoDate(0);
   return baseVisibleEvents()
     .filter((ev) => matchesPeriod(ev, state.selectedPeriod))
     .filter((ev) => ev.isPlace || !ev.date || ev.date >= today)
@@ -8121,10 +8145,10 @@ function userLocationIcon(){
 // ---- ligne compacte "à pied" utilisée par l'écran "Autour de moi" (photo, icône catégorie, prix, temps de marche) ----
 // centralisée ici pour que ce format de carte ne soit plus construit qu'à un seul endroit.
 function exploreRowHTML(ev, walkMin, isFirst, badgeHtml){
-  const today = new Date().toISOString().slice(0, 10);
+  const today = parisIsoDate(0);
   let dateLabel = "";
   if (ev.date) {
-    const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    const tomorrow = parisIsoDate(1);
     if (ev.date === today) dateLabel = "Aujourd'hui";
     else if (ev.date === tomorrow) dateLabel = "Demain";
     else dateLabel = formatDate(ev.date);
@@ -8430,9 +8454,9 @@ function renderArrondissementFilter(){
 }
  
 function updateStatsBanner(events){
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const tomorrowIso = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-  const weekLimit = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  const todayIso = parisIsoDate(0);
+  const tomorrowIso = parisIsoDate(1);
+  const weekLimit = parisIsoDate(7);
   const todayCount = events.filter(ev => ev.date === todayIso).length;
   const tomorrowCount = events.filter(ev => ev.date === tomorrowIso).length;
   const weekCount = events.filter(ev => ev.date >= todayIso && ev.date <= weekLimit).length;
@@ -8469,7 +8493,7 @@ function renderDiscover(){
   const emptyEl = document.getElementById("empty-state");
   updateStatsBanner(baseVisibleEvents());
 
-  const __farIso = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+  const __farIso = parisIsoDate(60);
   const isFeat = ev => ev.featured && (ev.isPlace || !ev.date || ev.date <= __farIso); // « À la une » = proche dans le temps
   const featuredEvents = events.filter(isFeat);
   const restEvents = events.filter(ev => !isFeat(ev));
