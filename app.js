@@ -7198,7 +7198,7 @@ function saveVisitedEvents(){
  
 function markBeenThere(){
   const id = state.currentEventId;
-  if (!id || state.visitedEvents.has(id)) return;
+  if (!id || state.visitedEvents.has(id) || setHasEvent(state.visitedEvents, findEventById(id))) return;
   state.visitedEvents.add(id);
   saveVisitedEvents();
   state.loyalty.points += 3;
@@ -7210,7 +7210,7 @@ function markBeenThere(){
 function renderBeenThereButton(){
   const btn = document.getElementById("btn-been-there");
   if (!btn) return;
-  const done = state.visitedEvents.has(state.currentEventId);
+  const done = state.visitedEvents.has(state.currentEventId) || setHasEvent(state.visitedEvents, findEventById(state.currentEventId));
   btn.disabled = done;
   btn.classList.toggle("active", done);
   const label = document.getElementById("been-there-label");
@@ -7991,6 +7991,32 @@ function fetchAndDrawItinerary(from, ev){
     });
 }
  
+// ---- anciens identifiants (protection des favoris) ----
+// Quand deux fiches identiques ont été fusionnées (split-data.js), la fiche gardée liste dans « anciensIds »
+// les identifiants des fiches retirées. Un favori, un « j'y suis allé », un « intéressé(e) » ou un lien partagé
+// qui pointe vers un ancien identifiant retrouve ainsi la fiche gardée. Lecture seulement : rien n'est réécrit
+// dans les favoris enregistrés (téléphone ou compte).
+var __wzAliasMap = null, __wzAliasKey = "";
+function eventAliasMap(){
+  const all = allEvents();
+  const key = all.length + "|" + (all[0] && all[0].id) + "|" + (all.length && all[all.length - 1].id);
+  if (__wzAliasMap && __wzAliasKey === key) return __wzAliasMap;
+  __wzAliasMap = new Map(); __wzAliasKey = key;
+  for (const ev of all) if (Array.isArray(ev.anciensIds)) for (const old of ev.anciensIds) if (!__wzAliasMap.has(old)) __wzAliasMap.set(old, ev);
+  return __wzAliasMap;
+}
+// la fiche d'un identifiant, actuel ou ancien (null si introuvable)
+function findEventById(id){
+  if (id == null || id === "") return null;
+  return allEvents().find(e => e.id === id) || eventAliasMap().get(String(id)) || null;
+}
+// tous les identifiants d'une fiche : le sien et ses anciens
+function eventIdsOf(ev){ return ev ? [ev.id].concat(Array.isArray(ev.anciensIds) ? ev.anciensIds : []) : []; }
+// la liste (favoris, « j'y suis allé »…) contient-elle cette fiche, sous son identifiant ou un ancien ?
+function setHasEvent(set, ev){ return !!ev && eventIdsOf(ev).some(i => set.has(i)); }
+window.__wzFindEvent = findEventById;
+window.__wzEventIds = eventIdsOf;
+
 // ---- local persistence (this browser only, no server yet) ----
 function loadFavorites(){
   try { return new Set(JSON.parse(localStorage.getItem("wh_favorites") || "[]")); }
@@ -8031,6 +8057,27 @@ function parisIsoDate(days){
   return (__parisCache[days] = new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10));
 }
 window.__wzParisIso = parisIsoDate;
+// date du jour à Paris et règle « Ce soir » (lot 2A) : mêmes règles partout, même si ce fichier se charge avant app.js
+window.__wzIsoDay = window.__wzIsoDay || function (n) {
+  n = n || 0;
+  if (typeof window.__wzParisIso === "function") return window.__wzParisIso(n);
+  try {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10);
+  } catch (e) { var l = new Date(); return new Date(Date.UTC(l.getFullYear(), l.getMonth(), l.getDate() + n)).toISOString().slice(0, 10); }
+};
+// « Ce soir » = aujourd'hui (Paris), début à 17 h ou après, ou heure de fin après 18 h (« 14:00-23:00 »).
+// Sans heure, ou à « 00:00 » (heure inconnue) : pas dans « Ce soir » (toujours visible dans « Aujourd'hui »).
+window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
+  if (!ev || ev.isPlace || ev.date !== (today || window.__wzIsoDay(0))) return false;
+  var t = String(ev.time || ""), re = /(\d{1,2})\s*[:h]\s*(\d{2})?/g, m, hm = [];
+  while ((m = re.exec(t)) && hm.length < 2) { var h = +m[1], mi = +(m[2] || 0); if (h < 24 && mi < 60) hm.push(h * 60 + mi); }
+  if (!hm.length || /^\s*00:00\s*$/.test(t)) return false;
+  if (hm[0] >= 17 * 60) return true;
+  if (hm.length > 1) { var end = hm[1] <= hm[0] ? hm[1] + 1440 : hm[1]; return end > 18 * 60; }
+  return false;
+};
 
 // ---- filtering ----
 function matchesPeriod(ev, period){
@@ -8040,12 +8087,7 @@ function matchesPeriod(ev, period){
   const tomorrowIso = parisIsoDate(1);
   const weekLimit = parisIsoDate(7);
   if (period === "today") return ev.date === todayIso;
-  if (period === "tonight") {
-    if (ev.date !== todayIso) return false;
-    if (!ev.time) return true;
-    const h = parseInt(ev.time.split(":")[0], 10);
-    return h >= 18 || h < 4;
-  }
+  if (period === "tonight") return window.__wzIsTonight(ev, todayIso);
   if (period === "tomorrow") return ev.date === tomorrowIso;
   if (period === "week") return ev.date >= todayIso && ev.date <= weekLimit;
   if (period === "later") return ev.date > weekLimit;
@@ -8715,8 +8757,9 @@ function renderEmptyStateContent(emptyEl){
 }
  
 function renderFavorites(){
+  // une fiche apparaît une seule fois, même si l'utilisateur avait mis en favori la fiche gardée ET la fiche retirée
   const events = allEvents()
-    .filter(ev => state.favorites.has(ev.id))
+    .filter(ev => setHasEvent(state.favorites, ev))
     .map(ev => ({ ...ev, distance: distanceToEvent(ev) }));
   const listEl = document.getElementById("favorites-list");
   const emptyEl = document.getElementById("favorites-empty");
@@ -8751,6 +8794,12 @@ function interestCountText(n){
 async function toggleInterest(eventId){
   const user = auth.currentUser;
   if (!user){ alert("Connecte-toi pour indiquer ton intérêt."); return null; }
+  // intérêt enregistré sous un ancien identifiant (fiche fusionnée) : c'est lui qu'on retire si on clique
+  try {
+    for (const old of eventIdsOf(findEventById(eventId)).slice(1)) {
+      if ((await db.collection("users").doc(user.uid).collection("interests").doc(old).get()).exists) { eventId = old; break; }
+    }
+  } catch (e) {}
   const interestRef = db.collection("users").doc(user.uid).collection("interests").doc(eventId);
   const counterRef = db.collection("eventInterest").doc(eventId);
   let nowInterested = false;
@@ -8799,7 +8848,12 @@ async function loadInterestState(id){
     countEl.textContent = count > 0 ? interestCountText(count) : "";
     const user = auth.currentUser;
     if (user){
-      const interestSnap = await db.collection("users").doc(user.uid).collection("interests").doc(id).get();
+      let interestSnap = await db.collection("users").doc(user.uid).collection("interests").doc(id).get();
+      // ou sous un ancien identifiant de la même fiche
+      for (const old of eventIdsOf(findEventById(id)).slice(1)) {
+        if (interestSnap.exists) break;
+        interestSnap = await db.collection("users").doc(user.uid).collection("interests").doc(old).get();
+      }
       if (interestSnap.exists){
         btn.classList.add("active");
         btn.textContent = t("✓ Vous êtes intéressé(e)");
@@ -8822,8 +8876,9 @@ function needAccountFor(message, id){
 }
 function openDetail(id){
   // La fiche est ouverte à tout le monde. Le compte n'est demandé que pour garder quelque chose (♥, « intéressé(e) »).
-  const ev = allEvents().find(e => e.id === id);
+  const ev = findEventById(id); // identifiant actuel, ou ancien identifiant d'une fiche fusionnée
   if (!ev) return;
+  id = ev.id;
   state.currentEventId = id;
  
     const heroEl = document.getElementById("detail-hero");
@@ -8858,8 +8913,9 @@ document.getElementById("detail-distance").textContent = window.__wzDistLine ? w
   document.getElementById("detail-desc").textContent = ev.description;
  
    const favBtn = document.getElementById("btn-favorite");
-  favBtn.classList.toggle("active", state.favorites.has(id));
- document.getElementById("favorite-icon").textContent = state.favorites.has(id) ? "❤️" : "🤍";
+  const isFav = setHasEvent(state.favorites, ev);
+  favBtn.classList.toggle("active", isFav);
+ document.getElementById("favorite-icon").textContent = isFav ? "❤️" : "🤍";
   renderBeenThereButton();
   loadInterestState(id);
 
@@ -9308,7 +9364,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-favorite").onclick = () => {
     const id = state.currentEventId;
     if (needAccountFor("🔒 Crée un compte gratuit pour garder tes favoris ♥ et les retrouver sur tous tes appareils.", id)) return;
-    if (state.favorites.has(id)) state.favorites.delete(id);
+    // retirer : on enlève aussi les anciens identifiants de la fiche (sinon le cœur resterait rouge)
+    const favIds = eventIdsOf(findEventById(id));
+    if (favIds.some(i => state.favorites.has(i))) favIds.forEach(i => state.favorites.delete(i));
+    else if (state.favorites.has(id)) state.favorites.delete(id);
     else state.favorites.add(id);
     saveFavorites();
     openDetail(id);

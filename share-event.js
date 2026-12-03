@@ -106,7 +106,7 @@ document.addEventListener("click", (e) => {
       if (done) return; done = true;
       try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) {}
       try {
-        var found = allEvents().some(function (e) { return e.id === evId; });
+        var found = allEvents().some(function (e) { return e.id === evId; }) || !!(window.__wzFindEvent && window.__wzFindEvent(evId)); // ou ancien identifiant
         if (found) openDetail(evId);
       } catch (e) {}
       unhide();
@@ -115,7 +115,7 @@ document.addEventListener("click", (e) => {
       var n = 0;
       (function wait() {
         var has = false;
-        try { has = allEvents().some(function (e) { return e.id === evId; }); } catch (e) {}
+        try { has = allEvents().some(function (e) { return e.id === evId; }) || !!(window.__wzFindEvent && window.__wzFindEvent(evId)); } catch (e) {}
         if (has || n++ > 40) fire(); else setTimeout(wait, 150);
       })();
     }, fire);

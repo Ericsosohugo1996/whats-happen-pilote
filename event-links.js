@@ -62,7 +62,7 @@
     try {
       var old = document.getElementById("wz-ev-links"); if (old) old.remove();
       var oldC = document.getElementById("wz-ev-credit"); if (oldC) oldC.remove();
-      var ev = (typeof allEvents === "function" ? allEvents() : []).find(function (e) { return e.id === id; });
+      var ev = (typeof allEvents === "function" ? allEvents() : []).find(function (e) { return e.id === id; }) || (window.__wzFindEvent ? window.__wzFindEvent(id) : null); // ou ancien identifiant
       if (!ev) return;
       var desc = document.getElementById("detail-desc");
       var hero = document.getElementById("detail-hero");

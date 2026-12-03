@@ -177,7 +177,7 @@
   function decorate(id) {
     try {
       var old = document.getElementById("wz-ev-source"); if (old) old.remove();
-      var ev = allEvents().find(function (e) { return e.id === id; });
+      var ev = allEvents().find(function (e) { return e.id === id; }) || (window.__wzFindEvent ? window.__wzFindEvent(id) : null);
       var s = ev && NAMES[ev.source]; if (!s) return;
       var anchor = document.getElementById("wz-ev-links") || document.getElementById("detail-desc");
       if (!anchor || !anchor.parentNode) return;

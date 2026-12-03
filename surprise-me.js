@@ -1,10 +1,31 @@
 // ---- surprends-moi aujourd'hui ----
+// date du jour à Paris et règle « Ce soir » (lot 2A) : mêmes règles partout, même si ce fichier se charge avant app.js
+window.__wzIsoDay = window.__wzIsoDay || function (n) {
+  n = n || 0;
+  if (typeof window.__wzParisIso === "function") return window.__wzParisIso(n);
+  try {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10);
+  } catch (e) { var l = new Date(); return new Date(Date.UTC(l.getFullYear(), l.getMonth(), l.getDate() + n)).toISOString().slice(0, 10); }
+};
+// « Ce soir » = aujourd'hui (Paris), début à 17 h ou après, ou heure de fin après 18 h (« 14:00-23:00 »).
+// Sans heure, ou à « 00:00 » (heure inconnue) : pas dans « Ce soir » (toujours visible dans « Aujourd'hui »).
+window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
+  if (!ev || ev.isPlace || ev.date !== (today || window.__wzIsoDay(0))) return false;
+  var t = String(ev.time || ""), re = /(\d{1,2})\s*[:h]\s*(\d{2})?/g, m, hm = [];
+  while ((m = re.exec(t)) && hm.length < 2) { var h = +m[1], mi = +(m[2] || 0); if (h < 24 && mi < 60) hm.push(h * 60 + mi); }
+  if (!hm.length || /^\s*00:00\s*$/.test(t)) return false;
+  if (hm[0] >= 17 * 60) return true;
+  if (hm.length > 1) { var end = hm[1] <= hm[0] ? hm[1] + 1440 : hm[1]; return end > 18 * 60; }
+  return false;
+};
 const SURPRISE_TIME_KM = { "1h": 2, "demi": 10, "jour": 20 };
 const SURPRISE_TIME_LABELS = { "1h": "1h dispo", "demi": "Demi-journée", "jour": "Journée entière" };
 
 function surpriseCandidates(radiusKm, relaxed) {
   const ref = referencePoint();
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = window.__wzIsoDay(0);
   let events = allEvents()
     .filter((ev) => !ev.isPlace)
     .filter((ev) => (state.userPos ? true : ev.city === state.city))
@@ -20,7 +41,7 @@ function surpriseCandidates(radiusKm, relaxed) {
       if (weatherFiltered.length > 0) events = weatherFiltered;
     }
   } else {
-    const weekLimit = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    const weekLimit = window.__wzIsoDay(7);
     events = events.filter((ev) => ev.date >= todayIso && ev.date <= weekLimit);
   }
   return events;
@@ -263,7 +284,7 @@ renderLocateBar = function () {
     if (!k || !THEMES[k]) return null;
     return { key: k, cats: THEMES[k], label: on.textContent.trim() };
   }
-  function isoDay(off) { return new Date(Date.now() + off * 86400000).toISOString().slice(0, 10); }
+  function isoDay(off) { return window.__wzIsoDay(off); }
   // sorties municipales, ateliers, conférences… : utiles, mais pas « à ne pas manquer »
   var NOISE_RE = /s[ée]nior|biblioth[èe]que|m[ée]diath[èe]que|paris anim|centre social|atelier|stage|cours |cours$|initiation|conf[ée]rence|r[ée]union|permanence|inscription|remise d[eu]|projection|caf[ée] (?:ciné|philo)|th[ée]s? dansants?|visite guid|jeu de piste|assembl[ée]e|club de|mairie|salle des f|portes? ouvertes?/i;
   // les meilleures sorties à venir (14 jours) du thème : billetterie et lieux connus d'abord, une seule par titre, 2 par lieu

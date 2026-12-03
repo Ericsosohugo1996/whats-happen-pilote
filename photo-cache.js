@@ -17,7 +17,12 @@ const SKIP = /(^|\.)(wikimedia\.org|openagenda\.com|ticketm\.net|ticketmaster\.[
 
 function hash(s) { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return ("00000000" + x.toString(16)).slice(-8); }
 
-const today = new Date(); today.setUTCHours(0, 0, 0, 0);
+// « aujourd'hui » = date de Paris (lot 2A), comme l'appli ; repli : date UTC
+function parisToday() {
+  try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+  catch (e) { return new Date().toISOString().slice(0, 10); }
+}
+const today = new Date(parisToday() + "T00:00:00Z");
 const iso = d => d.toISOString().slice(0, 10);
 const lo = iso(today), hi = iso(new Date(today.getTime() + DAYS * 864e5));
 
