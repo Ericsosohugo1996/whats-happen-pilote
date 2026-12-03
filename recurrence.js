@@ -1,0 +1,156 @@
+// recurrence.js — dates des marchés, expositions et événements de plusieurs jours (lot 2C)
+// Utilisé à la fois par l'appli (navigateur) et par split-data.js (robot GitHub, Node).
+//
+// Champs d'un événement récurrent (tous facultatifs, les anciens champs restent) :
+//   dateDebut : "2026-11-27"            premier jour
+//   dateFin   : "2026-12-24"            dernier jour (inclus)
+//   periodes  : [["2026-12-05","2026-12-06"], ["2026-12-12","2026-12-13"]]   si plusieurs périodes séparées
+//   jours     : [3, 6]                  jours d'ouverture (0 = dimanche, 1 = lundi … 6 = samedi) ; absent = tous les jours
+//   horaires  : { debut: "09:00", fin: "13:30" }
+//   date      : prochain jour d'ouverture réel (calculé à l'heure de Paris) — c'est lui que l'appli filtre
+//   dateEnd   : copie de dateFin (ancien champ, gardé pour les anciennes versions de l'appli)
+//
+// Toutes les dates sont des textes AAAA-MM-JJ : les calculs ne dépendent pas du fuseau du téléphone.
+(function (root) {
+  "use strict";
+  var JOURS_COURTS = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
+  var ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+  function addDays(iso, n) {
+    var p = iso.split("-");
+    return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10);
+  }
+  function dow(iso) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); }
+  function ok(iso) { return typeof iso === "string" && ISO.test(iso.slice(0, 10)); }
+
+  // date du jour à Paris (repli : date du téléphone)
+  function parisToday(n) {
+    n = n || 0;
+    if (root && typeof root.__wzIsoDay === "function") return root.__wzIsoDay(n);
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return new Date(Date.UTC(+p.year, +p.month - 1, +p.day + n)).toISOString().slice(0, 10);
+    } catch (e) { var l = new Date(); return new Date(Date.UTC(l.getFullYear(), l.getMonth(), l.getDate() + n)).toISOString().slice(0, 10); }
+  }
+
+  // périodes d'ouverture connues, triées ; null si l'événement n'a qu'une date simple
+  function ranges(ev) {
+    if (!ev) return null;
+    var out = [];
+    if (Array.isArray(ev.periodes) && ev.periodes.length) {
+      ev.periodes.forEach(function (r) {
+        if (Array.isArray(r) && ok(r[0])) out.push([r[0].slice(0, 10), ok(r[1]) ? r[1].slice(0, 10) : r[0].slice(0, 10)]);
+      });
+    } else if (ok(ev.dateDebut) || ok(ev.dateFin) || ok(ev.dateEnd)) {
+      var a = ok(ev.dateDebut) ? ev.dateDebut : ev.date, b = ok(ev.dateFin) ? ev.dateFin : ok(ev.dateEnd) ? ev.dateEnd : a;
+      if (ok(a) && ok(b)) out.push([a.slice(0, 10), b.slice(0, 10)]);
+    }
+    if (!out.length) return null;
+    out.sort(function (x, y) { return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0; });
+    return out;
+  }
+  function jours(ev) {
+    if (!ev || !Array.isArray(ev.jours)) return null;
+    var j = ev.jours.filter(function (d) { return d >= 0 && d <= 6; });
+    return j.length && j.length < 7 ? j : null;
+  }
+  function hasRecurrence(ev) { return !!(ranges(ev) || jours(ev)); }
+
+  // ouvert ce jour-là ?
+  function isOpenOn(ev, iso) {
+    var r = ranges(ev), j = jours(ev);
+    if (!r) return ev.date === iso && (!j || j.indexOf(dow(iso)) >= 0);
+    for (var i = 0; i < r.length; i++) {
+      if (r[i][0] <= iso && iso <= r[i][1]) return !j || j.indexOf(dow(iso)) >= 0;
+    }
+    return false;
+  }
+
+  // prochain jour d'ouverture à partir d'aujourd'hui (inclus) ; null si tout est passé ou inconnu
+  function nextOpening(ev, todayIso) {
+    todayIso = todayIso || parisToday(0);
+    var r = ranges(ev), j = jours(ev);
+    if (!r) {
+      if (!ok(ev && ev.date)) return null;
+      if (!j) return ev.date >= todayIso ? ev.date : null;
+      // date simple + jours connus (marché hebdomadaire sans date de fin) : prochain bon jour
+      var s = ev.date > todayIso ? ev.date : todayIso;
+      for (var k = 0; k < 7; k++) { var d0 = addDays(s, k); if (j.indexOf(dow(d0)) >= 0) return d0; }
+      return null;
+    }
+    for (var i = 0; i < r.length; i++) {
+      if (r[i][1] < todayIso) continue;
+      var start = r[i][0] > todayIso ? r[i][0] : todayIso;
+      if (!j) return start;
+      for (var n = 0; n < 7; n++) {
+        var d = addDays(start, n);
+        if (d > r[i][1]) break;
+        if (j.indexOf(dow(d)) >= 0) return d;
+      }
+    }
+    return null;
+  }
+
+  function ddmm(iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7); }
+  function moment(h) {
+    if (!h || !h.debut) return "";
+    var a = h.debut, b = h.fin || "";
+    if (b && a < "12:00" && b <= "14:00") return "matin";
+    if (b && a >= "12:00" && b <= "19:00") return "après-midi";
+    if (a >= "17:00") return "soir";
+    return b ? a.replace(":", "h").replace("h00", "h") + "-" + b.replace(":", "h").replace("h00", "h") : "";
+  }
+
+  // libellé court : « Mar. et ven. matin, jusqu'au 24/12 » ; null pour un événement d'un seul jour
+  function joursTxt(j) {
+    var order = j.slice().sort(function (a, b) { return ((a + 6) % 7) - ((b + 6) % 7); }); // lundi d'abord
+    var names = order.map(function (d, i) { var s = JOURS_COURTS[d]; return i ? s.toLowerCase() : s; });
+    return names.length > 1 ? names.slice(0, -1).join(", ") + " et " + names[names.length - 1] : names[0];
+  }
+  function label(ev, todayIso) {
+    todayIso = todayIso || parisToday(0);
+    var r = ranges(ev), j = jours(ev);
+    if (!r && !j) return null;
+    if (r && r.length === 1 && r[0][0] === r[0][1] && !j) return null; // un seul jour : affichage habituel
+    var future = r ? r.filter(function (x) { return x[1] >= todayIso; }) : null;
+    // plusieurs périodes séparées sans jours connus : si elles tombent toujours sur les mêmes 1 à 3 jours, on les nomme
+    if (!j && future && future.length > 1) {
+      var set = {}, nDays = 0;
+      future.forEach(function (x) { for (var d = x[0]; d <= x[1] && nDays < 400; d = addDays(d, 1)) { set[dow(d)] = 1; nDays++; } });
+      var ks = Object.keys(set).map(Number);
+      if (ks.length <= 3) j = ks;
+    }
+    var head = j ? joursTxt(j) : "";
+    var m = moment(ev.horaires);
+    if (m) head = head ? head + " " + m : m;
+    var tail = "";
+    if (future && future.length) {
+      var first = future[0][0], last = future[future.length - 1][1];
+      if (first > todayIso) tail = first === last ? "le " + ddmm(first) : "du " + ddmm(first) + " au " + ddmm(last);
+      else tail = "jusqu'au " + ddmm(last);
+    } else if (r) {
+      tail = "terminé";
+    }
+    var s = head && tail ? head + ", " + tail : head || tail;
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : null;
+  }
+
+  // regroupe une liste de dates (AAAA-MM-JJ) en périodes de jours consécutifs
+  function compress(dates) {
+    var ds = dates.filter(ok).map(function (d) { return d.slice(0, 10); }).sort();
+    var out = [];
+    ds.forEach(function (d) {
+      var last = out[out.length - 1];
+      if (last && (d === last[1] || d === addDays(last[1], 1))) last[1] = d;
+      else if (!last || d > last[1]) out.push([d, d]);
+    });
+    return out;
+  }
+
+  var api = { parisToday: parisToday, ranges: ranges, jours: jours, hasRecurrence: hasRecurrence, isOpenOn: isOpenOn,
+    nextOpening: nextOpening, label: label, compress: compress, addDays: addDays, dow: dow };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.WzRecurrence = api;
+})(typeof window !== "undefined" ? window : null);
