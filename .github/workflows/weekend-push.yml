@@ -1,7 +1,7 @@
 name: Notification « Ton week-end »
 on:
   schedule:
-    - cron: "0 17 * * 4"
+    - cron: "23 16 * * 4"
   workflow_dispatch:
     inputs:
       dry_run:
