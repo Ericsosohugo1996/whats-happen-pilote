@@ -1,34 +1,48 @@
-Brocantes de Paris : 33 événements à venir (adresses placées précisément : 34 / 34)
+Brocantes de Paris : 47 événements à venir (adresses placées précisément : 48 / 48)
 2026-12-05 | Brocante, boulevard Bonne Nouvelle | boulevard Bonne Nouvelle, 75010 Paris | 48.870199,2.350261
-2026-12-05 | Brocante, boulevard Exelmans | boulevard Exelmans, 75016 Paris | 48.84087,2.264919
+2026-12-05 | Brocante, boulevard Exelmans | boulevard Exelmans, 75016 Paris | 48.842111,2.262147
 2026-12-05 | Vide-greniers, rue Henri Poincaré | rue Henri Poincaré, 75020 Paris | 48.87051,2.401319
-2026-12-05 | Brocante, avenue Niel | avenue Niel, 75017 Paris | 48.882093,2.295968
-2026-12-05→2026-12-06 | Brocante, boulevard Arago | boulevard Arago, 75013 Paris | 48.835615,2.348177
-2026-12-06 | Brocante, cours de Vincennes | cours de Vincennes, 75020 Paris | 48.84746,2.406975
-2026-12-06 | Brocante, sur le terre-plein central du Cours de Vincennes | sur le terre-plein central du Cours de Vincennes, 75012 Paris | 48.847715,2.402782
+2026-12-05 | Brocante, avenue Niel | avenue Niel, 75017 Paris | 48.879966,2.294864
+2026-12-05→2026-12-06 | Brocante, boulevard Arago | boulevard Arago, 75013 Paris | 48.836681,2.351508
+2026-12-06 | Brocante, cours de Vincennes | cours de Vincennes, 75020 Paris | 48.847535,2.409102
+2026-12-06 | Brocante, sur le terre-plein central du Cours de Vincennes | sur le terre-plein central du Cours de Vincennes, 75012 Paris | 48.847211,2.408589
 2026-12-06 | Vide-greniers, rue Crozatier | rue Crozatier, 75012 Paris | 48.847408,2.381202
 2026-12-06 | Brocante | rue Azais, rue du Cardinal Guibert et rue Chevalier de la Barre, 75018 Paris | 48.886675,2.343582
 2026-12-06 | Brocante, rue des Fossés Saint Bernard, place Jussieu et rue Jussieu | rue des Fossés Saint Bernard, place Jussieu et rue Jussieu, 75005 Paris | 48.846927,2.353926
-2026-12-06 | Vide-greniers, rue Raymond Losserand | rue Raymond Losserand, 75014 Paris | 48.830054,2.310372
+2026-12-06 | Vide-greniers, rue Raymond Losserand | rue Raymond Losserand, 75014 Paris | 48.832969,2.316277
 2026-12-12 | Brocante, boulevard de Sébastopol | boulevard de Sébastopol, 75003 Paris | 48.867765,2.35343
-2026-12-12→2026-12-13 | Brocante, rue Ordener et rue du Poteau | rue Ordener et rue du Poteau, 75018 Paris | 48.8908,2.353715
+2026-12-12→2026-12-13 | Brocante, rue Ordener et rue du Poteau | rue Ordener et rue du Poteau, 75018 Paris | 48.894605,2.341772
 2026-12-12→2026-12-13 | Brocante, avenue Kléber | avenue Kléber, 75016 Paris | 48.863444,2.287539
 2026-12-13 | Vide-greniers, rue de Wattignies | rue de Wattignies, 75012 Paris | 48.83665,2.393076
+2026-12-13 | Vide-greniers, boulevard de Grenelle | boulevard de Grenelle, 75015 Paris | 48.848447,2.299501
 2026-12-17 | Brocante, place Jules Joffrin | place Jules Joffrin, 75018 Paris | 48.892629,2.344651
-2026-12-19 | Vide-greniers, rue Caulaincourt | rue Caulaincourt, 75018 Paris | 48.886772,2.33281
-2026-12-19 | Brocante, rue de Turbigo, rue Mondetour et rue Française | rue de Turbigo, rue Mondetour et rue Française, 75001 Paris | 48.863348,2.347524
+2026-12-17 | Brocante, place Django Reinhardt | place Django Reinhardt, 75018 Paris | 48.900068,2.343542
+2026-12-19 | Vide-greniers, rue Caulaincourt | rue Caulaincourt, 75018 Paris | 48.888036,2.333815
+2026-12-19 | Brocante, rue de Turbigo, rue Mondetour et rue Française | rue de Turbigo, rue Mondetour et rue Française, 75001 Paris | 48.863272,2.347477
 2026-12-20 | Brocante, boulevard de Clichy | boulevard de Clichy, 75009 Paris | 48.883706,2.332977
-2026-12-20 | Vide-greniers, cours de Vincennes | Cours de Vincennes, 75012 Paris | 48.847715,2.402782
-2026-12-26 | Brocante | place et passage des Petits-Pères et rue Notre-Dame-des-Victoires, 75002 Paris | 48.867516,2.341485
+2026-12-20 | Vide-greniers, cours de Vincennes | Cours de Vincennes, 75012 Paris | 48.847211,2.408589
+2026-12-26 | Brocante | place et passage des Petits-Pères et rue Notre-Dame-des-Victoires, 75002 Paris | 48.869003,2.342093
 2026-12-27 | Brocante, place Baudoyer et rue de Rivoli | place Baudoyer et rue de Rivoli, 75004 Paris | 48.856433,2.355346
 2027-01-03 | Brocante, place Maubert | place Maubert, 75005 Paris | 48.85028,2.348437
 2027-01-03 | Brocante, rue des Fossés Saint Bernard, rue et Place Jussieu | rue des Fossés Saint Bernard, rue et Place Jussieu, 75005 Paris | 48.846255,2.354763
+2027-01-03 | Brocante, cours de Vincennes | cours de Vincennes, 75012 Paris | 48.847064,2.410291
 2027-01-09 | Vide-greniers, avenue du Maine et place Gilbert Perroy | avenue du Maine et place Gilbert Perroy, 75014 Paris | 48.834925,2.324199
+2027-01-09 | Brocante, avenue Ledru Rollin | avenue Ledru Rollin, 75012 Paris | 48.848771,2.372787
 2027-01-10 | Brocante, rue de la Chaussée d'Antin | rue de la Chaussée d'Antin, 75009 Paris | 48.876354,2.331821
-2027-01-16 | Brocante, boulevard Saint-Michel et boulevard Saint-Germain | boulevard Saint-Michel et boulevard Saint-Germain, 75005 Paris | 48.846375,2.343867
+2027-01-10 | Vide-greniers, boulevard de Port Royal et avenue de l'Observatoire | boulevard de Port Royal et avenue de l'Observatoire, 75014 Paris | 48.837684,2.336428
+2027-01-16 | Brocante, boulevard Saint-Michel et boulevard Saint-Germain | boulevard Saint-Michel et boulevard Saint-Germain, 75005 Paris | 48.844873,2.339501
 2027-01-16 | Brocante, avenue des Gobelins et rue Bazeilles | avenue des Gobelins et rue Bazeilles, 75005 Paris | 48.836593,2.351974
+2027-01-16 | Brocante, boulevard de Vaugirard et place Raoul Dautry | boulevard de Vaugirard et place Raoul Dautry, 75015 Paris | 48.8417,2.319693
 2027-01-17 | Brocante, boulevard de Clichy | boulevard de Clichy, 75009 Paris | 48.883706,2.332977
 2027-01-27→2027-01-30 | Braderie, « Les 4 jours coup de balais », rue du Commerce | « Les 4 jours coup de balais », rue du Commerce, 75015 Paris | 48.845379,2.294475
-2027-01-30 | Brocante, sur le passage côté Canopée et rue Rambuteau | sur le passage côté Canopée et rue Rambuteau, 75001 Paris | 48.862668,2.34714
+2027-01-30 | Brocante, sur le passage côté Canopée et rue Rambuteau | sur le passage côté Canopée et rue Rambuteau, 75001 Paris | 48.862085,2.349732
+2027-01-30 | Brocante, boulevard de Montparnasse et rue Raspail | boulevard de Montparnasse et rue Raspail, 75014 Paris | 48.834368,2.337227
 2027-02-06 | Brocante, boulevard Bonne Nouvelle | boulevard Bonne Nouvelle, 75010 Paris | 48.870199,2.350261
-2027-03-29 | Brocante, boulevard de Grenelle | boulevard de Grenelle, 75015 Paris | 48.849417,2.296407
+2027-02-06 | Brocante, avenue Daumesnil | avenue Daumesnil, 75012 Paris | 48.834595,2.409109
+2027-02-06 | Brocante, boulevard Raspail | boulevard Raspail, 75006 Paris | 48.850378,2.327073
+2027-02-13 | Brocante, avenue René Coty | avenue René Coty, 75014 Paris | 48.825834,2.335702
+2027-02-27→2027-02-28 | Brocante, avenue Emile Zola et place Charles Michels | avenue Emile Zola et place Charles Michels, 75015 Paris | 48.846818,2.290571
+2027-03-06 | Vide-greniers, boulevard du Montparnasse et boulevard Raspail | boulevard du Montparnasse et boulevard Raspail, 75014 Paris | 48.841035,2.330325
+2027-03-06→2027-03-07 | Brocante, professionnelle, boulevard du Montparnasse | professionnelle, boulevard du Montparnasse, 75014 Paris | 48.842176,2.336842
+2027-03-29 | Brocante, boulevard de Grenelle | boulevard de Grenelle, 75015 Paris | 48.848447,2.299501
+2027-05-06 | Brocante, boulevard de Grenelle | boulevard de Grenelle, 75015 Paris | 48.848447,2.299501
