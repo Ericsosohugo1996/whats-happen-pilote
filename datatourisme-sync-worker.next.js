@@ -10,6 +10,15 @@
 //    lus dans les MÊMES pages que les heures aujourd'hui : aucune requête en plus (limite inchangée : 850) ;
 //  - l'API demande aussi les événements qui se terminent aujourd'hui (endDate > hier) ;
 //  - identifiants inchangés.
+// Lot 2B — UN SEUL ENVOI PAR NUIT (au lieu de deux à 15 minutes d'écart) :
+//  - 02:30 UTC (import du CSV) : le résultat est gardé dans un espace KV Cloudflare (liaison « DT_KV »), sans
+//    rien envoyer sur GitHub ;
+//  - 02:45 UTC (heures, jours, photos via l'API) : repart de ce brouillon, l'enrichit et fait LE commit de la nuit.
+//    Si l'API échoue en route, le brouillon est quand même publié (repli) ;
+//  - 03:15 UTC (rattrapage, déclencheur facultatif « 15 3 * * * ») : si le brouillon du jour n'a toujours pas
+//    été publié, il l'est à ce moment-là ;
+//  - sans liaison DT_KV, le Worker fait exactement comme avant (deux envois) : rien ne casse si l'espace KV manque.
+//  - à la main : ?run publie directement (comme avant) ; ?heures part du brouillon du jour s'il existe.
 // ============================================================================
 // Ce Worker télécharge chaque jour l'export national "Fêtes et Manifestations"
 // (FMA) de DataTourisme (licence ouverte, ADN Tourisme / data.gouv.fr), le filtre
@@ -670,18 +679,56 @@ async function runHeures(env, onlyCity) {
   const stats = { requests: 0, pagesOk: 0, pagesFailed: 0, eventsWithTime: 0, photos: 0, liens: 0, jours: 0, horaires: 0, datesCorrigees: 0, stoppedEarly: false };
   if (!env.DATATOURISME_API_KEY) throw new Error("secret DATATOURISME_API_KEY absent");
 
-  // 1) relit le fichier d'événements déjà publié sur GitHub
-  const owner = env.GITHUB_OWNER || "Ericsosohugo1996";
-  const repo = env.GITHUB_REPO || "whats-happen-pilote";
-  const rawRes = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/contents/" + OUTPUT_PATH, {
-    headers: {
-      Authorization: "Bearer " + env.GITHUB_TOKEN,
-      Accept: "application/vnd.github.raw+json",
-      "User-Agent": "whazup-datatourisme-sync",
-    },
-  });
-  if (!rawRes.ok) throw new Error("Lecture du fichier d'événements échouée : HTTP " + rawRes.status);
-  const events = await rawRes.json();
+  // 1) lot 2B : repart du brouillon de 02:30 (même jour) s'il existe ; sinon relit le fichier publié sur GitHub
+  const draft = await lireBrouillon(env, todayIso);
+  let events;
+  if (draft) {
+    events = JSON.parse(draft);
+    stats.depuisBrouillon = true;
+  } else {
+    const owner = env.GITHUB_OWNER || "Ericsosohugo1996";
+    const repo = env.GITHUB_REPO || "whats-happen-pilote";
+    const rawRes = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/contents/" + OUTPUT_PATH, {
+      headers: {
+        Authorization: "Bearer " + env.GITHUB_TOKEN,
+        Accept: "application/vnd.github.raw+json",
+        "User-Agent": "whazup-datatourisme-sync",
+      },
+    });
+    if (!rawRes.ok) throw new Error("Lecture du fichier d'événements échouée : HTTP " + rawRes.status);
+    events = await rawRes.json();
+  }
+  if (draft && !onlyCity) {
+    // le brouillon est publié quoi qu'il arrive pendant l'enrichissement (repli : sans les heures de cette nuit)
+    try { return await enrichir(env, onlyCity, todayIso, stats, events, true); }
+    catch (err) {
+      await commitEventsFile(env, draft);
+      await env.DT_KV.delete(BROUILLON);
+      return { events: events.length, repli: "brouillon publié sans enrichissement : " + err.message, heures: stats };
+    }
+  }
+  return enrichir(env, onlyCity, todayIso, stats, events, false);
+}
+
+// lot 2B : brouillon de l'import du jour (null s'il n'y en a pas, ou s'il date d'un autre jour)
+async function lireBrouillon(env, todayIso) {
+  if (!env.DT_KV) return null;
+  const r = await env.DT_KV.getWithMetadata(BROUILLON);
+  if (!r || r.value == null || !r.metadata || r.metadata.jour !== todayIso) return null;
+  return r.value;
+}
+
+// lot 2B : 03:15 UTC — si le brouillon du jour n'a pas été publié par le passage de 02:45, on le publie
+async function runRattrapage(env) {
+  const todayIso = parisIso(0);
+  const draft = await lireBrouillon(env, todayIso);
+  if (!draft) return { rattrapage: false };
+  await commitEventsFile(env, draft);
+  await env.DT_KV.delete(BROUILLON);
+  return { rattrapage: true };
+}
+
+async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon) {
 
   // index uuid -> événement, et villes concernées
   const index = new Map();
@@ -803,6 +850,10 @@ async function runHeures(env, onlyCity) {
 
   if (onlyCity) {
     stats.committed = false; // mode test : on ne publie rien
+  } else if (depuisBrouillon) {
+    await commitEventsFile(env, JSON.stringify(events)); // le seul commit de la nuit (lot 2B)
+    await env.DT_KV.delete(BROUILLON);
+    stats.committed = true;
   } else if (stats.eventsWithTime > 0 || stats.photos > 0 || stats.liens > 0 || stats.jours > 0 || stats.horaires > 0 || stats.datesCorrigees > 0) {
     await commitEventsFile(env, JSON.stringify(events));
     stats.committed = true;
@@ -812,7 +863,10 @@ async function runHeures(env, onlyCity) {
   return { events: events.length, villes: cities.length, heures: stats };
 }
 
-async function runSync(env) {
+const BROUILLON = "brouillon-datatourisme"; // clé KV du résultat de l'import de 02:30 (lot 2B)
+
+async function runSync(env, opts) {
+  opts = opts || {};
   const todayIso = parisIso(0);
   const { rowCount, matches, byCity } = await streamAndFilter(todayIso);
   // l'import repart d'un fichier sans heures : on récupère celles déjà trouvées la veille
@@ -850,8 +904,16 @@ async function runSync(env) {
     }
   } catch (err) { /* sans conséquence : le passage des heures les retrouvera */ }
   const jsonString = JSON.stringify(matches);
-  await commitEventsFile(env, jsonString);
+  let brouillon = false;
+  if (env.DT_KV && !opts.direct) {
+    // lot 2B : pas d'envoi ici ; le passage de 02:45 repart de ce brouillon et fait le seul commit de la nuit
+    await env.DT_KV.put(BROUILLON, jsonString, { metadata: { jour: todayIso, cree: Date.now() }, expirationTtl: 2 * 86400 });
+    brouillon = true;
+  } else {
+    await commitEventsFile(env, jsonString);
+  }
   return {
+    brouillon,
     rowsRead: rowCount,
     eventsRetained: matches.length,
     heuresConservees: kept,
@@ -865,6 +927,7 @@ export default {
     // on reconnaît le 2e passage à la minute de lancement (plus fiable que le texte du cron)
     const minute = new Date(event.scheduledTime || Date.now()).getUTCMinutes();
     if (minute === 45 || event.cron === "45 2 * * *") ctx.waitUntil(runHeures(env));
+    else if (minute === 15 || event.cron === "15 3 * * *") ctx.waitUntil(runRattrapage(env)); // lot 2B, facultatif
     else ctx.waitUntil(runSync(env));
   },
   async fetch(request, env) {
@@ -873,7 +936,7 @@ export default {
     const params = new URL(request.url).searchParams;
     try {
       if (params.has("run")) {
-        return new Response(JSON.stringify(await runSync(env), null, 2), { headers: { "Content-Type": "application/json" } });
+        return new Response(JSON.stringify(await runSync(env, { direct: true }), null, 2), { headers: { "Content-Type": "application/json" } });
       }
       if (params.has("sonde")) {
         // diagnostic : montre à quoi ressemblent 2 événements bruts de l'API (photos, liens...)
