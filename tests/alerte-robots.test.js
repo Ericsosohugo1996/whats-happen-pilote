@@ -91,6 +91,15 @@ test("« Ton week-end » : seuls les envois réels comptent (un essai à blanc r
   assert.deepStrictEqual(r.actions, ["OUVRIR  ⚠️ Robot en retard : Notification « Ton week-end »"]);
 });
 
+test("« Ton week-end » : un ancien envoi sans « envoi réel » dans le titre compte (envoi du 03/12) ; seul un essai à blanc est ignoré", async () => {
+  const r = await lance(github({ label: true, weekend: [{ h: 2, titre: "Ton week-end — essai à blanc" }, { h: 36, titre: "Notification « Ton week-end »" }] }));
+  assert.deepStrictEqual(r.actions, []);
+  assert.strictEqual(r.etats.find((e) => /week-end/.test(e.nom)).heures, 36);
+  // un essai à blanc seul, sans aucun envoi : toujours en retard
+  const r2 = await lance(github({ label: true, weekend: [{ h: 2, titre: "Ton week-end — essai à blanc" }] }));
+  assert.deepStrictEqual(r2.actions, ["OUVRIR  ⚠️ Robot en retard : Notification « Ton week-end »"]);
+});
+
 test("DataTourisme (Cloudflare) : dernier commit du fichier il y a 40 h -> alerte ; planificateur sans lancement depuis 36 h -> alerte", async () => {
   const r = await lance(github({ label: true, dtHeures: 40, planificateurMort: true, weekend: RECENT_WEEKEND }));
   assert.deepStrictEqual(r.actions.sort(), ["OUVRIR  ⚠️ Robot en retard : DataTourisme (Worker Cloudflare)", "OUVRIR  ⚠️ Robot en retard : Planificateur Cloudflare (whazup-planificateur)"]);
