@@ -152,6 +152,13 @@ function rememberOldId(keep, gone) {
   for (const x of [String(gone.id)].concat(Array.isArray(gone.anciensIds) ? gone.anciensIds : [])) if (x !== String(keep.id) && list.indexOf(x) < 0) list.push(x);
   if (list.length) keep.anciensIds = list;
 }
+// une source ajoute une fiche déjà présente (même ville, même titre, même jour) : elle est ignorée. Si elle était déjà
+// publiée (un favori peut pointer vers elle), son identifiant va dans « anciensIds » de la fiche présente.
+function keepSkippedId(items, e, keyOf, k) {
+  if (!e || !(PUBLISHED_IDS.has(String(e.id)) || (Array.isArray(e.anciensIds) && e.anciensIds.some((x) => PUBLISHED_IDS.has(x))))) return;
+  const t = items.find((x) => x !== e && keyOf(x) === k);
+  if (t) rememberOldId(t, e);
+}
 function dedupeSure(items, fq) {
   const titleToks = (t) => { let x = fq(t); for (let i = 0; i < 2; i++) x = x.replace(DUP_PREFIX, "").trim(); return new Set(x.split(" ").filter((w) => w && !DUP_STOP.has(w))); };
   const placeToks = (p) => new Set(fq(p).split(" ").filter((w) => w.length > 2 && !DUP_STOP.has(w) && !/^\d+$/.test(w)));
@@ -193,7 +200,8 @@ function dedupeSure(items, fq) {
   for (const g of clusters.values()) {
     // à égalité : l'identifiant déjà publié sur le site (il a pu être mis en favori), puis la fiche qui a une heure
     // (souvent DATAtourisme, dont l'identifiant ne change jamais), puis la plus ancienne
-    const pub = (i) => (PUBLISHED_IDS.has(items[i].id) ? 0 : 1);
+    // déjà publiée sous son identifiant, ou sous un ancien (ex. « Que faire à Paris » : identifiant daté avant le lot 2C bis)
+    const pub = (i) => (PUBLISHED_IDS.has(items[i].id) || (Array.isArray(items[i].anciensIds) && items[i].anciensIds.some((x) => PUBLISHED_IDS.has(x))) ? 0 : 1);
     const noTime = (i) => (hm(items[i]) && hm(items[i]) !== "00:00" ? 0 : 1);
     g.sort((i, j) => score(items[j]) - score(items[i]) || pub(i) - pub(j) || noTime(i) - noTime(j) || (+items[i].createdAt || 9e15) - (+items[j].createdAt || 9e15) || i - j);
     const keep = items[g[0]];
@@ -229,7 +237,7 @@ for (const { kind, file } of SOURCES) {
       let added = 0;
       if (Array.isArray(extra)) for (const e of extra) {
         const k = fold(e.title) + "|" + e.date;
-        if (have.has(k)) continue;
+        if (have.has(k)) { keepSkippedId(items, e, (x) => (x.city === "paris" ? fold(x.title) + "|" + x.date : null), k); continue; }
         have.add(k); items.push(e); added++;
       }
       console.log("événements Ville de Paris ajoutés :", added);
@@ -293,7 +301,7 @@ for (const { kind, file } of SOURCES) {
       for (const x of movedEx) console.log("   ", x);
       if (Array.isArray(extra)) for (const e of extra) {
         const k = e.city + "|" + fold2(e.title) + "|" + e.date;
-        if (have2.has(k)) continue;
+        if (have2.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + fold2(x.title) + "|" + x.date, k); continue; }
         have2.add(k); items.push(e); added2++;
       }
       console.log("événements Ticketmaster ajoutés :", added2);
@@ -308,7 +316,7 @@ for (const { kind, file } of SOURCES) {
       let addedS = 0;
       if (Array.isArray(extraS)) for (const e of extraS) {
         const k = e.city + "|" + foldS(e.title) + "|" + e.date;
-        if (haveS.has(k)) continue;
+        if (haveS.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + foldS(x.title) + "|" + x.date, k); continue; }
         haveS.add(k); items.push(e); addedS++;
       }
       console.log("événements Shotgun ajoutés :", addedS);
@@ -323,7 +331,7 @@ for (const { kind, file } of SOURCES) {
       let added3 = 0;
       if (Array.isArray(extra3)) for (const e of extra3) {
         const k = e.city + "|" + fold3(e.title) + "|" + e.date;
-        if (have3.has(k)) continue;
+        if (have3.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + fold3(x.title) + "|" + x.date, k); continue; }
         have3.add(k); items.push(e); added3++;
       }
       console.log("événements OpenAgenda ajoutés :", added3);

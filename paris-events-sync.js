@@ -27,28 +27,65 @@ function strip(h) {
 }
 const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-// choisit la prochaine date où l'événement a lieu
-function pickDate(r) {
-  const occ = String(r.occurrences || "");
-  if (occ) {
-    for (const part of occ.split(";")) {
-      const [a, b] = part.split("_");
-      const s = parisParts(a), e = parisParts(b || a);
-      if (!s || !e) continue;
-      if (e.date + "T" + e.time < NOW) continue; // déjà terminée
-      if (s.date > LIMIT) continue;
-      const date = s.date > TODAY ? s.date : TODAY;
-      const time = date === s.date && s.time >= "06:00" ? s.time : "";
-      return { date, time, end: e.date };
-    }
-    if (occ.includes("_")) return null; // occurrences connues mais aucune à venir dans la fenêtre
+// ---- lot 2C bis : toutes les séances d'une fiche (modèle de recurrence.js) ----
+// ATTENTION : la source écrit l'heure de Paris suivie d'un décalage souvent faux (« 10:00+02:00 » en décembre).
+// On lit donc la date et l'heure TELLES QU'ÉCRITES dans « occurrences » (vérifié le 04/12/2026 : 1 739 fiches sur 1 739
+// conformes à l'horaire annoncé dans date_description ; l'ancienne conversion n'était juste que pour 257).
+// Pour date_start / date_end (fiches sans séances), c'est l'heure UTC qui redonne le bon jour et la bonne heure.
+const REC = require("./recurrence.js");
+const MAX_PERIODES = 40;
+function wall(s) { const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(String(s || "")); return m ? { date: m[1], time: m[2] } : null; }
+function utcWall(s) { const d = new Date(s); if (isNaN(d)) return null; const x = d.toISOString(); return { date: x.slice(0, 10), time: x.slice(11, 16) }; }
+function seancesOf(r) {
+  const out = [], occ = String(r.occurrences || "");
+  for (const part of occ ? occ.split(";") : []) {
+    const [a, b] = part.split("_");
+    const s = wall(a), e = wall(b || a);
+    if (s && e) out.push({ d: s.date, t: s.time, ed: e.date < s.date ? s.date : e.date, et: e.time });
   }
-  const s = parisParts(r.date_start), e = parisParts(r.date_end || r.date_start);
-  if (!s) return null;
-  if (e && e.date < TODAY) return null;
-  if (s.date > LIMIT) return null;
-  const date = s.date > TODAY ? s.date : TODAY;
-  return { date, time: date === s.date && s.time >= "06:00" ? s.time : "", end: e ? e.date : s.date };
+  if (!out.length && !occ.includes("_")) {
+    const s = utcWall(r.date_start), e = utcWall(r.date_end || r.date_start);
+    if (s && e) out.push({ d: s.date, t: s.time, ed: e.date < s.date ? s.date : e.date, et: e.time });
+  }
+  for (const x of out) if (x.ed === REC.addDays(x.d, 1) && x.et <= "06:00") x.ed = x.d; // soirée qui finit après minuit : un seul jour
+  return out.sort((x, y) => (x.d + x.t).localeCompare(y.d + y.t));
+}
+// dates, jours, horaires et prochain jour d'ouverture ; null si tout est passé ou trop loin
+function schedule(r) {
+  const fut = seancesOf(r).filter((x) => x.ed + "T" + x.et > NOW);
+  if (!fut.length) return null;
+  const days = new Set();
+  for (const x of fut) {
+    let d = x.d > TODAY ? x.d : TODAY;
+    // séance du jour déjà finie à cette heure-ci (même jour) : ce jour ne compte plus
+    for (let n = 0; d <= x.ed && n < 4000; n++, d = REC.addDays(d, 1)) days.add(d);
+  }
+  const dates = [...days].sort();
+  const first = dates[0], last = dates[dates.length - 1];
+  if (first > LIMIT) return null;
+  const out = {};
+  if (first !== last) {
+    out.dateDebut = first; out.dateFin = last; out.dateEnd = last;
+    const ranges = REC.compress(dates);
+    const dows = [...new Set(dates.map(REC.dow))].sort((a, b) => a - b);
+    let regular = false;
+    if (dows.length < 7 && ranges.length > 1) {
+      regular = true; // chaque jour de la période qui tombe sur un de ces jours de la semaine a bien une séance ?
+      for (let d = first; d <= last; d = REC.addDays(d, 1)) if (dows.indexOf(REC.dow(d)) >= 0 && !days.has(d)) { regular = false; break; }
+    }
+    if (dows.length < 7) out.jours = dows;
+    if (ranges.length > 1 && !regular && ranges.length <= MAX_PERIODES) out.periodes = ranges;
+    // plus de 40 périodes irrégulières : on garde début, fin et jours (approximation, rare)
+  }
+  // horaires : seulement s'ils sont les mêmes pour toutes les séances à venir
+  const hs = new Set(fut.map((x) => x.t + "-" + x.et));
+  if (hs.size === 1 && fut[0].t !== "00:00" && fut[0].t >= "06:00") out.horaires = { debut: fut[0].t, fin: fut[0].et };
+  const ev = Object.assign({ date: first }, out);
+  const date = REC.nextOpening(ev, TODAY) || first;
+  // heure : celle de la séance de ce jour-là (si elle commence ce jour-là, après 6 h)
+  const s = fut.find((x) => x.d === date && x.ed + "T" + x.et > NOW);
+  const time = s && s.t >= "06:00" ? s.t : "";
+  return Object.assign(out, { date, time, multiTimes: hs.size > 1 });
 }
 
 function classify(r) {
@@ -83,8 +120,19 @@ function latlon(r) {
 }
 
 (async () => {
-  let prev = {};
-  try { for (const e of JSON.parse(fs.readFileSync(OUT, "utf8"))) prev[e.id] = e.createdAt; } catch (e) {}
+  // fichier de la veille : date d'ajout et anciens identifiants. Avant le lot 2C bis, l'identifiant contenait la date
+  // (« pq-127145-2026-12-04 ») et changeait chaque jour ; il est maintenant stable (« pq-127145 »). Les anciens vont
+  // dans « anciensIds » (favoris, « j'y suis allé », liens partagés, intérêts protégés).
+  const prev = {}, prevOld = {};
+  const stable = (id) => String(id).replace(/-\d{4}-\d{2}-\d{2}$/, "");
+  try {
+    for (const e of JSON.parse(fs.readFileSync(OUT, "utf8"))) {
+      const k = stable(e.id);
+      if (e.createdAt && (!prev[k] || e.createdAt < prev[k])) prev[k] = e.createdAt;
+      const l = prevOld[k] || (prevOld[k] = []);
+      for (const x of [String(e.id)].concat(Array.isArray(e.anciensIds) ? e.anciensIds : [])) if (x !== k && l.indexOf(x) < 0) l.push(x);
+    }
+  } catch (e) {}
   const where = `date_end >= date'${TODAY}' AND date_start <= date'${LIMIT}'`;
   const url = API + "?limit=-1&timezone=Europe%2FParis&where=" + encodeURIComponent(where);
   log("Date (Paris) :", NOW, "— fenêtre :", TODAY, "→", LIMIT);
@@ -102,29 +150,38 @@ function latlon(r) {
   if (!Array.isArray(rows)) { log("Format inattendu"); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   log("Lignes reçues :", rows.length);
   if (rows[0]) log("Champs :", Object.keys(rows[0]).join(", "));
-  const stats = { sansPosition: 0, horsFenetre: 0, ok: 0 };
-  const out = [], seen = new Set();
+  const stats = { sansPosition: 0, horsFenetre: 0, ok: 0, plusieursJours: 0, jours: 0, periodes: 0, horaires: 0, horairesVariables: 0, anciensIds: 0 };
+  const out = [], seen = new Map();
   for (const r of rows) {
     const [lat, lng] = latlon(r);
     if (!isFinite(lat) || !isFinite(lng)) { stats.sansPosition++; continue; }
-    const d = pickDate(r);
+    const d = schedule(r);
     if (!d) { stats.horsFenetre++; continue; }
     const title = strip(r.title);
     if (!title) continue;
-    const key = fold(title) + "|" + d.date + "|" + lat.toFixed(3);
-    if (seen.has(key)) continue; seen.add(key);
+    const key = fold(title) + "|" + (d.dateDebut || d.date) + "|" + (d.dateFin || "") + "|" + lat.toFixed(3);
+    const id = "pq-" + (r.id != null ? r.id : fold(title).replace(/[^a-z0-9]+/g, "-")); // stable : sans la date
+    if (seen.has(id)) continue;
+    if (seen.has(key)) { // même fiche publiée deux fois par la source : on garde la première, la seconde lui laisse ses identifiants
+      const keep = seen.get(key), l = keep.anciensIds || [];
+      for (const x of [id].concat(prevOld[id] || [])) if (x !== keep.id && l.indexOf(x) < 0) l.push(x);
+      if (l.length) keep.anciensIds = l.slice(-20);
+      seen.set(id, keep); continue;
+    }
     const [scene, category] = classify(r);
-    const id = "pq-" + (r.id != null ? r.id : fold(title).replace(/[^a-z0-9]+/g, "-")) + "-" + d.date;
     const ev = {
       id, scene, city: "paris", category, title, date: d.date, time: d.time,
       place: placeOf(r), lat, lng, price: priceOf(r), thumb: "", source: "paris-opendata",
       createdAt: prev[id] || Date.now(),
       description: strip(r.lead_text || r.description).slice(0, 400),
     };
-    // expo / événement sur plusieurs jours : on garde la date de fin, l'appli l'affiche chaque jour jusqu'à cette date
-    if (d.end && d.end > d.date) ev.dateEnd = d.end;
+    // plusieurs jours : dateDebut, dateFin (+ dateEnd, ancien champ), jours, periodes, horaires (voir recurrence.js)
+    for (const k of ["dateDebut", "dateFin", "dateEnd", "jours", "periodes", "horaires"]) if (d[k]) ev[k] = d[k];
+    if (prevOld[id] && prevOld[id].length) { ev.anciensIds = prevOld[id].slice(-20); stats.anciensIds++; }
+    if (d.dateFin) stats.plusieursJours++; if (d.jours) stats.jours++; if (d.periodes) stats.periodes++; if (d.horaires) stats.horaires++; if (d.multiTimes) stats.horairesVariables++;
     if (r.url) ev.link = r.url;
     if (r.cover_url) { ev.photo = r.cover_url; if (r.cover_credit) ev.photoCredit = strip(r.cover_credit).slice(0, 80); }
+    seen.set(key, ev); seen.set(id, ev);
     out.push(ev); stats.ok++;
   }
   out.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));

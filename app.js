@@ -8006,14 +8006,29 @@ function eventAliasMap(){
   return __wzAliasMap;
 }
 // la fiche d'un identifiant, actuel ou ancien (null si introuvable)
+// « Que faire à Paris » (lot 2C bis) : jusqu'au 04/12/2026 l'identifiant contenait la date du jour (« pq-127145-2026-11-20 »)
+// et changeait chaque jour ; il est maintenant stable (« pq-127145 »). Un ancien identifiant daté, de n'importe quel jour,
+// retrouve donc la fiche stable.
+const PQ_DATED = /^(pq-.+)-\d{4}-\d{2}-\d{2}$/;
 function findEventById(id){
   if (id == null || id === "") return null;
-  return allEvents().find(e => e.id === id) || eventAliasMap().get(String(id)) || null;
+  const all = allEvents();
+  const hit = all.find(e => e.id === id) || eventAliasMap().get(String(id));
+  if (hit) return hit;
+  const m = PQ_DATED.exec(String(id));
+  return m ? (all.find(e => e.id === m[1]) || null) : null;
 }
 // tous les identifiants d'une fiche : le sien et ses anciens
 function eventIdsOf(ev){ return ev ? [ev.id].concat(Array.isArray(ev.anciensIds) ? ev.anciensIds : []) : []; }
 // la liste (favoris, « j'y suis allé »…) contient-elle cette fiche, sous son identifiant ou un ancien ?
-function setHasEvent(set, ev){ return !!ev && eventIdsOf(ev).some(i => set.has(i)); }
+function setHasEvent(set, ev){
+  if (!ev) return false;
+  if (eventIdsOf(ev).some(i => set.has(i))) return true;
+  if (!/^pq-/.test(ev.id) || PQ_DATED.test(ev.id) || !set.size) return false;
+  const pre = ev.id + "-";
+  for (const x of set) if (typeof x === "string" && x.startsWith(pre) && /^\d{4}-\d{2}-\d{2}$/.test(x.slice(pre.length))) return true;
+  return false;
+}
 window.__wzFindEvent = findEventById;
 window.__wzEventIds = eventIdsOf;
 
@@ -8800,13 +8815,28 @@ function interestCountText(n){
   return "🔥 " + n + " " + (n > 1 ? labels.many : labels.one);
 }
 
+// intérêt enregistré par cette personne sous un ancien identifiant de la fiche (anciensIds, ou identifiant daté
+// « pq-…-AAAA-MM-JJ » d'avant le lot 2C bis) : renvoie cet identifiant, ou null
+async function oldInterestId(uid, ev){
+  if (!ev) return null;
+  const col = db.collection("users").doc(uid).collection("interests");
+  for (const old of eventIdsOf(ev).slice(1)) if ((await col.doc(old).get()).exists) return old;
+  if (/^pq-/.test(ev.id) && !PQ_DATED.test(ev.id)) {
+    const pre = ev.id + "-", FP = firebase.firestore.FieldPath.documentId();
+    const q = await col.where(FP, ">=", pre).where(FP, "<", pre + "\uf8ff").limit(5).get();
+    for (const d of q.docs) if (/^\d{4}-\d{2}-\d{2}$/.test(d.id.slice(pre.length))) return d.id;
+  }
+  return null;
+}
+
 async function toggleInterest(eventId){
   const user = auth.currentUser;
   if (!user){ alert("Connecte-toi pour indiquer ton intérêt."); return null; }
   // intérêt enregistré sous un ancien identifiant (fiche fusionnée) : c'est lui qu'on retire si on clique
   try {
-    for (const old of eventIdsOf(findEventById(eventId)).slice(1)) {
-      if ((await db.collection("users").doc(user.uid).collection("interests").doc(old).get()).exists) { eventId = old; break; }
+    if (!(await db.collection("users").doc(user.uid).collection("interests").doc(eventId).get()).exists) {
+      const old = await oldInterestId(user.uid, findEventById(eventId));
+      if (old) eventId = old;
     }
   } catch (e) {}
   const interestRef = db.collection("users").doc(user.uid).collection("interests").doc(eventId);
@@ -8826,7 +8856,7 @@ async function toggleInterest(eventId){
       // lieu) directement sur le document d'intérêt. Sans ça, un rappel envoyé par un service
       // externe (Worker Cloudflare, sans accès aux mêmes sources d'événements que le site)
       // n'aurait aucun moyen de savoir à qui/quoi le rappel correspond.
-      const ev = allEvents().find(e => e.id === eventId);
+      const ev = findEventById(eventId);
       tx.set(interestRef, {
         eventId: eventId,
         at: Date.now(),
@@ -8848,22 +8878,23 @@ async function toggleInterest(eventId){
 async function loadInterestState(id){
   const btn = document.getElementById("btn-interested");
   const countEl = document.getElementById("detail-interest-count");
-  countEl.textContent = "";
+  countEl.textContent = ""; countEl.__wzTotal = null;
   btn.classList.remove("active");
   btn.textContent = t("Je suis intéressé(e)");
   try {
-    const counterSnap = await db.collection("eventInterest").doc(id).get();
-    const count = counterSnap.exists ? (counterSnap.data().count || 0) : 0;
+    // compteur : la fiche sous son identifiant actuel + ses anciens identifiants (fiches fusionnées, identifiants datés d'avant le lot 2C bis)
+    const cIds = Array.from(new Set([id].concat(eventIdsOf(findEventById(id))))).slice(0, 10);
+    const snaps = await Promise.all(cIds.map(i => db.collection("eventInterest").doc(i).get().catch(() => null)));
+    const count = snaps.reduce((n, snap) => n + (snap && snap.exists ? (snap.data().count || 0) : 0), 0);
+    countEl.__wzTotal = count;
     countEl.textContent = count > 0 ? interestCountText(count) : "";
     const user = auth.currentUser;
     if (user){
       let interestSnap = await db.collection("users").doc(user.uid).collection("interests").doc(id).get();
       // ou sous un ancien identifiant de la même fiche
-      for (const old of eventIdsOf(findEventById(id)).slice(1)) {
-        if (interestSnap.exists) break;
-        interestSnap = await db.collection("users").doc(user.uid).collection("interests").doc(old).get();
-      }
-      if (interestSnap.exists){
+      let found = interestSnap.exists;
+      if (!found) { try { found = !!(await oldInterestId(user.uid, findEventById(id))); } catch (e) {} }
+      if (found){
         btn.classList.add("active");
         btn.textContent = t("✓ Vous êtes intéressé(e)");
       }
@@ -9371,7 +9402,10 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.classList.toggle("active", result.nowInterested);
         btn.textContent = t(result.nowInterested ? "✓ Vous êtes intéressé(e)" : "Je suis intéressé(e)");
         const countEl = document.getElementById("detail-interest-count");
-        countEl.textContent = result.count > 0 ? interestCountText(result.count) : "";
+        // total affiché = tous les identifiants de la fiche (voir loadInterestState) : on ajoute ou retire 1
+        const total = typeof countEl.__wzTotal === "number" ? Math.max(0, countEl.__wzTotal + (result.nowInterested ? 1 : -1)) : result.count;
+        countEl.__wzTotal = total;
+        countEl.textContent = total > 0 ? interestCountText(total) : "";
       }
     } catch (err){
       console.error("Erreur intérêt:", err);

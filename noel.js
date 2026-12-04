@@ -96,25 +96,46 @@
     box.innerHTML = h || '<p style="color:#6B7280">Rien ce jour-là.</p>';
   }
 
-  function open() {
-    css(); track("noel_open");
-    var list = items(), where = whereName();
-    var ov = document.getElementById("wz-nl-ov");
-    if (!ov) { ov = document.createElement("div"); ov.id = "wz-nl-ov"; document.body.appendChild(ov); }
+  // en-tête de la page : titre, compteurs par type, jours (garde le type et le jour choisis)
+  function headHTML(list) {
+    var where = whereName();
     var days = []; list.forEach(function (e) { if (days.indexOf(e.date) < 0) days.push(e.date); });
     var nMar = list.filter(function (e) { return kindOf(e) === "marche"; }).length, nAut = list.filter(function (e) { return kindOf(e) === "autre"; }).length, nFam = list.filter(function (e) { return kindOf(e) === "fam"; }).length;
-    current = "all"; kind = nMar >= 3 ? "marche" : "all";
     function kchip(k, label, n) { return n ? '<button type="button" class="nl-chip nl-k' + (kind === k ? " on" : "") + '" data-kind="' + k + '">' + label + (k === "all" ? "" : " · " + n) + "</button>" : ""; }
-    ov.innerHTML = '<div class="nl-in"><div class="nl-top"><button type="button" class="nl-back" data-nl="close">← Retour</button></div>' +
-      '<div class="nl-hero"><h2>🎄 Noël ' + esc(prep(where)) + "</h2><p>" + list.length + (list.length > 1 ? " marchés et sorties" : " marché") + " jusqu'au 26 décembre</p></div>" +
+    return '<div class="nl-hero"><h2>🎄 Noël ' + esc(prep(where)) + "</h2><p>" + list.length + (list.length > 1 ? " marchés et sorties" : " marché") + " jusqu'au 26 décembre</p></div>" +
       '<div class="nl-chips">' + kchip("marche", "🎄 Marchés", nMar) + kchip("fam", "🎁 En famille", nFam) + kchip("autre", "✨ Spectacles et concerts", nAut) + kchip("all", "Tout", list.length) + "</div>" +
-      '<div class="nl-chips"><button type="button" class="nl-chip on" data-day="all">Tous les jours</button>' +
-      days.map(function (d) { return '<button type="button" class="nl-chip" data-day="' + d + '">' + esc(dayLabel(d)) + "</button>"; }).join("") +
-      '</div><div class="nl-list" id="nl-list"></div></div>';
+      '<div class="nl-chips"><button type="button" class="nl-chip' + (current === "all" ? " on" : "") + '" data-day="all">Tous les jours</button>' +
+      days.map(function (d) { return '<button type="button" class="nl-chip' + (current === d ? " on" : "") + '" data-day="' + d + '">' + esc(dayLabel(d)) + "</button>"; }).join("") + "</div>";
+  }
+  function sig(list) { return list.length + "|" + list.map(function (e) { return e.id + "@" + e.date; }).join(","); }
+
+  function open() {
+    css(); track("noel_open");
+    var list = items();
+    var ov = document.getElementById("wz-nl-ov");
+    if (!ov) { ov = document.createElement("div"); ov.id = "wz-nl-ov"; document.body.appendChild(ov); }
+    var nMar = list.filter(function (e) { return kindOf(e) === "marche"; }).length;
+    current = "all"; kind = nMar >= 3 ? "marche" : "all";
+    ov.innerHTML = '<div class="nl-in"><div class="nl-top"><button type="button" class="nl-back" data-nl="close">← Retour</button></div>' +
+      '<div id="nl-head">' + headHTML(list) + '</div><div class="nl-list" id="nl-list"></div></div>';
     ov.style.display = "block"; ov.scrollTop = 0;
     document.documentElement.style.overflow = "hidden";
-    ov.__list = list;
+    ov.__list = list; ov.__sig = sig(list);
     renderList(list);
+  }
+  // page ouverte avant l'arrivée du fichier complet de la ville (connexion lente) : on la complète sur place,
+  // une seule fois par changement, sans la refermer ni revenir en haut (ni flash, ni doublon : la liste est recalculée en entier)
+  function refreshOpen() {
+    var ov = document.getElementById("wz-nl-ov");
+    if (!ov || ov.style.display !== "block" || !ov.__list) return;
+    var list = items(), s = sig(list);
+    if (s === ov.__sig) return;
+    var head = document.getElementById("nl-head"); if (!head) return;
+    var top = ov.scrollTop;
+    ov.__list = list; ov.__sig = s;
+    head.innerHTML = headHTML(list);
+    renderList(list);
+    ov.scrollTop = top;
   }
   function close() {
     var ov = document.getElementById("wz-nl-ov"); if (ov) { ov.style.display = "none"; ov.innerHTML = ""; }
@@ -158,7 +179,7 @@
       if (prev && prev.parentNode === host && band.previousElementSibling !== prev) host.insertBefore(band, prev.nextSibling);
     } catch (e) {}
   }
-  function start() { paint(); setInterval(paint, 2000); }
+  function start() { paint(); setInterval(function () { paint(); refreshOpen(); }, 2000); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 1500); });
   else setTimeout(start, 1500);
 })();
