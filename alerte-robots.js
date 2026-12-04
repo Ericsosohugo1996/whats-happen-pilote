@@ -24,7 +24,7 @@ const SOURCES = [
   { nom: "Brocantes de Paris", fichier: "build-paris-brocantes.yml", delai: 4 * 24 * H + 36 * H }, // lundi et jeudi
   { nom: "Lieux OpenStreetMap", fichier: "osm-places.yml", delai: 7 * 24 * H + 36 * H },
   { nom: "Photos des villes", fichier: "city-photos.yml", delai: 7 * 24 * H + 36 * H },
-  { nom: "Notification « Ton week-end »", fichier: "weekend-push.yml", delai: 7 * 24 * H + 36 * H, reel: "envoi réel" },
+  { nom: "Notification « Ton week-end »", fichier: "weekend-push.yml", delai: 7 * 24 * H + 36 * H, saufTitre: "essai à blanc" },
   { nom: "Bars à ne pas manquer (OpenStreetMap)", fichier: "bars-sympa.yml", delai: 31 * 24 * H + 36 * H },
   { nom: "Lieux à ne pas manquer (Wikidata)", fichier: "wikidata-places.yml", delai: 31 * 24 * H + 36 * H },
   // robot Cloudflare DataTourisme : on regarde le dernier commit du fichier qu'il publie
@@ -57,8 +57,9 @@ async function main(opts) {
   for (const s of SOURCES) {
     let last = null, lien = "https://github.com/" + repo + "/actions";
     if (s.fichier) {
-      const j = await api("GET", "/actions/workflows/" + s.fichier + "/runs?status=success&per_page=" + (s.reel ? 30 : 1));
-      const runs = ((j && j.workflow_runs) || []).filter((r) => !s.reel || String(r.display_title || "").indexOf(s.reel) >= 0);
+      const j = await api("GET", "/actions/workflows/" + s.fichier + "/runs?status=success&per_page=" + (s.saufTitre ? 30 : 1));
+      // « Ton week-end » : tout envoi compte, sauf un « essai à blanc » (les anciens envois, sans « envoi réel » dans le titre, comptent)
+      const runs = ((j && j.workflow_runs) || []).filter((r) => !s.saufTitre || String(r.display_title || "").indexOf(s.saufTitre) < 0);
       if (runs[0]) last = runs[0].updated_at;
       lien += "/workflows/" + s.fichier;
     } else if (s.commitDe) {
