@@ -1,0 +1,35 @@
+name: Alerte robots en retard
+
+# Lot 2B : chaque jour, ouvre une issue GitHub (donc un e-mail) si une source n'a pas réussi depuis plus de 36 h
+# (délai adapté pour les robots hebdomadaires et mensuels), et la ferme quand la source repart.
+# Lancé par le planificateur Cloudflare vers 09:00 UTC ; l'horaire GitHub ci-dessous est un filet de secours.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test à blanc (affiche seulement, n'ouvre ni ne ferme aucune issue)"
+        default: "true"
+  schedule:
+    - cron: "47 10 * * *"
+
+permissions:
+  actions: read
+  issues: write
+  contents: read
+
+concurrency:
+  group: alerte
+  cancel-in-progress: false
+
+jobs:
+  alerte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Contrôle des robots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+        run: node alerte-robots.js
