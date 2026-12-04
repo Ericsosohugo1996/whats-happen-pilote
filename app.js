@@ -8130,6 +8130,11 @@ function formatRadius(km){
   if (km < 1) return Math.round(km * 1000) + " m";
   return (Math.round(km * 10) / 10) + " km";
 }
+// Lot 2C : marchés, expos, événements de plusieurs jours — « Mar. et ven. matin, jusqu'au 24/12 » au lieu d'une date unique
+// (null pour un événement d'un seul jour : l'affichage habituel reste)
+function recurrenceLabel(ev){
+  try { return (window.WzRecurrence && ev && !ev.isPlace) ? window.WzRecurrence.label(ev, parisIsoDate(0)) : null; } catch (e) { return null; }
+}
 function formatDate(iso){
   const d = new Date(iso + "T00:00:00");
   const o = { weekday: "long", day: "numeric", month: "long" };
@@ -8191,10 +8196,14 @@ function exploreRowHTML(ev, walkMin, isFirst, badgeHtml){
   let dateLabel = "";
   if (ev.date) {
     const tomorrow = parisIsoDate(1);
+    const rl = recurrenceLabel(ev);
+    if (rl) dateLabel = rl;
+    else {
     if (ev.date === today) dateLabel = "Aujourd'hui";
     else if (ev.date === tomorrow) dateLabel = "Demain";
     else dateLabel = formatDate(ev.date);
     if (ev.time) dateLabel += " · " + ev.time;
+    }
   }
   const icon = CATEGORY_ICONS[ev.category] || (typeof iconFor === "function" ? iconFor(ev.category) : "📌");
   const catColor = CATEGORY_COLORS[ev.category] || "#6C757D";
@@ -8450,7 +8459,7 @@ function renderMap(events){
  
 function eventCardHTML(ev){
   const distTxt = ev.distance != null ? ev.distance.toFixed(1).replace(".", ",") + (state.userPos ? " km" : " km du centre") : "";
-   const dateTimeTxt = ev.isPlace ? (ev.recurring || "Toujours ouvert") : (formatDate(ev.date) + " · " + ev.time);
+   const dateTimeTxt = ev.isPlace ? (ev.recurring || "Toujours ouvert") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + ev.time));
   const metaTxt = distTxt ? ("📍 " + distTxt + "  ·  🕐 " + dateTimeTxt) : ("🕐 " + dateTimeTxt);
   const thumbHTML = eventPhotoHTML(ev);
   const catColor = CATEGORY_COLORS[ev.category] || "#6C757D";
@@ -8514,7 +8523,7 @@ function updateStatsBanner(events){
 }
 function featuredCardHTML(ev){
   const photo = ev.photo || CATEGORY_PHOTOS[ev.category] || "";
-   const dateTimeTxt = ev.isPlace ? (ev.recurring || "Toujours ouvert") : (formatDate(ev.date) + " · " + ev.time);
+   const dateTimeTxt = ev.isPlace ? (ev.recurring || "Toujours ouvert") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + ev.time));
   return `
     <button class="featured-card" data-id="${ev.id}">
       <div class="featured-photo" style="${photo ? "background-image:url('" + photo + "');" : "background:linear-gradient(135deg,#14213D,#0B1526);"}">
@@ -8898,8 +8907,16 @@ function openDetail(id){
   document.getElementById("detail-cat").textContent = iconFor(ev.category) + " " + ev.category;
    document.getElementById("detail-title").textContent = ev.title;
    if (ev.date) {
+    const rl = recurrenceLabel(ev);
+    if (rl) {
+      // plusieurs jours : le rythme d'ouverture, puis le prochain jour d'ouverture
+      document.getElementById("detail-date").textContent = rl;
+      const h = ev.horaires && ev.horaires.debut ? ev.horaires.debut.replace(":", "h") + (ev.horaires.fin ? "-" + ev.horaires.fin.replace(":", "h") : "") : (ev.time || "");
+      document.getElementById("detail-time").textContent = "Prochaine ouverture : " + (ev.date === parisIsoDate(0) ? "aujourd'hui" : formatDate(ev.date)) + (h ? ", " + h : "");
+    } else {
     document.getElementById("detail-date").textContent = formatDate(ev.date);
     document.getElementById("detail-time").textContent = "à " + ev.time;
+    }
   } else {
     document.getElementById("detail-date").textContent = ev.recurring || "Toujours ouvert";
     document.getElementById("detail-time").textContent = "";

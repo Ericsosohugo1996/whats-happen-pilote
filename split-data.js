@@ -8,6 +8,7 @@ const { nameMatches } = require("./photo-match.js");
 const { pickFor } = require("./type-photos.js");
 const { tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
+const REC = require("./recurrence.js"); // lot 2C : prochain jour d'ouverture des marchés, expos, événements de plusieurs jours
 
 // les lieux passent AVANT les événements : on réutilise leurs photos pour les spectacles et concerts sans affiche
 const SOURCES = [
@@ -36,6 +37,98 @@ function nearestCity(lat, lng) {
   let best = null;
   for (const k in CENTERS) { const d = km(lat, lng, CENTERS[k][0], CENTERS[k][1]); if (!best || d < best.d) best = { key: k, d }; }
   return best;
+}
+
+// ---- lot 2C : vraies dates des événements de plusieurs jours ----
+// a) marchés de Noël découpés en une carte par jour (fichier noel-opendata.json) : une seule carte, avec ses périodes ;
+//    la carte gardée est celle du premier jour, les autres identifiants vont dans « anciensIds » (favoris protégés).
+// b) marché de Noël sans date de fin : s'il existe la fiche DATAtourisme du même marché (même ville, titre très
+//    proche, à moins de 300 m) avec ses dates, la carte Noël est réunie avec elle (son identifiant va dans « anciensIds »).
+// c) tout événement qui a des périodes, une date de fin ou des jours d'ouverture : « date » = prochain jour
+//    d'ouverture réel à l'heure de Paris (s'il est passé, on ne touche à rien : l'appli le masque comme avant).
+function recurrenceStep(items, fq, todayIso) {
+  const out = { merged: 0, groups: 0, absorbed: 0, endFromDt: 0, redated: 0, withRec: 0 };
+  const isNoel = (e) => /^onoel-\d{4}-\d{2}-\d{2}-/.test(String(e.id));
+  // titre sans « [Marché de Noël] », sans « – Commune » et sans les mots communs à tous les marchés
+  const strip = (t) => fq(String(t || "").replace(/^\s*\[[^\]]*\]\s*/, "").replace(/\s+[–-]\s+[^–-]+$/, "")).replace(/\b(marche|marches|village|de|du|des|la|le|les|noel|l|d)\b/g, " ").replace(/\s+/g, " ").trim();
+  const toks = (t) => new Set(strip(t).split(" ").filter(Boolean));
+  const jac = (a, b) => { if (!a.size || !b.size) return 0; let n = 0; for (const w of a) if (b.has(w)) n++; return n / (a.size + b.size - n); };
+  // a) regroupement des cartes jour par jour : même titre, au même point ou à la même adresse
+  const groups = new Map(), parent = new Map();
+  const find = (x) => { while (parent.get(x) !== x) x = parent.get(x); return x; };
+  const unite = (a, b) => { parent.set(find(a), find(b)); };
+  const keyA = new Map(), keyB = new Map();
+  items.forEach((e, i) => {
+    if (!isNoel(e) || !REC.addDays || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))) return;
+    parent.set(i, i);
+    // même titre exact (au même point, ou à la même adresse) : les fins d'identifiant sont tronquées,
+    // « Ateliers » et « Atelier de cirque » d'un même village de Noël auraient été confondus
+    const a = safe(e.city) + "|" + fq(e.title) + "|" + (+e.lat).toFixed(3) + "|" + (+e.lng).toFixed(3);
+    const b = safe(e.city) + "|" + fq(e.title) + "|" + fq(e.place);
+    if (keyA.has(a)) unite(i, keyA.get(a)); else keyA.set(a, i);
+    if (keyB.has(b)) unite(i, keyB.get(b)); else keyB.set(b, i);
+  });
+  for (const i of parent.keys()) { const r = find(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(i); }
+  const drop = new Set(), merged = [];
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    g.sort((x, y) => (items[x].date < items[y].date ? -1 : items[x].date > items[y].date ? 1 : String(items[x].id) < String(items[y].id) ? -1 : 1));
+    const keep = items[g[0]], dates = [];
+    for (const i of g) {
+      const e = items[i], r = REC.ranges(e);
+      if (r) r.forEach((x) => { for (let d = x[0]; d <= x[1] && dates.length < 400; d = REC.addDays(d, 1)) dates.push(d); });
+      else dates.push(e.date);
+    }
+    const periodes = REC.compress(dates);
+    keep.dateDebut = periodes[0][0]; keep.dateFin = keep.dateEnd = periodes[periodes.length - 1][1];
+    if (periodes.length > 1) keep.periodes = periodes; else delete keep.periodes;
+    for (const i of g.slice(1)) { drop.add(i); rememberOldId(keep, items[i]); }
+    out.groups++; out.merged += g.length - 1;
+    merged.push({ keep, t: toks(keep.title), days: new Set(dates) });
+  }
+  // la même sortie venue d'une autre source (souvent DATAtourisme) un des jours du marché réuni : réunie aussi,
+  // sinon elle réapparaîtrait en double ce jour-là (avant, elle était fusionnée avec la carte de ce jour)
+  if (merged.length) items.forEach((e, i) => {
+    if (drop.has(i) || isNoel(e) || !e.date || !isFinite(e.lat)) return;
+    for (const m of merged) {
+      const k = m.keep;
+      if (safe(k.city) !== safe(e.city) || !m.days.has(e.date) || km(+e.lat, +e.lng, +k.lat, +k.lng) > 0.3 || jac(toks(e.title), m.t) < 0.75) continue;
+      drop.add(i); rememberOldId(k, e); out.absorbed++; break;
+    }
+  });
+  items = items.filter((_, i) => !drop.has(i));
+  // b) date de fin d'un marché de Noël reprise de la fiche DATAtourisme du même marché
+  const dtByCity = new Map();
+  for (const e of items) if (e.source === "datatourisme" && (e.dateFin || e.periodes) && isFinite(e.lat)) {
+    const c = safe(e.city); if (!dtByCity.has(c)) dtByCity.set(c, []); dtByCity.get(c).push({ e, t: toks(e.title) });
+  }
+  for (const e of items) {
+    if (!isNoel(e) || e.dateFin || e.dateEnd || e.periodes || !isFinite(e.lat)) continue;
+    const t = toks(e.title); if (!t.size) continue;
+    let best = null;
+    for (const c of dtByCity.get(safe(e.city)) || []) {
+      if (km(+e.lat, +e.lng, +c.e.lat, +c.e.lng) > 0.3) continue;
+      const j = jac(t, c.t); if (j >= 0.75 && (!best || j > best.j)) best = { j, d: c.e };
+    }
+    if (!best) continue;
+    // même marché : on garde la fiche DATAtourisme (dates complètes, identifiant stable) et la carte Noël
+    // devient un ancien identifiant (favoris protégés) ; son lien sert si la fiche DATAtourisme n'en a pas
+    if (!best.d.link && e.link) best.d.link = e.link;
+    rememberOldId(best.d, e); e.__drop = true;
+    out.endFromDt++;
+  }
+  if (out.endFromDt) items = items.filter((e) => { if (e.__drop) { delete e.__drop; return false; } return true; });
+  // c) prochain jour d'ouverture réel, à l'heure de Paris
+  for (const e of items) {
+    if (!REC.hasRecurrence(e)) continue;
+    out.withRec++;
+    const n = REC.nextOpening(e, todayIso);
+    if (!n || n === e.date) continue;
+    e.date = n; out.redated++;
+    if (e.horaires && e.horaires.debut) e.time = e.horaires.debut;
+    else if (!/^(paris-opendata|officiel-ville)$/.test(String(e.source))) e.time = ""; // l'heure d'un autre jour n'est pas sûre
+  }
+  return Object.assign(out, { items });
 }
 
 // ---- doublons « très sûrs » (lot 2A) ----
@@ -277,6 +370,9 @@ for (const { kind, file } of SOURCES) {
       farAway.push({ id: ev.id, city: ev.city, title: ev.title, km: Math.round(d), place: ev.place });
       return false;
     });
+    // 8) lot 2C — marchés, marchés de Noël, expositions : vraies dates (rien n'est supprimé, aucun identifiant ne change)
+    const rec = recurrenceStep(items, fq, todayParis);
+    items = rec.items;
     // 6) doublons exacts : même ville, même titre normalisé, même date, même lieu -> on garde la première fiche
     const seen = new Map(), nDup = items.length;
     items = items.filter((ev) => {
@@ -294,6 +390,8 @@ for (const { kind, file } of SOURCES) {
     items = dd.items;
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
+      "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,
+      "| prochain jour d'ouverture recalculé", rec.redated, "(sur", rec.withRec, "événements de plusieurs jours)",
       "| total", before, "->", items.length);
     for (const f of farAway.slice(0, 5)) console.log("   loin de sa ville :", f.id, "(" + f.city + ", " + f.km + " km)", String(f.title).slice(0, 60), "|", String(f.place || "").slice(0, 60));
     if (noCenter.size) console.log("   villes sans centre connu (non contrôlées) :", [...noCenter].join(", "));

@@ -95,6 +95,9 @@
   var EXTRA = {};
 
   function when(ev) {
+    // lot 2C : marché, expo, événement de plusieurs jours : « Mar. et ven. matin, jusqu'au 24/12 »
+    var rl = null; try { rl = window.WzRecurrence ? window.WzRecurrence.label(ev) : null; } catch (x) {}
+    if (rl) return "<b>" + esc(rl) + "</b>";
     var p = String(ev.date).split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
     var s = d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }).replace(/\.$/, "");
     var t = timeOf(ev);
