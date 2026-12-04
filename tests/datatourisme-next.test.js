@@ -8,12 +8,14 @@ const FILE = path.join(__dirname, "..", "datatourisme-sync-worker.next.js");
 // exemple EXACT renvoyé par l'API réelle (Marché du Vieux Pays : samedi et mercredi, 09:00-13:30, toute l'année 2026)
 const TAKES_PLACE_AT = JSON.parse('[{"endDate":"2026-12-31","appliesOnDay":[{"label":{"@en":"Saturday","@fr":"Samedi"},"key":"Saturday"},{"label":{"@en":"Wednesday","@fr":"Mercredi"},"key":"Wednesday"}],"startTime":"09:00","endTime":"13:30","startDate":"2026-01-01"}]');
 
-function load(nowIso, fetchImpl) {
+function load(nowIso, fetchImpl, fakeStream) {
   let src = fs.readFileSync(FILE, "utf8").replace("export default {", "const __worker = {");
-  src += "\nmodule.exports = { daysFrom, recurrenceFromApi, parsePeriods, applyPeriods, nextOpening, parisIso, runHeures, __worker };";
+  // lot 2B : l'import du CSV (téléchargement de 58 Mo) est remplacé par une liste fournie par le test
+  if (fakeStream) src = src.replace("async function streamAndFilter(", "async function __vraiStreamAndFilter(") + "\nasync function streamAndFilter(t) { return __fakeStream(t); }";
+  src += "\nmodule.exports = { daysFrom, recurrenceFromApi, parsePeriods, applyPeriods, nextOpening, parisIso, runHeures, runSync, runRattrapage, __worker };";
   const Real = Date, fixed = new Real(nowIso).getTime();
   class FakeDate extends Real { constructor(...a) { if (a.length) super(...a); else super(fixed); } static now() { return fixed; } }
-  const ctx = { module: { exports: {} }, Date: FakeDate, Intl, console, TextEncoder, TextDecoder, btoa, atob, URL, setTimeout, Promise, JSON, Math, fetch: fetchImpl || (() => { throw new Error("pas de réseau"); }) };
+  const ctx = { module: { exports: {} }, Date: FakeDate, Intl, console, Response, TextEncoder, TextDecoder, btoa, atob, URL, setTimeout, Promise, JSON, Math, fetch: fetchImpl || (() => { throw new Error("pas de réseau"); }), __fakeStream: fakeStream };
   vm.createContext(ctx);
   vm.runInContext(src, ctx);
   return ctx.module.exports;
@@ -114,6 +116,104 @@ test("minuit à Paris : robot lancé à 00:30 le samedi 05/12 (23:30 UTC le 04) 
   W.applyPeriods(ev, r.periods, today);
   assert.strictEqual(today, "2026-12-05");
   assert.strictEqual(ev.date, "2026-12-05");
+});
+
+// ---- lot 2B : un seul envoi GitHub par nuit (brouillon dans l'espace KV de Cloudflare) ----
+class FakeKV {
+  constructor() { this.m = new Map(); }
+  async put(k, v, o) { this.m.set(k, { value: v, metadata: (o && o.metadata) || null }); }
+  async getWithMetadata(k) { return this.m.get(k) || { value: null, metadata: null }; }
+  async delete(k) { this.m.delete(k); }
+}
+// GitHub et l'API simulés ; compte les envois (PUT) et les lectures du fichier publié
+function simu(opts) {
+  opts = opts || {};
+  const sim = { puts: [], lecturesFichier: 0, fichier: opts.fichier || [] };
+  sim.fetch = async (url, o) => {
+    o = o || {};
+    const json = (x, st) => ({ ok: (st || 200) < 400, status: st || 200, headers: { get: () => null }, json: async () => x, text: async () => JSON.stringify(x) });
+    if (url.startsWith("https://api.datatourisme.fr/")) {
+      if (opts.apiPanne) throw new Error("API DataTourisme injoignable");
+      const city = /geo_distance=([\d.]+),([\d.]+)/.exec(url);
+      const paris = city && Math.abs(+city[1] - 48.8566) < 0.01;
+      return json({ meta: { total_pages: 1 }, objects: paris ? [{ uuid: "vieux-pays-0001", label: { "@fr": "Marché du Vieux Pays" }, takesPlaceAt: TAKES_PLACE_AT }] : [] });
+    }
+    if (url.includes("/contents/datatourisme-events.json")) {
+      if ((o.method || "GET") === "PUT") { const c = JSON.parse(Buffer.from(JSON.parse(o.body).content, "base64").toString("utf8")); sim.puts.push(c); sim.fichier = c; return json({}); }
+      if (o.headers && /raw/.test(o.headers.Accept || "")) { sim.lecturesFichier++; return json(sim.fichier); }
+      return json({ sha: "abc" });
+    }
+    throw new Error("adresse inattendue : " + url);
+  };
+  return sim;
+}
+const IMPORT = () => ({ rowCount: 1, byCity: { paris: 1 }, matches: [{ id: "dt-vieux-pays-0001", city: "paris", title: "Marché du Vieux Pays", date: "2026-12-04", time: "", dateDebut: "2026-01-01", dateFin: "2026-12-31", dateEnd: "2026-12-31", lat: 48.86, lng: 2.34 }] });
+const ENV = (kv) => Object.assign({ DATATOURISME_API_KEY: "test", GITHUB_TOKEN: "test" }, kv ? { DT_KV: kv } : {});
+
+test("lot 2B — nuit normale avec l'espace KV : 02:30 n'envoie rien, 02:45 fait UN seul envoi, enrichi (jours, horaires)", async () => {
+  const kv = new FakeKV(), sim = simu();
+  const W1 = load("2026-12-04T02:30:00Z", sim.fetch, IMPORT);
+  const r1 = plain(await W1.runSync(ENV(kv)));
+  assert.strictEqual(r1.brouillon, true); assert.strictEqual(sim.puts.length, 0, "aucun envoi à 02:30");
+  const W2 = load("2026-12-04T02:45:00Z", sim.fetch, IMPORT);
+  const r2 = plain(await W2.runHeures(ENV(kv)));
+  assert.strictEqual(sim.puts.length, 1, "un seul envoi dans la nuit");
+  assert.strictEqual(sim.lecturesFichier, 1, "le fichier publié n'est lu qu'une fois (à 02:30, pour reprendre les heures de la veille)");
+  assert.strictEqual(r2.heures.depuisBrouillon, true);
+  const ev = sim.puts[0].find((e) => e.id === "dt-vieux-pays-0001");
+  assert.deepStrictEqual(ev.jours, [3, 6]); assert.deepStrictEqual(ev.horaires, { debut: "09:00", fin: "13:30" });
+  assert.strictEqual(ev.date, "2026-12-05"); assert.strictEqual(ev.dateFin, "2026-12-31");
+  assert.strictEqual(kv.m.size, 0, "brouillon effacé après l'envoi");
+  // 03:15 : plus rien à rattraper
+  const W3 = load("2026-12-04T03:15:00Z", sim.fetch, IMPORT);
+  assert.deepStrictEqual(plain(await W3.runRattrapage(ENV(kv))), { rattrapage: false });
+  assert.strictEqual(sim.puts.length, 1);
+});
+
+test("lot 2B — l'API DataTourisme tombe pendant 02:45 : le brouillon est quand même publié (un seul envoi)", async () => {
+  const kv = new FakeKV(), sim = simu({ apiPanne: true });
+  await load("2026-12-04T02:30:00Z", sim.fetch, IMPORT).runSync(ENV(kv));
+  const r = plain(await load("2026-12-04T02:45:00Z", sim.fetch, IMPORT).runHeures(ENV(kv)));
+  assert.strictEqual(sim.puts.length, 1);
+  assert.strictEqual(sim.puts[0].length, 1); assert.strictEqual(sim.puts[0][0].id, "dt-vieux-pays-0001");
+  assert.strictEqual(kv.m.size, 0);
+  assert.ok(r.heures, "résumé rendu");
+});
+
+test("lot 2B — le passage de 02:45 n'a pas lieu : le rattrapage de 03:15 publie le brouillon", async () => {
+  const kv = new FakeKV(), sim = simu();
+  await load("2026-12-04T02:30:00Z", sim.fetch, IMPORT).runSync(ENV(kv));
+  assert.strictEqual(sim.puts.length, 0);
+  assert.deepStrictEqual(plain(await load("2026-12-04T03:15:00Z", sim.fetch, IMPORT).runRattrapage(ENV(kv))), { rattrapage: true });
+  assert.strictEqual(sim.puts.length, 1); assert.strictEqual(kv.m.size, 0);
+});
+
+test("lot 2B — brouillon de la veille ignoré : 02:45 repart du fichier publié (pas de vieille donnée)", async () => {
+  const kv = new FakeKV(), sim = simu({ fichier: IMPORT().matches });
+  await kv.put("brouillon-datatourisme", JSON.stringify([{ id: "dt-vieux", city: "paris", title: "Vieux", date: "2026-12-03" }]), { metadata: { jour: "2026-12-03" } });
+  await load("2026-12-04T02:45:00Z", sim.fetch, IMPORT).runHeures(ENV(kv));
+  assert.strictEqual(sim.lecturesFichier, 1);
+  assert.ok(!sim.puts.some((p) => p.some((e) => e.id === "dt-vieux")), "le brouillon périmé n'est pas publié");
+});
+
+test("lot 2B — sans espace KV (liaison DT_KV absente) : comportement d'avant, deux envois", async () => {
+  const sim = simu();
+  const r1 = plain(await load("2026-12-04T02:30:00Z", sim.fetch, IMPORT).runSync(ENV(null)));
+  assert.strictEqual(r1.brouillon, false); assert.strictEqual(sim.puts.length, 1);
+  await load("2026-12-04T02:45:00Z", sim.fetch, IMPORT).runHeures(ENV(null));
+  assert.strictEqual(sim.puts.length, 2);
+});
+
+test("lot 2B — déclencheurs : 02:30 import, 02:45 heures, 03:15 rattrapage ; ?run publie directement", async () => {
+  const kv = new FakeKV(), sim = simu();
+  const W = load("2026-12-04T02:30:00Z", sim.fetch, IMPORT);
+  const jobs = []; const ctx = { waitUntil: (p) => jobs.push(p) };
+  await W.__worker.scheduled({ cron: "30 2 * * *", scheduledTime: Date.parse("2026-12-04T02:30:00Z") }, ENV(kv), ctx); await Promise.all(jobs);
+  assert.strictEqual(sim.puts.length, 0); assert.strictEqual(kv.m.size, 1);
+  await W.__worker.scheduled({ cron: "15 3 * * *", scheduledTime: Date.parse("2026-12-04T03:15:00Z") }, ENV(kv), ctx); await Promise.all(jobs);
+  assert.strictEqual(sim.puts.length, 1, "rattrapage");
+  const res = await W.__worker.fetch({ url: "https://x.workers.dev/?run" }, ENV(kv));
+  assert.strictEqual(res.status, 200); assert.strictEqual(sim.puts.length, 2, "?run à la main : envoi direct");
 });
 
 (async () => {

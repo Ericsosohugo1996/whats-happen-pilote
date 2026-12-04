@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # lot 2B : toujours la dernière version de main (évite les conflits sur data/)
 
       - name: Chercher les photos des artistes (Wikipédia)
         run: node artist-photos.js

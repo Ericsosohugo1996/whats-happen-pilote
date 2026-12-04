@@ -1,4 +1,6 @@
 name: Notification « Ton week-end »
+# Nom de chaque exécution : « envoi réel » ou « essai à blanc » (le planificateur et l'alerte s'en servent).
+run-name: "Ton week-end — ${{ (github.event_name == 'schedule' || inputs.dry_run == 'false') && 'envoi réel' || 'essai à blanc' }}"
 on:
   schedule:
     - cron: "23 16 * * 4"
@@ -10,18 +12,44 @@ on:
       only_uid:
         description: "Envoyer seulement à cet identifiant utilisateur (vide = tous)"
         default: ""
+      forcer:
+        description: "Envoyer même si un envoi réel a déjà eu lieu ces 3 derniers jours"
+        default: "false"
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: weekend-push
+  cancel-in-progress: false
 jobs:
   send:
     runs-on: ubuntu-latest
     steps:
+      # lot 2B : le planificateur Cloudflare ET l'horaire GitHub (gardé en secours) peuvent lancer l'envoi :
+      # on n'envoie jamais deux fois. Un essai à blanc ou un envoi à une seule personne ne bloque rien.
+      - name: Pas de double envoi
+        id: garde
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REEL: ${{ (github.event_name == 'schedule' || inputs.dry_run == 'false') && 'oui' || 'non' }}
+          TOUS: ${{ inputs.only_uid == '' && 'oui' || 'non' }}
+          FORCER: ${{ inputs.forcer == 'true' && 'oui' || 'non' }}
+        run: |
+          if [ "$REEL" != "oui" ] || [ "$TOUS" != "oui" ] || [ "$FORCER" = "oui" ]; then echo "envoyer=oui" >> "$GITHUB_OUTPUT"; exit 0; fi
+          depuis=$(date -u -d '72 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/weekend-push.yml/runs?per_page=30&created=>=$depuis" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.display_title | contains(\"envoi réel\")) | select(.conclusion == \"success\" or .status == \"in_progress\" or .status == \"queued\")] | length")
+          if [ "$n" != "0" ]; then echo "Un envoi réel a déjà eu lieu (ou est en cours) ces 3 derniers jours : on n'envoie pas une 2e fois."; echo "envoyer=non" >> "$GITHUB_OUTPUT"; else echo "envoyer=oui" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.garde.outputs.envoyer == 'oui'
       - uses: actions/setup-node@v4
+        if: steps.garde.outputs.envoyer == 'oui'
         with:
           node-version: 20
       - run: npm install --no-save firebase-admin@12
+        if: steps.garde.outputs.envoyer == 'oui'
       - name: Envoi
+        if: steps.garde.outputs.envoyer == 'oui'
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}

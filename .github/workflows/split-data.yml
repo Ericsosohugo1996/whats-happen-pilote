@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # lot 2B : toujours la dernière version de main (évite les conflits sur data/)
 
       - name: Découper les données par ville
         run: node split-data.js
@@ -33,14 +35,20 @@ jobs:
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"
-          git add data
-          if git diff --cached --quiet; then
-            echo "Rien de nouveau à enregistrer"
-          else
-            git commit -m "Données par ville (automatique)"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          # lot 2B : si un autre robot a publié entre-temps et que la mise à jour bute sur data/ (conflit),
+          # on repart de la toute dernière version de main et on refait le découpage (3 essais).
+          for essai in 1 2 3; do
+            git add data
+            if git diff --cached --quiet; then echo "Rien de nouveau à enregistrer"; exit 0; fi
+            git commit -q -m "Données par ville (automatique)"
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            echo "Essai $essai : conflit ou envoi refusé, on refait le découpage sur la dernière version de main"
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main
+            git reset -q --hard origin/main
+            node split-data.js
+          done
+          echo "Échec après 3 essais"; exit 1
 
       - name: Relancer la publication du site
         run: |
