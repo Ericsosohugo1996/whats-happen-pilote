@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # lot 2B : toujours la dernière version de main (évite les conflits sur data/)
 
       - name: Chercher les photos des lieux (Wikipédia)
         run: node enrich-photos.js

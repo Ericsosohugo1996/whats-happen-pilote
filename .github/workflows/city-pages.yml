@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # lot 2B : toujours la dernière version de main (évite les conflits sur data/)
 
       - name: Fabriquer les pages « Sorties à … » et le plan du site
         run: node city-pages.js
