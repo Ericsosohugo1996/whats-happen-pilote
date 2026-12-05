@@ -125,6 +125,19 @@ function build(c, els) {
   return rows.slice(0, MAX);
 }
 
+// ajoute la photo Wikidata aux bars qui n'en ont pas, dans les listes de bars de chaque ville.
+// Les fichiers « _… » (caches et résumés d'autres robots, ex. _dt-bars-cache.json, _photos-cache.json) sont ignorés
+// et jamais modifiés ; par sécurité, un fichier JSON qui n'est pas une liste est ignoré aussi.
+function ajouterPhotos(dir, imgs) {
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && !x.startsWith("_"))) {
+    const p = path.join(dir, f), rows = JSON.parse(fs.readFileSync(p, "utf8"));
+    if (!Array.isArray(rows)) continue;
+    let ch = false;
+    for (const r of rows) if (r.wikidata && imgs[r.wikidata] && !r.photo) { r.photo = imgs[r.wikidata]; ch = true; }
+    if (ch) fs.writeFileSync(p, JSON.stringify(rows));
+  }
+}
+
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const cities = readCities();
@@ -141,16 +154,11 @@ async function main() {
     await new Promise((r) => setTimeout(r, 2500));
   }
   const imgs = await images([...new Set(all)]);
-  for (const f of fs.readdirSync(OUT).filter((x) => x.endsWith(".json"))) {
-    const p = path.join(OUT, f), rows = JSON.parse(fs.readFileSync(p, "utf8"));
-    let ch = false;
-    for (const r of rows) if (r.wikidata && imgs[r.wikidata] && !r.photo) { r.photo = imgs[r.wikidata]; ch = true; }
-    if (ch) fs.writeFileSync(p, JSON.stringify(rows));
-  }
+  ajouterPhotos(OUT, imgs);
   lines.unshift("Villes avec au moins 1 bar retenu : " + ok + " / " + cities.length, "");
   fs.writeFileSync(path.join(OUT, "_resume.txt"), lines.join("\n") + "\n");
   console.log(lines.join("\n"));
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { score, features, kind, build };
+module.exports = { score, features, kind, build, ajouterPhotos };
