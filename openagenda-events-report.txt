@@ -4,84 +4,84 @@ Agenda Festival Culture Bar-Bars (Nantes) — reçus : 0 — gardés : 0 — éc
 Agenda JASS CLUB PARIS — reçus : 62 — gardés : 62 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Rocher de Palmer — reçus : 21 — gardés : 19 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Le Tamanoir — reçus : 3 — gardés : 3 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda En Soirée Je Danse Pas — reçus : 62 — gardés : 62 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda En Soirée Je Danse Pas — reçus : 56 — gardés : 56 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Sortie 13 — reçus : 6 — gardés : 6 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Le Plan — reçus : 2 — gardés : 2 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Le Plan — reçus : 1 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Rock School Barbey — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Agenda de concerts (Tremblay-en-France) — reçus : 11 — gardés : 8 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda OpenAgenda et les événements musicaux — reçus : 77 — gardés : 75 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda La Sirène (La Rochelle) — reçus : 6 — gardés : 5 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Le Musical (Lille) — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Mar'mousse - Kav, Bar & Resto — reçus : 14 — gardés : 14 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Mar'mousse - Kav, Bar & Resto — reçus : 15 — gardés : 15 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Cabaret Sauvage (Paris) — reçus : 2 — gardés : 2 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda L'Estaminet (Magny-les-Hameaux) — reçus : 11 — gardés : 11 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Éclats d'émail jazz (Limoges) — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Tourcoing Jazz (office de tourisme) — reçus : 192 — gardés : 19 — écartés (hors villes / sans position / pas musique-soirée) : 169
-Agenda Tourcoing Jazz Festival — reçus : 98 — gardés : 95 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda AgendaTrad (bals) — reçus : 697 — gardés : 531 — écartés (hors villes / sans position / pas musique-soirée) : 166
-Agenda Métropole européenne de Lille — reçus : 773 — gardés : 599 — écartés (hors villes / sans position / pas musique-soirée) : 47
-Agenda Ville de Lille — reçus : 288 — gardés : 5 — écartés (hors villes / sans position / pas musique-soirée) : 12
-Agenda La culture en continu (Lille) — reçus : 176 — gardés : 3 — écartés (hors villes / sans position / pas musique-soirée) : 4
-Agenda Bordeaux Métropole — reçus : 789 — gardés : 682 — écartés (hors villes / sans position / pas musique-soirée) : 76
-Agenda Ville de Bordeaux — reçus : 504 — gardés : 37 — écartés (hors villes / sans position / pas musique-soirée) : 36
-Agenda Ville de Bordeaux - contributeurs — reçus : 201 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 10
-Agenda Carte jeune Bordeaux Métropole — reçus : 149 — gardés : 8 — écartés (hors villes / sans position / pas musique-soirée) : 2
-Agenda Bordeaux Tourisme — reçus : 100 — gardés : 36 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Toulouse Métropole — reçus : 872 — gardés : 767 — écartés (hors villes / sans position / pas musique-soirée) : 81
-Agenda Toulouse — reçus : 543 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 24
-Agenda Festival Estiv'Oc (Toulouse) — reçus : 133 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 29
-Agenda Nantes Métropole — reçus : 737 — gardés : 681 — écartés (hors villes / sans position / pas musique-soirée) : 45
-Agenda Contributions Nantes et métropole — reçus : 42 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 5
-Agenda Rennes Métropole — reçus : 428 — gardés : 333 — écartés (hors villes / sans position / pas musique-soirée) : 42
-Agenda Carte Sortir ! (Rennes) — reçus : 193 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 8
-Agenda Mon agenda des métropoles — reçus : 56 — gardés : 2 — écartés (hors villes / sans position / pas musique-soirée) : 12
-Agenda Aix-Marseille-Provence Métropole — reçus : 126 — gardés : 85 — écartés (hors villes / sans position / pas musique-soirée) : 37
-Agenda Métropole Rouen Normandie — reçus : 407 — gardés : 336 — écartés (hors villes / sans position / pas musique-soirée) : 60
-Agenda Rouen — reçus : 329 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 60
-Agenda La Murmure (musiques actuelles de Normandie) — reçus : 27 — gardés : 8 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Agenda de sorties de la métropole orléanaise — reçus : 292 — gardés : 255 — écartés (hors villes / sans position / pas musique-soirée) : 28
-Agenda Ville de Limoges — reçus : 185 — gardés : 123 — écartés (hors villes / sans position / pas musique-soirée) : 6
-Agenda Villeurbanne — reçus : 166 — gardés : 153 — écartés (hors villes / sans position / pas musique-soirée) : 11
-Agenda Ville de Cenon — reçus : 65 — gardés : 18 — écartés (hors villes / sans position / pas musique-soirée) : 2
-Agenda Petit Agenda (Perpignan) — reçus : 197 — gardés : 126 — écartés (hors villes / sans position / pas musique-soirée) : 4
+Agenda Tourcoing Jazz (office de tourisme) — reçus : 184 — gardés : 19 — écartés (hors villes / sans position / pas musique-soirée) : 161
+Agenda Tourcoing Jazz Festival — reçus : 91 — gardés : 88 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda AgendaTrad (bals) — reçus : 690 — gardés : 525 — écartés (hors villes / sans position / pas musique-soirée) : 165
+Agenda Métropole européenne de Lille — reçus : 725 — gardés : 559 — écartés (hors villes / sans position / pas musique-soirée) : 46
+Agenda Ville de Lille — reçus : 276 — gardés : 5 — écartés (hors villes / sans position / pas musique-soirée) : 11
+Agenda La culture en continu (Lille) — reçus : 169 — gardés : 3 — écartés (hors villes / sans position / pas musique-soirée) : 4
+Agenda Bordeaux Métropole — reçus : 733 — gardés : 631 — écartés (hors villes / sans position / pas musique-soirée) : 72
+Agenda Ville de Bordeaux — reçus : 482 — gardés : 32 — écartés (hors villes / sans position / pas musique-soirée) : 35
+Agenda Ville de Bordeaux - contributeurs — reçus : 200 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 10
+Agenda Carte jeune Bordeaux Métropole — reçus : 148 — gardés : 7 — écartés (hors villes / sans position / pas musique-soirée) : 2
+Agenda Bordeaux Tourisme — reçus : 92 — gardés : 31 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Toulouse Métropole — reçus : 824 — gardés : 725 — écartés (hors villes / sans position / pas musique-soirée) : 75
+Agenda Toulouse — reçus : 514 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 21
+Agenda Festival Estiv'Oc (Toulouse) — reçus : 131 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 29
+Agenda Nantes Métropole — reçus : 703 — gardés : 649 — écartés (hors villes / sans position / pas musique-soirée) : 43
+Agenda Contributions Nantes et métropole — reçus : 40 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 4
+Agenda Rennes Métropole — reçus : 402 — gardés : 309 — écartés (hors villes / sans position / pas musique-soirée) : 40
+Agenda Carte Sortir ! (Rennes) — reçus : 185 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 6
+Agenda Mon agenda des métropoles — reçus : 51 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 11
+Agenda Aix-Marseille-Provence Métropole — reçus : 127 — gardés : 86 — écartés (hors villes / sans position / pas musique-soirée) : 37
+Agenda Métropole Rouen Normandie — reçus : 378 — gardés : 311 — écartés (hors villes / sans position / pas musique-soirée) : 60
+Agenda Rouen — reçus : 310 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 60
+Agenda La Murmure (musiques actuelles de Normandie) — reçus : 23 — gardés : 5 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Agenda de sorties de la métropole orléanaise — reçus : 262 — gardés : 230 — écartés (hors villes / sans position / pas musique-soirée) : 25
+Agenda Ville de Limoges — reçus : 177 — gardés : 120 — écartés (hors villes / sans position / pas musique-soirée) : 7
+Agenda Villeurbanne — reçus : 161 — gardés : 148 — écartés (hors villes / sans position / pas musique-soirée) : 11
+Agenda Ville de Cenon — reçus : 57 — gardés : 16 — écartés (hors villes / sans position / pas musique-soirée) : 2
+Agenda Petit Agenda (Perpignan) — reçus : 185 — gardés : 114 — écartés (hors villes / sans position / pas musique-soirée) : 4
 Agenda Unidivers (Bayonne) — reçus : 39 — gardés : 21 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Office de tourisme La Baule — reçus : 283 — gardés : 273 — écartés (hors villes / sans position / pas musique-soirée) : 10
-Agenda Alsace Destination Tourisme — reçus : 34 — gardés : 33 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Agenda culturel Grand-Est — reçus : 227 — gardés : 186 — écartés (hors villes / sans position / pas musique-soirée) : 7
-Agenda Alès Agglomération — reçus : 221 — gardés : 180 — écartés (hors villes / sans position / pas musique-soirée) : 40
-Agenda Mains d'Œuvres (Saint-Ouen) — reçus : 70 — gardés : 33 — écartés (hors villes / sans position / pas musique-soirée) : 32
-Agenda Comédie de Rennes — reçus : 78 — gardés : 77 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Office de tourisme La Baule — reçus : 254 — gardés : 245 — écartés (hors villes / sans position / pas musique-soirée) : 9
+Agenda Alsace Destination Tourisme — reçus : 33 — gardés : 32 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Agenda culturel Grand-Est — reçus : 223 — gardés : 183 — écartés (hors villes / sans position / pas musique-soirée) : 7
+Agenda Alès Agglomération — reçus : 198 — gardés : 159 — écartés (hors villes / sans position / pas musique-soirée) : 38
+Agenda Mains d'Œuvres (Saint-Ouen) — reçus : 66 — gardés : 33 — écartés (hors villes / sans position / pas musique-soirée) : 28
+Agenda Comédie de Rennes — reçus : 76 — gardés : 75 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Théâtre National de Bretagne (Rennes) — reçus : 11 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Comédie du Finistère (Brest) — reçus : 56 — gardés : 53 — écartés (hors villes / sans position / pas musique-soirée) : 3
+Agenda Comédie du Finistère (Brest) — reçus : 54 — gardés : 51 — écartés (hors villes / sans position / pas musique-soirée) : 3
 Agenda Comédie de Besançon — reçus : 39 — gardés : 39 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Comédie de Metz — reçus : 51 — gardés : 49 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Mystère Comedy Club (Nantes) — reçus : 3 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Comédie de Metz — reçus : 49 — gardés : 47 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Mystère Comedy Club (Nantes) — reçus : 4 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Zénith Toulouse Métropole — reçus : 18 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Zénith Métropole Rouen Normandie — reçus : 19 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Krakatoa (Mérignac) — reçus : 5 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Le Colisée (Roubaix) — reçus : 9 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Théâtre municipal de Nevers — reçus : 6 — gardés : 6 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Opéra National de Bordeaux — reçus : 25 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Les Concerts Classiques (Bordeaux) — reçus : 155 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 18
-Agenda Le Cratère - Scène nationale d'Alès — reçus : 10 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 3
+Agenda Les Concerts Classiques (Bordeaux) — reçus : 147 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 17
+Agenda Le Cratère - Scène nationale d'Alès — reçus : 11 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 3
 Agenda Théâtre de Laval — reçus : 13 — gardés : 13 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda La Verrerie - Pôle National Cirque Occitanie — reçus : 6 — gardés : 4 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Haute-Garonne Culture — reçus : 49 — gardés : 39 — écartés (hors villes / sans position / pas musique-soirée) : 9
+Agenda Haute-Garonne Culture — reçus : 46 — gardés : 36 — écartés (hors villes / sans position / pas musique-soirée) : 9
 Agenda Toulouse - Sport — reçus : 5 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Ville de Roubaix — reçus : 96 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 5
-Agenda Ville de Boulogne-sur-Mer — reçus : 37 — gardés : 34 — écartés (hors villes / sans position / pas musique-soirée) : 3
-Agenda Ville de Charleville-Mézières — reçus : 20 — gardés : 20 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Albi — reçus : 90 — gardés : 85 — écartés (hors villes / sans position / pas musique-soirée) : 5
-Agenda Ville de Draguignan — reçus : 78 — gardés : 73 — écartés (hors villes / sans position / pas musique-soirée) : 3
-Agenda Arles agenda — reçus : 85 — gardés : 80 — écartés (hors villes / sans position / pas musique-soirée) : 4
-Agenda Ville d'Avignon — reçus : 35 — gardés : 34 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Digne-les-Bains - On sort — reçus : 33 — gardés : 30 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Ville de Roubaix — reçus : 89 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 5
+Agenda Ville de Boulogne-sur-Mer — reçus : 36 — gardés : 33 — écartés (hors villes / sans position / pas musique-soirée) : 3
+Agenda Ville de Charleville-Mézières — reçus : 16 — gardés : 16 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Albi — reçus : 87 — gardés : 82 — écartés (hors villes / sans position / pas musique-soirée) : 5
+Agenda Ville de Draguignan — reçus : 70 — gardés : 65 — écartés (hors villes / sans position / pas musique-soirée) : 3
+Agenda Arles agenda — reçus : 81 — gardés : 76 — écartés (hors villes / sans position / pas musique-soirée) : 4
+Agenda Ville d'Avignon — reçus : 32 — gardés : 31 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Digne-les-Bains - On sort — reçus : 29 — gardés : 26 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda Sarthe Tourisme (Le Mans) — reçus : 18 — gardés : 18 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Montpellier Tourisme — reçus : 1 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Var Tourisme (Toulon) — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Tourisme en Champagne (Reims) — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Pyrénées Orientales Tourisme — reçus : 25 — gardés : 23 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Café-Théâtre Défonce de rire (Clermont-Ferrand) — reçus : 34 — gardés : 33 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Café-Théâtre Défonce de rire (Clermont-Ferrand) — reçus : 32 — gardés : 31 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda Comédie - CDN de Reims — reçus : 17 — gardés : 16 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda Théâtre de l'Union (Limoges) — reçus : 5 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda La Vapeur (Dijon) — reçus : 10 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 0
@@ -94,75 +94,75 @@ Agenda Le Nautilus (Perpignan) — reçus : 22 — gardés : 0 — écartés (ho
 Agenda Le Train Théâtre (Portes-lès-Valence) — reçus : 8 — gardés : 8 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Mon Petit Ponant (Brest) — reçus : 12 — gardés : 12 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Centres Culturels Limoges — reçus : 23 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Musées de Limoges — reçus : 20 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Versailles Grand Parc — reçus : 333 — gardés : 309 — écartés (hors villes / sans position / pas musique-soirée) : 19
-Agenda Ville de Versailles — reçus : 272 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 13
-Agenda Culture Versailles — reçus : 226 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 7
-Agenda Ville d'Issy-les-Moulineaux — reçus : 190 — gardés : 171 — écartés (hors villes / sans position / pas musique-soirée) : 9
-Agenda Ville de Meudon — reçus : 157 — gardés : 141 — écartés (hors villes / sans position / pas musique-soirée) : 14
+Agenda Musées de Limoges — reçus : 18 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Versailles Grand Parc — reçus : 320 — gardés : 297 — écartés (hors villes / sans position / pas musique-soirée) : 18
+Agenda Ville de Versailles — reçus : 265 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 12
+Agenda Culture Versailles — reçus : 222 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 6
+Agenda Ville d'Issy-les-Moulineaux — reçus : 167 — gardés : 151 — écartés (hors villes / sans position / pas musique-soirée) : 8
+Agenda Ville de Meudon — reçus : 155 — gardés : 141 — écartés (hors villes / sans position / pas musique-soirée) : 13
 Agenda Département du Calvados — reçus : 24 — gardés : 23 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Agenda culturel tourquennois — reçus : 141 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 7
-Agenda Office de Tourisme de Roubaix — reçus : 87 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Ville de Villeneuve d'Ascq — reçus : 113 — gardés : 3 — écartés (hors villes / sans position / pas musique-soirée) : 17
-Agenda Agenda du Sicoval (Toulouse sud-est) — reçus : 108 — gardés : 92 — écartés (hors villes / sans position / pas musique-soirée) : 7
-Agenda Ville de Grande-Synthe — reçus : 79 — gardés : 68 — écartés (hors villes / sans position / pas musique-soirée) : 11
-Agenda Ville de Saint-Médard-en-Jalles — reçus : 62 — gardés : 42 — écartés (hors villes / sans position / pas musique-soirée) : 11
+Agenda Agenda culturel tourquennois — reçus : 136 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 7
+Agenda Office de Tourisme de Roubaix — reçus : 82 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Ville de Villeneuve d'Ascq — reçus : 105 — gardés : 2 — écartés (hors villes / sans position / pas musique-soirée) : 17
+Agenda Agenda du Sicoval (Toulouse sud-est) — reçus : 92 — gardés : 77 — écartés (hors villes / sans position / pas musique-soirée) : 6
+Agenda Ville de Grande-Synthe — reçus : 76 — gardés : 65 — écartés (hors villes / sans position / pas musique-soirée) : 11
+Agenda Ville de Saint-Médard-en-Jalles — reçus : 59 — gardés : 39 — écartés (hors villes / sans position / pas musique-soirée) : 12
 Agenda Saint-Quentin-en-Yvelines — reçus : 94 — gardés : 79 — écartés (hors villes / sans position / pas musique-soirée) : 2
 Agenda Sortir à SQY — reçus : 83 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Culture Châtellerault — reçus : 83 — gardés : 76 — écartés (hors villes / sans position / pas musique-soirée) : 7
-Agenda Saint-Dizier — reçus : 112 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 7
-Agenda Culture Nevers — reçus : 42 — gardés : 34 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Ville de Nevers — reçus : 41 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Martigues - L'agenda — reçus : 79 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 2
-Agenda Ville de Guérande — reçus : 56 — gardés : 30 — écartés (hors villes / sans position / pas musique-soirée) : 7
-Agenda Senlis — reçus : 69 — gardés : 61 — écartés (hors villes / sans position / pas musique-soirée) : 6
-Agenda Roissy Pays de France — reçus : 54 — gardés : 50 — écartés (hors villes / sans position / pas musique-soirée) : 4
-Agenda L'Agenda du Vernet (Haute-Garonne) — reçus : 62 — gardés : 55 — écartés (hors villes / sans position / pas musique-soirée) : 6
-Agenda Lisieux Normandie — reçus : 67 — gardés : 60 — écartés (hors villes / sans position / pas musique-soirée) : 4
-Agenda Ville de Bègles — reçus : 59 — gardés : 19 — écartés (hors villes / sans position / pas musique-soirée) : 6
-Agenda Ville de Talence — reçus : 22 — gardés : 3 — écartés (hors villes / sans position / pas musique-soirée) : 2
-Agenda Lo CalenDiari (Toulouse, en occitan) — reçus : 30 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 3
-Agenda L'agenda différent de la Seine-Maritime — reçus : 27 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Sortie Lille — reçus : 48 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 2
+Agenda Culture Châtellerault — reçus : 79 — gardés : 73 — écartés (hors villes / sans position / pas musique-soirée) : 6
+Agenda Saint-Dizier — reçus : 110 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 7
+Agenda Culture Nevers — reçus : 41 — gardés : 33 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Ville de Nevers — reçus : 40 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Martigues - L'agenda — reçus : 80 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 2
+Agenda Ville de Guérande — reçus : 52 — gardés : 28 — écartés (hors villes / sans position / pas musique-soirée) : 7
+Agenda Senlis — reçus : 67 — gardés : 58 — écartés (hors villes / sans position / pas musique-soirée) : 7
+Agenda Roissy Pays de France — reçus : 49 — gardés : 46 — écartés (hors villes / sans position / pas musique-soirée) : 3
+Agenda L'Agenda du Vernet (Haute-Garonne) — reçus : 58 — gardés : 51 — écartés (hors villes / sans position / pas musique-soirée) : 6
+Agenda Lisieux Normandie — reçus : 64 — gardés : 57 — écartés (hors villes / sans position / pas musique-soirée) : 4
+Agenda Ville de Bègles — reçus : 52 — gardés : 16 — écartés (hors villes / sans position / pas musique-soirée) : 5
+Agenda Ville de Talence — reçus : 20 — gardés : 3 — écartés (hors villes / sans position / pas musique-soirée) : 2
+Agenda Lo CalenDiari (Toulouse, en occitan) — reçus : 28 — gardés : 8 — écartés (hors villes / sans position / pas musique-soirée) : 3
+Agenda L'agenda différent de la Seine-Maritime — reçus : 23 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Sortie Lille — reçus : 44 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 2
 Agenda L'Estive (Foix) — reçus : 14 — gardés : 13 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda ADT Ariège Pyrénées — reçus : 14 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Mougins — reçus : 27 — gardés : 26 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Mougins — reçus : 24 — gardés : 23 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda Scène 55 (Mougins) — reçus : 8 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Agenda du Frontonnais — reçus : 30 — gardés : 27 — écartés (hors villes / sans position / pas musique-soirée) : 2
-Agenda Ville de Fronton — reçus : 23 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Val'Aïgo (Layrac-sur-Tarn) — reçus : 29 — gardés : 25 — écartés (hors villes / sans position / pas musique-soirée) : 4
+Agenda Agenda du Frontonnais — reçus : 24 — gardés : 22 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Ville de Fronton — reçus : 19 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Val'Aïgo (Layrac-sur-Tarn) — reçus : 22 — gardés : 20 — écartés (hors villes / sans position / pas musique-soirée) : 2
 Agenda Théâtres en Dracénie — reçus : 11 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Marionnette et arts associés (Agen) — reçus : 25 — gardés : 25 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda CLB Production (Niort) — reçus : 62 — gardés : 55 — écartés (hors villes / sans position / pas musique-soirée) : 7
 Agenda Théâtre Monsigny (Boulogne-sur-Mer) — reçus : 4 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Collectif Récits Vagabonds 62 — reçus : 11 — gardés : 11 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Collectif Récits Vagabonds 62 — reçus : 16 — gardés : 16 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Tambour Sorcier — reçus : 2 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Mille mots, contes et musique — reçus : 5 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Ville de Beaugency — reçus : 14 — gardés : 13 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Cie Beluette (Mer) — reçus : 14 — gardés : 13 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Agenda du Pays du Coquelicot (Albert) — reçus : 18 — gardés : 18 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Cie Beluette (Mer) — reçus : 15 — gardés : 14 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Agenda du Pays du Coquelicot (Albert) — reçus : 16 — gardés : 16 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Sport Grand Châtellerault — reçus : 6 — gardés : 6 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Ville de Brunoy — reçus : 20 — gardés : 20 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Saison culturelle Val d'Yerres Val de Seine — reçus : 20 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Agenda des événements bretons (Vannes) — reçus : 66 — gardés : 60 — écartés (hors villes / sans position / pas musique-soirée) : 6
+Agenda Agenda des événements bretons (Vannes) — reçus : 60 — gardés : 56 — écartés (hors villes / sans position / pas musique-soirée) : 4
 Agenda Morbihan Tourisme — reçus : 3 — gardés : 3 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Agenda collaboratif (Baden) — reçus : 9 — gardés : 8 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda De la suite dans les images (Dunkerque) — reçus : 14 — gardés : 13 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Ville de Carvin — reçus : 36 — gardés : 36 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Ville de Carvin — reçus : 35 — gardés : 35 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Culture et événements, ville de Carvin — reçus : 11 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Estevelles Direct — reçus : 3 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Brocantes — champs reçus : uid, slug, canonicalurl, title_fr, description_fr, longdescription_fr, conditions_fr, keywords_fr, image, imagecredits, thumbnail, originalimage, updatedat, daterange_fr, firstdate_begin, firstdate_end, lastdate_begin, lastdate_end, timings, accessibility, accessibility_label_fr, location_uid, location_coordinates, location_name, location_address, location_district, location_insee, location_postalcode, location_city, location_department, location_region, location_countrycode, location_image, location_imagecredits, location_phone, location_website, location_links, location_tags, location_description_fr, location_access_fr, attendancemode, onlineaccesslink, status, age_min, age_max, originagenda_title, originagenda_uid, contributor_email, contributor_contactnumber, contributor_contactname, contributor_contactposition, contributor_organization, category, country_fr, registration, links
 Brocantes / vide-greniers — trouvés : 59 — lus : 59 — gardés : 6 — écartés : 51
 Sorties locales : jour 0 — gardés jusqu'ici : 0 — appels : 0
-Sorties locales : jour 10 — gardés jusqu'ici : 2528 — appels : 52
-Sorties locales : jour 20 — gardés jusqu'ici : 3521 — appels : 82
-Sorties locales : jour 30 — gardés jusqu'ici : 3773 — appels : 92
-Sorties locales : jour 40 — gardés jusqu'ici : 4253 — appels : 105
-Sorties locales : jour 50 — gardés jusqu'ici : 4603 — appels : 120
-Sorties locales — jours lus : 60 — appels : 130 — lus : 9740 — hors villes : 372 — écartés (bruit / divers) : 1710 — erreurs : 0 — gardés : 4779
+Sorties locales : jour 10 — gardés jusqu'ici : 2620 — appels : 52
+Sorties locales : jour 20 — gardés jusqu'ici : 3612 — appels : 82
+Sorties locales : jour 30 — gardés jusqu'ici : 3862 — appels : 92
+Sorties locales : jour 40 — gardés jusqu'ici : 4342 — appels : 105
+Sorties locales : jour 50 — gardés jusqu'ici : 4692 — appels : 120
+Sorties locales — jours lus : 60 — appels : 130 — lus : 9740 — hors villes : 372 — écartés (bruit / divers) : 1710 — erreurs : 0 — gardés : 4868
 Nice : objets 200 — types : {"FETE_ET_MANIFESTATION":200}
 Nice : exemple brut : {"type":"FETE_ET_MANIFESTATION","id":4741146,"nom":{"libelleFr":"Marathon des Alpes-Maritimes Nice-Cannes"},"identifier":"SITRA2_EVE_4741146","state":"PUBLISHED","gestion":{"dateCreation":"2017-05-16T15:05:41.277+00:00","dateModification":"2026-12-03T13:30:17.417+00:00","dateExportModification":"2026-12-03T13:30:17.439+00:00","membreProprietaire":{"type":{"elementReferenceType":"MembreSitraType","id":233,"libelleFr":"Contributeur Généraliste","ordre":1},"nom":"Office de Tourisme Métropolitain Nice Côte d'Azur","dateCreation":"2020-04-10T06:45:14.418+00:00","dateModification":"2026-11-18T16:25:03.876+00:00","id":2013,"siteWeb":"https://www.explorenicecotedazur.com/"},"signalerUnProblemeMails":["sylvie.ardino@explorenca.com","jonathan.durussel@explorenca.com"]},"informations":{"moyensCommunication":[{"identifiant":41979043,"type":{"elementReferenceType":"MoyenCommunicationType","id":201,"libelleFr":"Téléphone","ordre":1},"coordonnees":{"fr":"04 93 26 19 12"}},{"identifiant":41979044,"type":{"elementReferenceType":"MoyenCommunicationType","id":204,"libelleFr":"Mél","ordre":2},"coordonnees":{"fr":"info@marathon06.com"}},{"identifiant":41979045,"type":{"elementReferenceType":"MoyenCommunicationType","id":205,"libelleFr":"Site web (URL)","ordre":3},"coordonnees":{"fr":"https://www.marathon06.com/2026/"}}],"structureInformation":{"type":"STRUCTURE","id":4793544,"nom":{"libelleFr":"Azur Sport Organisation"},"identifier":"SITRA2_STR_4793544","state":"PUBLISHED","adresse":{"adresse1":"1545 RN 7 - Batiment Marina 7","codePostal":"06270","etat":"France","commune":{"id":2093,"code":"06161","nom":"Villeneuve-Loubet","pays":{"elementReferenceType":"Pays","id":532,"libelleFr":"France","ordre":78},"codePostal":"06270"}},"geolocalisation":{"valide":true,"geoJson":{"type":"Point","coordin
 Nice : événements gardés : 132 — sans date : 116 — sans position : 8 — écartés (bruit) : 3
-Résultat : 13882 événements — par catégorie : {"Famille":1964,"Musique":2102,"Divers":4069,"Spectacles":1154,"Marché":1903,"Sport":1233,"Brocante":32,"Expo":418,"Soirée":878,"Festival":129}
-Villes couvertes : 135 — top : [["toulouse",1075],["bordeaux",1037],["lille",962],["nantes",812],["paris",611],["versailles",577],["rennes",499],["orleans",437],["rouen",374],["stnazaire",331]]
+Résultat : 13493 événements — par catégorie : {"Famille":1860,"Musique":2074,"Divers":3934,"Spectacles":1149,"Marché":1842,"Sport":1215,"Brocante":25,"Soirée":866,"Expo":399,"Festival":129}
+Villes couvertes : 135 — top : [["toulouse",1021],["bordeaux",982],["lille",924],["nantes",795],["paris",596],["versailles",567],["rennes",481],["orleans",413],["rouen",354],["stnazaire",304]]
 Exemple brut (pour vérifier la structure) : {"longDescription":"Tandis que toute la ville piétinera dans les rues de la Presqu'île, viens danser sur le Love Boat ! \nNous remettons à l'eau notre mythique embarcation festive pour 2 croisières de 2h riches en bon son et en lumière. \nAu programme : DJ set, cocktails, bière et surprises. \nAttention place limitée, ne tardez pas trop à prendre vos places.","country":"France","featured":false,"private":0,"keywords":["electro"],"accessibility":{"ii":false,"hi":false,"vi":false,"pi":false,"mi":false},"dateRange":"Samedi 5 décembre, 17h30","timezone":"Europe/Paris","organisateur":"Livestation DIY","imageCredits":null,"originAgenda":{"uid":9969608,"image":"https://img.openagenda.com/main/3476288f110d40eeac5e9178c4da58f8.full.image.jpg?__ts=1790934006452","organization":{"name":null,"url":null},"description":"Billets de concerts, festivals, open air, club & raves\nImport quotidien du catalogue Shotgun.","official":false,"title":"Shotgun","slug":"shotgun","url":"https://shotgun.live/fr","_agg":"eyJ1aWQiOjk5Njk2MDgsInRpdGxlIjoiU2hvdGd1biIsImltYWdlIjoiaHR0cHM6Ly9pbWcub3BlbmFnZW5kYS5jb20vbWFpbi8zNDc2Mjg4ZjExMGQ0MGVlYWM1ZTkxNzhjNGRhNThmOC5mdWxsLmltYWdlLmpwZz9fX3RzPTE3OTA5MzQwMDY0NTIiLCJ1cmwiOiJodHRwczovL3Nob3RndW4ubGl2ZS9mciIsInNsdWciOiJzaG90Z3VuIn0="},"description":"Tandis que toute la ville piétinera dans les rues de la Presqu'île, viens danser sur le Love Boat ! Nous remettons à l'eau notre mythique embarcation festive pour 2 croisières de 2h riches en bon…","title":"Love Boat - F
