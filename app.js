@@ -1460,36 +1460,6 @@ const SEED_EVENTS = [
     description: "Concert hommage à Dire Straits, au Zénith de Toulon."
   },
   {
-    id: "toulon-grand-corps-malade-2027-12",
-    scene: "musique",
-    city: "toulon",
-    category: "Musique",
-    title: "Grand Corps Malade",
-    date: "2027-12-02",
-    time: "20:00",
-    place: "Zénith Toulon, Toulon",
-    lat: 43.128904,
-    lng: 5.929697,
-    price: "Payant",
-    thumb: "",
-    description: "Concert de Grand Corps Malade, au Zénith de Toulon."
-  },
-  {
-    id: "grenoble-david-hallyday-2026-12",
-    scene: "musique",
-    city: "grenoble",
-    category: "Musique",
-    title: "David Hallyday — Requiem pour un fou",
-    date: "2026-12-06",
-    time: "18:00",
-    place: "Summum, Grenoble",
-    lat: 45.156882,
-    lng: 5.735158,
-    price: "Payant",
-    thumb: "",
-    description: "Concert de David Hallyday, au Summum de Grenoble."
-  },
-  {
     id: "grenoble-sarah-schwab-2027-03",
     scene: "spectacle",
     city: "grenoble",
@@ -1618,8 +1588,8 @@ const SEED_EVENTS = [
     date: "2026-12-18",
     time: "20:00",
     place: "Halle Tony Garnier, Lyon",
-    lat: 45.7640,
-    lng: 4.8357,
+    lat: 45.7299,
+    lng: 4.8276,
     price: "Payant",
     thumb: "",
     description: "Concert symphonique Disney, à la Halle Tony Garnier de Lyon."
@@ -1633,8 +1603,8 @@ const SEED_EVENTS = [
     date: "2027-01-08",
     time: "20:00",
     place: "Halle Tony Garnier, Lyon",
-    lat: 45.7640,
-    lng: 4.8357,
+    lat: 45.7299,
+    lng: 4.8276,
     price: "Payant",
     thumb: "",
     description: "Concert hommage à Jean-Jacques Goldman, à la Halle Tony Garnier de Lyon."
