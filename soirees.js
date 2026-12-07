@@ -63,6 +63,8 @@
     var m = String(s.message || "").trim().slice(0, MAX_MESSAGE);
     return m ? '<div class="so-msg"><small>💬 Le mot de ' + esc(s.ownerName || "l'organisateur") + '</small>' + esc(m) + '</div>' : "";
   }
+  // Mesure Analytics (Firebase Analytics, comme le reste du site) ; ne bloque jamais l'appli.
+  function track(n, p) { try { if (T().track) return T().track(n, p || {}); if (typeof analytics !== "undefined" && analytics && analytics.logEvent) analytics.logEvent(n, p || {}); } catch (e) {} }
   function openAccount() { var m = document.getElementById("account-modal"); if (m) m.classList.remove("hidden"); }
 
   // ---- générateur de QR code (qrcode-generator 1.4.4, licence MIT, © Kazuhiko Arase) ----
@@ -277,7 +279,11 @@
         fr.appendChild(row);
       });
     }
+    // Identifiant choisi une fois pour tout le formulaire : si l'envoi est relancé (double appui,
+    // réseau coupé puis nouvel essai), c'est le même événement qui est réécrit, jamais un deuxième.
+    var id = newId(), sending = false;
     r.querySelector("#so-go").onclick = async function () {
+      if (sending) return;
       var name = r.querySelector("#so-name").value.trim();
       var date = r.querySelector("#so-date").value;
       var place = r.querySelector("#so-place").value.trim();
@@ -290,15 +296,15 @@
       var members = [u.uid];
       r.querySelectorAll("#so-fr input:checked").forEach(function (c) { if (members.indexOf(c.value) < 0) members.push(c.value); });
       if (members.length > MAX_MEMBERS) { toast("50 personnes maximum par événement."); return; }
-      var btn = r.querySelector("#so-go"); btn.disabled = true; btn.textContent = "Création…";
-      var id = newId();
+      var btn = r.querySelector("#so-go"); btn.disabled = true; btn.textContent = "Création…"; sending = true;
       var data = { ownerUid: u.uid, ownerName: myName(), name: name, date: date, place: place, members: members, createdAt: Date.now() };
       if (time) data.time = time;          // champs ajoutés seulement s'ils sont remplis
       if (message) data.message = message;
       try {
         await DB().collection("soirees").doc(id).set(data);
+        track("evenement_cree", { invites: members.length - 1, heure: time ? 1 : 0, lieu: place ? 1 : 0 });
         albumScreen(id, true);
-      } catch (e) { console.error(e); btn.disabled = false; btn.textContent = "Créer l'événement"; toast("Création impossible pour le moment."); }
+      } catch (e) { console.error(e); sending = false; btn.disabled = false; btn.textContent = "Créer l'événement"; toast("Création impossible pour le moment."); }
     };
   }
 
