@@ -65,7 +65,10 @@
         chain = chain.then(function () {
           var s = sd.data(), sref = sd.ref;
           var others = (s.members || []).filter(function (m) { return m !== uid; });
-          return sref.collection("photos").get().then(function (ps) {
+          // Sa réponse (oui / peut-être / non + prénom) est effacée avant qu'il quitte l'événement.
+          return sref.collection("reponses").doc(uid).delete().catch(function (e) {
+            failures.push("soirée réponse : " + (e && e.code || e));
+          }).then(function () { return sref.collection("photos").get(); }).then(function (ps) {
             var jobs = [];
             ps.forEach(function (pd) {
               var d = pd.data();
