@@ -128,6 +128,7 @@
     "#wz-so .so-btn.alt{background:#fff;color:#14213D;border:2px solid #14213D}",
     "#wz-so .so-btn[disabled]{opacity:.55}",
     "#wz-so .so-card{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;border-radius:18px;padding:16px;margin-bottom:10px;color:#fff;background:linear-gradient(135deg,#14213D,#2C3E6B);cursor:pointer;font:inherit}",
+    "#wz-so .so-card.past{background:linear-gradient(135deg,#4B5563,#6B7280)}",
     "#wz-so .so-card b{display:block;font-size:18px}#wz-so .so-card span{font-size:13px;opacity:.85}",
     "#wz-so .so-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:700;font-size:15px}",
     "#wz-so .so-row input{width:22px;height:22px;accent-color:#E8604C;margin-left:auto}",
@@ -249,6 +250,28 @@
   }
 
   // ---- liste des soirées ----
+  function todayIso() {
+    var t = new Date();
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  }
+  // Classement selon la date de l'événement (jour local) : aujourd'hui compte encore dans « À venir ».
+  function splitByDate(arr) {
+    var today = todayIso(), coming = [], past = [];
+    arr.forEach(function (s) { (String(s.date || "") < today ? past : coming).push(s); });
+    coming.sort(function (a, b) { return (String(a.date || "") + (a.time || "")).localeCompare(String(b.date || "") + (b.time || "")); });
+    past.sort(function (a, b) { return (String(b.date || "") + (b.time || "")).localeCompare(String(a.date || "") + (a.time || "")); });
+    return { coming: coming, past: past };
+  }
+  function listCard(s, isPast) {
+    var b = document.createElement("button"); b.className = "so-card" + (isPast ? " past" : "");
+    b.innerHTML = "<b>" + esc(s.name) + "</b><span>" + whenWhere(s, false) + " · " + (s.members ? s.members.length : 1) + " personne" + ((s.members && s.members.length > 1) ? "s" : "") + '<span class="so-come"></span></span>';
+    b.onclick = function () { albumScreen(s.id); };
+    // Nombre de personnes qui viennent, ajouté dès que les réponses sont chargées (rien si indisponible).
+    loadReponses(s.id).then(function (reps) {
+      var el = b.querySelector(".so-come"); if (el) el.textContent = " · ✅ " + nVient(tally(s, reps).oui.length);
+    }).catch(function (e) { console.warn("Réponses indisponibles :", e && e.code || e); });
+    return b;
+  }
   async function listScreen() {
     if (!realUser()) { toast("Connecte-toi pour créer ou rejoindre un événement."); askLogin("list"); return; }
     var r = frame("Mes événements", closeAll,
@@ -258,18 +281,22 @@
     try {
       var snap = await DB().collection("soirees").where("members", "array-contains", realUser().uid).get();
       var arr = snap.docs.map(function (d) { var x = d.data(); x.id = d.id; return x; });
-      arr.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
-      if (!arr.length) { box.innerHTML = "Aucun événement pour l'instant.<br>Crée le premier et invite tes amis !"; return; }
+      if (!arr.length) {
+        // Compte sans événement : un texte d'accueil et le bouton juste en dessous.
+        r.querySelector("#so-new").style.display = "none";
+        box.innerHTML = "Pas encore d'événement. Crée le premier et invite tes amis." +
+          '<button class="so-btn" id="so-new2">＋ Créer un événement</button>';
+        box.querySelector("#so-new2").onclick = createScreen;
+        return;
+      }
+      // À venir (le plus proche d'abord) puis Passés (le plus récent d'abord), d'après la date de l'événement.
+      var parts = splitByDate(arr);
       box.className = ""; box.innerHTML = "";
-      arr.forEach(function (s) {
-        var b = document.createElement("button"); b.className = "so-card";
-        b.innerHTML = "<b>" + esc(s.name) + "</b><span>" + whenWhere(s, false) + " · " + (s.members ? s.members.length : 1) + " personne" + ((s.members && s.members.length > 1) ? "s" : "") + '<span class="so-come"></span></span>';
-        b.onclick = function () { albumScreen(s.id); };
-        box.appendChild(b);
-        // Nombre de personnes qui viennent, ajouté dès que les réponses sont chargées (rien si indisponible).
-        loadReponses(s.id).then(function (reps) {
-          var el = b.querySelector(".so-come"); if (el) el.textContent = " · ✅ " + nVient(tally(s, reps).oui.length);
-        }).catch(function (e) { console.warn("Réponses indisponibles :", e && e.code || e); });
+      [["À venir", parts.coming], ["Passés", parts.past]].forEach(function (sec) {
+        if (!sec[1].length) return;
+        var h = document.createElement("div"); h.className = "so-lab"; h.textContent = sec[0];
+        box.appendChild(h);
+        sec[1].forEach(function (s) { box.appendChild(listCard(s, sec[1] === parts.past)); });
       });
     } catch (e) { console.error(e); box.textContent = "Impossible de charger tes événements pour l'instant."; }
   }
