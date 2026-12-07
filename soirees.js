@@ -273,7 +273,7 @@
     return b;
   }
   async function listScreen() {
-    if (!realUser()) { toast("Connecte-toi pour créer ou rejoindre un événement."); askLogin("list"); return; }
+    if (!realUser()) { askLogin("list"); return; } // la fenêtre de connexion dit elle-même pourquoi
     var r = frame("Mes événements", closeAll,
       '<button class="so-btn" id="so-new" style="margin-top:0">＋ Créer un événement</button><div id="so-list" class="so-empty">Chargement…</div>');
     r.querySelector("#so-new").onclick = createScreen;
