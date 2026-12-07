@@ -645,7 +645,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       if (!host || document.getElementById("wz-publink")) return;
       var b = document.createElement("button");
       b.type = "button"; b.id = "wz-publink";
-      b.textContent = "➕ Proposer un événement";
+      b.textContent = "➕ Suggérer un événement au site";
       b.addEventListener("click", function () { try { showView("publish"); } catch (e) {} });
       host.appendChild(b);
     } catch (e) {}

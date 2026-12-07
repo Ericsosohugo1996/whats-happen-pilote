@@ -161,7 +161,7 @@
     var q = QRLIB(0, "M"); q.addData(text); q.make();
     var n = q.getModuleCount(), m = 4, size = n + 2 * m, d = "";
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges" role="img" aria-label="QR code de la soirée"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges" role="img" aria-label="QR code de l\'événement"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
   }
   function qrScreen(s) {
     addCss();
@@ -173,7 +173,7 @@
       '<div class="q-t">' + esc(s.name) + '</div>' +
       '<div class="q-s">' + whenWhere(s, true) + '</div>' +
       '<div class="q-c">' + svg + '</div>' +
-      '<div class="q-h">Scanne pour rejoindre la soirée 📸</div>' +
+      '<div class="q-h">Scanne pour rejoindre l\'événement 📸</div>' +
       '<div class="q-l">' + esc(link) + '</div>' +
       '<div class="q-b"><button class="p" id="q-print">🖨️ Imprimer</button><button id="q-close">Fermer</button></div>';
     document.body.appendChild(o);
@@ -213,16 +213,16 @@
   var openAfterLogin = false;
   // ---- liste des soirées ----
   async function listScreen() {
-    if (!realUser()) { openAfterLogin = true; toast("Connecte-toi pour créer ou rejoindre une soirée."); openAccount(); return; }
-    var r = frame("Mes soirées", closeAll,
-      '<button class="so-btn" id="so-new" style="margin-top:0">＋ Créer une soirée</button><div id="so-list" class="so-empty">Chargement…</div>');
+    if (!realUser()) { openAfterLogin = true; toast("Connecte-toi pour créer ou rejoindre un événement."); openAccount(); return; }
+    var r = frame("Mes événements", closeAll,
+      '<button class="so-btn" id="so-new" style="margin-top:0">＋ Créer un événement</button><div id="so-list" class="so-empty">Chargement…</div>');
     r.querySelector("#so-new").onclick = createScreen;
     var box = r.querySelector("#so-list");
     try {
       var snap = await DB().collection("soirees").where("members", "array-contains", realUser().uid).get();
       var arr = snap.docs.map(function (d) { var x = d.data(); x.id = d.id; return x; });
       arr.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
-      if (!arr.length) { box.innerHTML = "Aucune soirée pour l'instant.<br>Crée la première et invite tes amis !"; return; }
+      if (!arr.length) { box.innerHTML = "Aucun événement pour l'instant.<br>Crée le premier et invite tes amis !"; return; }
       box.className = ""; box.innerHTML = "";
       arr.forEach(function (s) {
         var b = document.createElement("button"); b.className = "so-card";
@@ -234,7 +234,7 @@
           var el = b.querySelector(".so-come"); if (el) el.textContent = " · ✅ " + nVient(tally(s, reps).oui.length);
         }).catch(function (e) { console.warn("Réponses indisponibles :", e && e.code || e); });
       });
-    } catch (e) { console.error(e); box.textContent = "Impossible de charger tes soirées pour l'instant."; }
+    } catch (e) { console.error(e); box.textContent = "Impossible de charger tes événements pour l'instant."; }
   }
 
   // ---- création + invitation ----
@@ -250,15 +250,15 @@
   async function createScreen() {
     var u = realUser(); if (!u) return;
     var today = new Date(); var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    var r = frame("Nouvelle soirée", listScreen,
+    var r = frame("Nouvel événement", listScreen,
       '<div class="so-lab">Nom</div><input type="text" id="so-name" maxlength="60" placeholder="Anniversaire de Léa">' +
       '<div class="so-lab">Date</div><input type="date" id="so-date" value="' + iso + '">' +
       '<div class="so-lab">Heure de rendez-vous (facultatif)</div>' + timeSelectHtml() + '' +
       '<div class="so-lab">Lieu (facultatif)</div><input type="text" id="so-place" maxlength="80" placeholder="Chez Léa, Paris 11e">' +
-      '<div class="so-lab">Petit message pour tes invités (facultatif)</div><textarea id="so-message" maxlength="' + MAX_MESSAGE + '" rows="3" placeholder="Ramène ta bonne humeur et un truc à grignoter !"></textarea><div class="so-count"><span>👀 Visible par toute personne qui a le lien de la soirée</span><span id="so-count">0 / ' + MAX_MESSAGE + '</span></div>' +
+      '<div class="so-lab">Petit message pour tes invités (facultatif)</div><textarea id="so-message" maxlength="' + MAX_MESSAGE + '" rows="3" placeholder="Ramène ta bonne humeur et un truc à grignoter !"></textarea><div class="so-count"><span>👀 Visible par toute personne qui a le lien de l\'événement</span><span id="so-count">0 / ' + MAX_MESSAGE + '</span></div>' +
       '<div class="so-lab">Tes amis sur Whazup</div><div id="so-fr"><div class="so-note">Chargement…</div></div>' +
       '<div class="so-note">🔒 Toute personne qui a le lien peut voir l\'album. Ne le partage qu\'avec tes invités.</div>' +
-      '<button class="so-btn" id="so-go">Créer la soirée</button>');
+      '<button class="so-btn" id="so-go">Créer l\'événement</button>');
     var msgBox = r.querySelector("#so-message"), msgCount = r.querySelector("#so-count");
     msgBox.oninput = function () {
       if (msgBox.value.length > MAX_MESSAGE) msgBox.value = msgBox.value.slice(0, MAX_MESSAGE);
@@ -267,7 +267,7 @@
     var friends = [];
     try { friends = (window.__loadFriendsList ? await window.__loadFriendsList() : []) || []; } catch (e) {}
     var fr = r.querySelector("#so-fr");
-    if (!friends.length) fr.innerHTML = '<div class="so-note">Tu n\'as pas encore d\'amis sur Whazup : crée la soirée, puis envoie-leur le lien d\'invitation.</div>';
+    if (!friends.length) fr.innerHTML = '<div class="so-note">Tu n\'as pas encore d\'amis sur Whazup : crée l\'événement, puis envoie-leur le lien d\'invitation.</div>';
     else {
       fr.innerHTML = "";
       friends.forEach(function (f) {
@@ -285,11 +285,11 @@
       var time = hour ? hour + ":" + (min || "00") : "";
       if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) { toast("L'heure n'est pas valide : choisis-la à nouveau."); return; }
       var message = r.querySelector("#so-message").value.trim().slice(0, MAX_MESSAGE);
-      if (!name) { toast("Donne un nom à la soirée."); return; }
-      if (!date) { toast("Choisis la date de la soirée."); return; }
+      if (!name) { toast("Donne un nom à l'événement."); return; }
+      if (!date) { toast("Choisis la date de l'événement."); return; }
       var members = [u.uid];
       r.querySelectorAll("#so-fr input:checked").forEach(function (c) { if (members.indexOf(c.value) < 0) members.push(c.value); });
-      if (members.length > MAX_MEMBERS) { toast("50 personnes maximum par soirée."); return; }
+      if (members.length > MAX_MEMBERS) { toast("50 personnes maximum par événement."); return; }
       var btn = r.querySelector("#so-go"); btn.disabled = true; btn.textContent = "Création…";
       var id = newId();
       var data = { ownerUid: u.uid, ownerName: myName(), name: name, date: date, place: place, members: members, createdAt: Date.now() };
@@ -298,14 +298,14 @@
       try {
         await DB().collection("soirees").doc(id).set(data);
         albumScreen(id, true);
-      } catch (e) { console.error(e); btn.disabled = false; btn.textContent = "Créer la soirée"; toast("Création impossible pour le moment."); }
+      } catch (e) { console.error(e); btn.disabled = false; btn.textContent = "Créer l'événement"; toast("Création impossible pour le moment."); }
     };
   }
 
   async function shareInvite(s) {
     var url = LINK + s.id;
-    var text = "Rejoins la soirée « " + s.name + " » sur Whazup pour voir et partager les photos : " + url;
-    try { if (navigator.share) { await navigator.share({ title: "Soirée " + s.name, text: "Rejoins la soirée « " + s.name + " » sur Whazup pour voir et partager les photos.", url: url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    var text = "Rejoins l'événement « " + s.name + " » sur Whazup pour voir et partager les photos : " + url;
+    try { if (navigator.share) { await navigator.share({ title: "Événement " + s.name, text: "Rejoins l'événement « " + s.name + " » sur Whazup pour voir et partager les photos.", url: url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
     try { await navigator.clipboard.writeText(text); toast("✓ Lien d'invitation copié."); }
     catch (e) { try { prompt("Copie ce lien d'invitation :", url); } catch (x) {} }
   }
@@ -325,14 +325,14 @@
   // ---- album ----
   async function albumScreen(id, justCreated) {
     var u = realUser(); if (!u) { listScreen(); return; }
-    var r = frame("Soirée", listScreen, '<div class="so-empty">Chargement…</div>');
+    var r = frame("Événement", listScreen, '<div class="so-empty">Chargement…</div>');
     var s;
     try {
       var d = await DB().collection("soirees").doc(id).get();
-      if (!d.exists) { toast("Cette soirée n'existe plus."); return listScreen(); }
+      if (!d.exists) { toast("Cet événement n'existe plus."); return listScreen(); }
       s = d.data(); s.id = id;
-    } catch (e) { console.error(e); toast("Impossible d'ouvrir la soirée."); return listScreen(); }
-    if ((s.members || []).indexOf(u.uid) < 0) { toast("Tu n'as pas accès à cette soirée."); return listScreen(); }
+    } catch (e) { console.error(e); toast("Impossible d'ouvrir l'événement."); return listScreen(); }
+    if ((s.members || []).indexOf(u.uid) < 0) { toast("Tu n'as pas accès à cet événement."); return listScreen(); }
 
     var photos = [], tab = "all";
     async function load() {
@@ -404,7 +404,7 @@
         '<input type="file" id="so-file" accept="image/*" multiple style="display:none">' +
         '<button class="so-btn" id="so-add">📸 Ajouter mes photos</button>' +
         '<div class="so-note" id="so-msg"></div>' +
-        (isOwner ? '<div style="text-align:center"><button class="so-link" id="so-del">Supprimer cette soirée</button></div>' : "");
+        (isOwner ? '<div style="text-align:center"><button class="so-link" id="so-del">Supprimer cet événement</button></div>' : "");
       var rr = frame(s.name, listScreen, html);
       rr.querySelector("#so-inv").onclick = function () { shareInvite(s); };
       rr.querySelector("#so-qr").onclick = function () { qrScreen(s); };
@@ -430,7 +430,7 @@
       if (!files.length) return;
       var have = photos.filter(function (p) { return p.ownerUid === u.uid; }).length;
       var room = MAX_PHOTOS - have;
-      if (room <= 0) { toast("Tu as déjà ajouté " + MAX_PHOTOS + " photos à cette soirée."); return; }
+      if (room <= 0) { toast("Tu as déjà ajouté " + MAX_PHOTOS + " photos à cet événement."); return; }
       if (files.length > room) { files = files.slice(0, room); toast("Seulement " + room + " photo" + (room > 1 ? "s" : "") + " de plus possible" + (room > 1 ? "s" : "") + " (30 maximum par personne)."); }
       var msg = rr.querySelector("#so-msg"), ok = 0;
       for (var i = 0; i < files.length; i++) {
@@ -458,15 +458,15 @@
       v.querySelector("#v-x").onclick = function () { v.remove(); };
       var rp = v.querySelector("#v-r");
       if (rp) rp.onclick = function () {   // signalement : e-mail pré-rempli vers l'éditeur (App Store 1.2 : pouvoir signaler un contenu)
-        var sub = "Signalement Whazup : photo de soirée";
-        var body = "Bonjour,\n\nJe souhaite signaler une photo dans une soirée partagée.\n" +
-          "Soirée : " + (s.name || "") + "\nIdentifiant de la soirée : " + id + "\nIdentifiant de la photo : " + (p._id || "") + "\n\n" +
+        var sub = "Signalement Whazup : photo d'événement";
+        var body = "Bonjour,\n\nJe souhaite signaler une photo dans un événement partagé.\n" +
+          "Événement : " + (s.name || "") + "\nIdentifiant de l'événement : " + id + "\nIdentifiant de la photo : " + (p._id || "") + "\n\n" +
           "Motif (contenu inapproprié, photo de moi sans mon accord, autre) :\n\n";
         location.href = "mailto:whazup.contact@gmail.com?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
       };
       var d = v.querySelector("#v-d");
       if (d) d.onclick = async function () {
-        if (!confirm("Supprimer cette photo de la soirée ?")) return;
+        if (!confirm("Supprimer cette photo de l'événement ?")) return;
         try {
           await DB().collection("soirees").doc(id).collection("photos").doc(p._id).delete();
           var fileOk = await deleteFile(p.photoUrl);
@@ -476,7 +476,7 @@
       };
     }
     async function removeAlbum() {
-      if (!confirm("Supprimer la soirée « " + s.name + " » et toutes ses photos pour tout le monde ?")) return;
+      if (!confirm("Supprimer l'événement « " + s.name + " » et toutes ses photos pour tout le monde ?")) return;
       var fileFails = 0;
       try {
         for (var i = 0; i < photos.length; i++) {
@@ -485,17 +485,17 @@
         }
         await DB().collection("soirees").doc(id).delete();
         listScreen();
-        if (fileFails) toast("Soirée supprimée, mais " + fileFails + " fichier" + (fileFails > 1 ? "s photo n'ont" : " photo n'a") + " pas pu être effacé" + (fileFails > 1 ? "s" : "") + ". Écris-nous à whazup.contact@gmail.com pour qu'on s'en occupe.", 9000);
-        else toast("Soirée supprimée.");
+        if (fileFails) toast("Événement supprimé, mais " + fileFails + " fichier" + (fileFails > 1 ? "s photo n'ont" : " photo n'a") + " pas pu être effacé" + (fileFails > 1 ? "s" : "") + ". Écris-nous à whazup.contact@gmail.com pour qu'on s'en occupe.", 9000);
+        else toast("Événement supprimé.");
       } catch (e) {
         console.error(e);
         try { await load(); draw(); } catch (x) {}
-        toast("Suppression impossible : la soirée n'a été que partiellement supprimée. Réessaie dans un instant.", 6000);
+        toast("Suppression impossible : l'événement n'a été que partiellement supprimé. Réessaie dans un instant.", 6000);
       }
     }
     draw();
     if (justCreated) {
-      toast("✓ Soirée créée. Invite maintenant les personnes qui n'ont pas Whazup.");
+      toast("✓ Événement créé. Invite maintenant les personnes qui n'ont pas Whazup.");
     }
   }
 
@@ -527,7 +527,7 @@
   }
   // Bloc « ouvre ce lien dans Safari ou Chrome » + bouton « Copier le lien ».
   function openElsewhereHtml(id) {
-    return '<div class="so-warn"><b>Ouvre ce lien dans Safari ou Chrome pour rejoindre la soirée</b>' +
+    return '<div class="so-warn"><b>Ouvre ce lien dans Safari ou Chrome pour rejoindre l\'événement</b>' +
       'Copie le lien ci-dessous, puis colle-le dans Safari ou Chrome.' +
       '<span class="so-url">' + esc(LINK + id) + '</span>' +
       '<button class="so-btn alt" id="so-copylink" style="margin-top:10px">📋 Copier le lien</button></div>';
@@ -539,14 +539,14 @@
       catch (e) { try { prompt("Copie ce lien, puis colle-le dans Safari ou Chrome :", LINK + id); } catch (x) {} }
     };
   }
-  var INSTALL_NOTE = '<div class="so-note">📲 Si tu installes Whazup, rouvre ensuite le lien de la soirée pour la retrouver.</div>';
+  var INSTALL_NOTE = '<div class="so-note">📲 Si tu installes Whazup, rouvre ensuite le lien de l\'événement pour le retrouver.</div>';
 
   // Écran de secours : la connexion (anonyme ou Google) ou la lecture de la soirée a échoué.
   // L'invité ne doit jamais rester devant un écran vide.
   function fallbackScreen(id) {
     id = id || pendingId(); if (!id) return;
     var r = frame("Tu es invité(e) 🎉", closeAll,
-      '<div class="so-empty" style="padding:10px 0 0">On n\'arrive pas à ouvrir la soirée ici.</div>' +
+      '<div class="so-empty" style="padding:10px 0 0">On n\'arrive pas à ouvrir l\'événement ici.</div>' +
       openElsewhereHtml(id) +
       '<button class="so-btn" id="so-login">Me connecter ou créer mon compte</button>' +
       INSTALL_NOTE);
@@ -569,7 +569,7 @@
     handling = true;
     try {
       var ref = DB().collection("soirees").doc(id), d = await ref.get();
-      if (!d.exists) { clearPending(); toast("Cette soirée n'existe plus."); return; }
+      if (!d.exists) { clearPending(); toast("Cet événement n'existe plus."); return; }
       var s = d.data(); s.id = id;
       var u = realUser();
       if (!u) {
@@ -585,9 +585,9 @@
         return;
       }
       if ((s.members || []).indexOf(u.uid) < 0) {
-        if ((s.members || []).length >= MAX_MEMBERS) { clearPending(); toast("Cette soirée est complète."); return; }
+        if ((s.members || []).length >= MAX_MEMBERS) { clearPending(); toast("Cet événement est complet."); return; }
         await ref.update({ members: FV().arrayUnion(u.uid) });
-        toast("✓ Tu as rejoint la soirée « " + s.name + " »");
+        toast("✓ Tu as rejoint l'événement « " + s.name + " »");
       }
       clearPending();
       fails = 0;
@@ -597,7 +597,7 @@
       // Nouvel essai plus tard (2 s, 4 s, 8 s… jusqu'à 1 min), sans perdre l'invitation.
       fails++; nextTry = Date.now() + Math.min(60000, 1000 * Math.pow(2, fails));
       if (!realUser()) fallbackScreen(id);
-      else if (fails === 1 || fails % 5 === 0) toast("Impossible de rejoindre la soirée pour le moment. Nouvel essai automatique…");
+      else if (fails === 1 || fails % 5 === 0) toast("Impossible de rejoindre l'événement pour le moment. Nouvel essai automatique…");
     }
     finally { handling = false; }
   }
@@ -610,7 +610,7 @@
     if (!tabs) return;
     addCss();
     var b = document.createElement("button"); b.id = "wz-so-entry"; b.type = "button";
-    b.innerHTML = "<span>🎉</span><span>Mes soirées partagées</span><span style=\"margin-left:auto\">›</span>";
+    b.innerHTML = "<span>🎉</span><span>Mes événements</span><span style=\"margin-left:auto\">›</span>";
     b.onclick = listScreen;
     tabs.parentNode.insertBefore(b, tabs);
   }
