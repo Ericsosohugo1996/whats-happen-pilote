@@ -177,7 +177,7 @@
     "#wz-so-past .sp-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}",
     "#wz-so-past .sp-c{flex:0 0 auto;max-width:200px;text-align:left;border:1.5px solid #E5E7EB;background:#fff;color:#14213D;border-radius:14px;padding:10px 12px;font-family:inherit;cursor:pointer}",
     "#wz-so-past .sp-c b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wz-so-past .sp-c small{display:block;font-size:12px;color:#6B7280;margin-top:2px}",
-    "#wz-so-hier{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:9000;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#14213D;color:#fff;border-radius:16px;padding:12px 12px 12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.28);font:700 14px/1.35 system-ui,sans-serif}",
+    "#wz-so-hier{position:fixed;left:12px;right:12px;top:calc(66px + env(safe-area-inset-top,0px));z-index:9000;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#14213D;color:#fff;border-radius:16px;padding:12px 12px 12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.28);font:700 14px/1.35 system-ui,sans-serif}",
     "#wz-so-hier .sh-t{flex:1;min-width:0;cursor:pointer}#wz-so-hier .sh-t small{display:block;font-weight:600;opacity:.75;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     "#wz-so-hier .sh-go{flex:none;border:0;background:#E8604C;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}",
     "#wz-so-hier .sh-x{flex:none;border:0;background:none;color:#fff;opacity:.7;font-size:18px;padding:4px 6px;cursor:pointer}",
@@ -749,17 +749,29 @@
     loadMine().then(function (arr) {
       var y = yesterdayIso(), seen = hierSeen();
       var s = arr.filter(function (x) { return x.date === y && seen.indexOf(x.id) < 0; })[0];
-      if (!s || document.getElementById("wz-so-hier")) return;
-      addCss();
-      var b = document.createElement("div"); b.id = "wz-so-hier"; b.setAttribute("role", "status");
-      b.innerHTML = '<div class="sh-t">Ton événement d\'hier : ajoute les photos à l\'album !<small>' + esc(s.name) + '</small></div>' +
-        '<button type="button" class="sh-go">📸 Album</button><button type="button" class="sh-x" aria-label="Fermer">✕</button>';
-      document.body.appendChild(b);
-      function open() { markHier(s.id); b.remove(); albumScreen(s.id); }
-      b.querySelector(".sh-t").onclick = open;
-      b.querySelector(".sh-go").onclick = open;
-      b.querySelector(".sh-x").onclick = function () { markHier(s.id); b.remove(); };
+      if (!s) return;
+      showHier(s, 0);
     }).catch(function (e) { hierChecked = false; console.warn("Événement d'hier indisponible :", e && e.code || e); });
+  }
+  // Pas par-dessus une autre bulle (aide « Tu y étais ? », fenêtre de connexion, écran ouvert) : on attend qu'elle parte.
+  function showHier(s, tries) {
+    if (document.getElementById("wz-so-hier")) return;
+    var am = document.getElementById("account-modal");
+    var tipPending = false; // bulle d'aide de carnet-promo.js pas encore vue (elle ne s'affiche qu'une fois)
+    try { tipPending = !localStorage.getItem("wz-tip-photo") && tries < 20; } catch (e) {}
+    if (tipPending || document.getElementById("wz-tip") || document.getElementById("wz-so") || (am && !am.classList.contains("hidden"))) {
+      if (tries < 40) setTimeout(function () { showHier(s, tries + 1); }, 1500);
+      return;
+    }
+    addCss();
+    var b = document.createElement("div"); b.id = "wz-so-hier"; b.setAttribute("role", "status");
+    b.innerHTML = '<div class="sh-t">Ton événement d\'hier : ajoute les photos à l\'album !<small>' + esc(s.name) + '</small></div>' +
+      '<button type="button" class="sh-go">📸 Album</button><button type="button" class="sh-x" aria-label="Fermer">✕</button>';
+    document.body.appendChild(b);
+    function open() { markHier(s.id); b.remove(); albumScreen(s.id); }
+    b.querySelector(".sh-t").onclick = open;
+    b.querySelector(".sh-go").onclick = open;
+    b.querySelector(".sh-x").onclick = function () { markHier(s.id); b.remove(); };
   }
 
   // Tant qu'une invitation attend, on vérifie chaque seconde si la personne s'est connectée
