@@ -132,6 +132,8 @@
     "#wz-so .so-card b{display:block;font-size:18px}#wz-so .so-card span{font-size:13px;opacity:.85}",
     "#wz-so .so-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:700;font-size:15px}",
     "#wz-so .so-row input{width:22px;height:22px;accent-color:#E8604C;margin-left:auto}",
+    // Formulaire « Nouvel événement » : la flèche ↑ cachait la case de l'ami placé à sa hauteur.
+    "body:has(#wz-so #so-fr) #wz-top{display:none!important}",
     "#wz-so textarea{resize:vertical;min-height:84px;line-height:1.4}",
     "#wz-so .so-count{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#6B7280;margin-top:4px}",
     "#wz-so .so-count #so-count{flex:none;white-space:nowrap}",
