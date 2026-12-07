@@ -172,6 +172,15 @@
     "#wz-so-v button.del{background:#E8604C;color:#fff}",
     "#account-modal{z-index:100002!important}",
     "#wz-so-toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:88vw;z-index:100003;background:#14213D;color:#fff;font:700 14px/1.35 system-ui,sans-serif;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none;text-align:center}",
+    "#wz-so-past{margin:0 0 14px}#souvenirs-screen.wz-soir-on #wz-so-past{display:none}",
+    "#wz-so-past .sp-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin:0 0 8px}",
+    "#wz-so-past .sp-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}",
+    "#wz-so-past .sp-c{flex:0 0 auto;max-width:200px;text-align:left;border:1.5px solid #E5E7EB;background:#fff;color:#14213D;border-radius:14px;padding:10px 12px;font-family:inherit;cursor:pointer}",
+    "#wz-so-past .sp-c b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wz-so-past .sp-c small{display:block;font-size:12px;color:#6B7280;margin-top:2px}",
+    "#wz-so-hier{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:9000;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#14213D;color:#fff;border-radius:16px;padding:12px 12px 12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.28);font:700 14px/1.35 system-ui,sans-serif}",
+    "#wz-so-hier .sh-t{flex:1;min-width:0;cursor:pointer}#wz-so-hier .sh-t small{display:block;font-weight:600;opacity:.75;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    "#wz-so-hier .sh-go{flex:none;border:0;background:#E8604C;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}",
+    "#wz-so-hier .sh-x{flex:none;border:0;background:none;color:#fff;opacity:.7;font-size:18px;padding:4px 6px;cursor:pointer}",
     "#wz-so-entry{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:1.5px solid #E8604C;background:#FCEAE7;color:#C64A38;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}"
   ].join("\n");
   function addCss() {
@@ -261,6 +270,20 @@
     coming.sort(function (a, b) { return (String(a.date || "") + (a.time || "")).localeCompare(String(b.date || "") + (b.time || "")); });
     past.sort(function (a, b) { return (String(b.date || "") + (b.time || "")).localeCompare(String(a.date || "") + (a.time || "")); });
     return { coming: coming, past: past };
+  }
+  // Mes événements (cache d'une minute : le carnet se redessine souvent, une seule lecture suffit).
+  var mineCache = null;
+  async function loadMine() {
+    var u = realUser(); if (!u) return [];
+    if (mineCache && mineCache.uid === u.uid && Date.now() - mineCache.t < 60000) return mineCache.list;
+    var snap = await DB().collection("soirees").where("members", "array-contains", u.uid).get();
+    var list = snap.docs.map(function (d) { var x = d.data(); x.id = d.id; return x; });
+    mineCache = { uid: u.uid, t: Date.now(), list: list };
+    return list;
+  }
+  function yesterdayIso() {
+    var t = new Date(); t.setDate(t.getDate() - 1);
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
   }
   function listCard(s, isPast) {
     var b = document.createElement("button"); b.className = "so-card" + (isPast ? " past" : "");
@@ -370,6 +393,7 @@
       if (message) data.message = message;
       try {
         await DB().collection("soirees").doc(id).set(data);
+        mineCache = null;
         track("evenement_cree", { invites: members.length - 1, heure: time ? 1 : 0, lieu: place ? 1 : 0 });
         albumScreen(id, true);
       } catch (e) { console.error(e); sending = false; btn.disabled = false; btn.textContent = "Créer l'événement"; toast("Création impossible pour le moment."); }
@@ -558,6 +582,7 @@
           if (!(await deleteFile(photos[i].photoUrl))) fileFails++;
         }
         await DB().collection("soirees").doc(id).delete();
+        mineCache = null;
         listScreen();
         if (fileFails) toast("Événement supprimé, mais " + fileFails + " fichier" + (fileFails > 1 ? "s photo n'ont" : " photo n'a") + " pas pu être effacé" + (fileFails > 1 ? "s" : "") + ". Écris-nous à whazup.contact@gmail.com pour qu'on s'en occupe.", 9000);
         else toast("Événement supprimé.");
@@ -661,6 +686,7 @@
       if ((s.members || []).indexOf(u.uid) < 0) {
         if ((s.members || []).length >= MAX_MEMBERS) { clearPending(); toast("Cet événement est complet."); return; }
         await ref.update({ members: FV().arrayUnion(u.uid) });
+        mineCache = null;
         toast("✓ Tu as rejoint l'événement « " + s.name + " »");
       }
       clearPending();
@@ -689,6 +715,53 @@
     tabs.parentNode.insertBefore(b, tabs);
   }
 
+  // ---- Mon carnet → Souvenirs : les événements passés, avec leur album ----
+  function injectPast() {
+    var scr = document.getElementById("souvenirs-screen");
+    if (!scr || scr.querySelector("#wz-so-past") || !realUser()) return;
+    var list = scr.querySelector("#souvenirs-list");
+    if (!list) return;
+    addCss();
+    var box = document.createElement("div"); box.id = "wz-so-past"; box.hidden = true;
+    list.parentNode.insertBefore(box, list);
+    loadMine().then(function (arr) {
+      var past = splitByDate(arr).past.slice(0, 12);
+      if (!past.length || !box.isConnected) return;
+      box.innerHTML = '<div class="sp-h">🎞️ Tes événements passés</div><div class="sp-row"></div>';
+      var row = box.querySelector(".sp-row");
+      past.forEach(function (s) {
+        var c = document.createElement("button"); c.type = "button"; c.className = "sp-c";
+        c.innerHTML = "<b>" + esc(s.name) + "</b><small>" + esc(fmtDate(s.date)) + "</small><small>📸 Voir l'album</small>";
+        c.onclick = function () { albumScreen(s.id); };
+        row.appendChild(c);
+      });
+      box.hidden = false;
+    }).catch(function (e) { console.warn("Événements passés indisponibles :", e && e.code || e); });
+  }
+
+  // ---- le lendemain : invitation à ajouter les photos (bannière dans l'appli) ----
+  var HIER_SEEN = "wz_so_hier_vu", hierChecked = false;
+  function hierSeen() { try { return JSON.parse(localStorage.getItem(HIER_SEEN) || "[]"); } catch (e) { return []; } }
+  function markHier(id) { try { var v = hierSeen().filter(function (x) { return x !== id; }); v.push(id); localStorage.setItem(HIER_SEEN, JSON.stringify(v.slice(-30))); } catch (e) {} }
+  function checkHier() {
+    if (hierChecked || !realUser() || pendingId()) return;
+    hierChecked = true;
+    loadMine().then(function (arr) {
+      var y = yesterdayIso(), seen = hierSeen();
+      var s = arr.filter(function (x) { return x.date === y && seen.indexOf(x.id) < 0; })[0];
+      if (!s || document.getElementById("wz-so-hier")) return;
+      addCss();
+      var b = document.createElement("div"); b.id = "wz-so-hier"; b.setAttribute("role", "status");
+      b.innerHTML = '<div class="sh-t">Ton événement d\'hier : ajoute les photos à l\'album !<small>' + esc(s.name) + '</small></div>' +
+        '<button type="button" class="sh-go">📸 Album</button><button type="button" class="sh-x" aria-label="Fermer">✕</button>';
+      document.body.appendChild(b);
+      function open() { markHier(s.id); b.remove(); albumScreen(s.id); }
+      b.querySelector(".sh-t").onclick = open;
+      b.querySelector(".sh-go").onclick = open;
+      b.querySelector(".sh-x").onclick = function () { markHier(s.id); b.remove(); };
+    }).catch(function (e) { hierChecked = false; console.warn("Événement d'hier indisponible :", e && e.code || e); });
+  }
+
   // Tant qu'une invitation attend, on vérifie chaque seconde si la personne s'est connectée
   // (pas de limite de durée : l'inscription peut prendre du temps). Sans connexion du tout
   // au bout de 10 s, on affiche l'écran de secours au lieu de laisser un écran vide.
@@ -715,11 +788,11 @@
   window.__wzSoireeStartCreate = startCreate;
   window.__wzSoireesHandlePending = handlePending;
   readParam();
-  try { new MutationObserver(inject).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  try { new MutationObserver(function () { inject(); injectPast(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   try { inject(); } catch (e) {}
   try {
     var wait = setInterval(function () {
-      try { var onChange = function () { handlePending(); afterLogin(); };
+      try { var onChange = function () { handlePending(); afterLogin(); setTimeout(checkHier, 2500); };
         AUTH().onAuthStateChanged(onChange);
         if (AUTH().onIdTokenChanged) AUTH().onIdTokenChanged(onChange); clearInterval(wait); } catch (e) {}
     }, 300);
