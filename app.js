@@ -482,6 +482,7 @@ function loadFromCloud(user){
 const TRANSLATIONS = {
   en: {
     "＋ Publier": "＋ Post",
+    "＋ Suggérer un événement": "＋ Suggest an event",
     "Publier": "Post",
     "Explorer": "Explore",
     "Favoris": "Favorites",
@@ -617,6 +618,7 @@ const TRANSLATIONS = {
   }, 
   es: {
     "＋ Publier": "＋ Publicar",
+    "＋ Suggérer un événement": "＋ Sugerir un evento",
     "Publier": "Publicar",
     "Explorer": "Explorar",
     "Favoris": "Favoritos",
@@ -736,6 +738,7 @@ const TRANSLATIONS = {
   },
   de: {
     "＋ Publier": "＋ Veröffentlichen",
+    "＋ Suggérer un événement": "＋ Event vorschlagen",
     "Publier": "Veröffentlichen",
     "Explorer": "Entdecken",
     "Favoris": "Favoriten",
@@ -855,6 +858,7 @@ const TRANSLATIONS = {
   },
   it: {  
     "＋ Publier": "＋ Pubblica",
+    "＋ Suggérer un événement": "＋ Suggerisci un evento",
     "Publier": "Pubblica",
     "Explorer": "Esplora",
     "Favoris": "Preferiti",
@@ -974,6 +978,7 @@ const TRANSLATIONS = {
   },
   ja: {
     "＋ Publier": "＋ 投稿",
+    "＋ Suggérer un événement": "＋ イベントを提案",
     "Publier": "投稿",
     "Explorer": "探す",
     "Favoris": "お気に入り",
@@ -1093,6 +1098,7 @@ const TRANSLATIONS = {
   },
   zh: {
     "＋ Publier": "＋ 发布",
+    "＋ Suggérer un événement": "＋ 推荐活动",
     "Publier": "发布",
     "Explorer": "探索",
     "Favoris": "收藏",
