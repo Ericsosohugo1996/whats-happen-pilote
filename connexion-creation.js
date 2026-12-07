@@ -38,7 +38,8 @@
     if (!document.getElementById("wz-acc-generic")) {
       var ps = out.querySelectorAll(":scope > p");
       for (var i = 0; i < ps.length; i++) {
-        if (!ps[i].id && /Connecte-toi pour voir/.test(ps[i].textContent)) { ps[i].id = "wz-acc-generic"; break; }
+        // texte d'origine (« …voir les événements en détail… ») ou réécrit par idea.js (« …retrouver tes favoris… »)
+        if (!ps[i].id && /^\s*Connecte-toi pour/.test(ps[i].textContent)) { ps[i].id = "wz-acc-generic"; break; }
       }
     }
     if (!document.getElementById("wz-acc-or")) {
