@@ -273,9 +273,9 @@
   }
   // Mes événements (cache d'une minute : le carnet se redessine souvent, une seule lecture suffit).
   var mineCache = null;
-  async function loadMine() {
+  async function loadMine(maxAge) {
     var u = realUser(); if (!u) return [];
-    if (mineCache && mineCache.uid === u.uid && Date.now() - mineCache.t < 60000) return mineCache.list;
+    if (mineCache && mineCache.uid === u.uid && Date.now() - mineCache.t < (maxAge || 60000)) return mineCache.list;
     var snap = await DB().collection("soirees").where("members", "array-contains", u.uid).get();
     var list = snap.docs.map(function (d) { var x = d.data(); x.id = d.id; return x; });
     mineCache = { uid: u.uid, t: Date.now(), list: list };
@@ -798,6 +798,12 @@
   }
   window.__wzOpenSoirees = listScreen;
   window.__wzSoireeStartCreate = startCreate;
+  // Pour l'accueil : nombre d'événements de la personne connectée (null sans compte).
+  // Une lecture toutes les 5 min au plus ; aussitôt après une création, une suppression ou une arrivée par lien.
+  window.__wzSoireesCount = function () {
+    if (!realUser()) return Promise.resolve(null);
+    return loadMine(5 * 60000).then(function (arr) { return arr.length; });
+  };
   window.__wzSoireesHandlePending = handlePending;
   readParam();
   try { new MutationObserver(function () { inject(); injectPast(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
