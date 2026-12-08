@@ -943,6 +943,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/chambery/soirees/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/chambery/concerts/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
@@ -2377,12 +2383,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/gueret/soirees/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/gueret/concerts/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
@@ -3386,6 +3386,12 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/mende/noel/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/mende/soirees/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7099,25 +7105,31 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/issy-les-moulineaux/</loc>
+    <loc>https://whazup.fr/sorties/saint-dizier/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/issy-les-moulineaux/spectacles/</loc>
+    <loc>https://whazup.fr/sorties/saint-dizier/concerts/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/issy-les-moulineaux/gratuit/</loc>
+    <loc>https://whazup.fr/sorties/saint-dizier/marches/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/issy-les-moulineaux/ce-week-end/</loc>
+    <loc>https://whazup.fr/sorties/saint-dizier/gratuit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/saint-dizier/ce-week-end/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7147,31 +7159,25 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/saint-dizier/</loc>
+    <loc>https://whazup.fr/sorties/issy-les-moulineaux/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/saint-dizier/concerts/</loc>
+    <loc>https://whazup.fr/sorties/issy-les-moulineaux/spectacles/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/saint-dizier/marches/</loc>
+    <loc>https://whazup.fr/sorties/issy-les-moulineaux/gratuit/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/saint-dizier/gratuit/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/saint-dizier/ce-week-end/</loc>
+    <loc>https://whazup.fr/sorties/issy-les-moulineaux/ce-week-end/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7351,18 +7357,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/pont-l-abbe/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/pont-l-abbe/expos/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/honfleur/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
@@ -7424,6 +7418,18 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/tourcoing/gratuit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/pont-l-abbe/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/pont-l-abbe/expos/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7526,6 +7532,24 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/quimperle/ce-week-end/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cugnaux/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cugnaux/spectacles/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cugnaux/gratuit/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7741,24 +7765,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cugnaux/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/cugnaux/spectacles/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/cugnaux/gratuit/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/molsheim/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
@@ -7921,6 +7927,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/colomiers/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/colomiers/ce-week-end/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/pleneuf-val-andre/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
@@ -7964,18 +7982,6 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/labenne/expos/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/colomiers/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/colomiers/ce-week-end/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -8101,6 +8107,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/begles/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/begles/gratuit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/begles/ce-week-end/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/binic-etables-sur-mer/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
@@ -8150,24 +8174,6 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/cusset/spectacles/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/begles/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/begles/gratuit/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/begles/ce-week-end/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -8261,12 +8267,6 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/balma/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/cassis/</loc>
@@ -8437,16 +8437,10 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cenon/</loc>
+    <loc>https://whazup.fr/sorties/balma/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/cenon/concerts/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/yzeure/</loc>
@@ -8587,6 +8581,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/narbonne/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/narbonne/soirees/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/narbonne/marches/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/fuveau/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
@@ -8603,6 +8615,18 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cenon/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cenon/concerts/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/truchtersheim/</loc>
@@ -8659,6 +8683,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/saint-martin-de-crau/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/bidart/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
@@ -8672,18 +8702,6 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/saint-pee-sur-nivelle/marches/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/narbonne/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/narbonne/marches/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
