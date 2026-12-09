@@ -23,6 +23,18 @@ const OUT = "sorties";
 // Lot B (SEO) : nouvelle page principale « Que faire à … cette semaine ? », pour les villes du pilote seulement.
 // Lot C : même règle pour Marseille, Bordeaux et Nantes. Les autres villes gardent l'ancienne page.
 const PILOT = new Set(["paris", "marseille", "bordeaux", "nantes"]);
+// Lot C : grandes salles absentes de la liste Wikidata, noms relevés dans nos données (pas d'autres villes).
+// Reconnues quand le nom figure dans la première partie de l'adresse (nom du lieu, ou adresse puis nom : « 7 Promenade Robert Laffont Mucem »).
+const FAMOUS_EXTRA = {
+  marseille: ["Mucem", "Friche Belle de Mai", "Friche la Belle de Mai", "Théâtre National de Marseille", "Cepac Silo", "Le Dôme",
+    "Opéra de Marseille", "Espace Julien", "Théâtre de l'Odéon", "Théâtre Joliette", "Palais des Sports", "Musée d'Art Contemporain",
+    "Château Borély", "Villa Cosquer", "Muséum d'Histoire Naturelle", "Musée d'Histoire de Marseille", "Cabaret Aléatoire"],
+  bordeaux: ["Théâtre Fémina", "Grand-Théâtre", "TnBA", "Théâtre national de Bordeaux", "Frac Nouvelle-Aquitaine Méca", "Musée des Arts décoratifs",
+    "Rock School Barbey", "Palais des Sports", "Patinoire de Mériadeck"],
+  nantes: ["Théâtre 100 Noms", "Lieu Unique", "Stereolux", "Cité des Congrès", "Salle Paul Fort", "Pannonica", "Warehouse",
+    "Machines de l'Île", "Parc des Expositions"]
+};
+const extraFamous = (key, e) => { const v = " " + nameKey(venueOf(e)) + " "; return (FAMOUS_EXTRA[key] || []).some((a) => v.includes(" " + nameKey(a) + " ")); };
 const MAX_MKT_SEL = 2;          // page pilote : au plus 2 marchés « ordinaires » (hors marchés de Noël) dans les listes
 // page pilote : sorties retirées des listes de la page (elles restent dans l'application)
 const JOB_RE = /france travail|p[ôo]le emploi|\banefa\b|job ?dating|forum (de l.|des )?(emploi|m[ée]tiers|recrutement)|\brecrutement\b|\bentretien anefa|ateliers? (cv|emploi|recherche d.emploi)/i;
@@ -525,7 +537,7 @@ function main() {
     const famous = famousKeys(key);
     const vStat = new Map();
     for (const e of inCity) { const v = nameKey(venueOf(e)); if (!v) continue; if (!vStat.has(v)) vStat.set(v, new Set()); vStat.get(v).add(e.source); }
-    const isFamous = (e) => { const v = nameKey(venueOf(e)).replace(/^(le|la|les|l) /, ""); return v.length >= 4 && famous.some((f) => v === f || (f.includes(" ") && v.startsWith(f + " "))); };   // « Musée du Louvre », « Le Bataclan » ; pas « Théâtre Montmartre Galabru »
+    const isFamous = (e) => { const v = nameKey(venueOf(e)).replace(/^(le|la|les|l) /, ""); return v.length >= 4 && famous.some((f) => v === f || (f.includes(" ") && v.startsWith(f + " "))) || extraFamous(key, e); };   // « Musée du Louvre », « Le Bataclan » ; pas « Théâtre Montmartre Galabru »
     const multi = (e) => (vStat.get(nameKey(venueOf(e))) || new Set()).size >= 2;
     const score = (e) => (isFamous(e) ? 4 : 0) + (multi(e) ? 2 : 0) + (e.source === "ticketmaster" ? 1 : 0) + (isUrl(e.photo) && !e.photoGeneric ? 0.5 : 0) + (e.time ? 0 : -0.5) -
       (e.category === "Divers" || !e.category ? 1 : 0) - ((e.category === "Marché" || e.category === "Brocante") && e.jours ? 2 : 0) - (e.dateEnd && daySpan(e.date, e.dateEnd) > 31 ? 3 : 0);
@@ -614,4 +626,4 @@ function main() {
   console.log("pages villes :", V.length, "· communes :", C.length, "· pages principales :", nMain, "· pages ciblées :", nTheme, "· total URLs :", all2.length);
 }
 if (require.main === module) main();
-else module.exports = { locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };
+else module.exports = { FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };
