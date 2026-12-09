@@ -35,6 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style id="wz-seo-links-css">#wz-seo-links,html body.wz-v2 #view-discover > #wz-seo-links{order:89}#wz-seo-links{text-align:center;font-size:12px;line-height:1.7;color:#9BA5C2;padding:18px 16px 4px}#wz-seo-links a{color:#9BA5C2;text-decoration:none}</style>
 <style id="wz-veil-css">html.wz-boot #view-discover,html.wz-boot .topbar,html.wz-boot .bottomnav,html.wz-boot #wz-nav,html.wz-boot #unified-explore-btn{visibility:hidden !important}
 html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;text-align:center;z-index:1;font:600 34px/1 Fraunces,Georgia,serif;color:#E85D3D;opacity:.75;pointer-events:none}</style>
 <script id="wz-veil-js">
@@ -453,6 +454,8 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
        <section id="event-list-featured"></section> 
    <section id="event-list" class="event-list"></section>
     <div id="empty-state" class="empty-state hidden"></div>
+    <!-- Liens ordinaires vers les pages « Sorties » (pour Google). Pied de page discret, placé juste au-dessus de « Mentions légales ». POUR ANNULER : supprimer ce bloc nav et la balise style wz-seo-links-css. -->
+    <nav id="wz-seo-links" aria-label="Sorties par ville"><a href="/sorties/">Sorties par ville</a> : <a href="/sorties/paris/">Paris</a> · <a href="/sorties/marseille/">Marseille</a> · <a href="/sorties/lyon/">Lyon</a> · <a href="/sorties/toulouse/">Toulouse</a> · <a href="/sorties/nice/">Nice</a> · <a href="/sorties/nantes/">Nantes</a> · <a href="/sorties/montpellier/">Montpellier</a> · <a href="/sorties/strasbourg/">Strasbourg</a> · <a href="/sorties/bordeaux/">Bordeaux</a> · <a href="/sorties/lille/">Lille</a> · <a href="/sorties/rennes/">Rennes</a> · <a href="/sorties/toulon/">Toulon</a> · <a href="/sorties/reims/">Reims</a> · <a href="/sorties/saint-etienne/">Saint-Étienne</a> · <a href="/sorties/grenoble/">Grenoble</a> · <a href="/sorties/angers/">Angers</a></nav>
   </main>
   <!-- ===================== VUE : FICHE ÉVÉNEMENT ===================== -->
   <main id="view-detail" class="view hidden">
