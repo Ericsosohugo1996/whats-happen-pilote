@@ -20,8 +20,13 @@ const DAYS = 14;
 const MAX_LISTED = 40, MAX_THEME_LISTED = 30, MAX_LD = 15, MAX_MARKETS = 25, MAX_OTHERS = 20;
 const MKT_RE = /march[ée]s? (de )?(no[eë]l|d.hiver)|village (de )?no[eë]l|chalets?/i;
 const OUT = "sorties";
-// Lot B (SEO) : nouvelle page principale, d'abord pour Paris seulement. Les autres villes gardent l'ancienne page.
-const PILOT = new Set(["paris"]);
+// Lot B (SEO) : nouvelle page principale « Que faire à … cette semaine ? », pour les villes du pilote seulement.
+// Lot C : même règle pour Marseille, Bordeaux et Nantes. Les autres villes gardent l'ancienne page.
+const PILOT = new Set(["paris", "marseille", "bordeaux", "nantes"]);
+const MAX_MKT_SEL = 2;          // page pilote : au plus 2 marchés « ordinaires » (hors marchés de Noël) dans les listes
+// page pilote : sorties retirées des listes de la page (elles restent dans l'application)
+const JOB_RE = /france travail|p[ôo]le emploi|\banefa\b|job ?dating|forum (de l.|des )?(emploi|m[ée]tiers|recrutement)|\brecrutement\b|\bentretien anefa|ateliers? (cv|emploi|recherche d.emploi)/i;
+const BLOOD_RE = /\bdon (du |de )?sang\b|collecte (de |du )?sang|donneurs? de sang|\befs\b|établissement français du sang/i;
 const MAX_AROUND = 12;          // bloc « Autour de … » : nombre de sorties listées
 const AROUND_KM = 15;           // « communes voisines » : distance maximale au centre de la ville
 const NEAR_MIN = 5, NEAR_MAX = 8, NEAR_KM = 150;   // bloc « Villes proches » : 5 à 8 villes ayant une page (au-delà de 5, seulement à moins de 150 km)
@@ -192,15 +197,17 @@ function ldEventRich(e, name) {
   const of = offerOf(e); if (of) o.offers = of;
   return o;
 }
-// sélection répartie sur les jours : d'abord quelques sorties par jour (les mieux notées), puis on complète par note
-function pickSpread(list, max, score) {
+// sélection répartie sur les jours : d'abord quelques sorties par jour (les mieux notées), puis on complète par note.
+// Une seule sortie par titre (titleKey) et par lieu au premier tour ; au plus maxMkt marchés ordinaires ; usedTitles : titres déjà pris ailleurs sur la page.
+function pickSpread(list, max, score, { maxMkt = Infinity, usedTitles = [] } = {}) {
   const vk = (e) => nameKey(venueOf(e)).replace(/^(le|la|les|l) /, "");
   const sc = list.map((e) => ({ e, s: score(e) })).sort((a, b) => b.s - a.s || (a.e.date + (a.e.time || "99:99")).localeCompare(b.e.date + (b.e.time || "99:99")) || String(a.e.title).localeCompare(String(b.e.title)));
   const dates = [...new Set(list.map((e) => e.date))].sort();
   const quota = dates.length ? Math.max(1, Math.floor(max / dates.length)) : 0;
-  const out = [], usedT = new Set(), usedV = new Map();
-  const add = (x) => { out.push(x.e); usedT.add(nameKey(x.e.title)); const v = vk(x.e); if (v) usedV.set(v, (usedV.get(v) || 0) + 1); };
-  const ok = (x, vmax) => !out.includes(x.e) && !usedT.has(nameKey(x.e.title)) && (!vk(x.e) || (usedV.get(vk(x.e)) || 0) < vmax);
+  const out = [], usedT = new Set(usedTitles), usedV = new Map();
+  let nMkt = 0;
+  const add = (x) => { out.push(x.e); usedT.add(titleKey(x.e.title)); if (isPlainMarket(x.e)) nMkt++; const v = vk(x.e); if (v) usedV.set(v, (usedV.get(v) || 0) + 1); };
+  const ok = (x, vmax) => !out.includes(x.e) && !usedT.has(titleKey(x.e.title)) && !(isPlainMarket(x.e) && nMkt >= maxMkt) && (!vk(x.e) || (usedV.get(vk(x.e)) || 0) < vmax);
   for (const d of dates) { let n = 0; for (const x of sc) { if (n >= quota || out.length >= max) break; if (x.e.date === d && ok(x, 1)) { add(x); n++; } } }
   // on complète jour après jour (une sortie par jour et par tour), pour ne pas tout concentrer sur un seul jour
   for (const vmax of [1, 2]) for (let progress = true; progress && out.length < max;) {
@@ -243,6 +250,60 @@ const clip = (t, n) => { t = String(t).replace(/\s+/g, " ").trim(); if (t.length
 function placesHtml(pl, max) {
   return "<ul>\n" + pl.slice(0, max).map((p) => "<li><span class=\"tag\">À voir</span><b>" + esc(String(p.title).slice(0, 100)) + "</b><small>" + esc(String(p.place || "").split(",").slice(-1)[0].trim().slice(0, 50)) + "</small><br><small>" + esc(clip(p.description, 170)) + "</small></li>").join("\n") + "\n</ul>\n";
 }
+
+// --- Localisation d'un événement (pages pilotes) : dans la ville elle-même, dans une commune identifiée ({ c }), ou inconnue (null).
+// Règle unique, valable pour toutes les villes du pilote :
+//  - le code postal ne sert qu'à donner le département ; la commune est lue dans l'adresse (le nom après/avant le code postal)
+//    et doit exister dans la liste officielle des communes (communes.json) de ce département ;
+//  - sans code postal (ou si rien n'est lisible autour) : nom de commune exact (une seule commune de ce nom, ou la plus proche à moins de 8 km), ou « Ville 8e arrondissement » ;
+//  - un nom suivi d'un complément (« Bordeaux-Caudéran », « Marseille 8e Arrondissement », « Paris 05 ») est ramené à la commune,
+//    seulement quand le département est connu.
+//  Marseille (arrondissements 13001–13016), Paris (75001–75020) : les arrondissements ne sont pas des communes, ils sont ramenés à la ville.
+function findCommune(byName, nm, dept, e) {
+  let w = nameKey(nm).split(" ").filter(Boolean);
+  if (w.length > 1 && /^(le|la|les|l)$/.test(w[0]) && !byName.has(w.join(" "))) w = w.slice(1);   // communes.json écrit « Ciotat » pour La Ciotat, « Bouscat » pour Le Bouscat
+  for (let n = w.length; n >= (dept ? 1 : w.length) && n >= 1; n--) {
+    let cs = byName.get(w.slice(0, n).join(" ")); if (!cs) continue;
+    if (dept) cs = cs.filter((c) => c[1] === dept);
+    if (!cs.length) continue;
+    let best = null, bd = 1e9;
+    for (const c of cs) { const d = (e.lat && e.lng) ? km(e.lat, e.lng, c[2], c[3]) : (cs.length === 1 ? 0 : 1e9); if (d < bd) { bd = d; best = c; } }
+    if (best && (dept || bd <= 8)) return best;
+  }
+  return null;
+}
+function locate(byName, e, cityName) {
+  const place = String(e.place || ""), cityK = nameKey(cityName);
+  const segs = place.split(",").map((x) => x.trim()).filter(Boolean);
+  const pcs = place.match(/\b\d{5}\b/g);
+  if (pcs) {
+    const pc = pcs[pcs.length - 1], dept = pc.slice(0, 2);
+    const i = segs.findIndex((x) => x.includes(pc));
+    const seg = segs[i], after = seg.slice(seg.indexOf(pc) + 5).trim();
+    for (const nm of [after, seg.slice(0, seg.indexOf(pc)).replace(/^.*\d+\s+/, "").trim(), segs[i - 1] || ""]) {
+      if (!nm) continue;
+      const c = findCommune(byName, nm, dept, e); if (c) return nameKey(c[0]) === cityK ? { inCity: true } : { c };
+    }
+    // code postal sans commune lisible à côté (« Église de l'Estaque 13016 …, Marseille 15e Arrondissement ») : on lit la fin de l'adresse
+  }
+  for (const sg of segs.slice().reverse().slice(0, 2)) {
+    const nm = sg.replace(/\bcedex\b.*$/i, "").trim(), k = nameKey(nm);
+    if (k === cityK || new RegExp("^" + cityK + " \\d+(e|er|eme)?( arrondissement)?$").test(k)) return { inCity: true };
+    const c = findCommune(byName, nm, "", e); if (c) return nameKey(c[0]) === cityK ? { inCity: true } : { c };
+  }
+  return null;
+}
+// sortie retirée des listes d'une page pilote : emploi, don du sang, caractère cassé (�) dans le titre
+function skipReason(e) {
+  const t = String(e.title || "");
+  if (/\uFFFD/.test(t)) return "caractère cassé";
+  if (JOB_RE.test(t)) return "emploi";
+  if (BLOOD_RE.test(t)) return "don du sang";
+  return "";
+}
+const isPlainMarket = (e) => (e.category === "Marché" || e.category === "Brocante") && !MKT_RE.test(String(e.title || ""));
+// titre ramené à l'essentiel pour repérer les doublons : « Marché de Noël – Treillières » ≈ « MARCHÉ DE NOËL » ; « Concert X (complet) » ≈ « Concert X »
+const titleKey = (t) => nameKey(String(t || "").replace(/\s*[(\[][^)\]]*[)\]]\s*/g, " ").replace(/\s+[—–|]\s+.*$/, ""));
 
 function main() {
   const cities = readCities();
@@ -306,40 +367,6 @@ function main() {
     ents.push({ kind: "commune", slug, name: o.name, key, ev: sortEv(o.ev) });
   }
 
-  // 3 bis. (Lot B) localisation précise d'un événement : dans la ville elle-même, dans une commune identifiée, ou inconnue (null)
-  const findCommune = (nm, dept, e) => {
-    const w = nameKey(nm).split(" ").filter(Boolean);
-    for (let n = w.length; n >= (dept ? 1 : w.length) && n >= 1; n--) {   // « Saint-Ouen-sur-Seine » → « Saint-Ouen », « Paris 05 » → « Paris » (seulement si le département est connu)
-      let cs = byName.get(w.slice(0, n).join(" ")); if (!cs) continue;
-      if (dept) cs = cs.filter((c) => c[1] === dept);
-      if (!cs.length) continue;
-      let best = null, bd = 1e9;
-      for (const c of cs) { const d = (e.lat && e.lng) ? km(e.lat, e.lng, c[2], c[3]) : (cs.length === 1 ? 0 : 1e9); if (d < bd) { bd = d; best = c; } }
-      if (best && (dept || bd <= 8)) return best;
-    }
-    return null;
-  };
-  const locate = (e, cityName) => {
-    const place = String(e.place || ""), cityK = nameKey(cityName);
-    const segs = place.split(",").map((x) => x.trim()).filter(Boolean);
-    const pcs = place.match(/\b\d{5}\b/g);
-    if (pcs) {
-      const pc = pcs[pcs.length - 1], dept = pc.slice(0, 2);
-      const i = segs.findIndex((x) => x.includes(pc));
-      const seg = segs[i], after = seg.slice(seg.indexOf(pc) + 5).trim();
-      for (const nm of [after, seg.slice(0, seg.indexOf(pc)).replace(/^.*\d+\s+/, "").trim(), segs[i - 1] || ""]) {
-        if (!nm) continue;
-        const c = findCommune(nm, dept, e); if (c) return nameKey(c[0]) === cityK ? { inCity: true } : { c };
-      }
-      return null;
-    }
-    for (const sg of segs.slice().reverse().slice(0, 2)) {
-      const nm = sg.replace(/\bcedex\b.*$/i, "").trim(), k = nameKey(nm);
-      if (k === cityK || new RegExp("^" + cityK + " \\d+(e|er|eme)?( arrondissement)?$").test(k)) return { inCity: true };
-      const c = findCommune(nm, "", e); if (c) return nameKey(c[0]) === cityK ? { inCity: true } : { c };
-    }
-    return null;
-  };
   const slugByName = new Map(ents.map((x) => [nameKey(x.name), x.slug]));
   // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
   const coords = readCityCoords();
@@ -491,7 +518,7 @@ function main() {
     const center = (byName.get(cityK) || []).find((c) => c[4]) || (byName.get(cityK) || [])[0];
     const inCity = [], around = [];
     for (const e of ev) {
-      const L = locate(e, name); if (!L) continue;
+      const L = locate(byName, e, name); if (!L) continue;
       if (L.inCity) inCity.push(e);
       else if (center && km(center[2], center[3], L.c[2], L.c[3]) <= AROUND_KM) around.push({ e, c: L.c });
     }
@@ -502,7 +529,12 @@ function main() {
     const multi = (e) => (vStat.get(nameKey(venueOf(e))) || new Set()).size >= 2;
     const score = (e) => (isFamous(e) ? 4 : 0) + (multi(e) ? 2 : 0) + (e.source === "ticketmaster" ? 1 : 0) + (isUrl(e.photo) && !e.photoGeneric ? 0.5 : 0) + (e.time ? 0 : -0.5) -
       (e.category === "Divers" || !e.category ? 1 : 0) - ((e.category === "Marché" || e.category === "Brocante") && e.jours ? 2 : 0) - (e.dateEnd && daySpan(e.date, e.dateEnd) > 31 ? 3 : 0);
-    const sel = pickSpread(inCity, MAX_LISTED, score);
+    // listes de la page : sans les sorties « emploi », « don du sang » ni les titres à caractère cassé ; « Divers » seulement en renfort
+    const skipped = { "emploi": 0, "don du sang": 0, "caractère cassé": 0 };
+    const keep = (e) => { const r = skipReason(e); if (r) skipped[r]++; return !r; };
+    const pool = inCity.filter(keep);
+    const notDivers = pool.filter((e) => e.category && e.category !== "Divers");
+    const sel = pickSpread(notDivers.length >= MAX_LISTED ? notDivers : pool, MAX_LISTED, score, { maxMkt: MAX_MKT_SEL });
     const n = inCity.length;
 
     // introduction écrite à partir des données
@@ -515,7 +547,7 @@ function main() {
     let s3 = "", noelLink = "";
     if (NOEL_SEASON) {
       const seen = new Set();
-      const mk = (E.evLong || []).filter((e) => e.date >= today && e.date <= NOEL_END && MKT_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) && (locate(e, name) || {}).inCity)
+      const mk = (E.evLong || []).filter((e) => e.date >= today && e.date <= NOEL_END && MKT_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) && (locate(byName, e, name) || {}).inCity)
         .filter((e) => { const k = nameKey(e.title) + "|" + nameKey(venueOf(e)); if (seen.has(k)) return false; seen.add(k); return true; }).length;
       if (mk) { s3 = "Saison oblige, " + nFr(mk) + " marché" + (mk > 1 ? "s" : "") + " de Noël " + (mk > 1 ? "sont annoncés" : "est annoncé") + " d’ici au " + shortDate(NOEL_END) + "."; if (tp.some((t) => t.T.slug === "noel")) noelLink = " <a href=\"/" + OUT + "/" + slug + "/noel/\">Voir Noël à " + esc(name) + "</a>."; }
     }
@@ -537,7 +569,8 @@ function main() {
       const byC = new Map();
       for (const { e, c } of around) { const k = c[0] + "|" + c[1]; if (!byC.has(k)) byC.set(k, { c, n: 0 }); byC.get(k).n++; }
       const cName = new Map(around.map(({ e, c }) => [e, c[0]]));
-      const aSel = pickSpread(around.map((x) => x.e), MAX_AROUND, score).map((e) => ({ ...e, place: venueOf(e) + " (" + cName.get(e) + ")" }));
+      const aPool = around.map((x) => x.e).filter(keep), aND = aPool.filter((e) => e.category && e.category !== "Divers");
+      const aSel = pickSpread(aND.length >= MAX_AROUND ? aND : aPool, MAX_AROUND, score, { maxMkt: Math.max(0, MAX_MKT_SEL - sel.filter(isPlainMarket).length), usedTitles: sel.map((e) => titleKey(e.title)) }).map((e) => ({ ...e, place: venueOf(e) + " (" + cName.get(e) + ")" }));
       const cl = [...byC.values()].sort((a, b) => b.n - a.n || a.c[0].localeCompare(b.c[0], "fr")).map(({ c, n: k }) => { const sl = slugByName.get(nameKey(c[0])); return (sl ? "<a href=\"/" + OUT + "/" + sl + "/\">" + esc(c[0]) + "</a>" : esc(c[0])) + " (" + k + ")"; });
       html += "<h2>Autour de " + esc(name) + "</h2>\n<p class=\"lead\">" + nFr(around.length) + " sorties dans les communes voisines : " + cl.join(", ") + ".</p>\n" + itemsHtml(aSel, today, MAX_AROUND);
     }
@@ -552,6 +585,7 @@ function main() {
         { "@type": "ListItem", position: 3, name: name, item: canonical }] },
       { "@type": "ItemList", name: "Que faire à " + name + " cette semaine", itemListElement: sel.slice(0, MAX_LD).map((e, i) => ({ "@type": "ListItem", position: i + 1, item: ldEventRich(e, name) })) }
     ] };
+    console.log("page pilote", slug, ":", n, "sorties dans la ville,", around.length, "autour · retirées des listes :", JSON.stringify(skipped), "· Divers en renfort :", notDivers.length < MAX_LISTED ? "oui" : "non");
     const img = fs.existsSync(key + ".jpg") ? key + ".jpg" : "";
     write(slug, shell({
       title: "Que faire à " + name + " cette semaine ? Concerts, expos, spectacles | Whazup",
@@ -579,4 +613,5 @@ function main() {
   fs.writeFileSync("sitemap.xml", xml);
   console.log("pages villes :", V.length, "· communes :", C.length, "· pages principales :", nMain, "· pages ciblées :", nTheme, "· total URLs :", all2.length);
 }
-main();
+if (require.main === module) main();
+else module.exports = { locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };
