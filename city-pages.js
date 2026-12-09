@@ -20,6 +20,10 @@ const DAYS = 14;
 const MAX_LISTED = 40, MAX_THEME_LISTED = 30, MAX_LD = 15, MAX_MARKETS = 25, MAX_OTHERS = 20;
 const MKT_RE = /march[ée]s? (de )?(no[eë]l|d.hiver)|village (de )?no[eë]l|chalets?/i;
 const OUT = "sorties";
+// Lot B (SEO) : nouvelle page principale, d'abord pour Paris seulement. Les autres villes gardent l'ancienne page.
+const PILOT = new Set(["paris"]);
+const MAX_AROUND = 12;          // bloc « Autour de … » : nombre de sorties listées
+const AROUND_KM = 15;           // « communes voisines » : distance maximale au centre de la ville
 
 // Halloween : page de saison, générée seulement du 10 octobre au 1er novembre (le dossier est reconstruit chaque nuit, elle disparaît ensuite toute seule)
 const NOW_D = new Date(), HW_SEASON = (NOW_D.getMonth() === 9 && NOW_D.getDate() >= 10) || (NOW_D.getMonth() === 10 && NOW_D.getDate() <= 1);
@@ -97,11 +101,11 @@ const CSS = [
   "footer{color:var(--muted);font-size:13px;margin-top:32px}footer a{color:var(--muted)}"
 ].join("\n");
 
-function shell({ title, desc, canonical, body, ld }) {
+function shell({ title, desc, canonical, body, ld, image }) {
   return "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" +
     "<title>" + esc(title) + "</title>\n<meta name=\"description\" content=\"" + esc(desc) + "\">\n<link rel=\"canonical\" href=\"" + esc(canonical) + "\">\n" +
     "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"" + esc(title) + "\">\n<meta property=\"og:description\" content=\"" + esc(desc) + "\">\n" +
-    "<meta property=\"og:url\" content=\"" + esc(canonical) + "\">\n<meta property=\"og:image\" content=\"" + SITE + "/680cfd7d-7105-4e25-bff2-1826063c32d9.jpg\">\n" +
+    "<meta property=\"og:url\" content=\"" + esc(canonical) + "\">\n<meta property=\"og:image\" content=\"" + SITE + "/" + (image || "680cfd7d-7105-4e25-bff2-1826063c32d9.jpg") + "\">\n" +
     "<meta name=\"theme-color\" content=\"#14213D\">\n<link rel=\"icon\" href=\"/favicon.ico\">\n<link rel=\"stylesheet\" href=\"/" + OUT + "/s.css\">\n" +
     (ld ? "<script type=\"application/ld+json\">" + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : "") +
     "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"ad121ae2ee3c49eab1b791fd877d0009\"}'></script>\n" +
@@ -135,6 +139,65 @@ function ldList(name, ev, label) {
       }
     }))
   };
+}
+// --- Lot B : outils de la nouvelle page principale (villes de PILOT) ---
+const CAT_PLURAL = { "Soirée": "soirées", "Spectacles": "spectacles", "Musique": "concerts", "Expo": "expositions", "Exposition": "expositions", "Sport": "événements sportifs", "Famille": "sorties en famille", "Marché": "marchés", "Brocante": "brocantes", "Festival": "festivals" };
+const longDate = (iso) => { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS_FR[d.getUTCMonth()]; };
+const nFr = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+const isUrl = (u) => /^https?:\/\/\S+$/i.test(String(u || ""));
+const venueOf = (e) => String(e.place || "").split(",")[0].trim();
+const daySpan = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
+// fin de l'événement, seulement quand elle est sûre : heure de fin du jour même, ou date de fin d'un événement non récurrent
+function endDateOf(e) {
+  const h = e.horaires && e.horaires.fin, t = e.time || (e.horaires && e.horaires.debut);
+  if (h && /^\d{2}:\d{2}$/.test(h) && t && h > t) return e.date + "T" + h;
+  if (!e.jours && !e.periodes && /^\d{4}-\d{2}-\d{2}$/.test(e.dateEnd || "") && e.dateEnd >= e.date && daySpan(e.date, e.dateEnd) <= 31) return e.dateEnd;
+  return "";
+}
+// prix : seulement s'il se lit sans ambiguïté (gratuit, un montant, « dès X », « de X à Y »)
+function offerOf(e) {
+  const p = String(e.price || "").trim(), url = isUrl(e.link) ? { url: e.link } : {};
+  const num = (x) => x.replace(",", ".").replace(/\.0+$/, "");
+  if (/^(gratuit(?! sous)|entr[ée]e libre|acc[èe]s libre)/i.test(p)) return { "@type": "Offer", price: "0", priceCurrency: "EUR", ...url };
+  let m = p.match(/^(?:payant\s*·\s*)?(?:d[èe]s|[àa] partir de)\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)/i);
+  if (m) return { "@type": "AggregateOffer", lowPrice: num(m[1]), priceCurrency: "EUR", ...url };
+  m = p.match(/^(?:payant\s*·\s*)?de\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)?\s*à\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
+  if (m && Number(num(m[1])) > 0) return { "@type": "AggregateOffer", lowPrice: num(m[1]), highPrice: num(m[2]), priceCurrency: "EUR", ...url };
+  m = p.match(/^(?:payant\s*·\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
+  if (m) return { "@type": "Offer", price: num(m[1]), priceCurrency: "EUR", ...url };
+  return null;
+}
+function ldEventRich(e, name) {
+  const o = {
+    "@type": "Event", name: String(e.title).slice(0, 110),
+    startDate: e.date + (e.time ? "T" + e.time : ""),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: String(e.place || name).split(",")[0].slice(0, 80), address: String(e.place || name).slice(0, 160) }
+  };
+  const end = endDateOf(e); if (end) o.endDate = end;
+  const d = clip(String(e.description || ""), 200); if (d) o.description = d;
+  if (isUrl(e.photo) && !e.photoGeneric) o.image = e.photo;
+  if (isUrl(e.link)) o.url = e.link;
+  const of = offerOf(e); if (of) o.offers = of;
+  return o;
+}
+// sélection répartie sur les jours : d'abord quelques sorties par jour (les mieux notées), puis on complète par note
+function pickSpread(list, max, score) {
+  const vk = (e) => nameKey(venueOf(e)).replace(/^(le|la|les|l) /, "");
+  const sc = list.map((e) => ({ e, s: score(e) })).sort((a, b) => b.s - a.s || (a.e.date + (a.e.time || "99:99")).localeCompare(b.e.date + (b.e.time || "99:99")) || String(a.e.title).localeCompare(String(b.e.title)));
+  const dates = [...new Set(list.map((e) => e.date))].sort();
+  const quota = dates.length ? Math.max(1, Math.floor(max / dates.length)) : 0;
+  const out = [], usedT = new Set(), usedV = new Map();
+  const add = (x) => { out.push(x.e); usedT.add(nameKey(x.e.title)); const v = vk(x.e); if (v) usedV.set(v, (usedV.get(v) || 0) + 1); };
+  const ok = (x, vmax) => !out.includes(x.e) && !usedT.has(nameKey(x.e.title)) && (!vk(x.e) || (usedV.get(vk(x.e)) || 0) < vmax);
+  for (const d of dates) { let n = 0; for (const x of sc) { if (n >= quota || out.length >= max) break; if (x.e.date === d && ok(x, 1)) { add(x); n++; } } }
+  // on complète jour après jour (une sortie par jour et par tour), pour ne pas tout concentrer sur un seul jour
+  for (const vmax of [1, 2]) for (let progress = true; progress && out.length < max;) {
+    progress = false;
+    for (const d of dates) { if (out.length >= max) break; const x = sc.find((y) => y.e.date === d && ok(y, vmax)); if (x) { add(x); progress = true; } }
+  }
+  return sortEv(out);
 }
 const joinFr = (a) => a.join(", ").replace(/, ([^,]*)$/, " et $1");
 const sortEv = (l) => l.sort((a, b) => (a.date + (a.time || "99:99")).localeCompare(b.date + (b.time || "99:99")));
@@ -233,6 +296,44 @@ function main() {
     ents.push({ kind: "commune", slug, name: o.name, key, ev: sortEv(o.ev) });
   }
 
+  // 3 bis. (Lot B) localisation précise d'un événement : dans la ville elle-même, dans une commune identifiée, ou inconnue (null)
+  const findCommune = (nm, dept, e) => {
+    const w = nameKey(nm).split(" ").filter(Boolean);
+    for (let n = w.length; n >= (dept ? 1 : w.length) && n >= 1; n--) {   // « Saint-Ouen-sur-Seine » → « Saint-Ouen », « Paris 05 » → « Paris » (seulement si le département est connu)
+      let cs = byName.get(w.slice(0, n).join(" ")); if (!cs) continue;
+      if (dept) cs = cs.filter((c) => c[1] === dept);
+      if (!cs.length) continue;
+      let best = null, bd = 1e9;
+      for (const c of cs) { const d = (e.lat && e.lng) ? km(e.lat, e.lng, c[2], c[3]) : (cs.length === 1 ? 0 : 1e9); if (d < bd) { bd = d; best = c; } }
+      if (best && (dept || bd <= 8)) return best;
+    }
+    return null;
+  };
+  const locate = (e, cityName) => {
+    const place = String(e.place || ""), cityK = nameKey(cityName);
+    const segs = place.split(",").map((x) => x.trim()).filter(Boolean);
+    const pcs = place.match(/\b\d{5}\b/g);
+    if (pcs) {
+      const pc = pcs[pcs.length - 1], dept = pc.slice(0, 2);
+      const i = segs.findIndex((x) => x.includes(pc));
+      const seg = segs[i], after = seg.slice(seg.indexOf(pc) + 5).trim();
+      for (const nm of [after, seg.slice(0, seg.indexOf(pc)).replace(/^.*\d+\s+/, "").trim(), segs[i - 1] || ""]) {
+        if (!nm) continue;
+        const c = findCommune(nm, dept, e); if (c) return nameKey(c[0]) === cityK ? { inCity: true } : { c };
+      }
+      return null;
+    }
+    for (const sg of segs.slice().reverse().slice(0, 2)) {
+      const nm = sg.replace(/\bcedex\b.*$/i, "").trim(), k = nameKey(nm);
+      if (k === cityK || new RegExp("^" + cityK + " \\d+(e|er|eme)?( arrondissement)?$").test(k)) return { inCity: true };
+      const c = findCommune(nm, "", e); if (c) return nameKey(c[0]) === cityK ? { inCity: true } : { c };
+    }
+    return null;
+  };
+  const slugByName = new Map(ents.map((x) => [nameKey(x.name), x.slug]));
+  let wdCache = {};
+  const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
+
   // 4. écriture des pages
   const urls = [];
   const write = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
@@ -258,6 +359,10 @@ function main() {
     };
 
     // page principale
+    if (E.kind === "ville" && PILOT.has(key)) {   // Lot B : nouvelle page (Paris d'abord)
+      pilotPage(E, tp, pl, chips);
+      urls.push({ u: SITE + "/" + OUT + "/" + slug + "/", p: "0.7" }); nMain++;
+    } else {
     const cat = {};
     for (const e of ev) cat[e.category || "Divers"] = (cat[e.category || "Divers"] || 0) + 1;
     const top = Object.entries(cat).sort((a, b) => b[1] - a[1]).filter((x) => x[0] !== "Divers").slice(0, 3).map((x) => x[0].toLowerCase());
@@ -273,6 +378,7 @@ function main() {
       canonical, body: html, ld: ldList(name, ev, "Sorties à")
     }));
     urls.push({ u: canonical, p: "0.7" }); nMain++;
+    }
 
     // pages ciblées
     for (const { T, sub, from, to } of tp) {
@@ -356,6 +462,79 @@ function main() {
       urls.push({ u: can, p: "0.6" }); nTheme++;
     }
     E.themes = tp.length;
+  }
+
+  function pilotPage(E, tp, pl, chips) {
+    const { name, slug, key, ev } = E, cityK = nameKey(name);
+    const center = (byName.get(cityK) || []).find((c) => c[4]) || (byName.get(cityK) || [])[0];
+    const inCity = [], around = [];
+    for (const e of ev) {
+      const L = locate(e, name); if (!L) continue;
+      if (L.inCity) inCity.push(e);
+      else if (center && km(center[2], center[3], L.c[2], L.c[3]) <= AROUND_KM) around.push({ e, c: L.c });
+    }
+    const famous = famousKeys(key);
+    const vStat = new Map();
+    for (const e of inCity) { const v = nameKey(venueOf(e)); if (!v) continue; if (!vStat.has(v)) vStat.set(v, new Set()); vStat.get(v).add(e.source); }
+    const isFamous = (e) => { const v = nameKey(venueOf(e)).replace(/^(le|la|les|l) /, ""); return v.length >= 4 && famous.some((f) => v === f || (f.includes(" ") && v.startsWith(f + " "))); };   // « Musée du Louvre », « Le Bataclan » ; pas « Théâtre Montmartre Galabru »
+    const multi = (e) => (vStat.get(nameKey(venueOf(e))) || new Set()).size >= 2;
+    const score = (e) => (isFamous(e) ? 4 : 0) + (multi(e) ? 2 : 0) + (e.source === "ticketmaster" ? 1 : 0) + (isUrl(e.photo) && !e.photoGeneric ? 0.5 : 0) + (e.time ? 0 : -0.5) -
+      (e.category === "Divers" || !e.category ? 1 : 0) - ((e.category === "Marché" || e.category === "Brocante") && e.jours ? 2 : 0) - (e.dateEnd && daySpan(e.date, e.dateEnd) > 31 ? 3 : 0);
+    const sel = pickSpread(inCity, MAX_LISTED, score);
+    const n = inCity.length;
+
+    // introduction écrite à partir des données
+    const cat = new Map();
+    for (const e of inCity) { if (!e.category || e.category === "Divers") continue; const l = CAT_PLURAL[e.category] || String(e.category).toLowerCase(); cat.set(l, (cat.get(l) || 0) + 1); }
+    const top = [...cat.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => "des " + x[0]);
+    const s1 = "Dans les " + DAYS + " prochains jours, Whazup recense " + nFr(n) + " sorties dans " + name + " même" + (top.length ? ", surtout " + joinFr(top) : "") + ".";
+    const nWk = inCity.filter((e) => e.date >= wkA && e.date <= wkB).length;
+    const s2 = !nWk ? "" : (today >= wkA ? "Ce week-end, jusqu’au " + longDate(wkB) + ", " + nFr(nWk) + " sorties sont encore au programme." : "Pour le week-end du " + longDate(wkA) + " au " + longDate(wkB) + ", " + nFr(nWk) + " sorties sont déjà annoncées.");
+    let s3 = "", noelLink = "";
+    if (NOEL_SEASON) {
+      const seen = new Set();
+      const mk = (E.evLong || []).filter((e) => e.date >= today && e.date <= NOEL_END && MKT_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) && (locate(e, name) || {}).inCity)
+        .filter((e) => { const k = nameKey(e.title) + "|" + nameKey(venueOf(e)); if (seen.has(k)) return false; seen.add(k); return true; }).length;
+      if (mk) { s3 = "Saison oblige, " + nFr(mk) + " marché" + (mk > 1 ? "s" : "") + " de Noël " + (mk > 1 ? "sont annoncés" : "est annoncé") + " d’ici au " + shortDate(NOEL_END) + "."; if (tp.some((t) => t.T.slug === "noel")) noelLink = " <a href=\"/" + OUT + "/" + slug + "/noel/\">Voir Noël à " + esc(name) + "</a>."; }
+    }
+    // lieux cités : ceux de la sélection présents dans plusieurs agendas (grandes salles), les plus actifs d'abord
+    const vCount = new Map(); for (const e of inCity) { const k = nameKey(venueOf(e)); vCount.set(k, (vCount.get(k) || 0) + 1); }
+    const vn = [], vs = new Set();
+    for (const e of sel.filter(multi).sort((a, b) => vStat.get(nameKey(venueOf(b))).size - vStat.get(nameKey(venueOf(a))).size || vCount.get(nameKey(venueOf(b))) - vCount.get(nameKey(venueOf(a))))) { const v = venueOf(e), k = nameKey(v); if (k && !vs.has(k) && v.length < 50) { vs.add(k); vn.push(v); } if (vn.length >= 3) break; }
+    const s4 = vn.length ? "Parmi les lieux à l’affiche : " + vn.join(", ") + "." : "";
+    const intro = [esc(s1), esc(s2), s3 ? esc(s3) + noelLink : "", esc(s4)].filter(Boolean).join(" ") + " Mise à jour chaque jour.";
+
+    const crumb = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n";
+    const cta = "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">";
+    let html = crumb + "<h1>Que faire à " + esc(name) + " cette semaine ?</h1>\n<p class=\"lead\">" + intro + "</p>\n" + chips("") +
+      cta + "Voir les sorties à " + esc(name) + " sur Whazup</a>\n<h2>La sélection jour par jour</h2>\n" + itemsHtml(sel, today, MAX_LISTED);
+    if (n > sel.length) html += "<p class=\"lead\">… et " + nFr(n - sel.length) + " autres sorties à " + esc(name) + " sur Whazup.</p>\n" + cta + "Tout voir sur Whazup</a>\n";
+
+    // autour de la ville
+    if (around.length) {
+      const byC = new Map();
+      for (const { e, c } of around) { const k = c[0] + "|" + c[1]; if (!byC.has(k)) byC.set(k, { c, n: 0 }); byC.get(k).n++; }
+      const cName = new Map(around.map(({ e, c }) => [e, c[0]]));
+      const aSel = pickSpread(around.map((x) => x.e), MAX_AROUND, score).map((e) => ({ ...e, place: venueOf(e) + " (" + cName.get(e) + ")" }));
+      const cl = [...byC.values()].sort((a, b) => b.n - a.n || a.c[0].localeCompare(b.c[0], "fr")).map(({ c, n: k }) => { const sl = slugByName.get(nameKey(c[0])); return (sl ? "<a href=\"/" + OUT + "/" + sl + "/\">" + esc(c[0]) + "</a>" : esc(c[0])) + " (" + k + ")"; });
+      html += "<h2>Autour de " + esc(name) + "</h2>\n<p class=\"lead\">" + nFr(around.length) + " sorties dans les communes voisines : " + cl.join(", ") + ".</p>\n" + itemsHtml(aSel, today, MAX_AROUND);
+    }
+    if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
+
+    const canonical = SITE + "/" + OUT + "/" + slug + "/";
+    const ld = { "@context": "https://schema.org", "@graph": [
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Sorties", item: SITE + "/" + OUT + "/" },
+        { "@type": "ListItem", position: 3, name: name, item: canonical }] },
+      { "@type": "ItemList", name: "Que faire à " + name + " cette semaine", itemListElement: sel.slice(0, MAX_LD).map((e, i) => ({ "@type": "ListItem", position: i + 1, item: ldEventRich(e, name) })) }
+    ] };
+    const img = fs.existsSync(key + ".jpg") ? key + ".jpg" : "";
+    write(slug, shell({
+      title: "Que faire à " + name + " cette semaine ? Concerts, expos, spectacles | Whazup",
+      desc: "Que faire à " + name + " cette semaine ? " + nFr(n) + " sorties dans les " + DAYS + " prochains jours" + (top.length ? " : " + joinFr(top.map((x) => x.slice(4))) : "") + ". Ce soir, ce week-end et autour de " + name + ".",
+      canonical, body: html, ld, image: img
+    }));
   }
 
   // 5. page « toutes les villes »
