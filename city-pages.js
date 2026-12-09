@@ -24,6 +24,7 @@ const OUT = "sorties";
 const PILOT = new Set(["paris"]);
 const MAX_AROUND = 12;          // bloc « Autour de … » : nombre de sorties listées
 const AROUND_KM = 15;           // « communes voisines » : distance maximale au centre de la ville
+const NEAR_MIN = 5, NEAR_MAX = 8, NEAR_KM = 150;   // bloc « Villes proches » : 5 à 8 villes ayant une page (au-delà de 5, seulement à moins de 150 km)
 
 // Halloween : page de saison, générée seulement du 10 octobre au 1er novembre (le dossier est reconstruit chaque nuit, elle disparaît ensuite toute seule)
 const NOW_D = new Date(), HW_SEASON = (NOW_D.getMonth() === 9 && NOW_D.getDate() >= 10) || (NOW_D.getMonth() === 10 && NOW_D.getDate() <= 1);
@@ -83,6 +84,15 @@ function readCities() {
   const re = /^\s*(\w+):\s*\{\s*name:\s*"([^"]+)"/gm;
   const out = {}; let m;
   while ((m = re.exec(src.slice(start, end)))) out[m[1]] = m[2];
+  return out;
+}
+// coordonnées des villes (déjà présentes dans CITIES de app.js), pour le bloc « Villes proches »
+function readCityCoords() {
+  const src = fs.readFileSync("app.js", "utf8");
+  const start = src.indexOf("const CITIES = {"), end = src.indexOf("\n};", start);
+  const re = /^\s*(\w+):\s*\{\s*name:\s*"[^"]+",\s*lat:\s*(-?[\d.]+),\s*lng:\s*(-?[\d.]+)/gm;
+  const out = {}; let m;
+  while ((m = re.exec(src.slice(start, end)))) out[m[1]] = [Number(m[2]), Number(m[3])];
   return out;
 }
 
@@ -331,6 +341,17 @@ function main() {
     return null;
   };
   const slugByName = new Map(ents.map((x) => [nameKey(x.name), x.slug]));
+  // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
+  const coords = readCityCoords();
+  const villes = ents.filter((x) => x.kind === "ville" && coords[x.key]);
+  const nearbyHtml = (E) => {
+    const c = coords[E.key]; if (!c) return "";
+    const near = villes.filter((x) => x !== E).map((x) => ({ x, d: km(c[0], c[1], coords[x.key][0], coords[x.key][1]) }))
+      .sort((a, b) => a.d - b.d || a.x.name.localeCompare(b.x.name, "fr"))
+      .filter((y, i) => i < NEAR_MIN || (i < NEAR_MAX && y.d <= NEAR_KM));
+    if (near.length < NEAR_MIN) return "";
+    return "<h2>Villes proches</h2>\n<ul class=\"cities\">\n" + near.map(({ x }) => "<li><a href=\"/" + OUT + "/" + x.slug + "/\">" + esc(x.name) + "</a></li>").join("\n") + "\n</ul>\n";
+  };
   let wdCache = {};
   const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
 
@@ -371,6 +392,7 @@ function main() {
       "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + itemsHtml(ev, today, MAX_LISTED);
     if (ev.length > MAX_LISTED) html += "<p class=\"lead\">… et " + (ev.length - MAX_LISTED) + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
+    if (E.kind === "ville") html += nearbyHtml(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
@@ -520,6 +542,7 @@ function main() {
       html += "<h2>Autour de " + esc(name) + "</h2>\n<p class=\"lead\">" + nFr(around.length) + " sorties dans les communes voisines : " + cl.join(", ") + ".</p>\n" + itemsHtml(aSel, today, MAX_AROUND);
     }
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
+    html += nearbyHtml(E);
 
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     const ld = { "@context": "https://schema.org", "@graph": [
