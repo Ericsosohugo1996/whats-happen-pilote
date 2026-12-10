@@ -1,5 +1,5 @@
 Villes lues dans app.js : 139
-Appels : 482 — erreurs : 0 — événements distincts : 7978
-Résultat : {"annule":34,"horsCategorie":1996,"ok":5430}
-Par catégorie : {"Spectacles":4043,"Musique":1279,"Sport":45,"Soirée":63}
-Villes couvertes : 121 — top : [["paris",882],["bordeaux",438],["nantes",368],["lyon",336],["lille",307],["melun",244],["toulouse",237],["marseille",152]]
+Appels : 478 — erreurs : 0 — événements distincts : 7919
+Résultat : {"annule":34,"horsCategorie":1996,"ok":5354}
+Par catégorie : {"Spectacles":3997,"Musique":1249,"Sport":45,"Soirée":63}
+Villes couvertes : 121 — top : [["paris",858],["bordeaux",431],["nantes",365],["lyon",331],["lille",302],["melun",243],["toulouse",235],["marseille",150]]
