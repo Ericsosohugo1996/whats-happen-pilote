@@ -45,8 +45,24 @@
       else if (p && /^range:/.test(p)) { a = p.slice(6, 16); b = p.slice(17, 27); }
       if (!a || !Array.isArray(list)) return list;
       var first = [], later = [];
-      list.forEach(function (ev) { (multi(ev) && !(ev.date >= a && ev.date <= b) ? later : first).push(ev); });
-      return first.concat(later);
+      list.forEach(function (ev) {
+        if (!(multi(ev) && !(ev.date >= a && ev.date <= b))) { first.push(ev); return; }
+        // copie affichée sous le jour choisi (bandeau « SAMEDI 26 DÉCEMBRE » et non la date de début)
+        var d = a;
+        for (var n = 0; d <= b && n < 92 && !openOn(ev, d); n++) d = R.addDays(d, 1);
+        var c = {}; for (var k in ev) c[k] = ev[k];
+        if (d <= b) c.date = d;
+        later.push(c);
+      });
+      later.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
+      if (a === b) return first.concat(later);
+      // période : chaque jour garde ses événements du jour d'abord, puis les expos ouvertes ce jour-là
+      var out = [], i = 0, j = 0;
+      while (i < first.length || j < later.length) {
+        if (j >= later.length || (i < first.length && String(first[i].date || "~") <= later[j].date)) out.push(first[i++]);
+        else out.push(later[j++]);
+      }
+      return out;
     } catch (e) { return list; }
   }
   function wrapReorder(fn) {
