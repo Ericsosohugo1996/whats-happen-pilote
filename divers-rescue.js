@@ -5,6 +5,8 @@
 // Maintenant : on relit le titre (et quelques mots sûrs de la description) pour les ranger dans
 // Spectacles, Musique, Sport, Marché, Famille ou Expo. Le reste (ateliers emploi, permanences…) reste caché.
 // Les données des robots ne sont pas modifiées : le tri est refait dans le navigateur.
+// Aussi : les événements ANNULÉS ou REPORTÉS (« [Reporté] … », « … - Cancelada ») ne sont plus affichés.
+// Les « COMPLET » restent visibles : le mot est déjà dans leur titre (désistements possibles).
 // Pour annuler : retirer la ligne divers-rescue.js dans index.html.
 (function () {
   "use strict";
@@ -35,6 +37,13 @@
     return "Divers";
   }
 
+  var GONE = /\bannule(e|s|es)?\b|\bcancel(led|ed|ada|ado)?\b|\breporte(e|s|es)?\b|date reportee/;
+  function gone(ev) {
+    if (!ev || ev.isPlace) return false;
+    if (ev.__wzGone === undefined) { try { ev.__wzGone = GONE.test(fold(ev.title)); } catch (e) { ev.__wzGone = false; } }
+    return ev.__wzGone;
+  }
+
   var base = allEvents;
   allEvents = function () { // eslint-disable-line no-global-assign
     var list = base.apply(this, arguments);
@@ -44,6 +53,6 @@
       ev.__wzRescued = 1;
       try { var c = rescue(ev); if (c && c !== "Divers") ev.category = c; } catch (e) {}
     }
-    return list;
+    return list.some(gone) ? list.filter(function (ev) { return !gone(ev); }) : list;
   };
 })();
