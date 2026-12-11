@@ -1,7 +1,7 @@
-Date (Paris) : 2026-12-10T20:30 — fenêtre : 2026-12-10 → 2027-02-08
+Date (Paris) : 2026-12-11T04:21 — fenêtre : 2026-12-11 → 2027-02-09
 HTTP 200
-Lignes reçues : 2628
+Lignes reçues : 2578
 Champs : id, event_id, url, title, lead_text, description, date_start, date_end, occurrences, date_description, cover_url, cover_alt, cover_credit, locations, address_name, address_street, address_zipcode, address_city, lat_lon, pmr, blind, deaf, sign_language, mental, transport, contact_url, contact_phone, contact_mail, contact_facebook, contact_twitter, price_type, price_detail, access_type, access_link, access_link_text, updated_at, image_couverture, programs, address_url, address_url_text, address_text, title_event, audience, childrens, group, locale, rank, weight, qfap_tags, universe_tags, event_indoor, event_pets_allowed, contact_organisation_name, contact_url_text, contact_vimeo, contact_deezer, contact_tiktok, contact_twitch, contact_spotify, contact_youtube, contact_bandcamp, contact_linkedin, contact_snapchat, contact_whatsapp, contact_instagram, contact_messenger, contact_pinterest, contact_soundcloud, univers
-Résultat : {"sansPosition":33,"horsFenetre":52,"ok":2518,"plusieursJours":1418,"jours":877,"periodes":216,"horaires":1567,"horairesVariables":405,"anciensIds":2129}
-Par catégorie : {"Expo":427,"Sport":217,"Festival":1225,"Soirée":73,"Musique":544,"Marché":26,"Brocante":6}
-Gratuits : 1334 — avec photo : 2518
+Résultat : {"sansPosition":31,"horsFenetre":31,"ok":2491,"plusieursJours":1411,"jours":873,"periodes":216,"horaires":1543,"horairesVariables":404,"anciensIds":2092}
+Par catégorie : {"Festival":1220,"Expo":424,"Sport":217,"Soirée":71,"Musique":529,"Marché":24,"Brocante":6}
+Gratuits : 1320 — avec photo : 2491
