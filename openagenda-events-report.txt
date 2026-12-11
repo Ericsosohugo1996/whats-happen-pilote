@@ -1,5 +1,5 @@
 Villes lues dans app.js : 139
-Agenda Shotgun — reçus : 481 — gardés : 474 — écartés (hors villes / sans position / pas musique-soirée) : 6
+Agenda Shotgun — reçus : 479 — gardés : 472 — écartés (hors villes / sans position / pas musique-soirée) : 6
 Agenda Festival Culture Bar-Bars (Nantes) — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda JASS CLUB PARIS — reçus : 56 — gardés : 56 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Rocher de Palmer — reçus : 28 — gardés : 26 — écartés (hors villes / sans position / pas musique-soirée) : 0
@@ -18,19 +18,19 @@ Agenda L'Estaminet (Magny-les-Hameaux) — reçus : 10 — gardés : 10 — éca
 Agenda Éclats d'émail jazz (Limoges) — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Tourcoing Jazz (office de tourisme) — reçus : 168 — gardés : 21 — écartés (hors villes / sans position / pas musique-soirée) : 144
 Agenda Tourcoing Jazz Festival — reçus : 80 — gardés : 75 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda AgendaTrad (bals) — reçus : 686 — gardés : 512 — écartés (hors villes / sans position / pas musique-soirée) : 174
-Agenda Métropole européenne de Lille — reçus : 686 — gardés : 528 — écartés (hors villes / sans position / pas musique-soirée) : 44
-Agenda Ville de Lille — reçus : 285 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 10
-Agenda La culture en continu (Lille) — reçus : 174 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 3
-Agenda Bordeaux Métropole — reçus : 722 — gardés : 627 — écartés (hors villes / sans position / pas musique-soirée) : 57
+Agenda AgendaTrad (bals) — reçus : 687 — gardés : 512 — écartés (hors villes / sans position / pas musique-soirée) : 175
+Agenda Métropole européenne de Lille — reçus : 685 — gardés : 527 — écartés (hors villes / sans position / pas musique-soirée) : 44
+Agenda Ville de Lille — reçus : 284 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 10
+Agenda La culture en continu (Lille) — reçus : 173 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 3
+Agenda Bordeaux Métropole — reçus : 723 — gardés : 628 — écartés (hors villes / sans position / pas musique-soirée) : 57
 Agenda Ville de Bordeaux — reçus : 476 — gardés : 29 — écartés (hors villes / sans position / pas musique-soirée) : 32
 Agenda Ville de Bordeaux - contributeurs — reçus : 195 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 9
 Agenda Carte jeune Bordeaux Métropole — reçus : 145 — gardés : 6 — écartés (hors villes / sans position / pas musique-soirée) : 2
 Agenda Bordeaux Tourisme — reçus : 91 — gardés : 31 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Toulouse Métropole — reçus : 786 — gardés : 703 — écartés (hors villes / sans position / pas musique-soirée) : 58
+Agenda Toulouse Métropole — reçus : 782 — gardés : 699 — écartés (hors villes / sans position / pas musique-soirée) : 58
 Agenda Toulouse — reçus : 504 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 17
 Agenda Festival Estiv'Oc (Toulouse) — reçus : 138 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 27
-Agenda Nantes Métropole — reçus : 699 — gardés : 653 — écartés (hors villes / sans position / pas musique-soirée) : 35
+Agenda Nantes Métropole — reçus : 700 — gardés : 654 — écartés (hors villes / sans position / pas musique-soirée) : 35
 Agenda Contributions Nantes et métropole — reçus : 54 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 3
 Agenda Rennes Métropole — reçus : 370 — gardés : 281 — écartés (hors villes / sans position / pas musique-soirée) : 38
 Agenda Carte Sortir ! (Rennes) — reçus : 168 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 8
@@ -42,10 +42,10 @@ Agenda La Murmure (musiques actuelles de Normandie) — reçus : 19 — gardés 
 Agenda Agenda de sorties de la métropole orléanaise — reçus : 238 — gardés : 207 — écartés (hors villes / sans position / pas musique-soirée) : 24
 Agenda Ville de Limoges — reçus : 164 — gardés : 117 — écartés (hors villes / sans position / pas musique-soirée) : 6
 Agenda Villeurbanne — reçus : 160 — gardés : 148 — écartés (hors villes / sans position / pas musique-soirée) : 10
-Agenda Ville de Cenon — reçus : 63 — gardés : 13 — écartés (hors villes / sans position / pas musique-soirée) : 1
+Agenda Ville de Cenon — reçus : 63 — gardés : 12 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda Petit Agenda (Perpignan) — reçus : 188 — gardés : 112 — écartés (hors villes / sans position / pas musique-soirée) : 5
 Agenda Unidivers (Bayonne) — reçus : 38 — gardés : 20 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Office de tourisme La Baule — reçus : 255 — gardés : 248 — écartés (hors villes / sans position / pas musique-soirée) : 7
+Agenda Office de tourisme La Baule — reçus : 264 — gardés : 257 — écartés (hors villes / sans position / pas musique-soirée) : 7
 Agenda Alsace Destination Tourisme — reçus : 29 — gardés : 28 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Agenda culturel Grand-Est — reçus : 199 — gardés : 165 — écartés (hors villes / sans position / pas musique-soirée) : 6
 Agenda Alès Agglomération — reçus : 193 — gardés : 149 — écartés (hors villes / sans position / pas musique-soirée) : 43
@@ -146,23 +146,23 @@ Agenda Ville de Brunoy — reçus : 20 — gardés : 20 — écartés (hors vill
 Agenda Saison culturelle Val d'Yerres Val de Seine — reçus : 20 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Agenda des événements bretons (Vannes) — reçus : 49 — gardés : 43 — écartés (hors villes / sans position / pas musique-soirée) : 6
 Agenda Morbihan Tourisme — reçus : 1 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Agenda collaboratif (Baden) — reçus : 7 — gardés : 7 — écartés (hors villes / sans position / pas musique-soirée) : 0
+Agenda Agenda collaboratif (Baden) — reçus : 6 — gardés : 6 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda De la suite dans les images (Dunkerque) — reçus : 11 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda Ville de Carvin — reçus : 34 — gardés : 33 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Culture et événements, ville de Carvin — reçus : 8 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Estevelles Direct — reçus : 2 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Brocantes — champs reçus : uid, slug, canonicalurl, title_fr, description_fr, longdescription_fr, conditions_fr, keywords_fr, image, imagecredits, thumbnail, originalimage, updatedat, daterange_fr, firstdate_begin, firstdate_end, lastdate_begin, lastdate_end, timings, accessibility, accessibility_label_fr, location_uid, location_coordinates, location_name, location_address, location_district, location_insee, location_postalcode, location_city, location_department, location_region, location_countrycode, location_image, location_imagecredits, location_phone, location_website, location_links, location_tags, location_description_fr, location_access_fr, attendancemode, onlineaccesslink, status, age_min, age_max, originagenda_title, originagenda_uid, contributor_email, contributor_contactnumber, contributor_contactname, contributor_contactposition, contributor_organization, category, country_fr, registration, links
-Brocantes / vide-greniers — trouvés : 57 — lus : 57 — gardés : 5 — écartés : 51
+Brocantes / vide-greniers — trouvés : 58 — lus : 58 — gardés : 5 — écartés : 52
 Sorties locales : jour 0 — gardés jusqu'ici : 0 — appels : 0
-Sorties locales : jour 10 — gardés jusqu'ici : 2956 — appels : 56
-Sorties locales : jour 20 — gardés jusqu'ici : 3847 — appels : 75
-Sorties locales : jour 30 — gardés jusqu'ici : 4055 — appels : 86
-Sorties locales : jour 40 — gardés jusqu'ici : 4693 — appels : 101
-Sorties locales : jour 50 — gardés jusqu'ici : 4941 — appels : 114
-Sorties locales — jours lus : 60 — appels : 125 — lus : 9256 — hors villes : 375 — écartés (bruit / divers) : 1242 — erreurs : 0 — gardés : 5155
+Sorties locales : jour 10 — gardés jusqu'ici : 3019 — appels : 55
+Sorties locales : jour 20 — gardés jusqu'ici : 3662 — appels : 71
+Sorties locales : jour 30 — gardés jusqu'ici : 3889 — appels : 82
+Sorties locales : jour 40 — gardés jusqu'ici : 4536 — appels : 97
+Sorties locales : jour 50 — gardés jusqu'ici : 4802 — appels : 110
+Sorties locales — jours lus : 60 — appels : 122 — lus : 9011 — hors villes : 400 — écartés (bruit / divers) : 1106 — erreurs : 0 — gardés : 5012
 Nice : objets 200 — types : {"FETE_ET_MANIFESTATION":200}
 Nice : exemple brut : {"type":"FETE_ET_MANIFESTATION","id":4741146,"nom":{"libelleFr":"Marathon des Alpes-Maritimes Nice-Cannes"},"identifier":"SITRA2_EVE_4741146","state":"PUBLISHED","gestion":{"dateCreation":"2017-05-16T15:05:41.277+00:00","dateModification":"2026-12-03T13:30:17.417+00:00","dateExportModification":"2026-12-03T13:30:17.439+00:00","membreProprietaire":{"type":{"elementReferenceType":"MembreSitraType","id":233,"libelleFr":"Contributeur Généraliste","ordre":1},"nom":"Office de Tourisme Métropolitain Nice Côte d'Azur","dateCreation":"2020-04-10T06:45:14.418+00:00","dateModification":"2026-11-18T16:25:03.876+00:00","id":2013,"siteWeb":"https://www.explorenicecotedazur.com/"},"signalerUnProblemeMails":["sylvie.ardino@explorenca.com","jonathan.durussel@explorenca.com"]},"informations":{"moyensCommunication":[{"identifiant":41979043,"type":{"elementReferenceType":"MoyenCommunicationType","id":201,"libelleFr":"Téléphone","ordre":1},"coordonnees":{"fr":"04 93 26 19 12"}},{"identifiant":41979044,"type":{"elementReferenceType":"MoyenCommunicationType","id":204,"libelleFr":"Mél","ordre":2},"coordonnees":{"fr":"info@marathon06.com"}},{"identifiant":41979045,"type":{"elementReferenceType":"MoyenCommunicationType","id":205,"libelleFr":"Site web (URL)","ordre":3},"coordonnees":{"fr":"https://www.marathon06.com/2026/"}}],"structureInformation":{"type":"STRUCTURE","id":4793544,"nom":{"libelleFr":"Azur Sport Organisation"},"identifier":"SITRA2_STR_4793544","state":"PUBLISHED","adresse":{"adresse1":"1545 RN 7 - Batiment Marina 7","codePostal":"06270","etat":"France","commune":{"id":2093,"code":"06161","nom":"Villeneuve-Loubet","pays":{"elementReferenceType":"Pays","id":532,"libelleFr":"France","ordre":78},"codePostal":"06270"}},"geolocalisation":{"valide":true,"geoJson":{"type":"Point","coordin
-Nice : événements gardés : 148 — sans date : 109 — sans position : 7 — écartés (bruit) : 3
-Résultat : 13429 événements — par catégorie : {"Famille":1703,"Divers":3686,"Spectacles":1147,"Marché":2415,"Sport":1174,"Musique":1953,"Expo":377,"Festival":123,"Soirée":831,"Brocante":20}
-Villes couvertes : 135 — top : [["toulouse",997],["bordeaux",946],["lille",854],["nantes",799],["versailles",540],["paris",530],["rennes",470],["orleans",369],["rouen",337],["stnazaire",302]]
-Exemple brut (pour vérifier la structure) : {"longDescription":"BONSOIR MON AMOUR 🌹\nEvery Thursday, CHEZ MOUNE.\n\nAdresse mythique du quartier, Chez Moune est un lieu de liberté et de plaisir nocturne. Ici, on danse, on se croise, on se retrouve et surtout, on fait la fête.\n\n☎️ Infoline : +33 7 59 63 06 38\n📍 54 rue Jean-Baptiste Pigalle, Paris 9e","country":"France","featured":false,"private":0,"accessibility":{"ii":false,"hi":false,"vi":false,"pi":false,"mi":false},"dateRange":"Jeudi 10 décembre, 23h00","timezone":"Europe/Paris","organisateur":"MON AMOUR","imageCredits":null,"originAgenda":{"uid":9969608,"image":"https://img.openagenda.com/main/3476288f110d40eeac5e9178c4da58f8.full.image.jpg?__ts=1790934006452","organization":{"name":null,"url":null},"description":"Billets de concerts, festivals, open air, club & raves\nImport quotidien du catalogue Shotgun.","official":false,"title":"Shotgun","slug":"shotgun","url":"https://shotgun.live/fr","_agg":"eyJ1aWQiOjk5Njk2MDgsInRpdGxlIjoiU2hvdGd1biIsImltYWdlIjoiaHR0cHM6Ly9pbWcub3BlbmFnZW5kYS5jb20vbWFpbi8zNDc2Mjg4ZjExMGQ0MGVlYWM1ZTkxNzhjNGRhNThmOC5mdWxsLmltYWdlLmpwZz9fX3RzPTE3OTA5MzQwMDY0NTIiLCJ1cmwiOiJodHRwczovL3Nob3RndW4ubGl2ZS9mciIsInNsdWciOiJzaG90Z3VuIn0="},"description":"BONSOIR MON AMOUR 🌹 Every Thursday, CHEZ MOUNE. Adresse mythique du quartier, Chez Moune est un lieu de liberté et de plaisir nocturne. Ici, on danse, on se croise, on se retrouve et surtout, on…","title":"Bonsoir Mon Amour @ Chez Moune – Jeudi 10 Déc.","onlineAccessLink":null,"valid":true,"creat
+Nice : événements gardés : 146 — sans date : 111 — sans position : 7 — écartés (bruit) : 3
+Résultat : 13286 événements — par catégorie : {"Famille":1699,"Divers":3600,"Spectacles":1125,"Marché":2421,"Soirée":827,"Sport":1202,"Expo":371,"Festival":116,"Musique":1905,"Brocante":20}
+Villes couvertes : 135 — top : [["toulouse",979],["bordeaux",933],["lille",825],["nantes",770],["versailles",537],["paris",511],["rennes",460],["orleans",358],["rouen",337],["stnazaire",311]]
+Exemple brut (pour vérifier la structure) : {"longDescription":"L'horaire de concert : 19h00/21h00/22h30 \n\nJoanne Dolly voix/cbasse, \nTBA \n\nOriginaire de Martinique, Joanne Dolly irradie la scène parisienne avec une intensité rare ! Chanteuse, contrebassiste et flûtiste, elle navigue entre les genres avec une aisance déconcertante. Son univers est une fusion organique de gospel, de jazz et de rythmes afro-caribéens, où chaque note respire la liberté et la passion.  \n\nSur scène, elle vit, elle partage, elle transporte, et tisse un lien entre le jazz, la soul et les vibrations caribéennes. Sa contrebasse devient partenaire de danse, sa voix une onde qui rassemble. Chaque performance se transforme en rituel collectif quelque part entre la fête, la transe et la prière.  \n\nNourrie par des figures légendaires comme Sarah Vaughan, Carmen McRae ou Esperanza Spalding, Joanne forge pourtant une identité singulière, solaire, ancrée dans l’instant. Elle écrit sa propre histoire, entre groove incandescent et poésie sans fard. Avec Joanne Dolly, la musique devient un souffle, un sourire, une force qui frappe en plein cœur.","country":"France","featured":false,"private":0,"keywords":["jazz"],"accessibility":{"ii":false,"hi":false,"vi":false,"pi":false,"mi":false},"dateRange":"Vendredi 11 décembre, 18h00","timezone":"Europe/Paris","organisateur":"Le Baiser Salé","imageCredits":null,"originAgenda":{"uid":9969608,"image":"https://img.openagenda.com/main/3476288f110d40eeac5e9178c4da58f8.full.image.jpg?__ts=1790934006452","organi
