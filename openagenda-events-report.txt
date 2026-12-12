@@ -1,5 +1,5 @@
 Villes lues dans app.js : 139
-Agenda Shotgun — reçus : 447 — gardés : 441 — écartés (hors villes / sans position / pas musique-soirée) : 5
+Agenda Shotgun — reçus : 444 — gardés : 438 — écartés (hors villes / sans position / pas musique-soirée) : 5
 Agenda Festival Culture Bar-Bars (Nantes) — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda JASS CLUB PARIS — reçus : 54 — gardés : 54 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Rocher de Palmer — reçus : 25 — gardés : 25 — écartés (hors villes / sans position / pas musique-soirée) : 0
@@ -18,7 +18,7 @@ Agenda L'Estaminet (Magny-les-Hameaux) — reçus : 10 — gardés : 10 — éca
 Agenda Éclats d'émail jazz (Limoges) — reçus : 0 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Tourcoing Jazz (office de tourisme) — reçus : 169 — gardés : 21 — écartés (hors villes / sans position / pas musique-soirée) : 145
 Agenda Tourcoing Jazz Festival — reçus : 76 — gardés : 71 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda AgendaTrad (bals) — reçus : 664 — gardés : 486 — écartés (hors villes / sans position / pas musique-soirée) : 178
+Agenda AgendaTrad (bals) — reçus : 666 — gardés : 488 — écartés (hors villes / sans position / pas musique-soirée) : 178
 Agenda Métropole européenne de Lille — reçus : 663 — gardés : 509 — écartés (hors villes / sans position / pas musique-soirée) : 44
 Agenda Ville de Lille — reçus : 273 — gardés : 10 — écartés (hors villes / sans position / pas musique-soirée) : 9
 Agenda La culture en continu (Lille) — reçus : 166 — gardés : 1 — écartés (hors villes / sans position / pas musique-soirée) : 3
@@ -27,10 +27,10 @@ Agenda Ville de Bordeaux — reçus : 464 — gardés : 28 — écartés (hors v
 Agenda Ville de Bordeaux - contributeurs — reçus : 182 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 9
 Agenda Carte jeune Bordeaux Métropole — reçus : 144 — gardés : 6 — écartés (hors villes / sans position / pas musique-soirée) : 2
 Agenda Bordeaux Tourisme — reçus : 86 — gardés : 31 — écartés (hors villes / sans position / pas musique-soirée) : 0
-Agenda Toulouse Métropole — reçus : 751 — gardés : 669 — écartés (hors villes / sans position / pas musique-soirée) : 56
+Agenda Toulouse Métropole — reçus : 749 — gardés : 668 — écartés (hors villes / sans position / pas musique-soirée) : 55
 Agenda Toulouse — reçus : 485 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 17
-Agenda Festival Estiv'Oc (Toulouse) — reçus : 132 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 25
-Agenda Nantes Métropole — reçus : 672 — gardés : 626 — écartés (hors villes / sans position / pas musique-soirée) : 35
+Agenda Festival Estiv'Oc (Toulouse) — reçus : 134 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 25
+Agenda Nantes Métropole — reçus : 674 — gardés : 628 — écartés (hors villes / sans position / pas musique-soirée) : 35
 Agenda Contributions Nantes et métropole — reçus : 56 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 3
 Agenda Rennes Métropole — reçus : 368 — gardés : 283 — écartés (hors villes / sans position / pas musique-soirée) : 37
 Agenda Carte Sortir ! (Rennes) — reçus : 163 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 8
@@ -45,10 +45,10 @@ Agenda Villeurbanne — reçus : 156 — gardés : 145 — écartés (hors ville
 Agenda Ville de Cenon — reçus : 57 — gardés : 11 — écartés (hors villes / sans position / pas musique-soirée) : 1
 Agenda Petit Agenda (Perpignan) — reçus : 179 — gardés : 106 — écartés (hors villes / sans position / pas musique-soirée) : 5
 Agenda Unidivers (Bayonne) — reçus : 41 — gardés : 21 — écartés (hors villes / sans position / pas musique-soirée) : 1
-Agenda Office de tourisme La Baule — reçus : 247 — gardés : 240 — écartés (hors villes / sans position / pas musique-soirée) : 7
+Agenda Office de tourisme La Baule — reçus : 262 — gardés : 255 — écartés (hors villes / sans position / pas musique-soirée) : 7
 Agenda Alsace Destination Tourisme — reçus : 28 — gardés : 27 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Agenda culturel Grand-Est — reçus : 191 — gardés : 158 — écartés (hors villes / sans position / pas musique-soirée) : 6
-Agenda Alès Agglomération — reçus : 188 — gardés : 146 — écartés (hors villes / sans position / pas musique-soirée) : 40
+Agenda Alès Agglomération — reçus : 189 — gardés : 147 — écartés (hors villes / sans position / pas musique-soirée) : 40
 Agenda Mains d'Œuvres (Saint-Ouen) — reçus : 50 — gardés : 25 — écartés (hors villes / sans position / pas musique-soirée) : 20
 Agenda Comédie de Rennes — reçus : 74 — gardés : 74 — écartés (hors villes / sans position / pas musique-soirée) : 0
 Agenda Théâtre National de Bretagne (Rennes) — reçus : 10 — gardés : 0 — écartés (hors villes / sans position / pas musique-soirée) : 0
@@ -154,15 +154,15 @@ Agenda Estevelles Direct — reçus : 2 — gardés : 0 — écartés (hors vill
 Brocantes — champs reçus : uid, slug, canonicalurl, title_fr, description_fr, longdescription_fr, conditions_fr, keywords_fr, image, imagecredits, thumbnail, originalimage, updatedat, daterange_fr, firstdate_begin, firstdate_end, lastdate_begin, lastdate_end, timings, accessibility, accessibility_label_fr, location_uid, location_coordinates, location_name, location_address, location_district, location_insee, location_postalcode, location_city, location_department, location_region, location_countrycode, location_image, location_imagecredits, location_phone, location_website, location_links, location_tags, location_description_fr, location_access_fr, attendancemode, onlineaccesslink, status, age_min, age_max, originagenda_title, originagenda_uid, contributor_email, contributor_contactnumber, contributor_contactname, contributor_contactposition, contributor_organization, category, country_fr, registration, links
 Brocantes / vide-greniers — trouvés : 58 — lus : 58 — gardés : 6 — écartés : 51
 Sorties locales : jour 0 — gardés jusqu'ici : 0 — appels : 0
-Sorties locales : jour 10 — gardés jusqu'ici : 3145 — appels : 55
-Sorties locales : jour 20 — gardés jusqu'ici : 3788 — appels : 71
-Sorties locales : jour 30 — gardés jusqu'ici : 4016 — appels : 82
-Sorties locales : jour 40 — gardés jusqu'ici : 4663 — appels : 97
-Sorties locales : jour 50 — gardés jusqu'ici : 4929 — appels : 110
-Sorties locales — jours lus : 60 — appels : 122 — lus : 9011 — hors villes : 400 — écartés (bruit / divers) : 1106 — erreurs : 0 — gardés : 5139
+Sorties locales : jour 10 — gardés jusqu'ici : 2625 — appels : 49
+Sorties locales : jour 20 — gardés jusqu'ici : 3259 — appels : 65
+Sorties locales : jour 30 — gardés jusqu'ici : 3805 — appels : 79
+Sorties locales : jour 40 — gardés jusqu'ici : 4160 — appels : 91
+Sorties locales : jour 50 — gardés jusqu'ici : 4509 — appels : 106
+Sorties locales — jours lus : 60 — appels : 117 — lus : 8510 — hors villes : 372 — écartés (bruit / divers) : 1047 — erreurs : 0 — gardés : 4704
 Nice : objets 200 — types : {"FETE_ET_MANIFESTATION":200}
 Nice : exemple brut : {"type":"FETE_ET_MANIFESTATION","id":4741146,"nom":{"libelleFr":"Marathon des Alpes-Maritimes Nice-Cannes"},"identifier":"SITRA2_EVE_4741146","state":"PUBLISHED","gestion":{"dateCreation":"2017-05-16T15:05:41.277+00:00","dateModification":"2026-12-03T13:30:17.417+00:00","dateExportModification":"2026-12-03T13:30:17.439+00:00","membreProprietaire":{"type":{"elementReferenceType":"MembreSitraType","id":233,"libelleFr":"Contributeur Généraliste","ordre":1},"nom":"Office de Tourisme Métropolitain Nice Côte d'Azur","dateCreation":"2020-04-10T06:45:14.418+00:00","dateModification":"2026-11-18T16:25:03.876+00:00","id":2013,"siteWeb":"https://www.explorenicecotedazur.com/"},"signalerUnProblemeMails":["sylvie.ardino@explorenca.com","jonathan.durussel@explorenca.com"]},"informations":{"moyensCommunication":[{"identifiant":41979043,"type":{"elementReferenceType":"MoyenCommunicationType","id":201,"libelleFr":"Téléphone","ordre":1},"coordonnees":{"fr":"04 93 26 19 12"}},{"identifiant":41979044,"type":{"elementReferenceType":"MoyenCommunicationType","id":204,"libelleFr":"Mél","ordre":2},"coordonnees":{"fr":"info@marathon06.com"}},{"identifiant":41979045,"type":{"elementReferenceType":"MoyenCommunicationType","id":205,"libelleFr":"Site web (URL)","ordre":3},"coordonnees":{"fr":"https://www.marathon06.com/2026/"}}],"structureInformation":{"type":"STRUCTURE","id":4793544,"nom":{"libelleFr":"Azur Sport Organisation"},"identifier":"SITRA2_STR_4793544","state":"PUBLISHED","adresse":{"adresse1":"1545 RN 7 - Batiment Marina 7","codePostal":"06270","etat":"France","commune":{"id":2093,"code":"06161","nom":"Villeneuve-Loubet","pays":{"elementReferenceType":"Pays","id":532,"libelleFr":"France","ordre":78},"codePostal":"06270"}},"geolocalisation":{"valide":true,"geoJson":{"type":"Point","coordin
-Nice : événements gardés : 146 — sans date : 111 — sans position : 7 — écartés (bruit) : 3
-Résultat : 13124 événements — par catégorie : {"Famille":1683,"Divers":3590,"Spectacles":1114,"Marché":2396,"Sport":1199,"Musique":1857,"Festival":112,"Expo":369,"Soirée":786,"Brocante":18}
-Villes couvertes : 135 — top : [["toulouse",968],["bordeaux",924],["lille",807],["nantes",769],["versailles",520],["paris",498],["rennes",467],["rouen",350],["orleans",348],["stnazaire",293]]
-Exemple brut (pour vérifier la structure) : {"longDescription":"⚡ FULL ENERGY — ÉDITION 002 ⚡\n\n📅 Vendredi 11 décembre 2026\n🕦 À partir de 23H30\n\nAprès une première édition, FULL ENERGY revient pour une nouvelle nuit encore plus intense.\n\nUne ambiance rap, afro et Shatta , des rencontres, de la musique et une énergie qui ne redescend jamais.\n\nAFRO • RAP • SHATTA • DANCEHALL • BOUYON\n\n🎧 MUSIC BY DJ NOVOA\n\nDes invités seront présent… \n\n« MORE THAN EVENTS »\n\nBien plus qu’une soirée, une expérience à vivre.\n\n━━━━━━━━━━━━━━━━━━\n\n📍 LIEU\n\nLA GUINGUETTE CLUB\nRoute de Chavagne, 35580 Goven\n\n🚘 Parking gratuit\n\n🎟️ BILLETTERIE\n\n• Préventes disponibles sur Shotgun et sur place.\n• Réservation de carrés VIP et Standard en message privé sur Instagram.\n\n📲 INFORMATIONS & RÉSERVATIONS\n\nInstagram : @full.energy35\nSnapchat : Fullenergy35\nTikTok : fullenergy353\n\n━━━━━━━━━━━━━━━━━━\n\n⚠️ IMPORTANT\n\nFULL ENERGY prône le respect, le partage et la liberté de faire la fête dans un environnement bienveillant.\n\nToute forme de discrimination, de violence, de harcèlement ou de comportement inapproprié est strictement interdite et pourra entraîner une exclusion immédiate de l’établissement.\n\nVenez avec votre meilleure énergie, nous nous occupons du reste.\n\nFULL ENERGY — MORE THAN EVENTS.","country":"France","featured":false,"private":0,"keywords":["afrobeat","afro","amapiano","shatta"],"accessibility":{"ii":false,"hi":false,"vi":false,"pi":false,"mi":false},"dateRange":"Vendredi 11 décembre, 23h30",
+Nice : événements gardés : 144 — sans date : 110 — sans position : 8 — écartés (bruit) : 3
+Résultat : 12703 événements — par catégorie : {"Famille":1666,"Divers":3485,"Spectacles":1090,"Sport":1279,"Expo":370,"Marché":2102,"Brocante":18,"Soirée":782,"Musique":1808,"Festival":103}
+Villes couvertes : 135 — top : [["toulouse",946],["bordeaux",907],["lille",787],["nantes",741],["versailles",514],["paris",477],["rennes",459],["rouen",347],["orleans",317],["stnazaire",306]]
+Exemple brut (pour vérifier la structure) : {"longDescription":"Avec la participation exceptionnelle de Carolin Widmann au violon.\n\nLe concert commence avec le Sextuor à cordes de Schulhoff, une œuvre intense, mystérieuse et pleine de tension, qui nous fait découvrir un compositeur encore trop méconnu de l’entre-deux-guerres.\n\nPuis la musique change de couleur avec Tchaïkovski et son célèbre Souvenir de Florence. Inspirée par un séjour en Italie, l’œuvre nous emmène vers des paysages plus lumineux, avant de retrouver toute l’énergie et la fougue des mélodies russes.\n\nViolons, altos et violoncelles se répondent et se mêlent pour créer une musique tour à tour bouleversante, chaleureuse, joyeuse et passionnée.\n\n🎻 Un concert intimiste et vibrant, où six cordes suffisent à faire naître tout un monde.\n\nUne médiation « Clés d’écoute » est proposée au début du concert pour vous accompagner dans cette découverte.\n\nLe programme : \nSCHULHOFF\nSextuor à cordes \nTCHAÏKOVSKI\nSouvenir de Florence, op. 70\n\nLes artistes : \nCarolin Widmann, violon\nOlivia Hughes, violon\nJossalyn Jensen, alto\nClaire Parruitte, alto\nBenoît Grenet, violoncelle\nRobin de Talhouët, violoncelle","country":"France","featured":false,"private":0,"keywords":["classical"],"accessibility":{"ii":false,"hi":false,"vi":false,"pi":false,"mi":false},"dateRange":"Samedi 12 décembre, 15h00","timezone":"Europe/Paris","organisateur":"Orchestre de chambre de Paris","imageCredits":null,"originAgenda":{"uid":9969608,"image":"https://img.openagenda.com/mai
