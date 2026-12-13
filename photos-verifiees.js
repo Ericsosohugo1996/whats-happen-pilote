@@ -515,13 +515,15 @@ function essQuery(c) {
     'way["highway"]["name"~"^(quai|rue|cours|promenade|allee|allées|avenue|boulevard)",i]["wikidata"]' + mid + ";" +
     'nwr["amenity"="place_of_worship"]["name"]["wikidata"]' + mid + ";")];
 }
+const OVP_BUDGET_MS = +(process.env.OVERPASS_MAX_S || 360) * 1000;   // au plus 6 min d'OpenStreetMap par passage : le reste au passage suivant
 async function overpassQuery(q) {
   const body = "data=" + encodeURIComponent(q);
   for (let tour = 0; tour < 2; tour++) for (const ep of OVERPASS) {
+    if (stat("overpass").ms > OVP_BUDGET_MS) { if (!stat("overpass").coupe++) console.log("   Overpass : 6 min dépassées dans ce passage, on n'insiste plus (reprise au prochain)"); return null; }
     await polite("overpass", tour ? 15000 : 3000);
     try {
       const t0 = Date.now(), st = stat("overpass"); st.requetes++;
-      const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(100000) }).finally(() => { const ms = Date.now() - t0; st.ms += ms; if (ms > st.maxMs) st.maxMs = ms; });
+      const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(60000) }).finally(() => { const ms = Date.now() - t0; st.ms += ms; if (ms > st.maxMs) st.maxMs = ms; });
       if (!r.ok) { st.erreurs++; throw new Error("HTTP " + r.status); }
       return await r.json();
     } catch (e) { console.log("   Overpass " + ep.split("/")[2] + " indisponible :", e.message); }
@@ -533,17 +535,23 @@ async function essentials(key, city, existing) {
   const file = path.join(ESS_DIR, key + ".json"), majFile = path.join(ESS_DIR, "_maj.json");
   let old = []; try { old = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
   let maj = {}; try { maj = JSON.parse(fs.readFileSync(majFile, "utf8")); } catch (e) {}
-  if (old.length && maj[key] && (Date.now() - Date.parse(maj[key])) / 86400000 < 30) {
+  const m = maj[key], mDate = typeof m === "string" ? m : m && m.date, fresh = mDate && (Date.now() - Date.parse(mDate)) / 86400000 < 30;
+  const PLAGE = new Set(["plage", "lac"]), PLACE = new Set(["place", "port", "front de mer", "halles", "quai"]);
+  const inferred = [old.some((p) => PLAGE.has(p.essentiel)), old.some((p) => PLACE.has(p.essentiel)), old.some((p) => !PLAGE.has(p.essentiel) && !PLACE.has(p.essentiel))];
+  const done = fresh ? (typeof m === "string" ? (maj._v === 2 ? [true, true, true] : inferred) : m.ok || []) : [];   // listes d'avant la v2 : on juge sur leur contenu   // parties déjà obtenues (plages / places / nature)
+  if (old.length && fresh && done.every(Boolean) && done.length === 3) {
     console.log("   lieux essentiels : liste du " + maj[key] + " reprise (" + old.length + ")");
     const tags = {}; for (const p of old) tags[p.id] = { wikidata: p.wikidata, name: p.title };
-    return { list: old, tags };
+    return { list: old, tags, missing: 0 };
   }
-  const els = []; let okParts = 0;
-  for (const q of essQuery(city)) { const r = await overpassQuery(q); if (r) { okParts++; for (const e of r.elements || []) els.push(e); } }
-  const j = okParts ? { elements: els } : null;
-  if (okParts && okParts < 3) console.log("   lieux essentiels : " + okParts + " requête(s) OpenStreetMap sur 3 ont répondu");
-  if (!j) { console.log("   lieux essentiels : OpenStreetMap indisponible, on garde la liste précédente (" + old.length + ")"); return { list: old, tags: {} }; }
-  const have = new Set(existing.map((p) => R.fold(p.title)));
+  const els = [], ok = [0, 1, 2].map((i) => !!done[i]); let got = 0;
+  const qs = essQuery(city);
+  for (let i = 0; i < qs.length; i++) { if (ok[i]) continue; const r = await overpassQuery(qs[i]); if (r) { ok[i] = true; got++; for (const e of r.elements || []) els.push(e); } }
+  const PART = ["plages", "places et ports", "nature et patrimoine"];
+  if (!ok.every(Boolean)) console.log("   lieux essentiels : manque encore « " + PART.filter((_, i) => !ok[i]).join(" », « ") + " » (OpenStreetMap), redemandé au prochain passage");
+  if (!got) { if (old.length) console.log("   lieux essentiels : liste précédente gardée (" + old.length + ")"); const tags = {}; for (const p of old) tags[p.id] = { wikidata: p.wikidata, name: p.title }; return { list: old, tags, missing: ok.filter((x) => !x).length }; }
+  const j = { elements: els };
+  const have = new Set(existing.concat(old).map((p) => R.fold(p.title)));
   const byName = {}, tags = {};
   for (const el of j.elements || []) {
     const t = el.tags || {}, name = String(t["name:fr"] || t.name || "").trim(); if (name.length < 3) continue;
@@ -556,21 +564,22 @@ async function essentials(key, city, existing) {
     const cur = byName[k];
     if (!cur || score < cur.score) byName[k] = { score, kind: KINDS[ki][0], el, t, lat, lng };
   }
-  const pick = Object.values(byName).sort((a, b) => a.score - b.score).slice(0, ESS_MAX);
-  const list = pick.map((x) => {
+  const pick = Object.values(byName).sort((a, b) => a.score - b.score).slice(0, Math.max(0, ESS_MAX - old.length));
+  const list = old.concat(pick.map((x) => {
     const id = "ess-" + x.el.type + "-" + x.el.id;
     tags[id] = x.t;
     return { id, isPlace: true, essentiel: x.kind, scene: x.kind === "plage" ? "plage" : "village", city: key, category: "À voir", title: x.t.name,
       date: null, time: "", place: city.name, lat: +x.lat.toFixed(6), lng: +x.lng.toFixed(6), price: "Accès libre", thumb: "", source: "openstreetmap",
       description: KIND_LABEL[x.kind] + " référencé" + (/^(plage|place|forêt|grotte|falaise|cascade|fontaine|église|rue)$/.test(x.kind) ? "e" : "") + " sur OpenStreetMap (© contributeurs OpenStreetMap, ODbL).",
       wikidata: x.t.wikidata || undefined };
-  });
+  }));
+  for (const p of old) tags[p.id] = tags[p.id] || { wikidata: p.wikidata, name: p.title };
   fs.mkdirSync(ESS_DIR, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(list));
-  maj[key] = TODAY; fs.writeFileSync(majFile, JSON.stringify(maj, null, 1));
+  maj._v = 2; maj[key] = ok.every(Boolean) ? TODAY : { date: fresh ? mDate : TODAY, ok }; fs.writeFileSync(majFile, JSON.stringify(maj, null, 1));
   const n = {}; for (const p of list) n[p.essentiel] = (n[p.essentiel] || 0) + 1;
   console.log("   lieux essentiels : " + list.length + " (" + Object.entries(n).map(([k, v]) => v + " " + k).join(", ") + ")");
-  return { list, tags };
+  return { list, tags, missing: ok.filter((x) => !x).length };
 }
 
 // ---------- contrôle strict pour les lieux homonymes (plages, places, quais, parcs…) ----------
@@ -707,12 +716,12 @@ async function doCity(key, city) {
   const groups = {};
   for (const p of places) { const g = groupOf(p); groups[g] = groups[g] || [0, 0]; groups[g][items[p.id] ? 0 : 1]++; }
   const left = places.filter((p) => !items[p.id] && !(miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS)).length;
-  return { key, name: city.name, complete: !stopped && left === 0, left, total: places.length, found, tried, dropped, doubt, groups, list: places.map((p) => [p.title, items[p.id] ? items[p.id].how : "—", groupOf(p)]) };
+  return { key, name: city.name, complete: !stopped && left === 0, essMissing: ess.missing || 0, left, total: places.length, found, tried, dropped, doubt, groups, list: places.map((p) => [p.title, items[p.id] ? items[p.id].how : "—", groupOf(p)]) };
 }
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+module.exports = { essentials: (...a) => essentials(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
 if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
@@ -741,6 +750,10 @@ if (require.main === module) (async () => {
     if (TIME_UP()) { lines.push("(temps écoulé : arrêt avant " + k + ")"); break; }
     const r = await doCity(k, cities[k]);
     // état pour le passage suivant
+    // liste des plages / places incomplète (OpenStreetMap en panne) : on garde la ville 2 passages de plus, puis on avance
+    st.essEssais = st.essEssais || {};
+    if (r.complete && r.essMissing && (st.essEssais[k] || 0) < 2) { st.essEssais[k] = (st.essEssais[k] || 0) + 1; r.complete = false; r.left = r.left || 0; console.log("   " + r.name + " : liste OpenStreetMap incomplète, la ville est gardée pour le prochain passage"); }
+    else if (!r.essMissing) delete st.essEssais[k];
     if (r.complete) {
       if (st.enCours === k) st.enCours = null;
       if (order[st.prochain % order.length] === k) { st.prochain = (st.prochain + 1) % order.length; if (st.prochain === 0) st.tours = (st.tours || 0) + 1; }
