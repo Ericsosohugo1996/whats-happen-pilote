@@ -16,8 +16,10 @@
 // Pour chaque photo : source, auteur, licence, lien. Résultat : data/photos-verifiees/<ville>.json (fichiers NOUVEAUX ;
 // aucun fichier de données des autres robots n'est modifié). Rapport lisible : data/photos-verifiees/_rapport.txt
 //
-// Variables : VILLES=ram,paris (sinon : lot suivant de toute la France, LOT villes par passage), LOT=6,
-//             DUREE_MAX_MIN=40, MAPILLARY_TOKEN (facultatif).
+// Passages : une ville par passage (LOT=1), 20 minutes au plus ; une ville non terminée est reprise au passage suivant
+// (état dans data/photos-verifiees/_etat.json) ; une photo validée est gardée. Délai court par requête (DELAI_S=10).
+// Variables : VILLES=ram,paris (sinon : toute la France dans l'ordre alphabétique), LOT=1,
+//             DUREE_MAX_MIN=20, DELAI_S=10, MAPILLARY_TOKEN (facultatif).
 // Limites respectées : 1 requête à la fois, ~4 par seconde au plus vers Wikimedia (et maxlag), 1 par seconde vers
 // le service de requêtes Wikidata, 1 requête Overpass par ville avec une pause ; arrêt propre avant la limite de temps.
 const fs = require("fs");
@@ -30,8 +32,8 @@ const COMMONS = "https://commons.wikimedia.org/w/api.php";
 const WIKIDATA = "https://www.wikidata.org/w/api.php";
 const SPARQL = "https://query.wikidata.org/sparql";
 const OVERPASS = (process.env.OVERPASS || "https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter,https://overpass.private.coffee/api/interpreter").split(",");
-const LOT = parseInt(process.env.LOT || "6", 10);
-const T0 = Date.now(), MAX_MS = parseFloat(process.env.DUREE_MAX_MIN || "40") * 60000;
+const LOT = parseInt(process.env.LOT || "1", 10);
+const T0 = Date.now(), MAX_MS = parseFloat(process.env.DUREE_MAX_MIN || "20") * 60000;
 const TIME_UP = () => Date.now() - T0 > MAX_MS;
 const RETRY_DAYS = 60;
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -41,19 +43,38 @@ const BAD_FILE = /\b(logo|blason|armoiries|coat of arms|drapeau|flag|carte|map|p
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let last = {};
 async function polite(host, gap) { const t = Date.now() - (last[host] || 0); if (t < gap) await sleep(gap - t); last[host] = Date.now(); }
+// délai par requête (secondes) : court, pour qu'un service lent ne coûte pas 50 s par lieu
+const DELAI_MS = parseFloat(process.env.DELAI_S || "10") * 1000;
+// statistiques par service : requêtes, durée totale, délais dépassés, erreurs (affichées à la fin du passage)
+const STATS = {};
+const stat = (h) => (STATS[h] = STATS[h] || { requetes: 0, ms: 0, delaisDepasses: 0, erreurs: 0, maxMs: 0, coupe: 0 });
+// coupe-circuit : après 4 délais dépassés de suite, le service est mis de côté 5 minutes (le lieu sera réessayé plus tard)
+const DOWN = {}, STREAK = {};
 async function getJson(url, opts, host, gap) {
-  for (let i = 0; i < 4; i++) {
+  if (DOWN[host] && Date.now() < DOWN[host]) { stat(host).coupe++; if (/wikidata|commons/.test(host)) WD_DOWN = true; return null; }
+  for (let i = 0; i < 3; i++) {
     await polite(host, gap);
+    const t0 = Date.now(), st = stat(host); st.requetes++;
     try {
-      const r = await fetch(url, Object.assign({ headers: { "User-Agent": UA, "Api-User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(25000) }, opts || {}));
+      const o = Object.assign({ headers: { "User-Agent": UA, "Api-User-Agent": UA, Accept: "application/json" } }, opts || {});
+      o.signal = AbortSignal.timeout(DELAI_MS);
+      const r = await fetch(url, o);
+      const ms = Date.now() - t0; st.ms += ms; if (ms > st.maxMs) st.maxMs = ms; STREAK[host] = 0;
       if (r.status === 429 || r.status === 503) { await sleep(5000 * (i + 1)); continue; }
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json();
       if (j && j.error && j.error.code === "maxlag") { await sleep(5000 * (i + 1)); continue; }
       return j;
     } catch (e) {
-      SLOW[host] = (SLOW[host] || 0) + 1;   // compté par service : affiché dans le journal
-      if (i === 3 || (e && e.name === "TimeoutError" && i >= 1)) throw e;   // 2 délais dépassés de suite : on passe
+      const ms = Date.now() - t0; st.ms += ms; if (ms > st.maxMs) st.maxMs = ms;
+      if (e && e.name === "TimeoutError") {
+        st.delaisDepasses++; STREAK[host] = (STREAK[host] || 0) + 1;
+        if (STREAK[host] >= 4) { DOWN[host] = Date.now() + 300000; console.log("   ⚠ " + host + " ne répond plus (4 délais dépassés de suite) : mis de côté 5 min"); }
+        if (/wikidata|commons/.test(host)) WD_DOWN = true;
+        throw e;   // pas de nouvel essai après un délai dépassé : on passe à la source suivante
+      }
+      st.erreurs++;
+      if (i === 2) throw e;
       await sleep(1500 * 2 ** i);
     }
   }
@@ -61,8 +82,7 @@ async function getJson(url, opts, host, gap) {
 }
 const wm = (params) => getJson(COMMONS + "?" + params + "&format=json&formatversion=2&maxlag=5", null, "commons", 250);
 const wd = (params) => getJson(WIKIDATA + "?" + params + "&format=json&formatversion=2&maxlag=5", null, "wikidata", 250);
-const sparql = (q) => getJson(SPARQL + "?format=json&query=" + encodeURIComponent(q), { headers: { "User-Agent": UA, Accept: "application/sparql-results+json" }, signal: AbortSignal.timeout(25000) }, "sparql", 1100);
-const SLOW = {};   // requêtes en échec ou trop lentes, par service
+const sparql = (q) => getJson(SPARQL + "?format=json&query=" + encodeURIComponent(q), { headers: { "User-Agent": UA, Accept: "application/sparql-results+json" } }, "sparql", 1100);
 let WD_DOWN = false;   // Wikidata en erreur pendant ce lieu : ne pas le marquer « rien trouvé »
 let LOG = [];   // journal détaillé du lieu en cours (affiché dans le journal du robot)
 const note = (s) => LOG.push(s);
@@ -472,8 +492,9 @@ async function overpassQuery(q) {
   for (let tour = 0; tour < 3; tour++) for (const ep of OVERPASS) {
     await polite("overpass", tour ? 30000 : 5000);
     try {
-      const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(170000) });
-      if (!r.ok) throw new Error("HTTP " + r.status);
+      const t0 = Date.now(), st = stat("overpass"); st.requetes++;
+      const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(170000) }).finally(() => { const ms = Date.now() - t0; st.ms += ms; if (ms > st.maxMs) st.maxMs = ms; });
+      if (!r.ok) { st.erreurs++; throw new Error("HTTP " + r.status); }
       return await r.json();
     } catch (e) { console.log("   Overpass " + ep.split("/")[2] + " indisponible :", e.message); }
   }
@@ -481,8 +502,14 @@ async function overpassQuery(q) {
 }
 const KIND_LABEL = { plage: "Plage", lac: "Lac", place: "Place", port: "Port", "front de mer": "Front de mer", halles: "Halles", phare: "Phare", remparts: "Remparts", parc: "Parc ou jardin", "forêt": "Forêt", "belvédère": "Point de vue", cascade: "Cascade", grotte: "Grotte", falaise: "Falaise", gorges: "Gorges", sommet: "Sommet", sentier: "Sentier", pont: "Pont", fontaine: "Fontaine", quai: "Quai", quartier: "Quartier", rue: "Rue emblématique", "église": "Église" };
 async function essentials(key, city, existing) {
-  const file = path.join(ESS_DIR, key + ".json");
+  const file = path.join(ESS_DIR, key + ".json"), majFile = path.join(ESS_DIR, "_maj.json");
   let old = []; try { old = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
+  let maj = {}; try { maj = JSON.parse(fs.readFileSync(majFile, "utf8")); } catch (e) {}
+  if (old.length && maj[key] && (Date.now() - Date.parse(maj[key])) / 86400000 < 30) {
+    console.log("   lieux essentiels : liste du " + maj[key] + " reprise (" + old.length + ")");
+    const tags = {}; for (const p of old) tags[p.id] = { wikidata: p.wikidata, name: p.title };
+    return { list: old, tags };
+  }
   const j = await overpassQuery(essQuery(city));
   if (!j) { console.log("   lieux essentiels : OpenStreetMap indisponible, on garde la liste précédente (" + old.length + ")"); return { list: old, tags: {} }; }
   const have = new Set(existing.map((p) => R.fold(p.title)));
@@ -509,6 +536,7 @@ async function essentials(key, city, existing) {
   });
   fs.mkdirSync(ESS_DIR, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(list));
+  maj[key] = TODAY; fs.writeFileSync(majFile, JSON.stringify(maj, null, 1));
   const n = {}; for (const p of list) n[p.essentiel] = (n[p.essentiel] || 0) + 1;
   console.log("   lieux essentiels : " + list.length + " (" + Object.entries(n).map(([k, v]) => v + " " + k).join(", ") + ")");
   return { list, tags };
@@ -583,11 +611,11 @@ async function doCity(key, city) {
   const osmDown = tags0 === null;
   const tags = Object.assign({}, tags0 || {}, ess.tags);
   const items = Object.assign({}, old.items), miss = Object.assign({}, old.miss);
-  let tried = 0; const doubt = Object.assign({}, old.douteux || {});
+  let tried = 0, stopped = false; const doubt = Object.assign({}, old.douteux || {});
   for (const p of places) {
     if (items[p.id]) continue;
     if (miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS) continue;
-    if (TIME_UP()) break;
+    if (TIME_UP()) { stopped = true; break; }
     tried++;
     let r = null; LOG = []; WD_DOWN = false; const t0 = Date.now();
     try {
@@ -647,7 +675,8 @@ async function doCity(key, city) {
   fs.writeFileSync(file, JSON.stringify({ _v: 2, ville: city.name, maj: TODAY, items, miss, douteux: doubt }, null, 1));
   const groups = {};
   for (const p of places) { const g = groupOf(p); groups[g] = groups[g] || [0, 0]; groups[g][items[p.id] ? 0 : 1]++; }
-  return { key, name: city.name, total: places.length, found, tried, dropped, doubt, groups, list: places.map((p) => [p.title, items[p.id] ? items[p.id].how : "—", groupOf(p)]) };
+  const left = places.filter((p) => !items[p.id] && !(miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS)).length;
+  return { key, name: city.name, complete: !stopped && left === 0, left, total: places.length, found, tried, dropped, doubt, groups, list: places.map((p) => [p.title, items[p.id] ? items[p.id].how : "—", groupOf(p)]) };
 }
 
 // ---------- programme ----------
@@ -660,24 +689,33 @@ if (require.main === module) (async () => {
     CITY_WORDS.add(w);
     if (!GENERIC_CITY_WORD.has(w) && !R.COMMON.has(w) && !CITY_POS[w]) CITY_POS[w] = cities[k];
   }
-  let keys;
-  if (process.env.VILLES) keys = process.env.VILLES.split(",").map((s) => s.trim()).filter((k) => cities[k]);
+  // une ville par passage (LOT=1), en reprenant là où le passage précédent s'est arrêté :
+  // une ville non terminée (temps écoulé, service en panne) est reprise au passage suivant ; les photos validées sont gardées.
+  let order;
+  if (process.env.VILLES) order = process.env.VILLES.split(",").map((s) => s.trim()).filter((k) => cities[k]);
   else {
-    // toute la France, par lots : on reprend là où le passage précédent s'est arrêté
     const withPlaces = new Set(CODE.concat(LANDMARKS).map((p) => p.city));
     try { for (const f of fs.readdirSync("data/places")) if (f.endsWith(".json")) withPlaces.add(f.slice(0, -5)); } catch (e) {}
-    const order = Object.keys(cities).filter((k) => withPlaces.has(k)).sort();
-    let st = { prochain: 0 }; try { st = JSON.parse(fs.readFileSync(path.join(OUT_DIR, "_etat.json"), "utf8")); } catch (e) {}
-    const start = (st.prochain || 0) % Math.max(1, order.length);
-    keys = order.slice(start, start + LOT); if (keys.length < LOT) keys = keys.concat(order.slice(0, LOT - keys.length));
-    fs.mkdirSync(OUT_DIR, { recursive: true });
-    fs.writeFileSync(path.join(OUT_DIR, "_etat.json"), JSON.stringify({ prochain: (start + keys.length) % order.length, total: order.length, maj: TODAY }, null, 1));
+    order = Object.keys(cities).filter((k) => withPlaces.has(k)).sort();
   }
+  const etatFile = path.join(OUT_DIR, "_etat.json"), liste = order.join(",");
+  let st = {}; try { st = JSON.parse(fs.readFileSync(etatFile, "utf8")); } catch (e) {}
+  if (st.liste !== liste) st = { liste, prochain: 0, enCours: null, tours: 0 };
+  const keys = [];
+  if (st.enCours && order.includes(st.enCours)) keys.push(st.enCours);
+  for (let i = 0; keys.length < LOT && i < order.length; i++) { const k = order[(st.prochain + i) % order.length]; if (!keys.includes(k)) keys.push(k); }
   const lines = ["Photos vérifiées des lieux touristiques — " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ""];
   let T = 0, F = 0;
   for (const k of keys) {
     if (TIME_UP()) { lines.push("(temps écoulé : arrêt avant " + k + ")"); break; }
     const r = await doCity(k, cities[k]);
+    // état pour le passage suivant
+    if (r.complete) {
+      if (st.enCours === k) st.enCours = null;
+      if (order[st.prochain % order.length] === k) { st.prochain = (st.prochain + 1) % order.length; if (st.prochain === 0) st.tours = (st.tours || 0) + 1; }
+    }
+    else st.enCours = k;
+    console.log("   " + r.name + (r.complete ? " : terminée" : " : pas terminée (" + r.left + " lieux restants), reprise au prochain passage"));
     T += r.total; F += r.found;
     lines.push(r.name + " : " + r.found + " lieux touristiques avec vraie photo / " + (r.total - r.found) + " sans (sur " + r.total + ")" + (r.dropped ? " · " + r.dropped + " photo(s) en double retirée(s)" : ""));
     for (const g of Object.keys(r.groups)) lines.push("   · " + g + " : " + r.groups[g][0] + " avec vraie photo / " + r.groups[g][1] + " sans");
@@ -687,9 +725,20 @@ if (require.main === module) (async () => {
     lines.push("");
     console.log(lines.slice(-r.list.length - 2).join("\n"));
   }
-  lines.splice(1, 0, "TOTAL : " + F + " avec vraie photo / " + (T - F) + " sans (sur " + T + ")");
+  lines.splice(1, 0, "Ce passage : " + F + " avec vraie photo / " + (T - F) + " sans (sur " + T + ")");
+  // services : lequel est lent ?
+  const sv = ["", "Services (requêtes · durée moyenne · plus longue · délais dépassés de " + DELAI_MS / 1000 + " s · erreurs · mis de côté) :"];
+  for (const [h, x] of Object.entries(STATS).sort((a, b) => b[1].ms - a[1].ms))
+    sv.push("   " + h.padEnd(10) + " " + x.requetes + " req · " + (x.requetes ? (x.ms / x.requetes / 1000).toFixed(1) : "0") + " s · max " + (x.maxMs / 1000).toFixed(1) + " s · " + x.delaisDepasses + " délais · " + x.erreurs + " erreurs · " + x.coupe + " évitées");
+  // état d'avancement de toutes les villes déjà passées (décompte cumulé)
+  const recap = ["", "Avancement (toutes les villes déjà passées) :"];
+  for (const k of order) {
+    let d; try { d = JSON.parse(fs.readFileSync(path.join(OUT_DIR, k + ".json"), "utf8")); } catch (e) { continue; }
+    recap.push("   " + cities[k].name + " : " + Object.keys(d.items || {}).length + " lieux avec vraie photo (mise à jour " + d.maj + ")" + (st.enCours === k ? " — en cours" : ""));
+  }
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(OUT_DIR, "_rapport.txt"), lines.join("\n") + "\n");
-  console.log(lines[1]);
-  console.log("Requêtes en échec ou trop lentes, par service : " + (JSON.stringify(SLOW) === "{}" ? "aucune" : JSON.stringify(SLOW)));
+  st.maj = new Date().toISOString(); fs.writeFileSync(etatFile, JSON.stringify(st, null, 1));
+  fs.writeFileSync(path.join(OUT_DIR, "_rapport.txt"), lines.concat(sv, recap).join("\n") + "\n");
+  fs.writeFileSync(path.join(OUT_DIR, "_services.json"), JSON.stringify({ date: st.maj, delaiS: DELAI_MS / 1000, services: STATS }, null, 1));
+  console.log(lines[1] + "\n" + sv.join("\n") + "\n" + recap.join("\n"));
 })();

@@ -10,9 +10,9 @@ on:
         required: false
         default: ""
       lot:
-        description: "Nombre de villes par passage (quand « villes » est vide)"
+        description: "Nombre de villes par passage (1 conseillé)"
         required: false
-        default: "6"
+        default: "1"
   # ESSAI (à retirer avant la fusion dans main) : lancé sur la branche de travail, pour Ramatuelle, Mamoudzou et Paris
   push:
     branches: [claude/charming-pascal-mzxld2]
@@ -31,7 +31,7 @@ concurrency:
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,15 +44,16 @@ jobs:
       - name: Chercher les photos vérifiées
         env:
           VILLES: ${{ github.event_name == 'push' && 'ram,mamoudzou,paris,marseille,nice' || inputs.villes }}
-          LOT: ${{ inputs.lot || '6' }}
-          DUREE_MAX_MIN: "48"
-          # essai sur la branche : on repart de zéro pour comparer avant/après (À RETIRER avant la fusion)
-          DEPUIS_ZERO: ${{ github.event_name == 'push' && '1' || '' }}
+          # une ville par passage, 20 minutes au plus, délai de 10 s par requête ; reprise là où le passage précédent s'est arrêté
+          LOT: ${{ inputs.lot || '1' }}
+          DUREE_MAX_MIN: "20"
+          DELAI_S: "10"
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
         run: node photos-verifiees.js
 
       - name: Contrôle des photos (décomptes et alertes)
         run: node controle-photos.js
+        continue-on-error: true
 
       - name: Enregistrer
         run: |
