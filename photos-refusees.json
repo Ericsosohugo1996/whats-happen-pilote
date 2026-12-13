@@ -7,7 +7,9 @@
   "François Spoerry tomb.jpg": "tombe, pas l'église Saint-François-d'Assise de Port-Grimaud",
   "Le pôle de santé de Gassin vu depuis la piste de Villevieille.jpg": "pôle de santé, pas le Moulin de Villevieille",
   "Pont de pierre.JPG": "pont routier en béton, pas le pont de pierre d'Agen (contrôle du 13/12/2026)",
-  "La Gironde (41008205905).jpg": "fleurs (pâquerettes) prises ailleurs, pas les jardins de la Berbie à Albi (contrôle du 13/12/2026)"
+  "La Gironde (41008205905).jpg": "fleurs (pâquerettes) prises ailleurs, pas les jardins de la Berbie à Albi (contrôle du 13/12/2026)",
+  "Petit atlas pittoresque - 32. 7e arrondissement - Quartier du Marche Saint Jean. No. 27 - David Rumsey.jpg": "plan ancien (atlas), pas une photo de la place du Marché-Saint-Jean (contrôle du 13/12/2026)",
+  "Auguste Sebastien Benard - Ancien hôtel du Chevalier du Guet, rue Jean Lantier - Musée Carnavalet.jpg": "dessin du XIXe siècle, pas une photo de la place du Chevalier-du-Guet (contrôle du 13/12/2026)"
  },
  "lieux": {
   "Nartelle, view on Ste. Maxime - panoramio - Frans-Banja Mulder (1).jpg": [
@@ -29,6 +31,27 @@
   ],
   "Tour de Pelusella.jpg": [
    "Tour de Pelusella"
+  ],
+  "PlaceDesTroisMariesMarville.JPG": [
+   "place des Trois-Maries"
+  ],
+  "Façade de la maison de Balzac, 16ème arrondissement, Paris. PH82124.jpg": [
+   "Maison de Balzac"
+  ],
+  "Place Joachim-du-Bellay Manif SDF.jpg": [
+   "place Joachim-du-Bellay"
+  ],
+  "Vue du Chateau de Sceaux Vers Chatenay Malabry 2011-05-01.jpg": [
+   "Chateau de Sceaux, musée départemental"
+  ],
+  "Saint-Martin-des-Champs Chapelle 01.jpg": [
+   "Théâtre de la Porte Saint-Martin"
+  ],
+  "Jardins du Palais Royal.JPG": [
+   "Théâtre du Palais-Royal"
+  ],
+  "The Eiffel Tower from the Palais de Tokyo.jpg": [
+   "Palais de Tokyo"
   ]
  }
 }
