@@ -372,7 +372,16 @@
   "ess-way-332270517": "2026-12-13",
   "ess-node-3907124996": "2026-12-13",
   "ess-node-3907124981": "2026-12-13",
-  "ess-node-5582386332": "2026-12-13"
+  "ess-node-5582386332": "2026-12-13",
+  "ess-way-299371813": "2026-12-13",
+  "osm-place-node-7800738886": "2026-12-13"
  },
- "douteux": {}
+ "douteux": {
+  "osm-place-node-7800738886": {
+   "titre": "Théâtre de Verdure",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.216369,
+   "lng": 6.613638
+  }
+ }
 }
