@@ -1,8 +1,8 @@
 {
  "liste": "ram",
  "prochain": 0,
- "enCours": "ram",
- "tours": 0,
+ "enCours": null,
+ "tours": 1,
  "essEssais": {},
- "maj": "2026-12-13T15:58:06.881Z"
+ "maj": "2026-12-13T16:06:30.182Z"
 }

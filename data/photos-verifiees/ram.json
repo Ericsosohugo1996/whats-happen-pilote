@@ -216,21 +216,6 @@
    "vu": "2026-12-13",
    "groupe": "Plages et baignade"
   },
-  "ess-way-1433884249": {
-   "file": "Without horizon (33605169000).jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Without_horizon_%2833605169000%29.jpg/960px-Without_horizon_%2833605169000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Without_horizon_(33605169000).jpg",
-   "auteur": "madras91",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "d": 46,
-   "how": "Wikimedia Commons (photo à 46 m, nom vérifié)",
-   "titre": "Plage du Débarquement",
-   "lat": 43.188322,
-   "lng": 6.557446,
-   "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
-  },
   "ess-way-119673752": {
    "file": "Aerial view of the beach of Saint-Tropez, France (52723268017).jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Aerial_view_of_the_beach_of_Saint-Tropez%2C_France_%2852723268017%29.jpg/960px-Aerial_view_of_the_beach_of_Saint-Tropez%2C_France_%2852723268017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -372,20 +357,6 @@
    "vu": "2026-12-13",
    "groupe": "Plages et baignade"
   },
-  "ess-way-339368722": {
-   "file": "Plage de la Glaye, Saint-Tropez 01.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Plage_de_la_Glaye%2C_Saint-Tropez_01.jpg/960px-Plage_de_la_Glaye%2C_Saint-Tropez_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Plage_de_la_Glaye,_Saint-Tropez_01.jpg",
-   "auteur": "Андрей Романенко",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Plage de la Glaye » (commune : Saint-Tropez)",
-   "titre": "Plage de la Glaye",
-   "lat": 43.273629,
-   "lng": 6.639908,
-   "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
-  },
   "ess-way-332270517": {
    "file": "Plage croisette (5).jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Plage_croisette_%285%29.jpg/960px-Plage_croisette_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -470,6 +441,20 @@
    "lng": 6.646294,
    "vu": "2026-12-13",
    "groupe": "Monuments et musées"
+  },
+  "ess-way-339368722": {
+   "file": "Plage de la Glaye, Saint-Tropez 03.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Plage_de_la_Glaye%2C_Saint-Tropez_03.jpg/960px-Plage_de_la_Glaye%2C_Saint-Tropez_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_de_la_Glaye,_Saint-Tropez_03.jpg",
+   "auteur": "Андрей Романенко",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Plage de la Glaye » (commune : Saint-Tropez)",
+   "titre": "Plage de la Glaye",
+   "lat": 43.273629,
+   "lng": 6.639908,
+   "vu": "2026-12-13",
+   "groupe": "Plages et baignade"
   }
  },
  "miss": {
@@ -542,7 +527,9 @@
   "osm-place-node-12829733471": "2026-12-13",
   "place-ram-0": "2026-12-13",
   "place-ram-2": "2026-12-13",
-  "place-ram-3": "2026-12-13"
+  "place-ram-3": "2026-12-13",
+  "ess-way-1433884249": "2026-12-13",
+  "ess-node-14253221504": "2026-12-13"
  },
  "douteux": {
   "osm-place-node-7800738886": {
@@ -714,8 +701,6 @@
    "source": "fiche ville (code)"
   }
  },
- "essais": {
-  "ess-node-14253221504": 1
- },
+ "essais": {},
  "reessaye": "sources-v3b"
 }
