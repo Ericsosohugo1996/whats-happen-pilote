@@ -1,201 +1,120 @@
-Photos vérifiées des lieux touristiques — 2026-12-13 12:09 UTC
-TOTAL : 20 avec vraie photo / 172 sans (sur 192)
+Photos vérifiées des lieux touristiques — 2026-12-13 13:52 UTC
+Ce passage : 19 avec vraie photo / 80 sans (sur 99)
 
-Ramatuelle : 11 lieux touristiques avec vraie photo / 37 sans (sur 48)
-   ✗ Château Saint-Amé
-   ✓ Musée de l'Annonciade  ← Wikidata Q3329778 (à 6 m)
-   ✓ Citadelle de Saint-Tropez  ← Wikidata Q17347148 (à 14 m)
-   ✓ Musée d'Histoire Maritime de Saint-Tropez  ← Wikidata Q17347148 (à 0 m)
-   ✓ Château de la Moutte  ← Wikidata Q2971323 (à 24 m)
-   ✓ Musée de la gendarmerie et du cinéma  ← Wikidata Q29734225 (à 22 m)
-   ✓ Église Notre-Dame  ← Wikidata Q38381304 (à 1 m)
-   ✓ Église Notre-Dame-de-l'Assomption  ← Wikidata Q3580307 (à 1 m)
-   ✗ Jardin remarquable L'Hardy-Denonain
-   ✗ Chapelle Saint-André
-   ✓ Dolmen de la Briande  ← Wikidata Q28041446 (à 12 m)
-   ✗ Chapelle Sainte-Anne
-   ✓ Chapelle de la Miséricorde  ← Wikidata Q22916524 (à 31 m)
-   ✗ Église Saint-François-d'Assise
-   ✗ Château Pampelonne
-   ✗ Église Saint-Étienne-Saint-Sauveur
-   ✗ Villa Couadan
-   ✗ Chateau Voltera
-   ✗ Théâtre de Verdure
-   ✗ Église Saint-Laurent
-   ✓ Chapelle Notre-Dame de la Queste  ← Wikidata Q60347126 (à 9 m)
-   ✓ Place des Lices  ← Wikidata Q96399502 (à 8 m)
-   ✗ Maison des Papillons
-   ✗ Villa La Hune
-   ✗ Forum Constantin
-   ✗ Musée Sellier
-   ✗ Espace Archéologique
-   ✗ Espace Albert-Raphaël
-   ✗ Festival des Tragos
-   ✗ Porte Des Sarrazins
-   ✗ Moulin de Villevieille
-   ✗ Pardigon
-   ✗ Guérite napoléonienne
-   ✗ Salle Beausoleil
-   ✗ Sauveteurs en mer
-   ✗ Jean Moulin
-   ✗ Galeries Orlinski
-   ✗ Lawrence Jenkell
-   ✗ Batterie du Capon
-   ✗ Tour de l'Horloge
-   ✗ Oppidum de Montjean
-   ✗ Galerie 123
-   ✗ Oppidum de Maravieille
-   ✗ Abreuvoir
-   ✗ Plage de Pampelonne
-   ✗ Cap Camarat
-   ✗ Théâtre de verdure
-   ✗ Vignobles AOC
+Ramatuelle : 19 lieux touristiques avec vraie photo / 80 sans (sur 99)
+   · Plages et baignade : 8 avec vraie photo / 44 sans
+   · Monuments et musées : 10 avec vraie photo / 34 sans
+   · Nature, parcs et points de vue : 0 avec vraie photo / 2 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   ✓ Plage de Gigaro  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322593 → image
+   ✗ Plage d'Heraclée  [Plages et baignade]
+   ✓ Plage de Sylvabelle  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322692 → image
+   ✓ Plage du Brouis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123334065 → image
+   ✓ Plage du Débarquement  [Plages et baignade]  ← Wikimedia Commons (photo à 46 m, nom vérifié)
+   ✗ Plage de Pardigon  [Plages et baignade]
+   ✗ Plage du Dauphin  [Plages et baignade]
+   ✓ Plage des Graniers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123447915 → image
+   ✗ Plage du Parc  [Plages et baignade]
+   ✗ Plage des Salins  [Plages et baignade]
+   ✓ Plage de la Moutte  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123051202 → image
+   ✗ Lily of the Valley  [Plages et baignade]
+   ✗ Plage de l'Escalet  [Plages et baignade]
+   ✗ Bistagne  [Plages et baignade]
+   ✗ Plage de Jovat  [Plages et baignade]
+   ✗ Plage de Bonne Terrasse  [Plages et baignade]
+   ✗ Plage du Treuil  [Plages et baignade]
+   ✗ Plage du Vergeron  [Plages et baignade]
+   ✗ Plage Neptune  [Plages et baignade]
+   ✗ Plage des Douanes  [Plages et baignade]
+   ✗ Plage de Briande  [Plages et baignade]
+   ✗ Plage de la Bouillabaisse  [Plages et baignade]
+   ✗ Plage de Cap Taillat  [Plages et baignade]
+   ✗ Plage Briande  [Plages et baignade]
+   ✗ Plage du Ranc  [Plages et baignade]
+   ✓ Plage de la Moune  [Plages et baignade]  ← Wikipédia (fr) « Plage de la Moune » → photo principale
+   ✗ Les Marines de Cogolin  [Plages et baignade]
+   ✗ La Plage  [Plages et baignade]
+   ✗ Plage de la Garrigue  [Plages et baignade]
+   ✗ Plage Sud  [Plages et baignade]
+   ✗ Plage de la Glaye  [Plages et baignade]
+   ✓ Plage de la Ponche  [Plages et baignade]  ← Wikidata Q123418211 (à 2 m) → image
+   ✗ Plage des Canoubiers  [Plages et baignade]
+   ✗ Plage de la Fontanette  [Plages et baignade]
+   ✗ Plage du Centre Ville  [Plages et baignade]
+   ✗ Plage de Capon  [Plages et baignade]
+   ✗ Plage du Centre-ville  [Plages et baignade]
+   ✗ Plage du Gros Pins  [Plages et baignade]
+   ✗ Plage de Europe  [Plages et baignade]
+   ✗ Anse du Vieux Moulin  [Plages et baignade]
+   ✗ Calanque de la Cron  [Plages et baignade]
+   ✗ Plage du Vieux Moulin  [Plages et baignade]
+   ✗ Beauvallon beach  [Plages et baignade]
+   ✗ Plage de Guerrevielle  [Plages et baignade]
+   ✗ Calanque de la Rabiou  [Plages et baignade]
+   ✗ Plage des Cigales  [Plages et baignade]
+   ✗ Plage de Bonporteau  [Plages et baignade]
+   ✗ Plage de la Croisette  [Plages et baignade]
+   ✗ Maxim' Plage  [Plages et baignade]
+   ✗ Le Diamant Plage  [Plages et baignade]
+   ✗ Calanque de la Madrague  [Plages et baignade]
+   ✗ Château Saint-Amé  [Monuments et musées]
+   ✓ Musée de l'Annonciade  [Monuments et musées]  ← Wikidata Q3329778 (à 6 m)
+   ✓ Citadelle de Saint-Tropez  [Monuments et musées]  ← Wikidata Q17347148 (à 14 m)
+   ✓ Musée d'Histoire Maritime de Saint-Tropez  [Monuments et musées]  ← Wikidata Q17347148 (à 0 m)
+   ✓ Château de la Moutte  [Monuments et musées]  ← Wikidata Q2971323 (à 24 m)
+   ✓ Musée de la gendarmerie et du cinéma  [Monuments et musées]  ← Wikidata Q29734225 (à 22 m)
+   ✓ Église Notre-Dame  [Monuments et musées]  ← Wikidata Q38381304 (à 1 m)
+   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikidata Q3580307 (à 1 m)
+   ✗ Jardin remarquable L'Hardy-Denonain  [Nature, parcs et points de vue]
+   ✗ Chapelle Saint-André  [Monuments et musées]
+   ✓ Dolmen de la Briande  [Monuments et musées]  ← Wikidata Q28041446 (à 12 m)
+   ✗ Chapelle Sainte-Anne  [Monuments et musées]
+   ✓ Chapelle de la Miséricorde  [Monuments et musées]  ← Wikidata Q22916524 (à 31 m)
+   ✗ Église Saint-François-d'Assise  [Monuments et musées]
+   ✗ Château Pampelonne  [Monuments et musées]
+   ✗ Église Saint-Étienne-Saint-Sauveur  [Monuments et musées]
+   ✗ Villa Couadan  [Monuments et musées]
+   ✗ Chateau Voltera  [Monuments et musées]
+   ✗ Théâtre de Verdure  [Monuments et musées]
+   ✗ Église Saint-Laurent  [Monuments et musées]
+   ✓ Chapelle Notre-Dame de la Queste  [Monuments et musées]  ← Wikidata Q60347126 (à 9 m)
+   ✓ Place des Lices  [Places et lieux emblématiques]  ← Wikidata Q96399502 (à 8 m)
+   ✗ Maison des Papillons  [Monuments et musées]
+   ✗ Villa La Hune  [Monuments et musées]
+   ✗ Forum Constantin  [Monuments et musées]
+   ✗ Musée Sellier  [Monuments et musées]
+   ✗ Espace Archéologique  [Monuments et musées]
+   ✗ Espace Albert-Raphaël  [Monuments et musées]
+   ✗ Festival des Tragos  [Monuments et musées]
+   ✗ Porte Des Sarrazins  [Monuments et musées]
+   ✗ Moulin de Villevieille  [Monuments et musées]
+   ✗ Pardigon  [Monuments et musées]
+   ✗ Guérite napoléonienne  [Monuments et musées]
+   ✗ Salle Beausoleil  [Monuments et musées]
+   ✗ Sauveteurs en mer  [Monuments et musées]
+   ✗ Jean Moulin  [Monuments et musées]
+   ✗ Galeries Orlinski  [Monuments et musées]
+   ✗ Lawrence Jenkell  [Monuments et musées]
+   ✗ Batterie du Capon  [Monuments et musées]
+   ✗ Tour de l'Horloge  [Monuments et musées]
+   ✗ Oppidum de Montjean  [Monuments et musées]
+   ✗ Galerie 123  [Monuments et musées]
+   ✗ Oppidum de Maravieille  [Monuments et musées]
+   ✗ Abreuvoir  [Monuments et musées]
+   ✗ Plage de Pampelonne  [Plages et baignade]
+   ✗ Cap Camarat  [Nature, parcs et points de vue]
+   ✗ Théâtre de verdure  [Monuments et musées]
+   ✗ Vignobles AOC  [Monuments et musées]
 
-Mamoudzou : 2 lieux touristiques avec vraie photo / 8 sans (sur 10)
-   ✗ Musée de Mayotte
-   ✓ Église Notre-Dame de Fatima  ← Wikidata Q24538892 (à 4 m)
-   ✓ Chapelle Saint-Michel  ← Wikidata Q24539060 (à 2 m)
-   ✗ Vestiges de l’ancienne usine sucrière d’Hajangoua
-   ✗ Canon
-   ✗ Four à Chaud
-   ✗ Savonnerie
-   ✗ Vestiges Usines sucrière
-   ✗ MuMa, Musée de Mayotte
-   ✗ Marché couvert de Mamoudzou
 
-Paris : 7 lieux touristiques avec vraie photo / 127 sans (sur 134)
-   ✓ Chateau de Sceaux, musée départemental  ← Wikimedia Commons (photo à 47 m, nom vérifié)
-   ✓ Domaine de Sceaux, Parc et Musée Départementaux  ← Wikidata Q3329858 (à 216 m)
-   ✓ Palais des Glaces  ← Wikidata Q3361114 (à 259 m)
-   ✗ Palais Garnier
-   ✓ Moulin Rouge  ← Wikimedia Commons (photo à 16 m, nom vérifié)
-   ✗ Palais des Congrès de Paris
-   ✓ Palais des Sports  ← Wikidata Q2234305 (à 232 m)
-   ✓ Théâtre de la Porte Saint-Martin  ← Wikidata Q656302 (à 476 m)
-   ✗ Théâtre du Vieux-Colombier
-   ✓ Théâtre du Palais-Royal  ← Wikidata Q3162586 (à 18 m)
-   ✗ Théâtre Fontaine
-   ✗ Maison de la Poésie
-   ✗ Théâtre du Marais
-   ✗ Musée du Louvre
-   ✗ Musée d'Orsay
-   ✗ Centre Pompidou
-   ✗ Musée du Quai Branly – Jacques Chirac
-   ✗ Musée de l'Armée (Invalides)
-   ✗ Petit Palais
-   ✗ Musée de l'Orangerie
-   ✗ Musée Rodin
-   ✗ Musée Picasso
-   ✗ Musée Marmottan Monet
-   ✗ Muséum National d'Histoire Naturelle
-   ✗ Musée des Arts et Métiers
-   ✗ Institut du Monde Arabe
-   ✗ Catacombes de Paris
-   ✗ Musée des Arts Décoratifs
-   ✗ Musée Carnavalet
-   ✗ Musée Cernuschi
-   ✗ Musée Cognacq-Jay
-   ✗ Musée national du Moyen Âge (Cluny)
-   ✗ Musée Jacquemart-André
-   ✗ Musée Guimet
-   ✗ Musée de l'Homme
-   ✗ Musée national de la Marine
-   ✗ Cité de l'Architecture et du Patrimoine
-   ✗ Musée Grévin
-   ✗ Musée de la Musique
-   ✗ Musée national Gustave Moreau
-   ✗ Fondation Louis Vuitton
-   ✗ Palais de Tokyo
-   ✗ Musée d'Art Moderne de la Ville de Paris
-   ✗ Musée Bourdelle
-   ✗ Musée Maillol
-   ✗ Maison de Victor Hugo
-   ✗ Maison de Balzac
-   ✗ Musée Nissim de Camondo
-   ✗ Cité des Sciences et de l'Industrie
-   ✗ Palais de la Découverte
-   ✗ Musée national Eugène Delacroix
-   ✗ Musée Yves Saint Laurent Paris
-   ✗ Musée Zadkine
-   ✗ Musée de Montmartre
-   ✗ Musée d'Art et d'Histoire du Judaïsme
-   ✗ Musée de la Chasse et de la Nature
-   ✗ Musée de la Vie Romantique
-   ✗ Musée Baccarat
-   ✗ Musée de la Magie
-   ✗ Musée Édith Piaf
-   ✗ Musée Curie
-   ✗ Musée Pasteur
-   ✗ Musée de l'Éventail
-   ✗ Musée du Parfum Fragonard
-   ✗ Musée en Herbe
-   ✗ Musée des Égouts de Paris
-   ✗ Musée du Vin
-   ✗ Mémorial de la Shoah
-   ✗ Galerie nationale du Jeu de Paume
-   ✗ Maison Européenne de la Photographie
-   ✗ Cité nationale de l'histoire de l'immigration
-   ✗ Musée des Arts Forains
-   ✗ Fondation Cartier pour l'Art Contemporain
-   ✗ Tour Jean-sans-Peur
-   ✗ Musée Carnavalet — Crypte archéologique Notre-Dame
-   ✗ Musée Adam Mickiewicz (Bibliothèque Polonaise)
-   ✗ Musée Librairie du Compagnonnage
-   ✗ Art Ludique — Le Musée
-   ✗ Bibliothèque-Musée de l'Opéra
-   ✗ Espace Dalí
-   ✗ Fondation Henri Cartier-Bresson
-   ✗ Maison Gainsbourg
-   ✗ Musée de la Franc-Maçonnerie
-   ✗ Musée du 11 Conti — Monnaie de Paris
-   ✗ Musée de la Sculpture en Plein Air
-   ✗ Musée national de la Légion d'Honneur
-   ✗ Musée Clemenceau
-   ✗ Palais Galliera — Musée de la Mode
-   ✗ Pavillon de l'Arsenal
-   ✗ Musée de l'Ordre de la Libération
-   ✗ Galeries Nationales du Grand Palais
-   ✗ Musée d'Ennery
-   ✗ Musée de Minéralogie
-   ✗ Musée d'Histoire de la Médecine
-   ✗ Musée Pierre Cardin
-   ✗ Musée Adzak
-   ✗ Musée du Luxembourg
-   ✗ Cabinet des Médailles (BnF)
-   ✗ Musée des Archives Nationales
-   ✗ Musée de la Contrefaçon
-   ✗ Musée de la Cinémathèque Française
-   ✗ Musée des Collections Historiques de la Préfecture de Police
-   ✗ Musée des Plans-Reliefs
-   ✗ Musée du Barreau de Paris
-   ✗ Musée du Général Leclerc et Musée Jean Moulin
-   ✗ Musée du Service de Santé des Armées
-   ✗ Musée Édouard Branly
-   ✗ Mundolingua
-   ✗ Musée d'Art Naïf Max Fourny
-   ✗ Musée du Fumeur
-   ✗ Théâtre-Musée des Capucines
-   ✗ Fondation Custodia
-   ✗ Musée de la Poste
-   ✗ Maison d'Auguste Comte
-   ✗ Maison La Roche (Fondation Le Corbusier)
-   ✗ Musée Bible et Terre Sainte
-   ✗ Galerie des Gobelins
-   ✗ Musée d'Art Dentaire Pierre Fauchard
-   ✗ Musée des Lunettes et Lorgnettes Pierre Marly
-   ✗ Musée du Service des Objets Trouvés
-   ✗ Musée Moissan
-   ✗ Petit Musée de l'Argenterie
-   ✗ Salle des Traditions de la Garde Républicaine
-   ✗ Tenniseum
-   ✗ Siège de l'UNESCO
-   ✗ Espace Fondation EDF
-   ✗ Fondation Jean Dubuffet
-   ✗ Institut Tessin
-   ✗ Musée Valentin Haüy
-   ✗ Musée des Moulages Dermatologiques
-   ✗ Tour Eiffel
-   ✗ Arc de Triomphe
-   ✗ Notre-Dame de Paris
-   ✗ Musée du Louvre
+Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
+   overpass   23 req · 19.3 s · max 100.0 s · 0 délais · 7 erreurs · 0 évitées
+   sparql     57 req · 2.8 s · max 10.0 s · 5 délais · 0 erreurs · 0 évitées
+   commons    54 req · 1.1 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
+   pop        2 req · 0.6 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
+Avancement (toutes les villes déjà passées) :
+   Ramatuelle : 19 lieux avec vraie photo (mise à jour 2026-12-13) — en cours
+   Mamoudzou : 2 lieux avec vraie photo (mise à jour 2026-12-13)
+   Paris : 7 lieux avec vraie photo (mise à jour 2026-12-13)

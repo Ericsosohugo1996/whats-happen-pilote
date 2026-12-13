@@ -1,0 +1,15 @@
+[
+ {
+  "date": "2026-12-13",
+  "total": {
+   "lieux": 1489,
+   "vraiePhoto": 228,
+   "vraiePhotoVerifiee": 28,
+   "vraiePhotoOrigine": 200,
+   "dessin": 1261,
+   "sansVisuel": 0
+  },
+  "nbAlertes": 0,
+  "photosCassees": 0
+ }
+]

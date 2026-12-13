@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-13T14:06:10.409Z",
+ "delaiS": 10,
+ "services": {
+  "overpass": {
+   "requetes": 23,
+   "ms": 443699,
+   "delaisDepasses": 0,
+   "erreurs": 7,
+   "maxMs": 100003,
+   "coupe": 0
+  },
+  "sparql": {
+   "requetes": 57,
+   "ms": 159593,
+   "delaisDepasses": 5,
+   "erreurs": 0,
+   "maxMs": 10002,
+   "coupe": 0
+  },
+  "commons": {
+   "requetes": 54,
+   "ms": 60736,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 2779,
+   "coupe": 0
+  },
+  "wpfr": {
+   "requetes": 1,
+   "ms": 71,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 71,
+   "coupe": 0
+  },
+  "pop": {
+   "requetes": 2,
+   "ms": 1234,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 725,
+   "coupe": 0
+  }
+ }
+}
