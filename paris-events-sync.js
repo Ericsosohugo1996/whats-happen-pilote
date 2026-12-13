@@ -28,8 +28,14 @@ function strip(h) {
 const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // Texte entier des sources en DONNÉES OUVERTES (décision d'Eric, 13/12/2026) : jusqu'à 2 000 caractères,
-// coupé proprement à la fin d'une phrase (sinon au dernier mot) et suivi de « … ». Les billetteries gardent un texte court.
+// coupé proprement à la fin d'une phrase (sinon au dernier mot) et suivi de « … ».
+// Pour ne pas alourdir le fichier de Paris (+0,7 Mo téléchargé, +1,8 Mo lu par le téléphone), le texte entier est rangé
+// À PART, dans data/textes/paris/NN.json (64 petits fichiers), et la fiche ne le charge qu'à son ouverture (fiche-texte.js).
+// Les événements gardent leur texte court habituel ; « texte » indique où trouver le texte entier.
 const MAX_TEXTE_OUVERT = 2000;
+const TEXTES_DIR = "data/textes/paris", TEXTES_N = 64;
+function paquet(id) { let h = 5381; for (const c of String(id)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return String(h % TEXTES_N).padStart(2, "0"); }
+const textes = {};
 function texteEntier(t, n) {
   t = String(t || "").replace(/\s+/g, " ").trim(); n = n || MAX_TEXTE_OUVERT;
   if (t.length <= n) return t;
@@ -183,8 +189,10 @@ function latlon(r) {
       id, scene, city: "paris", category, title, date: d.date, time: d.time,
       place: placeOf(r), lat, lng, price: priceOf(r), thumb: "", source: "paris-opendata",
       createdAt: prev[id] || Date.now(),
-      description: texteEntier(strip(r.description).length > strip(r.lead_text).length ? strip(r.description) : strip(r.lead_text)),
+      description: strip(r.lead_text || r.description).slice(0, 400),
     };
+    { const d1 = strip(r.description), l1 = strip(r.lead_text), plein = texteEntier(d1.length > l1.length ? d1 : l1);
+      if (plein.length > ev.description.length + 40) { const b = paquet(id); (textes[b] = textes[b] || {})[id] = plein; ev.texte = "paris/" + b; } }
     // plusieurs jours : dateDebut, dateFin (+ dateEnd, ancien champ), jours, periodes, horaires (voir recurrence.js)
     for (const k of ["dateDebut", "dateFin", "dateEnd", "jours", "periodes", "horaires"]) if (d[k]) ev[k] = d[k];
     if (prevOld[id] && prevOld[id].length) { ev.anciensIds = prevOld[id].slice(-20); stats.anciensIds++; }
@@ -201,5 +209,9 @@ function latlon(r) {
   log("Gratuits :", out.filter((e) => /^Gratuit/.test(e.price)).length, "— avec photo :", out.filter((e) => e.photo).length);
   if (out.length < 50) { log("Trop peu d'événements : on garde l'ancien fichier"); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   fs.writeFileSync(OUT, JSON.stringify(out));
+  // textes entiers, chargés seulement à l'ouverture d'une fiche (tous les paquets sont réécrits : pas de texte périmé)
+  fs.mkdirSync(TEXTES_DIR, { recursive: true });
+  let nb = 0; for (let i = 0; i < TEXTES_N; i++) { const b = String(i).padStart(2, "0"), t = textes[b] || {}; nb += Object.keys(t).length; fs.writeFileSync(TEXTES_DIR + "/" + b + ".json", JSON.stringify(t)); }
+  log("Textes entiers rangés à part :", nb, "dans", TEXTES_N, "fichiers de", TEXTES_DIR);
   fs.writeFileSync(REPORT, report.join("\n") + "\n");
 })();

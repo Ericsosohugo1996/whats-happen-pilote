@@ -53,14 +53,27 @@
   function coupe(t) { t = String(t || ""); var n = t.replace(/\s+/g, " ").trim(); return (n.length >= 150 && !FIN.test(n) && coupeParSource(t)) || (n.length >= 1500 && / …$/.test(n)); }   // « … » : coupé à 2 000 par le robot (données ouvertes)
   function hote(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
   var lien = null;
-  function lienComplet(ev, d, b) {
+  function lienComplet(ev, d, b, txt) {
     if (lien && lien.parentNode) lien.parentNode.removeChild(lien);
     var u = ev && (ev.link || ev.url || ev.ticketUrl);
-    if (!u || !/^https?:\/\//.test(u) || !coupe(ev.description) || !hote(u)) return;
+    if (!u || !/^https?:\/\//.test(u) || !coupe(txt != null ? txt : ev.description) || !hote(u)) return;
     if (!lien) { lien = document.createElement("a"); lien.id = "wz-desc-full"; lien.target = "_blank"; lien.rel = "noopener"; }
     lien.href = u; lien.textContent = "Lire le texte complet sur " + hote(u) + " ↗";
     var apres = b && b.parentNode ? b : d;
     apres.parentNode.insertBefore(lien, apres.nextSibling);
+  }
+
+  // Texte entier rangé à part (« Que faire à Paris ? », données ouvertes) : chargé seulement à l'ouverture de la fiche.
+  // ev.texte = "paris/07" -> /data/textes/paris/07.json = { id: texte entier }. En mémoire le temps de la visite.
+  var PAQUETS = {}, COMPLETS = {};
+  function texteEntier(ev) {
+    if (!ev || !ev.texte || !/^[a-z0-9-]+\/\d{2}$/.test(ev.texte)) return;
+    if (COMPLETS[ev.id] || PAQUETS[ev.texte]) return;
+    PAQUETS[ev.texte] = fetch("/data/textes/" + ev.texte + ".json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      for (var k in j) if (typeof j[k] === "string") COMPLETS[k] = j[k];
+      var cur = evCourant();
+      if (cur && COMPLETS[cur.id]) { dernier = null; description(); }
+    }).catch(function () { delete PAQUETS[ev.texte]; });
   }
 
   var bouton = null;
@@ -84,14 +97,15 @@
     var brut = d.textContent;
     if (brut === dernier) return;   // déjà traité (c'est nous qui venons d'écrire)
     var ev = evCourant();
-    var src = ev && typeof ev.description === "string" ? ev.description : brut;
+    var src = ev && COMPLETS[ev.id] ? COMPLETS[ev.id] : ev && typeof ev.description === "string" ? ev.description : brut;
+    if (ev && !COMPLETS[ev.id]) texteEntier(ev);
     var t = terminer(src);
     dernier = t;
     if (t !== brut) d.textContent = t;
     d.classList.remove("wz-desc-court");
     var b = bouton_();
     if (b.parentNode) b.parentNode.removeChild(b);
-    lienComplet(ev, d, null);
+    lienComplet(ev, d, null, src);
     // assez long pour dépasser 6 lignes ? on mesure une fois le texte en place
     requestAnimationFrame(function () {
       var lh = parseFloat(getComputedStyle(d).lineHeight) || 22;
