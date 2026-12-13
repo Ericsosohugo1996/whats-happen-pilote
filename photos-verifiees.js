@@ -204,6 +204,22 @@ const REFUS = (() => {
   try { return new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, "photos-refusees.json"), "utf8")).fichiers || {}).map((f) => R.fold(f.replace(/^File:/i, "").replace(/_/g, " ")))); }
   catch (e) { return new Set(); }
 })();
+// refus pour un lieu précis seulement (la photo peut convenir à un autre lieu) : « lieux » : { "fichier": ["titre du lieu", …] }
+const REFUS_LIEU = (() => {
+  const out = new Set();
+  try { for (const [f, ts] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "photos-refusees.json"), "utf8")).lieux || {})) for (const t of [].concat(ts)) out.add(R.fold(f.replace(/^File:/i, "").replace(/_/g, " ")) + "|" + R.fold(t)); }
+  catch (e) {}
+  return out;
+})();
+const refused = (file, title) => REFUS.has(R.fold(file)) || REFUS_LIEU.has(R.fold(file) + "|" + R.fold(title));
+// le nom du lieu dans le NOM ou la DESCRIPTION du fichier (pas seulement dans sa catégorie) : 2 mots du nom,
+// ou, pour un nom d'un seul mot, ce mot exact et le type du lieu (« Plage croisette » pour « Plage de la Croisette »)
+function nameInFile(f, place, cityName) {
+  const pw = R.words(place.title, cityName, CITY_WORDS); if (!pw.length) return false;
+  const cw = textWords(f.file.replace(/\.\w+$/, "") + " " + (f.objet || ""), true);
+  if (pw.length >= 2) return hits(pw, cw) >= 2;
+  return cw.includes(pw[0]) && typeHit(place.title, cw);
+}
 // Image officielle (P18) d'un élément Wikidata : refusée si c'est visiblement autre chose que le lieu
 // (arrêt de bus, maquette, affiche d'expo, gravure ancienne, personne, rue ou avenue, autre jardin ou pavillon…)
 const WD_BAD = /\b(arret|bus|station|maquette|baby|bebe|expo|exposition|exhibition|telescope|mme|cpa)\b|\b1[0-8]\d\d\b/;
@@ -336,7 +352,7 @@ function pickFiles(pages, place, cityName, needName, evidence, src) {
   let best = null;
   for (const pg of pages || []) {
     const ii = pg.imageinfo && pg.imageinfo[0]; if (!ii) continue;
-    const f = meta(infoOf(pg.title, ii), pg); if (!f || badFile(f) || wdBad(f, place, cityName) || REFUS.has(R.fold(f.file))) continue;
+    const f = meta(infoOf(pg.title, ii), pg); if (!f || badFile(f) || wdBad(f, place, cityName) || refused(f.file, place.title)) continue;
     if (!strictGate(f, place, evidence, src || "Commons")) continue;
     const t = R.fold(f.file), cw = textWords(f.file + " " + f.objet, true);
     const named = hits(R.words(place.title, cityName, CITY_WORDS), cw) > 0 || typeHit(place.title, cw);
@@ -416,7 +432,7 @@ async function viaCommonsGeo(place, cityName, radiusM) {
   for (const pg of pages) {
     const ii = pg.imageinfo && pg.imageinfo[0], c = pg.coordinates && pg.coordinates[0];
     if (!ii || !c) continue;
-    const f = meta(infoOf(pg.title, ii), pg); if (!f || badFile(f) || REFUS.has(R.fold(f.file))) continue;
+    const f = meta(infoOf(pg.title, ii), pg); if (!f || badFile(f) || refused(f.file, place.title)) continue;
     const d = haversineM(place.lat, place.lng, c.lat, c.lon);
     if (d > radiusM || !nameOk(place, cityName, f.file + " " + f.objet + (isHomonymProne(place) ? " " + f.cats.join(" ") : ""), { file: true })) continue;
     if (!strictGate(f, place, false, "Commons autour")) continue;
@@ -504,13 +520,19 @@ function dtRights(rep) {
 }
 // une fiche par son identifiant : l'API n'est pas documentée ici, on essaie plusieurs formes et on garde celle qui marche
 const DT_FORMS = [
-  (u) => DT_API + "/v1/placeOfInterest/" + u + "?lang=fr",
-  (u) => DT_API + "/v1/catalog/" + u + "?lang=fr",
-  (u) => DT_API + "/v1/placeOfInterest?uuid=" + u + "&lang=fr",
-  (u) => DT_API + "/v1/catalog?uuid=" + u + "&lang=fr",
-  (u) => DT_API + "/v1/placeOfInterest?filters=uuid%5Beq%5D%3D" + u + "&lang=fr",
+  (u, n) => DT_API + "/v1/placeOfInterest/" + u + "?lang=fr",
+  (u, n) => DT_API + "/v1/catalog/" + u + "?lang=fr",
+  (u, n) => DT_API + "/v1/placeOfInterest?uuid=" + u + "&lang=fr",
+  (u, n) => DT_API + "/v1/catalog?uuid=" + u + "&lang=fr",
+  (u, n) => DT_API + "/v1/placeOfInterest?filters=uuid%5Beq%5D%3D" + u + "&lang=fr",
+  (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&search=" + encodeURIComponent(n),
+  (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&q=" + encodeURIComponent(n),
+  (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&label=" + encodeURIComponent(n),
+  (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&name=" + encodeURIComponent(n),
+  (u, n) => DT_API + "/v1/catalog?page_size=100&lang=fr&search=" + encodeURIComponent(n),
 ];
-async function dtObject(uri) {
+let DT_SHOWN = false;
+async function dtObject(uri, name) {
   const u = String(uri).split("/").pop().replace(/[^a-zA-Z0-9_-]/g, "");
   if (!u || !DT_KEY || DT_REQ > 300 || DT_FORM === -1) return null;
   const forms = DT_FORM != null ? [DT_FORM] : DT_FORMS.map((_, i) => i);
@@ -519,12 +541,13 @@ async function dtObject(uri) {
     const t0 = Date.now(), st = stat("datatourisme"); st.requetes++;
     let j = null;
     try {
-      const r = await fetch(DT_FORMS[i](u), { headers: { "X-API-Key": DT_KEY, Accept: "application/json" }, signal: AbortSignal.timeout(DELAI_MS) });
+      const r = await fetch(DT_FORMS[i](u, name || ""), { headers: { "X-API-Key": DT_KEY, Accept: "application/json" }, signal: AbortSignal.timeout(DELAI_MS) });
       if (r.ok) j = await r.json(); else { st.erreurs++; if (DT_FORM == null) console.log("   DATAtourisme : forme " + i + " → HTTP " + r.status); }
     } catch (e) { st.erreurs++; }
     st.ms += Date.now() - t0;
     if (!j) continue;
     const objs = [].concat(j.objects || j.results || (j.uri || j["@id"] ? [j] : []));
+    if (!DT_SHOWN && objs.length) { DT_SHOWN = true; console.log("   DATAtourisme : réponse = clés " + Object.keys(j).join(",") + " ; meta " + JSON.stringify(j.meta || {}).slice(0, 300) + " ; objet = " + Object.keys(objs[0]).slice(0, 25).join(",") + " ; uri " + String(objs[0].uri || objs[0]["@id"] || "").slice(0, 80) + " ; uuid " + objs[0].uuid); }
     const o = objs.find((x) => String(x.uri || x["@id"] || "").split("/").pop() === u || x.uuid === u);
     if (o) { if (DT_FORM == null) { DT_FORM = i; console.log("   DATAtourisme : fiche par identifiant = forme " + i); } return o; }
     if (DT_FORM == null) console.log("   DATAtourisme : forme " + i + " → réponse sans la fiche (" + objs.length + " objets)");
@@ -547,7 +570,7 @@ async function viaDatatourismeApi(place, key, city) {
   if (!best) { note("DATAtourisme : aucune fiche au même nom à moins de " + max + " m (" + rows.length + " fiches autour)"); return null; }
   note("DATAtourisme : fiche « " + best.x.n + " » à " + Math.round(best.d) + " m");
   if (!DT_KEY) { note("DATAtourisme : clé API absente, photo non récupérée"); return null; }
-  const o = await dtObject(best.x.u); if (!o) return null;
+  const o = await dtObject(best.x.u, best.x.n); if (!o) return null;
   const rep = o.hasMainRepresentation || o.hasRepresentation;
   const img = dtImage(rep); if (!img) { note("DATAtourisme : la fiche n'a pas de photo"); return null; }
   const creator = dtFirstText(o.hasBeenCreatedBy || o.createdBy).slice(0, 60);
@@ -584,6 +607,7 @@ async function catTree(cat) {
   }
   return (TREE[cat] = out);
 }
+const pageObjet = (pg) => { const m = pg.imageinfo && pg.imageinfo[0] && pg.imageinfo[0].extmetadata; return m && m.ImageDescription ? String(m.ImageDescription.value).replace(/<[^>]+>/g, " ").slice(0, 400) : ""; };
 async function viaCommuneCategories(place, cityName) {
   if (place.lat == null || place.noGeo) return null;
   const cc = await communeCat(place); if (!cc) { note("Commune : pas de catégorie Commons trouvée"); return null; }
@@ -594,7 +618,7 @@ async function viaCommuneCategories(place, cityName) {
   const own = subs.filter((t) => { const cw = textWords(t, false); return pw.length ? hits(pw, cw) >= Math.min(2, pw.length) && (pw.length > 1 || typeHit(place.title, cw) || (isBeachLike(place) && beachCat(t))) : false; });
   for (const c of own.slice(0, 3)) {
     const j = await wm("action=query&generator=categorymembers&gcmtype=file&gcmlimit=50&gcmtitle=" + encodeURIComponent("Category:" + c) + II);
-    const f = pickFiles((j && j.query && j.query.pages) || [], place, cityName, false, true, "Catégorie « " + c + " »");
+    const f = pickFiles(((j && j.query && j.query.pages) || []).filter((pg) => nameInFile({ file: pg.title.replace(/^File:/, ""), objet: pageObjet(pg) }, place, cityName) || FACADE.test(R.fold(pg.title))), place, cityName, false, true, "Catégorie « " + c + " »");
     note("Catégorie de la commune « " + c + " » : " + (f ? "retenue « " + f.file + " »" : "aucune photo utilisable"));
     if (f) return Object.assign(f, { how: "Catégorie Commons « " + c + " » (commune : " + cc + ")" });
   }
@@ -603,7 +627,7 @@ async function viaCommuneCategories(place, cityName) {
   const themed = subs.filter((t) => { const f = R.fold(t); return beach ? /\b(beach|beaches|plage|plages|coast|coasts|coastline|calanques?|coves?|bays?)\b/.test(f) : THEME_CAT.test(f) && !/\b(beach|beaches|plage|plages)\b/.test(f); });
   for (const c of [cc].concat(themed).slice(0, 6)) {
     const j = await wm("action=query&generator=categorymembers&gcmtype=file&gcmlimit=100&gcmtitle=" + encodeURIComponent("Category:" + c) + II);
-    const f = pickFiles((j && j.query && j.query.pages) || [], place, cityName, true, true, "Catégorie « " + c + " »");
+    const f = pickFiles(((j && j.query && j.query.pages) || []).filter((pg) => nameInFile({ file: pg.title.replace(/^File:/, ""), objet: pageObjet(pg) }, place, cityName)), place, cityName, true, true, "Catégorie « " + c + " »");
     if (f) { note("Catégorie de la commune « " + c + " » : retenue « " + f.file + " »"); return Object.assign(f, { how: "Catégorie Commons « " + c + " » (fichier au nom du lieu)" }); }
   }
   note("Catégories de la commune « " + cc + " » (" + subs.length + " sous-catégories) : aucune photo au nom du lieu");
@@ -873,6 +897,8 @@ async function doCity(key, city) {
   const osmDown = tags0 === null;
   const tags = Object.assign({}, tags0 || {}, ess.tags);
   const items = Object.assign({}, old.items), miss = Object.assign({}, old.miss);
+  for (const [id, it] of Object.entries(items)) if (it && it.file && !/^(datatourisme|mapillary):/.test(it.file) && (refused(it.file, it.titre) || artFile({ file: it.file }) ||
+      (/\(commune : |\(fichier au nom du lieu\)/.test(it.how || "") && !nameInFile({ file: it.file }, { title: it.titre }, city.name) && !FACADE.test(R.fold(it.file))))) { console.log("   photo retirée (contrôle humain) : " + it.titre + " ← « " + it.file + " »"); delete items[id]; delete miss[id]; }
   let reessaye = old.reessaye || "";
   if (REESSAYER && reessaye !== REESSAYER) { console.log("   " + city.name + " : " + Object.keys(miss).length + " lieux sans photo réessayés avec les nouvelles sources (" + REESSAYER + ")"); for (const k of Object.keys(miss)) delete miss[k]; reessaye = REESSAYER; }
   let tried = 0, stopped = false; const doubt = Object.assign({}, old.douteux || {}), essais = Object.assign({}, old.essais || {});
@@ -953,7 +979,7 @@ async function doCity(key, city) {
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+module.exports = { nameInFile: (...a) => nameInFile(...a), viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
 if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();

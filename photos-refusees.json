@@ -1,6 +1,18 @@
 {
-  "_lisez_moi": "Photos vues et refusées au contrôle humain : le robot des photos vérifiées ne les proposera plus. Ajouter une ligne « nom du fichier Commons » : « raison ».",
+  "_lisez_moi": "Photos vues et refusées au contrôle humain. « fichiers » : refusées pour tous les lieux. « lieux » : refusées seulement pour les lieux indiqués (la photo peut convenir à un autre lieu).",
   "fichiers": {
-    "Morez - Musée de la lunette 10.JPG": "autre ville (Morez, Jura) pour un musée de Paris"
+    "Morez - Musée de la lunette 10.JPG": "autre ville (Morez, Jura) pour un musée de Paris",
+    "Saint-Tropez (7).jpg": "vue générale de Saint-Tropez, pas un lieu précis (proposée pour le Château Saint-Amé)",
+    "Presqu' île de Saint-Tropez (2).jpg": "vue générale de la presqu'île (proposée pour la Chapelle Saint-André)",
+    "François Spoerry tomb.jpg": "tombe, pas l'église Saint-François-d'Assise de Port-Grimaud",
+    "Le pôle de santé de Gassin vu depuis la piste de Villevieille.jpg": "pôle de santé, pas le Moulin de Villevieille"
+  },
+  "lieux": {
+    "Nartelle, view on Ste. Maxime - panoramio - Frans-Banja Mulder (1).jpg": [
+      "Maxim' Plage"
+    ],
+    "Saint-Tropez - Maisons du port.jpg": [
+      "Maison des Papillons"
+    ]
   }
 }
