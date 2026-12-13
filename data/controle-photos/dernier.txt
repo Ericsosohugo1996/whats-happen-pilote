@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-13
 
-TOTAL : 1497 lieux · vraie photo 234 (16 %, dont 42 vérifiées par le robot) · dessin 1263 · sans visuel 0
+TOTAL : 1526 lieux · vraie photo 260 (17 %, dont 68 vérifiées par le robot) · dessin 1266 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -15,6 +15,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Basse-Terre : 0 / 52 / 0  (sur 52, 0 % avec vraie photo)
   Montauban : 0 / 50 / 0  (sur 50, 0 % avec vraie photo)
   Ajaccio : 0 / 49 / 0  (sur 49, 0 % avec vraie photo)
+  Aix-en-Provence : 26 / 12 / 0  (sur 38, 68 % avec vraie photo)
   Cayenne : 0 / 38 / 0  (sur 38, 0 % avec vraie photo)
   Marseille : 0 / 31 / 0  (sur 31, 0 % avec vraie photo)
   Metz : 21 / 8 / 0  (sur 29, 72 % avec vraie photo)
@@ -35,7 +36,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Lille : 0 / 10 / 0  (sur 10, 0 % avec vraie photo)
   Mamoudzou : 2 / 8 / 0  (sur 10, 20 % avec vraie photo)
   Strasbourg : 0 / 10 / 0  (sur 10, 0 % avec vraie photo)
-  Aix-en-Provence : 0 / 9 / 0  (sur 9, 0 % avec vraie photo)
   Beaune : 2 / 7 / 0  (sur 9, 22 % avec vraie photo)
   Dieppe : 7 / 2 / 0  (sur 9, 78 % avec vraie photo)
   Épinal : 6 / 3 / 0  (sur 9, 67 % avec vraie photo)

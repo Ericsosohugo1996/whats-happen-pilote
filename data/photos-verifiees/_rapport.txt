@@ -1,39 +1,67 @@
-Photos vérifiées des lieux touristiques — 2026-12-13 14:41 UTC
-Ce passage : 11 avec vraie photo / 10 sans (sur 21)
+Photos vérifiées des lieux touristiques — 2026-12-13 14:43 UTC
+Ce passage : 26 avec vraie photo / 12 sans (sur 38)
 
-Agen : 11 lieux touristiques avec vraie photo / 10 sans (sur 21)
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   · Monuments et musées : 11 avec vraie photo / 9 sans
-   ✗ place Armand-Fallières  [Places et lieux emblématiques]
-   ✓ passerelle suspendue d'Agen  [Monuments et musées]  ← Catégorie Commons « Passerelle du Passage-d'Agen »
-   ✓ pont de pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3397333 → image
-   ✗ fontaine à Agen  [Monuments et musées]
-   ✗ cathédrale Saint-Étienne d'Agen  [Monuments et musées]
-   ✗ Château Sauvagnères  [Monuments et musées]
-   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts d'Agen » → photo principale
-   ✗ Eglise Notre Dame de Cabalsaut  [Monuments et musées]
-   ✓ Eglise Saint-Jean-de-Balerme  [Monuments et musées]  ← Monument historique IA47001479 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame des Jacobins  [Monuments et musées]  ← Monument historique PA00084039 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame du Bourg  [Monuments et musées]  ← Monument historique PA00084036 (base Mérimée) → photo libre de Commons
-   ✗ Manoir de Prades  [Monuments et musées]
-   ✓ Eglise Sainte-Foy-de-Jérusalem  [Monuments et musées]  ← Monument historique PA00084206 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint-Caprais  [Monuments et musées]  ← Monument historique PA00084035 (base Mérimée) → photo libre de Commons
-   ✗ Moulin de Saint-Laurent - Gîte du Chanvre  [Monuments et musées]
-   ✗ Moulin de Saint-Laurent - Gîte du Meunier  [Monuments et musées]
-   ✗ Moulin Saint-Laurent - Gîte du Charpentier  [Monuments et musées]
-   ✓ Château de Mazelières - Gîte du Soleil  [Monuments et musées]  ← Monument historique IA47000128 (base Mérimée) → photo libre de Commons
-   ✓ Château de Mazelières - Gîte des Vignes  [Monuments et musées]  ← Monument historique IA47000128 (base Mérimée) → photo libre de Commons
-   ✓ Château de Mazelières - Gîte du Cèdre  [Monuments et musées]  ← Monument historique IA47000128 (base Mérimée) → photo libre de Commons
-   ✗ Moulin Saint-Laurent - Gîte du Cordier  [Monuments et musées]
+Aix-en-Provence : 26 lieux touristiques avec vraie photo / 12 sans (sur 38)
+   · Plages et baignade : 1 avec vraie photo / 0 sans
+   · Places et lieux emblématiques : 6 avec vraie photo / 2 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 18 avec vraie photo / 9 sans
+   ✓ bassin du Réaltor  [Plages et baignade]  ← Wikipédia (fr) « Réservoir du Réaltor » → photo principale
+   ✓ place Richelme  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Richelme » → photo principale
+   ✗ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]
+   ✓ forum des Cardeurs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Forum des Cardeurs » → photo principale
+   ✓ place des Martyrs de la Résistance  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124151233 → image
+   ✗ place des Tanneurs  [Places et lieux emblématiques]
+   ✓ place d'Albertas  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Albertas » → photo principale
+   ✓ place des Quatre-Dauphins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Quatre-Dauphins » → photo principale
+   ✓ place Saint-Jean-de-Malte  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Jean-de-Malte » → photo principale
+   ✓ parc Jourdan  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jourdan » → photo principale
+   ✗ jardin de la bastide de Romégas  [Nature, parcs et points de vue]
+   ✗ pont des Premières Eaux  [Monuments et musées]
+   ✗ fontaine de l'Hôtel-de-Ville  [Monuments et musées]
+   ✓ fontaine des Cardeurs  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135487623 → image
+   ✓ fontaine du Sanglier  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135488399 → image
+   ✗ fontaine Loubon  [Monuments et musées]
+   ✓ fontaine Boulegon-Curie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q132197094 → image
+   ✓ fontaine des Bagniers  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Bagniers » → photo principale
+   ✓ fontaine des Tanneurs  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tanneurs » → photo principale
+   ✓ fontaine d'Albertas  [Monuments et musées]  ← OpenStreetMap → Wikidata Q132199954 → image
+   ✓ fontaine du cours Sextius  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du cours Sextius » → photo principale
+   ✓ fontaine des Prêcheurs  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Prêcheurs » → photo principale
+   ✓ fontaine des Augustins  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Augustins (Aix-en-Provence) » → photo principale
+   ✓ fontaine des Neuf-Canons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Neuf-Canons » → photo principale
+   ✓ fontaine d'eau chaude  [Monuments et musées]  ← Wikipédia (fr) « Fontaine d'eau chaude » → photo principale
+   ✓ fontaine de la Rotonde  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Rotonde » → photo principale
+   ✓ fontaine de l'hôtel de Valori  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de l'hôtel de Valori » → photo principale
+   ✓ fontaine des Quatre-Dauphins  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Quatre-Dauphins » → photo principale
+   ✓ fontaine de la Mule Noire  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Mule Noire » → photo principale
+   ✓ Musée Granet  [Monuments et musées]  ← Monument historique PA00081105 (base Mérimée) → photo libre de Commons
+   ✗ Atelier de Cézanne (Atelier des Lauves)  [Monuments et musées]
+   ✗ Musée du Pavillon de Vendôme  [Monuments et musées]
+   ✗ Fondation du Camp des Milles  [Monuments et musées]
+   ✓ Hôtel de Caumont — Centre d'Art  [Monuments et musées]  ← Monument historique PA00081049 (base Mérimée) → photo libre de Commons
+   ✓ Cours Mirabeau  [Monuments et musées]  ← Wikipédia (fr) « Cours Mirabeau » → photo principale
+   ✗ Quartier Mazarin  [Monuments et musées]
+   ✗ Ville de Cézanne  [Monuments et musées]
+   ✗ Ville universitaire  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Atelier de Cézanne (Atelier des Lauves) (liste du code, 43.533,5.4475)
+     ? Fondation du Camp des Milles (liste du code, 43.5015,5.418)
+     ? Ville de Cézanne (fiche ville (code))
+     ? Ville universitaire (fiche ville (code))
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     1 req · 4.5 s · max 4.5 s · 0 délais · 0 erreurs · 0 évitées
-   commons    5 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 11.7 s · max 60.0 s · 0 délais · 4 erreurs · 2 évitées
+   commons    50 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     50 req · 0.3 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   pop        10 req · 0.7 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       23 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Agen : 11 lieux avec vraie photo (mise à jour 2026-12-13)
+   Aix-en-Provence : 26 lieux avec vraie photo (mise à jour 2026-12-13)
    Mamoudzou : 2 lieux avec vraie photo (mise à jour 2026-12-13)
    Paris : 7 lieux avec vraie photo (mise à jour 2026-12-13)
    Ramatuelle : 22 lieux avec vraie photo (mise à jour 2026-12-13)

@@ -1,19 +1,19 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-13",
- "genere": "2026-12-13T14:42:23.012Z",
+ "genere": "2026-12-13T14:50:00.230Z",
  "ok": true,
  "total": {
-  "lieux": 1497,
-  "vraiePhoto": 234,
-  "vraiePhotoVerifiee": 42,
+  "lieux": 1526,
+  "vraiePhoto": 260,
+  "vraiePhotoVerifiee": 68,
   "vraiePhotoOrigine": 192,
-  "dessin": 1263,
+  "dessin": 1266,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
  "alertes": [],
- "photosVerifieesTestees": 42,
+ "photosVerifieesTestees": 68,
  "photosCassees": [],
  "villes": {
   "agen": {
@@ -39,17 +39,32 @@
   },
   "aix": {
    "nom": "Aix-en-Provence",
-   "lieux": 9,
-   "vraiePhoto": 0,
-   "vraiePhotoVerifiee": 0,
+   "lieux": 38,
+   "vraiePhoto": 26,
+   "vraiePhotoVerifiee": 26,
    "vraiePhotoOrigine": 0,
-   "dessin": 9,
+   "dessin": 12,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 9,
-     "vraiePhoto": 0,
+     "lieux": 27,
+     "vraiePhoto": 18,
      "dessin": 9
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 8,
+     "vraiePhoto": 6,
+     "dessin": 2
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 1,
+     "dessin": 1
     }
    }
   },
