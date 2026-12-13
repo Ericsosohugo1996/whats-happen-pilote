@@ -1,101 +1,150 @@
-Photos vérifiées des lieux touristiques — 2026-12-13 23:15 UTC
-Ce passage : 27 avec vraie photo / 50 sans (sur 77)
+Photos vérifiées des lieux touristiques — 2026-12-13 23:44 UTC
+Ce passage : 30 avec vraie photo / 72 sans (sur 102)
 
-Nice : 27 lieux touristiques avec vraie photo / 50 sans (sur 77)
-   · Plages et baignade : 11 avec vraie photo / 35 sans
-   · Places et lieux emblématiques : 5 avec vraie photo / 0 sans
-   · Monuments et musées : 4 avec vraie photo / 14 sans
-   · Nature, parcs et points de vue : 7 avec vraie photo / 1 sans
-   ✗ le lido  [Plages et baignade]
-   ✗ ruhl plage  [Plages et baignade]
-   ✗ plage du Galion  [Plages et baignade]
-   ✗ le sporting  [Plages et baignade]
-   ✗ plage du centenaire  [Plages et baignade]
-   ✗ bains de la plage  [Plages et baignade]
-   ✗ beau rivage  [Plages et baignade]
-   ✗ Neptune plage  [Plages et baignade]
-   ✗ opera plage  [Plages et baignade]
-   ✗ forum plage  [Plages et baignade]
-   ✗ plage des Ponchettes  [Plages et baignade]
-   ✗ le voilier plage  [Plages et baignade]
-   ✗ le florida plage  [Plages et baignade]
-   ✓ castel plage  [Plages et baignade]  ← OpenStreetMap → Wikidata Q107261260 → image
-   ✗ bambou plage  [Plages et baignade]
-   ✗ miami plage  [Plages et baignade]
-   ✓ plage sainte hélène  [Plages et baignade]  ← Wikimedia Commons (photo à 188 m, nom vérifié)
-   ✗ Coco beach  [Plages et baignade]
-   ✗ plage de Carras  [Plages et baignade]
-   ✗ plage de la Darse  [Plages et baignade]
-   ✓ plage des Marinières  [Plages et baignade]  ← Catégorie Commons « Plage des Marinières » (commune : Villefranche-sur-Mer)
-   ✗ plage de Grasseuil Espalmador  [Plages et baignade]
-   ✓ plage de Passable  [Plages et baignade]  ← Wikidata Q129211852 (à 0 m) → image
-   ✓ plage des Fourmis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322724 → image
-   ✗ plage Cros dei Pin  [Plages et baignade]
-   ✗ plage de la Petite Afrique  [Plages et baignade]
-   ✓ plage des Fosses  [Plages et baignade]  ← Wikimedia Commons (photo à 233 m, nom vérifié)
-   ✓ plage des Fossettes  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123052845 → image
-   ✓ plage de Paloma  [Plages et baignade]  ← OpenStreetMap → Wikidata Q53848443 → image
-   ✓ plage Paloma  [Plages et baignade]  ← Catégorie Commons « Coasts of Saint-Jean-Cap-Ferrat » (fichier au nom du lieu)
-   ✗ plage du Cousteau  [Plages et baignade]
-   ✗ plage de Lansberg  [Plages et baignade]
-   ✓ plage des Flots Bleus  [Plages et baignade]  ← Wikimedia Commons (photo à 135 m, nom vérifié)
-   ✗ plage de Beach Club  [Plages et baignade]
-   ✗ plage des Vespins  [Plages et baignade]
-   ✗ plage du Port  [Plages et baignade]
-   ✗ plage de l'Entrée du Port  [Plages et baignade]
-   ✗ plage de l'Église  [Plages et baignade]
-   ✗ plage de la Serre  [Plages et baignade]
-   ✓ plage de la Mala  [Plages et baignade]  ← OpenStreetMap → Wikidata Q99206280 → image
-   ✗ plage Mogador  [Plages et baignade]
-   ✗ plage du Grand Large  [Plages et baignade]
-   ✗ plage Neptune  [Plages et baignade]
-   ✗ plage du Tonneau  [Plages et baignade]
-   ✗ plage de Galets  [Plages et baignade]
-   ✗ plage de l'Hippodrome  [Plages et baignade]
-   ✓ place de la Croix de Marbre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111443601 → image
-   ✓ place Masséna  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Masséna » → photo principale
-   ✓ place Garibaldi  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Garibaldi » → photo principale
-   ✓ place Rossetti  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rossetti » → photo principale
-   ✓ port Lympia  [Places et lieux emblématiques]  ← Catégorie Commons « Harbour of Nice »
-   ✗ phare de Nice  [Monuments et musées]
-   ✓ phare du cap Ferrat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Ferrat » → photo principale
-   ✓ jardin de la Légion d’Honneur  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q111305182 → image
-   ✓ parc d'Estienne-d'Orves  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental d'Estienne-d'Orves » → photo principale
-   ✗ parc du Vinaigrier  [Nature, parcs et points de vue]
-   ✓ jardins Ephrussi de Rothschild  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q123001226 → image
-   ✓ parc de la Grande Corniche  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental de la Grande Corniche » → photo principale
-   ✓ cascade de Gairaut  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q2940840 → image
-   ✓ grotte du Lazaret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte du Lazaret » → photo principale
-   ✗ pont Neuf  [Monuments et musées]
-   ✓ pont Vieux  [Monuments et musées]  ← Catégorie Commons « Pont-Vieux (Nice) »
-   ✗ pont des Anges  [Monuments et musées]
-   ✗ viaduc du Vallon des Fleurs  [Monuments et musées]
-   ✗ viaduc de la Banquière  [Monuments et musées]
-   ✗ viaduc du Paillon  [Monuments et musées]
-   ✗ viaduc de l'Oli  [Monuments et musées]
-   ✗ viaduc de la Nuec  [Monuments et musées]
-   ✗ viaduc des Vignasses  [Monuments et musées]
-   ✗ pont de Saint-Isidore  [Monuments et musées]
-   ✗ viaduc du Var  [Monuments et musées]
-   ✗ pont Napoléon-III  [Monuments et musées]
-   ✓ pont de la Manda  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Manda » → photo principale
-   ✓ fontaine du soleil  [Monuments et musées]  ← OpenStreetMap → Wikidata Q119557222 → image
-   ✓ fontaine des Tritons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tritons (Nice) » → photo principale
-   ✗ fontaine aux Dauphins  [Monuments et musées]
-   ✗ cathédrale Sainte-Marie du château de Nice  [Monuments et musées]
+Ramatuelle : 30 lieux touristiques avec vraie photo / 72 sans (sur 102)
+   · Plages et baignade : 12 avec vraie photo / 40 sans
+   · Nature, parcs et points de vue : 4 avec vraie photo / 0 sans
+   · Monuments et musées : 13 avec vraie photo / 32 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   ✓ Plage de Gigaro  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322593 → image
+   ✗ Plage d'Heraclée  [Plages et baignade]
+   ✓ Plage de Sylvabelle  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322692 → image
+   ✓ Plage du Brouis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123334065 → image
+   ✗ Plage du Débarquement  [Plages et baignade]
+   ✗ Plage de Pardigon  [Plages et baignade]
+   ✗ Plage du Dauphin  [Plages et baignade]
+   ✓ Plage des Graniers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123447915 → image
+   ✗ Plage du Parc  [Plages et baignade]
+   ✗ Plage des Salins  [Plages et baignade]
+   ✓ Plage de la Moutte  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123051202 → image
+   ✗ Lily of the Valley  [Plages et baignade]
+   ✓ Plage de l'Escalet  [Plages et baignade]  ← Catégorie Commons « Coasts of Ramatuelle » (fichier au nom du lieu)
+   ✗ Bistagne  [Plages et baignade]
+   ✗ Plage de Jovat  [Plages et baignade]
+   ✓ Plage de Bonne Terrasse  [Plages et baignade]  ← Catégorie Commons « Bonne Terrasse (plage) » (commune : Ramatuelle)
+   ✗ Plage du Treuil  [Plages et baignade]
+   ✗ Plage du Vergeron  [Plages et baignade]
+   ✗ Plage Neptune  [Plages et baignade]
+   ✗ Plage des Douanes  [Plages et baignade]
+   ✗ Plage de Briande  [Plages et baignade]
+   ✗ Plage de la Bouillabaisse  [Plages et baignade]
+   ✗ Plage de Cap Taillat  [Plages et baignade]
+   ✗ Plage Briande  [Plages et baignade]
+   ✗ Plage du Ranc  [Plages et baignade]
+   ✓ Plage de la Moune  [Plages et baignade]  ← Wikipédia (fr) « Plage de la Moune » → photo principale
+   ✗ Les Marines de Cogolin  [Plages et baignade]
+   ✗ La Plage  [Plages et baignade]
+   ✗ Plage de la Garrigue  [Plages et baignade]
+   ✗ Plage Sud  [Plages et baignade]
+   ✓ Plage de la Glaye  [Plages et baignade]  ← Catégorie Commons « Plage de la Glaye » (commune : Saint-Tropez)
+   ✓ Plage de la Ponche  [Plages et baignade]  ← Wikidata Q123418211 (à 2 m) → image
+   ✗ Plage des Canoubiers  [Plages et baignade]
+   ✗ Plage de la Fontanette  [Plages et baignade]
+   ✗ Plage du Centre Ville  [Plages et baignade]
+   ✗ Plage de Capon  [Plages et baignade]
+   ✗ Plage du Centre-ville  [Plages et baignade]
+   ✗ Plage du Gros Pins  [Plages et baignade]
+   ✗ Plage de Europe  [Plages et baignade]
+   ✗ Anse du Vieux Moulin  [Plages et baignade]
+   ✗ Calanque de la Cron  [Plages et baignade]
+   ✗ Plage du Vieux Moulin  [Plages et baignade]
+   ✗ Beauvallon beach  [Plages et baignade]
+   ✗ Plage de Guerrevielle  [Plages et baignade]
+   ✗ Calanque de la Rabiou  [Plages et baignade]
+   ✗ Plage des Cigales  [Plages et baignade]
+   ✓ Plage de Bonporteau  [Plages et baignade]  ← Wikidata Q123419601 (à 169 m) → image
+   ✓ Plage de la Croisette  [Plages et baignade]  ← Catégorie Commons « Sainte-Maxime » (fichier au nom du lieu)
+   ✗ Maxim' Plage  [Plages et baignade]
+   ✗ Le Diamant Plage  [Plages et baignade]
+   ✗ Calanque de la Madrague  [Plages et baignade]
+   ✓ phare du cap Camarat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Camarat » → photo principale
+   ✗ phare de Saint-Tropez  [Monuments et musées]
+   ✓ jardin botanique privé L'Hardy-Denonain  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin L'Hardy-Denonain à Gassin »
+   ✗ Château Saint-Amé  [Monuments et musées]
+   ✓ Musée de l'Annonciade  [Monuments et musées]  ← Wikidata Q3329778 (à 6 m)
+   ✓ Citadelle de Saint-Tropez  [Monuments et musées]  ← Wikidata Q17347148 (à 14 m)
+   ✓ Musée d'Histoire Maritime de Saint-Tropez  [Monuments et musées]  ← Wikidata Q17347148 (à 0 m)
+   ✓ Château de la Moutte  [Monuments et musées]  ← Wikidata Q2971323 (à 24 m)
+   ✓ Musée de la gendarmerie et du cinéma  [Monuments et musées]  ← Wikidata Q29734225 (à 22 m)
+   ✓ Église Notre-Dame  [Monuments et musées]  ← Wikidata Q38381304 (à 1 m)
+   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikidata Q3580307 (à 1 m)
+   ✓ Jardin remarquable L'Hardy-Denonain  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin L'Hardy-Denonain à Gassin »
+   ✗ Chapelle Saint-André  [Monuments et musées]
+   ✓ Dolmen de la Briande  [Monuments et musées]  ← Wikidata Q28041446 (à 12 m)
+   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Catégorie Commons « Chapelle Sainte-Anne de Saint-Tropez » (commune : Saint-Tropez)
+   ✓ Chapelle de la Miséricorde  [Monuments et musées]  ← Wikidata Q22916524 (à 31 m)
+   ✗ Église Saint-François-d'Assise  [Monuments et musées]
+   ✗ Château Pampelonne  [Monuments et musées]
+   ✗ Église Saint-Étienne-Saint-Sauveur  [Monuments et musées]
+   ✗ Villa Couadan  [Monuments et musées]
+   ✗ Chateau Voltera  [Monuments et musées]
+   ✗ Théâtre de Verdure  [Monuments et musées]
+   ✗ Église Saint-Laurent  [Monuments et musées]
+   ✓ Chapelle Notre-Dame de la Queste  [Monuments et musées]  ← Wikidata Q60347126 (à 9 m)
+   ✓ Place des Lices  [Places et lieux emblématiques]  ← Wikidata Q96399502 (à 8 m)
+   ✗ Maison des Papillons  [Monuments et musées]
+   ✓ Villa La Hune  [Monuments et musées]  ← Catégorie Commons « Villa La Hune (Saint-Tropez) » (commune : Saint-Tropez)
+   ✗ Forum Constantin  [Monuments et musées]
+   ✗ Musée Sellier  [Monuments et musées]
+   ✗ Espace Archéologique  [Monuments et musées]
+   ✗ Espace Albert-Raphaël  [Monuments et musées]
+   ✗ Festival des Tragos  [Monuments et musées]
+   ✓ Porte Des Sarrazins  [Monuments et musées]  ← Catégorie Commons « Gassin » (fichier au nom du lieu)
+   ✗ Moulin de Villevieille  [Monuments et musées]
+   ✗ Pardigon  [Monuments et musées]
+   ✗ Guérite napoléonienne  [Monuments et musées]
+   ✗ Salle Beausoleil  [Monuments et musées]
+   ✗ Sauveteurs en mer  [Monuments et musées]
+   ✗ Jean Moulin  [Monuments et musées]
+   ✗ Galeries Orlinski  [Monuments et musées]
+   ✗ Lawrence Jenkell  [Monuments et musées]
+   ✗ Batterie du Capon  [Monuments et musées]
+   ✗ Tour de l'Horloge  [Monuments et musées]
+   ✗ Oppidum de Montjean  [Monuments et musées]
+   ✗ Galerie 123  [Monuments et musées]
+   ✗ Oppidum de Maravieille  [Monuments et musées]
+   ✗ Abreuvoir  [Monuments et musées]
+   ✗ Plage de Pampelonne  [Plages et baignade]
+   ✓ Cap Camarat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cap Camarat » → photo principale
+   ✗ Théâtre de verdure  [Monuments et musées]
+   ✗ Vignobles AOC  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Théâtre de Verdure (OpenStreetMap seulement, 43.216369,6.613638)
+     ? Château Pampelonne (OpenStreetMap seulement, 43.235788,6.648246)
+     ? Église Saint-Étienne-Saint-Sauveur (OpenStreetMap seulement, 43.251416,6.532152)
+     ? Villa Couadan (OpenStreetMap seulement, 43.18719,6.582598)
+     ? Chateau Voltera (OpenStreetMap seulement, 43.195855,6.662399)
+     ? Église Saint-Laurent (OpenStreetMap seulement, 43.173885,6.526861)
+     ? Forum Constantin (OpenStreetMap seulement, 43.206459,6.567502)
+     ? Musée Sellier (OpenStreetMap seulement, 43.252713,6.533056)
+     ? Espace Archéologique (OpenStreetMap seulement, 43.173139,6.533281)
+     ? Espace Albert-Raphaël (OpenStreetMap seulement, 43.21485,6.614241)
+     ? Festival des Tragos (OpenStreetMap seulement, 43.189127,6.550379)
+     ? Pardigon (OpenStreetMap seulement, 43.190313,6.556225)
+     ? Salle Beausoleil (OpenStreetMap seulement, 43.27204,6.523763)
+     ? Sauveteurs en mer (OpenStreetMap seulement, 43.267133,6.628798)
+     ? Galeries Orlinski (OpenStreetMap seulement, 43.270687,6.637109)
+     ? Lawrence Jenkell (OpenStreetMap seulement, 43.27053,6.641521)
+     ? Batterie du Capon (OpenStreetMap seulement, 43.252325,6.690074)
+     ? Tour de l'Horloge (OpenStreetMap seulement, 43.252977,6.532174)
+     ? Galerie 123 (OpenStreetMap seulement, 43.172142,6.531398)
+     ? Oppidum de Maravieille (OpenStreetMap seulement, 43.220645,6.494287)
+     ? Abreuvoir (OpenStreetMap seulement, 43.207416,6.492802)
+     ? Plage de Pampelonne (fiche ville (code))
+     ? Vignobles AOC (fiche ville (code))
+     ? Maison des Papillons (OpenStreetMap seulement, 43.270763,6.638532)
+     ? Moulin de Villevieille (OpenStreetMap seulement, 43.2343,6.585465)
+     ? Guérite napoléonienne (OpenStreetMap seulement, 43.169061,6.645632)
+     ? Jean Moulin (OpenStreetMap seulement, 43.269596,6.639378)
+     ? Oppidum de Montjean (OpenStreetMap seulement, 43.20138,6.515504)
+     ? Théâtre de verdure (fiche ville (code))
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.4 s · max 60.0 s · 0 délais · 0 erreurs · 3 évitées
-   commons    276 req · 0.6 s · max 3.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     112 req · 1.0 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 19.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        11 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 11 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       26 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.5 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
+   Ramatuelle : 30 lieux avec vraie photo (mise à jour 2026-12-13)
+   Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-13)
+   Paris : 168 lieux avec vraie photo (mise à jour 2026-12-13)
+   Marseille : 49 lieux avec vraie photo (mise à jour 2026-12-13)
    Nice : 27 lieux avec vraie photo (mise à jour 2026-12-13)
