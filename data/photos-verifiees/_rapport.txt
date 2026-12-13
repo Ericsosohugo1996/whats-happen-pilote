@@ -1,4 +1,4 @@
-Photos vérifiées des lieux touristiques — 2026-12-13 15:45 UTC
+Photos vérifiées des lieux touristiques — 2026-12-13 15:53 UTC
 Ce passage : 31 avec vraie photo / 71 sans (sur 102)
 
 Ramatuelle : 31 lieux touristiques avec vraie photo / 71 sans (sur 102)
@@ -141,11 +141,11 @@ Ramatuelle : 31 lieux touristiques avec vraie photo / 71 sans (sur 102)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     68 req · 2.5 s · max 10.0 s · 5 délais · 1 erreurs · 0 évitées
-   commons    200 req · 0.4 s · max 3.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 15 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        16 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   commons    430 req · 0.3 s · max 2.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     118 req · 0.4 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   datatourisme 25 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        18 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       3 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Ramatuelle : 31 lieux avec vraie photo (mise à jour 2026-12-13) — en cours
