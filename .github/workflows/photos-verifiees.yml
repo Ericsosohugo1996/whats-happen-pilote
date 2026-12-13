@@ -1,0 +1,63 @@
+name: Photos vérifiées des lieux touristiques
+
+# Cherche de VRAIES photos libres de droits pour les lieux touristiques (voir photos-verifiees.js).
+# Écrit seulement dans data/photos-verifiees/ (nouveaux fichiers) : aucun fichier des autres robots n'est modifié.
+on:
+  workflow_dispatch:
+    inputs:
+      villes:
+        description: "Villes à traiter (ex. ram,mamoudzou,paris). Vide = lot suivant de toute la France"
+        required: false
+        default: ""
+      lot:
+        description: "Nombre de villes par passage (quand « villes » est vide)"
+        required: false
+        default: "6"
+  # ESSAI (à retirer avant la fusion dans main) : lancé sur la branche de travail, pour Ramatuelle, Mamoudzou et Paris
+  push:
+    branches: [claude/charming-pascal-mzxld2]
+    paths: [photos-verifiees.js, photo-regles.js, .github/workflows/photos-verifiees.yml]
+  # Toute la France par lots : DÉSACTIVÉ tant qu'Eric n'a pas validé (retirer le « # » des 2 lignes ci-dessous)
+  # schedule:
+  #   - cron: "17 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: photos-verifiees-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Chercher les photos vérifiées
+        env:
+          VILLES: ${{ github.event_name == 'push' && 'ram,mamoudzou,paris' || inputs.villes }}
+          LOT: ${{ inputs.lot || '6' }}
+          DUREE_MAX_MIN: "40"
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+        run: node photos-verifiees.js
+
+      - name: Enregistrer
+        run: |
+          git config user.name "whazup-bot"
+          git config user.email "bot@whazup.fr"
+          git add data/photos-verifiees
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau à enregistrer"
+          else
+            git commit -m "Photos vérifiées des lieux touristiques (automatique)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
