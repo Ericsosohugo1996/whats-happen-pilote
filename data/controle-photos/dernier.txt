@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-13
 
-TOTAL : 1538 lieux · vraie photo 295 (19 %, dont 103 vérifiées par le robot) · dessin 1243 · sans visuel 0
+TOTAL : 1550 lieux · vraie photo 300 (19 %, dont 108 vérifiées par le robot) · dessin 1250 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -23,6 +23,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Nantes : 7 / 18 / 0  (sur 25, 28 % avec vraie photo)
   Béziers : 5 / 19 / 0  (sur 24, 21 % avec vraie photo)
   Cahors : 5 / 19 / 0  (sur 24, 21 % avec vraie photo)
+  Mamoudzou : 7 / 15 / 0  (sur 22, 32 % avec vraie photo)
   Agen : 11 / 10 / 0  (sur 21, 52 % avec vraie photo)
   Rouen : 11 / 10 / 0  (sur 21, 52 % avec vraie photo)
   Avignon : 2 / 17 / 0  (sur 19, 11 % avec vraie photo)
@@ -34,7 +35,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Draguignan : 1 / 12 / 0  (sur 13, 8 % avec vraie photo)
   Reims : 1 / 12 / 0  (sur 13, 8 % avec vraie photo)
   Lille : 0 / 10 / 0  (sur 10, 0 % avec vraie photo)
-  Mamoudzou : 2 / 8 / 0  (sur 10, 20 % avec vraie photo)
   Strasbourg : 0 / 10 / 0  (sur 10, 0 % avec vraie photo)
   Beaune : 2 / 7 / 0  (sur 9, 22 % avec vraie photo)
   Dieppe : 7 / 2 / 0  (sur 9, 78 % avec vraie photo)

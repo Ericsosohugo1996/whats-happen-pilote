@@ -1,19 +1,19 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-13",
- "genere": "2026-12-13T16:07:18.729Z",
+ "genere": "2026-12-13T22:32:42.213Z",
  "ok": true,
  "total": {
-  "lieux": 1538,
-  "vraiePhoto": 295,
-  "vraiePhotoVerifiee": 103,
+  "lieux": 1550,
+  "vraiePhoto": 300,
+  "vraiePhotoVerifiee": 108,
   "vraiePhotoOrigine": 192,
-  "dessin": 1243,
+  "dessin": 1250,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
  "alertes": [],
- "photosVerifieesTestees": 103,
+ "photosVerifieesTestees": 108,
  "photosCassees": [],
  "villes": {
   "agen": {
@@ -1209,17 +1209,22 @@
   },
   "mamoudzou": {
    "nom": "Mamoudzou",
-   "lieux": 10,
-   "vraiePhoto": 2,
-   "vraiePhotoVerifiee": 2,
+   "lieux": 22,
+   "vraiePhoto": 7,
+   "vraiePhotoVerifiee": 7,
    "vraiePhotoOrigine": 0,
-   "dessin": 8,
+   "dessin": 15,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 10,
-     "vraiePhoto": 2,
-     "dessin": 8
+     "vraiePhoto": 4,
+     "dessin": 6
+    },
+    "Plages et baignade": {
+     "lieux": 12,
+     "vraiePhoto": 3,
+     "dessin": 9
     }
    }
   },
