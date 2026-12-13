@@ -515,11 +515,36 @@ function essQuery(c) {
     'way["highway"]["name"~"^(quai|rue|cours|promenade|allee|allées|avenue|boulevard)",i]["wikidata"]' + mid + ";" +
     'nwr["amenity"="place_of_worship"]["name"]["wikidata"]' + mid + ";")];
 }
-const OVP_BUDGET_MS = +(process.env.OVERPASS_MAX_S || 360) * 1000;   // au plus 6 min d'OpenStreetMap par passage : le reste au passage suivant
+const OVP_BUDGET_MS = +(process.env.OVERPASS_MAX_S || 180) * 1000;   // au plus 3 min d'OpenStreetMap par passage : le reste au passage suivant
+// secours quand OpenStreetMap ne répond pas : les mêmes types de lieux, pris dans Wikidata (service de requêtes, qui répond depuis GitHub)
+const WD_KIND = [
+  { r: 12, c: { Q40080: { natural: "beach" }, Q31615: { natural: "beach" }, Q23397: { natural: "water", water: "lake" }, Q131681: { natural: "water", water: "lake" }, Q187223: { natural: "water", water: "lagoon" } } },
+  { r: 3, c: { Q174782: { place: "square" }, Q283202: { harbour: "yes" }, Q721207: { harbour: "yes" }, Q44782: { harbour: "yes" } } },
+  { r: 8, c: { Q39715: { man_made: "lighthouse" }, Q16748868: { historic: "city_walls" }, Q22698: { leisure: "park" }, Q1107656: { leisure: "garden" }, Q4421: { natural: "wood" },
+    Q6017969: { tourism: "viewpoint" }, Q34038: { waterway: "waterfall" }, Q35509: { natural: "cave_entrance" }, Q107679: { natural: "cliff" }, Q150784: { natural: "gorge" },
+    Q12280: { bridge: "yes" }, Q483453: { amenity: "fountain" }, Q15243209: { place: "quarter" }, Q2977: { amenity: "place_of_worship" } } },
+];
+async function essFromWikidata(c, part) {
+  // grande ville (Paris…) : trop d'éléments dans le rayon, la requête dépasse le délai → on réessaie sur un rayon 3 fois plus petit
+  return (await essFromWikidataR(c, part, WD_KIND[part].r)) || essFromWikidataR(c, part, Math.round(WD_KIND[part].r / 3 * 10) / 10);
+}
+async function essFromWikidataR(c, part, radius) {
+  const k = WD_KIND[part];
+  const q = 'SELECT ?i ?l ?c ?cls WHERE { SERVICE wikibase:around { ?i wdt:P625 ?c . bd:serviceParam wikibase:center "Point(' + c.lng + " " + c.lat + ')"^^geo:wktLiteral . bd:serviceParam wikibase:radius "' + radius + '". }' +
+    " VALUES ?cls { " + Object.keys(k.c).map((x) => "wd:" + x).join(" ") + " } ?i wdt:P31 ?cls. ?i rdfs:label ?l FILTER(lang(?l) = \"fr\") } LIMIT 400";
+  let j = null; try { j = await sparql(q); } catch (e) { j = null; }
+  if (!j || !j.results) return null;
+  const out = [], seen = new Set();
+  for (const b of j.results.bindings) {
+    const id = b.i.value.split("/").pop(), m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.c.value); if (!m || seen.has(id)) continue; seen.add(id);
+    out.push({ type: "wd", id, lat: +m[2], lon: +m[1], tags: Object.assign({ name: b.l.value, wikidata: id }, k.c[b.cls.value.split("/").pop()]) });
+  }
+  return { elements: out };
+}
 async function overpassQuery(q) {
   const body = "data=" + encodeURIComponent(q);
   for (let tour = 0; tour < 2; tour++) for (const ep of OVERPASS) {
-    if (stat("overpass").ms > OVP_BUDGET_MS) { if (!stat("overpass").coupe++) console.log("   Overpass : 6 min dépassées dans ce passage, on n'insiste plus (reprise au prochain)"); return null; }
+    if (stat("overpass").ms > OVP_BUDGET_MS) { if (!stat("overpass").coupe++) console.log("   Overpass : " + Math.round(OVP_BUDGET_MS / 60000) + " min dépassées dans ce passage, on n'insiste plus (reprise au prochain)"); return null; }
     await polite("overpass", tour ? 15000 : 3000);
     try {
       const t0 = Date.now(), st = stat("overpass"); st.requetes++;
@@ -546,7 +571,12 @@ async function essentials(key, city, existing) {
   }
   const els = [], ok = [0, 1, 2].map((i) => !!done[i]); let got = 0;
   const qs = essQuery(city);
-  for (let i = 0; i < qs.length; i++) { if (ok[i]) continue; const r = await overpassQuery(qs[i]); if (r) { ok[i] = true; got++; for (const e of r.elements || []) els.push(e); } }
+  for (let i = 0; i < qs.length; i++) {
+    if (ok[i]) continue;
+    let r = await overpassQuery(qs[i]);
+    if (!r) { r = await essFromWikidata(city, i); if (r) console.log("   lieux essentiels : « " + ["plages", "places et ports", "nature et patrimoine"][i] + " » pris dans Wikidata (OpenStreetMap ne répond pas) : " + r.elements.length); }
+    if (r) { ok[i] = true; got++; for (const e of r.elements || []) els.push(e); }
+  }
   const PART = ["plages", "places et ports", "nature et patrimoine"];
   if (!ok.every(Boolean)) console.log("   lieux essentiels : manque encore « " + PART.filter((_, i) => !ok[i]).join(" », « ") + " » (OpenStreetMap), redemandé au prochain passage");
   if (!got) { if (old.length) console.log("   lieux essentiels : liste précédente gardée (" + old.length + ")"); const tags = {}; for (const p of old) tags[p.id] = { wikidata: p.wikidata, name: p.title }; return { list: old, tags, missing: ok.filter((x) => !x).length }; }
@@ -651,7 +681,7 @@ async function doCity(key, city) {
   const osmDown = tags0 === null;
   const tags = Object.assign({}, tags0 || {}, ess.tags);
   const items = Object.assign({}, old.items), miss = Object.assign({}, old.miss);
-  let tried = 0, stopped = false; const doubt = Object.assign({}, old.douteux || {});
+  let tried = 0, stopped = false; const doubt = Object.assign({}, old.douteux || {}), essais = Object.assign({}, old.essais || {});
   for (const p of places) {
     if (items[p.id]) continue;
     if (miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS) continue;
@@ -689,11 +719,12 @@ async function doCity(key, city) {
       if (r && pop && !r.merimee) r.merimee = pop.ref;
       // nom reconnu nulle part (ni Wikidata, ni Mérimée, ni photo au même nom) : à signaler, sans photo
       if (!ent && !pop && !r && !/^(dt-place|ess)-/.test(p.id) && !WD_DOWN) doubt[p.id] = { titre: p.title, source: /^osm-place-/.test(p.id) ? "OpenStreetMap seulement" : p.noGeo ? "fiche ville (code)" : "liste du code", lat: p.lat, lng: p.lng };
-    } catch (e) { console.log("   erreur pour", p.title, ":", e.message); continue; }
+    } catch (e) { console.log("   erreur pour", p.title, ":", e.message); essais[p.id] = (essais[p.id] || 0) + 1; if (essais[p.id] >= 2) { miss[p.id] = TODAY; delete essais[p.id]; } continue; }
     console.log("   " + (r ? "✓ " : "✗ ") + p.title + " — " + (r ? r.how + " « " + r.file + " »" : "rien") + " (" + Math.round((Date.now() - t0) / 1000) + " s)" + (LOG.length ? "\n        " + LOG.join("\n        ") : ""));
     if (r) delete doubt[p.id];
-    if (r) { delete r.objet; delete r.cats; delete r.coord; items[p.id] = Object.assign(r, { titre: p.title, lat: p.lat, lng: p.lng, vu: TODAY }); delete miss[p.id]; }
-    else if (!(osmDown && /^osm-place-/.test(p.id)) && !WD_DOWN) miss[p.id] = TODAY;
+    if (r) { delete r.objet; delete r.cats; delete r.coord; items[p.id] = Object.assign(r, { titre: p.title, lat: p.lat, lng: p.lng, vu: TODAY }); delete miss[p.id]; delete essais[p.id]; }
+    else if (!(osmDown && /^osm-place-/.test(p.id)) && !WD_DOWN) { miss[p.id] = TODAY; delete essais[p.id]; }
+    else { essais[p.id] = (essais[p.id] || 0) + 1; if (essais[p.id] >= 3) { miss[p.id] = TODAY; delete essais[p.id]; } }   // service en panne : réessayé 2 fois, pas plus
     if (r) r.groupe = groupOf(p);
   }
   // contrôle : une même photo pour deux lieux différents → on la garde seulement pour le même site
@@ -712,7 +743,7 @@ async function doCity(key, city) {
   const found = places.filter((p) => items[p.id]).length;
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const id of Object.keys(doubt)) if (items[id] || !places.some((p) => p.id === id)) delete doubt[id];
-  fs.writeFileSync(file, JSON.stringify({ _v: 2, ville: city.name, maj: TODAY, items, miss, douteux: doubt }, null, 1));
+  fs.writeFileSync(file, JSON.stringify({ _v: 2, ville: city.name, maj: TODAY, items, miss, douteux: doubt, essais }, null, 1));
   const groups = {};
   for (const p of places) { const g = groupOf(p); groups[g] = groups[g] || [0, 0]; groups[g][items[p.id] ? 0 : 1]++; }
   const left = places.filter((p) => !items[p.id] && !(miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS)).length;
@@ -721,7 +752,7 @@ async function doCity(key, city) {
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { essentials: (...a) => essentials(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+module.exports = { essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
 if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
