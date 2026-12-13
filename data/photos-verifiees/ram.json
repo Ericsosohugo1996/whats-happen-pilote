@@ -294,6 +294,55 @@
    "lng": 6.641165,
    "vu": "2026-12-13",
    "groupe": "Plages et baignade"
+  },
+  "ess-way-121542183": {
+   "file": "Aerial view of the beach of Bonporteau on the Côte d’Azur, France (51695658524).jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Aerial_view_of_the_beach_of_Bonporteau_on_the_C%C3%B4te_d%E2%80%99Azur%2C_France_%2851695658524%29.jpg/960px-Aerial_view_of_the_beach_of_Bonporteau_on_the_C%C3%B4te_d%E2%80%99Azur%2C_France_%2851695658524%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_beach_of_Bonporteau_on_the_C%C3%B4te_d%E2%80%99Azur,_France_(51695658524).jpg",
+   "auteur": "dronepicr",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "how": "Wikidata Q123419601 (à 169 m) → image",
+   "wikidata": "Q123419601",
+   "d": 169,
+   "titre": "Plage de Bonporteau",
+   "lat": 43.16506,
+   "lng": 6.520847,
+   "vu": "2026-12-13",
+   "groupe": "Plages et baignade"
+  },
+  "ess-wd-Q3378547": {
+   "file": "Phare Camarat.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Phare_Camarat.JPG/960px-Phare_Camarat.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Phare_Camarat.JPG",
+   "auteur": "Jlucnet",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Wikipédia (fr) « Phare du cap Camarat » → photo principale",
+   "wikidata": "Q3378547",
+   "d": 0,
+   "merimee": "IA83000561",
+   "titre": "phare du cap Camarat",
+   "lat": 43.2008,
+   "lng": 6.67444,
+   "vu": "2026-12-13",
+   "groupe": "Nature, parcs et points de vue"
+  },
+  "ess-wd-Q28040428": {
+   "file": "Une vue du jardin L'Hardy-Denonain à Gassin.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Une_vue_du_jardin_L%27Hardy-Denonain_%C3%A0_Gassin.jpg/960px-Une_vue_du_jardin_L%27Hardy-Denonain_%C3%A0_Gassin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Une_vue_du_jardin_L%27Hardy-Denonain_%C3%A0_Gassin.jpg",
+   "auteur": "Office de tourisme de Gassin",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Jardin L'Hardy-Denonain à Gassin »",
+   "wikidata": "Q28040428",
+   "merimee": "JAR0000422",
+   "titre": "jardin botanique privé L'Hardy-Denonain",
+   "lat": 43.22869,
+   "lng": 6.58616,
+   "vu": "2026-12-13",
+   "groupe": "Nature, parcs et points de vue"
   }
  },
  "miss": {
@@ -374,7 +423,9 @@
   "ess-node-3907124981": "2026-12-13",
   "ess-node-5582386332": "2026-12-13",
   "ess-way-299371813": "2026-12-13",
-  "osm-place-node-7800738886": "2026-12-13"
+  "osm-place-node-7800738886": "2026-12-13",
+  "ess-way-973669937": "2026-12-13",
+  "ess-wd-Q3378360": "2026-12-13"
  },
  "douteux": {
   "osm-place-node-7800738886": {
@@ -383,5 +434,6 @@
    "lat": 43.216369,
    "lng": 6.613638
   }
- }
+ },
+ "essais": {}
 }

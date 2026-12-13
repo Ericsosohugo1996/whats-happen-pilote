@@ -1,10 +1,8 @@
 {
- "liste": "agen,aix,ajaccio,albi,alencon,amiens,angers,annecy,annemasse,arcachon,arles,arras,aurillac,auxerre,avignon,barleduc,basseterre,bastia,bayonne,beaune,beauvais,belfort,besancon,beziers,blois,bobigny,bordeaux,boulognesurmer,bourgenbresse,bourges,brest,caen,cahors,calais,cannes,cayenne,cergy,chalonsursaone,chambery,charleville,chartres,chateauroux,cherbourg,clermont,compiegne,creteil,deauville,dieppe,digne,dijon,drag,epernay,epinal,evry,fortdefrance,gap,grenoble,hyeres,laroche,larochelle,laval,lcv,lemans,lille,lons,macon,mamoudzou,marseille,mart,melun,metz,montauban,montdemarsan,montpellier,moug,moulins,mulhouse,nancy,nanterre,nantes,nevers,nimes,orleans,paris,perigueux,perpignan,poitiers,privas,quimper,ram,reims,rennes,roanne,rodez,rouen,saintmalo,sens,sete,st,stdenisreunion,ste,stlo,stnazaire,strasbourg,tarbes,toulon,toulouse,tours,valence,verdun,versailles,vichy",
- "prochain": 0,
- "enCours": "agen",
+ "liste": "ram,mamoudzou,paris,marseille,nice",
+ "prochain": 1,
+ "enCours": null,
  "tours": 0,
- "essEssais": {
-  "agen": 1
- },
- "maj": "2026-12-13T14:27:43.859Z"
+ "essEssais": {},
+ "maj": "2026-12-13T14:33:16.699Z"
 }
