@@ -36,6 +36,8 @@ const LOT = parseInt(process.env.LOT || "1", 10);
 const T0 = Date.now(), MAX_MS = parseFloat(process.env.DUREE_MAX_MIN || "20") * 60000;
 const TIME_UP = () => Date.now() - T0 > MAX_MS;
 const RETRY_DAYS = 60;
+// REESSAYER=<mot> (ex. sources-v3) : les lieux « sans photo » d'une ville sont réessayés UNE fois pour ce mot (nouvelles sources)
+const REESSAYER = String(process.env.REESSAYER || "").trim();
 const TODAY = new Date().toISOString().slice(0, 10);
 const BAD_FILE = /\b(logo|blason|armoiries|coat of arms|drapeau|flag|carte|map|plan|locator|icon|plaque|panneau|sign|schema|diagram|affiche|poster|timbre|stamp|billet|ticket|cadastre|gravure|engraving|lithograph|tableau|painting|dessin|drawing|postcard|carte postale)\b/i;
 
@@ -208,13 +210,17 @@ const WD_BAD = /\b(arret|bus|station|maquette|baby|bebe|expo|exposition|exhibiti
 const OTHER_PLACE = /\b(jardin|parc|square|pavillon|pont|gare|place)\b/;
 function wdBad(f, place, cityName) {
   const t = R.fold(f.file.replace(/\.\w+$/, ""));
-  if (BAD_FILE.test(f.file) || WD_BAD.test(t)) return true;
+  if (BAD_FILE.test(f.file) || WD_BAD.test(t) || artFile(f)) return true;
   if (/^(avenue|boulevard)\b/.test(t.replace(/^(paris|p\d+)\s+/, ""))) return true;
   const pw = R.words(place.title, cityName || "", CITY_WORDS);
   if (!hits(pw, textWords(f.file, true))) { const m = t.match(OTHER_PLACE); if (m && !R.fold(place.title).includes(m[1])) return true; }
   return false;
 }
-function badFile(f) { const t = R.fold(f.file + " " + (f.objet || "")); return BAD_FILE.test(f.file) || DETAIL.test(t) || INSIDE.test(t); }
+// œuvre d'art, carte postale ou photo ancienne : ce n'est pas une vraie photo actuelle du lieu
+const ART = /\b(peinture|painting|paintings|tableau|toile|huile sur|oil on|gravure|engraving|engravings|lithograph\w*|estampe|aquarelle|watercolou?rs?|dessin|drawing|drawings|croquis|sketch|carte postale|cartes postales|postcards?|affiche|poster|illustration|enluminure|vers 1[0-9]\d\d|circa 1[0-9]\d\d)\b|\b1[0-8]\d\d\b|\b19[0-4]\d\b/;
+const ART_CAT = /\b(paintings|painting|drawings|engravings|prints|postcards|works by|oeuvres de|lithographs|illustrations|watercolou?rs|musee de l'annonciade collection)\b/;
+function artFile(f) { return ART.test(R.fold(f.file.replace(/\.\w+$/, "") + " " + (f.objet || ""))) || (f.cats || []).some((c) => ART_CAT.test(R.fold(c))); }
+function badFile(f) { const t = R.fold(f.file + " " + (f.objet || "")); return BAD_FILE.test(f.file) || DETAIL.test(t) || INSIDE.test(t) || artFile(f); }
 const FACADE = /\b(facade|exterieur|exterior|entree|entrance|vue|view|batiment|building|general|ensemble|panorama|aerial|aerienne)\b/;
 
 // ---------- 1re étape : reconnaître le lieu (Wikidata, base Mérimée/POP) ----------
@@ -223,10 +229,13 @@ const claim = (e, p) => { const c = e && e.claims && e.claims[p] && e.claims[p][
 // depuis GitHub (13 déc. 2026). Même forme que wbgetentities : claims.P18/P380/P373/P625, labels, sitelinks.
 async function entities(ids) {
   ids = ids.filter((x) => /^Q\d+$/.test(x)); if (!ids.length) return {};
-  const q = "SELECT ?item ?p18 ?p380 ?p373 ?coord ?frT ?enT ?labFr ?labEn WHERE { VALUES ?item { " + ids.map((x) => "wd:" + x).join(" ") + " } " +
+  const q = "SELECT ?item ?p18 ?p380 ?p373 ?coord ?frT ?enT ?deT ?itT ?esT ?labFr ?labEn WHERE { VALUES ?item { " + ids.map((x) => "wd:" + x).join(" ") + " } " +
     "OPTIONAL { ?item wdt:P18 ?p18 } OPTIONAL { ?item wdt:P380 ?p380 } OPTIONAL { ?item wdt:P373 ?p373 } OPTIONAL { ?item wdt:P625 ?coord } " +
     "OPTIONAL { ?fr schema:about ?item ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?frT } " +
     "OPTIONAL { ?en schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?enT } " +
+    "OPTIONAL { ?de schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?deT } " +
+    "OPTIONAL { ?it schema:about ?item ; schema:isPartOf <https://it.wikipedia.org/> ; schema:name ?itT } " +
+    "OPTIONAL { ?es schema:about ?item ; schema:isPartOf <https://es.wikipedia.org/> ; schema:name ?esT } " +
     "OPTIONAL { ?item rdfs:label ?labFr FILTER(lang(?labFr) = 'fr') } OPTIONAL { ?item rdfs:label ?labEn FILTER(lang(?labEn) = 'en') } }";
   let j = null; try { j = await sparql(q); } catch (e) { j = null; }
   if (!j || !j.results) { WD_DOWN = true; return {}; }
@@ -239,6 +248,7 @@ async function entities(ids) {
     if (b.coord && !e.claims.P625) { const m = b.coord.value.match(/Point\(([-\d.eE]+) ([-\d.eE]+)\)/); if (m) e.claims.P625 = snak({ latitude: +m[2], longitude: +m[1] }); }
     if (b.frT) e.sitelinks.frwiki = { title: b.frT.value };
     if (b.enT) e.sitelinks.enwiki = { title: b.enT.value };
+    for (const l of ["de", "it", "es"]) if (b[l + "T"]) e.sitelinks[l + "wiki"] = { title: b[l + "T"].value };
     if (b.labFr) e.labels.fr = { value: b.labFr.value };
     if (b.labEn) e.labels.en = { value: b.labEn.value };
   }
@@ -348,9 +358,9 @@ async function viaMerimee(place, pop, cityName) {
   return f ? Object.assign(f, { how: "Monument historique " + pop.ref + " (base Mérimée) → photo libre de Commons" }) : null;
 }
 // 2) photo principale de l'article Wikipédia du lieu (fr puis en) ; seulement si elle est sur Commons (donc libre)
-async function viaWikipedia(place, ent, cityName) {
+async function viaWikipedia(place, ent, cityName, langs) {
   if (!ent || !ent.e.sitelinks) return null;
-  for (const lang of ["fr", "en"]) {
+  for (const lang of langs || ["fr", "en"]) {
     const sl = ent.e.sitelinks[lang + "wiki"]; if (!sl) continue;
     const j = await getJson("https://" + lang + ".wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=name&format=json&formatversion=2&titles=" + encodeURIComponent(sl.title), null, "wp" + lang, 250).catch(() => null);
     const pg = j && j.query && j.query.pages && j.query.pages[0], im = pg && pg.pageimage;
@@ -399,7 +409,7 @@ async function viaCommonsCategory(place, ent, tags, cityName) {
 }
 // Wikimedia Commons : photos géolocalisées autour du lieu, au titre ou à la description qui correspond
 async function viaCommonsGeo(place, cityName, radiusM) {
-  const j = await wm("action=query&generator=geosearch&ggsnamespace=6&ggslimit=40&ggsradius=" + radiusM + "&ggscoord=" + place.lat + "|" + place.lng +
+  const j = await wm("action=query&generator=geosearch&ggsnamespace=6&ggslimit=" + (radiusM > 300 ? 150 : 40) + "&ggsradius=" + radiusM + "&ggscoord=" + place.lat + "|" + place.lng +
     "&prop=imageinfo|coordinates|categories&clshow=!hidden&cllimit=max&iiprop=url|extmetadata|mime|size&iiurlwidth=960");
   const pages = (j && j.query && j.query.pages) || [];
   let best = null;
@@ -416,6 +426,188 @@ async function viaCommonsGeo(place, cityName, radiusM) {
   note("Commons autour (" + radiusM + " m) : " + pages.length + " photos, " + (best ? "retenue « " + best.file + " »" : "aucune au même nom"));
   if (best) delete best.sc;
   return best ? Object.assign(best, { how: "Wikimedia Commons (photo à " + best.d + " m, nom vérifié)" }) : null;
+}
+// ---------- sources supplémentaires pour les lieux encore sans photo (plages, monuments, nature) ----------
+// A) DATAtourisme : fiche officielle la plus proche portant le même nom, puis sa photo (crédit et licence gardés).
+//    Liste des fiches : export national « Lieux » de DATAtourisme sur data.gouv.fr (nom, position, identifiant).
+//    Photo : API officielle DATAtourisme (clé personnelle dans le secret GitHub DATATOURISME_API_KEY).
+const DT_CSV = "https://www.data.gouv.fr/api/1/datasets/r/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1";
+const DT_API = "https://api.datatourisme.fr", DT_KEY = process.env.DATATOURISME_API_KEY || "";
+const DT_DIR = path.join(OUT_DIR, "_datatourisme");
+let DT_ROWS = null, DT_FORM = null, DT_REQ = 0;
+async function dtRows(key, city) {
+  if (DT_ROWS) return DT_ROWS;
+  const file = path.join(DT_DIR, key + ".json");
+  try { const c = JSON.parse(fs.readFileSync(file, "utf8")); if ((Date.now() - Date.parse(c.maj)) / 86400000 < 30) { console.log("   DATAtourisme : " + c.rows.length + " fiches autour (liste du " + c.maj + ")"); return (DT_ROWS = c.rows); } } catch (e) {}
+  const t0 = Date.now(), st = stat("datatourisme-liste"); st.requetes++;
+  const rows = [];
+  try {
+    const r = await fetch(DT_CSV, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(240000) });
+    if (!r.ok || !r.body) throw new Error("HTTP " + r.status);
+    const dec = new TextDecoder("utf-8"); let rec = [], field = "", q = false, header = null, n = 0;
+    const dLat = 15 / 111, dLng = 15 / (111 * Math.cos(city.lat * Math.PI / 180));
+    const endRec = () => {
+      rec.push(field); field = "";
+      if (!header) { header = rec; }
+      else {
+        n++;
+        const lat = parseFloat(rec[2]), lng = parseFloat(rec[3]);
+        if (isFinite(lat) && Math.abs(lat - city.lat) < dLat && Math.abs(lng - city.lng) < dLng && rec[0])
+          rows.push({ n: rec[0].trim(), la: lat, lo: lng, c: String(rec[1] || "").slice(0, 200), u: String(rec[rec.length - 1] || "").trim() });
+      }
+      rec = [];
+    };
+    for await (const chunk of r.body) {
+      const s = dec.decode(chunk, { stream: true });
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (q) { if (ch === '"') { if (s[i + 1] === '"') { field += '"'; i++; } else q = false; } else field += ch; }
+        else if (ch === '"') q = true;
+        else if (ch === ",") { rec.push(field); field = ""; }
+        else if (ch === "\n") endRec();
+        else if (ch !== "\r") field += ch;
+      }
+    }
+    if (field || rec.length) endRec();
+    console.log("   DATAtourisme : export national lu (" + n + " fiches), " + rows.length + " à moins de 15 km (" + Math.round((Date.now() - t0) / 1000) + " s) ; colonnes : " + (header || []).slice(0, 4).join(", ") + " … " + (header || []).slice(-1));
+  } catch (e) { st.erreurs++; console.log("   DATAtourisme : export national indisponible (" + e.message + ")"); return (DT_ROWS = []); }
+  finally { st.ms += Date.now() - t0; }
+  fs.mkdirSync(DT_DIR, { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ maj: TODAY, rows }));
+  return (DT_ROWS = rows);
+}
+function dtFirstText(v) {
+  if (v == null) return "";
+  if (typeof v === "string") return v;
+  if (Array.isArray(v)) { for (const x of v) { const t = dtFirstText(x); if (t) return t; } return ""; }
+  if (typeof v === "object") { for (const k of ["@value", "fr", "value", "legalName", "name", "label"]) if (k in v) { const t = dtFirstText(v[k]); if (t) return t; } for (const x of Object.values(v)) { const t = dtFirstText(x); if (t) return t; } }
+  return "";
+}
+function dtImage(rep) {
+  let out = "";
+  (function walk(v, key) {
+    if (out || v == null) return;
+    if (typeof v === "string") { if (/^https:\/\//i.test(v) && (/locator|url|contentUrl|source/i.test(key || "") || /\.(jpe?g|png|webp)(\?|$)/i.test(v))) out = v; return; }
+    if (Array.isArray(v)) { for (const x of v) walk(x, key); return; }
+    if (typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, k);
+  })(rep, "");
+  return out;
+}
+function dtRights(rep) {
+  let h = "";
+  (function walk(v) {
+    if (h || v == null || typeof v !== "object") return;
+    if (Array.isArray(v)) { for (const x of v) walk(x); return; }
+    for (const [k, x] of Object.entries(v)) { if (/rightsHolder|copyright|credit|author|photographer|creator/i.test(k)) { const t = dtFirstText(x); if (t) { h = t; return; } } walk(x); }
+  })(rep);
+  return h.replace(/\s+/g, " ").trim().slice(0, 80);
+}
+// une fiche par son identifiant : l'API n'est pas documentée ici, on essaie plusieurs formes et on garde celle qui marche
+const DT_FORMS = [
+  (u) => DT_API + "/v1/placeOfInterest/" + u + "?lang=fr",
+  (u) => DT_API + "/v1/catalog/" + u + "?lang=fr",
+  (u) => DT_API + "/v1/placeOfInterest?uuid=" + u + "&lang=fr",
+  (u) => DT_API + "/v1/catalog?uuid=" + u + "&lang=fr",
+  (u) => DT_API + "/v1/placeOfInterest?filters=uuid%5Beq%5D%3D" + u + "&lang=fr",
+];
+async function dtObject(uri) {
+  const u = String(uri).split("/").pop().replace(/[^a-zA-Z0-9_-]/g, "");
+  if (!u || !DT_KEY || DT_REQ > 300 || DT_FORM === -1) return null;
+  const forms = DT_FORM != null ? [DT_FORM] : DT_FORMS.map((_, i) => i);
+  for (const i of forms) {
+    DT_REQ++;
+    const t0 = Date.now(), st = stat("datatourisme"); st.requetes++;
+    let j = null;
+    try {
+      const r = await fetch(DT_FORMS[i](u), { headers: { "X-API-Key": DT_KEY, Accept: "application/json" }, signal: AbortSignal.timeout(DELAI_MS) });
+      if (r.ok) j = await r.json(); else { st.erreurs++; if (DT_FORM == null) console.log("   DATAtourisme : forme " + i + " → HTTP " + r.status); }
+    } catch (e) { st.erreurs++; }
+    st.ms += Date.now() - t0;
+    if (!j) continue;
+    const objs = [].concat(j.objects || j.results || (j.uri || j["@id"] ? [j] : []));
+    const o = objs.find((x) => String(x.uri || x["@id"] || "").split("/").pop() === u || x.uuid === u);
+    if (o) { if (DT_FORM == null) { DT_FORM = i; console.log("   DATAtourisme : fiche par identifiant = forme " + i); } return o; }
+    if (DT_FORM == null) console.log("   DATAtourisme : forme " + i + " → réponse sans la fiche (" + objs.length + " objets)");
+  }
+  if (DT_FORM == null) { DT_FORM = -1; console.log("   DATAtourisme : aucune forme de l'API ne rend une fiche par identifiant, source mise de côté pour ce passage"); }
+  return null;
+}
+async function viaDatatourismeApi(place, key, city) {
+  if (place.lat == null || place.noGeo) return null;
+  const rows = await dtRows(key, city);
+  const max = isBeachLike(place) ? 1500 : R.isLarge(place.title) ? 600 : 300;
+  const pw = R.words(place.title, city.name, CITY_WORDS);
+  let best = null;
+  for (const x of rows) {
+    const d = haversineM(place.lat, place.lng, x.la, x.lo); if (d > max) continue;
+    const same = R.fold(x.n) === R.fold(place.title), cw = textWords(x.n, false), h = hits(pw, cw);
+    if (!(same || (pw.length && h >= Math.min(2, pw.length) && (pw.length > 1 || typeHit(place.title, cw))))) continue;
+    if (!best || d < best.d) best = { x, d };
+  }
+  if (!best) { note("DATAtourisme : aucune fiche au même nom à moins de " + max + " m (" + rows.length + " fiches autour)"); return null; }
+  note("DATAtourisme : fiche « " + best.x.n + " » à " + Math.round(best.d) + " m");
+  if (!DT_KEY) { note("DATAtourisme : clé API absente, photo non récupérée"); return null; }
+  const o = await dtObject(best.x.u); if (!o) return null;
+  const rep = o.hasMainRepresentation || o.hasRepresentation;
+  const img = dtImage(rep); if (!img) { note("DATAtourisme : la fiche n'a pas de photo"); return null; }
+  const creator = dtFirstText(o.hasBeenCreatedBy || o.createdBy).slice(0, 60);
+  const credit = dtRights(rep);
+  return { u: img, page: String(best.x.u || ""), auteur: credit || creator || "office de tourisme", source: creator, licence: "DATAtourisme (Licence Ouverte Etalab 2.0)",
+    licenceUrl: "https://www.etalab.gouv.fr/licence-ouverte-open-licence", file: "datatourisme:" + String(best.x.u).split("/").pop(), d: Math.round(best.d),
+    how: "DATAtourisme : fiche « " + best.x.n + " » à " + Math.round(best.d) + " m" + (creator ? " (" + creator + ")" : "") };
+}
+// C) catégories Commons de la commune (« Beaches of Ramatuelle », « Churches in Gassin »…) et leurs sous-catégories
+const COMMUNE = {}, TREE = {};
+async function communeCat(place) {
+  const k = place.lat.toFixed(2) + "," + place.lng.toFixed(2); if (k in COMMUNE) return COMMUNE[k];
+  const q = 'SELECT ?c ?cat ?d WHERE { SERVICE wikibase:around { ?c wdt:P625 ?loc . bd:serviceParam wikibase:center "Point(' + place.lng + " " + place.lat + ')"^^geo:wktLiteral . bd:serviceParam wikibase:radius "6" . bd:serviceParam wikibase:distance ?d . }' +
+    " ?c wdt:P31 wd:Q484170 ; wdt:P373 ?cat . } ORDER BY ?d LIMIT 1";
+  let j = null; try { j = await sparql(q); } catch (e) { j = null; }
+  const b = j && j.results && j.results.bindings[0];
+  return (COMMUNE[k] = b ? b.cat.value : null);
+}
+const THEME_CAT = /\b(beach|beaches|plage|plages|coast|coasts|coastline|coastlines|calanques?|coves?|bays?|capes?|church|churches|chapel|chapels|eglise|chapelle|religious|monument|monuments|heritage|historique|castle|castles|chateau|fort|forts|fortification|tower|towers|lighthouse|lighthouses|phare|museum|museums|musee|mill|mills|moulin|villa|villas|dolmen|archaeolog\w*|building|buildings|landmark\w*|park|parks|garden|gardens|nature|natural|cape|peninsula|hill|hills|forest|vineyard\w*|tourism|tourist|attraction\w*)\b/;
+async function catTree(cat) {
+  if (TREE[cat]) return TREE[cat];
+  const out = [], seen = new Set([cat]); let level = [cat];
+  for (let depth = 0; depth < 2 && level.length; depth++) {
+    const next = [];
+    for (const c of level.slice(0, 25)) {
+      const j = await wm("action=query&list=categorymembers&cmtype=subcat&cmlimit=200&cmtitle=" + encodeURIComponent("Category:" + c));
+      for (const m of (j && j.query && j.query.categorymembers) || []) {
+        const t = m.title.replace(/^Category:/, ""); if (seen.has(t)) continue; seen.add(t);
+        out.push(t);
+        if (THEME_CAT.test(R.fold(t))) next.push(t);
+      }
+    }
+    level = next;
+  }
+  return (TREE[cat] = out);
+}
+async function viaCommuneCategories(place, cityName) {
+  if (place.lat == null || place.noGeo) return null;
+  const cc = await communeCat(place); if (!cc) { note("Commune : pas de catégorie Commons trouvée"); return null; }
+  const subs = await catTree(cc);
+  const pw = R.words(place.title, cityName, CITY_WORDS);
+  // 1) une sous-catégorie au nom du lieu (« Plage de l'Escalet ») : ses photos montrent le lieu
+  const beachCat = (t) => /\b(beach|beaches|plage|plages|calanque|cove|crique)\b/.test(R.fold(t));
+  const own = subs.filter((t) => { const cw = textWords(t, false); return pw.length ? hits(pw, cw) >= Math.min(2, pw.length) && (pw.length > 1 || typeHit(place.title, cw) || (isBeachLike(place) && beachCat(t))) : false; });
+  for (const c of own.slice(0, 3)) {
+    const j = await wm("action=query&generator=categorymembers&gcmtype=file&gcmlimit=50&gcmtitle=" + encodeURIComponent("Category:" + c) + II);
+    const f = pickFiles((j && j.query && j.query.pages) || [], place, cityName, false, true, "Catégorie « " + c + " »");
+    note("Catégorie de la commune « " + c + " » : " + (f ? "retenue « " + f.file + " »" : "aucune photo utilisable"));
+    if (f) return Object.assign(f, { how: "Catégorie Commons « " + c + " » (commune : " + cc + ")" });
+  }
+  // 2) les catégories thématiques de la commune (« Beaches of Ramatuelle ») : seulement un fichier au nom du lieu
+  const beach = isBeachLike(place);
+  const themed = subs.filter((t) => { const f = R.fold(t); return beach ? /\b(beach|beaches|plage|plages|coast|coasts|coastline|calanques?|coves?|bays?)\b/.test(f) : THEME_CAT.test(f) && !/\b(beach|beaches|plage|plages)\b/.test(f); });
+  for (const c of [cc].concat(themed).slice(0, 6)) {
+    const j = await wm("action=query&generator=categorymembers&gcmtype=file&gcmlimit=100&gcmtitle=" + encodeURIComponent("Category:" + c) + II);
+    const f = pickFiles((j && j.query && j.query.pages) || [], place, cityName, true, true, "Catégorie « " + c + " »");
+    if (f) { note("Catégorie de la commune « " + c + " » : retenue « " + f.file + " »"); return Object.assign(f, { how: "Catégorie Commons « " + c + " » (fichier au nom du lieu)" }); }
+  }
+  note("Catégories de la commune « " + cc + " » (" + subs.length + " sous-catégories) : aucune photo au nom du lieu");
+  return null;
 }
 let DT = null;
 function viaDatatourisme(place) {
@@ -563,7 +755,7 @@ async function essentials(key, city, existing) {
   const m = maj[key], mDate = typeof m === "string" ? m : m && m.date, fresh = mDate && (Date.now() - Date.parse(mDate)) / 86400000 < 30;
   const PLAGE = new Set(["plage", "lac"]), PLACE = new Set(["place", "port", "front de mer", "halles", "quai"]);
   const inferred = [old.some((p) => PLAGE.has(p.essentiel)), old.some((p) => PLACE.has(p.essentiel)), old.some((p) => !PLAGE.has(p.essentiel) && !PLACE.has(p.essentiel))];
-  const done = fresh ? (typeof m === "string" ? (maj._v === 2 ? [true, true, true] : inferred) : m.ok || []) : [];   // listes d'avant la v2 : on juge sur leur contenu   // parties déjà obtenues (plages / places / nature)
+  const done = fresh ? (typeof m === "string" ? inferred : m.ok || []) : [];   // listes d'avant la v2 : on juge sur leur contenu   // parties déjà obtenues (plages / places / nature)
   if (old.length && fresh && done.every(Boolean) && done.length === 3) {
     console.log("   lieux essentiels : liste du " + maj[key] + " reprise (" + old.length + ")");
     const tags = {}; for (const p of old) tags[p.id] = { wikidata: p.wikidata, name: p.title };
@@ -606,7 +798,7 @@ async function essentials(key, city, existing) {
   for (const p of old) tags[p.id] = tags[p.id] || { wikidata: p.wikidata, name: p.title };
   fs.mkdirSync(ESS_DIR, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(list));
-  maj._v = 2; maj[key] = ok.every(Boolean) ? TODAY : { date: fresh ? mDate : TODAY, ok }; fs.writeFileSync(majFile, JSON.stringify(maj, null, 1));
+  maj._v = 3; maj[key] = { date: ok.every(Boolean) ? TODAY : fresh ? mDate : TODAY, ok }; fs.writeFileSync(majFile, JSON.stringify(maj, null, 1));
   const n = {}; for (const p of list) n[p.essentiel] = (n[p.essentiel] || 0) + 1;
   console.log("   lieux essentiels : " + list.length + " (" + Object.entries(n).map(([k, v]) => v + " " + k).join(", ") + ")");
   return { list, tags, missing: ok.filter((x) => !x).length };
@@ -681,6 +873,8 @@ async function doCity(key, city) {
   const osmDown = tags0 === null;
   const tags = Object.assign({}, tags0 || {}, ess.tags);
   const items = Object.assign({}, old.items), miss = Object.assign({}, old.miss);
+  let reessaye = old.reessaye || "";
+  if (REESSAYER && reessaye !== REESSAYER) { console.log("   " + city.name + " : " + Object.keys(miss).length + " lieux sans photo réessayés avec les nouvelles sources (" + REESSAYER + ")"); for (const k of Object.keys(miss)) delete miss[k]; reessaye = REESSAYER; }
   let tried = 0, stopped = false; const doubt = Object.assign({}, old.douteux || {}), essais = Object.assign({}, old.essais || {});
   for (const p of places) {
     if (items[p.id]) continue;
@@ -714,7 +908,14 @@ async function doCity(key, city) {
         if (!r) r = viaDatatourisme(p);
         if (!r) r = await viaCommonsCategory(p, ent, tg, city.name);
       }
-      if (!r && !p.noGeo) r = await viaCommonsGeo(p, city.name, large ? 300 : 100);
+      if (!r && !p.noGeo) r = await viaCommonsGeo(p, city.name, isBeachLike(p) ? 300 : large ? 300 : 100);
+      // encore rien (plages, monuments, nature) : DATAtourisme → plage à 800 m → catégories de la commune → Wikipédia de / it / es
+      if (!r && groupOf(p) !== "Places et lieux emblématiques") {
+        r = await viaDatatourismeApi(p, key, city);
+        if (!r && isBeachLike(p) && !p.noGeo) r = await viaCommonsGeo(p, city.name, 800);
+        if (!r) r = await viaCommuneCategories(p, city.name);
+        if (!r) r = await viaWikipedia(p, ent, city.name, ["de", "it", "es"]);
+      }
       if (!r && !p.noGeo) r = await viaMapillary(p);
       if (r && pop && !r.merimee) r.merimee = pop.ref;
       // nom reconnu nulle part (ni Wikidata, ni Mérimée, ni photo au même nom) : à signaler, sans photo
@@ -743,7 +944,7 @@ async function doCity(key, city) {
   const found = places.filter((p) => items[p.id]).length;
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const id of Object.keys(doubt)) if (items[id] || !places.some((p) => p.id === id)) delete doubt[id];
-  fs.writeFileSync(file, JSON.stringify({ _v: 2, ville: city.name, maj: TODAY, items, miss, douteux: doubt, essais }, null, 1));
+  fs.writeFileSync(file, JSON.stringify({ _v: 2, ville: city.name, maj: TODAY, items, miss, douteux: doubt, essais, reessaye }, null, 1));
   const groups = {};
   for (const p of places) { const g = groupOf(p); groups[g] = groups[g] || [0, 0]; groups[g][items[p.id] ? 0 : 1]++; }
   const left = places.filter((p) => !items[p.id] && !(miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS)).length;
@@ -752,7 +953,7 @@ async function doCity(key, city) {
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+module.exports = { viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
 if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
