@@ -1,19 +1,19 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-13",
- "genere": "2026-12-13T15:03:58.125Z",
+ "genere": "2026-12-13T15:10:59.118Z",
  "ok": true,
  "total": {
-  "lieux": 1533,
-  "vraiePhoto": 284,
-  "vraiePhotoVerifiee": 92,
+  "lieux": 1538,
+  "vraiePhoto": 287,
+  "vraiePhotoVerifiee": 95,
   "vraiePhotoOrigine": 192,
-  "dessin": 1249,
+  "dessin": 1251,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
  "alertes": [],
- "photosVerifieesTestees": 92,
+ "photosVerifieesTestees": 95,
  "photosCassees": [],
  "villes": {
   "agen": {
@@ -96,17 +96,22 @@
   },
   "albi": {
    "nom": "Albi",
-   "lieux": 3,
-   "vraiePhoto": 0,
-   "vraiePhotoVerifiee": 0,
+   "lieux": 8,
+   "vraiePhoto": 3,
+   "vraiePhotoVerifiee": 3,
    "vraiePhotoOrigine": 0,
-   "dessin": 3,
+   "dessin": 5,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
+     "lieux": 5,
+     "vraiePhoto": 1,
+     "dessin": 4
+    },
+    "Nature, parcs et points de vue": {
      "lieux": 3,
-     "vraiePhoto": 0,
-     "dessin": 3
+     "vraiePhoto": 2,
+     "dessin": 1
     }
    }
   },
