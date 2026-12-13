@@ -372,20 +372,6 @@
    "vu": "2026-12-13",
    "groupe": "Plages et baignade"
   },
-  "ess-node-14253221503": {
-   "file": "Cap Taillat 002.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Cap_Taillat_002.JPG/960px-Cap_Taillat_002.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Cap_Taillat_002.JPG",
-   "auteur": "Johan N",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Coasts of Ramatuelle » (fichier au nom du lieu)",
-   "titre": "Plage de Cap Taillat",
-   "lat": 43.172763,
-   "lng": 6.639635,
-   "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
-  },
   "ess-way-339368722": {
    "file": "Plage de la Glaye, Saint-Tropez 01.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Plage_de_la_Glaye%2C_Saint-Tropez_01.jpg/960px-Plage_de_la_Glaye%2C_Saint-Tropez_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -414,34 +400,6 @@
    "vu": "2026-12-13",
    "groupe": "Plages et baignade"
   },
-  "ess-node-3907124996": {
-   "file": "Nartelle, view on Ste. Maxime - panoramio - Frans-Banja Mulder (1).jpg",
-   "u": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Nartelle%2C_view_on_Ste._Maxime_-_panoramio_-_Frans-Banja_Mulder_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Nartelle,_view_on_Ste._Maxime_-_panoramio_-_Frans-Banja_Mulder_(1).jpg",
-   "auteur": "Frans-Banja Mulder",
-   "licence": "CC BY 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-   "how": "Catégorie Commons « Sainte-Maxime » (fichier au nom du lieu)",
-   "titre": "Maxim' Plage",
-   "lat": 43.301343,
-   "lng": 6.626219,
-   "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
-  },
-  "osm-place-way-179931391": {
-   "file": "Saint-Tropez (7).jpg",
-   "u": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Saint-Tropez_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Saint-Tropez_(7).jpg",
-   "auteur": "Remi Jouan",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "how": "Catégorie Commons « Saint-Tropez » (fichier au nom du lieu)",
-   "titre": "Château Saint-Amé",
-   "lat": 43.250802,
-   "lng": 6.652384,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
   "osm-place-way-431510595": {
    "file": "Une vue du jardin L'Hardy-Denonain à Gassin.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Une_vue_du_jardin_L%27Hardy-Denonain_%C3%A0_Gassin.jpg/960px-Une_vue_du_jardin_L%27Hardy-Denonain_%C3%A0_Gassin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -458,21 +416,6 @@
    "vu": "2026-12-13",
    "groupe": "Nature, parcs et points de vue"
   },
-  "osm-place-way-179933071": {
-   "file": "Presqu' île de Saint-Tropez (2).jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Presqu%27_%C3%AEle_de_Saint-Tropez_%282%29.jpg/960px-Presqu%27_%C3%AEle_de_Saint-Tropez_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Presqu%27_%C3%AEle_de_Saint-Tropez_(2).jpg",
-   "auteur": "Jean-Pierre Bazard Jpbazard",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Ramatuelle » (fichier au nom du lieu)",
-   "merimee": "IA00047567",
-   "titre": "Chapelle Saint-André",
-   "lat": 43.231601,
-   "lng": 6.651451,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
   "osm-place-way-179786582": {
    "file": "Saint-Tropez - Chapelle Sainte-Anne.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Saint-Tropez_-_Chapelle_Sainte-Anne.jpg/960px-Saint-Tropez_-_Chapelle_Sainte-Anne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -484,35 +427,6 @@
    "titre": "Chapelle Sainte-Anne",
    "lat": 43.259492,
    "lng": 6.642018,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
-  "osm-place-way-216662876": {
-   "file": "François Spoerry tomb.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Fran%C3%A7ois_Spoerry_tomb.jpg/960px-Fran%C3%A7ois_Spoerry_tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Spoerry_tomb.jpg",
-   "auteur": "Kostisl",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Église Saint-François-d'Assise de Port Grimaud »",
-   "wikidata": "Q20882470",
-   "titre": "Église Saint-François-d'Assise",
-   "lat": 43.273953,
-   "lng": 6.58163,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
-  "osm-place-node-6034495633": {
-   "file": "Saint-Tropez - Maisons du port.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Saint-Tropez_-_Maisons_du_port.jpg/960px-Saint-Tropez_-_Maisons_du_port.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Saint-Tropez_-_Maisons_du_port.jpg",
-   "auteur": "Starus",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Buildings in Saint-Tropez » (fichier au nom du lieu)",
-   "titre": "Maison des Papillons",
-   "lat": 43.270763,
-   "lng": 6.638532,
    "vu": "2026-12-13",
    "groupe": "Monuments et musées"
   },
@@ -530,20 +444,6 @@
    "vu": "2026-12-13",
    "groupe": "Monuments et musées"
   },
-  "osm-place-node-4339498562": {
-   "file": "Le pôle de santé de Gassin vu depuis la piste de Villevieille.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Le_p%C3%B4le_de_sant%C3%A9_de_Gassin_vu_depuis_la_piste_de_Villevieille.jpg/960px-Le_p%C3%B4le_de_sant%C3%A9_de_Gassin_vu_depuis_la_piste_de_Villevieille.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Le_p%C3%B4le_de_sant%C3%A9_de_Gassin_vu_depuis_la_piste_de_Villevieille.jpg",
-   "auteur": "Logret de Carlin",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Gassin » (fichier au nom du lieu)",
-   "titre": "Moulin de Villevieille",
-   "lat": 43.2343,
-   "lng": 6.585465,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
   "place-ram-1": {
    "file": "View Cap Camarat.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/View_Cap_Camarat.jpg/960px-View_Cap_Camarat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -556,6 +456,20 @@
    "titre": "Cap Camarat",
    "vu": "2026-12-13",
    "groupe": "Nature, parcs et points de vue"
+  },
+  "osm-place-way-179772845": {
+   "file": "Villa la Hune av paul signac saint-tropez.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Villa_la_Hune_av_paul_signac_saint-tropez.jpg/960px-Villa_la_Hune_av_paul_signac_saint-tropez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Villa_la_Hune_av_paul_signac_saint-tropez.jpg",
+   "auteur": "Kheper",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Catégorie Commons « Villa La Hune (Saint-Tropez) » (commune : Saint-Tropez)",
+   "titre": "Villa La Hune",
+   "lat": 43.26967,
+   "lng": 6.646294,
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -594,7 +508,40 @@
   "ess-node-5582386332": "2026-12-13",
   "ess-wd-Q3378360": "2026-12-13",
   "place-ram-0": "2026-12-13",
-  "place-ram-3": "2026-12-13"
+  "place-ram-3": "2026-12-13",
+  "ess-way-1433884251": "2026-12-13",
+  "ess-relation-8952209": "2026-12-13",
+  "ess-way-973669941": "2026-12-13",
+  "ess-node-3907124996": "2026-12-13",
+  "osm-place-way-179933071": "2026-12-13",
+  "osm-place-way-216662876": "2026-12-13",
+  "osm-place-way-179923160": "2026-12-13",
+  "osm-place-way-180035967": "2026-12-13",
+  "osm-place-node-12784157153": "2026-12-13",
+  "osm-place-node-12784305725": "2026-12-13",
+  "osm-place-node-7800738886": "2026-12-13",
+  "osm-place-way-1115705208": "2026-12-13",
+  "osm-place-node-6034495633": "2026-12-13",
+  "osm-place-way-958857863": "2026-12-13",
+  "osm-place-node-14229002515": "2026-12-13",
+  "osm-place-node-7697884709": "2026-12-13",
+  "osm-place-way-179923389": "2026-12-13",
+  "osm-place-node-12688352629": "2026-12-13",
+  "osm-place-node-4339498562": "2026-12-13",
+  "osm-place-way-953712900": "2026-12-13",
+  "osm-place-way-1432614953": "2026-12-13",
+  "osm-place-way-216635822": "2026-12-13",
+  "osm-place-way-365880459": "2026-12-13",
+  "osm-place-node-8941343905": "2026-12-13",
+  "osm-place-node-12194379643": "2026-12-13",
+  "osm-place-node-7254875020": "2026-12-13",
+  "osm-place-node-10147009715": "2026-12-13",
+  "osm-place-way-180038075": "2026-12-13",
+  "osm-place-node-8387667359": "2026-12-13",
+  "osm-place-node-8791161301": "2026-12-13",
+  "osm-place-node-13254402778": "2026-12-13",
+  "osm-place-node-12829733471": "2026-12-13",
+  "place-ram-2": "2026-12-13"
  },
  "douteux": {
   "osm-place-node-7800738886": {
@@ -730,38 +677,45 @@
   "place-ram-3": {
    "titre": "Vignobles AOC",
    "source": "fiche ville (code)"
+  },
+  "osm-place-node-6034495633": {
+   "titre": "Maison des Papillons",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.270763,
+   "lng": 6.638532
+  },
+  "osm-place-node-4339498562": {
+   "titre": "Moulin de Villevieille",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.2343,
+   "lng": 6.585465
+  },
+  "osm-place-way-1432614953": {
+   "titre": "Guérite napoléonienne",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.169061,
+   "lng": 6.645632
+  },
+  "osm-place-node-8941343905": {
+   "titre": "Jean Moulin",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.269596,
+   "lng": 6.639378
+  },
+  "osm-place-node-8387667359": {
+   "titre": "Oppidum de Montjean",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.20138,
+   "lng": 6.515504
+  },
+  "place-ram-2": {
+   "titre": "Théâtre de verdure",
+   "source": "fiche ville (code)"
   }
  },
  "essais": {
-  "ess-way-1433884251": 1,
-  "ess-relation-8952209": 1,
-  "ess-way-973669941": 1,
-  "osm-place-way-179923160": 1,
-  "osm-place-way-180035967": 1,
-  "osm-place-node-12784157153": 1,
-  "osm-place-node-12784305725": 1,
-  "osm-place-node-7800738886": 1,
-  "osm-place-way-1115705208": 1,
-  "osm-place-way-179772845": 1,
-  "osm-place-way-958857863": 1,
-  "osm-place-node-14229002515": 1,
-  "osm-place-node-7697884709": 1,
-  "osm-place-way-179923389": 1,
-  "osm-place-node-12688352629": 1,
-  "osm-place-way-953712900": 1,
-  "osm-place-way-1432614953": 1,
-  "osm-place-way-216635822": 1,
-  "osm-place-way-365880459": 1,
-  "osm-place-node-8941343905": 1,
-  "osm-place-node-12194379643": 1,
-  "osm-place-node-7254875020": 1,
-  "osm-place-node-10147009715": 1,
-  "osm-place-way-180038075": 1,
-  "osm-place-node-8387667359": 1,
-  "osm-place-node-8791161301": 1,
-  "osm-place-node-13254402778": 1,
-  "osm-place-node-12829733471": 1,
-  "place-ram-2": 1
+  "ess-node-14253221503": 1,
+  "osm-place-way-179931391": 1
  },
  "reessaye": "sources-v3"
 }
