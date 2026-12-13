@@ -86,8 +86,10 @@
     "#wz-all-btn{border:0;background:none;color:#C2410C;font:700 13.5px/1 inherit;font-family:inherit;cursor:pointer;padding:6px 2px;white-space:nowrap}",
     "#wz-all-btn:focus-visible,#wz-all-list:focus-visible{outline:2px solid #14213D;outline-offset:2px;border-radius:12px}",
     // liste repliée
-    B + ".wz-lc #view-discover > :is(.toolbar,#filters-panel,#map-mock,#btn-see-list,#week-strip-banner,#free-search-wrap,#event-list-featured,#event-list,#wz-more){display:none !important}",
+    B + ".wz-lc #view-discover > :is(.toolbar,#filters-panel,#map-mock,#btn-see-list,#week-strip-banner,#event-list-featured,#event-list,#wz-more){display:none !important}",
     "#wz-all-list{display:none}",
+    // la barre « Rechercher un événement » est visible dès l'arrivée sur la ville (juste sous le choix de la ville)
+    B + " #view-discover > #free-search-wrap{order:1 !important;margin:4px 16px 10px !important}",
     // « Voir tous les événements » : on n'affiche que la liste complète, pas les rangées en double
     B + ".wz-showall #view-discover #wz-rows{display:none !important}",
     B + ".wz-lc #view-discover > #wz-all-list{display:flex;order:5;align-self:center;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:min(560px,calc(100% - 32px));margin:6px 16px 16px;padding:14px 18px;border-radius:999px;border:1.5px solid #E85D3D;background:#fff;color:#C2410C;font:800 15px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(232,93,61,.14)}",
@@ -161,6 +163,33 @@
       renderDiscover = function () { var r = orig.apply(this, arguments); if (filtered()) expand(); return r; };
     }
   } catch (e) {}
+
+  // recherche tapée depuis le haut de l'accueil : les résultats sont plus bas, un bouton (ou la touche Entrée) y emmène
+  function goResults() {
+    var el = document.getElementById("event-list-featured");
+    if (!el || !el.offsetHeight) el = document.getElementById("event-list");
+    if (!el) return;
+    try { document.activeElement && document.activeElement.blur(); } catch (e) {}
+    setTimeout(function () {
+      try { window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + (window.pageYOffset || 0) - 90), behavior: "smooth" }); } catch (e) { el.scrollIntoView(); }
+    }, 80);
+  }
+  function hint() {
+    var box = document.getElementById("free-search-box"); if (!box) return;
+    var h = document.getElementById("wz-search-go");
+    if (!h) {
+      h = document.createElement("button");
+      h.type = "button"; h.id = "wz-search-go"; h.textContent = "Voir les résultats ↓";
+      h.style.cssText = "display:none;margin:8px 0 0 auto;border:0;background:none;color:#C2410C;font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer;padding:6px 2px";
+      h.addEventListener("click", goResults);
+      box.parentNode.appendChild(h);
+    }
+    h.style.display = box.value.trim() ? "block" : "none";
+  }
+  document.addEventListener("input", function (e) { if (e.target && e.target.id === "free-search-box") setTimeout(hint, 0); }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.target && e.target.id === "free-search-box" && e.key === "Enter" && e.target.value.trim()) { e.preventDefault(); goResults(); }
+  }, true);
 })();
 
 // ---- Voile de démarrage prolongé : si l'accueil met plus de 5,5 s à se construire (cache vidé, connexion lente),
