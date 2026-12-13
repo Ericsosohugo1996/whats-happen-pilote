@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"
-          git add data/photos-verifiees data/lieux-essentiels data/controle-photos
+          for d in data/photos-verifiees data/lieux-essentiels data/controle-photos; do if [ -d "$d" ]; then git add "$d"; fi; done
           if git diff --cached --quiet; then
             echo "Rien de nouveau à enregistrer"
           else

@@ -31,7 +31,7 @@ const UA = "WhazupPhotoBot/2.0 (https://whazup.fr; photos verifiees des lieux)";
 const COMMONS = "https://commons.wikimedia.org/w/api.php";
 const WIKIDATA = "https://www.wikidata.org/w/api.php";
 const SPARQL = "https://query.wikidata.org/sparql";
-const OVERPASS = (process.env.OVERPASS || "https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter,https://overpass.private.coffee/api/interpreter").split(",");
+const OVERPASS = (process.env.OVERPASS || "https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter,https://maps.mail.ru/osm/tools/overpass/api/interpreter,https://overpass.osm.jp/api/interpreter,https://overpass.kumi.systems/api/interpreter").split(",");
 const LOT = parseInt(process.env.LOT || "1", 10);
 const T0 = Date.now(), MAX_MS = parseFloat(process.env.DUREE_MAX_MIN || "20") * 60000;
 const TIME_UP = () => Date.now() - T0 > MAX_MS;
@@ -219,10 +219,38 @@ const FACADE = /\b(facade|exterieur|exterior|entree|entrance|vue|view|batiment|b
 
 // ---------- 1re étape : reconnaître le lieu (Wikidata, base Mérimée/POP) ----------
 const claim = (e, p) => { const c = e && e.claims && e.claims[p] && e.claims[p][0]; return c && c.mainsnak && c.mainsnak.datavalue ? c.mainsnak.datavalue.value : null; };
+// éléments Wikidata lus par le service de requêtes (query.wikidata.org) : l'API www.wikidata.org ne répondait plus
+// depuis GitHub (13 déc. 2026). Même forme que wbgetentities : claims.P18/P380/P373/P625, labels, sitelinks.
 async function entities(ids) {
-  const j = await wd("action=wbgetentities&props=claims|labels|sitelinks&languages=fr|en&sitefilter=frwiki|enwiki&ids=" + ids.join("|"));
-  if (!j || j.error) { WD_DOWN = true; return {}; }
-  return j.entities || {};
+  ids = ids.filter((x) => /^Q\d+$/.test(x)); if (!ids.length) return {};
+  const q = "SELECT ?item ?p18 ?p380 ?p373 ?coord ?frT ?enT ?labFr ?labEn WHERE { VALUES ?item { " + ids.map((x) => "wd:" + x).join(" ") + " } " +
+    "OPTIONAL { ?item wdt:P18 ?p18 } OPTIONAL { ?item wdt:P380 ?p380 } OPTIONAL { ?item wdt:P373 ?p373 } OPTIONAL { ?item wdt:P625 ?coord } " +
+    "OPTIONAL { ?fr schema:about ?item ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?frT } " +
+    "OPTIONAL { ?en schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?enT } " +
+    "OPTIONAL { ?item rdfs:label ?labFr FILTER(lang(?labFr) = 'fr') } OPTIONAL { ?item rdfs:label ?labEn FILTER(lang(?labEn) = 'en') } }";
+  let j = null; try { j = await sparql(q); } catch (e) { j = null; }
+  if (!j || !j.results) { WD_DOWN = true; return {}; }
+  const out = {}, snak = (v) => [{ mainsnak: { datavalue: { value: v } } }];
+  for (const b of j.results.bindings) {
+    const id = b.item.value.split("/").pop(), e = out[id] = out[id] || { claims: {}, labels: {}, sitelinks: {} };
+    if (b.p18 && !e.claims.P18) e.claims.P18 = snak(decodeURIComponent(b.p18.value.split("/").pop()));
+    if (b.p380 && !e.claims.P380) e.claims.P380 = snak(b.p380.value);
+    if (b.p373 && !e.claims.P373) e.claims.P373 = snak(b.p373.value);
+    if (b.coord && !e.claims.P625) { const m = b.coord.value.match(/Point\(([-\d.eE]+) ([-\d.eE]+)\)/); if (m) e.claims.P625 = snak({ latitude: +m[2], longitude: +m[1] }); }
+    if (b.frT) e.sitelinks.frwiki = { title: b.frT.value };
+    if (b.enT) e.sitelinks.enwiki = { title: b.enT.value };
+    if (b.labFr) e.labels.fr = { value: b.labFr.value };
+    if (b.labEn) e.labels.en = { value: b.labEn.value };
+  }
+  return out;
+}
+// recherche par le nom, aussi par le service de requêtes (recherche Wikidata faite côté Wikimedia)
+async function searchIds(text) {
+  const q = 'SELECT ?item WHERE { SERVICE wikibase:mwapi { bd:serviceParam wikibase:api "EntitySearch" ; wikibase:endpoint "www.wikidata.org" ; ' +
+    'mwapi:search "' + String(text).replace(/["\\]/g, " ") + '" ; mwapi:language "fr" . ?item wikibase:apiOutputItem mwapi:item . } } LIMIT 8';
+  let j = null; try { j = await sparql(q); } catch (e) { j = null; }
+  if (!j || !j.results) return null;
+  return j.results.bindings.map((b) => b.item.value.split("/").pop()).filter((x) => /^Q\d+$/.test(x));
 }
 const labelOf = (e) => ((e.labels && (e.labels.fr || e.labels.en)) || {}).value || "";
 // a) étiquette wikidata de l'objet OpenStreetMap lui-même
@@ -235,11 +263,9 @@ async function entityFromOsm(place, tags) {
 }
 // b) recherche par le nom (lieux sans position précise) : même nom, à moins de 12 km du centre de la ville
 async function entityByName(place, city) {
-  const q = "action=wbsearchentities&language=fr&uselang=fr&type=item&limit=8&search=" + encodeURIComponent(place.title);
-  let j = await wd(q);
-  if (!j || j.error || !(j.search || []).length) { note("Wikidata par le nom : réponse vide" + (j && j.error ? " (" + j.error.code + ")" : "") + ", nouvel essai"); await sleep(4000); j = await wd(q); }
-  if (!j || j.error) { WD_DOWN = true; return null; }
-  const ids = (j.search || []).map((s) => s.id);
+  let ids = await searchIds(place.title);
+  if (ids === null) { note("Wikidata par le nom : pas de réponse, nouvel essai"); await sleep(3000); ids = await searchIds(place.title); }
+  if (ids === null) { WD_DOWN = true; return null; }
   note("Wikidata par le nom : " + ids.length + " résultat(s)");
   if (!ids.length) return null;
   const es = await entities(ids);
@@ -424,8 +450,8 @@ async function osmTags(places) {
   const parts = Object.keys(ids).filter((k) => ids[k].length).map((k) => k + "(id:" + ids[k].join(",") + ");");
   if (!parts.length) return {};
   const body = "data=" + encodeURIComponent("[out:json][timeout:90];(" + parts.join("") + ");out tags;");
-  for (let tour = 0; tour < 3; tour++) for (const ep of OVERPASS) {
-    await polite("overpass", tour ? 30000 : 5000);
+  for (let tour = 0; tour < 2; tour++) for (const ep of OVERPASS) {
+    await polite("overpass", tour ? 15000 : 3000);
     try {
       const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(120000) });
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -472,28 +498,30 @@ const KINDS = [
 ];
 function essQuery(c) {
   const A = (r) => "(around:" + r + "," + c.lat + "," + c.lng + ")", far = A(12000), mid = A(5000), near = A(2500);
-  return "[out:json][timeout:150];(" +
+  // 3 petites requêtes plutôt qu'une grosse (les serveurs OpenStreetMap refusaient la grosse) :
+  // 1) plages et baignade, 2) places et lieux emblématiques du centre, 3) nature, patrimoine et rues emblématiques
+  const W = (body) => "[out:json][timeout:90];(" + body + ");out center tags;";
+  return [W(
     'nwr["natural"="beach"]["name"]' + far + ';nwr["leisure"~"^(beach_resort|bathing_place)$"]["name"]' + far + ";" +
-    'nwr["natural"="bay"]["name"~"^(calanque|crique|anse)",i]' + far + ';nwr["natural"="water"]["water"~"^(lake|reservoir|lagoon)$"]["name"]["wikidata"]' + far + ";" +
+    'nwr["natural"="bay"]["name"~"^(calanque|crique|anse)",i]' + far + ';nwr["natural"="water"]["water"~"^(lake|reservoir|lagoon)$"]["name"]["wikidata"]' + far + ";"), W(
     'nwr["place"="square"]["name"]' + near + ';way["highway"="pedestrian"]["area"="yes"]["name"~"^(place|parvis|esplanade)",i]' + near + ";" +
     'nwr["name"~"halles?",i]["amenity"="marketplace"]' + near + ';nwr["name"~"^(les )?halles?",i]["building"]' + near + ";" +
-    'nwr["name"~"vieux[- ]port|front de mer|promenade d",i]' + mid + ';nwr["harbour"="yes"]["name"]' + mid + ';nwr["leisure"="marina"]["name"]' + mid + ";" +
+    'nwr["name"~"vieux[- ]port|front de mer|promenade d",i]' + mid + ';nwr["harbour"="yes"]["name"]' + mid + ';nwr["leisure"="marina"]["name"]' + mid + ";"), W(
     'nwr["man_made"="lighthouse"]["name"]' + far + ';nwr["historic"="city_walls"]["name"]' + mid + ";" +
     'nwr["leisure"~"^(park|garden)$"]["name"]["wikidata"]' + mid + ';nwr["natural"="wood"]["name"]["wikidata"]' + far + ';nwr["landuse"="forest"]["name"]["wikidata"]' + far + ";" +
     'nwr["tourism"="viewpoint"]["name"]' + far + ';nwr["waterway"="waterfall"]["name"]' + far + ';nwr["natural"~"^(cave_entrance|cliff|gorge|peak)$"]["name"]["wikidata"]' + far + ";" +
     'relation["route"="hiking"]["name"]["wikidata"]' + far + ';way["bridge"="yes"]["name"]["wikidata"]' + mid + ';nwr["man_made"="bridge"]["name"]["wikidata"]' + mid + ";" +
     'nwr["amenity"="fountain"]["name"]["wikidata"]' + mid + ';nwr["place"~"^(quarter|neighbourhood)$"]["name"]["wikidata"]' + mid + ";" +
     'way["highway"]["name"~"^(quai|rue|cours|promenade|allee|allées|avenue|boulevard)",i]["wikidata"]' + mid + ";" +
-    'nwr["amenity"="place_of_worship"]["name"]["wikidata"]' + mid + ";" +
-    ");out center tags;";
+    'nwr["amenity"="place_of_worship"]["name"]["wikidata"]' + mid + ";")];
 }
 async function overpassQuery(q) {
   const body = "data=" + encodeURIComponent(q);
-  for (let tour = 0; tour < 3; tour++) for (const ep of OVERPASS) {
-    await polite("overpass", tour ? 30000 : 5000);
+  for (let tour = 0; tour < 2; tour++) for (const ep of OVERPASS) {
+    await polite("overpass", tour ? 15000 : 3000);
     try {
       const t0 = Date.now(), st = stat("overpass"); st.requetes++;
-      const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(170000) }).finally(() => { const ms = Date.now() - t0; st.ms += ms; if (ms > st.maxMs) st.maxMs = ms; });
+      const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(100000) }).finally(() => { const ms = Date.now() - t0; st.ms += ms; if (ms > st.maxMs) st.maxMs = ms; });
       if (!r.ok) { st.erreurs++; throw new Error("HTTP " + r.status); }
       return await r.json();
     } catch (e) { console.log("   Overpass " + ep.split("/")[2] + " indisponible :", e.message); }
@@ -510,7 +538,10 @@ async function essentials(key, city, existing) {
     const tags = {}; for (const p of old) tags[p.id] = { wikidata: p.wikidata, name: p.title };
     return { list: old, tags };
   }
-  const j = await overpassQuery(essQuery(city));
+  const els = []; let okParts = 0;
+  for (const q of essQuery(city)) { const r = await overpassQuery(q); if (r) { okParts++; for (const e of r.elements || []) els.push(e); } }
+  const j = okParts ? { elements: els } : null;
+  if (okParts && okParts < 3) console.log("   lieux essentiels : " + okParts + " requête(s) OpenStreetMap sur 3 ont répondu");
   if (!j) { console.log("   lieux essentiels : OpenStreetMap indisponible, on garde la liste précédente (" + old.length + ")"); return { list: old, tags: {} }; }
   const have = new Set(existing.map((p) => R.fold(p.title)));
   const byName = {}, tags = {};
