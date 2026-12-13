@@ -108,6 +108,7 @@ function dataPlaces(city) {
 
 // ---------- sources ----------
 async function commonsFile(title) {
+  if (REFUS.has(R.fold(fileName(title)))) { note("photo refusée au contrôle humain : " + fileName(title)); return null; }
   const j = await wm("action=query&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=960&titles=" + encodeURIComponent("File:" + fileName(title)));
   const pg = j && j.query && j.query.pages && j.query.pages[0];
   return pg && pg.imageinfo ? infoOf(pg.title, pg.imageinfo[0]) : null;
@@ -157,6 +158,23 @@ function nameOk(place, cityName, text, opts) {
   if (!opts.entity || opts.dist == null || opts.dist > (R.isLarge(place.title) ? 150 : 50)) return false;
   return ty || R.fold(place.title).split(/[^a-z0-9]+/).filter((w) => w.length >= 4).some((x) => cw.some((y) => same(x, y)));
 }
+// Contrôle humain : photos vues et refusées (autre lieu, autre ville…), dans photos-refusees.json
+const REFUS = (() => {
+  try { return new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, "photos-refusees.json"), "utf8")).fichiers || {}).map((f) => R.fold(f.replace(/^File:/i, "").replace(/_/g, " ")))); }
+  catch (e) { return new Set(); }
+})();
+// Image officielle (P18) d'un élément Wikidata : refusée si c'est visiblement autre chose que le lieu
+// (arrêt de bus, maquette, affiche d'expo, gravure ancienne, personne, rue ou avenue, autre jardin ou pavillon…)
+const WD_BAD = /\b(arret|bus|station|maquette|baby|bebe|expo|exposition|exhibition|telescope|mme|cpa)\b|\b1[0-8]\d\d\b/;
+const OTHER_PLACE = /\b(jardin|parc|square|pavillon|pont|gare|place)\b/;
+function wdBad(f, place, cityName) {
+  const t = R.fold(f.file.replace(/\.\w+$/, ""));
+  if (BAD_FILE.test(f.file) || WD_BAD.test(t)) return true;
+  if (/^(avenue|boulevard)\b/.test(t.replace(/^(paris|p\d+)\s+/, ""))) return true;
+  const pw = R.words(place.title, cityName || "", CITY_WORDS);
+  if (!hits(pw, textWords(f.file, true))) { const m = t.match(OTHER_PLACE); if (m && !R.fold(place.title).includes(m[1])) return true; }
+  return false;
+}
 function badFile(f) { const t = R.fold(f.file + " " + (f.objet || "")); return BAD_FILE.test(f.file) || DETAIL.test(t) || INSIDE.test(t); }
 const FACADE = /\b(facade|exterieur|exterior|entree|entrance|vue|view|batiment|building|general|ensemble|panorama|aerial|aerienne)\b/;
 
@@ -167,7 +185,7 @@ async function viaOsm(place, tags, cityName) {
     if (f && !badFile(f)) return Object.assign(f, { how: "OpenStreetMap (wikimedia_commons)" });
   }
   if (tags.wikidata && /^Q\d+$/.test(tags.wikidata)) {
-    const r = await viaWikidataId(place, tags.wikidata, 1000);
+    const r = await viaWikidataId(place, tags.wikidata, 1000, cityName);
     if (r) return Object.assign(r, { how: "OpenStreetMap → Wikidata " + tags.wikidata });
   }
   const im = String(tags.image || "");
@@ -178,14 +196,14 @@ async function viaOsm(place, tags, cityName) {
   }
   return null;
 }
-async function viaWikidataId(place, q, maxM) {
+async function viaWikidataId(place, q, maxM, cityName) {
   const j = await wd("action=wbgetentities&props=claims|labels&languages=fr|en&ids=" + q);
   const e = j && j.entities && j.entities[q];
   if (!e || !e.claims || !e.claims.P18) return null;
   const c = e.claims.P625 && e.claims.P625[0].mainsnak.datavalue && e.claims.P625[0].mainsnak.datavalue.value;
   if (c && place.lat != null && haversineM(place.lat, place.lng, c.latitude, c.longitude) > maxM) return null;
   const f = await commonsFile(e.claims.P18[0].mainsnak.datavalue.value);
-  if (!f || BAD_FILE.test(f.file)) { note("Wikidata " + q + " : image refusée"); return null; }
+  if (!f || wdBad(f, place, cityName)) { note("Wikidata " + q + " : image refusée" + (f ? " (" + f.file + ")" : "")); return null; }
   return Object.assign(f, { wikidata: q, d: c && place.lat != null ? Math.round(haversineM(place.lat, place.lng, c.latitude, c.longitude)) : null });
 }
 // Wikidata : éléments géolocalisés autour du lieu, avec une image, au nom qui correspond
@@ -205,7 +223,7 @@ async function viaWikidataGeo(place, cityName, radiusKm) {
   note("Wikidata autour (" + radiusKm + " km) : " + rows.length + " éléments, " + (best ? "retenu " + best.q : "aucun au même nom"));
   if (!best) return null;
   const f = await commonsFile(best.img);
-  if (!f || BAD_FILE.test(f.file)) return null;
+  if (!f || wdBad(f, place, cityName)) { note("  image de " + best.q + " refusée"); return null; }
   return Object.assign(f, { how: "Wikidata " + best.q + " (à " + Math.round(best.d) + " m)", wikidata: best.q, d: Math.round(best.d) });
 }
 // Wikidata : recherche par le nom, pour les lieux sans position précise (lieux de la fiche ville)
@@ -227,7 +245,7 @@ async function viaWikidataName(place, city) {
   }
   if (!best) return null;
   const f = await commonsFile(best.img);
-  if (!f || BAD_FILE.test(f.file)) { note("  image de " + best.q + " refusée"); return null; }
+  if (!f || wdBad(f, place, city.name)) { note("  image de " + best.q + " refusée" + (f ? " (" + f.file + ")" : "")); return null; }
   return Object.assign(f, { how: "Wikidata " + best.q + " (même nom, à " + (best.d / 1000).toFixed(1) + " km du centre)", wikidata: best.q });
 }
 // Wikimedia Commons : photos géolocalisées autour du lieu, au titre ou à la description qui correspond
@@ -346,7 +364,7 @@ async function doCity(key, city) {
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+module.exports = { wdBad, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
 if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
