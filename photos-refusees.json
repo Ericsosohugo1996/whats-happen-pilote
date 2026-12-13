@@ -1,24 +1,34 @@
 {
-  "_lisez_moi": "Photos vues et refusées au contrôle humain. « fichiers » : refusées pour tous les lieux. « lieux » : refusées seulement pour les lieux indiqués (la photo peut convenir à un autre lieu).",
-  "fichiers": {
-    "Morez - Musée de la lunette 10.JPG": "autre ville (Morez, Jura) pour un musée de Paris",
-    "Saint-Tropez (7).jpg": "vue générale de Saint-Tropez, pas un lieu précis (proposée pour le Château Saint-Amé)",
-    "Presqu' île de Saint-Tropez (2).jpg": "vue générale de la presqu'île (proposée pour la Chapelle Saint-André)",
-    "François Spoerry tomb.jpg": "tombe, pas l'église Saint-François-d'Assise de Port-Grimaud",
-    "Le pôle de santé de Gassin vu depuis la piste de Villevieille.jpg": "pôle de santé, pas le Moulin de Villevieille"
-  },
-  "lieux": {
-    "Nartelle, view on Ste. Maxime - panoramio - Frans-Banja Mulder (1).jpg": [
-      "Maxim' Plage"
-    ],
-    "Saint-Tropez - Maisons du port.jpg": [
-      "Maison des Papillons"
-    ],
-    "Plage de la Glaye, Saint-Tropez 01.jpg": [
-      "Plage de la Glaye"
-    ],
-    "Without horizon (33605169000).jpg": [
-      "Plage du Débarquement"
-    ]
-  }
+ "_lisez_moi": "Photos vues et refusées au contrôle humain. « fichiers » : refusées pour tous les lieux. « lieux » : refusées seulement pour les lieux indiqués (la photo peut convenir à un autre lieu).",
+ "fichiers": {
+  "Morez - Musée de la lunette 10.JPG": "autre ville (Morez, Jura) pour un musée de Paris",
+  "Saint-Tropez (7).jpg": "vue générale de Saint-Tropez, pas un lieu précis (proposée pour le Château Saint-Amé)",
+  "Presqu' île de Saint-Tropez (2).jpg": "vue générale de la presqu'île (proposée pour la Chapelle Saint-André)",
+  "François Spoerry tomb.jpg": "tombe, pas l'église Saint-François-d'Assise de Port-Grimaud",
+  "Le pôle de santé de Gassin vu depuis la piste de Villevieille.jpg": "pôle de santé, pas le Moulin de Villevieille",
+  "Pont de pierre.JPG": "pont routier en béton, pas le pont de pierre d'Agen (contrôle du 13/12/2026)",
+  "La Gironde (41008205905).jpg": "fleurs (pâquerettes) prises ailleurs, pas les jardins de la Berbie à Albi (contrôle du 13/12/2026)"
+ },
+ "lieux": {
+  "Nartelle, view on Ste. Maxime - panoramio - Frans-Banja Mulder (1).jpg": [
+   "Maxim' Plage"
+  ],
+  "Saint-Tropez - Maisons du port.jpg": [
+   "Maison des Papillons"
+  ],
+  "Plage de la Glaye, Saint-Tropez 01.jpg": [
+   "Plage de la Glaye"
+  ],
+  "Without horizon (33605169000).jpg": [
+   "Plage du Débarquement"
+  ],
+  "ChateaudeMazelieres.jpg": [
+   "Château de Mazelières - Gîte du Soleil",
+   "Château de Mazelières - Gîte des Vignes",
+   "Château de Mazelières - Gîte du Cèdre"
+  ],
+  "Tour de Pelusella.jpg": [
+   "Tour de Pelusella"
+  ]
+ }
 }
