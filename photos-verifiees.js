@@ -51,13 +51,18 @@ async function getJson(url, opts, host, gap) {
       const j = await r.json();
       if (j && j.error && j.error.code === "maxlag") { await sleep(5000 * (i + 1)); continue; }
       return j;
-    } catch (e) { if (i === 3) throw e; await sleep(1500 * 2 ** i); }
+    } catch (e) {
+      SLOW[host] = (SLOW[host] || 0) + 1;   // compté par service : affiché dans le journal
+      if (i === 3 || (e && e.name === "TimeoutError" && i >= 1)) throw e;   // 2 délais dépassés de suite : on passe
+      await sleep(1500 * 2 ** i);
+    }
   }
   return null;
 }
 const wm = (params) => getJson(COMMONS + "?" + params + "&format=json&formatversion=2&maxlag=5", null, "commons", 250);
 const wd = (params) => getJson(WIKIDATA + "?" + params + "&format=json&formatversion=2&maxlag=5", null, "wikidata", 250);
 const sparql = (q) => getJson(SPARQL + "?format=json&query=" + encodeURIComponent(q), { headers: { "User-Agent": UA, Accept: "application/sparql-results+json" }, signal: AbortSignal.timeout(25000) }, "sparql", 1100);
+const SLOW = {};   // requêtes en échec ou trop lentes, par service
 let WD_DOWN = false;   // Wikidata en erreur pendant ce lieu : ne pas le marquer « rien trouvé »
 let LOG = [];   // journal détaillé du lieu en cours (affiché dans le journal du robot)
 const note = (s) => LOG.push(s);
@@ -686,4 +691,5 @@ if (require.main === module) (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, "_rapport.txt"), lines.join("\n") + "\n");
   console.log(lines[1]);
+  console.log("Requêtes en échec ou trop lentes, par service : " + (JSON.stringify(SLOW) === "{}" ? "aucune" : JSON.stringify(SLOW)));
 })();
