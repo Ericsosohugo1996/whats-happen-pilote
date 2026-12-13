@@ -1,121 +1,35 @@
-Photos vérifiées des lieux touristiques — 2026-12-13 14:09 UTC
-Ce passage : 19 avec vraie photo / 80 sans (sur 99)
+Photos vérifiées des lieux touristiques — 2026-12-13 14:19 UTC
+Ce passage : 9 avec vraie photo / 7 sans (sur 16)
 
-Ramatuelle : 19 lieux touristiques avec vraie photo / 80 sans (sur 99)
-   · Plages et baignade : 8 avec vraie photo / 44 sans
-   · Monuments et musées : 10 avec vraie photo / 34 sans
-   · Nature, parcs et points de vue : 0 avec vraie photo / 2 sans
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   ✓ Plage de Gigaro  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322593 → image
-   ✗ Plage d'Heraclée  [Plages et baignade]
-   ✓ Plage de Sylvabelle  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322692 → image
-   ✓ Plage du Brouis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123334065 → image
-   ✓ Plage du Débarquement  [Plages et baignade]  ← Wikimedia Commons (photo à 46 m, nom vérifié)
-   ✗ Plage de Pardigon  [Plages et baignade]
-   ✗ Plage du Dauphin  [Plages et baignade]
-   ✓ Plage des Graniers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123447915 → image
-   ✗ Plage du Parc  [Plages et baignade]
-   ✗ Plage des Salins  [Plages et baignade]
-   ✓ Plage de la Moutte  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123051202 → image
-   ✗ Lily of the Valley  [Plages et baignade]
-   ✗ Plage de l'Escalet  [Plages et baignade]
-   ✗ Bistagne  [Plages et baignade]
-   ✗ Plage de Jovat  [Plages et baignade]
-   ✗ Plage de Bonne Terrasse  [Plages et baignade]
-   ✗ Plage du Treuil  [Plages et baignade]
-   ✗ Plage du Vergeron  [Plages et baignade]
-   ✗ Plage Neptune  [Plages et baignade]
-   ✗ Plage des Douanes  [Plages et baignade]
-   ✗ Plage de Briande  [Plages et baignade]
-   ✗ Plage de la Bouillabaisse  [Plages et baignade]
-   ✗ Plage de Cap Taillat  [Plages et baignade]
-   ✗ Plage Briande  [Plages et baignade]
-   ✗ Plage du Ranc  [Plages et baignade]
-   ✓ Plage de la Moune  [Plages et baignade]  ← Wikipédia (fr) « Plage de la Moune » → photo principale
-   ✗ Les Marines de Cogolin  [Plages et baignade]
-   ✗ La Plage  [Plages et baignade]
-   ✗ Plage de la Garrigue  [Plages et baignade]
-   ✗ Plage Sud  [Plages et baignade]
-   ✗ Plage de la Glaye  [Plages et baignade]
-   ✓ Plage de la Ponche  [Plages et baignade]  ← Wikidata Q123418211 (à 2 m) → image
-   ✗ Plage des Canoubiers  [Plages et baignade]
-   ✗ Plage de la Fontanette  [Plages et baignade]
-   ✗ Plage du Centre Ville  [Plages et baignade]
-   ✗ Plage de Capon  [Plages et baignade]
-   ✗ Plage du Centre-ville  [Plages et baignade]
-   ✗ Plage du Gros Pins  [Plages et baignade]
-   ✗ Plage de Europe  [Plages et baignade]
-   ✗ Anse du Vieux Moulin  [Plages et baignade]
-   ✗ Calanque de la Cron  [Plages et baignade]
-   ✗ Plage du Vieux Moulin  [Plages et baignade]
-   ✗ Beauvallon beach  [Plages et baignade]
-   ✗ Plage de Guerrevielle  [Plages et baignade]
-   ✗ Calanque de la Rabiou  [Plages et baignade]
-   ✗ Plage des Cigales  [Plages et baignade]
-   ✗ Plage de Bonporteau  [Plages et baignade]
-   ✗ Plage de la Croisette  [Plages et baignade]
-   ✗ Maxim' Plage  [Plages et baignade]
-   ✗ Le Diamant Plage  [Plages et baignade]
-   ✗ Calanque de la Madrague  [Plages et baignade]
-   ✗ Château Saint-Amé  [Monuments et musées]
-   ✓ Musée de l'Annonciade  [Monuments et musées]  ← Wikidata Q3329778 (à 6 m)
-   ✓ Citadelle de Saint-Tropez  [Monuments et musées]  ← Wikidata Q17347148 (à 14 m)
-   ✓ Musée d'Histoire Maritime de Saint-Tropez  [Monuments et musées]  ← Wikidata Q17347148 (à 0 m)
-   ✓ Château de la Moutte  [Monuments et musées]  ← Wikidata Q2971323 (à 24 m)
-   ✓ Musée de la gendarmerie et du cinéma  [Monuments et musées]  ← Wikidata Q29734225 (à 22 m)
-   ✓ Église Notre-Dame  [Monuments et musées]  ← Wikidata Q38381304 (à 1 m)
-   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikidata Q3580307 (à 1 m)
-   ✗ Jardin remarquable L'Hardy-Denonain  [Nature, parcs et points de vue]
-   ✗ Chapelle Saint-André  [Monuments et musées]
-   ✓ Dolmen de la Briande  [Monuments et musées]  ← Wikidata Q28041446 (à 12 m)
-   ✗ Chapelle Sainte-Anne  [Monuments et musées]
-   ✓ Chapelle de la Miséricorde  [Monuments et musées]  ← Wikidata Q22916524 (à 31 m)
-   ✗ Église Saint-François-d'Assise  [Monuments et musées]
-   ✗ Château Pampelonne  [Monuments et musées]
-   ✗ Église Saint-Étienne-Saint-Sauveur  [Monuments et musées]
-   ✗ Villa Couadan  [Monuments et musées]
-   ✗ Chateau Voltera  [Monuments et musées]
-   ✗ Théâtre de Verdure  [Monuments et musées]
-   ✗ Église Saint-Laurent  [Monuments et musées]
-   ✓ Chapelle Notre-Dame de la Queste  [Monuments et musées]  ← Wikidata Q60347126 (à 9 m)
-   ✓ Place des Lices  [Places et lieux emblématiques]  ← Wikidata Q96399502 (à 8 m)
-   ✗ Maison des Papillons  [Monuments et musées]
-   ✗ Villa La Hune  [Monuments et musées]
-   ✗ Forum Constantin  [Monuments et musées]
-   ✗ Musée Sellier  [Monuments et musées]
-   ✗ Espace Archéologique  [Monuments et musées]
-   ✗ Espace Albert-Raphaël  [Monuments et musées]
-   ✗ Festival des Tragos  [Monuments et musées]
-   ✗ Porte Des Sarrazins  [Monuments et musées]
-   ✗ Moulin de Villevieille  [Monuments et musées]
-   ✗ Pardigon  [Monuments et musées]
-   ✗ Guérite napoléonienne  [Monuments et musées]
-   ✗ Salle Beausoleil  [Monuments et musées]
-   ✗ Sauveteurs en mer  [Monuments et musées]
-   ✗ Jean Moulin  [Monuments et musées]
-   ✗ Galeries Orlinski  [Monuments et musées]
-   ✗ Lawrence Jenkell  [Monuments et musées]
-   ✗ Batterie du Capon  [Monuments et musées]
-   ✗ Tour de l'Horloge  [Monuments et musées]
-   ✗ Oppidum de Montjean  [Monuments et musées]
-   ✗ Galerie 123  [Monuments et musées]
-   ✗ Oppidum de Maravieille  [Monuments et musées]
-   ✗ Abreuvoir  [Monuments et musées]
-   ✗ Plage de Pampelonne  [Plages et baignade]
-   ✗ Cap Camarat  [Nature, parcs et points de vue]
-   ✗ Théâtre de verdure  [Monuments et musées]
-   ✗ Vignobles AOC  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Théâtre de Verdure (OpenStreetMap seulement, 43.216369,6.613638)
+Agen : 9 lieux touristiques avec vraie photo / 7 sans (sur 16)
+   · Monuments et musées : 9 avec vraie photo / 7 sans
+   ✗ Château Sauvagnères  [Monuments et musées]
+   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts d'Agen » → photo principale
+   ✗ Eglise Notre Dame de Cabalsaut  [Monuments et musées]
+   ✓ Eglise Saint-Jean-de-Balerme  [Monuments et musées]  ← Monument historique IA47001479 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame des Jacobins  [Monuments et musées]  ← Monument historique PA00084039 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame du Bourg  [Monuments et musées]  ← Monument historique PA00084036 (base Mérimée) → photo libre de Commons
+   ✗ Manoir de Prades  [Monuments et musées]
+   ✓ Eglise Sainte-Foy-de-Jérusalem  [Monuments et musées]  ← Monument historique PA00084206 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale Saint-Caprais  [Monuments et musées]  ← Monument historique PA00084035 (base Mérimée) → photo libre de Commons
+   ✗ Moulin de Saint-Laurent - Gîte du Chanvre  [Monuments et musées]
+   ✗ Moulin de Saint-Laurent - Gîte du Meunier  [Monuments et musées]
+   ✗ Moulin Saint-Laurent - Gîte du Charpentier  [Monuments et musées]
+   ✓ Château de Mazelières - Gîte du Soleil  [Monuments et musées]  ← Monument historique IA47000128 (base Mérimée) → photo libre de Commons
+   ✓ Château de Mazelières - Gîte des Vignes  [Monuments et musées]  ← Monument historique IA47000128 (base Mérimée) → photo libre de Commons
+   ✓ Château de Mazelières - Gîte du Cèdre  [Monuments et musées]  ← Monument historique IA47000128 (base Mérimée) → photo libre de Commons
+   ✗ Moulin Saint-Laurent - Gîte du Cordier  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   20 req · 12.1 s · max 60.0 s · 0 délais · 5 erreurs · 0 évitées
-   sparql     5 req · 5.6 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   commons    3 req · 0.9 s · max 2.7 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 0.8 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   18 req · 20.5 s · max 60.0 s · 0 délais · 2 erreurs · 2 évitées
+   commons    16 req · 0.6 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     25 req · 0.2 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   pop        8 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
-   Ramatuelle : 19 lieux avec vraie photo (mise à jour 2026-12-13) — en cours
+   Agen : 9 lieux avec vraie photo (mise à jour 2026-12-13) — en cours
    Mamoudzou : 2 lieux avec vraie photo (mise à jour 2026-12-13)
    Paris : 7 lieux avec vraie photo (mise à jour 2026-12-13)
+   Ramatuelle : 19 lieux avec vraie photo (mise à jour 2026-12-13)

@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-13
 
-TOTAL : 1489 lieux · vraie photo 228 (15 %, dont 28 vérifiées par le robot) · dessin 1261 · sans visuel 0
+TOTAL : 1489 lieux · vraie photo 229 (15 %, dont 37 vérifiées par le robot) · dessin 1260 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -27,7 +27,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Nancy : 14 / 5 / 0  (sur 19, 74 % avec vraie photo)
   Blois : 10 / 8 / 0  (sur 18, 56 % avec vraie photo)
   Montpellier : 5 / 12 / 0  (sur 17, 29 % avec vraie photo)
-  Agen : 8 / 8 / 0  (sur 16, 50 % avec vraie photo)
+  Agen : 9 / 7 / 0  (sur 16, 56 % avec vraie photo)
   Bordeaux : 0 / 15 / 0  (sur 15, 0 % avec vraie photo)
   Caen : 2 / 13 / 0  (sur 15, 13 % avec vraie photo)
   Draguignan : 1 / 12 / 0  (sur 13, 8 % avec vraie photo)
