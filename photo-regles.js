@@ -19,7 +19,7 @@
     "fort citadelle remparts rempart quartier village ville centre-ville rue avenue boulevard route chemin square jardinet parvis " +
     "halle halles marche marches gare hotel palais cour cours foret bois lac etang riviere fleuve source sentier point vue " +
     "belvedere panorama view church chapel castle museum garden park square street house tower gate bridge beach france french " +
-    "exterior interior facade facades vers depuis avec dans sous entre photo image file jpeg detail details nord ouest " +
+    "institut fondation opera exterior interior facade facades vers depuis avec dans sous entre photo image file jpeg detail details nord ouest " +
     "est ouest north south east west " +
     // régions, départements, territoires : présents dans la description de milliers de photos, ils ne prouvent rien
     "france alsace lorraine champagne bourgogne bretagne normandie picardie provence alpes cote azur riviera occitanie languedoc roussillon " +
@@ -39,12 +39,12 @@
     });
     return out;
   }
-  // deux textes partagent-ils un mot distinctif ? (tolère les pluriels et accords : « sarrazins » ~ « sarrazine »)
+  // deux textes partagent-ils un mot distinctif ? (tolère pluriels et féminins : « sarrazin » ~ « sarrazins », « sarrazine » ; pas « martin » ~ « martini »)
   function shareWord(a, b) {
     for (var i = 0; i < a.length; i++) for (var j = 0; j < b.length; j++) {
       var x = a[i], y = b[j];
       if (x === y) return true;
-      if (x.length >= 5 && y.length >= 5 && x.slice(0, 5) === y.slice(0, 5) && Math.abs(x.length - y.length) <= 2) return true;
+      if (x + "s" === y || y + "s" === x || x + "x" === y || y + "x" === x || x + "e" === y || y + "e" === x) return true;
     }
     return false;
   }

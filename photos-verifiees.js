@@ -25,7 +25,7 @@ const UA = "WhazupPhotoBot/2.0 (https://whazup.fr; photos verifiees des lieux)";
 const COMMONS = "https://commons.wikimedia.org/w/api.php";
 const WIKIDATA = "https://www.wikidata.org/w/api.php";
 const SPARQL = "https://query.wikidata.org/sparql";
-const OVERPASS = process.env.OVERPASS || "https://overpass-api.de/api/interpreter";
+const OVERPASS = (process.env.OVERPASS || "https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter,https://overpass.private.coffee/api/interpreter").split(",");
 const LOT = parseInt(process.env.LOT || "6", 10);
 const T0 = Date.now(), MAX_MS = parseFloat(process.env.DUREE_MAX_MIN || "40") * 60000;
 const TIME_UP = () => Date.now() - T0 > MAX_MS;
@@ -41,7 +41,7 @@ async function getJson(url, opts, host, gap) {
   for (let i = 0; i < 4; i++) {
     await polite(host, gap);
     try {
-      const r = await fetch(url, Object.assign({ headers: { "User-Agent": UA, "Api-User-Agent": UA, Accept: "application/json" } }, opts || {}));
+      const r = await fetch(url, Object.assign({ headers: { "User-Agent": UA, "Api-User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(25000) }, opts || {}));
       if (r.status === 429 || r.status === 503) { await sleep(5000 * (i + 1)); continue; }
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json();
@@ -53,7 +53,9 @@ async function getJson(url, opts, host, gap) {
 }
 const wm = (params) => getJson(COMMONS + "?" + params + "&format=json&formatversion=2&maxlag=5", null, "commons", 250);
 const wd = (params) => getJson(WIKIDATA + "?" + params + "&format=json&formatversion=2&maxlag=5", null, "wikidata", 250);
-const sparql = (q) => getJson(SPARQL + "?format=json&query=" + encodeURIComponent(q), { headers: { "User-Agent": UA, Accept: "application/sparql-results+json" } }, "sparql", 1100);
+const sparql = (q) => getJson(SPARQL + "?format=json&query=" + encodeURIComponent(q), { headers: { "User-Agent": UA, Accept: "application/sparql-results+json" }, signal: AbortSignal.timeout(25000) }, "sparql", 1100);
+let LOG = [];   // journal détaillé du lieu en cours (affiché dans le journal du robot)
+const note = (s) => LOG.push(s);
 
 function haversineM(a, b, c, d) {
   const r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
@@ -118,24 +120,51 @@ function infoOf(title, ii) {
   return {
     file: fileName(title), u: ii.thumburl || ii.url, page: ii.descriptionurl || ("https://commons.wikimedia.org/wiki/" + encodeURIComponent(title)),
     auteur: strip(v("Artist")).slice(0, 80) || "auteur inconnu", licence: lic, licenceUrl: v("LicenseUrl") || "",
-    texte: R.fold(fileName(title) + " " + strip(v("ObjectName")) + " " + strip(v("ImageDescription")).slice(0, 400)),
+    objet: strip(v("ObjectName")).slice(0, 120),
   };
 }
 let CITY_WORDS = new Set();
-function nameOk(place, cityName, text, dist) {
-  const pw = R.words(place.title, cityName, CITY_WORDS);
-  const cw = R.fold(text).split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
-  if (pw.length) return R.shareWord(pw, cw);
-  // nom sans mot distinctif (« Église Notre-Dame ») : il faut le même type de lieu ET être tout près
-  const t = R.fold(place.title).split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
-  return dist != null && dist <= (R.isLarge(place.title) ? 150 : 50) && R.shareWord(t, cw);
+// objets, œuvres, détails, événements : ce n'est pas une photo du LIEU
+const DETAIL = /\b(statue|statues|sculpture|bust|buste|painting|peinture|tableau|portrait|vase|detail|objet|object|collection|exposition|exhibition|exhibit|fete|festival|concert|clock|horloge|machine|memoire|specimen|herbier|fossile|skeleton|squelette|momie|mummy|masque|mask|armure|armor|costume|toile|fresque|fresco|vitrail|stained|tapisserie|tapestry|manuscrit|manuscript|medaille|bijou|jewel|ceramique|porcelaine|mobilier|furniture|salle|room|interieur|interior|inside|salon|plafond|ceiling|escalier|staircase|eagle|aigle|lion|plant|fleur|flower|rose|roses|garden|bench|banc|lampadaire|voiture|car|bus|velo|bicycle|people|personnes|manifestation|parade|defile)\b/;
+const INSIDE = /\b(au|aux|at the|in the|dans le|dans la) (musee|museum|chateau|eglise|palais)\b/;
+// mots d'un texte (le nom d'un fichier : sans ce qui est entre parenthèses, souvent « (musée du Louvre) » pour une œuvre)
+function textWords(t, isFile) {
+  let x = R.fold(t);
+  if (isFile) x = x.replace(/\.(jpe?g|png|webp|tiff?)$/, "").replace(/\([^)]*\)/g, " ");
+  return x.split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
 }
+function stem(w) { return w.length >= 5 ? w.replace(/(es|s|x|e)$/, "") : w; }
+function same(a, b) { return a === b || stem(a) === stem(b); }
+// combien de mots distinctifs du lieu se retrouvent dans le texte
+function hits(pw, cw) { let n = 0; for (const x of pw) if (cw.some((y) => same(x, y))) n++; return n; }
+// le type du lieu (musée, château, moulin…) se retrouve-t-il dans le texte ? (avec les mots anglais courants)
+const EN = { musee: "museum", eglise: "church", chateau: "castle", chapelle: "chapel", jardin: "garden", pont: "bridge", tour: "tower", plage: "beach", place: "square", cathedrale: "cathedral", abbaye: "abbey", porte: "gate", moulin: "mill", phare: "lighthouse", palais: "palace", theatre: "theater", fontaine: "fountain", parc: "park" };
+function typeHit(title, cw) {
+  return R.fold(title).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && R.COMMON.has(w)).some((t) => cw.some((y) => same(t, y) || (EN[t] && same(EN[t], y))));
+}
+// le nom correspond-il ? 2 mots distinctifs, ou 1 mot distinctif + le type du lieu (« Musée Picasso », « Moulin Rouge »),
+// ou le seul mot distinctif d'un nom qui n'a que lui (« Dolmen de la Briande »… avec « dolmen » : type présent)
+function nameOk(place, cityName, text, opts) {
+  opts = opts || {};
+  const pw = R.words(place.title, cityName, CITY_WORDS), cw = textWords(text, opts.file);
+  const h = hits(pw, cw), ty = typeHit(place.title, cw);
+  if (pw.length) {
+    if (h >= 2 || (h >= 1 && pw.length === 1 && (ty || opts.entity)) || (h >= 1 && pw.length === 2 && ty)) return true;
+    return h >= 1 && ty && opts.entity;   // élément Wikidata : 1 mot + le type suffit
+  }
+  // nom sans mot distinctif (« Église Notre-Dame ») : seulement l'image officielle d'un élément Wikidata
+  // du même type de lieu, tout près (50 m, 150 m pour un grand site)
+  if (!opts.entity || opts.dist == null || opts.dist > (R.isLarge(place.title) ? 150 : 50)) return false;
+  return ty || R.fold(place.title).split(/[^a-z0-9]+/).filter((w) => w.length >= 4).some((x) => cw.some((y) => same(x, y)));
+}
+function badFile(f) { const t = R.fold(f.file + " " + (f.objet || "")); return BAD_FILE.test(f.file) || DETAIL.test(t) || INSIDE.test(t); }
+const FACADE = /\b(facade|exterieur|exterior|entree|entrance|vue|view|batiment|building|general|ensemble|panorama|aerial|aerienne)\b/;
 
 async function viaOsm(place, tags, cityName) {
   if (!tags) return null;
   if (tags.wikimedia_commons && /^File:/i.test(tags.wikimedia_commons)) {
     const f = await commonsFile(tags.wikimedia_commons);
-    if (f && !BAD_FILE.test(f.file)) return Object.assign(f, { how: "OpenStreetMap (wikimedia_commons)" });
+    if (f && !badFile(f)) return Object.assign(f, { how: "OpenStreetMap (wikimedia_commons)" });
   }
   if (tags.wikidata && /^Q\d+$/.test(tags.wikidata)) {
     const r = await viaWikidataId(place, tags.wikidata, 1000);
@@ -145,7 +174,7 @@ async function viaOsm(place, tags, cityName) {
   const m = im.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i) || im.match(/^(File:.+)$/i);
   if (m) {
     const f = await commonsFile(decodeURIComponent(m[1]));
-    if (f && !BAD_FILE.test(f.file)) return Object.assign(f, { how: "OpenStreetMap (image)" });
+    if (f && !badFile(f)) return Object.assign(f, { how: "OpenStreetMap (image)" });
   }
   return null;
 }
@@ -156,7 +185,7 @@ async function viaWikidataId(place, q, maxM) {
   const c = e.claims.P625 && e.claims.P625[0].mainsnak.datavalue && e.claims.P625[0].mainsnak.datavalue.value;
   if (c && place.lat != null && haversineM(place.lat, place.lng, c.latitude, c.longitude) > maxM) return null;
   const f = await commonsFile(e.claims.P18[0].mainsnak.datavalue.value);
-  if (!f || BAD_FILE.test(f.file)) return null;
+  if (!f || BAD_FILE.test(f.file)) { note("Wikidata " + q + " : image refusée"); return null; }
   return Object.assign(f, { wikidata: q, d: c && place.lat != null ? Math.round(haversineM(place.lat, place.lng, c.latitude, c.longitude)) : null });
 }
 // Wikidata : éléments géolocalisés autour du lieu, avec une image, au nom qui correspond
@@ -170,9 +199,10 @@ async function viaWikidataGeo(place, cityName, radiusKm) {
   for (const b of rows) {
     const m = String(b.loc.value).match(/Point\(([-\d.]+) ([-\d.]+)\)/); if (!m) continue;
     const d = haversineM(place.lat, place.lng, +m[2], +m[1]);
-    if (!nameOk(place, cityName, b.itemLabel.value, d)) continue;
+    if (!nameOk(place, cityName, b.itemLabel.value, { entity: true, dist: d })) continue;
     if (!best || d < best.d) best = { d, q: b.item.value.split("/").pop(), img: decodeURIComponent(b.img.value.split("/").pop()) };
   }
+  note("Wikidata autour (" + radiusKm + " km) : " + rows.length + " éléments, " + (best ? "retenu " + best.q : "aucun au même nom"));
   if (!best) return null;
   const f = await commonsFile(best.img);
   if (!f || BAD_FILE.test(f.file)) return null;
@@ -182,6 +212,7 @@ async function viaWikidataGeo(place, cityName, radiusKm) {
 async function viaWikidataName(place, city) {
   const j = await wd("action=wbsearchentities&language=fr&uselang=fr&type=item&limit=8&search=" + encodeURIComponent(place.title));
   const ids = ((j && j.search) || []).map((s) => s.id);
+  note("Wikidata par le nom : " + ids.length + " résultat(s)" + (j ? "" : " (pas de réponse)"));
   if (!ids.length) return null;
   const e = await wd("action=wbgetentities&props=claims|labels&languages=fr|en&ids=" + ids.join("|"));
   let best = null;
@@ -189,14 +220,14 @@ async function viaWikidataName(place, city) {
     const x = e && e.entities && e.entities[id]; if (!x || !x.claims || !x.claims.P18 || !x.claims.P625) continue;
     const c = x.claims.P625[0].mainsnak.datavalue && x.claims.P625[0].mainsnak.datavalue.value; if (!c) continue;
     const d = haversineM(city.lat, city.lng, c.latitude, c.longitude);
-    if (d > 12000) continue; // pas une autre ville
     const label = (x.labels.fr || x.labels.en || {}).value || "";
-    if (!nameOk(place, city.name, label, null) && R.fold(label) !== R.fold(place.title)) continue;
+    if (d > 12000) { note("  " + id + " « " + label + " » trop loin (" + Math.round(d / 1000) + " km)"); continue; } // pas une autre ville
+    if (!nameOk(place, city.name, label, {}) && R.fold(label) !== R.fold(place.title)) { note("  " + id + " « " + label + " » nom différent"); continue; }
     if (!best || d < best.d) best = { d, q: id, img: x.claims.P18[0].mainsnak.datavalue.value };
   }
   if (!best) return null;
   const f = await commonsFile(best.img);
-  if (!f || BAD_FILE.test(f.file)) return null;
+  if (!f || BAD_FILE.test(f.file)) { note("  image de " + best.q + " refusée"); return null; }
   return Object.assign(f, { how: "Wikidata " + best.q + " (même nom, à " + (best.d / 1000).toFixed(1) + " km du centre)", wikidata: best.q });
 }
 // Wikimedia Commons : photos géolocalisées autour du lieu, au titre ou à la description qui correspond
@@ -208,11 +239,14 @@ async function viaCommonsGeo(place, cityName, radiusM) {
   for (const pg of pages) {
     const ii = pg.imageinfo && pg.imageinfo[0], c = pg.coordinates && pg.coordinates[0];
     if (!ii || !c) continue;
-    const f = infoOf(pg.title, ii); if (!f || BAD_FILE.test(f.file)) continue;
+    const f = infoOf(pg.title, ii); if (!f || badFile(f)) continue;
     const d = haversineM(place.lat, place.lng, c.lat, c.lon);
-    if (d > radiusM || !nameOk(place, cityName, f.texte, d)) continue;
-    if (!best || d < best.d) best = Object.assign(f, { d: Math.round(d) });
+    if (d > radiusM || !nameOk(place, cityName, f.file + " " + f.objet, { file: true })) continue;
+    const sc = d - (FACADE.test(R.fold(f.file)) ? 40 : 0);
+    if (!best || sc < best.sc) best = Object.assign(f, { d: Math.round(d), sc });
   }
+  note("Commons autour (" + radiusM + " m) : " + pages.length + " photos, " + (best ? "retenue « " + best.file + " »" : "aucune au même nom"));
+  if (best) delete best.sc;
   return best ? Object.assign(best, { how: "Wikimedia Commons (photo à " + best.d + " m, nom vérifié)" }) : null;
 }
 let DT = null;
@@ -247,15 +281,19 @@ async function osmTags(places) {
   for (const p of places) { const m = String(p.id).match(/^osm-place-(node|way|relation)-(\d+)$/); if (m) ids[m[1]].push(m[2]); }
   const parts = Object.keys(ids).filter((k) => ids[k].length).map((k) => k + "(id:" + ids[k].join(",") + ");");
   if (!parts.length) return {};
-  await polite("overpass", 10000);
-  try {
-    const r = await fetch(OVERPASS, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" },
-      body: "data=" + encodeURIComponent("[out:json][timeout:90];(" + parts.join("") + ");out tags;") });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const j = await r.json(), out = {};
-    for (const el of j.elements || []) out["osm-place-" + el.type + "-" + el.id] = el.tags || {};
-    return out;
-  } catch (e) { console.log("   Overpass indisponible :", e.message); return {}; }
+  const body = "data=" + encodeURIComponent("[out:json][timeout:90];(" + parts.join("") + ");out tags;");
+  for (const ep of OVERPASS) {
+    await polite("overpass", 5000);
+    try {
+      const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(120000) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json(), out = {};
+      for (const el of j.elements || []) out["osm-place-" + el.type + "-" + el.id] = el.tags || {};
+      console.log("   OpenStreetMap (" + ep.split("/")[2] + ") : étiquettes de " + Object.keys(out).length + " lieux");
+      return out;
+    } catch (e) { console.log("   Overpass " + ep.split("/")[2] + " indisponible :", e.message); }
+  }
+  return {};
 }
 
 // ---------- une ville ----------
@@ -273,17 +311,18 @@ async function doCity(key, city) {
     if (miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS) continue;
     if (TIME_UP()) break;
     tried++;
-    let r = null;
+    let r = null; LOG = []; const t0 = Date.now();
     try {
       const large = R.isLarge(p.title) || p.approx;
       if (!r && !p.noGeo) r = await viaOsm(p, tags[p.id], city.name);
       if (!r && (p.approx || p.noGeo)) r = await viaWikidataName(p, city);
-      if (!r && !p.noGeo) r = await viaWikidataGeo(p, city.name, p.approx ? 1 : large ? 0.3 : 0.15);
+      if (!r && !p.noGeo) r = await viaWikidataGeo(p, city.name, p.approx ? 0.5 : large ? 0.3 : 0.15);
       if (!r && !p.noGeo) r = await viaCommonsGeo(p, city.name, large ? 300 : 100);
       if (!r) r = viaDatatourisme(p);
       if (!r && !p.noGeo) r = await viaMapillary(p);
     } catch (e) { console.log("   erreur pour", p.title, ":", e.message); continue; }
-    if (r) { delete r.texte; items[p.id] = Object.assign(r, { titre: p.title, lat: p.lat, lng: p.lng, vu: TODAY }); delete miss[p.id]; }
+    console.log("   " + (r ? "✓ " : "✗ ") + p.title + " — " + (r ? r.how + " « " + r.file + " »" : "rien") + " (" + Math.round((Date.now() - t0) / 1000) + " s)" + (LOG.length ? "\n        " + LOG.join("\n        ") : ""));
+    if (r) { delete r.objet; items[p.id] = Object.assign(r, { titre: p.title, lat: p.lat, lng: p.lng, vu: TODAY }); delete miss[p.id]; }
     else miss[p.id] = TODAY;
   }
   // contrôle : une même photo pour deux lieux différents → on la garde seulement pour le même site
@@ -307,7 +346,8 @@ async function doCity(key, city) {
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-(async () => {
+module.exports = { nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
   for (const k of Object.keys(cities)) for (const w of R.fold(cities[k].name).split(/[^a-z0-9]+/)) if (w.length >= 4) CITY_WORDS.add(w);

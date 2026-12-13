@@ -45,7 +45,7 @@ jobs:
         env:
           VILLES: ${{ github.event_name == 'push' && 'ram,mamoudzou,paris' || inputs.villes }}
           LOT: ${{ inputs.lot || '6' }}
-          DUREE_MAX_MIN: "40"
+          DUREE_MAX_MIN: "48"
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
         run: node photos-verifiees.js
 
