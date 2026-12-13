@@ -525,7 +525,7 @@ const DT_FORMS = [
   (u, n) => DT_API + "/v1/placeOfInterest?uuid=" + u + "&lang=fr",
   (u, n) => DT_API + "/v1/catalog?uuid=" + u + "&lang=fr",
   (u, n) => DT_API + "/v1/placeOfInterest?filters=uuid%5Beq%5D%3D" + u + "&lang=fr",
-  (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&search=" + encodeURIComponent(n),
+  (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&fields=uri,uuid,label,hasMainRepresentation,hasRepresentation,hasBeenCreatedBy&search=" + encodeURIComponent(n),
   (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&q=" + encodeURIComponent(n),
   (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&label=" + encodeURIComponent(n),
   (u, n) => DT_API + "/v1/placeOfInterest?page_size=100&lang=fr&name=" + encodeURIComponent(n),
@@ -549,6 +549,7 @@ async function dtObject(uri, name) {
     const objs = [].concat(j.objects || j.results || (j.uri || j["@id"] ? [j] : []));
     if (!DT_SHOWN && objs.length) { DT_SHOWN = true; console.log("   DATAtourisme : réponse = clés " + Object.keys(j).join(",") + " ; meta " + JSON.stringify(j.meta || {}).slice(0, 300) + " ; objet = " + Object.keys(objs[0]).slice(0, 25).join(",") + " ; uri " + String(objs[0].uri || objs[0]["@id"] || "").slice(0, 80) + " ; uuid " + objs[0].uuid); }
     const o = objs.find((x) => String(x.uri || x["@id"] || "").split("/").pop() === u || x.uuid === u);
+    if (o && !o.hasMainRepresentation && !o.hasRepresentation) note("DATAtourisme : la fiche est rendue sans champ photo (clés : " + Object.keys(o).join(",") + ")");
     if (o) { if (DT_FORM == null) { DT_FORM = i; console.log("   DATAtourisme : fiche par identifiant = forme " + i); } return o; }
     if (DT_FORM == null) console.log("   DATAtourisme : forme " + i + " → réponse sans la fiche (" + objs.length + " objets)");
   }
