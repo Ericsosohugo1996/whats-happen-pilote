@@ -1,67 +1,96 @@
-Photos vérifiées des lieux touristiques — 2026-12-13 14:43 UTC
-Ce passage : 26 avec vraie photo / 12 sans (sur 38)
+Photos vérifiées des lieux touristiques — 2026-12-13 14:51 UTC
+Ce passage : 15 avec vraie photo / 41 sans (sur 56)
 
-Aix-en-Provence : 26 lieux touristiques avec vraie photo / 12 sans (sur 38)
-   · Plages et baignade : 1 avec vraie photo / 0 sans
-   · Places et lieux emblématiques : 6 avec vraie photo / 2 sans
-   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
-   · Monuments et musées : 18 avec vraie photo / 9 sans
-   ✓ bassin du Réaltor  [Plages et baignade]  ← Wikipédia (fr) « Réservoir du Réaltor » → photo principale
-   ✓ place Richelme  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Richelme » → photo principale
-   ✗ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]
-   ✓ forum des Cardeurs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Forum des Cardeurs » → photo principale
-   ✓ place des Martyrs de la Résistance  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124151233 → image
-   ✗ place des Tanneurs  [Places et lieux emblématiques]
-   ✓ place d'Albertas  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Albertas » → photo principale
-   ✓ place des Quatre-Dauphins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Quatre-Dauphins » → photo principale
-   ✓ place Saint-Jean-de-Malte  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Jean-de-Malte » → photo principale
-   ✓ parc Jourdan  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jourdan » → photo principale
-   ✗ jardin de la bastide de Romégas  [Nature, parcs et points de vue]
-   ✗ pont des Premières Eaux  [Monuments et musées]
-   ✗ fontaine de l'Hôtel-de-Ville  [Monuments et musées]
-   ✓ fontaine des Cardeurs  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135487623 → image
-   ✓ fontaine du Sanglier  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135488399 → image
-   ✗ fontaine Loubon  [Monuments et musées]
-   ✓ fontaine Boulegon-Curie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q132197094 → image
-   ✓ fontaine des Bagniers  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Bagniers » → photo principale
-   ✓ fontaine des Tanneurs  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tanneurs » → photo principale
-   ✓ fontaine d'Albertas  [Monuments et musées]  ← OpenStreetMap → Wikidata Q132199954 → image
-   ✓ fontaine du cours Sextius  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du cours Sextius » → photo principale
-   ✓ fontaine des Prêcheurs  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Prêcheurs » → photo principale
-   ✓ fontaine des Augustins  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Augustins (Aix-en-Provence) » → photo principale
-   ✓ fontaine des Neuf-Canons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Neuf-Canons » → photo principale
-   ✓ fontaine d'eau chaude  [Monuments et musées]  ← Wikipédia (fr) « Fontaine d'eau chaude » → photo principale
-   ✓ fontaine de la Rotonde  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Rotonde » → photo principale
-   ✓ fontaine de l'hôtel de Valori  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de l'hôtel de Valori » → photo principale
-   ✓ fontaine des Quatre-Dauphins  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Quatre-Dauphins » → photo principale
-   ✓ fontaine de la Mule Noire  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Mule Noire » → photo principale
-   ✓ Musée Granet  [Monuments et musées]  ← Monument historique PA00081105 (base Mérimée) → photo libre de Commons
-   ✗ Atelier de Cézanne (Atelier des Lauves)  [Monuments et musées]
-   ✗ Musée du Pavillon de Vendôme  [Monuments et musées]
-   ✗ Fondation du Camp des Milles  [Monuments et musées]
-   ✓ Hôtel de Caumont — Centre d'Art  [Monuments et musées]  ← Monument historique PA00081049 (base Mérimée) → photo libre de Commons
-   ✓ Cours Mirabeau  [Monuments et musées]  ← Wikipédia (fr) « Cours Mirabeau » → photo principale
-   ✗ Quartier Mazarin  [Monuments et musées]
-   ✗ Ville de Cézanne  [Monuments et musées]
-   ✗ Ville universitaire  [Monuments et musées]
+Ajaccio : 15 lieux touristiques avec vraie photo / 41 sans (sur 56)
+   · Plages et baignade : 2 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 0 avec vraie photo / 3 sans
+   · Monuments et musées : 13 avec vraie photo / 37 sans
+   ✓ plage Saint-François  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322819 → image
+   ✓ plage du Ricanto  [Plages et baignade]  ← Wikimedia Commons (photo à 53 m, nom vérifié)
+   ✗ plage d'Agosta  [Plages et baignade]
+   ✗ place Claude-Érignac  [Places et lieux emblématiques]
+   ✗ port des Cannes  [Places et lieux emblématiques]
+   ✗ Ajaccio Harbour  [Places et lieux emblématiques]
+   ✗ cathédrale Notre-Dame-de-l'Assomption d'Ajaccio  [Monuments et musées]
+   ✓ Palais Fesch  [Monuments et musées]  ← Monument historique PA00099071 (base Mérimée) → photo libre de Commons
+   ✓ Palais Lantivy  [Monuments et musées]  ← Monument historique PA00099128 (base Mérimée) → photo libre de Commons
+   ✓ Maison de Napoléon Bonaparte  [Monuments et musées]  ← Monument historique PA00099066 (base Mérimée) → photo libre de Commons
+   ✗ Citadelle d'Ajaccio  [Monuments et musées]
+   ✗ Château de la Punta  [Monuments et musées]
+   ✓ Musée Fesch  [Monuments et musées]  ← Wikimedia Commons (photo à 32 m, nom vérifié)
+   ✗ Hôtel Palace-Cyrnos  [Monuments et musées]
+   ✗ Ancien Lazaret d'Aspretto  [Monuments et musées]
+   ✓ Cathédrale Santa-Maria-Assunta  [Monuments et musées]  ← Monument historique PA00099058 (base Mérimée) → photo libre de Commons
+   ✓ Monument commémoratif de Napoléon Ier  [Monuments et musées]  ← OpenStreetMap (photo du lieu sur Commons)
+   ✗ Église Saint-Antoine  [Monuments et musées]
+   ✗ Baptistère paléochrétien de Saint-Jean  [Monuments et musées]
+   ✓ Église Saint-Roch  [Monuments et musées]  ← Wikimedia Commons (photo à 44 m, nom vérifié)
+   ✗ Église San Rucchellu  [Monuments et musées]
+   ✗ Église Saint-Paul et Saint-Joseph  [Monuments et musées]
+   ✓ Oratoire Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00099068 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Érasme  [Monuments et musées]  ← Monument historique PA00099061 (base Mérimée) → photo libre de Commons
+   ✗ Église du Sacré-Cœur  [Monuments et musées]
+   ✗ Église Saint-Joseph  [Monuments et musées]
+   ✗ Tour de Capitello  [Monuments et musées]
+   ✓ Chapelle des Grecs  [Monuments et musées]  ← Monument historique PA00099059 (base Mérimée) → photo libre de Commons
+   ✗ Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
+   ✗ NapoRama  [Monuments et musées]
+   ✓ Citadelle Miollis  [Monuments et musées]  ← Monument historique PA2A000020 (base Mérimée) → photo libre de Commons
+   ✓ Tour de l'Isolella  [Monuments et musées]  ← Wikimedia Commons (photo à 5 m, nom vérifié)
+   ✗ Église Saint-Pierre-aux-Liens  [Monuments et musées]
+   ✓ Tour de Pelusella  [Monuments et musées]  ← Wikimedia Commons (photo à 34 m, nom vérifié)
+   ✗ Square Trottel  [Monuments et musées]
+   ✗ Église Saint-Benoît  [Monuments et musées]
+   ✗ Église Saint-Jean-François Régis  [Monuments et musées]
+   ✗ Église Sainte-Marie  [Monuments et musées]
+   ✗ Église Saint-Antoine-de-Padoue  [Monuments et musées]
+   ✗ Kallisté  [Monuments et musées]
+   ✗ Site archéologique  [Monuments et musées]
+   ✗ Espace Diamant  [Monuments et musées]
+   ✗ Statue de Fred Scamaroni  [Monuments et musées]
+   ✗ Chapelle San-Chirgu  [Monuments et musées]
+   ✗ Église Paroissiale Notre-Dame-de-l'Assomption  [Monuments et musées]
+   ✗ Fort de Porticcio  [Monuments et musées]
+   ✗ Rond Point des Médailles Militaires  [Monuments et musées]
+   ✗ L'Arcade  [Monuments et musées]
+   ✗ Tombeau des Bonaparte  [Monuments et musées]
+   ✗ Napoléon Ier en empereur romain  [Monuments et musées]
+   ✗ Archipel  [Monuments et musées]
+   ✗ Monument à Emmanuel Arène  [Monuments et musées]
+   ✗ Théâtre de plein air  [Monuments et musées]
+   ✗ Castello della Moneta  [Monuments et musées]
+   ✗ Tour de Frassu  [Monuments et musées]
+   ✗ Castellu di Gozzi  [Monuments et musées]
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Atelier de Cézanne (Atelier des Lauves) (liste du code, 43.533,5.4475)
-     ? Fondation du Camp des Milles (liste du code, 43.5015,5.418)
-     ? Ville de Cézanne (fiche ville (code))
-     ? Ville universitaire (fiche ville (code))
+     ? Centre d'Interprétation de l'Architecture et du Patrimoine (OpenStreetMap seulement, 41.920702,8.739332)
+     ? NapoRama (OpenStreetMap seulement, 41.916721,8.73874)
+     ? Kallisté (OpenStreetMap seulement, 41.928437,8.737774)
+     ? Espace Diamant (OpenStreetMap seulement, 41.917228,8.736427)
+     ? Statue de Fred Scamaroni (OpenStreetMap seulement, 41.915435,8.727304)
+     ? Fort de Porticcio (OpenStreetMap seulement, 41.87615,8.790144)
+     ? Rond Point des Médailles Militaires (OpenStreetMap seulement, 41.926737,8.734752)
+     ? L'Arcade (OpenStreetMap seulement, 41.923187,8.738644)
+     ? Tombeau des Bonaparte (OpenStreetMap seulement, 41.921703,8.738537)
+     ? Napoléon Ier en empereur romain (OpenStreetMap seulement, 41.918849,8.738292)
+     ? Archipel (OpenStreetMap seulement, 41.916373,8.740555)
+     ? Monument à Emmanuel Arène (OpenStreetMap seulement, 41.911694,8.722631)
+     ? Théâtre de plein air (OpenStreetMap seulement, 41.959542,8.667914)
+     ? Castello della Moneta (OpenStreetMap seulement, 41.946236,8.679331)
+     ? Tour de Frassu (OpenStreetMap seulement, 41.885023,8.84168)
+     ? Castellu di Gozzi (OpenStreetMap seulement, 42.005023,8.793974)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   16 req · 11.7 s · max 60.0 s · 0 délais · 4 erreurs · 2 évitées
-   commons    50 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     50 req · 0.3 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   pop        10 req · 0.7 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       23 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   18 req · 10.5 s · max 60.0 s · 0 délais · 5 erreurs · 2 évitées
+   sparql     14 req · 6.4 s · max 10.0 s · 6 délais · 0 erreurs · 81 évitées
+   commons    56 req · 1.3 s · max 3.3 s · 0 délais · 0 erreurs · 0 évitées
+   pop        33 req · 0.4 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.6 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Agen : 11 lieux avec vraie photo (mise à jour 2026-12-13)
    Aix-en-Provence : 26 lieux avec vraie photo (mise à jour 2026-12-13)
+   Ajaccio : 15 lieux avec vraie photo (mise à jour 2026-12-13) — en cours
    Mamoudzou : 2 lieux avec vraie photo (mise à jour 2026-12-13)
    Paris : 7 lieux avec vraie photo (mise à jour 2026-12-13)
    Ramatuelle : 22 lieux avec vraie photo (mise à jour 2026-12-13)
