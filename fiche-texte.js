@@ -2,6 +2,8 @@
 // 1) Description coupée par la source (Shotgun s'arrête à 400 caractères, DATAtourisme à 500…) : on la termine
 //    proprement à la dernière phrase complète, suivie de « … », au lieu d'un mot coupé en deux.
 // 2) Texte long : 6 lignes visibles, puis un bouton « Lire la suite » / « Réduire » bien visible.
+// 2 bis) Texte coupé par la source : un lien « Lire le texte complet sur <site> ↗ » vers la page de l'événement,
+//    pour que le texte entier reste accessible.
 // 3) Événement avec une affiche (Shotgun, Ticketmaster…) : l'affiche est montrée en entier (pas recadrée), sur un fond
 //    flou, et elle s'arrête au-dessus des pastilles (catégorie, crédit photo) : rien n'est écrit par-dessus son texte.
 // Affichage seulement : les données des robots ne sont pas modifiées.
@@ -12,6 +14,8 @@
   css.textContent =
     "#detail-desc.wz-desc-court{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:" + LIGNES + ";line-clamp:" + LIGNES + ";overflow:hidden}" +
     "#wz-desc-more{display:inline-flex;align-items:center;gap:6px;margin:-6px 0 16px;padding:8px 16px;border-radius:999px;border:1.5px solid #E85D3D;background:#fff;color:#C8452A;font-family:inherit;font-weight:700;font-size:14px;line-height:1.2;cursor:pointer}" +
+    "#wz-desc-full{display:block;margin:-8px 0 16px;font-size:14px;font-weight:700;color:#C8452A;text-decoration:underline;text-underline-offset:3px;word-break:break-word}" +
+    "#wz-desc-more+#wz-desc-full{margin-top:-6px}" +
     "#wz-desc-more:focus-visible{outline:3px solid #F2C879;outline-offset:2px}" +
     "#detail-hero.wz-affiche{position:relative}" +
     "#detail-hero.wz-affiche .wz-affiche-fond{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.75);transform:scale(1.1);z-index:0}" +
@@ -45,6 +49,20 @@
     return t.slice(0, t.lastIndexOf(" ")).replace(/[\s,;:(\-–—]+$/, "") + " …";
   }
 
+  // le texte vient-il d'être raccourci par la source ? (longueur d'une coupe connue, sans fin de phrase)
+  function coupe(t) { t = String(t || ""); var n = t.replace(/\s+/g, " ").trim(); return n.length >= 150 && !FIN.test(n) && coupeParSource(t); }
+  function hote(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+  var lien = null;
+  function lienComplet(ev, d, b) {
+    if (lien && lien.parentNode) lien.parentNode.removeChild(lien);
+    var u = ev && (ev.link || ev.url || ev.ticketUrl);
+    if (!u || !/^https?:\/\//.test(u) || !coupe(ev.description) || !hote(u)) return;
+    if (!lien) { lien = document.createElement("a"); lien.id = "wz-desc-full"; lien.target = "_blank"; lien.rel = "noopener"; }
+    lien.href = u; lien.textContent = "Lire le texte complet sur " + hote(u) + " ↗";
+    var apres = b && b.parentNode ? b : d;
+    apres.parentNode.insertBefore(lien, apres.nextSibling);
+  }
+
   var bouton = null;
   function bouton_() {
     if (bouton) return bouton;
@@ -73,14 +91,16 @@
     d.classList.remove("wz-desc-court");
     var b = bouton_();
     if (b.parentNode) b.parentNode.removeChild(b);
+    lienComplet(ev, d, null);
     // assez long pour dépasser 6 lignes ? on mesure une fois le texte en place
     requestAnimationFrame(function () {
       var lh = parseFloat(getComputedStyle(d).lineHeight) || 22;
       if (d.scrollHeight > lh * (LIGNES + 1.5)) {
         d.classList.add("wz-desc-court"); maj(true);
         d.parentNode.insertBefore(b, d.nextSibling);
+        if (lien && lien.parentNode) b.parentNode.insertBefore(lien, b.nextSibling);
         // d'autres scripts ajoutent ensuite leurs liens sous la description (source, signalement) : le bouton reste collé au texte
-        [300, 1200].forEach(function (ms) { setTimeout(function () { if (b.parentNode && b.previousSibling !== d) d.parentNode.insertBefore(b, d.nextSibling); }, ms); });
+        [300, 1200].forEach(function (ms) { setTimeout(function () { if (b.parentNode && b.previousSibling !== d) { d.parentNode.insertBefore(b, d.nextSibling); if (lien && lien.parentNode) b.parentNode.insertBefore(lien, b.nextSibling); } }, ms); });
       }
     });
   }

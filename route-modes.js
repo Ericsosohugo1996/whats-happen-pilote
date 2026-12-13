@@ -93,6 +93,12 @@
   function lienTransports(e) {
     return "https://www.google.com/maps/dir/?api=1&destination=" + (+e.lat).toFixed(6) + "," + (+e.lng).toFixed(6) + "&travelmode=transit";
   }
+  // Android (navigateur ou appli Whazup) : on demande directement l'appli Google Maps ;
+  // si elle n'est pas installée, le téléphone ouvre le même itinéraire sur le site Google Maps.
+  var ANDROID = /Android/i.test(navigator.userAgent || "");
+  function lienAndroid(u) {
+    return "intent://" + u.replace(/^https:\/\//, "") + "#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=" + encodeURIComponent(u) + ";end";
+  }
 
   function el(id) { return document.getElementById(id); }
   function status(t) { var s = el("itinerary-status"); if (s) s.textContent = t; }
@@ -209,7 +215,12 @@
     if (!e || !e.lat || !e.lng) return;
     ev = e; buildUI();
     var tr = el("wz-rt-transit");
-    if (tr) { var ok = fiable(e); tr.hidden = !ok; tr.href = ok ? lienTransports(e) : "#"; }
+    if (tr) {
+      var ok = fiable(e); tr.hidden = !ok;
+      tr.href = !ok ? "#" : ANDROID ? lienAndroid(lienTransports(e)) : lienTransports(e);
+      // sur Android, le lien « intent » s'ouvre sans nouvel onglet (sinon un onglet vide peut rester derrière)
+      if (ANDROID) tr.removeAttribute("target"); else tr.target = "_blank";
+    }
     var modal = el("itinerary-modal"); modal.classList.remove("hidden");
     from = state.userPos || null;
     cur = "foot"; if (distanceToEvent(e) > 6) cur = "bike";
