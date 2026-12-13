@@ -1,19 +1,19 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-13",
- "genere": "2026-12-13T22:32:42.213Z",
+ "genere": "2026-12-13T23:02:54.413Z",
  "ok": true,
  "total": {
-  "lieux": 1550,
-  "vraiePhoto": 300,
-  "vraiePhotoVerifiee": 108,
+  "lieux": 1640,
+  "vraiePhoto": 461,
+  "vraiePhotoVerifiee": 269,
   "vraiePhotoOrigine": 192,
-  "dessin": 1250,
+  "dessin": 1179,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
  "alertes": [],
- "photosVerifieesTestees": 108,
+ "photosVerifieesTestees": 150,
  "photosCassees": [],
  "villes": {
   "agen": {
@@ -1531,17 +1531,17 @@
   },
   "paris": {
    "nom": "Paris",
-   "lieux": 134,
-   "vraiePhoto": 7,
-   "vraiePhotoVerifiee": 7,
+   "lieux": 224,
+   "vraiePhoto": 168,
+   "vraiePhotoVerifiee": 168,
    "vraiePhotoOrigine": 0,
-   "dessin": 127,
+   "dessin": 56,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 132,
-     "vraiePhoto": 6,
-     "dessin": 126
+     "vraiePhoto": 86,
+     "dessin": 46
     },
     "Nature, parcs et points de vue": {
      "lieux": 1,
@@ -1549,9 +1549,14 @@
      "dessin": 0
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
-     "vraiePhoto": 0,
-     "dessin": 1
+     "lieux": 86,
+     "vraiePhoto": 76,
+     "dessin": 10
+    },
+    "Plages et baignade": {
+     "lieux": 5,
+     "vraiePhoto": 5,
+     "dessin": 0
     }
    }
   },
