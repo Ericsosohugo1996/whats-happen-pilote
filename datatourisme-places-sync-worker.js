@@ -27,7 +27,7 @@
 const DATATOURISME_PLACE_URL = "https://www.data.gouv.fr/api/1/datasets/r/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1";
 const RADIUS_KM = 20; // même rayon que "autour de moi" dans l'app (state.radiusKm)
 const OUTPUT_PATH = "datatourisme-places.json";
-const MAX_DESCRIPTION_LEN = 500;
+const MAX_DESCRIPTION_LEN = 2000; // licence ouverte : texte entier jusqu'à 2 000 caractères (décision d'Eric, 13/12/2026)
  
 // Mots-clés (titre + catégories + description) retenus comme "lieu à visiter" — dans le
 // même esprit que le contenu déjà saisi à la main dans LANDMARK_INFO (app.js) : musées,
@@ -352,7 +352,11 @@ async function streamAndFilter() {
     if (uri && seenUris.has(uri)) return;
     if (uri) seenUris.add(uri);
  
-    const description = (f[12] || "").trim().slice(0, MAX_DESCRIPTION_LEN);
+    const description = (function (t) { // coupé proprement à la fin d'une phrase, suivi de « … »
+      t = (t || "").replace(/\s+/g, " ").trim(); if (t.length <= MAX_DESCRIPTION_LEN) return t;
+      const c = t.slice(0, MAX_DESCRIPTION_LEN), p = Math.max(c.lastIndexOf(". "), c.lastIndexOf("! "), c.lastIndexOf("? "));
+      return (p >= MAX_DESCRIPTION_LEN * 0.6 ? c.slice(0, p + 1) : c.slice(0, c.lastIndexOf(" "))) + " …";
+    })(f[12]);
     const cityInfo = CITIES_COORDS[cityKey];
     const communeRaw = (f[5] || "").split("#")[1] || cityInfo.name;
     const address = (f[4] || "").trim();

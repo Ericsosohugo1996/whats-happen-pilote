@@ -50,7 +50,7 @@
   }
 
   // le texte vient-il d'être raccourci par la source ? (longueur d'une coupe connue, sans fin de phrase)
-  function coupe(t) { t = String(t || ""); var n = t.replace(/\s+/g, " ").trim(); return n.length >= 150 && !FIN.test(n) && coupeParSource(t); }
+  function coupe(t) { t = String(t || ""); var n = t.replace(/\s+/g, " ").trim(); return (n.length >= 150 && !FIN.test(n) && coupeParSource(t)) || (n.length >= 1500 && / …$/.test(n)); }   // « … » : coupé à 2 000 par le robot (données ouvertes)
   function hote(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
   var lien = null;
   function lienComplet(ev, d, b) {

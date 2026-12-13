@@ -27,6 +27,16 @@ function strip(h) {
 }
 const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+// Texte entier des sources en DONNÉES OUVERTES (décision d'Eric, 13/12/2026) : jusqu'à 2 000 caractères,
+// coupé proprement à la fin d'une phrase (sinon au dernier mot) et suivi de « … ». Les billetteries gardent un texte court.
+const MAX_TEXTE_OUVERT = 2000;
+function texteEntier(t, n) {
+  t = String(t || "").replace(/\s+/g, " ").trim(); n = n || MAX_TEXTE_OUVERT;
+  if (t.length <= n) return t;
+  const c = t.slice(0, n), p = Math.max(c.lastIndexOf(". "), c.lastIndexOf("! "), c.lastIndexOf("? "));
+  return (p >= n * 0.6 ? c.slice(0, p + 1) : c.slice(0, c.lastIndexOf(" ")).replace(/[\s,;:(\-–—]+$/, "")) + " …";
+}
+
 // ---- lot 2C bis : toutes les séances d'une fiche (modèle de recurrence.js) ----
 // ATTENTION : la source écrit l'heure de Paris suivie d'un décalage souvent faux (« 10:00+02:00 » en décembre).
 // On lit donc la date et l'heure TELLES QU'ÉCRITES dans « occurrences » (vérifié le 04/12/2026 : 1 739 fiches sur 1 739
@@ -173,7 +183,7 @@ function latlon(r) {
       id, scene, city: "paris", category, title, date: d.date, time: d.time,
       place: placeOf(r), lat, lng, price: priceOf(r), thumb: "", source: "paris-opendata",
       createdAt: prev[id] || Date.now(),
-      description: strip(r.lead_text || r.description).slice(0, 400),
+      description: texteEntier(strip(r.description).length > strip(r.lead_text).length ? strip(r.description) : strip(r.lead_text)),
     };
     // plusieurs jours : dateDebut, dateFin (+ dateEnd, ancien champ), jours, periodes, horaires (voir recurrence.js)
     for (const k of ["dateDebut", "dateFin", "dateEnd", "jours", "periodes", "horaires"]) if (d[k]) ev[k] = d[k];
