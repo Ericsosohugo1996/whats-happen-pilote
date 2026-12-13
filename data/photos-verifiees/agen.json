@@ -138,6 +138,37 @@
    "lng": 0.38528267,
    "vu": "2026-12-13",
    "groupe": "Monuments et musées"
+  },
+  "ess-wd-Q20669827": {
+   "file": "Passerelle Suspendue, Agen, Aquitaine, France - panoramio.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Passerelle_Suspendue%2C_Agen%2C_Aquitaine%2C_France_-_panoramio.jpg/960px-Passerelle_Suspendue%2C_Agen%2C_Aquitaine%2C_France_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Passerelle_Suspendue,_Agen,_Aquitaine,_France_-_panoramio.jpg",
+   "auteur": "M.Strīķis",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Catégorie Commons « Passerelle du Passage-d'Agen »",
+   "wikidata": "Q20669827",
+   "titre": "passerelle suspendue d'Agen",
+   "lat": 44.2019,
+   "lng": 0.608158,
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
+  },
+  "ess-wd-Q3397333": {
+   "file": "Pont de pierre.JPG",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Pont_de_pierre.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_de_pierre.JPG",
+   "auteur": "Pepinyà",
+   "licence": "Public domain",
+   "licenceUrl": "",
+   "how": "OpenStreetMap → Wikidata Q3397333 → image",
+   "wikidata": "Q3397333",
+   "d": 0,
+   "titre": "pont de pierre",
+   "lat": 44.1949,
+   "lng": 0.610716,
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -147,7 +178,12 @@
   "dt-place-81057ef0-13a9-3063-b9fe-73ff0ae778e3": "2026-12-13",
   "dt-place-984b8a41-3429-38c9-af35-d557c5b277cd": "2026-12-13",
   "dt-place-b402a7f3-82e8-39a2-98a0-2f896b3d2338": "2026-12-13",
-  "dt-place-cbeaf78e-8658-3be5-9652-9a4202e69430": "2026-12-13"
+  "dt-place-cbeaf78e-8658-3be5-9652-9a4202e69430": "2026-12-13",
+  "ess-wd-Q111697793": "2026-12-13",
+  "ess-wd-Q19691873": "2026-12-13"
  },
- "douteux": {}
+ "douteux": {},
+ "essais": {
+  "ess-wd-Q20083781": 1
+ }
 }

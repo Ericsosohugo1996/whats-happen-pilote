@@ -1,34 +1,39 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-13",
- "genere": "2026-12-13T14:33:45.533Z",
+ "genere": "2026-12-13T14:40:32.917Z",
  "ok": true,
  "total": {
-  "lieux": 1492,
-  "vraiePhoto": 232,
-  "vraiePhotoVerifiee": 40,
+  "lieux": 1497,
+  "vraiePhoto": 234,
+  "vraiePhotoVerifiee": 42,
   "vraiePhotoOrigine": 192,
-  "dessin": 1260,
+  "dessin": 1263,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
  "alertes": [],
- "photosVerifieesTestees": 40,
+ "photosVerifieesTestees": 42,
  "photosCassees": [],
  "villes": {
   "agen": {
    "nom": "Agen",
-   "lieux": 16,
-   "vraiePhoto": 9,
-   "vraiePhotoVerifiee": 9,
+   "lieux": 21,
+   "vraiePhoto": 11,
+   "vraiePhotoVerifiee": 11,
    "vraiePhotoOrigine": 0,
-   "dessin": 7,
+   "dessin": 10,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 16,
-     "vraiePhoto": 9,
-     "dessin": 7
+     "lieux": 20,
+     "vraiePhoto": 11,
+     "dessin": 9
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
     }
    }
   },
