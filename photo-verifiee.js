@@ -64,6 +64,24 @@
       .catch(function () { return null; }).then(function (d) { VER[city] = (d && d.items) || {}; });
     return verP[city];
   }
+  // ---- lieux essentiels (plages, places, ports, parcs, sites naturels…) collectés par le même robot ----
+  var ESS = {}, essP = {};
+  function loadEss(city, f) {
+    if (!city) return Promise.resolve();
+    if (essP[city]) return essP[city];
+    essP[city] = f("/data/lieux-essentiels/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; }).then(function (d) { ESS[city] = Array.isArray(d) ? d.filter(function (p) { return p && p.id && p.title; }) : []; });
+    return essP[city];
+  }
+  function addEss(list) {
+    var add = [];
+    Object.keys(ESS).forEach(function (c) {
+      var arr = ESS[c]; if (!arr || !arr.length) return;
+      var have = {}; list.forEach(function (e) { if (e && e.city === c) have[R.fold(e.title)] = 1; if (e && e.id) have["#" + e.id] = 1; });
+      arr.forEach(function (p) { if (!have["#" + p.id] && !have[R.fold(p.title)]) add.push(p); });
+    });
+    return add.length ? list.concat(add) : list;
+  }
   function verified(ev) {
     var m = ev && VER[ev.city]; if (!m) return null;
     var v = m[ev.id]; return v && v.u ? v : null;
@@ -187,6 +205,7 @@
     try {
       var c = typeof state !== "undefined" && state.city;
       if (c && !verP[c] && origFetch) loadVer(c, origFetch).then(function () { checkList(list); if (Object.keys(VER[c] || {}).length) rerender(); });
+      if (c && !essP[c] && origFetch) Promise.all([loadEss(c, origFetch), loadVer(c, origFetch), loadPools(origFetch)]).then(function () { checkList(ESS[c] || []); if ((ESS[c] || []).length) rerender(); });
     } catch (e) {}
   }
   function wrapAll() {
@@ -195,7 +214,8 @@
       var orig = allEvents, lastLen = -1, lastVer = 0;
       var w = function () {
         var list = orig.apply(this, arguments);
-        var nv = Object.keys(VER).length;
+        if (Array.isArray(list)) list = addEss(list);
+        var nv = Object.keys(VER).length + Object.keys(ESS).length;
         if (Array.isArray(list) && (list.length !== lastLen || nv !== lastVer)) { lastLen = list.length; lastVer = nv; try { checkList(list); ensureCity(list); } catch (e) {} }
         return list;
       };
@@ -229,24 +249,32 @@
     var m = s.match(/[?&]url=([^&]+)/); if (m) { try { return AMB.has(decodeURIComponent(m[1])); } catch (e) {} }
     return false;
   }
-  function tag(el) {
+  // dessin Whazup : l'image porte la marque « Illustration Whazup » (voir dessins-whazup.js)
+  function isDessin(s) { return !!s && s.indexOf("data:image/svg+xml") === 0 && s.indexOf("Illustration%20Whazup") > 0; }
+  function tag(el, text) {
     var host = el.tagName === "IMG" ? el.parentElement : el;
-    if (!host || host.querySelector(":scope > .wz-amb-tag")) return;
-    if (host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
+    if (!host) return;
+    var old = host.querySelector(":scope > .wz-amb-tag");
+    if (old) { if (old.textContent === text) return; old.remove(); }
+    if (text === MENTION && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
-    var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = MENTION;
+    var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = text;
     host.appendChild(t);
   }
   function untag(el) { var host = el.tagName === "IMG" ? el.parentElement : el; var t = host && host.querySelector(":scope > .wz-amb-tag"); if (t) t.remove(); }
   var scanT = null;
   function scan() {
     scanT = null;
-    if (!AMB.size) return;
-    document.querySelectorAll("img, [style*='background-image']").forEach(function (el) { if (isAmb(srcOf(el))) tag(el); else if (el.tagName === "IMG") untag(el); });
+    document.querySelectorAll("img, [style*='background-image']").forEach(function (el) {
+      var s = srcOf(el);
+      if (isDessin(s)) tag(el, "Illustration Whazup");
+      else if (isAmb(s)) tag(el, MENTION);
+      else if (el.tagName === "IMG") untag(el);
+    });
   }
   function later() { if (!scanT) scanT = setTimeout(scan, 120); }
   function startObs() {
-    try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] }); } catch (e) {}
+    try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "style"] }); } catch (e) {}
     later();
   }
   if (document.body) startObs(); else document.addEventListener("DOMContentLoaded", startObs);

@@ -7,7 +7,9 @@
 (function () {
   "use strict";
   function fold(t) { return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
-  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
+  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    // brassage final (MurmurHash3) : deux lieux aux noms proches n'ont pas la même ambiance
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0; h ^= h >>> 16; return h >>> 0; }
   function rng(seed) { var x = seed || 1; return function () { x = (Math.imul(x, 1103515245) + 12345) >>> 0; return (x >>> 8) / 16777216; }; }
 
   var PAL = [
@@ -160,7 +162,106 @@
       for (var i = 0; i < 5; i++) { var x = 70 + i * 14 + r() * 6, y = 30 + r() * 20; o += '<path d="M' + x + ',' + (y + 9) + ' Q' + (x + 3) + ',' + (y + 25) + ' 100,92" stroke="' + p.dark + '" stroke-width="0.5" fill="none"/><ellipse cx="' + x + '" cy="' + y + '" rx="6" ry="8" fill="' + c[i] + '"/>'; }
       o += '<path d="M120,100 h24 l-4,-12 h-16 Z" fill="' + p.roof + '"/><rect x="128" y="82" width="2" height="6" fill="' + p.dark + '"/><path d="M118,82 Q130,72 142,82 Z" fill="#fff"/>';
       return o + '<rect y="104" width="200" height="16" fill="' + p.g2 + '"/>';
+    }    ,
+    // ---- plages et baignade (plusieurs variantes) ----
+    plage2: function (p, r) {   // grande plage : dune, cabines, poste de secours
+      var o = '<rect y="60" width="200" height="30" fill="' + p.sea + '"/>';
+      for (var i = 0; i < 6; i++) o += '<path d="M' + (r() * 185) + ',' + (64 + r() * 20) + ' q5,-2 10,0" stroke="' + p.sea2 + '" stroke-width="1.2" fill="none"/>';
+      o += '<path d="M0,84 Q70,78 140,86 T200,82 V120 H0 Z" fill="' + p.sand + '"/><path d="M0,84 Q70,78 140,86 T200,82" stroke="#fff" stroke-width="1.4" fill="none" opacity="0.8"/>';
+      o += '<path d="M120,120 Q150,92 200,96 V120 Z" fill="' + p.g1 + '"/>';
+      for (var i = 0; i < 4; i++) { var x = 132 + i * 11; o += '<path d="M' + (x + 4) + ',96 q2,-8 4,0" stroke="' + p.g2 + '" stroke-width="1" fill="none"/>'; }
+      var cab = [p.roof, "#2E8FBF", "#F3A712", "#76B041"];
+      for (var c = 0; c < 4; c++) { var cx = 18 + c * 15; o += '<rect x="' + cx + '" y="90" width="11" height="13" fill="#fff"/><rect x="' + cx + '" y="90" width="11" height="13" fill="' + cab[(c + Math.floor(r() * 4)) % 4] + '" opacity="0.55"/><polygon points="' + (cx - 1) + ',90 ' + (cx + 5.5) + ',85 ' + (cx + 12) + ',90" fill="' + p.dark + '"/>'; }
+      o += '<rect x="100" y="80" width="2" height="18" fill="' + p.dark + '"/><rect x="94" y="74" width="14" height="8" fill="#fff" stroke="' + p.roof + '" stroke-width="1"/><path d="M102,64 v10" stroke="' + p.dark + '" stroke-width="0.8"/><path d="M102,64 l8,3 l-8,3 Z" fill="' + p.roof + '"/>';
+      return o;
+    },
+    crique: function (p, r) {   // crique, calanque, anse : rochers, eau turquoise, pins
+      var o = '<rect y="58" width="200" height="62" fill="' + p.sea + '"/><ellipse cx="100" cy="122" rx="52" ry="20" fill="' + p.sea2 + '" opacity="0.9"/>';
+      o += '<path d="M0,40 L30,34 L52,52 L64,82 L58,120 H0 Z" fill="' + p.stone + '"/><path d="M0,58 L36,50 L54,70 L50,120 H0 Z" fill="' + p.wall2 + '" opacity="0.7"/>';
+      o += '<path d="M200,36 L170,30 L146,52 L136,84 L144,120 H200 Z" fill="' + p.stone + '"/><path d="M200,56 L166,50 L148,74 L152,120 H200 Z" fill="' + p.wall2 + '" opacity="0.7"/>';
+      o += '<ellipse cx="100" cy="122" rx="28" ry="9" fill="' + p.sand + '"/>';
+      for (var i = 0; i < 4; i++) o += '<path d="M' + (70 + r() * 55) + ',' + (72 + r() * 24) + ' q4,-2 8,0" stroke="#fff" stroke-width="1" fill="none" opacity="0.7"/>';
+      var pine = function (x, y, lean) { return '<path d="M' + x + ',' + y + ' q' + (lean / 3) + ',-8 ' + lean + ',-14" stroke="#6B4F3A" stroke-width="1.8" fill="none"/><ellipse cx="' + (x + lean) + '" cy="' + (y - 16) + '" rx="11" ry="4.5" fill="' + (p.night ? "#2E4A3E" : "#4E7D4A") + '"/><ellipse cx="' + (x + lean + 4) + '" cy="' + (y - 19) + '" rx="7" ry="3" fill="' + (p.night ? "#2E4A3E" : "#5E8C55") + '"/>'; };
+      o += pine(22, 37, 6) + pine(178, 33, -5);
+      var bx = 90 + r() * 20; o += '<path d="M' + bx + ',86 h16 l-3,4 h-10 Z" fill="#fff"/><path d="M' + (bx + 7) + ',86 v-10 l6,9 Z" fill="' + p.wall + '"/>';
+      return o;
+    },
+    lac: function (p, r) {   // lac : montagnes, forêt, ponton
+      var o = '<path d="M0,70 L40,30 L66,52 L100,18 L140,58 L170,36 L200,62 V80 H0 Z" fill="' + p.dark + '" opacity="0.55"/>';
+      o += '<path d="M92,26 L100,18 L108,28 L102,26 Z" fill="#fff" opacity="0.9"/><path d="M34,36 L40,30 L46,38 Z" fill="#fff" opacity="0.8"/>';
+      o += '<rect y="72" width="200" height="48" fill="' + p.sea + '"/><path d="M0,72 Q100,80 200,72" stroke="' + p.sea2 + '" stroke-width="3" fill="none" opacity="0.6"/>';
+      for (var i = 0; i < 9; i++) o += cypress(6 + i * 9 + r() * 4, 76, 14 + r() * 8, p);
+      for (var j = 0; j < 7; j++) o += cypress(140 + j * 9 + r() * 3, 76, 12 + r() * 9, p);
+      for (var k = 0; k < 5; k++) o += '<path d="M' + (60 + r() * 90) + ',' + (84 + r() * 26) + ' q5,-1.5 10,0" stroke="' + p.sea2 + '" stroke-width="1" fill="none"/>';
+      o += '<rect x="96" y="96" width="44" height="3" fill="#8A6A4A"/>';
+      for (var l = 0; l < 4; l++) o += '<rect x="' + (99 + l * 12) + '" y="99" width="1.6" height="7" fill="#6B4F3A"/>';
+      return o + '<path d="M70,108 h18 l-3,4 h-12 Z" fill="' + p.roof + '"/>';
+    },
+    lagon: function (p, r) {   // lagon (outre-mer) : cocotiers, sable blanc, pirogue
+      var o = '<rect y="56" width="200" height="40" fill="' + p.sea + '"/><path d="M0,74 Q100,64 200,76 V96 H0 Z" fill="' + p.sea2 + '"/>';
+      o += '<path d="M0,56 Q30,50 60,56 Z" fill="' + p.g2 + '" opacity="0.8"/>';
+      o += '<path d="M0,94 Q80,86 200,96 V120 H0 Z" fill="#F7EBD0"/>';
+      function palm(x, y, h, lean) { var tx = x + lean, ty = y - h, s = '<path d="M' + x + ',' + y + ' Q' + (x + lean * 0.2) + ',' + (y - h / 2) + ' ' + tx + ',' + ty + '" stroke="#7A5A3A" stroke-width="2.6" fill="none"/>';
+        [[-16, 4], [16, 5], [-11, -6], [12, -7], [2, -10]].forEach(function (d) { s += '<path d="M' + tx + ',' + ty + ' q' + (d[0] / 2) + ',' + (d[1] - 4) + ' ' + d[0] + ',' + d[1] + '" stroke="' + (p.night ? "#2E4A3E" : "#3E8A4A") + '" stroke-width="3" fill="none" stroke-linecap="round"/>'; });
+        return s + '<circle cx="' + (tx + 1) + '" cy="' + (ty + 2) + '" r="1.6" fill="#6B4F3A"/>'; }
+      o += palm(30, 104, 44, 10) + palm(48, 106, 34, -6) + palm(176, 106, 40, -12);
+      var px = 100 + r() * 30; o += '<path d="M' + px + ',90 q16,4 32,0 l-4,3 h-24 Z" fill="' + p.roof2 + '"/><path d="M' + (px + 4) + ',86 h24" stroke="#6B4F3A" stroke-width="0.8"/>';
+      return o;
+    },
+    // ---- places et lieux emblématiques ----
+    placeFontaine: function (p, r) {
+      var o = '<rect y="70" width="200" height="50" fill="' + p.stone + '"/>';
+      for (var i = 0; i < 9; i++) o += '<path d="M0,' + (76 + i * 5) + ' H200" stroke="' + p.wall2 + '" stroke-width="0.5"/>';
+      o += house(4, 34, 34, 40, p) + house(40, 40, 28, 34, p, p.roof2) + house(132, 38, 30, 36, p) + house(164, 32, 34, 42, p, p.roof2);
+      o += '<ellipse cx="100" cy="100" rx="34" ry="8" fill="' + p.wall2 + '"/><ellipse cx="100" cy="98" rx="30" ry="6" fill="' + p.sea2 + '"/>';
+      o += '<rect x="97" y="74" width="6" height="24" fill="' + p.wall + '"/><ellipse cx="100" cy="80" rx="12" ry="3" fill="' + p.wall2 + '"/><ellipse cx="100" cy="74" rx="5" ry="2" fill="' + p.wall + '"/>';
+      o += '<path d="M100,72 q-10,-12 -18,6 M100,72 q10,-12 18,6 M100,70 v-8" stroke="' + p.sea2 + '" stroke-width="1.4" fill="none"/>';
+      return o + tree(78, 64, 1.5, p) + tree(122, 64, 1.5, p);
+    },
+    placeArcades: function (p, r) {
+      var o = '<rect y="92" width="200" height="28" fill="' + p.stone + '"/><rect x="0" y="24" width="200" height="70" fill="' + p.wall + '"/>';
+      o += '<rect x="0" y="22" width="200" height="4" fill="' + p.roof + '"/>' + wins(8, 32, 12, 8, 10, 8.4, p);
+      for (var i = 0; i < 8; i++) { var x = 4 + i * 25; o += '<path d="M' + x + ',94 V66 a10,10 0 0 1 20,0 V94 Z" fill="' + p.dark + '" opacity="0.75"/>'; }
+      var parcol = [p.roof, "#fff", p.sea2];
+      for (var t = 0; t < 4; t++) { var tx = 22 + t * 44 + r() * 8; o += '<rect x="' + (tx - 6) + '" y="100" width="12" height="2" fill="#fff"/><rect x="' + (tx - 1) + '" y="102" width="2" height="8" fill="' + p.dark + '"/><rect x="' + (tx - 10) + '" y="104" width="3" height="6" fill="' + p.dark + '"/><rect x="' + (tx + 7) + '" y="104" width="3" height="6" fill="' + p.dark + '"/>'; o += '<line x1="' + tx + '" y1="100" x2="' + tx + '" y2="86" stroke="' + p.dark + '" stroke-width="0.8"/><path d="M' + (tx - 11) + ',88 Q' + tx + ',78 ' + (tx + 11) + ',88 Z" fill="' + parcol[t % 3] + '"/>'; }
+      return o;
+    },
+    placeTerrasses: function (p, r) {
+      var o = '<rect y="84" width="200" height="36" fill="' + p.stone + '"/>' + house(0, 30, 46, 56, p) + house(48, 38, 40, 48, p, p.roof2) + house(112, 34, 42, 52, p) + house(156, 28, 44, 58, p, p.roof2);
+      o += '<rect x="90" y="56" width="20" height="30" fill="' + p.wall2 + '"/>';
+      var aw = [p.roof, "#2E8FBF", "#76B041", p.roof2];
+      for (var a = 0; a < 4; a++) { var ax = [4, 52, 116, 160][a]; o += '<path d="M' + ax + ',66 h36 l-4,8 h-28 Z" fill="' + aw[a] + '"/>'; for (var s = 0; s < 4; s++) o += '<rect x="' + (ax + 3 + s * 9) + '" y="66" width="4" height="8" fill="#fff" opacity="0.5"/>'; }
+      o += '<path d="M0,40 Q50,52 100,44 T200,42" stroke="' + p.dark + '" stroke-width="0.5" fill="none"/>';
+      for (var l = 0; l < 14; l++) { var lx = l * 14.5 + 4, ly = 40 + 6 * Math.sin(l / 2.2); o += '<circle cx="' + lx + '" cy="' + (ly + 3) + '" r="1.4" fill="' + (p.night ? "#FFD27A" : "#F3A712") + '"/>'; }
+      for (var t = 0; t < 6; t++) { var tx = 12 + t * 34 + r() * 6; o += '<ellipse cx="' + tx + '" cy="100" rx="6" ry="2" fill="#fff"/><rect x="' + (tx - 0.8) + '" y="100" width="1.6" height="9" fill="' + p.dark + '"/><circle cx="' + (tx - 9) + '" cy="104" r="2.4" fill="' + p.dark + '"/><circle cx="' + (tx + 9) + '" cy="104" r="2.4" fill="' + p.dark + '"/>'; }
+      return o + tree(100, 60, 1.6, p);
+    },
+    port: function (p, r) {   // vieux port, quai : bateaux, maisons colorées
+      var cols = ["#F2C57C", "#E98A6B", "#F6E2B3", "#9CC5A1", "#E7B5A4", "#F4D35E"], o = "";
+      for (var i = 0; i < 8; i++) { var x = i * 25, h = 30 + r() * 14; o += '<rect x="' + x + '" y="' + (62 - h) + '" width="25" height="' + h + '" fill="' + (p.night ? p.wall2 : cols[(i + Math.floor(r() * 6)) % 6]) + '"/><rect x="' + x + '" y="' + (60 - h) + '" width="25" height="3" fill="' + p.roof + '"/>' + wins(x + 3, 68 - h, 3, 4, 5, 3.5, p) + wins(x + 3, 78 - h, 3, 4, 5, 3.5, p); }
+      o += '<rect y="60" width="200" height="8" fill="' + p.stone + '"/><rect y="68" width="200" height="52" fill="' + p.sea + '"/>';
+      for (var b = 0; b < 5; b++) { var bx = 12 + b * 38 + r() * 8, by = 86 + (b % 2) * 14; o += '<line x1="' + (bx + 10) + '" y1="' + by + '" x2="' + (bx + 10) + '" y2="' + (by - 30) + '" stroke="' + p.dark + '" stroke-width="0.8"/><path d="M' + bx + ',' + by + ' h22 l-4,5 h-14 Z" fill="' + (b % 2 ? "#fff" : p.roof) + '"/>'; o += '<path d="M' + (bx + 1) + ',' + (by + 7) + ' q10,2 20,0" stroke="' + p.sea2 + '" stroke-width="1" fill="none"/>'; }
+      return o;
+    },
+    frontMer: function (p, r) {   // front de mer, promenade : palmiers, lampadaires, garde-corps
+      var o = '<rect y="52" width="200" height="34" fill="' + p.sea + '"/>';
+      for (var i = 0; i < 6; i++) o += '<path d="M' + (r() * 190) + ',' + (56 + r() * 24) + ' q5,-2 10,0" stroke="' + p.sea2 + '" stroke-width="1.1" fill="none"/>';
+      o += '<rect y="86" width="200" height="34" fill="' + p.stone + '"/><rect y="84" width="200" height="2" fill="#fff"/>';
+      for (var g = 0; g < 40; g++) o += '<rect x="' + (g * 5) + '" y="78" width="1" height="7" fill="#fff" opacity="0.9"/>';
+      o += '<rect y="77" width="200" height="1.6" fill="#fff"/>';
+      for (var l = 0; l < 4; l++) { var lx = 20 + l * 52; o += '<rect x="' + lx + '" y="64" width="1.6" height="22" fill="' + p.dark + '"/><circle cx="' + (lx + 0.8) + '" cy="63" r="2.6" fill="' + (p.night ? "#FFD27A" : "#fff") + '" stroke="' + p.dark + '" stroke-width="0.6"/>'; }
+      for (var t = 0; t < 3; t++) { var tx = 46 + t * 52, ty = 92; o += '<path d="M' + tx + ',' + (ty + 18) + ' Q' + (tx + 2) + ',' + (ty - 6) + ' ' + (tx + 3) + ',' + (ty - 26) + '" stroke="#7A5A3A" stroke-width="2.2" fill="none"/>'; [[-12, 4], [12, 5], [-8, -5], [9, -5]].forEach(function (d) { o += '<path d="M' + (tx + 3) + ',' + (ty - 26) + ' q' + (d[0] / 2) + ',' + (d[1] - 4) + ' ' + d[0] + ',' + d[1] + '" stroke="' + (p.night ? "#2E4A3E" : "#3E8A4A") + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>'; }); }
+      return o + '<rect x="0" y="112" width="200" height="8" fill="' + p.wall2 + '"/>';
+    },
+    halles: function (p, r) {   // halles : structure de marché couverte
+      var o = '<rect y="94" width="200" height="26" fill="' + p.stone + '"/>' + house(0, 44, 30, 50, p) + house(170, 40, 30, 54, p, p.roof2);
+      o += '<polygon points="30,52 100,22 170,52" fill="' + p.roof2 + '"/><rect x="34" y="52" width="132" height="4" fill="' + p.dark + '"/><rect x="56" y="30" width="88" height="10" fill="' + p.win + '" opacity="0.7"/>';
+      for (var i = 0; i < 7; i++) o += '<rect x="' + (38 + i * 20.5) + '" y="56" width="3" height="40" fill="' + p.dark + '"/>';
+      var st = [p.roof, "#76B041", "#F3A712", "#2E8FBF"];
+      for (var s = 0; s < 6; s++) { var sx = 42 + s * 20.5; o += '<rect x="' + sx + '" y="80" width="16" height="8" fill="#8A6A4A"/><path d="M' + sx + ',72 h16 l-2,5 h-12 Z" fill="' + st[(s + Math.floor(r() * 4)) % 4] + '"/>'; for (var f = 0; f < 3; f++) o += '<circle cx="' + (sx + 4 + f * 4) + '" cy="79" r="1.6" fill="' + st[(s + f) % 4] + '"/>'; }
+      return o;
     }
+
   };
 
   function themeOf(ev) {
@@ -172,8 +273,17 @@
     if (c === "Sport") return "sport";
     if (c === "Festival") return "fete";
     if (c === "Famille") return "famille";
-    if (/\b(phare|cap|port|pointe|batterie|semaphore|calanque)\b/.test(t)) return "phare";
-    if (/\b(plage|baie|anse|crique|lido)\b/.test(t)) return "plage";
+    if (/\b(phare|cap|pointe|batterie|semaphore)\b/.test(t)) return "phare";
+    var k = (ev && ev.essentiel) || "", h = hash(String((ev && (ev.id || ev.title)) || "x"));
+    // plages et baignade : crique/calanque, lac, lagon (outre-mer), sinon deux variantes de plage
+    if (/\b(crique|calanque|anse)\b/.test(t)) return "crique";
+    if (k === "lac" || /^(lac|etang|lagune)\b/.test(t)) return "lac";
+    if (k === "plage" || /\b(plage|baie|lido|baignade)\b/.test(t)) return (ev && ev.lat != null && Math.abs(ev.lat) < 24) ? "lagon" : (((h >>> 11) & 1) ? "plage2" : "plage");
+    // places et lieux emblématiques : vieux port, front de mer, halles, places (fontaine, arcades, terrasses)
+    if (k === "port" || k === "quai" || /\b(vieux[- ]port|port|quai|marina)\b/.test(t)) return "port";
+    if (k === "front de mer" || /\b(front de mer|promenade)\b/.test(t)) return "frontMer";
+    if (k === "halles" || /\bhalles?\b/.test(t)) return "halles";
+    if (k === "place" || /^(place|parvis|esplanade|square)\b/.test(t)) return ["placeFontaine", "placeArcades", "placeTerrasses"][(h >>> 13) % 3];
     if (/\b(chateau|fort|citadelle|donjon|remparts?|bastide|tour|guerite|forteresse|oppidum|castrum)\b/.test(t)) return "chateau";
     if (/\b(eglise|chapelle|cathedrale|basilique|abbaye|prieure|collegiale|oratoire|calvaire|couvent|monastere)\b/.test(t)) return "eglise";
     if (/\b(musee|museum|galerie|fondation|expo|exposition|art|centre d.art|espace)\b/.test(t) || c === "Expo") return "musee";
@@ -191,7 +301,7 @@
     var r = rng(seed * 7919 + 17), body = T[theme](pal, r);
     var bg = (theme === "bar" || theme === "concert" || theme === "spectacle" || theme === "sport") ? "" : sky(pal, rng(seed * 104729 + 3));
     if (theme === "sport") bg = "";
-    var svg = '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g' + (flip ? ' transform="translate(200,0) scale(-1,1)"' : "") + ">" + bg + body + "</g></svg>";
+    var svg = '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><desc>Illustration Whazup</desc><g' + (flip ? ' transform="translate(200,0) scale(-1,1)"' : "") + ">" + bg + body + "</g></svg>";
     return (cache[key] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace(/'/g, '"')));
   }
   window.WzDessin = draw;
