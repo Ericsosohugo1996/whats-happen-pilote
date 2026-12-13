@@ -1,116 +1,153 @@
-// ---- Photos vérifiées seulement (13 déc. 2026) ----
-// Règle : une fiche (lieu, bar, événement) n'affiche une photo que si c'est vraiment SA photo.
-// Sinon : une illustration dessinée par Whazup (crédit « Illustration Whazup »), jamais la vraie photo d'un autre endroit.
-//
-// Ce qui est retiré à l'affichage (les fichiers des robots, eux, ne sont PAS modifiés) :
-//  1. les « photos d'illustration » ajoutées par les robots (photoGeneric) : un château d'Alsace pour un château
-//     du Var, une halle de Cahors pour un marché de Ramatuelle… ;
-//  2. les photos de banque d'images par catégorie (cocktail pour tous les bars, étal pour tous les marchés,
-//     galerie couverte pour tous les lieux « À voir ») ;
-//  3. pour les lieux : une même photo donnée à plusieurs lieux sans rapport (noms sans mot commun, ou à plus de 3 km).
-// Ce qui est gardé, avec son crédit : les affiches des organisateurs, les photos DATAtourisme du lieu, et les
-// photos Wikipédia/Wikimedia Commons trouvées par les robots à moins de 100 à 300 m du lieu ET avec le même nom.
-//
-// À placer AVANT data-loader.js dans index.html (les données sont corrigées dès leur arrivée).
+// ---- Photos : vraies photos vérifiées d'abord, jamais la photo d'un autre lieu touristique (13 déc. 2026) ----
+// Ordre, pour chaque fiche (les fichiers des autres robots ne sont PAS modifiés : tout se fait à l'affichage) :
+//  1. photo VÉRIFIÉE trouvée par le robot « Photos vérifiées » (data/photos-verifiees/<ville>.json) : affichée avec
+//     son auteur, sa licence et sa source ;
+//  2. LIEUX TOURISTIQUES (monuments, châteaux, églises, musées, places, plages, jardins, sites naturels…) : leur photo
+//     est gardée seulement si c'est la leur (affiche, DATAtourisme, Wikipédia/Commons proche et au même nom).
+//     Jamais une photo d'illustration, de banque d'images, ni une photo partagée avec un autre lieu sans rapport :
+//     à la place, un DESSIN Whazup (plusieurs variantes par type de lieu, toujours le même pour un lieu donné) ;
+//  3. BARS, RESTAURANTS, MARCHÉS, BROCANTES et événements : une photo d'ambiance de la bonne catégorie est permise,
+//     avec la mention bien visible « Photo d'illustration, pas le lieu ». Une photo d'un vrai monument d'ailleurs
+//     (château, église, musée…) n'est jamais utilisée comme ambiance : dessin à la place.
+// À placer AVANT data-loader.js, après photo-regles.js et dessins-whazup.js.
 // POUR ANNULER : retirer la ligne <script src="photo-verifiee.js"> dans index.html.
 (function () {
   "use strict";
   if (window.__wzPhotoVerifiee) return;
   window.__wzPhotoVerifiee = true;
+  var R = window.WzPhotoRegles;
+  if (!R) return;
 
-  var CREDIT = "Illustration Whazup (pas une photo du lieu)";
-  var CAT_SCENE = { "Musique": "musique", "Concert": "musique", "Marché": "marche", "Brocante": "marche", "Festival": "festival",
-    "Sport": "sport", "Expo": "expo", "Cinéma": "cinema", "Spectacles": "cinema", "Famille": "nature", "Nature": "nature" };
-  // dessin de secours (maisons), si les dessins de app.js ne sont pas encore chargés
-  var HOUSES = '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="200" height="120" fill="#F3E7D6"/><rect y="88" width="200" height="32" fill="#E2CFB4"/>' +
-    '<rect x="28" y="52" width="40" height="36" fill="#F8F1E6" stroke="#C9B28E"/><polygon points="24,54 48,34 72,54" fill="#D9805F"/>' +
-    '<rect x="80" y="42" width="44" height="46" fill="#FBF5EC" stroke="#C9B28E"/><polygon points="76,44 102,22 128,44" fill="#C8674A"/>' +
-    '<rect x="136" y="56" width="38" height="32" fill="#F8F1E6" stroke="#C9B28E"/><polygon points="132,58 155,40 178,58" fill="#D9805F"/>' +
-    '<rect x="96" y="66" width="12" height="22" fill="#C9B28E"/><circle cx="170" cy="22" r="10" fill="#F2C869"/></svg>';
+  var CREDIT_DESSIN = "Illustration Whazup (pas une photo du lieu)";
+  var MENTION = "Photo d'illustration, pas le lieu";
+  // catégories qui peuvent recevoir la photo d'ambiance de app.js (CATEGORY_PHOTOS) quand elles n'ont rien
+  var AMB_CATS = { "Bar": 1, "Marché": 1, "Brocante": 1, "Musique": 1, "Festival": 1, "Sport": 1, "Soirée": 1 };
+  var AMB = new Set();          // adresses des photos d'ambiance affichées (pour poser la mention dessus)
 
-  var cache = {};
-  function neutral(ev) {
-    var key = (ev && (ev.scene || CAT_SCENE[ev.category])) || "village";
-    if (cache[key]) return cache[key];
-    var svg = HOUSES, real = false;
-    try {
-      if (typeof window.sceneSVG === "function") { svg = window.sceneSVG(key); real = true; }
-    } catch (e) { svg = HOUSES; }
-    svg = String(svg).replace(/'/g, '"');
-    var uri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    if (real) cache[key] = uri; // le dessin de secours n'est pas mémorisé : on prendra le vrai dessin dès qu'il existe
-    return uri;
+  function dessin(ev) {
+    try { if (typeof window.WzDessin === "function") return window.WzDessin(ev); } catch (e) {}
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="120" fill="#F3E7D6"/></svg>');
   }
-  window.wzNeutralPhoto = neutral;
+  window.wzNeutralPhoto = dessin;
 
-  // photos de banque d'images par catégorie (app.js : CATEGORY_PHOTOS ; home-v2.js : photos de Paris)
+  function stockUrls() {
+    var s = {};
+    try { if (typeof CATEGORY_PHOTOS !== "undefined") for (var k in CATEGORY_PHOTOS) s[CATEGORY_PHOTOS[k]] = k; } catch (e) {}
+    return s;
+  }
   function isStock(u) {
     u = String(u || "");
     if (/images\.pexels\.com\//i.test(u)) return true;
     if (/^\/?photo-paris-(louvre-reflet|grand-palais-jour|grand-palais-nuit|sainte-chapelle-jour|orsay-nuit|pont-neuf-nuit|bar)\.jpg/i.test(u)) return true;
-    try { if (typeof CATEGORY_PHOTOS !== "undefined") for (var k in CATEGORY_PHOTOS) if (CATEGORY_PHOTOS[k] === u) return true; } catch (e) {}
-    return false;
+    return !!stockUrls()[u];
   }
-  // dessins faits par Whazup (marchés de Noël) : ce sont déjà des illustrations, pas des photos d'un autre lieu
   function isOwnDrawing(u) { return /^\/?noel-marche-\d\.jpg$/i.test(String(u || "")); }
 
-  function setNeutral(ev) {
-    ev.photo = neutral(ev);
-    ev.photoCredit = CREDIT;
-    ev.photoGeneric = true;
-    ev.photoNeutral = true;
+  // ---- photos d'illustration des robots : à quel groupe appartiennent-elles ? (type-photos.json) ----
+  var POOL = null, poolP = null;
+  function loadPools(f) {
+    if (poolP) return poolP;
+    poolP = f("/type-photos.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
+      POOL = {};
+      Object.keys(d || {}).forEach(function (k) { if (Array.isArray(d[k])) d[k].forEach(function (x) { if (x && x.u) POOL[x.u] = k; }); });
+      return POOL;
+    });
+    return poolP;
+  }
+
+  // ---- photos vérifiées par le robot, ville par ville ----
+  var VER = {}, verP = {};
+  function loadVer(city, f) {
+    if (!city) return Promise.resolve();
+    if (verP[city]) return verP[city];
+    verP[city] = f("/data/photos-verifiees/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; }).then(function (d) { VER[city] = (d && d.items) || {}; });
+    return verP[city];
+  }
+  function verified(ev) {
+    var m = ev && VER[ev.city]; if (!m) return null;
+    var v = m[ev.id]; return v && v.u ? v : null;
+  }
+  function creditOf(v) {
+    var s = [v.auteur, v.licence].filter(Boolean).join(", ");
+    var src = /mapillary/i.test(v.how || "") ? "Mapillary" : /datatourisme/i.test(v.how || "") ? "DATAtourisme" : "Wikimedia Commons";
+    return "Photo : " + (s ? s + " · " : "") + src;
+  }
+
+  function setDessin(ev) {
+    ev.photo = dessin(ev); ev.photoCredit = CREDIT_DESSIN;
+    ev.photoGeneric = true; ev.photoNeutral = true; delete ev.photoAmbiance;
     delete ev.photoVenue; delete ev.photoArtist; delete ev.photoDt; delete ev.photoOrganizer;
   }
+  function setAmbiance(ev, u, credit) {
+    var c = String(credit || "").replace(/^Illustration\s*·\s*/i, "");
+    ev.photo = u; ev.photoCredit = MENTION + (c && !/Whazup/i.test(c) ? " · " + c : "");
+    ev.photoGeneric = true; ev.photoAmbiance = true; delete ev.photoNeutral;
+    delete ev.photoVenue; delete ev.photoArtist; delete ev.photoDt; delete ev.photoOrganizer;
+    AMB.add(u);
+  }
 
-  // une fiche : true si on a remplacé sa photo
   function checkOne(ev) {
-    if (!ev || typeof ev !== "object" || ev.photoNeutral) return false;
-    if (!ev.title && !ev.isPlace && !ev.isBar) return false;
+    if (!ev || typeof ev !== "object") return;
+    if (!ev.title && !ev.isPlace && !ev.isBar) return;
+    // 1. photo vérifiée par le robot (même si la fiche a déjà été traitée : elle arrive parfois après)
+    var v = verified(ev);
+    if (v && ev.photo !== v.u) {
+      ev.photo = v.u; ev.photoCredit = creditOf(v); ev.photoVerified = true; ev.photoPage = v.page || "";
+      delete ev.photoGeneric; delete ev.photoNeutral; delete ev.photoAmbiance; ev.__wzPh = 1; return;
+    }
+    if (ev.__wzPh) return;
+    ev.__wzPh = 1;
     var u = ev.photo;
-    if (!u || typeof u !== "string") { setNeutral(ev); return true; }
-    if (/^data:/i.test(u) || /^blob:/i.test(u)) return false;            // photo mise par la personne elle-même
-    if (isOwnDrawing(u)) return false;
-    if (ev.photoGeneric || isStock(u) || ev.__wzDup) { delete ev.__wzDup; setNeutral(ev); return true; }
-    return false;
+    if (u && typeof u === "string" && (/^(data|blob):/i.test(u) || isOwnDrawing(u))) return;
+    var tourist = R.isTourist(ev), dup = ev.__wzDup; delete ev.__wzDup;
+    if (tourist) {
+      // 2. lieu touristique : sa vraie photo, sinon un dessin
+      if (!u || typeof u !== "string" || ev.photoGeneric || isStock(u) || dup) setDessin(ev);
+      return;
+    }
+    // 3. bars, restaurants, marchés, brocantes, événements : photo d'ambiance permise, avec la mention
+    if (!u || typeof u !== "string") {
+      var st = R.isBarOrResto(ev) ? stockFor("Bar") : AMB_CATS[ev.category] ? stockFor(ev.category) : "";
+      if (st) setAmbiance(ev, st, ""); else setDessin(ev);
+      return;
+    }
+    if (isStock(u)) { setAmbiance(ev, u, ""); return; }
+    if (ev.photoGeneric) {
+      var pool = POOL && POOL[u];
+      if (pool ? R.AMBIANCE_POOLS[pool] : (R.isBarOrResto(ev) || R.isMarketLike(ev))) setAmbiance(ev, u, ev.photoCredit);
+      else setDessin(ev);   // photo d'un vrai monument d'ailleurs : jamais comme ambiance
+    }
   }
+  function stockFor(cat) { try { return (typeof CATEGORY_PHOTOS !== "undefined" && CATEGORY_PHOTOS[cat]) || ""; } catch (e) { return ""; } }
 
-  // une liste : on repère d'abord les photos partagées par plusieurs LIEUX sans rapport entre eux
-  // (« Château de Compiègne » et « Parc du Château de Compiègne » partagent « compiegne » : c'est le même endroit, on garde ;
-  //  « Forum Constantin » et « Place des Lices » n'ont aucun mot en commun : ce n'est la photo d'aucun des deux, on retire)
-  var COMMON = /^(chateau|musee|museum|jardin|jardins|parc|domaine|eglise|chapelle|cathedrale|basilique|visite|visites|atelier|famille|escape|maison|place|galerie|espace|centre|theatre|salle|tour|porte|moulin|villa|abbaye|plage|grand|grande|saint|sainte|notre|dame|ancien|ancienne|vieux|vieille|royal|royale|national|nationale|departemental|municipal|municipale|proche)$/;
-  function fold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-  function cityName(k) { try { return typeof CITIES !== "undefined" && CITIES[k] ? fold(CITIES[k].name) : ""; } catch (e) { return ""; } }
-  function words(t) {
-    return fold(t).split(/[^a-z0-9]+/)
-      .filter(function (w) { return w.length >= 4 && !COMMON.test(w); });
-  }
+  // une liste : photos partagées par plusieurs lieux TOURISTIQUES sans rapport (noms sans mot commun, ou à plus de 3 km)
   function km(a, b) {
     var la1 = +a.lat, lo1 = +a.lng, la2 = +b.lat, lo2 = +b.lng;
     if (!isFinite(la1) || !isFinite(lo1) || !isFinite(la2) || !isFinite(lo2)) return 0;
     var r = Math.PI / 180, x = Math.sin((la2 - la1) * r / 2), y = Math.sin((lo2 - lo1) * r / 2);
     return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(la1 * r) * Math.cos(la2 * r) * y * y));
   }
+  function cityName(k) { try { return typeof CITIES !== "undefined" && CITIES[k] ? R.fold(CITIES[k].name) : ""; } catch (e) { return ""; } }
   function checkList(list) {
     if (!Array.isArray(list)) return list;
     var byUrl = {};
     for (var i = 0; i < list.length; i++) {
       var e = list[i];
-      if (!e || !e.isPlace || !e.photo || typeof e.photo !== "string" || e.photoNeutral || e.photoGeneric) continue;
+      if (!e || e.__wzPh || !e.photo || typeof e.photo !== "string" || e.photoGeneric || verified(e) || !R.isTourist(e)) continue;
       (byUrl[e.photo] = byUrl[e.photo] || []).push(e);
     }
     for (var u in byUrl) {
       var es = byUrl[u]; if (es.length < 2) continue;
       var common = null, far = false;
       for (var k = 0; k < es.length; k++) {
-        var w = words(es[k].title);
+        var w = R.words(es[k].title, "");
         common = common === null ? w : common.filter(function (x) { return w.indexOf(x) >= 0; });
-        // même photo pour deux lieux à plus de 3 km l'un de l'autre (ex. « Arc de Triomphe » de Paris et de Montpellier)
         if (k > 0 && km(es[0], es[k]) > 3) far = true;
       }
       if (!(far || !common || !common.length)) continue;
       // la photo reste au lieu dont la ville figure dans le nom du fichier (« Paris_Arc_de_Triomphe.jpg » → Paris), si un seul correspond
-      var file = fold(decodeURIComponent(String(u).split("?")[0].split("/").pop() || "").replace(/_/g, " "));
+      var file = R.fold(decodeURIComponent(String(u).split("?")[0].split("/").pop() || "").replace(/_/g, " "));
       var owners = es.filter(function (e) { var n = cityName(e.city); return n && file.indexOf(n) >= 0; });
       es.forEach(function (e) { if (!(owners.length === 1 && owners[0] === e)) e.__wzDup = true; });
     }
@@ -118,35 +155,48 @@
     return list;
   }
   window.wzCheckPhotos = checkList;
+  window.wzPhotoCities = function () { return Object.keys(VER); };
 
-  // 1) données téléchargées (fichiers par ville, gros fichiers de secours, séjour…) : corrigées dès leur arrivée
+  // ---- 1) données téléchargées : corrigées dès leur arrivée (avec les photos vérifiées de la même ville) ----
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if (origFetch) {
-    var DATA_RE = /\/(data\/(events|places|bars)\/[^\/]+\.json|datatourisme-events\.json|datatourisme-places\.json|osm-bars\.json|osm-places\.json)$/;
+    var DATA_RE = /\/data\/(events|places|bars)\/([^\/]+?)(\.soon)?\.json$/, BIG_RE = /\/(datatourisme-events|datatourisme-places|osm-bars|osm-places)\.json$/;
     window.fetch = function (input, init) {
       var url = typeof input === "string" ? input : (input && input.url) || "";
-      var path = url;
+      var path = "";
       try { var U = new URL(url, location.href); path = U.origin === location.origin ? U.pathname : ""; } catch (e) {}
       var p = origFetch(input, init);
-      if (!path || !DATA_RE.test(path)) return p;
+      var m = path && path.match(DATA_RE);
+      if (!m && !(path && BIG_RE.test(path))) return p;
+      var city = m ? decodeURIComponent(m[2]) : "";
+      var ready = Promise.all([loadPools(origFetch), loadVer(city, origFetch)]);
       return p.then(function (r) {
         try {
           var j = r.json.bind(r);
-          r.json = function () { return j().then(function (d) { try { checkList(d); } catch (e) {} return d; }); };
+          r.json = function () { return Promise.all([j(), ready]).then(function (a) { try { checkList(a[0]); } catch (e) {} return a[0]; }); };
         } catch (e) {}
         return r;
       });
     };
   }
 
-  // 2) lieux et événements écrits dans le code (lieux emblématiques, musées, bars…) : vérifiés à la lecture
+  // ---- 2) lieux et événements écrits dans le code : vérifiés à la lecture ----
+  var rerenderT = null;
+  function rerender() { clearTimeout(rerenderT); rerenderT = setTimeout(function () { try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) {} }, 50); }
+  function ensureCity(list) {
+    try {
+      var c = typeof state !== "undefined" && state.city;
+      if (c && !verP[c] && origFetch) loadVer(c, origFetch).then(function () { checkList(list); if (Object.keys(VER[c] || {}).length) rerender(); });
+    } catch (e) {}
+  }
   function wrapAll() {
     try {
       if (typeof allEvents !== "function" || allEvents.__wzPV) return;
-      var orig = allEvents, lastLen = -1;
+      var orig = allEvents, lastLen = -1, lastVer = 0;
       var w = function () {
         var list = orig.apply(this, arguments);
-        if (Array.isArray(list) && list.length !== lastLen) { lastLen = list.length; try { checkList(list); } catch (e) {} }
+        var nv = Object.keys(VER).length;
+        if (Array.isArray(list) && (list.length !== lastLen || nv !== lastVer)) { lastLen = list.length; lastVer = nv; try { checkList(list); ensureCity(list); } catch (e) {} }
         return list;
       };
       w.__wzPV = true;
@@ -159,7 +209,45 @@
         typeof MARKET_EVENTS !== "undefined" && MARKET_EVENTS].forEach(function (a) { if (a) checkList(a); });
     } catch (e) {}
   }
-  function install() { arrays(); wrapAll(); }
+  function install() { if (origFetch) loadPools(origFetch); arrays(); wrapAll(); }
   if (document.readyState === "complete") setTimeout(install, 0);
   else window.addEventListener("load", function () { setTimeout(install, 0); setTimeout(wrapAll, 1500); setTimeout(wrapAll, 5000); });
+
+  // ---- 3) la mention « Photo d'illustration, pas le lieu », posée bien visible sur chaque photo d'ambiance ----
+  var css = document.createElement("style");
+  css.textContent = ".wz-amb-tag{position:absolute;right:8px;top:8px;z-index:4;max-width:calc(100% - 16px);box-sizing:border-box;" +
+    "background:rgba(20,33,61,.86);color:#fff;font:700 11px/1.25 system-ui,-apple-system,'Segoe UI',sans-serif;padding:4px 9px;" +
+    "border-radius:999px;pointer-events:none;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+  (document.head || document.documentElement).appendChild(css);
+  function srcOf(el) {
+    if (el.tagName === "IMG") return el.getAttribute("src") || "";
+    var m = String(el.style && el.style.backgroundImage || "").match(/url\(["']?([^"')]+)/); return m ? m[1] : "";
+  }
+  function isAmb(s) {
+    if (!s || !AMB.size) return false;
+    if (AMB.has(s)) return true;
+    var m = s.match(/[?&]url=([^&]+)/); if (m) { try { return AMB.has(decodeURIComponent(m[1])); } catch (e) {} }
+    return false;
+  }
+  function tag(el) {
+    var host = el.tagName === "IMG" ? el.parentElement : el;
+    if (!host || host.querySelector(":scope > .wz-amb-tag")) return;
+    if (host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = MENTION;
+    host.appendChild(t);
+  }
+  function untag(el) { var host = el.tagName === "IMG" ? el.parentElement : el; var t = host && host.querySelector(":scope > .wz-amb-tag"); if (t) t.remove(); }
+  var scanT = null;
+  function scan() {
+    scanT = null;
+    if (!AMB.size) return;
+    document.querySelectorAll("img, [style*='background-image']").forEach(function (el) { if (isAmb(srcOf(el))) tag(el); else if (el.tagName === "IMG") untag(el); });
+  }
+  function later() { if (!scanT) scanT = setTimeout(scan, 120); }
+  function startObs() {
+    try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] }); } catch (e) {}
+    later();
+  }
+  if (document.body) startObs(); else document.addEventListener("DOMContentLoaded", startObs);
 })();
