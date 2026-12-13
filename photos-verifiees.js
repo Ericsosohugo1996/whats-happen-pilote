@@ -1,13 +1,17 @@
 // Robot « Photos vérifiées des lieux touristiques »
 // Pour chaque lieu touristique (monument, château, église, musée, place, plage, jardin, site naturel…), cherche une VRAIE
-// photo libre de droits de CE lieu, et la garde seulement si elle est vérifiée :
-//   1. étiquettes OpenStreetMap du lieu lui-même (wikimedia_commons, wikidata → image P18, image sur Commons) ;
-//   2. Wikidata : élément géolocalisé à moins de 300 m (2 km pour les lieux dont la position est approximative)
-//      avec une image (P18) et un nom qui correspond ;
-//   3. Wikimedia Commons : photo géolocalisée à moins de 100 m (300 m pour les grands sites : plages, parcs…)
-//      dont le titre ou la description contient un mot distinctif du nom du lieu ;
-//   4. photo DATAtourisme déjà connue (dt-photos.json) ;
-//   5. en dernier recours, Mapillary (CC BY-SA), si une clé MAPILLARY_TOKEN est fournie : photo à 8-60 m, orientée vers le lieu.
+// photo libre de droits de CE lieu, et la garde seulement si elle est vérifiée.
+// 1re étape, reconnaître le lieu : étiquette wikidata d'OpenStreetMap, sinon Wikidata par le nom (lieux sans position
+//   précise) ou autour du lieu (même nom), et la notice de la base Mérimée (POP, ministère de la Culture).
+// 2e étape, la photo, dans cet ordre :
+//   1. photos libres de Commons rattachées à la notice Mérimée du monument (les photos de POP elles-mêmes sont
+//      « reproduction soumise à autorisation » : on ne les reprend pas) ;
+//   2. photo principale de l'article Wikipédia (fr puis en), seulement si elle est libre (sur Commons) ;
+//   3. image P18 de Wikidata ;
+//   4. photo DATAtourisme (données ouvertes des offices de tourisme, publiées sur data.gouv.fr) ;
+//   5. catégorie Commons du lieu, puis photos Commons géolocalisées à moins de 100 m (300 m grands sites) au même nom ;
+//   6. en dernier recours, Mapillary (CC BY-SA), si une clé MAPILLARY_TOKEN est fournie : photo à 8-60 m, orientée vers le lieu.
+// Lieux au nom reconnu nulle part (ni Wikidata, ni Mérimée, ni photo au même nom) : signalés dans le rapport, sans photo.
 // Contrôles : jamais une photo d'une autre ville (distance), jamais la même photo pour deux lieux différents (sauf même site).
 // Pour chaque photo : source, auteur, licence, lien. Résultat : data/photos-verifiees/<ville>.json (fichiers NOUVEAUX ;
 // aucun fichier de données des autres robots n'est modifié). Rapport lisible : data/photos-verifiees/_rapport.txt
@@ -181,78 +185,156 @@ function wdBad(f, place, cityName) {
 function badFile(f) { const t = R.fold(f.file + " " + (f.objet || "")); return BAD_FILE.test(f.file) || DETAIL.test(t) || INSIDE.test(t); }
 const FACADE = /\b(facade|exterieur|exterior|entree|entrance|vue|view|batiment|building|general|ensemble|panorama|aerial|aerienne)\b/;
 
-async function viaOsm(place, tags, cityName) {
-  if (!tags) return null;
-  if (tags.wikimedia_commons && /^File:/i.test(tags.wikimedia_commons)) {
-    const f = await commonsFile(tags.wikimedia_commons);
-    if (f && !badFile(f)) return Object.assign(f, { how: "OpenStreetMap (wikimedia_commons)" });
-  }
-  if (tags.wikidata && /^Q\d+$/.test(tags.wikidata)) {
-    const r = await viaWikidataId(place, tags.wikidata, 1000, cityName);
-    if (r) return Object.assign(r, { how: "OpenStreetMap → Wikidata " + tags.wikidata });
-  }
-  const im = String(tags.image || "");
-  const m = im.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i) || im.match(/^(File:.+)$/i);
-  if (m) {
-    const f = await commonsFile(decodeURIComponent(m[1]));
-    if (f && !badFile(f)) return Object.assign(f, { how: "OpenStreetMap (image)" });
-  }
-  return null;
+// ---------- 1re étape : reconnaître le lieu (Wikidata, base Mérimée/POP) ----------
+const claim = (e, p) => { const c = e && e.claims && e.claims[p] && e.claims[p][0]; return c && c.mainsnak && c.mainsnak.datavalue ? c.mainsnak.datavalue.value : null; };
+async function entities(ids) {
+  const j = await wd("action=wbgetentities&props=claims|labels|sitelinks&languages=fr|en&sitefilter=frwiki|enwiki&ids=" + ids.join("|"));
+  if (!j || j.error) { WD_DOWN = true; return {}; }
+  return j.entities || {};
 }
-async function viaWikidataId(place, q, maxM, cityName) {
-  const j = await wd("action=wbgetentities&props=claims|labels&languages=fr|en&ids=" + q);
-  const e = j && j.entities && j.entities[q];
-  if (!e || !e.claims || !e.claims.P18) return null;
-  const c = e.claims.P625 && e.claims.P625[0].mainsnak.datavalue && e.claims.P625[0].mainsnak.datavalue.value;
-  if (c && place.lat != null && haversineM(place.lat, place.lng, c.latitude, c.longitude) > maxM) return null;
-  const f = await commonsFile(e.claims.P18[0].mainsnak.datavalue.value);
-  if (!f || wdBad(f, place, cityName)) { note("Wikidata " + q + " : image refusée" + (f ? " (" + f.file + ")" : "")); return null; }
-  return Object.assign(f, { wikidata: q, d: c && place.lat != null ? Math.round(haversineM(place.lat, place.lng, c.latitude, c.longitude)) : null });
+const labelOf = (e) => ((e.labels && (e.labels.fr || e.labels.en)) || {}).value || "";
+// a) étiquette wikidata de l'objet OpenStreetMap lui-même
+async function entityFromOsm(place, tags) {
+  if (!tags || !/^Q\d+$/.test(tags.wikidata || "")) return null;
+  const e = (await entities([tags.wikidata]))[tags.wikidata]; if (!e) return null;
+  const c = claim(e, "P625"), d = c && place.lat != null ? haversineM(place.lat, place.lng, c.latitude, c.longitude) : null;
+  if (d != null && d > 1000) { note("Wikidata " + tags.wikidata + " de l'étiquette OSM trop loin (" + Math.round(d) + " m)"); return null; }
+  return { q: tags.wikidata, e, d, how: "OpenStreetMap → Wikidata " + tags.wikidata };
 }
-// Wikidata : éléments géolocalisés autour du lieu, avec une image, au nom qui correspond
-async function viaWikidataGeo(place, cityName, radiusKm) {
-  const q = 'SELECT ?item ?itemLabel ?img ?loc WHERE { SERVICE wikibase:around { ?item wdt:P625 ?loc . bd:serviceParam wikibase:center "Point(' +
-    place.lng + " " + place.lat + ')"^^geo:wktLiteral . bd:serviceParam wikibase:radius "' + radiusKm + '" } ?item wdt:P18 ?img . ' +
-    'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en" } } LIMIT 40';
+// b) recherche par le nom (lieux sans position précise) : même nom, à moins de 12 km du centre de la ville
+async function entityByName(place, city) {
+  const q = "action=wbsearchentities&language=fr&uselang=fr&type=item&limit=8&search=" + encodeURIComponent(place.title);
+  let j = await wd(q);
+  if (!j || j.error || !(j.search || []).length) { note("Wikidata par le nom : réponse vide" + (j && j.error ? " (" + j.error.code + ")" : "") + ", nouvel essai"); await sleep(4000); j = await wd(q); }
+  if (!j || j.error) { WD_DOWN = true; return null; }
+  const ids = (j.search || []).map((s) => s.id);
+  note("Wikidata par le nom : " + ids.length + " résultat(s)");
+  if (!ids.length) return null;
+  const es = await entities(ids);
+  let best = null;
+  for (const id of ids) {
+    const e = es[id], c = claim(e, "P625"); if (!e || !c) continue;
+    const d = haversineM(city.lat, city.lng, c.latitude, c.longitude), label = labelOf(e);
+    if (d > 12000) { note("  " + id + " « " + label + " » trop loin (" + Math.round(d / 1000) + " km)"); continue; }
+    if (!nameOk(place, city.name, label, {}) && R.fold(label) !== R.fold(place.title)) { note("  " + id + " « " + label + " » nom différent"); continue; }
+    if (!best || d < best.dc) best = { q: id, e, dc: d, how: "Wikidata " + id + " (même nom, à " + (d / 1000).toFixed(1) + " km du centre)" };
+  }
+  return best;
+}
+// c) éléments Wikidata autour du lieu (avec photo, notice Mérimée ou article Wikipédia), au nom qui correspond
+async function entityAround(place, cityName, radiusKm) {
+  const q = 'SELECT ?item ?itemLabel ?dist WHERE { SERVICE wikibase:around { ?item wdt:P625 ?loc . bd:serviceParam wikibase:center "Point(' +
+    place.lng + " " + place.lat + ')"^^geo:wktLiteral . bd:serviceParam wikibase:radius "' + radiusKm + '" . bd:serviceParam wikibase:distance ?dist } ' +
+    '{ ?item wdt:P18 [] } UNION { ?item wdt:P380 [] } UNION { ?art schema:about ?item ; schema:isPartOf <https://fr.wikipedia.org/> } ' +
+    'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en" } } ORDER BY ?dist LIMIT 120';
   const j = await sparql(q);
   const rows = (j && j.results && j.results.bindings) || [];
   let best = null;
   for (const b of rows) {
-    const m = String(b.loc.value).match(/Point\(([-\d.]+) ([-\d.]+)\)/); if (!m) continue;
-    const d = haversineM(place.lat, place.lng, +m[2], +m[1]);
+    const d = parseFloat(b.dist.value) * 1000, id = b.item.value.split("/").pop();
+    if (best && best.q === id) continue;
     if (!nameOk(place, cityName, b.itemLabel.value, { entity: true, dist: d })) continue;
-    if (!best || d < best.d) best = { d, q: b.item.value.split("/").pop(), img: decodeURIComponent(b.img.value.split("/").pop()) };
+    if (!best || d < best.d) best = { q: id, d };
   }
   note("Wikidata autour (" + radiusKm + " km) : " + rows.length + " éléments, " + (best ? "retenu " + best.q : "aucun au même nom"));
   if (!best) return null;
-  const f = await commonsFile(best.img);
-  if (!f || wdBad(f, place, cityName)) { note("  image de " + best.q + " refusée"); return null; }
-  return Object.assign(f, { how: "Wikidata " + best.q + " (à " + Math.round(best.d) + " m)", wikidata: best.q, d: Math.round(best.d) });
+  const e = (await entities([best.q]))[best.q]; if (!e) return null;
+  return { q: best.q, e, d: Math.round(best.d), how: "Wikidata " + best.q + " (à " + Math.round(best.d) + " m)" };
 }
-// Wikidata : recherche par le nom, pour les lieux sans position précise (lieux de la fiche ville)
-async function viaWikidataName(place, city) {
-  const q = "action=wbsearchentities&language=fr&uselang=fr&type=item&limit=8&search=" + encodeURIComponent(place.title);
-  let j = await wd(q);
-  if (!j || j.error || !(j.search || []).length) { note("Wikidata par le nom : réponse vide" + (j && j.error ? " (" + j.error.code + ")" : "") + ", nouvel essai"); await sleep(4000); j = await wd(q); }
-  if (j && j.error) { WD_DOWN = true; note("  erreur Wikidata " + j.error.code); }
-  const ids = ((j && j.search) || []).map((s) => s.id);
-  note("Wikidata par le nom : " + ids.length + " résultat(s)" + (j ? "" : " (pas de réponse)"));
-  if (!ids.length) return null;
-  const e = await wd("action=wbgetentities&props=claims|labels&languages=fr|en&ids=" + ids.join("|"));
-  let best = null;
-  for (const id of ids) {
-    const x = e && e.entities && e.entities[id]; if (!x || !x.claims || !x.claims.P18 || !x.claims.P625) continue;
-    const c = x.claims.P625[0].mainsnak.datavalue && x.claims.P625[0].mainsnak.datavalue.value; if (!c) continue;
-    const d = haversineM(city.lat, city.lng, c.latitude, c.longitude);
-    const label = (x.labels.fr || x.labels.en || {}).value || "";
-    if (d > 12000) { note("  " + id + " « " + label + " » trop loin (" + Math.round(d / 1000) + " km)"); continue; } // pas une autre ville
-    if (!nameOk(place, city.name, label, {}) && R.fold(label) !== R.fold(place.title)) { note("  " + id + " « " + label + " » nom différent"); continue; }
-    if (!best || d < best.d) best = { d, q: id, img: x.claims.P18[0].mainsnak.datavalue.value };
+// d) base Mérimée (POP, ministère de la Culture) : notice au même nom, au même endroit
+const POP = "https://api.pop.culture.gouv.fr";
+async function popNotice(place, city) {
+  const j = await getJson(POP + "/search/export-simple?bases%5B%5D=merimee&size=10&text=" + encodeURIComponent(place.title + " " + city.name), null, "pop", 1000).catch(() => null);
+  const hits = (j && j.hits) || [];
+  for (const h of hits) {
+    const s = h._source || {}; if (!s.REF || !s.TICO) continue;
+    if (!nameOk(place, city.name, s.TICO, {}) && R.fold(s.TICO) !== R.fold(place.title)) continue;
+    const pt = s.POP_COORDINATES_POINT && s.POP_COORDINATES_POINT.coordinates;
+    const ref = place.lat != null ? [place.lat, place.lng] : [city.lat, city.lng];
+    if (pt && pt.length === 2) {
+      // POP range parfois [lat, lng], parfois [lng, lat] : l'ordre faux tombe à des milliers de km, on garde le plus proche
+      const d = Math.min(haversineM(ref[0], ref[1], pt[1], pt[0]), haversineM(ref[0], ref[1], pt[0], pt[1]));
+      if (d > (place.lat != null && !place.approx ? 400 : 12000)) { note("  POP " + s.REF + " « " + s.TICO + " » trop loin (" + Math.round(d) + " m)"); continue; }
+    } else if (![].concat(s.COM || [], s.WCOM || []).some((c) => R.fold(c) === R.fold(city.name))) continue;
+    note("POP/Mérimée : notice " + s.REF + " « " + s.TICO + " »");
+    return { ref: s.REF, titre: s.TICO };
   }
-  if (!best) return null;
-  const f = await commonsFile(best.img);
-  if (!f || wdBad(f, place, city.name)) { note("  image de " + best.q + " refusée" + (f ? " (" + f.file + ")" : "")); return null; }
-  return Object.assign(f, { how: "Wikidata " + best.q + " (même nom, à " + (best.d / 1000).toFixed(1) + " km du centre)", wikidata: best.q });
+  note("POP/Mérimée : " + hits.length + " notice(s), aucune au même nom et au même endroit");
+  return null;
+}
+
+// ---------- 2e étape : la photo, dans l'ordre demandé ----------
+function pickFiles(pages, place, cityName, needName) {
+  let best = null;
+  for (const pg of pages || []) {
+    const ii = pg.imageinfo && pg.imageinfo[0]; if (!ii) continue;
+    const f = infoOf(pg.title, ii); if (!f || badFile(f) || wdBad(f, place, cityName)) continue;
+    const t = R.fold(f.file), cw = textWords(f.file + " " + f.objet, true);
+    const named = hits(R.words(place.title, cityName, CITY_WORDS), cw) > 0 || typeHit(place.title, cw);
+    if (needName && !named) continue;
+    const sc = (FACADE.test(t) ? 0 : 2) + (named ? 0 : 1) + (pg.index || 0) / 100;
+    if (!best || sc < best.sc) best = Object.assign(f, { sc });
+  }
+  if (best) delete best.sc;
+  return best;
+}
+const II = "&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=960";
+// 1) photos libres de Commons rattachées à la notice Mérimée du monument (modèle {{Mérimée|PA…}})
+async function viaMerimee(place, pop, cityName) {
+  if (!pop) return null;
+  const j = await wm("action=query&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=" + encodeURIComponent('"' + pop.ref + '"') + II);
+  const pages = (j && j.query && j.query.pages) || [];
+  const f = pickFiles(pages, place, cityName, false);
+  note("Commons « " + pop.ref + " » : " + pages.length + " photos, " + (f ? "retenue « " + f.file + " »" : "aucune utilisable"));
+  return f ? Object.assign(f, { how: "Monument historique " + pop.ref + " (base Mérimée) → photo libre de Commons" }) : null;
+}
+// 2) photo principale de l'article Wikipédia du lieu (fr puis en) ; seulement si elle est sur Commons (donc libre)
+async function viaWikipedia(place, ent, cityName) {
+  if (!ent || !ent.e.sitelinks) return null;
+  for (const lang of ["fr", "en"]) {
+    const sl = ent.e.sitelinks[lang + "wiki"]; if (!sl) continue;
+    const j = await getJson("https://" + lang + ".wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=name&format=json&formatversion=2&titles=" + encodeURIComponent(sl.title), null, "wp" + lang, 250).catch(() => null);
+    const pg = j && j.query && j.query.pages && j.query.pages[0], im = pg && pg.pageimage;
+    if (!im) { note("Wikipédia " + lang + " « " + sl.title + " » : pas de photo principale"); continue; }
+    const f = await commonsFile(im);
+    if (!f) { note("Wikipédia " + lang + " : « " + im + " » n'est pas une photo libre de Commons"); continue; }
+    // pour un musée, la photo principale est parfois une œuvre : on veut le bâtiment (nom, type ou façade dans le fichier)
+    const cw = textWords(f.file, true), t = R.fold(f.file);
+    const museum = /\b(musee|museum|fondation|galerie|collection)\b/.test(R.fold(place.title));
+    if (badFile(f) || wdBad(f, place, cityName) || (museum && !(hits(R.words(place.title, cityName, CITY_WORDS), cw) || typeHit(place.title, cw) || FACADE.test(t)))) {
+      note("Wikipédia " + lang + " : « " + f.file + " » refusée (pas le lieu lui-même)"); continue;
+    }
+    return Object.assign(f, { how: "Wikipédia (" + lang + ") « " + sl.title + " » → photo principale", wikidata: ent.q, d: ent.d });
+  }
+  return null;
+}
+// 3) image P18 de Wikidata
+async function viaP18(place, ent, cityName) {
+  const im = ent && claim(ent.e, "P18"); if (!im) return null;
+  const f = await commonsFile(im);
+  if (!f || wdBad(f, place, cityName)) { note("Wikidata " + ent.q + " : image refusée" + (f ? " (" + f.file + ")" : "")); return null; }
+  return Object.assign(f, { how: ent.how + " → image", wikidata: ent.q, d: ent.d });
+}
+// 5) catégorie Commons du lieu (Wikidata P373 ou étiquette OSM), puis fichier/étiquette image d'OSM
+async function viaCommonsCategory(place, ent, tags, cityName) {
+  let cat = ent && claim(ent.e, "P373");
+  if (!cat && tags && /^Category:/i.test(tags.wikimedia_commons || "")) cat = tags.wikimedia_commons.replace(/^Category:/i, "");
+  if (cat) {
+    const j = await wm("action=query&generator=categorymembers&gcmtype=file&gcmlimit=50&gcmtitle=" + encodeURIComponent("Category:" + cat) + II);
+    const pages = (j && j.query && j.query.pages) || [];
+    const f = pickFiles(pages, place, cityName, true);
+    note("Catégorie Commons « " + cat + " » : " + pages.length + " photos, " + (f ? "retenue « " + f.file + " »" : "aucune avec le nom du lieu"));
+    if (f) return Object.assign(f, { how: "Catégorie Commons « " + cat + " »", wikidata: ent && ent.q });
+  }
+  if (tags) {
+    const im = String(tags.image || ""), wc = String(tags.wikimedia_commons || "");
+    const m = (/^File:/i.test(wc) && [0, wc]) || im.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i) || im.match(/^(File:.+)$/i);
+    if (m) {
+      const f = await commonsFile(decodeURIComponent(m[1]));
+      if (f && !badFile(f)) return Object.assign(f, { how: "OpenStreetMap (photo du lieu sur Commons)" });
+    }
+  }
+  return null;
 }
 // Wikimedia Commons : photos géolocalisées autour du lieu, au titre ou à la description qui correspond
 async function viaCommonsGeo(place, cityName, radiusM) {
@@ -325,13 +407,13 @@ async function osmTags(places) {
 async function doCity(key, city) {
   const file = path.join(OUT_DIR, key + ".json");
   let old = { items: {}, miss: {} };
-  try { old = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
+  if (!process.env.DEPUIS_ZERO) try { old = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
   const all = dataPlaces(key).concat(CODE.filter((p) => p.city === key), LANDMARKS.filter((p) => p.city === key));
   const seen = new Set(), places = all.filter((p) => R.isTourist(p) && !seen.has(p.id) && seen.add(p.id));
   const tags = await osmTags(places.filter((p) => !old.items[p.id]));
   const osmDown = tags === null;
   const items = Object.assign({}, old.items), miss = Object.assign({}, old.miss);
-  let tried = 0;
+  let tried = 0; const doubt = Object.assign({}, old.douteux || {});
   for (const p of places) {
     if (items[p.id]) continue;
     if (miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS) continue;
@@ -339,15 +421,29 @@ async function doCity(key, city) {
     tried++;
     let r = null; LOG = []; WD_DOWN = false; const t0 = Date.now();
     try {
-      const large = R.isLarge(p.title) || p.approx;
-      if (!r && !p.noGeo) r = await viaOsm(p, tags && tags[p.id], city.name);
-      if (!r && (p.approx || p.noGeo)) r = await viaWikidataName(p, city);
-      if (!r && !p.noGeo) r = await viaWikidataGeo(p, city.name, p.approx ? 0.5 : large ? 0.3 : 0.15);
-      if (!r && !p.noGeo) r = await viaCommonsGeo(p, city.name, large ? 300 : 100);
+      const large = R.isLarge(p.title) || p.approx, tg = tags && tags[p.id];
+      // 1re étape : reconnaître le lieu
+      let ent = await entityFromOsm(p, tg);
+      if (!ent && (p.approx || p.noGeo)) ent = await entityByName(p, city);
+      if (!ent && !p.noGeo) ent = await entityAround(p, city.name, p.approx ? 0.5 : large ? 0.3 : 0.15);
+      let pop = null;
+      const mer = ent && claim(ent.e, "P380");
+      if (mer) { pop = { ref: String(mer).split(/[ ,;]/)[0], titre: labelOf(ent.e) }; note("Mérimée " + pop.ref + " (via Wikidata)"); }
+      else if (/\b(eglise|chapelle|chateau|phare|moulin|abbaye|cathedrale|basilique|prieure|tour|fort|citadelle|dolmen|menhir|pont|porte|remparts?|maison|hotel|villa|monument|calvaire|croix|fontaine|lavoir|oratoire|temple|synagogue|mosquee|musee|theatre|palais|halle|manoir|domaine|bastide|batterie|redoute|enceinte)\b/.test(R.fold(p.title))) pop = await popNotice(p, city);
+      // 2e étape : la photo, dans l'ordre : Mérimée → Wikipédia → Wikidata → DATAtourisme → Commons → Mapillary
+      r = await viaMerimee(p, pop, city.name);
+      if (!r) r = await viaWikipedia(p, ent, city.name);
+      if (!r) r = await viaP18(p, ent, city.name);
       if (!r) r = viaDatatourisme(p);
+      if (!r) r = await viaCommonsCategory(p, ent, tg, city.name);
+      if (!r && !p.noGeo) r = await viaCommonsGeo(p, city.name, large ? 300 : 100);
       if (!r && !p.noGeo) r = await viaMapillary(p);
+      if (r && pop && !r.merimee) r.merimee = pop.ref;
+      // nom reconnu nulle part (ni Wikidata, ni Mérimée, ni photo au même nom) : à signaler, sans photo
+      if (!ent && !pop && !r && !/^dt-place-/.test(p.id) && !WD_DOWN) doubt[p.id] = { titre: p.title, source: /^osm-place-/.test(p.id) ? "OpenStreetMap seulement" : p.noGeo ? "fiche ville (code)" : "liste du code", lat: p.lat, lng: p.lng };
     } catch (e) { console.log("   erreur pour", p.title, ":", e.message); continue; }
     console.log("   " + (r ? "✓ " : "✗ ") + p.title + " — " + (r ? r.how + " « " + r.file + " »" : "rien") + " (" + Math.round((Date.now() - t0) / 1000) + " s)" + (LOG.length ? "\n        " + LOG.join("\n        ") : ""));
+    if (r) delete doubt[p.id];
     if (r) { delete r.objet; items[p.id] = Object.assign(r, { titre: p.title, lat: p.lat, lng: p.lng, vu: TODAY }); delete miss[p.id]; }
     else if (!(osmDown && /^osm-place-/.test(p.id)) && !WD_DOWN) miss[p.id] = TODAY;
   }
@@ -366,13 +462,14 @@ async function doCity(key, city) {
   }
   const found = places.filter((p) => items[p.id]).length;
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(file, JSON.stringify({ _v: 1, ville: city.name, maj: TODAY, items, miss }, null, 1));
-  return { key, name: city.name, total: places.length, found, tried, dropped, list: places.map((p) => [p.title, items[p.id] ? items[p.id].how : "—"]) };
+  for (const id of Object.keys(doubt)) if (items[id] || !places.some((p) => p.id === id)) delete doubt[id];
+  fs.writeFileSync(file, JSON.stringify({ _v: 2, ville: city.name, maj: TODAY, items, miss, douteux: doubt }, null, 1));
+  return { key, name: city.name, total: places.length, found, tried, dropped, doubt, list: places.map((p) => [p.title, items[p.id] ? items[p.id].how : "—"]) };
 }
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { wdBad, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+module.exports = { wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
 if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
@@ -398,6 +495,8 @@ if (require.main === module) (async () => {
     T += r.total; F += r.found;
     lines.push(r.name + " : " + r.found + " lieux touristiques avec vraie photo / " + (r.total - r.found) + " sans (sur " + r.total + ")" + (r.dropped ? " · " + r.dropped + " photo(s) en double retirée(s)" : ""));
     for (const [t, how] of r.list) lines.push("   " + (how === "—" ? "✗ " : "✓ ") + t + (how === "—" ? "" : "  ← " + how));
+    const dz = Object.values(r.doubt || {});
+    if (dz.length) { lines.push("   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :"); for (const x of dz) lines.push("     ? " + x.titre + " (" + x.source + (x.lat != null ? ", " + x.lat + "," + x.lng : "") + ")"); }
     lines.push("");
     console.log(lines.slice(-r.list.length - 2).join("\n"));
   }

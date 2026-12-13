@@ -46,6 +46,8 @@ jobs:
           VILLES: ${{ github.event_name == 'push' && 'ram,mamoudzou,paris' || inputs.villes }}
           LOT: ${{ inputs.lot || '6' }}
           DUREE_MAX_MIN: "48"
+          # essai sur la branche : on repart de zéro pour comparer avant/après (À RETIRER avant la fusion)
+          DEPUIS_ZERO: ${{ github.event_name == 'push' && '1' || '' }}
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
         run: node photos-verifiees.js
 
