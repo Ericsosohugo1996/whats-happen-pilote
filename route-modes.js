@@ -1,7 +1,12 @@
 // Distances honnêtes + itinéraire à pied / à vélo / en transports.
 // - « À 2,3 km de toi » si la position est connue, sinon « du centre de <ville> ».
-// - Fenêtre Itinéraire : onglets 🚶 À pied · 🚲 Vélo (tracé réel sur la carte pour pied et vélo,
-//   pas de métro pour le moment).
+// - Fenêtre Itinéraire : onglets 🚶 À pied · 🚲 Vélo (tracé réel sur la carte pour pied et vélo)
+//   + bouton 🚇 Transports en commun : ouvre l'appli de cartes du téléphone (lien Google Maps,
+//   départ = position de l'utilisateur, sans clé d'API, rien n'est stocké). Masqué si le lieu
+//   n'a pas de coordonnées fiables.
+// - Durées : UN SEUL calcul (minutesPour) pour la fiche et la fenêtre « Comment y aller ».
+//   Avec la position connue, la distance réelle par les rues (même serveur, même tracé) ;
+//   sinon, la distance à vol d'oiseau × 1,3. Les tracés restent en mémoire le temps de la visite.
 // Pour tout annuler : retirer la ligne <script src="route-modes.js"> dans index.html.
 (function () {
   "use strict";
@@ -18,18 +23,82 @@
     return h + " h" + (r ? " " + (r < 10 ? "0" : "") + r : "");
   }
   function fmtKm(k) { return k < 1 ? Math.round(k * 1000) + " m" : (Math.round(k * 10) / 10).toString().replace(".", ",") + " km"; }
-  // à vol d'oiseau × 1,3 = distance réelle moyenne par les rues
-  function est(distKm, mode) { return (distKm * 1.3 / MODES[mode].speed) * 60; }
+  // LE calcul unique de durée. km = distance par les rues si « parRoute », sinon à vol d'oiseau
+  // (× 1,3 = détour moyen par les rues). Même vitesse : 5 km/h à pied, 15 km/h à vélo.
+  function minutesPour(km, mode, parRoute) { return ((parRoute ? km : km * 1.3) / MODES[mode].speed) * 60; }
+  window.__wzTravelMin = function (km, mode, parRoute) { return Math.max(1, Math.round(minutesPour(km, mode || "foot", parRoute))); };
 
-  // texte de la fiche : distance + temps adaptés à la distance
-  window.__wzDistLine = function (e) {
+  // tracés calculés (mémoire seulement, rien n'est enregistré) : clé = lieu + mode + départ
+  var ROUTES = {};
+  function rkey(e, m, f) { return e.lat.toFixed(5) + "," + e.lng.toFixed(5) + "|" + m + "|" + f.lat.toFixed(4) + "," + f.lng.toFixed(4); }
+  function route(e, m, f) {
+    var k = rkey(e, m, f);
+    if (!ROUTES[k]) {
+      var u = "https://routing.openstreetmap.de/" + MODES[m].srv + "/route/v1/driving/" + f.lng + "," + f.lat + ";" + e.lng + "," + e.lat + "?overview=full&geometries=geojson";
+      ROUTES[k] = fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+        var rt = j && j.routes && j.routes[0];
+        if (!rt || !rt.geometry) throw new Error("none");
+        return { km: rt.distance / 1000, ll: rt.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }) };
+      });
+      ROUTES[k].then(function (r) { ROUTES[k].done = r; }, function () { delete ROUTES[k]; });
+    }
+    return ROUTES[k];
+  }
+  function known(e, m, f) { var p = f && ROUTES[rkey(e, m, f)]; return p && p.done; }
+
+  // durée affichée pour un lieu : par la route si déjà connue, sinon estimation
+  function dureePour(e, m) {
+    var f = state.userPos, r = known(e, m, f);
+    return r ? minutesPour(r.km, m, true) : minutesPour(distanceToEvent(e), m, false);
+  }
+
+  function ligne(e) {
     var d = distanceToEvent(e);
     var who = state.userPos ? "de toi" : "du centre-ville";
     var s = "📍 À " + fmtKm(d) + " " + who;
-    if (d <= 3) s += " · 🚶 " + fmtMin(est(d, "foot")) + " · 🚲 " + fmtMin(est(d, "bike"));
-    else if (d <= 25) s += " · 🚲 " + fmtMin(est(d, "bike"));
+    if (d <= 3) s += " · 🚶 " + fmtMin(dureePour(e, "foot")) + " · 🚲 " + fmtMin(dureePour(e, "bike"));
+    else if (d <= 25) s += " · 🚲 " + fmtMin(dureePour(e, "bike"));
     return s;
+  }
+  function majFiche(e) {
+    if (!e || state.currentEventId !== e.id) return;
+    var n = el("detail-distance"); if (n) n.textContent = ligne(e);
+  }
+
+  // texte de la fiche : distance + temps ; avec la position connue, on demande le tracé réel
+  // (le même que celui de la fenêtre « Comment y aller ») et on remet la ligne à jour.
+  window.__wzDistLine = function (e) {
+    var d = distanceToEvent(e), f = state.userPos;
+    if (f && fiable(e) && d <= 25) {
+      (d <= 3 ? ["foot", "bike"] : ["bike"]).forEach(function (m) {
+        if (!known(e, m, f)) route(e, m, f).then(function () { majFiche(e); }, function () {});
+      });
+    }
+    return ligne(e);
   };
+
+  // coordonnées fiables : nombres valides, pas (0,0), pas une position posée par défaut
+  // au centre exact de la ville (≈ 30 m), pas marquées approximatives.
+  function fiable(e) {
+    if (!e) return false;
+    var la = +e.lat, ln = +e.lng;
+    if (!isFinite(la) || !isFinite(ln) || (!la && !ln) || Math.abs(la) > 90 || Math.abs(ln) > 180) return false;
+    if (e.approx || e.noGeo || e.geoApprox) return false;
+    try {
+      var c = typeof CITIES !== "undefined" && (CITIES[e.city] || CITIES[state.city]);
+      if (c && haversineKm(la, ln, c.lat, c.lng) < 0.03) return false;
+    } catch (x) {}
+    return true;
+  }
+  function lienTransports(e) {
+    return "https://www.google.com/maps/dir/?api=1&destination=" + (+e.lat).toFixed(6) + "," + (+e.lng).toFixed(6) + "&travelmode=transit";
+  }
+  // Android (navigateur ou appli Whazup) : on demande directement l'appli Google Maps ;
+  // si elle n'est pas installée, le téléphone ouvre le même itinéraire sur le site Google Maps.
+  var ANDROID = /Android/i.test(navigator.userAgent || "");
+  function lienAndroid(u) {
+    return "intent://" + u.replace(/^https:\/\//, "") + "#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=" + encodeURIComponent(u) + ";end";
+  }
 
   function el(id) { return document.getElementById(id); }
   function status(t) { var s = el("itinerary-status"); if (s) s.textContent = t; }
@@ -40,7 +109,8 @@
     var h = modal.querySelector("h3"); if (h) h.textContent = "🧭 Comment y aller";
     var tabs = document.createElement("div");
     tabs.id = "wz-rt-tabs";
-    tabs.innerHTML = '<button type="button" data-m="foot" class="on">🚶 À pied</button><button type="button" data-m="bike">🚲 Vélo</button>';
+    tabs.innerHTML = '<button type="button" data-m="foot" class="on">🚶 À pied</button><button type="button" data-m="bike">🚲 Vélo</button>' +
+      '<a id="wz-rt-transit" href="#" target="_blank" rel="noopener" hidden>🚇 Transports en commun</a>';
     var map = el("itinerary-map"); map.parentNode.insertBefore(tabs, map);
     var loc = document.createElement("button");
     loc.type = "button"; loc.id = "wz-rt-loc"; loc.hidden = true;
@@ -48,11 +118,11 @@
     loc.addEventListener("click", locate);
     map.parentNode.insertBefore(loc, map);
     var css = document.createElement("style");
-    css.textContent = "#wz-rt-tabs{display:flex;gap:6px;margin:0 0 10px}#wz-rt-tabs button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font:700 13px/1.2 inherit;cursor:pointer}#wz-rt-tabs button.on{background:#E85D3D;border-color:#E85D3D;color:#fff}" +
-      "";
-    css.textContent += "#wz-rt-loc{display:block;width:100%;margin:0 0 10px;padding:12px;border-radius:14px;border:0;background:#E8655A;color:#fff;font:700 14px/1.2 inherit;cursor:pointer}#wz-rt-loc[disabled]{opacity:.6}#wz-rt-loc[hidden]{display:none}";
+    css.textContent = "#wz-rt-tabs{display:flex;gap:6px;margin:0 0 10px}#wz-rt-tabs button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}#wz-rt-tabs button.on{background:#E85D3D;border-color:#E85D3D;color:#fff}" +
+      "#wz-rt-tabs a{flex:1.35;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}#wz-rt-tabs a[hidden]{display:none}";
+    css.textContent += "#wz-rt-loc{display:block;width:100%;margin:0 0 10px;padding:12px;border-radius:14px;border:0;background:#E8655A;color:#fff;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;cursor:pointer}#wz-rt-loc[disabled]{opacity:.6}#wz-rt-loc[hidden]{display:none}";
     css.textContent += "#itinerary-gmaps-btn{display:none!important}body.wz-mapfull #wz-top{display:none!important}";
-    css.textContent += "#wz-rt-full{position:absolute;top:10px;right:10px;z-index:1000;width:40px;height:40px;border-radius:12px;border:0;background:#fff;color:#14213D;font-size:20px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer}#itinerary-map{position:relative}#itinerary-map.wz-full{position:fixed!important;top:0;left:0;right:0;bottom:0;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;z-index:2147483000}#itinerary-map.wz-full #wz-rt-full{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:auto;padding:0 14px;font:700 14px/40px inherit}";
+    css.textContent += "#wz-rt-full{position:absolute;top:10px;right:10px;z-index:1000;width:40px;height:40px;border-radius:12px;border:0;background:#fff;color:#14213D;font-size:20px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer}#itinerary-map{position:relative}#itinerary-map.wz-full{position:fixed!important;top:0;left:0;right:0;bottom:0;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;z-index:2147483000}#itinerary-map.wz-full #wz-rt-full{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:auto;padding:0 14px;font-weight:700;font-size:14px;line-height:40px;font-family:inherit}";
     document.head.appendChild(css);
     var fb = document.createElement("button");
     fb.type = "button"; fb.id = "wz-rt-full"; fb.setAttribute("aria-label", "Agrandir la carte"); fb.textContent = "⤢";
@@ -83,6 +153,8 @@
   }
 
   function lineFallback(m, why) {
+    var d = distanceToEvent(ev);
+    status((why ? why + " " : "") + "À vol d'oiseau : " + fmtKm(d) + " (~" + fmtMin(minutesPour(d, m, false)) + " " + (m === "bike" ? "à vélo" : "à pied") + ").");
     var map = ensureItineraryMap(); if (!map) return;
     __itineraryMarkers.clearLayers();
     var ref = from || referencePoint();
@@ -91,8 +163,6 @@
     var line = L.polyline([[ref.lat, ref.lng], [ev.lat, ev.lng]], { color: MODES[m].color, weight: 3, dashArray: "6 6" }).addTo(__itineraryMarkers);
     map.fitBounds(line.getBounds(), { padding: [30, 30] });
     setTimeout(function () { if (__itineraryMap) __itineraryMap.invalidateSize(); }, 80);
-    var d = distanceToEvent(ev);
-    status((why ? why + " " : "") + "À vol d'oiseau : " + fmtKm(d) + " (~" + fmtMin(est(d, m)) + " " + (m === "bike" ? "à vélo" : "à pied") + ").");
   }
 
   function showLoc() { var b = el("wz-rt-loc"); if (b) b.hidden = !!from; }
@@ -118,22 +188,22 @@
     showLoc();
     if (!from) { lineFallback(m, "Active ta position pour voir le trajet exact."); return; }
     status("Calcul de l'itinéraire…");
-    var u = "https://routing.openstreetmap.de/" + MODES[m].srv + "/route/v1/driving/" + from.lng + "," + from.lat + ";" + ev.lng + "," + ev.lat + "?overview=full&geometries=geojson";
-    fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+    var e0 = ev;
+    route(ev, m, from).then(function (rt) {
       if (my !== token) return;
-      var rt = j && j.routes && j.routes[0];
-      if (!rt || !rt.geometry) throw new Error("none");
+      // la vitesse du serveur est celle d'une voiture sur certains profils : on recalcule le temps
+      // avec la distance réelle et le calcul unique (le même que sur la fiche)
+      var km = rt.km;
+      status(MODES[m].ico + " " + fmtKm(km) + " · ~" + fmtMin(minutesPour(km, m, true)) + (m === "bike" ? " à vélo" : " à pied"));
+      majFiche(e0);
       var map = ensureItineraryMap(); if (!map) return;
       __itineraryMarkers.clearLayers();
-      var ll = rt.geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+      var ll = rt.ll;
       L.marker([from.lat, from.lng], { icon: userLocationIcon() }).addTo(__itineraryMarkers);
       L.marker([ev.lat, ev.lng]).addTo(__itineraryMarkers);
       var line = L.polyline(ll, { color: MODES[m].color, weight: 4 }).addTo(__itineraryMarkers);
       map.fitBounds(line.getBounds(), { padding: [30, 30] });
       setTimeout(function () { if (__itineraryMap) __itineraryMap.invalidateSize(); }, 80);
-      // la vitesse du serveur est celle d'une voiture sur certains profils : on recalcule le temps avec la distance réelle
-      var km = rt.distance / 1000;
-      status(MODES[m].ico + " " + fmtKm(km) + " · ~" + fmtMin((km / MODES[m].speed) * 60) + (m === "bike" ? " à vélo" : " à pied"));
     }).catch(function () {
       if (my !== token) return;
       lineFallback(m, "Tracé indisponible pour le moment.");
@@ -144,6 +214,13 @@
     var e = allEvents().find(function (x) { return x.id === state.currentEventId; });
     if (!e || !e.lat || !e.lng) return;
     ev = e; buildUI();
+    var tr = el("wz-rt-transit");
+    if (tr) {
+      var ok = fiable(e); tr.hidden = !ok;
+      tr.href = !ok ? "#" : ANDROID ? lienAndroid(lienTransports(e)) : lienTransports(e);
+      // sur Android, le lien « intent » s'ouvre sans nouvel onglet (sinon un onglet vide peut rester derrière)
+      if (ANDROID) tr.removeAttribute("target"); else tr.target = "_blank";
+    }
     var modal = el("itinerary-modal"); modal.classList.remove("hidden");
     from = state.userPos || null;
     cur = "foot"; if (distanceToEvent(e) > 6) cur = "bike";
