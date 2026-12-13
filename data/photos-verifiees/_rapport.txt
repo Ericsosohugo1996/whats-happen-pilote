@@ -1,0 +1,201 @@
+Photos vérifiées des lieux touristiques — 2026-12-13 12:00 UTC
+TOTAL : 108 avec vraie photo / 84 sans (sur 192)
+
+Ramatuelle : 12 lieux touristiques avec vraie photo / 36 sans (sur 48)
+   ✗ Château Saint-Amé
+   ✓ Musée de l'Annonciade  ← Wikidata Q3329778 (à 6 m)
+   ✓ Citadelle de Saint-Tropez  ← Wikidata Q17347148 (à 14 m)
+   ✓ Musée d'Histoire Maritime de Saint-Tropez  ← Wikidata Q17347148 (à 0 m)
+   ✓ Château de la Moutte  ← Wikidata Q2971323 (à 24 m)
+   ✓ Musée de la gendarmerie et du cinéma  ← Wikidata Q29734225 (à 22 m)
+   ✓ Église Notre-Dame  ← Wikidata Q38381304 (à 1 m)
+   ✓ Église Notre-Dame-de-l'Assomption  ← Wikidata Q3580307 (à 1 m)
+   ✗ Jardin remarquable L'Hardy-Denonain
+   ✗ Chapelle Saint-André
+   ✓ Dolmen de la Briande  ← Wikidata Q28041446 (à 12 m)
+   ✗ Chapelle Sainte-Anne
+   ✓ Chapelle de la Miséricorde  ← Wikidata Q22916524 (à 31 m)
+   ✗ Église Saint-François-d'Assise
+   ✗ Château Pampelonne
+   ✗ Église Saint-Étienne-Saint-Sauveur
+   ✗ Villa Couadan
+   ✗ Chateau Voltera
+   ✗ Théâtre de Verdure
+   ✗ Église Saint-Laurent
+   ✓ Chapelle Notre-Dame de la Queste  ← Wikidata Q60347126 (à 9 m)
+   ✓ Place des Lices  ← Wikidata Q96399502 (à 8 m)
+   ✗ Maison des Papillons
+   ✗ Villa La Hune
+   ✗ Forum Constantin
+   ✗ Musée Sellier
+   ✗ Espace Archéologique
+   ✗ Espace Albert-Raphaël
+   ✗ Festival des Tragos
+   ✗ Porte Des Sarrazins
+   ✗ Moulin de Villevieille
+   ✗ Pardigon
+   ✗ Guérite napoléonienne
+   ✗ Salle Beausoleil
+   ✗ Sauveteurs en mer
+   ✗ Jean Moulin
+   ✗ Galeries Orlinski
+   ✗ Lawrence Jenkell
+   ✗ Batterie du Capon
+   ✗ Tour de l'Horloge
+   ✗ Oppidum de Montjean
+   ✗ Galerie 123
+   ✗ Oppidum de Maravieille
+   ✗ Abreuvoir
+   ✗ Plage de Pampelonne
+   ✓ Cap Camarat  ← Wikidata Q1034136 (même nom, à 5.4 km du centre)
+   ✗ Théâtre de verdure
+   ✗ Vignobles AOC
+
+Mamoudzou : 2 lieux touristiques avec vraie photo / 8 sans (sur 10)
+   ✗ Musée de Mayotte
+   ✓ Église Notre-Dame de Fatima  ← Wikidata Q24538892 (à 4 m)
+   ✓ Chapelle Saint-Michel  ← Wikidata Q24539060 (à 2 m)
+   ✗ Vestiges de l’ancienne usine sucrière d’Hajangoua
+   ✗ Canon
+   ✗ Four à Chaud
+   ✗ Savonnerie
+   ✗ Vestiges Usines sucrière
+   ✗ MuMa, Musée de Mayotte
+   ✗ Marché couvert de Mamoudzou
+
+Paris : 94 lieux touristiques avec vraie photo / 40 sans (sur 134)
+   ✗ Chateau de Sceaux, musée départemental
+   ✓ Domaine de Sceaux, Parc et Musée Départementaux  ← Wikidata Q3329858 (à 216 m)
+   ✓ Palais des Glaces  ← Wikidata Q3361114 (même nom, à 1.8 km du centre)
+   ✓ Palais Garnier  ← Wikidata Q187840 (même nom, à 2.3 km du centre)
+   ✓ Moulin Rouge  ← Wikidata Q151030 (même nom, à 3.4 km du centre)
+   ✓ Palais des Congrès de Paris  ← Wikidata Q1781591 (même nom, à 5.6 km du centre)
+   ✓ Palais des Sports  ← Wikidata Q2234305 (même nom, à 5.5 km du centre)
+   ✓ Théâtre de la Porte Saint-Martin  ← Wikidata Q609842 (même nom, à 1.4 km du centre)
+   ✓ Théâtre du Vieux-Colombier  ← Wikidata Q2711343 (même nom, à 1.7 km du centre)
+   ✗ Théâtre du Palais-Royal
+   ✗ Théâtre Fontaine
+   ✓ Maison de la Poésie  ← Wikidata Q3279724 (même nom, à 0.6 km du centre)
+   ✓ Théâtre du Marais  ← Wikidata Q376490 (même nom, à 1.2 km du centre)
+   ✓ Musée du Louvre  ← Wikidata Q19675 (même nom, à 1.3 km du centre)
+   ✓ Musée d'Orsay  ← Wikidata Q23402 (même nom, à 1.9 km du centre)
+   ✓ Centre Pompidou  ← Wikidata Q178065 (même nom, à 0.4 km du centre)
+   ✓ Musée du Quai Branly – Jacques Chirac  ← Wikidata Q167863 (même nom, à 4.0 km du centre)
+   ✓ Musée de l'Armée (Invalides)  ← Wikidata Q1996069 (à 43 m)
+   ✓ Petit Palais  ← Wikidata Q820892 (même nom, à 2.9 km du centre)
+   ✓ Musée de l'Orangerie  ← Wikidata Q726781 (même nom, à 2.3 km du centre)
+   ✓ Musée Rodin  ← Wikidata Q650519 (même nom, à 2.7 km du centre)
+   ✓ Musée Picasso  ← Wikidata Q743206 (même nom, à 0.8 km du centre)
+   ✓ Musée Marmottan Monet  ← Wikidata Q1327886 (même nom, à 6.2 km du centre)
+   ✓ Muséum National d'Histoire Naturelle  ← Wikidata Q838691 (même nom, à 1.6 km du centre)
+   ✓ Musée des Arts et Métiers  ← Wikidata Q1538826 (même nom, à 1.1 km du centre)
+   ✗ Institut du Monde Arabe
+   ✓ Catacombes de Paris  ← Wikidata Q28924 (même nom, à 2.9 km du centre)
+   ✓ Musée des Arts Décoratifs  ← Wikidata Q1319378 (même nom, à 1.5 km du centre)
+   ✓ Musée Carnavalet  ← Wikidata Q3162585 (même nom, à 0.7 km du centre)
+   ✓ Musée Cernuschi  ← Wikidata Q1667022 (même nom, à 3.9 km du centre)
+   ✗ Musée Cognacq-Jay
+   ✗ Musée national du Moyen Âge (Cluny)
+   ✓ Musée Jacquemart-André  ← Wikidata Q1165526 (même nom, à 3.7 km du centre)
+   ✓ Musée Guimet  ← Wikidata Q860994 (même nom, à 4.4 km du centre)
+   ✓ Musée de l'Homme  ← Wikidata Q670268 (même nom, à 4.8 km du centre)
+   ✓ Musée national de la Marine  ← Wikidata Q1286709 (même nom, à 4.8 km du centre)
+   ✓ Cité de l'Architecture et du Patrimoine  ← Wikidata Q537515 (même nom, à 4.7 km du centre)
+   ✓ Musée Grévin  ← Wikidata Q1265070 (même nom, à 1.8 km du centre)
+   ✓ Musée de la Musique  ← Wikidata Q1094302 (même nom, à 4.8 km du centre)
+   ✓ Musée national Gustave Moreau  ← Wikidata Q2296362 (même nom, à 2.7 km du centre)
+   ✓ Fondation Louis Vuitton  ← Wikidata Q3075489 (même nom, à 6.9 km du centre)
+   ✓ Palais de Tokyo  ← Wikidata Q1535247 (même nom, à 4.1 km du centre)
+   ✓ Musée d'Art Moderne de la Ville de Paris  ← Wikidata Q857276 (même nom, à 4.1 km du centre)
+   ✓ Musée Bourdelle  ← Wikidata Q2715373 (même nom, à 2.9 km du centre)
+   ✓ Musée Maillol  ← Wikidata Q946883 (même nom, à 2.0 km du centre)
+   ✓ Maison de Victor Hugo  ← Wikidata Q2599177 (même nom, à 1.0 km du centre)
+   ✓ Maison de Balzac  ← Wikidata Q547789 (même nom, à 5.2 km du centre)
+   ✓ Musée Nissim de Camondo  ← Wikidata Q1954498 (même nom, à 3.8 km du centre)
+   ✗ Cité des Sciences et de l'Industrie
+   ✓ Palais de la Découverte  ← Wikidata Q614450 (même nom, à 3.2 km du centre)
+   ✓ Musée national Eugène Delacroix  ← Wikidata Q1782606 (même nom, à 1.2 km du centre)
+   ✓ Musée Yves Saint Laurent Paris  ← Wikidata Q43688220 (même nom, à 4.0 km du centre)
+   ✓ Musée Zadkine  ← Wikidata Q2613771 (même nom, à 2.0 km du centre)
+   ✓ Musée de Montmartre  ← Wikidata Q2919066 (même nom, à 3.6 km du centre)
+   ✓ Musée d'Art et d'Histoire du Judaïsme  ← Wikidata Q977732 (même nom, à 0.5 km du centre)
+   ✓ Musée de la Chasse et de la Nature  ← Wikidata Q1128657 (même nom, à 0.7 km du centre)
+   ✓ Musée de la Vie Romantique  ← Wikidata Q2714932 (même nom, à 3.0 km du centre)
+   ✓ Musée Baccarat  ← Wikidata Q2992085 (même nom, à 4.5 km du centre)
+   ✓ Musée de la Magie  ← Wikidata Q3329918 (même nom, à 0.8 km du centre)
+   ✓ Musée Édith Piaf  ← Wikidata Q3055415 (même nom, à 2.4 km du centre)
+   ✗ Musée Curie
+   ✓ Musée Pasteur  ← Wikidata Q2255375 (même nom, à 3.5 km du centre)
+   ✓ Musée de l'Éventail  ← Wikidata Q3329860 (même nom, à 1.4 km du centre)
+   ✓ Musée du Parfum Fragonard  ← Wikidata Q4820646 (à 19 m)
+   ✗ Musée en Herbe
+   ✓ Musée des Égouts de Paris  ← Wikidata Q2654419 (même nom, à 3.7 km du centre)
+   ✓ Musée du Vin  ← Wikidata Q2561076 (même nom, à 4.9 km du centre)
+   ✓ Mémorial de la Shoah  ← Wikidata Q479218 (même nom, à 0.4 km du centre)
+   ✗ Galerie nationale du Jeu de Paume
+   ✓ Maison Européenne de la Photographie  ← Wikidata Q3100297 (même nom, à 0.5 km du centre)
+   ✗ Cité nationale de l'histoire de l'immigration
+   ✗ Musée des Arts Forains
+   ✓ Fondation Cartier pour l'Art Contemporain  ← Wikidata Q1284688 (même nom, à 1.3 km du centre)
+   ✓ Tour Jean-sans-Peur  ← Wikidata Q3533101 (même nom, à 0.9 km du centre)
+   ✗ Musée Carnavalet — Crypte archéologique Notre-Dame
+   ✓ Musée Adam Mickiewicz (Bibliothèque Polonaise)  ← Wikimedia Commons (photo à 31 m, nom vérifié)
+   ✓ Musée Librairie du Compagnonnage  ← Wikidata Q3329030 (même nom, à 1.3 km du centre)
+   ✗ Art Ludique — Le Musée
+   ✓ Bibliothèque-Musée de l'Opéra  ← Wikidata Q2717848 (même nom, à 2.3 km du centre)
+   ✗ Espace Dalí
+   ✓ Fondation Henri Cartier-Bresson  ← Wikidata Q60964146 (même nom, à 0.9 km du centre)
+   ✓ Maison Gainsbourg  ← Wikidata Q59680518 (même nom, à 1.5 km du centre)
+   ✓ Musée de la Franc-Maçonnerie  ← Wikidata Q2597719 (même nom, à 2.1 km du centre)
+   ✗ Musée du 11 Conti — Monnaie de Paris
+   ✗ Musée de la Sculpture en Plein Air
+   ✓ Musée national de la Légion d'Honneur  ← Wikidata Q3329915 (même nom, à 2.1 km du centre)
+   ✓ Musée Clemenceau  ← Wikidata Q3329119 (même nom, à 4.9 km du centre)
+   ✗ Palais Galliera — Musée de la Mode
+   ✓ Pavillon de l'Arsenal  ← Wikidata Q2000339 (même nom, à 1.0 km du centre)
+   ✓ Musée de l'Ordre de la Libération  ← Wikidata Q2920606 (même nom, à 3.0 km du centre)
+   ✓ Galeries Nationales du Grand Palais  ← Wikidata Q3094695 (même nom, à 3.2 km du centre)
+   ✓ Musée d'Ennery  ← Wikidata Q1579504 (même nom, à 5.4 km du centre)
+   ✓ Musée de Minéralogie  ← Wikidata Q3330098 (même nom, à 1.5 km du centre)
+   ✓ Musée d'Histoire de la Médecine  ← Wikidata Q3329671 (même nom, à 1.0 km du centre)
+   ✗ Musée Pierre Cardin
+   ✓ Musée Adzak  ← Wikidata Q3329038 (même nom, à 4.0 km du centre)
+   ✓ Musée du Luxembourg  ← Wikidata Q3230330 (à 284 m)
+   ✗ Cabinet des Médailles (BnF)
+   ✗ Musée des Archives Nationales
+   ✓ Musée de la Contrefaçon  ← Wikidata Q2449709 (même nom, à 5.7 km du centre)
+   ✗ Musée de la Cinémathèque Française
+   ✓ Musée des Collections Historiques de la Préfecture de Police  ← Wikidata Q642825 (même nom, à 0.8 km du centre)
+   ✓ Musée des Plans-Reliefs  ← Wikidata Q2915606 (même nom, à 2.9 km du centre)
+   ✓ Musée du Barreau de Paris  ← Wikidata Q6402206 (même nom, à 1.0 km du centre)
+   ✗ Musée du Général Leclerc et Musée Jean Moulin
+   ✓ Musée du Service de Santé des Armées  ← Wikidata Q3330482 (même nom, à 1.9 km du centre)
+   ✗ Musée Édouard Branly
+   ✓ Mundolingua  ← Wikidata Q24931083 (même nom, à 1.5 km du centre)
+   ✗ Musée d'Art Naïf Max Fourny
+   ✗ Musée du Fumeur
+   ✗ Théâtre-Musée des Capucines
+   ✓ Fondation Custodia  ← Wikidata Q3075420 (même nom, à 2.4 km du centre)
+   ✗ Musée de la Poste
+   ✓ Maison d'Auguste Comte  ← Wikidata Q6737052 (même nom, à 1.1 km du centre)
+   ✗ Maison La Roche (Fondation Le Corbusier)
+   ✓ Musée Bible et Terre Sainte  ← Wikidata Q3056566 (même nom, à 1.9 km du centre)
+   ✓ Galerie des Gobelins  ← Wikidata Q732312 (à 109 m)
+   ✗ Musée d'Art Dentaire Pierre Fauchard
+   ✗ Musée des Lunettes et Lorgnettes Pierre Marly
+   ✓ Musée du Service des Objets Trouvés  ← Wikidata Q6943613 (même nom, à 4.7 km du centre)
+   ✓ Musée Moissan  ← Wikidata Q3329289 (même nom, à 1.9 km du centre)
+   ✗ Petit Musée de l'Argenterie
+   ✓ Salle des Traditions de la Garde Républicaine  ← Wikidata Q3469923 (même nom, à 1.0 km du centre)
+   ✗ Tenniseum
+   ✗ Siège de l'UNESCO
+   ✗ Espace Fondation EDF
+   ✗ Fondation Jean Dubuffet
+   ✗ Institut Tessin
+   ✓ Musée Valentin Haüy  ← Wikidata Q3450222 (à 485 m)
+   ✗ Musée des Moulages Dermatologiques
+   ✓ Tour Eiffel  ← Wikidata Q243 (même nom, à 4.2 km du centre)
+   ✗ Arc de Triomphe
+   ✗ Notre-Dame de Paris
+   ✓ Musée du Louvre  ← Wikidata Q19675 (même nom, à 1.3 km du centre)
+
