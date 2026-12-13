@@ -54,6 +54,7 @@ async function getJson(url, opts, host, gap) {
 const wm = (params) => getJson(COMMONS + "?" + params + "&format=json&formatversion=2&maxlag=5", null, "commons", 250);
 const wd = (params) => getJson(WIKIDATA + "?" + params + "&format=json&formatversion=2&maxlag=5", null, "wikidata", 250);
 const sparql = (q) => getJson(SPARQL + "?format=json&query=" + encodeURIComponent(q), { headers: { "User-Agent": UA, Accept: "application/sparql-results+json" }, signal: AbortSignal.timeout(25000) }, "sparql", 1100);
+let WD_DOWN = false;   // Wikidata en erreur pendant ce lieu : ne pas le marquer « rien trouvé »
 let LOG = [];   // journal détaillé du lieu en cours (affiché dans le journal du robot)
 const note = (s) => LOG.push(s);
 
@@ -147,10 +148,12 @@ function typeHit(title, cw) {
 // ou le seul mot distinctif d'un nom qui n'a que lui (« Dolmen de la Briande »… avec « dolmen » : type présent)
 function nameOk(place, cityName, text, opts) {
   opts = opts || {};
+  // un élément Wikidata qui est une rue, une station, une école, un cinéma… n'est pas le lieu (« rue Valentin-Haüy »)
+  if (opts.entity) { const k = R.fold(text).match(/^(rue|avenue|boulevard|impasse|allee|quai|station|arret|gare|lycee|ecole|college|cinema)\b/); if (k && !R.fold(place.title).startsWith(k[1])) return false; }
   const pw = R.words(place.title, cityName, CITY_WORDS), cw = textWords(text, opts.file);
   const h = hits(pw, cw), ty = typeHit(place.title, cw);
   if (pw.length) {
-    if (h >= 2 || (h >= 1 && pw.length === 1 && (ty || opts.entity)) || (h >= 1 && pw.length === 2 && ty)) return true;
+    if (h >= 2 || (h >= 1 && pw.length === 1 && (ty || (opts.entity && opts.dist != null && opts.dist <= 150))) || (h >= 1 && pw.length === 2 && ty)) return true;
     return h >= 1 && ty && opts.entity;   // élément Wikidata : 1 mot + le type suffit
   }
   // nom sans mot distinctif (« Église Notre-Dame ») : seulement l'image officielle d'un élément Wikidata
@@ -228,7 +231,10 @@ async function viaWikidataGeo(place, cityName, radiusKm) {
 }
 // Wikidata : recherche par le nom, pour les lieux sans position précise (lieux de la fiche ville)
 async function viaWikidataName(place, city) {
-  const j = await wd("action=wbsearchentities&language=fr&uselang=fr&type=item&limit=8&search=" + encodeURIComponent(place.title));
+  const q = "action=wbsearchentities&language=fr&uselang=fr&type=item&limit=8&search=" + encodeURIComponent(place.title);
+  let j = await wd(q);
+  if (!j || j.error || !(j.search || []).length) { note("Wikidata par le nom : réponse vide" + (j && j.error ? " (" + j.error.code + ")" : "") + ", nouvel essai"); await sleep(4000); j = await wd(q); }
+  if (j && j.error) { WD_DOWN = true; note("  erreur Wikidata " + j.error.code); }
   const ids = ((j && j.search) || []).map((s) => s.id);
   note("Wikidata par le nom : " + ids.length + " résultat(s)" + (j ? "" : " (pas de réponse)"));
   if (!ids.length) return null;
@@ -300,8 +306,8 @@ async function osmTags(places) {
   const parts = Object.keys(ids).filter((k) => ids[k].length).map((k) => k + "(id:" + ids[k].join(",") + ");");
   if (!parts.length) return {};
   const body = "data=" + encodeURIComponent("[out:json][timeout:90];(" + parts.join("") + ");out tags;");
-  for (const ep of OVERPASS) {
-    await polite("overpass", 5000);
+  for (let tour = 0; tour < 3; tour++) for (const ep of OVERPASS) {
+    await polite("overpass", tour ? 30000 : 5000);
     try {
       const r = await fetch(ep, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(120000) });
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -311,7 +317,8 @@ async function osmTags(places) {
       return out;
     } catch (e) { console.log("   Overpass " + ep.split("/")[2] + " indisponible :", e.message); }
   }
-  return {};
+  console.log("   OpenStreetMap indisponible : ses lieux seront réessayés au prochain passage");
+  return null;
 }
 
 // ---------- une ville ----------
@@ -322,6 +329,7 @@ async function doCity(key, city) {
   const all = dataPlaces(key).concat(CODE.filter((p) => p.city === key), LANDMARKS.filter((p) => p.city === key));
   const seen = new Set(), places = all.filter((p) => R.isTourist(p) && !seen.has(p.id) && seen.add(p.id));
   const tags = await osmTags(places.filter((p) => !old.items[p.id]));
+  const osmDown = tags === null;
   const items = Object.assign({}, old.items), miss = Object.assign({}, old.miss);
   let tried = 0;
   for (const p of places) {
@@ -329,10 +337,10 @@ async function doCity(key, city) {
     if (miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS) continue;
     if (TIME_UP()) break;
     tried++;
-    let r = null; LOG = []; const t0 = Date.now();
+    let r = null; LOG = []; WD_DOWN = false; const t0 = Date.now();
     try {
       const large = R.isLarge(p.title) || p.approx;
-      if (!r && !p.noGeo) r = await viaOsm(p, tags[p.id], city.name);
+      if (!r && !p.noGeo) r = await viaOsm(p, tags && tags[p.id], city.name);
       if (!r && (p.approx || p.noGeo)) r = await viaWikidataName(p, city);
       if (!r && !p.noGeo) r = await viaWikidataGeo(p, city.name, p.approx ? 0.5 : large ? 0.3 : 0.15);
       if (!r && !p.noGeo) r = await viaCommonsGeo(p, city.name, large ? 300 : 100);
@@ -341,7 +349,7 @@ async function doCity(key, city) {
     } catch (e) { console.log("   erreur pour", p.title, ":", e.message); continue; }
     console.log("   " + (r ? "✓ " : "✗ ") + p.title + " — " + (r ? r.how + " « " + r.file + " »" : "rien") + " (" + Math.round((Date.now() - t0) / 1000) + " s)" + (LOG.length ? "\n        " + LOG.join("\n        ") : ""));
     if (r) { delete r.objet; items[p.id] = Object.assign(r, { titre: p.title, lat: p.lat, lng: p.lng, vu: TODAY }); delete miss[p.id]; }
-    else miss[p.id] = TODAY;
+    else if (!(osmDown && /^osm-place-/.test(p.id)) && !WD_DOWN) miss[p.id] = TODAY;
   }
   // contrôle : une même photo pour deux lieux différents → on la garde seulement pour le même site
   const byFile = {};

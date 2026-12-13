@@ -16,7 +16,7 @@ on:
   # ESSAI (à retirer avant la fusion dans main) : lancé sur la branche de travail, pour Ramatuelle, Mamoudzou et Paris
   push:
     branches: [claude/charming-pascal-mzxld2]
-    paths: [photos-verifiees.js, photo-regles.js, .github/workflows/photos-verifiees.yml]
+    paths: [photos-verifiees.js, photo-regles.js, photos-refusees.json, .github/workflows/photos-verifiees.yml]
   # Toute la France par lots : DÉSACTIVÉ tant qu'Eric n'a pas validé (retirer le « # » des 2 lignes ci-dessous)
   # schedule:
   #   - cron: "17 2 * * *"
