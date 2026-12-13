@@ -1,19 +1,19 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-13",
- "genere": "2026-12-13T15:13:01.803Z",
+ "genere": "2026-12-13T15:42:22.901Z",
  "ok": true,
  "total": {
   "lieux": 1538,
-  "vraiePhoto": 287,
-  "vraiePhotoVerifiee": 95,
+  "vraiePhoto": 302,
+  "vraiePhotoVerifiee": 110,
   "vraiePhotoOrigine": 192,
-  "dessin": 1251,
+  "dessin": 1236,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
  "alertes": [],
- "photosVerifieesTestees": 95,
+ "photosVerifieesTestees": 110,
  "photosCassees": [],
  "villes": {
   "agen": {
@@ -1633,21 +1633,21 @@
   "ram": {
    "nom": "Ramatuelle",
    "lieux": 102,
-   "vraiePhoto": 22,
-   "vraiePhotoVerifiee": 22,
+   "vraiePhoto": 37,
+   "vraiePhotoVerifiee": 37,
    "vraiePhotoOrigine": 0,
-   "dessin": 80,
+   "dessin": 65,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 45,
-     "vraiePhoto": 10,
-     "dessin": 35
+     "vraiePhoto": 17,
+     "dessin": 28
     },
     "Nature, parcs et points de vue": {
      "lieux": 4,
-     "vraiePhoto": 2,
-     "dessin": 2
+     "vraiePhoto": 4,
+     "dessin": 0
     },
     "Places et lieux emblématiques": {
      "lieux": 1,
@@ -1656,8 +1656,8 @@
     },
     "Plages et baignade": {
      "lieux": 52,
-     "vraiePhoto": 9,
-     "dessin": 43
+     "vraiePhoto": 15,
+     "dessin": 37
     }
    }
   },
