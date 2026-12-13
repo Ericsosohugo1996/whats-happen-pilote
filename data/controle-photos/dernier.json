@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-13",
- "genere": "2026-12-13T23:02:54.413Z",
+ "genere": "2026-12-13T23:14:17.523Z",
  "ok": true,
  "total": {
-  "lieux": 1640,
-  "vraiePhoto": 461,
-  "vraiePhotoVerifiee": 269,
+  "lieux": 1730,
+  "vraiePhoto": 510,
+  "vraiePhotoVerifiee": 318,
   "vraiePhotoOrigine": 192,
-  "dessin": 1179,
+  "dessin": 1220,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1230,27 +1230,32 @@
   },
   "marseille": {
    "nom": "Marseille",
-   "lieux": 31,
-   "vraiePhoto": 0,
-   "vraiePhotoVerifiee": 0,
+   "lieux": 121,
+   "vraiePhoto": 49,
+   "vraiePhotoVerifiee": 49,
    "vraiePhotoOrigine": 0,
-   "dessin": 31,
+   "dessin": 72,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 29,
-     "vraiePhoto": 0,
-     "dessin": 29
+     "vraiePhoto": 14,
+     "dessin": 15
     },
     "Nature, parcs et points de vue": {
      "lieux": 1,
-     "vraiePhoto": 0,
-     "dessin": 1
+     "vraiePhoto": 1,
+     "dessin": 0
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
-     "vraiePhoto": 0,
-     "dessin": 1
+     "lieux": 88,
+     "vraiePhoto": 31,
+     "dessin": 57
+    },
+    "Plages et baignade": {
+     "lieux": 3,
+     "vraiePhoto": 3,
+     "dessin": 0
     }
    }
   },
