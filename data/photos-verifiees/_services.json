@@ -1,45 +1,37 @@
 {
- "date": "2026-12-13T15:00:07.255Z",
+ "date": "2026-12-13T15:03:03.996Z",
  "delaiS": 10,
  "services": {
-  "overpass": {
-   "requetes": 18,
-   "ms": 189462,
-   "delaisDepasses": 0,
-   "erreurs": 5,
-   "maxMs": 60001,
-   "coupe": 2
-  },
   "sparql": {
-   "requetes": 14,
-   "ms": 89946,
-   "delaisDepasses": 6,
+   "requetes": 23,
+   "ms": 2937,
+   "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 10002,
-   "coupe": 81
+   "maxMs": 358,
+   "coupe": 0
   },
   "commons": {
-   "requetes": 56,
-   "ms": 71714,
+   "requetes": 31,
+   "ms": 15538,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 3256,
+   "maxMs": 1457,
    "coupe": 0
   },
   "wpfr": {
-   "requetes": 1,
-   "ms": 641,
+   "requetes": 2,
+   "ms": 154,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 641,
+   "maxMs": 109,
    "coupe": 0
   },
   "pop": {
-   "requetes": 33,
-   "ms": 13161,
+   "requetes": 12,
+   "ms": 8060,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 1048,
+   "maxMs": 2554,
    "coupe": 0
   }
  }
