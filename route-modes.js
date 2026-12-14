@@ -104,14 +104,23 @@
     return t.slice(0, 200);
   }
   function coords(e) { return (+e.lat).toFixed(6) + "," + (+e.lng).toFixed(6); }
-  function lienGoogle(e) {   // site / appli Google Maps (Android, ordinateur, repli iPhone)
-    var d = destination(e);
-    return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(d || coords(e)) + "&travelmode=transit";
+  // Point de départ (15 déc. 2026) : la position de l'utilisateur, SEULEMENT si Whazup la connaît déjà (géolocalisation
+  // acceptée). Sinon, rien : Plans et Google Maps gardent leur comportement habituel.
+  function depart() {
+    var u = typeof state !== "undefined" && state && state.userPos; if (!u) return null;
+    var la = +u.lat, ln = +u.lng;
+    if (!isFinite(la) || !isFinite(ln) || (!la && !ln) || Math.abs(la) > 90 || Math.abs(ln) > 180) return null;
+    return la.toFixed(6) + "," + ln.toFixed(6);
+  }
+  function lienGoogle(e) {   // site / appli Google Maps (Android, ordinateur, iPhone)
+    var d = destination(e), o = depart();
+    return "https://www.google.com/maps/dir/?api=1" + (o ? "&origin=" + o : "") + "&destination=" + encodeURIComponent(d || coords(e)) + "&travelmode=transit";
   }
   // Plans (Apple), présent sur tous les iPhone : dirflg=r = transports en commun ; sll = près du lieu.
   function lienPlans(e) {
     var d = destination(e);
-    return "https://maps.apple.com/?daddr=" + encodeURIComponent(d || coords(e)) + "&sll=" + coords(e) + "&dirflg=r";
+    var o = depart();
+    return "https://maps.apple.com/?" + (o ? "saddr=" + o + "&" : "") + "daddr=" + encodeURIComponent(d || coords(e)) + "&sll=" + coords(e) + "&dirflg=r";
   }
   // Android (navigateur ou appli Whazup) : on demande directement l'appli Google Maps ;
   // si elle n'est pas installée, le téléphone ouvre le même itinéraire sur le site Google Maps.
@@ -214,7 +223,7 @@
     if (b) { b.disabled = true; b.textContent = "📍 Localisation…"; }
     navigator.geolocation.getCurrentPosition(function (p) {
       state.userPos = { lat: p.coords.latitude, lng: p.coords.longitude };
-      from = state.userPos;
+      from = state.userPos; liens();
       if (b) { b.disabled = false; b.textContent = "📍 Me localiser"; }
       select(cur);
     }, function (err) {
@@ -252,16 +261,21 @@
     });
   }
 
+  // liens « Transports en commun » (refaits quand la position arrive : le départ s'y ajoute)
+  function liens() {
+    var e = ev, tr = el("wz-rt-transit"); if (!e || !tr) return;
+    var ok = fiable(e); tr.hidden = !ok;
+    tr.href = !ok ? "#" : ANDROID ? lienAndroid(lienGoogle(e)) : lienGoogle(e);
+    var pl = document.querySelector('#wz-rt-tc [data-tc="plans"]'); if (pl && ok) pl.href = lienPlans(e);
+    var gg = document.querySelector('#wz-rt-tc [data-tc="google"]'); if (gg && ok) gg.href = lienGoogle(e);
+  }
   window.__wzOpenRoute = function () {
     var e = allEvents().find(function (x) { return x.id === state.currentEventId; });
     if (!e || !e.lat || !e.lng) return;
     ev = e; buildUI();
     var tr = el("wz-rt-transit");
     if (tr) {
-      var ok = fiable(e); tr.hidden = !ok;
-      tr.href = !ok ? "#" : ANDROID ? lienAndroid(lienGoogle(e)) : lienGoogle(e);
-      var pl = document.querySelector('#wz-rt-tc [data-tc="plans"]'); if (pl && ok) pl.href = lienPlans(e);
-      var gg = document.querySelector('#wz-rt-tc [data-tc="google"]'); if (gg && ok) gg.href = lienGoogle(e);
+      liens();
       el("wz-rt-tc").hidden = true; el("wz-rt-tc-aide").hidden = true;
       // sur Android, le lien « intent » s'ouvre sans nouvel onglet (sinon un onglet vide peut rester derrière)
       if (ANDROID) tr.removeAttribute("target"); else tr.target = "_blank";
@@ -277,7 +291,7 @@
     if (!navigator.geolocation) { go(); return; }
     navigator.geolocation.getCurrentPosition(function (p) {
       state.userPos = { lat: p.coords.latitude, lng: p.coords.longitude };
-      from = state.userPos; go();
+      from = state.userPos; liens(); go();
     }, function () { go(); }, { timeout: 8000 });
   };
 })();
