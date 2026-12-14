@@ -2884,6 +2884,20 @@
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
+  "dt-place-121e741a-f57c-3b8d-948e-58cb8c323c41": {
+   "file": "Rouffach rLefèbvre 17c.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Rouffach_rLef%C3%A8bvre_17c.JPG/960px-Rouffach_rLef%C3%A8bvre_17c.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rouffach_rLef%C3%A8bvre_17c.JPG",
+   "auteur": "© Ralph Hammann - Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Maison, 17 rue du Maréchal-Lefebvre (Rouffach) » (commune : Rouffach)",
+   "titre": "Monument du Maréchal Lefèbvre",
+   "lat": 47.956969296518,
+   "lng": 7.29950845241547,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
   "dt-place-9fcdc0ca-7aea-3885-8df5-0b44f142b153": {
    "file": "Maison du Parc-Munster.JPG",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Maison_du_Parc-Munster.JPG/960px-Maison_du_Parc-Munster.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2989,9 +3003,7 @@
   "dt-place-5b09a39b-956c-363d-8fd6-c552df7e6d17": "2026-12-14"
  },
  "douteux": {},
- "essais": {
-  "dt-place-121e741a-f57c-3b8d-948e-58cb8c323c41": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
