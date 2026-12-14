@@ -188,6 +188,8 @@ function nameOk(place, cityName, text, opts) {
   opts = opts || {};
   // un élément Wikidata qui est une rue, une station, une école, un cinéma… n'est pas le lieu (« rue Valentin-Haüy »)
   if (opts.entity) { const k = R.fold(text).match(/^(rue|avenue|boulevard|impasse|allee|quai|station|arret|gare|lycee|ecole|college|cinema)\b/); if (k && !R.fold(place.title).startsWith(k[1])) return false; }
+  // « Vue depuis les jardins de la Berbie », « View from the Palais de Tokyo » : vue prise DEPUIS le lieu, qui ne le montre pas (14 déc. 2026)
+  if (opts.file && /\b(vue|vues|view|views|panorama|blick) (depuis|prise depuis|from|von|vom)\b/.test(R.fold(text))) return false;
   const pw = R.words(place.title, cityName, CITY_WORDS), cw = textWords(text, opts.file);
   const h = hits(pw, cw), ty = typeHit(place.title, cw);
   if (pw.length) {
@@ -355,6 +357,7 @@ function pickFiles(pages, place, cityName, needName, evidence, src) {
     const f = meta(infoOf(pg.title, ii), pg); if (!f || badFile(f) || wdBad(f, place, cityName) || refused(f.file, place.title)) continue;
     if (!strictGate(f, place, evidence, src || "Commons")) continue;
     const t = R.fold(f.file), cw = textWords(f.file + " " + f.objet, true);
+    if (/\b(vue|vues|view|views|panorama|blick) (depuis|prise depuis|from|von|vom)\b/.test(t)) continue;   // vue prise depuis le lieu
     const named = hits(R.words(place.title, cityName, CITY_WORDS), cw) > 0 || typeHit(place.title, cw);
     if (needName && !named) continue;
     const sc = (FACADE.test(t) ? 0 : 2) + (named ? 0 : 1) + (pg.index || 0) / 100;
@@ -1002,7 +1005,7 @@ async function doCity(key, city) {
   const osmDown = tags0 === null;
   const tags = Object.assign({}, tags0 || {}, ess.tags);
   // OpenStreetMap autour : étiquettes wikidata / wikimedia_commons / image des lieux encore sans photo (même nom, tout près)
-  const sansOsm = places.filter((p) => !items[p.id] && p.lat != null && !p.noGeo && !p.approx && !/^osm-place-/.test(p.id) && !(tags[p.id] && (tags[p.id].wikimedia_commons || tags[p.id].image)));
+  const sansOsm = places.filter((p) => !old.items[p.id] && p.lat != null && !p.noGeo && !p.approx && !/^osm-place-/.test(p.id) && !(tags[p.id] && (tags[p.id].wikimedia_commons || tags[p.id].image)));
   const OSM_LIEN = {};
   if (sansOsm.length && !TIME_UP()) {
     const osm = await osmAutour(city, sansOsm); let n = 0;
