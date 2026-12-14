@@ -9306,8 +9306,10 @@ function openDetail(id){
   document.getElementById("detail-place").textContent = ev.place;
 document.getElementById("detail-distance").textContent = window.__wzDistLine ? window.__wzDistLine(ev) : "🚶 " + walkMinutes(distanceToEvent(ev)) + " min à pied";
   const detailPriceEl = document.getElementById("detail-price");
-  detailPriceEl.textContent = ev.price;
-  const detailPriceType = eventPriceType(ev);
+  // prix d'une billetterie qui contredit les montants cités dans la description : affichage corrigé (prix-coherent.js)
+  const prixFiche = typeof window.wzPrixFiche === "function" ? window.wzPrixFiche(ev) : null;
+  detailPriceEl.textContent = prixFiche ? prixFiche.texte : ev.price;
+  const detailPriceType = prixFiche ? prixFiche.type : eventPriceType(ev);
   detailPriceEl.className = "price-badge " + (detailPriceType === "free" ? "free" : detailPriceType === "inscription" ? "inscr" : "paid");  
   document.getElementById("detail-desc").textContent = ev.description;
  
