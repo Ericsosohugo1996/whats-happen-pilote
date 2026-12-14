@@ -16,7 +16,8 @@
    "titre": "Église Notre-Dame de Fatima",
    "lat": -12.779893,
    "lng": 45.231024,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-way-754912236": {
    "file": "La chapelle St Michel (Dzaoudzi, Mayotte) (34664500772).jpg",
@@ -31,7 +32,8 @@
    "titre": "Chapelle Saint-Michel",
    "lat": -12.781072,
    "lng": 45.25516,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "ess-wd-Q31996210": {
    "file": "Plage de Grand Moya .jpg",
@@ -78,7 +80,7 @@
    "lat": -12.770526,
    "lng": 45.288332,
    "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
+   "groupe": "Nature, parcs et points de vue"
   },
   "osm-place-node-5312406000": {
    "file": "Le musée de Mayotte (34791526485).jpg",
@@ -112,21 +114,21 @@
   }
  },
  "miss": {
-  "ess-wd-Q31959974": "2026-12-13",
-  "ess-wd-Q31960143": "2026-12-13",
-  "ess-wd-Q31996199": "2026-12-13",
-  "ess-wd-Q49322603": "2026-12-13",
-  "ess-wd-Q31960076": "2026-12-13",
-  "ess-wd-Q31959980": "2026-12-13",
-  "ess-wd-Q49322621": "2026-12-13",
-  "ess-wd-Q31996176": "2026-12-13",
-  "ess-wd-Q31960028": "2026-12-13",
-  "osm-place-way-248437570": "2026-12-13",
-  "osm-place-node-4993163186": "2026-12-13",
-  "osm-place-node-8043979614": "2026-12-13",
-  "osm-place-node-8043979615": "2026-12-13",
-  "osm-place-node-8043979638": "2026-12-13",
-  "musee14-mamoudzou-2": "2026-12-13"
+  "ess-wd-Q31996199": "2026-12-14",
+  "ess-wd-Q31959974": "2026-12-14",
+  "ess-wd-Q31959980": "2026-12-14",
+  "ess-wd-Q31960028": "2026-12-14",
+  "ess-wd-Q31960076": "2026-12-14",
+  "ess-wd-Q31960143": "2026-12-14",
+  "ess-wd-Q49322603": "2026-12-14",
+  "ess-wd-Q49322621": "2026-12-14",
+  "ess-wd-Q31996176": "2026-12-14",
+  "osm-place-node-4993163186": "2026-12-14",
+  "osm-place-node-8043979614": "2026-12-14",
+  "musee14-mamoudzou-2": "2026-12-14",
+  "osm-place-node-8043979615": "2026-12-14",
+  "osm-place-way-248437570": "2026-12-14",
+  "osm-place-node-8043979638": "2026-12-14"
  },
  "douteux": {
   "osm-place-node-4993163186": {
@@ -161,5 +163,22 @@
   }
  },
  "essais": {},
- "reessaye": "sources-v3b"
+ "reessaye": "sources-osm-idf",
+ "prioVu": {
+  "ess-wd-Q31996199": "2026-12-14",
+  "ess-wd-Q31959974": "2026-12-14",
+  "ess-wd-Q31959980": "2026-12-14",
+  "ess-wd-Q31960028": "2026-12-14",
+  "ess-wd-Q31960076": "2026-12-14",
+  "ess-wd-Q31960143": "2026-12-14",
+  "ess-wd-Q49322603": "2026-12-14",
+  "ess-wd-Q49322621": "2026-12-14",
+  "ess-wd-Q31996176": "2026-12-14",
+  "osm-place-node-4993163186": "2026-12-14",
+  "osm-place-node-8043979614": "2026-12-14",
+  "musee14-mamoudzou-2": "2026-12-14",
+  "osm-place-node-8043979615": "2026-12-14",
+  "osm-place-way-248437570": "2026-12-14",
+  "osm-place-node-8043979638": "2026-12-14"
+ }
 }
