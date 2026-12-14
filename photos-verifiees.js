@@ -971,7 +971,7 @@ async function osmAutour(city, places) {
 }
 function osmPareil(p, osm) {
   if (!osm) return null;
-  if (/^ess-/.test(p.id)) return osm.byId[p.id] || null;   // lieu essentiel : c'est déjà un objet OSM, on relit ses étiquettes complètes
+  if (/^ess-/.test(p.id)) { const o = osm.byId[p.id]; return o ? Object.assign({ d: Math.round(haversineM(p.lat, p.lng, o.lat, o.lng)) }, o) : null; }   // lieu essentiel : c'est déjà un objet OSM, on relit ses étiquettes complètes
   let best = null;
   for (const o of osm.list) {
     const exact = R.fold(o.name) === R.fold(p.title) || (o.tags.name && R.fold(o.tags.name) === R.fold(p.title));
