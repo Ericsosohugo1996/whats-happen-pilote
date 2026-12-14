@@ -1,39 +1,151 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 08:16 UTC
-Ce passage : 9 avec vraie photo / 12 sans (sur 21)
+Photos vérifiées des lieux touristiques — 2026-12-14 08:20 UTC
+Ce passage : 31 avec vraie photo / 71 sans (sur 102)
 
-Agen : 9 lieux touristiques avec vraie photo / 12 sans (sur 21)
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   · Monuments et musées : 9 avec vraie photo / 11 sans
-   ✗ place Armand-Fallières  [Places et lieux emblématiques]
-   ✓ passerelle suspendue d'Agen  [Monuments et musées]  ← Catégorie Commons « Passerelle du Passage-d'Agen »
-   ✗ pont de pierre  [Monuments et musées]
-   ✓ fontaine à Agen  [Monuments et musées]  ← Wikipédia (fr) « Fontaine (Agen, 4 rue Lomet) » → photo principale
-   ✗ cathédrale Saint-Étienne d'Agen  [Monuments et musées]
-   ✗ Château Sauvagnères  [Monuments et musées]
-   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts d'Agen » → photo principale
-   ✗ Eglise Notre Dame de Cabalsaut  [Monuments et musées]
-   ✓ Eglise Saint-Jean-de-Balerme  [Monuments et musées]  ← Monument historique IA47001479 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame des Jacobins  [Monuments et musées]  ← Monument historique PA00084039 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame du Bourg  [Monuments et musées]  ← Monument historique PA00084036 (base Mérimée) → photo libre de Commons
-   ✓ Manoir de Prades  [Monuments et musées]  ← Catégorie Commons « Manoir de Prades » (commune : Lafox)
-   ✓ Eglise Sainte-Foy-de-Jérusalem  [Monuments et musées]  ← Monument historique PA00084206 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint-Caprais  [Monuments et musées]  ← Monument historique PA00084035 (base Mérimée) → photo libre de Commons
-   ✗ Moulin de Saint-Laurent - Gîte du Chanvre  [Monuments et musées]
-   ✗ Moulin de Saint-Laurent - Gîte du Meunier  [Monuments et musées]
-   ✗ Moulin Saint-Laurent - Gîte du Charpentier  [Monuments et musées]
-   ✗ Château de Mazelières - Gîte du Soleil  [Monuments et musées]
-   ✗ Château de Mazelières - Gîte des Vignes  [Monuments et musées]
-   ✗ Château de Mazelières - Gîte du Cèdre  [Monuments et musées]
-   ✗ Moulin Saint-Laurent - Gîte du Cordier  [Monuments et musées]
+Ramatuelle : 31 lieux touristiques avec vraie photo / 71 sans (sur 102)
+   · Monuments et musées : 14 avec vraie photo / 31 sans
+   · Plages et baignade : 12 avec vraie photo / 40 sans
+   · Nature, parcs et points de vue : 4 avec vraie photo / 0 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   ✗ Église Saint-François-d'Assise  [Monuments et musées]
+   ✓ phare de Saint-Tropez  [Monuments et musées]  ← Wikipédia (fr) « Phare de Saint-Tropez » → photo principale
+   ✗ Théâtre de verdure  [Monuments et musées]
+   ✗ Théâtre de Verdure  [Monuments et musées]
+   ✗ Château Saint-Amé  [Monuments et musées]
+   ✗ Plage d'Heraclée  [Plages et baignade]
+   ✗ Plage du Parc  [Plages et baignade]
+   ✗ Abreuvoir  [Monuments et musées]
+   ✗ Anse du Vieux Moulin  [Plages et baignade]
+   ✗ Batterie du Capon  [Monuments et musées]
+   ✗ Beauvallon beach  [Plages et baignade]
+   ✗ Bistagne  [Plages et baignade]
+   ✗ Calanque de la Cron  [Plages et baignade]
+   ✗ Calanque de la Madrague  [Plages et baignade]
+   ✗ Calanque de la Rabiou  [Plages et baignade]
+   ✗ Chapelle Saint-André  [Monuments et musées]
+   ✗ Château Pampelonne  [Monuments et musées]
+   ✗ Chateau Voltera  [Monuments et musées]
+   ✗ Église Saint-Étienne-Saint-Sauveur  [Monuments et musées]
+   ✗ Église Saint-Laurent  [Monuments et musées]
+   ✓ Plage de Gigaro  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322593 → image
+   ✓ Plage de Sylvabelle  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322692 → image
+   ✓ Plage du Brouis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123334065 → image
+   ✗ Plage du Débarquement  [Plages et baignade]
+   ✗ Plage de Pardigon  [Plages et baignade]
+   ✗ Plage du Dauphin  [Plages et baignade]
+   ✓ Plage des Graniers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123447915 → image
+   ✗ Plage des Salins  [Plages et baignade]
+   ✓ Plage de la Moutte  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123051202 → image
+   ✗ Lily of the Valley  [Plages et baignade]
+   ✓ Plage de l'Escalet  [Plages et baignade]  ← Catégorie Commons « Coasts of Ramatuelle » (fichier au nom du lieu)
+   ✗ Plage de Jovat  [Plages et baignade]
+   ✓ Plage de Bonne Terrasse  [Plages et baignade]  ← Catégorie Commons « Bonne Terrasse (plage) » (commune : Ramatuelle)
+   ✗ Plage du Treuil  [Plages et baignade]
+   ✗ Plage du Vergeron  [Plages et baignade]
+   ✗ Plage Neptune  [Plages et baignade]
+   ✗ Plage des Douanes  [Plages et baignade]
+   ✗ Plage de Briande  [Plages et baignade]
+   ✗ Plage de la Bouillabaisse  [Plages et baignade]
+   ✗ Plage de Cap Taillat  [Plages et baignade]
+   ✗ Plage Briande  [Plages et baignade]
+   ✗ Plage du Ranc  [Plages et baignade]
+   ✓ Plage de la Moune  [Plages et baignade]  ← Wikipédia (fr) « Plage de la Moune » → photo principale
+   ✗ Les Marines de Cogolin  [Plages et baignade]
+   ✗ La Plage  [Plages et baignade]
+   ✗ Plage de la Garrigue  [Plages et baignade]
+   ✗ Plage Sud  [Plages et baignade]
+   ✓ Plage de la Glaye  [Plages et baignade]  ← Catégorie Commons « Plage de la Glaye » (commune : Saint-Tropez)
+   ✓ Plage de la Ponche  [Plages et baignade]  ← Wikidata Q123418211 (à 2 m) → image
+   ✗ Plage des Canoubiers  [Plages et baignade]
+   ✗ Plage de la Fontanette  [Plages et baignade]
+   ✗ Plage du Centre Ville  [Plages et baignade]
+   ✗ Plage de Capon  [Plages et baignade]
+   ✗ Plage du Centre-ville  [Plages et baignade]
+   ✗ Plage du Gros Pins  [Plages et baignade]
+   ✗ Plage de Europe  [Plages et baignade]
+   ✗ Plage du Vieux Moulin  [Plages et baignade]
+   ✗ Plage de Guerrevielle  [Plages et baignade]
+   ✗ Plage des Cigales  [Plages et baignade]
+   ✓ Plage de Bonporteau  [Plages et baignade]  ← Wikidata Q123419601 (à 169 m) → image
+   ✓ Plage de la Croisette  [Plages et baignade]  ← Catégorie Commons « Sainte-Maxime » (fichier au nom du lieu)
+   ✗ Maxim' Plage  [Plages et baignade]
+   ✗ Le Diamant Plage  [Plages et baignade]
+   ✓ phare du cap Camarat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Camarat » → photo principale
+   ✓ jardin botanique privé L'Hardy-Denonain  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin L'Hardy-Denonain à Gassin »
+   ✓ Musée de l'Annonciade  [Monuments et musées]  ← Wikidata Q3329778 (à 6 m)
+   ✓ Citadelle de Saint-Tropez  [Monuments et musées]  ← Wikidata Q17347148 (à 14 m)
+   ✓ Musée d'Histoire Maritime de Saint-Tropez  [Monuments et musées]  ← Wikidata Q17347148 (à 0 m)
+   ✓ Château de la Moutte  [Monuments et musées]  ← Wikidata Q2971323 (à 24 m)
+   ✓ Musée de la gendarmerie et du cinéma  [Monuments et musées]  ← Wikidata Q29734225 (à 22 m)
+   ✓ Église Notre-Dame  [Monuments et musées]  ← Wikidata Q38381304 (à 1 m)
+   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikidata Q3580307 (à 1 m)
+   ✓ Jardin remarquable L'Hardy-Denonain  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin L'Hardy-Denonain à Gassin »
+   ✓ Dolmen de la Briande  [Monuments et musées]  ← Wikidata Q28041446 (à 12 m)
+   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Catégorie Commons « Chapelle Sainte-Anne de Saint-Tropez » (commune : Saint-Tropez)
+   ✓ Chapelle de la Miséricorde  [Monuments et musées]  ← Wikidata Q22916524 (à 31 m)
+   ✗ Villa Couadan  [Monuments et musées]
+   ✓ Chapelle Notre-Dame de la Queste  [Monuments et musées]  ← Wikidata Q60347126 (à 9 m)
+   ✓ Place des Lices  [Places et lieux emblématiques]  ← Wikidata Q96399502 (à 8 m)
+   ✗ Maison des Papillons  [Monuments et musées]
+   ✓ Villa La Hune  [Monuments et musées]  ← Catégorie Commons « Villa La Hune (Saint-Tropez) » (commune : Saint-Tropez)
+   ✗ Forum Constantin  [Monuments et musées]
+   ✗ Musée Sellier  [Monuments et musées]
+   ✗ Espace Archéologique  [Monuments et musées]
+   ✗ Espace Albert-Raphaël  [Monuments et musées]
+   ✗ Festival des Tragos  [Monuments et musées]
+   ✓ Porte Des Sarrazins  [Monuments et musées]  ← Catégorie Commons « Gassin » (fichier au nom du lieu)
+   ✗ Moulin de Villevieille  [Monuments et musées]
+   ✗ Pardigon  [Monuments et musées]
+   ✗ Guérite napoléonienne  [Monuments et musées]
+   ✗ Salle Beausoleil  [Monuments et musées]
+   ✗ Sauveteurs en mer  [Monuments et musées]
+   ✗ Jean Moulin  [Monuments et musées]
+   ✗ Galeries Orlinski  [Monuments et musées]
+   ✗ Lawrence Jenkell  [Monuments et musées]
+   ✗ Tour de l'Horloge  [Monuments et musées]
+   ✗ Oppidum de Montjean  [Monuments et musées]
+   ✗ Galerie 123  [Monuments et musées]
+   ✗ Oppidum de Maravieille  [Monuments et musées]
+   ✗ Plage de Pampelonne  [Plages et baignade]
+   ✓ Cap Camarat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cap Camarat » → photo principale
+   ✗ Vignobles AOC  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Théâtre de Verdure (OpenStreetMap seulement, 43.216369,6.613638)
+     ? Château Pampelonne (OpenStreetMap seulement, 43.235788,6.648246)
+     ? Église Saint-Étienne-Saint-Sauveur (OpenStreetMap seulement, 43.251416,6.532152)
+     ? Villa Couadan (OpenStreetMap seulement, 43.18719,6.582598)
+     ? Chateau Voltera (OpenStreetMap seulement, 43.195855,6.662399)
+     ? Église Saint-Laurent (OpenStreetMap seulement, 43.173885,6.526861)
+     ? Forum Constantin (OpenStreetMap seulement, 43.206459,6.567502)
+     ? Musée Sellier (OpenStreetMap seulement, 43.252713,6.533056)
+     ? Espace Archéologique (OpenStreetMap seulement, 43.173139,6.533281)
+     ? Espace Albert-Raphaël (OpenStreetMap seulement, 43.21485,6.614241)
+     ? Festival des Tragos (OpenStreetMap seulement, 43.189127,6.550379)
+     ? Pardigon (OpenStreetMap seulement, 43.190313,6.556225)
+     ? Salle Beausoleil (OpenStreetMap seulement, 43.27204,6.523763)
+     ? Sauveteurs en mer (OpenStreetMap seulement, 43.267133,6.628798)
+     ? Galeries Orlinski (OpenStreetMap seulement, 43.270687,6.637109)
+     ? Lawrence Jenkell (OpenStreetMap seulement, 43.27053,6.641521)
+     ? Batterie du Capon (OpenStreetMap seulement, 43.252325,6.690074)
+     ? Tour de l'Horloge (OpenStreetMap seulement, 43.252977,6.532174)
+     ? Galerie 123 (OpenStreetMap seulement, 43.172142,6.531398)
+     ? Oppidum de Maravieille (OpenStreetMap seulement, 43.220645,6.494287)
+     ? Abreuvoir (OpenStreetMap seulement, 43.207416,6.492802)
+     ? Plage de Pampelonne (fiche ville (code))
+     ? Vignobles AOC (fiche ville (code))
+     ? Maison des Papillons (OpenStreetMap seulement, 43.270763,6.638532)
+     ? Moulin de Villevieille (OpenStreetMap seulement, 43.2343,6.585465)
+     ? Guérite napoléonienne (OpenStreetMap seulement, 43.169061,6.645632)
+     ? Jean Moulin (OpenStreetMap seulement, 43.269596,6.639378)
+     ? Oppidum de Montjean (OpenStreetMap seulement, 43.20138,6.515504)
+     ? Théâtre de verdure (fiche ville (code))
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 58.6 s · max 58.6 s · 0 délais · 0 erreurs · 0 évitées
-   commons    25 req · 0.3 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        5 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     9 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       2 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   7 req · 5.3 s · max 33.2 s · 0 délais · 3 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
-   Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
+   Ramatuelle : 31 lieux avec vraie photo (mise à jour 2026-12-14)
+   Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
+   Paris : 187 lieux avec vraie photo (mise à jour 2026-12-14)
+   Marseille : 39 lieux avec vraie photo (mise à jour 2026-12-14)
+   Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
