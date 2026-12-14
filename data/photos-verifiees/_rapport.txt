@@ -1,39 +1,26 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 07:23 UTC
-Ce passage : 13 avec vraie photo / 8 sans (sur 21)
+Photos vérifiées des lieux touristiques — 2026-12-14 07:26 UTC
+Ce passage : 3 avec vraie photo / 5 sans (sur 8)
 
-Agen : 13 lieux touristiques avec vraie photo / 8 sans (sur 21)
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   · Monuments et musées : 13 avec vraie photo / 7 sans
-   ✗ place Armand-Fallières  [Places et lieux emblématiques]
-   ✓ passerelle suspendue d'Agen  [Monuments et musées]  ← Catégorie Commons « Passerelle du Passage-d'Agen »
-   ✓ pont de pierre  [Monuments et musées]  ← Catégorie Commons « Le Passage (Lot-et-Garonne) » (fichier au nom du lieu)
-   ✓ fontaine à Agen  [Monuments et musées]  ← Wikipédia (fr) « Fontaine (Agen, 4 rue Lomet) » → photo principale
-   ✓ cathédrale Saint-Étienne d'Agen  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Étienne d'Agen » → photo principale
-   ✓ Château Sauvagnères  [Monuments et musées]  ← DATAtourisme : fiche « Château Sauvagnères » à 0 m (OT Destination Agen)
-   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts d'Agen » → photo principale
-   ✓ Eglise Notre Dame de Cabalsaut  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre Dame de Cabalsaut » à 0 m (OT Destination Agen)
-   ✓ Eglise Saint-Jean-de-Balerme  [Monuments et musées]  ← Monument historique IA47001479 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame des Jacobins  [Monuments et musées]  ← Monument historique PA00084039 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame du Bourg  [Monuments et musées]  ← Monument historique PA00084036 (base Mérimée) → photo libre de Commons
-   ✓ Manoir de Prades  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de Prades » à 0 m (OT Destination Agen)
-   ✓ Eglise Sainte-Foy-de-Jérusalem  [Monuments et musées]  ← Monument historique PA00084206 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint-Caprais  [Monuments et musées]  ← Monument historique PA00084035 (base Mérimée) → photo libre de Commons
-   ✗ Moulin de Saint-Laurent - Gîte du Chanvre  [Monuments et musées]
-   ✗ Moulin de Saint-Laurent - Gîte du Meunier  [Monuments et musées]
-   ✗ Moulin Saint-Laurent - Gîte du Charpentier  [Monuments et musées]
-   ✗ Château de Mazelières - Gîte du Soleil  [Monuments et musées]
-   ✗ Château de Mazelières - Gîte des Vignes  [Monuments et musées]
-   ✗ Château de Mazelières - Gîte du Cèdre  [Monuments et musées]
-   ✗ Moulin Saint-Laurent - Gîte du Cordier  [Monuments et musées]
+Albi : 3 lieux touristiques avec vraie photo / 5 sans (sur 8)
+   · Nature, parcs et points de vue : 2 avec vraie photo / 1 sans
+   · Monuments et musées : 1 avec vraie photo / 4 sans
+   ✗ parc de Rochegude  [Nature, parcs et points de vue]
+   ✓ jardins de la Berbie  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 17 m, nom vérifié)
+   ✓ parc Rochegude  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc Rochegude »
+   ✓ viaduc ferroviaire d'Albi  [Monuments et musées]  ← Catégorie Commons « Pont ferroviaire d'Albi »
+   ✗ fontaine monumentale à Albi  [Monuments et musées]
+   ✗ Château Lacroux  [Monuments et musées]
+   ✗ Domaine du Moulin  [Monuments et musées]
+   ✗ Château Les Vignals  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 39.8 s · max 39.8 s · 0 délais · 0 erreurs · 0 évitées
-   commons    26 req · 0.6 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     16 req · 0.8 s · max 9.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        9 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 8 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       6 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 23.5 s · max 51.5 s · 0 délais · 1 erreurs · 0 évitées
+   datatourisme-liste 1 req · 25.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   commons    28 req · 0.4 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 8 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     11 req · 0.2 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   pop        4 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
-   Agen : 13 lieux avec vraie photo (mise à jour 2026-12-14)
+   Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
