@@ -1,381 +1,299 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 14:41 UTC
-Ce passage : 227 avec vraie photo / 113 sans (sur 340)
+Photos vérifiées des lieux touristiques — 2026-12-14 14:46 UTC
+Ce passage : 158 avec vraie photo / 113 sans (sur 271)
 
-Marseille : 227 lieux touristiques avec vraie photo / 113 sans (sur 340)
-   · Places et lieux emblématiques : 26 avec vraie photo / 64 sans
-   · Monuments et musées : 193 avec vraie photo / 42 sans
-   · Plages et baignade : 3 avec vraie photo / 1 sans
-   · Nature, parcs et points de vue : 5 avec vraie photo / 6 sans
-   ✗ place Jules Guesde  [Places et lieux emblématiques]
-   ✗ place Notre-Dame du Mont  [Places et lieux emblématiques]
-   ✗ MuCEM  [Monuments et musées]
-   ✗ place de Rome  [Places et lieux emblématiques]
-   ✗ place des Treize-Cantons  [Places et lieux emblématiques]
-   ✗ place du 23 Janvier 1943  [Places et lieux emblématiques]
-   ✗ place Fontaine-Rouvière  [Places et lieux emblématiques]
-   ✗ place Gabriel-Péri  [Places et lieux emblématiques]
-   ✗ place Montyon  [Places et lieux emblématiques]
-   ✗ place Soghomon-Tehlirian  [Places et lieux emblématiques]
-   ✗ Calanques  [Monuments et musées]
-   ✗ Château Borély — Musées des Arts Décoratifs, de la Mode et de la Faïence  [Monuments et musées]
-   ✗ Fondation Monticelli  [Monuments et musées]
-   ✗ FRAC Provence-Alpes-Côte d'Azur  [Monuments et musées]
-   ✗ Le Moulin  [Monuments et musées]
-   ✗ MAAOA (Arts Africains, Océaniens, Amérindiens)  [Monuments et musées]
-   ✗ MAC — Musée d'Art Contemporain  [Monuments et musées]
-   ✗ MAMO — Cité Radieuse  [Monuments et musées]
-   ✗ Mémorial de la Marseillaise  [Monuments et musées]
-   ✓ plage des Catalans  [Plages et baignade]  ← OpenStreetMap → Wikidata Q42727222 → image
-   ✓ Anse de Maldormé  [Plages et baignade]  ← Catégorie Commons « Anse de Maldormé (Marseille) »
-   ✗ plages du Prado  [Plages et baignade]
-   ✓ Place Villeneuve-Bargemon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Villeneuve-Bargemon » → photo principale
-   ✓ place Jules-Verne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jules-Verne » → photo principale
-   ✗ place du Mazeau  [Places et lieux emblématiques]
-   ✗ place Victor-Gélu  [Places et lieux emblématiques]
-   ✗ place Daviel  [Places et lieux emblématiques]
-   ✗ place des Augustines  [Places et lieux emblématiques]
-   ✗ place Vivaux  [Places et lieux emblématiques]
-   ✓ place des Moulins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Moulins » → photo principale
-   ✗ place Marie Ange de la Pinta  [Places et lieux emblématiques]
-   ✗ place Jean-Claude-Izzo  [Places et lieux emblématiques]
-   ✗ place des Precheurs  [Places et lieux emblématiques]
-   ✗ place du Refuge  [Places et lieux emblématiques]
-   ✓ place de Lenche  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Lenche » → photo principale
-   ✓ place Sadi-Carnot  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sadi-Carnot » → photo principale
-   ✗ place Lorette  [Places et lieux emblématiques]
-   ✗ place des Pistoles  [Places et lieux emblématiques]
-   ✓ quai des Belges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Quai de la Fraternité » → photo principale
-   ✓ place aux Huiles  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place aux Huiles » → photo principale
-   ✓ place de l'Hôtel des Postes  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 33 m, nom vérifié)
-   ✗ place de la Major  [Places et lieux emblématiques]
-   ✗ place Roquebarbe  [Places et lieux emblématiques]
-   ✓ esplanade de la Tourette  [Places et lieux emblématiques]  ← Catégorie Commons « Esplanade de la Tourette (Marseille) »
-   ✗ place Château Joly  [Places et lieux emblématiques]
-   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Général-de-Gaulle (Marseille) » → photo principale
-   ✗ place des Hugolins  [Places et lieux emblématiques]
-   ✗ place Francis-Chirat  [Places et lieux emblématiques]
-   ✗ place Albert-Londres  [Places et lieux emblématiques]
-   ✗ place Ernest Reyer  [Places et lieux emblématiques]
-   ✗ place Pierre-Bertas  [Places et lieux emblématiques]
-   ✗ place du Terras  [Places et lieux emblématiques]
-   ✗ place Gilberto Bosques  [Places et lieux emblématiques]
-   ✗ place René Sarvil  [Places et lieux emblématiques]
-   ✓ place Saint-Victor  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 25 m, nom vérifié)
-   ✗ place Nelson Mandela  [Places et lieux emblématiques]
-   ✗ place Antoinette Fouque  [Places et lieux emblématiques]
-   ✓ place du Marché des Capucins  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Marché des Capucins (Marseille) »
-   ✓ place Joseph Étienne  [Places et lieux emblématiques]  ← Catégorie Commons « Place Joseph-Étienne (Marseille) »
-   ✓ place des Capucines  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Capucines » → photo principale
-   ✗ place Léon Jouhaux  [Places et lieux emblématiques]
-   ✓ place Estrangin-Pastré  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Estrangin-Pastré » → photo principale
-   ✗ place Félix Baret  [Places et lieux emblématiques]
-   ✗ place Marceau  [Places et lieux emblématiques]
-   ✗ place de la Joliette  [Places et lieux emblématiques]
-   ✗ place Bernard du Bois  [Places et lieux emblématiques]
-   ✗ place du Corps Consulaire  [Places et lieux emblématiques]
-   ✗ place Varian Fry  [Places et lieux emblématiques]
-   ✓ place du Lycée  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Lycée (Marseille) »
-   ✗ place des Marseillaises  [Places et lieux emblématiques]
-   ✓ place de la Préfecture  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q120837346 → image
-   ✗ place Auguste et François Carli  [Places et lieux emblématiques]
-   ✗ place d'Arvieux  [Places et lieux emblématiques]
-   ✓ place du Colonel-Édon  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Colonel-Édon (Marseille) »
-   ✗ place Victor-Hugo  [Places et lieux emblématiques]
-   ✗ place Dunoyer de Segonzac  [Places et lieux emblématiques]
-   ✗ place Léon Blum  [Places et lieux emblématiques]
-   ✗ place Paul-Cézanne  [Places et lieux emblématiques]
-   ✗ place du Quatre-Septembre  [Places et lieux emblématiques]
-   ✗ place Jean-Joseph Espercieux  [Places et lieux emblématiques]
-   ✓ square Stalingrad  [Places et lieux emblématiques]  ← Wikipédia (fr) « Square Stalingrad (Marseille) » → photo principale
-   ✗ place Alexandre-Labadié  [Places et lieux emblématiques]
-   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Jaurès (Marseille) » → photo principale
-   ✗ place Gantes  [Places et lieux emblématiques]
-   ✗ place Joséphine Roussel  [Places et lieux emblématiques]
-   ✓ place Henri Verneuil  [Places et lieux emblématiques]  ← Catégorie Commons « Place Henri Verneuil (Marseille) »
-   ✗ place de Venise  [Places et lieux emblématiques]
-   ✗ place Commandant Louis Godard  [Places et lieux emblématiques]
-   ✗ place Ginette Garcin  [Places et lieux emblématiques]
-   ✗ place Saint-Eugène  [Places et lieux emblématiques]
-   ✓ place Castellane  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Castellane » → photo principale
-   ✗ place des Pilotes  [Places et lieux emblématiques]
-   ✓ place de l'Église d'Endoume  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
-   ✗ place de l'Archange  [Places et lieux emblématiques]
-   ✗ place Louis Arzial  [Places et lieux emblématiques]
-   ✗ place Belle Vue  [Places et lieux emblématiques]
-   ✓ place Henri-Dunant  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Henri-Dunant » → photo principale
-   ✗ place Paul-Ricard  [Places et lieux emblématiques]
-   ✓ place Leverrier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110955737 → image
-   ✓ Musée d'Art Contemporain de Marseille [mac]  [Monuments et musées]  ← Wikidata Q3329581 (à 75 m) → image
-   ✓ Château d'If  [Monuments et musées]  ← DATAtourisme : fiche « Château d'If » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Musée des Beaux-Arts (MBA)  [Monuments et musées]  ← Wikidata Q83013 (à 10 m) → image
-   ✓ Musée d'Archéologie Méditerranéenne (MAM)  [Monuments et musées]  ← Wikidata Q1795927 (à 29 m) → image
-   ✓ Musée d'Arts Africains, Océaniens, Amérindiens - MAAOA  [Monuments et musées]  ← Wikidata Q3330157 (à 18 m) → image
-   ✗ Musée Cantini  [Monuments et musées]
-   ✓ Théâtre Joliette  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Joliette » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ La Criée - Théâtre National de Marseille  [Monuments et musées]  ← Wikipédia (fr) « La Criée (théâtre) » → photo principale
-   ✓ Musée Regards de Provence  [Monuments et musées]  ← Wikidata Q36191617 (à 14 m) → image
-   ✓ Musée du savon  [Monuments et musées]  ← DATAtourisme : fiche « Musée du savon » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Musée des Enfants - Préau des Accoules  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Enfants - Préau des Accoules » à 0 m (Ville de Marseille)
-   ✓ Musée des enfants - Préau des Accoules  [Monuments et musées]  ← DATAtourisme : fiche « Musée des enfants - Préau des Accoules » à 0 m (Ville de Marseille)
-   ✓ Château de Fontcreuse  [Monuments et musées]  ← DATAtourisme : fiche « Château de Fontcreuse » à 0 m (Office de Tourisme de Cassis)
-   ✓ Musée de la Légion étrangère  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Légion étrangère » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
-   ✓ Théâtre municipal de Fontblanche  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre municipal de Fontblanche » à 0 m (Provence Tourisme)
-   ✓ Palais Omnisports Marseille Grand Est (Palais de la Glisse)  [Monuments et musées]  ← Wikidata Q3361208 (à 95 m) → image
-   ✓ Auberge de jeunesse château de Bois Luzy ONAJ HI Marseille  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Auberge de jeunesse château de Bois Luzy ONAJ HI Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Musée d'Histoire de Marseille (MHM)  [Monuments et musées]  ← Wikipédia (en) « Marseille History Museum » → photo principale
-   ✓ Fort d'Entrecasteaux, Saint Nicolas  - La Citadelle  [Monuments et musées]  ← Wikipédia (fr) « Fort Saint-Nicolas (Marseille) » → photo principale
-   ✓ Château Borély - Musée des Arts décoratifs, de la Faïence et de la Mode  [Monuments et musées]  ← Wikipédia (fr) « Musée des Arts décoratifs, de la Faïence et de la Mode » → photo principale
-   ✓ Le Panorama  [Monuments et musées]  ← DATAtourisme : fiche « LE PANORAMA » à 0 m (Office de Tourisme de Cassis)
-   ✓ Le Phare  [Monuments et musées]  ← DATAtourisme : fiche « Le Phare » à 0 m (Office de Tourisme de Cassis)
-   ✓ Musée Maison Yellow  [Monuments et musées]  ← DATAtourisme : fiche « Maison Yellow » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Chateau Payan  [Monuments et musées]
-   ✓ Musée de Notre-Dame de la Garde  [Monuments et musées]  ← Wikipédia (en) « Notre-Dame de la Garde » → photo principale
-   ✗ Le Belvédère du Garlaban  [Nature, parcs et points de vue]
-   ✗ 12 Appartement– Fort Saint-Jean- Vieux Port  [Places et lieux emblématiques]
-   ✓ 5 Appartement Château d'If  [Monuments et musées]  ← DATAtourisme : fiche « 5 Appartement Château d'If » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Le Vieux Moulin  [Monuments et musées]
-   ✗ Le Phare  [Monuments et musées]
-   ✗ Le Belvédère  [Nature, parcs et points de vue]
-   ✗ Le Belvédère  [Nature, parcs et points de vue]
-   ✓ Saint-Nicolas de Myre église grecque melkite  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Nicolas-de-Myre de Marseille » → photo principale
-   ✓ Cathédrale de la Major  [Monuments et musées]  ← Monument historique PA00081336 (base Mérimée) → photo libre de Commons
-   ✓ Ancienne Eglise de la Major  [Monuments et musées]  ← Monument historique PA00081336 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de Saint-Loup  [Monuments et musées]  ← Wikimedia Commons (photo à 61 m, nom vérifié)
-   ✓ Place des Moulins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Moulins » → photo principale
-   ✓ Théatre Henri Martinet  [Monuments et musées]  ← DATAtourisme : fiche « Théatre Henri Martinet » à 0 m (Provence Tourisme)
-   ✓ Théâtre Silvain  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Silvain » → photo principale
-   ✓ Eglise de la Mission de France Saint Pie X  [Monuments et musées]  ← Wikipédia (fr) « Église de la Mission de France » → photo principale
-   ✓ Palais de la Bourse  [Monuments et musées]  ← Monument historique PA13000103 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sainte-Marguerite  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte-Marguerite » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Musée du Savon de Marseille  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Savon de Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise  la Sainte Trinité  [Monuments et musées]  ← Wikipédia (fr) « Église de La Trinité-La Palud » → photo principale
-   ✓ Eglise de Mazargues  [Monuments et musées]  ← Wikipédia (fr) « Église de Mazargues » → photo principale
-   ✓ ETKDM Club de taekwondo Château Gombert  [Monuments et musées]  ← DATAtourisme : fiche « ETKDM Club de taekwondo Château Gombert » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Basilique le Sacré-Coeur  [Monuments et musées]  ← Wikipédia (fr) « Basilique du Sacré-Cœur de Marseille » → photo principale
-   ✓ Monument aux morts  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
-   ✓ Eglise anglicane  [Monuments et musées]  ← DATAtourisme : fiche « Eglise anglicane » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre de verdure la Sucrière  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de verdure la Sucrière » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Saint-Charles  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Charles de Marseille » → photo principale
-   ✓ Eglise Sainte-Anne  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte-Anne » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Moulin de Florette  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Florette » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise du Coeur Immaculé de Marie  [Monuments et musées]  ← Wikidata Q60384668 (à 104 m) → image
-   ✓ Château Pastré  [Monuments et musées]  ← Wikipédia (fr) « Campagne Pastré » → photo principale
-   ✓ Moulin Louis Ricard  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Louis Ricard » à 0 m (Maison du Tourisme d'Allauch)
-   ✓ Moulin Camoin  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Camoin » à 0 m (Maison du Tourisme d'Allauch)
-   ✓ Palais de Justice  [Monuments et musées]  ← DATAtourisme : fiche « Palais de Justice » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Notre Dame des Accoules  [Monuments et musées]  ← Monument historique PA00081334 (base Mérimée) → photo libre de Commons
-   ✓ La Tour - Panorama de la Friche de la Belle de Mai  [Monuments et musées]  ← Wikipédia (en) « La Friche » → photo principale
-   ✓ Le Moulin Bleu  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin Bleu » à 0 m (Provence Tourisme)
-   ✓ Chapelle Notre-Dame de la Nerthe (La Galline)  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame de la Galline » → photo principale
-   ✓ Théâtre La Comédie des Suds  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre La Comédie des Suds » à 0 m (Provence Tourisme)
-   ✓ Théâtre de l'Oeuvre  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de l'Oeuvre » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Conservatoire du Patrimoine Médical de Marseille  [Monuments et musées]  ← DATAtourisme : fiche « Conservatoire du Patrimoine Médical de Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Saint Michel  [Monuments et musées]  ← Wikidata Q41746398 (à 39 m) → image
-   ✓ Musée du parfum  [Monuments et musées]  ← DATAtourisme : fiche « Musée du parfum » à 0 m (Office de Tourisme de Cassis)
-   ✗ Théâtre Up - Parvis des Arts  [Places et lieux emblématiques]
-   ✓ Eglise Evangélique Baptiste  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Evangélique Baptiste » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Saint-Laurent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent de Marseille » → photo principale
-   ✓ Chapelle Sainte-Catherine  [Monuments et musées]  ← Wikidata Q60367315 (à 77 m) → image
-   ✓ Eglise de La Dormition de la Mère de Dieu  [Monuments et musées]  ← Wikipédia (fr) « Église de la Dormition-de-la-Mère-de-Dieu de Marseille » → photo principale
-   ✓ Théâtre de la Gare  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de la Gare » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Saint Valentin  [Monuments et musées]  ← Wikidata Q60392889 (à 22 m) → image
-   ✓ Chapelle des Pénitents Noirs  [Monuments et musées]  ← Wikipédia (fr) « Chapelle des Pénitents noirs d'Aubagne » → photo principale
-   ✓ Théâtre de Lenche - Théâtre Joliette  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de Lenche » → photo principale
-   ✗ Théâtre Comoedia  [Monuments et musées]
-   ✓ Eglise des Grands Carmes  [Monuments et musées]  ← Wikipédia (fr) « Église des Grands-Carmes de Marseille » → photo principale
-   ✓ Eglise les Réformés - Saint-Vincent de Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Vincent-de-Paul de Marseille » → photo principale
-   ✓ Théâtre du Centaure  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre du Centaure » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre Les Bernardines  [Monuments et musées]  ← Monument historique PA00081330 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle du Lycée Thiers  [Monuments et musées]  ← Monument historique PA00081330 (base Mérimée) → photo libre de Commons
-   ✓ La citerne des Moulins  [Monuments et musées]  ← DATAtourisme : fiche « La citerne des Moulins » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre du Têtard  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre du Têtard » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Chapelle Saint-Jean de Mélissane  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Jean de Mélissane » à 0 m (Office de Tourisme de Fuveau)
-   ✓ Chapelle Notre-Dame d'Aide  [Monuments et musées]  ← Wikidata Q52691512 (à 14 m) → image
-   ✓ Théâtre du Carré Rond  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre du Carré Rond » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Musée municipal d'art et traditions populaires  [Monuments et musées]  ← DATAtourisme : fiche « Musée municipal d'art et traditions populaires » à 0 m (Office de Tourisme de Cassis)
-   ✓ Abbaye Saint-Victor  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Saint-Victor de Marseille » → photo principale
-   ✓ Théâtre du Gymnase  [Monuments et musées]  ← Wikipédia (fr) « Théâtre du Gymnase (Marseille) » → photo principale
-   ✓ Eglise Saint-Cannat les Prêcheurs  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Cannat de Marseille » → photo principale
-   ✓ Eglise Saint-Dominique  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Dominique » à 0 m (Provence Tourisme)
-   ✓ Eglise Saint-Barnabé  [Monuments et musées]  ← Wikidata Q60385798 (à 52 m) → image
-   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Wikidata Q38469525 (à 17 m) → image
-   ✗ Chapelle et clocher triangulaire de St Jerome de l'Observance  [Monuments et musées]
-   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← Wikipédia (fr) « Chapelle des Pénitents blancs d'Aubagne » → photo principale
-   ✓ La cathédrale arménienne  [Monuments et musées]  ← DATAtourisme : fiche « La cathédrale arménienne » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre Massalia  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Massalia » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Palais Longchamp  [Monuments et musées]  ← Wikipédia (fr) « Palais Longchamp » → photo principale
-   ✓ Théâtre de Nature  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Nature » à 0 m (Maison du Tourisme d'Allauch)
-   ✓ Monument aux morts de l'Armée d'Orient  [Monuments et musées]  ← Wikipédia (fr) « Monument aux morts de l'Armée d'Orient et des terres lointaines » → photo principale
-   ✓ L'Abbaye de la Commanderie  [Monuments et musées]  ← DATAtourisme : fiche « L'Abbaye de la Commanderie » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre L'Art Dû  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre L'Art Dû » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Eglise Saint Jean-Baptiste  [Monuments et musées]
-   ✓ Eglise Sainte-Agathe des Camoins  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte-Agathe des Camoins » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Basilique Notre-Dame de la Garde  [Monuments et musées]  ← Wikipédia (en) « Notre-Dame de la Garde » → photo principale
-   ✓ Théâtre Marie-Jeanne  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Marie-Jeanne » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Divadlo Théâtre  [Monuments et musées]  ← DATAtourisme : fiche « Divadlo Théâtre » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Centre de culture provençale de Château-Gombert : Roudelet Felibren  [Monuments et musées]
-   ✓ Eglise La Viste St Paul  [Monuments et musées]  ← Wikidata Q60389587 (à 21 m) → image
-   ✓ Musée Grobet-Labadié  [Monuments et musées]  ← Monument historique PA13000102 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame du Mont  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Notre-Dame-du-Mont de Marseille » → photo principale
-   ✓ Le Musée Provençal  [Monuments et musées]  ← DATAtourisme : fiche « Le Musée Provençal » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre de l'Odéon  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de l'Odéon » à 0 m (Ville de Marseille)
-   ✓ Eglise Saint Sauveur  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sauveur d'Aubagne » → photo principale
-   ✓ Au Moulin Bleu  [Monuments et musées]  ← DATAtourisme : fiche « Au Moulin Bleu » à 0 m (Maison du Tourisme d'Allauch)
-   ✓ Eglise Saint-Joseph  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Joseph de Marseille » → photo principale
-   ✓ Eglise de Tour Sainte  [Monuments et musées]  ← Wikidata Q116508856 (à 23 m) → image
-   ✓ Fortin de Corbières  [Monuments et musées]  ← DATAtourisme : fiche « Fortin de Corbières » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Fort Saint-Jean  [Monuments et musées]  ← Monument historique PA00081344 (base Mérimée) → photo libre de Commons
-   ✓ Palais des Sports  [Monuments et musées]  ← Wikipédia (fr) « Palais des sports de Marseille » → photo principale
-   ✓ Archange Théâtre  [Monuments et musées]  ← DATAtourisme : fiche « Archange Théâtre » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise de Saint-Giniez  [Monuments et musées]  ← Wikidata Q60386771 (à 58 m) → image
-   ✗ Chapelle Notre-Dame de Nazareth  [Monuments et musées]
-   ✓ Badaboum Théâtre  [Monuments et musées]  ← DATAtourisme : fiche « Badaboum Théâtre » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Palais Daviel  [Monuments et musées]  ← Monument historique PA00081348 (base Mérimée) → photo libre de Commons
-   ✓ Résidence Château Gombert  [Monuments et musées]  ← DATAtourisme : fiche « Résidence Château Gombert » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Le Moulin  [Monuments et musées]
-   ✓ Musée des Docks romains  [Monuments et musées]  ← Monument historique PA00081335 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikidata Q60386608 (à 53 m) → image
-   ✗ Parc Jean Moulin  [Nature, parcs et points de vue]
-   ✓ Théâtre Strapontin  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Strapontin » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Saint-Ferréol  [Monuments et musées]  ← Monument historique PA13000127 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Les Récollets - Saint-Théodore  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Les Récollets - Saint-Théodore » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre des Calanques  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre des Calanques » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Moulin des Amis de la Picholine  [Monuments et musées]  ← DATAtourisme : fiche « Moulin des Amis de la Picholine » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
-   ✓ Foyer chrétien le Phare  [Monuments et musées]  ← DATAtourisme : fiche « Foyer chrétien le Phare » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise  Saint-Pierre  [Monuments et musées]  ← Wikidata Q60391395 (à 16 m) → image
-   ✓ Eglise de l'Estaque  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-ès-Liens de l'Estaque » → photo principale
-   ✓ Les Vignerons de Roquefort la Bédoule  [Monuments et musées]  ← Catégorie Commons « Buildings in Roquefort-la-Bédoule » (commune : Roquefort-la-Bédoule)
-   ✗ Direction de la Culture et du Patrimoine / Pôle Spectacle Vivant  [Monuments et musées]
-   ✓ Eglise Saint Sébastien  [Monuments et musées]  ← Wikidata Q22986036 (à 4 m) → image
-   ✓ Café de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Café de l'Abbaye » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Sainte-Eusébie - Paroisse de Montredon  [Monuments et musées]  ← Wikidata Q60386211 (à 11 m) → image
-   ✗ Musée du patrimoine René Verrier  [Monuments et musées]
-   ✗ La porte Gachiou et les anciens remparts  [Monuments et musées]
-   ✓ Eglise Saint Laurent de la Bourdonnière  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Laurent de la Bourdonnière » à 0 m (Maison du Tourisme d'Allauch)
-   ✓ Palais du Pharo  [Monuments et musées]  ← Wikipédia (fr) « Palais du Pharo » → photo principale
-   ✓ Palais du Pharo  [Monuments et musées]  ← Wikipédia (fr) « Le Pharo » → photo principale
-   ✓ Galerie Château de Servières  [Monuments et musées]  ← DATAtourisme : fiche « Galerie Château de Servières » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Sainte-Marie-Magdeleine Les Chartreux  [Monuments et musées]  ← Monument historique PA13000095 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Lazare  [Monuments et musées]  ← Wikidata Q3582333 (à 62 m) → image
-   ✓ Fort de Corbière  [Monuments et musées]  ← DATAtourisme : fiche « Fort de Corbière » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Saint-Michel Archange  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Michel Archange » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Musée du santon Maryse Di Landro  [Monuments et musées]
-   ✓ Chapelle Notre Dame du Château  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-du-Château (Allauch) » → photo principale
-   ✓ Fort Ganteaume  [Monuments et musées]  ← Monument historique PA00081345 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louis de Marseille » → photo principale
-   ✓ Théâtre des Chartreux  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre des Chartreux » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Eglise Saint-Matthieu  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Matthieu de Château-Gombert » → photo principale
-   ✓ Eglise Saint-Jean-Marie Vianney (Camp-Major)  [Monuments et musées]  ← Wikidata Q38642714 (à 9 m) → image
-   ✓ Les Jardins d'Arcadie Château-Valmante  [Monuments et musées]  ← DATAtourisme : fiche « Les Jardins d'Arcadie Château-Valmante » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Musée subaquatique de Marseille  [Monuments et musées]  ← DATAtourisme : fiche « Musée subaquatique de Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ La grotte de Manon  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « La grotte de Manon » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
-   ✓ Eglise Sainte Rita  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Rita de Marseille » → photo principale
-   ✓ Eglise Saint Eugène d'Endoume  [Monuments et musées]  ← Wikidata Q60386529 (à 20 m) → image
-   ✓ Eglise de Montolivet  [Monuments et musées]  ← Wikidata Q60386559 (à 16 m) → image
-   ✗ Chateau de Jouques  [Monuments et musées]
-   ✓ Le moulin de Pallières  [Monuments et musées]  ← DATAtourisme : fiche « Le moulin de Pallières » à 0 m (Provence Tourisme)
-   ✓ Gîte du Palais  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Palais » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Marseille Chanot Palais des Congrès  [Monuments et musées]  ← DATAtourisme : fiche « Marseille Chanot Palais des Congrès » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Château de Cassis  [Monuments et musées]  ← Wikipédia (fr) « Château de Cassis » → photo principale
-   ✓ Marseille Chanot Palais des Arts  [Monuments et musées]  ← DATAtourisme : fiche « Marseille Chanot Palais des Arts » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Les Chambres de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Les Chambres de l'Abbaye » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ La Châteaude  [Monuments et musées]
-   ✓ Les Caves de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Les Caves de l'Abbaye » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Musée-boutique de l'OM  [Monuments et musées]  ← DATAtourisme : fiche « Musée-boutique de l'OM » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ La Citadelle de Marseille  [Monuments et musées]  ← DATAtourisme : fiche « La Citadelle de Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Le Moulin à Huile - Patrice Jarque  [Monuments et musées]
-   ✗ Chapelle Notre-Dame des neiges de Beaudinard  [Monuments et musées]
-   ✓ Résidence Cassis Château  [Monuments et musées]  ← Wikipédia (fr) « Château de Cassis » → photo principale
-   ✓ Eglise Saint-Jean l'Apôtre et Evangéliste - Lascours  [Monuments et musées]  ← Wikidata Q38624269 (à 24 m) → image
-   ✓ Eglise Saint-Vincent - Roquevaire  [Monuments et musées]  ← Catégorie Commons « Église Saint-Vincent de Roquevaire » (commune : Roquevaire)
-   ✓ Eglise Saint-Laurent - La Penne sur Huveaune  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Laurent - La Penne sur Huveaune » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
-   ✓ Boutique du musée de la Légion étrangère  [Monuments et musées]  ← DATAtourisme : fiche « Boutique du musée de la Légion étrangère » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
-   ✓ Randonnée à la découverte de Niolon : son fort et sa calanque  [Plages et baignade]  ← Wikidata Q142406960 (à 169 m) → image
-   ✓ Le Fort de Niolon  [Monuments et musées]  ← DATAtourisme : fiche « Randonnée à la découverte de Niolon : son fort et sa calanque » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Marseille Chanot les palais d'exposition  [Monuments et musées]  ← DATAtourisme : fiche « Marseille Chanot les palais d'exposition » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Espace Médical Confort  [Monuments et musées]  ← DATAtourisme : fiche « Espace Médical Confort » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Château de Forbin  [Monuments et musées]  ← DATAtourisme : fiche « Château de Forbin » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Bastide Confort Médical  [Monuments et musées]
-   ✓ Le Musée de l’illusion  [Monuments et musées]  ← DATAtourisme : fiche « Le Musée de l’illusion » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Studio Théâtre Marseille  [Monuments et musées]  ← DATAtourisme : fiche « Studio Théâtre Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Eglise St François Xavier  [Monuments et musées]
-   ✓ Boulodrome du Cours Julien Palais Carli  [Monuments et musées]  ← DATAtourisme : fiche « Boulodrome du Cours Julien Palais Carli » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Mains Fortes (association La Couzynade)  [Monuments et musées]  ← DATAtourisme : fiche « Mains Fortes (association La Couzynade) » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Musée des Arts Urbains de Marseille MauMA parcours pédestre  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Arts Urbains de Marseille MauMA parcours pédestre » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Boulodrome de la Vieille Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « Boulodrome de la Vieille Chapelle » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Galerie d'art Carré d'Artistes Marseille Lulli  [Monuments et musées]  ← DATAtourisme : fiche « Carré d'artistes » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre Le Mille-feuille  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Le Mille-feuille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre le Phare  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre le Phare » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Parc du Vieux Moulin  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Vieux Moulin » à 0 m (Ville de Marseille)
-   ✓ Randonnée de Luminy au belvédère de Sugiton  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Randonnée de Luminy au belvédère de Sugiton » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Théâtre La Comédie Ballet  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre La Comédie Ballet » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Tennis Club Château-Gombert  [Monuments et musées]  ← DATAtourisme : fiche « Tennis Club Château-Gombert » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Fort Boyard Aventures Marseille  [Monuments et musées]  ← DATAtourisme : fiche « Fort Boyard Aventures Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Galerie d'art - Art gallery loft des Chartreux  [Monuments et musées]  ← DATAtourisme : fiche « Galerie d'art - Art gallery loft des Chartreux » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Boulodrome la boule orange - Vieille Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « Boulodrome la boule orange - Vieille Chapelle » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✓ Chemins et Patrimoine de Roquefort-la Bédoule  [Monuments et musées]  ← Wikipédia (fr) « Roquefort-la-Bédoule » → photo principale
-   ✓ Château de Cassis  [Monuments et musées]  ← DATAtourisme : fiche « Château de Cassis » à 0 m (Office de Tourisme de Cassis)
-   ✓ Visiter Marseille en 1 jour - Circuit patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Visiter Marseille en 1 jour - Circuit patrimoine » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Chapelle Sainte Croix  [Monuments et musées]
-   ✓ Chapelle Notre Dame Du Bon Voyage  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre Dame Du Bon Voyage » à 0 m (Office de Tourisme de Cassis)
-   ✗ Maison de Quartier le Château Blanc  [Monuments et musées]
-   ✗ Le Confort  [Monuments et musées]
-   ✗ Eglise Saint Pierre les Aubagne  [Monuments et musées]
-   ✗ Eglise Saint Martin - Peypin  [Monuments et musées]
-   ✓ Chapelle Saint Michel  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Michel » à 0 m (Provence Tourisme)
-   ✓ Chapelle des Pénitents et Tour de l'Horloge  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle des Pénitents et Tour de l'Horloge » à 0 m (Provence Tourisme)
-   ✗ Grotte Rolland  [Nature, parcs et points de vue]
-   ✓ Palais du Pharo  [Monuments et musées]  ← Monument historique PA13000138 (base Mérimée) → photo libre de Commons
-   ✗ Parc Chanot  [Nature, parcs et points de vue]
-   ✗ MUCEM  [Monuments et musées]
-   ✗ Musée Cantini  [Monuments et musées]
-   ✓ Musée d'Histoire de Marseille  [Monuments et musées]  ← Wikipédia (en) « Marseille History Museum » → photo principale
-   ✓ Musée des Beaux-Arts de Marseille  [Monuments et musées]  ← Wikidata Q83013 (même nom, à 2.1 km du centre) → image
-   ✓ Muséum d'Histoire Naturelle de Marseille  [Monuments et musées]  ← Wikidata Q3330887 (même nom, à 2.2 km du centre) → image
-   ✓ Musée d'Archéologie Méditerranéenne  [Monuments et musées]  ← Wikidata Q1795927 (même nom, à 0.5 km du centre) → image
-   ✗ Regards de Provence  [Monuments et musées]
-   ✗ Préau des Accoules  [Monuments et musées]
-   ✓ Château de la Buzine  [Monuments et musées]  ← Monument historique PA13000014 (base Mérimée) → photo libre de Commons
-   ✓ Villa Méditerranée  [Monuments et musées]  ← Wikipédia (fr) « Villa Méditerranée » → photo principale
-   ✗ Musée du Savon de Marseille  [Monuments et musées]
-   ✓ Trésor de la Basilique Notre-Dame de la Garde  [Monuments et musées]  ← Wikipédia (en) « Notre-Dame de la Garde » → photo principale
-   ✗ Tour Panorama (MuCEM)  [Monuments et musées]
-   ✓ Musée de la Faïence  [Monuments et musées]  ← Wikidata Q199335 (même nom, à 7.0 km du centre) → image
-   ✓ Musée Grobet-Labadié  [Monuments et musées]  ← Monument historique PA13000102 (base Mérimée) → photo libre de Commons
-   ✓ Docks Village (galeries d'art)  [Monuments et musées]  ← Wikidata Q123268015 (à 330 m) → image
-   ✗ Vestiges du Port Antique  [Monuments et musées]
-   ✓ Notre-Dame de la Garde  [Monuments et musées]  ← Wikipédia (en) « Notre-Dame de la Garde » → photo principale
-   ✗ Vieux-Port  [Places et lieux emblématiques]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Le Moulin (liste du code, 43.2915,5.3665)
-     ? MAAOA (Arts Africains, Océaniens, Amérindiens) (liste du code, 43.2986,5.3736)
-     ? MAC — Musée d'Art Contemporain (liste du code, 43.268,5.391)
-     ? Château Borély — Musées des Arts Décoratifs, de la Mode et de la Faïence (liste du code, 43.267,5.372)
-     ? Regards de Provence (liste du code, 43.302,5.366)
-     ? Préau des Accoules (liste du code, 43.2985,5.373)
-     ? FRAC Provence-Alpes-Côte d'Azur (liste du code, 43.301,5.3665)
-     ? MAMO — Cité Radieuse (liste du code, 43.2755,5.3945)
-     ? Mémorial de la Marseillaise (liste du code, 43.304,5.3745)
-     ? Musée du Savon de Marseille (liste du code, 43.288,5.375)
-     ? Tour Panorama (MuCEM) (liste du code, 43.296,5.3635)
-     ? Vestiges du Port Antique (liste du code, 43.2978,5.3718)
-     ? Vieux-Port (fiche ville (code))
-     ? MuCEM (fiche ville (code))
-     ? Calanques (fiche ville (code))
-     ? Parc Chanot (liste du code, 43.2735,5.3925)
-     ? MUCEM (liste du code, 43.2955,5.362)
+Avignon : 158 lieux touristiques avec vraie photo / 113 sans (sur 271) · 4 photo(s) en double retirée(s)
+   · Places et lieux emblématiques : 7 avec vraie photo / 4 sans
+   · Monuments et musées : 141 avec vraie photo / 99 sans
+   · Nature, parcs et points de vue : 10 avec vraie photo / 10 sans
+   ✓ place de l'Horloge  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124750838 → image
+   ✓ place Daniel-Sorano  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q141990041 → image
+   ✓ place Crillon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125489609 → image
+   ✓ place Pie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q126616134 → image
+   ✓ square Agricol Perdiguier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q66362339 → image
+   ✓ place des Carmes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q24834026 → image
+   ✓ remparts d'Avignon  [Monuments et musées]  ← Wikipédia (fr) « Remparts d'Avignon » → photo principale
+   ✓ Jardins du palais des papes d'Avignon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardins du palais des papes d'Avignon » → photo principale
+   ✗ jardin de l'hôtel de Valabrègue  [Nature, parcs et points de vue]
+   ✓ jardin de l'hôtel de Galéans des Issarts  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 32 m, nom vérifié)
+   ✗ jardin de l'hôtel Azemar  [Nature, parcs et points de vue]
+   ✗ jardin d'hôtel  [Nature, parcs et points de vue]
+   ✗ jardin de l'hôtel de Montfaucon  [Nature, parcs et points de vue]
+   ✓ Jardin du Gymnase du Lycée Saint Joseph  [Nature, parcs et points de vue]  ← Catégorie Commons « Churches in Avignon » (fichier au nom du lieu)
+   ✓ jardin de l'ancienne abbaye Saint-André  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 141 m, nom vérifié)
+   ✗ pont suspendu d'Avignon  [Monuments et musées]
+   ✓ pont Édouard-Daladier  [Monuments et musées]  ← Catégorie Commons « Pont Édouard-Daladier (Avignon) »
+   ✓ fontaine couverte d'Avignon  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22916620 → image
+   ✗ Centre historique d’Avignon  [Places et lieux emblématiques]
+   ✗ Maison Bronzini - Le Bistrot du Moulin  [Monuments et musées]
+   ✓ Musée Pierre-de-Luxembourg  [Monuments et musées]  ← Monument historique PA00103309 (base Mérimée) → photo libre de Commons
+   ✓ Musée Louis Vouland  [Monuments et musées]  ← Wikidata Q24649065 (à 39 m) → image
+   ✗ Château de Nalys  [Monuments et musées]
+   ✗ Château de la Font du Loup  [Monuments et musées]
+   ✓ Abbaye Saint-André  [Monuments et musées]  ← Wikidata Q60367304 (à 67 m) → image
+   ✓ Les jardins remarquables de l'Abbaye Saint-André  [Monuments et musées]  ← Monument historique PA00103306 (base Mérimée) → photo libre de Commons
+   ✓ Office de Tourisme de Châteauneuf-du-Pape  [Monuments et musées]  ← Wikidata Q119305783 (à 63 m) → image
+   ✓ Fort Saint-André  [Monuments et musées]  ← Wikidata Q60367304 (à 13 m) → image
+   ✗ Musée du Vin - Maison Brotte  [Monuments et musées]
+   ✓ Palais du Roure, centre de culture provençale  [Monuments et musées]  ← Monument historique PA00081942 (base Mérimée) → photo libre de Commons
+   ✓ Musée Lapidaire  [Monuments et musées]  ← Wikipédia (fr) « Musée lapidaire d'Avignon » → photo principale
+   ✗ La Table du Palais  [Monuments et musées]
+   ✗ Hostellerie du Château des Fines Roches  [Monuments et musées]
+   ✗ Hostellerie du Château des Fines Roches  - Espace Bien être  [Monuments et musées]
+   ✓ Château la Nerthe  [Monuments et musées]  ← Wikipédia (fr) « Château la Nerthe » → photo principale
+   ✗ Château Gigognan - Domaine viticole  [Monuments et musées]
+   ✗ Château Gigognan - Gîte du Vigneron  [Monuments et musées]
+   ✗ Château des Coccinelles  [Monuments et musées]
+   ✓ Musée Calvet  [Monuments et musées]  ← Wikipédia (fr) « Musée Calvet » → photo principale
+   ✓ Vinadéa - Maison des Vins de Châteauneuf du Pape  [Monuments et musées]  ← Wikipédia (fr) « Châteauneuf-du-Pape » → photo principale
+   ✓ Palais des Papes  [Monuments et musées]  ← Monument historique PA00081941 (base Mérimée) → photo libre de Commons
+   ✗ Musée du Petit Palais – Louvre en Avignon  [Monuments et musées]
+   ✗ Château de la Gardine  [Monuments et musées]
+   ✗ Château Boucarut  [Monuments et musées]
+   ✗ Le sentier vigneron du Château Gigognan  [Nature, parcs et points de vue]
+   ✓ La Filaventure, boutique et musée sensoriel de la Manufacture Brun de Vian-Tiran  [Monuments et musées]  ← Wikidata Q106713648 (à 40 m) → image
+   ✗ Eglise Saint Vincent  [Monuments et musées]
+   ✓ Parc du château  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du château » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Tour Philippe-le-Bel  [Monuments et musées]  ← Wikipédia (fr) « Tour Philippe-le-Bel » → photo principale
+   ✓ Château de Barbentane  [Monuments et musées]  ← Wikipédia (fr) « Château de Barbentane » → photo principale
+   ✗ Château de la Gabelle  [Monuments et musées]
+   ✗ Château de la Gabelle - Boutique  [Monuments et musées]
+   ✓ Le Moulin de Barbentane Ollier  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Barbentane Ollier » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Moulin Domaine de Bournissac  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Domaine de Bournissac » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Eglise Notre Dame des Grâces  [Monuments et musées]  ← Monument historique PA00081201 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Baudile  [Monuments et musées]  ← Monument historique PA00081389 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Vérédème  [Monuments et musées]  ← Wikidata Q22916310 (à 5 m) → image
+   ✓ Chapelle Sainte Croix  [Monuments et musées]  ← Wikidata Q22916233 (à 1 m) → image
+   ✓ Musée des Alpilles  [Monuments et musées]  ← Wikipédia (fr) « Musée des Alpilles » → photo principale
+   ✓ Monuments aux morts  [Monuments et musées]  ← Monument historique PA13000060 (base Mérimée) → photo libre de Commons
+   ✓ Forteresse des Comtes de Provence  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse des Comtes de Provence » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Château de Manissy  [Monuments et musées]
+   ✓ Le Terrefort  [Monuments et musées]  ← DATAtourisme : fiche « Le Terrefort » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ La Chapelle  [Monuments et musées]
+   ✓ Le Petit Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Le Petit Moulin » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Maisonnette au pied du Château  [Monuments et musées]  ← DATAtourisme : fiche « Maisonnette au pied du Château » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Appartement de charme au pied du château  [Monuments et musées]  ← DATAtourisme : fiche « Appartement de charme au pied du château » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Grottes de Thouzon  [Monuments et musées]  ← Wikipédia (fr) « Grotte de Thouzon » → photo principale
+   ✗ Le Moulin St Jean  [Monuments et musées]
+   ✗ Le Moulin De St Remy  [Monuments et musées]
+   ✓ Basilique Métropolitaine Notre-Dame des Doms  [Monuments et musées]  ← Monument historique PA00081814 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre du Rempart  [Monuments et musées]
+   ✗ Théâtre L'Etincelle / Compagnie la Tarasque  [Monuments et musées]
+   ✓ Basilique Saint-Pierre  [Monuments et musées]  ← Wikidata Q29327291 (à 17 m) → image
+   ✓ Eglise Saint-Symphorien les Carmes  [Monuments et musées]  ← Monument historique PA00081825 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre Isle 80  [Monuments et musées]  ← Wikidata Q131425067 (à 10 m) → image
+   ✗ Théâtre des Carmes André Benedetto  [Monuments et musées]
+   ✗ Musée Les Arcades  [Monuments et musées]
+   ✗ Théâtre du Chien qui Fume  [Monuments et musées]
+   ✓ Théâtre du Chêne Noir  [Monuments et musées]  ← Monument historique PA00081819 (base Mérimée) → photo libre de Commons
+   ✓ Château de Fargues  [Monuments et musées]  ← Catégorie Commons « Château de Fargues (Le Pontet) » (commune : Le Pontet (Vaucluse))
+   ✓ Le Château de Fargues  [Monuments et musées]  ← Monument historique PA00082136 (base Mérimée) → photo libre de Commons
+   ✗ UGolf Avignon Chateaublanc  [Monuments et musées]
+   ✓ Théâtre La Luna  [Monuments et musées]  ← Wikidata Q20127565 (à 20 m) → image
+   ✗ Théâtre des Halles  [Places et lieux emblématiques]
+   ✗ Théâtre de la Tache d'Encre  [Monuments et musées]
+   ✗ Le Palais du Vin  [Monuments et musées]
+   ✗ Moulin de Romanou  [Monuments et musées]
+   ✗ Domaine des Pères de l'Eglise  [Monuments et musées]
+   ✗ Domaine le Moulin des Saints  [Monuments et musées]
+   ✗ Château Fortia  [Monuments et musées]
+   ✓ Théâtre du Balcon  [Monuments et musées]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
+   ✓ Archives Municipales - Musée du Mont de Piété et de la Condition des Soies  [Nature, parcs et points de vue]  ← Wikidata Q98076795 (à 26 m) → image
+   ✗ Château Cabrières  [Monuments et musées]
+   ✗ Château du Mourre du Tendre  [Monuments et musées]
+   ✓ Musée Angladon - Collection Jacques Doucet  [Monuments et musées]  ← Wikipédia (fr) « Musée Angladon » → photo principale
+   ✗ Château Mongin  [Monuments et musées]
+   ✗ Théâtre Au Chapeau Rouge  [Monuments et musées]
+   ✗ Théâtre Au Vieux Balancier  [Monuments et musées]
+   ✗ Le Bistrot de Châteauneuf  [Monuments et musées]
+   ✗ Théâtre l'Astrolabe  [Monuments et musées]
+   ✗ Château Mont-Redon  [Nature, parcs et points de vue]
+   ✓ Château des Papes  [Monuments et musées]  ← Catégorie Commons « Château de Châteauneuf-du-Pape » (fichier au nom du lieu)
+   ✗ Domaines Mousset - Sarl Les Caves du Château des Fines Roches  [Monuments et musées]
+   ✓ Château de Beaucastel - Famille Perrin  [Monuments et musées]  ← Wikipédia (fr) « Château de Beaucastel » → photo principale
+   ✗ Domaine Moulin - Tacussel  [Monuments et musées]
+   ✓ Église Notre-Dame-du-Lac  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Notre-Dame-du-Lac du Thor » → photo principale
+   ✗ Théâtre Barretta  [Monuments et musées]
+   ✗ Le Carré du Palais  [Monuments et musées]
+   ✗ Le Carré du Palais  [Monuments et musées]
+   ✓ Place du Palais  [Places et lieux emblématiques]  ← Wikidata Q22919050 (à 27 m) → image
+   ✗ Château Maucoil  [Monuments et musées]
+   ✗ Château de Vaudieu  [Monuments et musées]
+   ✗ Amis du Théâtre Populaire - ATP  [Monuments et musées]
+   ✓ Eglise paroissiale Saint Symphorien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Symphorien de Caumont-sur-Durance » → photo principale
+   ✗ Fabrik Théâtre  [Monuments et musées]
+   ✗ Théâtre Episcène  [Monuments et musées]
+   ✓ Circuit découverte de Châteauneuf-de-Gadagne  [Monuments et musées]  ← Wikidata Q38628347 (à 11 m) → image
+   ✗ Théâtre de l'Adresse  [Monuments et musées]
+   ✓ Château de Thouzon  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Marie de Thouzon » → photo principale
+   ✓ L'Eglise paroissiale Saint Bardulphe  [Monuments et musées]  ← Wikidata Q38427468 (à 3 m) → image
+   ✗ Les Abeilles du Moulin  [Monuments et musées]
+   ✗ Domaine de la Chapelle  [Monuments et musées]
+   ✗ Château Fargueirol  [Monuments et musées]
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38628347 (à 11 m) → image
+   ✓ L’Eglise Saint-Pierre aux Liens  [Monuments et musées]  ← Wikidata Q41803454 (à 25 m) → image
+   ✗ La Cave Famille Perrin – Château de Beaucastel  [Monuments et musées]
+   ✓ Château de Bosc Musée Vélo, Moto et des Enfants  [Monuments et musées]  ← Wikipédia (fr) « Musée du vélo et de la moto » → photo principale
+   ✗ Exposition Léonard de Vinci, grandeur Nature ! Parc du Château de Bosc  [Nature, parcs et points de vue]
+   ✗ Escapade viticole au Château Fortia  [Monuments et musées]
+   ✗ Le Manoir  [Monuments et musées]
+   ✓ Eglise Notre-Dame et Saint-Martin  [Monuments et musées]  ← Wikidata Q29569345 (à 22 m) → image
+   ✓ Ancienne porte fortifiée de Remoulins  [Monuments et musées]  ← Monument historique PA00103178 (base Mérimée) → photo libre de Commons
+   ✗ Jardin de la chapelle Notre-Dame des Sept Douleurs  [Nature, parcs et points de vue]
+   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle des Pénitents Blancs » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Porte des Moulins ou Porte de l'Horloge  [Monuments et musées]  ← DATAtourisme : fiche « Porte des Moulins ou Porte de l'Horloge » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Site archéologique de la Via Agrippa  [Monuments et musées]  ← DATAtourisme : fiche « Site archéologique de la Via Agrippa » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Château de Saint-Andiol  [Monuments et musées]
+   ✓ Abbaye Saint Michel de Frigolet  [Monuments et musées]  ← Wikidata Q38368875 (à 19 m) → image
+   ✓ Court de tennis de Châteaurenard  [Monuments et musées]  ← DATAtourisme : fiche « Court de tennis de Châteaurenard » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Eglise Sainte-Madeleine  [Monuments et musées]  ← Wikidata Q41746391 (à 12 m) → image
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikidata Q41746430 (à 10 m) → image
+   ✓ Maison  - Musée Frédéric Mistral  [Monuments et musées]  ← Wikidata Q22986378 (à 2 m) → image
+   ✓ Jardin du Musée Frédéric Mistral  [Nature, parcs et points de vue]  ← Wikidata Q22986378 (à 56 m) → image
+   ✓ Musée Jean Moulin de Saint Andiol  [Monuments et musées]  ← Wikipédia (fr) « Saint-Andiol » → photo principale
+   ✓ Sur les pas d'Antonin, père de Jean Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Sur les pas d'Antonin, père de Jean Moulin » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Abbaye cistercienne  [Monuments et musées]
+   ✓ Moulin de Bretoule  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Bretoule » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Aire de pique-nique du Moulin de Bretoule  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique du Moulin de Bretoule » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Aire de pique-nique du Parc du Château  [Nature, parcs et points de vue]
+   ✓ Théâtre Pécout - Espace Culturel et Festif de l'Etoile  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Pécout - Espace Culturel et Festif de l'Etoile » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Monument aux morts  [Monuments et musées]  ← Monument historique PA84000055 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Michel  [Monuments et musées]  ← Wikidata Q41746395 (à 4 m) → image
+   ✓ Chapelle Notre Dame de Pitié  [Monuments et musées]  ← Monument historique PA00081439 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle de Bagalance  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de Bagalance » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Moulin Bonnet  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Bonnet » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Le Palais Gourmet  [Monuments et musées]  ← DATAtourisme : fiche « Le Palais Gourmet » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Eglise Notre Dame de la Nativité de Marie  [Monuments et musées]  ← Wikipédia (fr) « Église de la Nativité de Marie de Graveson » → photo principale
+   ✓ Musée du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Patrimoine » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Stade du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Stade du Moulin » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Château des Rolland  [Monuments et musées]  ← DATAtourisme : fiche « Château des Rolland » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Chapelle Saint-Thomas  [Monuments et musées]
+   ✓ Eglise Saint Denys  [Monuments et musées]  ← Wikidata Q38499284 (à 17 m) → image
+   ✓ Musée Estrine, Centre d'Interprétation Vincent van Gogh  [Monuments et musées]  ← Wikidata Q35658267 (à 1 m) → image
+   ✓ Chapelle Notre Dame de Pitié  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre Dame de Pitié » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Chapelle Jean de Renaud  [Monuments et musées]
+   ✗ Le monument du Cheval  [Monuments et musées]
+   ✓ Moulin de la Roque  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de la Roque » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Eglise Saint-Maxime  [Monuments et musées]  ← Monument historique PA00081255 (base Mérimée) → photo libre de Commons
+   ✓ Eglise paroissiale Sainte-Agathe  [Monuments et musées]  ← Wikidata Q29550145 (à 13 m) → image
+   ✓ Musée Auguste Chabaud  [Monuments et musées]  ← Wikidata Q35739604 (à 58 m) → image
+   ✓ Chapelle Saint-Honorat  [Monuments et musées]  ← Monument historique PA00081237 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Ruf  [Monuments et musées]  ← Wikidata Q60336197 (à 35 m) → image
+   ✓ Chapelle Saint Victor  [Monuments et musées]  ← Wikidata Q22916283 (à 4 m) → image
+   ✗ Vignobles des Templiers - Château d'Aiguilhon  [Monuments et musées]
+   ✗ Amphithéâtre  [Monuments et musées]
+   ✓ Théâtre de Verdure  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Verdure » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Église Saint Michel de l'Abbaye de Saint Michel de Frigolet  [Monuments et musées]  ← Wikidata Q38368875 (à 8 m) → image
+   ✗ Eglise paroissiale Saint-Pierre-es-Liens  [Monuments et musées]
+   ✓ Chapelle de Notre-Dame-du-Pieux-Zèle  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de Notre-Dame-du-Pieux-Zèle » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Moulin communal  [Monuments et musées]  ← DATAtourisme : fiche « Moulin communal » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Aire de pique-nique de l'Esplanade du Chateau  [Places et lieux emblématiques]
+   ✓ Salles Le Terrefort  [Monuments et musées]  ← DATAtourisme : fiche « Salles Le Terrefort » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Musée de l'école de 1960 à 1970  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'école de 1960 à 1970 » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Domaine de Châteaumar  [Monuments et musées]
+   ✗ Parc de l'abbaye Saint-Ruf  [Nature, parcs et points de vue]
+   ✓ Abbaye Saint-Ruf  [Monuments et musées]  ← Monument historique PA00081811 (base Mérimée) → photo libre de Commons
+   ✗ Château Trinquevedel  [Monuments et musées]
+   ✗ Esplanade du château  [Places et lieux emblématiques]
+   ✓ Balade familiale - Découverte du patrimoine au cœur du centre ancien  [Monuments et musées]  ← DATAtourisme : fiche « Balade familiale - Découverte du patrimoine au cœur du centre ancien » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Abbaye de Saint-Michel de Frigolet  [Monuments et musées]  ← Wikidata Q60389256 (à 145 m) → image
+   ✗ Site de la Chapelle  [Monuments et musées]
+   ✓ Les Vignerons de Remoulins et Fournès  [Monuments et musées]  ← Catégorie Commons « Remoulins » (fichier au nom du lieu)
+   ✗ Musée de la Vannerie  [Monuments et musées]
+   ✓ Domaine Château de Montfaucon  [Monuments et musées]  ← Monument historique PA00103082 (base Mérimée) → photo libre de Commons
+   ✗ Musée de l'école d'autrefois  [Monuments et musées]
+   ✓ La Bull'Aquatic - Châteauneuf-de-Gadagne  [Monuments et musées]  ← Catégorie Commons « Buildings in Châteauneuf-de-Gadagne » (commune : Châteauneuf-de-Gadagne)
+   ✗ Le Moulin des Alpilles  [Monuments et musées]
+   ✗ Théâtre des 3 raisins  [Monuments et musées]
+   ✗ La Guinguette du Vieux Moulin  [Monuments et musées]
+   ✗ Théâtre Golovine  [Monuments et musées]
+   ✗ Château de Bouchassy  [Monuments et musées]
+   ✗ Théâtre Au Coin de la Lune  [Monuments et musées]
+   ✓ Fresque Jean Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Fresque Jean Moulin » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Théatre Buffon  [Monuments et musées]
+   ✓ Chapelle Notre-Dame-de-Vacquières  [Monuments et musées]  ← Wikidata Q60347485 (à 13 m) → image
+   ✗ Balade architecturale autour des remparts  [Monuments et musées]
+   ✓ Château de Montfrin  [Monuments et musées]  ← Monument historique PA00103083 (base Mérimée) → photo libre de Commons
+   ✗ Domaine de Pierredon - Moulin à Huile  [Monuments et musées]
+   ✓ TARASCON - Abbaye de Saint-Michel de Frigolet  [Monuments et musées]  ← Wikidata Q60389256 (à 61 m) → image
+   ✗ Moulin du Mas Cardelle  [Monuments et musées]
+   ✓ Bornes connectées sur le patrimoines de Maillane  [Monuments et musées]  ← DATAtourisme : fiche « Bornes connectées sur le patrimoines de Maillane » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✗ Château de L'insolas  [Monuments et musées]
+   ✗ Chapelle Saint Roch  [Monuments et musées]
+   ✗ Espace coworking Remoulins  [Monuments et musées]
+   ✓ Église Notre-Dame des Valayans  [Monuments et musées]  ← Wikidata Q136097101 (à 6 m) → image
+   ✓ Chapelle du Calvaire  [Monuments et musées]  ← Wikidata Q96249242 (à 71 m) → image
+   ✓ Chapelle des Pénitents Gris  [Monuments et musées]  ← Monument historique PA00103302 (base Mérimée) → photo libre de Commons
+   ✓ Saint-Victor-La-Coste  [Monuments et musées]  ← Wikidata Q41754887 (à 108 m) → image
+   ✓ Le Manoir de Saint Pierre  [Monuments et musées]  ← Wikidata Q48603080 (à 56 m) → image
+   ✗ Chapelle Saint-Martin  [Monuments et musées]
+   ✗ Croix de la chapelle Saint-Martin  [Monuments et musées]
+   ✓ Parc du Château d'Aramon  [Nature, parcs et points de vue]  ← Wikidata Q22976029 (à 20 m) → image
+   ✓ Château de Montfrin  [Monuments et musées]  ← Monument historique PA00103083 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Martin de Ferlières  [Monuments et musées]  ← Wikidata Q60382933 (à 5 m) → image
+   ✓ Eglise Notre-Dame de Malpas  [Monuments et musées]  ← Monument historique PA00103084 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Amant  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Amant de Théziers » → photo principale
+   ✗ Eglise Saint Michel  [Monuments et musées]
+   ✓ Ermitage et grotte de la Sainte Baume  [Nature, parcs et points de vue]  ← Catégorie Commons « Ermitage de la Sainte Baume à Lirac » (commune : Lirac)
+   ✓ Château de la Rabasse  [Monuments et musées]  ← Monument historique PA30000001 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Grégoire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Grégoire de Théziers » → photo principale
+   ✗ La plaine de l'Abbaye  [Monuments et musées]
+   ✗ Château Gigognan - Location de salle  [Monuments et musées]
+   ✗ Château de Clary 1775  [Monuments et musées]
+   ✓ La Chapelle Saint Joseph  [Monuments et musées]  ← Wikidata Q60378848 (à 5 m) → image
+   ✗ Château des 3 Fontaines  [Monuments et musées]
+   ✗ Moulin Chiron  [Monuments et musées]
+   ✓ Memento, Pôle des patrimoines de Vaucluse  [Monuments et musées]  ← Wikidata Q141182415 (à 68 m) → image
+   ✗ "Boucle du 13" n°8b - Saint Andiol - Cabannes : L'arbre et le Patrimoine  [Monuments et musées]
+   ✗ "Boucle du 13" n°8a - Saint Andiol - Verquières : L'arbre et le patrimoine  [Monuments et musées]
+   ✓ Les Remparts de Caumont  [Monuments et musées]  ← Wikipédia (fr) « Caumont-sur-Durance » → photo principale
+   ✗ Artéphile Théâtre  [Monuments et musées]
+   ✗ Art 22 - Galerie d'art  [Monuments et musées]
+   ✓ Boulbon - Montagnette : L'abbaye de St Michel de Frigolet  [Monuments et musées]  ← Wikidata Q60389256 (à 115 m) → image
+   ✗ Le Palais de Jade  [Monuments et musées]
+   ✗ Galerie d'Art Inis  [Monuments et musées]
+   ✓ Église Saint Pierre  [Monuments et musées]  ← Wikidata Q41746411 (à 37 m) → image
+   ✗ Bibliothèque de Remoulins  [Monuments et musées]
+   ✓ Chapelle Saint Julien  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Julien de Boulbon » → photo principale
+   ✗ Itinéraire touristique - La route du Patrimoine Juif  [Monuments et musées]
+   ✓ Les remparts du Thor  [Monuments et musées]  ← Monument historique PA00082174 (base Mérimée) → photo libre de Commons
+   ✓ Croix de Châteaurenard  [Monuments et musées]  ← DATAtourisme : fiche « Croix de Châteaurenard » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Entre agriculture, tradition et patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Entre agriculture, tradition et patrimoine » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Niches urbaines de Châteaurenard  [Monuments et musées]  ← DATAtourisme : fiche « Niches urbaines de Châteaurenard » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Remparts et portes médiévales  [Monuments et musées]  ← DATAtourisme : fiche « Remparts et portes médiévales » à 0 m (Office de Tourisme Intercommunal de Terre de Provence)
+   ✓ Remparts d'Eyragues  [Monuments et musées]  ← Monument historique PA00081255 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pancrace  [Monuments et musées]  ← Monument historique PA00102957 (base Mérimée) → photo libre de Commons
+   ✓ Le Castellas  [Monuments et musées]  ← Wikipédia (fr) « Castellas de Saint-Victor-la-Coste » → photo principale
+   ✓ Eglise fortifiée de Saint-Laurent-des-Arbres  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent de Saint-Laurent-des-Arbres » → photo principale
+   ✓ Musée Calvet  [Monuments et musées]  ← Wikipédia (fr) « Musée Calvet » → photo principale
+   ✓ Musée Lapidaire  [Monuments et musées]  ← Wikipédia (fr) « Musée lapidaire d'Avignon » → photo principale
+   ✓ Musée du Petit Palais  [Monuments et musées]  ← Wikipédia (fr) « Musée du Petit Palais (Avignon) » → photo principale
+   ✓ Musée Louis Vouland  [Monuments et musées]  ← Wikidata Q24649065 (même nom, à 0.5 km du centre) → image
+   ✓ Musée Angladon  [Monuments et musées]  ← Wikipédia (fr) « Musée Angladon » → photo principale
+   ✓ Collection Lambert  [Monuments et musées]  ← Wikidata Q2982855 (même nom, à 0.5 km du centre) → image
+   ✓ Muséum Requien  [Monuments et musées]  ← Wikipédia (fr) « Muséum Requien » → photo principale
+   ✓ Palais du Roure  [Monuments et musées]  ← Monument historique PA00081942 (base Mérimée) → photo libre de Commons
+   ✓ Maison Jean-Vilar  [Monuments et musées]  ← Catégorie Commons « Maison Jean Vilar » (commune : Avignon)
+   ✓ Palais des Papes  [Monuments et musées]  ← Monument historique PA00081941 (base Mérimée) → photo libre de Commons
+   ✓ Pont Saint-Bénézet  [Monuments et musées]  ← Monument historique PA00081815 (base Mérimée) → photo libre de Commons
+   ✓ Rocher des Doms  [Monuments et musées]  ← Wikipédia (fr) « Rocher des Doms » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    21 req · 0.4 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   10 req · 0.8 s · max 1.7 s · 0 délais · 4 erreurs · 0 évitées
-   datatourisme 9 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        3 req · 0.7 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     11 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   commons    963 req · 0.2 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   21 req · 9.1 s · max 60.0 s · 0 délais · 7 erreurs · 2 évitées
+   pop        177 req · 0.6 s · max 4.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 120 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   sparql     449 req · 0.1 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 33.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       40 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       4 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
    Marseille : 227 lieux avec vraie photo (mise à jour 2026-12-14)
+   Avignon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
    Aix-en-Provence : 26 lieux avec vraie photo (mise à jour 2026-12-13)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)

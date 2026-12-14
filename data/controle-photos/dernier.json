@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T14:43:57.764Z",
+ "genere": "2026-12-14T15:05:43.631Z",
  "ok": true,
  "total": {
-  "lieux": 11529,
+  "lieux": 11548,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 7848,
+  "dessin": 7867,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -437,28 +437,28 @@
   },
   "avignon": {
    "nom": "Avignon",
-   "lieux": 252,
-   "aControler": 0,
+   "lieux": 271,
+   "aControler": 158,
    "vraiePhoto": 59,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 59,
-   "dessin": 193,
+   "dessin": 212,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 236,
+     "lieux": 240,
      "vraiePhoto": 54,
-     "dessin": 182
+     "dessin": 186
     },
     "Nature, parcs et points de vue": {
-     "lieux": 12,
+     "lieux": 20,
      "vraiePhoto": 4,
-     "dessin": 8
+     "dessin": 16
     },
     "Places et lieux emblématiques": {
-     "lieux": 4,
+     "lieux": 11,
      "vraiePhoto": 1,
-     "dessin": 3
+     "dessin": 10
     }
    }
   },
