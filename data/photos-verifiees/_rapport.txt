@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 21:28 UTC
-Ce passage : 140 avec vraie photo / 83 sans (sur 223)
+Photos vérifiées des lieux touristiques — 2026-12-14 21:50 UTC
+Ce passage : 159 avec vraie photo / 64 sans (sur 223)
 
-Strasbourg : 140 lieux touristiques avec vraie photo / 83 sans (sur 223)
-   · Nature, parcs et points de vue : 18 avec vraie photo / 14 sans
+Strasbourg : 159 lieux touristiques avec vraie photo / 64 sans (sur 223) · 7 photo(s) en double retirée(s)
+   · Nature, parcs et points de vue : 19 avec vraie photo / 13 sans
    · Places et lieux emblématiques : 33 avec vraie photo / 7 sans
-   · Monuments et musées : 89 avec vraie photo / 62 sans
+   · Monuments et musées : 107 avec vraie photo / 44 sans
    ✓ lac du Baggersee  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac du Baggersee » → photo principale
    ✓ parc de l'Étoile  [Places et lieux emblématiques]  ← Wikipédia (fr) « Parc de l'Étoile » → photo principale
    ✓ place de l'Hôpital  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Hôpital (Strasbourg) »
@@ -57,7 +57,7 @@ Strasbourg : 140 lieux touristiques avec vraie photo / 83 sans (sur 223)
    ✓ jardin des Deux-Rives  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin des Deux-Rives » → photo principale
    ✗ parc de Strasbourg  [Nature, parcs et points de vue]
    ✗ faubourg-jardin du Stockfeld  [Nature, parcs et points de vue]
-   ✗ parc de Pourtalès  [Nature, parcs et points de vue]
+   ✓ parc de Pourtalès  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Pourtalès » → photo principale
    ✗ jardin du foyer Sainte-Marie-Madeleine  [Nature, parcs et points de vue]
    ✓ forêt du Neuhof  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt du Neuhof » → photo principale
    ✓ forêt de la Robertsau  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de la Robertsau » → photo principale
@@ -120,14 +120,14 @@ Strasbourg : 140 lieux touristiques avec vraie photo / 83 sans (sur 223)
    ✓ Chapelle de la Vierge 'Oberkirche'  [Monuments et musées]  ← Wikidata Q21156269 (à 140 m) → image
    ✗ Les légumes du moulin  [Monuments et musées]
    ✓ Musée des Arts Décoratifs  [Monuments et musées]  ← Monument historique PA00085184 (base Mérimée) → photo libre de Commons
-   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Monument historique PA00085184 (base Mérimée) → photo libre de Commons
+   ✗ Musée des Beaux-Arts  [Monuments et musées]
    ✗ Musée Archéologique  [Monuments et musées]
-   ✓ Palais Rohan (Musée archéologique, Musée des Beaux-Arts, Musée des Arts Décoratifs)  [Monuments et musées]  ← Monument historique PA00085184 (base Mérimée) → photo libre de Commons
+   ✗ Palais Rohan (Musée archéologique, Musée des Beaux-Arts, Musée des Arts Décoratifs)  [Monuments et musées]
    ✓ Musée de l'Asperge et des traditions locales  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Asperge et des traditions locales » à 0 m (Communauté de communes de la Basse-Zorn)
    ✗ Aire de pique-nique - Remparts  [Monuments et musées]
-   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Catégorie Commons « Église Saint-Blaise de Dahlenheim » (commune : Dahlenheim)
-   ✗ Chapelle Sainte-Barbe et Schwefelsee  [Monuments et musées]
-   ✗ La plateforme de la cathédrale  [Monuments et musées]
+   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Wikidata Q28839479 (à 46 m) → image
+   ✓ Chapelle Sainte-Barbe et Schwefelsee  [Monuments et musées]  ← Monument historique PA00084765 (base Mérimée) → photo libre de Commons
+   ✓ La plateforme de la cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « La plateforme de la cathédrale » à 0 m (Office eurométropolitain de tourisme, des loisirs et des con)
    ✓ Eglise Saint-Jacques-le-Majeur  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques-le-Majeur de Kuttolsheim » → photo principale
    ✓ Chapelle Sainte Marie  [Monuments et musées]  ← Wikidata Q60368624 (à 58 m) → image
    ✓ Eglise St Martin  [Monuments et musées]  ← Monument historique IA00023232 (base Mérimée) → photo libre de Commons
@@ -140,12 +140,12 @@ Strasbourg : 140 lieux touristiques avec vraie photo / 83 sans (sur 223)
    ✓ L'Eglise protestante Saint-Pierre-le-Jeune  [Monuments et musées]  ← Wikipédia (fr) « Église protestante Saint-Pierre-le-Jeune de Strasbourg » → photo principale
    ✓ Château Hervé dit La Magnanerie  [Monuments et musées]  ← Wikipédia (fr) « Château Hervé » → photo principale
    ✗ Golf du fort  [Monuments et musées]
-   ✗ Chapelle des enfants de Marie  [Monuments et musées]
+   ✓ Chapelle des enfants de Marie  [Monuments et musées]  ← Catégorie Commons « Chapelle des Enfants-de-Marie de Molsheim »
    ✓ Eglise Sainte Marguerite  [Monuments et musées]  ← Monument historique IA67006300 (base Mérimée) → photo libre de Commons
    ✓ Eglise St Michel  [Monuments et musées]  ← Monument historique IA00023366 (base Mérimée) → photo libre de Commons
    ✗ Ancien théâtre Napoléon, actuel opéra  [Monuments et musées]
    ✓ Musée de la Batellerie  [Monuments et musées]  ← Catégorie Commons « Musée de la Batellerie à Offendorf » (commune : Offendorf)
-   ✗ Eglise Saint-Paul  [Monuments et musées]
+   ✓ Eglise Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Paul de Strasbourg » → photo principale
    ✓ Château de Scharrachbergheim  [Monuments et musées]  ← Wikipédia (fr) « Château de Scharrachbergheim » → photo principale
    ✗ Moulin Hibou  [Monuments et musées]
    ✓ Musée Alsacien  [Monuments et musées]  ← Wikipédia (fr) « Musée alsacien » → photo principale
@@ -159,7 +159,7 @@ Strasbourg : 140 lieux touristiques avec vraie photo / 83 sans (sur 223)
    ✓ Eglise Saint Maurice  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Fegersheim » → photo principale
    ✓ Château de Marlenheim  [Monuments et musées]  ← Wikidata Q136062395 (à 74 m) → image
    ✓ Eglise Saint-Pancrace  [Monuments et musées]  ← Wikidata Q41794532 (à 31 m) → image
-   ✗ Fort Ducrot  [Monuments et musées]
+   ✓ Fort Ducrot  [Monuments et musées]  ← Wikipédia (fr) « Fort Ducrot » → photo principale
    ✓ Chapelle Notre-Dame du Chêne  [Monuments et musées]  ← Monument historique PA00084895 (base Mérimée) → photo libre de Commons
    ✓ Château Geraudon d'Odratzheim  [Monuments et musées]  ← Wikipédia (fr) « Château d'Odratzheim » → photo principale
    ✓ Chapelle Notre-Dame des Sept Douleurs  [Monuments et musées]  ← Wikidata Q39284160 (à 11 m) → image
@@ -196,49 +196,50 @@ Strasbourg : 140 lieux touristiques avec vraie photo / 83 sans (sur 223)
    ✓ Aire de jeux d'Hindisheim, rue de l'Eglise  [Monuments et musées]  ← DATAtourisme : fiche « Aire de jeux d'Hindisheim, rue de l'Eglise » à 0 m (Office de tourisme du Grand Ried)
    ✗ La grotte de la Vierge  [Nature, parcs et points de vue]
    ✗ Borne fontaine - rue du Moulin (Mairie)  [Places et lieux emblématiques]
-   ✗ Robinet - Eglise  [Monuments et musées]
-   ✗ Eglise Sainte-Famille  [Monuments et musées]
-   ✗ L'église protestante Saint-Guillaume  [Monuments et musées]
+   ✓ Robinet - Eglise  [Monuments et musées]  ← DATAtourisme : fiche « Robinet - Eglise » à 0 m (Eurométrople - sites, patrimoine)
+   ✓ Eglise Sainte-Famille  [Monuments et musées]  ← Catégorie Commons « Église de la Sainte-Famille (Schiltigheim) »
+   ✓ L'église protestante Saint-Guillaume  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Guillaume de Strasbourg » → photo principale
    ✗ Aire de pique-nique - Rue du Moulin  [Monuments et musées]
    ✗ Parc du fort Uhrich  [Nature, parcs et points de vue]
-   ✗ Musée archéologique de Brumath  [Monuments et musées]
-   ✗ Le Château Vodou  [Monuments et musées]
+   ✓ Musée archéologique de Brumath  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique de Brumath » → photo principale
+   ✓ Le Château Vodou  [Monuments et musées]  ← DATAtourisme : fiche « Le Château Vodou » à 0 m (Office eurométropolitain de tourisme, des loisirs et des con)
    ✗ Au coeur du patrimoine - Leila Kopff  [Monuments et musées]
    ✗ Le Giessen - Association du Patrimoine de Plobsheim  [Monuments et musées]
    ✗ Bénédicte Gonnet, visites sensorielles, découvrir le patrimoine à travers les 5 sens  [Monuments et musées]
    ✗ Stadium Tour & Musée RC Strasbourg Alsace  [Monuments et musées]
-   ✗ VELHOP Musée d'Art Moderne  [Monuments et musées]
-   ✗ Chapelle Sainte Marguerite de Himmolsheim  [Monuments et musées]
-   ✗ Chapelle Saint-Amand et ses trompes-l'oeil  [Monuments et musées]
+   ✓ VELHOP Musée d'Art Moderne  [Monuments et musées]  ← DATAtourisme : fiche « VELHOP Musée d'Art Moderne » à 0 m (Eurométrople - sites, patrimoine)
+   ✓ Chapelle Sainte Marguerite de Himmolsheim  [Monuments et musées]  ← Monument historique PA00084711 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Amand et ses trompes-l'oeil  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Amand à Wolxheim »
    ✗ Point de vue sur l'Altenberg  [Nature, parcs et points de vue]
    ✗ Moulin épiscopal  [Monuments et musées]
-   ✗ Fort Rapp-Moltke  [Monuments et musées]
+   ✓ Fort Rapp-Moltke  [Monuments et musées]  ← Wikipédia (fr) « Fort Rapp » → photo principale
    ✗ Chapelle Notre Dame  [Monuments et musées]
-   ✗ Chapelle Irmstett  [Monuments et musées]
+   ✓ Chapelle Irmstett  [Monuments et musées]  ← Wikidata Q119332101 (à 22 m) → image
    ✗ Fort Neu-Empert  [Monuments et musées]
    ✗ Fort Desaix  [Monuments et musées]
    ✗ Ancien fort Foch  [Monuments et musées]
-   ✗ Musée d'Art Moderne et Contemporain (MAMCS)  [Monuments et musées]
-   ✗ Musée Alsacien  [Monuments et musées]
-   ✗ Musée Historique de Strasbourg  [Monuments et musées]
-   ✗ Musée de l'Œuvre Notre-Dame  [Monuments et musées]
+   ✓ Musée d'Art Moderne et Contemporain (MAMCS)  [Monuments et musées]  ← Catégorie Commons « Musée d'art moderne et contemporain de Strasbourg »
+   ✓ Musée Alsacien  [Monuments et musées]  ← Wikipédia (fr) « Musée alsacien » → photo principale
+   ✓ Musée Historique de Strasbourg  [Monuments et musées]  ← Wikidata Q3330600 (à 39 m) → image
+   ✓ Musée de l'Œuvre Notre-Dame  [Monuments et musées]  ← Catégorie Commons « Building of Musée de l'Œuvre Notre-Dame de Strasbourg » (commune : Strasbourg)
    ✗ Musée Archéologique de Strasbourg  [Monuments et musées]
    ✗ Musée des Beaux-Arts de Strasbourg  [Monuments et musées]
-   ✗ Musée Tomi Ungerer  [Monuments et musées]
+   ✓ Musée Tomi Ungerer  [Monuments et musées]  ← Wikipédia (fr) « Musée Tomi-Ungerer – Centre international de l'illustration » → photo principale
    ✗ Cathédrale Notre-Dame de Strasbourg  [Monuments et musées]
    ✗ La Petite France  [Monuments et musées]
    ✗ Palais Rohan  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? La Petite France (fiche ville (code))
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     318 req · 1.3 s · max 10.0 s · 17 délais · 1 erreurs · 0 évitées
-   overpass   25 req · 7.2 s · max 60.0 s · 0 délais · 8 erreurs · 2 évitées
-   commons    606 req · 0.3 s · max 3.6 s · 0 délais · 0 erreurs · 0 évitées
-   pop        74 req · 0.6 s · max 7.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 29.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 33 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       77 req · 0.0 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       5 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     84 req · 1.5 s · max 10.0 s · 8 délais · 0 erreurs · 0 évitées
+   commons    225 req · 0.3 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 8.8 s · max 48.7 s · 0 délais · 2 erreurs · 0 évitées
+   pop        25 req · 0.4 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 16 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       11 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -250,7 +251,7 @@ Avancement (toutes les villes déjà passées) :
    Colmar : 184 lieux avec vraie photo (mise à jour 2026-12-14)
    Caen : 133 lieux avec vraie photo (mise à jour 2026-12-14)
    Mâcon : 168 lieux avec vraie photo (mise à jour 2026-12-14)
-   Strasbourg : 140 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Strasbourg : 159 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
