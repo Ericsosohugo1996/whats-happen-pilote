@@ -913,7 +913,9 @@ function strictOk(f, place, evidence) {
   // 3) le nom du lieu
   const pw = R.words(place.title, city.name, CITY_WORDS);
   if (pw.length) { if (hits(pw, tw) < Math.min(2, pw.length)) return "nom du lieu absent"; }
-  else if (!ft.includes(" " + R.fold(place.title).split(/[^a-z0-9]+/).filter(Boolean).join(" ") + " ")) return "nom générique absent";
+  else if (!ft.includes(" " + R.fold(place.title).split(/[^a-z0-9]+/).filter(Boolean).join(" ") + " ") &&
+    // ou chaque mot du nom présent, en français ou en anglais (« Saint-Tropez Jetée Nord Lighthouse » pour « phare de Saint-Tropez »)
+    !R.fold(place.title).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !/^(de|du|des|la|le|les|et|au|aux)$/.test(w)).every((w) => ft.includes(" " + w + " ") || (EN[w] && ft.includes(" " + EN[w] + " ")))) return "nom générique absent";
   // 4) une autre plage / place / … nommée dans le titre du fichier
   const fname = R.fold(f.file + " " + (f.objet || "")), re = /\b(plage|place|crique|calanque|anse|lac|jardin|parc|pont|quai|fontaine|square)\s+(?:(?:de|du|des|la|le|les|l|d)\s+)*([a-z]{4,})/g; let m;
   while ((m = re.exec(fname))) if (!R.COMMON.has(m[2]) && !pw.some((x) => same(x, m[2])) && !own.has(m[2])) return "nomme un autre lieu (« " + m[0] + " »)";
