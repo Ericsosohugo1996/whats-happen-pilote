@@ -1,24 +1,8 @@
 {
  "_v": 2,
  "ville": "Albi",
- "maj": "2026-12-13",
+ "maj": "2026-12-14",
  "items": {
-  "ess-wd-Q139679460": {
-   "file": "La Gironde (41008205905).jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/La_Gironde_%2841008205905%29.jpg/960px-La_Gironde_%2841008205905%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:La_Gironde_(41008205905).jpg",
-   "auteur": "Nicolas Buffler from Guilherand Granges, France",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "how": "OpenStreetMap → Wikidata Q139679460 → image",
-   "wikidata": "Q139679460",
-   "d": 0.04519314825804,
-   "titre": "jardins de la Berbie",
-   "lat": 43.929657,
-   "lng": 2.142693,
-   "vu": "2026-12-13",
-   "groupe": "Nature, parcs et points de vue"
-  },
   "ess-wd-Q16068599": {
    "file": "Rochegude, Albi.JPG",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Rochegude%2C_Albi.JPG/960px-Rochegude%2C_Albi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -48,6 +32,21 @@
    "lng": 2.138805,
    "vu": "2026-12-13",
    "groupe": "Monuments et musées"
+  },
+  "ess-wd-Q139679460": {
+   "file": "Vue depuis les jardins du Palais de la Berbie à Albi (01).jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Vue_depuis_les_jardins_du_Palais_de_la_Berbie_%C3%A0_Albi_%2801%29.jpg/960px-Vue_depuis_les_jardins_du_Palais_de_la_Berbie_%C3%A0_Albi_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_depuis_les_jardins_du_Palais_de_la_Berbie_%C3%A0_Albi_(01).jpg",
+   "auteur": "Unuaiga",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "d": 19,
+   "how": "Wikimedia Commons (photo à 19 m, nom vérifié)",
+   "titre": "jardins de la Berbie",
+   "lat": 43.929657,
+   "lng": 2.142693,
+   "vu": "2026-12-14",
+   "groupe": "Nature, parcs et points de vue"
   }
  },
  "miss": {
@@ -58,5 +57,6 @@
   "ess-wd-Q29268723": "2026-12-13"
  },
  "douteux": {},
- "essais": {}
+ "essais": {},
+ "reessaye": ""
 }
