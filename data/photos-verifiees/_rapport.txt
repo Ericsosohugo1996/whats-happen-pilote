@@ -1,263 +1,180 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 23:10 UTC
-Ce passage : 158 avec vraie photo / 82 sans (sur 240)
+Photos vérifiées des lieux touristiques — 2026-12-14 23:29 UTC
+Ce passage : 133 avec vraie photo / 26 sans (sur 159)
 
-Lyon : 158 lieux touristiques avec vraie photo / 82 sans (sur 240)
-   · Nature, parcs et points de vue : 6 avec vraie photo / 8 sans
-   · Places et lieux emblématiques : 81 avec vraie photo / 5 sans
-   · Monuments et musées : 71 avec vraie photo / 69 sans
-   ✗ réservoir d'aqueduc de l'Angélique  [Nature, parcs et points de vue]
-   ✓ réservoirs d'aqueduc du Vallon d'Arche  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22968361 → image
-   ✓ lac des Eaux Bleues  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac des Eaux Bleues » → photo principale
-   ✓ réservoir du Grand-Large  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoir du Grand-Large » → photo principale
-   ✓ place de la Bourse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Bourse (Lyon) » → photo principale
-   ✓ place des Cordeliers  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Cordeliers (Lyon) » → photo principale
-   ✓ place Antoine-Rivoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Antoine-Rivoire » → photo principale
-   ✓ place Francisque-Regaud  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Francisque-Regaud » → photo principale
-   ✓ place Saint-Nizier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Nizier » → photo principale
-   ✓ place d'Albon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Albon » → photo principale
-   ✓ place Meissonier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Meissonnier » → photo principale
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Lyon) » → photo principale
-   ✓ place de la Comédie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Comédie (Lyon) » → photo principale
-   ✓ place des Jacobins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Jacobins (Lyon) » → photo principale
-   ✓ place des Terreaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Terreaux » → photo principale
-   ✓ place Louis-Pradel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Louis-Pradel » → photo principale
-   ✗ place des Carmes  [Places et lieux emblématiques]
-   ✓ place Tobie-Robatel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Tobie-Robatel » → photo principale
-   ✓ place Ennemond-Fousseret  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Ennemond-Fousseret » → photo principale
-   ✓ place de l'Hôpital (Lyon)  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Hôpital (Lyon) » → photo principale
-   ✓ place de la Paix  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Paix (Lyon) » → photo principale
-   ✓ place des Célestins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Célestins » → photo principale
-   ✓ place du Change  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Change (Lyon) » → photo principale
-   ✓ place du Gouvernement  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Gouvernement (Lyon) » → photo principale
-   ✓ place des Capucins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Capucins » → photo principale
-   ✓ place du Griffon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Griffon » → photo principale
-   ✓ place de la Baleine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61456520 → image
-   ✓ place Amédée Bonnet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110164959 → image
-   ✓ place Paul-Duquaire  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q64519877 → image
-   ✓ place du Forez  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q27561618 → image
-   ✓ place Tolozan  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Tolozan » → photo principale
-   ✓ place du Petit-Collège  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63953025 → image
-   ✓ place Gabriel-Rambaud  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gabriel-Rambaud » → photo principale
-   ✓ place Pascalon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116196419 → image
-   ✓ place Neuve-Saint-Jean  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61466153 → image
-   ✓ place Antonin-Gourju  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Antonin-Gourju » → photo principale
-   ✓ place Le Viste  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Le Viste » → photo principale
-   ✓ place Saint-Paul  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Paul (Lyon) » → photo principale
-   ✓ place Croix-Paquet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Croix-Paquet » → photo principale
-   ✓ place Sathonay  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sathonay » → photo principale
-   ✓ place du Maréchal-Lyautey  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Maréchal-Lyautey » → photo principale
-   ✗ espace Paul Bouchet  [Places et lieux emblématiques]
-   ✓ place Edgar-Quinet  [Places et lieux emblématiques]  ← Catégorie Commons « Place Edgar-Quinet (Lyon) »
-   ✓ place Fernand-Rey  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q27926116 → image
-   ✓ square Marsha P. Johnson  [Places et lieux emblématiques]  ← Catégorie Commons « Square Marsha P. Johnson (Lyon) »
-   ✓ place Saint-Vincent  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Vincent (Lyon) » → photo principale
-   ✓ place Gerson  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gerson » → photo principale
-   ✓ place Chardonnet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Chardonnet » → photo principale
-   ✓ place Bellecour  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Bellecour » → photo principale
-   ✓ place Saint-Jean  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Jean (Lyon) » → photo principale
-   ✓ place Édouard-Commette  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106636783 → image
-   ✓ place Antonin-Poncet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Antonin-Poncet » → photo principale
-   ✗ place Sœur Louise  [Places et lieux emblématiques]
-   ✓ place Antonin-Jutard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61452697 → image
-   ✓ place de la Trinité  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Trinité (Lyon) » → photo principale
-   ✓ place Michel Servet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61745071 → image
-   ✓ place Benoît-Crépu  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Benoît-Crépu » → photo principale
-   ✓ place Colbert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Colbert » → photo principale
-   ✓ place Rouville  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rouville » → photo principale
-   ✗ espace Elisabeth-George-Schmitt  [Places et lieux emblématiques]
-   ✓ place Raspail  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q29373860 → image
-   ✓ place Bâtonnier-Valensio  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106636702 → image
-   ✓ place Charles-Marie-Widor  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Charles-Marie-Widor » → photo principale
-   ✓ place Puvis-de-Chavannes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Puvis de Chavannes » → photo principale
-   ✓ place François-Bertras  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place François-Bertras » → photo principale
-   ✓ place Guichard  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Guichard » → photo principale
-   ✓ place Louis Chazette  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61889546 → image
-   ✓ place du Cloître de Fourvière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106636748 → image
-   ✓ place Eugène-Varlin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q62027211 → image
-   ✓ place Djebraïl Bahadourian  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61000869 → image
-   ✗ place de la Commanderie  [Places et lieux emblématiques]
-   ✓ place Pierre-Simon-Ballanche  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61000901 → image
-   ✓ place de Fourvière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61456665 → image
-   ✓ place de l'Antiquaille  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106377448 → image
-   ✓ place du Mont-Sauvage  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61986949 → image
-   ✓ place Marc Aron  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q60676221 → image
-   ✓ place de l'Europe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61455112 → image
-   ✓ place d'Helvétie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q62071158 → image
-   ✓ place Gabriel-Péri  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gabriel-Péri (Lyon) » → photo principale
-   ✓ place Antoine-Vollon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Antoine-Vollon » → photo principale
-   ✓ belvédère Cardinal Henri de Lubac  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q73543190 → image
-   ✓ place Bellevue  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Bellevue » → photo principale
-   ✓ place du Lieutenant-Morel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Lieutenant-Morel » → photo principale
-   ✓ place du Port-Neuville  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61986952 → image
-   ✓ place de l'Homme de la Roche  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63433497 → image
-   ✓ place Beauregard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106636706 → image
-   ✓ place Kléber  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q60179249 → image
-   ✓ place Gailleton  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gailleton » → photo principale
-   ✓ parvis Renée-Richard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q30034922 → image
-   ✓ place de la Croix-Rousse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Croix-Rousse » → photo principale
-   ✓ Appart' City Confort Lyon Part-Dieu  [Monuments et musées]  ← Wikimedia Commons (photo à 93 m, nom vérifié)
-   ✗ Bar Appart City Confort Part-Dieu  [Monuments et musées]
-   ✗ Appart' City Confort Lyon Cité Internationale  [Monuments et musées]
-   ✓ Musée de l'Automobile Henri Malartre  [Monuments et musées]  ← Wikimedia Commons (photo à 26 m, nom vérifié)
-   ✓ Fort Saint-Laurent Spa  [Monuments et musées]  ← Wikipédia (fr) « Bastion Saint-Laurent » → photo principale
-   ✗ Les Terrasses du Fort  [Monuments et musées]
-   ✓ Véritable Théâtre Guignol du Parc de la Tête d'Or  [Nature, parcs et points de vue]  ← Wikidata Q76878165 (à 25 m) → image
-   ✗ Comfort Suites Lyon Est Eurexpo  [Monuments et musées]
-   ✓ Trésor de la Cathédrale de Lyon  [Monuments et musées]  ← Wikidata Q110712207 (à 23 m) → image
-   ✗ Lugdunum Théâtres Romains de Lyon  [Monuments et musées]
-   ✗ Karavan Théâtre  [Monuments et musées]
-   ✗ Café Théâtre L'Accessoire  [Monuments et musées]
-   ✓ Théâtre Sous Le Caillou  [Monuments et musées]  ← Wikipédia (fr) « Gros Caillou (Lyon) » → photo principale
-   ✗ Le Jean Moulin  [Monuments et musées]
-   ✗ Le Grill du Château  [Monuments et musées]
-   ✓ Musée des Moulages (MuMo)  [Monuments et musées]  ← Wikipédia (fr) « Musée des Moulages (Lyon) » → photo principale
-   ✗ Patadôme Théâtre  [Monuments et musées]
-   ✗ Musée d'Histoire Militaire de Lyon et de sa Région  [Monuments et musées]
-   ✗ Village fortifié d'Orliénas  [Monuments et musées]
-   ✗ Parc naturel de Sanzy  [Nature, parcs et points de vue]
-   ✗ Mémorial Jean Moulin  [Monuments et musées]
-   ✗ Théâtre Le Griffon  [Monuments et musées]
-   ✓ Musée d'Histoire de Lyon - Gadagne  [Monuments et musées]  ← Monument historique PA00117816 (base Mérimée) → photo libre de Commons
-   ✓ Musée des Arts de la Marionnette - Gadagne  [Monuments et musées]  ← Wikidata Q82798014 (à 55 m) → image
-   ✓ Musée des Sapeurs Pompiers Lyon Rhône  [Monuments et musées]  ← Wikidata Q19884277 (à 48 m) → image
-   ✗ Le Sémaphore - Théâtre d'Irigny  [Monuments et musées]
-   ✗ Appart' City Confort Lyon Gerland  [Monuments et musées]
-   ✓ L'Espace Gerson Café Théâtre  [Monuments et musées]  ← Wikidata Q141142108 (à 16 m) → image
-   ✓ Musée d'art et d'histoire locale  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Histoire locale de Montluel » → photo principale
-   ✓ Musée d'Art Contemporain (macLYON)  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art contemporain de Lyon » → photo principale
-   ✓ Théâtre National Populaire (TNP)  [Monuments et musées]  ← Wikipédia (fr) « Théâtre national populaire » → photo principale
-   ✗ Bistro du Château  [Monuments et musées]
-   ✗ La Chapelle Café  [Monuments et musées]
-   ✓ Théâtre des Augustins  [Monuments et musées]  ← Catégorie Commons « Théâtre des Augustins (Montluel) » (commune : Montluel)
-   ✗ Parcours patrimoine à la découverte du vieux bourg de Sain-Bel  [Monuments et musées]
-   ✓ Église Saint-Jean-l'Évangéliste  [Monuments et musées]  ← Wikidata Q38624365 (à 5 m) → image
-   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Lyon » → photo principale
-   ✓ Bibliothèque du Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Lyon » → photo principale
-   ✗ Le Petit Musée de Guignol  [Monuments et musées]
-   ✗ Théâtre Guignol de la Croix-Rousse  [Monuments et musées]
-   ✗ Jardin de Montréal - du Belvédère - des Curiosités  [Nature, parcs et points de vue]
-   ✗ Théâtre Carré 30  [Monuments et musées]
-   ✓ Musée des Confluences  [Monuments et musées]  ← Wikidata Q96193290 (à 21 m) → image
-   ✓ Musée Souvenirs et Traditions  [Monuments et musées]  ← Catégorie Commons « Buildings in Chasselay (Rhône) » (fichier au nom du lieu)
-   ✗ Musée Autrefois  [Monuments et musées]
-   ✗ Théâtre la Maison de Guignol  [Monuments et musées]
-   ✗ Café-Théâtre La Maison de Guignol  [Monuments et musées]
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Monument historique PA00117803 (base Mérimée) → photo libre de Commons
-   ✓ Le parc du Manoir  [Nature, parcs et points de vue]  ← Catégorie Commons « Nature of Grigny-sur-Rhône » (fichier au nom du lieu)
-   ✗ Parcours patrimoine du Vieil Arbresle  [Monuments et musées]
-   ✗ Lugdunum - Musée et Théâtres romains  [Monuments et musées]
-   ✓ Bibliothèque de LUGDUNUM - Musée & Théâtres romains  [Monuments et musées]  ← Monument historique EA69141250 (base Mérimée) → photo libre de Commons
-   ✓ Musée Cinéma et Miniature  [Monuments et musées]  ← Wikipédia (fr) « Musée Miniature et Cinéma » → photo principale
-   ✗ Sentier découverte du patrimoine de Chaponost  [Nature, parcs et points de vue]
-   ✗ Théâtre de Vénissieux  [Monuments et musées]
-   ✓ Théâtre Nouvelle Génération - Le TNG  [Monuments et musées]  ← Wikidata Q62086645 (à 36 m) → image
-   ✓ Musée Lumière  [Monuments et musées]  ← Catégorie Commons « La Sortie de l'usine Lumière à Lyon »
-   ✓ Musée de l'Imprimerie et de la communication graphique  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Imprimerie et de la Communication graphique » → photo principale
-   ✗ Parc naturel de l'Yzeron  [Nature, parcs et points de vue]
-   ✗ Théâtre Comédie Odéon  [Monuments et musées]
-   ✗ L’Aéromusée  [Monuments et musées]
-   ✓ Musée du chocolat de Lyon - Sève - MUSCO  [Monuments et musées]  ← Wikidata Q82651035 (à 28 m) → image
-   ✓ Domaine et Château de Lacroix Laval  [Monuments et musées]  ← Wikipédia (fr) « Château de Lacroix-Laval » → photo principale
-   ✓ Musée Jean Couty  [Monuments et musées]  ← Wikipédia (fr) « Musée Jean-Couty » → photo principale
-   ✓ Musée de Sciences Biologiques Docteur Mérieux  [Monuments et musées]  ← Wikidata Q18380083 (à 27 m) → image
-   ✗ Galerie d'art Tomie Clément  [Monuments et musées]
-   ✓ Église Sainte-Croix  [Monuments et musées]  ← Monument historique PA00117997 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre Nouvelle Génération - Les Ateliers (Presqu'île)  [Monuments et musées]
-   ✗ Amphithéâtre Culturel du Campus Porte des Alpes  [Monuments et musées]
-   ✓ Parc du Château de Saint Priest  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 268 m, nom vérifié)
-   ✓ Musée de l'Aviation Lyon-Corbas  [Monuments et musées]  ← Wikidata Q15648828 (à 58 m) → image
-   ✓ Le Palais Saint Jean  [Monuments et musées]  ← Monument historique PA00117953 (base Mérimée) → photo libre de Commons
-   ✓ Fort de Bron  [Monuments et musées]  ← Wikipédia (fr) « Fort de Bron » → photo principale
-   ✓ Circuit découverte de Cailloux de l'Eglise  [Monuments et musées]  ← Wikidata Q72212937 (à 13 m) → image
-   ✗ Galerie d'art contemporain Carré d’Artistes  [Monuments et musées]
-   ✗ Musée d'Histoire de l'Enseignement Vétérinaire de Lyon  [Monuments et musées]
-   ✓ Théâtre de la Croix-Rousse  [Monuments et musées]  ← Monument historique EA69141247 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint André  [Monuments et musées]
-   ✓ Maison-Théâtre de Machy  [Monuments et musées]  ← Wikipédia (fr) « Château de Machy » → photo principale
-   ✓ Musée des Tissus  [Monuments et musées]  ← Wikidata Q3330146 (à 33 m) → image
-   ✓ Relais & Châteaux Pierre Orsi - Grand Chef  [Monuments et musées]  ← Wikidata Q60179008 (à 36 m) → image
-   ✗ Le Bistrot du Palais  [Monuments et musées]
-   ✗ Espace Découverte du Pays de L'Arbresle et Musée-Atelier des Canuts  [Monuments et musées]
-   ✓ Eglise Saint Clair  [Monuments et musées]  ← Wikidata Q38486130 (à 42 m) → image
-   ✓ Théâtre de Maison Forte  [Monuments et musées]  ← Monument historique PA69000015 (base Mérimée) → photo libre de Commons
-   ✗ Improvidence café-théâtre  [Monuments et musées]
-   ✗ Sentier découverte du patrimoine de Vourles  [Nature, parcs et points de vue]
-   ✓ Eglise Romane Saint Christophe  [Monuments et musées]  ← Monument historique PA00117737 (base Mérimée) → photo libre de Commons
-   ✓ Maison d'Ampère - Musée de l'Electricité  [Monuments et musées]  ← Catégorie Commons « Musée Ampère »
-   ✓ Le Ré-Confort  [Monuments et musées]  ← Monument historique PA00117902 (base Mérimée) → photo libre de Commons
-   ✗ Eglise de Genas  [Monuments et musées]
-   ✓ Eglise Notre Dame de L'Assomption  [Monuments et musées]  ← Monument historique PA69000020 (base Mérimée) → photo libre de Commons
-   ✗ Eglise  [Monuments et musées]
-   ✓ Eglise de Pusignan  [Monuments et musées]  ← Wikidata Q119323101 (à 27 m) → image
-   ✓ Théâtre du Point du Jour  [Monuments et musées]  ← Wikidata Q115909173 (à 96 m) → image
-   ✗ Eglise Paroissiale  [Monuments et musées]
-   ✗ Fort Superposition  [Monuments et musées]
-   ✗ Sentier découverte du patrimoine de Montagny  [Nature, parcs et points de vue]
-   ✓ Théâtre Allégro  [Monuments et musées]  ← Wikidata Q105371671 (à 7 m) → image
-   ✗ L'InterValle, salle de spectacles  [Monuments et musées]
-   ✗ Tour de la Garde - Château d'eau de la mine  [Monuments et musées]
-   ✗ Sentier découverte du patrimoine de Millery  [Nature, parcs et points de vue]
-   ✓ Entre campagne et patrimoine culturel de Sainte-Consorce  [Monuments et musées]  ← Wikidata Q119331139 (à 8 m) → image
-   ✗ Maison du Blanchisseur-Musée  [Monuments et musées]
-   ✗ Théâtre de l'Iris  [Monuments et musées]
-   ✗ Acte 2 Théâtre  [Monuments et musées]
-   ✓ Les Célestins - Théâtre de Lyon  [Monuments et musées]  ← Wikipédia (fr) « Parking des Célestins » → photo principale
-   ✗ Parcours patrimoine " A la découverte de Vaugneray"  [Monuments et musées]
-   ✓ NTH8 / Nouveau théâtre du 8e  [Monuments et musées]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
-   ✓ Musée d'Art Religieux de Fourvière  [Monuments et musées]  ← Wikipédia (fr) « Musée d'art religieux de Fourvière » → photo principale
-   ✓ Théâtre de la Renaissance  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Renaissance (Oullins) » → photo principale
-   ✓ Musée Soieries Brochier  [Monuments et musées]  ← Wikidata Q116994847 (à 9 m) → image
-   ✗ Théâtre Le Guignol de Lyon  [Monuments et musées]
-   ✗ Théâtre L'Île Ô  [Monuments et musées]
-   ✗ Bouchon Palais Grillet  [Monuments et musées]
-   ✗ Au Rikiki Café-Théâtre  [Monuments et musées]
-   ✗ Théâtre L’Elysée  [Monuments et musées]
-   ✗ Église Notre-Dame de la Nativité  [Monuments et musées]
-   ✗ Visite des Incontournables de Lyon sur un confortable vélo Hollandais  [Monuments et musées]
-   ✗ Cours d'Oenologie dans la boutique du Château de la Chaize  [Monuments et musées]
-   ✓ La Chapelle de la Trinité  [Monuments et musées]  ← Monument historique PA00117788 (base Mérimée) → photo libre de Commons
-   ✗ Les Gnolus - Sautefort ! Sautefort ! Le Baboin !  [Monuments et musées]
-   ✗ Musée Théâtre Guignol  [Monuments et musées]
-   ✓ Église Sainte-Blaise  [Monuments et musées]  ← Monument historique PA00117739 (base Mérimée) → photo libre de Commons
-   ✗ Le Petit Musée du Vin  [Monuments et musées]
-   ✓ Église Saint-Antoine  [Monuments et musées]  ← Wikidata Q60385731 (à 42 m) → image
-   ✗ L'Amphithéâtre 3000  [Monuments et musées]
-   ✓ Église Saint-Georges  [Monuments et musées]  ← Wikidata Q38586305 (à 20 m) → image
-   ✓ Église de la Nativité-de-Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00117713 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Antoine  [Monuments et musées]
-   ✓ Église Sainte-Blaise  [Monuments et musées]  ← Monument historique PA00117727 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Roch  [Monuments et musées]  ← Wikidata Q41794850 (à 18 m) → image
-   ✓ Église Sainte-Consorce  [Monuments et musées]  ← Wikidata Q38510905 (à 7 m) → image
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Thurins » → photo principale
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38375224 (à 17 m) → image
-   ✗ Église Saint-Barthélemy  [Monuments et musées]
-   ✗ Chapellerie Cartier  [Monuments et musées]
-   ✗ Chapellerie Weiss  [Monuments et musées]
-   ✓ Château La Gallée  [Monuments et musées]  ← Catégorie Commons « Château de La Gallée » (commune : Millery (Rhône))
-   ✓ Église Saint-Bonnet  [Monuments et musées]  ← Wikidata Q38470924 (à 28 m) → image
-   ✓ Eglise Saint Prix  [Monuments et musées]  ← Wikidata Q41794831 (à 1 m) → image
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00117803 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00117803 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Laurent  [Monuments et musées]  ← Catégorie Commons « Église Saint-Laurent de Lentilly »
-   ✗ Eglise Sainte Anne  [Monuments et musées]
-   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← Wikidata Q38433295 (à 3 m) → image
-   ✗ Circuit Gravel 240 - Maison Forte  [Monuments et musées]
-   ✗ Circuit VTTAE 240 - Maison Forte  [Monuments et musées]
-   ✓ Église Saint-Germain  [Monuments et musées]  ← Wikidata Q38591812 (à 19 m) → image
-   ✗ Les Murmures du Temps : circuit "Les Balcons de l'Abbaye"  [Monuments et musées]
+Arles : 133 lieux touristiques avec vraie photo / 26 sans (sur 159)
+   · Places et lieux emblématiques : 2 avec vraie photo / 3 sans
+   · Nature, parcs et points de vue : 10 avec vraie photo / 5 sans
+   · Monuments et musées : 121 avec vraie photo / 18 sans
+   ✓ place du Forum  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109606553 → image
+   ✗ place Voltaire  [Places et lieux emblématiques]
+   ✓ place Lamartine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q54156910 → image
+   ✗ jardin, 6 rue du Cloître  [Nature, parcs et points de vue]
+   ✗ jardin de l'Ecole Nationale de la Photographie  [Nature, parcs et points de vue]
+   ✓ Jardin d'été  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q47787335 → image
+   ✗ jardin de l'hôtel d'Arlatan  [Nature, parcs et points de vue]
+   ✗ jardin, 25 montée Vauban  [Nature, parcs et points de vue]
+   ✓ pont de Fourques  [Monuments et musées]  ← Wikipédia (fr) « Pont de Fourques » → photo principale
+   ✓ fontaine Amédée Pichot  [Monuments et musées]  ← OpenStreetMap → Wikidata Q48034978 → image
+   ✓ ancienne cathédrale Saint-Trophime à Arles  [Monuments et musées]  ← Wikipédia (fr) « Basilique primatiale Saint-Trophime d'Arles » → photo principale
+   ✓ Musée départemental Arles antique  [Monuments et musées]  ← Wikidata Q1955741 (à 51 m) → image
+   ✓ Musée de la Camargue  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Camargue » à 0 m (Office de Tourisme d'Arles)
+   ✓ Moulin Mas de Daudet  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Mas de Daudet » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Château d'Estoublon - Huile d'Olive  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Estoublon - Huile d'Olive » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Château d'Estoublon - Vins  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Estoublon - Vins » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Moulin à huile Les Bastidettes  [Monuments et musées]  ← DATAtourisme : fiche « Moulin à huile Les Bastidettes » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Chapelle Saint Bonnet (Domaine de Lagoy)  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Bonnet (Domaine de Lagoy) » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Abbaye de Montmajour  [Monuments et musées]  ← Monument historique PA00081117 (base Mérimée) → photo libre de Commons
+   ✓ Moulin Cornille - Coopérative Oléicole de la Vallée des Baux de Provence  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Cornille - Coopérative Oléicole de la Vallée des Baux de Provence » à 0 m (Office de Tourisme de Maussane-les-Alpilles)
+   ✗ Moulin Castelas  [Monuments et musées]
+   ✓ Museon Arlaten - musée de Provence  [Monuments et musées]  ← Monument historique PA00081126 (base Mérimée) → photo libre de Commons
+   ✓ Château des Baux-de-Provence  [Monuments et musées]  ← Monument historique PA00081214 (base Mérimée) → photo libre de Commons
+   ✓ Alix, visite interactive du château des Baux  [Monuments et musées]  ← DATAtourisme : fiche « Alix, visite interactive du château des Baux » à 0 m (Office de Tourisme des Baux de Provence)
+   ✓ Musée Paul Ricard  [Monuments et musées]  ← DATAtourisme : fiche « Musée Paul Ricard » à 0 m (Office de Tourisme d'Arles)
+   ✗ Location de salle - Château des Mourgues du Grès  [Monuments et musées]
+   ✗ Mas Derrière Château  [Monuments et musées]
+   ✓ Chapelle de la Charité  [Monuments et musées]  ← Monument historique PA00081141 (base Mérimée) → photo libre de Commons
+   ✓ Le Château de Méjanes  [Monuments et musées]  ← Wikidata Q2866145 (à 56 m) → image
+   ✓ Le Château d'Eau  [Monuments et musées]  ← DATAtourisme : fiche « Le Château d'Eau » à 0 m (Gîtes de France Bouches du Rhône)
+   ✓ Le Château  [Monuments et musées]  ← DATAtourisme : fiche « Le Château » à 0 m (Office de Tourisme des Saintes Maries de la Mer)
+   ✓ Le Moulin d'Alphonse Daudet  [Monuments et musées]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
+   ✓ Le Sentier des Moulins d'Alphonse Daudet  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 235 m, nom vérifié)
+   ✗ Château Mourgues du Grès  [Monuments et musées]
+   ✗ Musée Auguste Jacquet  [Monuments et musées]
+   ✓ La Forteresse de Beaucaire  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Louis de Beaucaire » (fichier au nom du lieu)
+   ✓ Appartement de l'Amphithéâtre A  [Monuments et musées]  ← DATAtourisme : fiche « Appartement de l'Amphithéâtre A » à 0 m (Office de Tourisme d'Arles)
+   ✓ Appartement de l'Amphithéâtre B  [Monuments et musées]  ← DATAtourisme : fiche « Appartement de l'Amphithéâtre A » à 0 m (Office de Tourisme d'Arles)
+   ✓ Appartement de l'Amphithéâtre C  [Monuments et musées]  ← DATAtourisme : fiche « Appartement de l'Amphithéâtre A » à 0 m (Office de Tourisme d'Arles)
+   ✓ Appartement du Théâtre n°3  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du Théâtre n°2 » à 0 m (Office de Tourisme d'Arles)
+   ✓ Appartement du Théâtre n°2  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du Théâtre n°2 » à 0 m (Office de Tourisme d'Arles)
+   ✓ Appartement du Théâtre n°1  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du Théâtre n°2 » à 0 m (Office de Tourisme d'Arles)
+   ✓ L'Ancien Moulin à Tabac  [Monuments et musées]  ← DATAtourisme : fiche « L'Ancien Moulin à Tabac » à 0 m (Provence Tourisme)
+   ✓ Abbaye de Saint Roman  [Monuments et musées]  ← Catégorie Commons « Abbaye Saint-Roman (Beaucaire) » (commune : Comps (Gard))
+   ✗ L' Amphithéâtre romain  [Monuments et musées]
+   ✗ Moulin du Calanquet  [Monuments et musées]
+   ✓ Galerie de la librairie du Palais  [Monuments et musées]  ← DATAtourisme : fiche « Galerie de la librairie du Palais » à 0 m (Office de Tourisme d'Arles)
+   ✓ Écomusée de la Crau  [Monuments et musées]  ← DATAtourisme : fiche « Écomusée de la Crau » à 0 m (Agence Régionale de la Biodiversité et de l'Environnement Pr)
+   ✗ Parc du Moulin Peyre  [Nature, parcs et points de vue]
+   ✗ Moulin Peyre  [Monuments et musées]
+   ✗ Les Tours de l'Amphithéâtre  [Monuments et musées]
+   ✓ Eglise Sainte Anne  [Monuments et musées]  ← Monument historique PA00081136 (base Mérimée) → photo libre de Commons
+   ✓ Palais de l'Archevêché  [Monuments et musées]  ← DATAtourisme : fiche « Palais de l'Archevêché » à 0 m (Office de Tourisme d'Arles)
+   ✓ Parc naturel de loisirs et de détente  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc naturel de loisirs et de détente » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Rétromusée  [Monuments et musées]  ← DATAtourisme : fiche « Rétromusée » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Musée Réattu  [Monuments et musées]  ← Monument historique PA00081128 (base Mérimée) → photo libre de Commons
+   ✓ Le Théâtre Antique  [Monuments et musées]  ← Wikipédia (fr) « Théâtre antique d'Arles » → photo principale
+   ✓ L'église  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Saint-Martin-de-Crau » → photo principale
+   ✓ Théâtre Municipal de Tarascon  [Monuments et musées]  ← Monument historique PA00081486 (base Mérimée) → photo libre de Commons
+   ✓ Salle polyvalente Yvonne Etienne Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Salle polyvalente Yvonne Etienne Moulin » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ La nécropole des Alyscamps et l'église Saint Honorat  [Monuments et musées]  ← DATAtourisme : fiche « La nécropole des Alyscamps et l'église Saint Honorat » à 0 m (Office de Tourisme d'Arles)
+   ✓ Moulin Saint Jean  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Jean-du-Grès » → photo principale
+   ✓ Vallon de la Lèque - Parc Naturel Régional des Alpilles  [Nature, parcs et points de vue]  ← Catégorie Commons « Fontvieille (Bouches-du-Rhône) » (fichier au nom du lieu)
+   ✓ Le Sentier des Moulins d'Alphonse Daudet  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 147 m, nom vérifié)
+   ✗ Place de l'église  [Places et lieux emblématiques]
+   ✓ Eglise Sainte Croix  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte Croix » à 0 m (Office de Tourisme de Maussane-les-Alpilles)
+   ✓ Eglise Saint Pierre Es Liens  [Monuments et musées]  ← Wikidata Q29550132 (à 18 m) → image
+   ✓ Église Sainte Marthe  [Monuments et musées]  ← Wikipédia (fr) « Orgue Boisselin-Moitessier de la collégiale royale Sainte-Marthe de Tarascon » → photo principale
+   ✓ Eglise Saint Jacques  [Monuments et musées]  ← Monument historique PA00081474 (base Mérimée) → photo libre de Commons
+   ✓ Ecomusée de la Crau-Maison de la Crau  [Monuments et musées]  ← DATAtourisme : fiche « Ecomusée de la Crau-Maison de la Crau » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Théâtre de Tarascon  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de Tarascon » → photo principale
+   ✓ Eglise St Julien  [Monuments et musées]  ← Monument historique PA00081138 (base Mérimée) → photo libre de Commons
+   ✓ Château d'Estoublon  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Estoublon » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Château de Montauban  [Monuments et musées]  ← Wikidata Q48702932 (à 12 m) → image
+   ✓ Eglise Notre Dame de la Major  [Monuments et musées]  ← Monument historique PA00081134 (base Mérimée) → photo libre de Commons
+   ✓ Musée des santons  [Monuments et musées]  ← Wikipédia (fr) « Musée des Santons » → photo principale
+   ✓ Manade Albert Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « Manade Albert Chapelle » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Chapelle Notre Dame du Château  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-du-Château (Saint-Étienne-du-Grès) » → photo principale
+   ✓ Manade Sophie Chapelle & fils  [Monuments et musées]  ← DATAtourisme : fiche « Manade Sophie Chapelle & fils » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Manade Albert Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « Manade Albert Chapelle » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Phare de Faraman  [Monuments et musées]  ← Monument historique PA13000063 (base Mérimée) → photo libre de Commons
+   ✓ Château de vergières  [Monuments et musées]  ← DATAtourisme : fiche « Château de vergières » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✗ Moulin Saint Michel  [Monuments et musées]
+   ✓ Chapelle Notre Dame du Château  [Monuments et musées]  ← Monument historique PA00081430 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint Jean du Grès  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Jean-du-Grès » → photo principale
+   ✓ Moulin du Calanquet  [Monuments et musées]  ← DATAtourisme : fiche « Moulin du Calanquet » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Musée Souleiado  [Monuments et musées]  ← DATAtourisme : fiche « Musée Souleiado » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Moulin à huile de Bédarrides  [Monuments et musées]  ← DATAtourisme : fiche « Moulin à huile de Bédarrides » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Musée Yves Brayer  [Monuments et musées]  ← DATAtourisme : fiche « Musée Yves Brayer » à 0 m (Office de Tourisme des Baux de Provence)
+   ✓ Palais des Congrès d'Arles  [Monuments et musées]  ← DATAtourisme : fiche « Palais des Congrès d'Arles » à 0 m (Office de Tourisme d'Arles)
+   ✓ Chapelle de la Persévérance  [Monuments et musées]  ← Wikidata Q60337745 (à 12 m) → image
+   ✓ Boutique du Château des Baux  [Monuments et musées]  ← DATAtourisme : fiche « Boutique du Château des Baux » à 0 m (Office de Tourisme des Baux de Provence)
+   ✗ Les Mas du Moulin - Bonnefoy  [Monuments et musées]
+   ✓ Boutique de l'Abbaye Saint Michel de Frigolet  [Monuments et musées]  ← DATAtourisme : fiche « Boutique de l'Abbaye Saint Michel de Frigolet » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Gîte du Château de Panisse  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Château de Panisse » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ La Chapellerie Arlésienne  [Monuments et musées]  ← DATAtourisme : fiche « La Chapellerie Arlésienne » à 0 m (Office de Tourisme d'Arles)
+   ✓ Librairie du Palais  [Monuments et musées]  ← DATAtourisme : fiche « Librairie du Palais » à 0 m (Office de Tourisme d'Arles)
+   ✓ La Chapellerie  [Monuments et musées]  ← DATAtourisme : fiche « La Chapellerie » à 0 m (Office de Tourisme des Baux de Provence)
+   ✓ Palais de Luppé  [Monuments et musées]  ← Monument historique PA13000090 (base Mérimée) → photo libre de Commons
+   ✓ Moulin de la Croix  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de la Croix » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Site d'escalade de Saint-Rémy-de-Provence - le Lac de Peïroou - La grotte  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Site d'escalade de Saint-Rémy-de-Provence - le Lac de Peïroou » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Site d'escalade de Saint-Rémy-de-Provence - La Valample - Le château du nain  [Monuments et musées]  ← DATAtourisme : fiche « Site d'escalade de Saint-Rémy-de-Provence - La Valample » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ TARASCON - La Routo : sentier des chapelles  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « TARASCON - La Routo : sentier des chapelles » à 0 m (Parc Naturel Régional des Alpilles)
+   ✓ FONTVIEILLE - Le sentier des Moulins de Daudet  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 273 m, nom vérifié)
+   ✓ SAINT-ÉTIENNE-DU-GRÈS - De la cabane du Garde à Notre-Dame du Château  [Monuments et musées]  ← DATAtourisme : fiche « SAINT-ÉTIENNE-DU-GRÈS - De la cabane du Garde à Notre-Dame du Château » à 0 m (Parc Naturel Régional des Alpilles)
+   ✓ SAINT-ÉTIENNE-DU-GRÈS - Notre-Dame du Château  [Monuments et musées]  ← DATAtourisme : fiche « SAINT-ÉTIENNE-DU-GRÈS - Notre-Dame du Château » à 0 m (Parc Naturel Régional des Alpilles)
+   ✓ Chapelle Saint Gabriel  [Monuments et musées]  ← Monument historique PA00081470 (base Mérimée) → photo libre de Commons
+   ✗ Place Lamartine - Sculpture monumentale de Bernar Venet  [Places et lieux emblématiques]
+   ✓ Location de salle - Musée Paul Ricard  [Monuments et musées]  ← DATAtourisme : fiche « Location de salle - Musée Paul Ricard » à 0 m (Office de Tourisme d'Arles)
+   ✓ Château de Tarascon  [Monuments et musées]  ← Wikipédia (fr) « Château de Tarascon » → photo principale
+   ✗ Le Moulin à Huile  [Monuments et musées]
+   ✗ Musée de l'Eau  [Monuments et musées]
+   ✓ Eglise Notre Dame des Pommiers  [Monuments et musées]  ← Wikidata Q29230311 (à 12 m) → image
+   ✗ La Maison du Tourisme et du Patrimoine  [Monuments et musées]
+   ✓ Musée de la mode et du costume - Fragonard  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la mode et du costume - Fragonard » à 0 m (Office de Tourisme d'Arles)
+   ✗ Chapelle Saint-Jacques de Saujan  [Monuments et musées]
+   ✓ Appartement du bel l'Amphithéâtre (B)  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du bel l'Amphithéâtre (A) » à 0 m (Office de Tourisme d'Arles)
+   ✓ Appartement du bel l'Amphithéâtre (A)  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du bel l'Amphithéâtre (A) » à 0 m (Office de Tourisme d'Arles)
+   ✓ Appartement du bel Amphithéâtre (C)  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du bel l'Amphithéâtre (A) » à 0 m (Office de Tourisme d'Arles)
+   ✓ Moulin de la Coquille  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de la Coquille » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Glacier des remparts  [Monuments et musées]  ← DATAtourisme : fiche « Glacier des remparts » à 0 m (Office de Tourisme d'Arles)
+   ✓ Galerie des remparts  [Monuments et musées]  ← Wikidata Q22986184 (à 15 m) → image
+   ✓ Château Cornillon  [Monuments et musées]  ← DATAtourisme : fiche « Château Cornillon » à 0 m (Office de Tourisme d'Arles)
+   ✓ Œuvre  monumentale de Bernar Venet  [Monuments et musées]  ← DATAtourisme : fiche « Œuvre  monumentale de Bernar Venet » à 0 m (Office de Tourisme d'Arles)
+   ✓ Vestiges de l'ancienne Abbaye Saint-Honorat  [Monuments et musées]  ← Monument historique PA00081467 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Vincent  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Vincent » à 0 m (Office de Tourisme d'Arles)
+   ✓ Eglise Saint Jacques le Majeur  [Monuments et musées]  ← Wikidata Q38620237 (à 63 m) → image
+   ✓ Eglise des Dominicains / des Frères Prêcheurs  [Monuments et musées]  ← Monument historique PA00081133 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle St Martin du Méjan  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle St Martin du Méjan » à 0 m (Office de Tourisme d'Arles)
+   ✓ Chapelle Notre Dame de Bonaventure  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre Dame de Bonaventure » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Chapelle de Lansac  [Monuments et musées]  ← Monument historique PA00081468 (base Mérimée) → photo libre de Commons
+   ✓ Eglise St Jean de Moustiers  [Monuments et musées]  ← Wikidata Q60387100 (à 83 m) → image
+   ✓ Eglise St Blaise  [Monuments et musées]  ← Wikidata Q60385859 (à 87 m) → image
+   ✓ Palais des Podestats  [Monuments et musées]  ← Wikidata Q58042102 (à 17 m) → image
+   ✓ Rue du Château  [Monuments et musées]  ← DATAtourisme : fiche « Rue du Château » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Eglise St Césaire  [Monuments et musées]  ← Monument historique PA13000074 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre de Saliers  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pierre de Saliers » à 0 m (Office de Tourisme d'Arles)
+   ✗ Château de Roussan  [Monuments et musées]
+   ✓ Eglise de la Nativité de la Vierge  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de la Nativité de la Vierge » à 0 m (Office de Tourisme d'Arles)
+   ✓ Eglise Sainte Anne  [Monuments et musées]  ← Monument historique PA00081136 (base Mérimée) → photo libre de Commons
+   ✓ La Chapelle des Trinitaires  [Monuments et musées]  ← Monument historique PA00081135 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre d'Arles  [Monuments et musées]  ← Wikidata Q43039754 (à 27 m) → image
+   ✓ Palais des sports J. F. Lamour  [Monuments et musées]  ← DATAtourisme : fiche « Palais des sports J. F. Lamour » à 0 m (Office de Tourisme d'Arles)
+   ✗ Le Moulin des Prés  [Monuments et musées]
+   ✓ Le Château du Bois  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Château du Bois » à 0 m (Office de Tourisme d'Arles)
+   ✓ Fontvieille et son patrimoine culturel et naturel  [Monuments et musées]  ← DATAtourisme : fiche « Fontvieille et son patrimoine culturel et naturel » à 0 m (Provence Tourisme)
+   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← Monument historique PA00081206 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle des Trémaïe  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle des Trémaïe » à 0 m (Office de Tourisme des Baux de Provence)
+   ✓ Chapelle Saint-Blaise  [Monuments et musées]  ← Monument historique PA00081207 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Sainte Catherine  [Monuments et musées]  ← Catégorie Commons « Chapelle Sainte-Catherine des Baux-de-Provence »
+   ✓ Eglise Saint Vincent  [Monuments et musées]  ← Monument historique PA00081209 (base Mérimée) → photo libre de Commons
+   ✗ Chapelle Saint Marcellin  [Monuments et musées]
+   ✓ La Chapelle Saint Lambert  [Monuments et musées]  ← Wikidata Q49764840 (à 15 m) → image
+   ✓ L'église Saint-Martin-de-Castillon  [Monuments et musées]  ← DATAtourisme : fiche « L'église Saint-Martin-de-Castillon » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Chapelle du Castellet - Saint Victor  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle du Castellet - Saint Victor » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Eglise Saint-Honorat de Mas-Thibert  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Honorat de Mas-Thibert » à 0 m (Office de Tourisme d'Arles)
+   ✓ Belvédère de Notre-Dame du Château à Saint-Étienne-du-Grès  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Belvédère de Notre-Dame du Château à Saint-Étienne-du-Grès » à 0 m (Régie Tourisme de la CC Vallée Des Baux-Alpilles)
+   ✓ Des vestiges romains au Moulin de Daudet  [Monuments et musées]  ← DATAtourisme : fiche « Des vestiges romains au Moulin de Daudet » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
+   ✓ Fondation Vincent van Gogh Arles  [Monuments et musées]  ← Wikidata Q17076145 (même nom, à 0.2 km du centre) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    780 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
    overpass   18 req · 10.4 s · max 60.0 s · 0 délais · 1 erreurs · 3 évitées
-   sparql     367 req · 0.2 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        111 req · 0.6 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 73 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   datatourisme-liste 1 req · 16.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       80 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       4 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   commons    271 req · 0.4 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     223 req · 0.4 s · max 10.0 s · 5 délais · 0 erreurs · 0 évitées
+   datatourisme 88 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        100 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 17.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -275,6 +192,7 @@ Avancement (toutes les villes déjà passées) :
    Troyes : 129 lieux avec vraie photo (mise à jour 2026-12-14)
    Angers : 81 lieux avec vraie photo (mise à jour 2026-12-14)
    Lyon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
+   Arles : 133 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

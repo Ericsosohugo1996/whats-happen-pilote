@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T23:27:56.182Z",
+ "genere": "2026-12-14T23:43:03.743Z",
  "ok": true,
  "total": {
-  "lieux": 11970,
+  "lieux": 11981,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8289,
+  "dessin": 8300,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -317,28 +317,28 @@
   },
   "arles": {
    "nom": "Arles",
-   "lieux": 148,
-   "aControler": 0,
+   "lieux": 159,
+   "aControler": 133,
    "vraiePhoto": 37,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 37,
-   "dessin": 111,
+   "dessin": 122,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 136,
+     "lieux": 139,
      "vraiePhoto": 37,
-     "dessin": 99
+     "dessin": 102
     },
     "Nature, parcs et points de vue": {
-     "lieux": 10,
+     "lieux": 15,
      "vraiePhoto": 0,
-     "dessin": 10
+     "dessin": 15
     },
     "Places et lieux emblématiques": {
-     "lieux": 2,
+     "lieux": 5,
      "vraiePhoto": 0,
-     "dessin": 2
+     "dessin": 5
     }
    }
   },
