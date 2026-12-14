@@ -8,9 +8,10 @@
 //   node outils/controle-humain.js planche <ville,ville…|lot> <dossier> [max]
 //        → planche numérotée des photos à contrôler (planche-1.png, planche-2.png… et a-controler.json)
 //          « lot » = les villes terminées par le robot qui ont encore des photos à contrôler (10 au plus)
-//   node outils/controle-humain.js decider <dossier> [refus=3,7] [revoir=5]
-//        → toutes les photos de la planche sont validées, sauf les numéros refusés (ajoutés à photos-refusees.json,
-//          pour ce lieu) et ceux à revoir (laissés en attente)
+//   node outils/controle-humain.js decider <dossier> [refus=3:raison,7:raison] [revoir=5]
+//        → toutes les photos VUES de la planche sont validées, sauf les numéros refusés (ajoutés à photos-refusees.json
+//          pour ce lieu, avec leur raison) et ceux à revoir (laissés en attente). Une photo NON VUE est refusée.
+//          Écrit le point du lot dans <dossier>/point.md.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const ROOT = path.join(__dirname, ".."), OK_DIR = path.join(ROOT, "photos-controlees"), REFUS = path.join(ROOT, "photos-refusees.json");
 const rj = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return d; } };
@@ -84,15 +85,23 @@ async function vignette(it, dir) {
     return;
   }
   if (cmd === "decider") {
+    // refus=3:autre lieu,7:intérieur sans rapport   revoir=5   → chaque refus porte sa raison ;
+    // une photo que l'on n'a PAS PU VOIR (image non chargée) est REFUSÉE (règle d'Eric, 14/12/2026)
     const dir = path.resolve(a || "controle"), liste = rj(path.join(dir, "a-controler.json"), []);
-    const nums = (k) => new Set(((process.argv.slice(3).find((x) => x.startsWith(k + "=")) || "").split("=")[1] || "").split(",").filter(Boolean).map(Number));
-    const refus = nums("refus"), revoir = nums("revoir");
-    const R = rj(REFUS, {}); R.lieux = R.lieux || {};
-    const parVille = {}; let v = 0, r = 0, w = 0;
+    const arg = (k) => ((process.argv.slice(3).find((x) => x.startsWith(k + "=")) || "").slice(k.length + 1));
+    const refus = new Map(); for (const x of arg("refus").split(/,(?=\d+:)/).filter(Boolean)) { const m = x.match(/^(\d+):(.+)$/); if (!m) { console.log("refus sans raison : « " + x + " » (écrire n°:raison)"); process.exit(1); } refus.set(+m[1], m[2].trim()); }
+    const revoir = new Set(arg("revoir").split(",").filter(Boolean).map(Number));
+    const R = rj(REFUS, {}); R.lieux = R.lieux || {}; R.raisons = R.raisons || {};
+    const parVille = {}, rap = { valides: [], refuses: [], attente: [] };
     for (const it of liste) {
-      if (refus.has(it.n)) { const t = R.lieux[it.file] = [].concat(R.lieux[it.file] || []); if (!t.includes(it.titre)) t.push(it.titre); r++; continue; }
-      if (revoir.has(it.n) || !it.img) { w++; continue; }   // image non vue : jamais validée
-      (parVille[it.ville] = parVille[it.ville] || []).push(it); v++;
+      const raison = refus.has(it.n) ? refus.get(it.n) : !it.img ? "image non vue (non chargée)" : null;
+      if (raison) {
+        const t = R.lieux[it.file] = [].concat(R.lieux[it.file] || []); if (!t.includes(it.titre)) t.push(it.titre);
+        R.raisons[it.file + " | " + it.titre] = raison + " (" + new Date().toISOString().slice(0, 10) + ")";
+        rap.refuses.push({ n: it.n, ville: it.ville, titre: it.titre, file: it.file, raison }); continue;
+      }
+      if (revoir.has(it.n)) { rap.attente.push({ n: it.n, ville: it.ville, titre: it.titre, file: it.file }); continue; }
+      (parVille[it.ville] = parVille[it.ville] || []).push(it); rap.valides.push({ n: it.n, ville: it.ville, titre: it.titre, file: it.file });
     }
     fs.mkdirSync(OK_DIR, { recursive: true });
     for (const [k, its] of Object.entries(parVille)) {
@@ -101,8 +110,16 @@ async function vignette(it, dir) {
       d.maj = new Date().toISOString().slice(0, 10); d.nombre = Object.keys(d.valide).length;
       fs.writeFileSync(path.join(OK_DIR, k + ".json"), JSON.stringify(d, null, 1) + "\n");
     }
-    if (r) fs.writeFileSync(REFUS, JSON.stringify(R, null, 1) + "\n");
-    console.log("validées " + v + " · refusées " + r + " · laissées en attente " + w);
+    if (rap.refuses.length) fs.writeFileSync(REFUS, JSON.stringify(R, null, 1) + "\n");
+    const villes = [...new Set(liste.map((x) => x.ville))];
+    const L = ["# Point du contrôle des photos — " + new Date().toISOString().slice(0, 10), "", "Villes du lot : " + villes.join(", "), "",
+      "Photos validées : " + rap.valides.length + " · refusées : " + rap.refuses.length + " · en attente : " + rap.attente.length, "", "## Refus (avec raison)"];
+    for (const x of rap.refuses) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " » : " + x.raison);
+    if (!rap.refuses.length) L.push("- aucun");
+    L.push("", "## En attente (doute, à revoir)"); for (const x of rap.attente) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " »"); if (!rap.attente.length) L.push("- aucune");
+    L.push("", "## Validées"); for (const x of rap.valides) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " »");
+    fs.writeFileSync(path.join(dir, "point.md"), L.join("\n") + "\n");
+    console.log("validées " + rap.valides.length + " · refusées " + rap.refuses.length + " · en attente " + rap.attente.length + " — point écrit dans " + path.join(dir, "point.md"));
     return;
   }
   console.log("usage : etat | planche <villes|lot> <dossier> [max] | decider <dossier> [refus=…] [revoir=…]");
