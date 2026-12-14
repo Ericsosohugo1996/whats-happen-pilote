@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 20:08 UTC
-Ce passage : 185 avec vraie photo / 58 sans (sur 243)
+Photos vérifiées des lieux touristiques — 2026-12-14 20:17 UTC
+Ce passage : 183 avec vraie photo / 60 sans (sur 243)
 
-Colmar : 185 lieux touristiques avec vraie photo / 58 sans (sur 243) · 1 photo(s) en double retirée(s)
+Colmar : 183 lieux touristiques avec vraie photo / 60 sans (sur 243)
    · Places et lieux emblématiques : 16 avec vraie photo / 1 sans
    · Nature, parcs et points de vue : 13 avec vraie photo / 4 sans
-   · Monuments et musées : 156 avec vraie photo / 53 sans
+   · Monuments et musées : 154 avec vraie photo / 55 sans
    ✓ place de la Mairie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Mairie (Colmar) » → photo principale
    ✓ place des Martyrs-de-la-Résistance  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Martyrs-de-la-Résistance (Colmar) » → photo principale
    ✓ place des Unterlinden  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Unterlinden » → photo principale
@@ -86,7 +86,7 @@ Colmar : 185 lieux touristiques avec vraie photo / 58 sans (sur 243) · 1 photo(
    ✗ Chapelle de Mauchenheim  [Monuments et musées]
    ✓ Musée d'art urbain et de street art - MAUSA Vauban  [Monuments et musées]  ← Wikidata Q23411945 (à 71 m) → image
    ✓ Piscine intercommunale des Trois Châteaux  [Monuments et musées]  ← DATAtourisme : fiche « Piscine intercommunale des Trois Châteaux » à 0 m (Office de tourisme du pays de Ribeauvillé et Riquewihr)
-   ✓ Parking vélo Ribeauvillé - Piscine des trois châteaux  [Monuments et musées]  ← Catégorie Commons « Vineyards in Ribeauvillé » (fichier au nom du lieu)
+   ✗ Parking vélo Ribeauvillé - Piscine des trois châteaux  [Monuments et musées]
    ✓ Château du Haut-Koenigsbourg  [Monuments et musées]  ← Wikipédia (fr) « Château du Haut-Koenigsbourg » → photo principale
    ✓ Jardin médiéval du Château du Haut-Koenigsbourg  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château du Haut-Koenigsbourg » → photo principale
    ✓ Eglise catholique de Munster  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Léger de Munster » → photo principale
@@ -182,7 +182,7 @@ Colmar : 185 lieux touristiques avec vraie photo / 58 sans (sur 243) · 1 photo(
    ✓ Eglise St-Leger  [Monuments et musées]  ← Wikidata Q38664614 (à 26 m) → image
    ✓ Château de Kintzheim  [Monuments et musées]  ← Wikidata Q123204583 (à 28 m) → image
    ✓ Eglise Sainte-Brigitte  [Monuments et musées]  ← Wikidata Q87399459 (à 5 m) → image
-   ✓ Monument du Maréchal Lefèbvre  [Monuments et musées]  ← Catégorie Commons « Maison, 17 rue du Maréchal-Lefebvre (Rouffach) » (commune : Rouffach)
+   ✗ Monument du Maréchal Lefèbvre  [Monuments et musées]
    ✓ Eglise des Soeurs de la Divine Providence (église du Couvent)  [Monuments et musées]  ← Wikipédia (fr) « Église de la Providence de Ribeauvillé » → photo principale
    ✓ Eglise Saints-Pierre-et-Paul  [Monuments et musées]  ← Monument historique PA00085338 (base Mérimée) → photo libre de Commons
    ✓ Eglise Saint-Michel  [Monuments et musées]  ← Wikimedia Commons (photo à 50 m, nom vérifié)
@@ -251,12 +251,11 @@ Colmar : 185 lieux touristiques avec vraie photo / 58 sans (sur 243) · 1 photo(
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     76 req · 1.8 s · max 10.0 s · 6 délais · 0 erreurs · 0 évitées
-   commons    174 req · 0.3 s · max 3.1 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   1 req · 56.0 s · max 56.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 21 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        20 req · 0.6 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       12 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     14 req · 2.9 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 5.8 s · max 16.0 s · 0 délais · 1 erreurs · 0 évitées
+   commons    51 req · 0.1 s · max 2.6 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 11 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        3 req · 0.4 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -265,7 +264,7 @@ Avancement (toutes les villes déjà passées) :
    Aix-en-Provence : 206 lieux avec vraie photo (mise à jour 2026-12-14)
    Toulouse : 228 lieux avec vraie photo (mise à jour 2026-12-14)
    Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
-   Colmar : 185 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Colmar : 183 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
