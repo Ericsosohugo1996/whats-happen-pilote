@@ -108,11 +108,6 @@
     var d = destination(e);
     return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(d || coords(e)) + "&travelmode=transit";
   }
-  // iPhone : l'appli Google Maps ignore « travelmode » dans le lien web ; son lien à elle (comgooglemaps://)
-  // impose les transports (directionsmode=transit). « center » oriente la recherche du nom autour du lieu.
-  function lienGoogleIos(e) {
-    return "comgooglemaps://?daddr=" + encodeURIComponent(destination(e) || coords(e)) + "&center=" + coords(e) + "&directionsmode=transit";
-  }
   // Plans (Apple), présent sur tous les iPhone : dirflg=r = transports en commun ; sll = près du lieu.
   function lienPlans(e) {
     var d = destination(e);
@@ -126,13 +121,9 @@
   function lienAndroid(u) {
     return "intent://" + u.replace(/^https:\/\//, "") + "#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=" + encodeURIComponent(u) + ";end";
   }
-  // iPhone : on essaie l'appli Google Maps ; si rien ne s'ouvre en 1,5 s (appli absente), site Google Maps.
-  function ouvrirGoogleIos(e) {
-    var parti = false, f = function () { parti = true; };
-    document.addEventListener("visibilitychange", f, { once: true }); window.addEventListener("pagehide", f, { once: true });
-    setTimeout(function () { if (!parti && !document.hidden) location.href = lienGoogle(e); }, 1500);
-    location.href = lienGoogleIos(e);
-  }
+  // iPhone (15 déc. 2026) : plus de lien vers l'appli Google Maps (sans elle, l'iPhone ouvrait l'App Store puis le site
+  // SANS destination). Google Maps = le lien web complet (destination nommée + transports), qui ouvre l'appli si elle est
+  // installée, sinon le site, directement sur l'itinéraire en transports.
 
   function el(id) { return document.getElementById(id); }
   function status(t) { var s = el("itinerary-status"); if (s) s.textContent = t; }
@@ -149,7 +140,7 @@
     var choix = document.createElement("div");
     choix.id = "wz-rt-tc"; choix.hidden = true;
     choix.innerHTML = '<div class="wz-tc-t">🚇 Ouvrir l\'itinéraire en transports dans :</div>' +
-      '<div class="wz-tc-b"><button type="button" data-tc="google">Google Maps</button><a data-tc="plans" href="#" target="_blank" rel="noopener">Plans (Apple)</a></div>';
+      '<div class="wz-tc-b"><a data-tc="plans" href="#" target="_blank" rel="noopener">Plans (Apple)</a><a data-tc="google" href="#" target="_blank" rel="noopener">Google Maps</a></div>';
     var aide = document.createElement("div");
     aide.id = "wz-rt-tc-aide"; aide.hidden = true;
     aide.textContent = "Si l'appli s'ouvre en mode voiture, touche l'icône 🚇 (transports) en haut de l'itinéraire.";
@@ -159,10 +150,6 @@
       aide.hidden = false;
       if (!IOS || !ev) return;   // Android / ordinateur : le lien s'ouvre tel quel
       x.preventDefault(); choix.hidden = !choix.hidden;
-    });
-    choix.addEventListener("click", function (x) {
-      var b = x.target.closest("[data-tc]"); if (!b || !ev) return;
-      if (b.getAttribute("data-tc") === "google") { x.preventDefault(); ouvrirGoogleIos(ev); }
     });
     var loc = document.createElement("button");
     loc.type = "button"; loc.id = "wz-rt-loc"; loc.hidden = true;
@@ -274,6 +261,7 @@
       var ok = fiable(e); tr.hidden = !ok;
       tr.href = !ok ? "#" : ANDROID ? lienAndroid(lienGoogle(e)) : lienGoogle(e);
       var pl = document.querySelector('#wz-rt-tc [data-tc="plans"]'); if (pl && ok) pl.href = lienPlans(e);
+      var gg = document.querySelector('#wz-rt-tc [data-tc="google"]'); if (gg && ok) gg.href = lienGoogle(e);
       el("wz-rt-tc").hidden = true; el("wz-rt-tc-aide").hidden = true;
       // sur Android, le lien « intent » s'ouvre sans nouvel onglet (sinon un onglet vide peut rester derrière)
       if (ANDROID) tr.removeAttribute("target"); else tr.target = "_blank";
