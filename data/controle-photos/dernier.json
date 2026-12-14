@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T20:06:55.224Z",
+ "genere": "2026-12-14T20:14:58.030Z",
  "ok": true,
  "total": {
   "lieux": 11701,
@@ -1214,7 +1214,7 @@
   "colmar": {
    "nom": "Colmar",
    "lieux": 243,
-   "aControler": 152,
+   "aControler": 185,
    "vraiePhoto": 92,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 92,

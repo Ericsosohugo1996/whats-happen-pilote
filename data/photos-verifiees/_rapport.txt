@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 19:46 UTC
-Ce passage : 152 avec vraie photo / 91 sans (sur 243)
+Photos vérifiées des lieux touristiques — 2026-12-14 20:08 UTC
+Ce passage : 185 avec vraie photo / 58 sans (sur 243)
 
-Colmar : 152 lieux touristiques avec vraie photo / 91 sans (sur 243)
+Colmar : 185 lieux touristiques avec vraie photo / 58 sans (sur 243) · 1 photo(s) en double retirée(s)
    · Places et lieux emblématiques : 16 avec vraie photo / 1 sans
-   · Nature, parcs et points de vue : 12 avec vraie photo / 5 sans
-   · Monuments et musées : 124 avec vraie photo / 85 sans
+   · Nature, parcs et points de vue : 13 avec vraie photo / 4 sans
+   · Monuments et musées : 156 avec vraie photo / 53 sans
    ✓ place de la Mairie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Mairie (Colmar) » → photo principale
    ✓ place des Martyrs-de-la-Résistance  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Martyrs-de-la-Résistance (Colmar) » → photo principale
    ✓ place des Unterlinden  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Unterlinden » → photo principale
@@ -116,7 +116,7 @@ Colmar : 152 lieux touristiques avec vraie photo / 91 sans (sur 243)
    ✓ Musée Mémorial de la Ligne Maginot du Rhin  [Monuments et musées]  ← Wikimedia Commons (photo à 84 m, nom vérifié)
    ✗ Musée des Usines Municipales  [Monuments et musées]
    ✓ Musée du Bailliage  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Bailliage » à 0 m (Office de tourisme du Pays d'Eguisheim et de Rouffach)
-   ✗ Château des ducs de Wurtemberg  [Monuments et musées]
+   ✓ Château des ducs de Wurtemberg  [Monuments et musées]  ← Wikipédia (fr) « Château des comtes de Montbéliard-Wurtemberg » → photo principale
    ✓ Vino Storia - Musée des Vins d'Alsace  [Monuments et musées]  ← DATAtourisme : fiche « Vino Storia - Musée des Vins d'Alsace » à 0 m (Office de tourisme de Colmar)
    ✗ Choco Story - Musée Gourmand du Chocolat  [Monuments et musées]
    ✗ Salon de dégustation Dopff Au Moulin  [Monuments et musées]
@@ -126,7 +126,7 @@ Colmar : 152 lieux touristiques avec vraie photo / 91 sans (sur 243)
    ✗ Salon de thé : les épicuriens du Rempart  [Monuments et musées]
    ✗ Meublé les épicuriens du rempart - Christophe ZEHNTER  [Monuments et musées]
    ✗ Galerie d'Art Rikia Ferrer (peinture et sculpture)  [Monuments et musées]
-   ✗ Eglise Saint-Arbogast  [Monuments et musées]
+   ✓ Eglise Saint-Arbogast  [Monuments et musées]  ← Monument historique IA00074302 (base Mérimée) → photo libre de Commons
    ✓ Eglise Sainte-Lucie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Lucie de Niederhergheim » → photo principale
    ✓ Eglise Saint-Léger  [Monuments et musées]  ← Wikidata Q29569424 (à 34 m) → image
    ✓ Chapelle du cimetière  [Monuments et musées]  ← Wikidata Q60343110 (à 11 m) → image
@@ -141,7 +141,7 @@ Colmar : 152 lieux touristiques avec vraie photo / 91 sans (sur 243)
    ✓ Eglise protestante  [Monuments et musées]  ← Monument historique IA68000768 (base Mérimée) → photo libre de Commons
    ✓ Palais du Conseil souverain  [Monuments et musées]  ← Monument historique PA00085404 (base Mérimée) → photo libre de Commons
    ✓ Monument Pfeffel  [Monuments et musées]  ← Wikipédia (fr) « Monument Pfeffel » → photo principale
-   ✗ Monument Hirn  [Monuments et musées]
+   ✓ Monument Hirn  [Monuments et musées]  ← Wikidata Q96633954 (à 3 m) → image
    ✓ Eglise St Grégoire  [Monuments et musées]  ← Wikidata Q28548601 (à 20 m) → image
    ✓ Micro Musée  [Monuments et musées]  ← DATAtourisme : fiche « Micro Musée » à 0 m (Office de tourisme du Grand Ried)
    ✓ Chapelle St Wolfgang  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Wolfgang de Kaysersberg » → photo principale
@@ -151,20 +151,20 @@ Colmar : 152 lieux touristiques avec vraie photo / 91 sans (sur 243)
    ✓ Eglise des Récollets  [Monuments et musées]  ← Wikipédia (fr) « Cadran solaire des Récollets de Rouffach » → photo principale
    ✓ Chapelle de l'Oberhof  [Monuments et musées]  ← Monument historique PA00085472 (base Mérimée) → photo libre de Commons
    ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikidata Q38587677 (à 11 m) → image
-   ✓ Eglise Saint-Sébastien à Soultzmatt  [Monuments et musées]  ← Catégorie Commons « Église Saint-Sébastien de Soultzmatt » (commune : Soultzmatt)
+   ✓ Eglise Saint-Sébastien à Soultzmatt  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sébastien de Soultzmatt » → photo principale
    ✓ Eglise de Saint-Hippolyte  [Monuments et musées]  ← Monument historique PA00085661 (base Mérimée) → photo libre de Commons
    ✗ Cathédrale du Ried - Eglise néogothique Saint-Etienne  [Monuments et musées]
    ✓ Eglise Saint-Michel  [Monuments et musées]  ← Wikidata Q41794778 (à 19 m) → image
    ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Wikidata Q29569438 (à 10 m) → image
    ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Monument historique IA68004412 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle Saint Pierre  [Monuments et musées]
+   ✓ Chapelle Saint Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60385182 → image
    ✓ Eglise Sainte-Colombe  [Monuments et musées]  ← Wikidata Q45249583 (à 2 m) → image
    ✗ Ancienne cour colongère de l'abbaye d'Eschau  [Monuments et musées]
    ✓ Jardin du Château bas des Ribeaupierre  [Nature, parcs et points de vue]  ← Catégorie Commons « Château du Haut-Ribeaupierre » (commune : Ribeauvillé)
    ✓ Monument Bartholdi  [Monuments et musées]  ← Wikidata Q96633948 (à 24 m) → image
    ✓ Château d'eau  [Monuments et musées]  ← Wikipédia (fr) « Château d'eau de Colmar » → photo principale
    ✓ Parc du Château d'eau  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Château d'eau » → photo principale
-   ✗ Eglise catholique Sainte-Marguerite  [Monuments et musées]
+   ✓ Eglise catholique Sainte-Marguerite  [Monuments et musées]  ← Catégorie Commons « Église Sainte-Marguerite catholique (Riquewihr) »
    ✓ Eglise protestante  [Monuments et musées]  ← Monument historique PA00085367 (base Mérimée) → photo libre de Commons
    ✓ Eglise romane Saints Pierre et Paul  [Monuments et musées]  ← Monument historique PA00085675 (base Mérimée) → photo libre de Commons
    ✓ Abbaye d'Alspach  [Monuments et musées]  ← Monument historique PA00085475 (base Mérimée) → photo libre de Commons
@@ -211,53 +211,52 @@ Colmar : 152 lieux touristiques avec vraie photo / 91 sans (sur 243)
    ✗ Aire de pique-nique - remparts  [Monuments et musées]
    ✗ Fortwenger Serruriers  [Monuments et musées]
    ✗ Maison Alsacienne de Biscuiterie - Cathédrale  [Monuments et musées]
-   ✗ Gîte l'étable des remparts  [Monuments et musées]
+   ✓ Gîte l'étable des remparts  [Monuments et musées]  ← DATAtourisme : fiche « Gîte l'étable des remparts » à 0 m (Office de Tourisme Alsace Rhin Brisach)
    ✗ Wax of Legends - Musée de cire  [Monuments et musées]
-   ✗ Logement confortable  [Monuments et musées]
-   ✗ Eglise Protestante de Munster  [Monuments et musées]
-   ✗ Parc naturel régional des Ballons des Vosges  [Nature, parcs et points de vue]
-   ✗ Eglise St Jean Baptiste  [Monuments et musées]
-   ✗ Monument du Galtz  [Monuments et musées]
-   ✗ Chapelle Saint Wendelin  [Monuments et musées]
-   ✗ Château Saint-Ulrich  [Monuments et musées]
+   ✓ Logement confortable  [Monuments et musées]  ← DATAtourisme : fiche « Logement confortable » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Eglise Protestante de Munster  [Monuments et musées]  ← Catégorie Commons « Église protestante de Munster » (commune : Munster (Haut-Rhin))
+   ✓ Parc naturel régional des Ballons des Vosges  [Nature, parcs et points de vue]  ← Catégorie Commons « Munster (Haut-Rhin) » (fichier au nom du lieu)
+   ✓ Eglise St Jean Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Soultzbach-les-Bains » → photo principale
+   ✓ Monument du Galtz  [Monuments et musées]  ← Wikipédia (fr) « Monument du Galtz » → photo principale
+   ✓ Chapelle Saint Wendelin  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Wendelin » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Château Saint-Ulrich  [Monuments et musées]  ← Monument historique PA00085585 (base Mérimée) → photo libre de Commons
    ✗ Château de Girsberg  [Monuments et musées]
-   ✗ Château du Haut Ribeaupierre (ou Altenkastel)  [Monuments et musées]
-   ✗ Chapelle Saint Gangolphe  [Monuments et musées]
-   ✗ Eglise Sainte-Agathe  [Monuments et musées]
-   ✗ Chapelle du Schaeferthal  [Monuments et musées]
+   ✓ Château du Haut Ribeaupierre (ou Altenkastel)  [Monuments et musées]  ← Wikipédia (fr) « Château du Haut-Ribeaupierre » → photo principale
+   ✓ Chapelle Saint Gangolphe  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Gangolphe de Saint-Gangolphe » (commune : Lautenbach (Haut-Rhin))
+   ✓ Eglise Sainte-Agathe  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Agathe de Gundolsheim » → photo principale
+   ✓ Chapelle du Schaeferthal  [Monuments et musées]  ← Catégorie Commons « Chapelle Sainte-Marie dite chapelle du Schaefertal ou Val du Pâtre » (fichier au nom du lieu)
    ✗ Le parc du manoir  [Nature, parcs et points de vue]
    ✗ Site naturel d'escalade de Bergoltz  [Monuments et musées]
-   ✗ Cadran solaire de l'église des Récollets  [Monuments et musées]
-   ✗ Aire de pique-nique - Chapelle de l'Oëlberg  [Monuments et musées]
-   ✗ Le château du Wineck  [Monuments et musées]
-   ✗ Eglise Saint-Nicolas  [Monuments et musées]
-   ✗ Chapelle Notre-Dame du Schauenberg  [Monuments et musées]
+   ✓ Cadran solaire de l'église des Récollets  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Catherine de Rouffach » → photo principale
+   ✓ Aire de pique-nique - Chapelle de l'Oëlberg  [Monuments et musées]  ← Catégorie Commons « Chapelle de l'Œlberg de Rouffach »
+   ✓ Le château du Wineck  [Monuments et musées]  ← Monument historique PA00085470 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794748 → image
+   ✓ Chapelle Notre-Dame du Schauenberg  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de pèlerinage Notre-Dame du Schauenberg » → photo principale
    ✗ Chapelle Saint-Léonard  [Monuments et musées]
-   ✗ Eglise Saint-Martin  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Pfaffenheim » → photo principale
    ✗ Aire de pique-nique - Moulin de Pfaffenheim  [Monuments et musées]
    ✗ Aire de pique-nique - Chapelle Saint Léonard  [Monuments et musées]
-   ✗ Le château de Kaysersberg  [Monuments et musées]
-   ✗ Le château du Hohnack  [Monuments et musées]
-   ✗ Le château de Bilstein-Aubure  [Monuments et musées]
-   ✗ Château du Hagueneck  [Monuments et musées]
+   ✓ Le château de Kaysersberg  [Monuments et musées]  ← Monument historique PA00085474 (base Mérimée) → photo libre de Commons
+   ✓ Le château du Hohnack  [Monuments et musées]  ← Wikipédia (fr) « Château du Hohnack » → photo principale
+   ✓ Le château de Bilstein-Aubure  [Monuments et musées]  ← Wikipédia (fr) « Château de Bilstein-Aubure » → photo principale
+   ✓ Château du Hagueneck  [Monuments et musées]  ← Wikipédia (fr) « Château de Hagueneck » → photo principale
    ✗ Château de Schwarzenbourg - ruines  [Monuments et musées]
-   ✗ Chapelle Saint Thiébaut  [Monuments et musées]
-   ✗ Eglise Saint-Pantaléon  [Monuments et musées]
-   ✗ Eglise de l'Exaltation de la Sainte-Croix  [Monuments et musées]
+   ✓ Chapelle Saint Thiébaut  [Monuments et musées]  ← Monument historique IA68007332 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pantaléon  [Monuments et musées]  ← Monument historique PA00085433 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de l'Exaltation de la Sainte-Croix  [Monuments et musées]  ← Monument historique IA68004863 (base Mérimée) → photo libre de Commons
    ✗ Chapelle du Bollenberg  [Monuments et musées]
-   ✗ Husseren les Châteaux  [Monuments et musées]
-   ✗ Fortschwihr  [Monuments et musées]
-   ✗ Moulin Peterschmitt  [Monuments et musées]
+   ✓ Husseren les Châteaux  [Monuments et musées]  ← Wikidata Q119312509 (à 1 m) → image
+   ✓ Fortschwihr  [Monuments et musées]  ← Wikidata Q136054799 (à 15 m) → image
+   ✓ Moulin Peterschmitt  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Peterschmitt » à 0 m (Centre Haut-Rhin - Ensisheim)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     346 req · 1.3 s · max 10.0 s · 13 délais · 5 erreurs · 0 évitées
-   commons    605 req · 0.3 s · max 4.2 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   13 req · 14.2 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   pop        88 req · 0.6 s · max 4.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 68 req · 0.6 s · max 0.0 s · 0 délais · 9 erreurs · 0 évitées
-   datatourisme-liste 1 req · 17.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       68 req · 0.0 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     76 req · 1.8 s · max 10.0 s · 6 délais · 0 erreurs · 0 évitées
+   commons    174 req · 0.3 s · max 3.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 56.0 s · max 56.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 21 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        20 req · 0.6 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       12 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -266,7 +265,7 @@ Avancement (toutes les villes déjà passées) :
    Aix-en-Provence : 206 lieux avec vraie photo (mise à jour 2026-12-14)
    Toulouse : 228 lieux avec vraie photo (mise à jour 2026-12-14)
    Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
-   Colmar : 152 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Colmar : 185 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
