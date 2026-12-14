@@ -685,7 +685,6 @@
   "musee-marseille-2": "2026-12-14",
   "musee-marseille-10": "2026-12-14",
   "musee-marseille-11": "2026-12-14",
-  "musee-marseille-17": "2026-12-14",
   "musee-marseille-20": "2026-12-14",
   "musee-marseille-24": "2026-12-14",
   "place-marseille-1": "2026-12-14"
@@ -788,8 +787,10 @@
    "lng": 5.362
   }
  },
- "essais": {},
- "reessaye": "sources-osm-idf",
+ "essais": {
+  "musee-marseille-17": 1
+ },
+ "reessaye": "sources-osm-idf-2",
  "prioVu": {
   "ess-wd-Q28472107": "2026-12-14",
   "ess-wd-Q110958408": "2026-12-14",
