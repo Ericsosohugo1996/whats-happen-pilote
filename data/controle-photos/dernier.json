@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T22:01:01.089Z",
+ "genere": "2026-12-14T22:22:05.431Z",
  "ok": true,
  "total": {
-  "lieux": 11853,
+  "lieux": 11857,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8172,
+  "dessin": 8176,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1081,23 +1081,28 @@
   },
   "charleville": {
    "nom": "Charleville-Mézières",
-   "lieux": 159,
-   "aControler": 0,
+   "lieux": 163,
+   "aControler": 91,
    "vraiePhoto": 48,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 48,
-   "dessin": 111,
+   "dessin": 115,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 147,
+     "lieux": 148,
      "vraiePhoto": 47,
-     "dessin": 100
+     "dessin": 101
     },
     "Nature, parcs et points de vue": {
      "lieux": 12,
      "vraiePhoto": 1,
      "dessin": 11
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
     }
    }
   },
