@@ -1,7 +1,7 @@
 {
  "_v": 2,
  "ville": "Agen",
- "maj": "2026-12-13",
+ "maj": "2026-12-14",
  "items": {
   "dt-place-da45e372-e063-32e9-a3e8-12b0c2cddecc": {
    "file": "(Agen) Musée des Beaux-Arts vu de la place du Dr Esquirol.jpg",
@@ -94,51 +94,6 @@
    "vu": "2026-12-13",
    "groupe": "Monuments et musées"
   },
-  "dt-place-555b7de6-6805-30a4-b190-3adea6a48ca4": {
-   "file": "ChateaudeMazelieres.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/ChateaudeMazelieres.jpg/960px-ChateaudeMazelieres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:ChateaudeMazelieres.jpg",
-   "auteur": "Robiot6",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Monument historique IA47000128 (base Mérimée) → photo libre de Commons",
-   "merimee": "IA47000128",
-   "titre": "Château de Mazelières - Gîte du Soleil",
-   "lat": 44.1819664,
-   "lng": 0.38523976,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
-  "dt-place-ba832ab7-f293-305d-b9fd-dea33a23e330": {
-   "file": "ChateaudeMazelieres.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/ChateaudeMazelieres.jpg/960px-ChateaudeMazelieres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:ChateaudeMazelieres.jpg",
-   "auteur": "Robiot6",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Monument historique IA47000128 (base Mérimée) → photo libre de Commons",
-   "merimee": "IA47000128",
-   "titre": "Château de Mazelières - Gîte des Vignes",
-   "lat": 44.1819356,
-   "lng": 0.38523976,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
-  "dt-place-8962f953-a45c-3e26-8e22-9d000f0c79d8": {
-   "file": "ChateaudeMazelieres.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/ChateaudeMazelieres.jpg/960px-ChateaudeMazelieres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:ChateaudeMazelieres.jpg",
-   "auteur": "Robiot6",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Monument historique IA47000128 (base Mérimée) → photo libre de Commons",
-   "merimee": "IA47000128",
-   "titre": "Château de Mazelières - Gîte du Cèdre",
-   "lat": 44.1819202,
-   "lng": 0.38528267,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
   "ess-wd-Q20669827": {
    "file": "Passerelle Suspendue, Agen, Aquitaine, France - panoramio.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Passerelle_Suspendue%2C_Agen%2C_Aquitaine%2C_France_-_panoramio.jpg/960px-Passerelle_Suspendue%2C_Agen%2C_Aquitaine%2C_France_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -155,19 +110,17 @@
    "groupe": "Monuments et musées"
   },
   "ess-wd-Q3397333": {
-   "file": "Pont de pierre.JPG",
-   "u": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Pont_de_pierre.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Pont_de_pierre.JPG",
-   "auteur": "Pepinyà",
-   "licence": "Public domain",
-   "licenceUrl": "",
-   "how": "OpenStreetMap → Wikidata Q3397333 → image",
-   "wikidata": "Q3397333",
-   "d": 0,
+   "file": "Garonne Agen-Le Passage pont de pierre amont.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Garonne_Agen-Le_Passage_pont_de_pierre_amont.jpg/960px-Garonne_Agen-Le_Passage_pont_de_pierre_amont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Garonne_Agen-Le_Passage_pont_de_pierre_amont.jpg",
+   "auteur": "Père Igor",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Le Passage (Lot-et-Garonne) » (fichier au nom du lieu)",
    "titre": "pont de pierre",
    "lat": 44.1949,
    "lng": 0.610716,
-   "vu": "2026-12-13",
+   "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   }
  },
@@ -181,8 +134,12 @@
   "dt-place-cbeaf78e-8658-3be5-9652-9a4202e69430": "2026-12-13",
   "ess-wd-Q111697793": "2026-12-13",
   "ess-wd-Q19691873": "2026-12-13",
-  "ess-wd-Q20083781": "2026-12-13"
+  "ess-wd-Q20083781": "2026-12-13",
+  "dt-place-555b7de6-6805-30a4-b190-3adea6a48ca4": "2026-12-14",
+  "dt-place-ba832ab7-f293-305d-b9fd-dea33a23e330": "2026-12-14",
+  "dt-place-8962f953-a45c-3e26-8e22-9d000f0c79d8": "2026-12-14"
  },
  "douteux": {},
- "essais": {}
+ "essais": {},
+ "reessaye": ""
 }

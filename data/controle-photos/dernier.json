@@ -1,13 +1,13 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T00:43:25.795Z",
+ "genere": "2026-12-14T06:16:51.173Z",
  "ok": true,
  "total": {
   "lieux": 1807,
   "vraiePhoto": 557,
-  "vraiePhotoVerifiee": 365,
-  "vraiePhotoOrigine": 192,
+  "vraiePhotoVerifiee": 362,
+  "vraiePhotoOrigine": 195,
   "dessin": 1250,
   "sansVisuel": 0
  },
@@ -20,8 +20,8 @@
    "nom": "Agen",
    "lieux": 21,
    "vraiePhoto": 11,
-   "vraiePhotoVerifiee": 11,
-   "vraiePhotoOrigine": 0,
+   "vraiePhotoVerifiee": 8,
+   "vraiePhotoOrigine": 3,
    "dessin": 10,
    "sansVisuel": 0,
    "parGroupe": {
@@ -51,20 +51,15 @@
      "vraiePhoto": 18,
      "dessin": 9
     },
-    "Plages et baignade": {
-     "lieux": 1,
-     "vraiePhoto": 1,
-     "dessin": 0
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 2,
+     "dessin": 1
     },
     "Places et lieux emblématiques": {
      "lieux": 8,
      "vraiePhoto": 6,
      "dessin": 2
-    },
-    "Nature, parcs et points de vue": {
-     "lieux": 2,
-     "vraiePhoto": 1,
-     "dessin": 1
     }
    }
   },
@@ -1222,9 +1217,14 @@
      "dessin": 6
     },
     "Plages et baignade": {
-     "lieux": 12,
-     "vraiePhoto": 3,
+     "lieux": 11,
+     "vraiePhoto": 2,
      "dessin": 9
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
     }
    }
   },
@@ -1580,19 +1580,14 @@
      "dessin": 26
     },
     "Nature, parcs et points de vue": {
-     "lieux": 1,
-     "vraiePhoto": 1,
+     "lieux": 6,
+     "vraiePhoto": 6,
      "dessin": 0
     },
     "Places et lieux emblématiques": {
      "lieux": 86,
      "vraiePhoto": 76,
      "dessin": 10
-    },
-    "Plages et baignade": {
-     "lieux": 5,
-     "vraiePhoto": 5,
-     "dessin": 0
     }
    }
   },
@@ -1834,9 +1829,14 @@
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 8,
+     "lieux": 7,
      "vraiePhoto": 2,
-     "dessin": 6
+     "dessin": 5
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
     }
    }
   },

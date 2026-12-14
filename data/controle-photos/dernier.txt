@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-14
 
-TOTAL : 1807 lieux · vraie photo 557 (31 %, dont 365 vérifiées par le robot) · dessin 1250 · sans visuel 0
+TOTAL : 1807 lieux · vraie photo 557 (31 %, dont 362 vérifiées par le robot) · dessin 1250 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
