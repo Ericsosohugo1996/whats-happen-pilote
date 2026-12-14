@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T22:26:00.436Z",
+ "genere": "2026-12-14T22:38:52.570Z",
  "ok": true,
  "total": {
-  "lieux": 11857,
+  "lieux": 11861,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8176,
+  "dessin": 8180,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1152,23 +1152,23 @@
   },
   "chaumont": {
    "nom": "Chaumont",
-   "lieux": 156,
-   "aControler": 0,
+   "lieux": 160,
+   "aControler": 132,
    "vraiePhoto": 37,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 37,
-   "dessin": 119,
+   "dessin": 123,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 153,
+     "lieux": 156,
      "vraiePhoto": 36,
-     "dessin": 117
+     "dessin": 120
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 4,
      "vraiePhoto": 1,
-     "dessin": 2
+     "dessin": 3
     }
    }
   },

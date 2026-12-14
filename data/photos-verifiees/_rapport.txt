@@ -1,181 +1,180 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 22:24 UTC
-Ce passage : 96 avec vraie photo / 67 sans (sur 163)
+Photos vérifiées des lieux touristiques — 2026-12-14 22:27 UTC
+Ce passage : 132 avec vraie photo / 28 sans (sur 160)
 
-Charleville-Mézières : 96 lieux touristiques avec vraie photo / 67 sans (sur 163)
-   · Places et lieux emblématiques : 3 avec vraie photo / 0 sans
-   · Monuments et musées : 91 avec vraie photo / 57 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 10 sans
-   ✓ place Ducale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Ducale » → photo principale
-   ✓ place Winston-Churchill  [Places et lieux emblématiques]  ← Catégorie Commons « Place Winston-Churchill (Charleville-Mézières) »
-   ✓ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108914665 → image
-   ✗ passerelle Bayard  [Monuments et musées]
-   ✓ Monument allemand du cimetière Saint-Charles  [Monuments et musées]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
-   ✓ Musée Arthur Rimbaud  [Monuments et musées]  ← Wikipédia (fr) « Musée Rimbaud » → photo principale
-   ✓ Château de Montcornet en Ardenne  [Monuments et musées]  ← Monument historique PA00078463 (base Mérimée) → photo libre de Commons
-   ✓ Basilique Notre Dame d'Espérance  [Monuments et musées]  ← Wikipédia (fr) « Basilique Notre-Dame-d'Espérance de Charleville-Mézières » → photo principale
-   ✗ Auberge du Moulin de Gironval - AYER Bruno  [Monuments et musées]
-   ✓ Chateau de Bellevue  [Monuments et musées]  ← Wikipédia (fr) « Château de Bellevue (Frénois) » → photo principale
-   ✗ Gîte N°386 "le Château"  [Monuments et musées]
-   ✓ Musée de la forêt  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée de la Forêt de Renwez » → photo principale
-   ✓ Musée de l'Ardenne  [Monuments et musées]  ← Monument historique PA00078419 (base Mérimée) → photo libre de Commons
-   ✓ Château Fort de Sedan  [Monuments et musées]  ← Monument historique PA00078518 (base Mérimée) → photo libre de Commons
-   ✗ Musée de la Métallurgie Ardennaise  [Monuments et musées]
-   ✗ Gite - Gîte du Château  [Monuments et musées]
-   ✗ Maison du Patrimoine de Sedan - Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
-   ✓ Maison du Parc Naturel Régional des Ardennes  [Nature, parcs et points de vue]  ← Catégorie Commons « Maison du Parc naturel régional des Ardennes » (commune : Renwez)
-   ✗ Gîte le Moulineau  [Monuments et musées]
-   ✗ Gîte le Moulin de Warnécourt  [Monuments et musées]
-   ✗ Point de vue de la Marfée  [Nature, parcs et points de vue]
-   ✓ Château de Remilly les Pothées  [Monuments et musées]  ← Wikipédia (fr) « Château de Remilly-les-Pothées » → photo principale
-   ✗ Amphithéâtre Pierre Mendès France  [Monuments et musées]
-   ✓ TCM - Théâtre de Charleville-Mézières  [Monuments et musées]  ← Wikidata Q43039612 (à 15 m) → image
-   ✗ Musée de l'Ecole d'Hier  [Monuments et musées]
-   ✗ Eglise Saint Etienne  [Monuments et musées]
-   ✓ Église Saint Léger  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Léger de Monthermé » → photo principale
-   ✓ Église Saint Antoine de Padoue  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antoine des Hauts-Buttés » → photo principale
-   ✗ La Chapelle Saint Eloi  [Monuments et musées]
-   ✗ Point de vue du parapente  [Nature, parcs et points de vue]
-   ✗ Point de vue de Dom Le Mesnil  [Nature, parcs et points de vue]
-   ✗ Cours de théâtre Ludus  [Monuments et musées]
-   ✓ Maison Forte n°10 de Saint Menges  [Monuments et musées]  ← Wikipédia (fr) « Maison forte de Saint-Menges » → photo principale
-   ✗ Les Gîtes du Moulin de la Rayère  [Monuments et musées]
-   ✓ Musée des Spahis  [Monuments et musées]  ← Catégorie Commons « La Horgne » (fichier au nom du lieu)
-   ✗ Point de vue : Banc des touristes  [Nature, parcs et points de vue]
-   ✗ Les Petits Comédiens de Chiffon / Festival Mondial des Théâtres de Marionnettes  [Monuments et musées]
-   ✓ Eglise des Dominicains  [Monuments et musées]  ← Wikipédia (fr) « Église des Dominicains de Revin » → photo principale
-   ✓ Abbaye Saint Remi de Laval Dieu  [Monuments et musées]  ← Monument historique PA00078467 (base Mérimée) → photo libre de Commons
-   ✗ Revin rando patrimoine  [Monuments et musées]
-   ✗ Point de vue de la Croix Piot  [Nature, parcs et points de vue]
-   ✗ Point de vue de la table d'orientation  [Nature, parcs et points de vue]
-   ✓ Eglise d'Anchamps  [Monuments et musées]  ← Wikipédia (fr) « Anchamps » → photo principale
-   ✗ Musée du vieux Nouzon  [Monuments et musées]
-   ✓ Chapelle Saint Roger d'Elan  [Monuments et musées]  ← Wikimedia Commons (photo à 17 m, nom vérifié)
-   ✗ La grotte du Gaulier  [Nature, parcs et points de vue]
-   ✗ La Chapelle Saint Anne  [Monuments et musées]
-   ✓ Le Monument aux Morts du Maquis des Manises et le Calvaire des Manises  [Monuments et musées]  ← Catégorie Commons « Calvaire des Manises » (commune : Revin)
-   ✗ Château Fort : Le Bagne  [Monuments et musées]
-   ✓ Eglise Saint Charles  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Charles-Borromée de Sedan » → photo principale
-   ✗ Musée de la Statuaire  [Monuments et musées]
-   ✗ Fortifications de Mézières  [Monuments et musées]
-   ✓ Domaine et Fort des Ayvelles  [Monuments et musées]  ← Wikipédia (fr) « Fort des Ayvelles » → photo principale
-   ✗ La maison forte de Servion  [Monuments et musées]
-   ✓ Boutique du Château Fort de Sedan  [Monuments et musées]  ← Monument historique PA00078518 (base Mérimée) → photo libre de Commons
-   ✗ Confiserie du Vieux Moulin  [Monuments et musées]
-   ✗ Meunerie Le Moulin des Etangs  [Monuments et musées]
-   ✗ Gite - Le Moulin d'Arthur  [Monuments et musées]
-   ✓ Église Saint Anne  [Monuments et musées]  ← Wikidata Q38503834 (à 43 m) → image
-   ✗ Musée des Minéraux et Fossiles des Ardennes, de France et du Monde  [Monuments et musées]
-   ✗ Eco musée Au sable de forge  [Monuments et musées]
-   ✗ Appartement Regnault Château RM  [Monuments et musées]
-   ✗ Les anciennes écuries du château  [Monuments et musées]
-   ✗ Meublé : Le Fort de Bayle  [Monuments et musées]
-   ✓ Eglise Sainte Marguerite de Nouzonville  [Monuments et musées]  ← Catégorie Commons « Église de Nouzonville » (fichier au nom du lieu)
-   ✓ Eglise Notre Dame de l'Assomption de Nouvion sur Meuse  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Nouvion-sur-Meuse » → photo principale
-   ✓ Eglise Saint Rémi de Flize  [Monuments et musées]  ← Wikidata Q41744942 (à 4 m) → image
-   ✓ Abbaye Notre-Dame de Sept-Fontaines de Fagnon  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame de Sept-Fontaines » → photo principale
-   ✓ Eglise Saint Rémi de Floing  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Rémi de Floing » → photo principale
-   ✗ Eglise Notre Dame de Balan  [Monuments et musées]
-   ✓ Eglise Saint Nicolas de Belval  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41744775 → image
-   ✗ Chapelle Notre Dame du Rosaire  [Monuments et musées]
-   ✓ Eglise Notre Dame de Fleigneux  [Monuments et musées]  ← Wikidata Q38394856 (à 10 m) → image
-   ✓ Eglise Saint Nicaise de Fagnon  [Monuments et musées]  ← Wikidata Q41744929 (à 30 m) → image
-   ✗ Eglise Saint-Martin de Dom le Mesnil  [Monuments et musées]
-   ✓ Eglise Saint-Onésime de Donchery  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Onésime de Donchery » → photo principale
-   ✓ Eglise Saint-Julien d'Etrepigny  [Monuments et musées]  ← Wikidata Q38650174 (à 125 m) → image
-   ✓ Eglise Sainte Memmie de Saint Menges  [Monuments et musées]  ← Wikidata Q41745181 (à 13 m) → image
-   ✓ Eglise Saint Julien de Vivier au court  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Éloi-des-fonderies de Vivier-au-Court » → photo principale
-   ✓ Eglise Saint Jean Baptiste de Warcq  [Monuments et musées]  ← Monument historique PA00078547 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sainte Croix de Vrigne Meuse  [Monuments et musées]  ← Monument historique PA08000018 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Laurent de Saint-Laurent  [Monuments et musées]  ← Wikidata Q136075316 (à 9 m) → image
-   ✓ Eglise Saint Pierre de Villers Semeuse  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Villers-Semeuse » → photo principale
-   ✓ Eglise Saint Rémi de Villers sur Bar  [Monuments et musées]  ← Wikidata Q41745371 (à 15 m) → image
-   ✓ Eglise Saint Lambert de Sécheval  [Monuments et musées]  ← Wikidata Q38652889 (à 7 m) → image
-   ✓ Chapelle Saint Quentin d'Aiglemont  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Quentin d'Aiglemont » (commune : Aiglemont)
-   ✓ Eglise Saint Lambert d'Arreux  [Monuments et musées]  ← Wikidata Q38652520 (à 22 m) → image
-   ✓ Eglise Saint Rémi des Ayvelles  [Monuments et musées]  ← Wikidata Q41744754 (à 1 m) → image
-   ✗ Point de vue 270° depuis la ferme de Moscou  [Nature, parcs et points de vue]
-   ✓ Eglise Saint - Gonthier de Chalandry  [Monuments et musées]  ← Wikidata Q38596829 (à 22 m) → image
-   ✓ Eglise Saint-Charles  [Monuments et musées]  ← Catégorie Commons « Église Saint-Charles de Bosseval-et-Briancourt »
-   ✓ Eglise Saint Martin de Glaire - Villette  [Monuments et musées]  ← Wikidata Q41744955 (à 8 m) → image
-   ✓ Eglise Saint Martin de Glaire - Iges  [Monuments et musées]  ← Wikidata Q41744956 (à 30 m) → image
-   ✓ Eglise Saint-Rémi d'Issancourt & Rumel  [Monuments et musées]  ← Catégorie Commons « Buildings in Issancourt-et-Rumel » (commune : Issancourt-et-Rumel)
-   ✓ Eglise Saint-Nicolas de la Granville  [Monuments et musées]  ← Wikidata Q41744959 (à 19 m) → image
-   ✓ Eglise Saint Martin de Glaire  [Monuments et musées]  ← Wikidata Q41744952 (à 16 m) → image
-   ✓ Eglise Saint-Arnould d'Haudrecy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38423233 → image
-   ✓ Eglise Saint-Luc d'Houldizy  [Monuments et musées]  ← Wikidata Q136056869 (à 10 m) → image
-   ✓ Eglise Saint Martin d'Hannogne Saint Martin  [Monuments et musées]  ← Wikidata Q41744965 (à 2 m) → image
-   ✓ Eglise Saint-Pierre d'Illy  [Monuments et musées]  ← Wikidata Q41744971 (à 34 m) → image
-   ✓ Eglise de la Nativité de la vierge de Ville sur Lumes  [Monuments et musées]  ← Wikidata Q119338505 (à 24 m) → image
-   ✓ Eglise Saint Martin de Sapogne et Feuchères  [Monuments et musées]  ← Wikidata Q136054357 (à 65 m) → image
-   ✓ Eglise Saint Sulpice de Prix les Mézières  [Monuments et musées]  ← Catégorie Commons « Prix-lès-Mézières » (fichier au nom du lieu)
-   ✓ Eglise de Saint Aignan  [Monuments et musées]  ← Monument historique PA00078496 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre Dame de Montcy Notre Dame  [Monuments et musées]  ← Wikidata Q38401203 (à 20 m) → image
-   ✓ Eglise Saint Brice de Lumes  [Monuments et musées]  ← Wikidata Q38471746 (à 37 m) → image
-   ✓ Eglise Saint-Côme-Saint-Damien de Neufmanil  [Monuments et musées]  ← Monument historique IA08000040 (base Mérimée) → photo libre de Commons
-   ✗ Ancienne usine métallurgique Lefort à Mohon  [Monuments et musées]
-   ✓ Château de la Croix Piot  [Monuments et musées]  ← Wikidata Q60384854 (à 2 m) → image
-   ✓ Chapelle du Saint Lieu  [Monuments et musées]  ← Wikidata Q60346278 (à 1 m) → image
-   ✓ Château de Villette  [Monuments et musées]  ← Wikipédia (fr) « Château de Villette (Glaire) » → photo principale
-   ✗ Le Château  [Monuments et musées]
-   ✗ Château du Domaine du Faucon  [Monuments et musées]
-   ✓ Eglise Saint-Rémi de Boutancourt  [Monuments et musées]  ← Wikidata Q41744811 (à 7 m) → image
-   ✗ Eglise Saint-Loup de Butz  [Monuments et musées]
-   ✓ Église Saint-Pierre-ès-Liens de Balaives  [Monuments et musées]  ← Wikidata Q41744761 (à 56 m) → image
-   ✓ Eglise Saint-Rémi de Cheveuges  [Monuments et musées]  ← Monument historique PA00078426 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Quentin d'Aiglemont  [Monuments et musées]  ← Catégorie Commons « Église Saint-Quentin d'Aiglemont »
-   ✗ Chapelle Sainte-Barbe de Gernelle  [Monuments et musées]
-   ✓ Eglise Notre Dame de Gernelle  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Gernelle » (commune : Gernelle)
-   ✓ Château Camion  [Monuments et musées]  ← Catégorie Commons « Château Camion » (commune : Vivier-au-Court)
-   ✗ Ancien moulin à farine  [Monuments et musées]
-   ✓ Eglise Saint - Hilaire de Noyers Pont Maugis  [Monuments et musées]  ← Wikidata Q38599833 (à 27 m) → image
-   ✓ Eglise Saint Paul de Warcq  [Monuments et musées]  ← Wikidata Q56627906 (à 2 m) → image
-   ✗ Eglise de l'Immaculée Conception de Vrigne aux Bois  [Nature, parcs et points de vue]
-   ✓ Église Notre Dame de Wadelincourt  [Monuments et musées]  ← Wikidata Q29546352 (à 2 m) → image
-   ✓ Chapelle Notre Dame de la Consolation de Floing  [Monuments et musées]  ← Wikidata Q115153956 (à 9 m) → image
-   ✓ Monument aux Morts original surnomé " Le Fer à Repasser"  [Monuments et musées]  ← Wikidata Q136067195 (à 9 m) → image
-   ✗ Château d'Evain  [Monuments et musées]
-   ✓ Eglise Saint Rémi de Gespunsart  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Rémy de Gespunsart » → photo principale
-   ✓ Eglise Saint-Thomas de la Francheville  [Monuments et musées]  ← Wikidata Q41744943 (à 51 m) → image
-   ✓ Eglise Saint-Martin de Cliron  [Monuments et musées]  ← Monument historique PA00078464 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Remi de Damouzy  [Monuments et musées]  ← Wikidata Q41744888 (à 31 m) → image
-   ✓ Le château des Fées ou Château du Waridon  [Monuments et musées]  ← Wikimedia Commons (photo à 42 m, nom vérifié)
-   ✓ Vestiges Gallo-Romains  [Monuments et musées]  ← Catégorie Commons « Vicus gallo-romain (Ville-sur-Lumes) » (commune : Ville-sur-Lumes)
-   ✓ Corps de Garde - vestige de remparts du 14e siècle  [Monuments et musées]  ← Catégorie Commons « Église Saint-Julien du Dancourt » (fichier au nom du lieu)
-   ✗ Monument aux morts de la première Guerre Mondiale (1914-1918)  [Monuments et musées]
-   ✗ L'abbaye de Septfontaines, ancienne propriété de la Famille Vendroux - belle-famille de Charles de Gaulle  [Monuments et musées]
-   ✗ Ancien moulin à blé  [Monuments et musées]
-   ✓ Chateau Crepel  [Monuments et musées]  ← Catégorie Commons « Château Crepel » (commune : Nouzonville)
-   ✗ Petit chalet tout confort  [Monuments et musées]
-   ✗ Moulin de la Gire  [Monuments et musées]
-   ✓ Le château d'Olly  [Monuments et musées]  ← Wikipédia (fr) « Château d'Olly » → photo principale
-   ✓ Eglise de Servion  [Monuments et musées]  ← Catégorie Commons « Église Saint-Étienne de Servion » (commune : Servion (Ardennes))
-   ✓ Chapelle Ste Onésime  [Monuments et musées]  ← Wikidata Q60384854 (à 4 m) → image
-   ✗ Patrimoines d'Ardennes  [Monuments et musées]
-   ✗ Le Palais des Princes  [Monuments et musées]
-   ✗ Le Panorama, une vue imprenable sur la Semoy  [Monuments et musées]
-   ✗ Gîte du Moulin  [Monuments et musées]
-   ✗ Monuments de la bataille de la Fosse à l'eau  [Monuments et musées]
-   ✗ Eglise Saint-Etienne  [Monuments et musées]
-   ✗ Le Moulin de la Pille  [Monuments et musées]
-   ✗ Villa romaine de Warcq  [Monuments et musées]
-   ✓ Château de l'Echelle  [Monuments et musées]  ← Catégorie Commons « Château de L'Échelle » (commune : L'Échelle)
-   ✓ Château d'Hardoncelle  [Monuments et musées]  ← Catégorie Commons « Château d'Hardoncelle » (commune : Remilly-les-Pothées)
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Remilly-les-Pothées » (commune : Remilly-les-Pothées)
-   ✗ Parcours urbain : Circuit du patrimoine de Revin  [Monuments et musées]
-   ✓ Église Notre-Dame d'Elan  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame d'Élan » → photo principale
-   ✗ Église paroissiale Notre-Dame d'Elan  [Monuments et musées]
-   ✓ Eglise Saint Martin de Tournes  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Tournes » (commune : Tournes)
-   ✗ Maison Forte n°12 d'Olly  [Monuments et musées]
-   ✗ Maison Forte n°11 de la Hatrelle  [Monuments et musées]
-   ✗ Grotte Notre-Dame du Mont d’Iges  [Nature, parcs et points de vue]
+Chaumont : 132 lieux touristiques avec vraie photo / 28 sans (sur 160)
+   · Nature, parcs et points de vue : 2 avec vraie photo / 2 sans
+   · Monuments et musées : 130 avec vraie photo / 26 sans
+   ✗ forêt de Corgebin  [Nature, parcs et points de vue]
+   ✗ pont sur la Marne  [Monuments et musées]
+   ✗ pont de Verbiesles  [Monuments et musées]
+   ✓ fontaine Bouchardon  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Bouchardon » → photo principale
+   ✓ Le Gîte de l'Abbaye de Septfontaines  [Monuments et musées]  ← Monument historique PA00078933 (base Mérimée) → photo libre de Commons
+   ✓ L'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « L'Abbaye » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Stella & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Stella & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Sirus & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Sirus & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Dolio du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Dolio du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Lacus & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Lacus & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✗ Quercus & spa du domaine du Moulin de Trimeule  [Monuments et musées]
+   ✓ Navis du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Navis du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Corydalis & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Corydalis & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Carpinus & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Carpinus & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Office de Tourisme de Châteauvillain  [Monuments et musées]  ← Wikimedia Commons (photo à 15 m, nom vérifié)
+   ✓ Basilique Saint Jean-Baptiste de Chaumont  [Monuments et musées]  ← Wikidata Q29185820 (à 63 m) → image
+   ✓ Eglise Saint-Etienne de Vignory  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne de Vignory » → photo principale
+   ✓ Abbaye Saint-Nicolas de Septfontaines  [Monuments et musées]  ← Monument historique PA00078933 (base Mérimée) → photo libre de Commons
+   ✗ Aux Doigts de Fee Chateauvillain  [Monuments et musées]
+   ✓ Château de Vignory  [Monuments et musées]  ← Wikipédia (fr) « Vignory » → photo principale
+   ✗ Visite guidée d'Andelot  [Monuments et musées]
+   ✓ Musée de Vignory  [Monuments et musées]  ← Monument historique PA00079268 (base Mérimée) → photo libre de Commons
+   ✓ Tour de Biesles : Musée du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Tour de Biesles : Musée du Patrimoine » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✗ Section Culturelle de Chateauvillain  [Monuments et musées]
+   ✗ Comite des Fetes de Chateauvillain  [Monuments et musées]
+   ✗ Section Judo de Chateauvillain  [Monuments et musées]
+   ✗ Au Coeur du Chateau  [Monuments et musées]
+   ✓ Musée de la Crèche  [Monuments et musées]  ← Wikimedia Commons (photo à 14 m, nom vérifié)
+   ✓ Musée d'Art et d'Histoire Chaumont  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Histoire de Chaumont » → photo principale
+   ✓ Ecurie du Vieux Moulin SARL  [Monuments et musées]  ← DATAtourisme : fiche « Ecurie du Vieux Moulin SARL » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Musée C'était Hier "1850-1920"  [Monuments et musées]  ← DATAtourisme : fiche « Musée C'était Hier "1850-1920" » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Parc du Chateau de Juzennecourt  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « PARC DU CHATEAU DE JUZENNECOURT » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✗ Médiathèque de Châteauvillain  [Monuments et musées]
+   ✓ Chapelle des Jésuites de Chaumont  [Monuments et musées]  ← Monument historique PA00079010 (base Mérimée) → photo libre de Commons
+   ✓ Le parc aux daims de Châteauvillain  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 225 m, nom vérifié)
+   ✓ Musée de Faverolles  [Monuments et musées]  ← Wikipédia (fr) « Faverolles (Haute-Marne) » → photo principale
+   ✗ Association des Jeunes Sapeurs Pompiers de Chateauvillain  [Monuments et musées]
+   ✗ Club de Tennis de Chateauvillain  [Monuments et musées]
+   ✓ Les Amis des Orgues de Chateauvillain  [Monuments et musées]  ← Wikidata Q29185822 (à 26 m) → image
+   ✓ La borne sacrée de Meures  [Monuments et musées]  ← DATAtourisme : fiche « La borne sacrée de Meures » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Eglise Saint-Marcel d'Odival  [Monuments et musées]  ← Wikidata Q60387599 (à 11 m) → image
+   ✗ Centre équestre du parc à Châteauvillain  [Nature, parcs et points de vue]
+   ✗ Bastide le Confort Medical  [Monuments et musées]
+   ✓ Eglise Sainte-Bologne de Bologne  [Monuments et musées]  ← Monument historique PA00078953 (base Mérimée) → photo libre de Commons
+   ✗ Intermarché Châteauvillain  [Monuments et musées]
+   ✓ Musée Numérique Micro-Folie  [Monuments et musées]  ← DATAtourisme : fiche « Musée Numérique Micro-Folie » à 0 m (Antenne de Chaumont)
+   ✗ Jean Louis David Centre Commercial Moulin Neuf Leclerc  [Monuments et musées]
+   ✗ Le Palais des Sens  [Monuments et musées]
+   ✓ Musée de la Vigne - Cellier Saint-Vincent  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Vigne - Cellier Saint-Vincent » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Eglise Saint-Didier d’Orges  [Monuments et musées]  ← Wikidata Q38501010 (à 22 m) → image
+   ✗ Chapelle Notre-Dame-des-Ormeaux d'Orges  [Monuments et musées]
+   ✓ Eglise Saint-Germain de Nogent-le-Bas  [Monuments et musées]  ← Monument historique PA00079162 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Jean de Nogent-le-Haut  [Monuments et musées]  ← Wikidata Q38624591 (à 6 m) → image
+   ✓ Tour d'Angle et ancien château de Nogent  [Monuments et musées]  ← Wikipédia (fr) « Château de Nogent-en-Bassigny » → photo principale
+   ✗ Monument de 1870  [Monuments et musées]
+   ✓ Eglise Notre-Dame-en-sa-Nativité de Donnemarie  [Monuments et musées]  ← Wikidata Q38395540 (à 4 m) → image
+   ✓ Abbaye de Poulangy  [Monuments et musées]  ← Monument historique PA00079190 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de la Nativité-de-la-Vierge de Poulangy  [Monuments et musées]  ← Monument historique PA00079190 (base Mérimée) → photo libre de Commons
+   ✓ Maison Forte de Morteau  [Monuments et musées]  ← DATAtourisme : fiche « Maison Forte de Morteau » à 0 m (Antenne Meuse Rognon)
+   ✓ Eglise Saint-Martin de Cirey-les-Mareilles  [Monuments et musées]  ← Wikidata Q60387909 (à 11 m) → image
+   ✓ Abbaye de la Crète  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye de la Crète » à 0 m (Antenne Meuse Rognon)
+   ✓ Vallée du Rognon et vestiges de l'Abbaye à Bourdons-sur-Rognon  [Monuments et musées]  ← Catégorie Commons « Maps of Bourdons-sur-Rognon » (commune : Bourdons-sur-Rognon)
+   ✓ Eglise Notre-Dame-en-son-Assomption de Bourdons-sur-Rognon  [Monuments et musées]  ← Catégorie Commons « Maps of Bourdons-sur-Rognon » (commune : Bourdons-sur-Rognon)
+   ✗ Aire de pique-nique du musée de Faverolles  [Monuments et musées]
+   ✗ Château de Faverolles  [Monuments et musées]
+   ✓ Eglise Saint-Germain de Faverolles  [Monuments et musées]  ← Wikidata Q38590740 (à 5 m) → image
+   ✗ Association ségusia musée Faverolles  [Monuments et musées]
+   ✓ Aire de pique-nique de l'église de Faverolles  [Monuments et musées]  ← Wikidata Q38590740 (à 21 m) → image
+   ✓ Chateauvillain  [Monuments et musées]  ← Monument historique PA00079004 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame-de-l’Assomption de Châteauvillain  [Monuments et musées]  ← Monument historique PA00079003 (base Mérimée) → photo libre de Commons
+   ✓ Id Vizit - Jeux de piste pour enfant : Jean de Châteauvillain et sa cité  [Monuments et musées]  ← Catégorie Commons « Châteauvillain » (fichier au nom du lieu)
+   ✓ Eglise Saint-Simeon-le-Stylite d’Essey-les-Ponts  [Monuments et musées]  ← Wikidata Q60392352 (à 6 m) → image
+   ✗ Eglise Saint-Martin de Marmesse  [Monuments et musées]
+   ✓ Colombier du château de Louvières  [Monuments et musées]  ← DATAtourisme : fiche « Colombier du château de Louvières » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Eglise Saint-Thomas-de-Canterbury de Louvières  [Monuments et musées]  ← Wikidata Q41781370 (à 3 m) → image
+   ✓ Chapelle Sainte-Bologne de Roocourt-la-Cote  [Monuments et musées]  ← Wikidata Q60367203 (à 3 m) → image
+   ✓ Eglise Saint-Médard de Marault  [Monuments et musées]  ← Wikidata Q60389165 (à 3 m) → image
+   ✓ Château de Marault  [Monuments et musées]  ← DATAtourisme : fiche « Château de Marault » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Monument de la Chesnoye  [Monuments et musées]  ← DATAtourisme : fiche « Monument de la Chesnoye » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Eglise Saint-Nicolas de Richebourg  [Monuments et musées]  ← Wikidata Q22985425 (à 15 m) → image
+   ✓ Eglise Saint-Didier de Montsaon  [Monuments et musées]  ← Wikidata Q38500170 (à 10 m) → image
+   ✓ Chapelle Sainte-Anastasie de Semoutiers  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE SAINTE-ANASTASIE DE SEMOUTIERS » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Eglise Saint-Pierre-Es-Liens de Semoutiers  [Monuments et musées]  ← Wikidata Q60391701 (à 1 m) → image
+   ✓ Eglise Notre-Dame-de-l'Assomption de Jonchery  [Monuments et musées]  ← Wikidata Q38392050 (à 6 m) → image
+   ✓ Eglise Notre-Dame-en-Son-Assomption de Laharmand  [Monuments et musées]  ← Wikidata Q38395585 (à 17 m) → image
+   ✓ Eglise Saint-Martin de Sarcicourt  [Monuments et musées]  ← Wikidata Q60388924 (à 7 m) → image
+   ✓ Eglise de Buxereuilles  [Monuments et musées]  ← Monument historique PA00079008 (base Mérimée) → photo libre de Commons
+   ✓ Ecole de Gendarmerie  [Monuments et musées]  ← Wikipédia (fr) « École de gendarmerie de Chaumont » → photo principale
+   ✓ Monument de 1870  [Monuments et musées]  ← DATAtourisme : fiche « Monument de 1870 » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Monument Franco-Américain  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
+   ✓ Eglise de Saint Aignan  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Aignan (Chaumont) » → photo principale
+   ✓ Eglise Notre-Dame-en-sa-Nativité de Chantraines  [Monuments et musées]  ← Wikidata Q38387044 (à 3 m) → image
+   ✓ Eglise Sainte-Benigne de Buxieres-les-Villiers  [Monuments et musées]  ← Wikidata Q38434895 (à 6 m) → image
+   ✓ Site Néolithique de Fort Bévaux  [Monuments et musées]  ← Wikipédia (fr) « Nécropole de Fort Bévaux » → photo principale
+   ✓ Eglise Saint-Louvent d'Andelot  [Monuments et musées]  ← Monument historique PA00078934 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Nicolas de Blancheville  [Monuments et musées]  ← Wikidata Q57447128 (à 2 m) → image
+   ✓ Eglise de Saint-Martin de Mareilles  [Monuments et musées]  ← Monument historique PA00079148 (base Mérimée) → photo libre de Commons
+   ✓ Église Notre-Dame-de-la-Nativite de Bugnieres  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-de-la-Nativité de Bugnières »
+   ✓ Eglise Saint-Blaise d’Euffigneix  [Monuments et musées]  ← Wikidata Q38469592 (à 9 m) → image
+   ✓ Eglise Saint-Pierre-Saint-Paul de Neuilly-sur-Suize  [Monuments et musées]  ← Monument historique PA00079158 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Gal de Luzy-sur-Marne  [Monuments et musées]  ← Monument historique PA00079141 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame-de-la-Nativité de Sarcey  [Monuments et musées]  ← Wikidata Q41781520 (à 5 m) → image
+   ✓ Eglise Saint-Jean-Baptiste de Vesaignes-sur-Marne  [Monuments et musées]  ← Catégorie Commons « Vesaignes-sur-Marne »
+   ✓ Eglise Saint-Savinien-Saint-Amon de Villiers-le-Sec  [Monuments et musées]  ← Monument historique PA00079278 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Hilaire de Vouécourt  [Monuments et musées]  ← Wikidata Q41781601 (à 8 m) → image
+   ✗ Chapelle Saint-Hilaire de Vouécourt  [Monuments et musées]
+   ✓ Eglise Saint-Pierre-Es-Liens de Bricon  [Monuments et musées]  ← Monument historique PA00078977 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin de Montheries  [Monuments et musées]  ← Wikidata Q41781414 (à 3 m) → image
+   ✓ Eglise Saint-Martin de Darmannes  [Monuments et musées]  ← Monument historique PA00079047 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Michel de Lachapelle-en-Blaisy  [Monuments et musées]  ← Monument historique PA00079083 (base Mérimée) → photo libre de Commons
+   ✓ Lachapelle-en-Blaisy  [Monuments et musées]  ← Wikidata Q119314427 (à 2 m) → image
+   ✓ Eglise Notre-Dame-de-l'Assomption de Treix  [Monuments et musées]  ← Wikidata Q41781554 (à 8 m) → image
+   ✓ Eglise Notre-Dame-de-l'Assomption de Sexfontaines  [Monuments et musées]  ← Wikidata Q41781529 (à 14 m) → image
+   ✓ Eglise Notre-Dame-de-l'Immaculee-Conception de Rochefort-sur-la-Cote  [Monuments et musées]  ← Wikidata Q41781476 (à 2 m) → image
+   ✓ Rochefort-sur-la-Cote  [Monuments et musées]  ← Wikidata Q119324077 (à 1 m) → image
+   ✓ Eglise Saint-Barthelemy de la Genevroye  [Monuments et musées]  ← Wikidata Q38430061 (à 9 m) → image
+   ✓ Eglise Saint-Bénigne de Gillancourt  [Monuments et musées]  ← Wikidata Q38435014 (à 5 m) → image
+   ✓ Eglise Saint-Rémy de Lanques-sur-Rognon  [Monuments et musées]  ← Monument historique PA00079130 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Didier d’Oudincourt  [Monuments et musées]  ← Wikidata Q38501046 (à 6 m) → image
+   ✓ Eglise de l’Assomption-de-la-Vierge de Lamancine  [Monuments et musées]  ← Wikidata Q41781338 (à 7 m) → image
+   ✓ Eglise Notre-Dame-en-sa-Nativité d'Ormoy-les-Sexfontaines  [Monuments et musées]  ← Wikidata Q38395567 (à 4 m) → image
+   ✓ Eglise Sainte-Madeleine de Juzennecourt  [Monuments et musées]  ← Wikidata Q38519664 (à 6 m) → image
+   ✓ Eglise Saint-Martin de Blaisy  [Monuments et musées]  ← Wikidata Q41781191 (à 5 m) → image
+   ✓ Eglise Saint-Gengoulf d'Ageville  [Monuments et musées]  ← Monument historique PA00078931 (base Mérimée) → photo libre de Commons
+   ✗ Chapelle du Févry d'Ageville  [Monuments et musées]
+   ✓ Eglise Saint-Pierre de Thivet  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pierre de Thivet » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Eglise Saint-Jean-Baptiste d'Esnouveaux  [Monuments et musées]  ← Wikidata Q38638881 (à 10 m) → image
+   ✓ Eglise Saint-Nicolas d’Aizanville  [Monuments et musées]  ← Wikidata Q38585701 (à 7 m) → image
+   ✓ Eglise Saint-Pierre-Saint-Paul de Blessonville  [Monuments et musées]  ← Wikidata Q41781193 (à 7 m) → image
+   ✓ Eglise Saint-Pierre-Saint-Paul de Meures  [Monuments et musées]  ← Wikidata Q41781409 (à 7 m) → image
+   ✓ Eglise Notre-Dame-de-la-Nativité de Verbiesles  [Monuments et musées]  ← Wikidata Q38387829 (à 2 m) → image
+   ✓ Eglise Saint-Pierre-es-Liens de Vraincourt  [Monuments et musées]  ← Wikidata Q41781603 (à 1 m) → image
+   ✓ Eglise Notre-Dame-de-l'Assomption de Vaudremont  [Monuments et musées]  ← Wikidata Q41781566 (à 9 m) → image
+   ✓ Chapelle Notre-Dame-de-la-Bonne-Garde de Villiers-sur-Suize  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE NOTRE-DAME-DE-LA-BONNE-GARDE DE VILLIERS-SUR-SUIZE » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Eglise Saint-Remy de Villiers-sur-Suize  [Monuments et musées]  ← Catégorie Commons « Église Saint-Remy de Villiers-sur-Suize »
+   ✗ Eglise Notre-Dame-en-Sa-Nativite de Pont-la-Ville  [Monuments et musées]
+   ✓ Eglise Notre-Dame-en-sa-Nativité de Mandres-la-Côte  [Monuments et musées]  ← Wikidata Q38387385 (à 5 m) → image
+   ✓ Eglise Notre-Dame-de-la-Nativité de Cirfontaines-en-Azois  [Monuments et musées]  ← Wikidata Q38387071 (à 5 m) → image
+   ✓ Eglise Saint-Martin de Choignes  [Monuments et musées]  ← Monument historique PA00078990 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Vallier de Chamarandes  [Monuments et musées]  ← Wikidata Q60392914 (à 3 m) → image
+   ✓ Eglise Notre-Dame-de-l'Assomption de Brethenay  [Monuments et musées]  ← Monument historique PA00078970 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Etienne de Briaucourt  [Monuments et musées]  ← Wikidata Q38568411 (à 7 m) → image
+   ✓ Château de Briaucourt  [Monuments et musées]  ← Monument historique PA00078976 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Rémy de Forcey  [Monuments et musées]  ← Wikidata Q41781304 (à 5 m) → image
+   ✓ Eglise Saint-Antoine de Braux-le-Chatel  [Monuments et musées]  ← Monument historique PA00078966 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin de Saint-Martin-sur-la-Renne  [Monuments et musées]  ← Wikidata Q38387637 (à 7 m) → image
+   ✓ Eglise Saint-Pierre-Es-Liens d’Autreville-sur-la-Renne  [Monuments et musées]  ← Wikidata Q119298582 (à 62 m) → image
+   ✓ Eglise Saint-Barthelemy de Valdelancourt  [Monuments et musées]  ← Wikidata Q38432858 (à 3 m) → image
+   ✓ Eglise Saint-Martin de Crenay  [Monuments et musées]  ← Wikidata Q60387954 (à 5 m) → image
+   ✓ Eglise Saint-Clément de Foulain  [Monuments et musées]  ← Wikidata Q38488704 (à 8 m) → image
+   ✓ Colombier du château de Marnay-sur-Marne  [Monuments et musées]  ← Wikipédia (fr) « Marnay-sur-Marne » → photo principale
+   ✓ Eglise Saint-Martin de Marnay-sur-Marne  [Monuments et musées]  ← Wikidata Q41781395 (à 10 m) → image
+   ✓ Eglise Notre-Dame-de-l'Assomption de Riaucourt  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre-Dame-de-l'Assomption de Riaucourt » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Chapelle de Méchineix à Riaucourt  [Monuments et musées]  ← Monument historique IA52000929 (base Mérimée) → photo libre de Commons
+   ✗ Eglise de-l'Assomption-de-Notre-Dame de Lavilleneuve-au-Roi  [Monuments et musées]
+   ✓ Eglise Saint-Laurent d'Anneville-la-Prairie  [Monuments et musées]  ← Wikidata Q38653323 (à 2 m) → image
+   ✓ Eglise Saint-Martin de Soncourt-sur-Marne  [Monuments et musées]  ← Wikidata Q41781535 (à 7 m) → image
+   ✓ Eglise Saint-Martin de Vieville  [Monuments et musées]  ← DATAtourisme : fiche « EGLISE SAINT-MARTIN DE VIEVILLE » à 0 m (Agence d'Attractivité de la Haute-Marne)
+   ✓ Eglise de la Vierge du Puits-des-Mèzes  [Monuments et musées]  ← Wikidata Q38388018 (à 5 m) → image
+   ✓ Eglise Saint-Pierre-Saint-Paul de Biesles  [Monuments et musées]  ← Wikidata Q60391825 (à 11 m) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     22 req · 0.9 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   overpass   3 req · 4.7 s · max 12.8 s · 0 délais · 1 erreurs · 0 évitées
-   commons    50 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 12 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        10 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 23.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    336 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        106 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     287 req · 0.1 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 38 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       11 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -189,6 +188,7 @@ Avancement (toutes les villes déjà passées) :
    Mâcon : 168 lieux avec vraie photo (mise à jour 2026-12-14)
    Strasbourg : 159 lieux avec vraie photo (mise à jour 2026-12-14)
    Charleville-Mézières : 96 lieux avec vraie photo (mise à jour 2026-12-14)
+   Chaumont : 132 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
