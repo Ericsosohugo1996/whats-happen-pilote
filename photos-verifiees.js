@@ -443,7 +443,8 @@ async function viaCommonsGeo(place, cityName, radiusM) {
     const d = haversineM(place.lat, place.lng, c.lat, c.lon);
     if (d > radiusM || !nameOk(place, cityName, f.file + " " + f.objet + (isHomonymProne(place) ? " " + f.cats.join(" ") : ""), { file: true })) continue;
     // « Théâtre de la Porte Saint-Martin », « Musée de la Poste » : une photo prise autour doit nommer le théâtre / le musée, pas seulement la porte (14 déc. 2026)
-    if (/^(theatre|musee|eglise|chapelle|cinema|galerie|maison|fondation|palais|hotel)\b/.test(R.fold(place.title)) && !typeHit(place.title, textWords(f.file + " " + f.objet, true))) continue;
+    { const w0 = (R.fold(place.title).match(/^(theatre|musee|eglise|chapelle|cinema|galerie|maison|fondation|palais|hotel)\b/) || [])[1];
+      if (w0 && !textWords(f.file + " " + f.objet, true).some((y) => same(w0, y) || (EN[w0] && same(EN[w0], y)))) continue; }
     if (!strictGate(f, place, false, "Commons autour")) continue;
     const sc = d - (FACADE.test(R.fold(f.file)) ? 40 : 0);
     if (!best || sc < best.sc) best = Object.assign(f, { d: Math.round(d), sc });
@@ -679,6 +680,8 @@ function idfImage(rec, sc) {
 }
 async function viaIdf(place, city) {
   if (place.lat == null || place.noGeo || !enIdf(city)) return null;
+  // une photo de la photothèque déjà refusée pour ce lieu (non vue au contrôle) : on ne passe pas à la suivante de la même série
+  const tf = "|" + R.fold(place.title); for (const k of REFUS_LIEU) if (k.startsWith("idf:") && k.endsWith(tf)) { note("Île-de-France (photothèque) : déjà refusée pour ce lieu, à contrôler à la main"); return null; }
   const sc = await idfSchema(); if (!sc) return null;
   const q = IDF_API + "/records?limit=60&where=" + encodeURIComponent("within_distance(" + sc.geo + ", geom'POINT(" + place.lng + " " + place.lat + ")', 300m)");
   const j = await getJson(q, null, "idf", 1000).catch(() => null);
