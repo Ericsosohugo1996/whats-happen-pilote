@@ -2873,37 +2873,6 @@
    "lng": 2.2965,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
-  },
-  "musee-paris-98": {
-   "u": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/photos-patrimoine/files/a17387feb9b007c6085ec09329986ceb",
-   "page": "https://phototheque-patrimoine.iledefrance.fr/",
-   "auteur": "Région Île-de-France, Inventaire général du patrimoine culturel",
-   "source": "Région Île-de-France",
-   "licence": "Licence Ouverte 2.0",
-   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
-   "file": "idf:5d927d520000000000000000",
-   "d": 87,
-   "how": "Photothèque du patrimoine de la Région Île-de-France : « Capucines (Paris, 2e arrondissement), théâtre des, actuel musée-boutique Fragonard — Vue vers le balcon cloisonné » à 87 m",
-   "titre": "Théâtre-Musée des Capucines",
-   "lat": 48.87,
-   "lng": 2.3305,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "theatre-paris-34": {
-   "file": "Porte Saint Martin - Paris X (FR75) - 2021-05-19 - 2.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Porte_Saint_Martin_-_Paris_X_%28FR75%29_-_2021-05-19_-_2.jpg/960px-Porte_Saint_Martin_-_Paris_X_%28FR75%29_-_2021-05-19_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Porte_Saint_Martin_-_Paris_X_(FR75)_-_2021-05-19_-_2.jpg",
-   "auteur": "Chabe01",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "d": 70,
-   "how": "Wikimedia Commons (photo à 70 m, nom vérifié)",
-   "titre": "Théâtre de la Porte Saint-Martin",
-   "lat": 48.87,
-   "lng": 2.3565,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -2943,7 +2912,9 @@
   "ess-wd-Q141883759": "2026-12-14",
   "ess-wd-Q3390034": "2026-12-14",
   "ess-wd-Q21172180": "2026-12-14",
-  "musee-paris-112": "2026-12-14"
+  "musee-paris-112": "2026-12-14",
+  "musee-paris-98": "2026-12-14",
+  "theatre-paris-34": "2026-12-14"
  },
  "douteux": {
   "musee-paris-59": {

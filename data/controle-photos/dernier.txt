@@ -1,11 +1,11 @@
 Contrôle des photos des lieux touristiques — 2026-12-14
 
-TOTAL : 1807 lieux · vraie photo 546 (30 %, dont 351 vérifiées par le robot) · dessin 1261 · sans visuel 0
+TOTAL : 1807 lieux · vraie photo 544 (30 %, dont 349 vérifiées par le robot) · dessin 1263 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
 Par ville (vraie photo / dessin / sans visuel) :
-  Paris : 187 / 37 / 0  (sur 224, 83 % avec vraie photo)
+  Paris : 185 / 39 / 0  (sur 224, 83 % avec vraie photo)
   Marseille : 39 / 82 / 0  (sur 121, 32 % avec vraie photo)
   Toulouse : 0 / 104 / 0  (sur 104, 0 % avec vraie photo)
   Ramatuelle : 31 / 71 / 0  (sur 102, 30 % avec vraie photo)
