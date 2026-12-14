@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 19:21 UTC
-Ce passage : 187 avec vraie photo / 37 sans (sur 224)
+Photos vérifiées des lieux touristiques — 2026-12-14 19:40 UTC
+Ce passage : 188 avec vraie photo / 36 sans (sur 224)
 
-Bordeaux : 187 lieux touristiques avec vraie photo / 37 sans (sur 224)
+Bordeaux : 188 lieux touristiques avec vraie photo / 36 sans (sur 224)
    · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
    · Places et lieux emblématiques : 20 avec vraie photo / 2 sans
-   · Monuments et musées : 161 avec vraie photo / 32 sans
+   · Monuments et musées : 162 avec vraie photo / 31 sans
    ✗ lac de Bègles  [Nature, parcs et points de vue]
    ✓ lac Versein  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q107310773 → image
    ✓ place Pey-Berland  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pey-Berland » → photo principale
@@ -30,7 +30,7 @@ Bordeaux : 187 lieux touristiques avec vraie photo / 37 sans (sur 224)
    ✓ Square Dom Bedos  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q130870444 → image
    ✓ parc de Bourran  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Bourran » → photo principale
    ✗ jardin de Pierral  [Nature, parcs et points de vue]
-   ✗ pont de la Palombe  [Monuments et musées]
+   ✓ pont de la Palombe  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Palombe » → photo principale
    ✓ fontaine Saint-Projet  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Saint-Projet » → photo principale
    ✓ fontaine Daurade  [Monuments et musées]  ← Monument historique PA33000024 (base Mérimée) → photo libre de Commons
    ✓ fontaine du Parlement  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3076268 → image
@@ -237,14 +237,11 @@ Bordeaux : 187 lieux touristiques avec vraie photo / 37 sans (sur 224)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    482 req · 0.3 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   40 req · 2.8 s · max 60.0 s · 0 délais · 9 erreurs · 0 évitées
-   sparql     360 req · 0.3 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   pop        131 req · 0.7 s · max 9.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 74 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 16.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       59 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       8 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 18.7 s · max 60.0 s · 0 délais · 1 erreurs · 0 évitées
+   pop        1 req · 0.8 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     1 req · 0.4 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   commons    1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -252,7 +249,7 @@ Avancement (toutes les villes déjà passées) :
    Avignon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
    Aix-en-Provence : 206 lieux avec vraie photo (mise à jour 2026-12-14)
    Toulouse : 228 lieux avec vraie photo (mise à jour 2026-12-14)
-   Bordeaux : 187 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

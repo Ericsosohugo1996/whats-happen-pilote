@@ -2955,6 +2955,22 @@
    "lng": -0.557,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
+  },
+  "ess-wd-Q60851442": {
+   "file": "Pont de la Palombe - Bordeaux - 04.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Pont_de_la_Palombe_-_Bordeaux_-_04.jpg/960px-Pont_de_la_Palombe_-_Bordeaux_-_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_de_la_Palombe_-_Bordeaux_-_04.jpg",
+   "auteur": "Philh-591",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Wikipédia (fr) « Pont de la Palombe » → photo principale",
+   "wikidata": "Q60851442",
+   "d": 0.05096482752172035,
+   "titre": "pont de la Palombe",
+   "lat": 44.820833,
+   "lng": -0.556944,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -3021,9 +3037,7 @@
    "lng": -0.582
   }
  },
- "essais": {
-  "ess-wd-Q60851442": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
