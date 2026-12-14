@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 18:55 UTC
-Ce passage : 226 avec vraie photo / 58 sans (sur 284)
+Photos vérifiées des lieux touristiques — 2026-12-14 19:16 UTC
+Ce passage : 228 avec vraie photo / 56 sans (sur 284)
 
-Toulouse : 226 lieux touristiques avec vraie photo / 58 sans (sur 284) · 1 photo(s) en double retirée(s)
+Toulouse : 228 lieux touristiques avec vraie photo / 56 sans (sur 284)
    · Nature, parcs et points de vue : 8 avec vraie photo / 3 sans
-   · Places et lieux emblématiques : 68 avec vraie photo / 28 sans
+   · Places et lieux emblématiques : 70 avec vraie photo / 26 sans
    · Monuments et musées : 150 avec vraie photo / 27 sans
    ✓ lac de la Justice  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de la Justice » → photo principale
    ✓ lac de Flourens  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Flourens » → photo principale
@@ -12,8 +12,8 @@ Toulouse : 226 lieux touristiques avec vraie photo / 58 sans (sur 284) · 1 phot
    ✗ place du Président-Thomas-Woodrow-Wilson  [Places et lieux emblématiques]
    ✓ place Wilson  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Wilson (Toulouse) » → photo principale
    ✗ place des Puits-Clos  [Places et lieux emblématiques]
-   ✗ place Victor-Hugo  [Places et lieux emblématiques]
-   ✗ place Yitzhak Rabin  [Places et lieux emblématiques]
+   ✓ place Victor-Hugo  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Victor-Hugo (Toulouse) » → photo principale
+   ✓ place Yitzhak Rabin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105734568 → image
    ✓ place de la Bourse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Bourse (Toulouse) » → photo principale
    ✓ place Saint-Georges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Georges (Toulouse) » → photo principale
    ✗ place des Jacobins  [Places et lieux emblématiques]
@@ -294,21 +294,19 @@ Toulouse : 226 lieux touristiques avec vraie photo / 58 sans (sur 284) · 1 phot
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     340 req · 0.5 s · max 10.0 s · 8 délais · 0 erreurs · 0 évitées
-   commons    500 req · 0.3 s · max 6.3 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   33 req · 4.6 s · max 60.0 s · 0 délais · 4 erreurs · 0 évitées
-   pop        79 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 34.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 26 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       115 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       6 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 4.3 s · max 30.7 s · 0 délais · 1 erreurs · 0 évitées
+   datatourisme 6 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    12 req · 0.1 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     5 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   pop        1 req · 0.9 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
    Marseille : 227 lieux avec vraie photo (mise à jour 2026-12-14)
    Avignon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
    Aix-en-Provence : 206 lieux avec vraie photo (mise à jour 2026-12-14)
-   Toulouse : 226 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Toulouse : 228 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

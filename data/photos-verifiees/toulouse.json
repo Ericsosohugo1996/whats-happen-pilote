@@ -3525,6 +3525,38 @@
    "lng": 1.418,
    "vu": "2026-12-14",
    "groupe": "Places et lieux emblématiques"
+  },
+  "ess-wd-Q72866582": {
+   "file": "Place Victor Hugo - côté ouest (Toulouse).jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Place_Victor_Hugo_-_c%C3%B4t%C3%A9_ouest_%28Toulouse%29.jpg/960px-Place_Victor_Hugo_-_c%C3%B4t%C3%A9_ouest_%28Toulouse%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Place_Victor_Hugo_-_c%C3%B4t%C3%A9_ouest_(Toulouse).jpg",
+   "auteur": "Abdoucondorcet",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Wikipédia (fr) « Place Victor-Hugo (Toulouse) » → photo principale",
+   "wikidata": "Q72866582",
+   "d": 0,
+   "titre": "place Victor-Hugo",
+   "lat": 43.60651,
+   "lng": 1.44674,
+   "vu": "2026-12-14",
+   "groupe": "Places et lieux emblématiques"
+  },
+  "ess-wd-Q105734568": {
+   "file": "Toulouse - Place Yitzhak Rabin - 20190515 (1).jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Toulouse_-_Place_Yitzhak_Rabin_-_20190515_%281%29.jpg/960px-Toulouse_-_Place_Yitzhak_Rabin_-_20190515_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Toulouse_-_Place_Yitzhak_Rabin_-_20190515_(1).jpg",
+   "auteur": "Olybrius",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "OpenStreetMap → Wikidata Q105734568 → image",
+   "wikidata": "Q105734568",
+   "d": 0,
+   "titre": "place Yitzhak Rabin",
+   "lat": 43.60618,
+   "lng": 1.4411,
+   "vu": "2026-12-14",
+   "groupe": "Places et lieux emblématiques"
   }
  },
  "miss": {
@@ -3581,7 +3613,9 @@
   "osm-place-way-84369454": "2026-12-14",
   "osm-place-way-72262869": "2026-12-14",
   "musee-toulouse-12": "2026-12-14",
-  "musee-toulouse-1": "2026-12-14"
+  "musee-toulouse-1": "2026-12-14",
+  "ess-wd-Q105733530": "2026-12-14",
+  "dt-place-bab77b55-ed04-3588-8edd-0fb5e209d17a": "2026-12-14"
  },
  "douteux": {
   "musee-toulouse-12": {
@@ -3591,12 +3625,7 @@
    "lng": 1.434
   }
  },
- "essais": {
-  "ess-wd-Q72866582": 1,
-  "ess-wd-Q105734568": 1,
-  "ess-wd-Q105733530": 1,
-  "dt-place-bab77b55-ed04-3588-8edd-0fb5e209d17a": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
