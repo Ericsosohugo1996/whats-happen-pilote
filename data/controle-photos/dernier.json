@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T10:59:39.600Z",
+ "genere": "2026-12-14T11:19:39.349Z",
  "ok": true,
  "total": {
   "lieux": 11529,
@@ -1970,7 +1970,7 @@
   "marseille": {
    "nom": "Marseille",
    "lieux": 340,
-   "aControler": 0,
+   "aControler": 183,
    "vraiePhoto": 107,
    "vraiePhotoVerifiee": 39,
    "vraiePhotoOrigine": 68,
