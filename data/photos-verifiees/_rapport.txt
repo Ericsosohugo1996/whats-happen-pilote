@@ -1,100 +1,39 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 07:18 UTC
-Ce passage : 26 avec vraie photo / 51 sans (sur 77)
+Photos vérifiées des lieux touristiques — 2026-12-14 07:23 UTC
+Ce passage : 13 avec vraie photo / 8 sans (sur 21)
 
-Nice : 26 lieux touristiques avec vraie photo / 51 sans (sur 77)
-   · Monuments et musées : 5 avec vraie photo / 13 sans
-   · Plages et baignade : 9 avec vraie photo / 37 sans
-   · Nature, parcs et points de vue : 7 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 5 avec vraie photo / 0 sans
-   ✗ cathédrale Sainte-Marie du château de Nice  [Monuments et musées]
-   ✗ pont Napoléon-III  [Monuments et musées]
-   ✗ pont Neuf  [Monuments et musées]
-   ✓ phare de Nice  [Monuments et musées]  ← Wikipédia (fr) « Phare de Nice » → photo principale
-   ✗ pont des Anges  [Monuments et musées]
-   ✗ viaduc du Var  [Monuments et musées]
-   ✗ fontaine aux Dauphins  [Monuments et musées]
-   ✗ Neptune plage  [Plages et baignade]
-   ✗ parc du Vinaigrier  [Nature, parcs et points de vue]
-   ✗ plage de la Petite Afrique  [Plages et baignade]
-   ✗ pont de Saint-Isidore  [Monuments et musées]
-   ✗ viaduc de l'Oli  [Monuments et musées]
-   ✗ viaduc de la Banquière  [Monuments et musées]
-   ✗ viaduc de la Nuec  [Monuments et musées]
-   ✗ viaduc des Vignasses  [Monuments et musées]
-   ✗ viaduc du Paillon  [Monuments et musées]
-   ✗ viaduc du Vallon des Fleurs  [Monuments et musées]
-   ✗ bains de la plage  [Plages et baignade]
-   ✗ bambou plage  [Plages et baignade]
-   ✗ beau rivage  [Plages et baignade]
-   ✗ le lido  [Plages et baignade]
-   ✗ ruhl plage  [Plages et baignade]
-   ✗ plage du Galion  [Plages et baignade]
-   ✗ le sporting  [Plages et baignade]
-   ✗ plage du centenaire  [Plages et baignade]
-   ✗ opera plage  [Plages et baignade]
-   ✗ forum plage  [Plages et baignade]
-   ✗ plage des Ponchettes  [Plages et baignade]
-   ✗ le voilier plage  [Plages et baignade]
-   ✗ le florida plage  [Plages et baignade]
-   ✓ castel plage  [Plages et baignade]  ← OpenStreetMap → Wikidata Q107261260 → image
-   ✗ miami plage  [Plages et baignade]
-   ✗ plage sainte hélène  [Plages et baignade]
-   ✗ Coco beach  [Plages et baignade]
-   ✗ plage de Carras  [Plages et baignade]
-   ✗ plage de la Darse  [Plages et baignade]
-   ✓ plage des Marinières  [Plages et baignade]  ← Catégorie Commons « Plage des Marinières » (commune : Villefranche-sur-Mer)
-   ✗ plage de Grasseuil Espalmador  [Plages et baignade]
-   ✓ plage de Passable  [Plages et baignade]  ← Wikidata Q129211852 (à 0 m) → image
-   ✓ plage des Fourmis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322724 → image
-   ✗ plage Cros dei Pin  [Plages et baignade]
-   ✓ plage des Fosses  [Plages et baignade]  ← Wikimedia Commons (photo à 233 m, nom vérifié)
-   ✓ plage des Fossettes  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123052845 → image
-   ✓ plage de Paloma  [Plages et baignade]  ← OpenStreetMap → Wikidata Q53848443 → image
-   ✓ plage Paloma  [Plages et baignade]  ← Catégorie Commons « Coasts of Saint-Jean-Cap-Ferrat » (fichier au nom du lieu)
-   ✗ plage du Cousteau  [Plages et baignade]
-   ✗ plage de Lansberg  [Plages et baignade]
-   ✗ plage des Flots Bleus  [Plages et baignade]
-   ✗ plage de Beach Club  [Plages et baignade]
-   ✗ plage des Vespins  [Plages et baignade]
-   ✗ plage du Port  [Plages et baignade]
-   ✗ plage de l'Entrée du Port  [Plages et baignade]
-   ✗ plage de l'Église  [Plages et baignade]
-   ✗ plage de la Serre  [Plages et baignade]
-   ✓ plage de la Mala  [Plages et baignade]  ← OpenStreetMap → Wikidata Q99206280 → image
-   ✗ plage Mogador  [Plages et baignade]
-   ✗ plage du Grand Large  [Plages et baignade]
-   ✗ plage Neptune  [Plages et baignade]
-   ✗ plage du Tonneau  [Plages et baignade]
-   ✗ plage de Galets  [Plages et baignade]
-   ✗ plage de l'Hippodrome  [Plages et baignade]
-   ✓ place de la Croix de Marbre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111443601 → image
-   ✓ place Masséna  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Masséna » → photo principale
-   ✓ place Garibaldi  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Garibaldi » → photo principale
-   ✓ place Rossetti  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rossetti » → photo principale
-   ✓ port Lympia  [Places et lieux emblématiques]  ← Catégorie Commons « Harbour of Nice »
-   ✓ phare du cap Ferrat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Ferrat » → photo principale
-   ✓ jardin de la Légion d’Honneur  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q111305182 → image
-   ✓ parc d'Estienne-d'Orves  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental d'Estienne-d'Orves » → photo principale
-   ✓ jardins Ephrussi de Rothschild  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q123001226 → image
-   ✓ parc de la Grande Corniche  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental de la Grande Corniche » → photo principale
-   ✓ cascade de Gairaut  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q2940840 → image
-   ✓ grotte du Lazaret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte du Lazaret » → photo principale
-   ✓ pont Vieux  [Monuments et musées]  ← Catégorie Commons « Pont-Vieux (Nice) »
-   ✓ pont de la Manda  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Manda » → photo principale
-   ✓ fontaine du soleil  [Monuments et musées]  ← OpenStreetMap → Wikidata Q119557222 → image
-   ✓ fontaine des Tritons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tritons (Nice) » → photo principale
+Agen : 13 lieux touristiques avec vraie photo / 8 sans (sur 21)
+   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
+   · Monuments et musées : 13 avec vraie photo / 7 sans
+   ✗ place Armand-Fallières  [Places et lieux emblématiques]
+   ✓ passerelle suspendue d'Agen  [Monuments et musées]  ← Catégorie Commons « Passerelle du Passage-d'Agen »
+   ✓ pont de pierre  [Monuments et musées]  ← Catégorie Commons « Le Passage (Lot-et-Garonne) » (fichier au nom du lieu)
+   ✓ fontaine à Agen  [Monuments et musées]  ← Wikipédia (fr) « Fontaine (Agen, 4 rue Lomet) » → photo principale
+   ✓ cathédrale Saint-Étienne d'Agen  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Étienne d'Agen » → photo principale
+   ✓ Château Sauvagnères  [Monuments et musées]  ← DATAtourisme : fiche « Château Sauvagnères » à 0 m (OT Destination Agen)
+   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts d'Agen » → photo principale
+   ✓ Eglise Notre Dame de Cabalsaut  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre Dame de Cabalsaut » à 0 m (OT Destination Agen)
+   ✓ Eglise Saint-Jean-de-Balerme  [Monuments et musées]  ← Monument historique IA47001479 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame des Jacobins  [Monuments et musées]  ← Monument historique PA00084039 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame du Bourg  [Monuments et musées]  ← Monument historique PA00084036 (base Mérimée) → photo libre de Commons
+   ✓ Manoir de Prades  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de Prades » à 0 m (OT Destination Agen)
+   ✓ Eglise Sainte-Foy-de-Jérusalem  [Monuments et musées]  ← Monument historique PA00084206 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale Saint-Caprais  [Monuments et musées]  ← Monument historique PA00084035 (base Mérimée) → photo libre de Commons
+   ✗ Moulin de Saint-Laurent - Gîte du Chanvre  [Monuments et musées]
+   ✗ Moulin de Saint-Laurent - Gîte du Meunier  [Monuments et musées]
+   ✗ Moulin Saint-Laurent - Gîte du Charpentier  [Monuments et musées]
+   ✗ Château de Mazelières - Gîte du Soleil  [Monuments et musées]
+   ✗ Château de Mazelières - Gîte des Vignes  [Monuments et musées]
+   ✗ Château de Mazelières - Gîte du Cèdre  [Monuments et musées]
+   ✗ Moulin Saint-Laurent - Gîte du Cordier  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    235 req · 0.4 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   1 req · 43.7 s · max 43.7 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     78 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 12 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        7 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 39.8 s · max 39.8 s · 0 délais · 0 erreurs · 0 évitées
+   commons    26 req · 0.6 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     16 req · 0.8 s · max 9.8 s · 0 délais · 0 erreurs · 0 évitées
+   pop        9 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 8 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       6 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
-   Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
+   Agen : 13 lieux avec vraie photo (mise à jour 2026-12-14)

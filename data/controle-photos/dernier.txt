@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-14
 
-TOTAL : 1807 lieux · vraie photo 544 (30 %, dont 349 vérifiées par le robot) · dessin 1263 · sans visuel 0
+TOTAL : 1807 lieux · vraie photo 549 (30 %, dont 354 vérifiées par le robot) · dessin 1258 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -25,7 +25,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Béziers : 5 / 19 / 0  (sur 24, 21 % avec vraie photo)
   Cahors : 5 / 19 / 0  (sur 24, 21 % avec vraie photo)
   Mamoudzou : 7 / 15 / 0  (sur 22, 32 % avec vraie photo)
-  Agen : 11 / 10 / 0  (sur 21, 52 % avec vraie photo)
+  Agen : 16 / 5 / 0  (sur 21, 76 % avec vraie photo)
   Rouen : 11 / 10 / 0  (sur 21, 52 % avec vraie photo)
   Avignon : 2 / 17 / 0  (sur 19, 11 % avec vraie photo)
   Nancy : 14 / 5 / 0  (sur 19, 74 % avec vraie photo)
