@@ -1,7 +1,7 @@
 {
  "_v": 2,
  "ville": "Ramatuelle",
- "maj": "2026-12-13",
+ "maj": "2026-12-14",
  "items": {
   "osm-place-way-179780946": {
    "file": "Musée dans Chapelle de l'anonciade 01.jpg",
@@ -16,7 +16,8 @@
    "titre": "Musée de l'Annonciade",
    "lat": 43.271072,
    "lng": 6.637054,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-relation-7094613": {
    "file": "Musée d'histoire maritime 070.JPG",
@@ -31,7 +32,8 @@
    "titre": "Citadelle de Saint-Tropez",
    "lat": 43.272397,
    "lng": 6.644315,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-node-2389843624": {
    "file": "Musée d'histoire maritime 070.JPG",
@@ -46,7 +48,8 @@
    "titre": "Musée d'Histoire Maritime de Saint-Tropez",
    "lat": 43.272507,
    "lng": 6.644222,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-way-179761929": {
    "file": "Château de la Moutte.jpg",
@@ -61,7 +64,8 @@
    "titre": "Château de la Moutte",
    "lat": 43.262377,
    "lng": 6.687331,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-way-179782164": {
    "file": "Gendarmerie de Saint-Tropez - Museum.jpg",
@@ -76,7 +80,8 @@
    "titre": "Musée de la gendarmerie et du cinéma",
    "lat": 43.269638,
    "lng": 6.635539,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-way-179922903": {
    "file": "Über den Dächern von Ramatuelle 03.JPG",
@@ -91,7 +96,8 @@
    "titre": "Église Notre-Dame",
    "lat": 43.21522,
    "lng": 6.612313,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-way-179778400": {
    "file": "Saint-Tropez - Vue générale, église, phare.jpg",
@@ -106,7 +112,8 @@
    "titre": "Église Notre-Dame-de-l'Assomption",
    "lat": 43.272855,
    "lng": 6.640125,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-node-5053784910": {
    "file": "Dolmen de la Briande.JPG",
@@ -121,7 +128,8 @@
    "titre": "Dolmen de la Briande",
    "lat": 43.177983,
    "lng": 6.634816,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-way-179777464": {
    "file": "Saint-Tropez - Chapelle Notre-Dame de la Miséricorde.jpg",
@@ -136,7 +144,8 @@
    "titre": "Chapelle de la Miséricorde",
    "lat": 43.271172,
    "lng": 6.640958,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-way-216642731": {
    "file": "W1207-Grimaud NDLaQueste 51291.JPG",
@@ -151,7 +160,8 @@
    "titre": "Chapelle Notre-Dame de la Queste",
    "lat": 43.276512,
    "lng": 6.544773,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "osm-place-way-33806686": {
    "file": "StTropezBoule.jpg",
@@ -166,7 +176,8 @@
    "titre": "Place des Lices",
    "lat": 43.269988,
    "lng": 6.641232,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Places et lieux emblématiques"
   },
   "ess-way-75616370": {
    "file": "Aerial view of Gigaro Beach in La Croix-Valmer, France (52723801211).jpg",
@@ -458,78 +469,78 @@
   }
  },
  "miss": {
-  "ess-way-303640047": "2026-12-13",
-  "ess-way-123448301": "2026-12-13",
-  "ess-way-1433884250": "2026-12-13",
-  "ess-way-1433884251": "2026-12-13",
-  "ess-way-30514273": "2026-12-13",
-  "ess-way-1301502342": "2026-12-13",
-  "ess-way-438436210": "2026-12-13",
-  "ess-way-42502599": "2026-12-13",
-  "ess-way-723358147": "2026-12-13",
-  "ess-way-422625133": "2026-12-13",
-  "ess-node-1723311663": "2026-12-13",
-  "ess-way-73210280": "2026-12-13",
-  "ess-way-80394069": "2026-12-13",
-  "ess-way-422625132": "2026-12-13",
-  "ess-node-14253221503": "2026-12-13",
-  "ess-node-14253221502": "2026-12-13",
-  "ess-way-95565061": "2026-12-13",
-  "ess-way-299371813": "2026-12-13",
-  "ess-way-118373286": "2026-12-13",
-  "ess-relation-8952209": "2026-12-13",
-  "ess-way-338102623": "2026-12-13",
-  "ess-way-338488283": "2026-12-13",
-  "ess-way-122511791": "2026-12-13",
-  "ess-way-915792271": "2026-12-13",
-  "ess-way-1433884252": "2026-12-13",
-  "ess-way-1313953992": "2026-12-13",
-  "ess-way-302321303": "2026-12-13",
-  "ess-way-973669941": "2026-12-13",
-  "ess-node-5582394781": "2026-12-13",
-  "ess-way-973669942": "2026-12-13",
-  "ess-way-435288756": "2026-12-13",
-  "ess-way-435288755": "2026-12-13",
-  "ess-node-5582385933": "2026-12-13",
-  "ess-way-973669937": "2026-12-13",
-  "ess-node-3907124996": "2026-12-13",
-  "ess-node-3907124981": "2026-12-13",
-  "ess-node-5582386332": "2026-12-13",
-  "ess-wd-Q3378360": "2026-12-13",
-  "osm-place-way-179931391": "2026-12-13",
-  "osm-place-way-179933071": "2026-12-13",
-  "osm-place-way-216662876": "2026-12-13",
-  "osm-place-way-179923160": "2026-12-13",
-  "osm-place-way-180035967": "2026-12-13",
-  "osm-place-node-12784157153": "2026-12-13",
-  "osm-place-node-12784305725": "2026-12-13",
-  "osm-place-node-7800738886": "2026-12-13",
-  "osm-place-way-1115705208": "2026-12-13",
-  "osm-place-node-6034495633": "2026-12-13",
-  "osm-place-way-958857863": "2026-12-13",
-  "osm-place-node-14229002515": "2026-12-13",
-  "osm-place-node-7697884709": "2026-12-13",
-  "osm-place-way-179923389": "2026-12-13",
-  "osm-place-node-12688352629": "2026-12-13",
-  "osm-place-node-4339498562": "2026-12-13",
-  "osm-place-way-953712900": "2026-12-13",
-  "osm-place-way-1432614953": "2026-12-13",
-  "osm-place-way-216635822": "2026-12-13",
-  "osm-place-way-365880459": "2026-12-13",
-  "osm-place-node-8941343905": "2026-12-13",
-  "osm-place-node-12194379643": "2026-12-13",
-  "osm-place-node-7254875020": "2026-12-13",
-  "osm-place-node-10147009715": "2026-12-13",
-  "osm-place-way-180038075": "2026-12-13",
-  "osm-place-node-8387667359": "2026-12-13",
-  "osm-place-node-8791161301": "2026-12-13",
-  "osm-place-node-13254402778": "2026-12-13",
-  "osm-place-node-12829733471": "2026-12-13",
-  "place-ram-0": "2026-12-13",
-  "place-ram-2": "2026-12-13",
-  "place-ram-3": "2026-12-13",
-  "ess-way-1433884249": "2026-12-13",
-  "ess-node-14253221504": "2026-12-13"
+  "osm-place-way-216662876": "2026-12-14",
+  "ess-wd-Q3378360": "2026-12-14",
+  "place-ram-2": "2026-12-14",
+  "osm-place-node-7800738886": "2026-12-14",
+  "osm-place-way-179931391": "2026-12-14",
+  "ess-way-303640047": "2026-12-14",
+  "ess-way-1433884251": "2026-12-14",
+  "osm-place-node-12829733471": "2026-12-14",
+  "ess-way-973669941": "2026-12-14",
+  "osm-place-node-10147009715": "2026-12-14",
+  "ess-way-435288756": "2026-12-14",
+  "ess-way-438436210": "2026-12-14",
+  "ess-node-5582394781": "2026-12-14",
+  "ess-node-5582386332": "2026-12-14",
+  "ess-node-5582385933": "2026-12-14",
+  "osm-place-way-179933071": "2026-12-14",
+  "osm-place-way-179923160": "2026-12-14",
+  "osm-place-node-12784305725": "2026-12-14",
+  "osm-place-way-180035967": "2026-12-14",
+  "osm-place-way-1115705208": "2026-12-14",
+  "ess-way-1433884249": "2026-12-14",
+  "ess-way-123448301": "2026-12-14",
+  "ess-way-1433884250": "2026-12-14",
+  "ess-way-30514273": "2026-12-14",
+  "ess-way-1301502342": "2026-12-14",
+  "ess-way-42502599": "2026-12-14",
+  "ess-way-723358147": "2026-12-14",
+  "ess-way-422625133": "2026-12-14",
+  "ess-node-1723311663": "2026-12-14",
+  "ess-way-73210280": "2026-12-14",
+  "ess-way-80394069": "2026-12-14",
+  "ess-way-422625132": "2026-12-14",
+  "ess-node-14253221503": "2026-12-14",
+  "ess-node-14253221502": "2026-12-14",
+  "ess-node-14253221504": "2026-12-14",
+  "ess-way-95565061": "2026-12-14",
+  "ess-way-299371813": "2026-12-14",
+  "ess-way-118373286": "2026-12-14",
+  "ess-relation-8952209": "2026-12-14",
+  "ess-way-338102623": "2026-12-14",
+  "ess-way-338488283": "2026-12-14",
+  "ess-way-122511791": "2026-12-14",
+  "ess-way-915792271": "2026-12-14",
+  "ess-way-1433884252": "2026-12-14",
+  "ess-way-1313953992": "2026-12-14",
+  "ess-way-302321303": "2026-12-14",
+  "ess-way-973669942": "2026-12-14",
+  "ess-way-435288755": "2026-12-14",
+  "ess-way-973669937": "2026-12-14",
+  "ess-node-3907124996": "2026-12-14",
+  "ess-node-3907124981": "2026-12-14",
+  "osm-place-node-12784157153": "2026-12-14",
+  "osm-place-node-6034495633": "2026-12-14",
+  "osm-place-way-958857863": "2026-12-14",
+  "osm-place-node-14229002515": "2026-12-14",
+  "osm-place-node-7697884709": "2026-12-14",
+  "osm-place-way-179923389": "2026-12-14",
+  "osm-place-node-12688352629": "2026-12-14",
+  "osm-place-node-4339498562": "2026-12-14",
+  "osm-place-way-953712900": "2026-12-14",
+  "osm-place-way-1432614953": "2026-12-14",
+  "osm-place-way-216635822": "2026-12-14",
+  "osm-place-way-365880459": "2026-12-14",
+  "osm-place-node-8941343905": "2026-12-14",
+  "osm-place-node-12194379643": "2026-12-14",
+  "osm-place-node-7254875020": "2026-12-14",
+  "osm-place-way-180038075": "2026-12-14",
+  "osm-place-node-8387667359": "2026-12-14",
+  "osm-place-node-8791161301": "2026-12-14",
+  "osm-place-node-13254402778": "2026-12-14",
+  "place-ram-0": "2026-12-14",
+  "place-ram-3": "2026-12-14"
  },
  "douteux": {
   "osm-place-node-7800738886": {
@@ -702,5 +713,27 @@
   }
  },
  "essais": {},
- "reessaye": "sources-v3b"
+ "reessaye": "sources-osm-idf",
+ "prioVu": {
+  "osm-place-way-216662876": "2026-12-14",
+  "ess-wd-Q3378360": "2026-12-14",
+  "place-ram-2": "2026-12-14",
+  "osm-place-node-7800738886": "2026-12-14",
+  "osm-place-way-179931391": "2026-12-14",
+  "ess-way-303640047": "2026-12-14",
+  "ess-way-1433884251": "2026-12-14",
+  "osm-place-node-12829733471": "2026-12-14",
+  "ess-way-973669941": "2026-12-14",
+  "osm-place-node-10147009715": "2026-12-14",
+  "ess-way-435288756": "2026-12-14",
+  "ess-way-438436210": "2026-12-14",
+  "ess-node-5582394781": "2026-12-14",
+  "ess-node-5582386332": "2026-12-14",
+  "ess-node-5582385933": "2026-12-14",
+  "osm-place-way-179933071": "2026-12-14",
+  "osm-place-way-179923160": "2026-12-14",
+  "osm-place-node-12784305725": "2026-12-14",
+  "osm-place-way-180035967": "2026-12-14",
+  "osm-place-way-1115705208": "2026-12-14"
+ }
 }
