@@ -4,8 +4,12 @@
 // (règle Firebase pas encore ajoutée, hors ligne…), le bouton ouvre un e-mail pré-rempli vers l'adresse de contact.
 // Un même visiteur ne peut signaler qu'une fois la même photo du même lieu.
 // Pour tout annuler : retirer la ligne <script src="signaler-photo.js"> dans index.html.
+// INTERRUPTEUR (14 déc. 2026) : bouton MASQUÉ tant que la règle Firebase « signalementsPhotos » n'existe pas.
+// Pour le réactiver : mettre WZ_SIGNALER_PHOTO_ACTIF à true ci-dessous (une seule ligne). Pour l'essayer sans le réactiver : ajouter ?signaler=1 à l'adresse.
+var WZ_SIGNALER_PHOTO_ACTIF = false;
 (function () {
   "use strict";
+  if (!WZ_SIGNALER_PHOTO_ACTIF && !/[?&]signaler=1\b/.test(location.search)) return;
   var CONTACT = "whazup.contact@gmail.com";
   var COLLECTION = "signalementsPhotos";
   var CSS = "#wz-badphoto{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0;padding:0;border:0;background:none;" +

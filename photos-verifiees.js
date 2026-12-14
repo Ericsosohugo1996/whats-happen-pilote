@@ -835,6 +835,26 @@ async function overpassQuery(q) {
   return null;
 }
 const KIND_LABEL = { plage: "Plage", lac: "Lac", place: "Place", port: "Port", "front de mer": "Front de mer", halles: "Halles", phare: "Phare", remparts: "Remparts", parc: "Parc ou jardin", "forêt": "Forêt", "belvédère": "Point de vue", cascade: "Cascade", grotte: "Grotte", falaise: "Falaise", gorges: "Gorges", sommet: "Sommet", sentier: "Sentier", pont: "Pont", fontaine: "Fontaine", quai: "Quai", quartier: "Quartier", rue: "Rue emblématique", "église": "Église" };
+// Corrections humaines (lieux-corrections.json) : renommer un lieu essentiel, le rattacher à sa vraie ville ou le retirer
+const CORR = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "lieux-corrections.json"), "utf8")).lieux || {}; } catch (e) { return {}; } })();
+function corriger(list, key) {
+  const out = [];
+  for (const p of list) {
+    const c = CORR[p.id]; if (!c) { out.push(p); continue; }
+    if (c.ville !== key) { console.log("   correction humaine : « " + p.title + " » retiré de cette ville (" + (c.raison || "") + ")"); continue; }
+    out.push(Object.assign({}, p, c.titre ? { title: c.titre } : {}, c.place ? { place: c.place } : {}));
+  }
+  for (const [id, c] of Object.entries(CORR)) {
+    if (c.ville !== key || !c.titre || c.lat == null || out.some((p) => p.id === id)) continue;
+    const mots = R.words(c.titre, "").filter((w) => !R.words(c.place || "", "").includes(w));
+    if (out.some((p) => p.lat != null && haversineM(p.lat, p.lng, c.lat, c.lng) < 400 && R.words(p.title, "").some((w) => mots.includes(w)))) continue;   // déjà présent sous un autre identifiant
+    const k = c.essentiel || "plage";
+    out.push({ id, isPlace: true, essentiel: k, scene: k === "plage" ? "plage" : "village", city: key, category: "À voir", title: c.titre, date: null, time: "", place: c.place || "",
+      lat: c.lat, lng: c.lng, price: "Accès libre", thumb: "", source: "openstreetmap", description: (KIND_LABEL[k] || "Lieu") + " référencé" + (/^(plage|place)$/.test(k) ? "e" : "") + " sur OpenStreetMap (© contributeurs OpenStreetMap, ODbL)." });
+    console.log("   correction humaine : « " + c.titre + " » rattaché à cette ville");
+  }
+  return out;
+}
 async function essentials(key, city, existing) {
   const file = path.join(ESS_DIR, key + ".json"), majFile = path.join(ESS_DIR, "_maj.json");
   let old = []; try { old = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
@@ -845,8 +865,9 @@ async function essentials(key, city, existing) {
   const done = fresh ? (typeof m === "string" ? inferred : m.ok || []) : [];   // listes d'avant la v2 : on juge sur leur contenu   // parties déjà obtenues (plages / places / nature)
   if (old.length && fresh && done.every(Boolean) && done.length === 3) {
     console.log("   lieux essentiels : liste du " + maj[key] + " reprise (" + old.length + ")");
-    const tags = {}; for (const p of old) tags[p.id] = { wikidata: p.wikidata, name: p.title };
-    return { list: old, tags, missing: 0 };
+    const cl = corriger(old, key); if (JSON.stringify(cl) !== JSON.stringify(old)) fs.writeFileSync(file, JSON.stringify(cl));
+    const tags = {}; for (const p of cl) tags[p.id] = { wikidata: p.wikidata, name: p.title };
+    return { list: cl, tags, missing: 0 };
   }
   const els = [], ok = [0, 1, 2].map((i) => !!done[i]); let got = 0;
   const qs = essQuery(city);
@@ -858,7 +879,7 @@ async function essentials(key, city, existing) {
   }
   const PART = ["plages", "places et ports", "nature et patrimoine"];
   if (!ok.every(Boolean)) console.log("   lieux essentiels : manque encore « " + PART.filter((_, i) => !ok[i]).join(" », « ") + " » (OpenStreetMap), redemandé au prochain passage");
-  if (!got) { if (old.length) console.log("   lieux essentiels : liste précédente gardée (" + old.length + ")"); const tags = {}; for (const p of old) tags[p.id] = { wikidata: p.wikidata, name: p.title }; return { list: old, tags, missing: ok.filter((x) => !x).length }; }
+  if (!got) { if (old.length) console.log("   lieux essentiels : liste précédente gardée (" + old.length + ")"); const cl = corriger(old, key); if (cl.length && JSON.stringify(cl) !== JSON.stringify(old)) { fs.mkdirSync(ESS_DIR, { recursive: true }); fs.writeFileSync(file, JSON.stringify(cl)); } const tags = {}; for (const p of cl) tags[p.id] = { wikidata: p.wikidata, name: p.title }; return { list: cl, tags, missing: ok.filter((x) => !x).length }; }
   const j = { elements: els };
   const have = new Set(existing.concat(old).map((p) => R.fold(p.title)));
   const byName = {}, tags = {};
@@ -883,6 +904,7 @@ async function essentials(key, city, existing) {
       wikidata: x.t.wikidata || undefined };
   }));
   for (const p of old) tags[p.id] = tags[p.id] || { wikidata: p.wikidata, name: p.title };
+  const fixed = corriger(list, key); list.length = 0; for (const p of fixed) { list.push(p); tags[p.id] = tags[p.id] || { wikidata: p.wikidata, name: p.title }; }
   fs.mkdirSync(ESS_DIR, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(list));
   maj._v = 3; maj[key] = { date: ok.every(Boolean) ? TODAY : fresh ? mDate : TODAY, ok }; fs.writeFileSync(majFile, JSON.stringify(maj, null, 1));
@@ -1117,7 +1139,7 @@ async function doCity(key, city) {
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { osmPareil: (...a) => osmPareil(...a), memeNom: (...a) => memeNom(...a), nameInFile: (...a) => nameInFile(...a), viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+module.exports = { corriger, osmPareil: (...a) => osmPareil(...a), memeNom: (...a) => memeNom(...a), nameInFile: (...a) => nameInFile(...a), viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
 if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
