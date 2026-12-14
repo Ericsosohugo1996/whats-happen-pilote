@@ -1,286 +1,314 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 15:07 UTC
-Ce passage : 205 avec vraie photo / 49 sans (sur 254)
+Photos vérifiées des lieux touristiques — 2026-12-14 18:55 UTC
+Ce passage : 226 avec vraie photo / 58 sans (sur 284)
 
-Aix-en-Provence : 205 lieux touristiques avec vraie photo / 49 sans (sur 254)
-   · Nature, parcs et points de vue : 5 avec vraie photo / 5 sans
-   · Places et lieux emblématiques : 4 avec vraie photo / 3 sans
-   · Monuments et musées : 196 avec vraie photo / 41 sans
-   ✗ bassin du Réaltor  [Nature, parcs et points de vue]
-   ✓ place Richelme  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Richelme » → photo principale
-   ✗ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]
-   ✓ forum des Cardeurs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Forum des Cardeurs » → photo principale
-   ✓ place des Martyrs de la Résistance  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124151233 → image
-   ✗ place des Tanneurs  [Places et lieux emblématiques]
-   ✓ place d'Albertas  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Albertas » → photo principale
-   ✗ place des Quatre-Dauphins  [Places et lieux emblématiques]
-   ✗ parc Jourdan  [Nature, parcs et points de vue]
-   ✗ jardin de la bastide de Romégas  [Nature, parcs et points de vue]
-   ✗ pont des Premières Eaux  [Monuments et musées]
-   ✗ fontaine de l'Hôtel-de-Ville  [Monuments et musées]
-   ✓ fontaine des Cardeurs  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135487623 → image
-   ✓ fontaine du Sanglier  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135488399 → image
-   ✗ fontaine Loubon  [Monuments et musées]
-   ✗ fontaine Boulegon-Curie  [Monuments et musées]
-   ✓ fontaine des Bagniers  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Bagniers » → photo principale
-   ✓ fontaine des Tanneurs  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tanneurs » → photo principale
-   ✓ fontaine d'Albertas  [Monuments et musées]  ← OpenStreetMap → Wikidata Q132199954 → image
-   ✓ fontaine du cours Sextius  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du cours Sextius » → photo principale
-   ✓ fontaine des Prêcheurs  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Prêcheurs » → photo principale
-   ✓ fontaine des Augustins  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Augustins (Aix-en-Provence) » → photo principale
-   ✓ fontaine des Neuf-Canons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Neuf-Canons » → photo principale
-   ✗ fontaine d'eau chaude  [Monuments et musées]
-   ✓ fontaine de la Rotonde  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Rotonde » → photo principale
-   ✓ fontaine de l'hôtel de Valori  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de l'hôtel de Valori » → photo principale
-   ✓ fontaine des Quatre-Dauphins  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Quatre-Dauphins » → photo principale
-   ✓ fontaine de la Mule Noire  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Mule Noire » → photo principale
-   ✗ Château Grand Callamand  [Monuments et musées]
-   ✗ Château Coussin  [Monuments et musées]
-   ✓ Château Henri Bonnaud  [Monuments et musées]  ← DATAtourisme : fiche « Château Henri Bonnaud » à 0 m (Grand Site Concors Sainte-Victoire)
-   ✓ Confiserie Léonard Parli - La boutique Aix-Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Confiserie Léonard Parli - La boutique Aix-Cathédrale » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Château de la Galinière  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Galinière » à 0 m (Provence Tourisme)
-   ✓ Château de la Gaude  [Monuments et musées]  ← Monument historique PA00080988 (base Mérimée) → photo libre de Commons
-   ✓ L'Atelier - Château de la Gaude  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Gaude » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✗ Grotte de l'Escale  [Nature, parcs et points de vue]
-   ✓ Domaine - Château Bonisson  [Monuments et musées]  ← DATAtourisme : fiche « Domaine - Château Bonisson » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Château Bonisson, l'atelier  [Monuments et musées]  ← DATAtourisme : fiche « Château Bonisson, l'atelier » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Lou Miss Château des trois Sautets  [Monuments et musées]  ← DATAtourisme : fiche « Lou Miss Château des trois Sautets » à 0 m (Provence Tourisme)
-   ✓ Chapelle des Pénitents blancs - Granet XXe  [Monuments et musées]  ← Monument historique PA00080984 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Calisson - Confiserie du Roy René  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Calisson - Confiserie du Roy René » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Château Montaurone  [Monuments et musées]  ← DATAtourisme : fiche « Château Montaurone » à 0 m (Provence Tourisme)
-   ✓ Château Paradis  [Monuments et musées]  ← DATAtourisme : fiche « Château Paradis » à 0 m (Provence Tourisme)
-   ✓ Sentier vigneron de Château Paradis  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Sentier vigneron de Château Paradis » à 0 m (Provence Tourisme)
-   ✗ Château Saint-Hilaire  [Monuments et musées]
-   ✓ Château de Vauclaire  [Monuments et musées]  ← DATAtourisme : fiche « Château de Vauclaire » à 0 m (Provence Tourisme)
-   ✓ Château de Beaupré  [Monuments et musées]  ← DATAtourisme : fiche « Château de Beaupré » à 0 m (Provence Tourisme)
-   ✓ Château Barbebelle  [Monuments et musées]  ← DATAtourisme : fiche « Château Barbebelle » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Château Barbebelle - Studio Est  [Monuments et musées]  ← DATAtourisme : fiche « Château Barbebelle - Studio Est » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Château Barbebelle - Maison du Puits  [Monuments et musées]  ← DATAtourisme : fiche « Château Barbebelle - Maison du Puits » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Château Barbebelle - Studio Ouest  [Monuments et musées]  ← DATAtourisme : fiche « Château Barbebelle - Studio Ouest » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Château Barbebelle - Maison des Cyprès  [Monuments et musées]  ← DATAtourisme : fiche « Château Barbebelle - Maison des Cyprès » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Château Barbebelle - Maison des Platanes  [Monuments et musées]  ← DATAtourisme : fiche « Château Barbebelle - Maison des Platanes » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Château de Fonscolombe  [Monuments et musées]  ← Monument historique PA00081504 (base Mérimée) → photo libre de Commons
-   ✓ Château de la Bégude  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Bégude » à 0 m (Provence Tourisme)
-   ✓ Le Moulin de Coudoux  [Monuments et musées]  ← Wikipédia (fr) « Coudoux » → photo principale
-   ✗ Château Gassier  [Monuments et musées]
-   ✓ Musée de la mine / Puits d'Hély d'Oissel  [Monuments et musées]  ← Catégorie Commons « Puits Hély d'Oissel » (commune : Gréasque)
-   ✓ Musée Granet  [Monuments et musées]  ← Wikipédia (en) « Musée Granet » → photo principale
-   ✓ Château du Seuil  [Monuments et musées]  ← DATAtourisme : fiche « Château du Seuil » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Chapelle Saint-Pierre  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Pierre (Peynier) » (commune : Peynier)
-   ✓ Château l'Evesque  [Monuments et musées]  ← DATAtourisme : fiche « Château l'Evesque » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Chapelle des Oblats - Eglise de la mission  [Monuments et musées]  ← Monument historique PA00080982 (base Mérimée) → photo libre de Commons
-   ✓ Domaine Château La Coste  [Monuments et musées]  ← Wikipédia (fr) « Château La Coste » → photo principale
-   ✓ Château des trois Sautets  [Monuments et musées]  ← DATAtourisme : fiche « Château des trois Sautets » à 0 m (Provence Tourisme)
-   ✓ Le Château  [Monuments et musées]  ← DATAtourisme : fiche « Le Château » à 0 m (Provence Tourisme)
-   ✓ Le Vieux Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Le Vieux Moulin » à 0 m (Grand Site Concors Sainte-Victoire)
-   ✓ Gites Chateau Henri Bonnaud  [Monuments et musées]  ← DATAtourisme : fiche « Gites Chateau Henri Bonnaud » à 0 m (Grand Site Concors Sainte-Victoire)
-   ✓ Château de Violaine  [Monuments et musées]  ← DATAtourisme : fiche « Château de Violaine » à 0 m (Provence Tourisme)
-   ✓ Vieux Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Vieux Moulin » à 0 m (Gîtes de France Bouches du Rhône)
-   ✓ Chapelle Sainte-Catherine (Chapelle de la Visitation)  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Sainte-Catherine (Chapelle de la Visitation) » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Eglise Saint Hippolyte - salle de concert  [Monuments et musées]  ← Catégorie Commons « Église Saint-Hippolyte de Venelles »
-   ✗ Chapelle Notre Dame de la Merci  [Monuments et musées]
-   ✓ Chapelle Saint-Marc La Morée  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Marc La Morée » à 0 m (Provence Tourisme)
-   ✓ Théâtre de Verdure  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Verdure » à 0 m (Provence Tourisme)
-   ✓ Chapelle Saint Estève  [Monuments et musées]  ← Wikidata Q49766021 (à 6 m) → image
-   ✓ Musée provençal des transports  [Monuments et musées]  ← Catégorie Commons « Musée provençal des transports »
-   ✓ Le Ruban Vert - galerie et théâtre  [Monuments et musées]  ← DATAtourisme : fiche « Le Ruban Vert - galerie et théâtre » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✗ Chapelle Saint-Marcellin  [Monuments et musées]
-   ✓ Chapelle du Château de Cabriès  [Monuments et musées]  ← Wikipédia (fr) « Château de Cabriès » → photo principale
-   ✓ Musée Edgar Mélik  [Monuments et musées]  ← Wikimedia Commons (photo à 39 m, nom vérifié)
-   ✓ Musée Gardanne Autrefois  [Monuments et musées]  ← DATAtourisme : fiche « Musée Gardanne Autrefois » à 0 m (Office de Tourisme de Gardanne)
-   ✗ Le Château d'Arnajon  [Monuments et musées]
-   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Catégorie Commons « Église Saint-Georges de Luynes »
-   ✓ Château d'Alphéran  [Monuments et musées]  ← Wikipédia (fr) « Château d'Alphéran » → photo principale
-   ✓ Théâtre de l'Archevêché  [Monuments et musées]  ← Monument historique PA00080973 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Hippolyte  [Monuments et musées]  ← Catégorie Commons « Église Saint-Hippolyte de Venelles »
-   ✓ Château Simone  [Monuments et musées]  ← DATAtourisme : fiche « Château Simone » à 0 m (Provence Tourisme)
-   ✓ Théâtre de Verdure "Le Vallon de l'Escale"  [Monuments et musées]  ← Catégorie Commons « Saint-Estève-Janson » (fichier au nom du lieu)
-   ✓ Chapelle Ermitage Saint-Ser  [Monuments et musées]  ← Catégorie Commons « Ermitage Saint-Ser » (commune : Puyloubier)
-   ✗ Eglise Saint-Julien  [Monuments et musées]
-   ✓ Théâtre des Ateliers d'Aix-en-Provence  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre des Ateliers d'Aix-en-Provence » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Le moulin à olives d’Éguilles  [Monuments et musées]  ← DATAtourisme : fiche « Le moulin à olives d’Éguilles » à 0 m (Provence Tourisme)
-   ✓ Eglise Notre-Dame de Vie  [Monuments et musées]  ← Wikidata Q38373394 (à 18 m) → image
-   ✗ Domaine du Vert Moulin  [Monuments et musées]
-   ✗ Le Vert Moulin  [Monuments et musées]
-   ✓ MAC Arteum - musée d'art contemporain  [Monuments et musées]  ← DATAtourisme : fiche « MAC Arteum - musée d'art contemporain » à 0 m (Provence Tourisme)
-   ✓ Chapelle Saint-Denis  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Denis de Rognes »
-   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Catégorie Commons « Église Saint-Denis de Ventabren »
-   ✓ Distillerie de lavande du moulin Saint-Vincent  [Monuments et musées]  ← DATAtourisme : fiche « Distillerie de lavande du moulin Saint-Vincent » à 0 m (Commune de Jouques)
-   ✓ Eglise Saint-Michel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29550210 → image
-   ✓ Eglise de l'assomption Sainte Marie  [Monuments et musées]  ← Catégorie Commons « Église du Puy-Sainte-Réparade »
-   ✓ Le théâtre du Cercle Saint Michel  [Monuments et musées]  ← Wikidata Q29550136 (à 26 m) → image
-   ✓ Chapelle Saint Sébastien  [Monuments et musées]  ← Wikidata Q60387640 (à 6 m) → image
-   ✓ Théâtre du Jeu de Paume  [Monuments et musées]  ← Monument historique PA00081107 (base Mérimée) → photo libre de Commons
-   ✗ Château Beauferan  [Monuments et musées]
-   ✓ Chapelle Saint Germain  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Germain » à 0 m (Provence Tourisme)
-   ✓ Eglise Saint-Marc  [Monuments et musées]  ← Catégorie Commons « Église St-Marc (Meyreuil) »
-   ✓ Château de la Mignarde  [Monuments et musées]  ← Monument historique PA00080990 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre Jacques Prévert  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Jacques Prévert » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Château de Peynier  [Monuments et musées]  ← Catégorie Commons « Château de Peynier » (commune : Peynier)
-   ✓ Château Crémade  [Monuments et musées]  ← DATAtourisme : fiche « Château Crémade » à 0 m (Grand Site Concors Sainte-Victoire)
-   ✓ Centre social et culturel du Château de l'Horloge  [Monuments et musées]  ← DATAtourisme : fiche « Centre social et culturel du Château de l'Horloge » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Théâtre Antoine Vitez  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Antoine Vitez » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Château l'Arc Golf Club Provence  [Monuments et musées]  ← DATAtourisme : fiche « Château l'Arc Golf Club Provence » à 0 m (Office de Tourisme de Fuveau)
-   ✓ Musée du Pavillon de Vendôme  [Monuments et musées]  ← Wikipédia (fr) « Pavillon de Vendôme (Aix-en-Provence) » → photo principale
-   ✓ Église de la Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église de la Madeleine d'Aix-en-Provence » → photo principale
-   ✓ Eglise Saint-André  [Monuments et musées]  ← Monument historique PA00081228 (base Mérimée) → photo libre de Commons
-   ✗ Ancienne église  [Monuments et musées]
-   ✓ Eglise paroissiale Notre-Dame de l'Assomption  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-de-l'Assomption de Rognes »
-   ✗ Moulin à Huile Donnier  [Monuments et musées]
-   ✓ Musée Sahut  [Monuments et musées]  ← DATAtourisme : fiche « Musée Sahut » à 0 m (Provence Tourisme)
-   ✓ Eglise paroissiale Saint-Pons  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pons de Puyloubier »
-   ✓ Le Moulin de la Recense  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de la Recense » à 0 m (Provence Tourisme)
-   ✓ Musée Archéologique  [Monuments et musées]  ← DATAtourisme : fiche « Musée Archéologique » à 0 m (Provence Tourisme)
-   ✓ Château de Bouc Bel Air  [Monuments et musées]  ← Wikipédia (fr) « Bouc-Bel-Air » → photo principale
-   ✓ Eglise Saint-Jean de Malte  [Monuments et musées]  ← Monument historique PA00081001 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint-Pancrace  [Monuments et musées]  ← Wikidata Q60384940 (à 5 m) → image
-   ✓ Château de la Roque Forcade  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Roque Forcade » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
-   ✓ Château de la Roque Forcade  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Roque Forcade » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
-   ✓ Fabrique de chocolat "Le moulin du cacao"  [Monuments et musées]  ← DATAtourisme : fiche « Fabrique de chocolat "Le moulin du cacao" » à 0 m (Provence Tourisme)
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Pierre » à 0 m (Provence Tourisme)
-   ✓ Musée de l'Uniforme de la Légion étrangère  [Monuments et musées]  ← Catégorie Commons « French Foreign Legion Uniform Museum » (commune : Puyloubier)
-   ✓ Chapelle des pénitents gris - dits Bourras  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60337299 → image
-   ✓ Théâtre Nô  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Nô d'Aix-en-Provence » → photo principale
-   ✓ Eglise de l'Immaculée Conception  [Monuments et musées]  ← Catégorie Commons « Église de l'Immaculée-Conception de Rousset »
-   ✓ Église Saint-François-d'Assise  [Monuments et musées]  ← DATAtourisme : fiche « Église Saint-François-d'Assise » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Chapelle Notre Dame de la Salette  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-la-Salette de Calas » → photo principale
-   ✓ Chapelle du Serre  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle du Serre » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Eglise Saint-Jean Baptiste du Faubourg  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste du Faubourg » → photo principale
-   ✓ Chapelle Notre-Dame de l'Espérance  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre-Dame de l'Espérance » à 0 m (Provence Tourisme)
-   ✗ Chapelle Saint-Privat  [Monuments et musées]
-   ✓ Orgue de l'Eglise du Saint Esprit  [Monuments et musées]  ← Wikipédia (fr) « Église du Saint-Esprit d'Aix-en-Provence » → photo principale
-   ✓ La Manufacture - Amphithéâtre  [Monuments et musées]  ← DATAtourisme : fiche « La Manufacture - Amphithéâtre » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✗ "Sentier des vignes" : Découverte de la biodiversité sur le domaine viticole Château Gassier  [Nature, parcs et points de vue]
-   ✓ Église du Saint-Esprit  [Monuments et musées]  ← Monument historique PA00080999 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame de la Seds  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-la-Seds d'Aix-en-Provence » → photo principale
-   ✓ Cathédrale Saint-Sauveur  [Monuments et musées]  ← Monument historique PA00080981 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-l'Assomption de Calas » → photo principale
-   ✓ Grand Théâtre de Provence  [Monuments et musées]  ← Wikipédia (fr) « Grand Théâtre de Provence » → photo principale
-   ✓ Porte de Bassac et vestiges de remparts  [Monuments et musées]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
-   ✓ Musée des Tapisseries, Palais de l'Archevêché  [Monuments et musées]  ← Monument historique PA00080973 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame-de-Consolation  [Monuments et musées]  ← Monument historique PA00080983 (base Mérimée) → photo libre de Commons
-   ✗ Domaine du moulin de l'Arc  [Monuments et musées]
-   ✓ Eglise Notre Dame de la Nativité  [Monuments et musées]  ← Monument historique PA13000066 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de Saint-Cannat  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de Saint-Cannat » à 0 m (Provence Tourisme)
-   ✓ Eglise Sainte Marie-Madeleine  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte Marie-Madeleine » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Chapelle de la Mère de Dieu  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de la Mère de Dieu » à 0 m (Provence Tourisme)
-   ✓ Centre d'art Tadao Ando - Château La Coste  [Monuments et musées]  ← Wikipédia (fr) « Château La Coste » → photo principale
-   ✓ Eglise Saint Canadet  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Canadet » à 0 m (Provence Tourisme)
-   ✓ Chapelle des Jésuites - Lycée du Sacré Cœur  [Monuments et musées]  ← Monument historique PA00080994 (base Mérimée) → photo libre de Commons
-   ✓ Le moulin à vent de Bertoire  [Monuments et musées]  ← Wikimedia Commons (photo à 5 m, nom vérifié)
-   ✓ Musée-bibliothèque Paul Arbaud  [Monuments et musées]  ← Wikidata Q13377516 (à 3 m) → image
-   ✗ Moulin à huile de Puyloubier  [Monuments et musées]
-   ✓ Chapelle du Calvaire  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle du Calvaire » à 0 m (Provence Tourisme)
-   ✓ Musée Suffren et du Vieux Saint-Cannat  [Monuments et musées]  ← Wikidata Q38373394 (à 98 m) → image
-   ✓ Théâtre du Bois de l'Aune  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Théâtre du Bois de l'Aune » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Chapelle Saint Michel  [Monuments et musées]  ← Monument historique PA00081278 (base Mérimée) → photo libre de Commons
-   ✓ Ecomusée de la Forêt Méditerranéenne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Ecomusée de la Forêt Méditerranéenne » à 0 m (Office de Tourisme de Gardanne)
-   ✓ Eglise St Michel  [Monuments et musées]  ← Wikidata Q29550136 (à 27 m) → image
-   ✓ Théâtre Les Gazelles  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Les Gazelles » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✗ Château Revelette  [Monuments et musées]
-   ✓ Chapelle Saint Roch  [Monuments et musées]  ← Wikidata Q130754927 (à 1 m) → image
-   ✓ Eglise de la Transfiguration  [Monuments et musées]  ← Catégorie Commons « Église de la Transfiguration-du-Seigneur de Mimet »
-   ✓ Chapelle Saint-Mitre-des-Champs  [Monuments et musées]  ← OpenStreetMap → Wikidata Q108537411 → image
-   ✓ Théâtre Ainsi de Suite  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Ainsi de Suite » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✗ Théâtre du Repère Jeunesse  [Monuments et musées]
-   ✓ La Fontaine d'Argent - Théâtre d'humour  [Monuments et musées]  ← DATAtourisme : fiche « La Fontaine d'Argent - Théâtre d'humour » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Café théâtre Le Flibustier  [Monuments et musées]  ← DATAtourisme : fiche « Café théâtre Le Flibustier » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Palais de Justice  [Monuments et musées]  ← Monument historique PA00081099 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre de Pertuis, du Luberon et Val de Durance  [Monuments et musées]  ← Catégorie Commons « Pertuis (Vaucluse) » (fichier au nom du lieu)
-   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Nicolas de Pertuis » → photo principale
-   ✗ Le Moulin de Caro  [Monuments et musées]
-   ✓ Chapelle Saint-Jérôme  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Jérôme » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Au clos Beaufort  [Monuments et musées]  ← DATAtourisme : fiche « Au clos Beaufort » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Château Barbebelle - Maison du Berger  [Monuments et musées]  ← DATAtourisme : fiche « Château Barbebelle - Maison du Berger » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✓ Château Barbebelle - Maison des Fontaines  [Monuments et musées]  ← DATAtourisme : fiche « Château Barbebelle - Maison des Fontaines » à 0 m (Office Municipal de Tourisme de Rognes)
-   ✗ Le Vieux Moulin  [Monuments et musées]
-   ✓ Centre des monuments nationaux (CMN) - Région Provence Alpes Côte d'Azur  [Monuments et musées]  ← DATAtourisme : fiche « Centre des monuments nationaux (CMN) - Région Provence Alpes Côte d'Azur » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ ARTYANA Boutique des Musées  [Monuments et musées]  ← DATAtourisme : fiche « ARTYANA Boutique des Musées » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ La Chapelle Saint Martin  [Monuments et musées]  ← DATAtourisme : fiche « La Chapelle Saint Martin » à 0 m (Provence Tourisme)
-   ✓ Boutique du musée Granet  [Monuments et musées]  ← Wikipédia (en) « Musée Granet » → photo principale
-   ✗ Château de la Garde  [Monuments et musées]
-   ✓ Musée de Ventabren  [Monuments et musées]  ← Wikipédia (fr) « Ventabren » → photo principale
-   ✓ Caveau du Château de la Roque Forcade  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Roque Forcade » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
-   ✗ Randonnée à la chapelle Saint -Ser  [Monuments et musées]
-   ✗ Randonnée à la chapelle Saint Pancrace  [Monuments et musées]
-   ✓ Château d'Ayguebelle  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Ayguebelle » à 0 m (Maison du Tourisme de Lambesc)
-   ✓ Château de Saint-Girons  [Monuments et musées]  ← DATAtourisme : fiche « Château de Saint-Girons » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Chapelle Notre Dame de l'Immaculée Conception  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-l'Immaculée-Conception d'Aix-en-Provence » → photo principale
-   ✓ Le Vieux Moulin de Jouques  [Monuments et musées]  ← Monument historique PA00081290 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre Les Rendez-vous du Rire  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Les Rendez-vous du Rire » à 0 m (Provence Tourisme)
-   ✓ Le Spa du Château de la Gaude  [Monuments et musées]  ← DATAtourisme : fiche « Le Spa du Château de la Gaude » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Chapellerie Cezanne  [Monuments et musées]  ← DATAtourisme : fiche « Chapellerie Cezanne » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Chapelle des Pénitents Bleus  [Monuments et musées]  ← Monument historique PA00080985 (base Mérimée) → photo libre de Commons
-   ✗ Vauvenargues : circuit de la Citadelle  [Monuments et musées]
-   ✓ Orgue de l'église réformée évangélique  [Monuments et musées]  ← Wikidata Q50924190 (à 11 m) → image
-   ✓ Le Mont Julien et la Grotte des Fées  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Mont Julien et la Grotte des Fées » à 0 m (Provence Tourisme)
-   ✓ Eglise de Vauvenargues  [Monuments et musées]  ← Wikidata Q29550204 (à 9 m) → image
-   ✗ Chapelle Saint-Antoine de Padoue  [Monuments et musées]
-   ✓ Palais Monclar  [Monuments et musées]  ← DATAtourisme : fiche « Palais Monclar » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✓ Eglise Saint-Julien  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Julien » à 0 m (Provence Tourisme)
-   ✓ Le Château d'Eguilles  [Monuments et musées]  ← DATAtourisme : fiche « Le Château d'Eguilles » à 0 m (Provence Tourisme)
-   ✓ Théatre Nicolange  [Monuments et musées]  ← DATAtourisme : fiche « Théatre Nicolange » à 0 m (Provence Tourisme)
-   ✓ Eglise Saint Jacques le Majeur  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Jacques le Majeur » à 0 m (Provence Tourisme)
-   ✓ Théatre de verdure  [Monuments et musées]  ← DATAtourisme : fiche « Théatre de verdure » à 0 m (Provence Tourisme)
-   ✓ Moulin à huile Saint-Vincent  [Monuments et musées]  ← DATAtourisme : fiche « Moulin à huile Saint-Vincent » à 0 m (Commune de Jouques)
-   ✓ Eglise St Pierre  [Monuments et musées]  ← Monument historique PA13000094 (base Mérimée) → photo libre de Commons
-   ✓ Moulins du Cativel  [Monuments et musées]  ← DATAtourisme : fiche « Moulins du Cativel » à 0 m (Office de Tourisme de Gardanne)
-   ✗ Musée rural d'histoire locale  [Monuments et musées]
-   ✓ Chapelle Saint-Alexis  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Alexis » à 0 m (Provence Tourisme)
-   ✓ Eglise Saint André  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint André » à 0 m (Provence Tourisme)
-   ✓ Théâtre de verdure  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de verdure » à 0 m (Provence Tourisme)
-   ✓ Château de Gréasque  [Monuments et musées]  ← Wikipédia (fr) « Gréasque » → photo principale
-   ✓ Château de Gueidan  [Monuments et musées]  ← DATAtourisme : fiche « Château de Gueidan » à 0 m (Office de Tourisme de Gardanne)
-   ✓ Moulin Cezanne  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Cezanne » à 0 m (Grand Site Concors Sainte-Victoire)
-   ✗ Théâtre de Verdure  [Monuments et musées]
-   ✗ Théâtre de Verdure  [Monuments et musées]
-   ✓ Chapelle Notre Dame d'Astor  [Monuments et musées]  ← Monument historique PA00081407 (base Mérimée) → photo libre de Commons
-   ✓ Palais des thés  [Monuments et musées]  ← DATAtourisme : fiche « Palais des thés » à 0 m (Office de Tourisme d'Aix en Provence)
-   ✗ Chapelle Saint Roch  [Monuments et musées]
-   ✓ Chapelle de la Charité  [Monuments et musées]  ← Monument historique IA84000245 (base Mérimée) → photo libre de Commons
-   ✓ Eglise St Laurent - La Bouilladisse  [Monuments et musées]  ← Catégorie Commons « Town hall of La Bouilladisse »
-   ✓ Château de Meyreuil  [Monuments et musées]  ← Wikipédia (fr) « Meyreuil » → photo principale
-   ✓ Chapelle Saint-Roch  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60386673 → image
-   ✗ Château dit de la Reine Jeanne  [Monuments et musées]
-   ✓ Eglise Notre Dame de Saint-Antoine  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre Dame de Saint-Antoine » à 0 m (Provence Tourisme)
-   ✓ Chapelle Sainte Réparade  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Sainte Réparade » à 0 m (Provence Tourisme)
-   ✓ Château de Vauvenargues  [Monuments et musées]  ← DATAtourisme : fiche « Château de Vauvenargues » à 0 m (Provence Tourisme)
-   ✓ Château de Meyrargues  [Monuments et musées]  ← Monument historique PA00081503 (base Mérimée) → photo libre de Commons
-   ✓ Découverte du patrimoine entre nature et histoire  [Monuments et musées]  ← DATAtourisme : fiche « Découverte du patrimoine entre nature et histoire » à 0 m (Provence Tourisme)
-   ✓ Château du Tholonet  [Monuments et musées]  ← DATAtourisme : fiche « Château du Tholonet » à 0 m (Grand Site Concors Sainte-Victoire)
-   ✓ Château de Peyrolles  [Monuments et musées]  ← DATAtourisme : fiche « Château de Peyrolles » à 0 m (Office de Tourisme de Peyrolles)
-   ✓ Chapelle du Saint Sépulcre  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle du Saint Sépulcre » à 0 m (Office de Tourisme de Peyrolles)
-   ✓ Grotte aux Palmiers  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Grotte aux Palmiers » à 0 m (Office de Tourisme de Peyrolles)
-   ✓ Musée Granet  [Monuments et musées]  ← Wikipédia (en) « Musée Granet » → photo principale
-   ✗ Atelier de Cézanne (Atelier des Lauves)  [Monuments et musées]
-   ✗ Musée du Pavillon de Vendôme  [Monuments et musées]
-   ✗ Fondation du Camp des Milles  [Monuments et musées]
-   ✓ Hôtel de Caumont — Centre d'Art  [Monuments et musées]  ← Monument historique PA00081049 (base Mérimée) → photo libre de Commons
-   ✓ Cours Mirabeau  [Monuments et musées]  ← Wikipédia (fr) « Cours Mirabeau » → photo principale
-   ✗ Quartier Mazarin  [Monuments et musées]
-   ✗ Ville de Cézanne  [Monuments et musées]
-   ✗ Ville universitaire  [Monuments et musées]
+Toulouse : 226 lieux touristiques avec vraie photo / 58 sans (sur 284) · 1 photo(s) en double retirée(s)
+   · Nature, parcs et points de vue : 8 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 68 avec vraie photo / 28 sans
+   · Monuments et musées : 150 avec vraie photo / 27 sans
+   ✓ lac de la Justice  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de la Justice » → photo principale
+   ✓ lac de Flourens  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Flourens » → photo principale
+   ✓ square Charles-de-Gaulle  [Places et lieux emblématiques]  ← Catégorie Commons « Square du Général-de-Gaulle (Toulouse) »
+   ✓ place Roger-Salengro  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Roger-Salengro (Toulouse) » → photo principale
+   ✗ place du Président-Thomas-Woodrow-Wilson  [Places et lieux emblématiques]
+   ✓ place Wilson  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Wilson (Toulouse) » → photo principale
+   ✗ place des Puits-Clos  [Places et lieux emblématiques]
+   ✗ place Victor-Hugo  [Places et lieux emblématiques]
+   ✗ place Yitzhak Rabin  [Places et lieux emblématiques]
+   ✓ place de la Bourse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Bourse (Toulouse) » → photo principale
+   ✓ place Saint-Georges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Georges (Toulouse) » → photo principale
+   ✗ place des Jacobins  [Places et lieux emblématiques]
+   ✓ place Saint-Sernin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Sernin » → photo principale
+   ✓ place Occitane  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Occitane » → photo principale
+   ✓ place Jeanne-d'Arc  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jeanne-d'Arc (Toulouse) » → photo principale
+   ✓ place du Peyrou  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Peyrou (Toulouse) » → photo principale
+   ✓ place Anatole-France  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Anatole-France (Toulouse) » → photo principale
+   ✓ place Étienne-Esquirol  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Étienne-Esquirol » → photo principale
+   ✓ place d'Arménie  [Places et lieux emblématiques]  ← Catégorie Commons « Place d'Arménie (Toulouse) »
+   ✓ place d'Assézat  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Assézat » → photo principale
+   ✓ place de la Trinité  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Trinité (Toulouse) » → photo principale
+   ✓ place Roland  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Roland » → photo principale
+   ✓ place de Bologne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Bologne » → photo principale
+   ✓ place Rouaix  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rouaix » → photo principale
+   ✓ place du Pont-Neuf  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Pont-Neuf (Toulouse) » → photo principale
+   ✓ place de Belfort  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Belfort » → photo principale
+   ✓ place des Tiercerettes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Tiercerettes » → photo principale
+   ✓ place Robert Schuman  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Robert-Schuman » → photo principale
+   ✓ place Saint-Étienne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Étienne (Toulouse) » → photo principale
+   ✓ place Nicolas-Bachelier  [Places et lieux emblématiques]  ← Catégorie Commons « Place Nicolas-Bachelier (Toulouse) »
+   ✓ place de Damloup  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Damloup » → photo principale
+   ✓ place Saint-Julien  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Julien » → photo principale
+   ✓ place Mage  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Mage » → photo principale
+   ✓ place des Carmes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Carmes (Toulouse) » → photo principale
+   ✓ place Saintes-Scarbes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saintes-Scarbes » → photo principale
+   ✓ place Saint-Aubin  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Aubin (Toulouse) »
+   ✓ place Arnaud-Bernard  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Arnaud-Bernard » → photo principale
+   ✗ place Pierre-Paul-Riquet  [Places et lieux emblématiques]
+   ✓ place de la Concorde  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Concorde (Toulouse) »
+   ✓ place Charles-Laganne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Charles-Laganne » → photo principale
+   ✗ place Melvin Jones  [Places et lieux emblématiques]
+   ✓ place Dominique-Martin-Dupuy  [Places et lieux emblématiques]  ← Catégorie Commons « Place Dominique-Martin Dupuy (Toulouse) »
+   ✓ place Roquelaine  [Places et lieux emblématiques]  ← Catégorie Commons « Place Roquelaine (Toulouse) »
+   ✓ place Saint-Jacques  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Jacques (Toulouse) »
+   ✓ place du Professeur Pierre François Combes  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Professeur-Pierre-François-Combes (Toulouse) »
+   ✓ place Armand-Duportal  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 20 m, nom vérifié)
+   ✓ place de l'Ordre-des-Palmes-Académiques  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Ordre-des-Palmes-Académiques (Toulouse) »
+   ✓ place Hippolyte-Olivier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Hippolyte-Olivier » → photo principale
+   ✗ place du Rotary  [Places et lieux emblématiques]
+   ✗ place du Professeur-Marquès  [Places et lieux emblématiques]
+   ✓ place de l'Estrapade  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Estrapade (Toulouse) » → photo principale
+   ✓ place du Salin  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Salin (Toulouse) »
+   ✓ place des Hauts-Murats  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Hauts-Murats » → photo principale
+   ✗ place Lazare Ponticelli  [Places et lieux emblématiques]
+   ✓ place de la Légion-d'Honneur  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Légion-d'Honneur (Toulouse) »
+   ✓ place du Parlement  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Parlement (Toulouse) » → photo principale
+   ✗ place Benoît-Arzac  [Places et lieux emblématiques]
+   ✓ place de l'Europe  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Europe (Toulouse) »
+   ✓ place Intérieure-Saint-Cyprien  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place intérieure Saint-Cyprien » → photo principale
+   ✗ place Olin Chatelet  [Places et lieux emblématiques]
+   ✗ place Alfonse Jourdain  [Places et lieux emblématiques]
+   ✗ place de l'Ordre-National-du-Mérite  [Places et lieux emblématiques]
+   ✗ place des Abattoirs  [Places et lieux emblématiques]
+   ✗ place François-Roguet  [Places et lieux emblématiques]
+   ✓ place Jean-Diebold  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jean-Diebold (Toulouse) »
+   ✓ place Auguste Lafourcade  [Places et lieux emblématiques]  ← Catégorie Commons « Place Auguste-Lafourcade (Toulouse) »
+   ✓ place du Ravelin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Ravelin » → photo principale
+   ✗ place Ritay  [Places et lieux emblématiques]
+   ✓ place du Fer-à-Cheval  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Fer-à-Cheval » → photo principale
+   ✓ place Arago  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105734725 → image
+   ✓ place Commerciale-de-Jolimont  [Places et lieux emblématiques]  ← Catégorie Commons « Place Commerciale-de-Jolimont (Toulouse) »
+   ✗ place François-Raspail  [Places et lieux emblématiques]
+   ✗ place Intérieure Roland Garros  [Places et lieux emblématiques]
+   ✓ place Marius-Pinel  [Places et lieux emblématiques]  ← Catégorie Commons « Place Marius-Pinel (Toulouse) »
+   ✗ place Jean-Boriès  [Places et lieux emblématiques]
+   ✓ place Béteille  [Places et lieux emblématiques]  ← Catégorie Commons « Place Béteille (Toulouse) »
+   ✓ place du Busca  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Busca » → photo principale
+   ✓ place du Marché-aux-Cochons  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Marché-aux-Cochons » → photo principale
+   ✓ place du Chanoine-Philippe-Ravary  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Chanoine-Philippe-Ravary (Toulouse) »
+   ✓ place de la Patte-d'Oie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Patte-d'Oie » → photo principale
+   ✗ place Victor Basch  [Places et lieux emblématiques]
+   ✗ place Armand-Leygue  [Places et lieux emblématiques]
+   ✓ place Émile-Blouin  [Places et lieux emblématiques]  ← Catégorie Commons « Place Émile-Blouin (Toulouse) »
+   ✓ Barrière de Lombez  [Places et lieux emblématiques]  ← Catégorie Commons « Barrière de Lombez (Toulouse) »
+   ✗ place Amat-Massot  [Places et lieux emblématiques]
+   ✗ place Henry Russell  [Places et lieux emblématiques]
+   ✗ place Pierre-Mendès-France  [Places et lieux emblématiques]
+   ✓ place Agapito-Nadal  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Agapito-Nadal » → photo principale
+   ✗ place Ausone  [Places et lieux emblématiques]
+   ✗ place André-Daste  [Places et lieux emblématiques]
+   ✓ Appart'City Toulouse Confort Diagora Labege  [Monuments et musées]  ← DATAtourisme : fiche « APPART'CITY TOULOUSE CONFORT DIAGORA LABEGE » à 0 m (c445f1f3-a3d5-4ba9-8207-7b3b5e571633)
+   ✗ L'Orangerie des Demoiselles - Château  [Monuments et musées]
+   ✗ Ecrin du Musée  [Monuments et musées]
+   ✗ Appart'City Confort Toulouse Purpan Aeroport  [Monuments et musées]
+   ✓ Domaine de la Mouline  [Monuments et musées]  ← DATAtourisme : fiche « DOMAINE DE LA MOULINE » à 0 m (4707fc25-a276-46a4-a49d-86fe257f7894)
+   ✓ Château de Merville  [Monuments et musées]  ← Wikipédia (fr) « Château de Merville » → photo principale
+   ✓ Eglise Saint Jerome  [Monuments et musées]  ← Monument historique PA00094500 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle des Carmelites  [Monuments et musées]  ← Monument historique PA00094635 (base Mérimée) → photo libre de Commons
+   ✓ Bibliotheque d'Etude et du Patrimoine  [Monuments et musées]  ← Catégorie Commons « Bibliothèque d'Etude et du Patrimoine de Périgord (Toulouse) »
+   ✓ Chateau de Saint-Genies-Bellevue  [Monuments et musées]  ← Monument historique PA00094462 (base Mérimée) → photo libre de Commons
+   ✓ La Cathedrale Saint-Etienne  [Monuments et musées]  ← Monument historique PA00094498 (base Mérimée) → photo libre de Commons
+   ✗ Moulin de Quint-Cayras  [Monuments et musées]
+   ✓ Chapelle Notre-Dame d'Alet  [Monuments et musées]  ← Monument historique PA00094384 (base Mérimée) → photo libre de Commons
+   ✓ Chateau de Thegra  [Monuments et musées]  ← Wikipédia (fr) « Château de Thégra (Haute-Garonne) » → photo principale
+   ✓ Chateau de Thegra  [Monuments et musées]  ← Wikipédia (fr) « Château de Thégra (Haute-Garonne) » → photo principale
+   ✓ Eglise Saint Pierre des Chartreux  [Monuments et musées]  ← Monument historique PA00094503 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sainte Marie des Anges Dite des Recollets  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Marie-des-Anges (Toulouse) » → photo principale
+   ✓ Eglise Saint-Aubin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Aubin de Toulouse » → photo principale
+   ✓ Crypte Archeologique du Palais de Justice  [Monuments et musées]  ← Monument historique PA00132672 (base Mérimée) → photo libre de Commons
+   ✗ Theatre Roquelaine  [Monuments et musées]
+   ✓ Parc du Château de Merville  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Merville » → photo principale
+   ✓ La Basilique Saint-Sernin  [Monuments et musées]  ← Monument historique PA00094524 (base Mérimée) → photo libre de Commons
+   ✓ Jardin du Musee Georges Labit  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée Georges-Labit » → photo principale
+   ✓ Amphitheatre Romain de Purpan et Thermes d'Ancely  [Monuments et musées]  ← Monument historique PA00094494 (base Mérimée) → photo libre de Commons
+   ✓ Monument a la Gloire de la Resistance  [Monuments et musées]  ← Catégorie Commons « Monument à la Gloire de la Resistance (Toulouse) »
+   ✓ Basilique Notre-Dame de la Daurade  [Monuments et musées]  ← Monument historique PA00094519 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle de la Grave  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38380201 → image
+   ✓ Tiers Lieu Culturel le Moulin  [Monuments et musées]  ← DATAtourisme : fiche « TIERS LIEU CULTUREL LE MOULIN » à 0 m (822d632b-c3b4-4075-8f72-2ba53ff938a1)
+   ✗ Le Moulin  [Monuments et musées]
+   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Monument historique PA00094522 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Chateau de Saint-Genies-Bellevue  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Saint-Geniès-Bellevue » (commune : Saint-Geniès-Bellevue)
+   ✓ Moulin de Montbrun-Lauragais  [Monuments et musées]  ← Wikipédia (fr) « Montbrun-Lauragais » → photo principale
+   ✗ Galerie d'Art du Figuier  [Monuments et musées]
+   ✗ Le Manoir Saint-Clair  [Monuments et musées]
+   ✗ Dancing le Moulin Tropical  [Monuments et musées]
+   ✗ Le Gîte du Château de Jean  [Monuments et musées]
+   ✗ Point de Vue du Pech  [Nature, parcs et points de vue]
+   ✗ Eglise  [Monuments et musées]
+   ✓ Eglise Notre Dame  [Monuments et musées]  ← Monument historique PA00094486 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Paroissiale Saint Martin  [Monuments et musées]
+   ✗ Chateau des Confluences  [Monuments et musées]
+   ✗ Vieux Moulin de la Louge  [Monuments et musées]
+   ✓ Eglise Sainte Barbe  [Monuments et musées]  ← Catégorie Commons « Église Sainte-Barbe de Pins-Justaret »
+   ✗ Parc du Chateau  [Nature, parcs et points de vue]
+   ✓ Chateau de la Creuse  [Monuments et musées]  ← Monument historique PA00094427 (base Mérimée) → photo libre de Commons
+   ✗ Mur des Lepreux (Ruines Chapelle Saint Marcet)  [Monuments et musées]
+   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikimedia Commons (photo à 48 m, nom vérifié)
+   ✓ Chateau de Portet  [Monuments et musées]  ← Monument historique PA00094428 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre de Pinsaguel »
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38629353 → image
+   ✓ Eglise Saint Germier  [Monuments et musées]  ← Monument historique PA00094337 (base Mérimée) → photo libre de Commons
+   ✗ Pigeonnier du Chateau des Demoiselles  [Monuments et musées]
+   ✓ Château des Demoiselles  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22938257 → image
+   ✗ Château de Rudelle  [Monuments et musées]
+   ✗ Le Moulin de Rudelle  [Monuments et musées]
+   ✓ Eglise Saint Andre  [Monuments et musées]  ← Catégorie Commons « Église Saint-André de Labarthe-sur-Lèze »
+   ✓ Eglise Saint Blaise  [Monuments et musées]  ← Catégorie Commons « Église Saint-Blaise de Villate »
+   ✗ Château Montbel  [Monuments et musées]
+   ✓ Ancienne Eglise Saint-Pierre-des-Cuisines  [Monuments et musées]  ← Monument historique PA00094523 (base Mérimée) → photo libre de Commons
+   ✓ De la Feve au Palais  [Monuments et musées]  ← DATAtourisme : fiche « DE LA FEVE AU PALAIS » à 0 m (a359d54a-456c-4d44-b690-ca50df29945b)
+   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Gagnac-sur-Garonne »
+   ✓ Eglise Sainte-Quitterie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38520432 → image
+   ✓ Eglise Saint Barthelemy  [Monuments et musées]  ← Monument historique PA31000095 (base Mérimée) → photo libre de Commons
+   ✓ Eglise du Gesu  [Monuments et musées]  ← Monument historique PA00132670 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Exupere  [Monuments et musées]  ← Monument historique PA00094511 (base Mérimée) → photo libre de Commons
+   ✗ Monument aux Morts (a la Gloire des Combattants)  [Monuments et musées]
+   ✗ Eglise Saint-Exupere  [Monuments et musées]
+   ✓ Chateau de Launaguet  [Monuments et musées]  ← Monument historique PA00094690 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de l'Immaculee Conception de Bonnefoy  [Monuments et musées]  ← Monument historique IA31129198 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Medard  [Monuments et musées]  ← Catégorie Commons « Église Saint-Médard de Fenouillet »
+   ✓ L'Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00094286 (base Mérimée) → photo libre de Commons
+   ✓ L'Eglise Saint-Loup  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Loup de Bonrepos-Riquet » → photo principale
+   ✓ Le Monument au Mort  [Monuments et musées]  ← Wikidata Q136067984 (à 4 m) → image
+   ✓ Le Moulin de Nagen et Sa Briqueterie  [Monuments et musées]  ← DATAtourisme : fiche « LE MOULIN DE NAGEN ET SA BRIQUETERIE » à 0 m (b6d618d6-b380-491e-a673-c6bc34980754)
+   ✓ L'Eglise Saint-Blaise  [Monuments et musées]  ← Monument historique PA00094655 (base Mérimée) → photo libre de Commons
+   ✓ L'Eglise Saint-Julien  [Monuments et musées]  ← Catégorie Commons « Église Saint-Julien de Villariès »
+   ✓ L'Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA31000093 (base Mérimée) → photo libre de Commons
+   ✗ Point de Vue  [Nature, parcs et points de vue]
+   ✓ Eglise Notre Dame  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Bouloc »
+   ✗ La Citadelle, le Château de la Verte Feuille  [Monuments et musées]
+   ✓ Eglise Saint-Jacques  [Monuments et musées]  ← Monument historique PA00094405 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22938247 → image
+   ✗ Table d'Orientation de Clermont-le-Fort  [Monuments et musées]
+   ✓ Panorama 360° de Montjoire  [Monuments et musées]  ← Wikidata Q136064180 (à 37 m) → image
+   ✓ L'Eglise Saint-Laurent  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38657124 → image
+   ✓ L'Eglise Saint-Barthelemy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38431227 → image
+   ✓ L'Eglise Notre-Dame-de-l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38398539 → image
+   ✓ L'Eglise Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41755533 → image
+   ✓ L'Eglise Saint-Vincent  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41755201 → image
+   ✓ L'Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00094340 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Paulhac »
+   ✓ Musée du Vieux-Toulouse  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vieux Toulouse » → photo principale
+   ✓ Ensemble conventuel des Jacobins  [Monuments et musées]  ← Monument historique PA00094512 (base Mérimée) → photo libre de Commons
+   ✓ Église des Jacobins  [Monuments et musées]  ← Monument historique PA00094512 (base Mérimée) → photo libre de Commons
+   ✓ Musée Saint-Raymond  [Monuments et musées]  ← Wikipédia (fr) « Musée Saint-Raymond » → photo principale
+   ✓ Musée des Augustins  [Monuments et musées]  ← Wikipédia (fr) « Couvent des Augustins de Toulouse » → photo principale
+   ✓ Hôtel d'Assézat  [Monuments et musées]  ← Monument historique PA00094532 (base Mérimée) → photo libre de Commons
+   ✓ Galerie Le Château d'eau  [Monuments et musées]  ← Monument historique PA00094504 (base Mérimée) → photo libre de Commons
+   ✓ Palais Niel  [Monuments et musées]  ← Wikipédia (fr) « Palais Niel » → photo principale
+   ✓ Quai des savoirs  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
+   ✓ Muséum d'Histoire Naturelle  [Monuments et musées]  ← OpenStreetMap → Wikidata Q422 → image
+   ✓ Musée Georges Labit  [Monuments et musées]  ← Monument historique PA31000123 (base Mérimée) → photo libre de Commons
+   ✓ Musée de La Résistance et de la Déportation  [Monuments et musées]  ← Wikipédia (fr) « Musée départemental de la Résistance et de la Déportation (Toulouse) » → photo principale
+   ✓ Château de La Cépière  [Monuments et musées]  ← Monument historique PA00094505 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre du Capitole  [Monuments et musées]  ← Wikipédia (fr) « Théâtre du Capitole de Toulouse » → photo principale
+   ✓ Musée des Compagnons du Tour de France  [Monuments et musées]  ← Catégorie Commons « Musée des Compagnons du tour de France (Toulouse) »
+   ✓ Fondation Bemberg  [Monuments et musées]  ← OpenStreetMap → Wikidata Q16303680 → image
+   ✓ Auditorium Saint-Pierre des Cuisines  [Monuments et musées]  ← Monument historique PA00094523 (base Mérimée) → photo libre de Commons
+   ✓ Château du Mirail  [Monuments et musées]  ← Monument historique PA00132671 (base Mérimée) → photo libre de Commons
+   ✓ Musée des arts précieux Paul-Dupuy  [Monuments et musées]  ← Wikipédia (fr) « Musée des arts précieux Paul-Dupuy » → photo principale
+   ✓ La Halle aux Grains  [Places et lieux emblématiques]  ← Wikipédia (fr) « Halle aux grains de Toulouse » → photo principale
+   ✓ Château de la Reynerie  [Monuments et musées]  ← Monument historique PA00094506 (base Mérimée) → photo libre de Commons
+   ✓ Château de Thegra  [Monuments et musées]  ← Monument historique PA00094282 (base Mérimée) → photo libre de Commons
+   ✓ Capitole  [Monuments et musées]  ← Wikipédia (fr) « Capitole de Toulouse » → photo principale
+   ✓ Place du Capitole  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Capitole (Toulouse) » → photo principale
+   ✓ Église Notre-Dame-du-Taur  [Monuments et musées]  ← Monument historique PA00094521 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Jérôme  [Monuments et musées]  ← Monument historique PA00094500 (base Mérimée) → photo libre de Commons
+   ✓ Ruines de l'église des Cordeliers  [Monuments et musées]  ← Monument historique PA00094517 (base Mérimée) → photo libre de Commons
+   ✓ L'envol des pionniers  [Monuments et musées]  ← Monument historique PA31000012 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle des Carmélites  [Monuments et musées]  ← Monument historique PA00094635 (base Mérimée) → photo libre de Commons
+   ✓ Pavillon Mazar  [Monuments et musées]  ← Monument historique PA00125583 (base Mérimée) → photo libre de Commons
+   ✓ Hôtel de Bernuy  [Monuments et musées]  ← Monument historique PA00094533 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Jean-Baptiste (Toulouse) » → photo principale
+   ✓ Théâtre de la Cité – CDN Toulouse Occitanie  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Cité – CDN Toulouse Occitanie » → photo principale
+   ✓ Hôtel d'Arnaud de Brucelles  [Monuments et musées]  ← Monument historique PA00094530 (base Mérimée) → photo libre de Commons
+   ✓ Maison de l'Occitanie  [Monuments et musées]  ← Wikipédia (fr) « Maison de l'Occitanie » → photo principale
+   ✓ Basilique Saint-Sernin  [Monuments et musées]  ← Monument historique PA00094524 (base Mérimée) → photo libre de Commons
+   ✓ Basilique Notre-Dame de la Daurade  [Monuments et musées]  ← Monument historique PA00094519 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre des Chartreux  [Monuments et musées]  ← Monument historique PA00094503 (base Mérimée) → photo libre de Commons
+   ✓ Synagogue  [Monuments et musées]  ← Wikipédia (fr) « Synagogue Palaprat » → photo principale
+   ✓ Pont Neuf  [Monuments et musées]  ← Wikipédia (fr) « Pont Neuf (Toulouse) » → photo principale
+   ✓ Cathédrale Saint-Étienne  [Monuments et musées]  ← Monument historique PA00094498 (base Mérimée) → photo libre de Commons
+   ✓ Église Notre-Dame de la Dalbade  [Monuments et musées]  ← Monument historique PA00094518 (base Mérimée) → photo libre de Commons
+   ✓ Hôtel du Vieux-Raisin  [Monuments et musées]  ← Monument historique PA00094554 (base Mérimée) → photo libre de Commons
+   ✓ Hôtel de Bagis  [Monuments et musées]  ← Monument historique PA00094563 (base Mérimée) → photo libre de Commons
+   ✓ Rempart Gallo-Romain  [Monuments et musées]  ← Monument historique PA00094679 (base Mérimée) → photo libre de Commons
+   ✓ Espace EDF Bazacle  [Monuments et musées]  ← OpenStreetMap → Wikidata Q30140515 → image
+   ✓ Église Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00094522 (base Mérimée) → photo libre de Commons
+   ✓ Temple du Salin  [Monuments et musées]  ← Wikipédia (fr) « Temple du Salin » → photo principale
+   ✓ Église du Gésu  [Monuments et musées]  ← Monument historique PA00132670 (base Mérimée) → photo libre de Commons
+   ✓ Aeroscopia  [Monuments et musées]  ← Wikipédia (fr) « Aeroscopia » → photo principale
+   ✓ Église Saint-Exupère  [Monuments et musées]  ← Monument historique PA00094511 (base Mérimée) → photo libre de Commons
+   ✓ Château de Saint-Geniès  [Monuments et musées]  ← Monument historique PA00094462 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Paul  [Monuments et musées]  ← Monument historique PA00094684 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre Garonne  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Garonne » → photo principale
+   ✓ Château Lespinet-Lasvignes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q50822861 → image
+   ✓ Chapelle Notre-Dame du Férétra  [Monuments et musées]  ← Monument historique PA00094502 (base Mérimée) → photo libre de Commons
+   ✓ Zénith Toulouse Métropole  [Monuments et musées]  ← Wikipédia (fr) « Zénith de Toulouse Métropole » → photo principale
+   ✗ Grande Mosquée de Toulouse  [Monuments et musées]
+   ✓ Théâtre Jules-Julien  [Monuments et musées]  ← Wikipédia (fr) « Nouveau théâtre Jules-Julien » → photo principale
+   ✗ Musée de la Mémoire Camp du Récébédou  [Monuments et musées]
+   ✗ Château-Mairie de Launaguet  [Places et lieux emblématiques]
+   ✓ Amphithéâtre et Termes Romains de Purpan-Ancely  [Monuments et musées]  ← Monument historique PA00094494 (base Mérimée) → photo libre de Commons
+   ✓ Donjon du Capitole  [Monuments et musées]  ← OpenStreetMap → Wikidata Q30449623 → image
+   ✓ Square du Général de Gaulle  [Monuments et musées]  ← Wikipédia (fr) « Square Charles-de-Gaulle » → photo principale
+   ✓ Hôtel Caulet-Resseguier  [Monuments et musées]  ← Monument historique PA00094540 (base Mérimée) → photo libre de Commons
+   ✓ Mairie de Tournefeuille  [Places et lieux emblématiques]  ← Catégorie Commons « Château de Gramart »
+   ✓ Vieux Temple  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60428432 → image
+   ✓ Ancien petit Séminaire de l'Esquile  [Monuments et musées]  ← Monument historique PA00094637 (base Mérimée) → photo libre de Commons
+   ✓ Hôtel Pierre Comère  [Monuments et musées]  ← Monument historique PA00094564 (base Mérimée) → photo libre de Commons
+   ✓ Tour de Serta  [Monuments et musées]  ← Monument historique PA00094642 (base Mérimée) → photo libre de Commons
+   ✓ Cloître des Jacobins  [Monuments et musées]  ← Monument historique PA00094512 (base Mérimée) → photo libre de Commons
+   ✓ Hôtel de Nupces  [Monuments et musées]  ← Monument historique PA00094560 (base Mérimée) → photo libre de Commons
+   ✓ Maison de Calas  [Monuments et musées]  ← Monument historique PA00094612 (base Mérimée) → photo libre de Commons
+   ✓ Place Saint-Pierre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Pierre (Toulouse) » → photo principale
+   ✓ Jardin d'Embarthe  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin d'Embarthe » → photo principale
+   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Monument historique PA31000122 (base Mérimée) → photo libre de Commons
+   ✓ Hôtel-Dieu Saint-Jacques  [Monuments et musées]  ← Wikipédia (fr) « Hôtel-Dieu Saint-Jacques » → photo principale
+   ✓ Hôtel de la Mamye  [Monuments et musées]  ← Wikipédia (fr) « Hôtel de La Mamye » → photo principale
+   ✓ Hôtel des chevaliers de Saint-Jean de Jérusalem  [Monuments et musées]  ← Wikipédia (fr) « Prieuré hospitalier de Toulouse » → photo principale
+   ✓ Saint-Pierre  [Monuments et musées]  ← Monument historique PA00094291 (base Mérimée) → photo libre de Commons
+   ✓ Hôtel de Puymaurin  [Monuments et musées]  ← Wikipédia (fr) « Hôtel de Puymaurin » → photo principale
+   ✓ Église Saint-Aubin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Aubin de Toulouse » → photo principale
+   ✓ Hôtel de Felzins  [Monuments et musées]  ← Wikipédia (fr) « Hôtel de Felzins » → photo principale
+   ✓ Chapelle Notre-Dame-de-Nazareth  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-Nazareth de Toulouse » → photo principale
+   ✓ Chapelle Saint-Joseph de la Grave  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38380201 → image
+   ✓ Église Saint-Hilaire  [Monuments et musées]  ← OpenStreetMap → Wikidata Q55109814 → image
+   ✓ Manoir des Frères Tailleurs  [Monuments et musées]  ← Wikipédia (fr) « Manoir des Frères Tailleurs » → photo principale
+   ✓ Jardin Royal  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Royal (Toulouse) » → photo principale
+   ✓ Maison Seilhan  [Monuments et musées]  ← Wikipédia (fr) « Maison Seilhan » → photo principale
+   ✓ Jardin japonais  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin japonais, Toulouse »
+   ✓ Halle aux Grains  [Places et lieux emblématiques]  ← Wikipédia (fr) « Halle aux grains de Toulouse » → photo principale
+   ✗ Muséum de Toulouse  [Monuments et musées]
+   ✓ Cité de l'Espace  [Monuments et musées]  ← Wikipédia (en) « Cité de l'espace » → photo principale
+   ✓ Musée des Augustins  [Monuments et musées]  ← Wikipédia (fr) « Musée des Augustins de Toulouse » → photo principale
+   ✓ Musée Saint-Raymond  [Monuments et musées]  ← Wikipédia (fr) « Musée Saint-Raymond » → photo principale
+   ✓ Musée Georges-Labit  [Monuments et musées]  ← Monument historique PA31000123 (base Mérimée) → photo libre de Commons
+   ✓ Les Abattoirs  [Monuments et musées]  ← Monument historique PA00094674 (base Mérimée) → photo libre de Commons
+   ✓ Aeroscopia  [Monuments et musées]  ← Wikipédia (fr) « Aeroscopia » → photo principale
+   ✓ Collection Bemberg  [Monuments et musées]  ← Wikidata Q16303680 (même nom, à 0.5 km du centre) → image
+   ✓ Musée du Vieux Toulouse  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vieux Toulouse » → photo principale
+   ✓ Musée des Arts Précieux Paul-Dupuy  [Monuments et musées]  ← Wikipédia (fr) « Musée des arts précieux Paul-Dupuy » → photo principale
+   ✓ Halle de La Machine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Halle de La Machine » → photo principale
+   ✗ Château d'Eau — Galerie de Photographie  [Monuments et musées]
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Atelier de Cézanne (Atelier des Lauves) (liste du code, 43.533,5.4475)
-     ? Fondation du Camp des Milles (liste du code, 43.5015,5.418)
-     ? Ville de Cézanne (fiche ville (code))
-     ? Ville universitaire (fiche ville (code))
+     ? Château d'Eau — Galerie de Photographie (liste du code, 43.5985,1.434)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    490 req · 0.3 s · max 2.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 114 req · 0.7 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        179 req · 0.5 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     286 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 21.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   3 req · 5.9 s · max 16.6 s · 0 délais · 1 erreurs · 0 évitées
-   wpfr       34 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       3 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     340 req · 0.5 s · max 10.0 s · 8 délais · 0 erreurs · 0 évitées
+   commons    500 req · 0.3 s · max 6.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   33 req · 4.6 s · max 60.0 s · 0 délais · 4 erreurs · 0 évitées
+   pop        79 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 34.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 26 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       115 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       6 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
    Marseille : 227 lieux avec vraie photo (mise à jour 2026-12-14)
    Avignon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
    Aix-en-Provence : 206 lieux avec vraie photo (mise à jour 2026-12-14)
+   Toulouse : 226 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

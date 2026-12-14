@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T15:17:17.511Z",
+ "genere": "2026-12-14T19:14:03.688Z",
  "ok": true,
  "total": {
-  "lieux": 11548,
+  "lieux": 11638,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 7867,
+  "dessin": 7957,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3106,12 +3106,12 @@
   },
   "toulouse": {
    "nom": "Toulouse",
-   "lieux": 194,
-   "aControler": 0,
+   "lieux": 284,
+   "aControler": 226,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
-   "dessin": 165,
+   "dessin": 255,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -3120,14 +3120,14 @@
      "dessin": 150
     },
     "Nature, parcs et points de vue": {
-     "lieux": 9,
+     "lieux": 11,
      "vraiePhoto": 2,
-     "dessin": 7
+     "dessin": 9
     },
     "Places et lieux emblématiques": {
-     "lieux": 8,
+     "lieux": 96,
      "vraiePhoto": 0,
-     "dessin": 8
+     "dessin": 96
     }
    }
   },
