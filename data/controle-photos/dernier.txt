@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-14
 
-TOTAL : 1807 lieux · vraie photo 557 (31 %, dont 362 vérifiées par le robot) · dessin 1250 · sans visuel 0
+TOTAL : 1807 lieux · vraie photo 556 (31 %, dont 361 vérifiées par le robot) · dessin 1251 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -13,7 +13,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Nice : 27 / 50 / 0  (sur 77, 35 % avec vraie photo)
   Tarbes : 0 / 76 / 0  (sur 76, 0 % avec vraie photo)
   Bastia : 0 / 66 / 0  (sur 66, 0 % avec vraie photo)
-  Ajaccio : 24 / 32 / 0  (sur 56, 43 % avec vraie photo)
+  Ajaccio : 23 / 33 / 0  (sur 56, 41 % avec vraie photo)
   Saint-Tropez : 0 / 54 / 0  (sur 54, 0 % avec vraie photo)
   Basse-Terre : 0 / 52 / 0  (sur 52, 0 % avec vraie photo)
   Montauban : 0 / 50 / 0  (sur 50, 0 % avec vraie photo)

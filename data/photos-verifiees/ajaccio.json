@@ -1,7 +1,7 @@
 {
  "_v": 2,
  "ville": "Ajaccio",
- "maj": "2026-12-13",
+ "maj": "2026-12-14",
  "items": {
   "ess-wd-Q49322819": {
    "file": "Ajaccio Citadelle et plage Saint-François.jpg",
@@ -214,21 +214,6 @@
    "vu": "2026-12-13",
    "groupe": "Monuments et musées"
   },
-  "osm-place-way-1095471363": {
-   "file": "Tour de Pelusella.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tour_de_Pelusella.jpg/960px-Tour_de_Pelusella.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Tour_de_Pelusella.jpg",
-   "auteur": "Aa77zz",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "d": 34,
-   "how": "Wikimedia Commons (photo à 34 m, nom vérifié)",
-   "titre": "Tour de Pelusella",
-   "lat": 41.992747,
-   "lng": 8.658926,
-   "vu": "2026-12-13",
-   "groupe": "Monuments et musées"
-  },
   "ess-wd-Q2437680": {
    "file": "Ajaccio cathedrale facade.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Ajaccio_cathedrale_facade.jpg/960px-Ajaccio_cathedrale_facade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -404,7 +389,8 @@
   "osm-place-way-582749761": "2026-12-13",
   "osm-place-way-1064470454": "2026-12-13",
   "osm-place-way-35697583": "2026-12-13",
-  "osm-place-way-66494213": "2026-12-13"
+  "osm-place-way-66494213": "2026-12-13",
+  "osm-place-way-1095471363": "2026-12-14"
  },
  "douteux": {
   "osm-place-node-12090070233": {
@@ -502,7 +488,14 @@
    "source": "OpenStreetMap seulement",
    "lat": 42.005023,
    "lng": 8.793974
+  },
+  "osm-place-way-1095471363": {
+   "titre": "Tour de Pelusella",
+   "source": "OpenStreetMap seulement",
+   "lat": 41.992747,
+   "lng": 8.658926
   }
  },
- "essais": {}
+ "essais": {},
+ "reessaye": ""
 }
