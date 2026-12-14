@@ -1,8 +1,8 @@
 {
- "liste": "ram,mamoudzou,paris,marseille,nice",
- "prochain": 1,
+ "liste": "nice",
+ "prochain": 0,
  "enCours": null,
- "tours": 0,
+ "tours": 1,
  "essEssais": {},
- "maj": "2026-12-14T07:49:55.894Z"
+ "maj": "2026-12-14T07:54:34.517Z"
 }
