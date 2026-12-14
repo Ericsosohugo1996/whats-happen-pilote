@@ -17,6 +17,7 @@ on:
         description: "Mot libre (ex. sources-v3) : réessaie une fois les lieux sans photo avec les nouvelles sources"
         required: false
         default: ""
+  # (minute 23 → 47 le 14 déc. 2026 : l'horaire ne démarrait pas seul)
   # TOUR NATIONAL (14 déc. 2026) : toutes les villes l'une après l'autre, grandes villes d'abord. Chaque heure, un passage
   # travaille 45 minutes au plus : une ville après l'autre, une pause de 2 minutes entre deux villes (pour ne pas être
   # bloqué par Wikimedia), et l'avancement est enregistré après CHAQUE ville. Si un passage est interrompu, le suivant
@@ -24,7 +25,7 @@ on:
   # Les photos trouvées ne s'affichent qu'après contrôle à l'œil (photos-controlees/<ville>.json).
   # L'horaire ne s'applique que sur la branche principale.
   schedule:
-    - cron: "23 * * * *"
+    - cron: "47 * * * *"
 
 permissions:
   contents: write
