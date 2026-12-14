@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T20:23:36.189Z",
+ "genere": "2026-12-14T20:46:46.737Z",
  "ok": true,
  "total": {
-  "lieux": 11701,
+  "lieux": 11722,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8020,
+  "dessin": 8041,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -846,23 +846,28 @@
   },
   "caen": {
    "nom": "Caen",
-   "lieux": 181,
-   "aControler": 0,
+   "lieux": 202,
+   "aControler": 131,
    "vraiePhoto": 64,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 64,
-   "dessin": 117,
+   "dessin": 138,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 163,
+     "lieux": 165,
      "vraiePhoto": 63,
-     "dessin": 100
+     "dessin": 102
     },
     "Nature, parcs et points de vue": {
-     "lieux": 18,
+     "lieux": 24,
      "vraiePhoto": 1,
-     "dessin": 17
+     "dessin": 23
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 13,
+     "vraiePhoto": 0,
+     "dessin": 13
     }
    }
   },

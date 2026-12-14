@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-14
 
-TOTAL : 11701 lieux · vraie photo 3681 (31 %, dont 339 vérifiées par le robot) · dessin 8020 · sans visuel 0
+TOTAL : 11722 lieux · vraie photo 3681 (31 %, dont 339 vérifiées par le robot) · dessin 8041 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -12,7 +12,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Aix-en-Provence : 64 / 190 / 0  (sur 254, 25 % avec vraie photo)
   Colmar : 92 / 151 / 0  (sur 243, 38 % avec vraie photo)
   Bordeaux : 72 / 152 / 0  (sur 224, 32 % avec vraie photo)
-  Caen : 64 / 117 / 0  (sur 181, 35 % avec vraie photo)
+  Caen : 64 / 138 / 0  (sur 202, 32 % avec vraie photo)
   Mâcon : 72 / 104 / 0  (sur 176, 41 % avec vraie photo)
   Nice : 60 / 112 / 0  (sur 172, 35 % avec vraie photo)
   Charleville-Mézières : 48 / 111 / 0  (sur 159, 30 % avec vraie photo)
