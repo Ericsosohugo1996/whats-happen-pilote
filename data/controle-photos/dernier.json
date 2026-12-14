@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T07:17:53.025Z",
+ "genere": "2026-12-14T07:23:12.804Z",
  "ok": true,
  "total": {
   "lieux": 1807,
-  "vraiePhoto": 543,
-  "vraiePhotoVerifiee": 348,
+  "vraiePhoto": 544,
+  "vraiePhotoVerifiee": 349,
   "vraiePhotoOrigine": 195,
-  "dessin": 1264,
+  "dessin": 1263,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1500,10 +1500,10 @@
   "nice": {
    "nom": "Nice",
    "lieux": 77,
-   "vraiePhoto": 25,
-   "vraiePhotoVerifiee": 25,
+   "vraiePhoto": 26,
+   "vraiePhotoVerifiee": 26,
    "vraiePhotoOrigine": 0,
-   "dessin": 52,
+   "dessin": 51,
    "sansVisuel": 0,
    "parGroupe": {
     "Plages et baignade": {
@@ -1518,8 +1518,8 @@
     },
     "Monuments et musées": {
      "lieux": 18,
-     "vraiePhoto": 4,
-     "dessin": 14
+     "vraiePhoto": 5,
+     "dessin": 13
     },
     "Nature, parcs et points de vue": {
      "lieux": 8,

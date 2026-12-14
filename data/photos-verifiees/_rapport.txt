@@ -1,162 +1,100 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 07:13 UTC
-Ce passage : 39 avec vraie photo / 82 sans (sur 121)
+Photos vérifiées des lieux touristiques — 2026-12-14 07:18 UTC
+Ce passage : 26 avec vraie photo / 51 sans (sur 77)
 
-Marseille : 39 lieux touristiques avec vraie photo / 82 sans (sur 121)
-   · Places et lieux emblématiques : 25 avec vraie photo / 63 sans
-   · Monuments et musées : 12 avec vraie photo / 17 sans
-   · Plages et baignade : 2 avec vraie photo / 1 sans
-   · Nature, parcs et points de vue : 0 avec vraie photo / 1 sans
-   ✗ place Jules Guesde  [Places et lieux emblématiques]
-   ✗ place des Grands Carmes  [Places et lieux emblématiques]
-   ✗ place Notre-Dame du Mont  [Places et lieux emblématiques]
-   ✗ MuCEM  [Monuments et musées]
-   ✗ place de Rome  [Places et lieux emblématiques]
-   ✗ place des Treize-Cantons  [Places et lieux emblématiques]
-   ✗ place du 23 Janvier 1943  [Places et lieux emblématiques]
-   ✗ place Fontaine-Rouvière  [Places et lieux emblématiques]
-   ✗ place Gabriel-Péri  [Places et lieux emblématiques]
-   ✗ place Montyon  [Places et lieux emblématiques]
-   ✗ place Soghomon-Tehlirian  [Places et lieux emblématiques]
-   ✗ Calanques  [Monuments et musées]
-   ✗ Château Borély — Musées des Arts Décoratifs, de la Mode et de la Faïence  [Monuments et musées]
-   ✗ Fondation Monticelli  [Monuments et musées]
-   ✗ FRAC Provence-Alpes-Côte d'Azur  [Monuments et musées]
-   ✗ Le Moulin  [Monuments et musées]
-   ✗ MAAOA (Arts Africains, Océaniens, Amérindiens)  [Monuments et musées]
-   ✗ MAC — Musée d'Art Contemporain  [Monuments et musées]
-   ✗ MAMO — Cité Radieuse  [Monuments et musées]
-   ✗ Mémorial de la Marseillaise  [Monuments et musées]
-   ✓ plage des Catalans  [Plages et baignade]  ← OpenStreetMap → Wikidata Q42727222 → image
-   ✓ Anse de Maldormé  [Plages et baignade]  ← Catégorie Commons « Anse de Maldormé (Marseille) »
-   ✗ plages du Prado  [Plages et baignade]
-   ✓ Place Villeneuve-Bargemon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Villeneuve-Bargemon » → photo principale
-   ✓ place Jules-Verne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jules-Verne » → photo principale
-   ✗ place du Mazeau  [Places et lieux emblématiques]
-   ✗ place Victor-Gélu  [Places et lieux emblématiques]
-   ✗ place Daviel  [Places et lieux emblématiques]
-   ✗ place des Augustines  [Places et lieux emblématiques]
-   ✗ place Vivaux  [Places et lieux emblématiques]
-   ✓ place des Moulins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Moulins » → photo principale
-   ✗ place Marie Ange de la Pinta  [Places et lieux emblématiques]
-   ✗ place Jean-Claude-Izzo  [Places et lieux emblématiques]
-   ✗ place des Precheurs  [Places et lieux emblématiques]
-   ✗ place du Refuge  [Places et lieux emblématiques]
-   ✓ place de Lenche  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Lenche » → photo principale
-   ✓ place Sadi-Carnot  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sadi-Carnot » → photo principale
-   ✗ place Lorette  [Places et lieux emblématiques]
-   ✗ place des Pistoles  [Places et lieux emblématiques]
-   ✓ quai des Belges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Quai de la Fraternité » → photo principale
-   ✓ place aux Huiles  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place aux Huiles » → photo principale
-   ✓ place de l'Hôtel des Postes  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 33 m, nom vérifié)
-   ✗ place de la Major  [Places et lieux emblématiques]
-   ✗ place Roquebarbe  [Places et lieux emblématiques]
-   ✓ esplanade de la Tourette  [Places et lieux emblématiques]  ← Catégorie Commons « Esplanade de la Tourette (Marseille) »
-   ✗ place Château Joly  [Places et lieux emblématiques]
-   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Général-de-Gaulle (Marseille) » → photo principale
-   ✗ place des Hugolins  [Places et lieux emblématiques]
-   ✗ place Francis-Chirat  [Places et lieux emblématiques]
-   ✗ place Albert-Londres  [Places et lieux emblématiques]
-   ✗ place Ernest Reyer  [Places et lieux emblématiques]
-   ✗ place Pierre-Bertas  [Places et lieux emblématiques]
-   ✗ place du Terras  [Places et lieux emblématiques]
-   ✗ place Gilberto Bosques  [Places et lieux emblématiques]
-   ✗ place René Sarvil  [Places et lieux emblématiques]
-   ✓ place Saint-Victor  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 25 m, nom vérifié)
-   ✗ place Nelson Mandela  [Places et lieux emblématiques]
-   ✗ place Antoinette Fouque  [Places et lieux emblématiques]
-   ✓ place du Marché des Capucins  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Marché des Capucins (Marseille) »
-   ✓ place Joseph Étienne  [Places et lieux emblématiques]  ← Catégorie Commons « Place Joseph-Étienne (Marseille) »
-   ✓ place des Capucines  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Capucines » → photo principale
-   ✗ place Léon Jouhaux  [Places et lieux emblématiques]
-   ✓ place Estrangin-Pastré  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Estrangin-Pastré » → photo principale
-   ✗ place Félix Baret  [Places et lieux emblématiques]
-   ✗ place Marceau  [Places et lieux emblématiques]
-   ✗ place de la Joliette  [Places et lieux emblématiques]
-   ✗ place Bernard du Bois  [Places et lieux emblématiques]
-   ✗ place du Corps Consulaire  [Places et lieux emblématiques]
-   ✗ place Varian Fry  [Places et lieux emblématiques]
-   ✓ place du Lycée  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Lycée (Marseille) »
-   ✗ place des Marseillaises  [Places et lieux emblématiques]
-   ✓ place de la Préfecture  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q120837346 → image
-   ✗ place Auguste et François Carli  [Places et lieux emblématiques]
-   ✗ place d'Arvieux  [Places et lieux emblématiques]
-   ✓ place du Colonel-Édon  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Colonel-Édon (Marseille) »
-   ✗ place Victor-Hugo  [Places et lieux emblématiques]
-   ✗ place Dunoyer de Segonzac  [Places et lieux emblématiques]
-   ✗ place Léon Blum  [Places et lieux emblématiques]
-   ✗ place Paul-Cézanne  [Places et lieux emblématiques]
-   ✗ place du Quatre-Septembre  [Places et lieux emblématiques]
-   ✗ place Jean-Joseph Espercieux  [Places et lieux emblématiques]
-   ✓ square Stalingrad  [Places et lieux emblématiques]  ← Wikipédia (fr) « Square Stalingrad (Marseille) » → photo principale
-   ✗ place Alexandre-Labadié  [Places et lieux emblématiques]
-   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Jaurès (Marseille) » → photo principale
-   ✗ place Gantes  [Places et lieux emblématiques]
-   ✗ place Joséphine Roussel  [Places et lieux emblématiques]
-   ✓ place Henri Verneuil  [Places et lieux emblématiques]  ← Catégorie Commons « Place Henri Verneuil (Marseille) »
-   ✗ place de Venise  [Places et lieux emblématiques]
-   ✗ place Commandant Louis Godard  [Places et lieux emblématiques]
-   ✗ place Ginette Garcin  [Places et lieux emblématiques]
-   ✗ place Saint-Eugène  [Places et lieux emblématiques]
-   ✓ place Castellane  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Castellane » → photo principale
-   ✗ place des Pilotes  [Places et lieux emblématiques]
-   ✓ place de l'Église d'Endoume  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
-   ✗ place de l'Archange  [Places et lieux emblématiques]
-   ✗ place Louis Arzial  [Places et lieux emblématiques]
-   ✗ place Belle Vue  [Places et lieux emblématiques]
-   ✓ place Henri-Dunant  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Henri-Dunant » → photo principale
-   ✗ place Paul-Ricard  [Places et lieux emblématiques]
-   ✓ place Leverrier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110955737 → image
-   ✓ Palais du Pharo  [Monuments et musées]  ← Monument historique PA13000138 (base Mérimée) → photo libre de Commons
-   ✗ Parc Chanot  [Nature, parcs et points de vue]
-   ✗ MUCEM  [Monuments et musées]
-   ✗ Musée Cantini  [Monuments et musées]
-   ✓ Musée d'Histoire de Marseille  [Monuments et musées]  ← Wikipédia (en) « Marseille History Museum » → photo principale
-   ✓ Musée des Beaux-Arts de Marseille  [Monuments et musées]  ← Wikidata Q83013 (même nom, à 2.1 km du centre) → image
-   ✓ Muséum d'Histoire Naturelle de Marseille  [Monuments et musées]  ← Wikidata Q3330887 (même nom, à 2.2 km du centre) → image
-   ✓ Musée d'Archéologie Méditerranéenne  [Monuments et musées]  ← Wikidata Q1795927 (même nom, à 0.5 km du centre) → image
-   ✗ Regards de Provence  [Monuments et musées]
-   ✗ Préau des Accoules  [Monuments et musées]
-   ✓ Château de la Buzine  [Monuments et musées]  ← Monument historique PA13000014 (base Mérimée) → photo libre de Commons
-   ✓ Villa Méditerranée  [Monuments et musées]  ← Wikipédia (fr) « Villa Méditerranée » → photo principale
-   ✗ Musée du Savon de Marseille  [Monuments et musées]
-   ✓ Trésor de la Basilique Notre-Dame de la Garde  [Monuments et musées]  ← Wikipédia (en) « Notre-Dame de la Garde » → photo principale
-   ✗ Tour Panorama (MuCEM)  [Monuments et musées]
-   ✓ Musée de la Faïence  [Monuments et musées]  ← Wikidata Q199335 (même nom, à 7.0 km du centre) → image
-   ✓ Musée Grobet-Labadié  [Monuments et musées]  ← Monument historique PA13000102 (base Mérimée) → photo libre de Commons
-   ✓ Docks Village (galeries d'art)  [Monuments et musées]  ← Wikidata Q123268015 (à 330 m) → image
-   ✗ Vestiges du Port Antique  [Monuments et musées]
-   ✓ Notre-Dame de la Garde  [Monuments et musées]  ← Wikipédia (en) « Notre-Dame de la Garde » → photo principale
-   ✗ Vieux-Port  [Places et lieux emblématiques]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Le Moulin (liste du code, 43.2915,5.3665)
-     ? MAAOA (Arts Africains, Océaniens, Amérindiens) (liste du code, 43.2986,5.3736)
-     ? MAC — Musée d'Art Contemporain (liste du code, 43.268,5.391)
-     ? Château Borély — Musées des Arts Décoratifs, de la Mode et de la Faïence (liste du code, 43.267,5.372)
-     ? Regards de Provence (liste du code, 43.302,5.366)
-     ? Préau des Accoules (liste du code, 43.2985,5.373)
-     ? FRAC Provence-Alpes-Côte d'Azur (liste du code, 43.301,5.3665)
-     ? MAMO — Cité Radieuse (liste du code, 43.2755,5.3945)
-     ? Mémorial de la Marseillaise (liste du code, 43.304,5.3745)
-     ? Musée du Savon de Marseille (liste du code, 43.288,5.375)
-     ? Tour Panorama (MuCEM) (liste du code, 43.296,5.3635)
-     ? Vestiges du Port Antique (liste du code, 43.2978,5.3718)
-     ? Vieux-Port (fiche ville (code))
-     ? MuCEM (fiche ville (code))
-     ? Calanques (fiche ville (code))
-     ? Parc Chanot (liste du code, 43.2735,5.3925)
-     ? MUCEM (liste du code, 43.2955,5.362)
+Nice : 26 lieux touristiques avec vraie photo / 51 sans (sur 77)
+   · Monuments et musées : 5 avec vraie photo / 13 sans
+   · Plages et baignade : 9 avec vraie photo / 37 sans
+   · Nature, parcs et points de vue : 7 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 5 avec vraie photo / 0 sans
+   ✗ cathédrale Sainte-Marie du château de Nice  [Monuments et musées]
+   ✗ pont Napoléon-III  [Monuments et musées]
+   ✗ pont Neuf  [Monuments et musées]
+   ✓ phare de Nice  [Monuments et musées]  ← Wikipédia (fr) « Phare de Nice » → photo principale
+   ✗ pont des Anges  [Monuments et musées]
+   ✗ viaduc du Var  [Monuments et musées]
+   ✗ fontaine aux Dauphins  [Monuments et musées]
+   ✗ Neptune plage  [Plages et baignade]
+   ✗ parc du Vinaigrier  [Nature, parcs et points de vue]
+   ✗ plage de la Petite Afrique  [Plages et baignade]
+   ✗ pont de Saint-Isidore  [Monuments et musées]
+   ✗ viaduc de l'Oli  [Monuments et musées]
+   ✗ viaduc de la Banquière  [Monuments et musées]
+   ✗ viaduc de la Nuec  [Monuments et musées]
+   ✗ viaduc des Vignasses  [Monuments et musées]
+   ✗ viaduc du Paillon  [Monuments et musées]
+   ✗ viaduc du Vallon des Fleurs  [Monuments et musées]
+   ✗ bains de la plage  [Plages et baignade]
+   ✗ bambou plage  [Plages et baignade]
+   ✗ beau rivage  [Plages et baignade]
+   ✗ le lido  [Plages et baignade]
+   ✗ ruhl plage  [Plages et baignade]
+   ✗ plage du Galion  [Plages et baignade]
+   ✗ le sporting  [Plages et baignade]
+   ✗ plage du centenaire  [Plages et baignade]
+   ✗ opera plage  [Plages et baignade]
+   ✗ forum plage  [Plages et baignade]
+   ✗ plage des Ponchettes  [Plages et baignade]
+   ✗ le voilier plage  [Plages et baignade]
+   ✗ le florida plage  [Plages et baignade]
+   ✓ castel plage  [Plages et baignade]  ← OpenStreetMap → Wikidata Q107261260 → image
+   ✗ miami plage  [Plages et baignade]
+   ✗ plage sainte hélène  [Plages et baignade]
+   ✗ Coco beach  [Plages et baignade]
+   ✗ plage de Carras  [Plages et baignade]
+   ✗ plage de la Darse  [Plages et baignade]
+   ✓ plage des Marinières  [Plages et baignade]  ← Catégorie Commons « Plage des Marinières » (commune : Villefranche-sur-Mer)
+   ✗ plage de Grasseuil Espalmador  [Plages et baignade]
+   ✓ plage de Passable  [Plages et baignade]  ← Wikidata Q129211852 (à 0 m) → image
+   ✓ plage des Fourmis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322724 → image
+   ✗ plage Cros dei Pin  [Plages et baignade]
+   ✓ plage des Fosses  [Plages et baignade]  ← Wikimedia Commons (photo à 233 m, nom vérifié)
+   ✓ plage des Fossettes  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123052845 → image
+   ✓ plage de Paloma  [Plages et baignade]  ← OpenStreetMap → Wikidata Q53848443 → image
+   ✓ plage Paloma  [Plages et baignade]  ← Catégorie Commons « Coasts of Saint-Jean-Cap-Ferrat » (fichier au nom du lieu)
+   ✗ plage du Cousteau  [Plages et baignade]
+   ✗ plage de Lansberg  [Plages et baignade]
+   ✗ plage des Flots Bleus  [Plages et baignade]
+   ✗ plage de Beach Club  [Plages et baignade]
+   ✗ plage des Vespins  [Plages et baignade]
+   ✗ plage du Port  [Plages et baignade]
+   ✗ plage de l'Entrée du Port  [Plages et baignade]
+   ✗ plage de l'Église  [Plages et baignade]
+   ✗ plage de la Serre  [Plages et baignade]
+   ✓ plage de la Mala  [Plages et baignade]  ← OpenStreetMap → Wikidata Q99206280 → image
+   ✗ plage Mogador  [Plages et baignade]
+   ✗ plage du Grand Large  [Plages et baignade]
+   ✗ plage Neptune  [Plages et baignade]
+   ✗ plage du Tonneau  [Plages et baignade]
+   ✗ plage de Galets  [Plages et baignade]
+   ✗ plage de l'Hippodrome  [Plages et baignade]
+   ✓ place de la Croix de Marbre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111443601 → image
+   ✓ place Masséna  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Masséna » → photo principale
+   ✓ place Garibaldi  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Garibaldi » → photo principale
+   ✓ place Rossetti  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rossetti » → photo principale
+   ✓ port Lympia  [Places et lieux emblématiques]  ← Catégorie Commons « Harbour of Nice »
+   ✓ phare du cap Ferrat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Ferrat » → photo principale
+   ✓ jardin de la Légion d’Honneur  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q111305182 → image
+   ✓ parc d'Estienne-d'Orves  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental d'Estienne-d'Orves » → photo principale
+   ✓ jardins Ephrussi de Rothschild  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q123001226 → image
+   ✓ parc de la Grande Corniche  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental de la Grande Corniche » → photo principale
+   ✓ cascade de Gairaut  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q2940840 → image
+   ✓ grotte du Lazaret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte du Lazaret » → photo principale
+   ✓ pont Vieux  [Monuments et musées]  ← Catégorie Commons « Pont-Vieux (Nice) »
+   ✓ pont de la Manda  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Manda » → photo principale
+   ✓ fontaine du soleil  [Monuments et musées]  ← OpenStreetMap → Wikidata Q119557222 → image
+   ✓ fontaine des Tritons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tritons (Nice) » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    161 req · 0.5 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   5 req · 6.1 s · max 22.0 s · 0 délais · 1 erreurs · 0 évitées
-   sparql     113 req · 0.2 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
-   pop        8 req · 0.7 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       8 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   commons    235 req · 0.4 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 43.7 s · max 43.7 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     78 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 12 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        7 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpes       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpit       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
-   Marseille : 39 lieux avec vraie photo (mise à jour 2026-12-14)
+   Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)

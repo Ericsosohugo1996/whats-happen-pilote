@@ -1,77 +1,77 @@
 {
- "date": "2026-12-14T07:16:44.946Z",
+ "date": "2026-12-14T07:22:25.043Z",
  "delaiS": 10,
  "services": {
   "overpass": {
-   "requetes": 5,
-   "ms": 30488,
+   "requetes": 1,
+   "ms": 43722,
    "delaisDepasses": 0,
-   "erreurs": 1,
-   "maxMs": 21984,
+   "erreurs": 0,
+   "maxMs": 43722,
    "coupe": 0
   },
   "sparql": {
-   "requetes": 113,
-   "ms": 27653,
+   "requetes": 78,
+   "ms": 20002,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 2280,
-   "coupe": 0
-  },
-  "commons": {
-   "requetes": 161,
-   "ms": 77769,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 1515,
-   "coupe": 0
-  },
-  "wpfr": {
-   "requetes": 8,
-   "ms": 1032,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 156,
+   "maxMs": 1723,
    "coupe": 0
   },
   "pop": {
-   "requetes": 8,
-   "ms": 5618,
+   "requetes": 7,
+   "ms": 5051,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 1048,
+   "maxMs": 943,
+   "coupe": 0
+  },
+  "wpfr": {
+   "requetes": 14,
+   "ms": 1267,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 160,
+   "coupe": 0
+  },
+  "commons": {
+   "requetes": 235,
+   "ms": 102051,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1722,
    "coupe": 0
   },
   "wpen": {
    "requetes": 1,
-   "ms": 144,
+   "ms": 189,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 144,
-   "coupe": 0
-  },
-  "wpde": {
-   "requetes": 1,
-   "ms": 155,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 155,
-   "coupe": 0
-  },
-  "wpit": {
-   "requetes": 1,
-   "ms": 152,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 152,
+   "maxMs": 189,
    "coupe": 0
   },
   "wpes": {
    "requetes": 1,
-   "ms": 149,
+   "ms": 246,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 149,
+   "maxMs": 246,
+   "coupe": 0
+  },
+  "wpit": {
+   "requetes": 2,
+   "ms": 186,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 112,
+   "coupe": 0
+  },
+  "datatourisme": {
+   "requetes": 12,
+   "ms": 8459,
+   "delaisDepasses": 0,
+   "erreurs": 2,
+   "maxMs": 0,
    "coupe": 0
   }
  }
