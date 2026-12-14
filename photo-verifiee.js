@@ -88,7 +88,7 @@
   }
   function creditOf(v) {
     var s = [v.auteur, v.licence].filter(Boolean).join(", ");
-    var src = /mapillary/i.test(v.how || "") ? "Mapillary" : /datatourisme/i.test(v.how || "") ? "DATAtourisme" : "Wikimedia Commons";
+    var src = /mapillary/i.test(v.how || "") ? "Mapillary" : /datatourisme/i.test(v.how || "") ? "DATAtourisme" : /^idf:/.test(v.file || "") ? "Région Île-de-France" : "Wikimedia Commons";
     return "Photo : " + (s ? s + " · " : "") + src;
   }
 

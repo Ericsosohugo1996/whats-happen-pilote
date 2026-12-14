@@ -418,7 +418,9 @@ async function viaCommonsCategory(place, ent, tags, cityName) {
     const m = (/^File:/i.test(wc) && [0, wc]) || im.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i) || im.match(/^(File:.+)$/i);
     if (m) {
       const f = await commonsFile(decodeURIComponent(m[1]));
-      if (f && !badFile(f) && strictGate(f, place, true, "OSM")) return Object.assign(f, { how: "OpenStreetMap (photo du lieu sur Commons)" });
+      // le nom du lieu doit figurer dans le titre ou la description du fichier (règle du 14 déc. 2026)
+      if (f && !badFile(f) && !refused(f.file, place.title) && nameOk(place, cityName, f.file + " " + (f.objet || ""), { file: true }) && strictGate(f, place, true, "OSM")) return Object.assign(f, { how: "OpenStreetMap (photo du lieu sur Commons)" });
+      if (f) note("OpenStreetMap : photo « " + f.file + " » écartée (nom du lieu absent du titre et de la description, ou refusée)");
     }
   }
   return null;
@@ -645,6 +647,52 @@ function viaDatatourisme(place) {
   const r = DT[place.id.slice(9)];
   if (!r || !r.u) return null;
   return { u: r.u, page: "", auteur: r.s || "office de tourisme", licence: "DATAtourisme (Licence Ouverte)", licenceUrl: "https://www.etalab.gouv.fr/licence-ouverte-open-licence", how: "DATAtourisme", file: r.u };
+}
+// ---------- photothèque du patrimoine de la Région Île-de-France (Licence Ouverte 2.0) — 14 déc. 2026 ----------
+// Jeu de données « photos-patrimoine » (data.iledefrance.fr, aussi sur data.gouv.fr « Le patrimoine francilien en images »).
+// Les noms des champs sont lus dans le schéma du jeu de données au 1er appel (ils ne sont pas documentés de façon stable).
+// Une photo n'est gardée que si sa légende ou son titre porte le nom du lieu, prise à moins de 300 m, et pas un détail ni un plan.
+const IDF_API = "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/photos-patrimoine";
+let IDF = null;
+const enIdf = (c) => c && c.lat > 48.1 && c.lat < 49.25 && c.lng > 1.4 && c.lng < 3.6;
+async function idfSchema() {
+  if (IDF !== null) return IDF;
+  const j = await getJson(IDF_API, null, "idf", 1000).catch(() => null);
+  const f = (j && j.fields) || [];
+  const geo = f.find((x) => x.type === "geo_point_2d"), noms = (re) => f.filter((x) => re.test(x.name + " " + (x.label || ""))).map((x) => x.name);
+  IDF = geo ? { geo: geo.name, texte: noms(/titre|l.gende|legende|description|d.nomination|denomination|intitul|sujet|title|caption|appellation/i),
+    auteur: noms(/photograph|auteur|author|cr.dit|credit/i), image: f.filter((x) => x.type === "file").map((x) => x.name), tous: f.map((x) => x.name) } : false;
+  console.log("   Île-de-France (photothèque) : " + (IDF ? "champs " + JSON.stringify(IDF) : "schéma illisible, source mise de côté"));
+  return IDF;
+}
+function idfImage(rec, sc) {
+  for (const k of sc.image) { const v = rec[k]; if (v && v.url) return v.url; }
+  for (const k of sc.tous) { const v = rec[k]; if (typeof v === "string" && /^https?:\/\/\S+\.(jpe?g|png|webp)(\?|$)/i.test(v)) return v; }
+  return null;
+}
+async function viaIdf(place, city) {
+  if (place.lat == null || place.noGeo || !enIdf(city)) return null;
+  const sc = await idfSchema(); if (!sc) return null;
+  const q = IDF_API + "/records?limit=60&where=" + encodeURIComponent("within_distance(" + sc.geo + ", geom'POINT(" + place.lng + " " + place.lat + ")', 300m)");
+  const j = await getJson(q, null, "idf", 1000).catch(() => null);
+  const recs = (j && j.results) || [];
+  let best = null;
+  for (const rec of recs) {
+    const texte = sc.texte.map((k) => rec[k]).filter((v) => typeof v === "string").join(" — ");
+    if (!texte || !nameOk(place, city.name, texte, {})) continue;
+    if (/\b(detail|vitrail|vitraux|plan|dessin|carte|releve|coupe|elevation|tableau|statue|objet|mobilier|inscription|blason|serrure|chapiteau)\b/.test(R.fold(texte))) continue;
+    const u = idfImage(rec, sc); if (!u) continue;
+    const g = rec[sc.geo], d = g && g.lat != null ? haversineM(place.lat, place.lng, g.lat, g.lon) : 300;
+    const file = "idf:" + (rec.recordid || rec.id || rec[sc.tous[0]] || u.split("/").pop());
+    if (refused(file, place.title)) continue;
+    const sc2 = d - (/\b(vue d.ensemble|facade|exterieur|vue generale|entree)\b/.test(R.fold(texte)) ? 150 : 0);
+    if (!best || sc2 < best.sc) best = { sc: sc2, u, d: Math.round(d), file, texte, auteur: sc.auteur.map((k) => rec[k]).filter((v) => typeof v === "string" && v).join(", ") };
+  }
+  note("Île-de-France (photothèque) : " + recs.length + " photos à moins de 300 m, " + (best ? "retenue « " + best.texte.slice(0, 90) + " »" : "aucune au nom du lieu"));
+  if (!best) return null;
+  return { u: best.u, page: "https://phototheque-patrimoine.iledefrance.fr/", auteur: (best.auteur || "Région Île-de-France, Inventaire général du patrimoine culturel").slice(0, 80),
+    source: "Région Île-de-France", licence: "Licence Ouverte 2.0", licenceUrl: "https://www.etalab.gouv.fr/licence-ouverte-open-licence", file: best.file, d: best.d,
+    how: "Photothèque du patrimoine de la Région Île-de-France : « " + best.texte.slice(0, 120) + " » à " + best.d + " m" };
 }
 async function viaMapillary(place) {
   const tok = process.env.MAPILLARY_TOKEN; if (!tok || place.approx || place.noGeo) return null;
@@ -891,6 +939,50 @@ function groupOf(p) {
   if (/^(parc|forêt|belvédère|cascade|grotte|falaise|gorges|sommet|sentier)$/.test(k) || /\b(jardin|parc|foret|bois|belvedere|point de vue|cascade|grotte|falaise|gorges?|sentier|cap|mont|pointe)\b/.test(t)) return "Nature, parcs et points de vue";
   return "Monuments et musées";
 }
+// ---------- OpenStreetMap autour de la ville (14 déc. 2026) ----------
+// Beaucoup de lieux Whazup (fiches des robots, lieux du code) n'ont pas d'identifiant OpenStreetMap. On cherche dans OSM l'objet
+// du même nom, tout près, et on lit ses étiquettes « wikidata », « wikimedia_commons » et « image » : elles mènent à la photo ou à la
+// catégorie Commons du lieu. La photo passe ensuite les mêmes contrôles qu'avant (nom du lieu dans le titre ou la description).
+const OSM_STOP = new Set(["le", "la", "les", "de", "du", "des", "et", "au", "aux", "en", "sur", "l", "d", "the", "of"]);
+const osmMots = (s) => R.fold(s).replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !OSM_STOP.has(w));
+function memeNom(a, b) {
+  if (R.fold(a) === R.fold(b)) return true;
+  const x = osmMots(a), y = osmMots(b); if (!x.length || !y.length) return false;
+  const court = x.length <= y.length ? x : y, long = court === x ? y : x;
+  if (!court.every((w) => long.includes(w))) return false;
+  return court.length >= 2 || (court[0].length >= 5 && long.length <= 2);
+}
+async function osmAutour(city, places) {
+  let r0 = 1500; for (const p of places) if (p.lat != null) r0 = Math.max(r0, haversineM(city.lat, city.lng, p.lat, p.lng) + 600);
+  const rayon = Math.min(Math.round(r0), 20000);
+  const j = await overpassQuery('[out:json][timeout:120];nwr["name"][~"^(wikidata|wikimedia_commons|image)$"~"."](around:' + rayon + "," + city.lat + "," + city.lng + ");out tags center;");
+  if (!j) return null;
+  const list = [], byId = {};
+  for (const el of j.elements || []) {
+    const t = el.tags || {}, lat = el.lat != null ? el.lat : el.center && el.center.lat, lng = el.lon != null ? el.lon : el.center && el.center.lon;
+    if (lat == null || !t.name) continue;
+    const o = { id: el.type + "/" + el.id, name: t["name:fr"] || t.name, tags: t, lat, lng };
+    list.push(o); byId["ess-" + el.type + "-" + el.id] = o;
+  }
+  return { list, byId, rayon };
+}
+function osmPareil(p, osm) {
+  if (!osm) return null;
+  if (/^ess-/.test(p.id)) return osm.byId[p.id] || null;   // lieu essentiel : c'est déjà un objet OSM, on relit ses étiquettes complètes
+  let best = null;
+  for (const o of osm.list) {
+    const exact = R.fold(o.name) === R.fold(p.title) || (o.tags.name && R.fold(o.tags.name) === R.fold(p.title));
+    const d = haversineM(p.lat, p.lng, o.lat, o.lng); if (d > (exact || R.isLarge(p.title) ? 600 : 250)) continue;
+    if (!exact && !memeNom(o.name, p.title) && !(o.tags.name && memeNom(o.tags.name, p.title))) continue;
+    const sc = d - (o.tags.wikimedia_commons || o.tags.image ? 100 : 0) - (exact ? 200 : 0);
+    if (!best || sc < best.sc) best = Object.assign({ d: Math.round(d), sc }, o);
+  }
+  return best;
+}
+// ---------- lieux prioritaires (les plus connus d'abord) : photos-priorite.json, écrit à la main ----------
+let PRIO = null;
+function prioDe(key) { if (PRIO === null) { try { PRIO = JSON.parse(fs.readFileSync("photos-priorite.json", "utf8")); } catch (e) { PRIO = {}; } } return { v: String(PRIO._version || ""), ids: (PRIO.villes && PRIO.villes[key]) || [] }; }
+
 // ---------- une ville ----------
 async function doCity(key, city) {
   const file = path.join(OUT_DIR, key + ".json");
@@ -901,25 +993,40 @@ async function doCity(key, city) {
   const ess = await essentials(key, city, base);
   // priorité : plages, places et lieux emblématiques, puis tous les autres lieux touristiques (même niveau entre eux)
   const all = ess.list.concat(base);
-  const seen = new Set(), places = all.filter((p) => R.isTourist(p) && !seen.has(p.id) && seen.add(p.id));
+  const seen = new Set(), places0 = all.filter((p) => R.isTourist(p) && !seen.has(p.id) && seen.add(p.id));
+  // les lieux prioritaires (les plus connus, sans photo) passent en premier, un par un, dans l'ordre de la liste
+  const prio = prioDe(key), rang = {}; prio.ids.forEach((id, i) => { rang[id] = i; });
+  const places = places0.filter((p) => p.id in rang).sort((a, b) => rang[a.id] - rang[b.id]).concat(places0.filter((p) => !(p.id in rang)));
+  const prioVu = Object.assign({}, old.prioVu || {});
   const tags0 = await osmTags(places.filter((p) => !old.items[p.id] && !/^ess-/.test(p.id)));
   const osmDown = tags0 === null;
   const tags = Object.assign({}, tags0 || {}, ess.tags);
+  // OpenStreetMap autour : étiquettes wikidata / wikimedia_commons / image des lieux encore sans photo (même nom, tout près)
+  const sansOsm = places.filter((p) => !items[p.id] && p.lat != null && !p.noGeo && !p.approx && !/^osm-place-/.test(p.id) && !(tags[p.id] && (tags[p.id].wikimedia_commons || tags[p.id].image)));
+  const OSM_LIEN = {};
+  if (sansOsm.length && !TIME_UP()) {
+    const osm = await osmAutour(city, sansOsm); let n = 0;
+    for (const p of sansOsm) { const m = osmPareil(p, osm); if (!m) continue; n++; OSM_LIEN[p.id] = m; tags[p.id] = Object.assign({}, m.tags, tags[p.id] && tags[p.id].wikidata ? { wikidata: tags[p.id].wikidata } : {}); }
+    console.log("   OpenStreetMap autour (" + (osm ? Math.round(osm.rayon / 100) / 10 + " km" : "pas de réponse") + ") : " + (osm ? osm.list.length : 0) + " objets avec wikidata / wikimedia_commons / image ; " + n + " lieux sans photo reconnus sur " + sansOsm.length);
+  }
   const items = Object.assign({}, old.items), miss = Object.assign({}, old.miss);
-  for (const [id, it] of Object.entries(items)) if (it && it.file && (/^(datatourisme|mapillary):/.test(it.file) ? (refused(it.file, it.titre) || (/^datatourisme:/.test(it.file) && HEBERGEMENT.test(R.fold(String(it.how || "").replace(/^[^«]*«|».*$/g, ""))) && !HEBERGEMENT.test(R.fold(it.titre)))) : (refused(it.file, it.titre) || artFile({ file: it.file }) ||
+  for (const [id, it] of Object.entries(items)) if (it && it.file && (/^(datatourisme|mapillary|idf):/.test(it.file) ? (refused(it.file, it.titre) || (/^datatourisme:/.test(it.file) && HEBERGEMENT.test(R.fold(String(it.how || "").replace(/^[^«]*«|».*$/g, ""))) && !HEBERGEMENT.test(R.fold(it.titre)))) : (refused(it.file, it.titre) || artFile({ file: it.file }) ||
       (/\(commune : |\(fichier au nom du lieu\)/.test(it.how || "") && !nameInFile({ file: it.file }, { title: it.titre }, city.name) && !FACADE.test(R.fold(it.file)))))) { console.log("   photo retirée (contrôle humain) : " + it.titre + " ← « " + it.file + " »"); delete items[id]; delete miss[id]; }
   let reessaye = old.reessaye || "";
   if (REESSAYER && reessaye !== REESSAYER) { console.log("   " + city.name + " : " + Object.keys(miss).length + " lieux sans photo réessayés avec les nouvelles sources (" + REESSAYER + ")"); for (const k of Object.keys(miss)) delete miss[k]; reessaye = REESSAYER; }
   let tried = 0, stopped = false; const doubt = Object.assign({}, old.douteux || {}), essais = Object.assign({}, old.essais || {});
   for (const p of places) {
     if (items[p.id]) continue;
-    if (miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS) continue;
+    const prioNeuf = p.id in rang && prioVu[p.id] !== prio.v;   // lieu prioritaire pas encore essayé avec cette liste : essayé même s'il était « sans photo »
+    if (miss[p.id] && !prioNeuf && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS) continue;
+    if (prioNeuf) { prioVu[p.id] = prio.v; console.log("   ★ lieu prioritaire n° " + (rang[p.id] + 1) + " : " + p.title); }
     if (TIME_UP()) { stopped = true; break; }
     tried++;
     let r = null; LOG = []; WD_DOWN = false; const t0 = Date.now();
     try {
       const large = R.isLarge(p.title) || p.approx, tg = tags && tags[p.id];
       // 1re étape : reconnaître le lieu
+      if (OSM_LIEN[p.id]) note("OpenStreetMap : objet « " + OSM_LIEN[p.id].name + " » (" + OSM_LIEN[p.id].id + ") à " + OSM_LIEN[p.id].d + " m" + ["wikidata", "wikimedia_commons", "image"].filter((k) => tg && tg[k]).map((k) => ", " + k + " = " + String(tg[k]).slice(0, 80)).join(""));
       let ent = await entityFromOsm(p, tg);
       if (!ent && (p.approx || p.noGeo)) ent = await entityByName(p, city);
       if (!ent && !p.noGeo) ent = await entityAround(p, city.name, p.approx ? 0.5 : large ? 0.3 : 0.15);
@@ -952,6 +1059,7 @@ async function doCity(key, city) {
         if (!r) r = await viaWikipedia(p, ent, city.name, ["de", "it", "es"]);
       }
       if (r && refused(r.file, p.title)) { note("photo refusée au contrôle humain : « " + r.file + " »"); r = null; }
+      if (!r) r = await viaIdf(p, city);
       if (!r && !p.noGeo) r = await viaMapillary(p);
       if (r && refused(r.file, p.title)) { note("photo refusée au contrôle humain : « " + r.file + " »"); r = null; }
       if (r && pop && !r.merimee) r.merimee = pop.ref;
@@ -983,7 +1091,7 @@ async function doCity(key, city) {
   const found = places.filter((p) => items[p.id]).length;
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const id of Object.keys(doubt)) if (items[id] || !places.some((p) => p.id === id)) delete doubt[id];
-  fs.writeFileSync(file, JSON.stringify({ _v: 2, ville: city.name, maj: TODAY, items, miss, douteux: doubt, essais, reessaye }, null, 1));
+  fs.writeFileSync(file, JSON.stringify({ _v: 2, ville: city.name, maj: TODAY, items, miss, douteux: doubt, essais, reessaye, prioVu }, null, 1));
   const groups = {};
   for (const p of places) { const g = groupOf(p); groups[g] = groups[g] || [0, 0]; groups[g][items[p.id] ? 0 : 1]++; }
   const left = places.filter((p) => !items[p.id] && !(miss[p.id] && (Date.now() - Date.parse(miss[p.id])) / 86400000 < RETRY_DAYS)).length;
