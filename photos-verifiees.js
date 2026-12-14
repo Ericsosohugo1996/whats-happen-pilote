@@ -1156,9 +1156,19 @@ if (require.main === module) (async () => {
     try { for (const f of fs.readdirSync("data/places")) if (f.endsWith(".json")) withPlaces.add(f.slice(0, -5)); } catch (e) {}
     order = Object.keys(cities).filter((k) => withPlaces.has(k)).sort();
   }
-  const etatFile = path.join(OUT_DIR, "_etat.json"), liste = order.join(",");
+  const etatFile = path.join(OUT_DIR, process.env.VILLES ? "_etat-manuel.json" : "_etat.json");   // un passage à la main (VILLES) ne dérange pas le tour national
   let st = {}; try { st = JSON.parse(fs.readFileSync(etatFile, "utf8")); } catch (e) {}
-  if (st.liste !== liste) st = { liste, prochain: 0, enCours: null, tours: 0 };
+  if (!process.env.VILLES) {
+    // TOUR NATIONAL (14 déc. 2026) : grandes villes d'abord (nombre de lieux connus), ordre FIGÉ pour tout le tour
+    // (les listes des autres robots bougent chaque jour : on ne recommence pas à zéro pour autant) ; une ville
+    // apparue en cours de tour passe à la fin. Nouvel ordre calculé seulement au début du tour suivant.
+    const taille = {}; for (const p of CODE.concat(LANDMARKS)) taille[p.city] = (taille[p.city] || 0) + 1;
+    for (const k of order) { try { taille[k] = (taille[k] || 0) + JSON.parse(fs.readFileSync(path.join("data/places", k + ".json"), "utf8")).length; } catch (e) {} }
+    const parTaille = order.slice().sort((a, b) => (taille[b] || 0) - (taille[a] || 0) || a.localeCompare(b));
+    if (st.mode !== "national" || !Array.isArray(st.ordre) || (st.prochain === 0 && !st.enCours && st.debutTour !== TODAY)) st = { mode: "national", ordre: parTaille, prochain: 0, enCours: null, tours: st.mode === "national" ? st.tours || 0 : 0, essEssais: st.essEssais || {}, debutTour: TODAY };
+    st.ordre = st.ordre.filter((k) => cities[k]).concat(parTaille.filter((k) => !st.ordre.includes(k)));
+    order = st.ordre; st.liste = order.join(",");
+  } else if (st.liste !== order.join(",")) st = { liste: order.join(","), prochain: 0, enCours: null, tours: 0 };
   const keys = [];
   if (st.enCours && order.includes(st.enCours)) keys.push(st.enCours);
   for (let i = 0; keys.length < LOT && i < order.length; i++) { const k = order[(st.prochain + i) % order.length]; if (!keys.includes(k)) keys.push(k); }
@@ -1173,6 +1183,7 @@ if (require.main === module) (async () => {
     if (r.complete && r.essMissing && (st.essEssais[k] || 0) < 2) { st.essEssais[k] = (st.essEssais[k] || 0) + 1; r.complete = false; r.left = r.left || 0; console.log("   " + r.name + " : liste OpenStreetMap incomplète, la ville est gardée pour le prochain passage"); }
     else if (!r.essMissing) delete st.essEssais[k];
     if (r.complete) {
+      (st.faites = st.faites || {})[k] = new Date().toISOString();   // date de fin de la ville (lots à contrôler à l'œil)
       if (st.enCours === k) st.enCours = null;
       if (order[st.prochain % order.length] === k) { st.prochain = (st.prochain + 1) % order.length; if (st.prochain === 0) st.tours = (st.tours || 0) + 1; }
     }

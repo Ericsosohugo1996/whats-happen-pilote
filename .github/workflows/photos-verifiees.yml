@@ -17,10 +17,14 @@ on:
         description: "Mot libre (ex. sources-v3) : réessaie une fois les lieux sans photo avec les nouvelles sources"
         required: false
         default: ""
-  # Toute la France, une ville par passage, 4 passages par jour (139 villes : un tour complet en 5 semaines environ,
-  # puis le robot recommence et réessaie les lieux encore sans photo). L'horaire ne s'applique que sur la branche principale.
+  # TOUR NATIONAL (14 déc. 2026) : toutes les villes l'une après l'autre, grandes villes d'abord. Chaque heure, un passage
+  # travaille 45 minutes au plus : une ville après l'autre, une pause de 2 minutes entre deux villes (pour ne pas être
+  # bloqué par Wikimedia), et l'avancement est enregistré après CHAQUE ville. Si un passage est interrompu, le suivant
+  # reprend là où il s'est arrêté (data/photos-verifiees/_etat.json). Tour terminé : le robot recommence.
+  # Les photos trouvées ne s'affichent qu'après contrôle à l'œil (photos-controlees/<ville>.json).
+  # L'horaire ne s'applique que sur la branche principale.
   schedule:
-    - cron: "17 1,7,13,19 * * *"
+    - cron: "23 * * * *"
 
 permissions:
   contents: write
@@ -32,7 +36,7 @@ concurrency:
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,32 +46,41 @@ jobs:
         with:
           node-version: 20
 
-      - name: Chercher les photos vérifiées
+      - name: Chercher les photos vérifiées, ville après ville
         env:
-          # sans ville indiquée (passage prévu) : la ville suivante de toute la France
+          # ville(s) indiquée(s) à la main : seulement celles-là ; sinon (passage prévu) : le tour national
           VILLES: ${{ inputs.villes }}
           REESSAYER: ${{ inputs.reessayer }}
           DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
-          # une ville par passage, 20 minutes au plus, délai de 10 s par requête ; reprise là où le passage précédent s'est arrêté
           LOT: ${{ inputs.lot || '1' }}
           DUREE_MAX_MIN: "20"
           DELAI_S: "10"
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
-        run: node photos-verifiees.js
-
-      - name: Contrôle des photos (décomptes et alertes)
-        run: node controle-photos.js
-        continue-on-error: true
-
-      - name: Enregistrer
+          BUDGET_MIN: "45"
+          PAUSE_S: "120"
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"
-          for d in data/photos-verifiees data/lieux-essentiels data/controle-photos; do if [ -d "$d" ]; then git add "$d"; fi; done
-          if git diff --cached --quiet; then
-            echo "Rien de nouveau à enregistrer"
-          else
-            git commit -m "Photos vérifiées des lieux touristiques (automatique)"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          debut=$(date +%s); n=0
+          enregistrer() {
+            for d in data/photos-verifiees data/lieux-essentiels data/controle-photos; do if [ -d "$d" ]; then git add "$d"; fi; done
+            if git diff --cached --quiet; then echo "Rien de nouveau à enregistrer"; return 0; fi
+            git commit -q -m "Photos vérifiées des lieux touristiques (automatique)"
+            for i in 1 2 3 4; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && return 0; sleep $((i * 15)); done
+            echo "::warning::enregistrement impossible, repris au passage suivant"
+          }
+          while :; do
+            n=$((n + 1)); echo "::group::Ville n° $n"
+            # temps restant pour cette ville (une ville longue est coupée puis reprise à la ville suivante du passage)
+            reste=$(( BUDGET_MIN - ( $(date +%s) - debut ) / 60 ))
+            if [ "$reste" -gt 20 ]; then reste=20; fi
+            DUREE_MAX_MIN=$reste node photos-verifiees.js || echo "::warning::passage de la ville en erreur, on continue"
+            node controle-photos.js || true
+            echo "::endgroup::"
+            enregistrer
+            # une ville indiquée à la main : un seul tour de boucle
+            if [ -n "$VILLES" ]; then break; fi
+            ecoule=$(( ( $(date +%s) - debut ) / 60 ))
+            if [ $(( ecoule + PAUSE_S / 60 + 8 )) -ge "$BUDGET_MIN" ]; then echo "Fin du passage après $n ville(s) ($ecoule min)"; break; fi
+            sleep "$PAUSE_S"
+          done

@@ -60,8 +60,15 @@
   function loadVer(city, f) {
     if (!city) return Promise.resolve();
     if (verP[city]) return verP[city];
-    verP[city] = f("/data/photos-verifiees/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }).then(function (d) { VER[city] = (d && d.items) || {}; });
+    // CONTRÔLE HUMAIN (14 déc. 2026) : une photo trouvée par le robot ne s'affiche que si elle a été contrôlée à l'œil
+    // (photos-controlees/<ville>.json : { valide: { id: fichier } }) ; sinon le lieu garde son dessin Whazup.
+    var get = function (u) { return f(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    verP[city] = Promise.all([get("/data/photos-verifiees/" + encodeURIComponent(city) + ".json"), get("/photos-controlees/" + encodeURIComponent(city) + ".json")])
+      .then(function (x) {
+        var items = (x[0] && x[0].items) || {}, ok = (x[1] && x[1].valide) || {}, out = {};
+        Object.keys(items).forEach(function (id) { var v = items[id]; if (v && v.u && v.file && ok[id] === v.file) out[id] = v; });
+        VER[city] = out;
+      });
     return verP[city];
   }
   // ---- lieux essentiels (plages, places, ports, parcs, sites naturels…) collectés par le même robot ----

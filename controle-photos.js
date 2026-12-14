@@ -58,7 +58,10 @@ function codePlaces() {
   const villes = {}, byUrl = {}, verifiedUrls = [];
   const T = { lieux: 0, vraiePhoto: 0, vraiePhotoVerifiee: 0, vraiePhotoOrigine: 0, dessin: 0, sansVisuel: 0 };
   for (const k of [...keys].filter((k) => cities[k]).sort()) {
-    const ver = readJson(path.join("data/photos-verifiees", k + ".json"), {}).items || {};
+    // seules les photos contrôlées à l'œil s'affichent (photos-controlees/<ville>.json) : seules elles comptent comme vraies photos
+    const trouvees = readJson(path.join("data/photos-verifiees", k + ".json"), {}).items || {}, okH = readJson(path.join("photos-controlees", k + ".json"), {}).valide || {};
+    const ver = {}; let aControler = 0;
+    for (const [id, it] of Object.entries(trouvees)) { if (!it || !it.u) continue; if (okH[id] === it.file) ver[id] = it; else aControler++; }
     const base = [].concat(readJson(path.join("data/places", k + ".json"), []), code.filter((p) => p.city === k), lm.filter((p) => p.city === k));
     // lieu essentiel qui double un lieu déjà connu (même règle que l'affichage, photo-verifiee.js) : pas compté deux fois
     const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2), y = Math.sin((b.lng - a.lng) * r / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a.lat * r) * Math.cos(b.lat * r) * y * y)); };
@@ -66,7 +69,7 @@ function codePlaces() {
     const all = base.concat(readJson(path.join("data/lieux-essentiels", k + ".json"), []).filter((e) => e && e.title && !dbl(e)));
     const seen = new Set(), places = all.filter((p) => p && p.isPlace && p.title && R.isTourist(p) && !seen.has(p.id) && seen.add(p.id));
     if (!places.length) continue;
-    const v = { nom: cities[k].name, lieux: places.length, vraiePhoto: 0, vraiePhotoVerifiee: 0, vraiePhotoOrigine: 0, dessin: 0, sansVisuel: 0, parGroupe: {} };
+    const v = { nom: cities[k].name, lieux: places.length, aControler, vraiePhoto: 0, vraiePhotoVerifiee: 0, vraiePhotoOrigine: 0, dessin: 0, sansVisuel: 0, parGroupe: {} };
     for (const p of places) {
       const g = PV.groupOf(p); v.parGroupe[g] = v.parGroupe[g] || { lieux: 0, vraiePhoto: 0, dessin: 0 }; v.parGroupe[g].lieux++;
       let u = "", kind = "dessin";
