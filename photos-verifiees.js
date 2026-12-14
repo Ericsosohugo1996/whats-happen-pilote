@@ -569,6 +569,7 @@ async function viaDatatourismeApi(place, key, city) {
     if (!(same || (pw.length && h >= Math.min(2, pw.length) && (pw.length > 1 || typeHit(place.title, cw))))) continue;
     // fiche d'hébergement ou de restaurant qui porte le nom du lieu (« B&B Hôtel Marseille Parc Chanot ») : ce n'est pas le lieu
     if (HEBERGEMENT.test(R.fold(x.n)) && !HEBERGEMENT.test(R.fold(place.title))) continue;
+    if (refused("datatourisme:" + String(x.u).split("/").pop(), place.title)) continue;   // photo refusée au contrôle humain
     if (!best || d < best.d) best = { x, d };
   }
   if (!best) { note("DATAtourisme : aucune fiche au même nom à moins de " + max + " m (" + rows.length + " fiches autour)"); return null; }
@@ -881,7 +882,11 @@ function strictGate(f, place, evidence, src) {
 // groupe de lieu pour les décomptes
 function groupOf(p) {
   const t = R.fold(p.title), k = p.essentiel || "";
-  if (k === "plage" || k === "lac" || /\b(plage|crique|calanque|anse|baignade|lac)\b/.test(t)) return "Plages et baignade";
+  // « Plages et baignade » : seulement les lieux où l'on se baigne (14 déc. 2026, demande d'Eric). Les lacs, étangs, bassins et
+  // réservoirs (lac Dziani, réservoirs de Montmartre ou de Montsouris, lac du parc de Bercy…) vont dans « Nature, parcs et points de vue »,
+  // sauf si leur nom annonce une baignade.
+  if (k === "plage" || /\b(plage|crique|calanque|anse|baignade|lido)\b/.test(t)) return "Plages et baignade";
+  if (k === "lac" || /\b(lac|etang|bassin|reservoirs?|lagune)\b/.test(t)) return "Nature, parcs et points de vue";
   if (/^(place|port|front de mer|halles|quai|rue|quartier)$/.test(k) || /\b(place|parvis|esplanade|vieux[- ]port|front de mer|halles?|quai|mairie|hotel de ville)\b/.test(t)) return "Places et lieux emblématiques";
   if (/^(parc|forêt|belvédère|cascade|grotte|falaise|gorges|sommet|sentier)$/.test(k) || /\b(jardin|parc|foret|bois|belvedere|point de vue|cascade|grotte|falaise|gorges?|sentier|cap|mont|pointe)\b/.test(t)) return "Nature, parcs et points de vue";
   return "Monuments et musées";
@@ -946,7 +951,9 @@ async function doCity(key, city) {
         if (!r) r = await viaCommuneCategories(p, city.name);
         if (!r) r = await viaWikipedia(p, ent, city.name, ["de", "it", "es"]);
       }
+      if (r && refused(r.file, p.title)) { note("photo refusée au contrôle humain : « " + r.file + " »"); r = null; }
       if (!r && !p.noGeo) r = await viaMapillary(p);
+      if (r && refused(r.file, p.title)) { note("photo refusée au contrôle humain : « " + r.file + " »"); r = null; }
       if (r && pop && !r.merimee) r.merimee = pop.ref;
       // nom reconnu nulle part (ni Wikidata, ni Mérimée, ni photo au même nom) : à signaler, sans photo
       if (!ent && !pop && !r && !/^(dt-place|ess)-/.test(p.id) && !WD_DOWN) doubt[p.id] = { titre: p.title, source: /^osm-place-/.test(p.id) ? "OpenStreetMap seulement" : p.noGeo ? "fiche ville (code)" : "liste du code", lat: p.lat, lng: p.lng };
@@ -958,6 +965,8 @@ async function doCity(key, city) {
     else { essais[p.id] = (essais[p.id] || 0) + 1; if (essais[p.id] >= 3) { miss[p.id] = TODAY; delete essais[p.id]; } }   // service en panne : réessayé 2 fois, pas plus
     if (r) r.groupe = groupOf(p);
   }
+  { const byId = {}; for (const p of places) byId[p.id] = p;   // groupe recalculé pour toutes les photos (règle du 14 déc. 2026)
+    for (const [id, it] of Object.entries(items)) if (it && byId[id]) it.groupe = groupOf(byId[id]); }
   // contrôle : une même photo pour deux lieux différents → on la garde seulement pour le même site
   const byFile = {};
   for (const id of Object.keys(items)) (byFile[items[id].file] = byFile[items[id].file] || []).push(id);
