@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 11:01 UTC
-Ce passage : 222 avec vraie photo / 118 sans (sur 340)
+Photos vérifiées des lieux touristiques — 2026-12-14 14:41 UTC
+Ce passage : 227 avec vraie photo / 113 sans (sur 340)
 
-Marseille : 222 lieux touristiques avec vraie photo / 118 sans (sur 340) · 1 photo(s) en double retirée(s)
+Marseille : 227 lieux touristiques avec vraie photo / 113 sans (sur 340)
    · Places et lieux emblématiques : 26 avec vraie photo / 64 sans
-   · Monuments et musées : 188 avec vraie photo / 47 sans
+   · Monuments et musées : 193 avec vraie photo / 42 sans
    · Plages et baignade : 3 avec vraie photo / 1 sans
    · Nature, parcs et points de vue : 5 avec vraie photo / 6 sans
    ✗ place Jules Guesde  [Places et lieux emblématiques]
@@ -223,7 +223,7 @@ Marseille : 222 lieux touristiques avec vraie photo / 118 sans (sur 340) · 1 ph
    ✓ Au Moulin Bleu  [Monuments et musées]  ← DATAtourisme : fiche « Au Moulin Bleu » à 0 m (Maison du Tourisme d'Allauch)
    ✓ Eglise Saint-Joseph  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Joseph de Marseille » → photo principale
    ✓ Eglise de Tour Sainte  [Monuments et musées]  ← Wikidata Q116508856 (à 23 m) → image
-   ✗ Fortin de Corbières  [Monuments et musées]
+   ✓ Fortin de Corbières  [Monuments et musées]  ← DATAtourisme : fiche « Fortin de Corbières » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✓ Fort Saint-Jean  [Monuments et musées]  ← Monument historique PA00081344 (base Mérimée) → photo libre de Commons
    ✓ Palais des Sports  [Monuments et musées]  ← Wikipédia (fr) « Palais des sports de Marseille » → photo principale
    ✓ Archange Théâtre  [Monuments et musées]  ← DATAtourisme : fiche « Archange Théâtre » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
@@ -233,7 +233,7 @@ Marseille : 222 lieux touristiques avec vraie photo / 118 sans (sur 340) · 1 ph
    ✓ Palais Daviel  [Monuments et musées]  ← Monument historique PA00081348 (base Mérimée) → photo libre de Commons
    ✓ Résidence Château Gombert  [Monuments et musées]  ← DATAtourisme : fiche « Résidence Château Gombert » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✗ Le Moulin  [Monuments et musées]
-   ✗ Musée des Docks romains  [Monuments et musées]
+   ✓ Musée des Docks romains  [Monuments et musées]  ← Monument historique PA00081335 (base Mérimée) → photo libre de Commons
    ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikidata Q60386608 (à 53 m) → image
    ✗ Parc Jean Moulin  [Nature, parcs et points de vue]
    ✓ Théâtre Strapontin  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Strapontin » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
@@ -242,7 +242,7 @@ Marseille : 222 lieux touristiques avec vraie photo / 118 sans (sur 340) · 1 ph
    ✓ Théâtre des Calanques  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre des Calanques » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✓ Moulin des Amis de la Picholine  [Monuments et musées]  ← DATAtourisme : fiche « Moulin des Amis de la Picholine » à 0 m (Office de Tourisme du Pays d’Aubagne et de l’Étoile)
    ✓ Foyer chrétien le Phare  [Monuments et musées]  ← DATAtourisme : fiche « Foyer chrétien le Phare » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Eglise  Saint-Pierre  [Monuments et musées]
+   ✓ Eglise  Saint-Pierre  [Monuments et musées]  ← Wikidata Q60391395 (à 16 m) → image
    ✓ Eglise de l'Estaque  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-ès-Liens de l'Estaque » → photo principale
    ✓ Les Vignerons de Roquefort la Bédoule  [Monuments et musées]  ← Catégorie Commons « Buildings in Roquefort-la-Bédoule » (commune : Roquefort-la-Bédoule)
    ✗ Direction de la Culture et du Patrimoine / Pôle Spectacle Vivant  [Monuments et musées]
@@ -282,7 +282,7 @@ Marseille : 222 lieux touristiques avec vraie photo / 118 sans (sur 340) · 1 ph
    ✗ La Châteaude  [Monuments et musées]
    ✓ Les Caves de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Les Caves de l'Abbaye » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✓ Musée-boutique de l'OM  [Monuments et musées]  ← DATAtourisme : fiche « Musée-boutique de l'OM » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ La Citadelle de Marseille  [Monuments et musées]
+   ✓ La Citadelle de Marseille  [Monuments et musées]  ← DATAtourisme : fiche « La Citadelle de Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✗ Le Moulin à Huile - Patrice Jarque  [Monuments et musées]
    ✗ Chapelle Notre-Dame des neiges de Beaudinard  [Monuments et musées]
    ✓ Résidence Cassis Château  [Monuments et musées]  ← Wikipédia (fr) « Château de Cassis » → photo principale
@@ -294,7 +294,7 @@ Marseille : 222 lieux touristiques avec vraie photo / 118 sans (sur 340) · 1 ph
    ✓ Le Fort de Niolon  [Monuments et musées]  ← DATAtourisme : fiche « Randonnée à la découverte de Niolon : son fort et sa calanque » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✓ Marseille Chanot les palais d'exposition  [Monuments et musées]  ← DATAtourisme : fiche « Marseille Chanot les palais d'exposition » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✓ Espace Médical Confort  [Monuments et musées]  ← DATAtourisme : fiche « Espace Médical Confort » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
-   ✗ Château de Forbin  [Monuments et musées]
+   ✓ Château de Forbin  [Monuments et musées]  ← DATAtourisme : fiche « Château de Forbin » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✗ Bastide Confort Médical  [Monuments et musées]
    ✓ Le Musée de l’illusion  [Monuments et musées]  ← DATAtourisme : fiche « Le Musée de l’illusion » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
    ✓ Studio Théâtre Marseille  [Monuments et musées]  ← DATAtourisme : fiche « Studio Théâtre Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)
@@ -367,20 +367,15 @@ Marseille : 222 lieux touristiques avec vraie photo / 118 sans (sur 340) · 1 ph
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     340 req · 1.2 s · max 10.0 s · 12 délais · 3 erreurs · 0 évitées
-   commons    414 req · 0.5 s · max 2.6 s · 0 délais · 0 erreurs · 0 évitées
-   pop        167 req · 0.5 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   datatourisme 117 req · 0.5 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   overpass   10 req · 0.6 s · max 1.2 s · 0 délais · 4 erreurs · 0 évitées
-   wpfr       54 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       7 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   commons    21 req · 0.4 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 0.8 s · max 1.7 s · 0 délais · 4 erreurs · 0 évitées
+   datatourisme 9 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        3 req · 0.7 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     11 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
-   Marseille : 222 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Marseille : 227 lieux avec vraie photo (mise à jour 2026-12-14)
    Aix-en-Provence : 26 lieux avec vraie photo (mise à jour 2026-12-13)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)

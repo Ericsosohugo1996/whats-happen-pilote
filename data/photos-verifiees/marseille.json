@@ -2532,20 +2532,6 @@
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
-  "dt-place-799debcf-45eb-3439-95fc-80201c3069c9": {
-   "file": "Aire de battage à Roquefort.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Aire_de_battage_%C3%A0_Roquefort.jpg/960px-Aire_de_battage_%C3%A0_Roquefort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Aire_de_battage_%C3%A0_Roquefort.jpg",
-   "auteur": "Fr.Latreille",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Buildings in Roquefort-la-Bédoule » (commune : Roquefort-la-Bédoule)",
-   "titre": "Les Vignerons de Roquefort la Bédoule",
-   "lat": 43.249444,
-   "lng": 5.602222,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-7d75499d-9f67-384a-b92e-593fa5226b4b": {
    "file": "Eglise Saint Sébastien d'Allauch.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Eglise_Saint_S%C3%A9bastien_d%27Allauch.jpg/960px-Eglise_Saint_S%C3%A9bastien_d%27Allauch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3538,6 +3524,99 @@
    "lng": 5.446332,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-313a837a-6669-3567-ad6f-6aa75e5a1100": {
+   "u": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/236/155/18652140.jpg",
+   "page": "https://data.datatourisme.fr/58/313a837a-6669-3567-ad6f-6aa75e5a1100",
+   "auteur": "DR Office Métropolitain de Tourisme et Congrès Marseille",
+   "source": "Office de Tourisme des Loisirs et des Congrès de Marseille",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:313a837a-6669-3567-ad6f-6aa75e5a1100",
+   "d": 0,
+   "how": "DATAtourisme : fiche « Fortin de Corbières » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)",
+   "titre": "Fortin de Corbières",
+   "lat": 43.356278,
+   "lng": 5.286871,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-9528e48d-5550-3e92-b99c-b815fc8966d0": {
+   "file": "Musée des docks romains vue générale.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Mus%C3%A9e_des_docks_romains_vue_g%C3%A9n%C3%A9rale.jpg/960px-Mus%C3%A9e_des_docks_romains_vue_g%C3%A9n%C3%A9rale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_des_docks_romains_vue_g%C3%A9n%C3%A9rale.jpg",
+   "auteur": "Robert Valette",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Monument historique PA00081335 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00081335",
+   "titre": "Musée des Docks romains",
+   "lat": 43.296804,
+   "lng": 5.36807,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-d4b188eb-7cb6-3ddd-8e50-3a06b48ab731": {
+   "file": "Marseille-Saint-Pierre-église20.JPG",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Marseille-Saint-Pierre-%C3%A9glise20.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Marseille-Saint-Pierre-%C3%A9glise20.JPG",
+   "auteur": "Fr.Latreille",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Wikidata Q60391395 (à 16 m) → image",
+   "wikidata": "Q60391395",
+   "d": 16,
+   "titre": "Eglise  Saint-Pierre",
+   "lat": 43.292596,
+   "lng": 5.409579,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-799debcf-45eb-3439-95fc-80201c3069c9": {
+   "file": "Aire de battage à Roquefort.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Aire_de_battage_%C3%A0_Roquefort.jpg/960px-Aire_de_battage_%C3%A0_Roquefort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Aire_de_battage_%C3%A0_Roquefort.jpg",
+   "auteur": "Fr.Latreille",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Buildings in Roquefort-la-Bédoule » (commune : Roquefort-la-Bédoule)",
+   "titre": "Les Vignerons de Roquefort la Bédoule",
+   "lat": 43.249444,
+   "lng": 5.602222,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-ad66dda0-c748-321f-a254-12e4b6fc5699": {
+   "u": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/68/255/17825604.jpg",
+   "page": "https://data.datatourisme.fr/58/ad66dda0-c748-321f-a254-12e4b6fc5699",
+   "auteur": "DR JC Verchere",
+   "source": "Office de Tourisme des Loisirs et des Congrès de Marseille",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:ad66dda0-c748-321f-a254-12e4b6fc5699",
+   "d": 0,
+   "how": "DATAtourisme : fiche « La Citadelle de Marseille » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)",
+   "titre": "La Citadelle de Marseille",
+   "lat": 43.291097,
+   "lng": 5.362721,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-d52e6c79-6628-311d-900c-9e6f56e048ab": {
+   "u": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/177/208/22991025.jpg",
+   "page": "https://data.datatourisme.fr/58/d52e6c79-6628-311d-900c-9e6f56e048ab",
+   "auteur": "Château de Forbin Marseille",
+   "source": "Office de Tourisme des Loisirs et des Congrès de Marseille",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:d52e6c79-6628-311d-900c-9e6f56e048ab",
+   "d": 0,
+   "how": "DATAtourisme : fiche « Château de Forbin » à 0 m (Office de Tourisme des Loisirs et des Congrès de Marseille)",
+   "titre": "Château de Forbin",
+   "lat": 43.28422,
+   "lng": 5.467762,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -3653,7 +3732,8 @@
   "dt-place-23fefe87-98e7-34b9-bbe9-f251cf1b1485": "2026-12-14",
   "dt-place-676e9847-8057-3160-a0d3-ed459bc00d1d": "2026-12-14",
   "musee-marseille-17": "2026-12-14",
-  "dt-place-22e1dcfc-f33a-3e15-a7c0-56cffd61b017": "2026-12-14"
+  "dt-place-22e1dcfc-f33a-3e15-a7c0-56cffd61b017": "2026-12-14",
+  "dt-place-dbce20b9-ebbd-3ad9-a0b2-b20a2cc61760": "2026-12-14"
  },
  "douteux": {
   "theatre-marseille-6": {
@@ -3753,14 +3833,7 @@
    "lng": 5.362
   }
  },
- "essais": {
-  "dt-place-dbce20b9-ebbd-3ad9-a0b2-b20a2cc61760": 1,
-  "dt-place-313a837a-6669-3567-ad6f-6aa75e5a1100": 1,
-  "dt-place-9528e48d-5550-3e92-b99c-b815fc8966d0": 1,
-  "dt-place-d4b188eb-7cb6-3ddd-8e50-3a06b48ab731": 1,
-  "dt-place-ad66dda0-c748-321f-a254-12e4b6fc5699": 1,
-  "dt-place-d52e6c79-6628-311d-900c-9e6f56e048ab": 1
- },
+ "essais": {},
  "reessaye": "sources-osm-idf-2",
  "prioVu": {
   "ess-wd-Q28472107": "2026-12-14",
