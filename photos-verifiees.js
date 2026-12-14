@@ -1006,7 +1006,9 @@ async function doCity(key, city) {
   const base = dataPlaces(key).concat(CODE.filter((p) => p.city === key), LANDMARKS.filter((p) => p.city === key));
   const ess = await essentials(key, city, base);
   // priorité : plages, places et lieux emblématiques, puis tous les autres lieux touristiques (même niveau entre eux)
-  const all = ess.list.concat(base);
+  // lieu essentiel qui double un lieu déjà connu sous un autre nom, à moins de 200 m (2 mots distinctifs communs) : écarté
+  const doublon = (e) => { const we = R.words(e.title, ""); return we.length >= 2 && base.some((b) => b.lat != null && e.lat != null && haversineM(b.lat, b.lng, e.lat, e.lng) < 200 && R.words(b.title, "").filter((x) => we.includes(x)).length >= 2); };
+  const all = ess.list.filter((e) => !doublon(e)).concat(base);
   const seen = new Set(), places0 = all.filter((p) => R.isTourist(p) && !seen.has(p.id) && seen.add(p.id));
   // les lieux prioritaires (les plus connus, sans photo) passent en premier, un par un, dans l'ordre de la liste
   const prio = prioDe(key), rang = {}; prio.ids.forEach((id, i) => { rang[id] = i; });

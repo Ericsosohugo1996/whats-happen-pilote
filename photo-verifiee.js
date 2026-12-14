@@ -77,8 +77,8 @@
     var add = [];
     Object.keys(ESS).forEach(function (c) {
       var arr = ESS[c]; if (!arr || !arr.length) return;
-      var have = {}; list.forEach(function (e) { if (e && e.city === c) have[R.fold(e.title)] = 1; if (e && e.id) have["#" + e.id] = 1; });
-      arr.forEach(function (p) { if (!have["#" + p.id] && !have[R.fold(p.title)]) add.push(p); });
+      var have = {}, near = []; list.forEach(function (e) { if (e && e.city === c) { have[R.fold(e.title)] = 1; if (e.isPlace) near.push(e); } if (e && e.id) have["#" + e.id] = 1; });
+      arr.forEach(function (p) { if (!have["#" + p.id] && !have[R.fold(p.title)] && !memeLieu(p, near)) add.push(p); });
     });
     return add.length ? list.concat(add) : list;
   }
@@ -136,6 +136,15 @@
       if (pool ? R.AMBIANCE_POOLS[pool] : (R.isBarOrResto(ev) || R.isMarketLike(ev))) setAmbiance(ev, u, ev.photoCredit);
       else setDessin(ev);   // photo d'un vrai monument d'ailleurs : jamais comme ambiance
     }
+  }
+  // même lieu déjà présent sous un autre nom, à moins de 200 m (« jardin botanique privé L'Hardy-Denonain » et
+  // « Jardin remarquable L'Hardy-Denonain ») : au moins 2 mots distinctifs en commun → une seule fiche (14 déc. 2026)
+  function memeLieu(p, near) {
+    var wp = R.words(p.title, ""); if (wp.length < 2) return false;
+    return near.some(function (e) {
+      if (!isFinite(+e.lat) || !isFinite(+p.lat) || km(p, e) > 0.2) return false;
+      var we = R.words(e.title, ""); return wp.filter(function (x) { return we.indexOf(x) >= 0; }).length >= 2;
+    });
   }
   function stockFor(cat) { try { return (typeof CATEGORY_PHOTOS !== "undefined" && CATEGORY_PHOTOS[cat]) || ""; } catch (e) { return ""; } }
 

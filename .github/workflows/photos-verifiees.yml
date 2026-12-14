@@ -17,13 +17,10 @@ on:
         description: "Mot libre (ex. sources-v3) : réessaie une fois les lieux sans photo avec les nouvelles sources"
         required: false
         default: ""
-  # ESSAI (à retirer avant la fusion dans main) : lancé sur la branche de travail, pour Ramatuelle, Mamoudzou et Paris
-  push:
-    branches: [claude/charming-pascal-mzxld2]
-    paths: [photos-verifiees.js, photo-regles.js, photos-refusees.json, controle-photos.js, .github/workflows/photos-verifiees.yml]
-  # Toute la France par lots : DÉSACTIVÉ tant qu'Eric n'a pas validé (retirer le « # » des 2 lignes ci-dessous)
-  # schedule:
-  #   - cron: "17 2 * * *"
+  # Toute la France, une ville par passage, 4 passages par jour (139 villes : un tour complet en 5 semaines environ,
+  # puis le robot recommence et réessaie les lieux encore sans photo). L'horaire ne s'applique que sur la branche principale.
+  schedule:
+    - cron: "17 1,7,13,19 * * *"
 
 permissions:
   contents: write
@@ -47,8 +44,8 @@ jobs:
 
       - name: Chercher les photos vérifiées
         env:
-          # ESSAI sur la branche : sans ville indiquée, les 5 villes de test (à remettre à « inputs.villes » avant la fusion)
-          VILLES: ${{ inputs.villes || 'ram,mamoudzou,paris,marseille,nice' }}
+          # sans ville indiquée (passage prévu) : la ville suivante de toute la France
+          VILLES: ${{ inputs.villes }}
           REESSAYER: ${{ inputs.reessayer }}
           DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
           # une ville par passage, 20 minutes au plus, délai de 10 s par requête ; reprise là où le passage précédent s'est arrêté

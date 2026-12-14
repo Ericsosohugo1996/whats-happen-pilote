@@ -59,7 +59,11 @@ function codePlaces() {
   const T = { lieux: 0, vraiePhoto: 0, vraiePhotoVerifiee: 0, vraiePhotoOrigine: 0, dessin: 0, sansVisuel: 0 };
   for (const k of [...keys].filter((k) => cities[k]).sort()) {
     const ver = readJson(path.join("data/photos-verifiees", k + ".json"), {}).items || {};
-    const all = [].concat(readJson(path.join("data/places", k + ".json"), []), code.filter((p) => p.city === k), lm.filter((p) => p.city === k), readJson(path.join("data/lieux-essentiels", k + ".json"), []));
+    const base = [].concat(readJson(path.join("data/places", k + ".json"), []), code.filter((p) => p.city === k), lm.filter((p) => p.city === k));
+    // lieu essentiel qui double un lieu déjà connu (même règle que l'affichage, photo-verifiee.js) : pas compté deux fois
+    const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2), y = Math.sin((b.lng - a.lng) * r / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a.lat * r) * Math.cos(b.lat * r) * y * y)); };
+    const dbl = (e) => { const we = R.words(e.title, ""); return we.length >= 2 && base.some((b) => b && b.title && isFinite(b.lat) && isFinite(e.lat) && km(b, e) < 0.2 && R.words(b.title, "").filter((x) => we.includes(x)).length >= 2); };
+    const all = base.concat(readJson(path.join("data/lieux-essentiels", k + ".json"), []).filter((e) => e && e.title && !dbl(e)));
     const seen = new Set(), places = all.filter((p) => p && p.isPlace && p.title && R.isTourist(p) && !seen.has(p.id) && seen.add(p.id));
     if (!places.length) continue;
     const v = { nom: cities[k].name, lieux: places.length, vraiePhoto: 0, vraiePhotoVerifiee: 0, vraiePhotoOrigine: 0, dessin: 0, sansVisuel: 0, parGroupe: {} };
