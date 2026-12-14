@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-14
 
-TOTAL : 1807 lieux · vraie photo 551 (30 %, dont 356 vérifiées par le robot) · dessin 1256 · sans visuel 0
+TOTAL : 1807 lieux · vraie photo 546 (30 %, dont 351 vérifiées par le robot) · dessin 1261 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -8,7 +8,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Paris : 187 / 37 / 0  (sur 224, 83 % avec vraie photo)
   Marseille : 39 / 82 / 0  (sur 121, 32 % avec vraie photo)
   Toulouse : 0 / 104 / 0  (sur 104, 0 % avec vraie photo)
-  Ramatuelle : 32 / 70 / 0  (sur 102, 31 % avec vraie photo)
+  Ramatuelle : 31 / 71 / 0  (sur 102, 30 % avec vraie photo)
   Cannes : 0 / 92 / 0  (sur 92, 0 % avec vraie photo)
   Nice : 26 / 51 / 0  (sur 77, 34 % avec vraie photo)
   Tarbes : 0 / 76 / 0  (sur 76, 0 % avec vraie photo)
@@ -25,7 +25,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Béziers : 5 / 19 / 0  (sur 24, 21 % avec vraie photo)
   Cahors : 5 / 19 / 0  (sur 24, 21 % avec vraie photo)
   Mamoudzou : 7 / 15 / 0  (sur 22, 32 % avec vraie photo)
-  Agen : 16 / 5 / 0  (sur 21, 76 % avec vraie photo)
+  Agen : 12 / 9 / 0  (sur 21, 57 % avec vraie photo)
   Rouen : 11 / 10 / 0  (sur 21, 52 % avec vraie photo)
   Avignon : 2 / 17 / 0  (sur 19, 11 % avec vraie photo)
   Nancy : 14 / 5 / 0  (sur 19, 74 % avec vraie photo)

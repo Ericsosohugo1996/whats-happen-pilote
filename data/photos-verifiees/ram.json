@@ -482,22 +482,6 @@
    "lng": 6.63,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
-  },
-  "ess-way-299371813": {
-   "file": "Without horizon (33605169000).jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Without_horizon_%2833605169000%29.jpg/960px-Without_horizon_%2833605169000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Without_horizon_(33605169000).jpg",
-   "auteur": "madras91",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "how": "OpenStreetMap → Wikidata Q135939918 → image",
-   "wikidata": "Q135939918",
-   "d": 592.2186313696258,
-   "titre": "La Plage",
-   "lat": 43.186527,
-   "lng": 6.549253,
-   "vu": "2026-12-14",
-   "groupe": "Plages et baignade"
   }
  },
  "miss": {
@@ -570,7 +554,8 @@
   "osm-place-node-8791161301": "2026-12-14",
   "osm-place-node-13254402778": "2026-12-14",
   "place-ram-0": "2026-12-14",
-  "place-ram-3": "2026-12-14"
+  "place-ram-3": "2026-12-14",
+  "ess-way-299371813": "2026-12-14"
  },
  "douteux": {
   "osm-place-node-7800738886": {
