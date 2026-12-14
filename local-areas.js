@@ -119,16 +119,17 @@
       return false;
     }
     // « Ciotat » trouve « La Ciotat » ; « Le Mans » cherche le nom complet (sinon « Mansac », « Mansigné »… passeraient devant)
-    var pre = [], mid = [];
+    // nom exact d'abord (tous les homonymes : « Saint-Denis » (93), (11), (30)…), puis début de nom, puis le reste
+    var exact = [], pre = [], mid = [];
     for (var i = 0; i < COM.length; i++) {
       var n = COMF[i], s = COMS[i], debut, dedans;
       if (avecArticle) { debut = n.indexOf(qn) === 0 || s === qs; dedans = debut || n.indexOf(qn) >= 0; }
       else { debut = n.indexOf(qn) === 0 || s.indexOf(qn) === 0; dedans = debut || n.indexOf(qn) >= 0; }
       if (!dedans || dejaVille(i)) continue;
-      (debut ? pre : mid).push(COM[i]);
+      (n === qn || s === qn || (avecArticle && s === qs) ? exact : debut ? pre : mid).push(COM[i]);
     }
     var cmp = function (a, b) { return (b[4] || 0) - (a[4] || 0) || a[0].length - b[0].length || a[0].localeCompare(b[0], "fr"); };
-    return pre.sort(cmp).concat(mid.sort(cmp)).slice(0, 8);
+    return exact.sort(cmp).concat(pre.sort(cmp), mid.sort(cmp)).slice(0, 8);
   }
   var MSG_HORS_LIGNE = "La recherche des communes demande une connexion la première fois.";
   function paintCommunes(host, q, after) {
