@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 20:25 UTC
-Ce passage : 131 avec vraie photo / 71 sans (sur 202)
+Photos vérifiées des lieux touristiques — 2026-12-14 20:48 UTC
+Ce passage : 132 avec vraie photo / 70 sans (sur 202)
 
-Caen : 131 lieux touristiques avec vraie photo / 71 sans (sur 202)
+Caen : 132 lieux touristiques avec vraie photo / 70 sans (sur 202) · 3 photo(s) en double retirée(s)
    · Places et lieux emblématiques : 10 avec vraie photo / 3 sans
-   · Monuments et musées : 112 avec vraie photo / 53 sans
+   · Monuments et musées : 113 avec vraie photo / 52 sans
    · Nature, parcs et points de vue : 9 avec vraie photo / 15 sans
    ✓ place Fontette  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Fontette » → photo principale
    ✓ place Saint-Sauveur  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Sauveur (Caen) »
@@ -49,8 +49,8 @@ Caen : 131 lieux touristiques avec vraie photo / 71 sans (sur 202)
    ✗ [Scolaires] Cluedo géant immersif : Mystère au Château de Caen (offre Pass Culture)  [Monuments et musées]
    ✓ Château de Caen  [Monuments et musées]  ← Monument historique PA00111127 (base Mérimée) → photo libre de Commons
    ✗ [Scolaires] Le château-fort de petit Guillaume - visite animée  [Monuments et musées]
-   ✓ [Scolaires] Le Château de Caen - visite commentée incluant le donjon et la tour de la Reine Mathilde  [Monuments et musées]  ← Monument historique PA00111127 (base Mérimée) → photo libre de Commons
-   ✓ [Scolaires] Château de Caen - visite-atelier en plein air  [Monuments et musées]  ← Monument historique PA00111127 (base Mérimée) → photo libre de Commons
+   ✗ [Scolaires] Le Château de Caen - visite commentée incluant le donjon et la tour de la Reine Mathilde  [Monuments et musées]
+   ✗ [Scolaires] Château de Caen - visite-atelier en plein air  [Monuments et musées]
    ✗ [Scolaires] Un musée, qu'est-ce que c'est ? - visite commentée  [Monuments et musées]
    ✓ Musée d'Initiation à la Nature  [Monuments et musées]  ← Catégorie Commons « Musée d'initiation à la nature »
    ✓ Château de Fontaine Henry  [Monuments et musées]  ← Wikipédia (fr) « Château de Fontaine-Henry » → photo principale
@@ -70,7 +70,7 @@ Caen : 131 lieux touristiques avec vraie photo / 71 sans (sur 202)
    ✓ Vieille église Saint-Pierre de Thaon  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Thaon » → photo principale
    ✓ Imec - Institut Mémoires de l'édition contemporaine | Abbaye d'Ardenne  [Monuments et musées]  ← Monument historique PA00111675 (base Mérimée) → photo libre de Commons
    ✓ Visite guidée historique de l'Abbaye d'Ardenne  [Monuments et musées]  ← Monument historique PA00111675 (base Mérimée) → photo libre de Commons
-   ✗ Eglise  [Monuments et musées]
+   ✓ Eglise  [Monuments et musées]  ← Wikidata Q29550771 (à 20 m) → image
    ✗ Château de Bretteville  [Monuments et musées]
    ✗ Monument des Mineurs  [Monuments et musées]
    ✓ Église Saint-Firmin  [Monuments et musées]  ← Monument historique PA14000095 (base Mérimée) → photo libre de Commons
@@ -205,19 +205,19 @@ Caen : 131 lieux touristiques avec vraie photo / 71 sans (sur 202)
    ✗ FRAC Normandie Caen  [Monuments et musées]
    ✗ Musée d'Initiation à la Nature  [Monuments et musées]
    ✗ Château de Caen  [Monuments et musées]
-   ✗ Abbaye aux Hommes  [Monuments et musées]
-   ✗ Mémorial de Caen  [Monuments et musées]
+   ✓ Abbaye aux Hommes  [Monuments et musées]  ← Monument historique PA00111124 (base Mérimée) → photo libre de Commons
+   ✓ Mémorial de Caen  [Monuments et musées]  ← Wikipédia (fr) « Mémorial de Caen » → photo principale
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? FRAC Normandie Caen (liste du code, 49.1975,-0.355)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     274 req · 1.5 s · max 10.0 s · 11 délais · 0 erreurs · 0 évitées
-   commons    518 req · 0.4 s · max 4.1 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   32 req · 5.4 s · max 60.0 s · 0 délais · 6 erreurs · 0 évitées
-   pop        88 req · 0.5 s · max 5.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 67 req · 0.5 s · max 0.0 s · 0 délais · 7 erreurs · 0 évitées
-   datatourisme-liste 1 req · 17.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       55 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       4 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     26 req · 1.1 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 5.5 s · max 15.8 s · 0 délais · 0 erreurs · 0 évitées
+   commons    38 req · 0.3 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 10 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        6 req · 0.4 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -227,7 +227,7 @@ Avancement (toutes les villes déjà passées) :
    Toulouse : 228 lieux avec vraie photo (mise à jour 2026-12-14)
    Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
    Colmar : 184 lieux avec vraie photo (mise à jour 2026-12-14)
-   Caen : 131 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Caen : 132 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

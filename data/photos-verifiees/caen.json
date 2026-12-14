@@ -464,36 +464,6 @@
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
-  "dt-place-5504969b-92fa-3e91-aa56-c647d3c2a923": {
-   "file": "Façade sud du château de Caen.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG/960px-Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG",
-   "auteur": "Benoit-caen",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Monument historique PA00111127 (base Mérimée) → photo libre de Commons",
-   "merimee": "PA00111127",
-   "titre": "[Scolaires] Le Château de Caen - visite commentée incluant le donjon et la tour de la Reine Mathilde",
-   "lat": 49.186585,
-   "lng": -0.3632897,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "dt-place-cc4bd5cb-3ba0-30a3-ad72-47e783b8886e": {
-   "file": "Façade sud du château de Caen.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG/960px-Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG",
-   "auteur": "Benoit-caen",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Monument historique PA00111127 (base Mérimée) → photo libre de Commons",
-   "merimee": "PA00111127",
-   "titre": "[Scolaires] Château de Caen - visite-atelier en plein air",
-   "lat": 49.186585,
-   "lng": -0.3632897,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-a2885c37-237e-3095-b7c4-0393c05f358c": {
    "file": "Caen musée d'initiation à la nature lavoir.JPG",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Caen_mus%C3%A9e_d%27initiation_%C3%A0_la_nature_lavoir.JPG/960px-Caen_mus%C3%A9e_d%27initiation_%C3%A0_la_nature_lavoir.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -664,20 +634,6 @@
    "titre": "Centre UNCMT Le Manoirs des Hauts Tilleuls",
    "lat": 49.3066133,
    "lng": -0.4076448,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "dt-place-639f7b63-a086-3110-af0f-2f9db6eca9a1": {
-   "file": "BelgianWings-Crepon-3.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/BelgianWings-Crepon-3.jpg/960px-BelgianWings-Crepon-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:BelgianWings-Crepon-3.jpg",
-   "auteur": "Dave osm",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Crépon » (fichier au nom du lieu)",
-   "titre": "manoir de crépon",
-   "lat": 49.3162621,
-   "lng": -0.5513648,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
@@ -1250,20 +1206,6 @@
    "titre": "Château du Jonquet",
    "lat": 49.1690541,
    "lng": -0.1242316,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "dt-place-629c660d-e240-3388-b293-01b8bd310f76": {
-   "file": "Clinchamps-sur-Orne, Chapelle nord de l'église au toit à la Philibert de l'Orme.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Clinchamps-sur-Orne%2C_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG/960px-Clinchamps-sur-Orne%2C_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Clinchamps-sur-Orne,_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG",
-   "auteur": "Pimprenel",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Église Notre-Dame de Clinchamps-sur-Orne » (fichier au nom du lieu)",
-   "titre": "Chapelle à la vierge",
-   "lat": 49.0810287,
-   "lng": -0.4042087,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
@@ -2076,6 +2018,76 @@
    "lng": -0.3635,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-639f7b63-a086-3110-af0f-2f9db6eca9a1": {
+   "file": "BelgianWings-Crepon-3.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/BelgianWings-Crepon-3.jpg/960px-BelgianWings-Crepon-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:BelgianWings-Crepon-3.jpg",
+   "auteur": "Dave osm",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Crépon » (fichier au nom du lieu)",
+   "titre": "manoir de crépon",
+   "lat": 49.3162621,
+   "lng": -0.5513648,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-3a85a535-7532-317a-af73-ca775219d0dc": {
+   "file": "Sainte-Honorine-du-Fay église.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Sainte-Honorine-du-Fay_%C3%A9glise.jpg/960px-Sainte-Honorine-du-Fay_%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sainte-Honorine-du-Fay_%C3%A9glise.jpg",
+   "auteur": "hamon jp",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "how": "Wikidata Q29550771 (à 20 m) → image",
+   "wikidata": "Q29550771",
+   "d": 20,
+   "titre": "Eglise",
+   "lat": 49.0775915,
+   "lng": -0.4926644,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-629c660d-e240-3388-b293-01b8bd310f76": {
+   "file": "Clinchamps-sur-Orne, Chapelle nord de l'église au toit à la Philibert de l'Orme.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Clinchamps-sur-Orne%2C_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG/960px-Clinchamps-sur-Orne%2C_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Clinchamps-sur-Orne,_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG",
+   "auteur": "Pimprenel",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Catégorie Commons « Église Notre-Dame de Clinchamps-sur-Orne » (fichier au nom du lieu)",
+   "titre": "Chapelle à la vierge",
+   "lat": 49.0810287,
+   "lng": -0.4042087,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "place-caen-1": {
+   "file": "Maugendre-Vue generale de Caen prise du moulin au Roy.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Maugendre-Vue_generale_de_Caen_prise_du_moulin_au_Roy.jpg/960px-Maugendre-Vue_generale_de_Caen_prise_du_moulin_au_Roy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Maugendre-Vue_generale_de_Caen_prise_du_moulin_au_Roy.jpg",
+   "auteur": "Adolphe Maugendre",
+   "licence": "Public domain",
+   "licenceUrl": "",
+   "how": "Monument historique PA00111124 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00111124",
+   "titre": "Abbaye aux Hommes",
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "place-caen-2": {
+   "file": "Mémorial-de-Caen.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/M%C3%A9morial-de-Caen.jpg/960px-M%C3%A9morial-de-Caen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:M%C3%A9morial-de-Caen.jpg",
+   "auteur": "Mémorial de Caen",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Wikipédia (fr) « Mémorial de Caen » → photo principale",
+   "wikidata": "Q390677",
+   "titre": "Mémorial de Caen",
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -2140,15 +2152,25 @@
   "dt-place-c5f235d7-2d59-31c2-957d-4b05f0ed8dea": "2026-12-14",
   "dt-place-9b6f13e5-9b75-3101-a301-c9b6c785873f": "2026-12-14",
   "dt-place-41a1db5f-87e9-3957-bb8f-806b08f96f36": "2026-12-14",
-  "dt-place-30b91768-50d9-3259-8bb4-4315b01b5874": "2026-12-14"
+  "dt-place-30b91768-50d9-3259-8bb4-4315b01b5874": "2026-12-14",
+  "dt-place-acb4c401-2e9e-3999-8309-dcdfd0a4ca3a": "2026-12-14",
+  "dt-place-4d882ee0-fe1a-3ac2-bcbc-a45aab00dc54": "2026-12-14",
+  "dt-place-8d030770-1229-3a47-8764-62fddb0f68f4": "2026-12-14",
+  "musee-caen-3": "2026-12-14",
+  "dt-place-5504969b-92fa-3e91-aa56-c647d3c2a923": "2026-12-14",
+  "dt-place-cc4bd5cb-3ba0-30a3-ad72-47e783b8886e": "2026-12-14",
+  "place-caen-0": "2026-12-14"
  },
- "douteux": {},
+ "douteux": {
+  "musee-caen-3": {
+   "titre": "FRAC Normandie Caen",
+   "source": "liste du code",
+   "lat": 49.1975,
+   "lng": -0.355
+  }
+ },
  "essais": {
-  "dt-place-3a85a535-7532-317a-af73-ca775219d0dc": 1,
-  "dt-place-acb4c401-2e9e-3999-8309-dcdfd0a4ca3a": 1,
-  "dt-place-4d882ee0-fe1a-3ac2-bcbc-a45aab00dc54": 1,
-  "dt-place-8d030770-1229-3a47-8764-62fddb0f68f4": 1,
-  "musee-caen-3": 1
+  "musee-caen-4": 1
  },
  "reessaye": "",
  "prioVu": {}
