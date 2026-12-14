@@ -400,20 +400,6 @@
    "vu": "2026-12-14",
    "groupe": "Nature, parcs et points de vue"
   },
-  "dt-place-0eb090e2-b8e6-367a-9aef-587859bce24d": {
-   "file": "Porte fortifiée du château de Beaucaire - A8138.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Porte_fortifi%C3%A9e_du_ch%C3%A2teau_de_Beaucaire_-_A8138.jpg/960px-Porte_fortifi%C3%A9e_du_ch%C3%A2teau_de_Beaucaire_-_A8138.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Porte_fortifi%C3%A9e_du_ch%C3%A2teau_de_Beaucaire_-_A8138.jpg",
-   "auteur": "Léon Auguste",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "how": "Catégorie Commons « Chapelle Saint-Louis de Beaucaire » (fichier au nom du lieu)",
-   "titre": "La Forteresse de Beaucaire",
-   "lat": 43.809903,
-   "lng": 4.644924,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-c05032b5-14f7-33a2-ac54-2a796c069978": {
    "u": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/64/137/43419968.png",
    "page": "https://data.datatourisme.fr/58/c05032b5-14f7-33a2-ac54-2a796c069978",
@@ -2102,6 +2088,52 @@
    "lng": 4.6285,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-0eb090e2-b8e6-367a-9aef-587859bce24d": {
+   "file": "Porte fortifiée du château de Beaucaire - A8138.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Porte_fortifi%C3%A9e_du_ch%C3%A2teau_de_Beaucaire_-_A8138.jpg/960px-Porte_fortifi%C3%A9e_du_ch%C3%A2teau_de_Beaucaire_-_A8138.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Porte_fortifi%C3%A9e_du_ch%C3%A2teau_de_Beaucaire_-_A8138.jpg",
+   "auteur": "Léon Auguste",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "how": "Catégorie Commons « Chapelle Saint-Louis de Beaucaire » (fichier au nom du lieu)",
+   "titre": "La Forteresse de Beaucaire",
+   "lat": 43.809903,
+   "lng": 4.644924,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-8fbf3f54-ab41-3c6a-8a4e-e8a49a47ba59": {
+   "u": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/52/64/38944820.jpg",
+   "page": "https://data.datatourisme.fr/58/8fbf3f54-ab41-3c6a-8a4e-e8a49a47ba59",
+   "auteur": "C. Luparini - Prod Rubigo",
+   "source": "Office de Tourisme d'Arles",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:8fbf3f54-ab41-3c6a-8a4e-e8a49a47ba59",
+   "d": 0,
+   "how": "DATAtourisme : fiche « L' Amphithéâtre romain » à 0 m (Office de Tourisme d'Arles)",
+   "titre": "L' Amphithéâtre romain",
+   "lat": 43.677953,
+   "lng": 4.631612,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-be151c61-91eb-3b40-9196-ab24e33e3a70": {
+   "u": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/72/255/8257352.jpg",
+   "page": "https://data.datatourisme.fr/58/be151c61-91eb-3b40-9196-ab24e33e3a70",
+   "auteur": "Office de Tourisme d'Arles",
+   "source": "Office de Tourisme d'Arles",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:be151c61-91eb-3b40-9196-ab24e33e3a70",
+   "d": 0,
+   "how": "DATAtourisme : fiche « Les Tours de l'Amphithéâtre » à 0 m (Office de Tourisme d'Arles)",
+   "titre": "Les Tours de l'Amphithéâtre",
+   "lat": 43.677953,
+   "lng": 4.631612,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -2127,14 +2159,11 @@
   "dt-place-16484c51-e7a3-3fea-9c37-0ec071bf0ee0": "2026-12-14",
   "dt-place-87610167-476b-35a6-be9d-842c2664e04e": "2026-12-14",
   "dt-place-c394ff13-9fd3-3631-b8e6-fa2e05b67559": "2026-12-14",
-  "dt-place-138877c9-478d-3232-8fd0-cf29b803a45c": "2026-12-14"
+  "dt-place-138877c9-478d-3232-8fd0-cf29b803a45c": "2026-12-14",
+  "dt-place-446112b8-4d68-3ce0-9b4e-81a26f249e09": "2026-12-14"
  },
  "douteux": {},
- "essais": {
-  "dt-place-8fbf3f54-ab41-3c6a-8a4e-e8a49a47ba59": 1,
-  "dt-place-446112b8-4d68-3ce0-9b4e-81a26f249e09": 1,
-  "dt-place-be151c61-91eb-3b40-9196-ab24e33e3a70": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

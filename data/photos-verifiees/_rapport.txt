@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 23:29 UTC
-Ce passage : 133 avec vraie photo / 26 sans (sur 159)
+Photos vérifiées des lieux touristiques — 2026-12-14 23:45 UTC
+Ce passage : 135 avec vraie photo / 24 sans (sur 159)
 
-Arles : 133 lieux touristiques avec vraie photo / 26 sans (sur 159)
+Arles : 135 lieux touristiques avec vraie photo / 24 sans (sur 159)
    · Places et lieux emblématiques : 2 avec vraie photo / 3 sans
    · Nature, parcs et points de vue : 10 avec vraie photo / 5 sans
-   · Monuments et musées : 121 avec vraie photo / 18 sans
+   · Monuments et musées : 123 avec vraie photo / 16 sans
    ✓ place du Forum  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109606553 → image
    ✗ place Voltaire  [Places et lieux emblématiques]
    ✓ place Lamartine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q54156910 → image
@@ -49,13 +49,13 @@ Arles : 133 lieux touristiques avec vraie photo / 26 sans (sur 159)
    ✓ Appartement du Théâtre n°1  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du Théâtre n°2 » à 0 m (Office de Tourisme d'Arles)
    ✓ L'Ancien Moulin à Tabac  [Monuments et musées]  ← DATAtourisme : fiche « L'Ancien Moulin à Tabac » à 0 m (Provence Tourisme)
    ✓ Abbaye de Saint Roman  [Monuments et musées]  ← Catégorie Commons « Abbaye Saint-Roman (Beaucaire) » (commune : Comps (Gard))
-   ✗ L' Amphithéâtre romain  [Monuments et musées]
+   ✓ L' Amphithéâtre romain  [Monuments et musées]  ← DATAtourisme : fiche « L' Amphithéâtre romain » à 0 m (Office de Tourisme d'Arles)
    ✗ Moulin du Calanquet  [Monuments et musées]
    ✓ Galerie de la librairie du Palais  [Monuments et musées]  ← DATAtourisme : fiche « Galerie de la librairie du Palais » à 0 m (Office de Tourisme d'Arles)
    ✓ Écomusée de la Crau  [Monuments et musées]  ← DATAtourisme : fiche « Écomusée de la Crau » à 0 m (Agence Régionale de la Biodiversité et de l'Environnement Pr)
    ✗ Parc du Moulin Peyre  [Nature, parcs et points de vue]
    ✗ Moulin Peyre  [Monuments et musées]
-   ✗ Les Tours de l'Amphithéâtre  [Monuments et musées]
+   ✓ Les Tours de l'Amphithéâtre  [Monuments et musées]  ← DATAtourisme : fiche « Les Tours de l'Amphithéâtre » à 0 m (Office de Tourisme d'Arles)
    ✓ Eglise Sainte Anne  [Monuments et musées]  ← Monument historique PA00081136 (base Mérimée) → photo libre de Commons
    ✓ Palais de l'Archevêché  [Monuments et musées]  ← DATAtourisme : fiche « Palais de l'Archevêché » à 0 m (Office de Tourisme d'Arles)
    ✓ Parc naturel de loisirs et de détente  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc naturel de loisirs et de détente » à 0 m (Communauté d'agglomération Arles Crau Camargue Montagnette ()
@@ -167,14 +167,10 @@ Arles : 133 lieux touristiques avec vraie photo / 26 sans (sur 159)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   18 req · 10.4 s · max 60.0 s · 0 délais · 1 erreurs · 3 évitées
-   commons    271 req · 0.4 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     223 req · 0.4 s · max 10.0 s · 5 délais · 0 erreurs · 0 évitées
-   datatourisme 88 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        100 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 17.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     5 req · 2.1 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 0.7 s · max 1.5 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme 8 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    12 req · 0.1 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -192,7 +188,7 @@ Avancement (toutes les villes déjà passées) :
    Troyes : 129 lieux avec vraie photo (mise à jour 2026-12-14)
    Angers : 81 lieux avec vraie photo (mise à jour 2026-12-14)
    Lyon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
-   Arles : 133 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Arles : 135 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
