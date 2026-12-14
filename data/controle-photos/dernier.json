@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T19:19:02.893Z",
+ "genere": "2026-12-14T19:39:21.041Z",
  "ok": true,
  "total": {
-  "lieux": 11638,
+  "lieux": 11673,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 7957,
+  "dessin": 7992,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -726,28 +726,28 @@
   },
   "bordeaux": {
    "nom": "Bordeaux",
-   "lieux": 189,
-   "aControler": 0,
+   "lieux": 224,
+   "aControler": 187,
    "vraiePhoto": 72,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 72,
-   "dessin": 117,
+   "dessin": 152,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 184,
+     "lieux": 193,
      "vraiePhoto": 70,
-     "dessin": 114
+     "dessin": 123
     },
     "Nature, parcs et points de vue": {
-     "lieux": 4,
+     "lieux": 9,
      "vraiePhoto": 1,
-     "dessin": 3
+     "dessin": 8
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 22,
      "vraiePhoto": 1,
-     "dessin": 0
+     "dessin": 21
     }
    }
   },

@@ -1,305 +1,250 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 19:16 UTC
-Ce passage : 228 avec vraie photo / 56 sans (sur 284)
+Photos vérifiées des lieux touristiques — 2026-12-14 19:21 UTC
+Ce passage : 187 avec vraie photo / 37 sans (sur 224)
 
-Toulouse : 228 lieux touristiques avec vraie photo / 56 sans (sur 284)
-   · Nature, parcs et points de vue : 8 avec vraie photo / 3 sans
-   · Places et lieux emblématiques : 70 avec vraie photo / 26 sans
-   · Monuments et musées : 150 avec vraie photo / 27 sans
-   ✓ lac de la Justice  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de la Justice » → photo principale
-   ✓ lac de Flourens  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Flourens » → photo principale
-   ✓ square Charles-de-Gaulle  [Places et lieux emblématiques]  ← Catégorie Commons « Square du Général-de-Gaulle (Toulouse) »
-   ✓ place Roger-Salengro  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Roger-Salengro (Toulouse) » → photo principale
-   ✗ place du Président-Thomas-Woodrow-Wilson  [Places et lieux emblématiques]
-   ✓ place Wilson  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Wilson (Toulouse) » → photo principale
-   ✗ place des Puits-Clos  [Places et lieux emblématiques]
-   ✓ place Victor-Hugo  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Victor-Hugo (Toulouse) » → photo principale
-   ✓ place Yitzhak Rabin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105734568 → image
-   ✓ place de la Bourse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Bourse (Toulouse) » → photo principale
-   ✓ place Saint-Georges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Georges (Toulouse) » → photo principale
-   ✗ place des Jacobins  [Places et lieux emblématiques]
-   ✓ place Saint-Sernin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Sernin » → photo principale
-   ✓ place Occitane  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Occitane » → photo principale
-   ✓ place Jeanne-d'Arc  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jeanne-d'Arc (Toulouse) » → photo principale
-   ✓ place du Peyrou  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Peyrou (Toulouse) » → photo principale
-   ✓ place Anatole-France  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Anatole-France (Toulouse) » → photo principale
-   ✓ place Étienne-Esquirol  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Étienne-Esquirol » → photo principale
-   ✓ place d'Arménie  [Places et lieux emblématiques]  ← Catégorie Commons « Place d'Arménie (Toulouse) »
-   ✓ place d'Assézat  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Assézat » → photo principale
-   ✓ place de la Trinité  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Trinité (Toulouse) » → photo principale
-   ✓ place Roland  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Roland » → photo principale
-   ✓ place de Bologne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Bologne » → photo principale
-   ✓ place Rouaix  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rouaix » → photo principale
-   ✓ place du Pont-Neuf  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Pont-Neuf (Toulouse) » → photo principale
-   ✓ place de Belfort  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Belfort » → photo principale
-   ✓ place des Tiercerettes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Tiercerettes » → photo principale
-   ✓ place Robert Schuman  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Robert-Schuman » → photo principale
-   ✓ place Saint-Étienne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Étienne (Toulouse) » → photo principale
-   ✓ place Nicolas-Bachelier  [Places et lieux emblématiques]  ← Catégorie Commons « Place Nicolas-Bachelier (Toulouse) »
-   ✓ place de Damloup  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Damloup » → photo principale
-   ✓ place Saint-Julien  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Julien » → photo principale
-   ✓ place Mage  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Mage » → photo principale
-   ✓ place des Carmes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Carmes (Toulouse) » → photo principale
-   ✓ place Saintes-Scarbes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saintes-Scarbes » → photo principale
-   ✓ place Saint-Aubin  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Aubin (Toulouse) »
-   ✓ place Arnaud-Bernard  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Arnaud-Bernard » → photo principale
-   ✗ place Pierre-Paul-Riquet  [Places et lieux emblématiques]
-   ✓ place de la Concorde  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Concorde (Toulouse) »
-   ✓ place Charles-Laganne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Charles-Laganne » → photo principale
-   ✗ place Melvin Jones  [Places et lieux emblématiques]
-   ✓ place Dominique-Martin-Dupuy  [Places et lieux emblématiques]  ← Catégorie Commons « Place Dominique-Martin Dupuy (Toulouse) »
-   ✓ place Roquelaine  [Places et lieux emblématiques]  ← Catégorie Commons « Place Roquelaine (Toulouse) »
-   ✓ place Saint-Jacques  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Jacques (Toulouse) »
-   ✓ place du Professeur Pierre François Combes  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Professeur-Pierre-François-Combes (Toulouse) »
-   ✓ place Armand-Duportal  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 20 m, nom vérifié)
-   ✓ place de l'Ordre-des-Palmes-Académiques  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Ordre-des-Palmes-Académiques (Toulouse) »
-   ✓ place Hippolyte-Olivier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Hippolyte-Olivier » → photo principale
-   ✗ place du Rotary  [Places et lieux emblématiques]
-   ✗ place du Professeur-Marquès  [Places et lieux emblématiques]
-   ✓ place de l'Estrapade  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Estrapade (Toulouse) » → photo principale
-   ✓ place du Salin  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Salin (Toulouse) »
-   ✓ place des Hauts-Murats  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Hauts-Murats » → photo principale
-   ✗ place Lazare Ponticelli  [Places et lieux emblématiques]
-   ✓ place de la Légion-d'Honneur  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Légion-d'Honneur (Toulouse) »
-   ✓ place du Parlement  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Parlement (Toulouse) » → photo principale
-   ✗ place Benoît-Arzac  [Places et lieux emblématiques]
-   ✓ place de l'Europe  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Europe (Toulouse) »
-   ✓ place Intérieure-Saint-Cyprien  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place intérieure Saint-Cyprien » → photo principale
-   ✗ place Olin Chatelet  [Places et lieux emblématiques]
-   ✗ place Alfonse Jourdain  [Places et lieux emblématiques]
-   ✗ place de l'Ordre-National-du-Mérite  [Places et lieux emblématiques]
-   ✗ place des Abattoirs  [Places et lieux emblématiques]
-   ✗ place François-Roguet  [Places et lieux emblématiques]
-   ✓ place Jean-Diebold  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jean-Diebold (Toulouse) »
-   ✓ place Auguste Lafourcade  [Places et lieux emblématiques]  ← Catégorie Commons « Place Auguste-Lafourcade (Toulouse) »
-   ✓ place du Ravelin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Ravelin » → photo principale
-   ✗ place Ritay  [Places et lieux emblématiques]
-   ✓ place du Fer-à-Cheval  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Fer-à-Cheval » → photo principale
-   ✓ place Arago  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105734725 → image
-   ✓ place Commerciale-de-Jolimont  [Places et lieux emblématiques]  ← Catégorie Commons « Place Commerciale-de-Jolimont (Toulouse) »
-   ✗ place François-Raspail  [Places et lieux emblématiques]
-   ✗ place Intérieure Roland Garros  [Places et lieux emblématiques]
-   ✓ place Marius-Pinel  [Places et lieux emblématiques]  ← Catégorie Commons « Place Marius-Pinel (Toulouse) »
-   ✗ place Jean-Boriès  [Places et lieux emblématiques]
-   ✓ place Béteille  [Places et lieux emblématiques]  ← Catégorie Commons « Place Béteille (Toulouse) »
-   ✓ place du Busca  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Busca » → photo principale
-   ✓ place du Marché-aux-Cochons  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Marché-aux-Cochons » → photo principale
-   ✓ place du Chanoine-Philippe-Ravary  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Chanoine-Philippe-Ravary (Toulouse) »
-   ✓ place de la Patte-d'Oie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Patte-d'Oie » → photo principale
-   ✗ place Victor Basch  [Places et lieux emblématiques]
-   ✗ place Armand-Leygue  [Places et lieux emblématiques]
-   ✓ place Émile-Blouin  [Places et lieux emblématiques]  ← Catégorie Commons « Place Émile-Blouin (Toulouse) »
-   ✓ Barrière de Lombez  [Places et lieux emblématiques]  ← Catégorie Commons « Barrière de Lombez (Toulouse) »
-   ✗ place Amat-Massot  [Places et lieux emblématiques]
-   ✗ place Henry Russell  [Places et lieux emblématiques]
-   ✗ place Pierre-Mendès-France  [Places et lieux emblématiques]
-   ✓ place Agapito-Nadal  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Agapito-Nadal » → photo principale
-   ✗ place Ausone  [Places et lieux emblématiques]
-   ✗ place André-Daste  [Places et lieux emblématiques]
-   ✓ Appart'City Toulouse Confort Diagora Labege  [Monuments et musées]  ← DATAtourisme : fiche « APPART'CITY TOULOUSE CONFORT DIAGORA LABEGE » à 0 m (c445f1f3-a3d5-4ba9-8207-7b3b5e571633)
-   ✗ L'Orangerie des Demoiselles - Château  [Monuments et musées]
-   ✗ Ecrin du Musée  [Monuments et musées]
-   ✗ Appart'City Confort Toulouse Purpan Aeroport  [Monuments et musées]
-   ✓ Domaine de la Mouline  [Monuments et musées]  ← DATAtourisme : fiche « DOMAINE DE LA MOULINE » à 0 m (4707fc25-a276-46a4-a49d-86fe257f7894)
-   ✓ Château de Merville  [Monuments et musées]  ← Wikipédia (fr) « Château de Merville » → photo principale
-   ✓ Eglise Saint Jerome  [Monuments et musées]  ← Monument historique PA00094500 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle des Carmelites  [Monuments et musées]  ← Monument historique PA00094635 (base Mérimée) → photo libre de Commons
-   ✓ Bibliotheque d'Etude et du Patrimoine  [Monuments et musées]  ← Catégorie Commons « Bibliothèque d'Etude et du Patrimoine de Périgord (Toulouse) »
-   ✓ Chateau de Saint-Genies-Bellevue  [Monuments et musées]  ← Monument historique PA00094462 (base Mérimée) → photo libre de Commons
-   ✓ La Cathedrale Saint-Etienne  [Monuments et musées]  ← Monument historique PA00094498 (base Mérimée) → photo libre de Commons
-   ✗ Moulin de Quint-Cayras  [Monuments et musées]
-   ✓ Chapelle Notre-Dame d'Alet  [Monuments et musées]  ← Monument historique PA00094384 (base Mérimée) → photo libre de Commons
-   ✓ Chateau de Thegra  [Monuments et musées]  ← Wikipédia (fr) « Château de Thégra (Haute-Garonne) » → photo principale
-   ✓ Chateau de Thegra  [Monuments et musées]  ← Wikipédia (fr) « Château de Thégra (Haute-Garonne) » → photo principale
-   ✓ Eglise Saint Pierre des Chartreux  [Monuments et musées]  ← Monument historique PA00094503 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sainte Marie des Anges Dite des Recollets  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Marie-des-Anges (Toulouse) » → photo principale
-   ✓ Eglise Saint-Aubin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Aubin de Toulouse » → photo principale
-   ✓ Crypte Archeologique du Palais de Justice  [Monuments et musées]  ← Monument historique PA00132672 (base Mérimée) → photo libre de Commons
-   ✗ Theatre Roquelaine  [Monuments et musées]
-   ✓ Parc du Château de Merville  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Merville » → photo principale
-   ✓ La Basilique Saint-Sernin  [Monuments et musées]  ← Monument historique PA00094524 (base Mérimée) → photo libre de Commons
-   ✓ Jardin du Musee Georges Labit  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée Georges-Labit » → photo principale
-   ✓ Amphitheatre Romain de Purpan et Thermes d'Ancely  [Monuments et musées]  ← Monument historique PA00094494 (base Mérimée) → photo libre de Commons
-   ✓ Monument a la Gloire de la Resistance  [Monuments et musées]  ← Catégorie Commons « Monument à la Gloire de la Resistance (Toulouse) »
-   ✓ Basilique Notre-Dame de la Daurade  [Monuments et musées]  ← Monument historique PA00094519 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de la Grave  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38380201 → image
-   ✓ Tiers Lieu Culturel le Moulin  [Monuments et musées]  ← DATAtourisme : fiche « TIERS LIEU CULTUREL LE MOULIN » à 0 m (822d632b-c3b4-4075-8f72-2ba53ff938a1)
-   ✗ Le Moulin  [Monuments et musées]
-   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Monument historique PA00094522 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Chateau de Saint-Genies-Bellevue  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Saint-Geniès-Bellevue » (commune : Saint-Geniès-Bellevue)
-   ✓ Moulin de Montbrun-Lauragais  [Monuments et musées]  ← Wikipédia (fr) « Montbrun-Lauragais » → photo principale
-   ✗ Galerie d'Art du Figuier  [Monuments et musées]
-   ✗ Le Manoir Saint-Clair  [Monuments et musées]
-   ✗ Dancing le Moulin Tropical  [Monuments et musées]
-   ✗ Le Gîte du Château de Jean  [Monuments et musées]
-   ✗ Point de Vue du Pech  [Nature, parcs et points de vue]
-   ✗ Eglise  [Monuments et musées]
-   ✓ Eglise Notre Dame  [Monuments et musées]  ← Monument historique PA00094486 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Paroissiale Saint Martin  [Monuments et musées]
-   ✗ Chateau des Confluences  [Monuments et musées]
-   ✗ Vieux Moulin de la Louge  [Monuments et musées]
-   ✓ Eglise Sainte Barbe  [Monuments et musées]  ← Catégorie Commons « Église Sainte-Barbe de Pins-Justaret »
-   ✗ Parc du Chateau  [Nature, parcs et points de vue]
-   ✓ Chateau de la Creuse  [Monuments et musées]  ← Monument historique PA00094427 (base Mérimée) → photo libre de Commons
-   ✗ Mur des Lepreux (Ruines Chapelle Saint Marcet)  [Monuments et musées]
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikimedia Commons (photo à 48 m, nom vérifié)
-   ✓ Chateau de Portet  [Monuments et musées]  ← Monument historique PA00094428 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre de Pinsaguel »
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38629353 → image
-   ✓ Eglise Saint Germier  [Monuments et musées]  ← Monument historique PA00094337 (base Mérimée) → photo libre de Commons
-   ✗ Pigeonnier du Chateau des Demoiselles  [Monuments et musées]
-   ✓ Château des Demoiselles  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22938257 → image
-   ✗ Château de Rudelle  [Monuments et musées]
-   ✗ Le Moulin de Rudelle  [Monuments et musées]
-   ✓ Eglise Saint Andre  [Monuments et musées]  ← Catégorie Commons « Église Saint-André de Labarthe-sur-Lèze »
-   ✓ Eglise Saint Blaise  [Monuments et musées]  ← Catégorie Commons « Église Saint-Blaise de Villate »
-   ✗ Château Montbel  [Monuments et musées]
-   ✓ Ancienne Eglise Saint-Pierre-des-Cuisines  [Monuments et musées]  ← Monument historique PA00094523 (base Mérimée) → photo libre de Commons
-   ✓ De la Feve au Palais  [Monuments et musées]  ← DATAtourisme : fiche « DE LA FEVE AU PALAIS » à 0 m (a359d54a-456c-4d44-b690-ca50df29945b)
-   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Gagnac-sur-Garonne »
-   ✓ Eglise Sainte-Quitterie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38520432 → image
-   ✓ Eglise Saint Barthelemy  [Monuments et musées]  ← Monument historique PA31000095 (base Mérimée) → photo libre de Commons
-   ✓ Eglise du Gesu  [Monuments et musées]  ← Monument historique PA00132670 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Exupere  [Monuments et musées]  ← Monument historique PA00094511 (base Mérimée) → photo libre de Commons
-   ✗ Monument aux Morts (a la Gloire des Combattants)  [Monuments et musées]
-   ✗ Eglise Saint-Exupere  [Monuments et musées]
-   ✓ Chateau de Launaguet  [Monuments et musées]  ← Monument historique PA00094690 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de l'Immaculee Conception de Bonnefoy  [Monuments et musées]  ← Monument historique IA31129198 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Medard  [Monuments et musées]  ← Catégorie Commons « Église Saint-Médard de Fenouillet »
-   ✓ L'Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00094286 (base Mérimée) → photo libre de Commons
-   ✓ L'Eglise Saint-Loup  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Loup de Bonrepos-Riquet » → photo principale
-   ✓ Le Monument au Mort  [Monuments et musées]  ← Wikidata Q136067984 (à 4 m) → image
-   ✓ Le Moulin de Nagen et Sa Briqueterie  [Monuments et musées]  ← DATAtourisme : fiche « LE MOULIN DE NAGEN ET SA BRIQUETERIE » à 0 m (b6d618d6-b380-491e-a673-c6bc34980754)
-   ✓ L'Eglise Saint-Blaise  [Monuments et musées]  ← Monument historique PA00094655 (base Mérimée) → photo libre de Commons
-   ✓ L'Eglise Saint-Julien  [Monuments et musées]  ← Catégorie Commons « Église Saint-Julien de Villariès »
-   ✓ L'Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA31000093 (base Mérimée) → photo libre de Commons
-   ✗ Point de Vue  [Nature, parcs et points de vue]
-   ✓ Eglise Notre Dame  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Bouloc »
-   ✗ La Citadelle, le Château de la Verte Feuille  [Monuments et musées]
-   ✓ Eglise Saint-Jacques  [Monuments et musées]  ← Monument historique PA00094405 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22938247 → image
-   ✗ Table d'Orientation de Clermont-le-Fort  [Monuments et musées]
-   ✓ Panorama 360° de Montjoire  [Monuments et musées]  ← Wikidata Q136064180 (à 37 m) → image
-   ✓ L'Eglise Saint-Laurent  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38657124 → image
-   ✓ L'Eglise Saint-Barthelemy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38431227 → image
-   ✓ L'Eglise Notre-Dame-de-l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38398539 → image
-   ✓ L'Eglise Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41755533 → image
-   ✓ L'Eglise Saint-Vincent  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41755201 → image
-   ✓ L'Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00094340 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Paulhac »
-   ✓ Musée du Vieux-Toulouse  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vieux Toulouse » → photo principale
-   ✓ Ensemble conventuel des Jacobins  [Monuments et musées]  ← Monument historique PA00094512 (base Mérimée) → photo libre de Commons
-   ✓ Église des Jacobins  [Monuments et musées]  ← Monument historique PA00094512 (base Mérimée) → photo libre de Commons
-   ✓ Musée Saint-Raymond  [Monuments et musées]  ← Wikipédia (fr) « Musée Saint-Raymond » → photo principale
-   ✓ Musée des Augustins  [Monuments et musées]  ← Wikipédia (fr) « Couvent des Augustins de Toulouse » → photo principale
-   ✓ Hôtel d'Assézat  [Monuments et musées]  ← Monument historique PA00094532 (base Mérimée) → photo libre de Commons
-   ✓ Galerie Le Château d'eau  [Monuments et musées]  ← Monument historique PA00094504 (base Mérimée) → photo libre de Commons
-   ✓ Palais Niel  [Monuments et musées]  ← Wikipédia (fr) « Palais Niel » → photo principale
-   ✓ Quai des savoirs  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
-   ✓ Muséum d'Histoire Naturelle  [Monuments et musées]  ← OpenStreetMap → Wikidata Q422 → image
-   ✓ Musée Georges Labit  [Monuments et musées]  ← Monument historique PA31000123 (base Mérimée) → photo libre de Commons
-   ✓ Musée de La Résistance et de la Déportation  [Monuments et musées]  ← Wikipédia (fr) « Musée départemental de la Résistance et de la Déportation (Toulouse) » → photo principale
-   ✓ Château de La Cépière  [Monuments et musées]  ← Monument historique PA00094505 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre du Capitole  [Monuments et musées]  ← Wikipédia (fr) « Théâtre du Capitole de Toulouse » → photo principale
-   ✓ Musée des Compagnons du Tour de France  [Monuments et musées]  ← Catégorie Commons « Musée des Compagnons du tour de France (Toulouse) »
-   ✓ Fondation Bemberg  [Monuments et musées]  ← OpenStreetMap → Wikidata Q16303680 → image
-   ✓ Auditorium Saint-Pierre des Cuisines  [Monuments et musées]  ← Monument historique PA00094523 (base Mérimée) → photo libre de Commons
-   ✓ Château du Mirail  [Monuments et musées]  ← Monument historique PA00132671 (base Mérimée) → photo libre de Commons
-   ✓ Musée des arts précieux Paul-Dupuy  [Monuments et musées]  ← Wikipédia (fr) « Musée des arts précieux Paul-Dupuy » → photo principale
-   ✓ La Halle aux Grains  [Places et lieux emblématiques]  ← Wikipédia (fr) « Halle aux grains de Toulouse » → photo principale
-   ✓ Château de la Reynerie  [Monuments et musées]  ← Monument historique PA00094506 (base Mérimée) → photo libre de Commons
-   ✓ Château de Thegra  [Monuments et musées]  ← Monument historique PA00094282 (base Mérimée) → photo libre de Commons
-   ✓ Capitole  [Monuments et musées]  ← Wikipédia (fr) « Capitole de Toulouse » → photo principale
-   ✓ Place du Capitole  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Capitole (Toulouse) » → photo principale
-   ✓ Église Notre-Dame-du-Taur  [Monuments et musées]  ← Monument historique PA00094521 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Jérôme  [Monuments et musées]  ← Monument historique PA00094500 (base Mérimée) → photo libre de Commons
-   ✓ Ruines de l'église des Cordeliers  [Monuments et musées]  ← Monument historique PA00094517 (base Mérimée) → photo libre de Commons
-   ✓ L'envol des pionniers  [Monuments et musées]  ← Monument historique PA31000012 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle des Carmélites  [Monuments et musées]  ← Monument historique PA00094635 (base Mérimée) → photo libre de Commons
-   ✓ Pavillon Mazar  [Monuments et musées]  ← Monument historique PA00125583 (base Mérimée) → photo libre de Commons
-   ✓ Hôtel de Bernuy  [Monuments et musées]  ← Monument historique PA00094533 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint-Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Jean-Baptiste (Toulouse) » → photo principale
-   ✓ Théâtre de la Cité – CDN Toulouse Occitanie  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Cité – CDN Toulouse Occitanie » → photo principale
-   ✓ Hôtel d'Arnaud de Brucelles  [Monuments et musées]  ← Monument historique PA00094530 (base Mérimée) → photo libre de Commons
-   ✓ Maison de l'Occitanie  [Monuments et musées]  ← Wikipédia (fr) « Maison de l'Occitanie » → photo principale
-   ✓ Basilique Saint-Sernin  [Monuments et musées]  ← Monument historique PA00094524 (base Mérimée) → photo libre de Commons
-   ✓ Basilique Notre-Dame de la Daurade  [Monuments et musées]  ← Monument historique PA00094519 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre des Chartreux  [Monuments et musées]  ← Monument historique PA00094503 (base Mérimée) → photo libre de Commons
-   ✓ Synagogue  [Monuments et musées]  ← Wikipédia (fr) « Synagogue Palaprat » → photo principale
-   ✓ Pont Neuf  [Monuments et musées]  ← Wikipédia (fr) « Pont Neuf (Toulouse) » → photo principale
-   ✓ Cathédrale Saint-Étienne  [Monuments et musées]  ← Monument historique PA00094498 (base Mérimée) → photo libre de Commons
-   ✓ Église Notre-Dame de la Dalbade  [Monuments et musées]  ← Monument historique PA00094518 (base Mérimée) → photo libre de Commons
-   ✓ Hôtel du Vieux-Raisin  [Monuments et musées]  ← Monument historique PA00094554 (base Mérimée) → photo libre de Commons
-   ✓ Hôtel de Bagis  [Monuments et musées]  ← Monument historique PA00094563 (base Mérimée) → photo libre de Commons
-   ✓ Rempart Gallo-Romain  [Monuments et musées]  ← Monument historique PA00094679 (base Mérimée) → photo libre de Commons
-   ✓ Espace EDF Bazacle  [Monuments et musées]  ← OpenStreetMap → Wikidata Q30140515 → image
-   ✓ Église Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00094522 (base Mérimée) → photo libre de Commons
-   ✓ Temple du Salin  [Monuments et musées]  ← Wikipédia (fr) « Temple du Salin » → photo principale
-   ✓ Église du Gésu  [Monuments et musées]  ← Monument historique PA00132670 (base Mérimée) → photo libre de Commons
-   ✓ Aeroscopia  [Monuments et musées]  ← Wikipédia (fr) « Aeroscopia » → photo principale
-   ✓ Église Saint-Exupère  [Monuments et musées]  ← Monument historique PA00094511 (base Mérimée) → photo libre de Commons
-   ✓ Château de Saint-Geniès  [Monuments et musées]  ← Monument historique PA00094462 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Paul  [Monuments et musées]  ← Monument historique PA00094684 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre Garonne  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Garonne » → photo principale
-   ✓ Château Lespinet-Lasvignes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q50822861 → image
-   ✓ Chapelle Notre-Dame du Férétra  [Monuments et musées]  ← Monument historique PA00094502 (base Mérimée) → photo libre de Commons
-   ✓ Zénith Toulouse Métropole  [Monuments et musées]  ← Wikipédia (fr) « Zénith de Toulouse Métropole » → photo principale
-   ✗ Grande Mosquée de Toulouse  [Monuments et musées]
-   ✓ Théâtre Jules-Julien  [Monuments et musées]  ← Wikipédia (fr) « Nouveau théâtre Jules-Julien » → photo principale
-   ✗ Musée de la Mémoire Camp du Récébédou  [Monuments et musées]
-   ✗ Château-Mairie de Launaguet  [Places et lieux emblématiques]
-   ✓ Amphithéâtre et Termes Romains de Purpan-Ancely  [Monuments et musées]  ← Monument historique PA00094494 (base Mérimée) → photo libre de Commons
-   ✓ Donjon du Capitole  [Monuments et musées]  ← OpenStreetMap → Wikidata Q30449623 → image
-   ✓ Square du Général de Gaulle  [Monuments et musées]  ← Wikipédia (fr) « Square Charles-de-Gaulle » → photo principale
-   ✓ Hôtel Caulet-Resseguier  [Monuments et musées]  ← Monument historique PA00094540 (base Mérimée) → photo libre de Commons
-   ✓ Mairie de Tournefeuille  [Places et lieux emblématiques]  ← Catégorie Commons « Château de Gramart »
-   ✓ Vieux Temple  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60428432 → image
-   ✓ Ancien petit Séminaire de l'Esquile  [Monuments et musées]  ← Monument historique PA00094637 (base Mérimée) → photo libre de Commons
-   ✓ Hôtel Pierre Comère  [Monuments et musées]  ← Monument historique PA00094564 (base Mérimée) → photo libre de Commons
-   ✓ Tour de Serta  [Monuments et musées]  ← Monument historique PA00094642 (base Mérimée) → photo libre de Commons
-   ✓ Cloître des Jacobins  [Monuments et musées]  ← Monument historique PA00094512 (base Mérimée) → photo libre de Commons
-   ✓ Hôtel de Nupces  [Monuments et musées]  ← Monument historique PA00094560 (base Mérimée) → photo libre de Commons
-   ✓ Maison de Calas  [Monuments et musées]  ← Monument historique PA00094612 (base Mérimée) → photo libre de Commons
-   ✓ Place Saint-Pierre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Pierre (Toulouse) » → photo principale
-   ✓ Jardin d'Embarthe  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin d'Embarthe » → photo principale
-   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Monument historique PA31000122 (base Mérimée) → photo libre de Commons
-   ✓ Hôtel-Dieu Saint-Jacques  [Monuments et musées]  ← Wikipédia (fr) « Hôtel-Dieu Saint-Jacques » → photo principale
-   ✓ Hôtel de la Mamye  [Monuments et musées]  ← Wikipédia (fr) « Hôtel de La Mamye » → photo principale
-   ✓ Hôtel des chevaliers de Saint-Jean de Jérusalem  [Monuments et musées]  ← Wikipédia (fr) « Prieuré hospitalier de Toulouse » → photo principale
-   ✓ Saint-Pierre  [Monuments et musées]  ← Monument historique PA00094291 (base Mérimée) → photo libre de Commons
-   ✓ Hôtel de Puymaurin  [Monuments et musées]  ← Wikipédia (fr) « Hôtel de Puymaurin » → photo principale
-   ✓ Église Saint-Aubin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Aubin de Toulouse » → photo principale
-   ✓ Hôtel de Felzins  [Monuments et musées]  ← Wikipédia (fr) « Hôtel de Felzins » → photo principale
-   ✓ Chapelle Notre-Dame-de-Nazareth  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-Nazareth de Toulouse » → photo principale
-   ✓ Chapelle Saint-Joseph de la Grave  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38380201 → image
-   ✓ Église Saint-Hilaire  [Monuments et musées]  ← OpenStreetMap → Wikidata Q55109814 → image
-   ✓ Manoir des Frères Tailleurs  [Monuments et musées]  ← Wikipédia (fr) « Manoir des Frères Tailleurs » → photo principale
-   ✓ Jardin Royal  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Royal (Toulouse) » → photo principale
-   ✓ Maison Seilhan  [Monuments et musées]  ← Wikipédia (fr) « Maison Seilhan » → photo principale
-   ✓ Jardin japonais  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin japonais, Toulouse »
-   ✓ Halle aux Grains  [Places et lieux emblématiques]  ← Wikipédia (fr) « Halle aux grains de Toulouse » → photo principale
-   ✗ Muséum de Toulouse  [Monuments et musées]
-   ✓ Cité de l'Espace  [Monuments et musées]  ← Wikipédia (en) « Cité de l'espace » → photo principale
-   ✓ Musée des Augustins  [Monuments et musées]  ← Wikipédia (fr) « Musée des Augustins de Toulouse » → photo principale
-   ✓ Musée Saint-Raymond  [Monuments et musées]  ← Wikipédia (fr) « Musée Saint-Raymond » → photo principale
-   ✓ Musée Georges-Labit  [Monuments et musées]  ← Monument historique PA31000123 (base Mérimée) → photo libre de Commons
-   ✓ Les Abattoirs  [Monuments et musées]  ← Monument historique PA00094674 (base Mérimée) → photo libre de Commons
-   ✓ Aeroscopia  [Monuments et musées]  ← Wikipédia (fr) « Aeroscopia » → photo principale
-   ✓ Collection Bemberg  [Monuments et musées]  ← Wikidata Q16303680 (même nom, à 0.5 km du centre) → image
-   ✓ Musée du Vieux Toulouse  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vieux Toulouse » → photo principale
-   ✓ Musée des Arts Précieux Paul-Dupuy  [Monuments et musées]  ← Wikipédia (fr) « Musée des arts précieux Paul-Dupuy » → photo principale
-   ✓ Halle de La Machine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Halle de La Machine » → photo principale
-   ✗ Château d'Eau — Galerie de Photographie  [Monuments et musées]
+Bordeaux : 187 lieux touristiques avec vraie photo / 37 sans (sur 224)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 20 avec vraie photo / 2 sans
+   · Monuments et musées : 161 avec vraie photo / 32 sans
+   ✗ lac de Bègles  [Nature, parcs et points de vue]
+   ✓ lac Versein  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q107310773 → image
+   ✓ place Pey-Berland  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pey-Berland » → photo principale
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Bordeaux) » → photo principale
+   ✓ esplanade Charles-de-Gaulle  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 26 m, nom vérifié)
+   ✓ place Gambetta  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gambetta (Bordeaux) » → photo principale
+   ✓ place Saint-Projet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q24069276 → image
+   ✓ place Camille-Jullian  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Camille-Jullian (Bordeaux) » → photo principale
+   ✓ place de la Comédie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109018352 → image
+   ✓ place du Parlement  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Parlement (Bordeaux) » → photo principale
+   ✗ Place des Martyrs-de-la-Résistance  [Places et lieux emblématiques]
+   ✓ place de la Bourse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Bourse (Bordeaux) » → photo principale
+   ✓ place Amédée-Larrieu  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Amédée-Larrieu » → photo principale
+   ✓ place de la Victoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Victoire (Bordeaux) » → photo principale
+   ✓ place des Quinconces  [Places et lieux emblématiques]  ← Wikipédia (en) « Place des Quinconces » → photo principale
+   ✓ place de Bir-Hakeim  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
+   ✓ colonnes rostrales de l'esplanade des Quinconces  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q22996539 → image
+   ✓ place Pierre-Renaudel  [Places et lieux emblématiques]  ← Catégorie Commons « Place Pierre-Renaudel (Bordeaux) »
+   ✓ place de Stalingrad  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Stalingrad (Bordeaux) » → photo principale
+   ✗ place Amélie Raba-Léon  [Places et lieux emblématiques]
+   ✓ port de la Lune  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de la Lune » → photo principale
+   ✓ port de Bordeaux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116979382 → image
+   ✓ Square Dom Bedos  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q130870444 → image
+   ✓ parc de Bourran  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Bourran » → photo principale
+   ✗ jardin de Pierral  [Nature, parcs et points de vue]
+   ✗ pont de la Palombe  [Monuments et musées]
+   ✓ fontaine Saint-Projet  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Saint-Projet » → photo principale
+   ✓ fontaine Daurade  [Monuments et musées]  ← Monument historique PA33000024 (base Mérimée) → photo libre de Commons
+   ✓ fontaine du Parlement  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3076268 → image
+   ✓ fontaine des Trois Grâces  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Trois Grâces (Bordeaux) » → photo principale
+   ✓ fontaine Amédée-Larrieu  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Amédée-Larrieu » → photo principale
+   ✗ fontaine, 197 rue du Tondu  [Monuments et musées]
+   ✓ fontaine de la place Charles-Gruet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Fontaine de la place Charles-Gruet » → photo principale
+   ✓ fontaine de la Grave  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Grave » → photo principale
+   ✓ fontaine Sainte-Croix  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Sainte-Croix » → photo principale
+   ✓ Château de Portets  [Monuments et musées]  ← Catégorie Commons « Château de Portets » (commune : Portets)
+   ✓ Basilique Saint Seurin  [Monuments et musées]  ← Monument historique PA00083175 (base Mérimée) → photo libre de Commons
+   ✓ Site archéologique de Saint Seurin  [Monuments et musées]  ← Wikipédia (fr) « Nécropole Saint-Seurin de Bordeaux » → photo principale
+   ✓ Château Lauduc  [Monuments et musées]  ← DATAtourisme : fiche « Château Lauduc » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château La Lande Saint-Jean  [Monuments et musées]  ← DATAtourisme : fiche « Château La Lande Saint-Jean » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00083707 (base Mérimée) → photo libre de Commons
+   ✓ Château Saint Ahon  [Monuments et musées]  ← DATAtourisme : fiche « Château Saint Ahon » à 0 m (OT Bordeaux Métropole)
+   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (en) « Musée des Beaux-Arts de Bordeaux » → photo principale
+   ✓ Château Le Grand Verdus  [Monuments et musées]  ← Monument historique PA00083705 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sainte-Eulalie  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte-Eulalie » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château de Rouillac  [Monuments et musées]  ← DATAtourisme : fiche « Château de Rouillac » à 0 m (Gironde Tourisme)
+   ✓ Cathédrale Saint-André  [Monuments et musées]  ← Wikidata Q29372264 (à 21 m) → image
+   ✓ Palais Rohan  [Monuments et musées]  ← Monument historique PA00083157 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre Dame et Cour Mably  [Monuments et musées]  ← Wikidata Q124710239 (à 65 m) → image
+   ✗ Église Notre-Dame de Tout Espoir  [Monuments et musées]
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00083675 (base Mérimée) → photo libre de Commons
+   ✓ Monument aux Girondins  [Monuments et musées]  ← Monument historique PA33000074 (base Mérimée) → photo libre de Commons
+   ✓ Château La Guillaumette  [Monuments et musées]  ← DATAtourisme : fiche « Château La Guillaumette » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château Bardins  [Monuments et musées]  ← DATAtourisme : fiche « Château Bardins » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Les Ateliers au Château  [Monuments et musées]  ← DATAtourisme : fiche « Les Ateliers au Château » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château Malleret  [Monuments et musées]  ← Monument historique PA00083872 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château Malleret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château Malleret (Cadaujac) » → photo principale
+   ✓ Eglise Saint Louis  [Monuments et musées]  ← Monument historique PA33000201 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Vincent de Croignon  [Monuments et musées]  ← Monument historique IA00057657 (base Mérimée) → photo libre de Commons
+   ✓ Musée d'Aquitaine  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Aquitaine » → photo principale
+   ✓ Château de Mongenan  [Monuments et musées]  ← Monument historique PA00083672 (base Mérimée) → photo libre de Commons
+   ✗ Château Lusseau  [Monuments et musées]
+   ✓ Château Carbonnieux  [Monuments et musées]  ← DATAtourisme : fiche « Château Carbonnieux » à 0 m (Sud Bordeaux Tourisme)
+   ✗ Château de Camarsac  [Monuments et musées]
+   ✓ CAPC Musée d'Art Contemporain  [Monuments et musées]  ← Wikipédia (fr) « CAPC - musée d'Art contemporain de Bordeaux » → photo principale
+   ✓ Château Olivier  [Monuments et musées]  ← DATAtourisme : fiche « Château Olivier » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château Shuette  [Monuments et musées]  ← DATAtourisme : fiche « Château Shuette » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château du Taillan  [Monuments et musées]  ← DATAtourisme : fiche « Château du Taillan » à 0 m (OT Bordeaux Métropole)
+   ✗ Château de Croignon - Plaisirs & partages  [Monuments et musées]
+   ✓ Château Sainte Barbe  [Monuments et musées]  ← Monument historique PA33000001 (base Mérimée) → photo libre de Commons
+   ✗ Château Farizeau  [Monuments et musées]
+   ✓ Vieille Eglise Saint Vincent à Mérignac  [Monuments et musées]  ← Wikipédia (fr) « Ancienne église Saint-Vincent de Mérignac » → photo principale
+   ✓ Château La Louvière  [Monuments et musées]  ← Wikipédia (fr) « Château La Louvière » → photo principale
+   ✓ Château Haut Nouchet  [Monuments et musées]  ← DATAtourisme : fiche « Château Haut Nouchet » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château Haut-Bailly  [Monuments et musées]  ← DATAtourisme : fiche « Château Haut-Bailly » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Grand Théâtre - Opéra National de Bordeaux  [Monuments et musées]  ← Wikidata Q3113616 (à 13 m) → image
+   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Monument historique PA00083173 (base Mérimée) → photo libre de Commons
+   ✓ Château de Chelivette  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chelivette » à 0 m (OT de l'Entre-deux-Mers)
+   ✗ Château de Castres  [Monuments et musées]
+   ✗ Château Le Tuquet, Domaines de la Parrhesia  [Monuments et musées]
+   ✓ Château Pape Clément  [Monuments et musées]  ← Wikipédia (en) « Château Pape Clément » → photo principale
+   ✓ Château les Carmes Haut-Brion  [Monuments et musées]  ← DATAtourisme : fiche « Château les Carmes Haut-Brion » à 0 m (OT Bordeaux Métropole)
+   ✓ Eglise Saint-Martin de Léognan  [Monuments et musées]  ← Monument historique PA00083591 (base Mérimée) → photo libre de Commons
+   ✓ Château de Seguin  [Monuments et musées]  ← Wikidata Q83721144 (à 43 m) → image
+   ✓ Chambres d'hôtes du Château de Seguin  [Monuments et musées]  ← Wikidata Q83721144 (à 49 m) → image
+   ✗ Château Méric Chante l'Oiseau  [Monuments et musées]
+   ✓ Château d'Agassac  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Agassac » à 0 m (Margaux Médoc Tourisme)
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00083571 (base Mérimée) → photo libre de Commons
+   ✓ Musée du Vin et du Négoce  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vin et du Négoce de Bordeaux » → photo principale
+   ✓ Château Paloumey  [Monuments et musées]  ← Catégorie Commons « Buildings in Ludon-Médoc » (fichier au nom du lieu)
+   ✓ Eglise Saint-Germain d'Arsac  [Monuments et musées]  ← Monument historique PA00083113 (base Mérimée) → photo libre de Commons
+   ✓ Palais Gallien  [Monuments et musées]  ← Monument historique PA00083156 (base Mérimée) → photo libre de Commons
+   ✓ Forteresse de Blanquefort  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse de Blanquefort » à 0 m (OT Bordeaux Métropole)
+   ✓ Château Mathereau  [Monuments et musées]  ← DATAtourisme : fiche « Château Mathereau » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Gîte du Château Ysard  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Château Ysard » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château Giscours  [Monuments et musées]  ← Wikimedia Commons (photo à 62 m, nom vérifié)
+   ✓ Château d'Eyran  [Monuments et musées]  ← Monument historique PA00083783 (base Mérimée) → photo libre de Commons
+   ✓ Château Haut-Lagrange  [Monuments et musées]  ← DATAtourisme : fiche « Château Haut-Lagrange » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Gîte de Montval – Château de Los  [Monuments et musées]  ← DATAtourisme : fiche « Gîte de Montval – Château de Los » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Gîte La Salamandre – Château de Los  [Monuments et musées]  ← DATAtourisme : fiche « Gîte La Salamandre – Château de Los » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château Léognan  [Monuments et musées]  ← DATAtourisme : fiche « Château Léognan » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château Léognan  [Monuments et musées]  ← DATAtourisme : fiche « Château Léognan » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château d'Arsac  [Monuments et musées]  ← Catégorie Commons « Château du Tertre (Arsac) » (commune : Arsac)
+   ✓ Château Larrivet Haut-Brion  [Monuments et musées]  ← DATAtourisme : fiche « Château Larrivet Haut-Brion » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château Pont Saint-Martin  [Monuments et musées]  ← DATAtourisme : fiche « Château Pont Saint-Martin » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château Pont Saint-Martin  [Monuments et musées]  ← DATAtourisme : fiche « Château Pont Saint-Martin » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château de France  [Monuments et musées]  ← DATAtourisme : fiche « Château de France » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Château Queyssard  [Monuments et musées]  ← DATAtourisme : fiche « Château Queyssard » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château Moulerens  [Monuments et musées]  ← DATAtourisme : fiche « Château Moulerens » à 0 m (OT Bordeaux Métropole)
+   ✓ Le Château des Quatre Fils Aymon  [Monuments et musées]  ← Wikipédia (fr) « Château des Quatre-Fils-Aymon » → photo principale
+   ✓ Château Freyneau  [Monuments et musées]  ← DATAtourisme : fiche « Château Freyneau » à 0 m (OT de l'Entre-deux-Mers)
+   ✗ Distillerie Lartigue / Château Lartigue-Cèdres  [Monuments et musées]
+   ✗ Château Lassalle  [Monuments et musées]
+   ✓ Château Couloumey  [Monuments et musées]  ← Monument historique PA33000055 (base Mérimée) → photo libre de Commons
+   ✓ Château Couhins  [Monuments et musées]  ← DATAtourisme : fiche « Château Couhins » à 0 m (Gironde Tourisme)
+   ✓ Les Jardins du Château de Mongenan  [Monuments et musées]  ← Monument historique PA00083672 (base Mérimée) → photo libre de Commons
+   ✓ Appart City Confort Bordeaux Chartrons  [Monuments et musées]  ← DATAtourisme : fiche « Appart City Confort Bordeaux Chartrons » à 0 m (OT Bordeaux Métropole)
+   ✓ Château Haut-Tellas  [Monuments et musées]  ← DATAtourisme : fiche « Château Haut-Tellas » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château Lalande-Labatut  [Monuments et musées]  ← DATAtourisme : fiche « Château Lalande-Labatut » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Les Lauriers – Château de Los  [Monuments et musées]  ← DATAtourisme : fiche « Les Lauriers – Château de Los » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château de Malherbes  [Monuments et musées]  ← DATAtourisme : fiche « Château de Malherbes » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Château Sénéjac  [Monuments et musées]  ← DATAtourisme : fiche « Château Sénéjac » à 0 m (Margaux Médoc Tourisme)
+   ✓ Eglise de Fargues Saint Hilaire  [Monuments et musées]  ← Catégorie Commons « Maps of Fargues-Saint-Hilaire » (commune : Fargues-Saint-Hilaire)
+   ✓ Eglise Saint-Pierre de Quinsac  [Monuments et musées]  ← Wikidata Q41764501 (à 15 m) → image
+   ✓ Eglise Saint-André de Cenac  [Monuments et musées]  ← Monument historique PA00135177 (base Mérimée) → photo libre de Commons
+   ✓ Château La Garde  [Monuments et musées]  ← DATAtourisme : fiche « Château La Garde » à 0 m (Sud Bordeaux Tourisme)
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique IA00056693 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00083805 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique IA00056453 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Saturnin de Baurech  [Monuments et musées]  ← Monument historique PA00083129 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Tresses » → photo principale
+   ✓ Eglise Saint-Marcel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Marcel de Beychac-et-Caillau » → photo principale
+   ✓ Église Sainte-Marie  [Monuments et musées]  ← Monument historique PA33000200 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin de Cambes  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Cambes » → photo principale
+   ✓ Église Saint Saturnin  [Monuments et musées]  ← Monument historique PA00083503 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41764462 (à 1 m) → image
+   ✓ Eglise d'Yvrac  [Monuments et musées]  ← Wikidata Q38496140 (à 15 m) → image
+   ✗ Chateauneuf  [Monuments et musées]
+   ✓ Château de La Brède  [Monuments et musées]  ← Catégorie Commons « Château de La Brède » (commune : La Brède)
+   ✓ Parc René Canivenc, le Moulineau  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc René Canivenc, le Moulineau » à 0 m (OT Bordeaux Métropole)
+   ✓ Château de Reignac  [Monuments et musées]  ← Wikimedia Commons (photo à 38 m, nom vérifié)
+   ✗ Château Le Clos des Bonnets  [Monuments et musées]
+   ✓ Eglise Saint-Julien de Cubzac  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Julien de Cubzac » à 0 m (Bourg Cubzaguais Tourisme)
+   ✓ Église Saint-Étienne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne de Loupes (Gironde) » → photo principale
+   ✗ Château de Languissan  [Monuments et musées]
+   ✓ Musée Mer Marine  [Monuments et musées]  ← Wikidata Q21027396 (à 114 m) → image
+   ✓ Eglise du Pian et Ermitage Lamourous  [Monuments et musées]  ← DATAtourisme : fiche « Eglise du Pian et Ermitage Lamourous » à 0 m (Margaux Médoc Tourisme)
+   ✓ Centre d'art contemporain Château Lescombes  [Monuments et musées]  ← Monument historique PA00083908 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Michel de Beautiran  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Michel de Beautiran » → photo principale
+   ✗ Château Lassalle  [Monuments et musées]
+   ✓ Musée Georges de Sonneville  [Monuments et musées]  ← DATAtourisme : fiche « Musée Georges de Sonneville » à 0 m (OT Bordeaux Métropole)
+   ✓ Bois du Déhès & Moulin du Moulinat  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Bois du Déhès & Moulin du Moulinat » à 0 m (OT Bordeaux Métropole)
+   ✓ Eglise Saint Siméon  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Siméon de Bouliac » → photo principale
+   ✓ Église Saint-Aubin  [Monuments et musées]  ← Monument historique PA00083588 (base Mérimée) → photo libre de Commons
+   ✓ Château de Seguin  [Monuments et musées]  ← DATAtourisme : fiche « Château de Seguin » à 0 m (OT de l'Entre-deux-Mers)
+   ✗ Château Lamothe  [Monuments et musées]
+   ✓ Chapelle Saint-Joseph du Rocher  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Joseph du Rocher » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Musée National des Douanes  [Monuments et musées]  ← Wikipédia (en) « Musée national des douanes » → photo principale
+   ✗ Église Saint-Michel  [Monuments et musées]
+   ✓ Musée d'Ethnographie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Ethnographie de l'université de Bordeaux » → photo principale
+   ✗ Domaine d'Écoline - Suite Château  [Monuments et musées]
+   ✗ Château Magneau  [Monuments et musées]
+   ✓ Un château en ville by Lestrille  [Monuments et musées]  ← DATAtourisme : fiche « Un château en ville by Lestrille » à 0 m (OT Bordeaux Métropole)
+   ✓ Chambres d'hôtes au Château Gassies  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes au Château Gassies » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Rendez-vous au Château  [Monuments et musées]  ← DATAtourisme : fiche « Rendez-vous au Château » à 0 m (OT Bordeaux Métropole)
+   ✓ Route des châteaux  [Monuments et musées]  ← DATAtourisme : fiche « Route des châteaux » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ 33 Tour Bordeaux et Châteaux  [Monuments et musées]  ← DATAtourisme : fiche « 33 Tour Bordeaux et Châteaux » à 0 m (OT Bordeaux Métropole)
+   ✗ Château de Camarsac  [Monuments et musées]
+   ✓ Gare de Blanquefort  [Monuments et musées]  ← Wikipédia (fr) « Gare de Blanquefort » → photo principale
+   ✓ Eglise Sainte-Marie de la Bastide  [Monuments et musées]  ← Monument historique PA33000200 (base Mérimée) → photo libre de Commons
+   ✗ Gîte du Château Lamothe  [Monuments et musées]
+   ✓ Eglise Sainte-Geneviève  [Monuments et musées]  ← Wikidata Q38513626 (à 7 m) → image
+   ✓ Eglise Saint-Bruno  [Monuments et musées]  ← Monument historique PA00083169 (base Mérimée) → photo libre de Commons
+   ✓ Château du Lort  [Monuments et musées]  ← DATAtourisme : fiche « Château du Lort » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Les Clés du Vin au Château Pape Clément  [Monuments et musées]  ← Wikipédia (en) « Château Pape Clément » → photo principale
+   ✗ Château Régaldo-Saint Blancard  [Monuments et musées]
+   ✓ Auberge de Jeunesse Bordeaux Blanquefort  [Monuments et musées]  ← DATAtourisme : fiche « Auberge de Jeunesse Bordeaux Blanquefort » à 0 m (OT Bordeaux Métropole)
+   ✓ Château Landereau  [Monuments et musées]  ← DATAtourisme : fiche « Château Landereau » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Salle de réunion du château Le Grand Verdus  [Monuments et musées]  ← Monument historique PA00083705 (base Mérimée) → photo libre de Commons
+   ✓ Parcours "bas carbone" au Château de Portets  [Monuments et musées]  ← Monument historique PA33000172 (base Mérimée) → photo libre de Commons
+   ✓ Château Icla  [Monuments et musées]  ← DATAtourisme : fiche « Château Icla » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ La Cave du Château  [Monuments et musées]  ← DATAtourisme : fiche « La Cave du Château » à 0 m (OT Bordeaux Métropole)
+   ✗ Balade équestre et dégustation au Château Lafite Monteil  [Monuments et musées]
+   ✗ Le petit gîte du château Cap de Fer  [Nature, parcs et points de vue]
+   ✓ Eglise Sainte-Eulalie de Camblanes et Meynac  [Monuments et musées]  ← Monument historique IA00056646 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Pompignac » → photo principale
+   ✓ Château de la Séguinie  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Séguinie » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Eglise de Saint-Caprais de Saint-Caprais de Bordeaux  [Monuments et musées]  ← Monument historique PA00083715 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Etienne du Tourne  [Monuments et musées]  ← Monument historique IA00057247 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame de Tabanac  [Monuments et musées]  ← Wikidata Q119333591 (à 22 m) → image
+   ✓ Château de la Ligne  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Ligne » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Théâtre Drôle de Scène  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Drôle de Scène » à 0 m (OT Bordeaux Métropole)
+   ✗ Château Moutte Blanc  [Monuments et musées]
+   ✗ Théâtre de La Pergola – Compagnie Présence  [Monuments et musées]
+   ✓ Château Ségur  [Monuments et musées]  ← DATAtourisme : fiche « Château Ségur » à 0 m (OT Bordeaux Métropole)
+   ✓ Esplanade des Quinconces et le monument aux Girondins  [Places et lieux emblématiques]  ← Catégorie Commons « Monument aux Girondins »
+   ✓ Eglise Notre-Dame de Martillac  [Monuments et musées]  ← Wikidata Q22920240 (à 30 m) → image
+   ✓ Eglise Saint-Martin de Castres-Gironde  [Monuments et musées]  ← Monument historique PA00083515 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Jean d'Etampes de La Brède  [Monuments et musées]  ← Monument historique PA33000017 (base Mérimée) → photo libre de Commons
+   ✗ Château de La Sauque  [Monuments et musées]
+   ✓ Château de Lyde  [Monuments et musées]  ← DATAtourisme : fiche « Château de Lyde » à 0 m (OT de l'Entre-deux-Mers)
+   ✓ Eglise de Saint Loubès  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre de Saint-Loubès »
+   ✓ Eglise Saint-Georges d'Isle-Saint-Georges  [Monuments et musées]  ← Wikidata Q38589112 (à 19 m) → image
+   ✓ Eglise de Macau  [Monuments et musées]  ← Wikidata Q119316644 (à 32 m) → image
+   ✗ Eglise Saint-Pierre d'Eyrans  [Monuments et musées]
+   ✓ Église Saint-Jean d'Asques  [Monuments et musées]  ← DATAtourisme : fiche « Église Saint-Jean d'Asques » à 0 m (OT du Fronsadais)
+   ✓ Eglise Saint-Médard de Saint-Médard-d'Eyrans  [Monuments et musées]  ← Wikidata Q41764530 (à 54 m) → image
+   ✓ Eglise Saint-Clément de Coma d'Ayguemorte-les-Graves  [Monuments et musées]  ← Wikidata Q38488386 (à 13 m) → image
+   ✓ Site de Moulin Bidon  [Monuments et musées]  ← DATAtourisme : fiche « Site de Moulin Bidon » à 0 m (OT Bordeaux Métropole)
+   ✗ Théâtre du Pont Tournant  [Monuments et musées]
+   ✓ CAPC Musée d'art contemporain  [Monuments et musées]  ← Wikipédia (fr) « CAPC - musée d'Art contemporain de Bordeaux » → photo principale
+   ✓ Musée d'Aquitaine  [Monuments et musées]  ← DATAtourisme : fiche « Musée d'Aquitaine » à 252 m (OT Bordeaux Métropole)
+   ✓ Cité du Vin  [Monuments et musées]  ← Wikipédia (fr) « Cité du Vin » → photo principale
+   ✓ Musée des Arts décoratifs et du Design  [Monuments et musées]  ← Wikipédia (fr) « Musée des Arts décoratifs et du Design » → photo principale
+   ✗ Bassins des Lumières  [Monuments et musées]
+   ✓ Centre national Jean-Moulin  [Monuments et musées]  ← Wikipédia (fr) « Centre national Jean-Moulin » → photo principale
+   ✓ Musée national des Douanes  [Monuments et musées]  ← Wikipédia (en) « Musée national des douanes » → photo principale
+   ✓ Musée d'Ethnographie de l'université de Bordeaux  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Ethnographie de l'université de Bordeaux » → photo principale
+   ✗ FRAC Nouvelle-Aquitaine  [Monuments et musées]
+   ✓ Muséum d'histoire naturelle de Bordeaux  [Monuments et musées]  ← Wikipédia (fr) « Muséum d'histoire naturelle de Bordeaux » → photo principale
+   ✓ Musée de l'Histoire Maritime de Bordeaux  [Monuments et musées]  ← Wikidata Q106858161 (même nom, à 2.0 km du centre) → image
+   ✗ Musée des Métiers de l'imprimerie  [Monuments et musées]
+   ✓ Musée du Vin et du Négoce  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vin et du Négoce de Bordeaux » → photo principale
+   ✓ Musée Mer Marine  [Monuments et musées]  ← Wikidata Q21027396 (même nom, à 3.8 km du centre) → image
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Château d'Eau — Galerie de Photographie (liste du code, 43.5985,1.434)
+     ? Théâtre du Pont Tournant (liste du code, 44.834,-0.572)
+     ? Bassins des Lumières (liste du code, 44.8615,-0.561)
+     ? FRAC Nouvelle-Aquitaine (liste du code, 44.85,-0.558)
+     ? Musée des Métiers de l'imprimerie (liste du code, 44.835,-0.582)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 4.3 s · max 30.7 s · 0 délais · 1 erreurs · 0 évitées
-   datatourisme 6 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   commons    12 req · 0.1 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     5 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 0.9 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   commons    482 req · 0.3 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   40 req · 2.8 s · max 60.0 s · 0 délais · 9 erreurs · 0 évitées
+   sparql     360 req · 0.3 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   pop        131 req · 0.7 s · max 9.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 74 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 16.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       59 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       8 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -307,6 +252,7 @@ Avancement (toutes les villes déjà passées) :
    Avignon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
    Aix-en-Provence : 206 lieux avec vraie photo (mise à jour 2026-12-14)
    Toulouse : 228 lieux avec vraie photo (mise à jour 2026-12-14)
+   Bordeaux : 187 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
