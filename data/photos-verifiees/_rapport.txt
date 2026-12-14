@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 21:08 UTC
-Ce passage : 165 avec vraie photo / 75 sans (sur 240)
+Photos vérifiées des lieux touristiques — 2026-12-14 21:24 UTC
+Ce passage : 168 avec vraie photo / 72 sans (sur 240)
 
-Mâcon : 165 lieux touristiques avec vraie photo / 75 sans (sur 240)
+Mâcon : 168 lieux touristiques avec vraie photo / 72 sans (sur 240)
    · Nature, parcs et points de vue : 6 avec vraie photo / 4 sans
    · Places et lieux emblématiques : 29 avec vraie photo / 12 sans
-   · Monuments et musées : 130 avec vraie photo / 59 sans
+   · Monuments et musées : 133 avec vraie photo / 56 sans
    ✓ lac de Cormoranche-sur-Saône  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de Cormoranche-sur-Saône »
    ✓ place de la Barre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096164 → image
    ✓ square de la Paix  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096246 → image
@@ -80,9 +80,9 @@ Mâcon : 165 lieux touristiques avec vraie photo / 75 sans (sur 240)
    ✓ Le Cellier de la Vieille Eglise  [Monuments et musées]  ← Catégorie Commons « Vieille église de Juliénas »
    ✗ Château de Poncié  [Monuments et musées]
    ✓ Cellier de la Vieille Eglise  [Monuments et musées]  ← Catégorie Commons « Vieille église de Juliénas »
-   ✗ Château de Corcelles  [Monuments et musées]
+   ✓ Château de Corcelles  [Monuments et musées]  ← Catégorie Commons « Chapelle du château de Corcelles-en-Beaujolais » (commune : Corcelles-en-Beaujolais)
    ✗ Le Clos de l'Abbaye  [Monuments et musées]
-   ✗ Chambres d'hôtes du Château de Pierreclos  [Monuments et musées]
+   ✓ Chambres d'hôtes du Château de Pierreclos  [Monuments et musées]  ← Monument historique PA00113392 (base Mérimée) → photo libre de Commons
    ✓ Château de la Greffiere  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Greffiere » à 0 m (Bourgogne-Franche-Comté Tourisme)
    ✓ Le Moulin à l'Or  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin à l'Or » à 0 m (Bureau Interprofessionnel des Vins de Bourgogne)
    ✓ Château du Moulin-à-Vent  [Monuments et musées]  ← Wikipédia (fr) « Château du Moulin-à-Vent » → photo principale
@@ -162,7 +162,7 @@ Mâcon : 165 lieux touristiques avec vraie photo / 75 sans (sur 240)
    ✗ Chambres d'Hôtes "Château de Mirande"  [Monuments et musées]
    ✓ La Chapelle Saint-Roch  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60392011 → image
    ✓ Eglise Saint-Valentin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Valentin de Jalogny » → photo principale
-   ✗ Château d'Estours  [Monuments et musées]
+   ✓ Château d'Estours  [Monuments et musées]  ← Monument historique PA00113250 (base Mérimée) → photo libre de Commons
    ✓ Moulin d'Estours  [Monuments et musées]  ← Wikipédia (fr) « Château d'Estours » → photo principale
    ✓ Le Clos de l'Eglise  [Monuments et musées]  ← DATAtourisme : fiche « Le Clos de l'Eglise » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
    ✗ Théâtre Les Arts  [Monuments et musées]
@@ -248,12 +248,11 @@ Mâcon : 165 lieux touristiques avec vraie photo / 75 sans (sur 240)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     276 req · 1.1 s · max 10.0 s · 12 délais · 0 erreurs · 0 évitées
-   commons    671 req · 0.3 s · max 3.7 s · 0 délais · 0 erreurs · 0 évitées
-   pop        136 req · 0.6 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   datatourisme 58 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   overpass   2 req · 9.0 s · max 17.5 s · 0 délais · 1 erreurs · 0 évitées
-   wpfr       62 req · 0.0 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     12 req · 1.7 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 5.1 s · max 14.4 s · 0 délais · 1 erreurs · 0 évitées
+   commons    37 req · 0.1 s · max 2.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 8 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        4 req · 0.6 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -264,7 +263,7 @@ Avancement (toutes les villes déjà passées) :
    Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
    Colmar : 184 lieux avec vraie photo (mise à jour 2026-12-14)
    Caen : 133 lieux avec vraie photo (mise à jour 2026-12-14)
-   Mâcon : 165 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Mâcon : 168 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

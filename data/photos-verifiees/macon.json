@@ -2645,6 +2645,50 @@
    "lng": 4.598502,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-c0dd25d4-6107-313d-9384-58afca01c584": {
+   "file": "Chapelle du château de Corcelles 69 France.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Chapelle_du_ch%C3%A2teau_de_Corcelles_69_France.jpg/960px-Chapelle_du_ch%C3%A2teau_de_Corcelles_69_France.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chapelle_du_ch%C3%A2teau_de_Corcelles_69_France.jpg",
+   "auteur": "René Boncompain",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Chapelle du château de Corcelles-en-Beaujolais » (commune : Corcelles-en-Beaujolais)",
+   "titre": "Château de Corcelles",
+   "lat": 46.160958,
+   "lng": 4.720645,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-a87079b1-4fd1-3ea0-942d-c345d502bec6": {
+   "file": "Pierreclos-ensemble.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pierreclos-ensemble.jpg/960px-Pierreclos-ensemble.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pierreclos-ensemble.jpg",
+   "auteur": "Chau7",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Monument historique PA00113392 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00113392",
+   "titre": "Chambres d'hôtes du Château de Pierreclos",
+   "lat": 46.3303746,
+   "lng": 4.68624807,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-330802c4-5a88-3165-9b00-f391ad11ae6d": {
+   "file": "Château d'Estours (71) - 1.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ch%C3%A2teau_d%27Estours_%2871%29_-_1.JPG/960px-Ch%C3%A2teau_d%27Estours_%2871%29_-_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d%27Estours_(71)_-_1.JPG",
+   "auteur": "PHILDIC",
+   "licence": "Public domain",
+   "licenceUrl": "",
+   "how": "Monument historique PA00113250 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00113250",
+   "titre": "Château d'Estours",
+   "lat": 46.2409457,
+   "lng": 4.7898545,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -2716,17 +2760,13 @@
   "dt-place-e1b97c9f-c54c-32ef-a7f5-50d676940388": "2026-12-14",
   "dt-place-922422ef-4f25-3178-9667-988c1d0a3264": "2026-12-14",
   "dt-place-d7accac2-a2e0-3397-af2d-a12075f9df02": "2026-12-14",
-  "dt-place-75f3ede6-5ce4-3da0-be1e-388e3df25c49": "2026-12-14"
+  "dt-place-75f3ede6-5ce4-3da0-be1e-388e3df25c49": "2026-12-14",
+  "dt-place-f02752d9-2672-31ae-b0bd-e9160999950e": "2026-12-14",
+  "dt-place-bc309030-8d55-3155-b34e-22b35e7c3e78": "2026-12-14",
+  "dt-place-54af5805-00e0-3da1-a7f0-8455b4d5df06": "2026-12-14"
  },
  "douteux": {},
- "essais": {
-  "dt-place-c0dd25d4-6107-313d-9384-58afca01c584": 1,
-  "dt-place-a87079b1-4fd1-3ea0-942d-c345d502bec6": 1,
-  "dt-place-f02752d9-2672-31ae-b0bd-e9160999950e": 1,
-  "dt-place-330802c4-5a88-3165-9b00-f391ad11ae6d": 1,
-  "dt-place-bc309030-8d55-3155-b34e-22b35e7c3e78": 1,
-  "dt-place-54af5805-00e0-3da1-a7f0-8455b4d5df06": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
