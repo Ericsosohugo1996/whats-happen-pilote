@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T10:10:42.647Z",
+ "genere": "2026-12-14T10:55:02.554Z",
  "ok": true,
  "total": {
   "lieux": 11529,
-  "vraiePhoto": 3689,
-  "vraiePhotoVerifiee": 347,
+  "vraiePhoto": 3681,
+  "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 7840,
+  "dessin": 7848,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -19,6 +19,7 @@
   "agen": {
    "nom": "Agen",
    "lieux": 92,
+   "aControler": 0,
    "vraiePhoto": 28,
    "vraiePhotoVerifiee": 9,
    "vraiePhotoOrigine": 19,
@@ -45,32 +46,34 @@
   "aix": {
    "nom": "Aix-en-Provence",
    "lieux": 254,
-   "vraiePhoto": 70,
-   "vraiePhotoVerifiee": 25,
+   "aControler": 6,
+   "vraiePhoto": 64,
+   "vraiePhotoVerifiee": 19,
    "vraiePhotoOrigine": 45,
-   "dessin": 184,
+   "dessin": 190,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 237,
-     "vraiePhoto": 63,
-     "dessin": 174
+     "vraiePhoto": 60,
+     "dessin": 177
     },
     "Nature, parcs et points de vue": {
      "lieux": 10,
-     "vraiePhoto": 2,
-     "dessin": 8
+     "vraiePhoto": 0,
+     "dessin": 10
     },
     "Places et lieux emblématiques": {
      "lieux": 7,
-     "vraiePhoto": 5,
-     "dessin": 2
+     "vraiePhoto": 4,
+     "dessin": 3
     }
    }
   },
   "ajaccio": {
    "nom": "Ajaccio",
    "lieux": 56,
+   "aControler": 0,
    "vraiePhoto": 23,
    "vraiePhotoVerifiee": 23,
    "vraiePhotoOrigine": 0,
@@ -97,6 +100,7 @@
   "albi": {
    "nom": "Albi",
    "lieux": 50,
+   "aControler": 0,
    "vraiePhoto": 13,
    "vraiePhotoVerifiee": 3,
    "vraiePhotoOrigine": 10,
@@ -118,6 +122,7 @@
   "alencon": {
    "nom": "Alençon",
    "lieux": 43,
+   "aControler": 0,
    "vraiePhoto": 14,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 14,
@@ -144,6 +149,7 @@
   "amiens": {
    "nom": "Amiens",
    "lieux": 55,
+   "aControler": 0,
    "vraiePhoto": 17,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 17,
@@ -165,6 +171,7 @@
   "angers": {
    "nom": "Angers",
    "lieux": 135,
+   "aControler": 0,
    "vraiePhoto": 45,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 45,
@@ -196,6 +203,7 @@
   "angouleme": {
    "nom": "Angoulême",
    "lieux": 108,
+   "aControler": 0,
    "vraiePhoto": 31,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 31,
@@ -217,6 +225,7 @@
   "annecy": {
    "nom": "Annecy",
    "lieux": 75,
+   "aControler": 0,
    "vraiePhoto": 36,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 36,
@@ -243,6 +252,7 @@
   "annemasse": {
    "nom": "Annemasse",
    "lieux": 87,
+   "aControler": 0,
    "vraiePhoto": 32,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 32,
@@ -264,6 +274,7 @@
   "antibes": {
    "nom": "Antibes",
    "lieux": 30,
+   "aControler": 0,
    "vraiePhoto": 8,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 8,
@@ -285,6 +296,7 @@
   "arcachon": {
    "nom": "Arcachon",
    "lieux": 36,
+   "aControler": 0,
    "vraiePhoto": 10,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 10,
@@ -306,6 +318,7 @@
   "arles": {
    "nom": "Arles",
    "lieux": 148,
+   "aControler": 0,
    "vraiePhoto": 37,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 37,
@@ -332,6 +345,7 @@
   "arras": {
    "nom": "Arras",
    "lieux": 133,
+   "aControler": 0,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
@@ -358,6 +372,7 @@
   "auch": {
    "nom": "Auch",
    "lieux": 30,
+   "aControler": 0,
    "vraiePhoto": 7,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 7,
@@ -379,6 +394,7 @@
   "aurillac": {
    "nom": "Aurillac",
    "lieux": 40,
+   "aControler": 0,
    "vraiePhoto": 15,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 15,
@@ -400,6 +416,7 @@
   "auxerre": {
    "nom": "Auxerre",
    "lieux": 32,
+   "aControler": 0,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
@@ -421,6 +438,7 @@
   "avignon": {
    "nom": "Avignon",
    "lieux": 252,
+   "aControler": 0,
    "vraiePhoto": 59,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 59,
@@ -447,6 +465,7 @@
   "barleduc": {
    "nom": "Bar-le-Duc",
    "lieux": 77,
+   "aControler": 0,
    "vraiePhoto": 23,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 23,
@@ -468,6 +487,7 @@
   "basseterre": {
    "nom": "Basse-Terre",
    "lieux": 55,
+   "aControler": 0,
    "vraiePhoto": 3,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 3,
@@ -494,6 +514,7 @@
   "bastia": {
    "nom": "Bastia",
    "lieux": 66,
+   "aControler": 0,
    "vraiePhoto": 0,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 0,
@@ -520,6 +541,7 @@
   "bayonne": {
    "nom": "Bayonne",
    "lieux": 95,
+   "aControler": 0,
    "vraiePhoto": 45,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 45,
@@ -546,6 +568,7 @@
   "beaune": {
    "nom": "Beaune",
    "lieux": 124,
+   "aControler": 0,
    "vraiePhoto": 30,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 30,
@@ -567,6 +590,7 @@
   "beauvais": {
    "nom": "Beauvais",
    "lieux": 32,
+   "aControler": 0,
    "vraiePhoto": 6,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 6,
@@ -583,6 +607,7 @@
   "belfort": {
    "nom": "Belfort",
    "lieux": 81,
+   "aControler": 0,
    "vraiePhoto": 18,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 18,
@@ -604,6 +629,7 @@
   "besancon": {
    "nom": "Besançon",
    "lieux": 65,
+   "aControler": 0,
    "vraiePhoto": 31,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 31,
@@ -625,6 +651,7 @@
   "beziers": {
    "nom": "Béziers",
    "lieux": 147,
+   "aControler": 0,
    "vraiePhoto": 17,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 17,
@@ -651,6 +678,7 @@
   "blois": {
    "nom": "Blois",
    "lieux": 56,
+   "aControler": 0,
    "vraiePhoto": 18,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 18,
@@ -672,6 +700,7 @@
   "bobigny": {
    "nom": "Bobigny",
    "lieux": 57,
+   "aControler": 0,
    "vraiePhoto": 34,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 34,
@@ -698,6 +727,7 @@
   "bordeaux": {
    "nom": "Bordeaux",
    "lieux": 189,
+   "aControler": 0,
    "vraiePhoto": 72,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 72,
@@ -724,6 +754,7 @@
   "boulognesurmer": {
    "nom": "Boulogne-sur-Mer",
    "lieux": 142,
+   "aControler": 0,
    "vraiePhoto": 15,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 15,
@@ -745,6 +776,7 @@
   "bourgenbresse": {
    "nom": "Bourg-en-Bresse",
    "lieux": 43,
+   "aControler": 0,
    "vraiePhoto": 16,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 16,
@@ -766,6 +798,7 @@
   "bourges": {
    "nom": "Bourges",
    "lieux": 36,
+   "aControler": 0,
    "vraiePhoto": 6,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 6,
@@ -792,6 +825,7 @@
   "brest": {
    "nom": "Brest",
    "lieux": 43,
+   "aControler": 0,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
@@ -813,6 +847,7 @@
   "caen": {
    "nom": "Caen",
    "lieux": 181,
+   "aControler": 0,
    "vraiePhoto": 64,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 64,
@@ -834,6 +869,7 @@
   "cahors": {
    "nom": "Cahors",
    "lieux": 124,
+   "aControler": 0,
    "vraiePhoto": 33,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 33,
@@ -860,6 +896,7 @@
   "calais": {
    "nom": "Calais",
    "lieux": 33,
+   "aControler": 0,
    "vraiePhoto": 9,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 9,
@@ -876,6 +913,7 @@
   "cannes": {
    "nom": "Cannes",
    "lieux": 105,
+   "aControler": 0,
    "vraiePhoto": 3,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 3,
@@ -902,6 +940,7 @@
   "carcassonne": {
    "nom": "Carcassonne",
    "lieux": 69,
+   "aControler": 0,
    "vraiePhoto": 16,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 16,
@@ -923,6 +962,7 @@
   "cayenne": {
    "nom": "Cayenne",
    "lieux": 38,
+   "aControler": 0,
    "vraiePhoto": 0,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 0,
@@ -944,6 +984,7 @@
   "cergy": {
    "nom": "Cergy",
    "lieux": 76,
+   "aControler": 0,
    "vraiePhoto": 35,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 35,
@@ -965,6 +1006,7 @@
   "chalons": {
    "nom": "Châlons-en-Champagne",
    "lieux": 22,
+   "aControler": 0,
    "vraiePhoto": 14,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 14,
@@ -986,6 +1028,7 @@
   "chalonsursaone": {
    "nom": "Chalon-sur-Saône",
    "lieux": 143,
+   "aControler": 0,
    "vraiePhoto": 48,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 48,
@@ -1007,6 +1050,7 @@
   "chambery": {
    "nom": "Chambéry",
    "lieux": 78,
+   "aControler": 0,
    "vraiePhoto": 20,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 20,
@@ -1033,6 +1077,7 @@
   "charleville": {
    "nom": "Charleville-Mézières",
    "lieux": 159,
+   "aControler": 0,
    "vraiePhoto": 48,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 48,
@@ -1054,6 +1099,7 @@
   "chartres": {
    "nom": "Chartres",
    "lieux": 28,
+   "aControler": 0,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
@@ -1075,6 +1121,7 @@
   "chateauroux": {
    "nom": "Châteauroux",
    "lieux": 48,
+   "aControler": 0,
    "vraiePhoto": 9,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 9,
@@ -1096,6 +1143,7 @@
   "chaumont": {
    "nom": "Chaumont",
    "lieux": 156,
+   "aControler": 0,
    "vraiePhoto": 37,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 37,
@@ -1117,6 +1165,7 @@
   "cherbourg": {
    "nom": "Cherbourg-en-Cotentin",
    "lieux": 40,
+   "aControler": 0,
    "vraiePhoto": 13,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 13,
@@ -1138,6 +1187,7 @@
   "clermont": {
    "nom": "Clermont-Ferrand",
    "lieux": 72,
+   "aControler": 0,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
@@ -1164,6 +1214,7 @@
   "colmar": {
    "nom": "Colmar",
    "lieux": 215,
+   "aControler": 0,
    "vraiePhoto": 92,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 92,
@@ -1190,6 +1241,7 @@
   "compiegne": {
    "nom": "Compiègne",
    "lieux": 40,
+   "aControler": 0,
    "vraiePhoto": 13,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 13,
@@ -1211,6 +1263,7 @@
   "creteil": {
    "nom": "Créteil",
    "lieux": 73,
+   "aControler": 0,
    "vraiePhoto": 47,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 47,
@@ -1237,6 +1290,7 @@
   "deauville": {
    "nom": "Deauville",
    "lieux": 91,
+   "aControler": 0,
    "vraiePhoto": 28,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 28,
@@ -1263,6 +1317,7 @@
   "dieppe": {
    "nom": "Dieppe",
    "lieux": 37,
+   "aControler": 0,
    "vraiePhoto": 16,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 16,
@@ -1284,6 +1339,7 @@
   "digne": {
    "nom": "Digne-les-Bains",
    "lieux": 23,
+   "aControler": 0,
    "vraiePhoto": 3,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 3,
@@ -1300,6 +1356,7 @@
   "dijon": {
    "nom": "Dijon",
    "lieux": 78,
+   "aControler": 0,
    "vraiePhoto": 38,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 38,
@@ -1326,6 +1383,7 @@
   "drag": {
    "nom": "Draguignan",
    "lieux": 101,
+   "aControler": 0,
    "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 12,
@@ -1347,6 +1405,7 @@
   "dunkerque": {
    "nom": "Dunkerque",
    "lieux": 26,
+   "aControler": 0,
    "vraiePhoto": 10,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 10,
@@ -1368,6 +1427,7 @@
   "epernay": {
    "nom": "Épernay",
    "lieux": 42,
+   "aControler": 0,
    "vraiePhoto": 9,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 9,
@@ -1389,6 +1449,7 @@
   "epinal": {
    "nom": "Épinal",
    "lieux": 39,
+   "aControler": 0,
    "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 12,
@@ -1410,6 +1471,7 @@
   "evreux": {
    "nom": "Évreux",
    "lieux": 18,
+   "aControler": 0,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
@@ -1426,6 +1488,7 @@
   "evry": {
    "nom": "Évry-Courcouronnes",
    "lieux": 43,
+   "aControler": 0,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
@@ -1447,6 +1510,7 @@
   "foix": {
    "nom": "Foix",
    "lieux": 27,
+   "aControler": 0,
    "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 12,
@@ -1468,6 +1532,7 @@
   "fortdefrance": {
    "nom": "Fort-de-France",
    "lieux": 18,
+   "aControler": 0,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
@@ -1489,6 +1554,7 @@
   "gap": {
    "nom": "Gap",
    "lieux": 19,
+   "aControler": 0,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
@@ -1510,6 +1576,7 @@
   "grenoble": {
    "nom": "Grenoble",
    "lieux": 133,
+   "aControler": 0,
    "vraiePhoto": 48,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 48,
@@ -1536,6 +1603,7 @@
   "gueret": {
    "nom": "Guéret",
    "lieux": 58,
+   "aControler": 0,
    "vraiePhoto": 24,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 24,
@@ -1562,6 +1630,7 @@
   "hyeres": {
    "nom": "Hyères",
    "lieux": 81,
+   "aControler": 0,
    "vraiePhoto": 8,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 8,
@@ -1583,6 +1652,7 @@
   "laon": {
    "nom": "Laon",
    "lieux": 28,
+   "aControler": 0,
    "vraiePhoto": 10,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 10,
@@ -1604,6 +1674,7 @@
   "laroche": {
    "nom": "La Roche-sur-Yon",
    "lieux": 41,
+   "aControler": 0,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
@@ -1630,6 +1701,7 @@
   "larochelle": {
    "nom": "La Rochelle",
    "lieux": 43,
+   "aControler": 0,
    "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 12,
@@ -1646,6 +1718,7 @@
   "laval": {
    "nom": "Laval",
    "lieux": 42,
+   "aControler": 0,
    "vraiePhoto": 16,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 16,
@@ -1667,6 +1740,7 @@
   "lcv": {
    "nom": "La Croix-Valmer",
    "lieux": 32,
+   "aControler": 0,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
@@ -1693,6 +1767,7 @@
   "lemans": {
    "nom": "Le Mans",
    "lieux": 107,
+   "aControler": 0,
    "vraiePhoto": 36,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 36,
@@ -1714,6 +1789,7 @@
   "lepuy": {
    "nom": "Le Puy-en-Velay",
    "lieux": 63,
+   "aControler": 0,
    "vraiePhoto": 26,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 26,
@@ -1735,6 +1811,7 @@
   "lille": {
    "nom": "Lille",
    "lieux": 53,
+   "aControler": 0,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
@@ -1756,6 +1833,7 @@
   "limoges": {
    "nom": "Limoges",
    "lieux": 103,
+   "aControler": 0,
    "vraiePhoto": 42,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 42,
@@ -1777,6 +1855,7 @@
   "lons": {
    "nom": "Lons-le-Saunier",
    "lieux": 87,
+   "aControler": 0,
    "vraiePhoto": 26,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 26,
@@ -1798,6 +1877,7 @@
   "lorient": {
    "nom": "Lorient",
    "lieux": 25,
+   "aControler": 0,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
@@ -1819,6 +1899,7 @@
   "lyon": {
    "nom": "Lyon",
    "lieux": 150,
+   "aControler": 0,
    "vraiePhoto": 52,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 52,
@@ -1840,6 +1921,7 @@
   "macon": {
    "nom": "Mâcon",
    "lieux": 176,
+   "aControler": 0,
    "vraiePhoto": 72,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 72,
@@ -1861,6 +1943,7 @@
   "mamoudzou": {
    "nom": "Mamoudzou",
    "lieux": 22,
+   "aControler": 0,
    "vraiePhoto": 7,
    "vraiePhotoVerifiee": 7,
    "vraiePhotoOrigine": 0,
@@ -1887,6 +1970,7 @@
   "marseille": {
    "nom": "Marseille",
    "lieux": 340,
+   "aControler": 0,
    "vraiePhoto": 107,
    "vraiePhotoVerifiee": 39,
    "vraiePhotoOrigine": 68,
@@ -1918,6 +2002,7 @@
   "mart": {
    "nom": "Martigues",
    "lieux": 107,
+   "aControler": 0,
    "vraiePhoto": 17,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 17,
@@ -1949,6 +2034,7 @@
   "melun": {
    "nom": "Melun",
    "lieux": 39,
+   "aControler": 0,
    "vraiePhoto": 24,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 24,
@@ -1970,6 +2056,7 @@
   "mende": {
    "nom": "Mende",
    "lieux": 67,
+   "aControler": 0,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
@@ -1996,6 +2083,7 @@
   "metz": {
    "nom": "Metz",
    "lieux": 133,
+   "aControler": 0,
    "vraiePhoto": 40,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 40,
@@ -2022,6 +2110,7 @@
   "montauban": {
    "nom": "Montauban",
    "lieux": 59,
+   "aControler": 0,
    "vraiePhoto": 1,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 1,
@@ -2048,6 +2137,7 @@
   "montdemarsan": {
    "nom": "Mont-de-Marsan",
    "lieux": 70,
+   "aControler": 0,
    "vraiePhoto": 33,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 33,
@@ -2069,6 +2159,7 @@
   "montgeron": {
    "nom": "Montgeron",
    "lieux": 15,
+   "aControler": 0,
    "vraiePhoto": 8,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 8,
@@ -2090,6 +2181,7 @@
   "montpellier": {
    "nom": "Montpellier",
    "lieux": 83,
+   "aControler": 0,
    "vraiePhoto": 28,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 28,
@@ -2116,6 +2208,7 @@
   "moug": {
    "nom": "Mougins",
    "lieux": 48,
+   "aControler": 0,
    "vraiePhoto": 13,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 13,
@@ -2137,6 +2230,7 @@
   "moulins": {
    "nom": "Moulins",
    "lieux": 112,
+   "aControler": 0,
    "vraiePhoto": 24,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 24,
@@ -2163,6 +2257,7 @@
   "mulhouse": {
    "nom": "Mulhouse",
    "lieux": 133,
+   "aControler": 0,
    "vraiePhoto": 34,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 34,
@@ -2184,6 +2279,7 @@
   "nancy": {
    "nom": "Nancy",
    "lieux": 92,
+   "aControler": 0,
    "vraiePhoto": 41,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 41,
@@ -2205,6 +2301,7 @@
   "nanterre": {
    "nom": "Nanterre",
    "lieux": 99,
+   "aControler": 0,
    "vraiePhoto": 65,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 65,
@@ -2226,6 +2323,7 @@
   "nantes": {
    "nom": "Nantes",
    "lieux": 96,
+   "aControler": 0,
    "vraiePhoto": 21,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 21,
@@ -2247,6 +2345,7 @@
   "nevers": {
    "nom": "Nevers",
    "lieux": 54,
+   "aControler": 0,
    "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 12,
@@ -2273,6 +2372,7 @@
   "nice": {
    "nom": "Nice",
    "lieux": 172,
+   "aControler": 0,
    "vraiePhoto": 60,
    "vraiePhotoVerifiee": 25,
    "vraiePhotoOrigine": 35,
@@ -2304,6 +2404,7 @@
   "nimes": {
    "nom": "Nîmes",
    "lieux": 64,
+   "aControler": 0,
    "vraiePhoto": 19,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 19,
@@ -2325,6 +2426,7 @@
   "niort": {
    "nom": "Niort",
    "lieux": 82,
+   "aControler": 0,
    "vraiePhoto": 24,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 24,
@@ -2346,6 +2448,7 @@
   "orleans": {
    "nom": "Orléans",
    "lieux": 68,
+   "aControler": 0,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
@@ -2367,16 +2470,17 @@
   "paris": {
    "nom": "Paris",
    "lieux": 577,
-   "vraiePhoto": 419,
-   "vraiePhotoVerifiee": 185,
+   "aControler": 280,
+   "vraiePhoto": 417,
+   "vraiePhotoVerifiee": 183,
    "vraiePhotoOrigine": 234,
-   "dessin": 158,
+   "dessin": 160,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 472,
-     "vraiePhoto": 329,
-     "dessin": 143
+     "vraiePhoto": 327,
+     "dessin": 145
     },
     "Nature, parcs et points de vue": {
      "lieux": 14,
@@ -2393,6 +2497,7 @@
   "pau": {
    "nom": "Pau",
    "lieux": 66,
+   "aControler": 0,
    "vraiePhoto": 21,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 21,
@@ -2414,6 +2519,7 @@
   "perigueux": {
    "nom": "Périgueux",
    "lieux": 57,
+   "aControler": 0,
    "vraiePhoto": 17,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 17,
@@ -2440,6 +2546,7 @@
   "perpignan": {
    "nom": "Perpignan",
    "lieux": 92,
+   "aControler": 0,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
@@ -2466,6 +2573,7 @@
   "poitiers": {
    "nom": "Poitiers",
    "lieux": 71,
+   "aControler": 0,
    "vraiePhoto": 28,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 28,
@@ -2482,6 +2590,7 @@
   "privas": {
    "nom": "Privas",
    "lieux": 17,
+   "aControler": 0,
    "vraiePhoto": 2,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 2,
@@ -2503,6 +2612,7 @@
   "quimper": {
    "nom": "Quimper",
    "lieux": 37,
+   "aControler": 0,
    "vraiePhoto": 8,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 8,
@@ -2519,6 +2629,7 @@
   "ram": {
    "nom": "Ramatuelle",
    "lieux": 107,
+   "aControler": 0,
    "vraiePhoto": 31,
    "vraiePhotoVerifiee": 31,
    "vraiePhotoOrigine": 0,
@@ -2550,6 +2661,7 @@
   "reims": {
    "nom": "Reims",
    "lieux": 45,
+   "aControler": 0,
    "vraiePhoto": 16,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 16,
@@ -2571,6 +2683,7 @@
   "rennes": {
    "nom": "Rennes",
    "lieux": 58,
+   "aControler": 0,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
@@ -2592,6 +2705,7 @@
   "roanne": {
    "nom": "Roanne",
    "lieux": 65,
+   "aControler": 0,
    "vraiePhoto": 10,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 10,
@@ -2613,6 +2727,7 @@
   "rodez": {
    "nom": "Rodez",
    "lieux": 98,
+   "aControler": 0,
    "vraiePhoto": 42,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 42,
@@ -2639,6 +2754,7 @@
   "rouen": {
    "nom": "Rouen",
    "lieux": 71,
+   "aControler": 0,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
@@ -2660,6 +2776,7 @@
   "saintmalo": {
    "nom": "Saint-Malo",
    "lieux": 30,
+   "aControler": 0,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
@@ -2686,6 +2803,7 @@
   "sens": {
    "nom": "Sens",
    "lieux": 29,
+   "aControler": 0,
    "vraiePhoto": 7,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 7,
@@ -2707,6 +2825,7 @@
   "sete": {
    "nom": "Sète",
    "lieux": 58,
+   "aControler": 0,
    "vraiePhoto": 23,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 23,
@@ -2728,6 +2847,7 @@
   "st": {
    "nom": "Saint-Tropez",
    "lieux": 66,
+   "aControler": 0,
    "vraiePhoto": 2,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 2,
@@ -2759,6 +2879,7 @@
   "stbrieuc": {
    "nom": "Saint-Brieuc",
    "lieux": 46,
+   "aControler": 0,
    "vraiePhoto": 10,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 10,
@@ -2775,6 +2896,7 @@
   "stdenisreunion": {
    "nom": "Saint-Denis (La Réunion)",
    "lieux": 17,
+   "aControler": 0,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
@@ -2801,6 +2923,7 @@
   "ste": {
    "nom": "Sainte-Maxime",
    "lieux": 38,
+   "aControler": 0,
    "vraiePhoto": 6,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 6,
@@ -2827,6 +2950,7 @@
   "stetienne": {
    "nom": "Saint-Étienne",
    "lieux": 82,
+   "aControler": 0,
    "vraiePhoto": 26,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 26,
@@ -2853,6 +2977,7 @@
   "stlo": {
    "nom": "Saint-Lô",
    "lieux": 40,
+   "aControler": 0,
    "vraiePhoto": 13,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 13,
@@ -2874,6 +2999,7 @@
   "stnazaire": {
    "nom": "Saint-Nazaire",
    "lieux": 108,
+   "aControler": 0,
    "vraiePhoto": 35,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 35,
@@ -2905,6 +3031,7 @@
   "strasbourg": {
    "nom": "Strasbourg",
    "lieux": 156,
+   "aControler": 0,
    "vraiePhoto": 61,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 61,
@@ -2931,6 +3058,7 @@
   "tarbes": {
    "nom": "Tarbes",
    "lieux": 78,
+   "aControler": 0,
    "vraiePhoto": 2,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 2,
@@ -2952,6 +3080,7 @@
   "toulon": {
    "nom": "Toulon",
    "lieux": 85,
+   "aControler": 0,
    "vraiePhoto": 17,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 17,
@@ -2978,6 +3107,7 @@
   "toulouse": {
    "nom": "Toulouse",
    "lieux": 194,
+   "aControler": 0,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
@@ -3004,6 +3134,7 @@
   "tours": {
    "nom": "Tours",
    "lieux": 93,
+   "aControler": 0,
    "vraiePhoto": 33,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 33,
@@ -3025,6 +3156,7 @@
   "troyes": {
    "nom": "Troyes",
    "lieux": 156,
+   "aControler": 0,
    "vraiePhoto": 54,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 54,
@@ -3051,6 +3183,7 @@
   "tulle": {
    "nom": "Tulle",
    "lieux": 95,
+   "aControler": 0,
    "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 12,
@@ -3072,6 +3205,7 @@
   "valence": {
    "nom": "Valence",
    "lieux": 104,
+   "aControler": 0,
    "vraiePhoto": 16,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 16,
@@ -3098,6 +3232,7 @@
   "vannes": {
    "nom": "Vannes",
    "lieux": 22,
+   "aControler": 0,
    "vraiePhoto": 8,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 8,
@@ -3114,6 +3249,7 @@
   "verdun": {
    "nom": "Verdun",
    "lieux": 49,
+   "aControler": 0,
    "vraiePhoto": 15,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 15,
@@ -3135,6 +3271,7 @@
   "versailles": {
    "nom": "Versailles",
    "lieux": 71,
+   "aControler": 0,
    "vraiePhoto": 34,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 34,
@@ -3156,6 +3293,7 @@
   "vesoul": {
    "nom": "Vesoul",
    "lieux": 25,
+   "aControler": 0,
    "vraiePhoto": 10,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 10,
@@ -3177,6 +3315,7 @@
   "vichy": {
    "nom": "Vichy",
    "lieux": 123,
+   "aControler": 0,
    "vraiePhoto": 37,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 37,
