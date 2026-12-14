@@ -2844,52 +2844,6 @@
    "vu": "2026-12-14",
    "groupe": "Places et lieux emblématiques"
   },
-  "musee-paris-98": {
-   "file": "Atelier Nadar.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Atelier_Nadar.jpg/960px-Atelier_Nadar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Atelier_Nadar.jpg",
-   "auteur": "Tangopaso",
-   "licence": "Public domain",
-   "licenceUrl": "",
-   "how": "Wikidata Q24683885 (à 44 m) → image",
-   "wikidata": "Q24683885",
-   "d": 44,
-   "titre": "Théâtre-Musée des Capucines",
-   "lat": 48.87,
-   "lng": 2.3305,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "theatre-paris-34": {
-   "file": "Paris (75010) Porte Saint-Martin.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Paris_%2875010%29_Porte_Saint-Martin.jpg/960px-Paris_%2875010%29_Porte_Saint-Martin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Paris_(75010)_Porte_Saint-Martin.jpg",
-   "auteur": "Jean Marc Olivier Tisseuil",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "d": 68,
-   "how": "Wikimedia Commons (photo à 68 m, nom vérifié)",
-   "titre": "Théâtre de la Porte Saint-Martin",
-   "lat": 48.87,
-   "lng": 2.3565,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "musee-paris-29": {
-   "file": "Palais de Tokyo - Skate 01.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Palais_de_Tokyo_-_Skate_01.jpg/960px-Palais_de_Tokyo_-_Skate_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Palais_de_Tokyo_-_Skate_01.jpg",
-   "auteur": "xkidx",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "how": "Monument historique PA75160016 (base Mérimée) → photo libre de Commons",
-   "merimee": "PA75160016",
-   "titre": "Palais de Tokyo",
-   "lat": 48.864,
-   "lng": 2.2965,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
   "musee-paris-34": {
    "file": "Maison de Balzac, Paris 16e 5.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Maison_de_Balzac%2C_Paris_16e_5.jpg/960px-Maison_de_Balzac%2C_Paris_16e_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2902,6 +2856,53 @@
    "titre": "Maison de Balzac",
    "lat": 48.8535,
    "lng": 2.2755,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "musee-paris-98": {
+   "u": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/photos-patrimoine/files/c46c75887646652b4c55b3c78c592cd7",
+   "page": "https://phototheque-patrimoine.iledefrance.fr/",
+   "auteur": "Région Île-de-France, Inventaire général du patrimoine culturel",
+   "source": "Région Île-de-France",
+   "licence": "Licence Ouverte 2.0",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "idf:5d927d530000000000000000",
+   "d": 87,
+   "how": "Photothèque du patrimoine de la Région Île-de-France : « Capucines (Paris, 2e arrondissement), théâtre des, actuel musée-boutique Fragonard — Vue latérale de la salle vers la sc » à 87 m",
+   "titre": "Théâtre-Musée des Capucines",
+   "lat": 48.87,
+   "lng": 2.3305,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "theatre-paris-34": {
+   "u": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/photos-patrimoine/files/aef8e68bbfcc77087ec6d792780721fa",
+   "page": "https://phototheque-patrimoine.iledefrance.fr/",
+   "auteur": "Région Île-de-France, Inventaire général du patrimoine culturel",
+   "source": "Région Île-de-France",
+   "licence": "Licence Ouverte 2.0",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "idf:5bb148fe0000000000000000",
+   "d": 116,
+   "how": "Photothèque du patrimoine de la Région Île-de-France : « Porte Saint-Martin (10e arrondissement), théâtre de la — Façade » à 116 m",
+   "titre": "Théâtre de la Porte Saint-Martin",
+   "lat": 48.87,
+   "lng": 2.3565,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "musee-paris-29": {
+   "file": "Palais de Tokyo 20030101w.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Palais_de_Tokyo_20030101w.JPG/960px-Palais_de_Tokyo_20030101w.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Palais_de_Tokyo_20030101w.JPG",
+   "auteur": "Strobilomyces",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Monument historique PA75160016 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA75160016",
+   "titre": "Palais de Tokyo",
+   "lat": 48.864,
+   "lng": 2.2965,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   }
@@ -2939,7 +2940,11 @@
   "musee-paris-115": "2026-12-14",
   "musee-paris-116": "2026-12-14",
   "place-paris-1": "2026-12-14",
-  "place-paris-2": "2026-12-14"
+  "place-paris-2": "2026-12-14",
+  "ess-wd-Q141883759": "2026-12-14",
+  "ess-wd-Q3390034": "2026-12-14",
+  "ess-wd-Q21172180": "2026-12-14",
+  "musee-paris-112": "2026-12-14"
  },
  "douteux": {
   "musee-paris-59": {
@@ -3011,12 +3016,7 @@
    "lng": 2.3595
   }
  },
- "essais": {
-  "ess-wd-Q141883759": 1,
-  "ess-wd-Q3390034": 1,
-  "ess-wd-Q21172180": 1,
-  "musee-paris-112": 1
- },
+ "essais": {},
  "reessaye": "sources-osm-idf-2",
  "prioVu": {
   "musee-paris-36": "2026-12-14",
