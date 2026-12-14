@@ -404,6 +404,7 @@ async function viaP18(place, ent, cityName) {
   const f = await commonsFile(im);
   if (!f || wdBad(f, place, cityName)) { note("Wikidata " + ent.q + " : image refusée" + (f ? " (" + f.file + ")" : "")); return null; }
   if (!strictGate(f, place, true, "Wikidata " + ent.q)) return null;
+  if (ent.osmAutour && !nameOk(place, cityName, f.file + " " + (f.objet || ""), { file: true })) { note("Wikidata " + ent.q + " (via OpenStreetMap) : « " + f.file + " » écartée, nom du lieu absent du titre et de la description"); return null; }
   return Object.assign(f, { how: ent.how + " → image", wikidata: ent.q, d: ent.d });
 }
 // 5) catégorie Commons du lieu (Wikidata P373 ou étiquette OSM), puis fichier/étiquette image d'OSM
@@ -1038,6 +1039,7 @@ async function doCity(key, city) {
       // 1re étape : reconnaître le lieu
       if (OSM_LIEN[p.id]) note("OpenStreetMap : objet « " + OSM_LIEN[p.id].name + " » (" + OSM_LIEN[p.id].id + ") à " + OSM_LIEN[p.id].d + " m" + ["wikidata", "wikimedia_commons", "image"].filter((k) => tg && tg[k]).map((k) => ", " + k + " = " + String(tg[k]).slice(0, 80)).join(""));
       let ent = await entityFromOsm(p, tg);
+      if (ent && OSM_LIEN[p.id]) ent.osmAutour = true;   // lien trouvé par le nom autour : l'image devra porter le nom du lieu
       if (!ent && (p.approx || p.noGeo)) ent = await entityByName(p, city);
       if (!ent && !p.noGeo) ent = await entityAround(p, city.name, p.approx ? 0.5 : large ? 0.3 : 0.15);
       let pop = null;
