@@ -1,7 +1,7 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 21:50 UTC
+Photos vérifiées des lieux touristiques — 2026-12-14 21:59 UTC
 Ce passage : 159 avec vraie photo / 64 sans (sur 223)
 
-Strasbourg : 159 lieux touristiques avec vraie photo / 64 sans (sur 223) · 7 photo(s) en double retirée(s)
+Strasbourg : 159 lieux touristiques avec vraie photo / 64 sans (sur 223)
    · Nature, parcs et points de vue : 19 avec vraie photo / 13 sans
    · Places et lieux emblématiques : 33 avec vraie photo / 7 sans
    · Monuments et musées : 107 avec vraie photo / 44 sans
@@ -233,13 +233,11 @@ Strasbourg : 159 lieux touristiques avec vraie photo / 64 sans (sur 223) · 7 ph
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     84 req · 1.5 s · max 10.0 s · 8 délais · 0 erreurs · 0 évitées
-   commons    225 req · 0.3 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   6 req · 8.8 s · max 48.7 s · 0 délais · 2 erreurs · 0 évitées
-   pop        25 req · 0.4 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 16 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       11 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 49.0 s · max 49.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     6 req · 1.6 s · max 8.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    26 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   pop        2 req · 0.5 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -251,7 +249,7 @@ Avancement (toutes les villes déjà passées) :
    Colmar : 184 lieux avec vraie photo (mise à jour 2026-12-14)
    Caen : 133 lieux avec vraie photo (mise à jour 2026-12-14)
    Mâcon : 168 lieux avec vraie photo (mise à jour 2026-12-14)
-   Strasbourg : 159 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Strasbourg : 159 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

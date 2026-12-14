@@ -2188,20 +2188,6 @@
    "vu": "2026-12-14",
    "groupe": "Nature, parcs et points de vue"
   },
-  "dt-place-208be585-88bd-357c-8a32-ccf6945327b4": {
-   "file": "Molsheim rNotreDame 2.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Molsheim_rNotreDame_2.JPG/960px-Molsheim_rNotreDame_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Molsheim_rNotreDame_2.JPG",
-   "auteur": "© Ralph Hammann - Wikimedia Commons",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Château dit d'Oberkirch (Molsheim) » (commune : Molsheim)",
-   "titre": "Château d'Oberkirch",
-   "lat": 48.5406808295056,
-   "lng": 7.49653188626098,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-01661bc8-f3ef-30c8-a5f4-733d8a5bbdbb": {
    "file": "Dahlenheim StBlaise 04.JPG",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Dahlenheim_StBlaise_04.JPG/960px-Dahlenheim_StBlaise_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2262,20 +2248,6 @@
    "titre": "Chapelle des enfants de Marie",
    "lat": 48.5397202029842,
    "lng": 7.49452243381074,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "dt-place-aece2055-5227-3ba0-9a22-062946f9871c": {
-   "file": "Offendorf musée batellerie1.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Offendorf_mus%C3%A9e_batellerie1.jpg/960px-Offendorf_mus%C3%A9e_batellerie1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Offendorf_mus%C3%A9e_batellerie1.jpg",
-   "auteur": "Didivo67",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Musée de la Batellerie à Offendorf » (commune : Offendorf)",
-   "titre": "Musée de la Batellerie",
-   "lat": 48.7107136,
-   "lng": 7.9157718,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
@@ -2549,6 +2521,34 @@
    "lng": 7.7455,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-208be585-88bd-357c-8a32-ccf6945327b4": {
+   "file": "Molsheim rNotreDame 2.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Molsheim_rNotreDame_2.JPG/960px-Molsheim_rNotreDame_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Molsheim_rNotreDame_2.JPG",
+   "auteur": "© Ralph Hammann - Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Château dit d'Oberkirch (Molsheim) » (commune : Molsheim)",
+   "titre": "Château d'Oberkirch",
+   "lat": 48.5406808295056,
+   "lng": 7.49653188626098,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-aece2055-5227-3ba0-9a22-062946f9871c": {
+   "file": "Offendorf musée batellerie1.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Offendorf_mus%C3%A9e_batellerie1.jpg/960px-Offendorf_mus%C3%A9e_batellerie1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Offendorf_mus%C3%A9e_batellerie1.jpg",
+   "auteur": "Didivo67",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Musée de la Batellerie à Offendorf » (commune : Offendorf)",
+   "titre": "Musée de la Batellerie",
+   "lat": 48.7107136,
+   "lng": 7.9157718,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -2614,7 +2614,8 @@
   "dt-place-6b87d61b-44c5-308d-a4ca-5639b78b9b1f": "2026-12-14",
   "musee-strasbourg-5": "2026-12-14",
   "musee-strasbourg-6": "2026-12-14",
-  "place-strasbourg-2": "2026-12-14"
+  "place-strasbourg-2": "2026-12-14",
+  "dt-place-a75e91b2-2b40-3123-800d-fd6d91b7794c": "2026-12-14"
  },
  "douteux": {
   "place-strasbourg-1": {
@@ -2622,9 +2623,7 @@
    "source": "fiche ville (code)"
   }
  },
- "essais": {
-  "dt-place-a75e91b2-2b40-3123-800d-fd6d91b7794c": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
