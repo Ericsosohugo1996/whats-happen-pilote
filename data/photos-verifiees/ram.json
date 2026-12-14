@@ -466,11 +466,42 @@
    "lng": 6.639908,
    "vu": "2026-12-13",
    "groupe": "Plages et baignade"
+  },
+  "ess-wd-Q3378360": {
+   "file": "Saint-Tropez Jetée Nord Lighthouse.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Saint-Tropez_Jet%C3%A9e_Nord_Lighthouse.jpg/960px-Saint-Tropez_Jet%C3%A9e_Nord_Lighthouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Saint-Tropez_Jet%C3%A9e_Nord_Lighthouse.jpg",
+   "auteur": "Niels Elgaard Larsen",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Wikipédia (fr) « Phare de Saint-Tropez » → photo principale",
+   "wikidata": "Q3378360",
+   "d": 0,
+   "titre": "phare de Saint-Tropez",
+   "lat": 43.2719,
+   "lng": 6.63,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "ess-way-299371813": {
+   "file": "Without horizon (33605169000).jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Without_horizon_%2833605169000%29.jpg/960px-Without_horizon_%2833605169000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Without_horizon_(33605169000).jpg",
+   "auteur": "madras91",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "how": "OpenStreetMap → Wikidata Q135939918 → image",
+   "wikidata": "Q135939918",
+   "d": 592.2186313696258,
+   "titre": "La Plage",
+   "lat": 43.186527,
+   "lng": 6.549253,
+   "vu": "2026-12-14",
+   "groupe": "Plages et baignade"
   }
  },
  "miss": {
   "osm-place-way-216662876": "2026-12-14",
-  "ess-wd-Q3378360": "2026-12-14",
   "place-ram-2": "2026-12-14",
   "osm-place-node-7800738886": "2026-12-14",
   "osm-place-way-179931391": "2026-12-14",
@@ -505,7 +536,6 @@
   "ess-node-14253221502": "2026-12-14",
   "ess-node-14253221504": "2026-12-14",
   "ess-way-95565061": "2026-12-14",
-  "ess-way-299371813": "2026-12-14",
   "ess-way-118373286": "2026-12-14",
   "ess-relation-8952209": "2026-12-14",
   "ess-way-338102623": "2026-12-14",
@@ -713,7 +743,7 @@
   }
  },
  "essais": {},
- "reessaye": "sources-osm-idf",
+ "reessaye": "sources-osm-idf-2",
  "prioVu": {
   "osm-place-way-216662876": "2026-12-14",
   "ess-wd-Q3378360": "2026-12-14",
