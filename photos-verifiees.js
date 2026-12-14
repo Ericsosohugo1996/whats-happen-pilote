@@ -39,7 +39,7 @@ const RETRY_DAYS = 60;
 // REESSAYER=<mot> (ex. sources-v3) : les lieux « sans photo » d'une ville sont réessayés UNE fois pour ce mot (nouvelles sources)
 const REESSAYER = String(process.env.REESSAYER || "").trim();
 const TODAY = new Date().toISOString().slice(0, 10);
-const BAD_FILE = /\b(logo|blason|armoiries|coat of arms|drapeau|flag|carte|map|plan|locator|icon|plaque|panneau|sign|schema|diagram|affiche|poster|timbre|stamp|billet|ticket|cadastre|gravure|engraving|lithograph|tableau|painting|dessin|drawing|postcard|carte postale)\b/i;
+const BAD_FILE = /\b(logo|blason|armoiries|coat of arms|drapeau|flag|carte|map|plan|locator|icon|plaque|panneau|sign|schema|diagram|affiche|poster|timbre|stamp|billet|ticket|cadastre|gravure|engraving|lithograph|tableau|painting|dessin|drawing|postcard|carte postale|skate|skateboard|skateur)\b/i;
 
 // ---------- outils ----------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -441,6 +441,8 @@ async function viaCommonsGeo(place, cityName, radiusM) {
     const f = meta(infoOf(pg.title, ii), pg); if (!f || badFile(f) || refused(f.file, place.title)) continue;
     const d = haversineM(place.lat, place.lng, c.lat, c.lon);
     if (d > radiusM || !nameOk(place, cityName, f.file + " " + f.objet + (isHomonymProne(place) ? " " + f.cats.join(" ") : ""), { file: true })) continue;
+    // « Théâtre de la Porte Saint-Martin », « Musée de la Poste » : une photo prise autour doit nommer le théâtre / le musée, pas seulement la porte (14 déc. 2026)
+    if (/^(theatre|musee|eglise|chapelle|cinema|galerie|maison|fondation|palais|hotel)\b/.test(R.fold(place.title)) && !typeHit(place.title, textWords(f.file + " " + f.objet, true))) continue;
     if (!strictGate(f, place, false, "Commons autour")) continue;
     const sc = d - (FACADE.test(R.fold(f.file)) ? 40 : 0);
     if (!best || sc < best.sc) best = Object.assign(f, { d: Math.round(d), sc });
