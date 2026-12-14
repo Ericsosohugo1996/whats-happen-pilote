@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 22:03 UTC
-Ce passage : 91 avec vraie photo / 72 sans (sur 163)
+Photos vérifiées des lieux touristiques — 2026-12-14 22:24 UTC
+Ce passage : 96 avec vraie photo / 67 sans (sur 163)
 
-Charleville-Mézières : 91 lieux touristiques avec vraie photo / 72 sans (sur 163)
+Charleville-Mézières : 96 lieux touristiques avec vraie photo / 67 sans (sur 163)
    · Places et lieux emblématiques : 3 avec vraie photo / 0 sans
-   · Monuments et musées : 86 avec vraie photo / 62 sans
+   · Monuments et musées : 91 avec vraie photo / 57 sans
    · Nature, parcs et points de vue : 2 avec vraie photo / 10 sans
    ✓ place Ducale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Ducale » → photo principale
    ✓ place Winston-Churchill  [Places et lieux emblématiques]  ← Catégorie Commons « Place Winston-Churchill (Charleville-Mézières) »
@@ -75,7 +75,7 @@ Charleville-Mézières : 91 lieux touristiques avec vraie photo / 72 sans (sur 1
    ✓ Abbaye Notre-Dame de Sept-Fontaines de Fagnon  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame de Sept-Fontaines » → photo principale
    ✓ Eglise Saint Rémi de Floing  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Rémi de Floing » → photo principale
    ✗ Eglise Notre Dame de Balan  [Monuments et musées]
-   ✗ Eglise Saint Nicolas de Belval  [Monuments et musées]
+   ✓ Eglise Saint Nicolas de Belval  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41744775 → image
    ✗ Chapelle Notre Dame du Rosaire  [Monuments et musées]
    ✓ Eglise Notre Dame de Fleigneux  [Monuments et musées]  ← Wikidata Q38394856 (à 10 m) → image
    ✓ Eglise Saint Nicaise de Fagnon  [Monuments et musées]  ← Wikidata Q41744929 (à 30 m) → image
@@ -95,13 +95,13 @@ Charleville-Mézières : 91 lieux touristiques avec vraie photo / 72 sans (sur 1
    ✓ Eglise Saint Rémi des Ayvelles  [Monuments et musées]  ← Wikidata Q41744754 (à 1 m) → image
    ✗ Point de vue 270° depuis la ferme de Moscou  [Nature, parcs et points de vue]
    ✓ Eglise Saint - Gonthier de Chalandry  [Monuments et musées]  ← Wikidata Q38596829 (à 22 m) → image
-   ✗ Eglise Saint-Charles  [Monuments et musées]
+   ✓ Eglise Saint-Charles  [Monuments et musées]  ← Catégorie Commons « Église Saint-Charles de Bosseval-et-Briancourt »
    ✓ Eglise Saint Martin de Glaire - Villette  [Monuments et musées]  ← Wikidata Q41744955 (à 8 m) → image
    ✓ Eglise Saint Martin de Glaire - Iges  [Monuments et musées]  ← Wikidata Q41744956 (à 30 m) → image
    ✓ Eglise Saint-Rémi d'Issancourt & Rumel  [Monuments et musées]  ← Catégorie Commons « Buildings in Issancourt-et-Rumel » (commune : Issancourt-et-Rumel)
    ✓ Eglise Saint-Nicolas de la Granville  [Monuments et musées]  ← Wikidata Q41744959 (à 19 m) → image
    ✓ Eglise Saint Martin de Glaire  [Monuments et musées]  ← Wikidata Q41744952 (à 16 m) → image
-   ✗ Eglise Saint-Arnould d'Haudrecy  [Monuments et musées]
+   ✓ Eglise Saint-Arnould d'Haudrecy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38423233 → image
    ✓ Eglise Saint-Luc d'Houldizy  [Monuments et musées]  ← Wikidata Q136056869 (à 10 m) → image
    ✓ Eglise Saint Martin d'Hannogne Saint Martin  [Monuments et musées]  ← Wikidata Q41744965 (à 2 m) → image
    ✓ Eglise Saint-Pierre d'Illy  [Monuments et musées]  ← Wikidata Q41744971 (à 34 m) → image
@@ -122,7 +122,7 @@ Charleville-Mézières : 91 lieux touristiques avec vraie photo / 72 sans (sur 1
    ✗ Eglise Saint-Loup de Butz  [Monuments et musées]
    ✓ Église Saint-Pierre-ès-Liens de Balaives  [Monuments et musées]  ← Wikidata Q41744761 (à 56 m) → image
    ✓ Eglise Saint-Rémi de Cheveuges  [Monuments et musées]  ← Monument historique PA00078426 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint Quentin d'Aiglemont  [Monuments et musées]
+   ✓ Eglise Saint Quentin d'Aiglemont  [Monuments et musées]  ← Catégorie Commons « Église Saint-Quentin d'Aiglemont »
    ✗ Chapelle Sainte-Barbe de Gernelle  [Monuments et musées]
    ✓ Eglise Notre Dame de Gernelle  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Gernelle » (commune : Gernelle)
    ✓ Château Camion  [Monuments et musées]  ← Catégorie Commons « Château Camion » (commune : Vivier-au-Court)
@@ -136,7 +136,7 @@ Charleville-Mézières : 91 lieux touristiques avec vraie photo / 72 sans (sur 1
    ✗ Château d'Evain  [Monuments et musées]
    ✓ Eglise Saint Rémi de Gespunsart  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Rémy de Gespunsart » → photo principale
    ✓ Eglise Saint-Thomas de la Francheville  [Monuments et musées]  ← Wikidata Q41744943 (à 51 m) → image
-   ✗ Eglise Saint-Martin de Cliron  [Monuments et musées]
+   ✓ Eglise Saint-Martin de Cliron  [Monuments et musées]  ← Monument historique PA00078464 (base Mérimée) → photo libre de Commons
    ✓ Eglise Saint-Remi de Damouzy  [Monuments et musées]  ← Wikidata Q41744888 (à 31 m) → image
    ✓ Le château des Fées ou Château du Waridon  [Monuments et musées]  ← Wikimedia Commons (photo à 42 m, nom vérifié)
    ✓ Vestiges Gallo-Romains  [Monuments et musées]  ← Catégorie Commons « Vicus gallo-romain (Ville-sur-Lumes) » (commune : Ville-sur-Lumes)
@@ -171,13 +171,11 @@ Charleville-Mézières : 91 lieux touristiques avec vraie photo / 72 sans (sur 1
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     303 req · 1.3 s · max 10.0 s · 14 délais · 1 erreurs · 0 évitées
-   overpass   10 req · 18.3 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   commons    544 req · 0.3 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
-   pop        109 req · 0.6 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   datatourisme 59 req · 0.6 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   datatourisme-liste 1 req · 28.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       23 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     22 req · 0.9 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 4.7 s · max 12.8 s · 0 délais · 1 erreurs · 0 évitées
+   commons    50 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 12 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        10 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -190,7 +188,7 @@ Avancement (toutes les villes déjà passées) :
    Caen : 133 lieux avec vraie photo (mise à jour 2026-12-14)
    Mâcon : 168 lieux avec vraie photo (mise à jour 2026-12-14)
    Strasbourg : 159 lieux avec vraie photo (mise à jour 2026-12-14)
-   Charleville-Mézières : 91 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Charleville-Mézières : 96 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
