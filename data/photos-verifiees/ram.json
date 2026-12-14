@@ -482,6 +482,20 @@
    "lng": 6.63,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-9b804d4b-0615-392a-879c-a6e629e68cc3": {
+   "file": "Ramatuelle - Moulin de Paillas.jpg",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/6/66/Ramatuelle_-_Moulin_de_Paillas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Ramatuelle_-_Moulin_de_Paillas.jpg",
+   "auteur": "Remi Jouan",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "how": "Catégorie Commons « Tower mills in Ramatuelle » (fichier au nom du lieu)",
+   "titre": "Le Moulin de Paillas",
+   "lat": 43.21449,
+   "lng": 6.604827,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -555,7 +569,14 @@
   "osm-place-node-13254402778": "2026-12-14",
   "place-ram-0": "2026-12-14",
   "place-ram-3": "2026-12-14",
-  "ess-way-299371813": "2026-12-14"
+  "ess-way-299371813": "2026-12-14",
+  "dt-place-1f806706-6894-3036-81cd-e4dc4b670c72": "2026-12-14",
+  "dt-place-094f22b9-be7e-3528-9ec2-4b790d0e9134": "2026-12-14",
+  "dt-place-6252ed31-1e8a-33cd-9e8e-95a3fc7280d8": "2026-12-14",
+  "dt-place-69c10070-b501-3c50-aeb6-4bbdb3e8743f": "2026-12-14",
+  "dt-place-46c7628d-50da-3914-be0f-0ef0d7c7b91b": "2026-12-14",
+  "dt-place-7dd4d59a-2d3b-39f8-a841-80ee3934d1ec": "2026-12-14",
+  "dt-place-6c8667ce-e612-31e0-8aae-b036812bb68e": "2026-12-14"
  },
  "douteux": {
   "osm-place-node-7800738886": {
