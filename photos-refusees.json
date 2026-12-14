@@ -9,7 +9,10 @@
   "Pont de pierre.JPG": "pont routier en béton, pas le pont de pierre d'Agen (contrôle du 13/12/2026)",
   "La Gironde (41008205905).jpg": "fleurs (pâquerettes) prises ailleurs, pas les jardins de la Berbie à Albi (contrôle du 13/12/2026)",
   "Petit atlas pittoresque - 32. 7e arrondissement - Quartier du Marche Saint Jean. No. 27 - David Rumsey.jpg": "plan ancien (atlas), pas une photo de la place du Marché-Saint-Jean (contrôle du 13/12/2026)",
-  "Auguste Sebastien Benard - Ancien hôtel du Chevalier du Guet, rue Jean Lantier - Musée Carnavalet.jpg": "dessin du XIXe siècle, pas une photo de la place du Chevalier-du-Guet (contrôle du 13/12/2026)"
+  "Auguste Sebastien Benard - Ancien hôtel du Chevalier du Guet, rue Jean Lantier - Musée Carnavalet.jpg": "dessin du XIXe siècle, pas une photo de la place du Chevalier-du-Guet (contrôle du 13/12/2026)",
+  "TLM-CP-Les-Docks-Place-Joliette-1.jpg": "carte postale ancienne, pas une photo actuelle de la place de la Joliette (contrôle du 14/12/2026)",
+  "EGLISE NICE.jpg": "intérieur d'église, pas la plage Sainte-Hélène (contrôle du 14/12/2026)",
+  "Holiday Inn, Nice, France (2244901344).jpg": "piscine d'hôtel, pas la plage des Flots Bleus (contrôle du 14/12/2026)"
  },
  "lieux": {
   "Nartelle, view on Ste. Maxime - panoramio - Frans-Banja Mulder (1).jpg": [
@@ -67,6 +70,18 @@
   ],
   "Musee en Herbe jardin dacclimatation exterieur.jpg": [
    "Musée en Herbe"
+  ],
+  "Mistral gagnant Plages du Prado, Marseille.jpg": [
+   "plages du Prado"
+  ],
+  "Place Daviel (8098166516).jpg": [
+   "place Daviel"
+  ],
+  "Paris 2014 Musée-librairie du compagnonnage 03.jpg": [
+   "Musée Librairie du Compagnonnage"
+  ],
+  "Paris 75005 Musée de la sculpure en plein air 20160227.jpg": [
+   "Musée de la Sculpture en Plein Air"
   ]
  }
 }
