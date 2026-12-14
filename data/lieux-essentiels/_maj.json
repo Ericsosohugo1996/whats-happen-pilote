@@ -105,5 +105,13 @@
    true,
    true
   ]
+ },
+ "strasbourg": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
  }
 }
