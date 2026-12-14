@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T20:55:07.008Z",
+ "genere": "2026-12-14T21:07:03.188Z",
  "ok": true,
  "total": {
-  "lieux": 11722,
+  "lieux": 11786,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8041,
+  "dessin": 8105,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1925,23 +1925,28 @@
   },
   "macon": {
    "nom": "Mâcon",
-   "lieux": 176,
-   "aControler": 0,
+   "lieux": 240,
+   "aControler": 34,
    "vraiePhoto": 72,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 72,
-   "dessin": 104,
+   "dessin": 168,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 172,
+     "lieux": 189,
      "vraiePhoto": 72,
-     "dessin": 100
+     "dessin": 117
     },
     "Nature, parcs et points de vue": {
-     "lieux": 4,
+     "lieux": 10,
      "vraiePhoto": 0,
-     "dessin": 4
+     "dessin": 10
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 41,
+     "vraiePhoto": 0,
+     "dessin": 41
     }
    }
   },

@@ -1,223 +1,259 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 20:53 UTC
-Ce passage : 133 avec vraie photo / 69 sans (sur 202)
+Photos vérifiées des lieux touristiques — 2026-12-14 20:57 UTC
+Ce passage : 34 avec vraie photo / 206 sans (sur 240)
 
-Caen : 133 lieux touristiques avec vraie photo / 69 sans (sur 202)
-   · Places et lieux emblématiques : 10 avec vraie photo / 3 sans
-   · Monuments et musées : 114 avec vraie photo / 51 sans
-   · Nature, parcs et points de vue : 9 avec vraie photo / 15 sans
-   ✓ place Fontette  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Fontette » → photo principale
-   ✓ place Saint-Sauveur  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Sauveur (Caen) »
-   ✓ place Saint-Martin  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Martin (Caen) »
-   ✗ place Louis-Guillouard  [Places et lieux emblématiques]
-   ✓ place Monseigneur-des-Hameaux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q132184105 → image
-   ✓ place de l'Ancienne-Boucherie  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 41 m, nom vérifié)
-   ✓ place Malherbe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q132188652 → image
-   ✗ place du Canada  [Places et lieux emblématiques]
-   ✗ parvis Notre-Dame  [Places et lieux emblématiques]
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Caen) » → photo principale
-   ✓ place Gambetta  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q132188983 → image
-   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Pierre (Caen) » → photo principale
-   ✓ place de la Résistance  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20792932 → image
-   ✓ fortifications de Caen  [Monuments et musées]  ← Catégorie Commons « City walls in Caen »
-   ✓ tour Leroy  [Monuments et musées]  ← Wikipédia (fr) « Tour Leroy » → photo principale
-   ✓ jardin des Plantes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 4 m, nom vérifié)
-   ✓ jardin de la Luna Rossa  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin de la Luna Rossa » → photo principale
-   ✓ Vallée des Jardins  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Vallée des Jardins » → photo principale
-   ✓ parc Michel-d'Ornano  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Michel-d'Ornano » → photo principale
-   ✓ parc de la Fossette  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de la Fossette » → photo principale
-   ✓ domaine de Beauregard  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Domaine de Beauregard » → photo principale
-   ✗ Le Green Cottage et le Moulin  [Monuments et musées]
-   ✓ Le Bas Manoir  [Monuments et musées]  ← DATAtourisme : fiche « Le Bas Manoir » à 0 m (OT Caen la Mer)
-   ✓ Station Radar 44 - Musée Franco-Allemand  [Monuments et musées]  ← DATAtourisme : fiche « Station Radar 44 - Musée Franco-Allemand » à 0 m (Office de tourisme de Cœur de Nacre)
-   ✗ Croix de Lorraine  [Monuments et musées]
-   ✗ Vieux-la-Romaine, musée et sites archéologiques  [Monuments et musées]
-   ✓ Manoir de l'Oseraie  [Monuments et musées]  ← Wikidata Q140681397 (à 91 m) → image
-   ✗ Musée de la Batterie de Merville  [Monuments et musées]
-   ✓ Abbaye-aux-Hommes  [Monuments et musées]  ← Monument historique PA00111124 (base Mérimée) → photo libre de Commons
-   ✓ Chambres d'hôtes Le Moulin du Locheur  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes Le Moulin du Locheur » à 0 m (OT du Pays de Vire | Collines de Normandie)
-   ✗ La Charretterie - Moulins en Bessin  [Monuments et musées]
-   ✗ Gîte du Moulin La Malposte - 5 personnes  [Monuments et musées]
-   ✓ Le Moulin de Bray la Campagne  [Monuments et musées]  ← Wikidata Q136047656 (à 137 m) → image
-   ✗ Chateau Caen  [Monuments et musées]
+Mâcon : 34 lieux touristiques avec vraie photo / 206 sans (sur 240)
+   · Nature, parcs et points de vue : 4 avec vraie photo / 6 sans
+   · Places et lieux emblématiques : 29 avec vraie photo / 12 sans
+   · Monuments et musées : 1 avec vraie photo / 188 sans
+   ✓ lac de Cormoranche-sur-Saône  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de Cormoranche-sur-Saône »
+   ✓ place de la Barre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096164 → image
+   ✓ square de la Paix  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096246 → image
+   ✓ place Lamartine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106794 → image
+   ✓ place Émile-Violet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106677 → image
+   ✓ place de la Baille  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096158 → image
+   ✓ place Saint-Louis  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106668 → image
+   ✓ place des Cordeliers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106671 → image
+   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Pierre (Mâcon) »
+   ✓ place aux Herbes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096222 → image
+   ✓ place Carnot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096171 → image
+   ✓ place Saint-Vincent  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106667 → image
+   ✓ place des Carmélites  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106672 → image
+   ✓ place Poissonnière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106676 → image
+   ✓ place Gérard Genevès  [Places et lieux emblématiques]  ← Catégorie Commons « Place Gérard-Genevès (Mâcon) »
+   ✓ place de la Préfecture  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106674 → image
+   ✓ place Saint-Étienne  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Étienne (Mâcon) »
+   ✓ place Saint-Antoine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096257 → image
+   ✓ place Gardon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096210 → image
+   ✗ place du Roule  [Places et lieux emblématiques]
+   ✗ place de la République  [Places et lieux emblématiques]
+   ✗ place de l'Église  [Places et lieux emblématiques]
+   ✗ place de la Gare  [Places et lieux emblématiques]
+   ✗ place Jean-Moulin  [Places et lieux emblématiques]
+   ✗ place Jules Goyon  [Places et lieux emblématiques]
+   ✗ place Camille-Pissarro  [Places et lieux emblématiques]
+   ✗ place des Terreaux  [Places et lieux emblématiques]
+   ✓ place Saint-Clément  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106669 → image
+   ✗ place Mommessin  [Places et lieux emblématiques]
+   ✗ place du Souvenir et de la Paix  [Places et lieux emblématiques]
+   ✗ place de l'Abbé Antoine Ferret  [Places et lieux emblématiques]
+   ✓ place de la Déclaration des Droits de l'Homme et du Citoyen  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096175 → image
+   ✓ place Robert Schuman  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q138580191 → image
+   ✓ place Albert-Desnoyers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106679 → image
+   ✗ place de l'Europe  [Places et lieux emblématiques]
+   ✓ place des Marronniers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110310733 → image
+   ✓ place du Souvenir Français  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q120758349 → image
+   ✓ place de la Déserte  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110310731 → image
+   ✓ place des Acacias  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106673 → image
+   ✓ place des Cerisiers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110310732 → image
+   ✓ place des Tulipiers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106670 → image
+   ✓ place Salvador-Allende  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106665 → image
+   ✓ parc de l'Abîme  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q65096152 → image
+   ✓ parc du Château de Pont-de-Veyle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du château de Pont-de-Veyle » → photo principale
+   ✓ promenade de l'Éperon  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q72693453 → image
+   ✗ jardin Reponnet  [Nature, parcs et points de vue]
+   ✗ pont François-Mitterrand  [Monuments et musées]
+   ✓ pont des Laboureurs  [Monuments et musées]  ← Wikipédia (fr) « Pont des Laboureurs » → photo principale
+   ✗ pont Pivotant  [Monuments et musées]
+   ✗ pont du Petit-Déchargeur  [Monuments et musées]
+   ✗ pont Américain  [Monuments et musées]
+   ✗ pont Suspendu  [Monuments et musées]
+   ✗ pont à Trois Branches  [Monuments et musées]
+   ✗ pont de la Cascade  [Nature, parcs et points de vue]
+   ✗ pont des Collégiens  [Monuments et musées]
+   ✗ pont des Chiens  [Monuments et musées]
+   ✗ vieux pont de Pont-de-Veyle  [Monuments et musées]
+   ✗ pont des Gifles  [Monuments et musées]
+   ✗ pont de la Ramaz  [Monuments et musées]
+   ✗ pont du Diable  [Monuments et musées]
+   ✗ pont d'Arciat  [Monuments et musées]
+   ✗ fontaine de la Vigne  [Monuments et musées]
+   ✗ lavoir-fontaine de Levigny  [Monuments et musées]
+   ✗ cathédrale Vieux-Saint-Vincent  [Monuments et musées]
+   ✗ Musée de préhistoire de Solutré  [Monuments et musées]
+   ✗ Château de la Greffière  [Monuments et musées]
+   ✗ Musée des Ursulines  [Monuments et musées]
+   ✗ Musée départemental du Compagnonnage  [Monuments et musées]
+   ✗ Château de Saint-Point - Lamartine  [Monuments et musées]
+   ✗ Musée d'Art et d'Archéologie de Cluny  [Monuments et musées]
+   ✗ Château des Bachelards  [Monuments et musées]
+   ✗ Château de Javernand  [Monuments et musées]
+   ✗ Le Cellier de la Vieille Eglise  [Monuments et musées]
+   ✗ Château de Poncié  [Monuments et musées]
+   ✗ Cellier de la Vieille Eglise  [Monuments et musées]
+   ✗ Château de Corcelles  [Monuments et musées]
+   ✗ Le Clos de l'Abbaye  [Monuments et musées]
+   ✗ Chambres d'hôtes du Château de Pierreclos  [Monuments et musées]
+   ✗ Château de la Greffiere  [Monuments et musées]
+   ✗ Le Moulin à l'Or  [Monuments et musées]
+   ✗ Château du Moulin-à-Vent  [Monuments et musées]
+   ✗ Château de Chatenay -  8 personnes  [Monuments et musées]
+   ✗ Château de Chatenay - chambre meublée 2 personnes  [Monuments et musées]
+   ✗ Château de Chatenay - chambre meublée  2 personnes + lit appoint  [Monuments et musées]
+   ✗ Domaine du château de Pierreclos  [Monuments et musées]
+   ✗ Le P'tit Musée d'Emile  [Monuments et musées]
+   ✗ Château Gaillard  [Monuments et musées]
+   ✗ Maison d'Amis du Château de Pierreclos  [Monuments et musées]
+   ✗ L'abeille du Moulin - L'Heure Bleue  [Monuments et musées]
+   ✗ L'abeille du Moulin - D'Or et de Lune  [Monuments et musées]
+   ✗ Manoir des Grandes Vignes  [Monuments et musées]
+   ✗ Manoir des Grandes Vignes  [Monuments et musées]
+   ✗ Château de Lavernette  [Monuments et musées]
+   ✗ Château Portier  [Monuments et musées]
+   ✗ Château du Clos  [Monuments et musées]
+   ✗ Château des Gimarets  [Monuments et musées]
    ✗ Le Manoir  [Monuments et musées]
-   ✗ Château du Vaugroult  [Monuments et musées]
-   ✓ Le Moulin de Creully  [Monuments et musées]  ← Wikipédia (fr) « Creully » → photo principale
-   ✗ Le Manoir du Domaine Le Mesnil  [Monuments et musées]
-   ✓ Chapelle Saint-Clair  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Clair de Banneville-sur-Ajon » → photo principale
-   ✓ Musée de Normandie - Château de Caen  [Monuments et musées]  ← Wikipédia (fr) « Château de Caen » → photo principale
-   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← OpenStreetMap → Wikidata Q569079 → image
-   ✗ [Scolaires] Cluedo géant immersif : Mystère au Château de Caen (offre Pass Culture)  [Monuments et musées]
-   ✓ Château de Caen  [Monuments et musées]  ← Monument historique PA00111127 (base Mérimée) → photo libre de Commons
-   ✗ [Scolaires] Le château-fort de petit Guillaume - visite animée  [Monuments et musées]
-   ✗ [Scolaires] Le Château de Caen - visite commentée incluant le donjon et la tour de la Reine Mathilde  [Monuments et musées]
-   ✗ [Scolaires] Château de Caen - visite-atelier en plein air  [Monuments et musées]
-   ✗ [Scolaires] Un musée, qu'est-ce que c'est ? - visite commentée  [Monuments et musées]
-   ✓ Musée d'Initiation à la Nature  [Monuments et musées]  ← Catégorie Commons « Musée d'initiation à la nature »
-   ✓ Château de Fontaine Henry  [Monuments et musées]  ← Wikipédia (fr) « Château de Fontaine-Henry » → photo principale
-   ✓ Musée de la Bataille de Tilly-sur-Seulles 1944  [Monuments et musées]  ← Wikidata Q331551 (à 52 m) → image
-   ✓ Château médiéval de Creully - Musée de la radio  [Monuments et musées]  ← Monument historique PA00111260 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye aux Dames  [Monuments et musées]  ← Monument historique PA00111123 (base Mérimée) → photo libre de Commons
-   ✗ Musée du N°4 Commando  [Monuments et musées]
-   ✓ Château du Baffy  [Monuments et musées]  ← Catégorie Commons « Buildings in Colombiers-sur-Seulles » (fichier au nom du lieu)
-   ✓ Jardins du Château de Brécy  [Monuments et musées]  ← DATAtourisme : fiche « Jardins du Château de Brécy » à 0 m (OT Gold Beach)
-   ✓ Ornavik, des Vikings aux Normands - Parc historique  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Ornavik, des Vikings aux Normands - Parc historique » à 0 m (OT Caen la Mer)
-   ✓ Centre UNCMT Le Moulin de Barbières  [Monuments et musées]  ← DATAtourisme : fiche « Centre UNCMT Le Moulin de Barbières » à 0 m (OT Caen la Mer)
-   ✓ La Redoute de Merville  [Monuments et musées]  ← Wikipédia (fr) « Redoute de Merville » → photo principale
-   ✓ Centre UNCMT Le Manoirs des Hauts Tilleuls  [Monuments et musées]  ← DATAtourisme : fiche « Centre UNCMT Le Manoirs des Hauts Tilleuls » à 0 m (Office de tourisme de Cœur de Nacre)
-   ✓ manoir de crépon  [Monuments et musées]  ← Catégorie Commons « Crépon » (fichier au nom du lieu)
-   ✓ Château & Jardins de Lantheuil  [Monuments et musées]  ← Wikidata Q136059264 (à 67 m) → image
-   ✓ Musée du Mur de l'Atlantique - Le Grand Bunker  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Mur de l'Atlantique - Le Grand Bunker » à 0 m (OT Caen la Mer)
-   ✓ Vieille église Saint-Pierre de Thaon  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Thaon » → photo principale
-   ✓ Imec - Institut Mémoires de l'édition contemporaine | Abbaye d'Ardenne  [Monuments et musées]  ← Monument historique PA00111675 (base Mérimée) → photo libre de Commons
-   ✓ Visite guidée historique de l'Abbaye d'Ardenne  [Monuments et musées]  ← Monument historique PA00111675 (base Mérimée) → photo libre de Commons
-   ✓ Eglise  [Monuments et musées]  ← Wikidata Q29550771 (à 20 m) → image
-   ✗ Château de Bretteville  [Monuments et musées]
-   ✗ Monument des Mineurs  [Monuments et musées]
-   ✓ Église Saint-Firmin  [Monuments et musées]  ← Monument historique PA14000095 (base Mérimée) → photo libre de Commons
-   ✗ Église Notre-Dame  [Monuments et musées]
-   ✓ Eglise Saint-Sébastien  [Monuments et musées]  ← Catégorie Commons « Église Saint-Sébastien de Vacognes »
-   ✓ Église Saint-Laurent  [Monuments et musées]  ← Catégorie Commons « Église Saint-Laurent de Vieux »
-   ✓ Eglise  [Monuments et musées]  ← Wikidata Q38396992 (à 3 m) → image
-   ✓ Eglise Notre Dame de la Nativité  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-de-la-Nativité (Feuguerolles) »
-   ✗ Château du Moustier  [Monuments et musées]
-   ✓ Église Saint-pierre  [Monuments et musées]  ← Monument historique PA00111109 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Martin  [Monuments et musées]
-   ✓ Eglise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Fontaine-Étoupefour » → photo principale
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Grainville-sur-Odon » → photo principale
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikidata Q29550785 (à 8 m) → image
-   ✗ Château Druelle  [Monuments et musées]
-   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Monument historique PA00111556 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00111229 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame-de-Fidélité aux verrières Lalique  [Monuments et musées]  ← Catégorie Commons « Couvent Notre-Dame-de-Fidélité de Douvres-la-Délivrande »
-   ✓ Eglise de la Nativité de Notre Dame  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-la-Nativité de Bernières-sur-Mer » → photo principale
-   ✓ Chapelle Saint-Jean-du-Clos  [Monuments et musées]  ← Monument historique PA00132686 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de l'Assomption Notre-Dame  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Laize-la-Ville »
-   ✓ Eglise Saint-Hermès  [Monuments et musées]  ← Monument historique PA00111344 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Aubin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29550526 → image
-   ✓ Site Fortifié Hillman  [Monuments et musées]  ← Wikipédia (fr) « Site Hillman » → photo principale
-   ✓ Basilique Notre Dame de la Délivrande  [Monuments et musées]  ← Wikipédia (fr) « Basilique Notre-Dame-de-la-Délivrande de Douvres-la-Délivrande » → photo principale
-   ✓ Le Phare de Ouistreham  [Monuments et musées]  ← Wikipédia (fr) « Phare de Ouistreham » → photo principale
-   ✓ Église Saint-Jacques-le-Majeur  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jacques le Majeur de Montigny »
-   ✓ Château de Bougy  [Monuments et musées]  ← Wikipédia (fr) « Château de Bougy » → photo principale
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00111464 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Nicolas de Caen » → photo principale
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Caen » → photo principale
-   ✓ Musée de La Mine  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
-   ✓ Le Moulin de Bully  [Monuments et musées]  ← Wikidata Q136048779 (à 71 m) → image
-   ✓ Eglise Saint-Jean  [Monuments et musées]  ← Monument historique PA00111134 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Samson  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Samson d'Ouistreham » → photo principale
-   ✓ Château de Bénouville [Non ouvert au public]  [Monuments et musées]  ← Wikipédia (fr) « Château de Bénouville » → photo principale
-   ✓ Château du Jonquet  [Monuments et musées]  ← Wikipédia (fr) « Château de Saint-Pierre-du-Jonquet » → photo principale
-   ✗ Les chambres du Manoir des Bréholles  [Monuments et musées]
-   ✗ Théâtre de Caen  [Monuments et musées]
-   ✓ Chapelle à la vierge  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Clinchamps-sur-Orne » (fichier au nom du lieu)
-   ✓ Aire de pique-nique - Musée Mémorial Pegasus - Ranville  [Monuments et musées]  ← Wikipédia (fr) « Mémorial Pegasus » → photo principale
-   ✗ Monument Signal  [Monuments et musées]
-   ✓ Eglise Saint-Vigor  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29550740 → image
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre d'Anisy » → photo principale
-   ✗ Église Saint-Vigor  [Monuments et musées]
-   ✗ Le bunker anti-char  [Monuments et musées]
-   ✓ Visite guidée de l'Abbaye aux Hommes  [Monuments et musées]  ← Monument historique PA00111124 (base Mérimée) → photo libre de Commons
-   ✓ Visite guidée de l'Abbaye aux Hommes - en anglais  [Monuments et musées]  ← Monument historique PA00111124 (base Mérimée) → photo libre de Commons
-   ✓ Visite libre de l'Abbaye aux Hommes  [Monuments et musées]  ← Monument historique PA00111124 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de la Brèche  [Monuments et musées]  ← Catégorie Commons « Chapelle Notre-Dame-de-la-Paix de la Brèche » (commune : Hermanville-sur-Mer)
-   ✓ Visites commentées - Basilique Notre Dame de la Délivrande  [Monuments et musées]  ← Monument historique PA00111287 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Rémi  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Rémi de Douvres-la-Délivrande » → photo principale
-   ✗ Lumière sur le Patrimoine de Bernières  [Monuments et musées]
-   ✓ Église Saint-Georges  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Georges de Basly » → photo principale
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Anguerny » → photo principale
-   ✓ Église Saint-Aubin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29550750 → image
-   ✗ Le manoir et la grange aux Dîmes  [Monuments et musées]
-   ✓ Église Saint Samson  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Samson de Plumetot » → photo principale
-   ✓ Le Palais des Sports Caen la mer  [Monuments et musées]  ← Wikipédia (fr) « Palais des sports de Caen » → photo principale
-   ✓ Église Saint-Jacques  [Monuments et musées]  ← Monument historique PA00111259 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre Dame d'Espérance  [Monuments et musées]  ← Catégorie Commons « Chapelle Notre-Dame-de-l'Espérance de Luc-sur-Mer »
-   ✓ Église Saint-Quentin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Quentin de Luc-sur-Mer » → photo principale
-   ✓ Visite de la Chapelle Lalique  [Monuments et musées]  ← DATAtourisme : fiche « Visite de la Chapelle Lalique » à 0 m (Office de tourisme de Cœur de Nacre)
-   ✓ Eglise Saint Germain  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29550413 → image
-   ✗ Théâtre du Champ Exquis  [Monuments et musées]
-   ✓ Moulin de la Porte d'Argences  [Monuments et musées]  ← Wikidata Q29550244 (à 101 m) → image
-   ✓ Visite libre du phare de Ouistreham  [Monuments et musées]  ← Wikipédia (fr) « Phare de Ouistreham » → photo principale
-   ✗ Aire de pique-nique - Palais Ducal  [Monuments et musées]
-   ✓ Aire de pique-nique - Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00111139 (base Mérimée) → photo libre de Commons
-   ✗ Fromagerie de la Basilique  [Monuments et musées]
-   ✗ Fromagerie de la Basilique  [Monuments et musées]
-   ✓ Le palais des sports de Caen la mer | RDV Découverte I COMPLET  [Monuments et musées]  ← Wikipédia (fr) « Palais des sports de Caen » → photo principale
-   ✗ Monument des deux guerres  [Monuments et musées]
-   ✗ Villa Robs - Appartements tout confort  [Monuments et musées]
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Maltot » → photo principale
-   ✗ Château de Vaux  [Monuments et musées]
-   ✓ Eglise Abbatiale de la Trinité  [Monuments et musées]  ← Monument historique PA00111123 (base Mérimée) → photo libre de Commons
-   ✓ Balades en calèche de l'église St-Pierre à l'Abbaye aux Dames  [Monuments et musées]  ← Monument historique PA00111123 (base Mérimée) → photo libre de Commons
-   ✓ Église Notre-Dame-de-l'Assomption - Brouay  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60385181 → image
-   ✓ Église Saint-Vigor - Cheux  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Vigor de Cheux » → photo principale
-   ✗ Point de vue sur les marais de la Dives - Troarn  [Nature, parcs et points de vue]
-   ✓ Église Notre-Dame-de-la-Nativité - Putot-en-Bessin  [Monuments et musées]  ← Monument historique PA00111632 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Michel de Vaucelles  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Michel de Vaucelles » → photo principale
-   ✗ Point de vue sur l'Odon  [Nature, parcs et points de vue]
-   ✗ Point de vue sur la Thue  [Nature, parcs et points de vue]
-   ✗ Point de vue sur l'Orne  [Nature, parcs et points de vue]
-   ✗ Point de vue sur la Mue  [Nature, parcs et points de vue]
-   ✗ Point de vue sur le Vey  [Nature, parcs et points de vue]
-   ✗ Point de vue sur l'Odon  [Nature, parcs et points de vue]
-   ✓ Comédie de Caen - Théâtre d'Hérouville  [Monuments et musées]  ← OpenStreetMap → Wikidata Q43096806 → image
-   ✗ Point de vue du La Noé  [Nature, parcs et points de vue]
-   ✓ [Scolaires] L'abbaye d'Ardenne au fil des siècles  [Monuments et musées]  ← Monument historique PA00111675 (base Mérimée) → photo libre de Commons
-   ✗ Point de vue sur la Gronde (ou Biez)  [Nature, parcs et points de vue]
-   ✓ Parc et château d'Amblie  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc et château d'Amblie » à 0 m (OT Gold Beach)
-   ✗ [Scolaires] Le phare de Ouistreham  [Monuments et musées]
-   ✗ Le Moulin du Bien-être  [Monuments et musées]
-   ✗ Le Moulin du Bien-être  [Monuments et musées]
-   ✗ Parc du Manoir du Vivier  [Nature, parcs et points de vue]
-   ✓ Histoire de l'abbaye d'Ardenne du XIIe siècle à nos jours | RDV Découverte I COMPLET  [Monuments et musées]  ← Monument historique PA00111675 (base Mérimée) → photo libre de Commons
-   ✗ Belvédère de Ouistreham  [Nature, parcs et points de vue]
-   ✓ Le Manoir de Tourpes  [Monuments et musées]  ← Wikipédia (fr) « Manoir de Tourpes » → photo principale
-   ✗ Cottage III - Chalet tout confort proche plages du Débarquement avec accès parc aquatique  [Nature, parcs et points de vue]
-   ✓ Manoir du domaine de la Chapelle Saint-Richer  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60385908 → image
-   ✗ Les Étonnants Patrimoines : Jeu Explore l'art !  [Monuments et musées]
-   ✗ Comédie de Caen - Théâtre des Cordes  [Monuments et musées]
-   ✓ Eglise Saint Julien  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60387192 → image
-   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Germain de Bretteville-l'Orgueilleuse » → photo principale
-   ✓ Eglise Sainte Croix  [Monuments et musées]  ← Monument historique PA00111662 (base Mérimée) → photo libre de Commons
-   ✗ Le Palais Ducal  [Monuments et musées]
-   ✗ Cours de théâtre  [Monuments et musées]
-   ✗ La Citadelle  [Monuments et musées]
-   ✓ Les Prés du Manoir  [Monuments et musées]  ← Wikipédia (fr) « Le Manoir (Calvados) » → photo principale
-   ✗ Maison Rochefort  [Monuments et musées]
-   ✗ Point de vue  [Nature, parcs et points de vue]
-   ✗ Point de vue  [Nature, parcs et points de vue]
-   ✗ Manoir de Flagy  [Monuments et musées]
-   ✓ Chapelle de Longchamps  [Monuments et musées]  ← Catégorie Commons « Chapelle Notre-Dame-de-Lourdes de la Jalousie »
-   ✓ Château de Gavrus  [Monuments et musées]  ← Wikipédia (fr) « Gavrus » → photo principale
-   ✓ Eglise Saint-Vigor  [Monuments et musées]  ← Catégorie Commons « Église Saint-Vigor de Maizet »
-   ✓ Eglise Saint-Sever  [Monuments et musées]  ← Monument historique PA00111625 (base Mérimée) → photo libre de Commons
-   ✗ Château de Champ-Goubert  [Monuments et musées]
-   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame d'Évrecy » → photo principale
-   ✓ Château de Maltot  [Monuments et musées]  ← Wikimedia Commons (photo à 83 m, nom vérifié)
-   ✗ Des fortifications dans les dunes  [Monuments et musées]
-   ✗ Les Étonnants Patrimoines : Le Débarquement raconté aux enfants et aux grands sur Juno  [Monuments et musées]
-   ✓ Visite commentée du phare de Ouistreham  [Monuments et musées]  ← Monument historique IA14003802 (base Mérimée) → photo libre de Commons
-   ✗ Point de vue  [Nature, parcs et points de vue]
-   ✓ Château de Fontaine Etoupefour  [Monuments et musées]  ← Wikipédia (fr) « Château de Fontaine-Étoupefour » → photo principale
-   ✓ Château d'Audrieu et son parc  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château d'Audrieu » → photo principale
-   ✓ Mémorial de Caen  [Monuments et musées]  ← Wikipédia (fr) « Mémorial de Caen » → photo principale
-   ✓ Musée de Normandie  [Monuments et musées]  ← Wikidata Q3329736 (même nom, à 0.6 km du centre) → image
-   ✗ FRAC Normandie Caen  [Monuments et musées]
-   ✓ Musée d'Initiation à la Nature  [Monuments et musées]  ← Wikidata Q3329687 (même nom, à 0.3 km du centre) → image
-   ✗ Château de Caen  [Monuments et musées]
-   ✓ Abbaye aux Hommes  [Monuments et musées]  ← Monument historique PA00111124 (base Mérimée) → photo libre de Commons
-   ✓ Mémorial de Caen  [Monuments et musées]  ← Wikipédia (fr) « Mémorial de Caen » → photo principale
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? FRAC Normandie Caen (liste du code, 49.1975,-0.355)
+   ✗ Le Moulin Lingotte  [Monuments et musées]
+   ✗ Le Vieux Château  [Monuments et musées]
+   ✗ Château de Mouhy  [Monuments et musées]
+   ✗ Château de la Corbette  [Monuments et musées]
+   ✗ Grottes d'Azé  [Monuments et musées]
+   ✗ Abbaye de Cluny  [Monuments et musées]
+   ✗ Forteresse de Berzé  [Monuments et musées]
+   ✗ Site Archéologique de Saint-Clément  [Monuments et musées]
+   ✗ Eglise Saint-Didier de Cormoranche-sur-Saône  [Monuments et musées]
+   ✗ Eglise Notre Dame de Perrex  [Monuments et musées]
+   ✗ Eglise Saint Denis de Cruzilles-lès-Mépillat  [Monuments et musées]
+   ✗ Eglise de Saint-Genis-sur-Menthon  [Monuments et musées]
+   ✗ Eglise Saint-André de Saint-André-d'Huiriat  [Monuments et musées]
+   ✗ Eglise Saint Martin de Bey  [Monuments et musées]
+   ✗ Eglise Saint-Laurent de Laiz  [Monuments et musées]
+   ✗ Eglise de Saint-Cyr-sur-Menthon  [Monuments et musées]
+   ✗ Eglise Notre Dame de Pont-de-Veyle  [Monuments et musées]
+   ✗ Eglise Saint Paul de Crottet  [Monuments et musées]
+   ✗ Eglise Saint-Martin de Grièges  [Monuments et musées]
+   ✗ Église d'Ouroux  [Monuments et musées]
+   ✗ Église "Sainte Marie-Madeleine"  [Monuments et musées]
+   ✗ Chapelle des Moines  [Monuments et musées]
+   ✗ Eglise Saint Martin  [Monuments et musées]
+   ✗ Box du Moulin de Saint-Julien  [Monuments et musées]
+   ✗ Eglise Notre Dame  [Monuments et musées]
+   ✗ Église Saint-Symphorien et ses fresques  [Monuments et musées]
+   ✗ Eglise Saint Martin  [Monuments et musées]
+   ✗ Château d'Envaux  [Monuments et musées]
+   ✗ Eglise romane de Saint André de Bâgé  [Monuments et musées]
+   ✗ Domaine du Château de Grand Pré  [Monuments et musées]
+   ✗ Musée Antoine Chintreuil  [Monuments et musées]
+   ✗ Domaine de La Chapelle de Vatre  [Monuments et musées]
+   ✗ Cave du Château de Chénas  [Monuments et musées]
+   ✗ Château de la Chapelle des Bois  [Nature, parcs et points de vue]
+   ✗ Château de Raousset  [Monuments et musées]
+   ✗ Le Pré du Chateau  [Monuments et musées]
+   ✗ Château de Chasselas  [Monuments et musées]
+   ✗ Le Théâtre, scène nationale de Mâcon  [Monuments et musées]
+   ✗ Chapelle Romane de Domange  [Monuments et musées]
+   ✗ Musée hors les murs Georges Blanc  [Monuments et musées]
+   ✗ Eglise Sainte-Cécile  [Monuments et musées]
+   ✗ Château de Varennes  [Monuments et musées]
+   ✗ Château de Varennes  [Monuments et musées]
+   ✗ Ancienne chapelle Saint-Odilon  [Monuments et musées]
+   ✗ Eglise Saint-Sébastien  [Monuments et musées]
+   ✗ Eglise Saint-Marcel  [Monuments et musées]
+   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✗ Eglise Saint-Martin  [Monuments et musées]
+   ✗ Eglise Notre-Dame  [Monuments et musées]
+   ✗ Eglise Saint-Donat et tombeau de Lamartine  [Monuments et musées]
+   ✗ Eglise Saint-Blaise  [Monuments et musées]
+   ✗ Eglise Saint-Julien  [Monuments et musées]
+   ✗ Chapelle des Arts  [Monuments et musées]
+   ✗ Le Château - Maison Familiale Rurale du Clunisois  [Monuments et musées]
+   ✗ Moulin Marion  [Monuments et musées]
+   ✗ Le caveau du Château de Fleurie  [Monuments et musées]
+   ✗ Eglise Romane Sainte-Madeleine  [Monuments et musées]
+   ✗ Chambres d'Hôtes "Château de Mirande"  [Monuments et musées]
+   ✗ La Chapelle Saint-Roch  [Monuments et musées]
+   ✗ Eglise Saint-Valentin  [Monuments et musées]
+   ✗ Château d'Estours  [Monuments et musées]
+   ✗ Moulin d'Estours  [Monuments et musées]
+   ✗ Le Clos de l'Eglise  [Monuments et musées]
+   ✗ Théâtre Les Arts  [Monuments et musées]
+   ✗ Église  [Monuments et musées]
+   ✗ Chapelle de Vaux  [Monuments et musées]
+   ✗ Station de location de vélos - Château de la Greffière  [Monuments et musées]
+   ✗ Station de location de vélos - Château Portier  [Monuments et musées]
+   ✗ Le Monsard et la grotte de Jocelyn  [Nature, parcs et points de vue]
+   ✗ Église Saint-Didier  [Monuments et musées]
+   ✗ Le Vieux Château  [Monuments et musées]
+   ✗ Chapelle d'Aigrefeuille  [Monuments et musées]
+   ✗ Château de la Prat  [Monuments et musées]
+   ✗ Eglise de Saint-Romain-des-Iles  [Monuments et musées]
+   ✗ Eglise Saint-Didier  [Monuments et musées]
+   ✗ Eglise Saint-Georges  [Monuments et musées]
+   ✗ Eglise de la Conversion de Saint-Paul  [Monuments et musées]
+   ✗ Cathédrale Saint-Vincent (nouvelle église Saint-Vincent)  [Monuments et musées]
+   ✗ Château de Thoiriat  [Monuments et musées]
+   ✗ Château de Monceau  [Monuments et musées]
+   ✗ Eglise Saint Jean Baptiste de Saint-Jean-sur-Veyle  [Monuments et musées]
+   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✗ Parc du Château  [Nature, parcs et points de vue]
+   ✗ Eglise du Sacré Coeur de la Coupée  [Monuments et musées]
+   ✗ Eglise Saint Pierre  [Monuments et musées]
+   ✗ Église Saint-Symphorien-d'Ancelles  [Monuments et musées]
+   ✗ Eglise Saint-Vincent  [Monuments et musées]
+   ✗ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]
+   ✗ Fortune Patrice  [Monuments et musées]
+   ✗ Château de Fuissé - Jean Jacques Vincent  [Monuments et musées]
+   ✗ Château de Vinzelles  [Monuments et musées]
+   ✗ Château de Chaintré  [Monuments et musées]
+   ✗ Le Belvédère  [Nature, parcs et points de vue]
+   ✗ Château des Correaux - Bernard Germain  [Monuments et musées]
+   ✗ Château de Pouilly  [Monuments et musées]
+   ✗ Château du Carruge  [Monuments et musées]
+   ✗ Caveau du Moulin-à-Vent  [Monuments et musées]
+   ✗ Société Viticole du Château de Berzé  [Monuments et musées]
+   ✗ Château la Vernaille  [Monuments et musées]
+   ✗ Château de Loche  [Monuments et musées]
+   ✗ Manoir du Capucin  [Monuments et musées]
+   ✗ Château Vitallis - Denis Dutron  [Monuments et musées]
+   ✗ Les vins Corsin – Château de Nancelle  [Monuments et musées]
+   ✗ Château des Jacques  [Monuments et musées]
+   ✗ Musée des Ursulines - Relais d'information touristique  [Monuments et musées]
+   ✗ Le Moulin à Vent  [Monuments et musées]
+   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✗ Le Château  [Monuments et musées]
+   ✗ Eglise Saint Martin de Vonnas  [Monuments et musées]
+   ✗ Bâgé-le-Châtel, Village et vestiges des remparts  [Monuments et musées]
+   ✗ Eglise Saint-Gengoux  [Monuments et musées]
+   ✗ Eglise Saint-Cyr et Sainte-Julitte  [Monuments et musées]
+   ✗ Église Saint-Antoine  [Monuments et musées]
+   ✗ Eglise Saint-Albain  [Monuments et musées]
+   ✗ Plan d'eau "Le Moulin Neuf"  [Monuments et musées]
+   ✗ Écurie du Moulin  [Monuments et musées]
+   ✗ Chapelle de Verchizeuil  [Monuments et musées]
+   ✗ Eglise de Chiroubles  [Monuments et musées]
+   ✗ Eglise Saint-Paul  [Monuments et musées]
+   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✗ Eglise Saint-Jean-Baptiste  [Monuments et musées]
+   ✗ Eglise Saint-Bonnet  [Monuments et musées]
+   ✗ Eglise Saint-Symphorien  [Monuments et musées]
+   ✗ Eglise de la Purification de la Vierge  [Monuments et musées]
+   ✗ Eglise de l'Assomption  [Monuments et musées]
+   ✗ Eglise Saint-Jean-l'Evangéliste de Loché  [Monuments et musées]
+   ✗ Eglise Saint-Denis  [Monuments et musées]
+   ✗ Eglise Sainte-Madeleine  [Monuments et musées]
+   ✗ Eglise Saint-Vincent  [Monuments et musées]
+   ✗ Eglise Saint-Antoine  [Monuments et musées]
+   ✗ Eglise  [Monuments et musées]
+   ✗ Eglise Saint-Denis  [Monuments et musées]
+   ✗ Eglise Saint-Martin  [Monuments et musées]
+   ✗ Eglise Saint-Cyr et Sainte-Julitte de Viré  [Monuments et musées]
+   ✗ Eglise Saint-Etienne  [Monuments et musées]
+   ✗ Eglise de l'Assomption  [Monuments et musées]
+   ✗ Eglise Saint-Germain  [Monuments et musées]
+   ✗ Eglise Saint-Amour  [Monuments et musées]
+   ✗ Eglise de l'Assomption  [Monuments et musées]
+   ✗ Eglise Saint-Saturnin  [Monuments et musées]
+   ✗ Eglise Saint-Martin  [Monuments et musées]
+   ✗ Eglise Saint-Jacques Le Majeur  [Monuments et musées]
+   ✗ Eglise Saint-Jean-Baptiste  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 1.7 s · max 11.3 s · 0 délais · 1 erreurs · 0 évitées
-   datatourisme 7 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        3 req · 0.4 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   commons    11 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     6 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   33 req · 4.3 s · max 60.0 s · 0 délais · 4 erreurs · 0 évitées
+   sparql     57 req · 0.9 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   commons    107 req · 0.4 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 27.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        4 req · 0.5 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       3 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -228,6 +264,7 @@ Avancement (toutes les villes déjà passées) :
    Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
    Colmar : 184 lieux avec vraie photo (mise à jour 2026-12-14)
    Caen : 133 lieux avec vraie photo (mise à jour 2026-12-14)
+   Mâcon : 34 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
