@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T21:07:03.188Z",
+ "genere": "2026-12-14T21:22:27.546Z",
  "ok": true,
  "total": {
   "lieux": 11786,
@@ -1926,7 +1926,7 @@
   "macon": {
    "nom": "Mâcon",
    "lieux": 240,
-   "aControler": 34,
+   "aControler": 165,
    "vraiePhoto": 72,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 72,

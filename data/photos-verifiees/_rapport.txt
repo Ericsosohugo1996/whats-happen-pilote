@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 20:57 UTC
-Ce passage : 34 avec vraie photo / 206 sans (sur 240)
+Photos vérifiées des lieux touristiques — 2026-12-14 21:08 UTC
+Ce passage : 165 avec vraie photo / 75 sans (sur 240)
 
-Mâcon : 34 lieux touristiques avec vraie photo / 206 sans (sur 240)
-   · Nature, parcs et points de vue : 4 avec vraie photo / 6 sans
+Mâcon : 165 lieux touristiques avec vraie photo / 75 sans (sur 240)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 4 sans
    · Places et lieux emblématiques : 29 avec vraie photo / 12 sans
-   · Monuments et musées : 1 avec vraie photo / 188 sans
+   · Monuments et musées : 130 avec vraie photo / 59 sans
    ✓ lac de Cormoranche-sur-Saône  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de Cormoranche-sur-Saône »
    ✓ place de la Barre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096164 → image
    ✓ square de la Paix  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096246 → image
@@ -55,205 +55,205 @@ Mâcon : 34 lieux touristiques avec vraie photo / 206 sans (sur 240)
    ✓ pont des Laboureurs  [Monuments et musées]  ← Wikipédia (fr) « Pont des Laboureurs » → photo principale
    ✗ pont Pivotant  [Monuments et musées]
    ✗ pont du Petit-Déchargeur  [Monuments et musées]
-   ✗ pont Américain  [Monuments et musées]
-   ✗ pont Suspendu  [Monuments et musées]
-   ✗ pont à Trois Branches  [Monuments et musées]
+   ✓ pont Américain  [Monuments et musées]  ← Catégorie Commons « Pont américain de Pont-de-Veyle »
+   ✓ pont Suspendu  [Monuments et musées]  ← Catégorie Commons « Pont suspendu de Pont-de-Veyle »
+   ✓ pont à Trois Branches  [Monuments et musées]  ← Catégorie Commons « Pont à trois branches de Pont-de-Veyle »
    ✗ pont de la Cascade  [Nature, parcs et points de vue]
-   ✗ pont des Collégiens  [Monuments et musées]
+   ✓ pont des Collégiens  [Monuments et musées]  ← Catégorie Commons « Pont des Collégiens (Pont-de-Veyle) »
    ✗ pont des Chiens  [Monuments et musées]
-   ✗ vieux pont de Pont-de-Veyle  [Monuments et musées]
+   ✓ vieux pont de Pont-de-Veyle  [Monuments et musées]  ← OpenStreetMap → Wikidata Q103739011 → image
    ✗ pont des Gifles  [Monuments et musées]
    ✗ pont de la Ramaz  [Monuments et musées]
    ✗ pont du Diable  [Monuments et musées]
    ✗ pont d'Arciat  [Monuments et musées]
-   ✗ fontaine de la Vigne  [Monuments et musées]
+   ✓ fontaine de la Vigne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q122872681 → image
    ✗ lavoir-fontaine de Levigny  [Monuments et musées]
-   ✗ cathédrale Vieux-Saint-Vincent  [Monuments et musées]
-   ✗ Musée de préhistoire de Solutré  [Monuments et musées]
-   ✗ Château de la Greffière  [Monuments et musées]
-   ✗ Musée des Ursulines  [Monuments et musées]
-   ✗ Musée départemental du Compagnonnage  [Monuments et musées]
-   ✗ Château de Saint-Point - Lamartine  [Monuments et musées]
-   ✗ Musée d'Art et d'Archéologie de Cluny  [Monuments et musées]
+   ✓ cathédrale Vieux-Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Vieux-Saint-Vincent de Mâcon » → photo principale
+   ✓ Musée de préhistoire de Solutré  [Monuments et musées]  ← Wikipédia (fr) « Musée de préhistoire de Solutré » → photo principale
+   ✓ Château de la Greffière  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Greffière » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
+   ✓ Musée des Ursulines  [Monuments et musées]  ← Wikipédia (fr) « Musée des Ursulines de Mâcon » → photo principale
+   ✓ Musée départemental du Compagnonnage  [Monuments et musées]  ← Wikidata Q23600983 (à 35 m) → image
+   ✓ Château de Saint-Point - Lamartine  [Monuments et musées]  ← Wikipédia (fr) « Château de Saint-Point » → photo principale
+   ✓ Musée d'Art et d'Archéologie de Cluny  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Archéologie (Cluny) » → photo principale
    ✗ Château des Bachelards  [Monuments et musées]
    ✗ Château de Javernand  [Monuments et musées]
-   ✗ Le Cellier de la Vieille Eglise  [Monuments et musées]
+   ✓ Le Cellier de la Vieille Eglise  [Monuments et musées]  ← Catégorie Commons « Vieille église de Juliénas »
    ✗ Château de Poncié  [Monuments et musées]
-   ✗ Cellier de la Vieille Eglise  [Monuments et musées]
+   ✓ Cellier de la Vieille Eglise  [Monuments et musées]  ← Catégorie Commons « Vieille église de Juliénas »
    ✗ Château de Corcelles  [Monuments et musées]
    ✗ Le Clos de l'Abbaye  [Monuments et musées]
    ✗ Chambres d'hôtes du Château de Pierreclos  [Monuments et musées]
-   ✗ Château de la Greffiere  [Monuments et musées]
-   ✗ Le Moulin à l'Or  [Monuments et musées]
-   ✗ Château du Moulin-à-Vent  [Monuments et musées]
-   ✗ Château de Chatenay -  8 personnes  [Monuments et musées]
-   ✗ Château de Chatenay - chambre meublée 2 personnes  [Monuments et musées]
-   ✗ Château de Chatenay - chambre meublée  2 personnes + lit appoint  [Monuments et musées]
-   ✗ Domaine du château de Pierreclos  [Monuments et musées]
+   ✓ Château de la Greffiere  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Greffiere » à 0 m (Bourgogne-Franche-Comté Tourisme)
+   ✓ Le Moulin à l'Or  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin à l'Or » à 0 m (Bureau Interprofessionnel des Vins de Bourgogne)
+   ✓ Château du Moulin-à-Vent  [Monuments et musées]  ← Wikipédia (fr) « Château du Moulin-à-Vent » → photo principale
+   ✓ Château de Chatenay -  8 personnes  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chatenay -  8 personnes » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
+   ✓ Château de Chatenay - chambre meublée 2 personnes  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chatenay -  8 personnes » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
+   ✓ Château de Chatenay - chambre meublée  2 personnes + lit appoint  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chatenay -  8 personnes » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
+   ✓ Domaine du château de Pierreclos  [Monuments et musées]  ← Wikipédia (fr) « Château de Pierreclos » → photo principale
    ✗ Le P'tit Musée d'Emile  [Monuments et musées]
    ✗ Château Gaillard  [Monuments et musées]
-   ✗ Maison d'Amis du Château de Pierreclos  [Monuments et musées]
+   ✓ Maison d'Amis du Château de Pierreclos  [Monuments et musées]  ← Monument historique PA00113392 (base Mérimée) → photo libre de Commons
    ✗ L'abeille du Moulin - L'Heure Bleue  [Monuments et musées]
    ✗ L'abeille du Moulin - D'Or et de Lune  [Monuments et musées]
    ✗ Manoir des Grandes Vignes  [Monuments et musées]
    ✗ Manoir des Grandes Vignes  [Monuments et musées]
-   ✗ Château de Lavernette  [Monuments et musées]
+   ✓ Château de Lavernette  [Monuments et musées]  ← Wikipédia (fr) « Château de Lavernette » → photo principale
    ✗ Château Portier  [Monuments et musées]
    ✗ Château du Clos  [Monuments et musées]
    ✗ Château des Gimarets  [Monuments et musées]
    ✗ Le Manoir  [Monuments et musées]
    ✗ Le Moulin Lingotte  [Monuments et musées]
-   ✗ Le Vieux Château  [Monuments et musées]
+   ✓ Le Vieux Château  [Monuments et musées]  ← Wikipédia (fr) « Château de Leynes » → photo principale
    ✗ Château de Mouhy  [Monuments et musées]
    ✗ Château de la Corbette  [Monuments et musées]
-   ✗ Grottes d'Azé  [Monuments et musées]
-   ✗ Abbaye de Cluny  [Monuments et musées]
-   ✗ Forteresse de Berzé  [Monuments et musées]
-   ✗ Site Archéologique de Saint-Clément  [Monuments et musées]
-   ✗ Eglise Saint-Didier de Cormoranche-sur-Saône  [Monuments et musées]
-   ✗ Eglise Notre Dame de Perrex  [Monuments et musées]
-   ✗ Eglise Saint Denis de Cruzilles-lès-Mépillat  [Monuments et musées]
-   ✗ Eglise de Saint-Genis-sur-Menthon  [Monuments et musées]
-   ✗ Eglise Saint-André de Saint-André-d'Huiriat  [Monuments et musées]
-   ✗ Eglise Saint Martin de Bey  [Monuments et musées]
-   ✗ Eglise Saint-Laurent de Laiz  [Monuments et musées]
-   ✗ Eglise de Saint-Cyr-sur-Menthon  [Monuments et musées]
-   ✗ Eglise Notre Dame de Pont-de-Veyle  [Monuments et musées]
-   ✗ Eglise Saint Paul de Crottet  [Monuments et musées]
-   ✗ Eglise Saint-Martin de Grièges  [Monuments et musées]
-   ✗ Église d'Ouroux  [Monuments et musées]
-   ✗ Église "Sainte Marie-Madeleine"  [Monuments et musées]
-   ✗ Chapelle des Moines  [Monuments et musées]
-   ✗ Eglise Saint Martin  [Monuments et musées]
+   ✓ Grottes d'Azé  [Monuments et musées]  ← Wikipédia (fr) « Grottes d'Azé » → photo principale
+   ✓ Abbaye de Cluny  [Monuments et musées]  ← Wikipédia (fr) « Cluny (Saône-et-Loire) » → photo principale
+   ✓ Forteresse de Berzé  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse de Berzé » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
+   ✓ Site Archéologique de Saint-Clément  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Clément de Mâcon » → photo principale
+   ✓ Eglise Saint-Didier de Cormoranche-sur-Saône  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27305679 → image
+   ✓ Eglise Notre Dame de Perrex  [Monuments et musées]  ← Wikidata Q27306064 (à 18 m) → image
+   ✓ Eglise Saint Denis de Cruzilles-lès-Mépillat  [Monuments et musées]  ← Catégorie Commons « Nature of Cruzilles-lès-Mépillat » (fichier au nom du lieu)
+   ✓ Eglise de Saint-Genis-sur-Menthon  [Monuments et musées]  ← Wikidata Q27306193 (à 11 m) → image
+   ✓ Eglise Saint-André de Saint-André-d'Huiriat  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André de Saint-André-d'Huiriat » → photo principale
+   ✓ Eglise Saint Martin de Bey  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Bey » → photo principale
+   ✓ Eglise Saint-Laurent de Laiz  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27305864 → image
+   ✓ Eglise de Saint-Cyr-sur-Menthon  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Cyr de Saint-Cyr-sur-Menthon » → photo principale
+   ✓ Eglise Notre Dame de Pont-de-Veyle  [Monuments et musées]  ← Catégorie Commons « Hospice Goujon »
+   ✓ Eglise Saint Paul de Crottet  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27305700 → image
+   ✓ Eglise Saint-Martin de Grièges  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27305790 → image
+   ✓ Église d'Ouroux  [Monuments et musées]  ← Wikipédia (fr) « Ouroux » → photo principale
+   ✓ Église "Sainte Marie-Madeleine"  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306376 → image
+   ✓ Chapelle des Moines  [Monuments et musées]  ← Wikipédia (fr) « Chapelle des moines de Berzé-la-Ville » → photo principale
+   ✓ Eglise Saint Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306127 → image
    ✗ Box du Moulin de Saint-Julien  [Monuments et musées]
-   ✗ Eglise Notre Dame  [Monuments et musées]
-   ✗ Église Saint-Symphorien et ses fresques  [Monuments et musées]
-   ✗ Eglise Saint Martin  [Monuments et musées]
+   ✓ Eglise Notre Dame  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-de-l'Assomption de Pont-de-Vaux »
+   ✓ Église Saint-Symphorien et ses fresques  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Symphorien d'Illiat » → photo principale
+   ✓ Eglise Saint Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Vauxrenard »
    ✗ Château d'Envaux  [Monuments et musées]
-   ✗ Eglise romane de Saint André de Bâgé  [Monuments et musées]
+   ✓ Eglise romane de Saint André de Bâgé  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André de Saint-André-de-Bâgé » → photo principale
    ✗ Domaine du Château de Grand Pré  [Monuments et musées]
-   ✗ Musée Antoine Chintreuil  [Monuments et musées]
-   ✗ Domaine de La Chapelle de Vatre  [Monuments et musées]
+   ✓ Musée Antoine Chintreuil  [Monuments et musées]  ← Catégorie Commons « Musée Chintreuil »
+   ✓ Domaine de La Chapelle de Vatre  [Monuments et musées]  ← Wikidata Q60376366 (à 42 m) → image
    ✗ Cave du Château de Chénas  [Monuments et musées]
    ✗ Château de la Chapelle des Bois  [Nature, parcs et points de vue]
    ✗ Château de Raousset  [Monuments et musées]
-   ✗ Le Pré du Chateau  [Monuments et musées]
-   ✗ Château de Chasselas  [Monuments et musées]
-   ✗ Le Théâtre, scène nationale de Mâcon  [Monuments et musées]
-   ✗ Chapelle Romane de Domange  [Monuments et musées]
-   ✗ Musée hors les murs Georges Blanc  [Monuments et musées]
-   ✗ Eglise Sainte-Cécile  [Monuments et musées]
-   ✗ Château de Varennes  [Monuments et musées]
-   ✗ Château de Varennes  [Monuments et musées]
-   ✗ Ancienne chapelle Saint-Odilon  [Monuments et musées]
-   ✗ Eglise Saint-Sébastien  [Monuments et musées]
-   ✗ Eglise Saint-Marcel  [Monuments et musées]
-   ✗ Eglise Saint-Pierre  [Monuments et musées]
-   ✗ Eglise Saint-Martin  [Monuments et musées]
-   ✗ Eglise Notre-Dame  [Monuments et musées]
+   ✓ Le Pré du Chateau  [Monuments et musées]  ← DATAtourisme : fiche « Le Pré du Chateau » à 0 m (MATOUR │ OT Verts Vallons de Sud Bourgogne | Cat.III)
+   ✓ Château de Chasselas  [Monuments et musées]  ← Wikipédia (fr) « Château de Chasselas » → photo principale
+   ✓ Le Théâtre, scène nationale de Mâcon  [Monuments et musées]  ← Wikipédia (fr) « Centre culturel Louis-Escande » → photo principale
+   ✓ Chapelle Romane de Domange  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Sainte-Bénédicte de Domange » → photo principale
+   ✓ Musée hors les murs Georges Blanc  [Monuments et musées]  ← Wikidata Q84321389 (à 33 m) → image
+   ✓ Eglise Sainte-Cécile  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38509447 → image
+   ✓ Château de Varennes  [Monuments et musées]  ← Wikidata Q41795319 (à 1 m) → image
+   ✓ Château de Varennes  [Monuments et musées]  ← Wikipédia (fr) « Château de Varennes-lès-Mâcon » → photo principale
+   ✓ Ancienne chapelle Saint-Odilon  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Odilon de Cluny » → photo principale
+   ✓ Eglise Saint-Sébastien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sébastien de Berzé-le-Châtel » → photo principale
+   ✓ Eglise Saint-Marcel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Marcel de Cluny » → photo principale
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA71000071 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q124970157 → image
+   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Cluny »
    ✗ Eglise Saint-Donat et tombeau de Lamartine  [Monuments et musées]
-   ✗ Eglise Saint-Blaise  [Monuments et musées]
-   ✗ Eglise Saint-Julien  [Monuments et musées]
+   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Monument historique PA00113351 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Julien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Julien de Donzy-le-Pertuis » → photo principale
    ✗ Chapelle des Arts  [Monuments et musées]
    ✗ Le Château - Maison Familiale Rurale du Clunisois  [Monuments et musées]
    ✗ Moulin Marion  [Monuments et musées]
    ✗ Le caveau du Château de Fleurie  [Monuments et musées]
-   ✗ Eglise Romane Sainte-Madeleine  [Monuments et musées]
+   ✓ Eglise Romane Sainte-Madeleine  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38518847 → image
    ✗ Chambres d'Hôtes "Château de Mirande"  [Monuments et musées]
-   ✗ La Chapelle Saint-Roch  [Monuments et musées]
-   ✗ Eglise Saint-Valentin  [Monuments et musées]
+   ✓ La Chapelle Saint-Roch  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60392011 → image
+   ✓ Eglise Saint-Valentin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Valentin de Jalogny » → photo principale
    ✗ Château d'Estours  [Monuments et musées]
-   ✗ Moulin d'Estours  [Monuments et musées]
-   ✗ Le Clos de l'Eglise  [Monuments et musées]
+   ✓ Moulin d'Estours  [Monuments et musées]  ← Wikipédia (fr) « Château d'Estours » → photo principale
+   ✓ Le Clos de l'Eglise  [Monuments et musées]  ← DATAtourisme : fiche « Le Clos de l'Eglise » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
    ✗ Théâtre Les Arts  [Monuments et musées]
-   ✗ Église  [Monuments et musées]
-   ✗ Chapelle de Vaux  [Monuments et musées]
-   ✗ Station de location de vélos - Château de la Greffière  [Monuments et musées]
+   ✓ Église  [Monuments et musées]  ← Wikidata Q41795131 (à 48 m) → image
+   ✓ Chapelle de Vaux  [Monuments et musées]  ← Wikidata Q38637646 (à 12 m) → image
+   ✓ Station de location de vélos - Château de la Greffière  [Monuments et musées]  ← DATAtourisme : fiche « Station de location de vélos - Château de la Greffière » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
    ✗ Station de location de vélos - Château Portier  [Monuments et musées]
-   ✗ Le Monsard et la grotte de Jocelyn  [Nature, parcs et points de vue]
-   ✗ Église Saint-Didier  [Monuments et musées]
-   ✗ Le Vieux Château  [Monuments et musées]
-   ✗ Chapelle d'Aigrefeuille  [Monuments et musées]
+   ✓ Le Monsard et la grotte de Jocelyn  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Monsard et la grotte de Jocelyn » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
+   ✓ Église Saint-Didier  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306170 → image
+   ✓ Le Vieux Château  [Monuments et musées]  ← Wikipédia (fr) « Château de Saint-Martin-Belle-Roche » → photo principale
+   ✓ Chapelle d'Aigrefeuille  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-André d'Aigrefeuille » → photo principale
    ✗ Château de la Prat  [Monuments et musées]
-   ✗ Eglise de Saint-Romain-des-Iles  [Monuments et musées]
-   ✗ Eglise Saint-Didier  [Monuments et musées]
-   ✗ Eglise Saint-Georges  [Monuments et musées]
+   ✓ Eglise de Saint-Romain-des-Iles  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Romain de Saint-Romain-des-Îles » → photo principale
+   ✓ Eglise Saint-Didier  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Didier de Montbellet » → photo principale
+   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Monument historique PA00113531 (base Mérimée) → photo libre de Commons
    ✗ Eglise de la Conversion de Saint-Paul  [Monuments et musées]
-   ✗ Cathédrale Saint-Vincent (nouvelle église Saint-Vincent)  [Monuments et musées]
+   ✓ Cathédrale Saint-Vincent (nouvelle église Saint-Vincent)  [Monuments et musées]  ← Monument historique PA00113557 (base Mérimée) → photo libre de Commons
    ✗ Château de Thoiriat  [Monuments et musées]
-   ✗ Château de Monceau  [Monuments et musées]
-   ✗ Eglise Saint Jean Baptiste de Saint-Jean-sur-Veyle  [Monuments et musées]
+   ✓ Château de Monceau  [Monuments et musées]  ← Monument historique PA00113394 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Jean Baptiste de Saint-Jean-sur-Veyle  [Monuments et musées]  ← Monument historique PA00116553 (base Mérimée) → photo libre de Commons
    ✗ Eglise Saint-Pierre  [Monuments et musées]
-   ✗ Parc du Château  [Nature, parcs et points de vue]
-   ✗ Eglise du Sacré Coeur de la Coupée  [Monuments et musées]
-   ✗ Eglise Saint Pierre  [Monuments et musées]
-   ✗ Église Saint-Symphorien-d'Ancelles  [Monuments et musées]
-   ✗ Eglise Saint-Vincent  [Monuments et musées]
-   ✗ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]
+   ✓ Parc du Château  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc du Château de Pont-de-Veyle »
+   ✓ Eglise du Sacré Coeur de la Coupée  [Monuments et musées]  ← Wikidata Q38385179 (à 87 m) → image
+   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Mâcon » → photo principale
+   ✓ Église Saint-Symphorien-d'Ancelles  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60392593 → image
+   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Vincent de Sologny » → photo principale
+   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Chânes » → photo principale
    ✗ Fortune Patrice  [Monuments et musées]
-   ✗ Château de Fuissé - Jean Jacques Vincent  [Monuments et musées]
-   ✗ Château de Vinzelles  [Monuments et musées]
-   ✗ Château de Chaintré  [Monuments et musées]
+   ✓ Château de Fuissé - Jean Jacques Vincent  [Monuments et musées]  ← Wikipédia (fr) « Château de Fuissé » → photo principale
+   ✓ Château de Vinzelles  [Monuments et musées]  ← Monument historique PA00113530 (base Mérimée) → photo libre de Commons
+   ✓ Château de Chaintré  [Monuments et musées]  ← Wikipédia (fr) « Château de Chaintré » → photo principale
    ✗ Le Belvédère  [Nature, parcs et points de vue]
-   ✗ Château des Correaux - Bernard Germain  [Monuments et musées]
-   ✗ Château de Pouilly  [Monuments et musées]
+   ✓ Château des Correaux - Bernard Germain  [Monuments et musées]  ← Wikipédia (fr) « Château des Correaux » → photo principale
+   ✓ Château de Pouilly  [Monuments et musées]  ← Wikipédia (fr) « Château de Pouilly » → photo principale
    ✗ Château du Carruge  [Monuments et musées]
-   ✗ Caveau du Moulin-à-Vent  [Monuments et musées]
-   ✗ Société Viticole du Château de Berzé  [Monuments et musées]
+   ✓ Caveau du Moulin-à-Vent  [Monuments et musées]  ← DATAtourisme : fiche « Caveau du Moulin-à-Vent » à 0 m (Bureau Interprofessionnel des Vins de Bourgogne)
+   ✓ Société Viticole du Château de Berzé  [Monuments et musées]  ← Wikipédia (fr) « Château de Berzé » → photo principale
    ✗ Château la Vernaille  [Monuments et musées]
    ✗ Château de Loche  [Monuments et musées]
    ✗ Manoir du Capucin  [Monuments et musées]
    ✗ Château Vitallis - Denis Dutron  [Monuments et musées]
    ✗ Les vins Corsin – Château de Nancelle  [Monuments et musées]
    ✗ Château des Jacques  [Monuments et musées]
-   ✗ Musée des Ursulines - Relais d'information touristique  [Monuments et musées]
-   ✗ Le Moulin à Vent  [Monuments et musées]
-   ✗ Eglise Saint-Pierre  [Monuments et musées]
-   ✗ Le Château  [Monuments et musées]
-   ✗ Eglise Saint Martin de Vonnas  [Monuments et musées]
-   ✗ Bâgé-le-Châtel, Village et vestiges des remparts  [Monuments et musées]
-   ✗ Eglise Saint-Gengoux  [Monuments et musées]
-   ✗ Eglise Saint-Cyr et Sainte-Julitte  [Monuments et musées]
-   ✗ Église Saint-Antoine  [Monuments et musées]
-   ✗ Eglise Saint-Albain  [Monuments et musées]
+   ✓ Musée des Ursulines - Relais d'information touristique  [Monuments et musées]  ← Wikipédia (fr) « Musée des Ursulines de Mâcon » → photo principale
+   ✓ Le Moulin à Vent  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin à Vent » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41795262 → image
+   ✓ Le Château  [Monuments et musées]  ← Monument historique PJR01000386 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Martin de Vonnas  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306446 → image
+   ✓ Bâgé-le-Châtel, Village et vestiges des remparts  [Monuments et musées]  ← Wikipédia (fr) « Bâgé-le-Châtel » → photo principale
+   ✓ Eglise Saint-Gengoux  [Monuments et musées]  ← Wikidata Q119327419 (à 6 m) → image
+   ✓ Eglise Saint-Cyr et Sainte-Julitte  [Monuments et musées]  ← Monument historique PA00113116 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Antoine  [Monuments et musées]  ← Catégorie Commons « Église Saint-Antoine de Saint-Sulpice (Ain) »
+   ✓ Eglise Saint-Albain  [Monuments et musées]  ← Wikidata Q119325591 (à 28 m) → image
    ✗ Plan d'eau "Le Moulin Neuf"  [Monuments et musées]
    ✗ Écurie du Moulin  [Monuments et musées]
-   ✗ Chapelle de Verchizeuil  [Monuments et musées]
-   ✗ Eglise de Chiroubles  [Monuments et musées]
-   ✗ Eglise Saint-Paul  [Monuments et musées]
-   ✗ Eglise Saint-Pierre  [Monuments et musées]
-   ✗ Eglise Saint-Jean-Baptiste  [Monuments et musées]
-   ✗ Eglise Saint-Bonnet  [Monuments et musées]
+   ✓ Chapelle de Verchizeuil  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Criat de Verchizeuil » → photo principale
+   ✓ Eglise de Chiroubles  [Monuments et musées]  ← Catégorie Commons « Église Saint-Germain de Chiroubles » (commune : Chiroubles (Rhône))
+   ✓ Eglise Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église de la Conversion-de-Saint-Paul de Bussières » → photo principale
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Solutré » → photo principale
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00113139 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Bonnet  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Bonnet de Charbonnières » → photo principale
    ✗ Eglise Saint-Symphorien  [Monuments et musées]
-   ✗ Eglise de la Purification de la Vierge  [Monuments et musées]
-   ✗ Eglise de l'Assomption  [Monuments et musées]
+   ✓ Eglise de la Purification de la Vierge  [Monuments et musées]  ← Wikipédia (fr) « Église de la Purification-de-la-Vierge de Berzé-la-Ville » → photo principale
+   ✓ Eglise de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Clessé » → photo principale
    ✗ Eglise Saint-Jean-l'Evangéliste de Loché  [Monuments et musées]
-   ✗ Eglise Saint-Denis  [Monuments et musées]
-   ✗ Eglise Sainte-Madeleine  [Monuments et musées]
-   ✗ Eglise Saint-Vincent  [Monuments et musées]
-   ✗ Eglise Saint-Antoine  [Monuments et musées]
+   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Denis de Saint-Maurice-de-Satonnay » → photo principale
+   ✓ Eglise Sainte-Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Madeleine de Péronne » → photo principale
+   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Monument historique PA00113557 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Antoine  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antoine de Laizé » → photo principale
    ✗ Eglise  [Monuments et musées]
-   ✗ Eglise Saint-Denis  [Monuments et musées]
-   ✗ Eglise Saint-Martin  [Monuments et musées]
-   ✗ Eglise Saint-Cyr et Sainte-Julitte de Viré  [Monuments et musées]
-   ✗ Eglise Saint-Etienne  [Monuments et musées]
-   ✗ Eglise de l'Assomption  [Monuments et musées]
-   ✗ Eglise Saint-Germain  [Monuments et musées]
-   ✗ Eglise Saint-Amour  [Monuments et musées]
-   ✗ Eglise de l'Assomption  [Monuments et musées]
-   ✗ Eglise Saint-Saturnin  [Monuments et musées]
-   ✗ Eglise Saint-Martin  [Monuments et musées]
-   ✗ Eglise Saint-Jacques Le Majeur  [Monuments et musées]
-   ✗ Eglise Saint-Jean-Baptiste  [Monuments et musées]
+   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Denis de Lugny » → photo principale
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Prissé »
+   ✓ Eglise Saint-Cyr et Sainte-Julitte de Viré  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38494088 → image
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne d'Azé » → photo principale
+   ✓ Eglise de l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38392275 → image
+   ✓ Eglise Saint-Germain  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38590819 → image
+   ✓ Eglise Saint-Amour  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38412830 → image
+   ✓ Eglise de l'Assomption  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de l'Assomption » à 0 m (Département 71/Direction de l'Attractivité et de la Communic)
+   ✓ Eglise Saint-Saturnin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41795261 → image
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q82674890 → image
+   ✓ Eglise Saint-Jacques Le Majeur  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques-le-Majeur de Milly-Lamartine » → photo principale
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean-Baptiste de Tramayes »
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   33 req · 4.3 s · max 60.0 s · 0 délais · 4 erreurs · 0 évitées
-   sparql     57 req · 0.9 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   commons    107 req · 0.4 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 27.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        4 req · 0.5 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       3 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     276 req · 1.1 s · max 10.0 s · 12 délais · 0 erreurs · 0 évitées
+   commons    671 req · 0.3 s · max 3.7 s · 0 délais · 0 erreurs · 0 évitées
+   pop        136 req · 0.6 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   datatourisme 58 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   overpass   2 req · 9.0 s · max 17.5 s · 0 délais · 1 erreurs · 0 évitées
+   wpfr       62 req · 0.0 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -264,7 +264,7 @@ Avancement (toutes les villes déjà passées) :
    Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
    Colmar : 184 lieux avec vraie photo (mise à jour 2026-12-14)
    Caen : 133 lieux avec vraie photo (mise à jour 2026-12-14)
-   Mâcon : 34 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Mâcon : 165 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
