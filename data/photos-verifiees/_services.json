@@ -1,13 +1,61 @@
 {
- "date": "2026-12-14T08:22:34.743Z",
+ "date": "2026-12-14T08:24:35.515Z",
  "delaiS": 10,
  "services": {
   "overpass": {
-   "requetes": 7,
-   "ms": 36915,
+   "requetes": 3,
+   "ms": 18574,
    "delaisDepasses": 0,
-   "erreurs": 3,
-   "maxMs": 33169,
+   "erreurs": 1,
+   "maxMs": 17084,
+   "coupe": 0
+  },
+  "sparql": {
+   "requetes": 5,
+   "ms": 1621,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1062,
+   "coupe": 0
+  },
+  "pop": {
+   "requetes": 2,
+   "ms": 1561,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 853,
+   "coupe": 0
+  },
+  "wpfr": {
+   "requetes": 1,
+   "ms": 177,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 177,
+   "coupe": 0
+  },
+  "wpen": {
+   "requetes": 1,
+   "ms": 142,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 142,
+   "coupe": 0
+  },
+  "commons": {
+   "requetes": 4,
+   "ms": 1865,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 858,
+   "coupe": 0
+  },
+  "idf": {
+   "requetes": 2,
+   "ms": 1182,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 827,
    "coupe": 0
   }
  }
