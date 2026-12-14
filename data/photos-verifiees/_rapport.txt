@@ -1,176 +1,261 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 22:56 UTC
-Ce passage : 81 avec vraie photo / 72 sans (sur 153)
+Photos vérifiées des lieux touristiques — 2026-12-14 23:10 UTC
+Ce passage : 158 avec vraie photo / 82 sans (sur 240)
 
-Angers : 81 lieux touristiques avec vraie photo / 72 sans (sur 153)
-   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
-   · Places et lieux emblématiques : 3 avec vraie photo / 5 sans
-   · Monuments et musées : 72 avec vraie photo / 62 sans
-   · Plages et baignade : 0 avec vraie photo / 2 sans
-   ✓ lac de Maine  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Maine » → photo principale
-   ✗ place de la Paix  [Places et lieux emblématiques]
-   ✗ place La Rochefoucauld-Liancourt  [Places et lieux emblématiques]
-   ✗ place Monprofit  [Places et lieux emblématiques]
-   ✓ place du Ralliement  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
-   ✓ place Saint-Éloi  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Éloi » → photo principale
-   ✗ place du Maréchal Juin  [Places et lieux emblématiques]
-   ✗ place de la Jeunesse  [Places et lieux emblématiques]
-   ✓ parc Balzac  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q141080465 → image
-   ✓ jardin du mail  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin du Mail » → photo principale
-   ✓ pont de la Haute-Chaîne  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Haute-Chaîne » → photo principale
-   ✓ pont de l'Atlantique  [Monuments et musées]  ← Wikipédia (fr) « Pont de l'Atlantique (Angers) » → photo principale
-   ✓ pont Jean-Moulin  [Monuments et musées]  ← Wikipédia (fr) « Pont Jean-Moulin » → photo principale
-   ✓ viaduc de la Maine  [Monuments et musées]  ← Wikipédia (fr) « Viaduc de la Maine » → photo principale
-   ✓ pont de Segré  [Monuments et musées]  ← Wikipédia (fr) « Pont de Segré » → photo principale
-   ✓ pont de Pruniers  [Monuments et musées]  ← Wikipédia (fr) « Pont de Pruniers » → photo principale
-   ✓ pont Dumnacus  [Monuments et musées]  ← Wikipédia (fr) « Pont Dumnacus » → photo principale
-   ✓ fontaine du Pied-Boulet  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Pied-Boulet » → photo principale
-   ✓ Château de Brissac  [Monuments et musées]  ← Wikidata Q119303603 (à 53 m) → image
-   ✗ Visite et Dégustation au Château de Bellevue et ses vins  [Monuments et musées]
-   ✗ Dégustation "Chenin" autour d'une assiette apéritive au Château de Bellevue  [Monuments et musées]
-   ✓ L'Engrenage, moulin de Villevêque  [Monuments et musées]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
-   ✗ Domaine national du Château d'Angers  [Monuments et musées]
-   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikidata Q3277885 (à 43 m) → image
-   ✗ Écomusée de l'Ardoise  [Monuments et musées]
-   ✓ Musée Jean Lurçat et de la Tapisserie contemporaine  [Monuments et musées]  ← Wikipédia (fr) « Musée Jean-Lurçat et de la Tapisserie contemporaine » → photo principale
-   ✓ Eglise Saint-Pierre de Charcé-Saint-Ellier-sur-Aubance  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Charcé » → photo principale
-   ✓ Boule de fort "les amis réunis" Charcé-st-Ellier  [Monuments et musées]  ← Catégorie Commons « Charcé-Saint-Ellier-sur-Aubance » (fichier au nom du lieu)
-   ✓ Eglise Saint Aubin  [Monuments et musées]  ← Wikidata Q38424571 (à 146 m) → image
-   ✓ Eglise Notre Dame de Cheffes  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Cheffes » → photo principale
-   ✗ Chapelle Notre Dame de Saint Sulpice  [Monuments et musées]
-   ✗ Eglise Saint Malo  [Monuments et musées]
-   ✓ Château de Serrant  [Monuments et musées]  ← Monument historique PA00109270 (base Mérimée) → photo libre de Commons
-   ✓ Musée du granit  [Monuments et musées]  ← Catégorie Commons « Bécon-les-Granits » (fichier au nom du lieu)
-   ✗ Atelier-Galerie du Manoir de la Caillère  [Monuments et musées]
-   ✓ Boule de fort la Liberté, à Saint-Melaine-sur-Aubance  [Monuments et musées]  ← Wikidata Q1382920 (à 134 m) → image
-   ✓ Église Saint-Didier - Brain-sur-Longuenée  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Didier de Brain-sur-Longuenée » → photo principale
-   ✓ Eglise de Vauchrétien  [Monuments et musées]  ← Wikidata Q117881279 (à 18 m) → image
-   ✓ Boule de fort l'Union de Chauvigné, à Saint-Rémy-la-Varenne  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Rémy-la-Varenne » (commune : Saint-Rémy-la-Varenne)
-   ✓ Église Saint Martin - Grez-Neuville  [Monuments et musées]  ← Monument historique PA00109132 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame-de-Beaulieu  [Monuments et musées]  ← Monument historique PA00108965 (base Mérimée) → photo libre de Commons
-   ✓ Château de Montsabert  [Monuments et musées]  ← Catégorie Commons « Château de Montsabert » (commune : Coutures (Maine-et-Loire))
-   ✓ Parc du Château de Brissac  [Nature, parcs et points de vue]  ← Wikidata Q46699193 (à 17 m) → image
-   ✗ Boule de fort la Renaissance, à Juigné-sur-Loire  [Monuments et musées]
-   ✓ Eglise Saint-Vincent de Brissac-Quincé  [Monuments et musées]  ← Monument historique PA00108995 (base Mérimée) → photo libre de Commons
-   ✓ Château de la Grandière  [Monuments et musées]  ← Monument historique PA00109131 (base Mérimée) → photo libre de Commons
-   ✓ Boule de fort Léon Legault, à Saint-Jean-de-la-Croix  [Monuments et musées]  ← Monument historique IA49003536 (base Mérimée) → photo libre de Commons
-   ✓ Visite du Château de Serrant pour les enfants  [Monuments et musées]  ← Monument historique PA00109270 (base Mérimée) → photo libre de Commons
-   ✓ Moulin de la Bigottiere  [Monuments et musées]  ← Catégorie Commons « Moulin à vent de la Bigottière » (commune : Mozé-sur-Louet)
-   ✓ boule de fort cercle de la paix, à saint-Jean-des-Mauvrets  [Monuments et musées]  ← Wikipédia (fr) « Saint-Jean-des-Mauvrets » → photo principale
-   ✓ Chapelle Sainte Barbe des Mines et Site des Malecots  [Monuments et musées]  ← Wikipédia (fr) « Site des Malécots » → photo principale
-   ✓ Boule de fort Saint Vincent, à Brissac Loire Aubance  [Monuments et musées]  ← Monument historique PA00108995 (base Mérimée) → photo libre de Commons
-   ✗ Manoir de la Harderie  [Monuments et musées]
-   ✓ Boule de fort Les Amis réunis de Blaison Saint Sulpice  [Monuments et musées]  ← Catégorie Commons « Château de Blaison (Blaison-Gohier) » (fichier au nom du lieu)
-   ✗ Boule de fort Cercle Saint Vincent à Vauchrétien  [Monuments et musées]
-   ✓ Eglise Saint-Aubin de Blaison-Saint-Sulpice  [Monuments et musées]  ← Monument historique PA00108975 (base Mérimée) → photo libre de Commons
-   ✓ Château de la Haute Guerche  [Monuments et musées]  ← Wikipédia (fr) « Château de la Haute-Guerche » → photo principale
-   ✗ Boule de fort en plein air - Société Le Rivage  [Monuments et musées]
-   ✗ Location de vélo au Domaine des Deux Moulins  [Monuments et musées]
-   ✓ Manoir de la Maldemeure  [Monuments et musées]  ← Monument historique PA49000061 (base Mérimée) → photo libre de Commons
-   ✗ Balade à Vélo Entre Vignobles et Patrimoine  [Monuments et musées]
-   ✗ Parcours pêche du Moulin  [Monuments et musées]
-   ✗ Dégustations au Château Princé - Le raisin dans tous ses états  [Monuments et musées]
-   ✗ Les Visites au Château Princé - La balade du raisin  [Monuments et musées]
-   ✗ Chapelle Notre-Dame de Montplacé à Jarzé Villages  [Monuments et musées]
-   ✗ Repas accords mets et vins au Domaine des Deux Moulins  [Monuments et musées]
-   ✗ Boule de fort "L'Union de la Gare"  [Monuments et musées]
-   ✗ Découverte & initiation à la boule de fort avec "L'Union de la Gare"  [Monuments et musées]
-   ✓ Château de Saint-Jean-des-Mauvrets  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Jean-des-Mauvrets » (commune : Saint-Jean-des-Mauvrets)
-   ✓ Église Saint-Pierre - Bécon-les-Granits  [Monuments et musées]  ← Wikidata Q41772557 (à 25 m) → image
-   ✗ Aire de pique-nique de L'Église  [Monuments et musées]
-   ✓ Visite du parc du Château de Montreuil-sur-Loir  [Nature, parcs et points de vue]  ← Wikidata Q65925207 (à 151 m) → image
-   ✗ Chapelle de Maquillé  [Monuments et musées]
-   ✓ Église Saint-Martin - Thorigné-d'Anjou  [Monuments et musées]  ← Monument historique PA00109370 (base Mérimée) → photo libre de Commons
-   ✗ Château à Motte  [Monuments et musées]
-   ✓ Église Saint-Serge  [Monuments et musées]  ← Monument historique PA00108863 (base Mérimée) → photo libre de Commons
-   ✓ Château du Plessis-Bourré  [Monuments et musées]  ← Monument historique PA00109098 (base Mérimée) → photo libre de Commons
-   ✓ Château du Plessis-Macé  [Monuments et musées]  ← Monument historique PA00109231 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle du Champ des Martyrs  [Monuments et musées]  ← Wikidata Q60382444 (à 60 m) → image
-   ✓ Église Saint-Marcel  [Monuments et musées]  ← Monument historique IA49008829 (base Mérimée) → photo libre de Commons
-   ✗ Baignade de l'île du Château  [Plages et baignade]
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00109412 (base Mérimée) → photo libre de Commons
-   ✓ Église de la Trinité  [Monuments et musées]  ← Monument historique PA00108879 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre Dame de La Salette  [Monuments et musées]  ← Monument historique IA49003109 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint Blaise et Saint Nicolas de la Daguenière  [Monuments et musées]  ← Monument historique IA49003291 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint Symphorien de Bauné  [Monuments et musées]  ← Monument historique IA49008802 (base Mérimée) → photo libre de Commons
-   ✗ Musée du Génie  [Monuments et musées]
-   ✓ Cathédrale Saint-Maurice  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Maurice d'Angers » → photo principale
-   ✗ Château Musée des Coiffes et des Traditions  [Monuments et musées]
-   ✓ Musée du Bon Pasteur  [Monuments et musées]  ← Wikidata Q38384196 (à 83 m) → image
-   ✓ Abbaye de Bouchemaine  [Monuments et musées]  ← Monument historique PA00108980 (base Mérimée) → photo libre de Commons
-   ✗ Musée des boissons  [Monuments et musées]
-   ✓ Château - Musée de Villevêque  [Monuments et musées]  ← Wikipédia (fr) « Château de Villevêque » → photo principale
-   ✓ Église de Béhuard  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Béhuard » → photo principale
-   ✓ Musée Pincé  [Monuments et musées]  ← Monument historique PA00108892 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre et Saint-Romain  [Monuments et musées]  ← Monument historique PA00109346 (base Mérimée) → photo libre de Commons
-   ✗ Chambres au Château (Château du Breuil)  [Monuments et musées]
-   ✗ Château Soucherie  [Monuments et musées]
-   ✗ Le Prieuré face au château  [Monuments et musées]
-   ✗ Insolite - la Tour du Moulin Géant  [Monuments et musées]
-   ✗ Rochefortaise  [Monuments et musées]
-   ✗ Gite du Moulin de Clabeau  [Monuments et musées]
-   ✗ Manoir de Jouralem  [Monuments et musées]
-   ✗ Chambres d'hôtes - Chambre du Moulin  [Monuments et musées]
-   ✗ Chambres d'Hôtes Chateau Piegue  [Monuments et musées]
-   ✗ Meublé Chateau de l'Eperonniere  [Monuments et musées]
-   ✗ Chambres d'Hôtes Moulin de Gaubourg  [Monuments et musées]
-   ✗ Meuble de Tourisme le Grand Beaumont "Château Rousset"  [Monuments et musées]
-   ✗ Chapelle de la Marsaulaye  [Monuments et musées]
-   ✗ Maison d'Hôtes Clos du Moulin Sainte Catherine  [Monuments et musées]
-   ✗ Meublé de tourisme du Château de la Giraudière - Cottage du Mûrier (2 À 4 Personnes)  [Monuments et musées]
-   ✗ Moulin Géant  [Monuments et musées]
-   ✓ Église Saint-Symphorien  [Monuments et musées]  ← Monument historique PA00108857 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Mathurin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Mathurin de Saint-Mathurin-sur-Loire » → photo principale
-   ✗ Cercle de boule de fort La Bonne Alliance  [Monuments et musées]
-   ✓ Les moulins de Sautré  [Monuments et musées]  ← Wikipédia (fr) « Château de Sautré » → photo principale
-   ✗ Chambres d'Hôtes le Moulin Neuf  [Monuments et musées]
-   ✗ Château le Fresne  [Monuments et musées]
-   ✗ Église Saint-Aubin d'Épiré  [Monuments et musées]
-   ✗ Manoir de Belligan  [Monuments et musées]
-   ✗ Gîte Claudy au Moulin de Gaubourg  [Monuments et musées]
-   ✗ Meublé de Tourisme du Château de la Giraudière - Cottage du Figuier (2 Personnes)  [Monuments et musées]
-   ✗ Gîte au Grez du Moulin  [Monuments et musées]
-   ✗ Gîte du Petit Manoir de la Favaudière  [Monuments et musées]
-   ✗ Grand Gîte Château d'Arts  [Monuments et musées]
-   ✗ Fort Boyard Aventures Angers  [Monuments et musées]
-   ✗ Galerie d'art Carré d'artistes  [Monuments et musées]
-   ✗ Galerie d'art - Harmundi  [Monuments et musées]
-   ✗ Moulin des Grois Chambres d'Hôtes  [Monuments et musées]
-   ✓ Chapelle Saint Julien de la Roche-Foulques  [Monuments et musées]  ← Monument historique PA00109361 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00108985 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Blaise  [Monuments et musées]  ← Monument historique PA00109062 (base Mérimée) → photo libre de Commons
-   ✗ Gîtes du Château Princé  [Monuments et musées]
-   ✗ Gîte cosy style château avec vue sur étang  [Nature, parcs et points de vue]
-   ✗ Gîte du Jardinier - Parc du Château de Montriou  [Nature, parcs et points de vue]
-   ✓ Abbaye du Ronceray  [Monuments et musées]  ← Monument historique PA00108860 (base Mérimée) → photo libre de Commons
-   ✗ Le  Manoir de la Berthière  [Monuments et musées]
-   ✓ Jardin du Musée des Beaux-Arts  [Nature, parcs et points de vue]  ← Wikidata Q3277885 (à 106 m) → image
-   ✗ Pavillon du Château de Voisin  [Monuments et musées]
-   ✗ Belvédère de la Piverdière  [Nature, parcs et points de vue]
-   ✓ Grand Théâtre et place du Ralliement  [Places et lieux emblématiques]  ← Catégorie Commons « Ralliement (Angers Tramway) »
-   ✗ Chambres d'Hôtes Château d'Arts  [Monuments et musées]
-   ✗ Aire de pique-nique - Plage de Rochefort sur Loire  [Plages et baignade]
-   ✓ Eglise Saint Aubin  [Monuments et musées]  ← Monument historique PA00108861 (base Mérimée) → photo libre de Commons
-   ✗ Moulin de Matheflon  [Monuments et musées]
-   ✓ Chapelle de Matheflon Notre Dame de Bonnes Nouvelles  [Monuments et musées]  ← Wikidata Q30528632 (à 23 m) → image
-   ✓ Eglise Saint Germain  [Monuments et musées]  ← Monument historique IA49008765 (base Mérimée) → photo libre de Commons
-   ✗ Parcours pêche du Moulin D'ivray  [Monuments et musées]
-   ✓ Musée des Beaux-Arts d'Angers  [Monuments et musées]  ← Wikidata Q3277885 (même nom, à 1.2 km du centre) → image
-   ✓ Galerie David d'Angers  [Monuments et musées]  ← Wikidata Q3094590 (même nom, à 1.2 km du centre) → image
-   ✓ Musée Jean-Lurçat  [Monuments et musées]  ← Wikipédia (fr) « Musée Jean-Lurçat et de la Tapisserie contemporaine » → photo principale
-   ✓ Musée Pincé  [Monuments et musées]  ← Monument historique IA49000902 (base Mérimée) → photo libre de Commons
-   ✓ Muséum des Sciences Naturelles d'Angers  [Monuments et musées]  ← Wikipédia (fr) « Muséum des sciences naturelles d'Angers » → photo principale
+Lyon : 158 lieux touristiques avec vraie photo / 82 sans (sur 240)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 8 sans
+   · Places et lieux emblématiques : 81 avec vraie photo / 5 sans
+   · Monuments et musées : 71 avec vraie photo / 69 sans
+   ✗ réservoir d'aqueduc de l'Angélique  [Nature, parcs et points de vue]
+   ✓ réservoirs d'aqueduc du Vallon d'Arche  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22968361 → image
+   ✓ lac des Eaux Bleues  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac des Eaux Bleues » → photo principale
+   ✓ réservoir du Grand-Large  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoir du Grand-Large » → photo principale
+   ✓ place de la Bourse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Bourse (Lyon) » → photo principale
+   ✓ place des Cordeliers  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Cordeliers (Lyon) » → photo principale
+   ✓ place Antoine-Rivoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Antoine-Rivoire » → photo principale
+   ✓ place Francisque-Regaud  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Francisque-Regaud » → photo principale
+   ✓ place Saint-Nizier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Nizier » → photo principale
+   ✓ place d'Albon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Albon » → photo principale
+   ✓ place Meissonier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Meissonnier » → photo principale
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Lyon) » → photo principale
+   ✓ place de la Comédie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Comédie (Lyon) » → photo principale
+   ✓ place des Jacobins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Jacobins (Lyon) » → photo principale
+   ✓ place des Terreaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Terreaux » → photo principale
+   ✓ place Louis-Pradel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Louis-Pradel » → photo principale
+   ✗ place des Carmes  [Places et lieux emblématiques]
+   ✓ place Tobie-Robatel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Tobie-Robatel » → photo principale
+   ✓ place Ennemond-Fousseret  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Ennemond-Fousseret » → photo principale
+   ✓ place de l'Hôpital (Lyon)  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Hôpital (Lyon) » → photo principale
+   ✓ place de la Paix  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Paix (Lyon) » → photo principale
+   ✓ place des Célestins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Célestins » → photo principale
+   ✓ place du Change  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Change (Lyon) » → photo principale
+   ✓ place du Gouvernement  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Gouvernement (Lyon) » → photo principale
+   ✓ place des Capucins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Capucins » → photo principale
+   ✓ place du Griffon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Griffon » → photo principale
+   ✓ place de la Baleine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61456520 → image
+   ✓ place Amédée Bonnet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110164959 → image
+   ✓ place Paul-Duquaire  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q64519877 → image
+   ✓ place du Forez  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q27561618 → image
+   ✓ place Tolozan  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Tolozan » → photo principale
+   ✓ place du Petit-Collège  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63953025 → image
+   ✓ place Gabriel-Rambaud  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gabriel-Rambaud » → photo principale
+   ✓ place Pascalon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116196419 → image
+   ✓ place Neuve-Saint-Jean  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61466153 → image
+   ✓ place Antonin-Gourju  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Antonin-Gourju » → photo principale
+   ✓ place Le Viste  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Le Viste » → photo principale
+   ✓ place Saint-Paul  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Paul (Lyon) » → photo principale
+   ✓ place Croix-Paquet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Croix-Paquet » → photo principale
+   ✓ place Sathonay  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sathonay » → photo principale
+   ✓ place du Maréchal-Lyautey  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Maréchal-Lyautey » → photo principale
+   ✗ espace Paul Bouchet  [Places et lieux emblématiques]
+   ✓ place Edgar-Quinet  [Places et lieux emblématiques]  ← Catégorie Commons « Place Edgar-Quinet (Lyon) »
+   ✓ place Fernand-Rey  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q27926116 → image
+   ✓ square Marsha P. Johnson  [Places et lieux emblématiques]  ← Catégorie Commons « Square Marsha P. Johnson (Lyon) »
+   ✓ place Saint-Vincent  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Vincent (Lyon) » → photo principale
+   ✓ place Gerson  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gerson » → photo principale
+   ✓ place Chardonnet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Chardonnet » → photo principale
+   ✓ place Bellecour  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Bellecour » → photo principale
+   ✓ place Saint-Jean  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Jean (Lyon) » → photo principale
+   ✓ place Édouard-Commette  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106636783 → image
+   ✓ place Antonin-Poncet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Antonin-Poncet » → photo principale
+   ✗ place Sœur Louise  [Places et lieux emblématiques]
+   ✓ place Antonin-Jutard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61452697 → image
+   ✓ place de la Trinité  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Trinité (Lyon) » → photo principale
+   ✓ place Michel Servet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61745071 → image
+   ✓ place Benoît-Crépu  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Benoît-Crépu » → photo principale
+   ✓ place Colbert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Colbert » → photo principale
+   ✓ place Rouville  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rouville » → photo principale
+   ✗ espace Elisabeth-George-Schmitt  [Places et lieux emblématiques]
+   ✓ place Raspail  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q29373860 → image
+   ✓ place Bâtonnier-Valensio  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106636702 → image
+   ✓ place Charles-Marie-Widor  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Charles-Marie-Widor » → photo principale
+   ✓ place Puvis-de-Chavannes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Puvis de Chavannes » → photo principale
+   ✓ place François-Bertras  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place François-Bertras » → photo principale
+   ✓ place Guichard  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Guichard » → photo principale
+   ✓ place Louis Chazette  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61889546 → image
+   ✓ place du Cloître de Fourvière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106636748 → image
+   ✓ place Eugène-Varlin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q62027211 → image
+   ✓ place Djebraïl Bahadourian  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61000869 → image
+   ✗ place de la Commanderie  [Places et lieux emblématiques]
+   ✓ place Pierre-Simon-Ballanche  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61000901 → image
+   ✓ place de Fourvière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61456665 → image
+   ✓ place de l'Antiquaille  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106377448 → image
+   ✓ place du Mont-Sauvage  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61986949 → image
+   ✓ place Marc Aron  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q60676221 → image
+   ✓ place de l'Europe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61455112 → image
+   ✓ place d'Helvétie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q62071158 → image
+   ✓ place Gabriel-Péri  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gabriel-Péri (Lyon) » → photo principale
+   ✓ place Antoine-Vollon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Antoine-Vollon » → photo principale
+   ✓ belvédère Cardinal Henri de Lubac  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q73543190 → image
+   ✓ place Bellevue  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Bellevue » → photo principale
+   ✓ place du Lieutenant-Morel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Lieutenant-Morel » → photo principale
+   ✓ place du Port-Neuville  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q61986952 → image
+   ✓ place de l'Homme de la Roche  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63433497 → image
+   ✓ place Beauregard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106636706 → image
+   ✓ place Kléber  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q60179249 → image
+   ✓ place Gailleton  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gailleton » → photo principale
+   ✓ parvis Renée-Richard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q30034922 → image
+   ✓ place de la Croix-Rousse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Croix-Rousse » → photo principale
+   ✓ Appart' City Confort Lyon Part-Dieu  [Monuments et musées]  ← Wikimedia Commons (photo à 93 m, nom vérifié)
+   ✗ Bar Appart City Confort Part-Dieu  [Monuments et musées]
+   ✗ Appart' City Confort Lyon Cité Internationale  [Monuments et musées]
+   ✓ Musée de l'Automobile Henri Malartre  [Monuments et musées]  ← Wikimedia Commons (photo à 26 m, nom vérifié)
+   ✓ Fort Saint-Laurent Spa  [Monuments et musées]  ← Wikipédia (fr) « Bastion Saint-Laurent » → photo principale
+   ✗ Les Terrasses du Fort  [Monuments et musées]
+   ✓ Véritable Théâtre Guignol du Parc de la Tête d'Or  [Nature, parcs et points de vue]  ← Wikidata Q76878165 (à 25 m) → image
+   ✗ Comfort Suites Lyon Est Eurexpo  [Monuments et musées]
+   ✓ Trésor de la Cathédrale de Lyon  [Monuments et musées]  ← Wikidata Q110712207 (à 23 m) → image
+   ✗ Lugdunum Théâtres Romains de Lyon  [Monuments et musées]
+   ✗ Karavan Théâtre  [Monuments et musées]
+   ✗ Café Théâtre L'Accessoire  [Monuments et musées]
+   ✓ Théâtre Sous Le Caillou  [Monuments et musées]  ← Wikipédia (fr) « Gros Caillou (Lyon) » → photo principale
+   ✗ Le Jean Moulin  [Monuments et musées]
+   ✗ Le Grill du Château  [Monuments et musées]
+   ✓ Musée des Moulages (MuMo)  [Monuments et musées]  ← Wikipédia (fr) « Musée des Moulages (Lyon) » → photo principale
+   ✗ Patadôme Théâtre  [Monuments et musées]
+   ✗ Musée d'Histoire Militaire de Lyon et de sa Région  [Monuments et musées]
+   ✗ Village fortifié d'Orliénas  [Monuments et musées]
+   ✗ Parc naturel de Sanzy  [Nature, parcs et points de vue]
+   ✗ Mémorial Jean Moulin  [Monuments et musées]
+   ✗ Théâtre Le Griffon  [Monuments et musées]
+   ✓ Musée d'Histoire de Lyon - Gadagne  [Monuments et musées]  ← Monument historique PA00117816 (base Mérimée) → photo libre de Commons
+   ✓ Musée des Arts de la Marionnette - Gadagne  [Monuments et musées]  ← Wikidata Q82798014 (à 55 m) → image
+   ✓ Musée des Sapeurs Pompiers Lyon Rhône  [Monuments et musées]  ← Wikidata Q19884277 (à 48 m) → image
+   ✗ Le Sémaphore - Théâtre d'Irigny  [Monuments et musées]
+   ✗ Appart' City Confort Lyon Gerland  [Monuments et musées]
+   ✓ L'Espace Gerson Café Théâtre  [Monuments et musées]  ← Wikidata Q141142108 (à 16 m) → image
+   ✓ Musée d'art et d'histoire locale  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Histoire locale de Montluel » → photo principale
+   ✓ Musée d'Art Contemporain (macLYON)  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art contemporain de Lyon » → photo principale
+   ✓ Théâtre National Populaire (TNP)  [Monuments et musées]  ← Wikipédia (fr) « Théâtre national populaire » → photo principale
+   ✗ Bistro du Château  [Monuments et musées]
+   ✗ La Chapelle Café  [Monuments et musées]
+   ✓ Théâtre des Augustins  [Monuments et musées]  ← Catégorie Commons « Théâtre des Augustins (Montluel) » (commune : Montluel)
+   ✗ Parcours patrimoine à la découverte du vieux bourg de Sain-Bel  [Monuments et musées]
+   ✓ Église Saint-Jean-l'Évangéliste  [Monuments et musées]  ← Wikidata Q38624365 (à 5 m) → image
+   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Lyon » → photo principale
+   ✓ Bibliothèque du Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Lyon » → photo principale
+   ✗ Le Petit Musée de Guignol  [Monuments et musées]
+   ✗ Théâtre Guignol de la Croix-Rousse  [Monuments et musées]
+   ✗ Jardin de Montréal - du Belvédère - des Curiosités  [Nature, parcs et points de vue]
+   ✗ Théâtre Carré 30  [Monuments et musées]
+   ✓ Musée des Confluences  [Monuments et musées]  ← Wikidata Q96193290 (à 21 m) → image
+   ✓ Musée Souvenirs et Traditions  [Monuments et musées]  ← Catégorie Commons « Buildings in Chasselay (Rhône) » (fichier au nom du lieu)
+   ✗ Musée Autrefois  [Monuments et musées]
+   ✗ Théâtre la Maison de Guignol  [Monuments et musées]
+   ✗ Café-Théâtre La Maison de Guignol  [Monuments et musées]
+   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Monument historique PA00117803 (base Mérimée) → photo libre de Commons
+   ✓ Le parc du Manoir  [Nature, parcs et points de vue]  ← Catégorie Commons « Nature of Grigny-sur-Rhône » (fichier au nom du lieu)
+   ✗ Parcours patrimoine du Vieil Arbresle  [Monuments et musées]
+   ✗ Lugdunum - Musée et Théâtres romains  [Monuments et musées]
+   ✓ Bibliothèque de LUGDUNUM - Musée & Théâtres romains  [Monuments et musées]  ← Monument historique EA69141250 (base Mérimée) → photo libre de Commons
+   ✓ Musée Cinéma et Miniature  [Monuments et musées]  ← Wikipédia (fr) « Musée Miniature et Cinéma » → photo principale
+   ✗ Sentier découverte du patrimoine de Chaponost  [Nature, parcs et points de vue]
+   ✗ Théâtre de Vénissieux  [Monuments et musées]
+   ✓ Théâtre Nouvelle Génération - Le TNG  [Monuments et musées]  ← Wikidata Q62086645 (à 36 m) → image
+   ✓ Musée Lumière  [Monuments et musées]  ← Catégorie Commons « La Sortie de l'usine Lumière à Lyon »
+   ✓ Musée de l'Imprimerie et de la communication graphique  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Imprimerie et de la Communication graphique » → photo principale
+   ✗ Parc naturel de l'Yzeron  [Nature, parcs et points de vue]
+   ✗ Théâtre Comédie Odéon  [Monuments et musées]
+   ✗ L’Aéromusée  [Monuments et musées]
+   ✓ Musée du chocolat de Lyon - Sève - MUSCO  [Monuments et musées]  ← Wikidata Q82651035 (à 28 m) → image
+   ✓ Domaine et Château de Lacroix Laval  [Monuments et musées]  ← Wikipédia (fr) « Château de Lacroix-Laval » → photo principale
+   ✓ Musée Jean Couty  [Monuments et musées]  ← Wikipédia (fr) « Musée Jean-Couty » → photo principale
+   ✓ Musée de Sciences Biologiques Docteur Mérieux  [Monuments et musées]  ← Wikidata Q18380083 (à 27 m) → image
+   ✗ Galerie d'art Tomie Clément  [Monuments et musées]
+   ✓ Église Sainte-Croix  [Monuments et musées]  ← Monument historique PA00117997 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre Nouvelle Génération - Les Ateliers (Presqu'île)  [Monuments et musées]
+   ✗ Amphithéâtre Culturel du Campus Porte des Alpes  [Monuments et musées]
+   ✓ Parc du Château de Saint Priest  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 268 m, nom vérifié)
+   ✓ Musée de l'Aviation Lyon-Corbas  [Monuments et musées]  ← Wikidata Q15648828 (à 58 m) → image
+   ✓ Le Palais Saint Jean  [Monuments et musées]  ← Monument historique PA00117953 (base Mérimée) → photo libre de Commons
+   ✓ Fort de Bron  [Monuments et musées]  ← Wikipédia (fr) « Fort de Bron » → photo principale
+   ✓ Circuit découverte de Cailloux de l'Eglise  [Monuments et musées]  ← Wikidata Q72212937 (à 13 m) → image
+   ✗ Galerie d'art contemporain Carré d’Artistes  [Monuments et musées]
+   ✗ Musée d'Histoire de l'Enseignement Vétérinaire de Lyon  [Monuments et musées]
+   ✓ Théâtre de la Croix-Rousse  [Monuments et musées]  ← Monument historique EA69141247 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint André  [Monuments et musées]
+   ✓ Maison-Théâtre de Machy  [Monuments et musées]  ← Wikipédia (fr) « Château de Machy » → photo principale
+   ✓ Musée des Tissus  [Monuments et musées]  ← Wikidata Q3330146 (à 33 m) → image
+   ✓ Relais & Châteaux Pierre Orsi - Grand Chef  [Monuments et musées]  ← Wikidata Q60179008 (à 36 m) → image
+   ✗ Le Bistrot du Palais  [Monuments et musées]
+   ✗ Espace Découverte du Pays de L'Arbresle et Musée-Atelier des Canuts  [Monuments et musées]
+   ✓ Eglise Saint Clair  [Monuments et musées]  ← Wikidata Q38486130 (à 42 m) → image
+   ✓ Théâtre de Maison Forte  [Monuments et musées]  ← Monument historique PA69000015 (base Mérimée) → photo libre de Commons
+   ✗ Improvidence café-théâtre  [Monuments et musées]
+   ✗ Sentier découverte du patrimoine de Vourles  [Nature, parcs et points de vue]
+   ✓ Eglise Romane Saint Christophe  [Monuments et musées]  ← Monument historique PA00117737 (base Mérimée) → photo libre de Commons
+   ✓ Maison d'Ampère - Musée de l'Electricité  [Monuments et musées]  ← Catégorie Commons « Musée Ampère »
+   ✓ Le Ré-Confort  [Monuments et musées]  ← Monument historique PA00117902 (base Mérimée) → photo libre de Commons
+   ✗ Eglise de Genas  [Monuments et musées]
+   ✓ Eglise Notre Dame de L'Assomption  [Monuments et musées]  ← Monument historique PA69000020 (base Mérimée) → photo libre de Commons
+   ✗ Eglise  [Monuments et musées]
+   ✓ Eglise de Pusignan  [Monuments et musées]  ← Wikidata Q119323101 (à 27 m) → image
+   ✓ Théâtre du Point du Jour  [Monuments et musées]  ← Wikidata Q115909173 (à 96 m) → image
+   ✗ Eglise Paroissiale  [Monuments et musées]
+   ✗ Fort Superposition  [Monuments et musées]
+   ✗ Sentier découverte du patrimoine de Montagny  [Nature, parcs et points de vue]
+   ✓ Théâtre Allégro  [Monuments et musées]  ← Wikidata Q105371671 (à 7 m) → image
+   ✗ L'InterValle, salle de spectacles  [Monuments et musées]
+   ✗ Tour de la Garde - Château d'eau de la mine  [Monuments et musées]
+   ✗ Sentier découverte du patrimoine de Millery  [Nature, parcs et points de vue]
+   ✓ Entre campagne et patrimoine culturel de Sainte-Consorce  [Monuments et musées]  ← Wikidata Q119331139 (à 8 m) → image
+   ✗ Maison du Blanchisseur-Musée  [Monuments et musées]
+   ✗ Théâtre de l'Iris  [Monuments et musées]
+   ✗ Acte 2 Théâtre  [Monuments et musées]
+   ✓ Les Célestins - Théâtre de Lyon  [Monuments et musées]  ← Wikipédia (fr) « Parking des Célestins » → photo principale
+   ✗ Parcours patrimoine " A la découverte de Vaugneray"  [Monuments et musées]
+   ✓ NTH8 / Nouveau théâtre du 8e  [Monuments et musées]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
+   ✓ Musée d'Art Religieux de Fourvière  [Monuments et musées]  ← Wikipédia (fr) « Musée d'art religieux de Fourvière » → photo principale
+   ✓ Théâtre de la Renaissance  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Renaissance (Oullins) » → photo principale
+   ✓ Musée Soieries Brochier  [Monuments et musées]  ← Wikidata Q116994847 (à 9 m) → image
+   ✗ Théâtre Le Guignol de Lyon  [Monuments et musées]
+   ✗ Théâtre L'Île Ô  [Monuments et musées]
+   ✗ Bouchon Palais Grillet  [Monuments et musées]
+   ✗ Au Rikiki Café-Théâtre  [Monuments et musées]
+   ✗ Théâtre L’Elysée  [Monuments et musées]
+   ✗ Église Notre-Dame de la Nativité  [Monuments et musées]
+   ✗ Visite des Incontournables de Lyon sur un confortable vélo Hollandais  [Monuments et musées]
+   ✗ Cours d'Oenologie dans la boutique du Château de la Chaize  [Monuments et musées]
+   ✓ La Chapelle de la Trinité  [Monuments et musées]  ← Monument historique PA00117788 (base Mérimée) → photo libre de Commons
+   ✗ Les Gnolus - Sautefort ! Sautefort ! Le Baboin !  [Monuments et musées]
+   ✗ Musée Théâtre Guignol  [Monuments et musées]
+   ✓ Église Sainte-Blaise  [Monuments et musées]  ← Monument historique PA00117739 (base Mérimée) → photo libre de Commons
+   ✗ Le Petit Musée du Vin  [Monuments et musées]
+   ✓ Église Saint-Antoine  [Monuments et musées]  ← Wikidata Q60385731 (à 42 m) → image
+   ✗ L'Amphithéâtre 3000  [Monuments et musées]
+   ✓ Église Saint-Georges  [Monuments et musées]  ← Wikidata Q38586305 (à 20 m) → image
+   ✓ Église de la Nativité-de-Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00117713 (base Mérimée) → photo libre de Commons
+   ✗ Église Saint-Antoine  [Monuments et musées]
+   ✓ Église Sainte-Blaise  [Monuments et musées]  ← Monument historique PA00117727 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Roch  [Monuments et musées]  ← Wikidata Q41794850 (à 18 m) → image
+   ✓ Église Sainte-Consorce  [Monuments et musées]  ← Wikidata Q38510905 (à 7 m) → image
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Thurins » → photo principale
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38375224 (à 17 m) → image
+   ✗ Église Saint-Barthélemy  [Monuments et musées]
+   ✗ Chapellerie Cartier  [Monuments et musées]
+   ✗ Chapellerie Weiss  [Monuments et musées]
+   ✓ Château La Gallée  [Monuments et musées]  ← Catégorie Commons « Château de La Gallée » (commune : Millery (Rhône))
+   ✓ Église Saint-Bonnet  [Monuments et musées]  ← Wikidata Q38470924 (à 28 m) → image
+   ✓ Eglise Saint Prix  [Monuments et musées]  ← Wikidata Q41794831 (à 1 m) → image
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00117803 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00117803 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Laurent  [Monuments et musées]  ← Catégorie Commons « Église Saint-Laurent de Lentilly »
+   ✗ Eglise Sainte Anne  [Monuments et musées]
+   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← Wikidata Q38433295 (à 3 m) → image
+   ✗ Circuit Gravel 240 - Maison Forte  [Monuments et musées]
+   ✗ Circuit VTTAE 240 - Maison Forte  [Monuments et musées]
+   ✓ Église Saint-Germain  [Monuments et musées]  ← Wikidata Q38591812 (à 19 m) → image
+   ✗ Les Murmures du Temps : circuit "Les Balcons de l'Abbaye"  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   13 req · 16.3 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   commons    555 req · 0.2 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   pop        91 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 58 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     285 req · 0.2 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 27.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       39 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   commons    780 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   18 req · 10.4 s · max 60.0 s · 0 délais · 1 erreurs · 3 évitées
+   sparql     367 req · 0.2 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
+   pop        111 req · 0.6 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 73 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   datatourisme-liste 1 req · 16.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       80 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       4 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
    wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
    wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
@@ -189,6 +274,7 @@ Avancement (toutes les villes déjà passées) :
    Chaumont : 132 lieux avec vraie photo (mise à jour 2026-12-14)
    Troyes : 129 lieux avec vraie photo (mise à jour 2026-12-14)
    Angers : 81 lieux avec vraie photo (mise à jour 2026-12-14)
+   Lyon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T23:09:10.399Z",
+ "genere": "2026-12-14T23:27:56.182Z",
  "ok": true,
  "total": {
-  "lieux": 11880,
+  "lieux": 11970,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8199,
+  "dessin": 8289,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1908,12 +1908,12 @@
   },
   "lyon": {
    "nom": "Lyon",
-   "lieux": 150,
-   "aControler": 0,
+   "lieux": 240,
+   "aControler": 158,
    "vraiePhoto": 52,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 52,
-   "dessin": 98,
+   "dessin": 188,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -1922,9 +1922,14 @@
      "dessin": 91
     },
     "Nature, parcs et points de vue": {
-     "lieux": 10,
+     "lieux": 14,
      "vraiePhoto": 3,
-     "dessin": 7
+     "dessin": 11
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 86,
+     "vraiePhoto": 0,
+     "dessin": 86
     }
    }
   },
