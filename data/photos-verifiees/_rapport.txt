@@ -1,247 +1,263 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 19:40 UTC
-Ce passage : 188 avec vraie photo / 36 sans (sur 224)
+Photos vérifiées des lieux touristiques — 2026-12-14 19:46 UTC
+Ce passage : 152 avec vraie photo / 91 sans (sur 243)
 
-Bordeaux : 188 lieux touristiques avec vraie photo / 36 sans (sur 224)
-   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
-   · Places et lieux emblématiques : 20 avec vraie photo / 2 sans
-   · Monuments et musées : 162 avec vraie photo / 31 sans
-   ✗ lac de Bègles  [Nature, parcs et points de vue]
-   ✓ lac Versein  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q107310773 → image
-   ✓ place Pey-Berland  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pey-Berland » → photo principale
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Bordeaux) » → photo principale
-   ✓ esplanade Charles-de-Gaulle  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 26 m, nom vérifié)
-   ✓ place Gambetta  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gambetta (Bordeaux) » → photo principale
-   ✓ place Saint-Projet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q24069276 → image
-   ✓ place Camille-Jullian  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Camille-Jullian (Bordeaux) » → photo principale
-   ✓ place de la Comédie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109018352 → image
-   ✓ place du Parlement  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Parlement (Bordeaux) » → photo principale
-   ✗ Place des Martyrs-de-la-Résistance  [Places et lieux emblématiques]
-   ✓ place de la Bourse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Bourse (Bordeaux) » → photo principale
-   ✓ place Amédée-Larrieu  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Amédée-Larrieu » → photo principale
-   ✓ place de la Victoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Victoire (Bordeaux) » → photo principale
-   ✓ place des Quinconces  [Places et lieux emblématiques]  ← Wikipédia (en) « Place des Quinconces » → photo principale
-   ✓ place de Bir-Hakeim  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
-   ✓ colonnes rostrales de l'esplanade des Quinconces  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q22996539 → image
-   ✓ place Pierre-Renaudel  [Places et lieux emblématiques]  ← Catégorie Commons « Place Pierre-Renaudel (Bordeaux) »
-   ✓ place de Stalingrad  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Stalingrad (Bordeaux) » → photo principale
-   ✗ place Amélie Raba-Léon  [Places et lieux emblématiques]
-   ✓ port de la Lune  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de la Lune » → photo principale
-   ✓ port de Bordeaux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116979382 → image
-   ✓ Square Dom Bedos  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q130870444 → image
-   ✓ parc de Bourran  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Bourran » → photo principale
-   ✗ jardin de Pierral  [Nature, parcs et points de vue]
-   ✓ pont de la Palombe  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Palombe » → photo principale
-   ✓ fontaine Saint-Projet  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Saint-Projet » → photo principale
-   ✓ fontaine Daurade  [Monuments et musées]  ← Monument historique PA33000024 (base Mérimée) → photo libre de Commons
-   ✓ fontaine du Parlement  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3076268 → image
-   ✓ fontaine des Trois Grâces  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Trois Grâces (Bordeaux) » → photo principale
-   ✓ fontaine Amédée-Larrieu  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Amédée-Larrieu » → photo principale
-   ✗ fontaine, 197 rue du Tondu  [Monuments et musées]
-   ✓ fontaine de la place Charles-Gruet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Fontaine de la place Charles-Gruet » → photo principale
-   ✓ fontaine de la Grave  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Grave » → photo principale
-   ✓ fontaine Sainte-Croix  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Sainte-Croix » → photo principale
-   ✓ Château de Portets  [Monuments et musées]  ← Catégorie Commons « Château de Portets » (commune : Portets)
-   ✓ Basilique Saint Seurin  [Monuments et musées]  ← Monument historique PA00083175 (base Mérimée) → photo libre de Commons
-   ✓ Site archéologique de Saint Seurin  [Monuments et musées]  ← Wikipédia (fr) « Nécropole Saint-Seurin de Bordeaux » → photo principale
-   ✓ Château Lauduc  [Monuments et musées]  ← DATAtourisme : fiche « Château Lauduc » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château La Lande Saint-Jean  [Monuments et musées]  ← DATAtourisme : fiche « Château La Lande Saint-Jean » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00083707 (base Mérimée) → photo libre de Commons
-   ✓ Château Saint Ahon  [Monuments et musées]  ← DATAtourisme : fiche « Château Saint Ahon » à 0 m (OT Bordeaux Métropole)
-   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (en) « Musée des Beaux-Arts de Bordeaux » → photo principale
-   ✓ Château Le Grand Verdus  [Monuments et musées]  ← Monument historique PA00083705 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sainte-Eulalie  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte-Eulalie » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château de Rouillac  [Monuments et musées]  ← DATAtourisme : fiche « Château de Rouillac » à 0 m (Gironde Tourisme)
-   ✓ Cathédrale Saint-André  [Monuments et musées]  ← Wikidata Q29372264 (à 21 m) → image
-   ✓ Palais Rohan  [Monuments et musées]  ← Monument historique PA00083157 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre Dame et Cour Mably  [Monuments et musées]  ← Wikidata Q124710239 (à 65 m) → image
-   ✗ Église Notre-Dame de Tout Espoir  [Monuments et musées]
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00083675 (base Mérimée) → photo libre de Commons
-   ✓ Monument aux Girondins  [Monuments et musées]  ← Monument historique PA33000074 (base Mérimée) → photo libre de Commons
-   ✓ Château La Guillaumette  [Monuments et musées]  ← DATAtourisme : fiche « Château La Guillaumette » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château Bardins  [Monuments et musées]  ← DATAtourisme : fiche « Château Bardins » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Les Ateliers au Château  [Monuments et musées]  ← DATAtourisme : fiche « Les Ateliers au Château » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château Malleret  [Monuments et musées]  ← Monument historique PA00083872 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Château Malleret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château Malleret (Cadaujac) » → photo principale
-   ✓ Eglise Saint Louis  [Monuments et musées]  ← Monument historique PA33000201 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Vincent de Croignon  [Monuments et musées]  ← Monument historique IA00057657 (base Mérimée) → photo libre de Commons
-   ✓ Musée d'Aquitaine  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Aquitaine » → photo principale
-   ✓ Château de Mongenan  [Monuments et musées]  ← Monument historique PA00083672 (base Mérimée) → photo libre de Commons
-   ✗ Château Lusseau  [Monuments et musées]
-   ✓ Château Carbonnieux  [Monuments et musées]  ← DATAtourisme : fiche « Château Carbonnieux » à 0 m (Sud Bordeaux Tourisme)
-   ✗ Château de Camarsac  [Monuments et musées]
-   ✓ CAPC Musée d'Art Contemporain  [Monuments et musées]  ← Wikipédia (fr) « CAPC - musée d'Art contemporain de Bordeaux » → photo principale
-   ✓ Château Olivier  [Monuments et musées]  ← DATAtourisme : fiche « Château Olivier » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château Shuette  [Monuments et musées]  ← DATAtourisme : fiche « Château Shuette » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château du Taillan  [Monuments et musées]  ← DATAtourisme : fiche « Château du Taillan » à 0 m (OT Bordeaux Métropole)
-   ✗ Château de Croignon - Plaisirs & partages  [Monuments et musées]
-   ✓ Château Sainte Barbe  [Monuments et musées]  ← Monument historique PA33000001 (base Mérimée) → photo libre de Commons
-   ✗ Château Farizeau  [Monuments et musées]
-   ✓ Vieille Eglise Saint Vincent à Mérignac  [Monuments et musées]  ← Wikipédia (fr) « Ancienne église Saint-Vincent de Mérignac » → photo principale
-   ✓ Château La Louvière  [Monuments et musées]  ← Wikipédia (fr) « Château La Louvière » → photo principale
-   ✓ Château Haut Nouchet  [Monuments et musées]  ← DATAtourisme : fiche « Château Haut Nouchet » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château Haut-Bailly  [Monuments et musées]  ← DATAtourisme : fiche « Château Haut-Bailly » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Grand Théâtre - Opéra National de Bordeaux  [Monuments et musées]  ← Wikidata Q3113616 (à 13 m) → image
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Monument historique PA00083173 (base Mérimée) → photo libre de Commons
-   ✓ Château de Chelivette  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chelivette » à 0 m (OT de l'Entre-deux-Mers)
-   ✗ Château de Castres  [Monuments et musées]
-   ✗ Château Le Tuquet, Domaines de la Parrhesia  [Monuments et musées]
-   ✓ Château Pape Clément  [Monuments et musées]  ← Wikipédia (en) « Château Pape Clément » → photo principale
-   ✓ Château les Carmes Haut-Brion  [Monuments et musées]  ← DATAtourisme : fiche « Château les Carmes Haut-Brion » à 0 m (OT Bordeaux Métropole)
-   ✓ Eglise Saint-Martin de Léognan  [Monuments et musées]  ← Monument historique PA00083591 (base Mérimée) → photo libre de Commons
-   ✓ Château de Seguin  [Monuments et musées]  ← Wikidata Q83721144 (à 43 m) → image
-   ✓ Chambres d'hôtes du Château de Seguin  [Monuments et musées]  ← Wikidata Q83721144 (à 49 m) → image
-   ✗ Château Méric Chante l'Oiseau  [Monuments et musées]
-   ✓ Château d'Agassac  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Agassac » à 0 m (Margaux Médoc Tourisme)
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00083571 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Vin et du Négoce  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vin et du Négoce de Bordeaux » → photo principale
-   ✓ Château Paloumey  [Monuments et musées]  ← Catégorie Commons « Buildings in Ludon-Médoc » (fichier au nom du lieu)
-   ✓ Eglise Saint-Germain d'Arsac  [Monuments et musées]  ← Monument historique PA00083113 (base Mérimée) → photo libre de Commons
-   ✓ Palais Gallien  [Monuments et musées]  ← Monument historique PA00083156 (base Mérimée) → photo libre de Commons
-   ✓ Forteresse de Blanquefort  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse de Blanquefort » à 0 m (OT Bordeaux Métropole)
-   ✓ Château Mathereau  [Monuments et musées]  ← DATAtourisme : fiche « Château Mathereau » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Gîte du Château Ysard  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Château Ysard » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château Giscours  [Monuments et musées]  ← Wikimedia Commons (photo à 62 m, nom vérifié)
-   ✓ Château d'Eyran  [Monuments et musées]  ← Monument historique PA00083783 (base Mérimée) → photo libre de Commons
-   ✓ Château Haut-Lagrange  [Monuments et musées]  ← DATAtourisme : fiche « Château Haut-Lagrange » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Gîte de Montval – Château de Los  [Monuments et musées]  ← DATAtourisme : fiche « Gîte de Montval – Château de Los » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Gîte La Salamandre – Château de Los  [Monuments et musées]  ← DATAtourisme : fiche « Gîte La Salamandre – Château de Los » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château Léognan  [Monuments et musées]  ← DATAtourisme : fiche « Château Léognan » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château Léognan  [Monuments et musées]  ← DATAtourisme : fiche « Château Léognan » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château d'Arsac  [Monuments et musées]  ← Catégorie Commons « Château du Tertre (Arsac) » (commune : Arsac)
-   ✓ Château Larrivet Haut-Brion  [Monuments et musées]  ← DATAtourisme : fiche « Château Larrivet Haut-Brion » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château Pont Saint-Martin  [Monuments et musées]  ← DATAtourisme : fiche « Château Pont Saint-Martin » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château Pont Saint-Martin  [Monuments et musées]  ← DATAtourisme : fiche « Château Pont Saint-Martin » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château de France  [Monuments et musées]  ← DATAtourisme : fiche « Château de France » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Château Queyssard  [Monuments et musées]  ← DATAtourisme : fiche « Château Queyssard » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château Moulerens  [Monuments et musées]  ← DATAtourisme : fiche « Château Moulerens » à 0 m (OT Bordeaux Métropole)
-   ✓ Le Château des Quatre Fils Aymon  [Monuments et musées]  ← Wikipédia (fr) « Château des Quatre-Fils-Aymon » → photo principale
-   ✓ Château Freyneau  [Monuments et musées]  ← DATAtourisme : fiche « Château Freyneau » à 0 m (OT de l'Entre-deux-Mers)
-   ✗ Distillerie Lartigue / Château Lartigue-Cèdres  [Monuments et musées]
-   ✗ Château Lassalle  [Monuments et musées]
-   ✓ Château Couloumey  [Monuments et musées]  ← Monument historique PA33000055 (base Mérimée) → photo libre de Commons
-   ✓ Château Couhins  [Monuments et musées]  ← DATAtourisme : fiche « Château Couhins » à 0 m (Gironde Tourisme)
-   ✓ Les Jardins du Château de Mongenan  [Monuments et musées]  ← Monument historique PA00083672 (base Mérimée) → photo libre de Commons
-   ✓ Appart City Confort Bordeaux Chartrons  [Monuments et musées]  ← DATAtourisme : fiche « Appart City Confort Bordeaux Chartrons » à 0 m (OT Bordeaux Métropole)
-   ✓ Château Haut-Tellas  [Monuments et musées]  ← DATAtourisme : fiche « Château Haut-Tellas » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château Lalande-Labatut  [Monuments et musées]  ← DATAtourisme : fiche « Château Lalande-Labatut » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Les Lauriers – Château de Los  [Monuments et musées]  ← DATAtourisme : fiche « Les Lauriers – Château de Los » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château de Malherbes  [Monuments et musées]  ← DATAtourisme : fiche « Château de Malherbes » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Château Sénéjac  [Monuments et musées]  ← DATAtourisme : fiche « Château Sénéjac » à 0 m (Margaux Médoc Tourisme)
-   ✓ Eglise de Fargues Saint Hilaire  [Monuments et musées]  ← Catégorie Commons « Maps of Fargues-Saint-Hilaire » (commune : Fargues-Saint-Hilaire)
-   ✓ Eglise Saint-Pierre de Quinsac  [Monuments et musées]  ← Wikidata Q41764501 (à 15 m) → image
-   ✓ Eglise Saint-André de Cenac  [Monuments et musées]  ← Monument historique PA00135177 (base Mérimée) → photo libre de Commons
-   ✓ Château La Garde  [Monuments et musées]  ← DATAtourisme : fiche « Château La Garde » à 0 m (Sud Bordeaux Tourisme)
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique IA00056693 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00083805 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique IA00056453 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Saturnin de Baurech  [Monuments et musées]  ← Monument historique PA00083129 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Tresses » → photo principale
-   ✓ Eglise Saint-Marcel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Marcel de Beychac-et-Caillau » → photo principale
-   ✓ Église Sainte-Marie  [Monuments et musées]  ← Monument historique PA33000200 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin de Cambes  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Cambes » → photo principale
-   ✓ Église Saint Saturnin  [Monuments et musées]  ← Monument historique PA00083503 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41764462 (à 1 m) → image
-   ✓ Eglise d'Yvrac  [Monuments et musées]  ← Wikidata Q38496140 (à 15 m) → image
-   ✗ Chateauneuf  [Monuments et musées]
-   ✓ Château de La Brède  [Monuments et musées]  ← Catégorie Commons « Château de La Brède » (commune : La Brède)
-   ✓ Parc René Canivenc, le Moulineau  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc René Canivenc, le Moulineau » à 0 m (OT Bordeaux Métropole)
-   ✓ Château de Reignac  [Monuments et musées]  ← Wikimedia Commons (photo à 38 m, nom vérifié)
-   ✗ Château Le Clos des Bonnets  [Monuments et musées]
-   ✓ Eglise Saint-Julien de Cubzac  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Julien de Cubzac » à 0 m (Bourg Cubzaguais Tourisme)
-   ✓ Église Saint-Étienne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne de Loupes (Gironde) » → photo principale
-   ✗ Château de Languissan  [Monuments et musées]
-   ✓ Musée Mer Marine  [Monuments et musées]  ← Wikidata Q21027396 (à 114 m) → image
-   ✓ Eglise du Pian et Ermitage Lamourous  [Monuments et musées]  ← DATAtourisme : fiche « Eglise du Pian et Ermitage Lamourous » à 0 m (Margaux Médoc Tourisme)
-   ✓ Centre d'art contemporain Château Lescombes  [Monuments et musées]  ← Monument historique PA00083908 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Michel de Beautiran  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Michel de Beautiran » → photo principale
-   ✗ Château Lassalle  [Monuments et musées]
-   ✓ Musée Georges de Sonneville  [Monuments et musées]  ← DATAtourisme : fiche « Musée Georges de Sonneville » à 0 m (OT Bordeaux Métropole)
-   ✓ Bois du Déhès & Moulin du Moulinat  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Bois du Déhès & Moulin du Moulinat » à 0 m (OT Bordeaux Métropole)
-   ✓ Eglise Saint Siméon  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Siméon de Bouliac » → photo principale
-   ✓ Église Saint-Aubin  [Monuments et musées]  ← Monument historique PA00083588 (base Mérimée) → photo libre de Commons
-   ✓ Château de Seguin  [Monuments et musées]  ← DATAtourisme : fiche « Château de Seguin » à 0 m (OT de l'Entre-deux-Mers)
-   ✗ Château Lamothe  [Monuments et musées]
-   ✓ Chapelle Saint-Joseph du Rocher  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Joseph du Rocher » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Musée National des Douanes  [Monuments et musées]  ← Wikipédia (en) « Musée national des douanes » → photo principale
-   ✗ Église Saint-Michel  [Monuments et musées]
-   ✓ Musée d'Ethnographie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Ethnographie de l'université de Bordeaux » → photo principale
-   ✗ Domaine d'Écoline - Suite Château  [Monuments et musées]
-   ✗ Château Magneau  [Monuments et musées]
-   ✓ Un château en ville by Lestrille  [Monuments et musées]  ← DATAtourisme : fiche « Un château en ville by Lestrille » à 0 m (OT Bordeaux Métropole)
-   ✓ Chambres d'hôtes au Château Gassies  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes au Château Gassies » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Rendez-vous au Château  [Monuments et musées]  ← DATAtourisme : fiche « Rendez-vous au Château » à 0 m (OT Bordeaux Métropole)
-   ✓ Route des châteaux  [Monuments et musées]  ← DATAtourisme : fiche « Route des châteaux » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ 33 Tour Bordeaux et Châteaux  [Monuments et musées]  ← DATAtourisme : fiche « 33 Tour Bordeaux et Châteaux » à 0 m (OT Bordeaux Métropole)
-   ✗ Château de Camarsac  [Monuments et musées]
-   ✓ Gare de Blanquefort  [Monuments et musées]  ← Wikipédia (fr) « Gare de Blanquefort » → photo principale
-   ✓ Eglise Sainte-Marie de la Bastide  [Monuments et musées]  ← Monument historique PA33000200 (base Mérimée) → photo libre de Commons
-   ✗ Gîte du Château Lamothe  [Monuments et musées]
-   ✓ Eglise Sainte-Geneviève  [Monuments et musées]  ← Wikidata Q38513626 (à 7 m) → image
-   ✓ Eglise Saint-Bruno  [Monuments et musées]  ← Monument historique PA00083169 (base Mérimée) → photo libre de Commons
-   ✓ Château du Lort  [Monuments et musées]  ← DATAtourisme : fiche « Château du Lort » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Les Clés du Vin au Château Pape Clément  [Monuments et musées]  ← Wikipédia (en) « Château Pape Clément » → photo principale
-   ✗ Château Régaldo-Saint Blancard  [Monuments et musées]
-   ✓ Auberge de Jeunesse Bordeaux Blanquefort  [Monuments et musées]  ← DATAtourisme : fiche « Auberge de Jeunesse Bordeaux Blanquefort » à 0 m (OT Bordeaux Métropole)
-   ✓ Château Landereau  [Monuments et musées]  ← DATAtourisme : fiche « Château Landereau » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Salle de réunion du château Le Grand Verdus  [Monuments et musées]  ← Monument historique PA00083705 (base Mérimée) → photo libre de Commons
-   ✓ Parcours "bas carbone" au Château de Portets  [Monuments et musées]  ← Monument historique PA33000172 (base Mérimée) → photo libre de Commons
-   ✓ Château Icla  [Monuments et musées]  ← DATAtourisme : fiche « Château Icla » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ La Cave du Château  [Monuments et musées]  ← DATAtourisme : fiche « La Cave du Château » à 0 m (OT Bordeaux Métropole)
-   ✗ Balade équestre et dégustation au Château Lafite Monteil  [Monuments et musées]
-   ✗ Le petit gîte du château Cap de Fer  [Nature, parcs et points de vue]
-   ✓ Eglise Sainte-Eulalie de Camblanes et Meynac  [Monuments et musées]  ← Monument historique IA00056646 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Pompignac » → photo principale
-   ✓ Château de la Séguinie  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Séguinie » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Eglise de Saint-Caprais de Saint-Caprais de Bordeaux  [Monuments et musées]  ← Monument historique PA00083715 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Etienne du Tourne  [Monuments et musées]  ← Monument historique IA00057247 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame de Tabanac  [Monuments et musées]  ← Wikidata Q119333591 (à 22 m) → image
-   ✓ Château de la Ligne  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Ligne » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Théâtre Drôle de Scène  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Drôle de Scène » à 0 m (OT Bordeaux Métropole)
-   ✗ Château Moutte Blanc  [Monuments et musées]
-   ✗ Théâtre de La Pergola – Compagnie Présence  [Monuments et musées]
-   ✓ Château Ségur  [Monuments et musées]  ← DATAtourisme : fiche « Château Ségur » à 0 m (OT Bordeaux Métropole)
-   ✓ Esplanade des Quinconces et le monument aux Girondins  [Places et lieux emblématiques]  ← Catégorie Commons « Monument aux Girondins »
-   ✓ Eglise Notre-Dame de Martillac  [Monuments et musées]  ← Wikidata Q22920240 (à 30 m) → image
-   ✓ Eglise Saint-Martin de Castres-Gironde  [Monuments et musées]  ← Monument historique PA00083515 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Jean d'Etampes de La Brède  [Monuments et musées]  ← Monument historique PA33000017 (base Mérimée) → photo libre de Commons
-   ✗ Château de La Sauque  [Monuments et musées]
-   ✓ Château de Lyde  [Monuments et musées]  ← DATAtourisme : fiche « Château de Lyde » à 0 m (OT de l'Entre-deux-Mers)
-   ✓ Eglise de Saint Loubès  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre de Saint-Loubès »
-   ✓ Eglise Saint-Georges d'Isle-Saint-Georges  [Monuments et musées]  ← Wikidata Q38589112 (à 19 m) → image
-   ✓ Eglise de Macau  [Monuments et musées]  ← Wikidata Q119316644 (à 32 m) → image
-   ✗ Eglise Saint-Pierre d'Eyrans  [Monuments et musées]
-   ✓ Église Saint-Jean d'Asques  [Monuments et musées]  ← DATAtourisme : fiche « Église Saint-Jean d'Asques » à 0 m (OT du Fronsadais)
-   ✓ Eglise Saint-Médard de Saint-Médard-d'Eyrans  [Monuments et musées]  ← Wikidata Q41764530 (à 54 m) → image
-   ✓ Eglise Saint-Clément de Coma d'Ayguemorte-les-Graves  [Monuments et musées]  ← Wikidata Q38488386 (à 13 m) → image
-   ✓ Site de Moulin Bidon  [Monuments et musées]  ← DATAtourisme : fiche « Site de Moulin Bidon » à 0 m (OT Bordeaux Métropole)
-   ✗ Théâtre du Pont Tournant  [Monuments et musées]
-   ✓ CAPC Musée d'art contemporain  [Monuments et musées]  ← Wikipédia (fr) « CAPC - musée d'Art contemporain de Bordeaux » → photo principale
-   ✓ Musée d'Aquitaine  [Monuments et musées]  ← DATAtourisme : fiche « Musée d'Aquitaine » à 252 m (OT Bordeaux Métropole)
-   ✓ Cité du Vin  [Monuments et musées]  ← Wikipédia (fr) « Cité du Vin » → photo principale
-   ✓ Musée des Arts décoratifs et du Design  [Monuments et musées]  ← Wikipédia (fr) « Musée des Arts décoratifs et du Design » → photo principale
-   ✗ Bassins des Lumières  [Monuments et musées]
-   ✓ Centre national Jean-Moulin  [Monuments et musées]  ← Wikipédia (fr) « Centre national Jean-Moulin » → photo principale
-   ✓ Musée national des Douanes  [Monuments et musées]  ← Wikipédia (en) « Musée national des douanes » → photo principale
-   ✓ Musée d'Ethnographie de l'université de Bordeaux  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Ethnographie de l'université de Bordeaux » → photo principale
-   ✗ FRAC Nouvelle-Aquitaine  [Monuments et musées]
-   ✓ Muséum d'histoire naturelle de Bordeaux  [Monuments et musées]  ← Wikipédia (fr) « Muséum d'histoire naturelle de Bordeaux » → photo principale
-   ✓ Musée de l'Histoire Maritime de Bordeaux  [Monuments et musées]  ← Wikidata Q106858161 (même nom, à 2.0 km du centre) → image
-   ✗ Musée des Métiers de l'imprimerie  [Monuments et musées]
-   ✓ Musée du Vin et du Négoce  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vin et du Négoce de Bordeaux » → photo principale
-   ✓ Musée Mer Marine  [Monuments et musées]  ← Wikidata Q21027396 (même nom, à 3.8 km du centre) → image
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Théâtre du Pont Tournant (liste du code, 44.834,-0.572)
-     ? Bassins des Lumières (liste du code, 44.8615,-0.561)
-     ? FRAC Nouvelle-Aquitaine (liste du code, 44.85,-0.558)
-     ? Musée des Métiers de l'imprimerie (liste du code, 44.835,-0.582)
+Colmar : 152 lieux touristiques avec vraie photo / 91 sans (sur 243)
+   · Places et lieux emblématiques : 16 avec vraie photo / 1 sans
+   · Nature, parcs et points de vue : 12 avec vraie photo / 5 sans
+   · Monuments et musées : 124 avec vraie photo / 85 sans
+   ✓ place de la Mairie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Mairie (Colmar) » → photo principale
+   ✓ place des Martyrs-de-la-Résistance  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Martyrs-de-la-Résistance (Colmar) » → photo principale
+   ✓ place des Unterlinden  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Unterlinden » → photo principale
+   ✓ place des Dominicains  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Dominicains (Colmar) » → photo principale
+   ✓ place de la Cathédrale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Cathédrale (Colmar) » → photo principale
+   ✓ place Jeanne-d'Arc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q17154206 → image
+   ✓ place de l'École  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'École (Colmar) » → photo principale
+   ✓ place du 18-Novembre  [Places et lieux emblématiques]  ← Catégorie Commons « Place du 18-Novembre (Colmar) »
+   ✓ place du Sergent-Chef-Kouider-Guerroudj-et-de-tous-les-Harkis  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Sergent-Chef-Kouider-Guerroudj-et-de-tous-les-Harkis » → photo principale
+   ✓ place du 2-Février  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du 2-Février » → photo principale
+   ✓ place de l'Ancienne-Douane  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Ancienne-Douane (Colmar) »
+   ✓ place du Marché-aux-Fruits  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Marché-aux-Fruits » → photo principale
+   ✓ place Rapp  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rapp » → photo principale
+   ✓ place du Général-André-Hartemann  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Général-André-Hartemann » → photo principale
+   ✓ place des Six-Montagnes-Noires  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Six-Montagnes-Noires » → photo principale
+   ✓ place du Lycée  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Lycée » → photo principale
+   ✓ square Thomas  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Square Thomas » → photo principale
+   ✓ Jardin du souvenir français  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin du souvenir français » → photo principale
+   ✓ Champ-de-Mars  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Champ-de-Mars (Colmar) » → photo principale
+   ✓ parc Saint François-Xavier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Saint François-Xavier » → photo principale
+   ✓ parc Méquillet  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Méquillet » → photo principale
+   ✓ parc de Schoppenwihr  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q123679557 → image
+   ✗ forêt du Neuland  [Nature, parcs et points de vue]
+   ✓ Manneken-Pis de Colmar  [Monuments et musées]  ← Wikipédia (fr) « Manneken-Pis de Colmar » → photo principale
+   ✓ fontaine Roesselmann  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Roesselmann » → photo principale
+   ✓ fontaine d'Eguisheim  [Monuments et musées]  ← Wikipédia (fr) « Fontaine d'Eguisheim » → photo principale
+   ✓ fontaine de Turckheim  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Turckheim » → photo principale
+   ✓ fontaine de l'Homme Sauvage  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de l'Homme Sauvage » → photo principale
+   ✗ Gîte du Moulin  [Monuments et musées]
+   ✗ Meublé de tourisme - Aux pieds des vignes et châteaux  [Monuments et musées]
+   ✗ Meublé les Ambrades - L'oriel du rempart nord  [Monuments et musées]
+   ✗ Meublé Les Remparts de Riquewihr / Le Refuge du Lutin  [Monuments et musées]
+   ✗ Meublé Les Remparts de Riquewihr / Le Colombier  [Monuments et musées]
+   ✗ M. DUMOULIN Christophe / La Saison des Cerises  [Monuments et musées]
+   ✗ Meublé Les Remparts de Riquewihr / Le Renard & les Raisins  [Monuments et musées]
+   ✓ Meublé Les Remparts de Riquewihr / Cigogne Blanche  [Monuments et musées]  ← Catégorie Commons « Nid de Cigognes (Riquewihr) » (commune : Riquewihr)
+   ✗ Meublé de tourisme Les Remparts de Riquewihr /Le Petit Loup  [Monuments et musées]
+   ✗ Appart. Les 3 Châteaux - Relais du Vigneron  [Monuments et musées]
+   ✓ Rempart - La Légende des 2 pierres  [Monuments et musées]  ← DATAtourisme : fiche « Hohlandsbourg - La Légende des 2 pierres » à 0 m (Office de tourisme du Pays d'Eguisheim et de Rouffach)
+   ✓ Trois-Châteaux - La Légende des 2 pierres  [Monuments et musées]  ← DATAtourisme : fiche « Hohlandsbourg - La Légende des 2 pierres » à 0 m (Office de tourisme du Pays d'Eguisheim et de Rouffach)
+   ✗ Meublé de luxe Domaine du vieux moulin  [Monuments et musées]
+   ✗ La Pénate des 3 Châteaux - Claudia LEBORGNE  [Monuments et musées]
+   ✓ Madame et Monsieur FASSLER - Gite le rempart  [Monuments et musées]  ← DATAtourisme : fiche « Madame et Monsieur FASSLER - Gite le rempart » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Musée des eaux de vie  [Monuments et musées]  ← Wikimedia Commons (photo à 18 m, nom vérifié)
+   ✓ Musée du Jouet  [Monuments et musées]  ← Wikipédia (fr) « Musée du jouet de Colmar » → photo principale
+   ✓ Musée Vauban  [Monuments et musées]  ← Wikidata Q23411945 (à 16 m) → image
+   ✓ Musée Unterlinden  [Monuments et musées]  ← Monument historique PA00085365 (base Mérimée) → photo libre de Commons
+   ✗ Maison d'hôtes - Le Manoir des Sens - Forêt de Bergheim  [Nature, parcs et points de vue]
+   ✗ Gîte du Manoir des Sens  [Monuments et musées]
+   ✗ Studio des 3 châteaux - Jérémy RANDOLFI  [Monuments et musées]
+   ✗ Meublé Les toits du rempart - Isabelle KOHLER  [Monuments et musées]
+   ✗ Ferme SCEA des XII Moulins  [Monuments et musées]
+   ✓ Eglise protestante St-Matthieu  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Matthieu de Colmar » → photo principale
+   ✓ City break Les Balcons de Riquewihr - Les Remparts  [Monuments et musées]  ← Catégorie Commons « City walls and city gates of Riquewihr » (commune : Riquewihr)
+   ✗ Meublé de tourisme DUMOULIN Marie-Louise / gîte  [Monuments et musées]
+   ✗ Chambres d'hôtes - Vignes et châteaux - Laiad SUKKONG  [Monuments et musées]
+   ✗ Les remparts - Vincent DROUOT  [Monuments et musées]
+   ✗ Gîte Au pied du château  [Monuments et musées]
+   ✗ Gîte du Rempart  [Monuments et musées]
+   ✗ Gîte d'Adelaïde Studio confortable avec terrasse privative et parking à Colmar  [Monuments et musées]
+   ✓ Eglise des Dominicains  [Monuments et musées]  ← Wikipédia (fr) « Place des Dominicains (Colmar) » → photo principale
+   ✓ Eglise Sainte-Croix  [Monuments et musées]  ← Wikipédia (fr) « Église de l'Invention-de-la-Sainte-Croix de Kaysersberg » → photo principale
+   ✓ Eglise protestante Saint-Sébastien  [Monuments et musées]  ← Wikidata Q38397393 (à 27 m) → image
+   ✓ Chapelle Saint-Nicolas  [Monuments et musées]  ← Wikidata Q60384670 (à 3 m) → image
+   ✗ Dopff Au Moulin  [Monuments et musées]
+   ✓ Chapelle Notre-Dame du Chêne  [Monuments et musées]  ← Wikidata Q60342812 (à 27 m) → image
+   ✓ Le Village Hansi et son Musée  [Monuments et musées]  ← Wikipédia (fr) « Musée Hansi de Colmar » → photo principale
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique IA00124498 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q60392267 (à 13 m) → image
+   ✗ Espace Culturel Saint Grégoire : Cinéma et salle de spectacles  [Monuments et musées]
+   ✓ EVS Atelier-musée des arts et techniques graphiques  [Monuments et musées]  ← DATAtourisme : fiche « EVS Atelier-musée des arts et techniques graphiques » à 0 m (Office de tourisme du pays de Ribeauvillé et Riquewihr)
+   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Monument historique PA00084876 (base Mérimée) → photo libre de Commons
+   ✓ Aire de pique-nique - Château de Kintzheim  [Monuments et musées]  ← Wikidata Q123204583 (à 1 m) → image
+   ✓ Eglise Saint-Jacques-le-Majeur de Hunawihr  [Monuments et musées]  ← Wikipédia (fr) « Église mixte Saint-Jacques-le-Majeur de Hunawihr » → photo principale
+   ✓ Château de Riquewihr DOPFF & IRION  [Monuments et musées]  ← Catégorie Commons « Buildings in Riquewihr » (fichier au nom du lieu)
+   ✓ Grotte de Lourdes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 12 m, nom vérifié)
+   ✓ Chapelle St Michel et l'ossuaire  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Michel de Kaysersberg » → photo principale
+   ✓ Pont fortifié  [Monuments et musées]  ← DATAtourisme : fiche « Pont fortifié » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✗ Chapelle de Mauchenheim  [Monuments et musées]
+   ✓ Musée d'art urbain et de street art - MAUSA Vauban  [Monuments et musées]  ← Wikidata Q23411945 (à 71 m) → image
+   ✓ Piscine intercommunale des Trois Châteaux  [Monuments et musées]  ← DATAtourisme : fiche « Piscine intercommunale des Trois Châteaux » à 0 m (Office de tourisme du pays de Ribeauvillé et Riquewihr)
+   ✓ Parking vélo Ribeauvillé - Piscine des trois châteaux  [Monuments et musées]  ← Catégorie Commons « Vineyards in Ribeauvillé » (fichier au nom du lieu)
+   ✓ Château du Haut-Koenigsbourg  [Monuments et musées]  ← Wikipédia (fr) « Château du Haut-Koenigsbourg » → photo principale
+   ✓ Jardin médiéval du Château du Haut-Koenigsbourg  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château du Haut-Koenigsbourg » → photo principale
+   ✓ Eglise catholique de Munster  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Léger de Munster » → photo principale
+   ✓ Château d'Oedenbourg  [Monuments et musées]  ← Catégorie Commons « Château d'Oedenbourg » (commune : Orschwiller)
+   ✓ Eglise protestante  [Monuments et musées]  ← Monument historique PA00085367 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Wikidata Q41794769 (à 23 m) → image
+   ✓ Les Trois Châteaux du Haut-Eguisheim  [Monuments et musées]  ← Wikipédia (fr) « Château de Haut-Eguisheim » → photo principale
+   ✓ Médiathèque du Pays de Rouffach, Vignobles et Châteaux  [Monuments et musées]  ← Catégorie Commons « Buildings in Rouffach » (fichier au nom du lieu)
+   ✓ Château du Pflixbourg  [Monuments et musées]  ← Monument historique PA00085739 (base Mérimée) → photo libre de Commons
+   ✓ Château du Hohlandsbourg  [Monuments et musées]  ← Monument historique PA00085738 (base Mérimée) → photo libre de Commons
+   ✓ Pains d'épices Fortwenger  [Monuments et musées]  ← DATAtourisme : fiche « Pains d'épices Fortwenger » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Chapelle Saint-Léon IX  [Monuments et musées]  ← Monument historique ACR0000509 (base Mérimée) → photo libre de Commons
+   ✓ Le Château des Comtes d'Eguisheim  [Monuments et musées]  ← Wikipédia (fr) « Maison au 3, place Château-Saint-Léon à Eguisheim » → photo principale
+   ✗ Eglise Sainte Anne  [Monuments et musées]
+   ✓ Musée des métiers du bois et du patrimoine  [Nature, parcs et points de vue]  ← Wikidata Q30538097 (à 3 m) → image
+   ✗ Musée du patrimoine local  [Monuments et musées]
+   ✓ Musée du vignoble et des vins d'Alsace  [Monuments et musées]  ← DATAtourisme : fiche « Musée du vignoble et des vins d'Alsace » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Ancien manoir d'Etienne de Bavière  [Monuments et musées]  ← DATAtourisme : fiche « Ancien manoir d'Etienne de Bavière » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Musée historique de Kaysersberg  [Monuments et musées]  ← Wikipédia (fr) « Musée historique de Kaysersberg » → photo principale
+   ✓ Musée mémorial du Linge  [Monuments et musées]  ← Wikidata Q17635453 (à 14 m) → image
+   ✓ Monument du Général Rapp  [Monuments et musées]  ← Wikidata Q3497599 (à 6 m) → image
+   ✓ Musée d'Histoire naturelle et d'Ethnographie  [Monuments et musées]  ← Wikidata Q3330874 (à 8 m) → image
+   ✓ Musée du Dolder  [Monuments et musées]  ← Wikidata Q23412211 (à 9 m) → image
+   ✓ Musée Gallo-Romain  [Monuments et musées]  ← Wikipédia (fr) « Musée gallo-romain de Biesheim » → photo principale
+   ✓ Musée Mémorial des Combats de la Poche de Colmar - Hiver 1944 / 45  [Monuments et musées]  ← Wikidata Q26402785 (à 4 m) → image
+   ✓ Musée Bartholdi  [Monuments et musées]  ← Wikipédia (fr) « Maison natale d'Auguste Bartholdi » → photo principale
+   ✓ Musée Mémorial de la Ligne Maginot du Rhin  [Monuments et musées]  ← Wikimedia Commons (photo à 84 m, nom vérifié)
+   ✗ Musée des Usines Municipales  [Monuments et musées]
+   ✓ Musée du Bailliage  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Bailliage » à 0 m (Office de tourisme du Pays d'Eguisheim et de Rouffach)
+   ✗ Château des ducs de Wurtemberg  [Monuments et musées]
+   ✓ Vino Storia - Musée des Vins d'Alsace  [Monuments et musées]  ← DATAtourisme : fiche « Vino Storia - Musée des Vins d'Alsace » à 0 m (Office de tourisme de Colmar)
+   ✗ Choco Story - Musée Gourmand du Chocolat  [Monuments et musées]
+   ✗ Salon de dégustation Dopff Au Moulin  [Monuments et musées]
+   ✓ Musée de Gueberschwihr - espace culturel Gérard Hertzog et église  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pantaléon de Gueberschwihr » → photo principale
+   ✓ Chapelle Saint Félix et Sainte Régule  [Monuments et musées]  ← Monument historique IA68004078 (base Mérimée) → photo libre de Commons
+   ✗ Marie & Sylvain - Gite Le panorama  [Monuments et musées]
+   ✗ Salon de thé : les épicuriens du Rempart  [Monuments et musées]
+   ✗ Meublé les épicuriens du rempart - Christophe ZEHNTER  [Monuments et musées]
+   ✗ Galerie d'Art Rikia Ferrer (peinture et sculpture)  [Monuments et musées]
+   ✗ Eglise Saint-Arbogast  [Monuments et musées]
+   ✓ Eglise Sainte-Lucie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Lucie de Niederhergheim » → photo principale
+   ✓ Eglise Saint-Léger  [Monuments et musées]  ← Wikidata Q29569424 (à 34 m) → image
+   ✓ Chapelle du cimetière  [Monuments et musées]  ← Wikidata Q60343110 (à 11 m) → image
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Wikidata Q41794766 (à 4 m) → image
+   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikidata Q38585988 (à 17 m) → image
+   ✓ Eglise Sainte-Agathe  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Agathe de Niederentzen » → photo principale
+   ✓ Eglise Saint-Jacques-le-Majeur  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques-le-Majeur d'Aubure » → photo principale
+   ✓ Eglise protestante  [Monuments et musées]  ← Monument historique PA00085367 (base Mérimée) → photo libre de Commons
+   ✓ Église Saints-Pierre-et-Paul  [Monuments et musées]  ← Wikidata Q41794746 (à 26 m) → image
+   ✓ Eglise Sainte-Odile à Wintzfelden  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Odile de Soultzmatt » → photo principale
+   ✓ Eglise Sainte-Anne  [Monuments et musées]  ← Catégorie Commons « Thannenkirch » (fichier au nom du lieu)
+   ✓ Eglise protestante  [Monuments et musées]  ← Monument historique IA68000768 (base Mérimée) → photo libre de Commons
+   ✓ Palais du Conseil souverain  [Monuments et musées]  ← Monument historique PA00085404 (base Mérimée) → photo libre de Commons
+   ✓ Monument Pfeffel  [Monuments et musées]  ← Wikipédia (fr) « Monument Pfeffel » → photo principale
+   ✗ Monument Hirn  [Monuments et musées]
+   ✓ Eglise St Grégoire  [Monuments et musées]  ← Wikidata Q28548601 (à 20 m) → image
+   ✓ Micro Musée  [Monuments et musées]  ← DATAtourisme : fiche « Micro Musée » à 0 m (Office de tourisme du Grand Ried)
+   ✓ Chapelle St Wolfgang  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Wolfgang de Kaysersberg » → photo principale
+   ✓ Eglise Saint-Ulrich  [Monuments et musées]  ← Wikidata Q41794816 (à 14 m) → image
+   ✓ Eglise St Georges  [Monuments et musées]  ← Monument historique IA67010683 (base Mérimée) → photo libre de Commons
+   ✓ Château de Wagenbourg  [Monuments et musées]  ← Wikipédia (fr) « Château Wagenbourg » → photo principale
+   ✓ Eglise des Récollets  [Monuments et musées]  ← Wikipédia (fr) « Cadran solaire des Récollets de Rouffach » → photo principale
+   ✓ Chapelle de l'Oberhof  [Monuments et musées]  ← Monument historique PA00085472 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikidata Q38587677 (à 11 m) → image
+   ✓ Eglise Saint-Sébastien à Soultzmatt  [Monuments et musées]  ← Catégorie Commons « Église Saint-Sébastien de Soultzmatt » (commune : Soultzmatt)
+   ✓ Eglise de Saint-Hippolyte  [Monuments et musées]  ← Monument historique PA00085661 (base Mérimée) → photo libre de Commons
+   ✗ Cathédrale du Ried - Eglise néogothique Saint-Etienne  [Monuments et musées]
+   ✓ Eglise Saint-Michel  [Monuments et musées]  ← Wikidata Q41794778 (à 19 m) → image
+   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Wikidata Q29569438 (à 10 m) → image
+   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Monument historique IA68004412 (base Mérimée) → photo libre de Commons
+   ✗ Chapelle Saint Pierre  [Monuments et musées]
+   ✓ Eglise Sainte-Colombe  [Monuments et musées]  ← Wikidata Q45249583 (à 2 m) → image
+   ✗ Ancienne cour colongère de l'abbaye d'Eschau  [Monuments et musées]
+   ✓ Jardin du Château bas des Ribeaupierre  [Nature, parcs et points de vue]  ← Catégorie Commons « Château du Haut-Ribeaupierre » (commune : Ribeauvillé)
+   ✓ Monument Bartholdi  [Monuments et musées]  ← Wikidata Q96633948 (à 24 m) → image
+   ✓ Château d'eau  [Monuments et musées]  ← Wikipédia (fr) « Château d'eau de Colmar » → photo principale
+   ✓ Parc du Château d'eau  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Château d'eau » → photo principale
+   ✗ Eglise catholique Sainte-Marguerite  [Monuments et musées]
+   ✓ Eglise protestante  [Monuments et musées]  ← Monument historique PA00085367 (base Mérimée) → photo libre de Commons
+   ✓ Eglise romane Saints Pierre et Paul  [Monuments et musées]  ← Monument historique PA00085675 (base Mérimée) → photo libre de Commons
+   ✓ Abbaye d'Alspach  [Monuments et musées]  ← Monument historique PA00085475 (base Mérimée) → photo libre de Commons
+   ✓ L'Abbaye de Marbach et ses jardins  [Monuments et musées]  ← Wikipédia (fr) « Abbaye de Marbach » → photo principale
+   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-l'Assomption de Rouffach » → photo principale
+   ✗ KLEIN - Aux Vieux Remparts  [Monuments et musées]
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne d'Osenbach » → photo principale
+   ✓ Eglise protestante Sainte-Marguerite  [Monuments et musées]  ← Wikidata Q29114244 (à 16 m) → image
+   ✓ Eglise protestante  [Monuments et musées]  ← Monument historique IA68007153 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église de l'Assomption-de-la-Bienheureuse-Vierge-Marie de Bergheim » → photo principale
+   ✓ Vins Joseph et Jacky KLEIN - Château du Wagenbourg  [Monuments et musées]  ← Monument historique PA00085688 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saints-Pierre-et-Paul  [Monuments et musées]  ← Monument historique PA00085415 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Grégoire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Grégoire de Ribeauvillé » → photo principale
+   ✗ Chapelle de Ribeaugoutte  [Monuments et musées]
+   ✓ Eglise St-Leger  [Monuments et musées]  ← Wikidata Q38664614 (à 26 m) → image
+   ✓ Château de Kintzheim  [Monuments et musées]  ← Wikidata Q123204583 (à 28 m) → image
+   ✓ Eglise Sainte-Brigitte  [Monuments et musées]  ← Wikidata Q87399459 (à 5 m) → image
+   ✓ Monument du Maréchal Lefèbvre  [Monuments et musées]  ← Catégorie Commons « Maison, 17 rue du Maréchal-Lefebvre (Rouffach) » (commune : Rouffach)
+   ✓ Eglise des Soeurs de la Divine Providence (église du Couvent)  [Monuments et musées]  ← Wikipédia (fr) « Église de la Providence de Ribeauvillé » → photo principale
+   ✓ Eglise Saints-Pierre-et-Paul  [Monuments et musées]  ← Monument historique PA00085338 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Michel  [Monuments et musées]  ← Wikimedia Commons (photo à 50 m, nom vérifié)
+   ✗ Fortwenger Marchands  [Monuments et musées]
+   ✓ Château d'Isenbourg  [Monuments et musées]  ← Wikipédia (fr) « Château d'Isenbourg » → photo principale
+   ✓ Eglise St-Jacques-le-Majeur  [Monuments et musées]  ← Wikidata Q38622997 (à 4 m) → image
+   ✗ Vins du Château d'Orschwihr  [Monuments et musées]
+   ✗ Pain d'épices FORTWENGER  [Monuments et musées]
+   ✗ La Supérette - Le Marché du château  [Monuments et musées]
+   ✓ Abbaye de Pairis  [Monuments et musées]  ← Monument historique PA00085574 (base Mérimée) → photo libre de Commons
+   ✓ Musée d'Arts Religieux  [Monuments et musées]  ← DATAtourisme : fiche « Musée d'Arts Religieux » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Château de Schwendi  [Monuments et musées]  ← DATAtourisme : fiche « Château de Schwendi » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Eglise royale Saint-Louis  [Monuments et musées]  ← Catégorie Commons « Église Saint-Louis de Neuf-Brisach » (commune : Neuf-Brisach)
+   ✗ Grotte de Widensolen  [Nature, parcs et points de vue]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Ammerschwihr » → photo principale
+   ✓ Église Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-l'Assomption de Fréland » → photo principale
+   ✓ Belvédère du col de Fréland  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Belvédère du col de Fréland » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Chapelle Sainte-Catherine  [Monuments et musées]  ← Monument historique IA68006911 (base Mérimée) → photo libre de Commons
+   ✗ Parking des remparts  [Monuments et musées]
+   ✗ Parking vélo Riquewihr - Esplanade des remparts  [Places et lieux emblématiques]
+   ✓ Aire de pique-nique - Château du Wineck  [Monuments et musées]  ← Wikipédia (fr) « Château de Wineck (Katzenthal) » → photo principale
+   ✓ Aire de pique-nique - Chapelle Flieger  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique - Chapelle Flieger » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Aires de pique-nique - Les remparts  [Monuments et musées]  ← DATAtourisme : fiche « Aires de pique-nique - Les remparts » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Aire de pique-nique - Sous le Château  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique - Sous le Château » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✓ Aire de pique-nique - Chêne de la chapelle  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique - Chêne de la chapelle » à 0 m (Office de tourisme de la vallée de Kaysersberg)
+   ✗ Aire de pique-nique - remparts  [Monuments et musées]
+   ✗ Fortwenger Serruriers  [Monuments et musées]
+   ✗ Maison Alsacienne de Biscuiterie - Cathédrale  [Monuments et musées]
+   ✗ Gîte l'étable des remparts  [Monuments et musées]
+   ✗ Wax of Legends - Musée de cire  [Monuments et musées]
+   ✗ Logement confortable  [Monuments et musées]
+   ✗ Eglise Protestante de Munster  [Monuments et musées]
+   ✗ Parc naturel régional des Ballons des Vosges  [Nature, parcs et points de vue]
+   ✗ Eglise St Jean Baptiste  [Monuments et musées]
+   ✗ Monument du Galtz  [Monuments et musées]
+   ✗ Chapelle Saint Wendelin  [Monuments et musées]
+   ✗ Château Saint-Ulrich  [Monuments et musées]
+   ✗ Château de Girsberg  [Monuments et musées]
+   ✗ Château du Haut Ribeaupierre (ou Altenkastel)  [Monuments et musées]
+   ✗ Chapelle Saint Gangolphe  [Monuments et musées]
+   ✗ Eglise Sainte-Agathe  [Monuments et musées]
+   ✗ Chapelle du Schaeferthal  [Monuments et musées]
+   ✗ Le parc du manoir  [Nature, parcs et points de vue]
+   ✗ Site naturel d'escalade de Bergoltz  [Monuments et musées]
+   ✗ Cadran solaire de l'église des Récollets  [Monuments et musées]
+   ✗ Aire de pique-nique - Chapelle de l'Oëlberg  [Monuments et musées]
+   ✗ Le château du Wineck  [Monuments et musées]
+   ✗ Eglise Saint-Nicolas  [Monuments et musées]
+   ✗ Chapelle Notre-Dame du Schauenberg  [Monuments et musées]
+   ✗ Chapelle Saint-Léonard  [Monuments et musées]
+   ✗ Eglise Saint-Martin  [Monuments et musées]
+   ✗ Aire de pique-nique - Moulin de Pfaffenheim  [Monuments et musées]
+   ✗ Aire de pique-nique - Chapelle Saint Léonard  [Monuments et musées]
+   ✗ Le château de Kaysersberg  [Monuments et musées]
+   ✗ Le château du Hohnack  [Monuments et musées]
+   ✗ Le château de Bilstein-Aubure  [Monuments et musées]
+   ✗ Château du Hagueneck  [Monuments et musées]
+   ✗ Château de Schwarzenbourg - ruines  [Monuments et musées]
+   ✗ Chapelle Saint Thiébaut  [Monuments et musées]
+   ✗ Eglise Saint-Pantaléon  [Monuments et musées]
+   ✗ Eglise de l'Exaltation de la Sainte-Croix  [Monuments et musées]
+   ✗ Chapelle du Bollenberg  [Monuments et musées]
+   ✗ Husseren les Châteaux  [Monuments et musées]
+   ✗ Fortschwihr  [Monuments et musées]
+   ✗ Moulin Peterschmitt  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 18.7 s · max 60.0 s · 0 délais · 1 erreurs · 0 évitées
-   pop        1 req · 0.8 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     1 req · 0.4 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   commons    1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     346 req · 1.3 s · max 10.0 s · 13 délais · 5 erreurs · 0 évitées
+   commons    605 req · 0.3 s · max 4.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   13 req · 14.2 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
+   pop        88 req · 0.6 s · max 4.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 68 req · 0.6 s · max 0.0 s · 0 délais · 9 erreurs · 0 évitées
+   datatourisme-liste 1 req · 17.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       68 req · 0.0 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -250,6 +266,7 @@ Avancement (toutes les villes déjà passées) :
    Aix-en-Provence : 206 lieux avec vraie photo (mise à jour 2026-12-14)
    Toulouse : 228 lieux avec vraie photo (mise à jour 2026-12-14)
    Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
+   Colmar : 152 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

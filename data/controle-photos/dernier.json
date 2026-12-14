@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T19:44:01.723Z",
+ "genere": "2026-12-14T20:06:55.224Z",
  "ok": true,
  "total": {
-  "lieux": 11673,
+  "lieux": 11701,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 7992,
+  "dessin": 8020,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1213,28 +1213,28 @@
   },
   "colmar": {
    "nom": "Colmar",
-   "lieux": 215,
-   "aControler": 0,
+   "lieux": 243,
+   "aControler": 152,
    "vraiePhoto": 92,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 92,
-   "dessin": 123,
+   "dessin": 151,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 204,
+     "lieux": 209,
      "vraiePhoto": 88,
-     "dessin": 116
+     "dessin": 121
     },
     "Nature, parcs et points de vue": {
-     "lieux": 10,
+     "lieux": 17,
      "vraiePhoto": 3,
-     "dessin": 7
+     "dessin": 14
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 17,
      "vraiePhoto": 1,
-     "dessin": 0
+     "dessin": 16
     }
    }
   },
