@@ -1,7 +1,7 @@
 {
  "_v": 2,
  "ville": "Nice",
- "maj": "2026-12-13",
+ "maj": "2026-12-14",
  "items": {
   "ess-wd-Q107261260": {
    "file": "Nice (48092264126).jpg",
@@ -16,21 +16,6 @@
    "titre": "castel plage",
    "lat": 43.694207,
    "lng": 7.278687,
-   "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
-  },
-  "ess-wd-Q107261581": {
-   "file": "EGLISE NICE.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/EGLISE_NICE.jpg/330px-EGLISE_NICE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:EGLISE_NICE.jpg",
-   "auteur": "LOULOUCHARRAF",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "d": 188,
-   "how": "Wikimedia Commons (photo à 188 m, nom vérifié)",
-   "titre": "plage sainte hélène",
-   "lat": 43.68556,
-   "lng": 7.23726,
    "vu": "2026-12-13",
    "groupe": "Plages et baignade"
   },
@@ -138,21 +123,6 @@
    "titre": "plage Paloma",
    "lat": 43.68606,
    "lng": 7.342267,
-   "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
-  },
-  "ess-wd-Q129211863": {
-   "file": "Holiday Inn, Nice, France (2244901344).jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Holiday_Inn%2C_Nice%2C_France_%282244901344%29.jpg/960px-Holiday_Inn%2C_Nice%2C_France_%282244901344%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Holiday_Inn,_Nice,_France_(2244901344).jpg",
-   "auteur": "IDS.photos from Tiverton, UK",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "d": 135,
-   "how": "Wikimedia Commons (photo à 135 m, nom vérifié)",
-   "titre": "plage des Flots Bleus",
-   "lat": 43.657758,
-   "lng": 7.19058,
    "vu": "2026-12-13",
    "groupe": "Plages et baignade"
   },
@@ -482,7 +452,9 @@
   "ess-wd-Q3556722": "2026-12-13",
   "ess-wd-Q3907996": "2026-12-13",
   "ess-wd-Q138803370": "2026-12-13",
-  "ess-wd-Q2942491": "2026-12-13"
+  "ess-wd-Q2942491": "2026-12-13",
+  "ess-wd-Q107261581": "2026-12-14",
+  "ess-wd-Q129211863": "2026-12-14"
  },
  "douteux": {},
  "essais": {},
