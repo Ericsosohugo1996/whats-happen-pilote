@@ -238,7 +238,8 @@ function wdBad(f, place, cityName) {
 const ART = /\b(peinture|painting|paintings|tableau|toile|huile sur|oil on|gravure|engraving|engravings|lithograph\w*|estampe|aquarelle|watercolou?rs?|dessin|drawing|drawings|croquis|sketch|carte postale|cartes postales|postcards?|affiche|poster|illustration|enluminure|vers 1[0-9]\d\d|circa 1[0-9]\d\d)\b|\b1[0-8]\d\d\b|\b19[0-4]\d\b/;
 const ART_CAT = /\b(paintings|painting|drawings|engravings|prints|postcards|works by|oeuvres de|lithographs|illustrations|watercolou?rs|musee de l'annonciade collection)\b/;
 function artFile(f) { return ART.test(R.fold(f.file.replace(/\.\w+$/, "") + " " + (f.objet || ""))) || (f.cats || []).some((c) => ART_CAT.test(R.fold(c))); }
-function badFile(f) { const t = R.fold(f.file + " " + (f.objet || "")); return BAD_FILE.test(f.file) || DETAIL.test(t) || INSIDE.test(t) || artFile(f); }
+// tirage photographique ancien (« Imprimerie photographique Berthaud », XIXe s.) : pas une photo actuelle du lieu (14 déc. 2026)
+function badFile(f) { const t = R.fold(f.file + " " + (f.objet || "")); return BAD_FILE.test(f.file) || DETAIL.test(t) || INSIDE.test(t) || artFile(f) || /imprimerie photographique/i.test(f.auteur || ""); }
 const FACADE = /\b(facade|exterieur|exterior|entree|entrance|vue|view|batiment|building|general|ensemble|panorama|aerial|aerienne)\b/;
 
 // ---------- 1re étape : reconnaître le lieu (Wikidata, base Mérimée/POP) ----------
