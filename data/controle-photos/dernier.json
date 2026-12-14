@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T06:28:24.950Z",
+ "genere": "2026-12-14T06:30:39.275Z",
  "ok": true,
  "total": {
   "lieux": 1807,
-  "vraiePhoto": 556,
-  "vraiePhotoVerifiee": 361,
+  "vraiePhoto": 554,
+  "vraiePhotoVerifiee": 359,
   "vraiePhotoOrigine": 195,
-  "dessin": 1251,
+  "dessin": 1253,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1568,10 +1568,10 @@
   "paris": {
    "nom": "Paris",
    "lieux": 224,
-   "vraiePhoto": 188,
-   "vraiePhotoVerifiee": 188,
+   "vraiePhoto": 186,
+   "vraiePhotoVerifiee": 186,
    "vraiePhotoOrigine": 0,
-   "dessin": 36,
+   "dessin": 38,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -1586,8 +1586,8 @@
     },
     "Places et lieux emblématiques": {
      "lieux": 86,
-     "vraiePhoto": 76,
-     "dessin": 10
+     "vraiePhoto": 74,
+     "dessin": 12
     }
    }
   },

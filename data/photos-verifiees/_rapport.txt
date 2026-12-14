@@ -1,91 +1,253 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 06:26 UTC
-Ce passage : 23 avec vraie photo / 33 sans (sur 56)
+Photos vérifiées des lieux touristiques — 2026-12-14 06:29 UTC
+Ce passage : 186 avec vraie photo / 38 sans (sur 224)
 
-Ajaccio : 23 lieux touristiques avec vraie photo / 33 sans (sur 56)
-   · Plages et baignade : 2 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 3 sans
-   · Monuments et musées : 21 avec vraie photo / 29 sans
-   ✓ plage Saint-François  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322819 → image
-   ✓ plage du Ricanto  [Plages et baignade]  ← Wikimedia Commons (photo à 53 m, nom vérifié)
-   ✗ plage d'Agosta  [Plages et baignade]
-   ✗ place Claude-Érignac  [Places et lieux emblématiques]
-   ✗ port des Cannes  [Places et lieux emblématiques]
-   ✗ Ajaccio Harbour  [Places et lieux emblématiques]
-   ✓ cathédrale Notre-Dame-de-l'Assomption d'Ajaccio  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Assomption d'Ajaccio » → photo principale
-   ✓ Palais Fesch  [Monuments et musées]  ← Monument historique PA00099071 (base Mérimée) → photo libre de Commons
-   ✓ Palais Lantivy  [Monuments et musées]  ← Monument historique PA00099128 (base Mérimée) → photo libre de Commons
-   ✓ Maison de Napoléon Bonaparte  [Monuments et musées]  ← Monument historique PA00099066 (base Mérimée) → photo libre de Commons
-   ✗ Citadelle d'Ajaccio  [Monuments et musées]
-   ✓ Château de la Punta  [Monuments et musées]  ← Monument historique PA00099072 (base Mérimée) → photo libre de Commons
-   ✓ Musée Fesch  [Monuments et musées]  ← Wikimedia Commons (photo à 32 m, nom vérifié)
-   ✗ Hôtel Palace-Cyrnos  [Monuments et musées]
-   ✗ Ancien Lazaret d'Aspretto  [Monuments et musées]
-   ✓ Cathédrale Santa-Maria-Assunta  [Monuments et musées]  ← Monument historique PA00099058 (base Mérimée) → photo libre de Commons
-   ✓ Monument commémoratif de Napoléon Ier  [Monuments et musées]  ← OpenStreetMap (photo du lieu sur Commons)
-   ✗ Église Saint-Antoine  [Monuments et musées]
-   ✗ Baptistère paléochrétien de Saint-Jean  [Monuments et musées]
-   ✓ Église Saint-Roch  [Monuments et musées]  ← Wikimedia Commons (photo à 44 m, nom vérifié)
-   ✓ Église San Rucchellu  [Monuments et musées]  ← Monument historique PA00099069 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Paul et Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q114783331 → image
-   ✓ Oratoire Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00099068 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint-Érasme  [Monuments et musées]  ← Monument historique PA00099061 (base Mérimée) → photo libre de Commons
-   ✓ Église du Sacré-Cœur  [Monuments et musées]  ← OpenStreetMap → Wikidata Q112182879 → image
-   ✓ Église Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q114860208 → image
-   ✓ Tour de Capitello  [Monuments et musées]  ← Monument historique PA00099137 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle des Grecs  [Monuments et musées]  ← Monument historique PA00099059 (base Mérimée) → photo libre de Commons
-   ✗ Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
-   ✗ NapoRama  [Monuments et musées]
-   ✓ Citadelle Miollis  [Monuments et musées]  ← Monument historique PA2A000020 (base Mérimée) → photo libre de Commons
-   ✓ Tour de l'Isolella  [Monuments et musées]  ← Wikimedia Commons (photo à 5 m, nom vérifié)
-   ✗ Église Saint-Pierre-aux-Liens  [Monuments et musées]
-   ✗ Tour de Pelusella  [Monuments et musées]
-   ✗ Square Trottel  [Monuments et musées]
-   ✗ Église Saint-Benoît  [Monuments et musées]
-   ✓ Église Saint-Jean-François Régis  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38641324 → image
-   ✗ Église Sainte-Marie  [Monuments et musées]
-   ✓ Église Saint-Antoine-de-Padoue  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38419253 → image
-   ✗ Kallisté  [Monuments et musées]
-   ✗ Site archéologique  [Monuments et musées]
-   ✗ Espace Diamant  [Monuments et musées]
-   ✗ Statue de Fred Scamaroni  [Monuments et musées]
-   ✗ Chapelle San-Chirgu  [Monuments et musées]
-   ✗ Église Paroissiale Notre-Dame-de-l'Assomption  [Monuments et musées]
-   ✗ Fort de Porticcio  [Monuments et musées]
-   ✗ Rond Point des Médailles Militaires  [Monuments et musées]
-   ✗ L'Arcade  [Monuments et musées]
-   ✗ Tombeau des Bonaparte  [Monuments et musées]
-   ✗ Napoléon Ier en empereur romain  [Monuments et musées]
-   ✗ Archipel  [Monuments et musées]
-   ✗ Monument à Emmanuel Arène  [Monuments et musées]
-   ✗ Théâtre de plein air  [Monuments et musées]
-   ✗ Castello della Moneta  [Monuments et musées]
-   ✗ Tour de Frassu  [Monuments et musées]
-   ✗ Castellu di Gozzi  [Monuments et musées]
+Paris : 186 lieux touristiques avec vraie photo / 38 sans (sur 224)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 0 sans
+   · Places et lieux emblématiques : 74 avec vraie photo / 12 sans
+   · Monuments et musées : 106 avec vraie photo / 26 sans
+   ✓ réservoir de l'hôpital Saint-Louis  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoir de l'hôpital Saint-Louis » → photo principale
+   ✓ eaux de Belleville  [Nature, parcs et points de vue]  ← Monument historique PA75200003 (base Mérimée) → photo libre de Commons
+   ✓ réservoir de Montmartre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoirs de Montmartre » → photo principale
+   ✓ lac du parc de Bercy  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac du parc de Bercy »
+   ✓ réservoir de Montsouris  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoir de Montsouris » → photo principale
+   ✗ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]
+   ✓ place Saint-Gervais  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Gervais (Paris) » → photo principale
+   ✓ place Albert-Memmi  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Albert-Memmi » → photo principale
+   ✓ place Harvey-Milk  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Harvey-Milk » → photo principale
+   ✓ place des Émeutes-de-Stonewall  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Émeutes-de-Stonewall » → photo principale
+   ✗ place du Marché-Saint-Jean  [Places et lieux emblématiques]
+   ✓ place Baudoyer  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Baudoyer » → photo principale
+   ✓ place du Bourg-Tibourg  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Bourg-Tibourg » → photo principale
+   ✓ place Pierre-Kauffmann  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pierre-Kauffmann » → photo principale
+   ✓ place Igor-Stravinsky  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Igor-Stravinsky » → photo principale
+   ✓ place Louis-Aragon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Louis-Aragon » → photo principale
+   ✓ place Marguerite-Porete  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Marguerite-Porete » → photo principale
+   ✓ place Marie-Claude-Vaillant-Couturier-et-Pierre-Villon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Marie-Claude-Vaillant-Couturier-et-Pierre-Villon » → photo principale
+   ✗ place de l'Apport-Paris  [Places et lieux emblématiques]
+   ✓ place du Châtelet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Châtelet » → photo principale
+   ✓ place Ovida-Delect  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Ovida-Delect » → photo principale
+   ✓ place Edmond-Michelet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Edmond-Michelet » → photo principale
+   ✓ place Louis-Lépine  [Places et lieux emblématiques]  ← Wikipédia (en) « Place Louis Lépine » → photo principale
+   ✓ parvis Notre-Dame - place Jean-Paul-II  [Places et lieux emblématiques]  ← Wikipédia (fr) « Parvis Notre-Dame - place Jean-Paul-II » → photo principale
+   ✓ place du Bataillon-Français-de-l'ONU-en-Corée  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Bataillon-Français-de-l'ONU-en-Corée » → photo principale
+   ✓ place Georges-Pompidou  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Georges-Pompidou » → photo principale
+   ✗ place du Chevalier-du-Guet  [Places et lieux emblématiques]
+   ✗ place Gastine  [Places et lieux emblématiques]
+   ✓ place Sainte-Opportune  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sainte-Opportune » → photo principale
+   ✓ parvis des 260 Enfants  [Places et lieux emblématiques]  ← Wikipédia (fr) « Parvis des 260-Enfants » → photo principale
+   ✓ place Joachim-du-Bellay  [Places et lieux emblématiques]  ← Catégorie Commons « Place Joachim-du-Bellay (Paris) »
+   ✗ place du Petit-Pont  [Places et lieux emblématiques]
+   ✓ place Roger-Priou-Valjean  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Roger-Priou-Valjean » → photo principale
+   ✓ square René-Viviani  [Places et lieux emblématiques]  ← Wikipédia (fr) « Square René-Viviani » → photo principale
+   ✓ placette Jacques-Duhamel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jacques-Duhamel » → photo principale
+   ✓ place Marguerite-de-Navarre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Marguerite-de-Navarre » → photo principale
+   ✓ place des Combattantes et Combattants du Sida  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Combattantes-et-Combattants-du-Sida » → photo principale
+   ✗ place Pierre-Emmanuel  [Places et lieux emblématiques]
+   ✓ place Patrice-Chéreau  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Patrice-Chéreau » → photo principale
+   ✓ place Shimon Peres  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Shimon-Peres » → photo principale
+   ✓ place Renée-Vivien  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Renée-Vivien » → photo principale
+   ✓ patio-place Pina-Bausch  [Places et lieux emblématiques]  ← Wikipédia (fr) « Patio Pina-Bausch » → photo principale
+   ✓ place Monique-Antoine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Monique-Antoine » → photo principale
+   ✓ place Saint-Michel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Michel (Paris) » → photo principale
+   ✗ Place de Birague  [Places et lieux emblématiques]
+   ✓ place Dauphine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Dauphine » → photo principale
+   ✗ place des Trois-Maries  [Places et lieux emblématiques]
+   ✓ place Maurice-Quentin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Maurice-Quentin » → photo principale
+   ✓ place Maubert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Maubert » → photo principale
+   ✓ place de Thorigny  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Thorigny » → photo principale
+   ✓ place Saint-André-des-Arts  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-André-des-Arts » → photo principale
+   ✓ place du Marché-Sainte-Catherine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Marché-Sainte-Catherine » → photo principale
+   ✓ place du Pont Neuf - Christo et Jeanne-Claude  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Pont-Neuf-Christo-et-Jeanne-Claude (Paris) »
+   ✓ place de l'École  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'École (Paris) » → photo principale
+   ✓ place Carrée  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Carrée » → photo principale
+   ✓ place René-Cassin  [Places et lieux emblématiques]  ← Catégorie Commons « Place René-Cassin (Paris) »
+   ✓ place Paul et Marcelle Vergara  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Paul-et-Marcelle-Vergara » → photo principale
+   ✓ place de la Rotonde  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Rotonde » → photo principale
+   ✓ place Mohammed-V  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Mohammed-V » → photo principale
+   ✓ place Paul-Painlevé  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Paul-Painlevé (Paris) » → photo principale
+   ✓ place du Louvre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Louvre » → photo principale
+   ✓ place Josette-et-Maurice-Audin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Josette-et-Maurice-Audin » → photo principale
+   ✓ place Marcelin-Berthelot  [Places et lieux emblématiques]  ← Wikidata Q3389966 (à 0 m) → image
+   ✓ place des Vosges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Vosges » → photo principale
+   ✓ place Goldoni  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Goldoni » → photo principale
+   ✓ place du Père-Teilhard-de-Chardin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Père-Teilhard-de-Chardin » → photo principale
+   ✗ place Zao Wou-Ki  [Places et lieux emblématiques]
+   ✓ place Pan Yuliang  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pan-Yuliang » → photo principale
+   ✓ place Theodor-Herzl  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Theodor-Herzl » → photo principale
+   ✓ place Henri-Mondor  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Henri-Mondor » → photo principale
+   ✓ place des Deux-Écus  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Deux-Écus » → photo principale
+   ✓ placette Jacqueline-de-Romilly  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jacqueline-de-Romilly » → photo principale
+   ✓ place Louise-Catherine-Breslau-et-Madeleine-Zillhardt  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Louise-Catherine-Breslau-et-Madeleine-Zillhardt » → photo principale
+   ✗ place de l'Oratoire  [Places et lieux emblématiques]
+   ✗ place de l'Institut  [Places et lieux emblématiques]
+   ✓ place Bernard-Lazare  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Bernard-Lazare » → photo principale
+   ✓ place de l'Abbé-Basset  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Abbé-Basset » → photo principale
+   ✓ place de la Sorbonne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Sorbonne » → photo principale
+   ✓ place du Lieutenant-Henri-Karcher  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Lieutenant-Henri-Karcher (Paris) »
+   ✓ place Sainte-Geneviève  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sainte-Geneviève » → photo principale
+   ✓ place Pierre-Lazareff  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pierre-Lazareff » → photo principale
+   ✓ place Jussieu  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jussieu » → photo principale
+   ✓ place Mahmoud-Darwich  [Places et lieux emblématiques]  ← Catégorie Commons « Place Mahmoud-Darwich (Paris) »
+   ✓ place Nathalie-Lemel  [Places et lieux emblématiques]  ← Catégorie Commons « Place Nathalie-Lemel (Paris) »
+   ✓ place Yves Bonnefoy  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Yves-Bonnefoy » → photo principale
+   ✓ place du Panthéon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Panthéon » → photo principale
+   ✓ place de l'Odéon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Odéon » → photo principale
+   ✓ place d'Acadie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Acadie » → photo principale
+   ✓ place de Valois  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Valois » → photo principale
+   ✓ place Olympe-de-Gouges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Olympe-de-Gouges » → photo principale
+   ✓ Chateau de Sceaux, musée départemental  [Monuments et musées]  ← Catégorie Commons « Musée de l'Île-de-France »
+   ✓ Domaine de Sceaux, Parc et Musée Départementaux  [Nature, parcs et points de vue]  ← Wikidata Q3329858 (à 216 m)
+   ✓ Palais des Glaces  [Monuments et musées]  ← Wikidata Q3361114 (à 259 m)
+   ✓ Palais Garnier  [Monuments et musées]  ← Monument historique PA00089004 (base Mérimée) → photo libre de Commons
+   ✓ Moulin Rouge  [Monuments et musées]  ← Wikimedia Commons (photo à 16 m, nom vérifié)
+   ✓ Palais des Congrès de Paris  [Monuments et musées]  ← Wikidata Q1781591 (à 109 m) → image
+   ✓ Palais des Sports  [Monuments et musées]  ← Wikidata Q2234305 (à 232 m)
+   ✓ Théâtre de la Porte Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Théâtre du Petit-Saint-Martin » → photo principale
+   ✓ Théâtre du Vieux-Colombier  [Monuments et musées]  ← Monument historique PA00088665 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre du Palais-Royal  [Monuments et musées]
+   ✓ Théâtre Fontaine  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Fontaine » → photo principale
+   ✓ Maison de la Poésie  [Monuments et musées]  ← Wikipédia (fr) « Maison de la Poésie » → photo principale
+   ✓ Théâtre du Marais  [Monuments et musées]  ← Wikipédia (fr) « Théâtre du Marais » → photo principale
+   ✓ Musée du Louvre  [Monuments et musées]  ← Wikipédia (fr) « Musée du Louvre » → photo principale
+   ✓ Musée d'Orsay  [Monuments et musées]  ← Wikipédia (en) « Musée d'Orsay » → photo principale
+   ✓ Centre Pompidou  [Monuments et musées]  ← Monument historique ACR0000721 (base Mérimée) → photo libre de Commons
+   ✓ Musée du Quai Branly – Jacques Chirac  [Places et lieux emblématiques]  ← Wikipédia (fr) « Musée du Quai Branly - Jacques-Chirac » → photo principale
+   ✓ Musée de l'Armée (Invalides)  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Armée (Paris) » → photo principale
+   ✓ Petit Palais  [Monuments et musées]  ← Wikidata Q114926439 (à 20 m) → image
+   ✓ Musée de l'Orangerie  [Monuments et musées]  ← Wikipédia (en) « Musée de l'Orangerie » → photo principale
+   ✓ Musée Rodin  [Monuments et musées]  ← Monument historique PJR75000009 (base Mérimée) → photo libre de Commons
+   ✓ Musée Picasso  [Monuments et musées]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
+   ✓ Musée Marmottan Monet  [Monuments et musées]  ← Wikidata Q1327886 (même nom, à 6.2 km du centre) → image
+   ✓ Muséum National d'Histoire Naturelle  [Monuments et musées]  ← Wikidata Q838691 (même nom, à 1.6 km du centre) → image
+   ✓ Musée des Arts et Métiers  [Monuments et musées]  ← Wikipédia (fr) « Musée des Arts et Métiers » → photo principale
+   ✗ Institut du Monde Arabe  [Monuments et musées]
+   ✓ Catacombes de Paris  [Monuments et musées]  ← Wikipédia (fr) « Catacombes de Paris » → photo principale
+   ✓ Musée des Arts Décoratifs  [Monuments et musées]  ← Wikidata Q1319378 (même nom, à 1.5 km du centre) → image
+   ✓ Musée Carnavalet  [Monuments et musées]  ← Wikipédia (fr) « Jardin du musée Carnavalet » → photo principale
+   ✓ Musée Cernuschi  [Monuments et musées]  ← Wikipédia (fr) « Musée Cernuschi » → photo principale
+   ✓ Musée Cognacq-Jay  [Monuments et musées]  ← Catégorie Commons « Musée Cognacq-Jay »
+   ✓ Musée national du Moyen Âge (Cluny)  [Monuments et musées]  ← Wikipédia (fr) « Jardin médiéval du musée de Cluny » → photo principale
+   ✓ Musée Jacquemart-André  [Monuments et musées]  ← Wikipédia (fr) « Musée Jacquemart-André » → photo principale
+   ✓ Musée Guimet  [Monuments et musées]  ← Monument historique PA00086705 (base Mérimée) → photo libre de Commons
+   ✓ Musée de l'Homme  [Monuments et musées]  ← Wikipédia (en) « Musée de l'Homme » → photo principale
+   ✓ Musée national de la Marine  [Monuments et musées]  ← Wikidata Q1286709 (même nom, à 4.8 km du centre) → image
+   ✓ Cité de l'Architecture et du Patrimoine  [Monuments et musées]  ← Wikipédia (fr) « Cité de l'architecture et du patrimoine » → photo principale
+   ✗ Musée Grévin  [Monuments et musées]
+   ✓ Musée de la Musique  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Musique (Paris) » → photo principale
+   ✓ Musée national Gustave Moreau  [Monuments et musées]  ← Monument historique MDI078 (base Mérimée) → photo libre de Commons
+   ✓ Fondation Louis Vuitton  [Monuments et musées]  ← Wikidata Q3075489 (même nom, à 6.9 km du centre) → image
+   ✓ Palais de Tokyo  [Monuments et musées]  ← Monument historique PA75160016 (base Mérimée) → photo libre de Commons
+   ✓ Musée d'Art Moderne de la Ville de Paris  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art moderne de Paris » → photo principale
+   ✓ Musée Bourdelle  [Monuments et musées]  ← Wikipédia (en) « Musée Bourdelle » → photo principale
+   ✓ Musée Maillol  [Monuments et musées]  ← Wikipédia (fr) « Musée Maillol de Paris » → photo principale
+   ✓ Maison de Victor Hugo  [Monuments et musées]  ← Monument historique MDI076 (base Mérimée) → photo libre de Commons
+   ✓ Maison de Balzac  [Monuments et musées]  ← Monument historique MDI079 (base Mérimée) → photo libre de Commons
+   ✓ Musée Nissim de Camondo  [Monuments et musées]  ← Wikipédia (fr) « Musée Nissim-de-Camondo » → photo principale
+   ✗ Cité des Sciences et de l'Industrie  [Monuments et musées]
+   ✗ Palais de la Découverte  [Monuments et musées]
+   ✓ Musée national Eugène Delacroix  [Monuments et musées]  ← Monument historique MDI206 (base Mérimée) → photo libre de Commons
+   ✓ Musée Yves Saint Laurent Paris  [Monuments et musées]  ← Monument historique MDI248 (base Mérimée) → photo libre de Commons
+   ✓ Musée Zadkine  [Monuments et musées]  ← Wikipédia (fr) « Musée Zadkine » → photo principale
+   ✓ Musée de Montmartre  [Monuments et musées]  ← Wikipédia (fr) « Musée de Montmartre » → photo principale
+   ✓ Musée d'Art et d'Histoire du Judaïsme  [Monuments et musées]  ← Wikidata Q977732 (même nom, à 0.5 km du centre) → image
+   ✓ Musée de la Chasse et de la Nature  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Chasse et de la Nature » → photo principale
+   ✓ Musée de la Vie Romantique  [Monuments et musées]  ← Wikipédia (en) « Musée de la Vie romantique » → photo principale
+   ✓ Musée Baccarat  [Monuments et musées]  ← Wikidata Q2992085 (même nom, à 4.5 km du centre) → image
+   ✓ Musée de la Magie  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Magie » → photo principale
+   ✓ Musée Édith Piaf  [Monuments et musées]  ← Wikipédia (fr) « Musée Édith-Piaf » → photo principale
+   ✓ Musée Curie  [Monuments et musées]  ← Monument historique MDI179 (base Mérimée) → photo libre de Commons
+   ✓ Musée Pasteur  [Monuments et musées]  ← Monument historique MDI073 (base Mérimée) → photo libre de Commons
+   ✓ Musée de l'Éventail  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Éventail » → photo principale
+   ✓ Musée du Parfum Fragonard  [Monuments et musées]  ← Wikipédia (fr) « Musée du Parfum (Paris) » → photo principale
+   ✓ Musée en Herbe  [Monuments et musées]  ← Catégorie Commons « Musée en Herbe »
+   ✓ Musée des Égouts de Paris  [Monuments et musées]  ← Wikipédia (fr) « Musée des Égouts (Paris) » → photo principale
+   ✓ Musée du Vin  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vin (Paris) » → photo principale
+   ✓ Mémorial de la Shoah  [Monuments et musées]  ← Monument historique PA00086470 (base Mérimée) → photo libre de Commons
+   ✓ Galerie nationale du Jeu de Paume  [Monuments et musées]  ← Wikipédia (fr) « Jeu de paume (centre d'art) » → photo principale
+   ✓ Maison Européenne de la Photographie  [Monuments et musées]  ← Wikipédia (fr) « Maison européenne de la photographie » → photo principale
+   ✓ Cité nationale de l'histoire de l'immigration  [Monuments et musées]  ← Wikipédia (en) « Cité nationale de l'histoire de l'immigration » → photo principale
+   ✗ Musée des Arts Forains  [Monuments et musées]
+   ✓ Fondation Cartier pour l'Art Contemporain  [Monuments et musées]  ← Wikidata Q1284688 (même nom, à 1.3 km du centre) → image
+   ✓ Tour Jean-sans-Peur  [Monuments et musées]  ← Monument historique PA00086026 (base Mérimée) → photo libre de Commons
+   ✗ Musée Carnavalet — Crypte archéologique Notre-Dame  [Monuments et musées]
+   ✓ Musée Adam Mickiewicz (Bibliothèque Polonaise)  [Monuments et musées]  ← Wikipédia (fr) « Bibliothèque polonaise de Paris » → photo principale
+   ✗ Musée Librairie du Compagnonnage  [Monuments et musées]
+   ✗ Art Ludique — Le Musée  [Monuments et musées]
+   ✓ Bibliothèque-Musée de l'Opéra  [Monuments et musées]  ← Wikipédia (fr) « Bibliothèque-musée de l'Opéra » → photo principale
+   ✓ Espace Dalí  [Monuments et musées]  ← Wikipédia (fr) « Dalí Paris » → photo principale
+   ✓ Fondation Henri Cartier-Bresson  [Monuments et musées]  ← Wikidata Q60964146 (à 143 m) → image
+   ✓ Maison Gainsbourg  [Monuments et musées]  ← Monument historique MDI266 (base Mérimée) → photo libre de Commons
+   ✓ Musée de la Franc-Maçonnerie  [Monuments et musées]  ← Wikidata Q2597719 (même nom, à 2.1 km du centre) → image
+   ✓ Musée du 11 Conti — Monnaie de Paris  [Monuments et musées]  ← Wikidata Q3329933 (à 93 m) → image
+   ✗ Musée de la Sculpture en Plein Air  [Monuments et musées]
+   ✓ Musée national de la Légion d'Honneur  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Légion d'honneur » → photo principale
+   ✓ Musée Clemenceau  [Monuments et musées]  ← Monument historique MDI070 (base Mérimée) → photo libre de Commons
+   ✓ Palais Galliera — Musée de la Mode  [Monuments et musées]  ← Wikimedia Commons (photo à 40 m, nom vérifié)
+   ✓ Pavillon de l'Arsenal  [Monuments et musées]  ← Wikipédia (fr) « Pavillon de l'Arsenal » → photo principale
+   ✓ Musée de l'Ordre de la Libération  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'ordre de la Libération » → photo principale
+   ✓ Galeries Nationales du Grand Palais  [Monuments et musées]  ← Wikipédia (fr) « Galeries nationales du Grand Palais » → photo principale
+   ✓ Musée d'Ennery  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Ennery » → photo principale
+   ✓ Musée de Minéralogie  [Monuments et musées]  ← Wikipédia (fr) « Musée de Minéralogie (Paris) » → photo principale
+   ✓ Musée d'Histoire de la Médecine  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire de la médecine (Paris) » → photo principale
+   ✗ Musée Pierre Cardin  [Monuments et musées]
+   ✓ Musée Adzak  [Monuments et musées]  ← Wikipédia (fr) « Musée Adzak » → photo principale
+   ✓ Musée du Luxembourg  [Monuments et musées]  ← Wikipédia (fr) « Musée du Luxembourg » → photo principale
+   ✓ Cabinet des Médailles (BnF)  [Monuments et musées]  ← Wikipédia (fr) « Département des Monnaies, médailles et antiques de la Bibliothèque nationale de France » → photo principale
+   ✓ Musée des Archives Nationales  [Monuments et musées]  ← Wikipédia (fr) « Musée des Archives nationales » → photo principale
+   ✓ Musée de la Contrefaçon  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Contrefaçon » → photo principale
+   ✓ Musée de la Cinémathèque Française  [Monuments et musées]  ← Monument historique ACR0000697 (base Mérimée) → photo libre de Commons
+   ✓ Musée des Collections Historiques de la Préfecture de Police  [Monuments et musées]  ← Wikidata Q642825 (même nom, à 0.8 km du centre) → image
+   ✓ Musée des Plans-Reliefs  [Monuments et musées]  ← Wikidata Q2915606 (même nom, à 2.9 km du centre) → image
+   ✓ Musée du Barreau de Paris  [Monuments et musées]  ← Wikipédia (fr) « Musée du Barreau de Paris » → photo principale
+   ✓ Musée du Général Leclerc et Musée Jean Moulin  [Monuments et musées]  ← Wikipédia (fr) « Musée du Général Leclerc de Hauteclocque et de la Libération de Paris - musée Jean-Moulin » → photo principale
+   ✓ Musée du Service de Santé des Armées  [Monuments et musées]  ← Wikipédia (fr) « Musée du Service de santé des armées » → photo principale
+   ✗ Musée Édouard Branly  [Monuments et musées]
+   ✓ Mundolingua  [Monuments et musées]  ← Wikipédia (fr) « Mundolingua » → photo principale
+   ✗ Musée d'Art Naïf Max Fourny  [Monuments et musées]
+   ✗ Musée du Fumeur  [Monuments et musées]
+   ✗ Théâtre-Musée des Capucines  [Monuments et musées]
+   ✓ Fondation Custodia  [Monuments et musées]  ← Wikipédia (fr) « Fondation Custodia » → photo principale
+   ✓ Musée de la Poste  [Monuments et musées]  ← Monument historique ACR0001658 (base Mérimée) → photo libre de Commons
+   ✓ Maison d'Auguste Comte  [Monuments et musées]  ← Wikipédia (fr) « Maison d'Auguste Comte » → photo principale
+   ✗ Maison La Roche (Fondation Le Corbusier)  [Monuments et musées]
+   ✓ Musée Bible et Terre Sainte  [Monuments et musées]  ← Wikipédia (fr) « Musée Bible et Terre Sainte » → photo principale
+   ✓ Galerie des Gobelins  [Monuments et musées]  ← Wikipédia (fr) « Villa des Gobelins » → photo principale
+   ✗ Musée d'Art Dentaire Pierre Fauchard  [Monuments et musées]
+   ✗ Musée des Lunettes et Lorgnettes Pierre Marly  [Monuments et musées]
+   ✓ Musée du Service des Objets Trouvés  [Monuments et musées]  ← Wikipédia (en) « Musée du Service des Objets Trouvés » → photo principale
+   ✓ Musée Moissan  [Monuments et musées]  ← Wikidata Q3329289 (même nom, à 1.9 km du centre) → image
+   ✗ Petit Musée de l'Argenterie  [Monuments et musées]
+   ✓ Salle des Traditions de la Garde Républicaine  [Monuments et musées]  ← Wikipédia (fr) « Salle des traditions de la Garde républicaine » → photo principale
+   ✗ Tenniseum  [Monuments et musées]
+   ✗ Siège de l'UNESCO  [Monuments et musées]
+   ✗ Espace Fondation EDF  [Monuments et musées]
+   ✗ Fondation Jean Dubuffet  [Monuments et musées]
+   ✗ Institut Tessin  [Monuments et musées]
+   ✓ Musée Valentin Haüy  [Monuments et musées]  ← Wikipédia (en) « Musée Valentin Haüy » → photo principale
+   ✓ Musée des Moulages Dermatologiques  [Monuments et musées]  ← Wikipédia (fr) « Musée des Moulages (Paris) » → photo principale
+   ✓ Tour Eiffel  [Monuments et musées]  ← Monument historique PA00088801 (base Mérimée) → photo libre de Commons
+   ✗ Arc de Triomphe  [Monuments et musées]
+   ✗ Notre-Dame de Paris  [Monuments et musées]
+   ✓ Musée du Louvre  [Monuments et musées]  ← Wikipédia (fr) « Musée du Louvre » → photo principale
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Centre d'Interprétation de l'Architecture et du Patrimoine (OpenStreetMap seulement, 41.920702,8.739332)
-     ? NapoRama (OpenStreetMap seulement, 41.916721,8.73874)
-     ? Kallisté (OpenStreetMap seulement, 41.928437,8.737774)
-     ? Espace Diamant (OpenStreetMap seulement, 41.917228,8.736427)
-     ? Statue de Fred Scamaroni (OpenStreetMap seulement, 41.915435,8.727304)
-     ? Fort de Porticcio (OpenStreetMap seulement, 41.87615,8.790144)
-     ? Rond Point des Médailles Militaires (OpenStreetMap seulement, 41.926737,8.734752)
-     ? L'Arcade (OpenStreetMap seulement, 41.923187,8.738644)
-     ? Tombeau des Bonaparte (OpenStreetMap seulement, 41.921703,8.738537)
-     ? Napoléon Ier en empereur romain (OpenStreetMap seulement, 41.918849,8.738292)
-     ? Archipel (OpenStreetMap seulement, 41.916373,8.740555)
-     ? Monument à Emmanuel Arène (OpenStreetMap seulement, 41.911694,8.722631)
-     ? Théâtre de plein air (OpenStreetMap seulement, 41.959542,8.667914)
-     ? Castello della Moneta (OpenStreetMap seulement, 41.946236,8.679331)
-     ? Tour de Frassu (OpenStreetMap seulement, 41.885023,8.84168)
-     ? Castellu di Gozzi (OpenStreetMap seulement, 42.005023,8.793974)
-     ? Tour de Pelusella (OpenStreetMap seulement, 41.992747,8.658926)
+     ? Musée des Arts Forains (liste du code, 48.832,2.383)
+     ? Musée Carnavalet — Crypte archéologique Notre-Dame (liste du code, 48.8525,2.3485)
+     ? Musée d'Art Naïf Max Fourny (liste du code, 48.885,2.345)
+     ? Tenniseum (liste du code, 48.847,2.254)
+     ? Siège de l'UNESCO (liste du code, 48.8495,2.3065)
+     ? Espace Fondation EDF (liste du code, 48.8515,2.3245)
+     ? Fondation Jean Dubuffet (liste du code, 48.8465,2.326)
+     ? Arc de Triomphe (fiche ville (code))
+     ? Notre-Dame de Paris (fiche ville (code))
+     ? Art Ludique — Le Musée (liste du code, 48.834,2.3735)
+     ? Institut Tessin (liste du code, 48.8595,2.362)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   datatourisme-liste 1 req · 11.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   commons    3 req · 0.3 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 0.7 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     2 req · 0.3 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   commons    19 req · 0.4 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     17 req · 0.3 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
+   pop        3 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
-   Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
+   Paris : 186 lieux avec vraie photo (mise à jour 2026-12-14)

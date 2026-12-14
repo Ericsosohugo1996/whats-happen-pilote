@@ -16,7 +16,8 @@
    "titre": "Domaine de Sceaux, Parc et Musée Départementaux",
    "lat": 48.775551,
    "lng": 2.302382,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Nature, parcs et points de vue"
   },
   "theatre-paris-10": {
    "file": "Paris FaubTemple-PalaisDesGlaces.JPG",
@@ -31,7 +32,8 @@
    "titre": "Palais des Glaces",
    "lat": 48.871,
    "lng": 2.366,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "theatre-paris-20": {
    "file": "Moulin Rouge facade.jpg",
@@ -45,7 +47,8 @@
    "titre": "Moulin Rouge",
    "lat": 48.884,
    "lng": 2.3325,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "theatre-paris-31": {
    "file": "Palais des Sports de Paris.jpg",
@@ -60,7 +63,8 @@
    "titre": "Palais des Sports",
    "lat": 48.8305,
    "lng": 2.287,
-   "vu": "2026-12-13"
+   "vu": "2026-12-13",
+   "groupe": "Monuments et musées"
   },
   "ess-wd-Q3457718": {
    "file": "Réservoir de l'hôpital Saint-Louis, Paris - East Side 01.jpg",
@@ -77,7 +81,7 @@
    "lat": 48.8742,
    "lng": 2.36972,
    "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
+   "groupe": "Nature, parcs et points de vue"
   },
   "ess-wd-Q3046756": {
    "file": "Regard du Cygne (eaux de Belleville à Paris).JPG",
@@ -92,7 +96,7 @@
    "lat": 48.8714,
    "lng": 2.39139,
    "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
+   "groupe": "Nature, parcs et points de vue"
   },
   "ess-wd-Q21323557": {
    "file": "Réservoir d'eau de Montmartre de 10 000 m3 DSC 0391.JPG",
@@ -108,7 +112,7 @@
    "lat": 48.88624,
    "lng": 2.3423,
    "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
+   "groupe": "Nature, parcs et points de vue"
   },
   "ess-wd-Q109518212": {
    "file": "Parc de Bercy @ Paris (27157595833).jpg",
@@ -123,7 +127,7 @@
    "lat": 48.833782,
    "lng": 2.384584,
    "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
+   "groupe": "Nature, parcs et points de vue"
   },
   "ess-wd-Q3457710": {
    "file": "Réservoirs Montsouris Avenue Reille.JPG",
@@ -139,7 +143,7 @@
    "lat": 48.824722,
    "lng": 2.333333,
    "vu": "2026-12-13",
-   "groupe": "Plages et baignade"
+   "groupe": "Nature, parcs et points de vue"
   },
   "ess-wd-Q3390091": {
    "file": "P1270263 Paris IV place St-Gervais rwk.jpg",
@@ -2431,22 +2435,6 @@
    "vu": "2026-12-13",
    "groupe": "Monuments et musées"
   },
-  "ess-wd-Q22683743": {
-   "file": "Auguste Sebastien Benard - Ancien hôtel du Chevalier du Guet, rue Jean Lantier - Musée Carnavalet.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Auguste_Sebastien_Benard_-_Ancien_h%C3%B4tel_du_Chevalier_du_Guet%2C_rue_Jean_Lantier_-_Mus%C3%A9e_Carnavalet.jpg/960px-Auguste_Sebastien_Benard_-_Ancien_h%C3%B4tel_du_Chevalier_du_Guet%2C_rue_Jean_Lantier_-_Mus%C3%A9e_Carnavalet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Auguste_Sebastien_Benard_-_Ancien_h%C3%B4tel_du_Chevalier_du_Guet,_rue_Jean_Lantier_-_Mus%C3%A9e_Carnavalet.jpg",
-   "auteur": "Auguste-Sébastien Bénard (1810-1873)",
-   "licence": "Public domain",
-   "licenceUrl": "",
-   "how": "Wikipédia (fr) « Place du Chevalier-du-Guet » → photo principale",
-   "wikidata": "Q22683743",
-   "d": 0,
-   "titre": "place du Chevalier-du-Guet",
-   "lat": 48.858472,
-   "lng": 2.346568,
-   "vu": "2026-12-14",
-   "groupe": "Places et lieux emblématiques"
-  },
   "ess-wd-Q3389906": {
    "file": "Paris 75001 Place Joachim-du-Bellay 20170528 newspaper stand.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Paris_75001_Place_Joachim-du-Bellay_20170528_newspaper_stand.jpg/960px-Paris_75001_Place_Joachim-du-Bellay_20170528_newspaper_stand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2459,22 +2447,6 @@
    "titre": "place Joachim-du-Bellay",
    "lat": 48.86062,
    "lng": 2.34801,
-   "vu": "2026-12-14",
-   "groupe": "Places et lieux emblématiques"
-  },
-  "ess-wd-Q21172180": {
-   "file": "PlaceDesTroisMariesMarville.JPG",
-   "u": "https://upload.wikimedia.org/wikipedia/commons/7/74/PlaceDesTroisMariesMarville.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:PlaceDesTroisMariesMarville.JPG",
-   "auteur": "Charles Marville",
-   "licence": "Public domain",
-   "licenceUrl": "",
-   "how": "Wikipédia (fr) « Place des Trois-Maries » → photo principale",
-   "wikidata": "Q21172180",
-   "d": 0,
-   "titre": "place des Trois-Maries",
-   "lat": 48.85867,
-   "lng": 2.34265,
    "vu": "2026-12-14",
    "groupe": "Places et lieux emblématiques"
   },
@@ -2567,21 +2539,6 @@
    "titre": "Musée en Herbe",
    "lat": 48.8625,
    "lng": 2.335,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "musee-paris-64": {
-   "file": "Paris 2014 Musée-librairie du compagnonnage 03.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Paris_2014_Mus%C3%A9e-librairie_du_compagnonnage_03.jpg/960px-Paris_2014_Mus%C3%A9e-librairie_du_compagnonnage_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Paris_2014_Mus%C3%A9e-librairie_du_compagnonnage_03.jpg",
-   "auteur": "Hadonos",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Wikipédia (fr) « Musée-librairie du compagnonnage » → photo principale",
-   "wikidata": "Q3329030",
-   "titre": "Musée Librairie du Compagnonnage",
-   "lat": 48.8535,
-   "lng": 2.3335,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
@@ -2814,21 +2771,6 @@
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
-  "musee-paris-106": {
-   "file": "Morez - Musée de la lunette 10.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Morez_-_Mus%C3%A9e_de_la_lunette_10.JPG/960px-Morez_-_Mus%C3%A9e_de_la_lunette_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Morez_-_Mus%C3%A9e_de_la_lunette_10.JPG",
-   "auteur": "photography taken by Christophe.Finot",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Wikipédia (fr) « Musée Pierre-Marly » → photo principale",
-   "wikidata": "Q3329319",
-   "titre": "Musée des Lunettes et Lorgnettes Pierre Marly",
-   "lat": 48.8655,
-   "lng": 2.3305,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
   "musee-paris-107": {
    "file": "Musée du Service des Objets Trouvés.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Mus%C3%A9e_du_Service_des_Objets_Trouv%C3%A9s.jpg/960px-Mus%C3%A9e_du_Service_des_Objets_Trouv%C3%A9s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2917,6 +2859,34 @@
    "titre": "Musée du Louvre",
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
+  },
+  "musee-paris-99": {
+   "file": "Fondation Custodia - 121 rue de Lille -1.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Fondation_Custodia_-_121_rue_de_Lille_-1.JPG/960px-Fondation_Custodia_-_121_rue_de_Lille_-1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fondation_Custodia_-_121_rue_de_Lille_-1.JPG",
+   "auteur": "MOSSOT",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Wikipédia (fr) « Fondation Custodia » → photo principale",
+   "wikidata": "Q3075420",
+   "titre": "Fondation Custodia",
+   "lat": 48.859,
+   "lng": 2.323,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "place-paris-0": {
+   "file": "Tour Eiffel Wikimedia Commons.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/960px-Tour_Eiffel_Wikimedia_Commons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg",
+   "auteur": "Benh LIEU SONG",
+   "licence": "Public domain",
+   "licenceUrl": "",
+   "how": "Monument historique PA00088801 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00088801",
+   "titre": "Tour Eiffel",
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -2951,7 +2921,13 @@
   "musee-paris-113": "2026-12-14",
   "musee-paris-114": "2026-12-14",
   "place-paris-1": "2026-12-14",
-  "place-paris-2": "2026-12-14"
+  "place-paris-2": "2026-12-14",
+  "ess-wd-Q22683743": "2026-12-14",
+  "ess-wd-Q21172180": "2026-12-14",
+  "musee-paris-64": "2026-12-14",
+  "musee-paris-65": "2026-12-14",
+  "musee-paris-106": "2026-12-14",
+  "musee-paris-115": "2026-12-14"
  },
  "douteux": {
   "musee-paris-59": {
@@ -3003,13 +2979,20 @@
   "place-paris-2": {
    "titre": "Notre-Dame de Paris",
    "source": "fiche ville (code)"
+  },
+  "musee-paris-65": {
+   "titre": "Art Ludique — Le Musée",
+   "source": "liste du code",
+   "lat": 48.834,
+   "lng": 2.3735
+  },
+  "musee-paris-115": {
+   "titre": "Institut Tessin",
+   "source": "liste du code",
+   "lat": 48.8595,
+   "lng": 2.362
   }
  },
- "essais": {
-  "musee-paris-65": 2,
-  "musee-paris-99": 1,
-  "musee-paris-115": 1,
-  "place-paris-0": 1
- },
+ "essais": {},
  "reessaye": "sources-v3b"
 }
