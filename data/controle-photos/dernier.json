@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T06:25:29.888Z",
+ "genere": "2026-12-14T06:28:24.950Z",
  "ok": true,
  "total": {
   "lieux": 1807,
-  "vraiePhoto": 557,
-  "vraiePhotoVerifiee": 362,
+  "vraiePhoto": 556,
+  "vraiePhotoVerifiee": 361,
   "vraiePhotoOrigine": 195,
-  "dessin": 1250,
+  "dessin": 1251,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -66,16 +66,16 @@
   "ajaccio": {
    "nom": "Ajaccio",
    "lieux": 56,
-   "vraiePhoto": 24,
-   "vraiePhotoVerifiee": 24,
+   "vraiePhoto": 23,
+   "vraiePhotoVerifiee": 23,
    "vraiePhotoOrigine": 0,
-   "dessin": 32,
+   "dessin": 33,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 50,
-     "vraiePhoto": 22,
-     "dessin": 28
+     "vraiePhoto": 21,
+     "dessin": 29
     },
     "Plages et baignade": {
      "lieux": 3,
