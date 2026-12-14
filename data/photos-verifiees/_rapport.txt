@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 20:48 UTC
-Ce passage : 132 avec vraie photo / 70 sans (sur 202)
+Photos vérifiées des lieux touristiques — 2026-12-14 20:53 UTC
+Ce passage : 133 avec vraie photo / 69 sans (sur 202)
 
-Caen : 132 lieux touristiques avec vraie photo / 70 sans (sur 202) · 3 photo(s) en double retirée(s)
+Caen : 133 lieux touristiques avec vraie photo / 69 sans (sur 202)
    · Places et lieux emblématiques : 10 avec vraie photo / 3 sans
-   · Monuments et musées : 113 avec vraie photo / 52 sans
+   · Monuments et musées : 114 avec vraie photo / 51 sans
    · Nature, parcs et points de vue : 9 avec vraie photo / 15 sans
    ✓ place Fontette  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Fontette » → photo principale
    ✓ place Saint-Sauveur  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Sauveur (Caen) »
@@ -203,7 +203,7 @@ Caen : 132 lieux touristiques avec vraie photo / 70 sans (sur 202) · 3 photo(s)
    ✓ Mémorial de Caen  [Monuments et musées]  ← Wikipédia (fr) « Mémorial de Caen » → photo principale
    ✓ Musée de Normandie  [Monuments et musées]  ← Wikidata Q3329736 (même nom, à 0.6 km du centre) → image
    ✗ FRAC Normandie Caen  [Monuments et musées]
-   ✗ Musée d'Initiation à la Nature  [Monuments et musées]
+   ✓ Musée d'Initiation à la Nature  [Monuments et musées]  ← Wikidata Q3329687 (même nom, à 0.3 km du centre) → image
    ✗ Château de Caen  [Monuments et musées]
    ✓ Abbaye aux Hommes  [Monuments et musées]  ← Monument historique PA00111124 (base Mérimée) → photo libre de Commons
    ✓ Mémorial de Caen  [Monuments et musées]  ← Wikipédia (fr) « Mémorial de Caen » → photo principale
@@ -212,12 +212,12 @@ Caen : 132 lieux touristiques avec vraie photo / 70 sans (sur 202) · 3 photo(s)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     26 req · 1.1 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   overpass   3 req · 5.5 s · max 15.8 s · 0 délais · 0 erreurs · 0 évitées
-   commons    38 req · 0.3 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 10 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        6 req · 0.4 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 1.7 s · max 11.3 s · 0 délais · 1 erreurs · 0 évitées
+   datatourisme 7 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        3 req · 0.4 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   commons    11 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
    wpfr       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     6 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -227,7 +227,7 @@ Avancement (toutes les villes déjà passées) :
    Toulouse : 228 lieux avec vraie photo (mise à jour 2026-12-14)
    Bordeaux : 188 lieux avec vraie photo (mise à jour 2026-12-14)
    Colmar : 184 lieux avec vraie photo (mise à jour 2026-12-14)
-   Caen : 132 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Caen : 133 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

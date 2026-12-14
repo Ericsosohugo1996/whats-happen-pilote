@@ -2019,20 +2019,6 @@
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
-  "dt-place-639f7b63-a086-3110-af0f-2f9db6eca9a1": {
-   "file": "BelgianWings-Crepon-3.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/BelgianWings-Crepon-3.jpg/960px-BelgianWings-Crepon-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:BelgianWings-Crepon-3.jpg",
-   "auteur": "Dave osm",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Crépon » (fichier au nom du lieu)",
-   "titre": "manoir de crépon",
-   "lat": 49.3162621,
-   "lng": -0.5513648,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-3a85a535-7532-317a-af73-ca775219d0dc": {
    "file": "Sainte-Honorine-du-Fay église.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Sainte-Honorine-du-Fay_%C3%A9glise.jpg/960px-Sainte-Honorine-du-Fay_%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2046,20 +2032,6 @@
    "titre": "Eglise",
    "lat": 49.0775915,
    "lng": -0.4926644,
-   "vu": "2026-12-14",
-   "groupe": "Monuments et musées"
-  },
-  "dt-place-629c660d-e240-3388-b293-01b8bd310f76": {
-   "file": "Clinchamps-sur-Orne, Chapelle nord de l'église au toit à la Philibert de l'Orme.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Clinchamps-sur-Orne%2C_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG/960px-Clinchamps-sur-Orne%2C_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Clinchamps-sur-Orne,_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG",
-   "auteur": "Pimprenel",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Église Notre-Dame de Clinchamps-sur-Orne » (fichier au nom du lieu)",
-   "titre": "Chapelle à la vierge",
-   "lat": 49.0810287,
-   "lng": -0.4042087,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   },
@@ -2086,6 +2058,49 @@
    "how": "Wikipédia (fr) « Mémorial de Caen » → photo principale",
    "wikidata": "Q390677",
    "titre": "Mémorial de Caen",
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-639f7b63-a086-3110-af0f-2f9db6eca9a1": {
+   "file": "BelgianWings-Crepon-3.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/BelgianWings-Crepon-3.jpg/960px-BelgianWings-Crepon-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:BelgianWings-Crepon-3.jpg",
+   "auteur": "Dave osm",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Crépon » (fichier au nom du lieu)",
+   "titre": "manoir de crépon",
+   "lat": 49.3162621,
+   "lng": -0.5513648,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-629c660d-e240-3388-b293-01b8bd310f76": {
+   "file": "Clinchamps-sur-Orne, Chapelle nord de l'église au toit à la Philibert de l'Orme.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Clinchamps-sur-Orne%2C_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG/960px-Clinchamps-sur-Orne%2C_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Clinchamps-sur-Orne,_Chapelle_nord_de_l%27%C3%A9glise_au_toit_%C3%A0_la_Philibert_de_l%27Orme.JPG",
+   "auteur": "Pimprenel",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Catégorie Commons « Église Notre-Dame de Clinchamps-sur-Orne » (fichier au nom du lieu)",
+   "titre": "Chapelle à la vierge",
+   "lat": 49.0810287,
+   "lng": -0.4042087,
+   "vu": "2026-12-14",
+   "groupe": "Monuments et musées"
+  },
+  "musee-caen-4": {
+   "file": "Caen museeinitiationnature.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Caen_museeinitiationnature.jpg/960px-Caen_museeinitiationnature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Caen_museeinitiationnature.jpg",
+   "auteur": "Karldupart",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Wikidata Q3329687 (même nom, à 0.3 km du centre) → image",
+   "wikidata": "Q3329687",
+   "titre": "Musée d'Initiation à la Nature",
+   "lat": 49.19,
+   "lng": -0.348,
    "vu": "2026-12-14",
    "groupe": "Monuments et musées"
   }
@@ -2169,9 +2184,7 @@
    "lng": -0.355
   }
  },
- "essais": {
-  "musee-caen-4": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T20:51:02.083Z",
+ "genere": "2026-12-14T20:55:07.008Z",
  "ok": true,
  "total": {
   "lieux": 11722,
@@ -847,7 +847,7 @@
   "caen": {
    "nom": "Caen",
    "lieux": 202,
-   "aControler": 132,
+   "aControler": 133,
    "vraiePhoto": 64,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 64,
