@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T22:54:04.887Z",
+ "genere": "2026-12-14T23:09:10.399Z",
  "ok": true,
  "total": {
-  "lieux": 11862,
+  "lieux": 11880,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8181,
+  "dessin": 8199,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -170,23 +170,23 @@
   },
   "angers": {
    "nom": "Angers",
-   "lieux": 135,
-   "aControler": 0,
+   "lieux": 153,
+   "aControler": 81,
    "vraiePhoto": 45,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 45,
-   "dessin": 90,
+   "dessin": 108,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 126,
+     "lieux": 134,
      "vraiePhoto": 41,
-     "dessin": 85
+     "dessin": 93
     },
     "Nature, parcs et points de vue": {
-     "lieux": 6,
+     "lieux": 9,
      "vraiePhoto": 3,
-     "dessin": 3
+     "dessin": 6
     },
     "Plages et baignade": {
      "lieux": 2,
@@ -194,9 +194,9 @@
      "dessin": 2
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 8,
      "vraiePhoto": 1,
-     "dessin": 0
+     "dessin": 7
     }
    }
   },

@@ -1,177 +1,178 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 22:40 UTC
-Ce passage : 129 avec vraie photo / 28 sans (sur 157)
+Photos vérifiées des lieux touristiques — 2026-12-14 22:56 UTC
+Ce passage : 81 avec vraie photo / 72 sans (sur 153)
 
-Troyes : 129 lieux touristiques avec vraie photo / 28 sans (sur 157)
-   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
-   · Monuments et musées : 123 avec vraie photo / 22 sans
-   · Nature, parcs et points de vue : 5 avec vraie photo / 5 sans
-   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110619769 → image
-   ✓ Le Palais Fermier  [Monuments et musées]  ← DATAtourisme : fiche « Le Palais Fermier » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint Pierre et Saint Paul  [Monuments et musées]  ← Catégorie Commons « Église de Géraudot » (fichier au nom du lieu)
-   ✗ Le Moulin de Chappes - Gîte familial du moulin  [Monuments et musées]
-   ✗ La Tourelle du Château  [Monuments et musées]
-   ✗ Les Cottages du belvédère - La Canopée  [Nature, parcs et points de vue]
-   ✓ Château de Barberey Saint-Sulpice  [Monuments et musées]  ← DATAtourisme : fiche « Château de Barberey Saint-Sulpice » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Château de Barberey Saint-Sulpice  [Monuments et musées]  ← DATAtourisme : fiche « Château de Barberey Saint-Sulpice » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Parc et Jardin du Château de Barberey Saint-Sulpice  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Sulpice de Barberey-Saint-Sulpice » → photo principale
-   ✗ Les Cottages du Belvédère - Le Goéland  [Nature, parcs et points de vue]
-   ✓ La bulle de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « La bulle de la Cathédrale » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ A l'Ombre de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « A l'Ombre de la Cathédrale » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ L'Ecrin de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « L'Ecrin de la Cathédrale » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Les Anges de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Les Anges de la Cathédrale » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Sainte-Croix  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Croix de Montgueux » → photo principale
-   ✓ Moulin à vent de Dosches  [Monuments et musées]  ← Wikipédia (fr) « Moulin de Dosches » → photo principale
-   ✓ Parking Cathédrale  [Monuments et musées]  ← Catégorie Commons « Buildings in Troyes » (fichier au nom du lieu)
-   ✗ Eglise Saint-Gengoult  [Monuments et musées]
-   ✓ Monument à Robert Galley  [Monuments et musées]  ← DATAtourisme : fiche « Monument à Robert Galley » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✗ Ensemble Paroissial La Chapelle-Saint-Luc  [Monuments et musées]
-   ✗ Moulin d'Eguebaude  [Monuments et musées]
-   ✓ Eglise Saint-Parre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Parre de Saint-Parres-lès-Vaudes » (commune : Saint-Parres-lès-Vaudes)
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
-   ✗ Ecomusée de la Barbuise  [Monuments et musées]
-   ✗ Les Amis de Gutenberg - Imprimerie musée  [Monuments et musées]
-   ✓ Eglise Saint-Jean et Saint-Loup  [Monuments et musées]  ← Monument historique PA00078075 (base Mérimée) → photo libre de Commons
-   ✓ Ancienne Abbaye Saint-Martin-ès-Aires - E.S.A.A  [Monuments et musées]  ← Monument historique PA00078249 (base Mérimée) → photo libre de Commons
-   ✗ Tourisme Nature et Patrimoine – TNP Event  [Monuments et musées]
-   ✓ Musée numérique Micro-Folie  [Monuments et musées]  ← DATAtourisme : fiche « Musée numérique Micro-Folie » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Musée des vieux coqs  [Monuments et musées]  ← DATAtourisme : fiche « Musée des vieux coqs » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Théâtre de Champagne  [Monuments et musées]  ← Monument historique PA00078252 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre de Champagne  [Monuments et musées]  ← Monument historique PA00078252 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de l’Assomption de la Vierge  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de l’Assomption de la Vierge » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✗ Église de Dieu — Temple Évangélique  [Monuments et musées]
-   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q38389361 (à 8 m) → image
-   ✓ Le jardin de l'église  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le jardin de l'église » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Thibault  [Monuments et musées]  ← Monument historique PA00078231 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Joseph  [Monuments et musées]  ← Wikidata Q29549361 (à 36 m) → image
-   ✓ Eglise Saint-Pouange  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pouange » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise protestante unie de France - Eglise réformée de Troyes  [Monuments et musées]  ← DATAtourisme : fiche « Eglise protestante unie de France - Eglise réformée de Troyes » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Léon  [Monuments et musées]  ← Wikidata Q29549719 (à 50 m) → image
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
-   ✗ Église Nativité et de l’Assomption de la Sainte-Vierge  [Monuments et musées]
-   ✓ Eglise Saint-Pierre-aux-Liens  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre-ès-Liens de Laines-aux-Bois »
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin-es-Vignes  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Evangélique - Assemblée de Dieu de Troyes  [Monuments et musées]
-   ✓ Eglise Assomption de la Vierge  [Monuments et musées]  ← Wikidata Q41745749 (à 29 m) → image
-   ✓ Jardin du musée d'Art moderne  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée d'Art moderne de Troyes » → photo principale
-   ✓ Cathédrale Saint-Pierre Saint-Paul  [Monuments et musées]  ← Monument historique PA00078250 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Evangélique La Mission  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Evangélique La Mission » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Pierre Saint-Paul  [Monuments et musées]  ← Monument historique PA00078299 (base Mérimée) → photo libre de Commons
-   ✗ Eglise de la Nativité de la Sainte Vierge  [Monuments et musées]
-   ✓ Musée des Templiers Hugues de Payns  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Templiers Hugues de Payns » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✗ Eglise Annonciation de Lirey  [Monuments et musées]
-   ✓ La Malterie - Musée de la Mémoire chapelaine  [Monuments et musées]  ← DATAtourisme : fiche « La Malterie - Musée de la Mémoire chapelaine » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38629061 (à 51 m) → image
-   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00078257 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Luc  [Monuments et musées]  ← Catégorie Commons « La Chapelle-Saint-Luc »
-   ✓ Cimetière de la Chapelle Saint Luc  [Monuments et musées]  ← DATAtourisme : fiche « Cimetière de la Chapelle Saint Luc » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Rémy  [Monuments et musées]  ← Monument historique PA00078260 (base Mérimée) → photo libre de Commons
-   ✓ Les Bulles du Château de Montabert  [Monuments et musées]  ← DATAtourisme : fiche « Les Bulles du Château de Montabert » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Evangélique - Eglise le Rocher de Troyes  [Monuments et musées]  ← Wikidata Q139585518 (à 36 m) → image
-   ✓ Eglise Sainte-Syre  [Monuments et musées]  ← Wikidata Q29549594 (à 14 m) → image
-   ✓ Eglise Saint-Pantaléon  [Monuments et musées]  ← Monument historique PA00078259 (base Mérimée) → photo libre de Commons
-   ✓ Basilique Saint-Urbain  [Monuments et musées]  ← Monument historique PA00078261 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Moussey » → photo principale
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Jean-Baptiste » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikidata Q38593073 (à 4 m) → image
-   ✓ Eglise Saint-Benoit  [Monuments et musées]  ← Wikidata Q119326487 (à 73 m) → image
-   ✓ Eglise Saint Donat  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Donat » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Barthélémy  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Barthélémy » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Notre-Dame-de-l’Assomption  [Monuments et musées]  ← Monument historique PA00078158 (base Mérimée) → photo libre de Commons
-   ✓ Église paroissiale Saint-Alban  [Monuments et musées]  ← Wikidata Q29549468 (à 19 m) → image
-   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre Dame de l'Assomption » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Benoit  [Monuments et musées]  ← Monument historique PA00078112 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre-ès-liens  [Monuments et musées]  ← Wikidata Q29549584 (à 99 m) → image
-   ✓ Château de Vermoise  [Monuments et musées]  ← Monument historique PA00078225 (base Mérimée) → photo libre de Commons
-   ✗ La Chapelle du Parc  [Nature, parcs et points de vue]
-   ✓ Eglise Saint-Léger  [Monuments et musées]  ← Monument historique PA00078219 (base Mérimée) → photo libre de Commons
-   ✓ Château de Montabert  [Monuments et musées]  ← DATAtourisme : fiche « Château de Montabert » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Château de Montabert  [Monuments et musées]  ← DATAtourisme : fiche « Château de Montabert » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise de l'Assomption de la Vierge  [Monuments et musées]  ← Monument historique PA00078123 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de la Nativité de la Vierge  [Monuments et musées]  ← Monument historique PA00078169 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Vincent de Paul  [Monuments et musées]  ← Wikidata Q41745685 (à 17 m) → image
-   ✗ Église Évangélique Tzigane  [Monuments et musées]
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Sulpice  [Monuments et musées]  ← Monument historique PA00078153 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Monument historique PA00078243 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Aventin  [Monuments et musées]  ← Monument historique PA00078094 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sainte-Madeleine  [Monuments et musées]  ← Monument historique PA00078254 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00078257 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Lyé  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Lyé » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✗ Le Château des Roises  [Monuments et musées]
-   ✓ Eglise Saint Jacques le Majeur  [Monuments et musées]  ← Wikidata Q29549333 (à 33 m) → image
-   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA10000022 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame de la Nativité  [Monuments et musées]  ← Wikidata Q38373886 (à 59 m) → image
-   ✓ Eglise Saint-Laurent  [Monuments et musées]  ← Monument historique PA00078054 (base Mérimée) → photo libre de Commons
-   ✓ Château de Villemereuil  [Monuments et musées]  ← Wikipédia (fr) « Villemereuil » → photo principale
-   ✓ Eglise Notre-Dame-de-la-Purification  [Monuments et musées]  ← Wikidata Q29549284 (à 74 m) → image
-   ✓ Ferme Musée Rustique  [Monuments et musées]  ← DATAtourisme : fiche « Ferme Musée Rustique » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Liébault  [Monuments et musées]  ← Wikidata Q29549442 (à 100 m) → image
-   ✗ Eglise Saint Barthélemy  [Monuments et musées]
-   ✓ Eglise Saint-Sulpice  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sulpice de Barberey-Saint-Sulpice » → photo principale
-   ✓ Musée Le Passé simple  [Monuments et musées]  ← Catégorie Commons « Crésantignes » (fichier au nom du lieu)
-   ✓ Eglise Saint-Julien-de-Brioude  [Monuments et musées]  ← Monument historique PA00078218 (base Mérimée) → photo libre de Commons
-   ✓ Skate Park - La Chapelle Saint Luc  [Monuments et musées]  ← DATAtourisme : fiche « Skate Park - La Chapelle Saint Luc » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Le Parc des Moulins et la Maison des Maraîchers  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Parc des Moulins et la Maison des Maraîchers » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint-Parres  [Monuments et musées]  ← Monument historique PA00078229 (base Mérimée) → photo libre de Commons
-   ✗ Église Évangélique  [Monuments et musées]
-   ✗ Eglise Evangélique  [Monuments et musées]
-   ✓ Eglise Saint-André  [Monuments et musées]  ← Monument historique PA00078154 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Assomption de la Sainte Vierge  [Monuments et musées]  ← Monument historique PA00078294 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de la Conversion de Saint Paul  [Monuments et musées]  ← Catégorie Commons « Église de la Conversion-de-Saint-Paul de Montsuzain » (commune : Montsuzain)
-   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00078257 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre Le Quai – Compagnie les 3 Scènes  [Places et lieux emblématiques]
-   ✓ Théâtre de la Madeleine  [Monuments et musées]  ← Monument historique PA00078254 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre La Madeleine  [Monuments et musées]  ← Monument historique PA00078254 (base Mérimée) → photo libre de Commons
-   ✓ Boulodrome de la Chapelle Saint Luc  [Monuments et musées]  ← DATAtourisme : fiche « Boulodrome de la Chapelle Saint Luc » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Sainte-Maure  [Monuments et musées]  ← Monument historique PA00078226 (base Mérimée) → photo libre de Commons
-   ✗ Château des Roises  [Monuments et musées]
-   ✓ Eglise de la Nativité de Notre Dame  [Monuments et musées]  ← Wikipédia (fr) « Église de la Nativité-de-Notre-Dame du Pavillon-Sainte-Julie » → photo principale
-   ✓ Chapelle Saint Aventin  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Aventin » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00078300 (base Mérimée) → photo libre de Commons
-   ✓ Musée Aubois de l'Histoire de l'Education  [Monuments et musées]  ← DATAtourisme : fiche « Musée Aubois de l'Histoire de l'Education » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise paroissiale de l'Assomption  [Monuments et musées]  ← Wikidata Q41745719 (à 44 m) → image
-   ✓ Église Sainte-Savine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Savine de Sainte-Savine » → photo principale
-   ✓ Eglise Saint-Jean-au-Marché  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-au-Marché de Troyes » → photo principale
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00078122 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre-ès-liens  [Monuments et musées]  ← Wikidata Q29549394 (à 7 m) → image
-   ✓ Eglise Saint-Gilles  [Monuments et musées]  ← Monument historique PA00078161 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame-des-Trévois  [Monuments et musées]  ← Monument historique PA10000012 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Bruno  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Bruno » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Eglise Notre Dame de la Nativité  [Monuments et musées]  ← Wikidata Q29549756 (à 81 m) → image
-   ✓ Annulation : "Partir en livre" au parc des Moulins  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Annulation : "Partir en livre" au parc des Moulins » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Le Chat de la Cathédrale - Bouchon de Champagne  [Monuments et musées]  ← DATAtourisme : fiche « Le Chat de la Cathédrale - Bouchon de Champagne » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Musée d’Art moderne - Collections nationales Pierre et Denise Lévy  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art moderne de Troyes » → photo principale
-   ✓ Muséum d’Histoire naturelle – Abbaye Saint-Loup  [Monuments et musées]  ← DATAtourisme : fiche « Muséum d’Histoire naturelle – Abbaye Saint-Loup » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✓ Musée des Beaux-Arts et d’Archéologie – Abbaye Saint-Loup  [Monuments et musées]  ← Wikipédia (fr) « Polissoirs du musée Saint-Loup » → photo principale
-   ✓ Eglise Saint-André  [Monuments et musées]  ← Monument historique PA00078214 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Nizier  [Monuments et musées]  ← Monument historique PA00078258 (base Mérimée) → photo libre de Commons
-   ✗ Église de Dieu  [Monuments et musées]
-   ✓ Théâtre Coryphée  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Coryphée » à 0 m (Office de Tourisme Troyes la Champagne)
-   ✗ Le Marcel à vélo : le vélo libre-service à assistance électrique - Station Campus / Cathédrale  [Monuments et musées]
-   ✗ Le Marcel à vélo : le vélo libre-service à assistance électrique - Station Parc des Moulins  [Nature, parcs et points de vue]
-   ✗ Le Marcel à vélo : le vélo libre-service à assistance électrique - Station Le Moulinet  [Monuments et musées]
-   ✓ Musées de Troyes  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts et d'Archéologie de Troyes » → photo principale
-   ✓ L’ancien château des Comtes de Champagne  [Monuments et musées]  ← Wikipédia (fr) « Ancien château des comtes de Champagne » → photo principale
-   ✓ L’église Saint-Frobert  [Monuments et musées]  ← Wikidata Q60375834 (à 14 m) → image
-   ✗ Point de Vue  [Nature, parcs et points de vue]
-   ✓ Eglise de L'Invention de la Sainte Croix  [Monuments et musées]  ← Catégorie Commons « Église de l'Exaltation-de-la-Sainte-Croix de Mesnil-Sellières » (fichier au nom du lieu)
-   ✓ Eglise Saint-Pierre-es-Liens  [Monuments et musées]  ← Monument historique PA00078085 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de la Nativité-de-la-Vierge  [Monuments et musées]  ← Wikidata Q29549366 (à 10 m) → image
-   ✓ Chapelle de Courgerenne  [Monuments et musées]  ← Wikidata Q38373784 (à 142 m) → image
-   ✓ Moulin de l'Abbaye de Montieramey  [Monuments et musées]  ← Wikipédia (fr) « Montiéramey » → photo principale
-   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikidata Q37872507 (à 28 m) → image
+Angers : 81 lieux touristiques avec vraie photo / 72 sans (sur 153)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 3 avec vraie photo / 5 sans
+   · Monuments et musées : 72 avec vraie photo / 62 sans
+   · Plages et baignade : 0 avec vraie photo / 2 sans
+   ✓ lac de Maine  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Maine » → photo principale
+   ✗ place de la Paix  [Places et lieux emblématiques]
+   ✗ place La Rochefoucauld-Liancourt  [Places et lieux emblématiques]
+   ✗ place Monprofit  [Places et lieux emblématiques]
+   ✓ place du Ralliement  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
+   ✓ place Saint-Éloi  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Éloi » → photo principale
+   ✗ place du Maréchal Juin  [Places et lieux emblématiques]
+   ✗ place de la Jeunesse  [Places et lieux emblématiques]
+   ✓ parc Balzac  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q141080465 → image
+   ✓ jardin du mail  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin du Mail » → photo principale
+   ✓ pont de la Haute-Chaîne  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Haute-Chaîne » → photo principale
+   ✓ pont de l'Atlantique  [Monuments et musées]  ← Wikipédia (fr) « Pont de l'Atlantique (Angers) » → photo principale
+   ✓ pont Jean-Moulin  [Monuments et musées]  ← Wikipédia (fr) « Pont Jean-Moulin » → photo principale
+   ✓ viaduc de la Maine  [Monuments et musées]  ← Wikipédia (fr) « Viaduc de la Maine » → photo principale
+   ✓ pont de Segré  [Monuments et musées]  ← Wikipédia (fr) « Pont de Segré » → photo principale
+   ✓ pont de Pruniers  [Monuments et musées]  ← Wikipédia (fr) « Pont de Pruniers » → photo principale
+   ✓ pont Dumnacus  [Monuments et musées]  ← Wikipédia (fr) « Pont Dumnacus » → photo principale
+   ✓ fontaine du Pied-Boulet  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Pied-Boulet » → photo principale
+   ✓ Château de Brissac  [Monuments et musées]  ← Wikidata Q119303603 (à 53 m) → image
+   ✗ Visite et Dégustation au Château de Bellevue et ses vins  [Monuments et musées]
+   ✗ Dégustation "Chenin" autour d'une assiette apéritive au Château de Bellevue  [Monuments et musées]
+   ✓ L'Engrenage, moulin de Villevêque  [Monuments et musées]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
+   ✗ Domaine national du Château d'Angers  [Monuments et musées]
+   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikidata Q3277885 (à 43 m) → image
+   ✗ Écomusée de l'Ardoise  [Monuments et musées]
+   ✓ Musée Jean Lurçat et de la Tapisserie contemporaine  [Monuments et musées]  ← Wikipédia (fr) « Musée Jean-Lurçat et de la Tapisserie contemporaine » → photo principale
+   ✓ Eglise Saint-Pierre de Charcé-Saint-Ellier-sur-Aubance  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Charcé » → photo principale
+   ✓ Boule de fort "les amis réunis" Charcé-st-Ellier  [Monuments et musées]  ← Catégorie Commons « Charcé-Saint-Ellier-sur-Aubance » (fichier au nom du lieu)
+   ✓ Eglise Saint Aubin  [Monuments et musées]  ← Wikidata Q38424571 (à 146 m) → image
+   ✓ Eglise Notre Dame de Cheffes  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Cheffes » → photo principale
+   ✗ Chapelle Notre Dame de Saint Sulpice  [Monuments et musées]
+   ✗ Eglise Saint Malo  [Monuments et musées]
+   ✓ Château de Serrant  [Monuments et musées]  ← Monument historique PA00109270 (base Mérimée) → photo libre de Commons
+   ✓ Musée du granit  [Monuments et musées]  ← Catégorie Commons « Bécon-les-Granits » (fichier au nom du lieu)
+   ✗ Atelier-Galerie du Manoir de la Caillère  [Monuments et musées]
+   ✓ Boule de fort la Liberté, à Saint-Melaine-sur-Aubance  [Monuments et musées]  ← Wikidata Q1382920 (à 134 m) → image
+   ✓ Église Saint-Didier - Brain-sur-Longuenée  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Didier de Brain-sur-Longuenée » → photo principale
+   ✓ Eglise de Vauchrétien  [Monuments et musées]  ← Wikidata Q117881279 (à 18 m) → image
+   ✓ Boule de fort l'Union de Chauvigné, à Saint-Rémy-la-Varenne  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Rémy-la-Varenne » (commune : Saint-Rémy-la-Varenne)
+   ✓ Église Saint Martin - Grez-Neuville  [Monuments et musées]  ← Monument historique PA00109132 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Notre-Dame-de-Beaulieu  [Monuments et musées]  ← Monument historique PA00108965 (base Mérimée) → photo libre de Commons
+   ✓ Château de Montsabert  [Monuments et musées]  ← Catégorie Commons « Château de Montsabert » (commune : Coutures (Maine-et-Loire))
+   ✓ Parc du Château de Brissac  [Nature, parcs et points de vue]  ← Wikidata Q46699193 (à 17 m) → image
+   ✗ Boule de fort la Renaissance, à Juigné-sur-Loire  [Monuments et musées]
+   ✓ Eglise Saint-Vincent de Brissac-Quincé  [Monuments et musées]  ← Monument historique PA00108995 (base Mérimée) → photo libre de Commons
+   ✓ Château de la Grandière  [Monuments et musées]  ← Monument historique PA00109131 (base Mérimée) → photo libre de Commons
+   ✓ Boule de fort Léon Legault, à Saint-Jean-de-la-Croix  [Monuments et musées]  ← Monument historique IA49003536 (base Mérimée) → photo libre de Commons
+   ✓ Visite du Château de Serrant pour les enfants  [Monuments et musées]  ← Monument historique PA00109270 (base Mérimée) → photo libre de Commons
+   ✓ Moulin de la Bigottiere  [Monuments et musées]  ← Catégorie Commons « Moulin à vent de la Bigottière » (commune : Mozé-sur-Louet)
+   ✓ boule de fort cercle de la paix, à saint-Jean-des-Mauvrets  [Monuments et musées]  ← Wikipédia (fr) « Saint-Jean-des-Mauvrets » → photo principale
+   ✓ Chapelle Sainte Barbe des Mines et Site des Malecots  [Monuments et musées]  ← Wikipédia (fr) « Site des Malécots » → photo principale
+   ✓ Boule de fort Saint Vincent, à Brissac Loire Aubance  [Monuments et musées]  ← Monument historique PA00108995 (base Mérimée) → photo libre de Commons
+   ✗ Manoir de la Harderie  [Monuments et musées]
+   ✓ Boule de fort Les Amis réunis de Blaison Saint Sulpice  [Monuments et musées]  ← Catégorie Commons « Château de Blaison (Blaison-Gohier) » (fichier au nom du lieu)
+   ✗ Boule de fort Cercle Saint Vincent à Vauchrétien  [Monuments et musées]
+   ✓ Eglise Saint-Aubin de Blaison-Saint-Sulpice  [Monuments et musées]  ← Monument historique PA00108975 (base Mérimée) → photo libre de Commons
+   ✓ Château de la Haute Guerche  [Monuments et musées]  ← Wikipédia (fr) « Château de la Haute-Guerche » → photo principale
+   ✗ Boule de fort en plein air - Société Le Rivage  [Monuments et musées]
+   ✗ Location de vélo au Domaine des Deux Moulins  [Monuments et musées]
+   ✓ Manoir de la Maldemeure  [Monuments et musées]  ← Monument historique PA49000061 (base Mérimée) → photo libre de Commons
+   ✗ Balade à Vélo Entre Vignobles et Patrimoine  [Monuments et musées]
+   ✗ Parcours pêche du Moulin  [Monuments et musées]
+   ✗ Dégustations au Château Princé - Le raisin dans tous ses états  [Monuments et musées]
+   ✗ Les Visites au Château Princé - La balade du raisin  [Monuments et musées]
+   ✗ Chapelle Notre-Dame de Montplacé à Jarzé Villages  [Monuments et musées]
+   ✗ Repas accords mets et vins au Domaine des Deux Moulins  [Monuments et musées]
+   ✗ Boule de fort "L'Union de la Gare"  [Monuments et musées]
+   ✗ Découverte & initiation à la boule de fort avec "L'Union de la Gare"  [Monuments et musées]
+   ✓ Château de Saint-Jean-des-Mauvrets  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Jean-des-Mauvrets » (commune : Saint-Jean-des-Mauvrets)
+   ✓ Église Saint-Pierre - Bécon-les-Granits  [Monuments et musées]  ← Wikidata Q41772557 (à 25 m) → image
+   ✗ Aire de pique-nique de L'Église  [Monuments et musées]
+   ✓ Visite du parc du Château de Montreuil-sur-Loir  [Nature, parcs et points de vue]  ← Wikidata Q65925207 (à 151 m) → image
+   ✗ Chapelle de Maquillé  [Monuments et musées]
+   ✓ Église Saint-Martin - Thorigné-d'Anjou  [Monuments et musées]  ← Monument historique PA00109370 (base Mérimée) → photo libre de Commons
+   ✗ Château à Motte  [Monuments et musées]
+   ✓ Église Saint-Serge  [Monuments et musées]  ← Monument historique PA00108863 (base Mérimée) → photo libre de Commons
+   ✓ Château du Plessis-Bourré  [Monuments et musées]  ← Monument historique PA00109098 (base Mérimée) → photo libre de Commons
+   ✓ Château du Plessis-Macé  [Monuments et musées]  ← Monument historique PA00109231 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle du Champ des Martyrs  [Monuments et musées]  ← Wikidata Q60382444 (à 60 m) → image
+   ✓ Église Saint-Marcel  [Monuments et musées]  ← Monument historique IA49008829 (base Mérimée) → photo libre de Commons
+   ✗ Baignade de l'île du Château  [Plages et baignade]
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00109412 (base Mérimée) → photo libre de Commons
+   ✓ Église de la Trinité  [Monuments et musées]  ← Monument historique PA00108879 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Notre Dame de La Salette  [Monuments et musées]  ← Monument historique IA49003109 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint Blaise et Saint Nicolas de la Daguenière  [Monuments et musées]  ← Monument historique IA49003291 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint Symphorien de Bauné  [Monuments et musées]  ← Monument historique IA49008802 (base Mérimée) → photo libre de Commons
+   ✗ Musée du Génie  [Monuments et musées]
+   ✓ Cathédrale Saint-Maurice  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Maurice d'Angers » → photo principale
+   ✗ Château Musée des Coiffes et des Traditions  [Monuments et musées]
+   ✓ Musée du Bon Pasteur  [Monuments et musées]  ← Wikidata Q38384196 (à 83 m) → image
+   ✓ Abbaye de Bouchemaine  [Monuments et musées]  ← Monument historique PA00108980 (base Mérimée) → photo libre de Commons
+   ✗ Musée des boissons  [Monuments et musées]
+   ✓ Château - Musée de Villevêque  [Monuments et musées]  ← Wikipédia (fr) « Château de Villevêque » → photo principale
+   ✓ Église de Béhuard  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Béhuard » → photo principale
+   ✓ Musée Pincé  [Monuments et musées]  ← Monument historique PA00108892 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre et Saint-Romain  [Monuments et musées]  ← Monument historique PA00109346 (base Mérimée) → photo libre de Commons
+   ✗ Chambres au Château (Château du Breuil)  [Monuments et musées]
+   ✗ Château Soucherie  [Monuments et musées]
+   ✗ Le Prieuré face au château  [Monuments et musées]
+   ✗ Insolite - la Tour du Moulin Géant  [Monuments et musées]
+   ✗ Rochefortaise  [Monuments et musées]
+   ✗ Gite du Moulin de Clabeau  [Monuments et musées]
+   ✗ Manoir de Jouralem  [Monuments et musées]
+   ✗ Chambres d'hôtes - Chambre du Moulin  [Monuments et musées]
+   ✗ Chambres d'Hôtes Chateau Piegue  [Monuments et musées]
+   ✗ Meublé Chateau de l'Eperonniere  [Monuments et musées]
+   ✗ Chambres d'Hôtes Moulin de Gaubourg  [Monuments et musées]
+   ✗ Meuble de Tourisme le Grand Beaumont "Château Rousset"  [Monuments et musées]
+   ✗ Chapelle de la Marsaulaye  [Monuments et musées]
+   ✗ Maison d'Hôtes Clos du Moulin Sainte Catherine  [Monuments et musées]
+   ✗ Meublé de tourisme du Château de la Giraudière - Cottage du Mûrier (2 À 4 Personnes)  [Monuments et musées]
+   ✗ Moulin Géant  [Monuments et musées]
+   ✓ Église Saint-Symphorien  [Monuments et musées]  ← Monument historique PA00108857 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Mathurin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Mathurin de Saint-Mathurin-sur-Loire » → photo principale
+   ✗ Cercle de boule de fort La Bonne Alliance  [Monuments et musées]
+   ✓ Les moulins de Sautré  [Monuments et musées]  ← Wikipédia (fr) « Château de Sautré » → photo principale
+   ✗ Chambres d'Hôtes le Moulin Neuf  [Monuments et musées]
+   ✗ Château le Fresne  [Monuments et musées]
+   ✗ Église Saint-Aubin d'Épiré  [Monuments et musées]
+   ✗ Manoir de Belligan  [Monuments et musées]
+   ✗ Gîte Claudy au Moulin de Gaubourg  [Monuments et musées]
+   ✗ Meublé de Tourisme du Château de la Giraudière - Cottage du Figuier (2 Personnes)  [Monuments et musées]
+   ✗ Gîte au Grez du Moulin  [Monuments et musées]
+   ✗ Gîte du Petit Manoir de la Favaudière  [Monuments et musées]
+   ✗ Grand Gîte Château d'Arts  [Monuments et musées]
+   ✗ Fort Boyard Aventures Angers  [Monuments et musées]
+   ✗ Galerie d'art Carré d'artistes  [Monuments et musées]
+   ✗ Galerie d'art - Harmundi  [Monuments et musées]
+   ✗ Moulin des Grois Chambres d'Hôtes  [Monuments et musées]
+   ✓ Chapelle Saint Julien de la Roche-Foulques  [Monuments et musées]  ← Monument historique PA00109361 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00108985 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Blaise  [Monuments et musées]  ← Monument historique PA00109062 (base Mérimée) → photo libre de Commons
+   ✗ Gîtes du Château Princé  [Monuments et musées]
+   ✗ Gîte cosy style château avec vue sur étang  [Nature, parcs et points de vue]
+   ✗ Gîte du Jardinier - Parc du Château de Montriou  [Nature, parcs et points de vue]
+   ✓ Abbaye du Ronceray  [Monuments et musées]  ← Monument historique PA00108860 (base Mérimée) → photo libre de Commons
+   ✗ Le  Manoir de la Berthière  [Monuments et musées]
+   ✓ Jardin du Musée des Beaux-Arts  [Nature, parcs et points de vue]  ← Wikidata Q3277885 (à 106 m) → image
+   ✗ Pavillon du Château de Voisin  [Monuments et musées]
+   ✗ Belvédère de la Piverdière  [Nature, parcs et points de vue]
+   ✓ Grand Théâtre et place du Ralliement  [Places et lieux emblématiques]  ← Catégorie Commons « Ralliement (Angers Tramway) »
+   ✗ Chambres d'Hôtes Château d'Arts  [Monuments et musées]
+   ✗ Aire de pique-nique - Plage de Rochefort sur Loire  [Plages et baignade]
+   ✓ Eglise Saint Aubin  [Monuments et musées]  ← Monument historique PA00108861 (base Mérimée) → photo libre de Commons
+   ✗ Moulin de Matheflon  [Monuments et musées]
+   ✓ Chapelle de Matheflon Notre Dame de Bonnes Nouvelles  [Monuments et musées]  ← Wikidata Q30528632 (à 23 m) → image
+   ✓ Eglise Saint Germain  [Monuments et musées]  ← Monument historique IA49008765 (base Mérimée) → photo libre de Commons
+   ✗ Parcours pêche du Moulin D'ivray  [Monuments et musées]
+   ✓ Musée des Beaux-Arts d'Angers  [Monuments et musées]  ← Wikidata Q3277885 (même nom, à 1.2 km du centre) → image
+   ✓ Galerie David d'Angers  [Monuments et musées]  ← Wikidata Q3094590 (même nom, à 1.2 km du centre) → image
+   ✓ Musée Jean-Lurçat  [Monuments et musées]  ← Wikipédia (fr) « Musée Jean-Lurçat et de la Tapisserie contemporaine » → photo principale
+   ✓ Musée Pincé  [Monuments et musées]  ← Monument historique IA49000902 (base Mérimée) → photo libre de Commons
+   ✓ Muséum des Sciences Naturelles d'Angers  [Monuments et musées]  ← Wikipédia (fr) « Muséum des sciences naturelles d'Angers » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   16 req · 13.1 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
-   commons    328 req · 0.4 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
-   pop        101 req · 0.6 s · max 6.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 62 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   sparql     273 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 31.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       21 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   13 req · 16.3 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
+   commons    555 req · 0.2 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   pop        91 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 58 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     285 req · 0.2 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 27.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       39 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -187,6 +188,7 @@ Avancement (toutes les villes déjà passées) :
    Charleville-Mézières : 96 lieux avec vraie photo (mise à jour 2026-12-14)
    Chaumont : 132 lieux avec vraie photo (mise à jour 2026-12-14)
    Troyes : 129 lieux avec vraie photo (mise à jour 2026-12-14)
+   Angers : 81 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
