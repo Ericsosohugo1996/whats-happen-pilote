@@ -1,0 +1,61 @@
+{
+ "ram": {
+  "date": "2026-12-13",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "_v": 3,
+ "agen": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "aix": "2026-12-13",
+ "ajaccio": "2026-12-13",
+ "albi": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "mamoudzou": {
+  "date": "2026-12-13",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "paris": {
+  "date": "2026-12-13",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "marseille": {
+  "date": "2026-12-13",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "nice": {
+  "date": "2026-12-13",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ }
+}

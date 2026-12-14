@@ -1,0 +1,3343 @@
+{
+ "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
+ "date": "2026-12-14",
+ "genere": "2026-12-14T11:19:39.349Z",
+ "ok": true,
+ "total": {
+  "lieux": 11529,
+  "vraiePhoto": 3681,
+  "vraiePhotoVerifiee": 339,
+  "vraiePhotoOrigine": 3342,
+  "dessin": 7848,
+  "sansVisuel": 0
+ },
+ "nbAlertes": 0,
+ "alertes": [],
+ "photosVerifieesTestees": 150,
+ "photosCassees": [],
+ "villes": {
+  "agen": {
+   "nom": "Agen",
+   "lieux": 92,
+   "aControler": 0,
+   "vraiePhoto": 28,
+   "vraiePhotoVerifiee": 9,
+   "vraiePhotoOrigine": 19,
+   "dessin": 64,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 86,
+     "vraiePhoto": 27,
+     "dessin": 59
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 1,
+     "dessin": 4
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "aix": {
+   "nom": "Aix-en-Provence",
+   "lieux": 254,
+   "aControler": 6,
+   "vraiePhoto": 64,
+   "vraiePhotoVerifiee": 19,
+   "vraiePhotoOrigine": 45,
+   "dessin": 190,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 237,
+     "vraiePhoto": 60,
+     "dessin": 177
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 10,
+     "vraiePhoto": 0,
+     "dessin": 10
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 7,
+     "vraiePhoto": 4,
+     "dessin": 3
+    }
+   }
+  },
+  "ajaccio": {
+   "nom": "Ajaccio",
+   "lieux": 56,
+   "aControler": 0,
+   "vraiePhoto": 23,
+   "vraiePhotoVerifiee": 23,
+   "vraiePhotoOrigine": 0,
+   "dessin": 33,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 50,
+     "vraiePhoto": 21,
+     "dessin": 29
+    },
+    "Plages et baignade": {
+     "lieux": 3,
+     "vraiePhoto": 2,
+     "dessin": 1
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    }
+   }
+  },
+  "albi": {
+   "nom": "Albi",
+   "lieux": 50,
+   "aControler": 0,
+   "vraiePhoto": 13,
+   "vraiePhotoVerifiee": 3,
+   "vraiePhotoOrigine": 10,
+   "dessin": 37,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 47,
+     "vraiePhoto": 11,
+     "dessin": 36
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 2,
+     "dessin": 1
+    }
+   }
+  },
+  "alencon": {
+   "nom": "Alençon",
+   "lieux": 43,
+   "aControler": 0,
+   "vraiePhoto": 14,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 14,
+   "dessin": 29,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 39,
+     "vraiePhoto": 13,
+     "dessin": 26
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "amiens": {
+   "nom": "Amiens",
+   "lieux": 55,
+   "aControler": 0,
+   "vraiePhoto": 17,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 17,
+   "dessin": 38,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Nature, parcs et points de vue": {
+     "lieux": 7,
+     "vraiePhoto": 1,
+     "dessin": 6
+    },
+    "Monuments et musées": {
+     "lieux": 48,
+     "vraiePhoto": 16,
+     "dessin": 32
+    }
+   }
+  },
+  "angers": {
+   "nom": "Angers",
+   "lieux": 135,
+   "aControler": 0,
+   "vraiePhoto": 45,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 45,
+   "dessin": 90,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 126,
+     "vraiePhoto": 41,
+     "dessin": 85
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 3,
+     "dessin": 3
+    },
+    "Plages et baignade": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "angouleme": {
+   "nom": "Angoulême",
+   "lieux": 108,
+   "aControler": 0,
+   "vraiePhoto": 31,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 31,
+   "dessin": 77,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 106,
+     "vraiePhoto": 30,
+     "dessin": 76
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 1,
+     "dessin": 1
+    }
+   }
+  },
+  "annecy": {
+   "nom": "Annecy",
+   "lieux": 75,
+   "aControler": 0,
+   "vraiePhoto": 36,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 36,
+   "dessin": 39,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 0,
+     "dessin": 5
+    },
+    "Monuments et musées": {
+     "lieux": 69,
+     "vraiePhoto": 36,
+     "dessin": 33
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "annemasse": {
+   "nom": "Annemasse",
+   "lieux": 87,
+   "aControler": 0,
+   "vraiePhoto": 32,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 32,
+   "dessin": 55,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 83,
+     "vraiePhoto": 32,
+     "dessin": 51
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    }
+   }
+  },
+  "antibes": {
+   "nom": "Antibes",
+   "lieux": 30,
+   "aControler": 0,
+   "vraiePhoto": 8,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 8,
+   "dessin": 22,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 29,
+     "vraiePhoto": 7,
+     "dessin": 22
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "arcachon": {
+   "nom": "Arcachon",
+   "lieux": 36,
+   "aControler": 0,
+   "vraiePhoto": 10,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 10,
+   "dessin": 26,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 32,
+     "vraiePhoto": 9,
+     "dessin": 23
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 1,
+     "dessin": 3
+    }
+   }
+  },
+  "arles": {
+   "nom": "Arles",
+   "lieux": 148,
+   "aControler": 0,
+   "vraiePhoto": 37,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 37,
+   "dessin": 111,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 136,
+     "vraiePhoto": 37,
+     "dessin": 99
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 10,
+     "vraiePhoto": 0,
+     "dessin": 10
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    }
+   }
+  },
+  "arras": {
+   "nom": "Arras",
+   "lieux": 133,
+   "aControler": 0,
+   "vraiePhoto": 22,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 22,
+   "dessin": 111,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 121,
+     "vraiePhoto": 17,
+     "dessin": 104
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 11,
+     "vraiePhoto": 5,
+     "dessin": 6
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "auch": {
+   "nom": "Auch",
+   "lieux": 30,
+   "aControler": 0,
+   "vraiePhoto": 7,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 7,
+   "dessin": 23,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 29,
+     "vraiePhoto": 7,
+     "dessin": 22
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "aurillac": {
+   "nom": "Aurillac",
+   "lieux": 40,
+   "aControler": 0,
+   "vraiePhoto": 15,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 15,
+   "dessin": 25,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 38,
+     "vraiePhoto": 15,
+     "dessin": 23
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    }
+   }
+  },
+  "auxerre": {
+   "nom": "Auxerre",
+   "lieux": 32,
+   "aControler": 0,
+   "vraiePhoto": 5,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 5,
+   "dessin": 27,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 31,
+     "vraiePhoto": 5,
+     "dessin": 26
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "avignon": {
+   "nom": "Avignon",
+   "lieux": 252,
+   "aControler": 0,
+   "vraiePhoto": 59,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 59,
+   "dessin": 193,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 236,
+     "vraiePhoto": 54,
+     "dessin": 182
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 12,
+     "vraiePhoto": 4,
+     "dessin": 8
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 4,
+     "vraiePhoto": 1,
+     "dessin": 3
+    }
+   }
+  },
+  "barleduc": {
+   "nom": "Bar-le-Duc",
+   "lieux": 77,
+   "aControler": 0,
+   "vraiePhoto": 23,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 23,
+   "dessin": 54,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 71,
+     "vraiePhoto": 22,
+     "dessin": 49
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 1,
+     "dessin": 5
+    }
+   }
+  },
+  "basseterre": {
+   "nom": "Basse-Terre",
+   "lieux": 55,
+   "aControler": 0,
+   "vraiePhoto": 3,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 3,
+   "dessin": 52,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 50,
+     "vraiePhoto": 3,
+     "dessin": 47
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "bastia": {
+   "nom": "Bastia",
+   "lieux": 66,
+   "aControler": 0,
+   "vraiePhoto": 0,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 0,
+   "dessin": 66,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 64,
+     "vraiePhoto": 0,
+     "dessin": 64
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "bayonne": {
+   "nom": "Bayonne",
+   "lieux": 95,
+   "aControler": 0,
+   "vraiePhoto": 45,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 45,
+   "dessin": 50,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 90,
+     "vraiePhoto": 43,
+     "dessin": 47
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    },
+    "Plages et baignade": {
+     "lieux": 2,
+     "vraiePhoto": 1,
+     "dessin": 1
+    }
+   }
+  },
+  "beaune": {
+   "nom": "Beaune",
+   "lieux": 124,
+   "aControler": 0,
+   "vraiePhoto": 30,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 30,
+   "dessin": 94,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 121,
+     "vraiePhoto": 29,
+     "dessin": 92
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "beauvais": {
+   "nom": "Beauvais",
+   "lieux": 32,
+   "aControler": 0,
+   "vraiePhoto": 6,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 6,
+   "dessin": 26,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 32,
+     "vraiePhoto": 6,
+     "dessin": 26
+    }
+   }
+  },
+  "belfort": {
+   "nom": "Belfort",
+   "lieux": 81,
+   "aControler": 0,
+   "vraiePhoto": 18,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 18,
+   "dessin": 63,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 73,
+     "vraiePhoto": 16,
+     "dessin": 57
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 8,
+     "vraiePhoto": 2,
+     "dessin": 6
+    }
+   }
+  },
+  "besancon": {
+   "nom": "Besançon",
+   "lieux": 65,
+   "aControler": 0,
+   "vraiePhoto": 31,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 31,
+   "dessin": 34,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 57,
+     "vraiePhoto": 29,
+     "dessin": 28
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 8,
+     "vraiePhoto": 2,
+     "dessin": 6
+    }
+   }
+  },
+  "beziers": {
+   "nom": "Béziers",
+   "lieux": 147,
+   "aControler": 0,
+   "vraiePhoto": 17,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 17,
+   "dessin": 130,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 140,
+     "vraiePhoto": 16,
+     "dessin": 124
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 1,
+     "dessin": 5
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "blois": {
+   "nom": "Blois",
+   "lieux": 56,
+   "aControler": 0,
+   "vraiePhoto": 18,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 18,
+   "dessin": 38,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    },
+    "Monuments et musées": {
+     "lieux": 52,
+     "vraiePhoto": 18,
+     "dessin": 34
+    }
+   }
+  },
+  "bobigny": {
+   "nom": "Bobigny",
+   "lieux": 57,
+   "aControler": 0,
+   "vraiePhoto": 34,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 34,
+   "dessin": 23,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 54,
+     "vraiePhoto": 32,
+     "dessin": 22
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 2,
+     "dessin": 0
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "bordeaux": {
+   "nom": "Bordeaux",
+   "lieux": 189,
+   "aControler": 0,
+   "vraiePhoto": 72,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 72,
+   "dessin": 117,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 184,
+     "vraiePhoto": 70,
+     "dessin": 114
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 1,
+     "dessin": 3
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "boulognesurmer": {
+   "nom": "Boulogne-sur-Mer",
+   "lieux": 142,
+   "aControler": 0,
+   "vraiePhoto": 15,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 15,
+   "dessin": 127,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 136,
+     "vraiePhoto": 15,
+     "dessin": 121
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 0,
+     "dessin": 6
+    }
+   }
+  },
+  "bourgenbresse": {
+   "nom": "Bourg-en-Bresse",
+   "lieux": 43,
+   "aControler": 0,
+   "vraiePhoto": 16,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 16,
+   "dessin": 27,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 38,
+     "vraiePhoto": 16,
+     "dessin": 22
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 0,
+     "dessin": 5
+    }
+   }
+  },
+  "bourges": {
+   "nom": "Bourges",
+   "lieux": 36,
+   "aControler": 0,
+   "vraiePhoto": 6,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 6,
+   "dessin": 30,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 31,
+     "vraiePhoto": 6,
+     "dessin": 25
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    }
+   }
+  },
+  "brest": {
+   "nom": "Brest",
+   "lieux": 43,
+   "aControler": 0,
+   "vraiePhoto": 4,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 4,
+   "dessin": 39,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 41,
+     "vraiePhoto": 4,
+     "dessin": 37
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    }
+   }
+  },
+  "caen": {
+   "nom": "Caen",
+   "lieux": 181,
+   "aControler": 0,
+   "vraiePhoto": 64,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 64,
+   "dessin": 117,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 163,
+     "vraiePhoto": 63,
+     "dessin": 100
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 18,
+     "vraiePhoto": 1,
+     "dessin": 17
+    }
+   }
+  },
+  "cahors": {
+   "nom": "Cahors",
+   "lieux": 124,
+   "aControler": 0,
+   "vraiePhoto": 33,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 33,
+   "dessin": 91,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 113,
+     "vraiePhoto": 29,
+     "dessin": 84
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 10,
+     "vraiePhoto": 3,
+     "dessin": 7
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "calais": {
+   "nom": "Calais",
+   "lieux": 33,
+   "aControler": 0,
+   "vraiePhoto": 9,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 9,
+   "dessin": 24,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 33,
+     "vraiePhoto": 9,
+     "dessin": 24
+    }
+   }
+  },
+  "cannes": {
+   "nom": "Cannes",
+   "lieux": 105,
+   "aControler": 0,
+   "vraiePhoto": 3,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 3,
+   "dessin": 102,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 103,
+     "vraiePhoto": 2,
+     "dessin": 101
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "carcassonne": {
+   "nom": "Carcassonne",
+   "lieux": 69,
+   "aControler": 0,
+   "vraiePhoto": 16,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 16,
+   "dessin": 53,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 63,
+     "vraiePhoto": 14,
+     "dessin": 49
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 2,
+     "dessin": 4
+    }
+   }
+  },
+  "cayenne": {
+   "nom": "Cayenne",
+   "lieux": 38,
+   "aControler": 0,
+   "vraiePhoto": 0,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 0,
+   "dessin": 38,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 35,
+     "vraiePhoto": 0,
+     "dessin": 35
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    }
+   }
+  },
+  "cergy": {
+   "nom": "Cergy",
+   "lieux": 76,
+   "aControler": 0,
+   "vraiePhoto": 35,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 35,
+   "dessin": 41,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 71,
+     "vraiePhoto": 32,
+     "dessin": 39
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 3,
+     "dessin": 2
+    }
+   }
+  },
+  "chalons": {
+   "nom": "Châlons-en-Champagne",
+   "lieux": 22,
+   "aControler": 0,
+   "vraiePhoto": 14,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 14,
+   "dessin": 8,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 20,
+     "vraiePhoto": 13,
+     "dessin": 7
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 1,
+     "dessin": 1
+    }
+   }
+  },
+  "chalonsursaone": {
+   "nom": "Chalon-sur-Saône",
+   "lieux": 143,
+   "aControler": 0,
+   "vraiePhoto": 48,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 48,
+   "dessin": 95,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 140,
+     "vraiePhoto": 47,
+     "dessin": 93
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "chambery": {
+   "nom": "Chambéry",
+   "lieux": 78,
+   "aControler": 0,
+   "vraiePhoto": 20,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 20,
+   "dessin": 58,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 66,
+     "vraiePhoto": 16,
+     "dessin": 50
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 11,
+     "vraiePhoto": 4,
+     "dessin": 7
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "charleville": {
+   "nom": "Charleville-Mézières",
+   "lieux": 159,
+   "aControler": 0,
+   "vraiePhoto": 48,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 48,
+   "dessin": 111,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 147,
+     "vraiePhoto": 47,
+     "dessin": 100
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 12,
+     "vraiePhoto": 1,
+     "dessin": 11
+    }
+   }
+  },
+  "chartres": {
+   "nom": "Chartres",
+   "lieux": 28,
+   "aControler": 0,
+   "vraiePhoto": 5,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 5,
+   "dessin": 23,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 27,
+     "vraiePhoto": 5,
+     "dessin": 22
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "chateauroux": {
+   "nom": "Châteauroux",
+   "lieux": 48,
+   "aControler": 0,
+   "vraiePhoto": 9,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 9,
+   "dessin": 39,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 45,
+     "vraiePhoto": 8,
+     "dessin": 37
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "chaumont": {
+   "nom": "Chaumont",
+   "lieux": 156,
+   "aControler": 0,
+   "vraiePhoto": 37,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 37,
+   "dessin": 119,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 153,
+     "vraiePhoto": 36,
+     "dessin": 117
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "cherbourg": {
+   "nom": "Cherbourg-en-Cotentin",
+   "lieux": 40,
+   "aControler": 0,
+   "vraiePhoto": 13,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 13,
+   "dessin": 27,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 34,
+     "vraiePhoto": 10,
+     "dessin": 24
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 3,
+     "dessin": 3
+    }
+   }
+  },
+  "clermont": {
+   "nom": "Clermont-Ferrand",
+   "lieux": 72,
+   "aControler": 0,
+   "vraiePhoto": 29,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 29,
+   "dessin": 43,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Monuments et musées": {
+     "lieux": 65,
+     "vraiePhoto": 29,
+     "dessin": 36
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 5,
+     "vraiePhoto": 0,
+     "dessin": 5
+    }
+   }
+  },
+  "colmar": {
+   "nom": "Colmar",
+   "lieux": 215,
+   "aControler": 0,
+   "vraiePhoto": 92,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 92,
+   "dessin": 123,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 204,
+     "vraiePhoto": 88,
+     "dessin": 116
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 10,
+     "vraiePhoto": 3,
+     "dessin": 7
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "compiegne": {
+   "nom": "Compiègne",
+   "lieux": 40,
+   "aControler": 0,
+   "vraiePhoto": 13,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 13,
+   "dessin": 27,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 3,
+     "dessin": 3
+    },
+    "Monuments et musées": {
+     "lieux": 34,
+     "vraiePhoto": 10,
+     "dessin": 24
+    }
+   }
+  },
+  "creteil": {
+   "nom": "Créteil",
+   "lieux": 73,
+   "aControler": 0,
+   "vraiePhoto": 47,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 47,
+   "dessin": 26,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 66,
+     "vraiePhoto": 43,
+     "dessin": 23
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 4,
+     "dessin": 2
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "deauville": {
+   "nom": "Deauville",
+   "lieux": 91,
+   "aControler": 0,
+   "vraiePhoto": 28,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 28,
+   "dessin": 63,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 84,
+     "vraiePhoto": 26,
+     "dessin": 58
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 2,
+     "dessin": 4
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "dieppe": {
+   "nom": "Dieppe",
+   "lieux": 37,
+   "aControler": 0,
+   "vraiePhoto": 16,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 16,
+   "dessin": 21,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 35,
+     "vraiePhoto": 15,
+     "dessin": 20
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 1,
+     "dessin": 1
+    }
+   }
+  },
+  "digne": {
+   "nom": "Digne-les-Bains",
+   "lieux": 23,
+   "aControler": 0,
+   "vraiePhoto": 3,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 3,
+   "dessin": 20,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 23,
+     "vraiePhoto": 3,
+     "dessin": 20
+    }
+   }
+  },
+  "dijon": {
+   "nom": "Dijon",
+   "lieux": 78,
+   "aControler": 0,
+   "vraiePhoto": 38,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 38,
+   "dessin": 40,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 72,
+     "vraiePhoto": 34,
+     "dessin": 38
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 4,
+     "dessin": 1
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "drag": {
+   "nom": "Draguignan",
+   "lieux": 101,
+   "aControler": 0,
+   "vraiePhoto": 12,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 12,
+   "dessin": 89,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 98,
+     "vraiePhoto": 11,
+     "dessin": 87
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "dunkerque": {
+   "nom": "Dunkerque",
+   "lieux": 26,
+   "aControler": 0,
+   "vraiePhoto": 10,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 10,
+   "dessin": 16,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 24,
+     "vraiePhoto": 8,
+     "dessin": 16
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 2,
+     "dessin": 0
+    }
+   }
+  },
+  "epernay": {
+   "nom": "Épernay",
+   "lieux": 42,
+   "aControler": 0,
+   "vraiePhoto": 9,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 9,
+   "dessin": 33,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 36,
+     "vraiePhoto": 6,
+     "dessin": 30
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 3,
+     "dessin": 3
+    }
+   }
+  },
+  "epinal": {
+   "nom": "Épinal",
+   "lieux": 39,
+   "aControler": 0,
+   "vraiePhoto": 12,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 12,
+   "dessin": 27,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 33,
+     "vraiePhoto": 12,
+     "dessin": 21
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 0,
+     "dessin": 6
+    }
+   }
+  },
+  "evreux": {
+   "nom": "Évreux",
+   "lieux": 18,
+   "aControler": 0,
+   "vraiePhoto": 4,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 4,
+   "dessin": 14,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 18,
+     "vraiePhoto": 4,
+     "dessin": 14
+    }
+   }
+  },
+  "evry": {
+   "nom": "Évry-Courcouronnes",
+   "lieux": 43,
+   "aControler": 0,
+   "vraiePhoto": 29,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 29,
+   "dessin": 14,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 39,
+     "vraiePhoto": 26,
+     "dessin": 13
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 3,
+     "dessin": 1
+    }
+   }
+  },
+  "foix": {
+   "nom": "Foix",
+   "lieux": 27,
+   "aControler": 0,
+   "vraiePhoto": 12,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 12,
+   "dessin": 15,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 25,
+     "vraiePhoto": 10,
+     "dessin": 15
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 2,
+     "dessin": 0
+    }
+   }
+  },
+  "fortdefrance": {
+   "nom": "Fort-de-France",
+   "lieux": 18,
+   "aControler": 0,
+   "vraiePhoto": 4,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 4,
+   "dessin": 14,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 17,
+     "vraiePhoto": 4,
+     "dessin": 13
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "gap": {
+   "nom": "Gap",
+   "lieux": 19,
+   "aControler": 0,
+   "vraiePhoto": 4,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 4,
+   "dessin": 15,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 18,
+     "vraiePhoto": 4,
+     "dessin": 14
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "grenoble": {
+   "nom": "Grenoble",
+   "lieux": 133,
+   "aControler": 0,
+   "vraiePhoto": 48,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 48,
+   "dessin": 85,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 121,
+     "vraiePhoto": 46,
+     "dessin": 75
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 11,
+     "vraiePhoto": 2,
+     "dessin": 9
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "gueret": {
+   "nom": "Guéret",
+   "lieux": 58,
+   "aControler": 0,
+   "vraiePhoto": 24,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 24,
+   "dessin": 34,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 54,
+     "vraiePhoto": 24,
+     "dessin": 30
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "hyeres": {
+   "nom": "Hyères",
+   "lieux": 81,
+   "aControler": 0,
+   "vraiePhoto": 8,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 8,
+   "dessin": 73,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 77,
+     "vraiePhoto": 8,
+     "dessin": 69
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    }
+   }
+  },
+  "laon": {
+   "nom": "Laon",
+   "lieux": 28,
+   "aControler": 0,
+   "vraiePhoto": 10,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 10,
+   "dessin": 18,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 26,
+     "vraiePhoto": 9,
+     "dessin": 17
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 1,
+     "dessin": 1
+    }
+   }
+  },
+  "laroche": {
+   "nom": "La Roche-sur-Yon",
+   "lieux": 41,
+   "aControler": 0,
+   "vraiePhoto": 5,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 5,
+   "dessin": 36,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 36,
+     "vraiePhoto": 5,
+     "dessin": 31
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "larochelle": {
+   "nom": "La Rochelle",
+   "lieux": 43,
+   "aControler": 0,
+   "vraiePhoto": 12,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 12,
+   "dessin": 31,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 43,
+     "vraiePhoto": 12,
+     "dessin": 31
+    }
+   }
+  },
+  "laval": {
+   "nom": "Laval",
+   "lieux": 42,
+   "aControler": 0,
+   "vraiePhoto": 16,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 16,
+   "dessin": 26,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 41,
+     "vraiePhoto": 16,
+     "dessin": 25
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "lcv": {
+   "nom": "La Croix-Valmer",
+   "lieux": 32,
+   "aControler": 0,
+   "vraiePhoto": 4,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 4,
+   "dessin": 28,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 29,
+     "vraiePhoto": 4,
+     "dessin": 25
+    },
+    "Plages et baignade": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "lemans": {
+   "nom": "Le Mans",
+   "lieux": 107,
+   "aControler": 0,
+   "vraiePhoto": 36,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 36,
+   "dessin": 71,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 103,
+     "vraiePhoto": 35,
+     "dessin": 68
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 1,
+     "dessin": 3
+    }
+   }
+  },
+  "lepuy": {
+   "nom": "Le Puy-en-Velay",
+   "lieux": 63,
+   "aControler": 0,
+   "vraiePhoto": 26,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 26,
+   "dessin": 37,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 60,
+     "vraiePhoto": 26,
+     "dessin": 34
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    }
+   }
+  },
+  "lille": {
+   "nom": "Lille",
+   "lieux": 53,
+   "aControler": 0,
+   "vraiePhoto": 22,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 22,
+   "dessin": 31,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 49,
+     "vraiePhoto": 21,
+     "dessin": 28
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 1,
+     "dessin": 3
+    }
+   }
+  },
+  "limoges": {
+   "nom": "Limoges",
+   "lieux": 103,
+   "aControler": 0,
+   "vraiePhoto": 42,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 42,
+   "dessin": 61,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 93,
+     "vraiePhoto": 39,
+     "dessin": 54
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 10,
+     "vraiePhoto": 3,
+     "dessin": 7
+    }
+   }
+  },
+  "lons": {
+   "nom": "Lons-le-Saunier",
+   "lieux": 87,
+   "aControler": 0,
+   "vraiePhoto": 26,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 26,
+   "dessin": 61,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 71,
+     "vraiePhoto": 23,
+     "dessin": 48
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 16,
+     "vraiePhoto": 3,
+     "dessin": 13
+    }
+   }
+  },
+  "lorient": {
+   "nom": "Lorient",
+   "lieux": 25,
+   "aControler": 0,
+   "vraiePhoto": 5,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 5,
+   "dessin": 20,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 23,
+     "vraiePhoto": 5,
+     "dessin": 18
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    }
+   }
+  },
+  "lyon": {
+   "nom": "Lyon",
+   "lieux": 150,
+   "aControler": 0,
+   "vraiePhoto": 52,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 52,
+   "dessin": 98,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 140,
+     "vraiePhoto": 49,
+     "dessin": 91
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 10,
+     "vraiePhoto": 3,
+     "dessin": 7
+    }
+   }
+  },
+  "macon": {
+   "nom": "Mâcon",
+   "lieux": 176,
+   "aControler": 0,
+   "vraiePhoto": 72,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 72,
+   "dessin": 104,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 172,
+     "vraiePhoto": 72,
+     "dessin": 100
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    }
+   }
+  },
+  "mamoudzou": {
+   "nom": "Mamoudzou",
+   "lieux": 22,
+   "aControler": 0,
+   "vraiePhoto": 7,
+   "vraiePhotoVerifiee": 7,
+   "vraiePhotoOrigine": 0,
+   "dessin": 15,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 10,
+     "vraiePhoto": 4,
+     "dessin": 6
+    },
+    "Plages et baignade": {
+     "lieux": 11,
+     "vraiePhoto": 2,
+     "dessin": 9
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "marseille": {
+   "nom": "Marseille",
+   "lieux": 340,
+   "aControler": 183,
+   "vraiePhoto": 107,
+   "vraiePhotoVerifiee": 39,
+   "vraiePhotoOrigine": 68,
+   "dessin": 233,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 235,
+     "vraiePhoto": 79,
+     "dessin": 156
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 11,
+     "vraiePhoto": 1,
+     "dessin": 10
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 90,
+     "vraiePhoto": 25,
+     "dessin": 65
+    },
+    "Plages et baignade": {
+     "lieux": 4,
+     "vraiePhoto": 2,
+     "dessin": 2
+    }
+   }
+  },
+  "mart": {
+   "nom": "Martigues",
+   "lieux": 107,
+   "aControler": 0,
+   "vraiePhoto": 17,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 17,
+   "dessin": 90,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 101,
+     "vraiePhoto": 17,
+     "dessin": 84
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "melun": {
+   "nom": "Melun",
+   "lieux": 39,
+   "aControler": 0,
+   "vraiePhoto": 24,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 24,
+   "dessin": 15,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 36,
+     "vraiePhoto": 22,
+     "dessin": 14
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 2,
+     "dessin": 1
+    }
+   }
+  },
+  "mende": {
+   "nom": "Mende",
+   "lieux": 67,
+   "aControler": 0,
+   "vraiePhoto": 22,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 22,
+   "dessin": 45,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 64,
+     "vraiePhoto": 22,
+     "dessin": 42
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "metz": {
+   "nom": "Metz",
+   "lieux": 133,
+   "aControler": 0,
+   "vraiePhoto": 40,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 40,
+   "dessin": 93,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 129,
+     "vraiePhoto": 38,
+     "dessin": 91
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 2,
+     "dessin": 1
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "montauban": {
+   "nom": "Montauban",
+   "lieux": 59,
+   "aControler": 0,
+   "vraiePhoto": 1,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 1,
+   "dessin": 58,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 57,
+     "vraiePhoto": 1,
+     "dessin": 56
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "montdemarsan": {
+   "nom": "Mont-de-Marsan",
+   "lieux": 70,
+   "aControler": 0,
+   "vraiePhoto": 33,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 33,
+   "dessin": 37,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 68,
+     "vraiePhoto": 31,
+     "dessin": 37
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 2,
+     "dessin": 0
+    }
+   }
+  },
+  "montgeron": {
+   "nom": "Montgeron",
+   "lieux": 15,
+   "aControler": 0,
+   "vraiePhoto": 8,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 8,
+   "dessin": 7,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 14,
+     "vraiePhoto": 7,
+     "dessin": 7
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "montpellier": {
+   "nom": "Montpellier",
+   "lieux": 83,
+   "aControler": 0,
+   "vraiePhoto": 28,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 28,
+   "dessin": 55,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 81,
+     "vraiePhoto": 27,
+     "dessin": 54
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "moug": {
+   "nom": "Mougins",
+   "lieux": 48,
+   "aControler": 0,
+   "vraiePhoto": 13,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 13,
+   "dessin": 35,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 41,
+     "vraiePhoto": 10,
+     "dessin": 31
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 7,
+     "vraiePhoto": 3,
+     "dessin": 4
+    }
+   }
+  },
+  "moulins": {
+   "nom": "Moulins",
+   "lieux": 112,
+   "aControler": 0,
+   "vraiePhoto": 24,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 24,
+   "dessin": 88,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 108,
+     "vraiePhoto": 23,
+     "dessin": 85
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 2,
+     "vraiePhoto": 1,
+     "dessin": 1
+    }
+   }
+  },
+  "mulhouse": {
+   "nom": "Mulhouse",
+   "lieux": 133,
+   "aControler": 0,
+   "vraiePhoto": 34,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 34,
+   "dessin": 99,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 130,
+     "vraiePhoto": 34,
+     "dessin": 96
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    }
+   }
+  },
+  "nancy": {
+   "nom": "Nancy",
+   "lieux": 92,
+   "aControler": 0,
+   "vraiePhoto": 41,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 41,
+   "dessin": 51,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 66,
+     "vraiePhoto": 34,
+     "dessin": 32
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 26,
+     "vraiePhoto": 7,
+     "dessin": 19
+    }
+   }
+  },
+  "nanterre": {
+   "nom": "Nanterre",
+   "lieux": 99,
+   "aControler": 0,
+   "vraiePhoto": 65,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 65,
+   "dessin": 34,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 92,
+     "vraiePhoto": 60,
+     "dessin": 32
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 7,
+     "vraiePhoto": 5,
+     "dessin": 2
+    }
+   }
+  },
+  "nantes": {
+   "nom": "Nantes",
+   "lieux": 96,
+   "aControler": 0,
+   "vraiePhoto": 21,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 21,
+   "dessin": 75,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 85,
+     "vraiePhoto": 20,
+     "dessin": 65
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 11,
+     "vraiePhoto": 1,
+     "dessin": 10
+    }
+   }
+  },
+  "nevers": {
+   "nom": "Nevers",
+   "lieux": 54,
+   "aControler": 0,
+   "vraiePhoto": 12,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 12,
+   "dessin": 42,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 50,
+     "vraiePhoto": 12,
+     "dessin": 38
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "nice": {
+   "nom": "Nice",
+   "lieux": 172,
+   "aControler": 0,
+   "vraiePhoto": 60,
+   "vraiePhotoVerifiee": 25,
+   "vraiePhotoOrigine": 35,
+   "dessin": 112,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 101,
+     "vraiePhoto": 35,
+     "dessin": 66
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 19,
+     "vraiePhoto": 11,
+     "dessin": 8
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 6,
+     "vraiePhoto": 5,
+     "dessin": 1
+    },
+    "Plages et baignade": {
+     "lieux": 46,
+     "vraiePhoto": 9,
+     "dessin": 37
+    }
+   }
+  },
+  "nimes": {
+   "nom": "Nîmes",
+   "lieux": 64,
+   "aControler": 0,
+   "vraiePhoto": 19,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 19,
+   "dessin": 45,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 63,
+     "vraiePhoto": 19,
+     "dessin": 44
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "niort": {
+   "nom": "Niort",
+   "lieux": 82,
+   "aControler": 0,
+   "vraiePhoto": 24,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 24,
+   "dessin": 58,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 78,
+     "vraiePhoto": 23,
+     "dessin": 55
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 1,
+     "dessin": 3
+    }
+   }
+  },
+  "orleans": {
+   "nom": "Orléans",
+   "lieux": 68,
+   "aControler": 0,
+   "vraiePhoto": 22,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 22,
+   "dessin": 46,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 62,
+     "vraiePhoto": 20,
+     "dessin": 42
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 2,
+     "dessin": 4
+    }
+   }
+  },
+  "paris": {
+   "nom": "Paris",
+   "lieux": 577,
+   "aControler": 286,
+   "vraiePhoto": 417,
+   "vraiePhotoVerifiee": 183,
+   "vraiePhotoOrigine": 234,
+   "dessin": 160,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 472,
+     "vraiePhoto": 327,
+     "dessin": 145
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 14,
+     "vraiePhoto": 11,
+     "dessin": 3
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 91,
+     "vraiePhoto": 79,
+     "dessin": 12
+    }
+   }
+  },
+  "pau": {
+   "nom": "Pau",
+   "lieux": 66,
+   "aControler": 0,
+   "vraiePhoto": 21,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 21,
+   "dessin": 45,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 62,
+     "vraiePhoto": 21,
+     "dessin": 41
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    }
+   }
+  },
+  "perigueux": {
+   "nom": "Périgueux",
+   "lieux": 57,
+   "aControler": 0,
+   "vraiePhoto": 17,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 17,
+   "dessin": 40,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 54,
+     "vraiePhoto": 16,
+     "dessin": 38
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "perpignan": {
+   "nom": "Perpignan",
+   "lieux": 92,
+   "aControler": 0,
+   "vraiePhoto": 29,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 29,
+   "dessin": 63,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 83,
+     "vraiePhoto": 28,
+     "dessin": 55
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 1,
+     "dessin": 4
+    },
+    "Plages et baignade": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    }
+   }
+  },
+  "poitiers": {
+   "nom": "Poitiers",
+   "lieux": 71,
+   "aControler": 0,
+   "vraiePhoto": 28,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 28,
+   "dessin": 43,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 71,
+     "vraiePhoto": 28,
+     "dessin": 43
+    }
+   }
+  },
+  "privas": {
+   "nom": "Privas",
+   "lieux": 17,
+   "aControler": 0,
+   "vraiePhoto": 2,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 2,
+   "dessin": 15,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 16,
+     "vraiePhoto": 2,
+     "dessin": 14
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "quimper": {
+   "nom": "Quimper",
+   "lieux": 37,
+   "aControler": 0,
+   "vraiePhoto": 8,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 8,
+   "dessin": 29,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 37,
+     "vraiePhoto": 8,
+     "dessin": 29
+    }
+   }
+  },
+  "ram": {
+   "nom": "Ramatuelle",
+   "lieux": 107,
+   "aControler": 0,
+   "vraiePhoto": 31,
+   "vraiePhotoVerifiee": 31,
+   "vraiePhotoOrigine": 0,
+   "dessin": 76,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 3,
+     "dessin": 1
+    },
+    "Monuments et musées": {
+     "lieux": 52,
+     "vraiePhoto": 15,
+     "dessin": 37
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    },
+    "Plages et baignade": {
+     "lieux": 50,
+     "vraiePhoto": 12,
+     "dessin": 38
+    }
+   }
+  },
+  "reims": {
+   "nom": "Reims",
+   "lieux": 45,
+   "aControler": 0,
+   "vraiePhoto": 16,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 16,
+   "dessin": 29,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 43,
+     "vraiePhoto": 16,
+     "dessin": 27
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    }
+   }
+  },
+  "rennes": {
+   "nom": "Rennes",
+   "lieux": 58,
+   "aControler": 0,
+   "vraiePhoto": 22,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 22,
+   "dessin": 36,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 56,
+     "vraiePhoto": 22,
+     "dessin": 34
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    }
+   }
+  },
+  "roanne": {
+   "nom": "Roanne",
+   "lieux": 65,
+   "aControler": 0,
+   "vraiePhoto": 10,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 10,
+   "dessin": 55,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 63,
+     "vraiePhoto": 10,
+     "dessin": 53
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    }
+   }
+  },
+  "rodez": {
+   "nom": "Rodez",
+   "lieux": 98,
+   "aControler": 0,
+   "vraiePhoto": 42,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 42,
+   "dessin": 56,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 89,
+     "vraiePhoto": 38,
+     "dessin": 51
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 8,
+     "vraiePhoto": 4,
+     "dessin": 4
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "rouen": {
+   "nom": "Rouen",
+   "lieux": 71,
+   "aControler": 0,
+   "vraiePhoto": 29,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 29,
+   "dessin": 42,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 66,
+     "vraiePhoto": 26,
+     "dessin": 40
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 3,
+     "dessin": 2
+    }
+   }
+  },
+  "saintmalo": {
+   "nom": "Saint-Malo",
+   "lieux": 30,
+   "aControler": 0,
+   "vraiePhoto": 5,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 5,
+   "dessin": 25,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 0,
+     "dessin": 6
+    },
+    "Monuments et musées": {
+     "lieux": 23,
+     "vraiePhoto": 5,
+     "dessin": 18
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "sens": {
+   "nom": "Sens",
+   "lieux": 29,
+   "aControler": 0,
+   "vraiePhoto": 7,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 7,
+   "dessin": 22,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 26,
+     "vraiePhoto": 6,
+     "dessin": 20
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "sete": {
+   "nom": "Sète",
+   "lieux": 58,
+   "aControler": 0,
+   "vraiePhoto": 23,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 23,
+   "dessin": 35,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 55,
+     "vraiePhoto": 22,
+     "dessin": 33
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "st": {
+   "nom": "Saint-Tropez",
+   "lieux": 66,
+   "aControler": 0,
+   "vraiePhoto": 2,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 2,
+   "dessin": 64,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 61,
+     "vraiePhoto": 2,
+     "dessin": 59
+    },
+    "Plages et baignade": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "stbrieuc": {
+   "nom": "Saint-Brieuc",
+   "lieux": 46,
+   "aControler": 0,
+   "vraiePhoto": 10,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 10,
+   "dessin": 36,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 46,
+     "vraiePhoto": 10,
+     "dessin": 36
+    }
+   }
+  },
+  "stdenisreunion": {
+   "nom": "Saint-Denis (La Réunion)",
+   "lieux": 17,
+   "aControler": 0,
+   "vraiePhoto": 4,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 4,
+   "dessin": 13,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 15,
+     "vraiePhoto": 4,
+     "dessin": 11
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "ste": {
+   "nom": "Sainte-Maxime",
+   "lieux": 38,
+   "aControler": 0,
+   "vraiePhoto": 6,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 6,
+   "dessin": 32,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 36,
+     "vraiePhoto": 6,
+     "dessin": 30
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    },
+    "Plages et baignade": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "stetienne": {
+   "nom": "Saint-Étienne",
+   "lieux": 82,
+   "aControler": 0,
+   "vraiePhoto": 26,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 26,
+   "dessin": 56,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 76,
+     "vraiePhoto": 23,
+     "dessin": 53
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 3,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "stlo": {
+   "nom": "Saint-Lô",
+   "lieux": 40,
+   "aControler": 0,
+   "vraiePhoto": 13,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 13,
+   "dessin": 27,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 37,
+     "vraiePhoto": 12,
+     "dessin": 25
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "stnazaire": {
+   "nom": "Saint-Nazaire",
+   "lieux": 108,
+   "aControler": 0,
+   "vraiePhoto": 35,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 35,
+   "dessin": 73,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 95,
+     "vraiePhoto": 35,
+     "dessin": 60
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 10,
+     "vraiePhoto": 0,
+     "dessin": 10
+    },
+    "Plages et baignade": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "strasbourg": {
+   "nom": "Strasbourg",
+   "lieux": 156,
+   "aControler": 0,
+   "vraiePhoto": 61,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 61,
+   "dessin": 95,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 139,
+     "vraiePhoto": 52,
+     "dessin": 87
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 14,
+     "vraiePhoto": 8,
+     "dessin": 6
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 3,
+     "vraiePhoto": 1,
+     "dessin": 2
+    }
+   }
+  },
+  "tarbes": {
+   "nom": "Tarbes",
+   "lieux": 78,
+   "aControler": 0,
+   "vraiePhoto": 2,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 2,
+   "dessin": 76,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 75,
+     "vraiePhoto": 2,
+     "dessin": 73
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    }
+   }
+  },
+  "toulon": {
+   "nom": "Toulon",
+   "lieux": 85,
+   "aControler": 0,
+   "vraiePhoto": 17,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 17,
+   "dessin": 68,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 79,
+     "vraiePhoto": 16,
+     "dessin": 63
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 1,
+     "dessin": 4
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "toulouse": {
+   "nom": "Toulouse",
+   "lieux": 194,
+   "aControler": 0,
+   "vraiePhoto": 29,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 29,
+   "dessin": 165,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 177,
+     "vraiePhoto": 27,
+     "dessin": 150
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 9,
+     "vraiePhoto": 2,
+     "dessin": 7
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 8,
+     "vraiePhoto": 0,
+     "dessin": 8
+    }
+   }
+  },
+  "tours": {
+   "nom": "Tours",
+   "lieux": 93,
+   "aControler": 0,
+   "vraiePhoto": 33,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 33,
+   "dessin": 60,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 88,
+     "vraiePhoto": 30,
+     "dessin": 58
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 3,
+     "dessin": 2
+    }
+   }
+  },
+  "troyes": {
+   "nom": "Troyes",
+   "lieux": 156,
+   "aControler": 0,
+   "vraiePhoto": 54,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 54,
+   "dessin": 102,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 145,
+     "vraiePhoto": 53,
+     "dessin": 92
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 10,
+     "vraiePhoto": 1,
+     "dessin": 9
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "tulle": {
+   "nom": "Tulle",
+   "lieux": 95,
+   "aControler": 0,
+   "vraiePhoto": 12,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 12,
+   "dessin": 83,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 83,
+     "vraiePhoto": 12,
+     "dessin": 71
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 12,
+     "vraiePhoto": 0,
+     "dessin": 12
+    }
+   }
+  },
+  "valence": {
+   "nom": "Valence",
+   "lieux": 104,
+   "aControler": 0,
+   "vraiePhoto": 16,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 16,
+   "dessin": 88,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 99,
+     "vraiePhoto": 16,
+     "dessin": 83
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "vannes": {
+   "nom": "Vannes",
+   "lieux": 22,
+   "aControler": 0,
+   "vraiePhoto": 8,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 8,
+   "dessin": 14,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 22,
+     "vraiePhoto": 8,
+     "dessin": 14
+    }
+   }
+  },
+  "verdun": {
+   "nom": "Verdun",
+   "lieux": 49,
+   "aControler": 0,
+   "vraiePhoto": 15,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 15,
+   "dessin": 34,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 41,
+     "vraiePhoto": 13,
+     "dessin": 28
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 8,
+     "vraiePhoto": 2,
+     "dessin": 6
+    }
+   }
+  },
+  "versailles": {
+   "nom": "Versailles",
+   "lieux": 71,
+   "aControler": 0,
+   "vraiePhoto": 34,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 34,
+   "dessin": 37,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 70,
+     "vraiePhoto": 33,
+     "dessin": 37
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 1,
+     "dessin": 0
+    }
+   }
+  },
+  "vesoul": {
+   "nom": "Vesoul",
+   "lieux": 25,
+   "aControler": 0,
+   "vraiePhoto": 10,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 10,
+   "dessin": 15,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 24,
+     "vraiePhoto": 10,
+     "dessin": 14
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  },
+  "vichy": {
+   "nom": "Vichy",
+   "lieux": 123,
+   "aControler": 0,
+   "vraiePhoto": 37,
+   "vraiePhotoVerifiee": 0,
+   "vraiePhotoOrigine": 37,
+   "dessin": 86,
+   "sansVisuel": 0,
+   "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 120,
+     "vraiePhoto": 36,
+     "dessin": 84
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 1,
+     "dessin": 1
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    }
+   }
+  }
+ }
+}

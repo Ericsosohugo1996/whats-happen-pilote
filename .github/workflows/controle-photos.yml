@@ -1,0 +1,46 @@
+name: Contrôle quotidien des photos
+
+# Chaque jour : décompte par ville des lieux touristiques avec vraie photo / dessin / sans visuel, et alerte si une même
+# photo sert à plus de 3 lieux différents (hors même site). Résultat pour le rapport qualité quotidien :
+# data/controle-photos/dernier.json (format stable, décrit dans son champ « _format »), dernier.txt, historique.json.
+# L'horaire ne s'applique qu'une fois ce fichier sur la branche principale (règle de GitHub).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "13 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: controle-photos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Contrôler les photos
+        run: node controle-photos.js
+
+      - name: Enregistrer
+        run: |
+          git config user.name "whazup-bot"
+          git config user.email "bot@whazup.fr"
+          git add data/controle-photos
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau à enregistrer"
+          else
+            git commit -m "Contrôle quotidien des photos (automatique)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

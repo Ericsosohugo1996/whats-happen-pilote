@@ -1,0 +1,200 @@
+{
+ "_lisez_moi": "Photos vues et refusées au contrôle humain. « fichiers » : refusées pour tous les lieux. « lieux » : refusées seulement pour les lieux indiqués (la photo peut convenir à un autre lieu).",
+ "fichiers": {
+  "Morez - Musée de la lunette 10.JPG": "autre ville (Morez, Jura) pour un musée de Paris",
+  "Saint-Tropez (7).jpg": "vue générale de Saint-Tropez, pas un lieu précis (proposée pour le Château Saint-Amé)",
+  "Presqu' île de Saint-Tropez (2).jpg": "vue générale de la presqu'île (proposée pour la Chapelle Saint-André)",
+  "François Spoerry tomb.jpg": "tombe, pas l'église Saint-François-d'Assise de Port-Grimaud",
+  "Le pôle de santé de Gassin vu depuis la piste de Villevieille.jpg": "pôle de santé, pas le Moulin de Villevieille",
+  "Pont de pierre.JPG": "pont routier en béton, pas le pont de pierre d'Agen (contrôle du 13/12/2026)",
+  "La Gironde (41008205905).jpg": "fleurs (pâquerettes) prises ailleurs, pas les jardins de la Berbie à Albi (contrôle du 13/12/2026)",
+  "Petit atlas pittoresque - 32. 7e arrondissement - Quartier du Marche Saint Jean. No. 27 - David Rumsey.jpg": "plan ancien (atlas), pas une photo de la place du Marché-Saint-Jean (contrôle du 13/12/2026)",
+  "Auguste Sebastien Benard - Ancien hôtel du Chevalier du Guet, rue Jean Lantier - Musée Carnavalet.jpg": "dessin du XIXe siècle, pas une photo de la place du Chevalier-du-Guet (contrôle du 13/12/2026)",
+  "TLM-CP-Les-Docks-Place-Joliette-1.jpg": "carte postale ancienne, pas une photo actuelle de la place de la Joliette (contrôle du 14/12/2026)",
+  "EGLISE NICE.jpg": "intérieur d'église, pas la plage Sainte-Hélène (contrôle du 14/12/2026)",
+  "Holiday Inn, Nice, France (2244901344).jpg": "piscine d'hôtel, pas la plage des Flots Bleus (contrôle du 14/12/2026)"
+ },
+ "lieux": {
+  "Nartelle, view on Ste. Maxime - panoramio - Frans-Banja Mulder (1).jpg": [
+   "Maxim' Plage"
+  ],
+  "Saint-Tropez - Maisons du port.jpg": [
+   "Maison des Papillons"
+  ],
+  "Plage de la Glaye, Saint-Tropez 01.jpg": [
+   "Plage de la Glaye"
+  ],
+  "Without horizon (33605169000).jpg": [
+   "La Plage"
+  ],
+  "ChateaudeMazelieres.jpg": [
+   "Château de Mazelières - Gîte du Soleil",
+   "Château de Mazelières - Gîte des Vignes",
+   "Château de Mazelières - Gîte du Cèdre"
+  ],
+  "Tour de Pelusella.jpg": [
+   "Tour de Pelusella"
+  ],
+  "PlaceDesTroisMariesMarville.JPG": [
+   "place des Trois-Maries"
+  ],
+  "Façade de la maison de Balzac, 16ème arrondissement, Paris. PH82124.jpg": [
+   "Maison de Balzac"
+  ],
+  "Place Joachim-du-Bellay Manif SDF.jpg": [
+   "place Joachim-du-Bellay"
+  ],
+  "Vue du Chateau de Sceaux Vers Chatenay Malabry 2011-05-01.jpg": [
+   "Chateau de Sceaux, musée départemental"
+  ],
+  "Saint-Martin-des-Champs Chapelle 01.jpg": [
+   "Théâtre de la Porte Saint-Martin"
+  ],
+  "Jardins du Palais Royal.JPG": [
+   "Théâtre du Palais-Royal"
+  ],
+  "The Eiffel Tower from the Palais de Tokyo.jpg": [
+   "Palais de Tokyo"
+  ],
+  "Fontaine, place du Mazeau, Marseille.jpg": [
+   "place du Mazeau"
+  ],
+  "Place Vivaux.jpg": [
+   "place Vivaux"
+  ],
+  "Place Victor Gélu.JPG": [
+   "place Victor-Gélu"
+  ],
+  "Youth for Climate Marseille 15 mars 2019 place Félix Baret.jpg": [
+   "place Félix Baret"
+  ],
+  "Musee en Herbe jardin dacclimatation exterieur.jpg": [
+   "Musée en Herbe"
+  ],
+  "Mistral gagnant Plages du Prado, Marseille.jpg": [
+   "plages du Prado"
+  ],
+  "Place Daviel (8098166516).jpg": [
+   "place Daviel"
+  ],
+  "Paris 2014 Musée-librairie du compagnonnage 03.jpg": [
+   "Musée Librairie du Compagnonnage"
+  ],
+  "Paris 75005 Musée de la sculpure en plein air 20160227.jpg": [
+   "Musée de la Sculpture en Plein Air"
+  ],
+  "datatourisme:5a7d0dc3-e38e-3509-a961-81303ca57278": [
+   "MUCEM"
+  ],
+  "datatourisme:f7ea8dad-a9b2-3a25-9b41-7c884a3a2b15": [
+   "Musée Cantini"
+  ],
+  "Garonne Agen-Le Passage pont de pierre amont.jpg": [
+   "pont de pierre"
+  ],
+  "Vue depuis les jardins du Palais de la Berbie à Albi (01).jpg": [
+   "jardins de la Berbie"
+  ],
+  "Paris 75001 Place Joachim-du-Bellay 20170528 newspaper stand.jpg": [
+   "place Joachim-du-Bellay"
+  ],
+  "P1220772 Paris X rue Rene-Boulanger theatre petit st-Martin rwk.jpg": [
+   "Théâtre de la Porte Saint-Martin"
+  ],
+  "Palais de Tokyo - Skate 04.jpg": [
+   "Palais de Tokyo"
+  ],
+  "Façade de la maison de Balzac, 16ème arrondissement, Paris. PH82126.jpg": [
+   "Maison de Balzac"
+  ],
+  "Musee de la bible et Terre Sainte 001.JPG": [
+   "Musée Bible et Terre Sainte"
+  ],
+  "Villa des Gobelins.JPG": [
+   "Galerie des Gobelins"
+  ],
+  "Valentin Hauy.jpg": [
+   "Musée Valentin Haüy"
+  ],
+  "Relief Victor Gélu (Marseille).JPG": [
+   "place Victor-Gélu"
+  ],
+  "Le Musée en Herbe, Paris, France.jpg": [
+   "Musée en Herbe"
+  ],
+  "Porte Saint Martin - Paris X (FR75) - 2021-05-19 - 1.jpg": [
+   "Théâtre de la Porte Saint-Martin"
+  ],
+  "Pond outside the Palais de Tokyo.jpg": [
+   "Palais de Tokyo"
+  ],
+  "Entrée de maison, 16ème arrondissement, Paris. PH82123.jpg": [
+   "Maison de Balzac"
+  ],
+  "idf:5d927d4f0000000000000000": [
+   "Théâtre-Musée des Capucines"
+  ],
+  "Garonne Agen-Le Passage pont de pierre aval.jpg": [
+   "pont de pierre"
+  ],
+  "datatourisme:ba0a0a7b-7d60-3d9f-8309-4f80c78e44d0": [
+   "Château Sauvagnères"
+  ],
+  "datatourisme:a9d0926b-132e-3fa4-a708-fe8bd6d04370": [
+   "Eglise Notre Dame de Cabalsaut"
+  ],
+  "datatourisme:6a271d81-9295-38a7-9266-1305414fe42f": [
+   "Manoir de Prades"
+  ],
+  "Partie des ruines de la cathédrale Saint.-Etienne d'Agen -1.jpg": [
+   "cathédrale Saint-Étienne d'Agen"
+  ],
+  "Atelier Nadar.jpg": [
+   "Théâtre-Musée des Capucines"
+  ],
+  "Paris (75010) Porte Saint-Martin.jpg": [
+   "Théâtre de la Porte Saint-Martin"
+  ],
+  "Palais de Tokyo - Skate 01.jpg": [
+   "Palais de Tokyo"
+  ],
+  "idf:5d927d530000000000000000": [
+   "Théâtre-Musée des Capucines"
+  ],
+  "idf:5bb148fe0000000000000000": [
+   "Théâtre de la Porte Saint-Martin"
+  ],
+  "idf:5d927d520000000000000000": [
+   "Théâtre-Musée des Capucines"
+  ],
+  "Porte Saint Martin - Paris X (FR75) - 2021-05-19 - 2.jpg": [
+   "Théâtre de la Porte Saint-Martin"
+  ],
+  "Calas-Réaltor85.JPG": [
+   "bassin du Réaltor"
+  ],
+  "Fontaine des Quatre Dauphins - Aix en Provence - P1350963-P1350969.jpg": [
+   "place des Quatre-Dauphins"
+  ],
+  "Parc Jourdan i april.jpg": [
+   "parc Jourdan"
+  ],
+  "Aix en Provence Fontaine rue Loubon 01.jpg": [
+   "fontaine Boulegon-Curie"
+  ],
+  "Fontaine - Cours Mirabeau - Aix en Provence - P1350970-P1350976.jpg": [
+   "fontaine d'eau chaude"
+  ],
+  "Musée Granet Aix en Provence.jpg": [
+   "Musée Granet"
+  ]
+ },
+ "raisons": {
+  "Calas-Réaltor85.JPG | bassin du Réaltor": "image non vue (non chargée) (2026-12-14)",
+  "Fontaine des Quatre Dauphins - Aix en Provence - P1350963-P1350969.jpg | place des Quatre-Dauphins": "image non vue (non chargée) (2026-12-14)",
+  "Parc Jourdan i april.jpg | parc Jourdan": "image non vue (non chargée) (2026-12-14)",
+  "Aix en Provence Fontaine rue Loubon 01.jpg | fontaine Boulegon-Curie": "image non vue (non chargée) (2026-12-14)",
+  "Fontaine - Cours Mirabeau - Aix en Provence - P1350970-P1350976.jpg | fontaine d'eau chaude": "image non vue (non chargée) (2026-12-14)",
+  "Musée Granet Aix en Provence.jpg | Musée Granet": "image non vue (non chargée) (2026-12-14)"
+ }
+}

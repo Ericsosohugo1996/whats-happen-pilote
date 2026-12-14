@@ -61,7 +61,7 @@
 const DATATOURISME_FMA_URL = "https://www.data.gouv.fr/api/1/datasets/r/2c6023f2-ffce-4c1a-9728-bdc020e463b5";
 const RADIUS_KM = 20; // même rayon que "autour de moi" dans l'app (state.radiusKm)
 const OUTPUT_PATH = "datatourisme-events.json";
-const MAX_DESCRIPTION_LEN = 500;
+const MAX_DESCRIPTION_LEN = 2000; // licence ouverte : texte entier jusqu'à 2 000 caractères (décision d'Eric, 13/12/2026)
 
 // ---- mêmes villes que CITIES dans app.js (copie : ce Worker tourne hors navigateur) ----
 const CITIES_COORDS = {
@@ -482,7 +482,11 @@ async function streamAndFilter(todayIso) {
 
     if (uri) seenUris.add(uri);
 
-    const description = (f[13] || "").trim().slice(0, MAX_DESCRIPTION_LEN);
+    const description = (function (t) { // coupé proprement à la fin d'une phrase, suivi de « … »
+      t = (t || "").replace(/\s+/g, " ").trim(); if (t.length <= MAX_DESCRIPTION_LEN) return t;
+      const c = t.slice(0, MAX_DESCRIPTION_LEN), p = Math.max(c.lastIndexOf(". "), c.lastIndexOf("! "), c.lastIndexOf("? "));
+      return (p >= MAX_DESCRIPTION_LEN * 0.6 ? c.slice(0, p + 1) : c.slice(0, c.lastIndexOf(" "))) + " …";
+    })(f[13]);
     const cityInfo = CITIES_COORDS[cityKey];
     const communeRaw = (f[5] || "").split("#")[1] || cityInfo.name;
     const address = (f[4] || "").trim();

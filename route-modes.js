@@ -90,15 +90,40 @@
     } catch (x) {}
     return true;
   }
-  function lienTransports(e) {
-    return "https://www.google.com/maps/dir/?api=1&destination=" + (+e.lat).toFixed(6) + "," + (+e.lng).toFixed(6) + "&travelmode=transit";
+  // Destination NOMMÉE : « salle, adresse » pour un événement, « nom du lieu, adresse » pour un lieu.
+  // Sans adresse exploitable (ni numéro, ni code postal, ni nom de la ville) : repli sûr sur les coordonnées.
+  function nomVille(e) { try { var c = CITIES[e.city] || CITIES[state.city]; return c && c.name || ""; } catch (x) { return ""; } }
+  function destination(e) {
+    var place = String(e.place || "").replace(/\s+/g, " ").trim(), titre = String(e.title || "").trim(), v = nomVille(e);
+    var t = e.isPlace ? (place && place.toLowerCase().indexOf(titre.toLowerCase()) < 0 ? titre + ", " + place : place || titre) : place;
+    if (!t || t.length < 6) return null;
+    var fold = function (x) { return String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+    var adresse = /\d/.test(t) || (v && fold(t).indexOf(fold(v)) >= 0);
+    if (!adresse && !v) return null;
+    if (!adresse) t += ", " + v;
+    return t.slice(0, 200);
+  }
+  function coords(e) { return (+e.lat).toFixed(6) + "," + (+e.lng).toFixed(6); }
+  function lienGoogle(e) {   // site / appli Google Maps (Android, ordinateur, repli iPhone)
+    var d = destination(e);
+    return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(d || coords(e)) + "&travelmode=transit";
+  }
+  // Plans (Apple), présent sur tous les iPhone : dirflg=r = transports en commun ; sll = près du lieu.
+  function lienPlans(e) {
+    var d = destination(e);
+    return "https://maps.apple.com/?daddr=" + encodeURIComponent(d || coords(e)) + "&sll=" + coords(e) + "&dirflg=r";
   }
   // Android (navigateur ou appli Whazup) : on demande directement l'appli Google Maps ;
   // si elle n'est pas installée, le téléphone ouvre le même itinéraire sur le site Google Maps.
-  var ANDROID = /Android/i.test(navigator.userAgent || "");
+  var UA = navigator.userAgent || "";
+  var ANDROID = /Android/i.test(UA);
+  var IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
   function lienAndroid(u) {
     return "intent://" + u.replace(/^https:\/\//, "") + "#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=" + encodeURIComponent(u) + ";end";
   }
+  // iPhone (15 déc. 2026) : plus de lien vers l'appli Google Maps (sans elle, l'iPhone ouvrait l'App Store puis le site
+  // SANS destination). Google Maps = le lien web complet (destination nommée + transports), qui ouvre l'appli si elle est
+  // installée, sinon le site, directement sur l'itinéraire en transports.
 
   function el(id) { return document.getElementById(id); }
   function status(t) { var s = el("itinerary-status"); if (s) s.textContent = t; }
@@ -111,7 +136,21 @@
     tabs.id = "wz-rt-tabs";
     tabs.innerHTML = '<button type="button" data-m="foot" class="on">🚶 À pied</button><button type="button" data-m="bike">🚲 Vélo</button>' +
       '<a id="wz-rt-transit" href="#" target="_blank" rel="noopener" hidden>🚇 Transports en commun</a>';
+    // iPhone : petit choix Google Maps / Plans, chacun réglé sur les transports + aide si l'appli ouvre en voiture
+    var choix = document.createElement("div");
+    choix.id = "wz-rt-tc"; choix.hidden = true;
+    choix.innerHTML = '<div class="wz-tc-t">🚇 Ouvrir l\'itinéraire en transports dans :</div>' +
+      '<div class="wz-tc-b"><a data-tc="plans" href="#" target="_blank" rel="noopener">Plans (Apple)</a><a data-tc="google" href="#" target="_blank" rel="noopener">Google Maps</a></div>';
+    var aide = document.createElement("div");
+    aide.id = "wz-rt-tc-aide"; aide.hidden = true;
+    aide.textContent = "Si l'appli s'ouvre en mode voiture, touche l'icône 🚇 (transports) en haut de l'itinéraire.";
     var map = el("itinerary-map"); map.parentNode.insertBefore(tabs, map);
+    map.parentNode.insertBefore(choix, map); map.parentNode.insertBefore(aide, map);
+    tabs.querySelector("#wz-rt-transit").addEventListener("click", function (x) {
+      aide.hidden = false;
+      if (!IOS || !ev) return;   // Android / ordinateur : le lien s'ouvre tel quel
+      x.preventDefault(); choix.hidden = !choix.hidden;
+    });
     var loc = document.createElement("button");
     loc.type = "button"; loc.id = "wz-rt-loc"; loc.hidden = true;
     loc.textContent = "📍 Me localiser";
@@ -119,7 +158,10 @@
     map.parentNode.insertBefore(loc, map);
     var css = document.createElement("style");
     css.textContent = "#wz-rt-tabs{display:flex;gap:6px;margin:0 0 10px}#wz-rt-tabs button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}#wz-rt-tabs button.on{background:#E85D3D;border-color:#E85D3D;color:#fff}" +
-      "#wz-rt-tabs a{flex:1.35;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}#wz-rt-tabs a[hidden]{display:none}";
+      "#wz-rt-tabs a{flex:1.35;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}#wz-rt-tabs a[hidden]{display:none}" +
+      "#wz-rt-tc{margin:-2px 0 10px;padding:10px;border-radius:14px;background:#F4F6FB}#wz-rt-tc[hidden],#wz-rt-tc-aide[hidden]{display:none}.wz-tc-t{font-size:13px;font-weight:700;color:#14213D;margin:0 0 8px}" +
+      ".wz-tc-b{display:flex;gap:8px}.wz-tc-b>*{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 6px;border-radius:12px;border:1.5px solid #E85D3D;background:#fff;color:#C8452A;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}" +
+      "#wz-rt-tc-aide{margin:-2px 0 10px;font-size:12.5px;line-height:1.35;color:#4A5568}";
     css.textContent += "#wz-rt-loc{display:block;width:100%;margin:0 0 10px;padding:12px;border-radius:14px;border:0;background:#E8655A;color:#fff;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;cursor:pointer}#wz-rt-loc[disabled]{opacity:.6}#wz-rt-loc[hidden]{display:none}";
     css.textContent += "#itinerary-gmaps-btn{display:none!important}body.wz-mapfull #wz-top{display:none!important}";
     css.textContent += "#wz-rt-full{position:absolute;top:10px;right:10px;z-index:1000;width:40px;height:40px;border-radius:12px;border:0;background:#fff;color:#14213D;font-size:20px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer}#itinerary-map{position:relative}#itinerary-map.wz-full{position:fixed!important;top:0;left:0;right:0;bottom:0;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;z-index:2147483000}#itinerary-map.wz-full #wz-rt-full{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:auto;padding:0 14px;font-weight:700;font-size:14px;line-height:40px;font-family:inherit}";
@@ -217,7 +259,10 @@
     var tr = el("wz-rt-transit");
     if (tr) {
       var ok = fiable(e); tr.hidden = !ok;
-      tr.href = !ok ? "#" : ANDROID ? lienAndroid(lienTransports(e)) : lienTransports(e);
+      tr.href = !ok ? "#" : ANDROID ? lienAndroid(lienGoogle(e)) : lienGoogle(e);
+      var pl = document.querySelector('#wz-rt-tc [data-tc="plans"]'); if (pl && ok) pl.href = lienPlans(e);
+      var gg = document.querySelector('#wz-rt-tc [data-tc="google"]'); if (gg && ok) gg.href = lienGoogle(e);
+      el("wz-rt-tc").hidden = true; el("wz-rt-tc-aide").hidden = true;
       // sur Android, le lien « intent » s'ouvre sans nouvel onglet (sinon un onglet vide peut rester derrière)
       if (ANDROID) tr.removeAttribute("target"); else tr.target = "_blank";
     }

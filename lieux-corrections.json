@@ -1,0 +1,13 @@
+{
+ "_note": "Corrections humaines des lieux essentiels (data/lieux-essentiels), appliquées par le robot photos à chaque passage. Par identifiant : « titre » renomme le lieu, « ville » est la seule ville Whazup où il doit apparaître (null = nulle part), « place » remplace le nom de commune affiché. lat/lng/essentiel servent à l'ajouter dans sa ville s'il n'y est pas encore.",
+ "lieux": {
+  "ess-way-1301502342": {
+   "ville": null,
+   "raison": "Nommée « Lily of the Valley » (nom d'un hôtel voisin) : c'est la plage de Gigaro, commune de La Croix-Valmer. Elle y figure déjà sous « Plage de Gigaro » (données des robots) : la rattacher ferait un doublon, donc retirée de Ramatuelle (contrôle du 14/12/2026)."
+  },
+  "ess-way-95565061": {
+   "ville": null,
+   "raison": "« Les Marines de Cogolin » : plage de Cogolin, hors Ramatuelle ; Cogolin n'est pas une ville Whazup (contrôle du 14/12/2026)."
+  }
+ }
+}

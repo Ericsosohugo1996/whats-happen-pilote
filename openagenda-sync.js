@@ -174,6 +174,17 @@ const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 const txt = (v) => (v && typeof v === "object" ? v.fr || v.en || Object.values(v)[0] : v) || "";
 const strip = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, " ").trim();
 
+
+// Texte entier des sources en DONNÉES OUVERTES (décision d'Eric, 13/12/2026) : jusqu'à 2 000 caractères,
+// coupé proprement à la fin d'une phrase (sinon au dernier mot) et suivi de « … ». Les billetteries gardent un texte court.
+const MAX_TEXTE_OUVERT = 2000;
+function texteEntier(t, n) {
+  t = String(t || "").replace(/\s+/g, " ").trim(); n = n || MAX_TEXTE_OUVERT;
+  if (t.length <= n) return t;
+  const c = t.slice(0, n), p = Math.max(c.lastIndexOf(". "), c.lastIndexOf("! "), c.lastIndexOf("? "));
+  return (p >= n * 0.6 ? c.slice(0, p + 1) : c.slice(0, c.lastIndexOf(" ")).replace(/[\s,;:(\-–—]+$/, "")) + " …";
+}
+
 function loadCities() {
   const src = fs.readFileSync("app.js", "utf8");
   const start = src.indexOf("const CITIES = {"), end = src.indexOf("\n};", start);
@@ -282,7 +293,7 @@ async function fetchBrocantes(cities, nowIso, seen, prev) {
         id, scene: "marche", city: best.c.key, category: "Brocante", title, date: s2.date, time: s2.time === "00:00" ? "" : s2.time,
         place, lat, lng, price: /gratuit|entr[ée]e libre|free/i.test(cond) ? "Gratuit" : (cond ? cond.slice(0, 60) : "Voir sur place"),
         thumb: "", source: "openagenda", createdAt: prev[id] || Date.now(),
-        description: strip(r.description_fr || "").slice(0, 300) || "Brocante / vide-grenier",
+        description: texteEntier(strip(r.description_fr || "")) || "Brocante / vide-grenier",   // jeu de données ouvert
       };
       if (r.canonicalurl) o.link = r.canonicalurl;
       const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
@@ -335,7 +346,7 @@ async function fetchNice(cities, nowIso, seen, prev) {
     if (!dates.size) { sansDate++; continue; }
     const adr = o.localisation && o.localisation.adresse || {};
     const place = [fr(o.localisation && o.localisation.nomLieu) || "", [adr.adresse1, adr.codePostal, adr.commune && adr.commune.nom].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-    const desc = strip(fr(o.presentation && o.presentation.descriptifCourt)).slice(0, 300) || "Sortie près de chez vous";
+    const desc = texteEntier(strip(fr(o.presentation && (o.presentation.descriptifDetaille || o.presentation.descriptifCourt)))) || "Sortie près de chez vous";   // licence ouverte
     let img = ""; const il = Array.isArray(o.illustrations) ? o.illustrations : [];
     for (const x of il) { const f = x && x.traductionFichiers && x.traductionFichiers[0]; if (f && f.url) { img = f.url; break; } }
     for (const ds of dates) {
@@ -397,7 +408,7 @@ async function fetchLocal(cities, nowIso, seen, prev) {
           id, scene: cl[0], city: best.c.key, category: cl[1], title, date: s2.date, time: s2.time === "00:00" ? "" : s2.time,
           place, lat, lng, price: /gratuit|entr[ée]e libre|free/i.test(cond) ? "Gratuit" : (cond ? cond.slice(0, 60) : "Voir sur place"),
           thumb: "", source: "openagenda", createdAt: prev[id] || Date.now(),
-          description: strip(r.description_fr || "").slice(0, 300) || "Sortie près de chez vous",
+          description: texteEntier(strip(r.description_fr || "")) || "Sortie près de chez vous",   // jeu de données ouvert
         };
         if (r.canonicalurl) o.link = r.canonicalurl;
         const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
@@ -473,7 +484,7 @@ function imageOf(ev) {
         const o = {
           id, scene, city: best.c.key, category, title, date: s.date, time: s.time === "00:00" ? "" : s.time,
           place, lat, lng, price, thumb: "", source: "openagenda", createdAt: prev[id] || Date.now(),
-          description: strip(txt(ev.description)).slice(0, 300) || ("Source : " + name),
+          description: strip(txt(ev.description)).slice(0, 300) || ("Source : " + name),   // API OpenAgenda (agendas de salles, clubs et billetteries comme Shotgun) : texte court + lien « texte complet »
         };
         const lk = linkOf(ev); if (lk) o.link = lk;
         const im = imageOf(ev); if (im) { o.photo = im; o.photoCredit = name + " (OpenAgenda)"; }
