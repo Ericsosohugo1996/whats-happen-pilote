@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T22:38:52.570Z",
+ "genere": "2026-12-14T22:54:04.887Z",
  "ok": true,
  "total": {
-  "lieux": 11861,
+  "lieux": 11862,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8180,
+  "dessin": 8181,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3170,12 +3170,12 @@
   },
   "troyes": {
    "nom": "Troyes",
-   "lieux": 156,
-   "aControler": 0,
+   "lieux": 157,
+   "aControler": 129,
    "vraiePhoto": 54,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 54,
-   "dessin": 102,
+   "dessin": 103,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -3189,9 +3189,9 @@
      "dessin": 9
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 2,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 2
     }
    }
   },

@@ -1,180 +1,177 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 22:27 UTC
-Ce passage : 132 avec vraie photo / 28 sans (sur 160)
+Photos vérifiées des lieux touristiques — 2026-12-14 22:40 UTC
+Ce passage : 129 avec vraie photo / 28 sans (sur 157)
 
-Chaumont : 132 lieux touristiques avec vraie photo / 28 sans (sur 160)
-   · Nature, parcs et points de vue : 2 avec vraie photo / 2 sans
-   · Monuments et musées : 130 avec vraie photo / 26 sans
-   ✗ forêt de Corgebin  [Nature, parcs et points de vue]
-   ✗ pont sur la Marne  [Monuments et musées]
-   ✗ pont de Verbiesles  [Monuments et musées]
-   ✓ fontaine Bouchardon  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Bouchardon » → photo principale
-   ✓ Le Gîte de l'Abbaye de Septfontaines  [Monuments et musées]  ← Monument historique PA00078933 (base Mérimée) → photo libre de Commons
-   ✓ L'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « L'Abbaye » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Stella & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Stella & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Sirus & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Sirus & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Dolio du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Dolio du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Lacus & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Lacus & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✗ Quercus & spa du domaine du Moulin de Trimeule  [Monuments et musées]
-   ✓ Navis du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Navis du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Corydalis & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Corydalis & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Carpinus & Spa du domaine du Moulin de Trimeule  [Monuments et musées]  ← DATAtourisme : fiche « Carpinus & Spa du domaine du Moulin de Trimeule » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Office de Tourisme de Châteauvillain  [Monuments et musées]  ← Wikimedia Commons (photo à 15 m, nom vérifié)
-   ✓ Basilique Saint Jean-Baptiste de Chaumont  [Monuments et musées]  ← Wikidata Q29185820 (à 63 m) → image
-   ✓ Eglise Saint-Etienne de Vignory  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne de Vignory » → photo principale
-   ✓ Abbaye Saint-Nicolas de Septfontaines  [Monuments et musées]  ← Monument historique PA00078933 (base Mérimée) → photo libre de Commons
-   ✗ Aux Doigts de Fee Chateauvillain  [Monuments et musées]
-   ✓ Château de Vignory  [Monuments et musées]  ← Wikipédia (fr) « Vignory » → photo principale
-   ✗ Visite guidée d'Andelot  [Monuments et musées]
-   ✓ Musée de Vignory  [Monuments et musées]  ← Monument historique PA00079268 (base Mérimée) → photo libre de Commons
-   ✓ Tour de Biesles : Musée du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Tour de Biesles : Musée du Patrimoine » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✗ Section Culturelle de Chateauvillain  [Monuments et musées]
-   ✗ Comite des Fetes de Chateauvillain  [Monuments et musées]
-   ✗ Section Judo de Chateauvillain  [Monuments et musées]
-   ✗ Au Coeur du Chateau  [Monuments et musées]
-   ✓ Musée de la Crèche  [Monuments et musées]  ← Wikimedia Commons (photo à 14 m, nom vérifié)
-   ✓ Musée d'Art et d'Histoire Chaumont  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Histoire de Chaumont » → photo principale
-   ✓ Ecurie du Vieux Moulin SARL  [Monuments et musées]  ← DATAtourisme : fiche « Ecurie du Vieux Moulin SARL » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Musée C'était Hier "1850-1920"  [Monuments et musées]  ← DATAtourisme : fiche « Musée C'était Hier "1850-1920" » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Parc du Chateau de Juzennecourt  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « PARC DU CHATEAU DE JUZENNECOURT » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✗ Médiathèque de Châteauvillain  [Monuments et musées]
-   ✓ Chapelle des Jésuites de Chaumont  [Monuments et musées]  ← Monument historique PA00079010 (base Mérimée) → photo libre de Commons
-   ✓ Le parc aux daims de Châteauvillain  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 225 m, nom vérifié)
-   ✓ Musée de Faverolles  [Monuments et musées]  ← Wikipédia (fr) « Faverolles (Haute-Marne) » → photo principale
-   ✗ Association des Jeunes Sapeurs Pompiers de Chateauvillain  [Monuments et musées]
-   ✗ Club de Tennis de Chateauvillain  [Monuments et musées]
-   ✓ Les Amis des Orgues de Chateauvillain  [Monuments et musées]  ← Wikidata Q29185822 (à 26 m) → image
-   ✓ La borne sacrée de Meures  [Monuments et musées]  ← DATAtourisme : fiche « La borne sacrée de Meures » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Eglise Saint-Marcel d'Odival  [Monuments et musées]  ← Wikidata Q60387599 (à 11 m) → image
-   ✗ Centre équestre du parc à Châteauvillain  [Nature, parcs et points de vue]
-   ✗ Bastide le Confort Medical  [Monuments et musées]
-   ✓ Eglise Sainte-Bologne de Bologne  [Monuments et musées]  ← Monument historique PA00078953 (base Mérimée) → photo libre de Commons
-   ✗ Intermarché Châteauvillain  [Monuments et musées]
-   ✓ Musée Numérique Micro-Folie  [Monuments et musées]  ← DATAtourisme : fiche « Musée Numérique Micro-Folie » à 0 m (Antenne de Chaumont)
-   ✗ Jean Louis David Centre Commercial Moulin Neuf Leclerc  [Monuments et musées]
-   ✗ Le Palais des Sens  [Monuments et musées]
-   ✓ Musée de la Vigne - Cellier Saint-Vincent  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Vigne - Cellier Saint-Vincent » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Eglise Saint-Didier d’Orges  [Monuments et musées]  ← Wikidata Q38501010 (à 22 m) → image
-   ✗ Chapelle Notre-Dame-des-Ormeaux d'Orges  [Monuments et musées]
-   ✓ Eglise Saint-Germain de Nogent-le-Bas  [Monuments et musées]  ← Monument historique PA00079162 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Jean de Nogent-le-Haut  [Monuments et musées]  ← Wikidata Q38624591 (à 6 m) → image
-   ✓ Tour d'Angle et ancien château de Nogent  [Monuments et musées]  ← Wikipédia (fr) « Château de Nogent-en-Bassigny » → photo principale
-   ✗ Monument de 1870  [Monuments et musées]
-   ✓ Eglise Notre-Dame-en-sa-Nativité de Donnemarie  [Monuments et musées]  ← Wikidata Q38395540 (à 4 m) → image
-   ✓ Abbaye de Poulangy  [Monuments et musées]  ← Monument historique PA00079190 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de la Nativité-de-la-Vierge de Poulangy  [Monuments et musées]  ← Monument historique PA00079190 (base Mérimée) → photo libre de Commons
-   ✓ Maison Forte de Morteau  [Monuments et musées]  ← DATAtourisme : fiche « Maison Forte de Morteau » à 0 m (Antenne Meuse Rognon)
-   ✓ Eglise Saint-Martin de Cirey-les-Mareilles  [Monuments et musées]  ← Wikidata Q60387909 (à 11 m) → image
-   ✓ Abbaye de la Crète  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye de la Crète » à 0 m (Antenne Meuse Rognon)
-   ✓ Vallée du Rognon et vestiges de l'Abbaye à Bourdons-sur-Rognon  [Monuments et musées]  ← Catégorie Commons « Maps of Bourdons-sur-Rognon » (commune : Bourdons-sur-Rognon)
-   ✓ Eglise Notre-Dame-en-son-Assomption de Bourdons-sur-Rognon  [Monuments et musées]  ← Catégorie Commons « Maps of Bourdons-sur-Rognon » (commune : Bourdons-sur-Rognon)
-   ✗ Aire de pique-nique du musée de Faverolles  [Monuments et musées]
-   ✗ Château de Faverolles  [Monuments et musées]
-   ✓ Eglise Saint-Germain de Faverolles  [Monuments et musées]  ← Wikidata Q38590740 (à 5 m) → image
-   ✗ Association ségusia musée Faverolles  [Monuments et musées]
-   ✓ Aire de pique-nique de l'église de Faverolles  [Monuments et musées]  ← Wikidata Q38590740 (à 21 m) → image
-   ✓ Chateauvillain  [Monuments et musées]  ← Monument historique PA00079004 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame-de-l’Assomption de Châteauvillain  [Monuments et musées]  ← Monument historique PA00079003 (base Mérimée) → photo libre de Commons
-   ✓ Id Vizit - Jeux de piste pour enfant : Jean de Châteauvillain et sa cité  [Monuments et musées]  ← Catégorie Commons « Châteauvillain » (fichier au nom du lieu)
-   ✓ Eglise Saint-Simeon-le-Stylite d’Essey-les-Ponts  [Monuments et musées]  ← Wikidata Q60392352 (à 6 m) → image
-   ✗ Eglise Saint-Martin de Marmesse  [Monuments et musées]
-   ✓ Colombier du château de Louvières  [Monuments et musées]  ← DATAtourisme : fiche « Colombier du château de Louvières » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Eglise Saint-Thomas-de-Canterbury de Louvières  [Monuments et musées]  ← Wikidata Q41781370 (à 3 m) → image
-   ✓ Chapelle Sainte-Bologne de Roocourt-la-Cote  [Monuments et musées]  ← Wikidata Q60367203 (à 3 m) → image
-   ✓ Eglise Saint-Médard de Marault  [Monuments et musées]  ← Wikidata Q60389165 (à 3 m) → image
-   ✓ Château de Marault  [Monuments et musées]  ← DATAtourisme : fiche « Château de Marault » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Monument de la Chesnoye  [Monuments et musées]  ← DATAtourisme : fiche « Monument de la Chesnoye » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Eglise Saint-Nicolas de Richebourg  [Monuments et musées]  ← Wikidata Q22985425 (à 15 m) → image
-   ✓ Eglise Saint-Didier de Montsaon  [Monuments et musées]  ← Wikidata Q38500170 (à 10 m) → image
-   ✓ Chapelle Sainte-Anastasie de Semoutiers  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE SAINTE-ANASTASIE DE SEMOUTIERS » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Eglise Saint-Pierre-Es-Liens de Semoutiers  [Monuments et musées]  ← Wikidata Q60391701 (à 1 m) → image
-   ✓ Eglise Notre-Dame-de-l'Assomption de Jonchery  [Monuments et musées]  ← Wikidata Q38392050 (à 6 m) → image
-   ✓ Eglise Notre-Dame-en-Son-Assomption de Laharmand  [Monuments et musées]  ← Wikidata Q38395585 (à 17 m) → image
-   ✓ Eglise Saint-Martin de Sarcicourt  [Monuments et musées]  ← Wikidata Q60388924 (à 7 m) → image
-   ✓ Eglise de Buxereuilles  [Monuments et musées]  ← Monument historique PA00079008 (base Mérimée) → photo libre de Commons
-   ✓ Ecole de Gendarmerie  [Monuments et musées]  ← Wikipédia (fr) « École de gendarmerie de Chaumont » → photo principale
-   ✓ Monument de 1870  [Monuments et musées]  ← DATAtourisme : fiche « Monument de 1870 » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Monument Franco-Américain  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
-   ✓ Eglise de Saint Aignan  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Aignan (Chaumont) » → photo principale
-   ✓ Eglise Notre-Dame-en-sa-Nativité de Chantraines  [Monuments et musées]  ← Wikidata Q38387044 (à 3 m) → image
-   ✓ Eglise Sainte-Benigne de Buxieres-les-Villiers  [Monuments et musées]  ← Wikidata Q38434895 (à 6 m) → image
-   ✓ Site Néolithique de Fort Bévaux  [Monuments et musées]  ← Wikipédia (fr) « Nécropole de Fort Bévaux » → photo principale
-   ✓ Eglise Saint-Louvent d'Andelot  [Monuments et musées]  ← Monument historique PA00078934 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Nicolas de Blancheville  [Monuments et musées]  ← Wikidata Q57447128 (à 2 m) → image
-   ✓ Eglise de Saint-Martin de Mareilles  [Monuments et musées]  ← Monument historique PA00079148 (base Mérimée) → photo libre de Commons
-   ✓ Église Notre-Dame-de-la-Nativite de Bugnieres  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-de-la-Nativité de Bugnières »
-   ✓ Eglise Saint-Blaise d’Euffigneix  [Monuments et musées]  ← Wikidata Q38469592 (à 9 m) → image
-   ✓ Eglise Saint-Pierre-Saint-Paul de Neuilly-sur-Suize  [Monuments et musées]  ← Monument historique PA00079158 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Gal de Luzy-sur-Marne  [Monuments et musées]  ← Monument historique PA00079141 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame-de-la-Nativité de Sarcey  [Monuments et musées]  ← Wikidata Q41781520 (à 5 m) → image
-   ✓ Eglise Saint-Jean-Baptiste de Vesaignes-sur-Marne  [Monuments et musées]  ← Catégorie Commons « Vesaignes-sur-Marne »
-   ✓ Eglise Saint-Savinien-Saint-Amon de Villiers-le-Sec  [Monuments et musées]  ← Monument historique PA00079278 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Hilaire de Vouécourt  [Monuments et musées]  ← Wikidata Q41781601 (à 8 m) → image
-   ✗ Chapelle Saint-Hilaire de Vouécourt  [Monuments et musées]
-   ✓ Eglise Saint-Pierre-Es-Liens de Bricon  [Monuments et musées]  ← Monument historique PA00078977 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin de Montheries  [Monuments et musées]  ← Wikidata Q41781414 (à 3 m) → image
-   ✓ Eglise Saint-Martin de Darmannes  [Monuments et musées]  ← Monument historique PA00079047 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Michel de Lachapelle-en-Blaisy  [Monuments et musées]  ← Monument historique PA00079083 (base Mérimée) → photo libre de Commons
-   ✓ Lachapelle-en-Blaisy  [Monuments et musées]  ← Wikidata Q119314427 (à 2 m) → image
-   ✓ Eglise Notre-Dame-de-l'Assomption de Treix  [Monuments et musées]  ← Wikidata Q41781554 (à 8 m) → image
-   ✓ Eglise Notre-Dame-de-l'Assomption de Sexfontaines  [Monuments et musées]  ← Wikidata Q41781529 (à 14 m) → image
-   ✓ Eglise Notre-Dame-de-l'Immaculee-Conception de Rochefort-sur-la-Cote  [Monuments et musées]  ← Wikidata Q41781476 (à 2 m) → image
-   ✓ Rochefort-sur-la-Cote  [Monuments et musées]  ← Wikidata Q119324077 (à 1 m) → image
-   ✓ Eglise Saint-Barthelemy de la Genevroye  [Monuments et musées]  ← Wikidata Q38430061 (à 9 m) → image
-   ✓ Eglise Saint-Bénigne de Gillancourt  [Monuments et musées]  ← Wikidata Q38435014 (à 5 m) → image
-   ✓ Eglise Saint-Rémy de Lanques-sur-Rognon  [Monuments et musées]  ← Monument historique PA00079130 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Didier d’Oudincourt  [Monuments et musées]  ← Wikidata Q38501046 (à 6 m) → image
-   ✓ Eglise de l’Assomption-de-la-Vierge de Lamancine  [Monuments et musées]  ← Wikidata Q41781338 (à 7 m) → image
-   ✓ Eglise Notre-Dame-en-sa-Nativité d'Ormoy-les-Sexfontaines  [Monuments et musées]  ← Wikidata Q38395567 (à 4 m) → image
-   ✓ Eglise Sainte-Madeleine de Juzennecourt  [Monuments et musées]  ← Wikidata Q38519664 (à 6 m) → image
-   ✓ Eglise Saint-Martin de Blaisy  [Monuments et musées]  ← Wikidata Q41781191 (à 5 m) → image
-   ✓ Eglise Saint-Gengoulf d'Ageville  [Monuments et musées]  ← Monument historique PA00078931 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle du Févry d'Ageville  [Monuments et musées]
-   ✓ Eglise Saint-Pierre de Thivet  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pierre de Thivet » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Eglise Saint-Jean-Baptiste d'Esnouveaux  [Monuments et musées]  ← Wikidata Q38638881 (à 10 m) → image
-   ✓ Eglise Saint-Nicolas d’Aizanville  [Monuments et musées]  ← Wikidata Q38585701 (à 7 m) → image
-   ✓ Eglise Saint-Pierre-Saint-Paul de Blessonville  [Monuments et musées]  ← Wikidata Q41781193 (à 7 m) → image
-   ✓ Eglise Saint-Pierre-Saint-Paul de Meures  [Monuments et musées]  ← Wikidata Q41781409 (à 7 m) → image
-   ✓ Eglise Notre-Dame-de-la-Nativité de Verbiesles  [Monuments et musées]  ← Wikidata Q38387829 (à 2 m) → image
-   ✓ Eglise Saint-Pierre-es-Liens de Vraincourt  [Monuments et musées]  ← Wikidata Q41781603 (à 1 m) → image
-   ✓ Eglise Notre-Dame-de-l'Assomption de Vaudremont  [Monuments et musées]  ← Wikidata Q41781566 (à 9 m) → image
-   ✓ Chapelle Notre-Dame-de-la-Bonne-Garde de Villiers-sur-Suize  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE NOTRE-DAME-DE-LA-BONNE-GARDE DE VILLIERS-SUR-SUIZE » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Eglise Saint-Remy de Villiers-sur-Suize  [Monuments et musées]  ← Catégorie Commons « Église Saint-Remy de Villiers-sur-Suize »
-   ✗ Eglise Notre-Dame-en-Sa-Nativite de Pont-la-Ville  [Monuments et musées]
-   ✓ Eglise Notre-Dame-en-sa-Nativité de Mandres-la-Côte  [Monuments et musées]  ← Wikidata Q38387385 (à 5 m) → image
-   ✓ Eglise Notre-Dame-de-la-Nativité de Cirfontaines-en-Azois  [Monuments et musées]  ← Wikidata Q38387071 (à 5 m) → image
-   ✓ Eglise Saint-Martin de Choignes  [Monuments et musées]  ← Monument historique PA00078990 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Vallier de Chamarandes  [Monuments et musées]  ← Wikidata Q60392914 (à 3 m) → image
-   ✓ Eglise Notre-Dame-de-l'Assomption de Brethenay  [Monuments et musées]  ← Monument historique PA00078970 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Etienne de Briaucourt  [Monuments et musées]  ← Wikidata Q38568411 (à 7 m) → image
-   ✓ Château de Briaucourt  [Monuments et musées]  ← Monument historique PA00078976 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Rémy de Forcey  [Monuments et musées]  ← Wikidata Q41781304 (à 5 m) → image
-   ✓ Eglise Saint-Antoine de Braux-le-Chatel  [Monuments et musées]  ← Monument historique PA00078966 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin de Saint-Martin-sur-la-Renne  [Monuments et musées]  ← Wikidata Q38387637 (à 7 m) → image
-   ✓ Eglise Saint-Pierre-Es-Liens d’Autreville-sur-la-Renne  [Monuments et musées]  ← Wikidata Q119298582 (à 62 m) → image
-   ✓ Eglise Saint-Barthelemy de Valdelancourt  [Monuments et musées]  ← Wikidata Q38432858 (à 3 m) → image
-   ✓ Eglise Saint-Martin de Crenay  [Monuments et musées]  ← Wikidata Q60387954 (à 5 m) → image
-   ✓ Eglise Saint-Clément de Foulain  [Monuments et musées]  ← Wikidata Q38488704 (à 8 m) → image
-   ✓ Colombier du château de Marnay-sur-Marne  [Monuments et musées]  ← Wikipédia (fr) « Marnay-sur-Marne » → photo principale
-   ✓ Eglise Saint-Martin de Marnay-sur-Marne  [Monuments et musées]  ← Wikidata Q41781395 (à 10 m) → image
-   ✓ Eglise Notre-Dame-de-l'Assomption de Riaucourt  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre-Dame-de-l'Assomption de Riaucourt » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Chapelle de Méchineix à Riaucourt  [Monuments et musées]  ← Monument historique IA52000929 (base Mérimée) → photo libre de Commons
-   ✗ Eglise de-l'Assomption-de-Notre-Dame de Lavilleneuve-au-Roi  [Monuments et musées]
-   ✓ Eglise Saint-Laurent d'Anneville-la-Prairie  [Monuments et musées]  ← Wikidata Q38653323 (à 2 m) → image
-   ✓ Eglise Saint-Martin de Soncourt-sur-Marne  [Monuments et musées]  ← Wikidata Q41781535 (à 7 m) → image
-   ✓ Eglise Saint-Martin de Vieville  [Monuments et musées]  ← DATAtourisme : fiche « EGLISE SAINT-MARTIN DE VIEVILLE » à 0 m (Agence d'Attractivité de la Haute-Marne)
-   ✓ Eglise de la Vierge du Puits-des-Mèzes  [Monuments et musées]  ← Wikidata Q38388018 (à 5 m) → image
-   ✓ Eglise Saint-Pierre-Saint-Paul de Biesles  [Monuments et musées]  ← Wikidata Q60391825 (à 11 m) → image
+Troyes : 129 lieux touristiques avec vraie photo / 28 sans (sur 157)
+   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 123 avec vraie photo / 22 sans
+   · Nature, parcs et points de vue : 5 avec vraie photo / 5 sans
+   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110619769 → image
+   ✓ Le Palais Fermier  [Monuments et musées]  ← DATAtourisme : fiche « Le Palais Fermier » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint Pierre et Saint Paul  [Monuments et musées]  ← Catégorie Commons « Église de Géraudot » (fichier au nom du lieu)
+   ✗ Le Moulin de Chappes - Gîte familial du moulin  [Monuments et musées]
+   ✗ La Tourelle du Château  [Monuments et musées]
+   ✗ Les Cottages du belvédère - La Canopée  [Nature, parcs et points de vue]
+   ✓ Château de Barberey Saint-Sulpice  [Monuments et musées]  ← DATAtourisme : fiche « Château de Barberey Saint-Sulpice » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Château de Barberey Saint-Sulpice  [Monuments et musées]  ← DATAtourisme : fiche « Château de Barberey Saint-Sulpice » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Parc et Jardin du Château de Barberey Saint-Sulpice  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Sulpice de Barberey-Saint-Sulpice » → photo principale
+   ✗ Les Cottages du Belvédère - Le Goéland  [Nature, parcs et points de vue]
+   ✓ La bulle de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « La bulle de la Cathédrale » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ A l'Ombre de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « A l'Ombre de la Cathédrale » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ L'Ecrin de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « L'Ecrin de la Cathédrale » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Les Anges de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Les Anges de la Cathédrale » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Sainte-Croix  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Croix de Montgueux » → photo principale
+   ✓ Moulin à vent de Dosches  [Monuments et musées]  ← Wikipédia (fr) « Moulin de Dosches » → photo principale
+   ✓ Parking Cathédrale  [Monuments et musées]  ← Catégorie Commons « Buildings in Troyes » (fichier au nom du lieu)
+   ✗ Eglise Saint-Gengoult  [Monuments et musées]
+   ✓ Monument à Robert Galley  [Monuments et musées]  ← DATAtourisme : fiche « Monument à Robert Galley » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✗ Ensemble Paroissial La Chapelle-Saint-Luc  [Monuments et musées]
+   ✗ Moulin d'Eguebaude  [Monuments et musées]
+   ✓ Eglise Saint-Parre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Parre de Saint-Parres-lès-Vaudes » (commune : Saint-Parres-lès-Vaudes)
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
+   ✗ Ecomusée de la Barbuise  [Monuments et musées]
+   ✗ Les Amis de Gutenberg - Imprimerie musée  [Monuments et musées]
+   ✓ Eglise Saint-Jean et Saint-Loup  [Monuments et musées]  ← Monument historique PA00078075 (base Mérimée) → photo libre de Commons
+   ✓ Ancienne Abbaye Saint-Martin-ès-Aires - E.S.A.A  [Monuments et musées]  ← Monument historique PA00078249 (base Mérimée) → photo libre de Commons
+   ✗ Tourisme Nature et Patrimoine – TNP Event  [Monuments et musées]
+   ✓ Musée numérique Micro-Folie  [Monuments et musées]  ← DATAtourisme : fiche « Musée numérique Micro-Folie » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Musée des vieux coqs  [Monuments et musées]  ← DATAtourisme : fiche « Musée des vieux coqs » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Théâtre de Champagne  [Monuments et musées]  ← Monument historique PA00078252 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre de Champagne  [Monuments et musées]  ← Monument historique PA00078252 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de l’Assomption de la Vierge  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de l’Assomption de la Vierge » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✗ Église de Dieu — Temple Évangélique  [Monuments et musées]
+   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q38389361 (à 8 m) → image
+   ✓ Le jardin de l'église  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le jardin de l'église » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Thibault  [Monuments et musées]  ← Monument historique PA00078231 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Joseph  [Monuments et musées]  ← Wikidata Q29549361 (à 36 m) → image
+   ✓ Eglise Saint-Pouange  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pouange » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise protestante unie de France - Eglise réformée de Troyes  [Monuments et musées]  ← DATAtourisme : fiche « Eglise protestante unie de France - Eglise réformée de Troyes » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Léon  [Monuments et musées]  ← Wikidata Q29549719 (à 50 m) → image
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
+   ✗ Église Nativité et de l’Assomption de la Sainte-Vierge  [Monuments et musées]
+   ✓ Eglise Saint-Pierre-aux-Liens  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre-ès-Liens de Laines-aux-Bois »
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin-es-Vignes  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Evangélique - Assemblée de Dieu de Troyes  [Monuments et musées]
+   ✓ Eglise Assomption de la Vierge  [Monuments et musées]  ← Wikidata Q41745749 (à 29 m) → image
+   ✓ Jardin du musée d'Art moderne  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée d'Art moderne de Troyes » → photo principale
+   ✓ Cathédrale Saint-Pierre Saint-Paul  [Monuments et musées]  ← Monument historique PA00078250 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Evangélique La Mission  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Evangélique La Mission » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Pierre Saint-Paul  [Monuments et musées]  ← Monument historique PA00078299 (base Mérimée) → photo libre de Commons
+   ✗ Eglise de la Nativité de la Sainte Vierge  [Monuments et musées]
+   ✓ Musée des Templiers Hugues de Payns  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Templiers Hugues de Payns » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✗ Eglise Annonciation de Lirey  [Monuments et musées]
+   ✓ La Malterie - Musée de la Mémoire chapelaine  [Monuments et musées]  ← DATAtourisme : fiche « La Malterie - Musée de la Mémoire chapelaine » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38629061 (à 51 m) → image
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00078257 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Luc  [Monuments et musées]  ← Catégorie Commons « La Chapelle-Saint-Luc »
+   ✓ Cimetière de la Chapelle Saint Luc  [Monuments et musées]  ← DATAtourisme : fiche « Cimetière de la Chapelle Saint Luc » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Rémy  [Monuments et musées]  ← Monument historique PA00078260 (base Mérimée) → photo libre de Commons
+   ✓ Les Bulles du Château de Montabert  [Monuments et musées]  ← DATAtourisme : fiche « Les Bulles du Château de Montabert » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Evangélique - Eglise le Rocher de Troyes  [Monuments et musées]  ← Wikidata Q139585518 (à 36 m) → image
+   ✓ Eglise Sainte-Syre  [Monuments et musées]  ← Wikidata Q29549594 (à 14 m) → image
+   ✓ Eglise Saint-Pantaléon  [Monuments et musées]  ← Monument historique PA00078259 (base Mérimée) → photo libre de Commons
+   ✓ Basilique Saint-Urbain  [Monuments et musées]  ← Monument historique PA00078261 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Moussey » → photo principale
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Jean-Baptiste » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikidata Q38593073 (à 4 m) → image
+   ✓ Eglise Saint-Benoit  [Monuments et musées]  ← Wikidata Q119326487 (à 73 m) → image
+   ✓ Eglise Saint Donat  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Donat » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Barthélémy  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Barthélémy » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Notre-Dame-de-l’Assomption  [Monuments et musées]  ← Monument historique PA00078158 (base Mérimée) → photo libre de Commons
+   ✓ Église paroissiale Saint-Alban  [Monuments et musées]  ← Wikidata Q29549468 (à 19 m) → image
+   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre Dame de l'Assomption » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Benoit  [Monuments et musées]  ← Monument historique PA00078112 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre-ès-liens  [Monuments et musées]  ← Wikidata Q29549584 (à 99 m) → image
+   ✓ Château de Vermoise  [Monuments et musées]  ← Monument historique PA00078225 (base Mérimée) → photo libre de Commons
+   ✗ La Chapelle du Parc  [Nature, parcs et points de vue]
+   ✓ Eglise Saint-Léger  [Monuments et musées]  ← Monument historique PA00078219 (base Mérimée) → photo libre de Commons
+   ✓ Château de Montabert  [Monuments et musées]  ← DATAtourisme : fiche « Château de Montabert » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Château de Montabert  [Monuments et musées]  ← DATAtourisme : fiche « Château de Montabert » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise de l'Assomption de la Vierge  [Monuments et musées]  ← Monument historique PA00078123 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de la Nativité de la Vierge  [Monuments et musées]  ← Monument historique PA00078169 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Vincent de Paul  [Monuments et musées]  ← Wikidata Q41745685 (à 17 m) → image
+   ✗ Église Évangélique Tzigane  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Sulpice  [Monuments et musées]  ← Monument historique PA00078153 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Monument historique PA00078243 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Aventin  [Monuments et musées]  ← Monument historique PA00078094 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sainte-Madeleine  [Monuments et musées]  ← Monument historique PA00078254 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00078257 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Lyé  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Lyé » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✗ Le Château des Roises  [Monuments et musées]
+   ✓ Eglise Saint Jacques le Majeur  [Monuments et musées]  ← Wikidata Q29549333 (à 33 m) → image
+   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA10000022 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame de la Nativité  [Monuments et musées]  ← Wikidata Q38373886 (à 59 m) → image
+   ✓ Eglise Saint-Laurent  [Monuments et musées]  ← Monument historique PA00078054 (base Mérimée) → photo libre de Commons
+   ✓ Château de Villemereuil  [Monuments et musées]  ← Wikipédia (fr) « Villemereuil » → photo principale
+   ✓ Eglise Notre-Dame-de-la-Purification  [Monuments et musées]  ← Wikidata Q29549284 (à 74 m) → image
+   ✓ Ferme Musée Rustique  [Monuments et musées]  ← DATAtourisme : fiche « Ferme Musée Rustique » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Liébault  [Monuments et musées]  ← Wikidata Q29549442 (à 100 m) → image
+   ✗ Eglise Saint Barthélemy  [Monuments et musées]
+   ✓ Eglise Saint-Sulpice  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sulpice de Barberey-Saint-Sulpice » → photo principale
+   ✓ Musée Le Passé simple  [Monuments et musées]  ← Catégorie Commons « Crésantignes » (fichier au nom du lieu)
+   ✓ Eglise Saint-Julien-de-Brioude  [Monuments et musées]  ← Monument historique PA00078218 (base Mérimée) → photo libre de Commons
+   ✓ Skate Park - La Chapelle Saint Luc  [Monuments et musées]  ← DATAtourisme : fiche « Skate Park - La Chapelle Saint Luc » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Le Parc des Moulins et la Maison des Maraîchers  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Parc des Moulins et la Maison des Maraîchers » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint-Parres  [Monuments et musées]  ← Monument historique PA00078229 (base Mérimée) → photo libre de Commons
+   ✗ Église Évangélique  [Monuments et musées]
+   ✗ Eglise Evangélique  [Monuments et musées]
+   ✓ Eglise Saint-André  [Monuments et musées]  ← Monument historique PA00078154 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Assomption de la Sainte Vierge  [Monuments et musées]  ← Monument historique PA00078294 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de la Conversion de Saint Paul  [Monuments et musées]  ← Catégorie Commons « Église de la Conversion-de-Saint-Paul de Montsuzain » (commune : Montsuzain)
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00078257 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00078256 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre Le Quai – Compagnie les 3 Scènes  [Places et lieux emblématiques]
+   ✓ Théâtre de la Madeleine  [Monuments et musées]  ← Monument historique PA00078254 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre La Madeleine  [Monuments et musées]  ← Monument historique PA00078254 (base Mérimée) → photo libre de Commons
+   ✓ Boulodrome de la Chapelle Saint Luc  [Monuments et musées]  ← DATAtourisme : fiche « Boulodrome de la Chapelle Saint Luc » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Sainte-Maure  [Monuments et musées]  ← Monument historique PA00078226 (base Mérimée) → photo libre de Commons
+   ✗ Château des Roises  [Monuments et musées]
+   ✓ Eglise de la Nativité de Notre Dame  [Monuments et musées]  ← Wikipédia (fr) « Église de la Nativité-de-Notre-Dame du Pavillon-Sainte-Julie » → photo principale
+   ✓ Chapelle Saint Aventin  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Aventin » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00078300 (base Mérimée) → photo libre de Commons
+   ✓ Musée Aubois de l'Histoire de l'Education  [Monuments et musées]  ← DATAtourisme : fiche « Musée Aubois de l'Histoire de l'Education » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise paroissiale de l'Assomption  [Monuments et musées]  ← Wikidata Q41745719 (à 44 m) → image
+   ✓ Église Sainte-Savine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Savine de Sainte-Savine » → photo principale
+   ✓ Eglise Saint-Jean-au-Marché  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-au-Marché de Troyes » → photo principale
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00078122 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre-ès-liens  [Monuments et musées]  ← Wikidata Q29549394 (à 7 m) → image
+   ✓ Eglise Saint-Gilles  [Monuments et musées]  ← Monument historique PA00078161 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame-des-Trévois  [Monuments et musées]  ← Monument historique PA10000012 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Bruno  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Bruno » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Eglise Notre Dame de la Nativité  [Monuments et musées]  ← Wikidata Q29549756 (à 81 m) → image
+   ✓ Annulation : "Partir en livre" au parc des Moulins  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Annulation : "Partir en livre" au parc des Moulins » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Le Chat de la Cathédrale - Bouchon de Champagne  [Monuments et musées]  ← DATAtourisme : fiche « Le Chat de la Cathédrale - Bouchon de Champagne » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Musée d’Art moderne - Collections nationales Pierre et Denise Lévy  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art moderne de Troyes » → photo principale
+   ✓ Muséum d’Histoire naturelle – Abbaye Saint-Loup  [Monuments et musées]  ← DATAtourisme : fiche « Muséum d’Histoire naturelle – Abbaye Saint-Loup » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✓ Musée des Beaux-Arts et d’Archéologie – Abbaye Saint-Loup  [Monuments et musées]  ← Wikipédia (fr) « Polissoirs du musée Saint-Loup » → photo principale
+   ✓ Eglise Saint-André  [Monuments et musées]  ← Monument historique PA00078214 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Nizier  [Monuments et musées]  ← Monument historique PA00078258 (base Mérimée) → photo libre de Commons
+   ✗ Église de Dieu  [Monuments et musées]
+   ✓ Théâtre Coryphée  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Coryphée » à 0 m (Office de Tourisme Troyes la Champagne)
+   ✗ Le Marcel à vélo : le vélo libre-service à assistance électrique - Station Campus / Cathédrale  [Monuments et musées]
+   ✗ Le Marcel à vélo : le vélo libre-service à assistance électrique - Station Parc des Moulins  [Nature, parcs et points de vue]
+   ✗ Le Marcel à vélo : le vélo libre-service à assistance électrique - Station Le Moulinet  [Monuments et musées]
+   ✓ Musées de Troyes  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts et d'Archéologie de Troyes » → photo principale
+   ✓ L’ancien château des Comtes de Champagne  [Monuments et musées]  ← Wikipédia (fr) « Ancien château des comtes de Champagne » → photo principale
+   ✓ L’église Saint-Frobert  [Monuments et musées]  ← Wikidata Q60375834 (à 14 m) → image
+   ✗ Point de Vue  [Nature, parcs et points de vue]
+   ✓ Eglise de L'Invention de la Sainte Croix  [Monuments et musées]  ← Catégorie Commons « Église de l'Exaltation-de-la-Sainte-Croix de Mesnil-Sellières » (fichier au nom du lieu)
+   ✓ Eglise Saint-Pierre-es-Liens  [Monuments et musées]  ← Monument historique PA00078085 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de la Nativité-de-la-Vierge  [Monuments et musées]  ← Wikidata Q29549366 (à 10 m) → image
+   ✓ Chapelle de Courgerenne  [Monuments et musées]  ← Wikidata Q38373784 (à 142 m) → image
+   ✓ Moulin de l'Abbaye de Montieramey  [Monuments et musées]  ← Wikipédia (fr) « Montiéramey » → photo principale
+   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikidata Q37872507 (à 28 m) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 23.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    336 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        106 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     287 req · 0.1 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 38 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 19.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       11 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 13.1 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
+   commons    328 req · 0.4 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
+   pop        101 req · 0.6 s · max 6.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 62 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   sparql     273 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 31.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       21 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -189,6 +186,7 @@ Avancement (toutes les villes déjà passées) :
    Strasbourg : 159 lieux avec vraie photo (mise à jour 2026-12-14)
    Charleville-Mézières : 96 lieux avec vraie photo (mise à jour 2026-12-14)
    Chaumont : 132 lieux avec vraie photo (mise à jour 2026-12-14)
+   Troyes : 129 lieux avec vraie photo (mise à jour 2026-12-14)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
