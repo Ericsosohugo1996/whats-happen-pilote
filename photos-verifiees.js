@@ -950,7 +950,7 @@ function groupOf(p) {
 // du même nom, tout près, et on lit ses étiquettes « wikidata », « wikimedia_commons » et « image » : elles mènent à la photo ou à la
 // catégorie Commons du lieu. La photo passe ensuite les mêmes contrôles qu'avant (nom du lieu dans le titre ou la description).
 const OSM_STOP = new Set(["le", "la", "les", "de", "du", "des", "et", "au", "aux", "en", "sur", "l", "d", "the", "of"]);
-const osmMots = (s) => R.fold(s).replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !OSM_STOP.has(w));
+const osmMots = (s) => { const v = new Set(R.fold((CUR_CITY && CUR_CITY.name) || "").split(/[^a-z0-9]+/)); return R.fold(s).replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !OSM_STOP.has(w) && !v.has(w)); };
 function memeNom(a, b) {
   if (R.fold(a) === R.fold(b)) return true;
   const x = osmMots(a), y = osmMots(b); if (!x.length || !y.length) return false;
@@ -974,12 +974,14 @@ async function osmAutour(city, places) {
 }
 function osmPareil(p, osm) {
   if (!osm) return null;
-  if (/^ess-/.test(p.id)) { const o = osm.byId[p.id]; return o ? Object.assign({ d: Math.round(haversineM(p.lat, p.lng, o.lat, o.lng)) }, o) : null; }   // lieu essentiel : c'est déjà un objet OSM, on relit ses étiquettes complètes
+  if (osm.byId[p.id]) { const o = osm.byId[p.id]; return Object.assign({ d: Math.round(haversineM(p.lat, p.lng, o.lat, o.lng)) }, o); }   // lieu essentiel venu d'OSM : ses étiquettes complètes   // lieu essentiel : c'est déjà un objet OSM, on relit ses étiquettes complètes
   let best = null;
   for (const o of osm.list) {
     const exact = R.fold(o.name) === R.fold(p.title) || (o.tags.name && R.fold(o.tags.name) === R.fold(p.title));
     const d = haversineM(p.lat, p.lng, o.lat, o.lng); if (d > (exact || R.isLarge(p.title) ? 600 : 250)) continue;
-    if (!exact && !memeNom(o.name, p.title) && !(o.tags.name && memeNom(o.tags.name, p.title))) continue;
+    // « MAC — Musée d'Art Contemporain », « Château Borély — Musées des Arts Décoratifs… » : chaque partie du nom est essayée
+    const parts = [p.title].concat(String(p.title).split(/\s+[—–-]\s+|[()]/).map((x) => x.trim()).filter((x) => x.length >= 4 && x !== p.title));
+    if (!exact && !parts.some((t) => memeNom(o.name, t) || (o.tags.name && memeNom(o.tags.name, t)))) continue;
     const sc = d - (o.tags.wikimedia_commons || o.tags.image ? 100 : 0) - (exact ? 200 : 0);
     if (!best || sc < best.sc) best = Object.assign({ d: Math.round(d), sc }, o);
   }
@@ -1106,7 +1108,7 @@ async function doCity(key, city) {
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { nameInFile: (...a) => nameInFile(...a), viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+module.exports = { osmPareil: (...a) => osmPareil(...a), memeNom: (...a) => memeNom(...a), nameInFile: (...a) => nameInFile(...a), viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
 if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
