@@ -556,6 +556,7 @@ async function dtObject(uri, name) {
   if (DT_FORM == null) { DT_FORM = -1; console.log("   DATAtourisme : aucune forme de l'API ne rend une fiche par identifiant, source mise de côté pour ce passage"); }
   return null;
 }
+const HEBERGEMENT = /\b(hotel|b ?& ?b|b and b|residence|camping|gite|chambres? d.hotes?|auberge|appartement|restaurant|brasserie)\b/;
 async function viaDatatourismeApi(place, key, city) {
   if (place.lat == null || place.noGeo) return null;
   const rows = await dtRows(key, city);
@@ -566,6 +567,8 @@ async function viaDatatourismeApi(place, key, city) {
     const d = haversineM(place.lat, place.lng, x.la, x.lo); if (d > max) continue;
     const same = R.fold(x.n) === R.fold(place.title), cw = textWords(x.n, false), h = hits(pw, cw);
     if (!(same || (pw.length && h >= Math.min(2, pw.length) && (pw.length > 1 || typeHit(place.title, cw))))) continue;
+    // fiche d'hébergement ou de restaurant qui porte le nom du lieu (« B&B Hôtel Marseille Parc Chanot ») : ce n'est pas le lieu
+    if (HEBERGEMENT.test(R.fold(x.n)) && !HEBERGEMENT.test(R.fold(place.title))) continue;
     if (!best || d < best.d) best = { x, d };
   }
   if (!best) { note("DATAtourisme : aucune fiche au même nom à moins de " + max + " m (" + rows.length + " fiches autour)"); return null; }
@@ -898,8 +901,8 @@ async function doCity(key, city) {
   const osmDown = tags0 === null;
   const tags = Object.assign({}, tags0 || {}, ess.tags);
   const items = Object.assign({}, old.items), miss = Object.assign({}, old.miss);
-  for (const [id, it] of Object.entries(items)) if (it && it.file && !/^(datatourisme|mapillary):/.test(it.file) && (refused(it.file, it.titre) || artFile({ file: it.file }) ||
-      (/\(commune : |\(fichier au nom du lieu\)/.test(it.how || "") && !nameInFile({ file: it.file }, { title: it.titre }, city.name) && !FACADE.test(R.fold(it.file))))) { console.log("   photo retirée (contrôle humain) : " + it.titre + " ← « " + it.file + " »"); delete items[id]; delete miss[id]; }
+  for (const [id, it] of Object.entries(items)) if (it && it.file && (/^(datatourisme|mapillary):/.test(it.file) ? (refused(it.file, it.titre) || (/^datatourisme:/.test(it.file) && HEBERGEMENT.test(R.fold(String(it.how || "").replace(/^[^«]*«|».*$/g, ""))) && !HEBERGEMENT.test(R.fold(it.titre)))) : (refused(it.file, it.titre) || artFile({ file: it.file }) ||
+      (/\(commune : |\(fichier au nom du lieu\)/.test(it.how || "") && !nameInFile({ file: it.file }, { title: it.titre }, city.name) && !FACADE.test(R.fold(it.file)))))) { console.log("   photo retirée (contrôle humain) : " + it.titre + " ← « " + it.file + " »"); delete items[id]; delete miss[id]; }
   let reessaye = old.reessaye || "";
   if (REESSAYER && reessaye !== REESSAYER) { console.log("   " + city.name + " : " + Object.keys(miss).length + " lieux sans photo réessayés avec les nouvelles sources (" + REESSAYER + ")"); for (const k of Object.keys(miss)) delete miss[k]; reessaye = REESSAYER; }
   let tried = 0, stopped = false; const doubt = Object.assign({}, old.douteux || {}), essais = Object.assign({}, old.essais || {});
