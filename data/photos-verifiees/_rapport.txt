@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 10:34 UTC
-Ce passage : 463 avec vraie photo / 114 sans (sur 577)
+Photos vérifiées des lieux touristiques — 2026-12-14 10:57 UTC
+Ce passage : 469 avec vraie photo / 108 sans (sur 577)
 
-Paris : 463 lieux touristiques avec vraie photo / 114 sans (sur 577) · 3 photo(s) en double retirée(s)
-   · Monuments et musées : 371 avec vraie photo / 101 sans
-   · Places et lieux emblématiques : 80 avec vraie photo / 11 sans
+Paris : 469 lieux touristiques avec vraie photo / 108 sans (sur 577)
+   · Monuments et musées : 376 avec vraie photo / 96 sans
+   · Places et lieux emblématiques : 81 avec vraie photo / 10 sans
    · Nature, parcs et points de vue : 12 avec vraie photo / 2 sans
    ✗ Cité des Sciences et de l'Industrie  [Monuments et musées]
    ✗ Institut du Monde Arabe  [Monuments et musées]
@@ -384,7 +384,7 @@ Paris : 463 lieux touristiques avec vraie photo / 114 sans (sur 577) · 3 photo(
    ✓ Musée de la Légion d'honneur et des ordres de chevalerie  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Légion d'honneur » → photo principale
    ✓ Musée Bourdelle  [Monuments et musées]  ← Wikipédia (en) « Musée Bourdelle » → photo principale
    ✓ Musée de l'Orangerie  [Monuments et musées]  ← Wikipédia (en) « Musée de l'Orangerie » → photo principale
-   ✗ Basilique du Sacré Coeur de Montmartre  [Monuments et musées]
+   ✓ Basilique du Sacré Coeur de Montmartre  [Monuments et musées]  ← Wikipédia (fr) « Basilique du Sacré-Cœur de Montmartre » → photo principale
    ✗ Ô Chateau  [Monuments et musées]
    ✓ Musée du Parfum Fragonard à Paris  [Monuments et musées]  ← Wikipédia (fr) « Musée du Parfum (Paris) » → photo principale
    ✓ Jardin du Palais Royal  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin du Palais-Royal » → photo principale
@@ -454,13 +454,13 @@ Paris : 463 lieux touristiques avec vraie photo / 114 sans (sur 577) · 3 photo(
    ✓ Chapelle de Pierre Giraud au cimetière Nord de Saint-Mandé  [Monuments et musées]  ← Wikipédia (fr) « Cimetière Nord de Saint-Mandé » → photo principale
    ✗ Fresque Robert Delaunay : art monumental rue du Louvre  [Monuments et musées]
    ✓ Parcours historique à pied de Charenton-le-Pont à Maisons-Alfort  [Monuments et musées]  ← Catégorie Commons « Buildings in Charenton-le-Pont » (fichier au nom du lieu)
-   ✗ Les Ombres - Musée du quai Branly-Jacques Chirac  - MUSIAM PARIS  [Places et lieux emblématiques]
+   ✓ Les Ombres - Musée du quai Branly-Jacques Chirac  - MUSIAM PARIS  [Places et lieux emblématiques]  ← Catégorie Commons « Musée du quai Branly »
    ✗ Le jardin du Petit Palais  [Nature, parcs et points de vue]
    ✗ Le Vistemboire des Panoramas  [Monuments et musées]
-   ✗ Théâtre Juliette Récamier  [Monuments et musées]
-   ✗ Dans les pas d’une Étoile – Les coulisses du Palais Garnier  [Monuments et musées]
-   ✗ Parcours : du Château de Vincennes aux bords de Marne de Maisons-Alfort  [Monuments et musées]
-   ✗ Parcours de course à pied touristique d’Issy-les-Moulineaux à Boulogne-Billancourt, en passant par Meudon et les berges de Seine  [Monuments et musées]
+   ✓ Théâtre Juliette Récamier  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Récamier » → photo principale
+   ✓ Dans les pas d’une Étoile – Les coulisses du Palais Garnier  [Monuments et musées]  ← Wikipédia (fr) « Opéra Garnier » → photo principale
+   ✓ Parcours : du Château de Vincennes aux bords de Marne de Maisons-Alfort  [Monuments et musées]  ← Catégorie Commons « Nature of Vincennes » (fichier au nom du lieu)
+   ✓ Parcours de course à pied touristique d’Issy-les-Moulineaux à Boulogne-Billancourt, en passant par Meudon et les berges de Seine  [Monuments et musées]  ← Catégorie Commons « Buildings in Issy-les-Moulineaux » (commune : Issy-les-Moulineaux)
    ✓ Palais des Glaces  [Monuments et musées]  ← Wikidata Q3361114 (à 259 m)
    ✓ Palais Garnier  [Monuments et musées]  ← Monument historique PA00089004 (base Mérimée) → photo libre de Commons
    ✓ Moulin Rouge  [Monuments et musées]  ← Wikimedia Commons (photo à 16 m, nom vérifié)
@@ -598,20 +598,17 @@ Paris : 463 lieux touristiques avec vraie photo / 114 sans (sur 577) · 3 photo(
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     420 req · 1.3 s · max 10.0 s · 5 délais · 5 erreurs · 0 évitées
-   commons    784 req · 0.3 s · max 4.9 s · 0 délais · 0 erreurs · 0 évitées
-   pop        217 req · 0.4 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   1 req · 49.6 s · max 49.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 71 req · 0.6 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   idf        67 req · 0.5 s · max 1.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       239 req · 0.0 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       46 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       5 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       3 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       3 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 54.5 s · max 54.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     17 req · 1.2 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
+   commons    34 req · 0.3 s · max 2.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 10 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        4 req · 0.7 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   idf        4 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       4 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
-   Paris : 463 lieux avec vraie photo (mise à jour 2026-12-14) — en cours
+   Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
    Marseille : 39 lieux avec vraie photo (mise à jour 2026-12-14)
    Aix-en-Provence : 26 lieux avec vraie photo (mise à jour 2026-12-13)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)

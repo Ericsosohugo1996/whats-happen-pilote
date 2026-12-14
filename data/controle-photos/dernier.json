@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-14",
- "genere": "2026-12-14T10:55:02.554Z",
+ "genere": "2026-12-14T10:59:39.600Z",
  "ok": true,
  "total": {
   "lieux": 11529,
@@ -2470,7 +2470,7 @@
   "paris": {
    "nom": "Paris",
    "lieux": 577,
-   "aControler": 280,
+   "aControler": 286,
    "vraiePhoto": 417,
    "vraiePhotoVerifiee": 183,
    "vraiePhotoOrigine": 234,
