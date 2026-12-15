@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T19:24:32.098Z",
+ "genere": "2026-12-15T19:29:24.353Z",
  "ok": true,
  "total": {
   "lieux": 13953,
@@ -831,7 +831,7 @@
   "bourgenbresse": {
    "nom": "Bourg-en-Bresse",
    "lieux": 123,
-   "aControler": 89,
+   "aControler": 91,
    "vraiePhoto": 16,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 16,

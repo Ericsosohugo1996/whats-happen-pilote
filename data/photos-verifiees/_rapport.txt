@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 19:11 UTC
-Ce passage : 89 avec vraie photo / 34 sans (sur 123)
+Photos vérifiées des lieux touristiques — 2026-12-15 19:26 UTC
+Ce passage : 91 avec vraie photo / 32 sans (sur 123)
 
-Bourg-en-Bresse : 89 lieux touristiques avec vraie photo / 34 sans (sur 123)
-   · Nature, parcs et points de vue : 18 avec vraie photo / 13 sans
+Bourg-en-Bresse : 91 lieux touristiques avec vraie photo / 32 sans (sur 123)
+   · Nature, parcs et points de vue : 19 avec vraie photo / 12 sans
    · Places et lieux emblématiques : 50 avec vraie photo / 1 sans
-   · Monuments et musées : 21 avec vraie photo / 20 sans
+   · Monuments et musées : 22 avec vraie photo / 19 sans
    ✓ lac de Bouvent  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98207861 → image
    ✓ place Georges-Clemenceau  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070302 → image
    ✓ place Neuve  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070701 → image
@@ -97,12 +97,12 @@ Bourg-en-Bresse : 89 lieux touristiques avec vraie photo / 34 sans (sur 123)
    ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Wikidata Q27306017 (à 14 m) → image
    ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikidata Q27305611 (à 28 m) → image
    ✓ Eglise de Saint-Germain-sur-renon  [Monuments et musées]  ← Wikidata Q90853491 (à 19 m) → image
-   ✗ Eglise St Maurice  [Monuments et musées]
+   ✓ Eglise St Maurice  [Monuments et musées]  ← Wikidata Q27306136 (à 61 m) → image
    ✓ Eglise de Drom  [Monuments et musées]  ← Wikidata Q90852780 (à 9 m) → image
    ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Buellas »
    ✓ Eglise de Saint-Martin-le-Châtel  [Monuments et musées]  ← Wikidata Q27306234 (à 4 m) → image
    ✗ Belvédère de Balvay  [Nature, parcs et points de vue]
-   ✗ Panorama du Mont Balvay  [Nature, parcs et points de vue]
+   ✓ Panorama du Mont Balvay  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 15 m, nom vérifié)
    ✓ Le village de Rignat et son église  [Monuments et musées]  ← Wikidata Q90853402 (à 70 m) → image
    ✗ Parcours d'orientation "Patrimoine adulte" à la Grange du Pin  [Monuments et musées]
    ✗ Circuit VTTAE 1 noir - Montfort / Mont-Myon - Espace Revermont Base FFvélo  [Nature, parcs et points de vue]
@@ -131,13 +131,10 @@ Bourg-en-Bresse : 89 lieux touristiques avec vraie photo / 34 sans (sur 123)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     186 req · 1.6 s · max 10.0 s · 11 délais · 3 erreurs · 0 évitées
-   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    341 req · 0.2 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 27.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        33 req · 0.6 s · max 2.6 s · 0 délais · 3 erreurs · 0 évitées
-   datatourisme 24 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       8 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 7.4 s · max 28.2 s · 0 délais · 3 erreurs · 0 évitées
+   sparql     9 req · 2.0 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   commons    24 req · 0.2 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        3 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -237,5 +234,5 @@ Avancement (toutes les villes déjà passées) :
    Saint-Brieuc : 20 lieux avec vraie photo (mise à jour 2026-12-15)
    Albi : 22 lieux avec vraie photo (mise à jour 2026-12-15)
    Alençon : 26 lieux avec vraie photo (mise à jour 2026-12-15)
-   Bourg-en-Bresse : 89 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Bourg-en-Bresse : 91 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1426,6 +1426,37 @@
    "lng": 5.234,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-9394b8e3-0e1f-399b-b28a-d507cf5682e2": {
+   "file": "Église St Maurice Romans 31.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/%C3%89glise_St_Maurice_Romans_31.jpg/960px-%C3%89glise_St_Maurice_Romans_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_St_Maurice_Romans_31.jpg",
+   "auteur": "Chabe01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Wikidata Q27306136 (à 61 m) → image",
+   "wikidata": "Q27306136",
+   "d": 61,
+   "titre": "Eglise St Maurice",
+   "lat": 46.119659,
+   "lng": 5.022346,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-32f99bc1-0b8c-3596-85be-d836042e3a6b": {
+   "file": "Ain depuis le Mont Balvay (Leyssard) panorama.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Ain_depuis_le_Mont_Balvay_%28Leyssard%29_panorama.jpg/960px-Ain_depuis_le_Mont_Balvay_%28Leyssard%29_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ain_depuis_le_Mont_Balvay_(Leyssard)_panorama.jpg",
+   "auteur": "Olyon01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "d": 15,
+   "how": "Wikimedia Commons (photo à 15 m, nom vérifié)",
+   "titre": "Panorama du Mont Balvay",
+   "lat": 46.182386,
+   "lng": 5.465097,
+   "vu": "2026-12-15",
+   "groupe": "Nature, parcs et points de vue"
   }
  },
  "miss": {
@@ -1457,16 +1488,13 @@
   "dt-place-1cbeede3-a95e-3968-a27a-25652c7959c9": "2026-12-15",
   "dt-place-1d5dc3b1-0260-35d1-b9e5-8617481209f0": "2026-12-15",
   "dt-place-62140b76-1891-35e4-8a8e-d7f48b5088c5": "2026-12-15",
-  "musee10-bourgenbresse-2": "2026-12-15"
+  "musee10-bourgenbresse-2": "2026-12-15",
+  "ess-wd-Q49327196": "2026-12-15",
+  "ess-wd-Q62072516": "2026-12-15",
+  "dt-place-69e708dd-8faf-34f4-938e-5003150b0cc1": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "ess-wd-Q49327196": 1,
-  "ess-wd-Q62072516": 1,
-  "dt-place-69e708dd-8faf-34f4-938e-5003150b0cc1": 1,
-  "dt-place-9394b8e3-0e1f-399b-b28a-d507cf5682e2": 1,
-  "dt-place-32f99bc1-0b8c-3596-85be-d836042e3a6b": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
