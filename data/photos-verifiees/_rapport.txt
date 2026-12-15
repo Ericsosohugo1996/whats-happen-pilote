@@ -1,11 +1,11 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 18:38 UTC
-Ce passage : 19 avec vraie photo / 42 sans (sur 61)
+Photos vérifiées des lieux touristiques — 2026-12-15 18:47 UTC
+Ce passage : 20 avec vraie photo / 41 sans (sur 61)
 
-Saint-Brieuc : 19 lieux touristiques avec vraie photo / 42 sans (sur 61)
+Saint-Brieuc : 20 lieux touristiques avec vraie photo / 41 sans (sur 61)
    · Plages et baignade : 1 avec vraie photo / 0 sans
    · Places et lieux emblématiques : 2 avec vraie photo / 2 sans
    · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
-   · Monuments et musées : 14 avec vraie photo / 40 sans
+   · Monuments et musées : 15 avec vraie photo / 39 sans
    ✓ plage des Rosaires  [Plages et baignade]  ← Wikimedia Commons (photo à 111 m, nom vérifié)
    ✗ place du Général-de-Gaulle  [Places et lieux emblématiques]
    ✓ place Du Guesclin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Du Guesclin » → photo principale
@@ -58,7 +58,7 @@ Saint-Brieuc : 19 lieux touristiques avec vraie photo / 42 sans (sur 61)
    ✗ Chapelle de Seigneaux ou Notre-Dame de la Clarté  [Monuments et musées]
    ✓ Atelier du Patrimoine Maritime  [Monuments et musées]  ← Wikimedia Commons (photo à 41 m, nom vérifié)
    ✗ Théatre "Le Café corsé"  [Monuments et musées]
-   ✗ Chapelle Saint-Antoine  [Monuments et musées]
+   ✓ Chapelle Saint-Antoine  [Monuments et musées]  ← Monument historique PA00089736 (base Mérimée) → photo libre de Commons
    ✗ Chapelle de la Trinité  [Monuments et musées]
    ✗ Les grottes marines d'Etables-sur-Mer  [Monuments et musées]
    ✗ Théatre "Le Café corsé"  [Monuments et musées]
@@ -70,13 +70,9 @@ Saint-Brieuc : 19 lieux touristiques avec vraie photo / 42 sans (sur 61)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   3 req · 60.0 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    324 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 34.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     96 req · 0.2 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   pop        36 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 29 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       10 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   2 req · 3.0 s · max 5.5 s · 0 délais · 1 erreurs · 0 évitées
+   sparql     1 req · 1.7 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   commons    1 req · 0.4 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -173,6 +169,6 @@ Avancement (toutes les villes déjà passées) :
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-15)
    Verdun : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Châteauroux : 38 lieux avec vraie photo (mise à jour 2026-12-15)
-   Saint-Brieuc : 19 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Saint-Brieuc : 20 lieux avec vraie photo (mise à jour 2026-12-15)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

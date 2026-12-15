@@ -306,6 +306,21 @@
    "lng": -2.565502,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-c15a1494-7cf1-3d56-99aa-108d0e25b171": {
+   "file": "Chap St Antoine Tressignaux 1.png",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Chap_St_Antoine_Tressignaux_1.png/960px-Chap_St_Antoine_Tressignaux_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chap_St_Antoine_Tressignaux_1.png",
+   "auteur": "Dolly11",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Monument historique PA00089736 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00089736",
+   "titre": "Chapelle Saint-Antoine",
+   "lat": 48.6059078,
+   "lng": -2.9679018,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -352,9 +367,7 @@
   "dt-place-a82ba344-bb44-3fb8-a0e1-4acf5b85a49d": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-c15a1494-7cf1-3d56-99aa-108d0e25b171": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
