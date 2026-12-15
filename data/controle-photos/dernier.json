@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T15:48:49.655Z",
+ "genere": "2026-12-15T16:00:43.456Z",
  "ok": true,
  "total": {
-  "lieux": 13676,
+  "lieux": 13678,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9947,
+  "dessin": 9949,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2239,18 +2239,18 @@
   },
   "montauban": {
    "nom": "Montauban",
-   "lieux": 59,
-   "aControler": 0,
+   "lieux": 61,
+   "aControler": 27,
    "vraiePhoto": 1,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 1,
-   "dessin": 58,
+   "dessin": 60,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 57,
+     "lieux": 58,
      "vraiePhoto": 1,
-     "dessin": 56
+     "dessin": 57
     },
     "Nature, parcs et points de vue": {
      "lieux": 1,
@@ -2258,9 +2258,9 @@
      "dessin": 1
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 2,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 2
     }
    }
   },
