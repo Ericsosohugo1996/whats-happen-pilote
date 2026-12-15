@@ -607,7 +607,9 @@
   "place-st-2": "2026-12-15",
   "place-st-3": "2026-12-15",
   "dt-place-e192e2c3-b072-3d5f-80b2-215fa168fa6d": "2026-12-15",
-  "osm-place-way-179778400": "2026-12-15"
+  "osm-place-way-179778400": "2026-12-15",
+  "osm-place-way-179923160": "2026-12-15",
+  "osm-place-node-8941343905": "2026-12-15"
  },
  "douteux": {
   "osm-place-node-2852854982": {
@@ -729,10 +731,7 @@
    "lng": 6.639378
   }
  },
- "essais": {
-  "osm-place-way-179923160": 2,
-  "osm-place-node-8941343905": 2
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
