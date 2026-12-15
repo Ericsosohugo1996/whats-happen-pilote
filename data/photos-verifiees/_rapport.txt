@@ -1,110 +1,117 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 09:54 UTC
-Ce passage : 50 avec vraie photo / 38 sans (sur 88)
+Photos vérifiées des lieux touristiques — 2026-12-15 10:07 UTC
+Ce passage : 31 avec vraie photo / 64 sans (sur 95)
 
-Belfort : 50 lieux touristiques avec vraie photo / 38 sans (sur 88)
-   · Nature, parcs et points de vue : 7 avec vraie photo / 7 sans
-   · Monuments et musées : 43 avec vraie photo / 31 sans
-   ✓ étang de la Véronne  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q130401767 → image
-   ✓ étang de la Courbe Chaussée  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q130401986 → image
-   ✓ lac du Malsaucy  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Étang du Malsaucy » → photo principale
-   ✗ bassin de Champagney  [Nature, parcs et points de vue]
-   ✗ jardin de la communauté Marianiste  [Nature, parcs et points de vue]
-   ✗ jardin des Sœurs du Très-Saint-Sauveur  [Nature, parcs et points de vue]
-   ✓ Petite fontaine  [Monuments et musées]  ← Wikipédia (fr) « Petite fontaine (Belfort) » → photo principale
-   ✓ Chapelle Le Corbusier, Ronchamp  [Monuments et musées]  ← Wikidata Q638250 (à 23 m) → image
-   ✗ Gîte Du Moulin  [Monuments et musées]
-   ✓ L' Échappée Belfortaine  [Monuments et musées]  ← DATAtourisme : fiche « L' Échappée Belfortaine » à 0 m (BELFORT TOURISME (COORDINATION DECIBELLES DATA))
-   ✗ Musée d'Art de Belfort - donation Maurice-Jardot  [Monuments et musées]
-   ✗ Il était un moulin - Achille  [Monuments et musées]
-   ✗ Fort de Bessoncourt  [Monuments et musées]
-   ✓ Musée de L'Aventure Peugeot  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Aventure Peugeot » → photo principale
-   ✓ Fort du Mont-Bart  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fort du Mont-Bart » → photo principale
-   ✓ Musée d'Art et d'Histoire Beurnier-Rossel  [Monuments et musées]  ← Wikipédia (fr) « Hôtel Beurnier-Rossel » → photo principale
-   ✗ Musée de la Paysannerie et des Vieux Métiers  [Monuments et musées]
-   ✓ Musee de la Mine Marcel Maulini  [Monuments et musées]  ← Wikidata Q3330035 (à 21 m) → image
-   ✓ Forge-musée  [Monuments et musées]  ← Monument historique PA00125423 (base Mérimée) → photo libre de Commons
-   ✓ Château Montbéliard Wurtemberg  [Monuments et musées]  ← Wikipédia (fr) « Musée du Château des ducs de Wurtemberg » → photo principale
-   ✓ Le château Montbéliard Wurtemberg  [Monuments et musées]  ← Wikipédia (fr) « Château de Montbéliard » → photo principale
-   ✓ Eglise Saint-Maimboeuf  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
-   ✓ Belvédère du Fort du Mont-Bart  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fort du Mont-Bart » → photo principale
-   ✓ Eglise du Sacré-Coeur  [Monuments et musées]  ← Monument historique PA00101443 (base Mérimée) → photo libre de Commons
-   ✓ Fort Dorsner  [Monuments et musées]  ← Wikipédia (fr) « Fort de Giromagny » → photo principale
-   ✓ Le musée d'Histoire de la Citadelle  [Monuments et musées]  ← Wikidata Q18693230 (à 12 m) → image
-   ✓ Musée de l'Artisanat  [Monuments et musées]  ← Catégorie Commons « Buildings in Brebotte » (fichier au nom du lieu)
-   ✓ Le fort des basses perches  [Monuments et musées]  ← Wikipédia (fr) « Fort des Basses-Perches » → photo principale
-   ✓ Musée Japy  [Monuments et musées]  ← Catégorie Commons « Musée Japy » (commune : Beaucourt)
-   ✓ Musée agricole départemental  [Monuments et musées]  ← Catégorie Commons « Botans » (fichier au nom du lieu)
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00085511 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye Saint-Léger  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye Saint-Léger » à 0 m (Office de Tourisme de la Vallée de la Doller et du Soultzbac)
-   ✗ La Citadelle  [Monuments et musées]
-   ✗ Patrimoine Belfortain industrie informatique  [Monuments et musées]
-   ✓ Ouvrage G  [Monuments et musées]  ← Wikipédia (en) « NATO Ouvrage "G" » → photo principale
-   ✓ Fort de Bermont  [Monuments et musées]  ← Wikidata Q119301676 (à 4 m) → image
-   ✓ Église Saint-Sylvestre  [Monuments et musées]  ← Monument historique IA68006267 (base Mérimée) → photo libre de Commons
-   ✓ Fort Ordener  [Monuments et musées]  ← DATAtourisme : fiche « Fort Ordener » à 0 m (BELFORT TOURISME (COORDINATION DECIBELLES DATA))
-   ✗ Bloc session belfort  [Monuments et musées]
-   ✗ Résidence le Château  [Monuments et musées]
-   ✓ Eglise de l'Immaculee-Conception  [Monuments et musées]  ← Monument historique PA25000065 (base Mérimée) → photo libre de Commons
-   ✗ Refuge sports réunis belfortains  [Monuments et musées]
-   ✗ Club de tir du fort la chaux  [Monuments et musées]
-   ✗ Maison du patrimoine et des forges  [Monuments et musées]
-   ✗ L' Entracte Belfortain  [Monuments et musées]
-   ✓ Escale Belfortaine - Centre-Ville  [Monuments et musées]  ← DATAtourisme : fiche « Escale Belfortaine - Centre-Ville » à 0 m (BELFORT TOURISME (COORDINATION DECIBELLES DATA))
-   ✓ L'Escale Belfortaine - Family  [Monuments et musées]  ← DATAtourisme : fiche « Escale Belfortaine - Centre-Ville » à 0 m (BELFORT TOURISME (COORDINATION DECIBELLES DATA))
-   ✓ Eglise Saint-Eloi  [Monuments et musées]  ← Monument historique IA68003248 (base Mérimée) → photo libre de Commons
-   ✓ Maison du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Maison du Patrimoine » à 0 m (Office de Tourisme de la Vallée de la Doller et du Soultzbac)
-   ✗ Ouvrage de la côte-d'Essert  [Monuments et musées]
-   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikidata Q38588510 (à 4 m) → image
-   ✓ Chapelle des Chouettes "S'Kutzakapala"  [Monuments et musées]  ← Wikidata Q51120459 (à 1 m) → image
-   ✗ Moulin Thuriot  [Monuments et musées]
-   ✓ Belfort Tourisme  [Monuments et musées]  ← DATAtourisme : fiche « Belfort Tourisme » à 0 m (BELFORT TOURISME (COORDINATION DECIBELLES DATA))
-   ✗ Au Vieux Moulin  [Monuments et musées]
-   ✗ Appartement Le Belvédère  [Nature, parcs et points de vue]
-   ✓ Eglise saint-christophe d'hericourt  [Monuments et musées]  ← Monument historique PA00135345 (base Mérimée) → photo libre de Commons
-   ✗ La Chapelle des Cornottes  [Monuments et musées]
-   ✗ Meuble touristique le moulin des ronces  [Monuments et musées]
-   ✗ Parking Bus des Remparts  [Monuments et musées]
-   ✗ Belvédère du Fourré  [Nature, parcs et points de vue]
-   ✗ Le moulin de Manspach  [Monuments et musées]
-   ✓ Eglise Saint-Laurent de Champagney  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent de Champagney (Haute-Saône) » → photo principale
-   ✓ Le Fort Lachaux  [Monuments et musées]  ← Wikimedia Commons (photo à 78 m, nom vérifié)
-   ✓ Eglise Saint-Antoine de Padoue  [Monuments et musées]  ← Monument historique IA68003255 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint-Vincent  [Monuments et musées]
-   ✗ Eglise Notre-Dame  [Monuments et musées]
-   ✗ Le Clos du Moulin  [Monuments et musées]
-   ✗ Eglise de l'exaltation de la Sainte-Croix  [Monuments et musées]
-   ✓ Chapelle Saint-Wendelin  [Monuments et musées]  ← Monument historique IA68003282 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint-Michel de Stoecken  [Monuments et musées]  ← Wikidata Q60384197 (à 95 m) → image
-   ✓ Chapelle Notre-Dame du Perpétuel Secours  [Monuments et musées]  ← Catégorie Commons « Chapelle Vierge-Auxiliatrice de Sickert » (fichier au nom du lieu)
-   ✗ Urban quest Belfort  [Monuments et musées]
-   ✗ Eglise Luthérienne de Clairegoutte  [Monuments et musées]
-   ✓ Eglise Sainte-Marguerite  [Monuments et musées]  ← Monument historique PA00135160 (base Mérimée) → photo libre de Commons
-   ✗ Pêche à l'étang du vieux moulin  [Nature, parcs et points de vue]
-   ✓ Chapelle notre Dame de Bellefontaine  [Monuments et musées]  ← Monument historique IA68006423 (base Mérimée) → photo libre de Commons
-   ✓ Fort du mont-vaudois  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Fort du mont-vaudois » à 0 m (OFFICE DE TOURISME DU PAYS DE LURE)
-   ✓ Tour du chateau  [Monuments et musées]  ← DATAtourisme : fiche « Tour du chateau » à 0 m (OFFICE DE TOURISME DU PAYS DE LURE)
-   ✗ Eglise lutherienne d'hericourt  [Monuments et musées]
-   ✗ Chateau de la roseraie  [Monuments et musées]
-   ✓ Grotte de Cravanche  [Nature, parcs et points de vue]  ← Catégorie Commons « Grottes de Cravanche » (commune : Cravanche)
-   ✓ Château (vestiges)  [Monuments et musées]  ← Catégorie Commons « Rougemont-le-Château » (fichier au nom du lieu)
-   ✗ Belvedere d'etobon  [Nature, parcs et points de vue]
-   ✗ Vestiges du chateau d'etobon  [Monuments et musées]
-   ✗ Monuments aux morts  [Monuments et musées]
-   ✗ Lion de Belfort et Citadelle  [Monuments et musées]
-   ✓ Musée d'Histoire de Belfort  [Monuments et musées]  ← Monument historique PA00101142 (base Mérimée) → photo libre de Commons
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Lion de Belfort et Citadelle (liste du code, 47.6355,6.86)
+Hyères : 31 lieux touristiques avec vraie photo / 64 sans (sur 95)
+   · Plages et baignade : 7 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 2 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 3 avec vraie photo / 5 sans
+   · Monuments et musées : 19 avec vraie photo / 58 sans
+   ✓ plage des Salins  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322739 → image
+   ✓ plage de l'Almanarre  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322604 → image
+   ✓ plage de la Garonne  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322631 → image
+   ✗ plage des Darboussières  [Plages et baignade]
+   ✓ plage de la Badine  [Plages et baignade]  ← Wikimedia Commons (photo à 55 m, nom vérifié)
+   ✓ plage de l’Argentière  [Plages et baignade]  ← OpenStreetMap → Wikidata Q36376427 → image
+   ✓ plage du Pellegrin  [Plages et baignade]  ← OpenStreetMap → Wikidata Q135109335 → image
+   ✓ plages du Pellegrin  [Plages et baignade]  ← Wikimedia Commons (photo à 389 m, nom vérifié)
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Hyères) » → photo principale
+   ✓ place Clemenceau  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Clemenceau (Hyères) » → photo principale
+   ✓ jardin du Castel Sainte-Claire  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q141742506 → image
+   ✗ parc Saint-Bernard  [Nature, parcs et points de vue]
+   ✓ parc Sainte-Claire  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q3363905 → image
+   ✓ parc Olbius-Riquier  [Nature, parcs et points de vue]  ← Wikipédia (en) « Parc Olbius Riquier » → photo principale
+   ✗ Château des Anglades  [Monuments et musées]
+   ✗ Château La Tulipe Noire  [Monuments et musées]
+   ✗ Château Léoube  [Monuments et musées]
+   ✗ Château de Brégançon Cru Classé  [Monuments et musées]
+   ✗ Château Angueiroun  [Monuments et musées]
+   ✗ Musée de la mine de cap Garonne  [Nature, parcs et points de vue]
+   ✗ Château Sainte Marguerite  [Monuments et musées]
+   ✗ Château Tour Saint Honoré  [Monuments et musées]
+   ✗ Château Les Valentines  [Monuments et musées]
+   ✗ Château des Bormettes  [Monuments et musées]
+   ✗ Château des Bormettes  [Monuments et musées]
+   ✗ Château de l'Aumérade  [Monuments et musées]
+   ✗ Château Farambert  [Monuments et musées]
+   ✗ Château Jasson  [Monuments et musées]
+   ✗ Château Pas du Cerf  [Monuments et musées]
+   ✗ Château Vert  [Monuments et musées]
+   ✗ Musée de la fabrique du marron glacé  [Monuments et musées]
+   ✗ Château Maravenne  [Monuments et musées]
+   ✗ Château la Valetanne  [Monuments et musées]
+   ✗ Château Maravenne - location d'appartements  [Monuments et musées]
+   ✗ Château Maravenne - Chambres d'hôtes  [Monuments et musées]
+   ✗ Château La Tour de l'Evêque  [Monuments et musées]
+   ✗ Parcours pédestres éducatifs au Château Pas du Cerf  [Monuments et musées]
+   ✗ Moulin de l'Esquirol  [Monuments et musées]
+   ✗ Château de La Pascalette  [Monuments et musées]
+   ✗ Château de la Pascalette  [Monuments et musées]
+   ✗ Château de Mauvanne  [Monuments et musées]
+   ✗ Château La Castille  [Monuments et musées]
+   ✗ Château La Tour de l'Evêque  [Monuments et musées]
+   ✗ Mes nuits au Château  [Monuments et musées]
+   ✓ Château Galoupet  [Monuments et musées]  ← Wikipédia (en) « Château Galoupet » → photo principale
+   ✓ Domaine viticole Chateau de Carqueiranne  [Monuments et musées]  ← Wikimedia Commons (photo à 51 m, nom vérifié)
+   ✗ Musée de la Reine Victoria  [Monuments et musées]
+   ✗ Théâtre Denis  [Monuments et musées]
+   ✓ Église Anglicane  [Monuments et musées]  ← Wikipédia (fr) « Église anglicane Saint-Paul d'Hyères » → photo principale
+   ✗ La grotte  [Nature, parcs et points de vue]
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique IA83000221 (base Mérimée) → photo libre de Commons
+   ✗ Église Sainte-Madeleine  [Monuments et musées]
+   ✗ Site archéologique d'Olbia  [Monuments et musées]
+   ✗ Domaine du Moulin  [Monuments et musées]
+   ✗ Fort de la Colle noire : accès interdit au public  [Monuments et musées]
+   ✗ Parc du Château  [Nature, parcs et points de vue]
+   ✓ Château de Solliès-Pont  [Monuments et musées]  ← Catégorie Commons « Solliès-Pont » (fichier au nom du lieu)
+   ✗ Château Malherbe  [Monuments et musées]
+   ✓ Église Saint Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Solliès-Pont » → photo principale
+   ✗ Théâtre de verdure  [Monuments et musées]
+   ✓ Église Saint-Trophyme  [Monuments et musées]  ← Monument historique PA00081547 (base Mérimée) → photo libre de Commons
+   ✓ Fort de la Bayarde  [Monuments et musées]  ← Wikidata Q61854806 (à 50 m) → image
+   ✗ Domaine du Jasson - Moulin à huile  [Monuments et musées]
+   ✗ Château de La Pascalette  [Monuments et musées]
+   ✗ Château de la Pascalette  [Monuments et musées]
+   ✗ Sentier du littoral : L'Argentière / Fort de Brégançon  [Nature, parcs et points de vue]
+   ✗ Château de la Coulerette  [Monuments et musées]
+   ✗ Château Gairoird  [Monuments et musées]
+   ✓ Église Sainte-Anne  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Anne de Porquerolles » → photo principale
+   ✗ Sommet du Laquina  [Monuments et musées]
+   ✗ Château Peigros  [Monuments et musées]
+   ✓ Les orgues de l'Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique IA00060126 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique IA00060126 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Notre Dame des Victoires  [Monuments et musées]
+   ✓ Chapelle Sainte Croix  [Monuments et musées]  ← Monument historique IA00060193 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Jacques le Majeur  [Monuments et musées]  ← Wikidata Q38622612 (à 12 m) → image
+   ✗ Moulin du Haut Jasson  [Monuments et musées]
+   ✗ Château Sainte Marguerite - Production d'huile d'olive  [Monuments et musées]
+   ✗ Château du Carrubier  [Monuments et musées]
+   ✗ Chapelle Notre Dame de Santé  [Monuments et musées]
+   ✗ Église de l'Immaculée Conception  [Monuments et musées]
+   ✗ Moulin des cinq ponts  [Monuments et musées]
+   ✗ Château Les Mesclances  [Monuments et musées]
+   ✗ Musée du vêtement provençal  [Monuments et musées]
+   ✗ Musée Jean Aicard  [Monuments et musées]
+   ✓ Fort Sainte-Agathe  [Monuments et musées]  ← Wikipédia (fr) « Château Sainte-Agathe » → photo principale
+   ✓ La Banque - Musée des Cultures et du Paysage d'Hyères  [Monuments et musées]  ← Catégorie Commons « Musée des Cultures et du Paysage, dit La Banque » (commune : Hyères)
+   ✓ Le fort du Pradeau (ou Tour Fondue)  [Monuments et musées]  ← Monument historique PA00081634 (base Mérimée) → photo libre de Commons
+   ✓ Château Galoupet : Le Café  [Monuments et musées]  ← Wikipédia (en) « Château Galoupet » → photo principale
+   ✗ Musée Géologique de Collobrières  [Monuments et musées]
+   ✓ Eglise Notre Dame de l'Immaculée Conception  [Monuments et musées]  ← Wikidata Q38380916 (à 14 m) → image
+   ✗ Ruines du château des Forbin  [Monuments et musées]
+   ✗ Circuit 2 : De menhirs en chapelles, sur le chemin de la spiritualité en Méditerranée Porte des Maures  [Monuments et musées]
+   ✓ Villa Noailles  [Monuments et musées]  ← Wikipédia (fr) « Villa Noailles » → photo principale
+   ✗ Ruines du Château Saint-Bernard  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   18 req · 10.6 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
-   commons    329 req · 0.3 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 30.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 41 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        49 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     159 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       15 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 60.0 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    397 req · 0.2 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 66 req · 0.7 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   pop        65 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     160 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 21.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       10 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       3 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -164,6 +171,7 @@ Avancement (toutes les villes déjà passées) :
    Niort : 69 lieux avec vraie photo (mise à jour 2026-12-15)
    Saint-Étienne : 45 lieux avec vraie photo (mise à jour 2026-12-15)
    Belfort : 50 lieux avec vraie photo (mise à jour 2026-12-15)
+   Hyères : 31 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T10:05:10.341Z",
+ "genere": "2026-12-15T10:16:13.069Z",
  "ok": true,
  "total": {
-  "lieux": 13035,
+  "lieux": 13049,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9306,
+  "dessin": 9320,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1684,12 +1684,12 @@
   },
   "hyeres": {
    "nom": "Hyères",
-   "lieux": 81,
-   "aControler": 0,
+   "lieux": 95,
+   "aControler": 31,
    "vraiePhoto": 8,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 8,
-   "dessin": 73,
+   "dessin": 87,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -1698,9 +1698,19 @@
      "dessin": 69
     },
     "Nature, parcs et points de vue": {
-     "lieux": 4,
+     "lieux": 8,
      "vraiePhoto": 0,
-     "dessin": 4
+     "dessin": 8
+    },
+    "Plages et baignade": {
+     "lieux": 8,
+     "vraiePhoto": 0,
+     "dessin": 8
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
     }
    }
   },
