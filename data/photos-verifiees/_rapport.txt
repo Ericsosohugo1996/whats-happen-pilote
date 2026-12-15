@@ -1,60 +1,55 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 23:15 UTC
-Ce passage : 24 avec vraie photo / 18 sans (sur 42)
+Photos vérifiées des lieux touristiques — 2026-12-15 23:19 UTC
+Ce passage : 17 avec vraie photo / 19 sans (sur 36)
 
-Auxerre : 24 lieux touristiques avec vraie photo / 18 sans (sur 42)
-   · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 1 avec vraie photo / 4 sans
-   · Monuments et musées : 19 avec vraie photo / 14 sans
-   ✓ esplanade Cécile Brunschvicg  [Places et lieux emblématiques]  ← Catégorie Commons « Esplanade Cécile Brunschvicg (Auxerre) »
-   ✓ place Saint-Nicolas  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101804688 → image
-   ✓ place du Maréchal Leclerc  [Places et lieux emblématiques]  ← Wikidata Q102349437 (à 0 m) → image
-   ✓ place de l'Arquebuse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Arquebuse » → photo principale
-   ✗ bois de Chaumois  [Nature, parcs et points de vue]
-   ✗ forêt Domaniale du Tureau du Bar  [Nature, parcs et points de vue]
-   ✗ bois de la Biche  [Nature, parcs et points de vue]
-   ✗ bois de Baulche  [Nature, parcs et points de vue]
-   ✓ pont Paul-Bert  [Monuments et musées]  ← Wikipédia (fr) « Pont Paul-Bert » → photo principale
-   ✓ pont Eiffel de Monéteau  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22999221 → image
-   ✓ Abbaye Saint-Germain  [Monuments et musées]  ← Monument historique PA00113579 (base Mérimée) → photo libre de Commons
-   ✓ Site Archéologique d'Escolives  [Monuments et musées]  ← Wikipédia (fr) « Site gallo-romain et mérovingien d'Escolives-Sainte-Camille » → photo principale
-   ✓ Musée Leblanc-Duvernoy  [Monuments et musées]  ← Catégorie Commons « Museum Leblanc-Duvernoy »
-   ✓ Musée de la Vigne et du Tire-Bouchon  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Vigne et du Tire-Bouchon » à 0 m (Yonne Attractivité)
-   ✓ Château de Ribourdin  [Monuments et musées]  ← DATAtourisme : fiche « Château de Ribourdin » à 0 m (Bourgogne-Franche-Comté Tourisme)
-   ✓ Les Granges du Château de Ribourdin  [Monuments et musées]  ← DATAtourisme : fiche « Les Granges du Château de Ribourdin » à 0 m (Yonne Attractivité)
-   ✓ Musée Pierre Merlier  [Monuments et musées]  ← DATAtourisme : fiche « Musée Pierre Merlier » à 0 m (Yonne Attractivité)
-   ✗ Gîte Château de Montboulon  [Monuments et musées]
-   ✗ Château du Val de Mercy  [Monuments et musées]
-   ✗ Gîte Chateau de Montboulon  [Monuments et musées]
-   ✓ Eglise abbatiale de Pontigny  [Monuments et musées]  ← DATAtourisme : fiche « Eglise abbatiale de Pontigny » à 0 m (Yonne Attractivité)
-   ✓ Moulin de Migé  [Monuments et musées]  ← Wikidata Q119318379 (à 11 m) → image
-   ✗ Crypte et trésor de la Cathédrale Saint-Etienne d'Auxerre  [Monuments et musées]
-   ✓ Cathédrale Saint-Etienne  [Monuments et musées]  ← Wikidata Q29373458 (à 34 m) → image
-   ✓ Musée de la Vigne et du Vieux Pressoir  [Monuments et musées]  ← Wikidata Q51311208 (à 19 m) → image
-   ✗ Château de la Resle  [Monuments et musées]
-   ✓ Parc du Moulin de Préblin  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
-   ✗ Ferme du château de Monfort  [Monuments et musées]
-   ✗ Le Manoir des Chapelles  [Monuments et musées]
-   ✗ La Maison du Moulin des Roches  [Monuments et musées]
-   ✗ La Demeure du Palais  [Monuments et musées]
-   ✗ Vinéa Passion - Musée de la vigne et du vin  [Monuments et musées]
-   ✗ Galerie d'Art Chapelle Bailly  [Monuments et musées]
-   ✓ Château de Villefargeau  [Monuments et musées]  ← Catégorie Commons « Villefargeau » (fichier au nom du lieu)
-   ✓ Ecomusée de la Vigne et du Vin  [Monuments et musées]  ← DATAtourisme : fiche « Ecomusée de la Vigne et du Vin » à 0 m (Yonne Attractivité)
-   ✓ Bar du Théâtre  [Monuments et musées]  ← Wikipédia (fr) « Théâtre d'Auxerre » → photo principale
-   ✗ Chambres d'hôtes Le Petit Manoir des Bruyères  [Monuments et musées]
-   ✓ Église du Christ-Roi  [Monuments et musées]  ← Wikidata Q38383957 (à 40 m) → image
-   ✓ Église Saint-Pancrace du Vieux Migennes  [Monuments et musées]  ← Monument historique PA00113742 (base Mérimée) → photo libre de Commons
-   ✗ La Chapelle  [Monuments et musées]
-   ✗ Domaine des Remparts  [Monuments et musées]
-   ✓ Le château de Vincelles  [Monuments et musées]  ← DATAtourisme : fiche « Le château de Vincelles » à 0 m (OT Auxerrois)
+Beauvais : 17 lieux touristiques avec vraie photo / 19 sans (sur 36)
+   · Nature, parcs et points de vue : 2 avec vraie photo / 2 sans
+   · Monuments et musées : 15 avec vraie photo / 17 sans
+   ✓ plan d'eau du Canada  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Pêche au Plan d'eau du Canada » à 411 m (Office de Tourisme Beauvais & Beauvaisis)
+   ✗ jardin du peintre Van Beek  [Nature, parcs et points de vue]
+   ✗ forêt du Parc Saint-Quentin  [Nature, parcs et points de vue]
+   ✓ forêt du Parc de Saint-Quentin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt du Parc de Saint-Quentin » → photo principale
+   ✓ Fromagerie de la Chapelle Saint-Jean, Fromages Picards  [Monuments et musées]  ← DATAtourisme : fiche « Fromagerie de la Chapelle Saint-Jean, Fromages Picards » à 0 m (Office de Tourisme de la Picardie Verte)
+   ✓ Château de Saint Léger en Bray  [Monuments et musées]  ← DATAtourisme : fiche « Château de Saint Léger en Bray » à 0 m (Office de Tourisme Beauvais & Beauvaisis)
+   ✗ Le Moulin  Alidor  [Monuments et musées]
+   ✗ Château de la poussière  [Monuments et musées]
+   ✗ La cour d'honneur du château  [Monuments et musées]
+   ✗ Au vieux château  [Monuments et musées]
+   ✗ Chambres d'hôtes au Chateau Vert  [Monuments et musées]
+   ✗ Le Gite du Moulin de Saint Felix  [Monuments et musées]
+   ✓ Château de Troissereux  [Monuments et musées]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
+   ✓ Musée de l'Aviation  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Aviation » à 0 m (Office de Tourisme Beauvais & Beauvaisis)
+   ✓ Cathédrale Saint Pierre de Beauvais  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Pierre de Beauvais » → photo principale
+   ✓ Musée Moulin Brosserie de Saint Félix  [Monuments et musées]  ← DATAtourisme : fiche « Musée Moulin Brosserie de Saint Félix » à 0 m (Communauté de communes Thelloise)
+   ✗ Musée des tramways à vapeur et des chemins de fer secondaires français  [Monuments et musées]
+   ✓ Musée de la Poterie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Poterie » à 0 m (Office de Tourisme du Pays de Bray)
+   ✓ Musée Raymond Joly  [Monuments et musées]  ← DATAtourisme : fiche « Musée Raymond Joly » à 0 m (Communauté de communes Thelloise)
+   ✓ Horloge astronomique de la Cathédrale Saint Pierre  [Monuments et musées]  ← Monument historique PA00114502 (base Mérimée) → photo libre de Commons
+   ✗ MUDO-Musée de l'Oise  [Monuments et musées]
+   ✓ Aire de pique-nique de Lachapelle-aux-Pots  [Monuments et musées]  ← Wikidata Q119314425 (à 25 m) → image
+   ✗ Musée des Tramways à Vapeur et Secondaires (MTVS)  [Monuments et musées]
+   ✗ Eglise Saint-Lucien et Saint-Fiacre  [Monuments et musées]
+   ✓ Château de La Houssoye  [Monuments et musées]  ← Catégorie Commons « La Houssoye » (fichier au nom du lieu)
+   ✗ Villa et loft du Château de La Houssoye  [Monuments et musées]
+   ✗ A l'Orée du Château  [Monuments et musées]
+   ✓ Le Moulin vieux à vélo  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin vieux à vélo » à 0 m (Office de Tourisme du Pays de Bray)
+   ✓ Aire de pique nique de Lachapelle sous Gerberoy  [Monuments et musées]  ← Catégorie Commons « Maps of Lachapelle-sous-Gerberoy » (commune : Lachapelle-sous-Gerberoy)
+   ✗ Au Vieux Moulin  [Monuments et musées]
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00114508 (base Mérimée) → photo libre de Commons
+   ✓ Aire de pique-nique / Aire de services Vélo de Lachapelle-aux-Pots  [Monuments et musées]  ← Wikipédia (fr) « Lachapelle-aux-Pots » → photo principale
+   ✗ Le Château d'eau  [Monuments et musées]
+   ✗ Le Moulin de Mathilde  [Monuments et musées]
+   ✗ Le Moulin de Vrocourt  [Monuments et musées]
+   ✗ Atelier florale au Château de Tartigny  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 1.9 s · max 12.2 s · 0 délais · 3 erreurs · 0 évitées
-   commons    19 req · 0.2 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     7 req · 0.5 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 7 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        3 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   13 req · 14.1 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
+   sparql     63 req · 0.8 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   commons    153 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 31.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 23 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        25 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -174,4 +169,5 @@ Avancement (toutes les villes déjà passées) :
    Bourges : 32 lieux avec vraie photo (mise à jour 2026-12-15)
    Calais : 21 lieux avec vraie photo (mise à jour 2026-12-15)
    Auxerre : 24 lieux avec vraie photo (mise à jour 2026-12-15)
+   Beauvais : 17 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
