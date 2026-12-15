@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T10:39:08.628Z",
+ "genere": "2026-12-15T10:51:51.015Z",
  "ok": true,
  "total": {
-  "lieux": 13059,
+  "lieux": 13068,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9330,
+  "dessin": 9339,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3182,23 +3182,28 @@
   },
   "tarbes": {
    "nom": "Tarbes",
-   "lieux": 78,
-   "aControler": 0,
+   "lieux": 87,
+   "aControler": 67,
    "vraiePhoto": 2,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 2,
-   "dessin": 76,
+   "dessin": 85,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 75,
+     "lieux": 78,
      "vraiePhoto": 2,
-     "dessin": 73
+     "dessin": 76
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 7,
      "vraiePhoto": 0,
-     "dessin": 3
+     "dessin": 7
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
     }
    }
   },
