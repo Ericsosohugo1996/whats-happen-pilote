@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 15:50 UTC
-Ce passage : 27 avec vraie photo / 34 sans (sur 61)
+Photos vérifiées des lieux touristiques — 2026-12-15 16:02 UTC
+Ce passage : 28 avec vraie photo / 33 sans (sur 61)
 
-Montauban : 27 lieux touristiques avec vraie photo / 34 sans (sur 61)
+Montauban : 28 lieux touristiques avec vraie photo / 33 sans (sur 61)
    · Places et lieux emblématiques : 2 avec vraie photo / 0 sans
-   · Monuments et musées : 25 avec vraie photo / 33 sans
+   · Monuments et musées : 26 avec vraie photo / 32 sans
    · Nature, parcs et points de vue : 0 avec vraie photo / 1 sans
    ✓ place Nationale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Nationale (Montauban) » → photo principale
    ✓ pont Neuf  [Monuments et musées]  ← Wikipédia (fr) « Pont Neuf (Montauban) » → photo principale
@@ -34,7 +34,7 @@ Montauban : 27 lieux touristiques avec vraie photo / 34 sans (sur 61)
    ✗ Église Sainte-Thérèse  [Monuments et musées]
    ✗ Église de la Nativité-de-Notre-Dame  [Monuments et musées]
    ✗ Hôtel de Colomb  [Monuments et musées]
-   ✗ Muséum d'Histoire Naturelle Victor Brun  [Monuments et musées]
+   ✓ Muséum d'Histoire Naturelle Victor Brun  [Monuments et musées]  ← Wikipédia (fr) « Muséum d'histoire naturelle Victor-Brun » → photo principale
    ✓ Château de Montauriol  [Monuments et musées]  ← Wikipédia (fr) « Château de Montauriol » → photo principale
    ✓ Roseraie François Mitterrand  [Monuments et musées]  ← Wikipédia (fr) « Roseraie François-Mitterrand » → photo principale
    ✗ Église Saint-Hilaire  [Monuments et musées]
@@ -77,16 +77,15 @@ Montauban : 27 lieux touristiques avec vraie photo / 34 sans (sur 61)
      ? Galerie de L'Arlequin (OpenStreetMap seulement, 44.019082,1.353443)
      ? Château Jembels (OpenStreetMap seulement, 44.033386,1.46053)
      ? Eurythmie (OpenStreetMap seulement, 44.024094,1.36144)
+     ? Église Saint-Martial (OpenStreetMap seulement, 43.991412,1.421607)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   sparql     93 req · 1.0 s · max 10.0 s · 4 délais · 0 erreurs · 0 évitées
-   commons    153 req · 0.4 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 16.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        33 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 11 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       11 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 4.2 s · max 12.0 s · 0 délais · 1 erreurs · 0 évitées
+   sparql     4 req · 0.8 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
+   pop        1 req · 0.6 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   commons    4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -170,7 +169,7 @@ Avancement (toutes les villes déjà passées) :
    Nîmes : 33 lieux avec vraie photo (mise à jour 2026-12-15)
    Brest : 49 lieux avec vraie photo (mise à jour 2026-12-15)
    Le Puy-en-Velay : 41 lieux avec vraie photo (mise à jour 2026-12-15)
-   Montauban : 27 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Montauban : 28 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

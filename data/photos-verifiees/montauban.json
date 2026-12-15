@@ -438,6 +438,22 @@
    "lng": 1.3545,
    "vu": "2026-12-15",
    "groupe": "Places et lieux emblématiques"
+  },
+  "osm-place-node-6516628075": {
+   "file": "Montauban - Le Muséum Victor Brun.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Montauban_-_Le_Mus%C3%A9um_Victor_Brun.jpg/960px-Montauban_-_Le_Mus%C3%A9um_Victor_Brun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Montauban_-_Le_Mus%C3%A9um_Victor_Brun.jpg",
+   "auteur": "Didier Descouens",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Wikipédia (fr) « Muséum d'histoire naturelle Victor-Brun » → photo principale",
+   "wikidata": "Q23926744",
+   "d": 11,
+   "titre": "Muséum d'Histoire Naturelle Victor Brun",
+   "lat": 44.017351,
+   "lng": 1.351828,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -534,11 +550,16 @@
    "source": "OpenStreetMap seulement",
    "lat": 44.024094,
    "lng": 1.36144
+  },
+  "osm-place-way-109447173": {
+   "titre": "Église Saint-Martial",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.991412,
+   "lng": 1.421607
   }
  },
  "essais": {
-  "osm-place-node-6516628075": 1,
-  "osm-place-way-109447173": 1
+  "osm-place-way-109447173": 2
  },
  "reessaye": "",
  "prioVu": {}
