@@ -1,8 +1,8 @@
 {
  "ville": "marseille",
  "_note": "photos déjà contrôlées à l oeil avec Eric (planches des 13-14/12/2026)",
- "maj": "2026-12-14",
- "nombre": 39,
+ "maj": "2026-12-15",
+ "nombre": 42,
  "valide": {
   "ess-wd-Q42727222": "La plage des catalans, Marseille - panoramio (2).jpg",
   "ess-wd-Q110956599": "Corniche anse Maldormé (14655677730).jpg",
@@ -42,6 +42,9 @@
   "musee-marseille-21": "Château Pastré à Marseille.JPG",
   "musee-marseille-22": "Musée-Grobet-Labadié.JPG",
   "musee-marseille-23": "Les Docks de Marseille réaménagés - panoramio (4).jpg",
-  "place-marseille-0": "Notre Dame de la Garde.jpg"
+  "place-marseille-0": "Notre Dame de la Garde.jpg",
+  "dt-place-9c6bd8ef-2b89-3625-a416-3022dc32254b": "Marseille Palais Longchamp At Night JD 22052007.jpg",
+  "dt-place-4e6dc23f-b08d-3e49-9e01-81e0a63697a2": "La cour intérieur de l'hospice de La Vieille Charité qui abrite le Musée de la Vieille Charité.jpg",
+  "dt-place-4c8a34e4-52e7-3064-87af-07a8c0d1d335": "La Criee.jpg"
  }
 }
