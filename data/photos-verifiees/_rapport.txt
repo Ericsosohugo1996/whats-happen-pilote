@@ -1,59 +1,65 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 21:21 UTC
-Ce passage : 34 avec vraie photo / 7 sans (sur 41)
+Photos vérifiées des lieux touristiques — 2026-12-15 21:25 UTC
+Ce passage : 35 avec vraie photo / 9 sans (sur 44)
 
-Saint-Lô : 34 lieux touristiques avec vraie photo / 7 sans (sur 41)
-   · Monuments et musées : 31 avec vraie photo / 7 sans
-   · Nature, parcs et points de vue : 3 avec vraie photo / 0 sans
-   ✗ remparts de Saint-Lô  [Monuments et musées]
-   ✗ Meublé de tourisme > La Chapelle  [Monuments et musées]
-   ✓ Gîtes de France G653 : les Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Gîtes de France G653 : les Moulins » à 0 m (Attitude Manche)
-   ✓ Gîtes de France G456 : Gîte du Château  [Monuments et musées]  ← DATAtourisme : fiche « Gîtes de France G456 : Gîte du Château » à 0 m (Attitude Manche)
-   ✗ Meublé de tourisme > La Citadelle  [Monuments et musées]
-   ✓ Musée de la Meunerie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Meunerie » à 0 m (OT Isigny-Omaha)
-   ✓ Musée des Ballons  [Monuments et musées]  ← Catégorie Commons « Musée des Ballons de Balleroy » (commune : Balleroy)
-   ✓ Château de Balleroy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Balleroy » → photo principale
-   ✓ Chapelle de la Madeleine - Mémorial US  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de la Madeleine de Saint-Lô » → photo principale
-   ✓ Musée d'art et d'histoire  [Monuments et musées]  ← Catégorie Commons « Musée des Beaux-Arts de Saint-Lô »
-   ✓ Château de Cerisy-la-Salle  [Monuments et musées]  ← Monument historique PA00110360 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de Saint-Quentin-d'Elle  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de Saint-Quentin-d'Elle » → photo principale
-   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00110582 (base Mérimée) → photo libre de Commons
-   ✓ La Chapelle-sur-Vire  [Monuments et musées]  ← Wikidata Q60364177 (à 101 m) → image
-   ✓ Abbaye Saint-Vigor  [Monuments et musées]  ← Wikidata Q38368751 (à 55 m) → image
-   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00110610 (base Mérimée) → photo libre de Commons
-   ✓ Château de Montfort  [Monuments et musées]  ← Wikipédia (fr) « Château de Montfort (Manche) » → photo principale
-   ✓ Eglise Saint-Jean-Baptiste de Pont-Brocard  [Monuments et musées]  ← Wikidata Q38625688 (à 28 m) → image
-   ✓ Eglise Sainte-Croix  [Monuments et musées]  ← Monument historique EA50141212 (base Mérimée) → photo libre de Commons
-   ✓ Meublé de tourisme > Manoir de Saule  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Manoir de Saule » à 0 m (Attitude Manche)
-   ✗ Musée Tancrède  [Monuments et musées]
-   ✓ Château de la Rivière  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Rivière » à 0 m (OT Saint-Lô)
-   ✓ Peintures murales de l’Eglise Saint-Manvieu  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Manvieu de Marchésieux » → photo principale
-   ✓ Parc et Château de Canisy  [Nature, parcs et points de vue]  ← Wikidata Q119304306 (à 24 m) → image
-   ✓ Spa du Château de la Roque  [Monuments et musées]  ← Monument historique PA00110431 (base Mérimée) → photo libre de Commons
-   ✓ Jardin Public des remparts  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin Public des remparts » à 0 m (Attitude Manche)
-   ✓ Monument des Fusillés  [Monuments et musées]  ← Catégorie Commons « Monument des fusillés de Beaucoudray » (commune : Beaucoudray)
-   ✗ Le Château - Litteau  [Monuments et musées]
-   ✓ Roseraie "David Austin" du Château de Montfort  [Monuments et musées]  ← Monument historique PA00110558 (base Mérimée) → photo libre de Commons
-   ✓ Meublé de tourisme > Château de Montmireil  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Château de Montmireil » à 0 m (OT Saint-Lô)
-   ✓ Meublé de tourisme > Les Clés des Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Les Clés des Remparts » à 0 m (OT Saint-Lô)
-   ✗ Meublé de tourisme > Le Moulin de la Soulles  [Monuments et musées]
-   ✓ Meublé de tourisme  > Gîte du Manoir du Butel  [Monuments et musées]  ← DATAtourisme : fiche « Chambre d'Hôtes > Le Manoir du Butel » à 0 m (Attitude Manche)
-   ✓ Chambres d'hôtes > Le Château de Saint Clair  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes > Le Château de Saint Clair » à 0 m (OT Saint-Lô)
-   ✓ Château de Planquery  [Monuments et musées]  ← Wikidata Q136068591 (à 30 m) → image
-   ✓ Jardin Le Pré du Moulin  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin Le Pré du Moulin » à 0 m (Attitude Manche)
-   ✓ Eglise Abbatiale de Saint-Fromond  [Monuments et musées]  ← Wikipédia (fr) « Saint-Fromond » → photo principale
-   ✓ Les Remparts de Saint-Lô  [Monuments et musées]  ← Wikipédia (fr) « Remparts de Saint-Lô » → photo principale
-   ✓ Halte équestre du Moulin Hébert  [Monuments et musées]  ← DATAtourisme : fiche « Halte équestre du Moulin Hébert » à 0 m (Manche Tourisme - Pôle Dév. Produits)
-   ✓ Haras National de Saint-Lô  [Monuments et musées]  ← Monument historique PA00125304 (base Mérimée) → photo libre de Commons
-   ✗ Musée des Beaux-Arts de Saint-Lô  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Musée des Beaux-Arts de Saint-Lô (liste du code, 49.115,-1.0915)
+Épinal : 35 lieux touristiques avec vraie photo / 9 sans (sur 44)
+   · Nature, parcs et points de vue : 4 avec vraie photo / 5 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Monuments et musées : 30 avec vraie photo / 4 sans
+   ✓ réservoir de Bouzey  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de Bouzey »
+   ✓ place des Vosges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Vosges (Épinal) » → photo principale
+   ✗ forêt du Ban d'Uxegney  [Nature, parcs et points de vue]
+   ✗ forêt d'Épinal  [Nature, parcs et points de vue]
+   ✗ fontaine Jeanne-d'Arc d'Épinal  [Monuments et musées]
+   ✗ Musée Départemental d'Art Ancien et Contemporain  [Monuments et musées]
+   ✓ Le moulin de Xamontarupt  [Monuments et musées]  ← Wikipédia (fr) « Xamontarupt » → photo principale
+   ✓ Musée de l'Image  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Image » à 0 m (OT EPINAL ET SA REGION)
+   ✓ Fort d'Uxegney  [Monuments et musées]  ← Wikipédia (fr) « Fort d'Uxegney » → photo principale
+   ✓ Forteresse du vieux Chatel-sur-Moselle  [Monuments et musées]  ← Wikidata Q119305826 (à 58 m) → image
+   ✓ Eglise Notre-Dame-au-cierge  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-au-Cierge d'Épinal » → photo principale
+   ✓ La chapelle Saint-Michel  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Michel d'Épinal » → photo principale
+   ✗ Le gîte du Château  [Monuments et musées]
+   ✓ Basilique Saint-Maurice  [Monuments et musées]  ← Monument historique PA00107140 (base Mérimée) → photo libre de Commons
+   ✓ Parc et vestiges du Château  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc et vestiges du Château » à 0 m (OT EPINAL ET SA REGION)
+   ✓ Église Saint-Sulpice  [Monuments et musées]  ← Wikidata Q27031543 (à 15 m) → image
+   ✓ Château Lobstein  [Monuments et musées]  ← Monument historique PA00125548 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Valbert  [Monuments et musées]  ← Catégorie Commons « Église Saint-Valbert de Docelles »
+   ✓ La chapelle de Thiélouze  [Monuments et musées]  ← DATAtourisme : fiche « La chapelle de Thiélouze » à 0 m (OT EPINAL ET SA REGION)
+   ✓ Église Saint-Georges  [Monuments et musées]  ← Monument historique PA00107096 (base Mérimée) → photo libre de Commons
+   ✗ Point de vue de la tête des cuveaux  [Nature, parcs et points de vue]
+   ✓ Musée du patrimoine Thaonnais  [Monuments et musées]  ← DATAtourisme : fiche « Musée du patrimoine Thaonnais » à 0 m (OT EPINAL ET SA REGION)
+   ✓ Château des Brasseurs  [Monuments et musées]  ← DATAtourisme : fiche « Château des Brasseurs » à 0 m (OT EPINAL ET SA REGION)
+   ✗ Le belvédère de montiroche  [Nature, parcs et points de vue]
+   ✓ Fort de Sanchey  [Monuments et musées]  ← Wikipédia (fr) « Batterie de Sanchey » → photo principale
+   ✓ Fort du roulon  [Monuments et musées]  ← Catégorie Commons « Fort du Roulon » (commune : Uzemain)
+   ✓ Musée du Chapitre Jacques-Grasser  [Monuments et musées]  ← Wikipédia (fr) « Musée du Chapitre » → photo principale
+   ✓ Église Saint-Nicolas  [Monuments et musées]  ← Wikidata Q29948799 (à 13 m) → image
+   ✗ Théâtre communautaire  [Monuments et musées]
+   ✓ La maison d'histoire et patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « La maison d'histoire et patrimoine » à 0 m (REMIREMONT - PLOMBIERES - TOURISME)
+   ✓ Monument Leclerc  [Monuments et musées]  ← DATAtourisme : fiche « Monument Leclerc » à 0 m (OFFICE DE TOURISME DE MIRECOURT)
+   ✓ Ferme aquaponique de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Ferme aquaponique de l'Abbaye » à 0 m (OT EPINAL ET SA REGION)
+   ✓ La Glucoserie: centre d'interpretation de l'architecture et du patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « La Glucoserie: centre d'interpretation de l'architecture et du patrimoine » à 0 m (OT EPINAL ET SA REGION)
+   ✓ Belvédère de la tête des Cuveaux  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Belvédère de la tête des Cuveaux » à 0 m (REMIREMONT - PLOMBIERES - TOURISME)
+   ✓ Église de l'annonciation de la Sainte-Vierge  [Monuments et musées]  ← Wikidata Q41803938 (à 15 m) → image
+   ✓ Théâtre de la Rotonde  [Monuments et musées]  ← Monument historique PA00107303 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← Wikidata Q22960486 (à 118 m) → image
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikidata Q60387973 (à 7 m) → image
+   ✗ Aire de pique-nique au parc du château  [Nature, parcs et points de vue]
+   ✓ Église Sainte-Walburge  [Monuments et musées]  ← Catégorie Commons « Église Sainte-Walburge de Xertigny » (commune : Xertigny)
+   ✓ Église de Laviéville  [Monuments et musées]  ← Wikipédia (fr) « Lavieville-et-Naglaincourt » → photo principale
+   ✓ Eglise Saint Blaise  [Monuments et musées]  ← Catégorie Commons « Église Saint-Blaise de Bellefontaine »
+   ✓ Église Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Paul de Gorhey » → photo principale
+   ✓ Point de vue  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue » à 0 m (OFFICE DE TOURISME DE MIRECOURT)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   3 req · 8.0 s · max 22.4 s · 0 délais · 1 erreurs · 0 évitées
-   commons    18 req · 0.1 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     3 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 14.7 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
+   sparql     78 req · 0.9 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   commons    102 req · 0.3 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 33.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 21 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        22 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       11 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -163,4 +169,5 @@ Avancement (toutes les villes déjà passées) :
    Cherbourg-en-Cotentin : 41 lieux avec vraie photo (mise à jour 2026-12-15)
    Compiègne : 23 lieux avec vraie photo (mise à jour 2026-12-15)
    Saint-Lô : 34 lieux avec vraie photo (mise à jour 2026-12-15)
+   Épinal : 35 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
