@@ -1071,6 +1071,39 @@
    "lng": -0.6224519,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-21da9f14-526e-3d52-964e-2b634ab77721": {
+   "file": "Vue de face de l'église Sainte-Pezenne de Niort.jpg",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Vue_de_face_de_l%27%C3%A9glise_Sainte-Pezenne_de_Niort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_de_face_de_l%27%C3%A9glise_Sainte-Pezenne_de_Niort.jpg",
+   "auteur": "Clément Martin-Prud'homme",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Wikipédia (fr) « Église Sainte-Pezenne de Niort » → photo principale",
+   "wikidata": "Q22998612",
+   "d": 34.843585762223384,
+   "merimee": "PA79000024",
+   "titre": "Eglise Sainte-Pezenne de Niort",
+   "lat": 46.3492066,
+   "lng": -0.4691035,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-832c5631-e724-374e-ad81-490b4166a0bd": {
+   "u": "https://cdt47.media.tourinsoft.eu/upload/DSC00330.JPG",
+   "page": "https://data.datatourisme.fr/23/832c5631-e724-374e-ad81-490b4166a0bd",
+   "auteur": "Jean-Michel Dallet, contributeur, administrateur de wiki niort.",
+   "source": "OT Niort Marais Poitevin",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:832c5631-e724-374e-ad81-490b4166a0bd",
+   "d": 0,
+   "how": "DATAtourisme : fiche « Grotte Notre-Dame de Lourdes à Antes » à 0 m (OT Niort Marais Poitevin)",
+   "titre": "Grotte Notre-Dame de Lourdes à Antes",
+   "lat": 46.3398729,
+   "lng": -0.4645615,
+   "vu": "2026-12-15",
+   "groupe": "Nature, parcs et points de vue"
   }
  },
  "miss": {
@@ -1089,10 +1122,7 @@
   "dt-place-0c7f6f48-bb8c-38f2-8787-2062e069b8f2": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-21da9f14-526e-3d52-964e-2b634ab77721": 1,
-  "dt-place-832c5631-e724-374e-ad81-490b4166a0bd": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

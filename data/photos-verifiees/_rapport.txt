@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 09:21 UTC
-Ce passage : 67 avec vraie photo / 15 sans (sur 82)
+Photos vérifiées des lieux touristiques — 2026-12-15 09:33 UTC
+Ce passage : 69 avec vraie photo / 13 sans (sur 82)
 
-Niort : 67 lieux touristiques avec vraie photo / 15 sans (sur 82) · 1 photo(s) en double retirée(s)
-   · Monuments et musées : 65 avec vraie photo / 13 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 2 sans
+Niort : 69 lieux touristiques avec vraie photo / 13 sans (sur 82)
+   · Monuments et musées : 66 avec vraie photo / 12 sans
+   · Nature, parcs et points de vue : 3 avec vraie photo / 1 sans
    ✓ Eglise Saint-André de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André de Niort » → photo principale
    ✓ Eglise Saint-Caprais à Bessines  [Monuments et musées]  ← Monument historique PA00101192 (base Mérimée) → photo libre de Commons
    ✓ Domaine du Château des Loups - La Maison du Gardien  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - La Maison du Gardien » à 0 m (OT Niort Marais Poitevin)
@@ -14,7 +14,7 @@ Niort : 67 lieux touristiques avec vraie photo / 15 sans (sur 82) · 1 photo(s) 
    ✓ Eglise Notre-Dame de Champdeniers  [Monuments et musées]  ← Wikidata Q1439679 (à 29 m) → image
    ✓ Eglise paroissiale Saint-Grégoire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Grégoire d'Augé » → photo principale
    ✓ Château du Gazeau  [Monuments et musées]  ← Monument historique PA00101358 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Sainte-Pezenne de Niort  [Monuments et musées]
+   ✓ Eglise Sainte-Pezenne de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Pezenne de Niort » → photo principale
    ✓ Château de Cherveux  [Monuments et musées]  ← Wikipédia (fr) « Château de Cherveux » → photo principale
    ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00101174 (base Mérimée) → photo libre de Commons
    ✓ Eglise Saint-Hilaire de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hilaire de Niort » → photo principale
@@ -59,7 +59,7 @@ Niort : 67 lieux touristiques avec vraie photo / 15 sans (sur 82) · 1 photo(s) 
    ✓ Ancienne chapelle priorale de Croizé  [Monuments et musées]  ← DATAtourisme : fiche « Ancienne chapelle priorale de Croizé » à 0 m (OT Niort Marais Poitevin)
    ✗ Moulin de Raimbault  [Monuments et musées]
    ✓ Eglise Saint-Maixent de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maixent de Souché » → photo principale
-   ✗ Grotte Notre-Dame de Lourdes à Antes  [Nature, parcs et points de vue]
+   ✓ Grotte Notre-Dame de Lourdes à Antes  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Grotte Notre-Dame de Lourdes à Antes » à 0 m (OT Niort Marais Poitevin)
    ✓ Eglise Saint-Vincent de Sansais  [Monuments et musées]  ← Wikidata Q41802153 (à 10 m) → image
    ✓ Chapelle Sainte-Macrine de Magné  [Monuments et musées]  ← Wikidata Q60368196 (à 1 m) → image
    ✓ Eglise Saint-Florent de Niort  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Florent de Niort » à 0 m (OT Niort Marais Poitevin)
@@ -89,13 +89,11 @@ Niort : 67 lieux touristiques avec vraie photo / 15 sans (sur 82) · 1 photo(s) 
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.1 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    145 req · 0.5 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     141 req · 0.5 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   pop        41 req · 0.6 s · max 3.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 22.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 37 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       13 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 41.1 s · max 41.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     2 req · 0.3 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   commons    3 req · 0.2 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -152,7 +150,7 @@ Avancement (toutes les villes déjà passées) :
    Dijon : 85 lieux avec vraie photo (mise à jour 2026-12-15)
    Toulon : 39 lieux avec vraie photo (mise à jour 2026-12-15)
    Lille : 81 lieux avec vraie photo (mise à jour 2026-12-15)
-   Niort : 67 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Niort : 69 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
