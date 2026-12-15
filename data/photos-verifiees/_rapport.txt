@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 05:32 UTC
-Ce passage : 86 avec vraie photo / 17 sans (sur 103)
+Photos vérifiées des lieux touristiques — 2026-12-15 05:44 UTC
+Ce passage : 87 avec vraie photo / 16 sans (sur 103)
 
-Rodez : 86 lieux touristiques avec vraie photo / 17 sans (sur 103)
+Rodez : 87 lieux touristiques avec vraie photo / 16 sans (sur 103)
    · Nature, parcs et points de vue : 8 avec vraie photo / 1 sans
    · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   · Monuments et musées : 77 avec vraie photo / 15 sans
+   · Monuments et musées : 78 avec vraie photo / 14 sans
    · Plages et baignade : 1 avec vraie photo / 0 sans
    ✗ lac de la Brienne  [Nature, parcs et points de vue]
    ✗ place d'Armes  [Places et lieux emblématiques]
@@ -13,7 +13,7 @@ Rodez : 86 lieux touristiques avec vraie photo / 17 sans (sur 103)
    ✓ viaduc de Bourran  [Monuments et musées]  ← Wikipédia (fr) « Viaduc de Bourran » → photo principale
    ✓ Gite des Hospitaliers - Moulin de Cantaranne  [Monuments et musées]  ← DATAtourisme : fiche « Gite des Hospitaliers - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))
    ✓ Gîte Le Chataignier - GE08 - Moulin de Cantaranne  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Le Chataignier - GE08 - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✗ Gîte du Moulin - GE23 - Moulin de Cantaranne  [Monuments et musées]
+   ✓ Gîte du Moulin - GE23 - Moulin de Cantaranne  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Moulin - GE23 - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))
    ✓ Gite des Hospitaliers - Moulin de Cantaranne (groupes)  [Monuments et musées]  ← DATAtourisme : fiche « Gite des Hospitaliers - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))
    ✓ Le Moulin de Graunès  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Graunès » à 0 m (HIT Aveyron (ADAT Aveyron))
    ✓ Le Château de Labro et sa Cabane Perchée  [Monuments et musées]  ← DATAtourisme : fiche « Le Château de Labro et sa Cabane Perchée » à 0 m (HIT Aveyron (ADAT Aveyron))
@@ -112,15 +112,11 @@ Rodez : 86 lieux touristiques avec vraie photo / 17 sans (sur 103)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.3 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   sparql     171 req · 0.8 s · max 10.0 s · 6 délais · 1 erreurs · 0 évitées
-   commons    201 req · 0.4 s · max 2.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 33.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        62 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 37 req · 0.5 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   wpfr       32 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       4 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 35.5 s · max 35.5 s · 0 délais · 0 erreurs · 0 évitées
+   commons    23 req · 0.4 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        3 req · 0.4 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     5 req · 0.2 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -161,7 +157,7 @@ Avancement (toutes les villes déjà passées) :
    Limoges : 105 lieux avec vraie photo (mise à jour 2026-12-15)
    Montpellier : 92 lieux avec vraie photo (mise à jour 2026-12-15)
    Nanterre : 158 lieux avec vraie photo (mise à jour 2026-12-15)
-   Rodez : 86 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Rodez : 87 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

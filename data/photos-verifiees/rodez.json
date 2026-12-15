@@ -1367,6 +1367,22 @@
    "lng": 2.45786358,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-513d98a1-b67a-3d39-8be8-99ffae23157e": {
+   "u": "https://medias.hit.enaveyron.fr/fiches/5315/images/49905_5e31b3f6-6c96-43e8-a1b5-8dc417f0e4da/600.webp",
+   "page": "https://data.datatourisme.fr/31/513d98a1-b67a-3d39-8be8-99ffae23157e",
+   "auteur": "Comité Départemental du Tourisme de l'Aveyron",
+   "source": "HIT Aveyron (ADAT Aveyron)",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:513d98a1-b67a-3d39-8be8-99ffae23157e",
+   "d": 0,
+   "how": "DATAtourisme : fiche « Gîte du Moulin - GE23 - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))",
+   "titre": "Gîte du Moulin - GE23 - Moulin de Cantaranne",
+   "lat": 44.3586,
+   "lng": 2.6123,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -1383,14 +1399,12 @@
   "dt-place-02bfc2c9-10bf-3e26-a853-0aab67f766a0": "2026-12-15",
   "dt-place-09b59a1a-20fd-363f-9878-680d65c48b7a": "2026-12-15",
   "dt-place-6d18d53e-1846-326b-9047-7f3f95f43d4c": "2026-12-15",
-  "dt-place-18309a97-54d2-30fa-885c-fb5a5f065e14": "2026-12-15"
+  "dt-place-18309a97-54d2-30fa-885c-fb5a5f065e14": "2026-12-15",
+  "dt-place-da2f473c-3699-3ecf-a5e5-4f97943ab7dd": "2026-12-15",
+  "dt-place-811d1ae5-39c6-393c-a009-129e2ccc6621": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-513d98a1-b67a-3d39-8be8-99ffae23157e": 1,
-  "dt-place-da2f473c-3699-3ecf-a5e5-4f97943ab7dd": 1,
-  "dt-place-811d1ae5-39c6-393c-a009-129e2ccc6621": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
