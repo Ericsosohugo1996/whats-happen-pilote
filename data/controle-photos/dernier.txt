@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13856 lieux · vraie photo 3738 (27 %, dont 582 vérifiées par le robot) · dessin 10118 · sans visuel 0
+TOTAL : 13857 lieux · vraie photo 3738 (27 %, dont 582 vérifiées par le robot) · dessin 10119 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -99,7 +99,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Ajaccio : 23 / 33 / 0  (sur 56, 41 % avec vraie photo)
   Verdun : 15 / 36 / 0  (sur 51, 29 % avec vraie photo)
   Albi : 13 / 37 / 0  (sur 50, 26 % avec vraie photo)
-  Châteauroux : 9 / 39 / 0  (sur 48, 19 % avec vraie photo)
+  Châteauroux : 9 / 40 / 0  (sur 49, 18 % avec vraie photo)
   Saint-Brieuc : 10 / 36 / 0  (sur 46, 22 % avec vraie photo)
   Alençon : 14 / 29 / 0  (sur 43, 33 % avec vraie photo)
   Bourg-en-Bresse : 16 / 27 / 0  (sur 43, 37 % avec vraie photo)
