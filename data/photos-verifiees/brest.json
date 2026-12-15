@@ -763,6 +763,22 @@
    "lng": -4.4855,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-7cff68b3-cf94-3ec9-8316-59d94cbdd476": {
+   "file": "Fort de bertheaume.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fort_de_bertheaume.jpg/960px-Fort_de_bertheaume.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fort_de_bertheaume.jpg",
+   "auteur": "François Trazzi",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "how": "Wikipédia (fr) « Fort de Bertheaume » → photo principale",
+   "wikidata": "Q541130",
+   "d": 86.55927326362645,
+   "titre": "Fort de Bertheaume",
+   "lat": 48.336765,
+   "lng": -4.6986395,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -831,7 +847,8 @@
   "dt-place-220d12d2-bf70-315d-ba9d-3ee11ccc324b": "2026-12-15",
   "dt-place-b9c1e66e-586c-34dd-84e7-42995cae19fa": "2026-12-15",
   "musee-brest-3": "2026-12-15",
-  "musee-brest-5": "2026-12-15"
+  "musee-brest-5": "2026-12-15",
+  "dt-place-441fcb3f-af8e-3862-89ae-00c2c7080426": "2026-12-15"
  },
  "douteux": {
   "musee-brest-5": {
@@ -841,10 +858,7 @@
    "lng": -4.483
   }
  },
- "essais": {
-  "dt-place-441fcb3f-af8e-3862-89ae-00c2c7080426": 1,
-  "dt-place-7cff68b3-cf94-3ec9-8316-59d94cbdd476": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

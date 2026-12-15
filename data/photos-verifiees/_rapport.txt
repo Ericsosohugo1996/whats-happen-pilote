@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 15:11 UTC
-Ce passage : 48 avec vraie photo / 68 sans (sur 116)
+Photos vérifiées des lieux touristiques — 2026-12-15 15:27 UTC
+Ce passage : 49 avec vraie photo / 67 sans (sur 116)
 
-Brest : 48 lieux touristiques avec vraie photo / 68 sans (sur 116)
+Brest : 49 lieux touristiques avec vraie photo / 67 sans (sur 116)
    · Plages et baignade : 4 avec vraie photo / 1 sans
    · Places et lieux emblématiques : 19 avec vraie photo / 19 sans
-   · Monuments et musées : 22 avec vraie photo / 46 sans
+   · Monuments et musées : 23 avec vraie photo / 45 sans
    · Nature, parcs et points de vue : 3 avec vraie photo / 2 sans
    ✓ plage du Moulin-Blanc  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322774 → image
    ✓ Sainte-Anne du Portzic  [Plages et baignade]  ← Catégorie Commons « Sainte-Anne du Portzic »
@@ -87,7 +87,7 @@ Brest : 48 lieux touristiques avec vraie photo / 68 sans (sur 116)
    ✓ Manoir de Kerscao  [Monuments et musées]  ← Wikipédia (fr) « Manoir de Kerscao » → photo principale
    ✗ Château et jardins de Kergroadez  [Monuments et musées]
    ✗ Musée du Ponant  [Monuments et musées]
-   ✗ Fort de Bertheaume  [Monuments et musées]
+   ✓ Fort de Bertheaume  [Monuments et musées]  ← Wikipédia (fr) « Fort de Bertheaume » → photo principale
    ✗ Musée Ti Gwechall  [Monuments et musées]
    ✓ Belvédère de Keramézec  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 19 m, nom vérifié)
    ✓ Château de Kervéatoux  [Monuments et musées]  ← Monument historique PA29000057 (base Mérimée) → photo libre de Commons
@@ -127,14 +127,11 @@ Brest : 48 lieux touristiques avec vraie photo / 68 sans (sur 116)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   21 req · 9.1 s · max 60.0 s · 0 délais · 7 erreurs · 2 évitées
-   commons    423 req · 0.3 s · max 2.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     167 req · 0.7 s · max 10.0 s · 3 délais · 2 erreurs · 0 évitées
-   pop        57 req · 0.4 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 20.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 22 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       12 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 8.7 s · max 49.8 s · 0 délais · 2 erreurs · 0 évitées
+   commons    7 req · 0.3 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
+   pop        2 req · 0.4 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     3 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -216,7 +213,7 @@ Avancement (toutes les villes déjà passées) :
    Reims : 66 lieux avec vraie photo (mise à jour 2026-12-15)
    Roanne : 26 lieux avec vraie photo (mise à jour 2026-12-15)
    Nîmes : 33 lieux avec vraie photo (mise à jour 2026-12-15)
-   Brest : 48 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Brest : 49 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
