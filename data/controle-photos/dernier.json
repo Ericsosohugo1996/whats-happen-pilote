@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T22:31:12.782Z",
+ "genere": "2026-12-15T22:41:13.332Z",
  "ok": true,
  "total": {
-  "lieux": 14128,
+  "lieux": 14144,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10390,
+  "dessin": 10406,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -310,12 +310,12 @@
   },
   "arcachon": {
    "nom": "Arcachon",
-   "lieux": 36,
-   "aControler": 0,
+   "lieux": 52,
+   "aControler": 43,
    "vraiePhoto": 10,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 10,
-   "dessin": 26,
+   "dessin": 42,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -324,9 +324,19 @@
      "dessin": 23
     },
     "Nature, parcs et points de vue": {
-     "lieux": 4,
+     "lieux": 6,
      "vraiePhoto": 1,
-     "dessin": 3
+     "dessin": 5
+    },
+    "Plages et baignade": {
+     "lieux": 13,
+     "vraiePhoto": 0,
+     "dessin": 13
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
     }
    }
   },

@@ -1,63 +1,73 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 22:23 UTC
-Ce passage : 22 avec vraie photo / 21 sans (sur 43)
+Photos vérifiées des lieux touristiques — 2026-12-15 22:33 UTC
+Ce passage : 43 avec vraie photo / 9 sans (sur 52)
 
-Quimper : 22 lieux touristiques avec vraie photo / 21 sans (sur 43)
-   · Places et lieux emblématiques : 2 avec vraie photo / 1 sans
-   · Monuments et musées : 18 avec vraie photo / 20 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
-   ✗ place Laënnec  [Places et lieux emblématiques]
-   ✓ place Saint-Corentin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Corentin (Quimper) » → photo principale
-   ✓ place au Beurre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q131342549 → image
-   ✓ remparts de Quimper  [Monuments et musées]  ← Wikipédia (fr) « Remparts de Quimper » → photo principale
-   ✓ jardin du prieuré de Locmaria  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin du prieuré de Locmaria » → photo principale
-   ✓ Stangala  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Stangala » → photo principale
-   ✗ Chapelle Sainte-Croix ou Langroas  [Monuments et musées]
-   ✓ Eglise Saint-Herlé  [Monuments et musées]  ← Monument historique PA00089913 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Jacques  [Monuments et musées]  ← Monument historique PA00135264 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Bord de Mer  [Monuments et musées]  ← Catégorie Commons « Buildings in Bénodet » (fichier au nom du lieu)
-   ✓ Eglise Saint-Ergat de Pouldergat  [Monuments et musées]  ← Monument historique IA00005927 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame du Juch  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-et-Saint-Maudez du Juch » (commune : Le Juch)
-   ✓ Eglise Saint-Germain de Kerlaz  [Monuments et musées]  ← Monument historique PA00090017 (base Mérimée) → photo libre de Commons
-   ✓ Château de Keriolet  [Monuments et musées]  ← Monument historique PA00089890 (base Mérimée) → photo libre de Commons
-   ✗ Club du Phare - Journal de Mickey  [Monuments et musées]
-   ✗ Eglise Notre Dame de la Mer  [Monuments et musées]
-   ✗ Manège RICORDEL - Butte du Fort  [Monuments et musées]
-   ✗ Maison du Patrimoine  [Monuments et musées]
-   ✓ Murder Party au Château de Kériolet  [Monuments et musées]  ← Monument historique PA00089890 (base Mérimée) → photo libre de Commons
-   ✗ "Le Petit Manoir de Keriolet"  [Monuments et musées]
-   ✓ "Manoir du Moros"  [Monuments et musées]  ← Wikipédia (fr) « Manoir du Moros » → photo principale
-   ✗ Moulin de Kerbenoc'h  [Monuments et musées]
-   ✗ Manoir de Kerhuel  [Monuments et musées]
-   ✗ En Pente | Théâtre  [Monuments et musées]
-   ✗ Théâtre - Shakespeare, même pas peur !  [Monuments et musées]
-   ✓ Théâtre - Odyssée, nous n'avons qu'une seule vie pour être réunis  [Monuments et musées]  ← Catégorie Commons « La Forêt-Fouesnant » (fichier au nom du lieu)
-   ✗ Gîte Fort Cigogne  [Monuments et musées]
-   ✗ Traversée | Théâtre  [Monuments et musées]
-   ✗ NIKIs | Théâtre  [Monuments et musées]
-   ✗ L’Avare - Théâtre  [Monuments et musées]
-   ✗ WoooOOOoool | Théâtre  [Monuments et musées]
-   ✗ Le Menteur | Théâtre  [Monuments et musées]
-   ✗ Pinocchio | Théâtre  [Monuments et musées]
-   ✓ Brunch au Manoir du Stang  [Monuments et musées]  ← Catégorie Commons « Buildings in La Forêt-Fouesnant » (fichier au nom du lieu)
-   ✓ Brunch au Manoir du Stang  [Monuments et musées]  ← Catégorie Commons « Buildings in La Forêt-Fouesnant » (fichier au nom du lieu)
-   ✓ Brunch au Manoir du Stang  [Monuments et musées]  ← Catégorie Commons « Buildings in La Forêt-Fouesnant » (fichier au nom du lieu)
-   ✓ Brunch au Manoir du Stang  [Monuments et musées]  ← Catégorie Commons « Buildings in La Forêt-Fouesnant » (fichier au nom du lieu)
-   ✗ Non à l'argent de Flavia Coste  | Théâtre  [Monuments et musées]
-   ✗ UCPA Fort du Coq  [Monuments et musées]
-   ✗ Eglise Saint Thomas Becket  [Monuments et musées]
-   ✓ Plan d'eau du Moulin Neuf  [Monuments et musées]  ← Catégorie Commons « Étang du Moulin-Neuf (Finistère) » (fichier au nom du lieu)
-   ✓ Cathédrale Saint-Corentin de Quimper  [Monuments et musées]  ← Monument historique PA00090326 (base Mérimée) → photo libre de Commons
-   ✓ Musée des Beaux-Arts de Quimper  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Quimper » → photo principale
+Arcachon : 43 lieux touristiques avec vraie photo / 9 sans (sur 52)
+   · Plages et baignade : 8 avec vraie photo / 5 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 4 avec vraie photo / 2 sans
+   · Monuments et musées : 30 avec vraie photo / 2 sans
+   ✓ plage d'Eyrac  [Plages et baignade]  ← OpenStreetMap → Wikidata Q125548791 → image
+   ✓ plage Pereire  [Plages et baignade]  ← OpenStreetMap → Wikidata Q120218283 → image
+   ✗ plage des Abatilles  [Plages et baignade]
+   ✗ plage des Arbousiers  [Plages et baignade]
+   ✓ plage de la Hume  [Plages et baignade]  ← OpenStreetMap → Wikidata Q120218997 → image
+   ✗ plage des Américains  [Plages et baignade]
+   ✓ plage du Mimbeau  [Plages et baignade]  ← Wikipédia (fr) « Mimbeau » → photo principale
+   ✓ plage de la Corniche  [Plages et baignade]  ← DATAtourisme : fiche « Plage de la Corniche » à 95 m (OT La Teste-de-Buch)
+   ✓ plage de l'océan  [Plages et baignade]  ← DATAtourisme : fiche « Plage océane de l'Horizon » à 150 m (OT Lège-Cap Ferret)
+   ✗ plage de la Torchère  [Plages et baignade]
+   ✓ plage du Truc Vert  [Plages et baignade]  ← DATAtourisme : fiche « Plage océane du Truc Vert » à 204 m (OT Lège-Cap Ferret)
+   ✗ plage de la Croix des Marins  [Plages et baignade]
+   ✓ plage du Betey  [Plages et baignade]  ← OpenStreetMap → Wikidata Q125543392 → image
+   ✓ port d'Arcachon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q34964130 → image
+   ✓ phare du Cap-Ferret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Ferret » → photo principale
+   ✗ forêt d'Arcachon  [Nature, parcs et points de vue]
+   ✓ Chapelle de la Villa Algérienne  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de la Villa Algérienne » à 0 m (OT Lège-Cap Ferret)
+   ✓ Vestiges gallo-romains  [Monuments et musées]  ← Monument historique PA00083111 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Eloi  [Monuments et musées]  ← Wikidata Q38516139 (à 81 m) → image
+   ✓ Eglise Saint Pierre-ès-Liens  [Monuments et musées]  ← Wikidata Q41764602 (à 14 m) → image
+   ✓ Phare du Cap Ferret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Ferret » → photo principale
+   ✓ Eglise Saint-Vincent de La Teste-de-Buch  [Monuments et musées]  ← Wikidata Q41764600 (à 44 m) → image
+   ✓ Ecomusée Gardarem  [Monuments et musées]  ← DATAtourisme : fiche « Ecomusée Gardarem » à 0 m (Office de Tourisme Coeur du Bassin d'Arcachon)
+   ✓ Eglise Saint-André du Teich  [Monuments et musées]  ← Wikidata Q38418939 (à 29 m) → image
+   ✓ Eglise Saint-Gervais de Biganos  [Monuments et musées]  ← Catégorie Commons « Église Saint-Gervais de Biganos » (commune : Biganos)
+   ✓ Eglise Notre-Dame de Lanton  [Monuments et musées]  ← Wikidata Q38398454 (à 34 m) → image
+   ✓ Les villages et le patrimoine ostréicole  [Monuments et musées]  ← DATAtourisme : fiche « Les villages et le patrimoine ostréicole » à 0 m (OT Lège-Cap Ferret)
+   ✓ Eglise Notre Dame des Passes  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre Dame des Passes » à 0 m (OT Arcachon)
+   ✓ Eglise Saint Martin de Mios  [Monuments et musées]  ← Wikidata Q60388289 (à 4 m) → image
+   ✓ Site naturel des Quinconces  [Monuments et musées]  ← DATAtourisme : fiche « Site naturel des Quinconces » à 0 m (OT Andernos-les-Bains)
+   ✓ Eglise Saint Paul d'Audenge  [Monuments et musées]  ← Wikidata Q41764311 (à 43 m) → image
+   ✗ Club du Phare / Kid Nat  [Monuments et musées]
+   ✓ Eglise Saint-Ferdinand d'Arcachon  [Monuments et musées]  ← Wikidata Q38578782 (à 82 m) → image
+   ✓ Blockhaus du Phare  [Monuments et musées]  ← Wikipédia (fr) « Blockhaus du phare du Cap Ferret » → photo principale
+   ✓ Eglise réformée d'Arcachon  [Monuments et musées]  ← DATAtourisme : fiche « Eglise réformée d'Arcachon » à 0 m (OT Arcachon)
+   ✓ Basilique Notre-Dame d'Arcachon  [Monuments et musées]  ← Wikidata Q108251457 (à 38 m) → image
+   ✓ La Cabane du Phare  [Monuments et musées]  ← DATAtourisme : fiche « La Cabane du Phare » à 0 m (OT Lège-Cap Ferret)
+   ✓ Palais des Congrès d'Arcachon  [Monuments et musées]  ← Wikidata Q112127981 (à 23 m) → image
+   ✓ Jetée de la Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « Jetée de la Chapelle » à 0 m (OT Arcachon)
+   ✓ Musée des anciens combattants  [Monuments et musées]  ← DATAtourisme : fiche « Musée des anciens combattants » à 0 m (Office de Tourisme Coeur du Bassin d'Arcachon)
+   ✓ Musée du combattant  [Monuments et musées]  ← DATAtourisme : fiche « Musée du combattant » à 0 m (Office de Tourisme Coeur du Bassin d'Arcachon)
+   ✓ Théâtre Olympia  [Monuments et musées]  ← Wikidata Q46699688 (à 8 m) → image
+   ✓ Galerie d'art 2 Tours en Détours  [Monuments et musées]  ← DATAtourisme : fiche « Galerie d'art 2 Tours en Détours » à 0 m (OT Andernos-les-Bains)
+   ✗ Le palais de la marée  [Monuments et musées]
+   ✓ Chapelle Saint Louis de Taussat  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Louis de Taussat » à 0 m (Office de Tourisme Coeur du Bassin d'Arcachon)
+   ✓ Le parc du château et le chemin des lapins  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le parc du château et le chemin des lapins » à 0 m (Office de Tourisme d'Arès)
+   ✓ Racines du Belvédère  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Racines du Belvédère » à 0 m (OT Arcachon)
+   ✗ Atout Point De Vue  [Nature, parcs et points de vue]
+   ✓ Café Théâtre Le Zèbre  [Monuments et musées]  ← DATAtourisme : fiche « Café Théâtre Le Zèbre » à 0 m (OT Arcachon)
+   ✓ Eglise Saint-Vincent de Paul d'Arès  [Monuments et musées]  ← Wikidata Q41764307 (à 12 m) → image
+   ✓ Ville d'Hiver d'Arcachon  [Monuments et musées]  ← Catégorie Commons « Arcachon » (fichier au nom du lieu)
+   ✓ Dune du Pilat  [Monuments et musées]  ← Wikipédia (fr) « Dune du Pilat » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 17.0 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    213 req · 0.2 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 22.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 32 req · 0.5 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        30 req · 0.4 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     70 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       6 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 11.6 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
+   commons    106 req · 0.4 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 29.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 25 req · 0.6 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   pop        27 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     82 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -173,4 +183,5 @@ Avancement (toutes les villes déjà passées) :
    Sainte-Maxime : 16 lieux avec vraie photo (mise à jour 2026-12-15)
    Dieppe : 24 lieux avec vraie photo (mise à jour 2026-12-15)
    Quimper : 22 lieux avec vraie photo (mise à jour 2026-12-15)
+   Arcachon : 43 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
