@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12632 lieux · vraie photo 3681 (29 %, dont 339 vérifiées par le robot) · dessin 8951 · sans visuel 0
+TOTAL : 12680 lieux · vraie photo 3681 (29 %, dont 339 vérifiées par le robot) · dessin 8999 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -32,6 +32,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Angers : 45 / 108 / 0  (sur 153, 29 % avec vraie photo)
   Boulogne-sur-Mer : 15 / 138 / 0  (sur 153, 10 % avec vraie photo)
   Chalon-sur-Saône : 48 / 101 / 0  (sur 149, 32 % avec vraie photo)
+  Nancy : 41 / 99 / 0  (sur 140, 29 % avec vraie photo)
   Arras : 22 / 115 / 0  (sur 137, 16 % avec vraie photo)
   Montpellier : 28 / 101 / 0  (sur 129, 22 % avec vraie photo)
   Cahors : 33 / 95 / 0  (sur 128, 26 % avec vraie photo)
@@ -50,7 +51,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Rodez : 42 / 61 / 0  (sur 103, 41 % avec vraie photo)
   Tulle : 12 / 87 / 0  (sur 99, 12 % avec vraie photo)
   Agen : 28 / 64 / 0  (sur 92, 30 % avec vraie photo)
-  Nancy : 41 / 51 / 0  (sur 92, 45 % avec vraie photo)
   Perpignan : 29 / 63 / 0  (sur 92, 32 % avec vraie photo)
   Deauville : 28 / 63 / 0  (sur 91, 31 % avec vraie photo)
   Annemasse : 32 / 55 / 0  (sur 87, 37 % avec vraie photo)

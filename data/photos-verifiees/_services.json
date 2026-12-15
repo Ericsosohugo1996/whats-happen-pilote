@@ -1,77 +1,69 @@
 {
- "date": "2026-12-15T06:48:21.054Z",
+ "date": "2026-12-15T07:00:52.299Z",
  "delaiS": 10,
  "services": {
   "overpass": {
-   "requetes": 3,
-   "ms": 18718,
+   "requetes": 8,
+   "ms": 183639,
    "delaisDepasses": 0,
    "erreurs": 1,
-   "maxMs": 17553,
-   "coupe": 0
+   "maxMs": 60002,
+   "coupe": 4
   },
   "sparql": {
-   "requetes": 4,
-   "ms": 428,
+   "requetes": 223,
+   "ms": 43738,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 127,
-   "coupe": 0
-  },
-  "pop": {
-   "requetes": 1,
-   "ms": 704,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 704,
-   "coupe": 0
-  },
-  "commons": {
-   "requetes": 20,
-   "ms": 4069,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 2023,
+   "maxMs": 1052,
    "coupe": 0
   },
   "wpfr": {
-   "requetes": 1,
-   "ms": 74,
+   "requetes": 51,
+   "ms": 5789,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 74,
+   "maxMs": 196,
+   "coupe": 0
+  },
+  "commons": {
+   "requetes": 372,
+   "ms": 110313,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 4165,
+   "coupe": 0
+  },
+  "pop": {
+   "requetes": 57,
+   "ms": 30692,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1137,
+   "coupe": 0
+  },
+  "datatourisme-liste": {
+   "requetes": 1,
+   "ms": 32149,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 0,
+   "coupe": 0
+  },
+  "datatourisme": {
+   "requetes": 45,
+   "ms": 34384,
+   "delaisDepasses": 0,
+   "erreurs": 2,
+   "maxMs": 0,
    "coupe": 0
   },
   "wpen": {
    "requetes": 1,
-   "ms": 84,
+   "ms": 147,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 84,
-   "coupe": 0
-  },
-  "wpde": {
-   "requetes": 1,
-   "ms": 95,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 95,
-   "coupe": 0
-  },
-  "wpit": {
-   "requetes": 1,
-   "ms": 74,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 74,
-   "coupe": 0
-  },
-  "wpes": {
-   "requetes": 1,
-   "ms": 69,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 69,
+   "maxMs": 147,
    "coupe": 0
   }
  }

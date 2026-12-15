@@ -1,134 +1,161 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 06:47 UTC
-Ce passage : 87 avec vraie photo / 25 sans (sur 112)
+Photos vérifiées des lieux touristiques — 2026-12-15 06:50 UTC
+Ce passage : 106 avec vraie photo / 34 sans (sur 140)
 
-Tours : 87 lieux touristiques avec vraie photo / 25 sans (sur 112)
-   · Nature, parcs et points de vue : 4 avec vraie photo / 3 sans
-   · Places et lieux emblématiques : 6 avec vraie photo / 1 sans
-   · Monuments et musées : 77 avec vraie photo / 21 sans
-   ✗ lac de la Bergeonnerie  [Nature, parcs et points de vue]
-   ✓ lac de Saint-Avertin  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q117463265 → image
-   ✓ place Plumereau  [Places et lieux emblématiques]  ← Catégorie Commons « Place Plumereau »
-   ✓ place Anatole-France  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Anatole-France (Tours) » → photo principale
-   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Jaurès (Tours) » → photo principale
-   ✓ square de la préfecture  [Places et lieux emblématiques]  ← Catégorie Commons « Square de la préfecture (Tours) »
-   ✓ place du Général-Leclerc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q136838074 → image
-   ✓ place Choiseul  [Places et lieux emblématiques]  ← Catégorie Commons « Place Choiseul, Tours »
-   ✗ place Meffre  [Places et lieux emblématiques]
-   ✓ enceinte médiévale de Tours  [Monuments et musées]  ← Wikipédia (fr) « Enceinte médiévale de Tours » → photo principale
-   ✓ enceinte bastionnée de Tours  [Monuments et musées]  ← Wikipédia (fr) « Enceinte bastionnée de Tours » → photo principale
-   ✓ enceinte des Arcis  [Monuments et musées]  ← Wikipédia (fr) « Enceinte des Arcis » → photo principale
-   ✓ pont de l'Île-Saint-Jacques  [Monuments et musées]  ← OpenStreetMap → Wikidata Q142378924 → image
-   ✓ pont Napoléon  [Monuments et musées]  ← Wikipédia (fr) « Pont Napoléon (Tours) » → photo principale
-   ✓ pont d'Eudes  [Monuments et musées]  ← Wikipédia (fr) « Pont d'Eudes » → photo principale
-   ✗ pont de l'Île-Aucard  [Monuments et musées]
-   ✓ pont de Fondettes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q142378907 → image
-   ✗ arche du Pin  [Monuments et musées]
-   ✓ fontaine de Beaune-Semblançay  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Beaune-Semblançay » → photo principale
-   ✓ La Table du Château Belmont  [Monuments et musées]  ← DATAtourisme : fiche « La Table du Château Belmont » à 0 m (Tours Val de Loire Tourisme)
-   ✓ Réveillon de la Saint-Sylvestre du Château Belmont  [Monuments et musées]  ← DATAtourisme : fiche « Réveillon de la Saint-Sylvestre du Château Belmont » à 0 m (Tours Val de Loire Tourisme)
-   ✓ Brunch du Jour de l'An du Château Belmont  [Monuments et musées]  ← DATAtourisme : fiche « Brunch du Jour de l'An du Château Belmont » à 0 m (Tours Val de Loire Tourisme)
-   ✓ Brunch de Noël au Château Belmont  [Monuments et musées]  ← DATAtourisme : fiche « Brunch du Jour de l'An du Château Belmont » à 0 m (Tours Val de Loire Tourisme)
-   ✓ Musée de la Vigne et du Vin du Château Moncontour  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Vigne et du Vin du Château Moncontour » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
-   ✓ Abbaye Saint Paul de Cormery  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye Saint Paul de Cormery » à 0 m (Loches Touraine Châteaux de la Loire)
-   ✓ Château de Nitray  [Monuments et musées]  ← Wikipédia (fr) « Château de Nitray » → photo principale
-   ✗ Château de Nitray  [Monuments et musées]
-   ✓ Escape Game Les graines d'Angelier au Château de la Bourdaisière  [Monuments et musées]  ← Wikidata Q136366042 (à 80 m) → image
-   ✓ Centre d'exposition du Château de Tours  [Monuments et musées]  ← DATAtourisme : fiche « Centre d'exposition du Château de Tours » à 0 m (Tours Val de Loire Tourisme)
-   ✓ Château de Jallanges & Spa - proche de Vouvray  [Monuments et musées]  ← Wikipédia (fr) « Château de Jallanges » → photo principale
-   ✓ Château de Jallanges & Spa - Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✓ Gîte de la Mignonerie - Château de Jallanges & Spa - Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✓ Gite de la Longère - Château de Jallanges & Spa- Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✓ Loft au Château de Jallanges & Spa - Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✓ Gite La Fuye - Château de Jallanges & Spa - Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✓ Escape game au Château de Jallanges - L'Héritage du Mage  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✓ Escape game au Château de Jallanges - le Traité de Péronne  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✓ Musée des Beaux-Arts de Tours et son jardin  [Nature, parcs et points de vue]  ← Wikidata Q2404549 (à 83 m) → image
-   ✗ Château de Valmer - Vins et Jardins  [Monuments et musées]
-   ✓ Forteresse de Montbazon  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse de Montbazon » à 0 m (Azay-Chinon Val de Loire Tourisme)
-   ✓ Château Moncontour - Vignobles Feray  [Monuments et musées]  ← DATAtourisme : fiche « Château Moncontour - Vignobles Feray » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
-   ✓ Musée Balzac - Château de Saché  [Monuments et musées]  ← Catégorie Commons « Musée Balzac (Saché) » (commune : Saché)
-   ✓ Château et Jardins de Villandry  [Monuments et musées]  ← Wikidata Q122955748 (à 124 m) → image
-   ✓ Château Gaudrelle  [Monuments et musées]  ← DATAtourisme : fiche « Château Gaudrelle » à 0 m (Tours Val de Loire Tourisme)
-   ✓ La Closerie du Chateauvert  [Monuments et musées]  ← DATAtourisme : fiche « La Closerie du Chateauvert » à 0 m (Tours Val de Loire Tourisme)
-   ✗ Château de Valmer  [Monuments et musées]
-   ✗ Gîte Nature Loire et Châteaux  [Monuments et musées]
-   ✗ Gîte Nature et châteaux  [Monuments et musées]
-   ✓ Rétro-Tour Châteaux de la Loire  [Monuments et musées]  ← DATAtourisme : fiche « Rétro-Tour Châteaux de la Loire » à 0 m (Azay-Chinon Val de Loire Tourisme)
-   ✗ Le Manoir de la Guépière  [Monuments et musées]
-   ✓ Le Logis : Préfiguration du Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Le Logis : Préfiguration du Centre d'Interprétation de l'Architecture et du Patrimoine » à 0 m (Tours Val de Loire Tourisme)
-   ✓ Location de vacance à Villandry, vue sur le Château  [Monuments et musées]  ← Wikidata Q122955748 (à 145 m) → image
-   ✓ Autour de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Autour de l'Abbaye » à 0 m (CRT_CENTRE)
-   ✓ Jardin du Manoir des Basses Rivières  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Manoir des Basses-Rivières » → photo principale
-   ✓ Manoir des Basses Rivières  [Monuments et musées]  ← Wikipédia (fr) « Manoir des Basses-Rivières » → photo principale
-   ✓ Le Moulin d'Angibault  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin d'Angibault » à 0 m (CRT Centre)
-   ✓ Gîte du Château Rouge  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Château Rouge » à 0 m (CRT Centre)
-   ✓ Le Grand Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Le Grand Moulin » à 0 m (CRT Centre)
-   ✓ Le Grand Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Le Grand Moulin » à 0 m (CRT Centre)
-   ✓ Manoir de Montfort  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de Montfort » à 0 m (CRT Centre)
-   ✓ Le Moulin de Mondoux  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Mondoux » à 0 m (CRT_CENTRE)
-   ✓ Le Moulin de la Choisille  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de la Choisille » à 0 m (CRT_CENTRE)
-   ✓ Le Rocher du Château  [Monuments et musées]  ← DATAtourisme : fiche « Le Rocher du Château » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
-   ✓ Gîte du Moulin Douzil  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Moulin Douzil » à 0 m (CRT_CENTRE)
-   ✓ Manoir du Plessis  [Monuments et musées]  ← DATAtourisme : fiche « Manoir du Plessis » à 0 m (ADT 37)
-   ✓ Maison de famille – Palais Pépin le Bref  [Monuments et musées]  ← DATAtourisme : fiche « Maison de famille – Palais Pépin le Bref » à 0 m (ADT 37)
-   ✗ Le Moulin de Moquesouris  [Monuments et musées]
-   ✓ Gîte du Manoir de La Frazelière  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Manoir de La Frazelière » à 0 m (Tours Val de Loire Tourisme)
-   ✗ Gîte du Belvédère  [Nature, parcs et points de vue]
-   ✗ Domaine Aurore de Beaufort  [Monuments et musées]
-   ✓ Château de Cinq-Mars  [Monuments et musées]  ← Catégorie Commons « Buildings in Cinq-Mars-la-Pile » (commune : Cinq-Mars-la-Pile)
-   ✓ Basilique Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Basilique Saint-Martin de Tours » → photo principale
-   ✓ Chapelle Saint-Georges  [Monuments et musées]  ← Monument historique PA00098045 (base Mérimée) → photo libre de Commons
-   ✓ SPA du Château d'Artigny  [Monuments et musées]  ← Wikipédia (fr) « Château d'Artigny » → photo principale
-   ✓ Musée du Compagnonnage  [Monuments et musées]  ← Wikidata Q3330340 (à 57 m) → image
-   ✓ Grottes Pétrifiantes de Savonnières-Villandry  [Monuments et musées]  ← Wikipédia (en) « Grottes Pétrifiantes de Savonnières » → photo principale
-   ✓ Cathédrale Saint-Gatien  [Monuments et musées]  ← Monument historique PA00098135 (base Mérimée) → photo libre de Commons
-   ✓ Les Cabanes du Château du Vau  [Monuments et musées]  ← DATAtourisme : fiche « Les Cabanes du Château du Vau » à 0 m (Tours Val de Loire Tourisme)
-   ✗ Manoir de Clairbois  [Monuments et musées]
-   ✗ La calèche des châteaux  [Monuments et musées]
-   ✓ Dolmen de la Grotte aux Fées  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Dolmen de la Grotte aux Fées » à 0 m (Tourisme en Gâtine et Pays de Racan)
-   ✗ Château du Gerfaut  [Monuments et musées]
-   ✓ Moulin des Landes  [Monuments et musées]  ← DATAtourisme : fiche « Moulin des Landes » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
-   ✗ Château Gué Chapelle  [Monuments et musées]
-   ✓ Château Moncontour - Le Repaire de Bacchus  [Monuments et musées]  ← DATAtourisme : fiche « Château Moncontour - Le Repaire de Bacchus » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
-   ✗ Marché de Noël du Château Moncontour  [Monuments et musées]
-   ✓ Musée de la vigne, du vin et de la tonnellerie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la vigne, du vin et de la tonnellerie » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
-   ✓ Lodge de luxe - Manoir de la Mazeraie  [Monuments et musées]  ← DATAtourisme : fiche « Lodge de luxe - Manoir de la Mazeraie » à 0 m (ADT 37)
-   ✗ Le Moulin de Moquesouris  [Monuments et musées]
-   ✓ Manoir de Foncher  [Monuments et musées]  ← Wikipédia (fr) « Manoir de Foncher » → photo principale
-   ✗ Le Moulin du Bondonneau  [Monuments et musées]
-   ✓ Le Moulin d'Abas  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin d'Abas » à 0 m (Tourisme en Gâtine et Pays de Racan)
-   ✓ Château de Thuisseau  [Monuments et musées]  ← DATAtourisme : fiche « Château de Thuisseau » à 0 m (CRT_CENTRE)
-   ✓ L'horloge du moulin - Escape game dans un moulin  [Monuments et musées]  ← DATAtourisme : fiche « L'horloge du moulin - Escape game dans un moulin » à 0 m (Azay-Chinon Val de Loire Tourisme)
-   ✓ Le Château des défis de Jallanges  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✓ Château de Jallanges & Spa espace bien-être  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
-   ✗ Parc et jardins du château de Valmer  [Nature, parcs et points de vue]
-   ✓ Dégustations au "Château de Nitray"  [Monuments et musées]  ← Monument historique PA00097534 (base Mérimée) → photo libre de Commons
-   ✓ Rétro-Tour Châteaux de la Loire  [Monuments et musées]  ← DATAtourisme : fiche « Rétro-Tour Châteaux de la Loire » à 0 m (Administrateur - CDT37)
-   ✓ Plein Phare  [Monuments et musées]  ← DATAtourisme : fiche « PLEIN PHARE » à 0 m (ADT 37)
-   ✓ Plein Phare  [Monuments et musées]  ← DATAtourisme : fiche « PLEIN PHARE » à 0 m (ADT 37)
-   ✓ Plein Phare  [Monuments et musées]  ← DATAtourisme : fiche « PLEIN PHARE » à 0 m (ADT 37)
-   ✓ Le Château de Noizay  [Monuments et musées]  ← Wikipédia (fr) « Château de Noizay » → photo principale
-   ✓ Plein Phare  [Monuments et musées]  ← DATAtourisme : fiche « Plein Phare » à 0 m (ADT 37)
-   ✓ Manoir de l'Alouette  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de l'Alouette » à 0 m (Azay-Chinon Val de Loire Tourisme)
-   ✓ Manoir de la Mazeraie  [Monuments et musées]  ← DATAtourisme : fiche « Lodge de luxe - Manoir de la Mazeraie » à 0 m (ADT 37)
-   ✗ Château du Vau  [Monuments et musées]
-   ✓ Gîte du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Moulin » à 0 m (CRT Centre)
-   ✗ Gîte du château de la Mulonnière  [Monuments et musées]
-   ✗ Château du Breuil  [Monuments et musées]
-   ✗ Musée Balzac - grange  [Monuments et musées]
-   ✓ Muséum d'histoire naturelle de Tours  [Monuments et musées]  ← Wikipédia (fr) « Muséum d'Histoire naturelle de Tours » → photo principale
+Nancy : 106 lieux touristiques avec vraie photo / 34 sans (sur 140)
+   · Places et lieux emblématiques : 29 avec vraie photo / 5 sans
+   · Monuments et musées : 60 avec vraie photo / 13 sans
+   · Nature, parcs et points de vue : 17 avec vraie photo / 16 sans
+   ✓ place Monseigneur-Ruch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510203 → image
+   ✓ place Stanislas  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Stanislas » → photo principale
+   ✓ place d'Alliance  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Alliance » → photo principale
+   ✓ terrasse de la Pépinière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q107508802 → image
+   ✓ place du Colonel-Driant  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Colonel-Driant » → photo principale
+   ✓ place Vaudémont  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Vaudémont » → photo principale
+   ✗ place Lafayette  [Places et lieux emblématiques]
+   ✓ place Charles III  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Charles-III » → photo principale
+   ✓ place Dombasle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Dombasle » → photo principale
+   ✓ place de la Carrière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q2661168 → image
+   ✓ place du Colonel-Fabien  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510197 → image
+   ✓ place Carnot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3389741 → image
+   ✗ place André-Maginot  [Places et lieux emblématiques]
+   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q55087343 → image
+   ✓ place Saint-Epvre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3390082 → image
+   ✓ place Simone-Veil  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Simone-Veil » → photo principale
+   ✗ place Alexandre-1er  [Places et lieux emblématiques]
+   ✓ place de l'Arsenal  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Arsenal » → photo principale
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Nancy) » → photo principale
+   ✓ place des Vosges  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510202 → image
+   ✓ esplanade Saint-Léon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108965022 → image
+   ✓ place de Luxembourg  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Luxembourg » → photo principale
+   ✓ esplanade Philippe-Séguin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q107471475 → image
+   ✓ place de Cincinnati  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Cincinnati » → photo principale
+   ✓ place Godefroy-de-Bouillon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Godefroy-de-Bouillon » → photo principale
+   ✓ place de la Croix-de-Bourgogne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Croix-de-Bourgogne » → photo principale
+   ✓ place de la Commanderie  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Commanderie (Nancy) »
+   ✓ place Paul-Painlevé  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Paul-Painlevé (Nancy) » → photo principale
+   ✓ place de Karlsruhe  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Karlsruhe » → photo principale
+   ✓ place des Ducs-de-Bar  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Ducs-de-Bar » → photo principale
+   ✗ place de Padoue  [Places et lieux emblématiques]
+   ✓ placette Pierre-Anzilutti  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q86725823 → image
+   ✗ place de la 9e Division d'Infanterie Coloniale  [Places et lieux emblématiques]
+   ✗ fortifications  de Nancy  [Monuments et musées]
+   ✓ parc Charles III  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Charles-III » → photo principale
+   ✓ parc de la Pépinière  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de la Pépinière » → photo principale
+   ✓ parc Blondlot  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Blondlot » → photo principale
+   ✓ parc Olry  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Olry » → photo principale
+   ✓ parc Sainte-Marie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Sainte-Marie » → photo principale
+   ✓ parc Richard-Pouille  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Richard-Pouille » → photo principale
+   ✓ parc du château de Fléville-devant-Nancy  [Nature, parcs et points de vue]  ← Catégorie Commons « Quality images of Fléville-devant-Nancy » (commune : Fléville-devant-Nancy)
+   ✓ pont Gustave Nordon  [Monuments et musées]  ← OpenStreetMap → Wikidata Q107301267 → image
+   ✓ pont Paul-Daum  [Monuments et musées]  ← OpenStreetMap → Wikidata Q107301244 → image
+   ✓ pont de Malzéville  [Monuments et musées]  ← Wikipédia (fr) « Pont de Malzéville » → photo principale
+   ✓ pont d'Essey  [Monuments et musées]  ← OpenStreetMap → Wikidata Q107503272 → image
+   ✓ fontaine d’Amphitrite  [Monuments et musées]  ← Catégorie Commons « Fontaine d'Amphitrite (place Stanislas) »
+   ✓ fontaine de Neptune (Place Stanislas)  [Places et lieux emblématiques]  ← Catégorie Commons « Fontaine de Neptune »
+   ✓ fontaine Callot  [Monuments et musées]  ← OpenStreetMap → Wikidata Q105762228 → image
+   ✓ Église Saint-Sébastien  [Monuments et musées]  ← DATAtourisme : fiche « Église Saint-Sébastien » à 0 m (DESTINATION NANCY)
+   ✗ Église réformée Temple- Ville de Nancy  [Monuments et musées]
+   ✓ Basilique Saint-Epvre  [Monuments et musées]  ← Monument historique PA00106109 (base Mérimée) → photo libre de Commons
+   ✓ Musée de l'Ecole de Nancy  [Monuments et musées]  ← Monument historique PA54000010 (base Mérimée) → photo libre de Commons
+   ✓ Église des Cordeliers  [Monuments et musées]  ← Monument historique PA00106105 (base Mérimée) → photo libre de Commons
+   ✓ Palais des Ducs de Lorraine – Musée Lorrain (fermeture temporaire)  [Monuments et musées]  ← Wikidata Q20800700 (à 84 m) → image
+   ✓ Palais Ducal  [Monuments et musées]  ← Monument historique PA00106304 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin - Malzéville  [Monuments et musées]  ← Monument historique IA54002638 (base Mérimée) → photo libre de Commons
+   ✓ Jardin du Musée de l'Ecole de Nancy  [Nature, parcs et points de vue]  ← Wikipédia (en) « Musée de l'École de Nancy » → photo principale
+   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Monument historique PA00106279 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Laurent de Laitre sous Amance  [Monuments et musées]  ← Monument historique PA00106051 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château de Fléville  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Fléville » (commune : Fléville-devant-Nancy)
+   ✓ Château de Montaigu  [Monuments et musées]  ← DATAtourisme : fiche « Château de Montaigu » à 0 m (DESTINATION NANCY)
+   ✓ Château de Montaigu  [Monuments et musées]  ← DATAtourisme : fiche « Château de Montaigu » à 0 m (DESTINATION NANCY)
+   ✓ Chambres d'hôtes du château de Morey  [Monuments et musées]  ← Monument historique PA00106094 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Gorgon - Jardin du Prieuré  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Gorgon de Varangéville » → photo principale
+   ✓ Château Madame de Graffigny  [Monuments et musées]  ← Catégorie Commons « Parc madame de Graffigny »
+   ✓ Chapelle de Blanzey  [Monuments et musées]  ← Monument historique PA00106002 (base Mérimée) → photo libre de Commons
+   ✓ Porte de la Citadelle  [Monuments et musées]  ← Wikipédia (fr) « Porte de la Citadelle » → photo principale
+   ✓ Église Saint-Sébastien  [Monuments et musées]  ← Wikidata Q22957382 (à 49 m) → image
+   ✓ Basilique de Saint-Nicolas-de-Port  [Monuments et musées]  ← Wikipédia (fr) « Basilique de Saint-Nicolas-de-Port » → photo principale
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00106062 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale Notre-Dame de l'Annonciation  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Annonciation de Nancy » → photo principale
+   ✓ Château de Fléville  [Monuments et musées]  ← Catégorie Commons « Château de Fléville » (commune : Fléville-devant-Nancy)
+   ✓ Eglise Saint-Georges - Essey les Nancy  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Georges - Essey les Nancy » à 0 m (DESTINATION NANCY)
+   ✓ Haut Château- Essey les Nancy  [Monuments et musées]  ← DATAtourisme : fiche « Haut Château- Essey les Nancy » à 0 m (DESTINATION NANCY)
+   ✓ Orgue de l'église Saint-Jean Baptiste de Frouard  [Monuments et musées]  ← Wikidata Q22957398 (à 14 m) → image
+   ✓ Église Saint-Léger  [Monuments et musées]  ← Monument historique PA00106020 (base Mérimée) → photo libre de Commons
+   ✗ Eglise romane de Voinemont  [Monuments et musées]
+   ✗ Le cottage du château  [Monuments et musées]
+   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique PA00106024 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Melaine  [Monuments et musées]  ← Monument historique PA54000098 (base Mérimée) → photo libre de Commons
+   ✓ Château de Ville-au-Val  [Monuments et musées]  ← Monument historique PA00106435 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château de Montaigu  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Château de Montaigu » à 0 m (DESTINATION NANCY)
+   ✓ Musée du cinéma et de la photographie  [Monuments et musées]  ← DATAtourisme : fiche « Musée du cinéma et de la photographie » à 0 m (MEURTHE ET MOSELLE TOURISME)
+   ✓ Jardin de la Citadelle  [Nature, parcs et points de vue]  ← Wikidata Q107615992 (à 107 m) → image
+   ✓ Château corbin et son parc  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château Corbin » → photo principale
+   ✓ Parc Château Madame de Graffigny  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc madame de Graffigny »
+   ✓ Théâtre de la Manufacture  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Manufacture » → photo principale
+   ✗ Forteresse médievale de Frouard  [Monuments et musées]
+   ✗ Ferme du moulin  [Monuments et musées]
+   ✓ Théâtre de Mon Désert  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Mon Désert » à 0 m (DESTINATION NANCY)
+   ✓ Palais des Sports Jean Weille  [Monuments et musées]  ← Wikipédia (fr) « Palais des sports Jean-Weille » → photo principale
+   ✓ Meublé du Château de Morey - Le Pigeonnier  [Monuments et musées]  ← Monument historique PA00106094 (base Mérimée) → photo libre de Commons
+   ✓ Château de bas de Champigneulles  [Monuments et musées]  ← Wikimedia Commons (photo à 60 m, nom vérifié)
+   ✗ Parc du château de bas  [Nature, parcs et points de vue]
+   ✓ Orgue de l'église Saint-Remy  [Monuments et musées]  ← Wikidata Q29569499 (à 15 m) → image
+   ✗ Parc du château de Marbache  [Nature, parcs et points de vue]
+   ✓ Musée du Château de Dieulouard  [Monuments et musées]  ← Monument historique PA00106022 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q47544027 (à 34 m) → image
+   ✓ Géode et Ancienne Base Aérienne 136 : musée de l'Air et du Solaire  [Monuments et musées]  ← DATAtourisme : fiche « Géode et Ancienne Base Aérienne 136 : musée de l'Air et du Solaire » à 0 m (OFFICE DE TOURISME DU BASSIN DE PONT A MOUSSON)
+   ✓ Eglise Saint-Christophe  [Monuments et musées]  ← Wikidata Q38483074 (à 17 m) → image
+   ✓ Palais du Gouvernement  [Monuments et musées]  ← Monument historique PA00106305 (base Mérimée) → photo libre de Commons
+   ✓ Jardin du Palais du Gouvernement  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Palais du gouvernement de Nancy » → photo principale
+   ✗ Bibliothèque Médiathèque le Château Centre Culturel  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41781723 (à 24 m) → image
+   ✗ Belvédère chemin de la quetsche  [Nature, parcs et points de vue]
+   ✗ Belvédère les Narvannes ou le Haut-Bois  [Nature, parcs et points de vue]
+   ✗ Belvédère rue de bellevue  [Nature, parcs et points de vue]
+   ✗ Belvédère chemin de la Taye d'Amance  [Nature, parcs et points de vue]
+   ✗ Belvédère chemin de Franche Limon  [Nature, parcs et points de vue]
+   ✗ Belvédère du sentier de belleville  [Nature, parcs et points de vue]
+   ✗ Belvédère chemin chez le curé  [Nature, parcs et points de vue]
+   ✗ Monument aux morts de Pompey  [Monuments et musées]
+   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Wikidata Q60366514 (à 8 m) → image
+   ✗ Belvédère chemin du roseau  [Nature, parcs et points de vue]
+   ✓ Eglise Saint-Georges xix  [Monuments et musées]  ← Wikidata Q38588423 (à 20 m) → image
+   ✗ Belvédère chemin de Biarre  [Nature, parcs et points de vue]
+   ✗ Belvédère Croix Bernard  [Nature, parcs et points de vue]
+   ✗ Belvédère rue de la forêt  [Nature, parcs et points de vue]
+   ✓ Église Saint-Epvre  [Monuments et musées]  ← Monument historique PA00106109 (base Mérimée) → photo libre de Commons
+   ✗ Belvédère lieu-dit Jericho  [Nature, parcs et points de vue]
+   ✗ Belvédère chemin des Rays  [Nature, parcs et points de vue]
+   ✗ Belvédère chemin de Faulx à Bratte  [Nature, parcs et points de vue]
+   ✗ Chapelle de la vierge aux pauvres  [Monuments et musées]
+   ✓ Théâtre gérard philipe  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Gérard-Philipe (Frouard) » → photo principale
+   ✓ Église Notre-Dame de l'assomption  [Monuments et musées]  ← Wikidata Q41782057 (à 71 m) → image
+   ✓ Fort de Villey-le-Sec  [Monuments et musées]  ← Catégorie Commons « Fort de Villey-le-Sec » (commune : Villey-le-Sec)
+   ✓ Chapelle templière de Libdeau  [Monuments et musées]  ← Wikidata Q60388725 (à 8 m) → image
+   ✗ Monument aux morts de Millery  [Monuments et musées]
+   ✓ Théâtre de la Foucotte  [Monuments et musées]  ← Wikidata Q111145760 (à 6 m) → image
+   ✗ Théâtre La Cachette Nancy  [Monuments et musées]
+   ✓ Musée automobile de Lorraine - Parc de la Forêt de Haye  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Musée automobile de Lorraine - Parc de la Forêt de Haye » à 0 m (MAISON DU TOURISME TERRES TOULOISES)
+   ✓ Fort Pélissier - Parc du Fort  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fort Pélissier » → photo principale
+   ✗ Le gîte communal du Château  [Monuments et musées]
+   ✓ Église des Cordeliers  [Monuments et musées]  ← Monument historique PA00106105 (base Mérimée) → photo libre de Commons
+   ✓ Château du Charmois  [Monuments et musées]  ← Wikipédia (fr) « Château du Charmois » → photo principale
+   ✓ Le Musée des Curiosités du Parfum  [Monuments et musées]  ← DATAtourisme : fiche « Le Musée des Curiosités du Parfum » à 0 m (DESTINATION NANCY)
+   ✗ Théâtre La Voyageuse  [Monuments et musées]
+   ✓ Fort du Vieux Canton  [Monuments et musées]  ← Wikipédia (fr) « Fort du Vieux-Canton » → photo principale
+   ✓ Eglise Saint-Jean Baptiste d'Amance  [Monuments et musées]  ← Monument historique PA00105989 (base Mérimée) → photo libre de Commons
+   ✓ Musée de l'Air et du Solaire  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Air et du Solaire » à 0 m (OFFICE DE TOURISME DU BASSIN DE PONT A MOUSSON)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   3 req · 6.2 s · max 17.6 s · 0 délais · 1 erreurs · 0 évitées
-   commons    20 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 0.7 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     4 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 23.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    372 req · 0.3 s · max 4.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     223 req · 0.2 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 45 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 32.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        57 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       51 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
    wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -174,6 +201,7 @@ Avancement (toutes les villes déjà passées) :
    Bayonne : 115 lieux avec vraie photo (mise à jour 2026-12-15)
    Tulle : 79 lieux avec vraie photo (mise à jour 2026-12-15)
    Tours : 87 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nancy : 106 lieux avec vraie photo (mise à jour 2026-12-15)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
