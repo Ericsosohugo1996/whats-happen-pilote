@@ -1,76 +1,66 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 21:51 UTC
-Ce passage : 18 avec vraie photo / 27 sans (sur 45)
+Photos vérifiées des lieux touristiques — 2026-12-15 22:01 UTC
+Ce passage : 16 avec vraie photo / 27 sans (sur 43)
 
-Cayenne : 18 lieux touristiques avec vraie photo / 27 sans (sur 45)
-   · Plages et baignade : 1 avec vraie photo / 1 sans
-   · Nature, parcs et points de vue : 0 avec vraie photo / 2 sans
-   · Places et lieux emblématiques : 4 avec vraie photo / 1 sans
-   · Monuments et musées : 13 avec vraie photo / 23 sans
-   ✗ plage de Montravel  [Plages et baignade]
-   ✓ plage de Gosselin  [Plages et baignade]  ← Wikipédia (fr) « Plage de Gosselin » → photo principale
-   ✗ lac de Montjoly  [Nature, parcs et points de vue]
-   ✗ lac Lalouette  [Nature, parcs et points de vue]
-   ✓ place Auguste Horth  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 42 m, nom vérifié)
-   ✗ Vieux Port de Cayenne  [Places et lieux emblématiques]
-   ✓ fontaine de Montravel  [Monuments et musées]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
-   ✓ Fort Cépérou  [Monuments et musées]  ← Wikipédia (fr) « Fort Cépérou » → photo principale
-   ✓ Maison Félix Éboué  [Monuments et musées]  ← Monument historique MDI164 (base Mérimée) → photo libre de Commons
-   ✓ Musée départemental Alexandre Franconie  [Monuments et musées]  ← Monument historique IA97300239 (base Mérimée) → photo libre de Commons
-   ✗ Herbier de Guyane  [Monuments et musées]
-   ✓ Ancienne caserne du Génie, dite Hôtel de l'Inspection  [Monuments et musées]  ← Monument historique PA00135674 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint-Sauveur  [Monuments et musées]  ← Monument historique PA00105932 (base Mérimée) → photo libre de Commons
-   ✗ La Poudrière  [Monuments et musées]
-   ✗ Paroisse Saint-Martin-de-Porrès  [Monuments et musées]
-   ✓ Statue de Félix Éboué  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29612433 → image
-   ✓ Place des Palmistes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Palmistes » → photo principale
-   ✗ Saint-Louis de Mirza  [Monuments et musées]
-   ✗ Église du Christianisme Céleste  [Monuments et musées]
-   ✗ Église Notre-Dame de Fatima  [Monuments et musées]
-   ✗ Église Saint-Paul  [Monuments et musées]
-   ✗ Église de la Sainte-Famille  [Monuments et musées]
-   ✗ Vestige du moulin à vent des jésuites  [Monuments et musées]
-   ✓ Habitation des Jésuites  [Monuments et musées]  ← Monument historique PA00125428 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Antoine  [Monuments et musées]
-   ✓ Place Léopold Héder  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Léopold-Héder » → photo principale
-   ✗ Muzé du Nimport'Koi  [Monuments et musées]
-   ✓ Musée des Cultures Guyanaises  [Monuments et musées]  ← Wikipédia (fr) « Musée des Cultures Guyanaises » → photo principale
-   ✗ Église Sainte-Anne  [Monuments et musées]
-   ✗ Église Saint-François-Xavier  [Monuments et musées]
-   ✓ Église Sainte-Thérèse  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38566392 → image
-   ✗ Église de l'Immaculée-Conception  [Monuments et musées]
-   ✗ Église de la Miséricorde-Divine  [Monuments et musées]
-   ✓ Habitation Vidal  [Monuments et musées]  ← Monument historique PA00135691 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Michel  [Monuments et musées]  ← Monument historique ACR0001804 (base Mérimée) → photo libre de Commons
-   ✗ Salle de spectacle  [Monuments et musées]
-   ✗ Ferronnerie D'Art  [Monuments et musées]
-   ✗ Musée Municipal  [Monuments et musées]
-   ✗ Espace Edmonde Rey  [Monuments et musées]
-   ✗ Polissoirs  [Monuments et musées]
-   ✗ Espace Culturel Joseph Ho Ten You  [Monuments et musées]
-   ✗ Le Pagaret  [Monuments et musées]
-   ✗ Pressoir  [Monuments et musées]
-   ✓ Musée des Cultures Guyanaises  [Monuments et musées]  ← Wikipédia (fr) « Musée des Cultures Guyanaises » → photo principale
-   ✓ Place des Palmistes  [Places et lieux emblématiques]  ← Catégorie Commons « Place des palmistes »
+Sainte-Maxime : 16 lieux touristiques avec vraie photo / 27 sans (sur 43)
+   · Plages et baignade : 1 avec vraie photo / 4 sans
+   · Monuments et musées : 15 avec vraie photo / 22 sans
+   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
+   ✓ plage des Graniers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123447915 → image
+   ✗ La Bouillabaisse  [Plages et baignade]
+   ✗ plage du Grand Boucharel  [Plages et baignade]
+   ✗ plage de la Galiote  [Plages et baignade]
+   ✓ phare de Saint-Tropez  [Monuments et musées]  ← Wikipédia (fr) « Phare de Saint-Tropez » → photo principale
+   ✓ Musée d'Histoire, de Préhistoire et d'Archéologie sous marine  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique de Saint-Raphaël » → photo principale
+   ✓ Cloitre de la Cathédrale  [Monuments et musées]  ← Wikimedia Commons (photo à 45 m, nom vérifié)
+   ✗ Château de Cabran  [Monuments et musées]
+   ✗ Château Palayson  [Monuments et musées]
+   ✗ Château Vaudois  [Monuments et musées]
+   ✗ Château Vaudois réception  [Monuments et musées]
+   ✓ La Maison du Patrimoine  [Monuments et musées]  ← Catégorie Commons « Roquebrune-sur-Argens » (fichier au nom du lieu)
+   ✗ Château Paquette  [Monuments et musées]
+   ✗ Musée numérique Micro-Folie  [Monuments et musées]
+   ✓ Cathédrale Saint-Léonce  [Monuments et musées]  ← Monument historique PA00081606 (base Mérimée) → photo libre de Commons
+   ✓ Palais des Congrès de Saint-Raphaël  [Monuments et musées]  ← Wikidata Q110489381 (à 7 m) → image
+   ✓ Eglise Saint-Clément  [Monuments et musées]  ← Wikidata Q38488837 (à 6 m) → image
+   ✗ Conservatoire du Patrimoine du Freinet  [Monuments et musées]
+   ✗ Conservatoire du Patrimoine du Freinet  [Monuments et musées]
+   ✗ Salle de Spectacle Félix Martin  [Monuments et musées]
+   ✗ Le Rempart Romain  [Monuments et musées]
+   ✓ Eglise Paroissiale Saint-Pierre-Saint-Paul  [Monuments et musées]  ← Monument historique PA00081701 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint Michel  [Monuments et musées]  ← Wikidata Q60383917 (à 16 m) → image
+   ✓ Fort-Freinet  [Monuments et musées]  ← Wikipédia (fr) « Fort Freinet » → photo principale
+   ✓ Musée Louis de Funès  [Monuments et musées]  ← Catégorie Commons « Musée Louis de Funès (Saint-Raphaël) »
+   ✗ Eglise Sainte-Thérèse de l'Enfant-Jésus  [Monuments et musées]
+   ✗ Le Palais Oriental  [Monuments et musées]
+   ✓ Eglise Saint Jacques Le Majeur  [Monuments et musées]  ← Wikidata Q38620345 (à 5 m) → image
+   ✓ Basilique Notre Dame de la Victoire  [Monuments et musées]  ← Monument historique PA83000059 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre intercommunal Le Forum  [Monuments et musées]
+   ✗ Place de la Victoire - Monument aux morts  [Places et lieux emblématiques]
+   ✗ Monument aux morts de Hammam Bou Hadjar  [Monuments et musées]
+   ✗ Monuments aux morts de Tlemcen  [Monuments et musées]
+   ✗ Monument commémoratif du débarquement  [Monuments et musées]
+   ✓ Monument Roland Garros  [Monuments et musées]  ← Wikidata Q141876541 (à 4 m) → image
+   ✗ Galerie d'art Williams  [Monuments et musées]
+   ✗ Galerie d'Art Morel  [Monuments et musées]
+   ✗ Le Vieux Moulin  [Monuments et musées]
+   ✗ Chapelle Notre-Dame de Pitié  [Monuments et musées]
+   ✓ Tour Carrée  [Monuments et musées]  ← Monument historique PA00081708 (base Mérimée) → photo libre de Commons
+   ✗ Vieux village  [Monuments et musées]
+   ✗ Plage de la Nartelle  [Plages et baignade]
+   ✗ Théâtre de la Mer  [Monuments et musées]
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Vestige du moulin à vent des jésuites (OpenStreetMap seulement, 4.902965,-52.274244)
-     ? Muzé du Nimport'Koi (OpenStreetMap seulement, 4.941212,-52.329788)
-     ? Salle de spectacle (OpenStreetMap seulement, 4.944583,-52.3087)
-     ? Ferronnerie D'Art (OpenStreetMap seulement, 4.941892,-52.327749)
-     ? Musée Municipal (OpenStreetMap seulement, 4.850142,-52.33144)
-     ? Espace Edmonde Rey (OpenStreetMap seulement, 4.944045,-52.315849)
-     ? Polissoirs (OpenStreetMap seulement, 4.93752,-52.283045)
-     ? Espace Culturel Joseph Ho Ten You (OpenStreetMap seulement, 4.910971,-52.273895)
-     ? Le Pagaret (OpenStreetMap seulement, 4.912886,-52.272652)
-     ? Pressoir (OpenStreetMap seulement, 4.866284,-52.295567)
+     ? Vieux village (fiche ville (code))
+     ? Plage de la Nartelle (fiche ville (code))
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   10 req · 18.4 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    167 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 24.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     71 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   pop        17 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 11.7 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
+   commons    175 req · 0.3 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 29.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 24 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        26 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     81 req · 0.2 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       5 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -183,4 +173,5 @@ Avancement (toutes les villes déjà passées) :
    Épinal : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Melun : 37 lieux avec vraie photo (mise à jour 2026-12-15)
    Cayenne : 18 lieux avec vraie photo (mise à jour 2026-12-15)
+   Sainte-Maxime : 16 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
