@@ -1,8 +1,8 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 03:22 UTC
-Ce passage : 71 avec vraie photo / 41 sans (sur 112)
+Photos vérifiées des lieux touristiques — 2026-12-15 03:34 UTC
+Ce passage : 72 avec vraie photo / 40 sans (sur 112)
 
-Angoulême : 71 lieux touristiques avec vraie photo / 41 sans (sur 112)
-   · Monuments et musées : 69 avec vraie photo / 40 sans
+Angoulême : 72 lieux touristiques avec vraie photo / 40 sans (sur 112)
+   · Monuments et musées : 70 avec vraie photo / 39 sans
    · Nature, parcs et points de vue : 2 avec vraie photo / 1 sans
    ✓ remparts d'Angoulême  [Monuments et musées]  ← Monument historique PA00104228 (base Mérimée) → photo libre de Commons
    ✓ Font de Lussac  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q93729131 → image
@@ -11,7 +11,7 @@ Angoulême : 71 lieux touristiques avec vraie photo / 41 sans (sur 112)
    ✓ Bureau saisonnier de Châteauneuf sur Charente  [Monuments et musées]  ← Wikimedia Commons (photo à 96 m, nom vérifié)
    ✓ Le Musée de la bande dessinée  [Monuments et musées]  ← Wikidata Q30302986 (à 34 m) → image
    ✗ Site archéologique et Espace d'interprétation du gallo-romain  [Monuments et musées]
-   ✗ Théâtre et sanctuaire gallo-romains des Bouchauds  [Monuments et musées]
+   ✓ Théâtre et sanctuaire gallo-romains des Bouchauds  [Monuments et musées]  ← Catégorie Commons « Gallo-Roman theatre at Les Bouchauds » (commune : Saint-Cybardeaux)
    ✗ Le Trésor de la Cathédrale  [Monuments et musées]
    ✓ Eglise Saint-Aignan  [Monuments et musées]  ← Catégorie Commons « Église Saint-Aignan (Torsac) » (commune : Torsac)
    ✗ les Remparts  [Monuments et musées]
@@ -119,13 +119,11 @@ Angoulême : 71 lieux touristiques avec vraie photo / 41 sans (sur 112)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.4 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    360 req · 0.3 s · max 3.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     203 req · 0.3 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   pop        44 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 29 req · 0.9 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 14.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       8 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 30.9 s · max 30.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 8 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    18 req · 0.1 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   pop        3 req · 0.7 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     9 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -157,7 +155,7 @@ Avancement (toutes les villes déjà passées) :
    Vichy : 84 lieux avec vraie photo (mise à jour 2026-12-15)
    Moulins : 50 lieux avec vraie photo (mise à jour 2026-12-15)
    Martigues : 90 lieux avec vraie photo (mise à jour 2026-12-15)
-   Angoulême : 71 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Angoulême : 72 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
