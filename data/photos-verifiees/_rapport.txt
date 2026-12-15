@@ -1,66 +1,70 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 22:01 UTC
-Ce passage : 16 avec vraie photo / 27 sans (sur 43)
+Photos vérifiées des lieux touristiques — 2026-12-15 22:12 UTC
+Ce passage : 24 avec vraie photo / 22 sans (sur 46)
 
-Sainte-Maxime : 16 lieux touristiques avec vraie photo / 27 sans (sur 43)
-   · Plages et baignade : 1 avec vraie photo / 4 sans
-   · Monuments et musées : 15 avec vraie photo / 22 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   ✓ plage des Graniers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123447915 → image
-   ✗ La Bouillabaisse  [Plages et baignade]
-   ✗ plage du Grand Boucharel  [Plages et baignade]
-   ✗ plage de la Galiote  [Plages et baignade]
-   ✓ phare de Saint-Tropez  [Monuments et musées]  ← Wikipédia (fr) « Phare de Saint-Tropez » → photo principale
-   ✓ Musée d'Histoire, de Préhistoire et d'Archéologie sous marine  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique de Saint-Raphaël » → photo principale
-   ✓ Cloitre de la Cathédrale  [Monuments et musées]  ← Wikimedia Commons (photo à 45 m, nom vérifié)
-   ✗ Château de Cabran  [Monuments et musées]
-   ✗ Château Palayson  [Monuments et musées]
-   ✗ Château Vaudois  [Monuments et musées]
-   ✗ Château Vaudois réception  [Monuments et musées]
-   ✓ La Maison du Patrimoine  [Monuments et musées]  ← Catégorie Commons « Roquebrune-sur-Argens » (fichier au nom du lieu)
-   ✗ Château Paquette  [Monuments et musées]
-   ✗ Musée numérique Micro-Folie  [Monuments et musées]
-   ✓ Cathédrale Saint-Léonce  [Monuments et musées]  ← Monument historique PA00081606 (base Mérimée) → photo libre de Commons
-   ✓ Palais des Congrès de Saint-Raphaël  [Monuments et musées]  ← Wikidata Q110489381 (à 7 m) → image
-   ✓ Eglise Saint-Clément  [Monuments et musées]  ← Wikidata Q38488837 (à 6 m) → image
-   ✗ Conservatoire du Patrimoine du Freinet  [Monuments et musées]
-   ✗ Conservatoire du Patrimoine du Freinet  [Monuments et musées]
-   ✗ Salle de Spectacle Félix Martin  [Monuments et musées]
-   ✗ Le Rempart Romain  [Monuments et musées]
-   ✓ Eglise Paroissiale Saint-Pierre-Saint-Paul  [Monuments et musées]  ← Monument historique PA00081701 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint Michel  [Monuments et musées]  ← Wikidata Q60383917 (à 16 m) → image
-   ✓ Fort-Freinet  [Monuments et musées]  ← Wikipédia (fr) « Fort Freinet » → photo principale
-   ✓ Musée Louis de Funès  [Monuments et musées]  ← Catégorie Commons « Musée Louis de Funès (Saint-Raphaël) »
-   ✗ Eglise Sainte-Thérèse de l'Enfant-Jésus  [Monuments et musées]
-   ✗ Le Palais Oriental  [Monuments et musées]
-   ✓ Eglise Saint Jacques Le Majeur  [Monuments et musées]  ← Wikidata Q38620345 (à 5 m) → image
-   ✓ Basilique Notre Dame de la Victoire  [Monuments et musées]  ← Monument historique PA83000059 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre intercommunal Le Forum  [Monuments et musées]
-   ✗ Place de la Victoire - Monument aux morts  [Places et lieux emblématiques]
-   ✗ Monument aux morts de Hammam Bou Hadjar  [Monuments et musées]
-   ✗ Monuments aux morts de Tlemcen  [Monuments et musées]
-   ✗ Monument commémoratif du débarquement  [Monuments et musées]
-   ✓ Monument Roland Garros  [Monuments et musées]  ← Wikidata Q141876541 (à 4 m) → image
-   ✗ Galerie d'art Williams  [Monuments et musées]
-   ✗ Galerie d'Art Morel  [Monuments et musées]
-   ✗ Le Vieux Moulin  [Monuments et musées]
-   ✗ Chapelle Notre-Dame de Pitié  [Monuments et musées]
-   ✓ Tour Carrée  [Monuments et musées]  ← Monument historique PA00081708 (base Mérimée) → photo libre de Commons
-   ✗ Vieux village  [Monuments et musées]
-   ✗ Plage de la Nartelle  [Plages et baignade]
-   ✗ Théâtre de la Mer  [Monuments et musées]
+Dieppe : 24 lieux touristiques avec vraie photo / 22 sans (sur 46)
+   · Plages et baignade : 3 avec vraie photo / 0 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 4 avec vraie photo / 3 sans
+   · Monuments et musées : 16 avec vraie photo / 19 sans
+   ✓ plage de Dieppe  [Plages et baignade]  ← OpenStreetMap → Wikidata Q30061303 → image
+   ✓ plage de Pourville  [Plages et baignade]  ← OpenStreetMap → Wikidata Q47618747 → image
+   ✓ plage de Varengeville-sur-Mer  [Plages et baignade]  ← Wikimedia Commons (photo à 49 m, nom vérifié)
+   ✓ port de Dieppe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q30061313 → image
+   ✓ parc François-Mitterrand  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc François-Mitterrand (Dieppe) »
+   ✓ jardin Shamrock  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Shamrock » → photo principale
+   ✓ parc du château de Miromesnil  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc du château de Miromesnil »
+   ✓ parc des Moutiers  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22952190 → image
+   ✗ forêt d'Arques  [Nature, parcs et points de vue]
+   ✗ Musée de l'Horlogerie  [Monuments et musées]
+   ✓ Château et Potager de Miromesnil  [Monuments et musées]  ← Monument historique MDI060 (base Mérimée) → photo libre de Commons
+   ✗ Jardin Potager du Château de Miromesnil  [Nature, parcs et points de vue]
+   ✓ Château de Miromesnil  [Monuments et musées]  ← Monument historique MDI060 (base Mérimée) → photo libre de Commons
+   ✓ Le Grand Gîte du Château de Miromesnil  [Monuments et musées]  ← Monument historique MDI060 (base Mérimée) → photo libre de Commons
+   ✗ Musée d'Histoire de la Vie Quotidienne  [Monuments et musées]
+   ✓ Musée de Dieppe (Château)  [Monuments et musées]  ← Monument historique PA00100620 (base Mérimée) → photo libre de Commons
+   ✓ Manoir d'Ango  [Monuments et musées]  ← Catégorie Commons « Manoir d'Ango » (commune : Varengeville-sur-Mer)
+   ✓ Gîte "L'Atelier" Château de Miromesnil  [Monuments et musées]  ← Monument historique MDI060 (base Mérimée) → photo libre de Commons
+   ✗ Gîtes de France® - Le Manoir de Tessy  [Monuments et musées]
+   ✗ Gîtes de France® - Le Neuf-Moulin  [Monuments et musées]
+   ✗ Gîtes de France® - La Ferme Manoir  [Monuments et musées]
+   ✗ Gîtes de France® - L'Orée du Phare  [Monuments et musées]
+   ✗ Gîtes de France® - Le Gîte du Moulin  [Monuments et musées]
+   ✗ Gîtes de France® - Le Phare Ouest  [Monuments et musées]
+   ✗ Domaine de la Ferme de Mahomet - Le Manoir  [Monuments et musées]
+   ✗ Château du Ronchay  [Monuments et musées]
+   ✓ Château d'Herbouville  [Monuments et musées]  ← Catégorie Commons « Château d'Herbouville » (commune : Saint-Pierre-le-Vieux (Seine-Maritime))
+   ✗ Musée Jacques-Émile Blanche  [Monuments et musées]
+   ✗ Musée Michel Ciry  [Monuments et musées]
+   ✗ Embrin Ferme du Château  [Monuments et musées]
+   ✗ Parc du Château St Jean  [Nature, parcs et points de vue]
+   ✗ Vestiges du Château Gauthier Giffard  [Monuments et musées]
+   ✗ Château de Bertreville  [Monuments et musées]
+   ✗ Le Gîte du Château  [Monuments et musées]
+   ✓ Église Saint-Jacques  [Monuments et musées]  ← Monument historique PA00100621 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Notre-Dame de Bonsecours  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-Bon-Secours de Dieppe » → photo principale
+   ✓ Église Saint-Rémy  [Monuments et musées]  ← Monument historique PA00100622 (base Mérimée) → photo libre de Commons
+   ✓ Église Sainte-Marie-Madeleine  [Monuments et musées]  ← Wikidata Q38519262 (à 96 m) → image
+   ✗ L'Ancien Moulin  [Monuments et musées]
+   ✓ Eglise Notre Dame d'Envermeu  [Monuments et musées]  ← Monument historique PA00100641 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Ouen au clocher tors  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Ouen d'Offranville » → photo principale
+   ✗ Valentine Léger · Guide conférencière  [Monuments et musées]
+   ✓ Eglise Saint Aubin  [Monuments et musées]  ← Monument historique IA00058884 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre Dame du Bourg Dun  [Monuments et musées]  ← Wikidata Q119341406 (à 23 m) → image
+   ✓ Château d'Arques  [Monuments et musées]  ← Wikidata Q119298102 (à 10 m) → image
+   ✗ Château-Musée de Dieppe  [Monuments et musées]
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Vieux village (fiche ville (code))
-     ? Plage de la Nartelle (fiche ville (code))
+     ? Château-Musée de Dieppe (liste du code, 49.9285,1.0715)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   16 req · 11.7 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
-   commons    175 req · 0.3 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 29.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 24 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        26 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     81 req · 0.2 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       5 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   23 req · 8.4 s · max 60.0 s · 0 délais · 2 erreurs · 2 évitées
+   commons    180 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 29.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 24 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        26 req · 0.6 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     91 req · 0.2 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       5 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       1 req · 0.4 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -174,4 +178,5 @@ Avancement (toutes les villes déjà passées) :
    Melun : 37 lieux avec vraie photo (mise à jour 2026-12-15)
    Cayenne : 18 lieux avec vraie photo (mise à jour 2026-12-15)
    Sainte-Maxime : 16 lieux avec vraie photo (mise à jour 2026-12-15)
+   Dieppe : 24 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

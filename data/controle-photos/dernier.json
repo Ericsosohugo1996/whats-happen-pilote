@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T22:10:26.286Z",
+ "genere": "2026-12-15T22:22:08.649Z",
  "ok": true,
  "total": {
-  "lieux": 14113,
+  "lieux": 14122,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10375,
+  "dessin": 10384,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1451,12 +1451,12 @@
   },
   "dieppe": {
    "nom": "Dieppe",
-   "lieux": 37,
-   "aControler": 0,
+   "lieux": 46,
+   "aControler": 24,
    "vraiePhoto": 16,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 16,
-   "dessin": 21,
+   "dessin": 30,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -1465,8 +1465,18 @@
      "dessin": 20
     },
     "Nature, parcs et points de vue": {
-     "lieux": 2,
+     "lieux": 7,
      "vraiePhoto": 1,
+     "dessin": 6
+    },
+    "Plages et baignade": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
      "dessin": 1
     }
    }
