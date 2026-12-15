@@ -1,166 +1,111 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 07:43 UTC
-Ce passage : 101 avec vraie photo / 45 sans (sur 146)
+Photos vérifiées des lieux touristiques — 2026-12-15 07:48 UTC
+Ce passage : 67 avec vraie photo / 25 sans (sur 92)
 
-Rouen : 101 lieux touristiques avec vraie photo / 45 sans (sur 146)
-   · Places et lieux emblématiques : 39 avec vraie photo / 19 sans
-   · Nature, parcs et points de vue : 9 avec vraie photo / 2 sans
-   · Monuments et musées : 53 avec vraie photo / 24 sans
-   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Général-de-Gaulle (Rouen) » → photo principale
-   ✓ place du Lieutenant-Aubert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Lieutenant-Aubert » → photo principale
-   ✓ place de la Rougemare  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Rougemare » → photo principale
-   ✗ place Alain  [Places et lieux emblématiques]
-   ✓ place Saint-Amand  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109660435 → image
-   ✓ place Saint-Vivien  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Vivien (Rouen) »
-   ✓ place des Carmes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Carmes (Rouen) » → photo principale
-   ✓ place de l'Étameur  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109660292 → image
-   ✓ place du Chêne Rouge  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109661158 → image
-   ✓ place Saint-Godard  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 21 m, nom vérifié)
-   ✓ place Barthélémy  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Barthélémy » → photo principale
-   ✓ place de l'Aître Saint-Maclou  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
-   ✓ place Restout  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109660807 → image
-   ✗ place du 19-Avril-1944  [Places et lieux emblématiques]
-   ✓ place du Docteur-Alfred-Cerné  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Docteur-Alfred-Cerné » → photo principale
-   ✓ place de la Croix-de-Pierre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Croix-de-Pierre (Rouen) » → photo principale
-   ✓ place de la Cathédrale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Cathédrale (Rouen) » → photo principale
-   ✓ place Saint-Marc  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Marc (Rouen) » → photo principale
-   ✓ place de la Calende  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Calende » → photo principale
-   ✓ place Beauvoisine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Beauvoisine » → photo principale
-   ✓ place de la Haute-Vieille-Tour  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Haute-Vieille-Tour (Rouen) »
-   ✓ place du Boulingrin  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Boulingrin (Rouen) »
-   ✗ place Pilavoine  [Places et lieux emblématiques]
-   ✓ place du Maréchal-Foch  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Maréchal-Foch » → photo principale
-   ✓ place Dominique-Laboubée  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q119702298 → image
-   ✓ place du Gaillardbois  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Gaillardbois » → photo principale
-   ✗ place de la République  [Places et lieux emblématiques]
-   ✓ place Jacques Lelieur  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109660529 → image
-   ✓ place de la Basse-Vieille-Tour  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Basse-Vieille-Tour » → photo principale
-   ✗ place du Canada  [Places et lieux emblématiques]
-   ✓ place Bernard-Tissot  [Places et lieux emblématiques]  ← Catégorie Commons « Place Bernard-Tissot (Rouen) »
-   ✓ place du Champ-de-Mars  [Places et lieux emblématiques]  ← Catégorie Commons « Champ-de-Mars (Rouen) »
-   ✗ place Gustave-Robert  [Places et lieux emblématiques]
-   ✓ place de la Pucelle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Pucelle » → photo principale
-   ✓ place du Vieux-Marché  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Vieux-Marché » → photo principale
-   ✓ place du Pasteur-Martin-Luther-King  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Pasteur-Martin-Luther-King » → photo principale
-   ✗ place Saint-Hilaire  [Places et lieux emblématiques]
-   ✗ place Cauchoise  [Places et lieux emblématiques]
-   ✓ place Saint-Paul  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 35 m, nom vérifié)
-   ✓ place Henri-IV  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Henri-IV (Rouen) » → photo principale
-   ✗ place Allain-Leprest  [Places et lieux emblématiques]
-   ✓ place Carnot  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Carnot (Rouen) » → photo principale
-   ✗ place Jean-Baptiste de la Salle  [Places et lieux emblématiques]
-   ✓ place Joffre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Joffre (Rouen) » → photo principale
-   ✓ place des Emmurées  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Emmurées » → photo principale
-   ✗ place de l'Église Saint-Gervais  [Places et lieux emblématiques]
-   ✗ place le Moyne d'Iberville  [Places et lieux emblématiques]
-   ✓ place de la Madeleine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109660909 → image
-   ✗ place Maréchal-de-Lattre-de-Tassigny  [Places et lieux emblématiques]
-   ✓ place Saint-Sever  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109660329 → image
-   ✗ place de la Verrerie  [Places et lieux emblématiques]
-   ✗ place de Hanovre  [Places et lieux emblématiques]
-   ✗ place des Cotonniers  [Places et lieux emblématiques]
-   ✗ place Andy Warhol  [Places et lieux emblématiques]
-   ✗ place Henri Gadeau de Kerville  [Places et lieux emblématiques]
-   ✓ place Saint-Clément  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
-   ✗ place de la Fraternité  [Places et lieux emblématiques]
-   ✓ port maritime de Rouen  [Places et lieux emblématiques]  ← Wikipédia (fr) « Grand port maritime de Rouen » → photo principale
-   ✓ Jardin de l'Hôtel-de-Ville  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin de l'Hôtel-de-Ville (Rouen) » → photo principale
-   ✓ square André-Maurois  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q111069399 → image
-   ✓ parc Grammont  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Grammont (Rouen) » → photo principale
-   ✗ forêt Verte  [Nature, parcs et points de vue]
-   ✓ forêt de Roumare  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Roumare » → photo principale
-   ✓ pont Pierre-Corneille  [Monuments et musées]  ← Wikipédia (fr) « Pont Pierre-Corneille » → photo principale
-   ✓ pont Boieldieu  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3396471 → image
-   ✓ pont Mathilde  [Monuments et musées]  ← Catégorie Commons « Pont Mathilde »
-   ✓ pont Guillaume-le-Conquérant  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3396554 → image
-   ✓ fontaine de la Crosse  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Crosse » → photo principale
-   ✓ fontaine Saint-Maclou  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Saint-Maclou » → photo principale
-   ✓ fontaine-réservoir Sainte-Marie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fontaine-réservoir Sainte-Marie » → photo principale
-   ✓ fontaine de la Croix-de-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Croix-de-Pierre » → photo principale
-   ✓ fontaine Saint-Cande  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Saint-Cande » → photo principale
-   ✓ fontaine Sainte-Croix-des-Pelletiers  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Sainte-Croix-des-Pelletiers » → photo principale
-   ✓ fontaine gallo-romaine  [Monuments et musées]  ← Wikipédia (fr) « Fontaine gallo-romaine » → photo principale
-   ✓ fontaine Jean-Baptiste de La Salle  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3076021 → image
-   ✓ Musée Pierre Corneille - Maison des Champs  [Monuments et musées]  ← Wikipédia (fr) « Musée Pierre-Corneille (Petit-Couronne) » → photo principale
-   ✓ Musée Flaubert et d'Histoire de la Médecine  [Monuments et musées]  ← Monument historique MDI066 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Notre-Dame de Rouen  [Monuments et musées]  ← Monument historique IA00021830 (base Mérimée) → photo libre de Commons
-   ✓ Musée National de l'Éducation  [Monuments et musées]  ← Wikidata Q3330703 (à 6 m) → image
-   ✓ Jardins de l'abbaye Saint-Georges de Boscherville  [Monuments et musées]  ← Monument historique JAR0000537 (base Mérimée) → photo libre de Commons
-   ✓ Musée des Traditions et Arts Normands - Château de Martainville  [Monuments et musées]  ← Wikidata Q31389699 (à 6 m) → image
-   ✓ Musée des Sapeurs-Pompiers de France  [Monuments et musées]  ← Wikipédia (fr) « Musée des sapeurs-pompiers de France » → photo principale
-   ✓ Musée "Août 44 : l'Enfer sur la Seine"  [Monuments et musées]  ← Wikipédia (fr) « Musée août 44 (Duclair) » → photo principale
-   ✓ Musée de la Céramique - Fermé actuellement pour raison technique  [Monuments et musées]  ← Wikidata Q3330013 (à 5 m) → image
-   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Rouen » → photo principale
-   ✓ Musée des Antiquités  [Monuments et musées]  ← Wikipédia (fr) « Musée des Antiquités (Rouen) » → photo principale
-   ✓ Musée Le Secq des Tournelles  [Monuments et musées]  ← Wikidata Q3329242 (à 10 m) → image
-   ✗ Musée Industriel de la Corderie Vallois  [Monuments et musées]
-   ✓ Parc du Château de Martainville  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Martainville » → photo principale
-   ✗ Gîtes de France® - Vue Seine - Gîte Panorama  [Monuments et musées]
-   ✗ Gîtes de France® - Le Gîte du Manoir d'Heurtebise  [Monuments et musées]
-   ✗ Gîtes des Remparts  [Monuments et musées]
-   ✓ Manoir de Villers  [Monuments et musées]  ← Monument historique PA76000034 (base Mérimée) → photo libre de Commons
-   ✗ Le Gîte de la ferme du Château  [Monuments et musées]
-   ✓ Parc et jardins du Château du Taillis  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château du Taillis » → photo principale
-   ✓ Site Médiéval de Blainville-Crevon  [Monuments et musées]  ← Monument historique PA00100559 (base Mérimée) → photo libre de Commons
-   ✓ Château du Taillis  [Monuments et musées]  ← Monument historique PA76000010 (base Mérimée) → photo libre de Commons
-   ✗ Manoir Agnès Sorel  [Monuments et musées]
-   ✗ Théâtre de l'Ouest  [Monuments et musées]
-   ✓ Église Saint-Maclou  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maclou de Rouen » → photo principale
-   ✓ Église Sainte-Jeanne d'Arc  [Monuments et musées]  ← Monument historique PA76000060 (base Mérimée) → photo libre de Commons
-   ✓ Musée Maritime, Fluvial et Portuaire de Rouen  [Monuments et musées]  ← Wikipédia (fr) « Musée maritime fluvial et portuaire de Rouen » → photo principale
-   ✓ Chapelle Saint-Julien  [Monuments et musées]  ← Monument historique PA00100794 (base Mérimée) → photo libre de Commons
-   ✗ Musée du Patrimoine des Écoles Amfrevillaises  [Monuments et musées]
-   ✓ La Maison Sublime - Monument juif  [Monuments et musées]  ← Wikipédia (fr) « Maison sublime » → photo principale
-   ✓ Parlement de Normandie - Palais de Justice  [Monuments et musées]  ← Monument historique IA00021820 (base Mérimée) → photo libre de Commons
-   ✓ Chateau de Canteloup  [Monuments et musées]  ← Monument historique PA27000022 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye Notre-Dame de Fontaine-Guérard  [Monuments et musées]  ← Wikidata Q60387317 (à 24 m) → image
-   ✓ Abbaye de Bonport  [Monuments et musées]  ← Monument historique PA00099519 (base Mérimée) → photo libre de Commons
-   ✗ Musée Industriel Vivant Expotec 103 - Moulin Saint-Gilles  [Monuments et musées]
-   ✗ L'Etincelle, Théâtre(s) de la Ville de Rouen  [Monuments et musées]
-   ✓ Cirque Théâtre d'Elbeuf  [Monuments et musées]  ← Monument historique PA76000039 (base Mérimée) → photo libre de Commons
-   ✓ Cirque-Théâtre d'Elbeuf  [Monuments et musées]  ← Monument historique PA76000039 (base Mérimée) → photo libre de Commons
-   ✓ Musée de la Batellerie - Bateaux musées  [Monuments et musées]  ← Wikidata Q3329994 (à 111 m) → image
-   ✓ Jardin du Manoir de l'Aumônerie  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 36 m, nom vérifié)
-   ✓ Château Robert Le Diable  [Monuments et musées]  ← Catégorie Commons « Château de Robert le Diable » (commune : Moulineaux)
-   ✗ Le secret du parc des remparts  [Nature, parcs et points de vue]
-   ✗ Balades en kayak sur les méandres de la Seine et vue sur la cathédrale de Rouen  [Monuments et musées]
-   ✗ Panorama du Plessis  [Monuments et musées]
-   ✓ Eglise Saint-Martin à Pissy-Poville  [Monuments et musées]  ← Catégorie Commons « Maps of Pissy-Pôville » (commune : Pissy-Pôville)
-   ✗ Château de Bonnemare  [Monuments et musées]
-   ✗ Le Petit Moulin  [Monuments et musées]
-   ✓ L'église Saint-Sulpice et son porche Renaissance  [Monuments et musées]  ← Monument historique PA00101014 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Nicaise  [Monuments et musées]  ← Monument historique PA00100822 (base Mérimée) → photo libre de Commons
-   ✓ Panorama de Barneville-sur-Seine  [Monuments et musées]  ← Catégorie Commons « Maps of Barneville-sur-Seine » (commune : Barneville-sur-Seine)
-   ✗ Suites du château de Roumare  [Monuments et musées]
-   ✗ Le Gîte des écuries du château de Roumare  [Monuments et musées]
-   ✗ Colline Sainte-Catherine - Panorama de Rouen  [Monuments et musées]
-   ✗ Chapelle Saint-Pierre et Saint Laurent  [Monuments et musées]
-   ✗ Théâtre de l'Echo du Robec  [Monuments et musées]
-   ✓ Manoir de l'Aumônerie  [Monuments et musées]  ← Wikimedia Commons (photo à 82 m, nom vérifié)
-   ✗ Eglise paroissiale Saint-Jean-du-Cardonnay  [Monuments et musées]
-   ✓ Château Saint-Jean-du-Cardonnay  [Monuments et musées]  ← Catégorie Commons « Maps of Saint-Jean-du-Cardonnay » (commune : Saint-Jean-du-Cardonnay)
-   ✗ Les Grottes de Caumont  [Monuments et musées]
-   ✗ Maison de santé pluridisciplinaire de Maromme SISA des deux moulins  [Monuments et musées]
-   ✓ Centre hospitalier du Belvédère  [Nature, parcs et points de vue]  ← Catégorie Commons « Centre hospitalier du Belvédère » (commune : Mont-Saint-Aignan)
-   ✓ Eglise Saint-Sauveur de Sahurs  [Monuments et musées]  ← Monument historique PA00101016 (base Mérimée) → photo libre de Commons
-   ✗ Les Jardins du Petit Moulin  [Monuments et musées]
-   ✓ Musée des Beaux-Arts de Rouen  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Rouen » → photo principale
-   ✓ Historial Jeanne d'Arc  [Monuments et musées]  ← Wikipédia (fr) « Historial Jeanne d'Arc » → photo principale
-   ✗ Cité Immersive Viking  [Monuments et musées]
-   ✓ Musée des Antiquités  [Monuments et musées]  ← Wikipédia (fr) « Musée des Antiquités (Rouen) » → photo principale
-   ✓ Musée de la Céramique  [Monuments et musées]  ← Wikidata Q3330013 (même nom, à 0.5 km du centre) → image
-   ✓ Musée Le Secq des Tournelles  [Monuments et musées]  ← Wikidata Q3329242 (même nom, à 0.4 km du centre) → image
-   ✓ Musée Pierre Corneille (Rouen)  [Monuments et musées]  ← Monument historique MDI063 (base Mérimée) → photo libre de Commons
-   ✓ Musée Flaubert et d'Histoire de la Médecine  [Monuments et musées]  ← Monument historique MDI066 (base Mérimée) → photo libre de Commons
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Cité Immersive Viking (liste du code, 49.44,1.09)
+Agen : 67 lieux touristiques avec vraie photo / 25 sans (sur 92)
+   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
+   · Monuments et musées : 65 avec vraie photo / 21 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 3 sans
+   ✗ place Armand-Fallières  [Places et lieux emblématiques]
+   ✓ passerelle suspendue d'Agen  [Monuments et musées]  ← Catégorie Commons « Passerelle du Passage-d'Agen »
+   ✗ pont de pierre  [Monuments et musées]
+   ✓ fontaine à Agen  [Monuments et musées]  ← Wikipédia (fr) « Fontaine (Agen, 4 rue Lomet) » → photo principale
+   ✗ cathédrale Saint-Étienne d'Agen  [Monuments et musées]
+   ✗ Château Sauvagnères  [Monuments et musées]
+   ✓ Eglise Notre-Dame des Jacobins  [Monuments et musées]  ← Monument historique PA00084039 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Notre Dame de Cabalsaut  [Monuments et musées]
+   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts d'Agen » → photo principale
+   ✓ Eglise Notre-Dame du Bourg  [Monuments et musées]  ← Monument historique PA00084036 (base Mérimée) → photo libre de Commons
+   ✓ Manoir de Prades  [Monuments et musées]  ← Catégorie Commons « Manoir de Prades » (commune : Lafox)
+   ✓ Eglise Saint-Jean-de-Balerme  [Monuments et musées]  ← Monument historique IA47001479 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sainte-Foy-de-Jérusalem  [Monuments et musées]  ← Monument historique PA00084206 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale Saint-Caprais  [Monuments et musées]  ← Monument historique PA00084035 (base Mérimée) → photo libre de Commons
+   ✗ Château de Mazelières - Gîte du Cèdre  [Monuments et musées]
+   ✗ Château de Mazelières - Gîte des Vignes  [Monuments et musées]
+   ✗ Château de Mazelières - Gîte du Soleil  [Monuments et musées]
+   ✗ Moulin de Saint-Laurent - Gîte du Meunier  [Monuments et musées]
+   ✗ Moulin de Saint-Laurent - Gîte du Chanvre  [Monuments et musées]
+   ✗ Moulin Saint-Laurent - Gîte du Charpentier  [Monuments et musées]
+   ✗ Moulin Saint-Laurent - Gîte du Cordier  [Monuments et musées]
+   ✓ Église Saint-Étienne de Marsac  [Monuments et musées]  ← Monument historique PA00084151 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre Dame de Lusignan-Petit  [Monuments et musées]  ← Monument historique PA47000066 (base Mérimée) → photo libre de Commons
+   ✓ Église Notre-Dame de Port-Sainte-Marie  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Port-Sainte-Marie » → photo principale
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00084212 (base Mérimée) → photo libre de Commons
+   ✓ Musée d'histoire locale de Caudecoste  [Monuments et musées]  ← DATAtourisme : fiche « Musée d'histoire locale de Caudecoste » à 0 m (OT Destination Agen)
+   ✓ Château de Mazelières - Gîte du Château  [Monuments et musées]  ← Monument historique IA47000128 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00084093 (base Mérimée) → photo libre de Commons
+   ✓ Château de Clermont-Dessous  [Monuments et musées]  ← Monument historique PA00084094 (base Mérimée) → photo libre de Commons
+   ✗ Moulin de Conté  [Monuments et musées]
+   ✗ Gîte Le Belvédère  [Nature, parcs et points de vue]
+   ✓ Gîte du Moulin de Cabalé  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Moulin de Cabalé » à 0 m (OT Destination Agen)
+   ✗ Le Moulin de Gandille  [Monuments et musées]
+   ✓ Château de Frégimont  [Monuments et musées]  ← Monument historique PA00084124 (base Mérimée) → photo libre de Commons
+   ✓ Moulin de Canne  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Canne » à 0 m (OT de l'Albret)
+   ✓ Le château de ma mère  [Monuments et musées]  ← DATAtourisme : fiche « Le château de ma mère » à 0 m (Tourisme Lot-et-Garonne (47))
+   ✗ Le Moulin de Gandille - l'annexe du Moulin  [Monuments et musées]
+   ✗ Le Manoir de Pons  [Monuments et musées]
+   ✓ Théâtre Ducourneau- Scène Conventionnée Art-Enfance-Jeunesse  [Monuments et musées]  ← Monument historique PA00084055 (base Mérimée) → photo libre de Commons
+   ✓ Nouveau Théatre du Jour  [Monuments et musées]  ← DATAtourisme : fiche « Nouveau Théatre du Jour » à 0 m (OT Destination Agen)
+   ✓ Musée des roches cristallines et des outils de la vigne  [Monuments et musées]  ← DATAtourisme : fiche « Musée des roches cristallines et des outils de la vigne » à 0 m (OT Destination Agen)
+   ✓ Eglise de Saint-Pierre-de-Puymasson  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Saint-Pierre-de-Puymasson » à 0 m (OT du Confluent et des Coteaux de Prayssas)
+   ✓ Musée Gertrude Schoen  [Monuments et musées]  ← DATAtourisme : fiche « Musée Gertrude Schoen » à 0 m (OT Vallée du Lot et Garonne)
+   ✓ Grotte de Lastournelle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte de Lastournelle » → photo principale
+   ✓ Musée des fibres et textiles et vie de la fermière  [Monuments et musées]  ← DATAtourisme : fiche « Musée des fibres et textiles et vie de la fermière » à 0 m (OT Destination Agen)
+   ✓ Eglise de Saint-Médard  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Saint-Médard » à 0 m (OT du Confluent et des Coteaux de Prayssas)
+   ✓ Parc Naturel de Passeligne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc Naturel de Passeligne » à 0 m (OT Destination Agen)
+   ✓ Domaine du Château d'Allot  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château d'Allot » à 0 m (OT Destination Agen)
+   ✓ Gîte du Château de Lamothe Bézat  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Château de Lamothe Bézat » à 0 m (OT Destination Agen)
+   ✓ Pleneselve - Le Château  [Monuments et musées]  ← DATAtourisme : fiche « Pleneselve - Le Château » à 0 m (OT Destination Agen)
+   ✓ Château d'Aubiac en Gascogne  [Monuments et musées]  ← Monument historique PA00084068 (base Mérimée) → photo libre de Commons
+   ✓ Golf du Château d'Allot Agen Boé  [Monuments et musées]  ← DATAtourisme : fiche « Golf du Château d'Allot Agen Boé » à 0 m (OT Destination Agen)
+   ✓ Gîte au Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Gîte au Moulin » à 0 m (OT Destination Agen)
+   ✓ Eglise Sainte-Jehanne de France  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Jehanne-de-France du Passage » → photo principale
+   ✓ Location de salles du Château de Lamothe-Bézat  [Monuments et musées]  ← DATAtourisme : fiche « Location de salles du Château de Lamothe-Bézat » à 0 m (OT Destination Agen)
+   ✓ Eglise Sainte Raffine de Gaujac  [Monuments et musées]  ← Monument historique PA00084126 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Vincent-du-Temple  [Monuments et musées]  ← Catégorie Commons « Église Saint-Vincent-du-Temple de Port-Sainte-Marie » (commune : Port-Sainte-Marie)
+   ✓ Eglise de Saint-Cybar de Sembas  [Monuments et musées]  ← Monument historique IA47001844 (base Mérimée) → photo libre de Commons
+   ✓ Église Sainte-Quitterie  [Monuments et musées]  ← Monument historique PA00084125 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre de Quissac  [Monuments et musées]  ← Monument historique PA00135191 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de Dominipech Saint-Salvy  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Dominipech Saint-Salvy » à 0 m (OT du Confluent et des Coteaux de Prayssas)
+   ✗ Moulin du Capet  [Monuments et musées]
+   ✓ Château de Lagravade  [Monuments et musées]  ← DATAtourisme : fiche « Château de Lagravade » à 0 m (OT Destination Agen)
+   ✓ Église Saint-Sardos  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sardos de Saint-Sardos (Lot-et-Garonne) » → photo principale
+   ✗ Église de Saint-Julien  [Monuments et musées]
+   ✗ Gîte à Astaffort  [Monuments et musées]
+   ✗ Aire de pique-nique du Moulin  [Monuments et musées]
+   ✗ Moulin de repassat  [Monuments et musées]
+   ✓ Pharmacie Moulinier  [Monuments et musées]  ← DATAtourisme : fiche « Pharmacie Moulinier » à 0 m (OT du Confluent et des Coteaux de Prayssas)
+   ✓ Moulin du Petit  [Monuments et musées]  ← DATAtourisme : fiche « Moulin du Petit » à 0 m (ADRT47)
+   ✗ Point de vue du Lau et fenêtre paysagère  [Nature, parcs et points de vue]
+   ✓ Château Guirotte  [Monuments et musées]  ← DATAtourisme : fiche « Château Guirotte » à 0 m (OT de l'Albret)
+   ✓ Gîte des Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Gîte des Remparts » à 0 m (OT du Confluent et des Coteaux de Prayssas)
+   ✓ Eglise Sainte-Marie  [Monuments et musées]  ← Monument historique PA00084068 (base Mérimée) → photo libre de Commons
+   ✓ Patrimoine Clunisien de Layrac  [Monuments et musées]  ← DATAtourisme : fiche « Patrimoine Clunisien de Layrac » à 0 m (OT Destination Agen)
+   ✓ Château Féodal de Madaillan  [Monuments et musées]  ← Monument historique PA00084160 (base Mérimée) → photo libre de Commons
+   ✓ Village de gîtes de Darel - Chalet confort n°10  [Monuments et musées]  ← DATAtourisme : fiche « Village de gîtes de Darel - Chalet basique n°8 » à 0 m (OT Destination Agen)
+   ✓ Village de gîtes de Darel - Chalet confort n°11  [Monuments et musées]  ← DATAtourisme : fiche « Village de gîtes de Darel - Chalet basique n°8 » à 0 m (OT Destination Agen)
+   ✓ Village de gîtes de Darel - Chalet confort n°12  [Monuments et musées]  ← DATAtourisme : fiche « Village de gîtes de Darel - Chalet basique n°8 » à 0 m (OT Destination Agen)
+   ✓ Église Sainte-Colombe de Lasfargues  [Monuments et musées]  ← DATAtourisme : fiche « Église Sainte-Colombe de Lasfargues » à 0 m (OT du Confluent et des Coteaux de Prayssas)
+   ✓ Le gîte et le moulin  [Monuments et musées]  ← DATAtourisme : fiche « Le gîte et le moulin » à 0 m (OT Destination Agen)
+   ✓ Château et Église Saint-Martial de Bazens  [Monuments et musées]  ← Monument historique IA47000869 (base Mérimée) → photo libre de Commons
+   ✓ Vierge monumentale  [Monuments et musées]  ← DATAtourisme : fiche « Vierge monumentale » à 0 m (OT Destination Agen)
+   ✓ Eglise de Saint Amans  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Saint Amans » à 0 m (OT Destination Agen)
+   ✓ Village d'Astaffort  [Monuments et musées]  ← Monument historique PA47000110 (base Mérimée) → photo libre de Commons
+   ✓ Grottes de Fontirou  [Monuments et musées]  ← DATAtourisme : fiche « Grottes de Fontirou » à 0 m (OT Vallée du Lot et Garonne)
+   ✗ Point de vue  [Nature, parcs et points de vue]
+   ✗ Eglise Saint-Côme et Saint-Damien  [Monuments et musées]
+   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Catégorie Commons « Église Saint-Georges de Gimbrède »
+   ✓ Moulin de Sabrecul  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Sabrecul » à 0 m (OT du Confluent et des Coteaux de Prayssas)
+   ✓ Eglise de Rides de Cours  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Rides de Cours » à 0 m (OT du Confluent et des Coteaux de Prayssas)
+   ✓ Château Saint Denis  [Monuments et musées]  ← Monument historique PA47000108 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   10 req · 3.1 s · max 26.5 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme 6 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        1 req · 0.9 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     4 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   commons    5 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   commons    150 req · 0.4 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 39 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        34 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 5.2 s · max 14.7 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     87 req · 0.2 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -210,7 +155,7 @@ Avancement (toutes les villes déjà passées) :
    Perpignan : 82 lieux avec vraie photo (mise à jour 2026-12-15)
    Deauville : 60 lieux avec vraie photo (mise à jour 2026-12-15)
    Rouen : 101 lieux avec vraie photo (mise à jour 2026-12-15)
-   Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
+   Agen : 67 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
