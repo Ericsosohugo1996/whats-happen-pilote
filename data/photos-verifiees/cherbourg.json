@@ -640,6 +640,22 @@
    "lng": -1.6321872,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-ab4f67ac-0546-372a-9ee6-f052f05e276e": {
+   "u": "https://normandie.media.tourinsoft.eu/upload/Cherbourg---Musee-Thomas-Henry---4.jpg",
+   "page": "https://data.datatourisme.fr/30/ab4f67ac-0546-372a-9ee6-f052f05e276e",
+   "auteur": "ANTOINE SAUBIGOU",
+   "source": "OT Cotentin",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:ab4f67ac-0546-372a-9ee6-f052f05e276e",
+   "d": 0,
+   "how": "DATAtourisme : fiche « Musée Thomas Henry » à 0 m (OT Cotentin)",
+   "titre": "Musée Thomas Henry",
+   "lat": 49.6370369,
+   "lng": -1.6229776,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -664,9 +680,7 @@
    "lng": -1.6205
   }
  },
- "essais": {
-  "dt-place-ab4f67ac-0546-372a-9ee6-f052f05e276e": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
