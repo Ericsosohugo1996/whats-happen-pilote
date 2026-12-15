@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T00:44:46.507Z",
+ "genere": "2026-12-15T01:00:08.554Z",
  "ok": true,
  "total": {
-  "lieux": 12005,
+  "lieux": 12039,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8324,
+  "dessin": 8358,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2117,28 +2117,28 @@
   },
   "metz": {
    "nom": "Metz",
-   "lieux": 133,
-   "aControler": 0,
+   "lieux": 167,
+   "aControler": 108,
    "vraiePhoto": 40,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 40,
-   "dessin": 93,
+   "dessin": 127,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 129,
+     "lieux": 137,
      "vraiePhoto": 38,
-     "dessin": 91
+     "dessin": 99
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 7,
      "vraiePhoto": 2,
-     "dessin": 1
+     "dessin": 5
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 23,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 23
     }
    }
   },
