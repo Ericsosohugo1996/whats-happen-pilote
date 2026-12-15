@@ -260,20 +260,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-c88534a8-f27c-3fe3-994f-0debb7974503": {
-   "file": "Lalheue au début du XXe siècle.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Lalheue_au_d%C3%A9but_du_XXe_si%C3%A8cle.jpg/960px-Lalheue_au_d%C3%A9but_du_XXe_si%C3%A8cle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Lalheue_au_d%C3%A9but_du_XXe_si%C3%A8cle.jpg",
-   "auteur": "Céach",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Buildings in Lalheue » (fichier au nom du lieu)",
-   "titre": "La maison au bord de l'eau du moulin de Lalheue",
-   "lat": 46.648538,
-   "lng": 4.784502,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-421a2660-26d4-35c0-ba1b-e4525906aa9f": {
    "file": "Chalon - Espace Patrimoine.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Chalon_-_Espace_Patrimoine.jpg/960px-Chalon_-_Espace_Patrimoine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -681,20 +667,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-589a0a65-fe56-3d6e-9444-29c80bb71e01": {
-   "file": "Allerey-sur-Saône 2015 02 15 04 M8.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Allerey-sur-Sa%C3%B4ne_2015_02_15_04_M8.jpg/960px-Allerey-sur-Sa%C3%B4ne_2015_02_15_04_M8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Allerey-sur-Sa%C3%B4ne_2015_02_15_04_M8.jpg",
-   "auteur": "Bertrand GRONDIN → ( Talk )",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Croix de chemin à côté de l'Église de la Nativité de la Vierge (Allerey-sur-Saône) » (commune : Allerey-sur-Saône)",
-   "titre": "Eglise de la Nativité de la Vierge",
-   "lat": 46.9058307,
-   "lng": 4.9903338,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-5c2efb7f-ef80-3673-9dc7-4ca8e7db6246": {
    "file": "Saules (Saône-et-Loire, Fr) église, calvaire, monument aux morts.JPG",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Saules_%28Sa%C3%B4ne-et-Loire%2C_Fr%29_%C3%A9glise%2C_calvaire%2C_monument_aux_morts.JPG/960px-Saules_%28Sa%C3%B4ne-et-Loire%2C_Fr%29_%C3%A9glise%2C_calvaire%2C_monument_aux_morts.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1095,20 +1067,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-b02224d9-f1e9-3dc3-827e-0521a2fb70df": {
-   "file": "Château St Loup Varennes 1.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ch%C3%A2teau_St_Loup_Varennes_1.jpg/960px-Ch%C3%A2teau_St_Loup_Varennes_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_St_Loup_Varennes_1.jpg",
-   "auteur": "Chabe01",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Château de Saint-Loup-de-Varennes » (fichier au nom du lieu)",
-   "titre": "Eglise Saint-Loup",
-   "lat": 46.72443,
-   "lng": 4.85941,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-a182d5bf-ea9a-3d3c-abaf-691d4287cc98": {
    "file": "Abbaye Saint-Pierre.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Abbaye_Saint-Pierre.jpg/960px-Abbaye_Saint-Pierre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1295,6 +1253,78 @@
    "lng": 4.740823,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-c88534a8-f27c-3fe3-994f-0debb7974503": {
+   "file": "Lalheue au début du XXe siècle.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Lalheue_au_d%C3%A9but_du_XXe_si%C3%A8cle.jpg/960px-Lalheue_au_d%C3%A9but_du_XXe_si%C3%A8cle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lalheue_au_d%C3%A9but_du_XXe_si%C3%A8cle.jpg",
+   "auteur": "Céach",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Buildings in Lalheue » (fichier au nom du lieu)",
+   "titre": "La maison au bord de l'eau du moulin de Lalheue",
+   "lat": 46.648538,
+   "lng": 4.784502,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-ee6ac554-227b-3d9e-a1e4-c46a56081924": {
+   "file": "Rosey (Saône-et-Loire, Fr) église.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rosey_%28Sa%C3%B4ne-et-Loire%2C_Fr%29_%C3%A9glise.JPG/960px-Rosey_%28Sa%C3%B4ne-et-Loire%2C_Fr%29_%C3%A9glise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rosey_(Sa%C3%B4ne-et-Loire,_Fr)_%C3%A9glise.JPG",
+   "auteur": "Havang(nl)",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "how": "Monument historique PA00113405 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00113405",
+   "titre": "Eglise Saint-Pierre",
+   "lat": 46.7478104,
+   "lng": 4.70772668,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-589a0a65-fe56-3d6e-9444-29c80bb71e01": {
+   "file": "Allerey-sur-Saône 2015 02 15 04 M8.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Allerey-sur-Sa%C3%B4ne_2015_02_15_04_M8.jpg/960px-Allerey-sur-Sa%C3%B4ne_2015_02_15_04_M8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Allerey-sur-Sa%C3%B4ne_2015_02_15_04_M8.jpg",
+   "auteur": "Bertrand GRONDIN → ( Talk )",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Catégorie Commons « Croix de chemin à côté de l'Église de la Nativité de la Vierge (Allerey-sur-Saône) » (commune : Allerey-sur-Saône)",
+   "titre": "Eglise de la Nativité de la Vierge",
+   "lat": 46.9058307,
+   "lng": 4.9903338,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-b02224d9-f1e9-3dc3-827e-0521a2fb70df": {
+   "file": "Château St Loup Varennes 1.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ch%C3%A2teau_St_Loup_Varennes_1.jpg/960px-Ch%C3%A2teau_St_Loup_Varennes_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_St_Loup_Varennes_1.jpg",
+   "auteur": "Chabe01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Château de Saint-Loup-de-Varennes » (fichier au nom du lieu)",
+   "titre": "Eglise Saint-Loup",
+   "lat": 46.72443,
+   "lng": 4.85941,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-05652134-b986-3d94-b306-e4e9a005ed99": {
+   "file": "Saint-Désert (Saône-et-Loire, Fr) église.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Saint-D%C3%A9sert_%28Sa%C3%B4ne-et-Loire%2C_Fr%29_%C3%A9glise.JPG/960px-Saint-D%C3%A9sert_%28Sa%C3%B4ne-et-Loire%2C_Fr%29_%C3%A9glise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Saint-D%C3%A9sert_(Sa%C3%B4ne-et-Loire,_Fr)_%C3%A9glise.JPG",
+   "auteur": "Havang(nl)",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "how": "Catégorie Commons « Église Saint-Isidore de Saint-Désert »",
+   "wikidata": "Q38618930",
+   "titre": "Eglise Saint-Isidore",
+   "lat": 46.75415,
+   "lng": 4.7098,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -1366,10 +1396,7 @@
   "dt-place-fadd1ba5-b404-35df-a2d9-ff41a2174c73": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-ee6ac554-227b-3d9e-a1e4-c46a56081924": 1,
-  "dt-place-05652134-b986-3d94-b306-e4e9a005ed99": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

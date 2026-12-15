@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 00:05 UTC
-Ce passage : 81 avec vraie photo / 68 sans (sur 149)
+Photos vérifiées des lieux touristiques — 2026-12-15 00:21 UTC
+Ce passage : 83 avec vraie photo / 66 sans (sur 149)
 
-Chalon-sur-Saône : 81 lieux touristiques avec vraie photo / 68 sans (sur 149)
+Chalon-sur-Saône : 83 lieux touristiques avec vraie photo / 66 sans (sur 149)
    · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
    · Nature, parcs et points de vue : 1 avec vraie photo / 4 sans
-   · Monuments et musées : 79 avec vraie photo / 64 sans
+   · Monuments et musées : 81 avec vraie photo / 62 sans
    ✓ place de l'Obélisque  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q112063547 → image
    ✗ Prairie Saint-Nicolas  [Nature, parcs et points de vue]
    ✗ forêt de Givry  [Nature, parcs et points de vue]
@@ -74,7 +74,7 @@ Chalon-sur-Saône : 81 lieux touristiques avec vraie photo / 68 sans (sur 149)
    ✓ Eglise de Touches  [Monuments et musées]  ← Monument historique PA00113359 (base Mérimée) → photo libre de Commons
    ✓ Église Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saints-Pierre-et-Paul de Givry » → photo principale
    ✗ Eglise romane  [Monuments et musées]
-   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00113405 (base Mérimée) → photo libre de Commons
    ✗ Eglise Saint-Pierre  [Monuments et musées]
    ✗ Le Gîte du Château  [Monuments et musées]
    ✗ Eglise Saint-Senoch  [Monuments et musées]
@@ -137,7 +137,7 @@ Chalon-sur-Saône : 81 lieux touristiques avec vraie photo / 68 sans (sur 149)
    ✓ Eglise Saint-Odilon  [Monuments et musées]  ← Wikidata Q41795137 (à 18 m) → image
    ✗ Eglise Saint-Odilon  [Monuments et musées]
    ✓ Eglise Saint-André  [Monuments et musées]  ← Wikidata Q38414589 (à 71 m) → image
-   ✗ Eglise Saint-Isidore  [Monuments et musées]
+   ✓ Eglise Saint-Isidore  [Monuments et musées]  ← Catégorie Commons « Église Saint-Isidore de Saint-Désert »
    ✓ Eglise Saint-Gilles  [Monuments et musées]  ← Catégorie Commons « Maps of Saint-Gilles (Saône-et-Loire) » (commune : Saint-Gilles (Saône-et-Loire))
    ✗ Eglise de l'Immaculée Conception  [Monuments et musées]
    ✗ Chapelle Saint-Marcel  [Monuments et musées]
@@ -157,13 +157,11 @@ Chalon-sur-Saône : 81 lieux touristiques avec vraie photo / 68 sans (sur 149)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    669 req · 0.2 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     277 req · 0.6 s · max 10.0 s · 3 délais · 1 erreurs · 0 évitées
-   pop        96 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 71 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 27.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       30 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 10.4 s · max 29.7 s · 0 délais · 1 erreurs · 0 évitées
+   sparql     8 req · 0.8 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 8 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    25 req · 0.1 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
+   pop        4 req · 0.7 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -183,7 +181,7 @@ Avancement (toutes les villes déjà passées) :
    Lyon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
    Arles : 135 lieux avec vraie photo (mise à jour 2026-12-14)
    Béziers : 58 lieux avec vraie photo (mise à jour 2026-12-14)
-   Chalon-sur-Saône : 81 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Chalon-sur-Saône : 83 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
