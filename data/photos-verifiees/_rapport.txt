@@ -1,86 +1,115 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 17:21 UTC
-Ce passage : 36 avec vraie photo / 31 sans (sur 67)
+Photos vérifiées des lieux touristiques — 2026-12-15 17:31 UTC
+Ce passage : 32 avec vraie photo / 36 sans (sur 68)
 
-Amiens : 36 lieux touristiques avec vraie photo / 31 sans (sur 67)
-   · Nature, parcs et points de vue : 7 avec vraie photo / 9 sans
-   · Monuments et musées : 29 avec vraie photo / 22 sans
-   ✓ parc de l'Evéché d'Amiens  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de l'Évêché d'Amiens » → photo principale
-   ✓ parc Jean-Rostand  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jean-Rostand » → photo principale
-   ✗ parc du Grand Marais d'Amiens  [Nature, parcs et points de vue]
-   ✗ Clos Alexandre  [Nature, parcs et points de vue]
-   ✓ jardin des Plantes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 91 m, nom vérifié)
-   ✓ parc Saint-Pierre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Saint-Pierre (Amiens) » → photo principale
-   ✓ parc de la Hotoie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de La Hotoie » → photo principale
-   ✗ bois de la Gorgue  [Nature, parcs et points de vue]
-   ✗ forêt d'Ailly  [Nature, parcs et points de vue]
-   ✓ viaduc Jules-Verne  [Monuments et musées]  ← Wikipédia (fr) « Viaduc Jules-Verne » → photo principale
-   ✗ viaduc de l'Avre  [Monuments et musées]
-   ✓ fontaine Saint-Julien  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22966505 → image
-   ✗ Belvédère de la Vallée d'Acon  [Nature, parcs et points de vue]
-   ✗ Belvédère du Camp César  [Nature, parcs et points de vue]
-   ✓ Musée Franco-Australien  [Monuments et musées]  ← Wikimedia Commons (photo à 17 m, nom vérifié)
-   ✓ Le 360°Tour Perret 19ème étage Panorama  [Monuments et musées]  ← Monument historique PA00116079 (base Mérimée) → photo libre de Commons
-   ✓ Musée de Picardie  [Monuments et musées]  ← Monument historique PA00116077 (base Mérimée) → photo libre de Commons
-   ✗ Appart'City Amiens Gare Cathédrale  [Monuments et musées]
-   ✓ Château de Querrieu  [Monuments et musées]  ← DATAtourisme : fiche « Château de Querrieu » à 0 m (ADRT80)
-   ✗ Belvédère des Grandes Aiguilles  [Nature, parcs et points de vue]
-   ✓ Château de Clermont-Tonnerre à Bertangles  [Monuments et musées]  ← Catégorie Commons « Château de Bertangles » (fichier au nom du lieu)
-   ✓ Eglise Saint-Leu  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Leu d'Amiens » → photo principale
-   ✓ Château de Canaples  [Monuments et musées]  ← Catégorie Commons « Château de Canaples » (commune : Canaples)
-   ✓ Château de Prouzel  [Monuments et musées]  ← Wikidata Q38387577 (à 85 m) → image
-   ✓ Belvédère Sainte Colette  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
-   ✓ Cathédrale Notre-Dame d'Amiens  [Monuments et musées]  ← Wikidata Q124694408 (à 24 m) → image
-   ✗ Belvédère d'Hangest  [Nature, parcs et points de vue]
-   ✓ Parc du Château de Creuse  [Nature, parcs et points de vue]  ← Wikidata Q109574592 (à 8 m) → image
-   ✓ Château de Picquigny  [Monuments et musées]  ← Wikipédia (fr) « Château de Picquigny » → photo principale
-   ✓ Château de Wailly  [Monuments et musées]  ← Wikipédia (fr) « Wailly (Somme) » → photo principale
-   ✗ Tours et Trésor de la Cathédrale  [Monuments et musées]
-   ✓ Musée des Hortillonnages  [Monuments et musées]  ← Wikidata Q123753750 (à 46 m) → image
-   ✓ Musée des Amis du Vieux Corbie  [Monuments et musées]  ← Wikimedia Commons (photo à 46 m, nom vérifié)
-   ✓ Château de Creuse  [Monuments et musées]  ← Catégorie Commons « Buildings in Creuse (Somme) » (fichier au nom du lieu)
-   ✓ Eglise de Sains-en-Amiénois  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Sains-en-Amiénois » à 0 m (ADRT80)
-   ✓ Château d'Argoeuves  [Monuments et musées]  ← Catégorie Commons « Château d'Argoeuves » (commune : Argœuves)
-   ✗ Belvédère du Cimetière Militaire de Bourdon  [Nature, parcs et points de vue]
-   ✗ Citadelle d'Amiens  [Monuments et musées]
-   ✓ Église Abbatiale de Berteaucourt les Dames  [Monuments et musées]  ← Monument historique PA00116098 (base Mérimée) → photo libre de Commons
-   ✓ Ancienne Abbaye du Gard  [Monuments et musées]  ← DATAtourisme : fiche « Ancienne Abbaye du Gard » à 0 m (Maison du Tourisme Nièvre & Somme)
-   ✓ Le Château du Saulchoix  [Monuments et musées]  ← Wikipédia (fr) « Clairy-Saulchoix » → photo principale
-   ✓ Église Saint Pierre à Bourdon  [Monuments et musées]  ← Monument historique PA00116103 (base Mérimée) → photo libre de Commons
-   ✓ Moulin Basile  [Monuments et musées]  ← Wikipédia (fr) « Moulin Basile de Flixecourt » → photo principale
-   ✓ Jardins du Château de Canaples  [Monuments et musées]  ← Wikipédia (fr) « Château de Canaples » → photo principale
-   ✗ Musée de la Bonneterie  [Monuments et musées]
-   ✓ Château de Tirancourt  [Monuments et musées]  ← Wikidata Q78657885 (à 50 m) → image
-   ✓ Château d'Havernas  [Monuments et musées]  ← Wikidata Q38589023 (à 58 m) → image
-   ✗ Audioguide Cathédrale Notre-Dame d'Amiens  [Monuments et musées]
-   ✗ Théâtre de marionnettes : Le Réveillon de Lafleur  [Monuments et musées]
-   ✗ Le Moulin d'Hainneville  [Monuments et musées]
-   ✗ Théâtre : Doléances  [Monuments et musées]
-   ✗ Théâtre : Lorenzaccio  [Monuments et musées]
-   ✗ Théâtre : Maldoror  [Monuments et musées]
-   ✗ Théâtre : 20 000 Lieues sous les Mers  [Monuments et musées]
-   ✗ Théâtre : Espérances  [Monuments et musées]
-   ✓ Théâtre à la Maison de la Culture : BÉRÉNICE  [Monuments et musées]  ← Wikipédia (fr) « Maison de la culture d'Amiens » → photo principale
-   ✗ Cinéma : Movida Latino - Panorama Cinema Latino  [Monuments et musées]
-   ✓ Théâtre à la Maison de la Culture : POUSSIÈRES  [Monuments et musées]  ← Wikipédia (fr) « Maison de la culture d'Amiens » → photo principale
-   ✓ Théâtre à la Maison de la Culture : DOUBLE SOIREE VINCENT DEDIENNE  [Monuments et musées]  ← Wikipédia (fr) « Maison de la culture d'Amiens » → photo principale
-   ✗ Théâtre à la Maison de la Culture : l’Hors-Présence ou Chimères du Pays de Morsan  [Monuments et musées]
-   ✗ Théâtre à la Maison de la Culture : Parlement du Paysage  [Monuments et musées]
-   ✗ Théâtre à la Maison de la Culture : BIGRE  [Monuments et musées]
-   ✗ Théâtre à la Maison de la Culture : MOLIÈRE ET SES MASQUES  [Monuments et musées]
-   ✗ Focus international Hauts-de-France / Flandre / Wallonie à la Maison de la Culture : TEMPS FORT EMERGE  [Monuments et musées]
-   ✗ Ateliers théâtre  [Monuments et musées]
-   ✗ Théâtre "Mon père avait 3 vaches"  [Monuments et musées]
-   ✗ Théâtre Moby Dick  [Monuments et musées]
+Basse-Terre : 32 lieux touristiques avec vraie photo / 36 sans (sur 68)
+   · Plages et baignade : 4 avec vraie photo / 1 sans
+   · Nature, parcs et points de vue : 6 avec vraie photo / 5 sans
+   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
+   · Monuments et musées : 22 avec vraie photo / 29 sans
+   ✓ plage de Rocroy  [Plages et baignade]  ← Wikipédia (fr) « Plage de Rocroy » → photo principale
+   ✓ plage de Grande Anse  [Plages et baignade]  ← Wikipédia (fr) « Plage de Grande Anse (Trois-Rivières) » → photo principale
+   ✓ plage de Simaho  [Plages et baignade]  ← Wikipédia (fr) « Plage de Simaho » → photo principale
+   ✓ plage de la Voûte  [Plages et baignade]  ← Wikipédia (fr) « Plage de la Voûte » → photo principale
+   ✓ Étang As de Pique  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Étang As de Pique » → photo principale
+   ✓ Grand Étang  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grand Étang (Guadeloupe) » → photo principale
+   ✗ Basse Terre  [Places et lieux emblématiques]
+   ✓ phare de la Pointe du Vieux-Fort  [Nature, parcs et points de vue]  ← Catégorie Commons « Vieux-Fort » (fichier au nom du lieu)
+   ✗ jardin de Beauvallon  [Nature, parcs et points de vue]
+   ✗ cascade Vauchelet  [Nature, parcs et points de vue]
+   ✓ Saut de Matouba  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Saut de Matouba » → photo principale
+   ✗ Grande Cascade  [Nature, parcs et points de vue]
+   ✓ pont sur le Galion  [Monuments et musées]  ← Wikipédia (fr) « Pont sur le Galion » → photo principale
+   ✗ La Maison de L’Architecture et du Patrimoine de Basse-Terre  [Monuments et musées]
+   ✓ Phare de Vieux-Fort  [Monuments et musées]  ← Wikipédia (fr) « Phare de la pointe du Vieux-Fort » → photo principale
+   ✓ Fort Delgrès  [Monuments et musées]  ← Monument historique PA00105850 (base Mérimée) → photo libre de Commons
+   ✓ Musée Gerty Archimède  [Monuments et musées]  ← Wikipédia (fr) « Musée Gerty-Archimède » → photo principale
+   ✗ Hôtel de préfecture de la Guadeloupe  [Monuments et musées]
+   ✓ Habitation Bisdary  [Monuments et musées]  ← Monument historique PA97100024 (base Mérimée) → photo libre de Commons
+   ✓ Tour du Père-Labat  [Monuments et musées]  ← Monument historique PA00105848 (base Mérimée) → photo libre de Commons
+   ✗ L'Artchipel  [Monuments et musées]
+   ✓ Fort Delgrès  [Monuments et musées]  ← Monument historique PA00105850 (base Mérimée) → photo libre de Commons
+   ✗ Résidence préfectorale  [Monuments et musées]
+   ✓ Cathédrale Notre-Dame-de-Guadeloupe  [Monuments et musées]  ← Monument historique PA00105849 (base Mérimée) → photo libre de Commons
+   ✗ Habitation Darius  [Monuments et musées]
+   ✓ Habitation La Grivelière  [Monuments et musées]  ← Wikipédia (fr) « Habitation La Grivelière » → photo principale
+   ✓ Église Notre-Dame du Mont-Carmel  [Nature, parcs et points de vue]  ← Monument historique PA97100020 (base Mérimée) → photo libre de Commons
+   ✓ Habitation l'Ermitage  [Monuments et musées]  ← Monument historique PA97100016 (base Mérimée) → photo libre de Commons
+   ✗ Habitation L'Oiseau  [Monuments et musées]
+   ✗ Église Sainte-Thérèse  [Monuments et musées]
+   ✓ Ancien hôpital du Camps Jacob  [Monuments et musées]  ← Wikipédia (fr) « Bâtiments du Camp Jacob » → photo principale
+   ✓ Église Saint-Albert  [Monuments et musées]  ← Monument historique PA00105876 (base Mérimée) → photo libre de Commons
+   ✗ Église Saint-Dominique  [Monuments et musées]
+   ✗ Église Saint-Charles-Borromée  [Monuments et musées]
+   ✓ Église Saint-Joseph  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Joseph de Vieux-Habitants » → photo principale
+   ✗ Jardin Botanique de Basse-Terre  [Nature, parcs et points de vue]
+   ✓ Église Saint-Augustin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Augustin de Saint-Claude » → photo principale
+   ✗ Habitation Bellevue  [Monuments et musées]
+   ✓ Habitation Beausoleil  [Monuments et musées]  ← Wikimedia Commons (photo à 4 m, nom vérifié)
+   ✗ Auditorium Jerome Clery  [Monuments et musées]
+   ✗ Habitation Pavillon  [Monuments et musées]
+   ✗ Habitation Saint-Jacques  [Monuments et musées]
+   ✗ Habitation Saint-Léon  [Monuments et musées]
+   ✓ Roches Gravées de la Rivière du Plessis  [Monuments et musées]  ← Wikipédia (fr) « Roches gravées de la rivière du Plessis » → photo principale
+   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Monument historique IA97102077 (base Mérimée) → photo libre de Commons
+   ✓ Fort L'Olive - centre de broderie  [Monuments et musées]  ← Wikipédia (fr) « Fort L'Olive » → photo principale
+   ✗ Ancienne batterie  [Monuments et musées]
+   ✓ Musée Du Café (Café Chaulet)  [Monuments et musées]  ← Wikipédia (fr) « Musée du café » → photo principale
+   ✗ Maison du Patrimoine  [Monuments et musées]
+   ✗ Habitation Mont Loué  [Nature, parcs et points de vue]
+   ✗ Maison de la Banane  [Monuments et musées]
+   ✗ Caserne  [Monuments et musées]
+   ✓ Habitation Getz  [Monuments et musées]  ← Wikipédia (fr) « Habitation-Caféière Getz » → photo principale
+   ✗ Ancienne Distillerie  [Monuments et musées]
+   ✗ Ancienne Distillerie Des Marets  [Monuments et musées]
+   ✗ Ti kaz'art  [Monuments et musées]
+   ✓ Parc Archéologique des Roches Gravées  [Nature, parcs et points de vue]  ← Catégorie Commons « Roches gravées de Trois-Rivières » (commune : Trois-Rivières (Guadeloupe))
+   ✗ Ancien abattoir de Baillif  [Monuments et musées]
+   ✗ Maison de la culture Gilles Floro  [Monuments et musées]
+   ✗ canons  [Monuments et musées]
+   ✗ Centre Culturel Eduard Coradin  [Monuments et musées]
+   ✗ Buste de Delgrès  [Monuments et musées]
+   ✗ Théâtre de Verdure Carlomann R. Bassette  [Monuments et musées]
+   ✗ Notre-Dame de la Guadeloupe  [Monuments et musées]
+   ✗ Batterie de Grande-Anse  [Plages et baignade]
+   ✓ Cachot d'Esclaves de l'Habitation Belmont  [Monuments et musées]  ← Wikipédia (fr) « Cachot d'esclaves de l'habitation Belmont » → photo principale
+   ✓ Fort Louis Delgrès  [Monuments et musées]  ← Catégorie Commons « Basse-Terre » (fichier au nom du lieu)
+   ✗ Cathédrale Notre-Dame-de-Guadeloupe  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Habitation L'Oiseau (OpenStreetMap seulement, 16.056098,-61.754949)
+     ? Église Saint-Dominique (OpenStreetMap seulement, 16.021026,-61.745254)
+     ? Église Saint-Charles-Borromée (OpenStreetMap seulement, 15.99356,-61.694555)
+     ? Jardin Botanique de Basse-Terre (OpenStreetMap seulement, 15.997528,-61.72374)
+     ? Habitation Bellevue (OpenStreetMap seulement, 16.021054,-61.726591)
+     ? Auditorium Jerome Clery (OpenStreetMap seulement, 15.996694,-61.732222)
+     ? Habitation Pavillon (OpenStreetMap seulement, 15.999362,-61.689464)
+     ? Habitation Saint-Jacques (OpenStreetMap seulement, 15.997921,-61.685079)
+     ? Habitation Saint-Léon (OpenStreetMap seulement, 16.002774,-61.685278)
+     ? Ancienne batterie (OpenStreetMap seulement, 15.948959,-61.707326)
+     ? Habitation Mont Loué (OpenStreetMap seulement, 15.987258,-61.65251)
+     ? Maison de la Banane (OpenStreetMap seulement, 15.993546,-61.650942)
+     ? Caserne (OpenStreetMap seulement, 15.989297,-61.721685)
+     ? Ancienne Distillerie (OpenStreetMap seulement, 16.007863,-61.724869)
+     ? Ancienne Distillerie Des Marets (OpenStreetMap seulement, 16.00107,-61.715571)
+     ? Ti kaz'art (OpenStreetMap seulement, 15.984629,-61.718392)
+     ? Ancien abattoir de Baillif (OpenStreetMap seulement, 16.012232,-61.745883)
+     ? Maison de la culture Gilles Floro (OpenStreetMap seulement, 15.994174,-61.69428)
+     ? canons (OpenStreetMap seulement, 15.994461,-61.693624)
+     ? Centre Culturel Eduard Coradin (OpenStreetMap seulement, 16.026693,-61.697608)
+     ? Buste de Delgrès (OpenStreetMap seulement, 15.990445,-61.683245)
+     ? Théâtre de Verdure Carlomann R. Bassette (OpenStreetMap seulement, 15.977069,-61.64473)
+     ? Notre-Dame de la Guadeloupe (OpenStreetMap seulement, 16.039046,-61.664367)
+     ? Batterie de Grande-Anse (OpenStreetMap seulement, 15.961601,-61.658024)
+     ? Cathédrale Notre-Dame-de-Guadeloupe (liste du code, 16,-61.732)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.5 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    279 req · 0.2 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 31.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        41 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 32 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     111 req · 0.1 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       19 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   7 req · 26.1 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    226 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 38.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     125 req · 0.1 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   pop        16 req · 0.7 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 9 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       24 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -171,6 +200,7 @@ Avancement (toutes les villes déjà passées) :
    Périgueux : 52 lieux avec vraie photo (mise à jour 2026-12-15)
    Blois : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Amiens : 36 lieux avec vraie photo (mise à jour 2026-12-15)
+   Basse-Terre : 32 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
