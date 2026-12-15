@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13491 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9762 · sans visuel 0
+TOTAL : 13496 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9767 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -77,7 +77,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Carcassonne : 16 / 65 / 0  (sur 81, 20 % avec vraie photo)
   Poitiers : 28 / 50 / 0  (sur 78, 36 % avec vraie photo)
   Saint-Tropez : 2 / 74 / 0  (sur 76, 3 % avec vraie photo)
-  Mende : 22 / 45 / 0  (sur 67, 33 % avec vraie photo)
+  Mende : 22 / 50 / 0  (sur 72, 31 % avec vraie photo)
   Bastia : 0 / 66 / 0  (sur 66, 0 % avec vraie photo)
   Pau : 21 / 45 / 0  (sur 66, 32 % avec vraie photo)
   Besançon : 31 / 34 / 0  (sur 65, 48 % avec vraie photo)
