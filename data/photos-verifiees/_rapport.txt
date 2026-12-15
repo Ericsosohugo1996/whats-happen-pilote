@@ -1,78 +1,68 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 18:47 UTC
-Ce passage : 20 avec vraie photo / 41 sans (sur 61)
+Photos vérifiées des lieux touristiques — 2026-12-15 18:50 UTC
+Ce passage : 22 avec vraie photo / 28 sans (sur 50)
 
-Saint-Brieuc : 20 lieux touristiques avec vraie photo / 41 sans (sur 61)
-   · Plages et baignade : 1 avec vraie photo / 0 sans
-   · Places et lieux emblématiques : 2 avec vraie photo / 2 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
-   · Monuments et musées : 15 avec vraie photo / 39 sans
-   ✓ plage des Rosaires  [Plages et baignade]  ← Wikimedia Commons (photo à 111 m, nom vérifié)
-   ✗ place du Général-de-Gaulle  [Places et lieux emblématiques]
-   ✓ place Du Guesclin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Du Guesclin » → photo principale
-   ✗ place François-Mitterrand  [Places et lieux emblématiques]
-   ✓ place de la Cité  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Cité (Saint-Brieuc) » → photo principale
-   ✓ phare de la Pointe-à-l'Aigle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare de la Pointe-à-l'Aigle » → photo principale
-   ✓ villa Rohannec'h  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Villa Rohannec'h » → photo principale
-   ✓ viaduc de Souzain  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3556620 → image
-   ✗ boulevards Waldeck-Rousseau, La Chalotais, Sévigné et Harel de la Noë  [Monuments et musées]
-   ✗ viaduc de Gouédic  [Monuments et musées]
-   ✓ pont des Courses  [Monuments et musées]  ← Wikipédia (fr) « Pont des Courses » → photo principale
-   ✓ pont de la Cage  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Cage » → photo principale
-   ✓ viaduc du Parfond du Gouët  [Monuments et musées]  ← Catégorie Commons « Viaduc du Parfond du Gouët »
-   ✓ fontaine Saint-Brieuc  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22925332 → image
-   ✗ Fontaine  [Monuments et musées]
-   ✓ Château de Quintin  [Monuments et musées]  ← Monument historique PA00089554 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint-Étienne  [Monuments et musées]  ← Monument historique PA00089582 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle de la Maison Saint-Yves  [Monuments et musées]
-   ✓ Musée Mathurin Méheut  [Monuments et musées]  ← Wikipédia (fr) « Musée Mathurin-Méheut » → photo principale
-   ✓ Chapelle Notre-Dame-du-Tertre  [Monuments et musées]  ← Monument historique PA00089061 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de Kérégal  [Monuments et musées]  ← Wikidata Q60347034 (à 4 m) → image
-   ✓ La basilique Notre-Dame-de-Délivrance  [Monuments et musées]  ← Wikidata Q29144869 (à 43 m) → image
-   ✗ Théâtre - Réunion d'urgence  [Monuments et musées]
-   ✗ Théâtre - L'invitation  [Monuments et musées]
-   ✗ Théâtre - Les grands enfants  [Monuments et musées]
-   ✗ Théâtre - Echauffement climatique  [Monuments et musées]
-   ✓ Chapelle Notre-Dame de Pitié  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-Pitié de Boqueho » → photo principale
-   ✓ Murder Party au Château de Quintin  [Monuments et musées]  ← Monument historique PA00089554 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre - Jo et Jo  [Monuments et musées]
-   ✗ Théâtre - Toodoo - Théâtre d'Objets, Danse et Musique  [Monuments et musées]
-   ✗ Théâtre - L'Avenir des Reflets  [Monuments et musées]
-   ✗ Théâtre -Le Roi Lear  [Monuments et musées]
-   ✗ Théâtre - Affaires Familiales  [Monuments et musées]
-   ✗ Théâtre - Mystères  [Monuments et musées]
-   ✗ Théâtre - Entre Parenthèses  [Monuments et musées]
-   ✗ Théâtre - Merci d'Être Venu, C'est Courageux  [Monuments et musées]
-   ✗ Théâtre - La Fondation du Rien  [Monuments et musées]
-   ✗ Manoir La Ville Durand  [Monuments et musées]
-   ✗ Appartement l'Epervier, Manoir La Ville Durand  [Monuments et musées]
-   ✗ Appartement Raiponce, Manoir La Ville Durand  [Monuments et musées]
-   ✗ Exposition photos : "Vestiges du temps"  [Monuments et musées]
-   ✗ Théâtre - Mon Père avait Trois Vaches  [Monuments et musées]
-   ✗ Manoir Le Quatre Saisons  [Monuments et musées]
-   ✗ Galerie d'art Athéna  [Monuments et musées]
-   ✗ Lyncéus Festival, théatre en plein air 2027  [Monuments et musées]
-   ✗ Théâtre/Comédie : "Retour vers la rupture"  [Monuments et musées]
-   ✗ Théâtre/Comédie : La faute a pas de chance  [Monuments et musées]
-   ✗ Théâtre/Comédie : 20 ans après  [Monuments et musées]
-   ✗ Stage de théâtre pour comédiens amateurs par Paule Vernin – Le Grand Appétit  [Monuments et musées]
-   ✗ Chapelle de Seigneaux ou Notre-Dame de la Clarté  [Monuments et musées]
-   ✓ Atelier du Patrimoine Maritime  [Monuments et musées]  ← Wikimedia Commons (photo à 41 m, nom vérifié)
-   ✗ Théatre "Le Café corsé"  [Monuments et musées]
-   ✓ Chapelle Saint-Antoine  [Monuments et musées]  ← Monument historique PA00089736 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle de la Trinité  [Monuments et musées]
-   ✗ Les grottes marines d'Etables-sur-Mer  [Monuments et musées]
-   ✗ Théatre "Le Café corsé"  [Monuments et musées]
-   ✗ Théatre "Le Café corsé"  [Monuments et musées]
-   ✗ Théatre "Le Café corsé"  [Monuments et musées]
-   ✗ Chapelle de Pabu  [Monuments et musées]
-   ✗ Fortissimo Aventures  [Monuments et musées]
-   ✗ Chapelle Notre-Dame des Vertus  [Monuments et musées]
+Albi : 22 lieux touristiques avec vraie photo / 28 sans (sur 50)
+   · Nature, parcs et points de vue : 2 avec vraie photo / 1 sans
+   · Monuments et musées : 20 avec vraie photo / 27 sans
+   ✗ parc de Rochegude  [Nature, parcs et points de vue]
+   ✓ jardins de la Berbie  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 17 m, nom vérifié)
+   ✓ parc Rochegude  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc Rochegude »
+   ✓ viaduc ferroviaire d'Albi  [Monuments et musées]  ← Catégorie Commons « Pont ferroviaire d'Albi »
+   ✗ fontaine monumentale à Albi  [Monuments et musées]
+   ✗ Château Lacroux  [Monuments et musées]
+   ✗ Château Les Vignals  [Monuments et musées]
+   ✓ Château fort de Mauriac  [Monuments et musées]  ← Wikipédia (fr) « Château de Mauriac (Senouillac) » → photo principale
+   ✗ Domaine du Moulin  [Monuments et musées]
+   ✗ Musée-Conservatoire des Tres Cantous  [Monuments et musées]
+   ✓ Spa au château de Salettes  [Monuments et musées]  ← Wikipédia (fr) « Château de Salettes » → photo principale
+   ✗ Le Grand Théâtre des Cordeliers  [Monuments et musées]
+   ✓ Église Notre-Dame de Roumanou  [Monuments et musées]  ← Monument historique PA00095523 (base Mérimée) → photo libre de Commons
+   ✗ Château Lecusse  [Monuments et musées]
+   ✓ Eglise de Saint-Julien du Puy-Village  [Monuments et musées]  ← Wikipédia (fr) « Saint-Julien-du-Puy » → photo principale
+   ✓ Le Musée Lapérouse  [Monuments et musées]  ← Wikipédia (fr) « Musée Lapérouse » → photo principale
+   ✓ Église Notre-Dame du bon secours de Villefranche D'Albigeois  [Monuments et musées]  ← Wikidata Q38374915 (à 17 m) → image
+   ✗ Château de Rhodes  [Monuments et musées]
+   ✗ Musée pour Tous Raphaël Cordoba  [Monuments et musées]
+   ✗ Château Bouscaillous  [Monuments et musées]
+   ✓ Le Palais de la Berbie  [Monuments et musées]  ← Monument historique PA00095480 (base Mérimée) → photo libre de Commons
+   ✓ Visiter Albi et sa Cité épiscopale, Patrimoine UNESCO  [Monuments et musées]  ← Wikipédia (fr) « Cité épiscopale d'Albi » → photo principale
+   ✗ L'Esprit du Moulin  [Monuments et musées]
+   ✗ Château Labastidié  [Monuments et musées]
+   ✗ Les Jardins du Palais de la Berbie  [Monuments et musées]
+   ✓ Musée Toulouse-Lautrec  [Monuments et musées]  ← Wikipédia (fr) « Musée Toulouse-Lautrec » → photo principale
+   ✓ Eglise Saint-Benoît, décors de N. Greschny  [Monuments et musées]  ← Catégorie Commons « Église Saint-Benoît de Saint-Benoît-de-Carmaux »
+   ✓ Eglise Saint-Privat, décors de N. Greschny  [Monuments et musées]  ← Catégorie Commons « Église Saint-Privat de Carmaux »
+   ✗ Eglise Saint-Eugène, décors de N. Greschny  [Monuments et musées]
+   ✗ Eglise Sainte-Barbe, décors de N. Greschny  [Monuments et musées]
+   ✗ Salle d'exposition Le Moulin  [Monuments et musées]
+   ✓ Le Musée Toulouse-Lautrec en Famille  [Monuments et musées]  ← Wikipédia (fr) « Musée Toulouse-Lautrec » → photo principale
+   ✓ Eglise Notre Dame du Taur  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38395478 → image
+   ✗ Musée le Rêve du Passé  [Monuments et musées]
+   ✗ Circuit Or - Itinéraire du patrimoine  [Monuments et musées]
+   ✗ Circuit Pourpre - Itinéraire du patrimoine  [Monuments et musées]
+   ✗ Circuit Azur - Itinéraire du patrimoine  [Monuments et musées]
+   ✗ Eglise du Carla  [Monuments et musées]
+   ✓ Escape Game "Le secret de Jules Verne" au Musée du Saut du Tarn  [Monuments et musées]  ← Monument historique PA00125615 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Notre-Dame de la Gardelle, décors de N. Greschny  [Monuments et musées]
+   ✗ Éco - musée de l'époque révolue  [Monuments et musées]
+   ✗ Le Moulin à vent de Florentin  [Monuments et musées]
+   ✓ Eglise Notre-Dame de la Drèche  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-la-Drèche d'Albi » → photo principale
+   ✓ Château de Castelnau-de-Lévis  [Monuments et musées]  ← Wikipédia (fr) « Château de Castelnau-de-Lévis » → photo principale
+   ✓ Eglise  Saint-Pierre de La Condomine  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre de la Condamine » (fichier au nom du lieu)
+   ✓ Eglise Notre-Dame de la Capelle  [Monuments et musées]  ← Catégorie Commons « Église de Notre-Dame dite Notre-Dame de la Capelle d'Ambialet »
+   ✗ Circuit Moto des belvédères entre Vallée du Tarn et Ségala  [Monuments et musées]
+   ✗ Église Saint Pierre-ès-Liens  [Monuments et musées]
+   ✗ Circuit Moto des Belvédères entre Vallée du Tarn et Ségala  [Monuments et musées]
+   ✓ Église Saint-Michel de Cestayrols  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Michel de Cestayrols » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   2 req · 3.0 s · max 5.5 s · 0 délais · 1 erreurs · 0 évitées
-   sparql     1 req · 1.7 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   commons    1 req · 0.4 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     68 req · 0.6 s · max 4.9 s · 0 délais · 0 erreurs · 0 évitées
+   commons    134 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 4.6 s · max 13.1 s · 0 délais · 1 erreurs · 0 évitées
+   pop        29 req · 0.4 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 23 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       11 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -170,5 +160,5 @@ Avancement (toutes les villes déjà passées) :
    Verdun : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Châteauroux : 38 lieux avec vraie photo (mise à jour 2026-12-15)
    Saint-Brieuc : 20 lieux avec vraie photo (mise à jour 2026-12-15)
-   Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
+   Albi : 22 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
