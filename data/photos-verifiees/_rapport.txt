@@ -1,168 +1,145 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 12:20 UTC
-Ce passage : 86 avec vraie photo / 62 sans (sur 148)
+Photos vérifiées des lieux touristiques — 2026-12-15 12:24 UTC
+Ce passage : 78 avec vraie photo / 43 sans (sur 121)
 
-Rennes : 86 lieux touristiques avec vraie photo / 62 sans (sur 148)
-   · Nature, parcs et points de vue : 7 avec vraie photo / 2 sans
-   · Places et lieux emblématiques : 45 avec vraie photo / 19 sans
-   · Monuments et musées : 34 avec vraie photo / 41 sans
-   ✓ étang du Guichalet  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q121815202 → image
-   ✓ place Saint-Jean-Eudes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q24074484 → image
-   ✓ place Hoche  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Hoche » → photo principale
-   ✓ place Sainte-Anne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sainte-Anne (Rennes) » → photo principale
-   ✓ place Saint-Melaine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q72993205 → image
-   ✗ parvis Philippe-Pascal  [Places et lieux emblématiques]
-   ✓ place de l'Ordre national du Mérite  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111324658 → image
-   ✓ place Saint-Michel  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305958 → image
-   ✓ place Jeanne-Chauvin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111324360 → image
-   ✓ place du Champ-Jacquet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Champ-Jacquet » → photo principale
-   ✓ place Rallier du Baty  [Places et lieux emblématiques]  ← Wikidata Q111324428 (à 0 m) → image
-   ✓ place du Parlement-de-Bretagne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Parlement-de-Bretagne » → photo principale
-   ✓ place des Lices  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Lices (Rennes) » → photo principale
-   ✓ place de la Mairie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16912462 → image
-   ✓ place Saint-Sauveur  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q21681569 → image
-   ✓ place de la Trinité  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111306055 → image
-   ✓ place Saint-Germain  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Germain » → photo principale
-   ✓ place du Calvaire  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305557 → image
-   ✓ place du Bas des Lices  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305592 → image
-   ✓ place Pasteur  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q28938413 → image
-   ✗ place Simone de Beauvoir  [Places et lieux emblématiques]
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Rennes) » → photo principale
-   ✗ place Marie Marvingt  [Places et lieux emblématiques]
-   ✓ place Maréchal Foch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305825 → image
-   ✓ place Honoré Commeurec  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111306075 → image
-   ✓ place de Bretagne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Bretagne (Rennes) » → photo principale
-   ✓ place Paul-Ricœur  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305760 → image
-   ✓ place Pierre-Landais  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305864 → image
-   ✓ esplanade Charles-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Esplanade Charles-de-Gaulle (Rennes) » → photo principale
-   ✓ place Général-Giraud  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305780 → image
-   ✓ place de la Rotonde  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q84608913 → image
-   ✓ place Maréchal Juin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305595 → image
-   ✓ terrasses Albert-Einstein  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111324237 → image
-   ✗ place Henri Pollès  [Places et lieux emblématiques]
-   ✓ place du Colombier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111306083 → image
-   ✗ place du Gros-Chêne  [Places et lieux emblématiques]
-   ✓ place Jean-Prost  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111324654 → image
-   ✗ place Georges-Bernanos  [Places et lieux emblématiques]
-   ✓ place des Colombes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305579 → image
-   ✓ place de la Gare  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q62523103 → image
-   ✓ place du 50ème d'Artillerie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305865 → image
-   ✓ place Lucien-Daniel  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 26 m, nom vérifié)
-   ✓ place Bernard Monnin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111324263 → image
-   ✓ place Marie Pape-Carpantier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305827 → image
-   ✗ place de l'Europe  [Places et lieux emblématiques]
-   ✗ place de la Brasserie  [Places et lieux emblématiques]
-   ✗ place d'Erlangen  [Places et lieux emblématiques]
-   ✗ place Recteur Henri Le Moal  [Places et lieux emblématiques]
-   ✗ place Pierre-Restany  [Places et lieux emblématiques]
-   ✗ place Susan B. Anthony  [Places et lieux emblématiques]
-   ✓ place Eugène Aulnette  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 24 m, nom vérifié)
-   ✓ place Clara Zetkin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111324293 → image
-   ✗ place Lucie et Raymond Aubrac  [Places et lieux emblématiques]
-   ✓ place Thérèse-Pierre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Thérèse-Pierre » → photo principale
-   ✗ place Jean-XXIII  [Places et lieux emblématiques]
-   ✗ place Christiane Desroches Noblecourt  [Places et lieux emblématiques]
-   ✗ place Assia Djebar  [Places et lieux emblématiques]
-   ✓ place Hyacinthe Perrin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111324349 → image
-   ✗ place de l'Orléanais  [Places et lieux emblématiques]
-   ✗ place du Souvenir Français  [Places et lieux emblématiques]
-   ✓ place Jeanne-Laurent  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305709 → image
-   ✗ place Edmond-J.-Safra  [Places et lieux emblématiques]
-   ✓ place de la Communauté  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305813 → image
-   ✓ place du Souvenir  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305743 → image
-   ✓ place Bir-Hakeim  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111305554 → image
-   ✓ remparts de Rennes  [Monuments et musées]  ← Wikipédia (fr) « Remparts de Rennes » → photo principale
-   ✓ prairies Saint-Martin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Prairies Saint-Martin » → photo principale
-   ✓ Square de La Touche  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Square de La Touche » → photo principale
-   ✓ jardin du Papier Timbré  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q111324190 → image
-   ✓ jardin Jean Guy  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q117709608 → image
-   ✓ parc de Beauregard  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Beauregard » → photo principale
-   ✗ jardin Marie-Claude Vaillant-Couturier  [Nature, parcs et points de vue]
-   ✓ pont Legraverend  [Monuments et musées]  ← Wikidata Q111324176 (à 0 m) → image
-   ✓ pont Jean-Jaurès  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111324170 → image
-   ✓ pont de Nemours  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111324193 → image
-   ✗ pont Pasteur  [Monuments et musées]
-   ✗ pont Bagoul  [Monuments et musées]
-   ✓ pont de La Mission  [Monuments et musées]  ← Wikidata Q111324174 (à 0 m) → image
-   ✗ pont de Chaulnes  [Monuments et musées]
-   ✓ pont de Bretagne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111324177 → image
-   ✓ pont de Châteaudun  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111324192 → image
-   ✗ Pont Papu  [Monuments et musées]
-   ✓ pont Malakoff  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111324178 → image
-   ✓ pont Robert Schuman  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111324171 → image
-   ✗ pont de Strasbourg  [Monuments et musées]
-   ✓ pont Václav Havel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111324196 → image
-   ✓ Chrysalide  [Monuments et musées]  ← OpenStreetMap → Wikidata Q17521973 → image
-   ✗ mur d'eau  [Monuments et musées]
-   ✗ Une fontaine  [Monuments et musées]
-   ✗ Un mètre cube d'eau  [Monuments et musées]
-   ✓ Théâtre National de Bretagne  [Monuments et musées]  ← Wikipédia (fr) « Théâtre national de Bretagne » → photo principale
-   ✓ Château de Châteaugiron  [Monuments et musées]  ← Monument historique PA00090526 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle Saint-Nicolas  [Monuments et musées]
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Noyal-sur-Vilaine » → photo principale
-   ✓ L'Imprévisible - Visite guidée du patrimoine religieux de Noyal-sur-Vilaine  [Monuments et musées]  ← Catégorie Commons « Town hall of Noyal-sur-Vilaine »
-   ✓ Jardin du Manoir de Bourgchevreuil  [Nature, parcs et points de vue]  ← Catégorie Commons « Manoir de Bourgchevreuil » (commune : Cesson-Sévigné)
-   ✗ Audio guide la Petite Cité de Caractère de Châteaugiron  [Monuments et musées]
-   ✗ L'Indémodable - Visite guidée du château  [Monuments et musées]
-   ✓ Office de Tourisme du Pays de Châteaugiron  [Monuments et musées]  ← Wikimedia Commons (photo à 73 m, nom vérifié)
-   ✗ Oniris - Galerie d'Art Contemporain  [Monuments et musées]
-   ✓ La cathédrale Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Pierre de Rennes » → photo principale
-   ✗ Théâtre Lillico  [Monuments et musées]
-   ✗ Musée des Transmissions - Espace Ferrié  [Monuments et musées]
-   ✓ Eglise Sainte Marie-Madeleine  [Monuments et musées]  ← Wikidata Q18596130 (à 90 m) → image
-   ✓ Musée de Bretagne  [Monuments et musées]  ← Wikidata Q3329701 (à 30 m) → image
-   ✓ Palais du Parlement de Bretagne  [Monuments et musées]  ← Monument historique PA00090751 (base Mérimée) → photo libre de Commons
-   ✓ Écomusée de la Bintinais  [Monuments et musées]  ← Wikimedia Commons (photo à 14 m, nom vérifié)
-   ✓ Eglise Saint-Aubin  [Monuments et musées]  ← Catégorie Commons « Exterior of Église Saint-Aubin de Saint-Aubin-du-Pavail » (commune : Saint-Aubin-du-Pavail)
-   ✓ Eglise Saint-Sulpice  [Monuments et musées]  ← Wikidata Q18606330 (à 4 m) → image
-   ✗ Petite cité de caractère de Châteaugiron  [Monuments et musées]
-   ✗ Parcours d'art contemporain à Châteaugiron  [Monuments et musées]
-   ✓ La Privée : Visite guidée - le château de Châteaugiron rien que pour vous  [Monuments et musées]  ← Wikidata Q44161292 (à 99 m) → image
-   ✗ L'anniversaire - Votre anniversaire au château  [Monuments et musées]
-   ✓ Église Toussaints  [Monuments et musées]  ← Monument historique IA35023915 (base Mérimée) → photo libre de Commons
-   ✓ Musée des Beaux-Arts de Rennes  [Monuments et musées]  ← Wikipédia (en) « Musée des Beaux-Arts de Rennes » → photo principale
-   ✓ Église Saint Martin de Bruz  [Monuments et musées]  ← Wikidata Q18606378 (à 28 m) → image
-   ✓ L'Essentielle - Visite guidée du château de Châteaugiron en 45 min  [Monuments et musées]  ← Monument historique IA00131050 (base Mérimée) → photo libre de Commons
-   ✗ Le Combo - Visite guidée du château et Petite Cité de Caractère  [Monuments et musées]
-   ✓ La Nocturne - Visite guidée du château de Châteaugiron à la nuit tombée  [Monuments et musées]  ← Monument historique IA00131050 (base Mérimée) → photo libre de Commons
-   ✓ La Familiale - Visite guidée du château de Châteaugiron pour les enfants  [Monuments et musées]  ← Monument historique IA00131050 (base Mérimée) → photo libre de Commons
-   ✗ Le Zéphyr, salle de spectacle  [Monuments et musées]
-   ✗ Manoir de la Haute-Pilais  [Monuments et musées]
-   ✗ Les Tourelles Château d'Apigné  [Monuments et musées]
-   ✗ L'Ilot du Moulin  [Monuments et musées]
-   ✗ Le Manoir  [Monuments et musées]
-   ✗ Le Manoir du Petit Corcé  [Monuments et musées]
-   ✗ Gîte du Manoir du Fresche  [Monuments et musées]
-   ✗ Manoir de la Hunaudière  [Monuments et musées]
-   ✗ Histoire de la fille qui ne voulait pas être un chien - Théâtre mouvement  [Monuments et musées]
-   ✗ Cowboy ou indien - Théâtre  [Monuments et musées]
-   ✗ J'irai chercher ton coeur - Théâtre  [Monuments et musées]
-   ✗ Une peau plus loin - Théâtre-musique  [Monuments et musées]
-   ✗ L'imposture - Théâtre-humour  [Monuments et musées]
-   ✗ Gueules Noires - Théâtre  [Monuments et musées]
-   ✗ L'Artistique - Visite guidée Art contemporain de Châteaugiron  [Monuments et musées]
-   ✓ Château-musée  [Monuments et musées]  ← Monument historique IA00131050 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Loup  [Monuments et musées]  ← Wikidata Q41764839 (à 17 m) → image
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique IA00130800 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle Notre-Dame de la Délivrande  [Monuments et musées]
-   ✗ " As-tu des cacahuètes ? " - Théâtre  [Monuments et musées]
-   ✗ " As-tu des cacahuètes ? " - Théâtre  [Monuments et musées]
-   ✗ Parc du Manoir de la Chalotais  [Nature, parcs et points de vue]
-   ✗ Église Saint-Pierre  [Monuments et musées]
-   ✗ Château de la Freslonnière  [Monuments et musées]
-   ✗ Moulin des Landes  [Monuments et musées]
-   ✓ Musée des Beaux-Arts de Rennes  [Monuments et musées]  ← Monument historique IA35022463 (base Mérimée) → photo libre de Commons
-   ✗ Musée de Bretagne  [Monuments et musées]
-   ✗ Écomusée du Pays de Rennes  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Écomusée du Pays de Rennes (liste du code, 48.085,-1.658)
+Clermont-Ferrand : 78 lieux touristiques avec vraie photo / 43 sans (sur 121)
+   · Nature, parcs et points de vue : 7 avec vraie photo / 4 sans
+   · Places et lieux emblématiques : 28 avec vraie photo / 5 sans
+   · Monuments et musées : 43 avec vraie photo / 34 sans
+   ✗ Le plan d'eau de Cournon-d'Auvergne  [Nature, parcs et points de vue]
+   ✓ place de la Treille  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q100590545 → image
+   ✓ place Royale  [Places et lieux emblématiques]  ← Catégorie Commons « Place Royale (Clermont-Ferrand) »
+   ✓ place de la Victoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Victoire (Clermont-Ferrand) » → photo principale
+   ✓ place du Terrail  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Terrail » → photo principale
+   ✓ place Hippolyte Renoux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97135228 → image
+   ✓ place Edmond-Lemaigre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Edmond-Lemaigre » → photo principale
+   ✓ place Sugny  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97135411 → image
+   ✓ place de la Bourse  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97067167 → image
+   ✓ place des Gras  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923075 → image
+   ✓ place Philippe-Marcombes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97135348 → image
+   ✓ place du Mazet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q100590578 → image
+   ✓ place du Sauvage  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97066147 → image
+   ✓ place de Jaude  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Jaude » → photo principale
+   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923076 → image
+   ✓ place d'Espagne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Espagne (Clermont-Ferrand) » → photo principale
+   ✗ place Gilbert-Gaillard  [Places et lieux emblématiques]
+   ✓ place Delille  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Delille » → photo principale
+   ✓ place de l'Étoile  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923147 → image
+   ✓ place Saint-Joseph  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97097358 → image
+   ✓ place des Carmes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923127 → image
+   ✓ place d'Arménie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Arménie (Clermont-Ferrand) » → photo principale
+   ✗ place des Bughes  [Places et lieux emblématiques]
+   ✓ place Louise Bourgeois  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923156 → image
+   ✗ place du 1er-Mai  [Places et lieux emblématiques]
+   ✓ place de la Rodade  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q100590626 → image
+   ✓ place de la Fontaine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Fontaine » → photo principale
+   ✓ place Poly  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923122 → image
+   ✓ place Marcel Sembat  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97067147 → image
+   ✓ Jardin Lecoq  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Lecoq » → photo principale
+   ✓ Montjuzet  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Montjuzet » → photo principale
+   ✓ parc Bargoin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Bargoin » → photo principale
+   ✓ parc du château de Blanzat  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
+   ✓ parc Pierre-Montgroux  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q113653719 → image
+   ✗ jardins du château d'Opme  [Nature, parcs et points de vue]
+   ✗ bois Séjour  [Nature, parcs et points de vue]
+   ✓ grotte des Laveuses  [Nature, parcs et points de vue]  ← Catégorie Commons « Grotte des Laveuses »
+   ✓ fontaine Saint-Genès  [Monuments et musées]  ← OpenStreetMap → Wikidata Q66383104 → image
+   ✓ fontaine du Terrail  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Terrail » → photo principale
+   ✗ fontaine de Neptune  [Monuments et musées]
+   ✓ fontaine des Lions  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Lions (Clermont-Ferrand) » → photo principale
+   ✓ fontaine de la Flèche  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Flèche » → photo principale
+   ✓ fontaine d'Amboise  [Monuments et musées]  ← Wikipédia (fr) « Fontaine d'Amboise » → photo principale
+   ✓ fontaine de la Pyramide  [Monuments et musées]  ← Wikipédia (fr) « La Pyramide (Clermont-Ferrand) » → photo principale
+   ✗ fontaine au linteau sculpté  [Monuments et musées]
+   ✓ fontaine Delille  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Delille » → photo principale
+   ✓ fontaine des Quatre-Saisons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Quatre-Saisons (Clermont-Ferrand) » → photo principale
+   ✗ fontaine du Lion  [Monuments et musées]
+   ✗ fontaine des Ramacles  [Monuments et musées]
+   ✓ Grotte de la Pierre de Volvic  [Nature, parcs et points de vue]  ← Catégorie Commons « Réserve naturelle régionale des cheires et grottes de Volvic » (commune : Volvic)
+   ✓ Musée Archéologique de la Bataille de Gergovie  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique de la bataille de Gergovie » → photo principale
+   ✗ Musée de la vigne et du vin de Basse-Auvergne  [Monuments et musées]
+   ✗ Espace Patrimoine  [Monuments et musées]
+   ✓ Cathédrale Notre-Dame-de-l'Assomption à Clermont-Ferrand | Pays d'Art et d'Histoire  [Monuments et musées]  ← Monument historique PA00091979 (base Mérimée) → photo libre de Commons
+   ✗ Le château de Saint Mayeul  [Monuments et musées]
+   ✓ Château de Chazeron  [Monuments et musées]  ← Monument historique PA00092157 (base Mérimée) → photo libre de Commons
+   ✓ Château Dauphin  [Monuments et musées]  ← Monument historique PA00092249 (base Mérimée) → photo libre de Commons
+   ✓ Musée régional d'Auvergne  [Monuments et musées]  ← Catégorie Commons « Musée régional d'Auvergne » (commune : Riom)
+   ✓ Église Notre-Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA00092177 (base Mérimée) → photo libre de Commons
+   ✓ Musée Mandet  [Monuments et musées]  ← Monument historique PA63000134 (base Mérimée) → photo libre de Commons
+   ✗ Musée des Chantiers de Jeunesse  [Monuments et musées]
+   ✗ Moulin à huile de Sayat  [Monuments et musées]
+   ✓ Théâtre  [Monuments et musées]  ← Monument historique PA63000061 (base Mérimée) → photo libre de Commons
+   ✓ Location de salle Théâtre de Châtel-Guyon  [Monuments et musées]  ← Wikimedia Commons (photo à 39 m, nom vérifié)
+   ✗ Le Rexy Théâtre  [Monuments et musées]
+   ✗ Parc Dumoulin  [Nature, parcs et points de vue]
+   ✓ Château de Tournoël  [Monuments et musées]  ← Monument historique PA00092478 (base Mérimée) → photo libre de Commons
+   ✗ Petit Musée de l'Objet Quotidien  [Monuments et musées]
+   ✓ Vestiges du Temple de mercure à Orcines | Pays d'Art et d'Histoire  [Monuments et musées]  ← Wikipédia (fr) « Temple de Mercure (puy de Dôme) » → photo principale
+   ✓ Sainte-Chapelle – Église Saint-Pierre : joyau du patrimoine à Vic-le-Comte  [Monuments et musées]  ← Monument historique PA00092460 (base Mérimée) → photo libre de Commons
+   ✓ Maison de la Culture, salle de spectacle à Clermont-Ferrand  [Monuments et musées]  ← Wikidata Q110597455 (à 119 m) → image
+   ✓ Château fort d'Opme à Romagnat | Pays d'Art et d'Histoire  [Monuments et musées]  ← Monument historique PA00092329 (base Mérimée) → photo libre de Commons
+   ✗ Musée de Royat  (Les amis de Royat)  [Monuments et musées]
+   ✗ Le  parc Montjoly et son château-mairie  [Places et lieux emblématiques]
+   ✗ Défonce de rire | Café-théâtre et spectacles d'humour à Clermont-Ferrand  [Monuments et musées]
+   ✓ Le théâtre municipal Cornillon  [Monuments et musées]  ← Catégorie Commons « Gerzat » (fichier au nom du lieu)
+   ✗ Le Petit Théâtre de Vallières  [Monuments et musées]
+   ✓ Abbaye Notre-Dame de Randol  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame de Randol » → photo principale
+   ✗ Musée de la Résistance, de l'Internement et de la Déportation  [Monuments et musées]
+   ✗ Auberge du Château / Caveau du Gay Cœur  [Monuments et musées]
+   ✓ Site archéologique de l’oppidum gaulois de Corent  [Monuments et musées]  ← Wikipédia (fr) « Oppidum de Corent » → photo principale
+   ✗ Au Moulin Avant  [Monuments et musées]
+   ✓ Musée d'art Roger-Quilliot (MARQ) Clermont Auvergne Métropole  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art Roger-Quilliot » → photo principale
+   ✓ Château de Châteaugay  [Monuments et musées]  ← Monument historique PA00091960 (base Mérimée) → photo libre de Commons
+   ✗ Les caves de l'Abbaye  [Monuments et musées]
+   ✗ Location de salles Château de Féligonde  [Monuments et musées]
+   ✓ Location de salles Château de Portabéraud ou la Folie Mercier  [Monuments et musées]  ← Monument historique PA00092211 (base Mérimée) → photo libre de Commons
+   ✗ Château de la Prade à Cebazat | Pays d'Art et d'Histoire  [Monuments et musées]
+   ✓ Château-Mairie de Pérignat-lès-Sarliève | Pays d'Art et d'Histoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Pérignat-lès-Sarliève » → photo principale
+   ✓ Château de Bezance - Mairie de Romagnat | Pays d'Art et d'Histoire  [Places et lieux emblématiques]  ← Wikidata Q119324192 (à 5 m) → image
+   ✓ Château de Montfleury  [Monuments et musées]  ← Monument historique PA00092151 (base Mérimée) → photo libre de Commons
+   ✗ Route Historique des Châteaux d'Auvergne  [Monuments et musées]
+   ✗ Circuit Livradois-Forez - Route des Châteaux d'Auvergne  [Monuments et musées]
+   ✗ Circuit Volcans et Combrailles - Route des Châteaux d'Auvergne  [Monuments et musées]
+   ✗ Monument aux morts de la Seconde Guerre Mondiale 1939-1945  [Monuments et musées]
+   ✗ Parcours d'orientation patrimoine (niveau adulte)  [Monuments et musées]
+   ✗ Moulin d'Edmond  [Monuments et musées]
+   ✗ Château-Mairie de Pont-du-Château | Pays d'Art et d'Histoire  [Places et lieux emblématiques]
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA63000027 (base Mérimée) → photo libre de Commons
+   ✗ Via Allier à vélo - Étape 08 - Pont-du-Château > Vic-le-Comte  [Monuments et musées]
+   ✗ Association Calèches des puys et patrimoine  [Monuments et musées]
+   ✓ Château de Murol en Saint Amant  [Monuments et musées]  ← Monument historique PA00092338 (base Mérimée) → photo libre de Commons
+   ✓ Château-Mairie de Cournon-d'Auvergne | Pays d'Art et d'Histoire  [Places et lieux emblématiques]  ← Wikidata Q119307560 (à 32 m) → image
+   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Catégorie Commons « Église de l'Assomption de Montpeyroux (Puy-de-Dôme) »
+   ✗ Bureau saisonnier de Pont-du-Château  [Monuments et musées]
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Plauzat » → photo principale
+   ✓ Eglise Saint-Julien  [Monuments et musées]  ← Monument historique PA00091974 (base Mérimée) → photo libre de Commons
+   ✓ L'Opéra-Théâtre  [Monuments et musées]  ← Catégorie Commons « Opéra municipal de Clermont-Ferrand »
+   ✓ Château de Davayat - Salle de réception  [Monuments et musées]  ← Monument historique PA00092111 (base Mérimée) → photo libre de Commons
+   ✓ Église Notre-Dame-de-Prospérité à Montferrand | Pays d'Art et d'Histoire  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-Prospérité de Clermont-Ferrand » → photo principale
+   ✓ Église Notre-Dame à Chamalières | Pays d'Art et d'Histoire  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Chamalières » → photo principale
+   ✓ Église romane de Saint-Saturnin  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Saint-Saturnin » → photo principale
+   ✗ Le Moulin de la Tranchère à Ceyrat  | Pays d'Art et d'Histoire  [Monuments et musées]
+   ✗ Eglise Sainte-Martine à Pont-du-Château | Pays d'Art et d'Histoire  [Monuments et musées]
+   ✗ Église Notre-Dame-de-Paulhat à Pont-du-château | Pays d'Art et d'Histoire  [Monuments et musées]
+   ✗ Basilique Notre-Dame-du-Port à Clermont-Ferrand | Pays d'Art et d'Histoire  [Monuments et musées]
+   ✓ Église Saint-Martial à Nohanent | Pays d'Art et d'Histoire  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martial de Nohanent »
+   ✓ Église Sainte-Anne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38503529 → image
+   ✓ Église Saint-Jean-Marie-Vianney à Beaumont | Pays d'Art et d'Histoire  [Monuments et musées]  ← Catégorie Commons « Beaumont (Puy-de-Dôme) » (fichier au nom du lieu)
+   ✓ Église Saint-Étienne à Lempdes | Pays d'Art et d'Histoire  [Monuments et musées]  ← Wikidata Q38382335 (à 20 m) → image
+   ✗ Village fortifié de Plauzat  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 47.6 s · max 47.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 6 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   commons    9 req · 0.3 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 1.0 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     2 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   38 req · 4.7 s · max 60.0 s · 0 délais · 13 erreurs · 0 évitées
+   commons    424 req · 0.3 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 38 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   datatourisme-liste 1 req · 28.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     166 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   pop        41 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       36 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       3 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       2 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpit       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpes       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -231,6 +208,7 @@ Avancement (toutes les villes déjà passées) :
    Annecy : 54 lieux avec vraie photo (mise à jour 2026-12-15)
    Créteil : 130 lieux avec vraie photo (mise à jour 2026-12-15)
    Rennes : 86 lieux avec vraie photo (mise à jour 2026-12-15)
+   Clermont-Ferrand : 78 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

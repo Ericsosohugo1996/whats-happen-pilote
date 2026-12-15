@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T12:22:36.423Z",
+ "genere": "2026-12-15T12:38:29.407Z",
  "ok": true,
  "total": {
-  "lieux": 13278,
+  "lieux": 13327,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9549,
+  "dessin": 9598,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1246,28 +1246,28 @@
   },
   "clermont": {
    "nom": "Clermont-Ferrand",
-   "lieux": 72,
-   "aControler": 0,
+   "lieux": 121,
+   "aControler": 78,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
-   "dessin": 43,
+   "dessin": 92,
    "sansVisuel": 0,
    "parGroupe": {
     "Nature, parcs et points de vue": {
-     "lieux": 2,
+     "lieux": 11,
      "vraiePhoto": 0,
-     "dessin": 2
+     "dessin": 11
     },
     "Monuments et musées": {
-     "lieux": 65,
+     "lieux": 77,
      "vraiePhoto": 29,
-     "dessin": 36
+     "dessin": 48
     },
     "Places et lieux emblématiques": {
-     "lieux": 5,
+     "lieux": 33,
      "vraiePhoto": 0,
-     "dessin": 5
+     "dessin": 33
     }
    }
   },
