@@ -1,198 +1,121 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 07:54 UTC
-Ce passage : 129 avec vraie photo / 45 sans (sur 174)
+Photos vérifiées des lieux touristiques — 2026-12-15 08:09 UTC
+Ce passage : 44 avec vraie photo / 52 sans (sur 96)
 
-Annemasse : 129 lieux touristiques avec vraie photo / 45 sans (sur 174)
-   · Plages et baignade : 2 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 30 avec vraie photo / 8 sans
-   · Monuments et musées : 82 avec vraie photo / 36 sans
-   · Places et lieux emblématiques : 15 avec vraie photo / 1 sans
-   ✓ Genève-Plage  [Plages et baignade]  ← Catégorie Commons « Genève-Plage »
-   ✓ plage des Eaux-Vives  [Plages et baignade]  ← Wikipédia (fr) « Plage des Eaux-Vives » → photo principale
-   ✓ lac de Machilly  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de Machilly »
-   ✓ phare Ylliam  [Monuments et musées]  ← Wikipédia (fr) « Phare Ylliam » → photo principale
-   ✓ phare des Pâquis  [Monuments et musées]  ← OpenStreetMap → Wikidata Q26959915 → image
-   ✓ phare des Eaux-Vives  [Monuments et musées]  ← Catégorie Commons « Phare des Eaux-Vives (Genève) »
-   ✓ jardin Claudius Montessuit  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 33 m, nom vérifié)
-   ✗ parc la Fantasia  [Nature, parcs et points de vue]
-   ✓ parc des Eaux-Vives  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc des Eaux-Vives » → photo principale
-   ✓ parc de La Grange  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de La Grange » → photo principale
-   ✓ parc de Contamines  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Contamines » → photo principale
-   ✓ parc de Malagnou  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Malagnou » → photo principale
-   ✓ parc Bertrand  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Bertrand » → photo principale
-   ✓ Promenade de l'Observatoire  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q121512504 → image
-   ✓ jardin des Alpes  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin des Alpes (Geneva) »
-   ✗ parc des Bastions avec Mur des Réformateurs  [Nature, parcs et points de vue]
-   ✓ parc des Bastions  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc des Bastions » → photo principale
-   ✓ parc Mon Repos  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc Mon Repos (Geneva) »
-   ✓ parc Moynier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Moynier » → photo principale
-   ✓ parc Barton  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Barton » → photo principale
-   ✓ parc William-Rappard  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc William-Rappard » → photo principale
-   ✓ Plaine de Plainpalais  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Plaine de Plainpalais » → photo principale
-   ✓ parc Baud-Bovy  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Baud-Bovy » → photo principale
-   ✗ Promenade de Saint-Jean  [Nature, parcs et points de vue]
-   ✓ parc Saint-Jean  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q121189398 → image
-   ✓ parc des Cropettes  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q3364260 → image
-   ✗ parc Eglantyne-Jebb  [Nature, parcs et points de vue]
-   ✓ parc Gourgas  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Gourgas » → photo principale
-   ✓ parc Beaulieu  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Beaulieu » → photo principale
-   ✓ parc de Vermont  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q3364167 → image
-   ✓ bois de Jussy  [Nature, parcs et points de vue]  ← Catégorie Commons « Bois de Jussy »
-   ✓ pont du Vieux-Chêne  [Monuments et musées]  ← Wikipédia (fr) « Pont du Vieux-Chêne » → photo principale
-   ✓ pont du Vallon  [Monuments et musées]  ← Wikipédia (fr) « Pont du Vallon » → photo principale
-   ✓ pont de la Motte  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Motte » → photo principale
-   ✓ pont de Vessy  [Monuments et musées]  ← Wikipédia (fr) « Pont de Vessy » → photo principale
-   ✓ pont du Goléron des Eaux-Vives  [Monuments et musées]  ← OpenStreetMap → Wikidata Q136431917 → image
-   ✓ pont du Val d'Arve  [Monuments et musées]  ← Wikipédia (fr) « Pont du Val d'Arve » → photo principale
-   ✓ pont des Artisanes  [Monuments et musées]  ← Catégorie Commons « Pont des Artisanes (Carouge) »
-   ✓ pont du Goléron des Pâquis  [Monuments et musées]  ← OpenStreetMap → Wikidata Q136417816 → image
-   ✓ pont du Mont-Blanc  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Pont du Mont-Blanc » → photo principale
-   ✓ pont de la Fontenette  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Fontenette » → photo principale
-   ✓ pont des Bergues  [Monuments et musées]  ← Wikipédia (fr) « Pont des Bergues » → photo principale
-   ✓ pont de Carouge  [Monuments et musées]  ← Wikipédia (fr) « Pont de Carouge » → photo principale
-   ✓ fontaine du parc La Grange  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98539582 → image
-   ✓ Petite fontaine du parc La Grange  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98930556 → image
-   ✓ fontaine du parc de Contamines  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98553912 → image
-   ✓ Fontaine-sculpture du carrefour de Villereuse  [Monuments et musées]  ← OpenStreetMap → Wikidata Q98553909 → image
-   ✗ fontaine  [Monuments et musées]
-   ✓ Jet d'eau de Genève  [Monuments et musées]  ← Wikipédia (fr) « Jet d'eau de Genève » → photo principale
-   ✓ fontaine de la place des Florentins  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98539554 → image
-   ✓ fontaine du Jardin Anglais  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98539556 → image
-   ✓ fontaine du Collège Calvin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q98554509 → image
-   ✓ fontaine de la place Métropole  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98539543 → image
-   ✓ fontaine de la place Edouard-Claparède  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98554333 → image
-   ✗ fontaine de la Place du Port  [Places et lieux emblématiques]
-   ✓ fontaine du Port  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700521 → image
-   ✓ Water Ring  [Monuments et musées]  ← OpenStreetMap → Wikidata Q98554792 → image
-   ✓ fontaine de Longemalle  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700431 → image
-   ✓ fontaine de la place Longemalle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98555023 → image
-   ✓ fontaine du Bourg-de-Four  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700477 → image
-   ✗ cadeau de la ville de vienne  [Monuments et musées]
-   ✓ fontaine de la place du Perron  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98554897 → image
-   ✓ fontaine du Puits-Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700535 → image
-   ✓ fontaine du Molard  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700507 → image
-   ✓ fontaine de la place du Molard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98555016 → image
-   ✓ Fointaine-sculpture d'Antinio Ghezzi  [Monuments et musées]  ← OpenStreetMap → Wikidata Q98538985 → image
-   ✓ fontaine de la place de la Fusterie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98539252 → image
-   ✓ fontaine de la place Dorcière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q29700460 → image
-   ✓ fontaine de la Fusterie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700414 → image
-   ✓ fontaine de la place de la Petite-Fusterie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98539256 → image
-   ✓ fontaine du Grand-Mézel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700492 → image
-   ✓ fontaine de la Rue Butini  [Monuments et musées]  ← OpenStreetMap → Wikidata Q123975481 → image
-   ✓ fontaine à écoulement continu du parc Mon repos  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98538895 → image
-   ✓ fontaine Chevelu  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700399 → image
-   ✓ Foutaine bassins du parc Mon repos  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98538857 → image
-   ✗ fontaine de l'enfant à la tortue  [Monuments et musées]
-   ✓ fontaine de l'Escalade  [Monuments et musées]  ← OpenStreetMap → Wikidata Q98539259 → image
-   ✓ fontaine de la Place Saint-Gervais  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98496443 → image
-   ✓ fontaine de Saint-Gervais  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29700449 → image
-   ✓ fontaine de la place Hollande  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98539391 → image
-   ✓ fontaine de la place du Cirque  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98553960 → image
-   ✓ fontaine de la Place Cornavin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98520273 → image
-   ✓ fontaine de la Place des Vingt-deux-Cantons  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q98520265 → image
-   ✓ fontaine Place d'Armes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q123859746 → image
-   ✓ fontaine du Parc des Cropettes  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98520325 → image
-   ✓ fontaine des tours  [Monuments et musées]  ← Catégorie Commons « Fontaine des tours de Carouge »
-   ✓ cathédrale Saint-Pierre de Genève  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Pierre de Genève » → photo principale
-   ✓ Cave médiévale du Château La Tour de Marignan  [Monuments et musées]  ← Wikipédia (fr) « Château de la Tour de Marignan » → photo principale
-   ✗ Théâtre du Guidou  [Monuments et musées]
-   ✗ L'Abbaye du Petit-Lieu  [Monuments et musées]
-   ✗ Église Saint Pierre  [Monuments et musées]
-   ✗ Les Ecuries du Manoir  [Monuments et musées]
-   ✗ Église Saint-Nicolas  [Monuments et musées]
-   ✓ Le Plain Château  [Monuments et musées]  ← Catégorie Commons « Buildings in La Roche-sur-Foron » (fichier au nom du lieu)
-   ✗ Eglise Saint Étienne  [Monuments et musées]
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre de Messery » (commune : Messery)
-   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Georges de Veigy-Foncenex » → photo principale
-   ✓ Château de Buffavent  [Monuments et musées]  ← Wikipédia (fr) « Château de Buffavent (Haute-Savoie) » → photo principale
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne de Ballaison » → photo principale
-   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Monument historique PA74000029 (base Mérimée) → photo libre de Commons
-   ✗ Château Bleu - Espace bien-être  [Monuments et musées]
-   ✗ Château Bleu - Espace aquatique  [Monuments et musées]
-   ✓ Château de Thénières  [Monuments et musées]  ← Wikipédia (fr) « Château de Thénières » → photo principale
-   ✓ Eglise Saint-Loup  [Monuments et musées]  ← Catégorie Commons « Douvaine » (fichier au nom du lieu)
-   ✗ Église Saint-Joseph  [Monuments et musées]
-   ✗ Musée Départemental des Sapeurs-Pompiers de Haute-Savoie  [Monuments et musées]
-   ✗ Musée Philippe Piccot  [Monuments et musées]
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne de Cervens » → photo principale
-   ✓ Église Saint-Pierre de Bossey  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41800302 → image
-   ✓ Eglise Saint Pierre/Saint Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Bons-en-Chablais » → photo principale
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Nernier » → photo principale
-   ✓ Eglise Saint-Maurice d'Onnion  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice d'Onnion » → photo principale
-   ✓ Eglise Saint Maurice  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Sciez » → photo principale
-   ✓ Eglise Saint-Etienne à Bogève  [Monuments et musées]  ← Catégorie Commons « Église Saint-Étienne de Bogève »
-   ✓ Église Saint André  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André d'Annemasse » → photo principale
-   ✗ Palais de Justice  [Monuments et musées]
-   ✗ Musée des Granges de Servette  [Monuments et musées]
-   ✓ Eglise Saint-Georges et la Tour Carrée  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Georges de Saint-Jeoire-en-Faucigny » → photo principale
-   ✗ Église Saint Martin  [Monuments et musées]
-   ✓ Château de La Rochette  [Monuments et musées]  ← Monument historique PA00118405 (base Mérimée) → photo libre de Commons
-   ✓ Moulin du Châtelet  [Monuments et musées]  ← Catégorie Commons « Buildings in Cornier » (fichier au nom du lieu)
-   ✓ Château Rouge  [Monuments et musées]  ← Catégorie Commons « Buildings in Annemasse » (fichier au nom du lieu)
-   ✓ Eglise Sainte Anne  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Anne de Chens-sur-Léman » → photo principale
-   ✗ Musée des ailes anciennes  [Monuments et musées]
-   ✗ Le Musée Paysan, un site de PAYSALP Culture & Patrimoine  [Monuments et musées]
-   ✓ Église Saint Mammès  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Mammès de Ville-la-Grand » → photo principale
-   ✗ Musée d'art et de folklore régional (Muséâm)  [Monuments et musées]
-   ✗ Eglise Saint-Affre  [Monuments et musées]
-   ✗ Parcours d'interprétation ludique du château - Balade à pieds  [Monuments et musées]
-   ✗ Moulin de Carra  [Monuments et musées]
-   ✗ Parcours patrimoine : Se promener à Andilly  [Monuments et musées]
-   ✓ Église de Saint-Blaise  [Monuments et musées]  ← Catégorie Commons « Saint-Blaise (Haute-Savoie) » (fichier au nom du lieu)
-   ✓ Église Menthonnex-en-Bornes  [Monuments et musées]  ← Wikidata Q38657835 (à 10 m) → image
-   ✓ Église Le Sappey  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Consorce du Sappey » → photo principale
-   ✓ Église Vovray-en-Bornes  [Monuments et musées]  ← Wikidata Q38485162 (à 4 m) → image
-   ✓ Eglise Notre-Dame et Saint-André  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-et-Saint-André de Ferney-Voltaire » → photo principale
-   ✓ Château de Voltaire  [Monuments et musées]  ← Monument historique MDI151 (base Mérimée) → photo libre de Commons
-   ✗ Parcours sportif et espace fitness du château  [Monuments et musées]
-   ✓ Eglise Saint-Pierre de Pouilly  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306190 → image
-   ✗ Ciné-Château  [Monuments et musées]
-   ✓ Le château de Faucigny  [Monuments et musées]  ← Wikipédia (fr) « Château de Faucigny » → photo principale
-   ✓ Château d'Etrembières  [Monuments et musées]  ← Wikipédia (fr) « Château d'Étrembières » → photo principale
-   ✓ Château comtal  [Monuments et musées]  ← Wikimedia Commons (photo à 9 m, nom vérifié)
-   ✓ Eglise Saint François de Sales  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-François-de-Sales d'Ambilly » → photo principale
-   ✗ Le Prieuré de Peillonnex, un site de PAYSALP Culture & Patrimoine  [Monuments et musées]
-   ✗ Eglise Saint-Pancrace et Saint-Sébastien  [Monuments et musées]
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Saint-Jean-de-Tholome » → photo principale
-   ✗ Eglise Saint-françois-de-Sales  [Monuments et musées]
-   ✗ Cimes et Patrimoine  [Monuments et musées]
-   ✓ Eglise Saint-Laurent  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38655942 → image
-   ✗ Balade pédestre - La Chapelle du Calvaire  [Monuments et musées]
-   ✓ Eglise Saint-Maurice de Marcellaz  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Marcellaz » → photo principale
-   ✓ La Chapelle de Prévières  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-François-de-Sales de Prévières » (commune : Ville-en-Sallaz)
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de La Tour » → photo principale
-   ✗ Manoir des livres  [Monuments et musées]
-   ✓ Jeu de piste 8 ans - Le Château de Bonneville  [Monuments et musées]  ← Wikipédia (fr) « Château de Bonneville (Haute-Savoie) » → photo principale
-   ✗ Eglise et clocher de Vers  [Monuments et musées]
-   ✗ Eglise paroissiale  [Monuments et musées]
-   ✗ Théatre Michel Servet  [Monuments et musées]
-   ✓ Église de Feigères  [Monuments et musées]  ← Wikidata Q119309227 (à 28 m) → image
-   ✓ Chapelle Notre Dame de la Salette  [Monuments et musées]  ← Catégorie Commons « Chapelle Notre-Dame-de-la-Salette de Feigères » (commune : Feigères (Haute-Savoie))
-   ✓ Eglise St-Etienne de Beaumont  [Monuments et musées]  ← Wikidata Q38567944 (à 21 m) → image
-   ✗ Chapelle Notre Dame de la Paix de Verrières  [Monuments et musées]
-   ✓ Église de Neydens  [Monuments et musées]  ← Wikidata Q136066923 (à 22 m) → image
-   ✓ Eglise de Viry  [Monuments et musées]  ← Wikidata Q41800388 (à 26 m) → image
-   ✓ Eglise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-François-de-Sales d'Habère-Poche » → photo principale
-   ✓ Ruines du château d'Habère-Lullin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre d'Habère-Lullin » → photo principale
-   ✓ Eglise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre d'Habère-Lullin » → photo principale
-   ✗ Parcours patrimoine : Sur les traces des graniteurs du Mont Sion  [Nature, parcs et points de vue]
-   ✓ Eglise Saint Denis  [Monuments et musées]  ← Catégorie Commons « Église Saint-Denis de Cessy »
-   ✗ Sentier patrimoine entre nature et Culture  [Nature, parcs et points de vue]
-   ✗ Sentier patrimoine : entre Histoire et Architecture  [Nature, parcs et points de vue]
-   ✓ Eglise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Boëge » → photo principale
-   ✗ Villa du Parc, centre d'art contemporain  [Nature, parcs et points de vue]
+Lons-le-Saunier : 44 lieux touristiques avec vraie photo / 52 sans (sur 96)
+   · Nature, parcs et points de vue : 7 avec vraie photo / 15 sans
+   · Monuments et musées : 37 avec vraie photo / 37 sans
+   ✗ jardin du lycée Sainte-Marie  [Nature, parcs et points de vue]
+   ✗ jardin des Sœurs hospitalières  [Nature, parcs et points de vue]
+   ✗ jardin des Sœurs franciscaines de l'Immaculée Conception  [Nature, parcs et points de vue]
+   ✗ jardin des Petites Sœurs des Pauvres  [Nature, parcs et points de vue]
+   ✗ parc des Bains  [Nature, parcs et points de vue]
+   ✗ plateau de Montciel  [Nature, parcs et points de vue]
+   ✓ fontaine aux Dauphins  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22953103 → image
+   ✓ fontaine aux dauphins de Conliège  [Monuments et musées]  ← Wikipédia (fr) « Fontaine aux dauphins de Conliège » → photo principale
+   ✗ fontaine de Baume-les-Messieurs  [Monuments et musées]
+   ✗ La Porterie du Château  [Monuments et musées]
+   ✓ Château d'Arlay  [Monuments et musées]  ← Catégorie Commons « Château d'Arlay » (commune : Arlay (commune déléguée))
+   ✓ Domaine du Château d'Arlay  [Monuments et musées]  ← Wikimedia Commons (photo à 208 m, nom vérifié)
+   ✓ Abbaye impériale de Baume-les-Messieurs  [Monuments et musées]  ← Wikipédia (fr) « Baume-les-Messieurs » → photo principale
+   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Lons-le-Saunier » → photo principale
+   ✗ Le Moulin de Rochelle  [Monuments et musées]
+   ✓ Eglise Saint Aignan de Ruffey sur Seille  [Monuments et musées]  ← Monument historique PA00102009 (base Mérimée) → photo libre de Commons
+   ✗ Château de l'Etoile  [Monuments et musées]
+   ✗ Le petit cocon de Château  [Monuments et musées]
+   ✗ Domaine du moulin de Jeanne  [Monuments et musées]
+   ✗ Appartement - Moulin de Nilly  [Monuments et musées]
+   ✗ Ô berges de l'Abbaye  [Monuments et musées]
+   ✓ Domaine du Lynx - Studio "Grotte"  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Domaine du Lynx - Studio "Grotte" » à 0 m (OFFICE DE TOURISME DE LONS LE SAUNIER ET SA REGION)
+   ✗ Le Moulin de la Forge  [Monuments et musées]
+   ✗ Château Gréa  [Monuments et musées]
+   ✗ Château Gréa  [Monuments et musées]
+   ✗ Le moulin de la source  [Monuments et musées]
+   ✗ Le gîte des Grottes  [Monuments et musées]
+   ✗ Des Moulins  [Monuments et musées]
+   ✗ Le Moulin de la Croix  [Monuments et musées]
+   ✓ Église des Cordeliers  [Monuments et musées]  ← Monument historique PA00101943 (base Mérimée) → photo libre de Commons
+   ✗ Château du Pin  [Monuments et musées]
+   ✓ Musée des maquettes  [Monuments et musées]  ← Wikimedia Commons (photo à 52 m, nom vérifié)
+   ✓ Théâtre  [Monuments et musées]  ← Monument historique PA00101944 (base Mérimée) → photo libre de Commons
+   ✗ Musée des salières  [Monuments et musées]
+   ✓ Église romane Saint Désiré  [Monuments et musées]  ← Monument historique PA00101890 (base Mérimée) → photo libre de Commons
+   ✗ Musée de véhicules anciens  [Monuments et musées]
+   ✓ Théâtre  [Monuments et musées]  ← Monument historique PA00101944 (base Mérimée) → photo libre de Commons
+   ✗ Gîte Château de Villeron  [Monuments et musées]
+   ✗ Vestiges du château de la Tour-du-Meix  [Monuments et musées]
+   ✓ Château de Montcony  [Monuments et musées]  ← Monument historique PA00125332 (base Mérimée) → photo libre de Commons
+   ✓ Château de Beaurepaire-en-Bresse  [Monuments et musées]  ← Wikidata Q60342359 (à 54 m) → image
+   ✗ La Forge du Moulin  [Monuments et musées]
+   ✗ Château Gréa  [Monuments et musées]
+   ✓ Chapelle Notre-Dame-du-Chêne  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre-Dame-du-Chêne » à 0 m (OFFICE DE TOURISME PORTE DU JURA)
+   ✓ Eglise de Saint-Laurent-la-Roche  [Monuments et musées]  ← Monument historique PA00102018 (base Mérimée) → photo libre de Commons
+   ✗ L'Annexe du Château  [Monuments et musées]
+   ✗ La Conciergerie du Château  [Monuments et musées]
+   ✓ Le  Château  [Monuments et musées]  ← Wikidata Q22953097 (à 24 m) → image
+   ✓ Église Saint-Julien  [Monuments et musées]  ← Wikidata Q38647314 (à 10 m) → image
+   ✓ Église de Sainte-Agnès  [Monuments et musées]  ← Wikipédia (fr) « Sainte-Agnès (Jura) » → photo principale
+   ✗ Musée de la mode du 18ème 19ème siècle  [Monuments et musées]
+   ✗ Le Rempart  [Monuments et musées]
+   ✗ Château  [Monuments et musées]
+   ✓ Vestiges du château de Beaufort  [Monuments et musées]  ← DATAtourisme : fiche « Vestiges du château de Beaufort » à 0 m (OFFICE DE TOURISME PORTE DU JURA)
+   ✓ Château de Frontenay  [Monuments et musées]  ← Monument historique PA00102092 (base Mérimée) → photo libre de Commons
+   ✗ Appartement - La vie de château  [Monuments et musées]
+   ✗ Musée Bourdy  [Monuments et musées]
+   ✗ Gîte 2 - Château de Feschaux  [Monuments et musées]
+   ✗ Gîte 3 - Château de Feschaux  [Monuments et musées]
+   ✗ Le moulin de Marcelot  [Monuments et musées]
+   ✗ Château Guinand  [Monuments et musées]
+   ✓ Eglise Saint-Cloud  [Monuments et musées]  ← Monument historique PA00135335 (base Mérimée) → photo libre de Commons
+   ✗ Belvédère "La Madone"  [Nature, parcs et points de vue]
+   ✓ Église de Vincelles  [Monuments et musées]  ← Wikidata Q60384194 (à 8 m) → image
+   ✓ Église de Rosay  [Monuments et musées]  ← Wikidata Q41765910 (à 6 m) → image
+   ✓ Eglise Notre Dame de Bletterans  [Monuments et musées]  ← Wikidata Q119302342 (à 21 m) → image
+   ✓ Eglise Notre-Dame de Conliège  [Monuments et musées]  ← Wikipédia (fr) « Église de l'Assomption de Conliège » → photo principale
+   ✓ Belvédère de Lavigny  [Nature, parcs et points de vue]  ← Wikidata Q58874319 (à 4 m) → image
+   ✓ Belvédère à Granges-sur-Baume  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 38 m, nom vérifié)
+   ✗ Belvédère des Roches  [Nature, parcs et points de vue]
+   ✓ Belvédère du Château de Mirebel  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Mirebel » → photo principale
+   ✗ Belvédère des 2 chaumois  [Nature, parcs et points de vue]
+   ✗ Belvédère de la Croix de Beaumont  [Nature, parcs et points de vue]
+   ✗ Belvédère Saint-Jean  [Nature, parcs et points de vue]
+   ✓ Château de quintigny  [Monuments et musées]  ← Wikipédia (fr) « Quintigny » → photo principale
+   ✓ Eglise Saint Laurent de Bréry  [Monuments et musées]  ← Wikidata Q38654391 (à 5 m) → image
+   ✗ Belvédère des Roches à Crancot  [Nature, parcs et points de vue]
+   ✗ Belvédère du Cirque  [Nature, parcs et points de vue]
+   ✓ Belvédère du Château d'Arlay  [Nature, parcs et points de vue]  ← Catégorie Commons « Château d'Arlay » (commune : Arlay (commune déléguée))
+   ✓ Château de Mirebel  [Monuments et musées]  ← Catégorie Commons « Château de Mirebel » (commune : Mirebel)
+   ✓ Grottes de Baume-les-Messieurs  [Monuments et musées]  ← Wikidata Q94289016 (à 64 m) → image
+   ✓ Église de Saint-Nithier  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Nithier de Clairvaux-les-Lacs » → photo principale
+   ✓ Église saint-pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Château-Chalon » → photo principale
+   ✓ Belvédère de la rochette à château-chalon  [Nature, parcs et points de vue]  ← Wikidata Q22996746 (à 29 m) → image
+   ✗ Église  [Monuments et musées]
+   ✓ Belvédère de l'ermitage  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Ermitage de Conliège » → photo principale
+   ✗ Belvédère du Chanelet  [Nature, parcs et points de vue]
+   ✓ Château de Rotalier  [Monuments et musées]  ← Catégorie Commons « Rotalier » (fichier au nom du lieu)
+   ✗ Ruines du château et des remparts  [Monuments et musées]
+   ✓ Eglise Notre Dame de l'Assomption d'Orgelet  [Monuments et musées]  ← Monument historique PA00101982 (base Mérimée) → photo libre de Commons
+   ✓ Les moulins de ladoye-sur-seille  [Monuments et musées]  ← Wikimedia Commons (photo à 81 m, nom vérifié)
+   ✓ Vestiges du château de Présilly  [Monuments et musées]  ← Monument historique PA00102003 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-André de Mirebel  [Monuments et musées]  ← Wikidata Q22953170 (à 35 m) → image
+   ✗ Chapelle des Templiers  [Monuments et musées]
+   ✗ Belvédère de Toulouse-le-Château  [Nature, parcs et points de vue]
+   ✗ Puits Salé  [Monuments et musées]
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Villa du Parc, centre d'art contemporain (liste du code, 46.1935,6.235)
+     ? Puits Salé (liste du code, 46.6748,5.5495)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   35 req · 4.4 s · max 60.0 s · 0 délais · 6 erreurs · 0 évitées
-   commons    473 req · 0.2 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        129 req · 0.4 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 44 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     232 req · 0.1 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 16.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       69 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 23.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    442 req · 0.2 s · max 2.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 44 req · 0.9 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        52 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     179 req · 0.2 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 17.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       12 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
    wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -244,6 +167,7 @@ Avancement (toutes les villes déjà passées) :
    Rouen : 101 lieux avec vraie photo (mise à jour 2026-12-15)
    Agen : 67 lieux avec vraie photo (mise à jour 2026-12-15)
    Annemasse : 129 lieux avec vraie photo (mise à jour 2026-12-15)
+   Lons-le-Saunier : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)

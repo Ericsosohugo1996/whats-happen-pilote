@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T08:07:51.592Z",
+ "genere": "2026-12-15T08:19:39.010Z",
  "ok": true,
  "total": {
-  "lieux": 12865,
+  "lieux": 12874,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 9184,
+  "dessin": 9193,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1914,23 +1914,23 @@
   },
   "lons": {
    "nom": "Lons-le-Saunier",
-   "lieux": 87,
-   "aControler": 0,
+   "lieux": 96,
+   "aControler": 44,
    "vraiePhoto": 26,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 26,
-   "dessin": 61,
+   "dessin": 70,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 71,
+     "lieux": 74,
      "vraiePhoto": 23,
-     "dessin": 48
+     "dessin": 51
     },
     "Nature, parcs et points de vue": {
-     "lieux": 16,
+     "lieux": 22,
      "vraiePhoto": 3,
-     "dessin": 13
+     "dessin": 19
     }
    }
   },
