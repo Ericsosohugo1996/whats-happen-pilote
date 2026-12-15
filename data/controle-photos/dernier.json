@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T14:11:17.058Z",
+ "genere": "2026-12-15T14:21:42.463Z",
  "ok": true,
  "total": {
-  "lieux": 13502,
+  "lieux": 13514,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9773,
+  "dessin": 9785,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2641,23 +2641,28 @@
   },
   "pau": {
    "nom": "Pau",
-   "lieux": 66,
-   "aControler": 0,
+   "lieux": 78,
+   "aControler": 67,
    "vraiePhoto": 21,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 21,
-   "dessin": 45,
+   "dessin": 57,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 62,
+     "lieux": 64,
      "vraiePhoto": 21,
-     "dessin": 41
+     "dessin": 43
     },
     "Nature, parcs et points de vue": {
-     "lieux": 4,
+     "lieux": 7,
      "vraiePhoto": 0,
-     "dessin": 4
+     "dessin": 7
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 7,
+     "vraiePhoto": 0,
+     "dessin": 7
     }
    }
   },

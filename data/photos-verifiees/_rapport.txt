@@ -1,107 +1,98 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 14:02 UTC
-Ce passage : 46 avec vraie photo / 26 sans (sur 72)
+Photos vérifiées des lieux touristiques — 2026-12-15 14:13 UTC
+Ce passage : 67 avec vraie photo / 11 sans (sur 78)
 
-Bastia : 46 lieux touristiques avec vraie photo / 26 sans (sur 72)
-   · Plages et baignade : 0 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
-   · Monuments et musées : 41 avec vraie photo / 24 sans
-   ✗ Banda Bianca  [Plages et baignade]
-   ✓ place Saint-Nicolas  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Nicolas (Bastia) » → photo principale
-   ✓ port de Bastia  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q34953565 → image
-   ✓ Vieux port de Bastia  [Places et lieux emblématiques]  ← Catégorie Commons « Old Port of Bastia »
-   ✗ jardin Flach  [Nature, parcs et points de vue]
-   ✓ fontaine du Cheval Rouge  [Monuments et musées]  ← Catégorie Commons « Fontaine du Cheval-Rouge (Bastia) »
-   ✓ Musée d'ethnographie de Bastia  [Monuments et musées]  ← OpenStreetMap → Wikidata Q23595341 → image
-   ✓ Palais des Gouverneurs  [Monuments et musées]  ← Wikipédia (fr) « Palais des Gouverneurs (Bastia) » → photo principale
-   ✓ Palais de Justice  [Monuments et musées]  ← Monument historique PA00099163 (base Mérimée) → photo libre de Commons
-   ✗ Château Cagninacci  [Monuments et musées]
-   ✓ Casabianca  [Monuments et musées]  ← Wikipédia (fr) « Casabianca (Q183) » → photo principale
-   ✗ Théâtre Municipal  [Monuments et musées]
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00099160 (base Mérimée) → photo libre de Commons
-   ✓ Pro-cathédrale Sainte-Marie de Bastia  [Monuments et musées]  ← Monument historique PA00099162 (base Mérimée) → photo libre de Commons
-   ✓ Notre-Dame de Lourdes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60385366 → image
-   ✓ Église Saint-Roch  [Monuments et musées]  ← Monument historique PA2B000007 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de l'Annonciade  [Monuments et musées]  ← OpenStreetMap → Wikidata Q113272688 → image
-   ✓ Église de la Conception  [Monuments et musées]  ← Wikipédia (fr) « Église de la Conception de Bastia » → photo principale
-   ✓ Vieux-Port de Bastia  [Places et lieux emblématiques]  ← Catégorie Commons « Old Port of Bastia »
-   ✓ Église Saint-Charles  [Monuments et musées]  ← Monument historique PA2B000006 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Antoine  [Monuments et musées]  ← OpenStreetMap → Wikidata Q113272722 → image
-   ✓ Église Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q106715328 → image
-   ✓ Église Sainte-Félicité Sainte-Lucie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38518576 → image
-   ✓ Chapelle Saint Pancrace  [Monuments et musées]  ← OpenStreetMap → Wikidata Q61776795 → image
-   ✓ Chapelle Notre-Dame de Monserato  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame de Monserratu » → photo principale
-   ✓ Église Saint-Étienne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22968826 → image
-   ✗ Église Sainte-Dévote  [Monuments et musées]
-   ✓ Chapelle Sant'Antone  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60365017 → image
-   ✓ Centre paroissial Notre-Dame des Victoires  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22996390 → image
-   ✓ Menhir U Nativu  [Monuments et musées]  ← OpenStreetMap → Wikidata Q55441104 → image
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q106613300 → image
-   ✓ Tour Génoise d'Erbalunga  [Monuments et musées]  ← Monument historique PA00135319 (base Mérimée) → photo libre de Commons
-   ✓ Tour de Miomo  [Monuments et musées]  ← Monument historique PA00099244 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Théophile  [Monuments et musées]
-   ✓ Jardin Romieu  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q56560172 → image
-   ✓ Église de l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60384082 → image
-   ✗ Villa Lota  [Monuments et musées]
-   ✓ Église Saint-Marcel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41754347 → image
-   ✗ Casa di è Scenze  [Monuments et musées]
-   ✗ Église de l'Annonciation  [Monuments et musées]
-   ✓ Chapelle Saint-Jean  [Monuments et musées]  ← Monument historique PA00099160 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22949957 → image
-   ✓ Chapelle Santa-Maria-Assunta  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22950139 → image
-   ✓ Chapelle Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00099160 (base Mérimée) → photo libre de Commons
-   ✗ Glacère Nivera Nova  [Monuments et musées]
-   ✗ Couvent San Bartulumeu  [Monuments et musées]
-   ✓ Église Saint-Côme et Saint-Damien  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41754384 → image
-   ✗ Le Petit Theatre de l'Opera  [Monuments et musées]
-   ✗ Église Saint-Érasme  [Monuments et musées]
-   ✓ Église paroissiale Santa Maria Assunta  [Monuments et musées]  ← Monument historique PA2B000026 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-André  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38413868 → image
-   ✓ Chapelle San-Quilico  [Monuments et musées]  ← Monument historique PA00099233 (base Mérimée) → photo libre de Commons
-   ✗ Église Santa Lucia  [Monuments et musées]
-   ✓ Teatru Sant’Anghjuli  [Monuments et musées]  ← Catégorie Commons « Buildings in Bastia » (fichier au nom du lieu)
-   ✗ Théâtre de plein air  [Monuments et musées]
-   ✓ Tour de Farinole  [Monuments et musées]  ← Monument historique PA00125391 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Césaire  [Monuments et musées]  ← Monument historique IA2B001467 (base Mérimée) → photo libre de Commons
-   ✗ Écomusée du Fortin  [Monuments et musées]
-   ✓ Monument de Napoléon 1er  [Monuments et musées]  ← Wikipédia (fr) « Statue de Napoleon Ier (Bastia) » → photo principale
-   ✗ Musée  [Monuments et musées]
-   ✗ Galerie d'art Noir et Blanc  [Monuments et musées]
-   ✗ Centre Culturel Una Volta  [Monuments et musées]
-   ✗ Atelier Dixbis  [Monuments et musées]
-   ✗ L'Arsenale  [Monuments et musées]
-   ✗ Tour de guet  [Monuments et musées]
-   ✗ Tour de la Vetrice  [Monuments et musées]
-   ✓ Théâtre de Verdure d'Erbalunga  [Monuments et musées]  ← Wikimedia Commons (photo à 37 m, nom vérifié)
-   ✓ Ancien couvent  [Monuments et musées]  ← Wikidata Q56189832 (à 18 m) → image
-   ✗ Tour  [Monuments et musées]
-   ✓ Monastère des Bénédictines d'Erbalonga  [Monuments et musées]  ← Wikidata Q38369304 (à 9 m) → image
-   ✗ Bocca di Santa Maria  [Monuments et musées]
-   ✗ Château de Biguglia  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Casa di è Scenze (OpenStreetMap seulement, 42.678805,9.439993)
-     ? Le Petit Theatre de l'Opera (OpenStreetMap seulement, 42.703465,9.450314)
-     ? Théâtre de plein air (OpenStreetMap seulement, 42.693633,9.451537)
-     ? Écomusée du Fortin (OpenStreetMap seulement, 42.641388,9.45126)
-     ? Musée (OpenStreetMap seulement, 42.739762,9.360652)
-     ? Galerie d'art Noir et Blanc (OpenStreetMap seulement, 42.6976,9.450585)
-     ? Centre Culturel Una Volta (OpenStreetMap seulement, 42.697591,9.448123)
-     ? Atelier Dixbis (OpenStreetMap seulement, 42.694712,9.448273)
-     ? L'Arsenale (OpenStreetMap seulement, 42.693082,9.450556)
-     ? Tour de guet (OpenStreetMap seulement, 42.693033,9.452992)
-     ? Tour de la Vetrice (OpenStreetMap seulement, 42.694552,9.429211)
-     ? Tour (OpenStreetMap seulement, 42.77948,9.459092)
-     ? Bocca di Santa Maria (OpenStreetMap seulement, 42.778118,9.415148)
-     ? Château de Biguglia (OpenStreetMap seulement, 42.626644,9.418327)
+Pau : 67 lieux touristiques avec vraie photo / 11 sans (sur 78)
+   · Places et lieux emblématiques : 6 avec vraie photo / 1 sans
+   · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
+   · Monuments et musées : 55 avec vraie photo / 9 sans
+   ✓ place Clémenceau  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Georges-Clemenceau (Pau) » → photo principale
+   ✓ place Reine-Marguerite  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Reine-Marguerite » → photo principale
+   ✓ place Royale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Royale (Pau) » → photo principale
+   ✓ place Gramont  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gramont » → photo principale
+   ✓ place d'Espagne  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97066194 → image
+   ✗ place de Verdun  [Places et lieux emblématiques]
+   ✓ place du Foirail  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Foirail (Pau) » → photo principale
+   ✓ parc Lawrence  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Lawrance » → photo principale
+   ✓ conservatoire des légumes anciens du Béarn  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Conservatoire des Légumes Anciens du Béarn » à 54 m (Tourisme Béarn - Pays Basque ADT64)
+   ✗ bois de Pau  [Nature, parcs et points de vue]
+   ✓ pont d'Assat  [Monuments et musées]  ← Wikipédia (fr) « Pont d'Assat » → photo principale
+   ✓ fontaine Alfred de Vigny  [Monuments et musées]  ← OpenStreetMap → Wikidata Q121019290 → image
+   ✓ Maison Laguilhon - Musée du Foie Gras  [Monuments et musées]  ← DATAtourisme : fiche « Maison Laguilhon - Musée du Foie Gras » à 0 m (Office de Tourisme Communautaire du Pays de Nay)
+   ✗ Château Lafitte  [Monuments et musées]
+   ✓ Château de Rousse  [Monuments et musées]  ← DATAtourisme : fiche « Château de Rousse » à 0 m (OT Pau)
+   ✓ Le Château de Coarraze  [Monuments et musées]  ← Monument historique PA00084381 (base Mérimée) → photo libre de Commons
+   ✓ Musée du Béret  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Béret » à 0 m (Office de Tourisme Communautaire du Pays de Nay)
+   ✓ Chapelle de Piétat  [Monuments et musées]  ← Monument historique IA64000604 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale  Notre Dame de l'Assomption de Lescar  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Assomption de Lescar » → photo principale
+   ✓ Eglise Sainte-Foy  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Foy de Morlaàs » → photo principale
+   ✓ Je découvre avec "Zoé la curieuse" l'église Sainte-Foy de Morlaàs  [Monuments et musées]  ← Monument historique PA00084454 (base Mérimée) → photo libre de Commons
+   ✓ Jardins et dépendances du Château de Viven  [Monuments et musées]  ← Monument historique PA00084548 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Girons et sa charpente  [Monuments et musées]  ← Monument historique PA00084450 (base Mérimée) → photo libre de Commons
+   ✗ Château de Cuqueron  [Monuments et musées]
+   ✓ Musée national et domaine du château de Pau  [Monuments et musées]  ← Monument historique JAR0000556 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Château » à 0 m (OT Pau)
+   ✓ Basse-Plante du Musée national et domaine du Château de Pau  [Monuments et musées]  ← DATAtourisme : fiche « Basse-Plante du Musée national et domaine du Château de Pau » à 0 m (OT Pau)
+   ✓ Jardins renaissance au Domaine national du Château de Pau  [Monuments et musées]  ← DATAtourisme : fiche « Jardins renaissance au Domaine national du Château de Pau » à 0 m (OT Pau)
+   ✗ Château Roquehort  [Monuments et musées]
+   ✗ Au Moulin 1771 n°5  [Monuments et musées]
+   ✗ Au Moulin 1771 n°2  [Monuments et musées]
+   ✗ Au Moulin 1771 n°3  [Monuments et musées]
+   ✓ Les remparts de la cité de Lescar  [Monuments et musées]  ← DATAtourisme : fiche « Les remparts de la cité de Lescar » à 0 m (OT Pau)
+   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Pau » → photo principale
+   ✓ Musée Bernadotte  [Monuments et musées]  ← Wikidata Q15952849 (à 5 m) → image
+   ✓ Appartement du Château  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du Château » à 0 m (Gites de France - CDT64)
+   ✓ Orgue de la Cathédrale de Lescar  [Monuments et musées]  ← Monument historique PA00084433 (base Mérimée) → photo libre de Commons
+   ✓ Mosaïque de la Cathédrale de Lescar  [Monuments et musées]  ← Monument historique PA00084433 (base Mérimée) → photo libre de Commons
+   ✓ Trésor de la Cathédrale de Lescar  [Monuments et musées]  ← Monument historique PA00084433 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Jacques  [Monuments et musées]  ← Monument historique PA64000081 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA64000107 (base Mérimée) → photo libre de Commons
+   ✓ Skate Park des remparts  [Monuments et musées]  ← DATAtourisme : fiche « Skate Park des remparts » à 0 m (OT Pau)
+   ✓ Parking des remparts  [Monuments et musées]  ← DATAtourisme : fiche « Parking des remparts » à 0 m (OT Pau)
+   ✓ Aire de jeux - Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Aire de jeux - Remparts » à 0 m (OT Pau)
+   ✓ Usine des Tramways - Archives et Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Usine des Tramways - Archives et Patrimoine » à 0 m (OT Pau)
+   ✓ Le Palais Beaumont - Centre de Congrès Historique de Pau Pyrénées  [Monuments et musées]  ← Wikipédia (fr) « Palais Beaumont » → photo principale
+   ✓ Musée de Lescar  [Monuments et musées]  ← Wikipédia (fr) « Diocèse de Lescar » → photo principale
+   ✓ Palais des Sports  [Monuments et musées]  ← DATAtourisme : fiche « Palais des Sports » à 0 m (OT Pau)
+   ✗ Au Moulin 1771  [Monuments et musées]
+   ✓ Chapelle Mémorial de l'Aviation  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Mémorial de l'Aviation » à 0 m (OT Pau)
+   ✓ Féérie Gourmande - Atelier et Musée des arts sucrés  [Monuments et musées]  ← DATAtourisme : fiche « Féérie Gourmande - Atelier et Musée des arts sucrés » à 0 m (Tourisme Béarn - Pays Basque ADT64)
+   ✓ Mini golf Le Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Mini golf Le Moulin » à 0 m (OT Pau)
+   ✓ SPL Le Palais Beaumont  [Monuments et musées]  ← Wikipédia (fr) « Palais Beaumont » → photo principale
+   ✓ Château de Franqueville  [Monuments et musées]  ← Wikidata Q78655322 (à 41 m) → image
+   ✓ Aire de pique nique - Château de Franqueville  [Monuments et musées]  ← DATAtourisme : fiche « Aire de jeux de Franqueville » à 0 m (OT Pau)
+   ✓ Domaine du château  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du château » à 0 m (Office de Tourisme Communautaire du Pays de Nay)
+   ✓ Moulin Saint Marty  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Saint Marty » à 0 m (Syndicat du tourisme Coteaux Béarn Madiran)
+   ✓ Aire de pique-nique du belvédère  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Aire de pique-nique du belvédère » à 0 m (Syndicat du tourisme Coteaux Béarn Madiran)
+   ✓ Aire de pique-nique remparts  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique remparts » à 0 m (OT Pau)
+   ✓ WonderHost château  [Monuments et musées]  ← DATAtourisme : fiche « WonderHost château » à 0 m (OT Pau)
+   ✓ Théâtre Alexis Peyret  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Alexis Peyret » à 0 m (Syndicat du tourisme Coteaux Béarn Madiran)
+   ✓ L'Art Scène théâtre  [Monuments et musées]  ← DATAtourisme : fiche « L'Art Scène théâtre » à 0 m (OT Pau)
+   ✓ Chapelle de la Persévérance  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de la Persévérance » à 0 m (OT Pau)
+   ✓ La Cave du Palais  [Monuments et musées]  ← DATAtourisme : fiche « La Cave du Palais » à 0 m (OT Pau)
+   ✓ Chapelle de Rousse  [Monuments et musées]  ← Wikidata Q60337702 (à 9 m) → image
+   ✓ Table d'orientation du belvédère  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Table d'orientation du belvédère » à 0 m (Syndicat du tourisme Coteaux Béarn Madiran)
+   ✓ Idécycle - Location de vélos - Station Château Idron  [Monuments et musées]  ← DATAtourisme : fiche « Idécycle - Location de vélos - Station Château Idron » à 0 m (OT Pau)
+   ✓ Toilettes Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA64000107 (base Mérimée) → photo libre de Commons
+   ✗ Le Moulin bouge  [Monuments et musées]
+   ✓ Toilettes Château de Pau  [Monuments et musées]  ← DATAtourisme : fiche « Toilettes Château de Pau » à 0 m (OT Pau)
+   ✓ Le quartier historique du château de Pau  [Monuments et musées]  ← DATAtourisme : fiche « Le quartier historique du château de Pau » à 0 m (OT Pau)
+   ✓ Église Saint-Joseph  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Joseph de Pau » → photo principale
+   ✓ Théâtre de Verdure  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Verdure » à 0 m (OT Pau)
+   ✓ Parc Naturel Urbain des Rives du Gave  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc Naturel Urbain des Rives du Gave » à 0 m (OT Pau)
+   ✗ Eglise Saint Pierre  [Monuments et musées]
+   ✓ Eglise saint Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Sévignacq » → photo principale
+   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikidata Q38653303 (à 49 m) → image
+   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikidata Q41794151 (à 21 m) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
    overpass   11 req · 16.7 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    235 req · 0.2 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
-   pop        31 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 16.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     97 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       10 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   commons    129 req · 0.4 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 28.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 38 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        44 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     116 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       19 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -178,6 +169,7 @@ Avancement (toutes les villes déjà passées) :
    Orléans : 89 lieux avec vraie photo (mise à jour 2026-12-15)
    Mende : 63 lieux avec vraie photo (mise à jour 2026-12-15)
    Bastia : 46 lieux avec vraie photo (mise à jour 2026-12-15)
+   Pau : 67 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
