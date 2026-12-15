@@ -1,154 +1,216 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 05:04 UTC
-Ce passage : 92 avec vraie photo / 37 sans (sur 129)
+Photos vérifiées des lieux touristiques — 2026-12-15 05:17 UTC
+Ce passage : 158 avec vraie photo / 31 sans (sur 189)
 
-Montpellier : 92 lieux touristiques avec vraie photo / 37 sans (sur 129)
-   · Places et lieux emblématiques : 27 avec vraie photo / 6 sans
-   · Nature, parcs et points de vue : 7 avec vraie photo / 0 sans
-   · Monuments et musées : 58 avec vraie photo / 31 sans
-   ✓ place des Martyrs-de-la-Résistance  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Martyrs-de-la-Résistance (Montpellier) » → photo principale
-   ✗ place Chabaneau  [Places et lieux emblématiques]
-   ✓ place Castellane  [Places et lieux emblématiques]  ← Catégorie Commons « Place Castellane (Montpellier) »
-   ✓ place du Marché-aux-Fleurs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Marché-aux-Fleurs » → photo principale
-   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Jaurès (Montpellier) » → photo principale
-   ✓ place du Petit-Scel  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
-   ✓ place de la Canourgue  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Canourgue » → photo principale
-   ✓ rue de l'Huile  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58322095 → image
-   ✓ square Saint-Roch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58151769 → image
-   ✓ plan de l'Université  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
-   ✓ place Saint-Roch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57329146 → image
-   ✓ place Saint-Côme  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57840803 → image
-   ✓ Plan-de-l'Olivier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Plan-de-l'Olivier » → photo principale
-   ✓ esplanade Charles-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Esplanade Charles-de-Gaulle (Montpellier) » → photo principale
-   ✗ place d'Aviler  [Places et lieux emblématiques]
-   ✓ place Giral  [Places et lieux emblématiques]  ← Catégorie Commons « Place Giral (Montpellier) »
-   ✓ place Édouard-Adam  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58063310 → image
-   ✓ place Alexandre-Laissac  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58649401 → image
-   ✓ place Albert-Ier  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 20 m, nom vérifié)
-   ✓ place Auguste Gibert  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58655220 → image
-   ✗ plan Cabanes  [Places et lieux emblématiques]
-   ✗ Place Max-Rouquette  [Places et lieux emblématiques]
-   ✓ place Paul-Bec  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57957909 → image
-   ✓ place François-Jaumes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58055268 → image
-   ✓ place du Nombre d'Or  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57949330 → image
-   ✗ place Henri-Krasucki  [Places et lieux emblématiques]
-   ✓ place du Millénaire  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57951019 → image
-   ✓ place Zeus  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57951499 → image
-   ✓ place de Thessalie  [Places et lieux emblématiques]  ← Catégorie Commons « Place de Thessalie (Montpellier) »
-   ✓ place Dionysos  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57953326 → image
-   ✓ place de la Révolution Française  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58030906 → image
-   ✗ place Flandres-Dunkerque  [Places et lieux emblématiques]
-   ✓ jardin de la Reine  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22976829 → image
-   ✓ parc d'Arménie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc d'Arménie (Montpellier) » → photo principale
-   ✓ parc de La Lironde  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q67604094 → image
-   ✓ parc et jardin du château de Flaugergues  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 252 m, nom vérifié)
-   ✓ parc et jardin de Verchant  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q141742709 → image
-   ✓ parc et jardin de l'Engarran  [Nature, parcs et points de vue]  ← Catégorie Commons « Château des évêques de Montpellier » (fichier au nom du lieu)
-   ✗ Pont Raymond-Chauliac  [Monuments et musées]
-   ✓ pont André-Lévy  [Monuments et musées]  ← Wikipédia (fr) « Pont André-Lévy » → photo principale
-   ✓ pont de Villeneuve  [Monuments et musées]  ← Catégorie Commons « Pont de Villeneuve »
-   ✓ fontaine de la Préfecture  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22953920 → image
-   ✓ fontaine des Licornes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22953919 → image
-   ✓ fontaine des Trois Grâces  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Trois Grâces (Montpellier) » → photo principale
-   ✓ fontaine de l’Enfant à la rame  [Monuments et musées]  ← OpenStreetMap → Wikidata Q106946927 → image
-   ✓ fontaine des Trois Éphèbes  [Monuments et musées]  ← Catégorie Commons « Fontaine des Trois Éphèbes (Montpellier) »
-   ✗ Chateau de Flaugergues Visites  [Monuments et musées]
-   ✗ Chateau de Flaugergues / Domaine Viticole  [Monuments et musées]
-   ✗ Château de Flaugergues  [Monuments et musées]
-   ✓ Jardins du Chateau de Flaugergues  [Monuments et musées]  ← Monument historique PA00103525 (base Mérimée) → photo libre de Commons
-   ✓ Chateau de Fourques  [Monuments et musées]  ← Wikipédia (fr) « Château de Fourques (Hérault) » → photo principale
-   ✓ Cathedrale Saint Pierre de Maguelone  [Monuments et musées]  ← Monument historique PA00103757 (base Mérimée) → photo libre de Commons
-   ✓ Château Montel  [Monuments et musées]  ← DATAtourisme : fiche « Château Montel » à 0 m (Office de Tourisme du Grand Pic Saint Loup)
-   ✓ Remparts de Cuculles  [Monuments et musées]  ← Monument historique PA00103696 (base Mérimée) → photo libre de Commons
-   ✓ Chateau Bas d'Aumelas  [Monuments et musées]  ← Catégorie Commons « Château d'Aumelas » (commune : Aumelas)
-   ✗ Musée Archéologique Paul Soyris  [Monuments et musées]
-   ✓ Cathedrale Saint-Pierre  [Monuments et musées]  ← Monument historique PA00103522 (base Mérimée) → photo libre de Commons
-   ✓ Musee Fabre de Montpellier Méditerranée Métropole  [Monuments et musées]  ← Wikipédia (fr) « Musée Fabre » → photo principale
-   ✗ Château La Roque  [Monuments et musées]
-   ✓ Château Montel  [Monuments et musées]  ← DATAtourisme : fiche « Château Montel » à 0 m (Office de Tourisme du Grand Pic Saint Loup)
-   ✓ L'écomusée du Château Montel  [Monuments et musées]  ← DATAtourisme : fiche « L'écomusée du Château Montel » à 0 m (Office de Tourisme du Grand Pic Saint Loup)
-   ✗ Musée Albert Dubout  [Monuments et musées]
-   ✗ Musée de la Voiture Miniature et du Train (Mvt)  [Monuments et musées]
-   ✓ Chateau de l'Engarran  [Monuments et musées]  ← Monument historique PA00103474 (base Mérimée) → photo libre de Commons
-   ✓ Domaine - Château de l'Engarran  [Monuments et musées]  ← Monument historique PA00103474 (base Mérimée) → photo libre de Commons
-   ✓ Musee des Moulages  [Monuments et musées]  ← Wikipédia (fr) « Musée des Moulages (Montpellier) » → photo principale
-   ✓ Château des Evêques (Dit Château de Lavérune)  [Monuments et musées]  ← Wikipédia (fr) « Château des évêques de Montpellier » → photo principale
-   ✗ Théâtre Beaux Arts Tabard  [Monuments et musées]
-   ✓ Pharmacie et Chapelle de la Miséricorde  [Monuments et musées]  ← DATAtourisme : fiche « PHARMACIE ET CHAPELLE DE LA MISÉRICORDE » à 0 m (34 - OT MONTPELLIER)
-   ✓ Château de Castries  [Monuments et musées]  ← Monument historique PA00103410 (base Mérimée) → photo libre de Commons
-   ✓ Musée Hofer-Bury  [Monuments et musées]  ← DATAtourisme : fiche « MUSÉE HOFER-BURY » à 0 m (34 - OT MONTPELLIER)
-   ✓ Théâtre des 13 Vents - Centre Dramatique National Montpellier  [Monuments et musées]  ← Wikipédia (fr) « Théâtre des Treize Vents » → photo principale
-   ✓ Site Archeologique Lattara - Musee Henri Prades  [Monuments et musées]  ← Wikidata Q3329411 (à 35 m) → image
-   ✗ Musée d’Art Brut / Montpellier  [Monuments et musées]
-   ✓ Parc du Chateau de Castries  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Castries » → photo principale
-   ✓ Site naturel protégé du Méjean - Maison de la Nature  [Monuments et musées]  ← DATAtourisme : fiche « Site naturel protégé du Méjean - Maison de la Nature » à 0 m (34 - OT MONTPELLIER)
-   ✓ Le Site Naturel Protégé des Salines de Villeneuve  [Monuments et musées]  ← Wikimedia Commons (photo à 85 m, nom vérifié)
-   ✓ Musee Saharien  [Monuments et musées]  ← DATAtourisme : fiche « MUSEE SAHARIEN » à 0 m (34 - OT MONTPELLIER)
-   ✗ Agora-Salle de Spectacle  [Monuments et musées]
-   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← Wikimedia Commons (photo à 24 m, nom vérifié)
-   ✗ Théâtre le Point Comédie  [Monuments et musées]
-   ✓ Chateau de Rieucoulon  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU DE RIEUCOULON » à 0 m (34 - OT MONTPELLIER)
-   ✗ Théâtre de la Plume  [Monuments et musées]
-   ✗ Théâtre la Vista - la Chapelle  [Monuments et musées]
-   ✓ Château de la Piscine  [Monuments et musées]  ← Wikipédia (fr) « Château de la Piscine » → photo principale
-   ✓ Chateau d'O  [Monuments et musées]  ← Monument historique PA00103529 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre la Comédie du Mas  [Monuments et musées]
-   ✓ Théâtre Odeon Montpellier  [Monuments et musées]  ← DATAtourisme : fiche « THÉÂTRE ODEON MONTPELLIER » à 0 m (34 - OT MONTPELLIER)
-   ✗ "A la Fortune du Pot"  [Monuments et musées]
-   ✗ Musée Art et Fécondité  [Monuments et musées]
-   ✓ Théâtre Bassaget  [Monuments et musées]  ← Catégorie Commons « Buildings in Mauguio » (fichier au nom du lieu)
-   ✓ Chateau de la Piscine  - Location de Salles  [Monuments et musées]  ← Monument historique PA00103524 (base Mérimée) → photo libre de Commons
-   ✓ Musee de la Resistance et de la Deportation  [Monuments et musées]  ← DATAtourisme : fiche « MUSEE DE LA RESISTANCE ET DE LA DEPORTATION » à 0 m (34 - OT MONTPELLIER)
-   ✓ Palais de Justice  [Monuments et musées]  ← Monument historique PA00132613 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Jean de Malte  [Monuments et musées]  ← Wikidata Q38386468 (à 3 m) → image
-   ✓ Archipropre Laverie du Théâtre Montpellier  [Monuments et musées]  ← DATAtourisme : fiche « ARCHIPROPRE LAVERIE DU THÉÂTRE MONTPELLIER » à 0 m (34 - OT MONTPELLIER)
-   ✗ Chapelle Notre-Dame de la Route  [Monuments et musées]
-   ✓ Château d'Assas  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martial d'Assas » → photo principale
-   ✗ Château des Mouchères  [Monuments et musées]
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Palavas-les-Flots » → photo principale
-   ✓ Le Hibou lecteur - Viols-le-Fort  [Monuments et musées]  ← DATAtourisme : fiche « Le Hibou lecteur - Viols-le-Fort » à 0 m (Office de Tourisme du Grand Pic Saint Loup)
-   ✗ Galerie d'Art Municipale Gustave Courbet  [Monuments et musées]
-   ✓ Musée Fougau  [Monuments et musées]  ← Wikidata Q105116745 (à 25 m) → image
-   ✗ Chateau Bas d'Aumelas -  Salle de Reception  [Monuments et musées]
-   ✓ Musee Atger  [Monuments et musées]  ← Wikidata Q34632397 (à 18 m) → image
-   ✗ Musee de la Pharmacie Albert Ciurana  [Monuments et musées]
-   ✓ Chateau de la Mogere  [Monuments et musées]  ← Monument historique PA00103527 (base Mérimée) → photo libre de Commons
-   ✗ Theatre de la Chocolaterie  [Monuments et musées]
-   ✓ Musee et Conservatoire d'Anatomie  [Monuments et musées]  ← Wikidata Q122874856 (à 24 m) → image
-   ✓ Domaine du Château de Bonnier de la Mosson  [Monuments et musées]  ← Monument historique PA00103528 (base Mérimée) → photo libre de Commons
-   ✗ Fort Boyard Aventures  [Monuments et musées]
-   ✓ Appartement Elisa - Mas du Château de la Piscine  [Monuments et musées]  ← Monument historique PA00103524 (base Mérimée) → photo libre de Commons
-   ✓ Appartement Prune - Mas du Château de la Piscine  [Monuments et musées]  ← Monument historique PA00103524 (base Mérimée) → photo libre de Commons
-   ✗ Chateau Sainte Colombe de B  [Monuments et musées]
-   ✓ Le Phare de la Méditerranée  [Monuments et musées]  ← Wikipédia (fr) « Phare de la Méditerranée » → photo principale
-   ✗ Théâtre de l’Étoile  [Monuments et musées]
-   ✗ Maison Tout Confort Située Entre Montpellier et la Mer  [Monuments et musées]
-   ✓ Musée Fabre  [Monuments et musées]  ← Wikipédia (fr) « Musée Fabre » → photo principale
-   ✓ Site archéologique de Lattara  [Monuments et musées]  ← Catégorie Commons « Site archéologique de Lattara » (commune : Lattes (Hérault))
-   ✓ Musée Atger  [Monuments et musées]  ← Wikidata Q34632397 (même nom, à 0.4 km du centre) → image
-   ✓ Musée des Arts Décoratifs Sabatier-d'Espeyran  [Monuments et musées]  ← Wikidata Q23639863 (même nom, à 0.3 km du centre) → image
-   ✓ Musée Fougau  [Monuments et musées]  ← Wikidata Q105116745 (même nom, à 0.1 km du centre) → image
-   ✗ Musée de la Pharmacie Albert-Ciurana  [Monuments et musées]
-   ✗ Musée d'Anatomie  [Monuments et musées]
-   ✗ Crypte Notre-Dame-des-Tables  [Monuments et musées]
-   ✓ Carré Sainte-Anne  [Monuments et musées]  ← Wikidata Q124718980 (même nom, à 0.2 km du centre) → image
-   ✓ Place de la Comédie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Comédie (Montpellier) » → photo principale
-   ✗ Arc de Triomphe  [Monuments et musées]
-   ✓ Promenade du Peyrou  [Monuments et musées]  ← Wikidata Q3407377 (même nom, à 0.5 km du centre) → image
+Nanterre : 158 lieux touristiques avec vraie photo / 31 sans (sur 189)
+   · Nature, parcs et points de vue : 10 avec vraie photo / 6 sans
+   · Places et lieux emblématiques : 78 avec vraie photo / 3 sans
+   · Monuments et musées : 70 avec vraie photo / 22 sans
+   ✗ lac inférieur  [Nature, parcs et points de vue]
+   ✓ Réservoirs de Passy  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoirs de Passy » → photo principale
+   ✗ réservoirs des Deux Portes et dépendances  [Nature, parcs et points de vue]
+   ✗ lac des Chanteraines  [Nature, parcs et points de vue]
+   ✓ réservoir de Grenelle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoir de Grenelle » → photo principale
+   ✓ lac des Hautes-Bornes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
+   ✓ réservoir de Montmartre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoirs de Montmartre » → photo principale
+   ✓ lac d'Enghien  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac d'Enghien » → photo principale
+   ✓ réservoir de Montsouris  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoir de Montsouris » → photo principale
+   ✓ place du 27 Mars 2002  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115798902 → image
+   ✗ place Jean-Baptiste-Plainchamp  [Places et lieux emblématiques]
+   ✓ place Gabriel-Péri  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gabriel-Péri (Nanterre) » → photo principale
+   ✓ place du Docteur-Pierre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799775 → image
+   ✓ place des Droits de l'Homme  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115798960 → image
+   ✓ place Federico-Fellini  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799265 → image
+   ✓ place de la Gare  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799355 → image
+   ✓ place du Castel Marly  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799549 → image
+   ✓ place des Belles Femmes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q142384574 → image
+   ✓ place Nathalie-Lemel  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799018 → image
+   ✓ place de la Chapelle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799594 → image
+   ✓ place du Maréchal-Foch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q86675923 → image
+   ✓ place Jean-Baptiste-Clément  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115798873 → image
+   ✓ place Marcel-Paul  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799613 → image
+   ✓ place Édouard-Mayer  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115798839 → image
+   ✓ place des Trois-Fontanot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799105 → image
+   ✓ place Nelson-Mandela  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Nelson-Mandela (Nanterre) » → photo principale
+   ✓ place Eugène-Pottier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799393 → image
+   ✓ place de la Colombe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799338 → image
+   ✓ place de la Boule  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Boule » → photo principale
+   ✓ place Pierre-Degeyter  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799766 → image
+   ✓ place des Papeteries  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122781379 → image
+   ✓ place François-Mitterrand  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799607 → image
+   ✓ place d'Alger  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135356614 → image
+   ✓ place du 25 Avril 1974  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135356637 → image
+   ✓ rond-point des Bergères  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Bergères » → photo principale
+   ✓ place des Groues  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135356609 → image
+   ✓ place de l'Ellipse  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799730 → image
+   ✓ place de l'Hémicycle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122789502 → image
+   ✓ place Ronde  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 48 m, nom vérifié)
+   ✓ place du Docteur-Jean-Bru  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260577 → image
+   ✓ place Germain Bardin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116271685 → image
+   ✓ place des Marées  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115826519 → image
+   ✓ place du Souvenir Français  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122477666 → image
+   ✓ place du Général-Leclerc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260447 → image
+   ✓ place des Très Bourgeois  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116271521 → image
+   ✓ place des Volontaires-Danois  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260071 → image
+   ✓ place Marcel Legras  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116271574 → image
+   ✓ place Marcel Noutary  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122477670 → image
+   ✓ place des Fauvelles  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115837519 → image
+   ✓ place Robert Schuman  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260114 → image
+   ✓ place des Merisiers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799880 → image
+   ✓ place du Dôme  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122781399 → image
+   ✓ place Raphaël  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q53865153 → image
+   ✓ place des Arts  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260785 → image
+   ✓ place des Degrés  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3390502 → image
+   ✓ place Louise Bourgeois  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135286778 → image
+   ✓ place Line Renaud  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260861 → image
+   ✓ place des Muguets  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115799229 → image
+   ✓ place du Ratrait  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116271479 → image
+   ✓ place du 19 Mars 1962  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122477665 → image
+   ✗ place du 8 Mai 1945  [Places et lieux emblématiques]
+   ✓ parvis de la Défense  [Places et lieux emblématiques]  ← Wikipédia (fr) « Parvis de la Défense » → photo principale
+   ✓ place des Champs Philippe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q114860954 → image
+   ✓ place de Maîtres Vignerons  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260229 → image
+   ✓ place Carpeaux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115826444 → image
+   ✓ place des Trois-Frères-Lebeuf  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q53865135 → image
+   ✓ place Samuel de Champlain  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115837523 → image
+   ✗ place du 11 Novembre 1918 et des Anciens Combattants  [Places et lieux emblématiques]
+   ✓ place Jean-Tranape  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116851268 → image
+   ✓ place Louis Renault  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260140 → image
+   ✓ jardins Boieldieu  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122789649 → image
+   ✓ place de la Défense  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q53865119 → image
+   ✓ place de l'Église  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260541 → image
+   ✓ place Olympe de Gouges  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125215265 → image
+   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260304 → image
+   ✓ place du Sud  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115826469 → image
+   ✓ place de la Coupole  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q53865182 → image
+   ✓ place Henri Regnault  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115837496 → image
+   ✓ place Simone-et-Antoine-Veil  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q86725055 → image
+   ✓ place de la Pyramide  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115826409 → image
+   ✓ place du 11 Novembre 1918  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q114860922 → image
+   ✓ place de la Tournelle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125340042 → image
+   ✓ place du Théâtre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115826516 → image
+   ✓ place Richelieu  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260115 → image
+   ✓ place de Bir-Hakeim  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122547722 → image
+   ✓ place de l'Europe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q116260511 → image
+   ✓ place des Corolles  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q53865129 → image
+   ✓ place Rhin et Danube  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q114860955 → image
+   ✓ place Basse  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122781400 → image
+   ✓ place de Belgique  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Belgique (La Garenne-Colombes) » → photo principale
+   ✓ Musée départemental Maurice Denis  [Monuments et musées]  ← Wikidata Q3330506 (à 68 m) → image
+   ✓ Château de Malmaison  [Monuments et musées]  ← Monument historique IA00064615 (base Mérimée) → photo libre de Commons
+   ✓ Musée Fournaise, Renoir : expérience immersive  [Monuments et musées]  ← Wikidata Q30356366 (à 7 m) → image
+   ✓ Château de Monte-Cristo  [Monuments et musées]  ← Monument historique MDI085 (base Mérimée) → photo libre de Commons
+   ✓ Musée départemental Albert Kahn  [Monuments et musées]  ← Monument historique PA92000023 (base Mérimée) → photo libre de Commons
+   ✓ Jardins du Musée départemental Albert-Kahn  [Monuments et musées]  ← Monument historique PA92000023 (base Mérimée) → photo libre de Commons
+   ✓ Château de Bois-Préau  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Bois-Préau » → photo principale
+   ✓ Musée d'Histoire Locale  [Monuments et musées]  ← Wikidata Q3329678 (à 15 m) → image
+   ✓ Le Moulin de Longchamp  [Monuments et musées]  ← Wikipédia (fr) « Hippodrome de Longchamp » → photo principale
+   ✓ Théâtre du Casino Barrière d’Enghien-les-Bains  [Monuments et musées]  ← Monument historique IA95000371 (base Mérimée) → photo libre de Commons
+   ✓ Musée Marmottan Monet  [Monuments et musées]  ← Wikidata Q1327886 (à 12 m) → image
+   ✓ Musée d'Archéologie nationale - Domaine national de Saint-Germain-en-Laye  [Monuments et musées]  ← Wikipédia (fr) « Gare de Saint-Germain-en-Laye » → photo principale
+   ✗ Musée national des châteaux de Malmaison & Bois-Préau  [Nature, parcs et points de vue]
+   ✓ Les Jardins du Château de Malmaison  [Monuments et musées]  ← Monument historique JAR0000227 (base Mérimée) → photo libre de Commons
+   ✓ Musée Tourgueniev  [Monuments et musées]  ← Wikipédia (fr) « Musée Ivan-Tourgueniev » → photo principale
+   ✓ Musée des années 30  [Monuments et musées]  ← Wikipédia (fr) « Musée des Années Trente » → photo principale
+   ✓ Musée départemental Albert-Kahn  [Monuments et musées]  ← Monument historique PA92000023 (base Mérimée) → photo libre de Commons
+   ✗ Église réformée d'Auteuil  [Monuments et musées]
+   ✓ Château de Maisons  [Monuments et musées]  ← Monument historique PA00087491 (base Mérimée) → photo libre de Commons
+   ✓ Château de Maisons à Maisons-Laffitte  [Monuments et musées]  ← Monument historique PA00087491 (base Mérimée) → photo libre de Commons
+   ✓ Musée départemental Maurice Denis  [Monuments et musées]  ← Wikidata Q3330506 (à 14 m) → image
+   ✓ Église Sainte-Jeanne-de-Chantal  [Monuments et musées]  ← Wikipédia (fr) « Jardin de l'Église-Sainte-Jeanne-de-Chantal » → photo principale
+   ✗ Théâtre de Verdure du Jardin Shakespeare  [Nature, parcs et points de vue]
+   ✓ Musée de la Contrefaçon  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Contrefaçon » → photo principale
+   ✓ Musée Fournaise  [Monuments et musées]  ← Wikidata Q30356366 (à 5 m) → image
+   ✓ Église Saint-François de Molitor  [Monuments et musées]  ← Catégorie Commons « Église Saint-François-de-Molitor »
+   ✓ Sèvres - Manufacture et musées nationaux  [Monuments et musées]  ← Wikidata Q653307 (à 43 m) → image
+   ✓ Stade Yves du Manoir  [Monuments et musées]  ← Wikimedia Commons (photo à 26 m, nom vérifié)
+   ✓ Château de Bagatelle  [Monuments et musées]  ← Monument historique PA00086708 (base Mérimée) → photo libre de Commons
+   ✓ Château de Monte-Cristo - Demeure et Parc d'Alexandre Dumas  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Monte-Cristo » → photo principale
+   ✓ Sèvres - Manufacture et musée nationaux : Cité de la céramique - Ouverture très limitée pendant les travaux  [Monuments et musées]  ← Wikidata Q767164 (à 11 m) → image
+   ✓ Musée Marmottan Monet  [Monuments et musées]  ← Wikidata Q1327886 (à 13 m) → image
+   ✓ Moulin de Sannois  [Monuments et musées]  ← Monument historique PA00080205 (base Mérimée) → photo libre de Commons
+   ✓ Musée Renault  [Monuments et musées]  ← Monument historique IA00119943 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre Saint-Paul  [Monuments et musées]  ← Wikidata Q29221364 (à 8 m) → image
+   ✗ Théâtre André Malraux  [Monuments et musées]
+   ✗ Le Château de Chine  [Monuments et musées]
+   ✗ Musée d'histoire  [Monuments et musées]
+   ✓ Château-Vieux de Saint-Germain-en-Laye  [Monuments et musées]  ← Monument historique PA00087611 (base Mérimée) → photo libre de Commons
+   ✓ Musée d'Archéologie nationale  [Monuments et musées]  ← Wikidata Q2342844 (à 66 m) → image
+   ✗ Musée Ducastel-Vera - Apothicairerie Royale  [Monuments et musées]
+   ✗ Musée Ducastel-Vera  [Monuments et musées]
+   ✗ Théâtre de Sartrouville et des Yvelines  [Monuments et musées]
+   ✓ Le Château de Vert-Mont  [Nature, parcs et points de vue]  ← Monument historique PA00133015 (base Mérimée) → photo libre de Commons
+   ✗ Rampe des Grottes  [Monuments et musées]
+   ✗ Théâtre Paul Eluard  [Monuments et musées]
+   ✓ Théâtre du Vésinet Alain Jonemann  [Monuments et musées]  ← Catégorie Commons « Buildings in Le Vésinet » (fichier au nom du lieu)
+   ✓ Musée municipal d'Art et d'Histoire  [Monuments et musées]  ← Wikipédia (fr) « Musée municipal d'Art et d'Histoire de Colombes » → photo principale
+   ✓ Eglise Sainte-Marguerite  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Marguerite du Vésinet » → photo principale
+   ✓ Musée-jardin Paul Landowski  [Nature, parcs et points de vue]  ← Catégorie Commons « Former workshop of Paul Landowski » (commune : Boulogne-Billancourt)
+   ✗ Château d'Hennemont  [Monuments et musées]
+   ✓ Cathédrale Sainte-Geneviève  [Monuments et musées]  ← Monument historique PA00088126 (base Mérimée) → photo libre de Commons
+   ✗ Piscine municipale Jean-Moulin  [Monuments et musées]
+   ✓ Théâtre Nanterre-Amandiers  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Nanterre-Amandiers » → photo principale
+   ✓ Le Palais de Port Marly  [Monuments et musées]  ← Wikipédia (fr) « Le Port-Marly » → photo principale
+   ✗ Le Phare Saint-Louis  [Monuments et musées]
+   ✓ Musée d'Histoire Urbaine et Sociale de Suresnes  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire urbaine et sociale de Suresnes » → photo principale
+   ✓ Château de la Petite Malmaison  [Monuments et musées]  ← Monument historique PJR92000512 (base Mérimée) → photo libre de Commons
+   ✓ Le Petit Théâtre de Rueil  [Monuments et musées]  ← Monument historique IA00064583 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre Alexandre Dumas  [Monuments et musées]  ← Wikidata Q63884328 (à 8 m) → image
+   ✓ Musée Roybet Fould  [Monuments et musées]  ← Monument historique IA00129904 (base Mérimée) → photo libre de Commons
+   ✓ Le Moulin de la Galette  [Monuments et musées]  ← Wikidata Q140130312 (à 17 m) → image
+   ✓ Château-Neuf de Saint-Germain  [Monuments et musées]  ← Catégorie Commons « Château Neuf de Saint-Germain-en-Laye »
+   ✓ Eglise Notre-Dame-des-Missions  [Monuments et musées]  ← Monument historique PA00079970 (base Mérimée) → photo libre de Commons
+   ✓ Musée Paul-Belmondo  [Monuments et musées]  ← Wikipédia (fr) « Musée Paul-Belmondo » → photo principale
+   ✓ Eglise Saint-Martin de Sartrouville  [Monuments et musées]  ← Monument historique PA00087647 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Wandrille  [Monuments et musées]  ← Monument historique PA00087562 (base Mérimée) → photo libre de Commons
+   ✗ Au Palais des Rizières  [Monuments et musées]
+   ✓ Musée des Avelines  [Monuments et musées]  ← Wikipédia (fr) « Musée des Avelines » → photo principale
+   ✓ Musée des Années 30  [Monuments et musées]  ← Wikipédia (fr) « Musée des Années Trente » → photo principale
+   ✓ Eglise Saint-Léonard  [Monuments et musées]  ← Monument historique IA00027776 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00087401 (base Mérimée) → photo libre de Commons
+   ✓ Fort de Cormeilles  [Monuments et musées]  ← Monument historique IA95000421 (base Mérimée) → photo libre de Commons
+   ✓ Ancienne Eglise  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de la Paix de Maisons-Laffitte » → photo principale
+   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Germain de Saint-Germain-en-Laye » → photo principale
+   ✗ Eglise Notre-Dame-de-la-Croix  [Monuments et musées]
+   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Carrières-sur-Seine » → photo principale
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique IA00064645 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Joseph  [Monuments et musées]  ← Monument historique IA95000186 (base Mérimée) → photo libre de Commons
+   ✓ Château de la Chesnaie  [Monuments et musées]  ← Catégorie Commons « Château de la Chesnaie (Eaubonne) » (commune : Eaubonne)
+   ✓ Stade Yves-du-Manoir  [Monuments et musées]  ← Wikimedia Commons (photo à 37 m, nom vérifié)
+   ✓ Château de la Muette  [Monuments et musées]  ← Wikipédia (fr) « Château de la Muette (Paris) » → photo principale
+   ✗ Galerie d'Art Carré d'Artistes  [Monuments et musées]
+   ✗ Le Moulin à Café  [Monuments et musées]
+   ✗ Appart'city Confort  [Monuments et musées]
+   ✗ Palais omnisporti Pierre Duprès  [Monuments et musées]
+   ✗ Théâtre du Grenier  [Monuments et musées]
+   ✗ Le Faubourg du Moulin  [Monuments et musées]
+   ✓ Patrimoine industriel - Les studios Eclair à Epinay-sur-Seine  [Monuments et musées]  ← Wikimedia Commons (photo à 62 m, nom vérifié)
+   ✓ Église Saint-Médard  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Médard d'Épinay-sur-Seine » → photo principale
+   ✓ Musée d'Art et de Culture Soufis - MACS MTO  [Monuments et musées]  ← Wikipédia (fr) « Musée d’art et de culture soufis MTO » → photo principale
+   ✗ L'Atelier, Jardins de l'abbaye  [Monuments et musées]
+   ✓ Le Moulin d'Orgemont  [Monuments et musées]  ← Wikidata Q125510822 (à 25 m) → image
+   ✓ Musée des Gardes Suisses  [Monuments et musées]  ← Monument historique PA00088135 (base Mérimée) → photo libre de Commons
+   ✗ Parc Naturel Urbain (PNU)  [Nature, parcs et points de vue]
+   ✓ Musée d'histoire Urbaine et Sociale de Suresnes (MUS)  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire urbaine et sociale de Suresnes » → photo principale
+   ✓ Château d’Asnières  [Monuments et musées]  ← Monument historique PA00088064 (base Mérimée) → photo libre de Commons
+   ✓ Basilique Saint-Denys  [Monuments et musées]  ← Wikipédia (fr) « Basilique Saint-Denys d'Argenteuil » → photo principale
+   ✗ Musée d'Histoire Urbaine et Sociale de Nanterre  [Monuments et musées]
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Musée d'Anatomie (liste du code, 43.612,3.8698)
-     ? Crypte Notre-Dame-des-Tables (liste du code, 43.6085,3.879)
-     ? Arc de Triomphe (fiche ville (code))
+     ? Musée d'Histoire Urbaine et Sociale de Nanterre (liste du code, 48.8935,2.204)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   16 req · 13.3 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
-   commons    358 req · 0.3 s · max 1.9 s · 0 délais · 0 erreurs · 0 évitées
-   pop        57 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 40 req · 0.8 s · max 0.0 s · 0 délais · 5 erreurs · 0 évitées
-   sparql     199 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 19.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       30 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   commons    426 req · 0.3 s · max 2.6 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     292 req · 0.2 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
+   pop        57 req · 0.7 s · max 6.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 32 req · 0.9 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   idf        32 req · 0.7 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       51 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       10 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpit       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpes       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -188,6 +250,7 @@ Avancement (toutes les villes déjà passées) :
    Valence : 39 lieux avec vraie photo (mise à jour 2026-12-15)
    Limoges : 105 lieux avec vraie photo (mise à jour 2026-12-15)
    Montpellier : 92 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nanterre : 158 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1,69 +1,101 @@
 {
- "date": "2026-12-15T05:14:36.344Z",
+ "date": "2026-12-15T05:29:36.187Z",
  "delaiS": 10,
  "services": {
   "overpass": {
-   "requetes": 16,
-   "ms": 213075,
+   "requetes": 11,
+   "ms": 184285,
    "delaisDepasses": 0,
-   "erreurs": 4,
-   "maxMs": 60002,
+   "erreurs": 2,
+   "maxMs": 60001,
    "coupe": 3
   },
   "sparql": {
-   "requetes": 199,
-   "ms": 29969,
+   "requetes": 292,
+   "ms": 53133,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 596,
-   "coupe": 0
-  },
-  "wpfr": {
-   "requetes": 30,
-   "ms": 4377,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 282,
+   "maxMs": 3536,
    "coupe": 0
   },
   "commons": {
-   "requetes": 358,
-   "ms": 103005,
+   "requetes": 426,
+   "ms": 124505,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 1930,
+   "maxMs": 2591,
    "coupe": 0
   },
   "datatourisme-liste": {
    "requetes": 1,
-   "ms": 19477,
+   "ms": 19613,
    "delaisDepasses": 0,
    "erreurs": 0,
    "maxMs": 0,
+   "coupe": 0
+  },
+  "idf": {
+   "requetes": 32,
+   "ms": 21286,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1142,
+   "coupe": 0
+  },
+  "wpfr": {
+   "requetes": 51,
+   "ms": 7104,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 240,
    "coupe": 0
   },
   "pop": {
    "requetes": 57,
-   "ms": 31950,
+   "ms": 39796,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 1022,
-   "coupe": 0
-  },
-  "datatourisme": {
-   "requetes": 40,
-   "ms": 31132,
-   "delaisDepasses": 0,
-   "erreurs": 5,
-   "maxMs": 0,
+   "maxMs": 6945,
    "coupe": 0
   },
   "wpen": {
-   "requetes": 1,
-   "ms": 217,
+   "requetes": 10,
+   "ms": 1515,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 217,
+   "maxMs": 221,
+   "coupe": 0
+  },
+  "datatourisme": {
+   "requetes": 32,
+   "ms": 27550,
+   "delaisDepasses": 0,
+   "erreurs": 2,
+   "maxMs": 0,
+   "coupe": 0
+  },
+  "wpde": {
+   "requetes": 1,
+   "ms": 247,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 247,
+   "coupe": 0
+  },
+  "wpit": {
+   "requetes": 1,
+   "ms": 218,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 218,
+   "coupe": 0
+  },
+  "wpes": {
+   "requetes": 1,
+   "ms": 175,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 175,
    "coupe": 0
   }
  }
