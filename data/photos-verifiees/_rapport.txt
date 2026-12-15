@@ -1,191 +1,161 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 00:46 UTC
-Ce passage : 108 avec vraie photo / 59 sans (sur 167)
+Photos vérifiées des lieux touristiques — 2026-12-15 01:02 UTC
+Ce passage : 44 avec vraie photo / 93 sans (sur 137)
 
-Metz : 108 lieux touristiques avec vraie photo / 59 sans (sur 167) · 1 photo(s) en double retirée(s)
-   · Places et lieux emblématiques : 20 avec vraie photo / 3 sans
-   · Monuments et musées : 83 avec vraie photo / 54 sans
-   · Nature, parcs et points de vue : 5 avec vraie photo / 2 sans
-   ✓ place d'Armes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Armes (Metz) » → photo principale
-   ✓ place Jean-Paul-II  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111395519 → image
-   ✓ place Saint-Jacques  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Jacques (Metz) » → photo principale
-   ✓ place Saint-Étienne de Metz  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Étienne (Metz) » → photo principale
-   ✓ place de Chambre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Chambre » → photo principale
-   ✓ place Sainte-Croix  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sainte-Croix (Metz) » → photo principale
-   ✓ place du Marché de la Chèvre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q85631742 → image
-   ✓ place de la Comédie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Comédie (Metz) » → photo principale
-   ✓ place Saint-Louis  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Louis (Metz) » → photo principale
-   ✗ place Saint-Simplice  [Places et lieux emblématiques]
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Metz) » → photo principale
-   ✓ place Coislin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Coislin » → photo principale
-   ✓ place Eugène-Rolland  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q87358853 → image
-   ✓ place des Charrons  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Charrons » → photo principale
-   ✓ place Saint-Thiébault  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q85631388 → image
-   ✓ place Mazelle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Mazelle » → photo principale
-   ✓ place Raymond-Mondon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Raymond-Mondon » → photo principale
-   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Général-de-Gaulle (Metz) » → photo principale
-   ✓ place du Roi-George  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Roi-George » → photo principale
-   ✓ place de Maud’huy  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Maud'huy » → photo principale
-   ✓ port Saint-Marcel  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port Saint-Marcel » → photo principale
-   ✓ remparts médiévaux de Metz  [Monuments et musées]  ← Wikipédia (fr) « Enceinte médiévale de Metz » → photo principale
-   ✗ fortifications de Metz  [Monuments et musées]
-   ✓ jardin des Tanneurs de Metz  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin des Tanneurs de Metz » → photo principale
-   ✓ Jardin Boufflers  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Boufflers » → photo principale
-   ✗ Jardin Marsha P. Johnson et Sylvia Rivera  [Nature, parcs et points de vue]
-   ✓ parc de la Seille  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardins Jean-Marie-Pelt » → photo principale
-   ✗ grand pont et moyen pont des Morts  [Monuments et musées]
-   ✓ pont des Thermes  [Monuments et musées]  ← Wikipédia (fr) « Pont des Thermes » → photo principale
-   ✓ pont Saint-Georges  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Georges (Metz) » → photo principale
-   ✓ basses grilles de la Seille  [Monuments et musées]  ← Catégorie Commons « Pont des Grilles de la Basse Seille (Metz) »
-   ✗ Vieux Pont  [Monuments et musées]
-   ✗ fontaine de la place Sainte-Croix  [Places et lieux emblématiques]
-   ✓ fontaine Coislin  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Coislin » → photo principale
-   ✓ Ancienne Abbaye Royale de Saint-Arnould -  actuel Cercle des Officiers  [Monuments et musées]  ← Wikipédia (fr) « Abbaye de Saint-Arnould » → photo principale
-   ✓ Église Saint-Remy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Rémy de Vaux » → photo principale
-   ✓ Palais de Justice  [Monuments et musées]  ← Wikipédia (fr) « Palais de justice de Metz » → photo principale
-   ✓ Église Saint-Simon Saint-Jude  [Monuments et musées]  ← Catégorie Commons « Église Saint-Simon de Metz »
-   ✓ Château de Courcelles  [Monuments et musées]  ← Wikipédia (fr) « Château de Courcelles (Montigny-lès-Metz) » → photo principale
-   ✓ Parc du Château de Courcelles  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Courcelles (Montigny-lès-Metz) » → photo principale
-   ✓ Ancienne abbaye Saint-Clément  [Monuments et musées]  ← Monument historique PA00106810 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Quentin et Tombe de Robert Schuman  [Monuments et musées]  ← Wikipédia (fr) « Maison de Robert Schuman » → photo principale
-   ✓ Fort de Queuleu  [Monuments et musées]  ← Wikimedia Commons (photo à 75 m, nom vérifié)
-   ✓ Chapelle Saint-Genest et Maison de Rabelais  [Monuments et musées]  ← Monument historique PA00106819 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint-Étienne  [Monuments et musées]  ← Monument historique PA00106839 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Martin - La Sixtine de la Seille  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Sillegny » → photo principale
-   ✗ Opéra-Théâtre - Euro-Métropole de Metz  [Monuments et musées]
-   ✗ Opéra-Théâtre - Euro-Métropole de Metz  [Monuments et musées]
-   ✗ Musée de La Cour d'Or - Euro-Métropole de Metz  [Monuments et musées]
-   ✓ Église Saint-Maximin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maximin de Metz » → photo principale
-   ✓ Vitraux de Jean Cocteau - Eglise Saint-Maximin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maximin de Metz » → photo principale
-   ✓ Église Sainte-Thérèse  [Monuments et musées]  ← Wikidata Q3585278 (à 12 m) → image
-   ✗ Musée de la Guerre de 1870 et de l'Annexion  [Monuments et musées]
-   ✓ Ancienne église des Trinitaires  [Monuments et musées]  ← Wikipédia (fr) « Église des Trinitaires » → photo principale
-   ✓ Galerie d'exposition du Château de Courcelles  [Monuments et musées]  ← Wikipédia (fr) « Château de Courcelles (Montigny-lès-Metz) » → photo principale
-   ✓ Vitraux de l'église de Saint-Rémi  [Monuments et musées]  ← Wikimedia Commons (photo à 20 m, nom vérifié)
-   ✓ Jardin du château de Pange  [Nature, parcs et points de vue]  ← Wikidata Q41783853 (à 46 m) → image
-   ✗ Gîte du Moulin-Haut  [Monuments et musées]
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Norroy-le-Veneur » → photo principale
-   ✓ Église de la nativité de Notre-Dame  [Monuments et musées]  ← Wikidata Q22959733 (à 6 m) → image
-   ✓ Château de Pange  [Monuments et musées]  ← Wikidata Q41783853 (à 117 m) → image
-   ✓ Église Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-l'Assomption de Metz » → photo principale
-   ✓ Église Saint-Eucaire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Eucaire » → photo principale
-   ✓ Église Sainte-Ségolène  [Monuments et musées]  ← Monument historique PA00106834 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle des Templiers  [Monuments et musées]  ← Wikipédia (fr) « Chapelle des Templiers de Metz » → photo principale
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q22959377 (à 7 m) → image
-   ✓ Ancienne abbaye Sainte-Glossinde et actuel Évêché de Metz  [Monuments et musées]  ← Wikipédia (fr) « Abbatiale Sainte-Glossinde » → photo principale
-   ✓ Vitraux de la Cathédrale Saint-Étienne  [Monuments et musées]  ← DATAtourisme : fiche « Vitraux de la Cathédrale Saint-Étienne » à 0 m (AGENCE INSPIRE METZ)
-   ✓ Palais du Gouverneur  [Monuments et musées]  ← Monument historique PA00106912 (base Mérimée) → photo libre de Commons
-   ✓ Basilique Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Saint-Vincent de Metz » → photo principale
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Metz » → photo principale
-   ✓ Église de la Sainte-Croix  [Monuments et musées]  ← Monument historique PA00106797 (base Mérimée) → photo libre de Commons
-   ✓ Église de Saint-Rémi  [Monuments et musées]  ← Wikimedia Commons (photo à 20 m, nom vérifié)
-   ✓ Meublé de tourisme - Appartement vue Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme - Appartement vue Cathédrale » à 0 m (AGENCE INSPIRE METZ)
-   ✓ Église Saint-Marcel  [Monuments et musées]  ← Wikidata Q41783516 (à 6 m) → image
-   ✓ Église Saint-Martin et calvaires  [Monuments et musées]  ← Wikidata Q22960059 (à 18 m) → image
-   ✓ Église de la Nativité de la Vierge Marie  [Monuments et musées]  ← DATAtourisme : fiche « Église de la Nativité de la Vierge Marie » à 0 m (AGENCE INSPIRE METZ)
-   ✗ Commune de Moulins-les-Metz  [Monuments et musées]
-   ✓ Église Saint-Clément  [Monuments et musées]  ← Wikidata Q38488951 (à 0 m) → image
-   ✓ Eglise Saint-Epvre  [Monuments et musées]  ← Wikidata Q41782408 (à 18 m) → image
-   ✗ Le Cathédrale  [Monuments et musées]
-   ✓ Château de Luttange  [Monuments et musées]  ← Monument historique PA00106798 (base Mérimée) → photo libre de Commons
-   ✓ Escape game au château de Luttange  [Monuments et musées]  ← Monument historique PA00106798 (base Mérimée) → photo libre de Commons
-   ✗ Château Espagne ou château de Mey  [Monuments et musées]
-   ✗ Château de Buy  [Monuments et musées]
-   ✓ Chapelle Saint-Privat  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Privat » → photo principale
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique ACR0000600 (base Mérimée) → photo libre de Commons
-   ✓ Palais Omnisports les Arènes  [Monuments et musées]  ← Wikipédia (en) « Arènes de Metz » → photo principale
-   ✓ Église Saint-Joseph  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Joseph de Montigny-lès-Metz » → photo principale
-   ✓ Monument National du Souvenir Francais  [Monuments et musées]  ← DATAtourisme : fiche « Monument National du Souvenir Francais » à 0 m (AGENCE INSPIRE METZ)
-   ✗ Église Saint-Symphorien  [Monuments et musées]
-   ✓ Musée de la Moselle en 1939-45 - Ascomemo  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Moselle en 1939-45 - Ascomemo » à 0 m (DESTINATION AMNEVILLE MOSELLE)
-   ✗ Chapelle du Saint-Esprit  [Monuments et musées]
-   ✗ Promenade des Remparts et Fort de Bellecroix  [Monuments et musées]
-   ✗ Galerie d'art Modulab  [Monuments et musées]
-   ✗ Galerie d'art - TATA galerie  [Monuments et musées]
-   ✗ Galerie d'art - Galerie des Jours de Lune  [Monuments et musées]
-   ✗ Galerie d'art - Talents d'art  [Monuments et musées]
-   ✗ Musée de l'oeuvre de Jaumont  [Monuments et musées]
-   ✗ Galerie d'art Octave Cowbell  [Monuments et musées]
-   ✗ Château de Vaux - vignobles Molozay  [Monuments et musées]
-   ✓ Le Fort Wagner  [Monuments et musées]  ← DATAtourisme : fiche « Le Fort Wagner » à 0 m (AGENCE INSPIRE METZ)
-   ✗ Galerie d'art La Bottega  [Monuments et musées]
-   ✓ Église Saint-Brice  [Monuments et musées]  ← Wikidata Q38472505 (à 38 m) → image
-   ✗ Galerie d'art Cridart  [Monuments et musées]
-   ✗ Encadreur et galerie d'art Maison Neumann  [Monuments et musées]
-   ✗ Galerie d'art Maison Neumann  [Monuments et musées]
-   ✗ Les vergers du Château  [Monuments et musées]
-   ✓ Galerie d'exposition de l'église des Trinitaires  [Monuments et musées]  ← Monument historique PA00106836 (base Mérimée) → photo libre de Commons
-   ✗ Galerie d'art le LEÉ - Laboratoire d'Expression Élastique  [Monuments et musées]
-   ✗ Tennis club Moulins-lès-Metz  [Monuments et musées]
-   ✗ Parking Comédie Théâtre  [Monuments et musées]
-   ✗ Galerie d'art - Atelier Sainte-Croix des arts  [Monuments et musées]
-   ✗ Galerie d'art Raymond Banas  [Monuments et musées]
-   ✗ Domaine de la chapelle des vignes  [Monuments et musées]
-   ✗ Boulangerie Le Palais du Pain  [Monuments et musées]
-   ✗ Monument commémoratif  [Monuments et musées]
-   ✓ Chapelle Notre-Dame de Rabas  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre-Dame de Rabas » à 0 m (AGENCE INSPIRE METZ)
-   ✗ Monument aux Morts  [Monuments et musées]
-   ✓ Château d'Urville  [Monuments et musées]  ← Catégorie Commons « Château d'Urville » (commune : Courcelles-Chaussy)
-   ✗ Cinéma Kinepolis Amphithéâtre  [Monuments et musées]
-   ✗ Galerie d'art - La vitrine éphémère  [Monuments et musées]
-   ✓ Eglise Saint-Pierre Saint-Paul  [Monuments et musées]  ← Wikidata Q41781668 (à 19 m) → image
-   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Catégorie Commons « Église Saint-Nicolas de Giraumont » (commune : Giraumont (Meurthe-et-Moselle))
-   ✓ Eglise Saint-Christophe  [Monuments et musées]  ← Monument historique IA00034915 (base Mérimée) → photo libre de Commons
-   ✗ Galerie d'art Galerie PJ  [Monuments et musées]
-   ✓ Eglise Saint-Jacques le majeur  [Monuments et musées]  ← Monument historique IA00035047 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de l'exaltation de la Sainte-Croix  [Monuments et musées]  ← Catégorie Commons « Église de L’Exaltation-de-la-Sainte-Croix de Jœuf » (commune : Jœuf)
-   ✓ Eglise paroissiale Saint-Maurice  [Monuments et musées]  ← Wikidata Q41781743 (à 19 m) → image
-   ✗ VELOMET' Amphithéâtre  [Monuments et musées]
-   ✗ Moulin des trois épis  [Monuments et musées]
-   ✗ Borne de recharge - place Jean Moulin  [Places et lieux emblématiques]
-   ✓ Eglise paroissiale de la Très-Sainte-Trinité  [Monuments et musées]  ← Monument historique IA00034938 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Wikidata Q41782101 (à 9 m) → image
-   ✗ Vélomet' Amphithéâtre  [Monuments et musées]
-   ✓ Eglise paroissiale Saint-Marcel  [Monuments et musées]  ← Monument historique IA00035214 (base Mérimée) → photo libre de Commons
-   ✗ Galerie d'art Flickinger  [Monuments et musées]
-   ✗ Association Moulins Rando  [Monuments et musées]
-   ✗ Aître fortifié du village d'Arnaville  [Monuments et musées]
-   ✓ Musée de l'Histoire de la Terre de Gorze  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Histoire de la Terre de Gorze » à 0 m (OFFICE DE TOURISME DU BASSIN DE PONT A MOUSSON)
-   ✓ Église Saint-Alban  [Monuments et musées]  ← Wikidata Q38409929 (à 30 m) → image
-   ✗ Le Fort Driant  [Monuments et musées]
-   ✓ Château de Logne - studio 2  [Monuments et musées]  ← Wikidata Q60342548 (à 52 m) → image
-   ✓ Château de Logne - appartement n°4  [Monuments et musées]  ← Wikidata Q60342548 (à 52 m) → image
-   ✓ Château de Logne - studio 5  [Monuments et musées]  ← Wikidata Q60342548 (à 52 m) → image
-   ✓ Château de Logne - appartement n°1  [Monuments et musées]  ← Wikidata Q60342548 (à 52 m) → image
-   ✓ Château de Logne - appartement n°6  [Monuments et musées]  ← Wikidata Q60342548 (à 52 m) → image
-   ✓ Château de Logne - studio 3  [Monuments et musées]  ← Wikidata Q60342548 (à 52 m) → image
-   ✗ Gîte de groupe du Château  [Monuments et musées]
-   ✗ Borne de recharge - Moulins-lès-Metz  [Monuments et musées]
-   ✓ Monuments de la Guerre de 1870  [Monuments et musées]  ← DATAtourisme : fiche « Monuments de la Guerre de 1870 » à 0 m (AGENCE INSPIRE METZ)
-   ✓ Église Saint-Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Église Saint-Laurent » à 0 m (AGENCE INSPIRE METZ)
-   ✓ Chapelle Notre-Dame de la Salette  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre-Dame de la Salette » à 0 m (AGENCE INSPIRE METZ)
-   ✓ Abbaye Cistercienne de Villers Bettnach  [Monuments et musées]  ← Wikidata Q52151742 (à 76 m) → image
-   ✓ Ancienne église Saint-Pierre-aux-Nonnains  [Monuments et musées]  ← Monument historique PA00106812 (base Mérimée) → photo libre de Commons
-   ✓ Château de Landonvillers  [Monuments et musées]  ← Wikipédia (fr) « Landonvillers » → photo principale
-   ✗ Parc du Château de Landonvillers  [Nature, parcs et points de vue]
-   ✗ Aître fortifié de Vandelainville  [Monuments et musées]
-   ✓ Chapelle Notre-Dame de la Salette  [Monuments et musées]  ← Catégorie Commons « Chapelle Notre-Dame-de-la-Salette de Villers l'Orme » (commune : Vany)
-   ✓ Monument aux Morts  [Monuments et musées]  ← DATAtourisme : fiche « Monument aux Morts » à 0 m (AGENCE INSPIRE METZ)
-   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Wikidata Q60366157 (à 13 m) → image
-   ✗ Aître fortifié de Bayonville-sur-Mad  [Monuments et musées]
-   ✗ Aître fortifié du village d'Onville  [Monuments et musées]
-   ✗ Église Notre-Dame de l'Assomption  [Monuments et musées]
-   ✗ Château de Courcelles-sur-Nied  [Monuments et musées]
-   ✓ Musée de la Cour d'Or  [Monuments et musées]  ← Wikipédia (en) « Museums of Metz » → photo principale
-   ✗ Espace Faux Mouvement  [Monuments et musées]
+Arras : 44 lieux touristiques avec vraie photo / 93 sans (sur 137)
+   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 37 avec vraie photo / 87 sans
+   · Nature, parcs et points de vue : 6 avec vraie photo / 5 sans
+   ✓ place du Maréchal-Foch  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Maréchal Foch (Arras) »
+   ✓ fontaine du Pont-de-Cité  [Monuments et musées]  ← Catégorie Commons « Fontaine du Pont-de-Cité »
+   ✗ fontaine du domaine de Vaudry-Fontaine  [Monuments et musées]
+   ✓ cathédrale Notre-Dame-en-Cité d'Arras  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-en-Cité d'Arras » → photo principale
+   ✗ Musée d'histoire et d'archéologie  [Monuments et musées]
+   ✓ Monument à la Division marocaine - Vimy  [Monuments et musées]  ← Wikipédia (fr) « Monument aux morts de la division marocaine » → photo principale
+   ✓ Musée vivant 1914-1918  [Monuments et musées]  ← Catégorie Commons « Musée Vivant 14-18 (Ablain-Saint-Nazaire) » (commune : Ablain-Saint-Nazaire)
+   ✓ Musée vivant 1914-1918  [Monuments et musées]  ← Catégorie Commons « Musée Vivant 14-18 (Ablain-Saint-Nazaire) » (commune : Ablain-Saint-Nazaire)
+   ✗ Musée de l'école et de la mine  [Monuments et musées]
+   ✓ Le Château d'Olhain  [Monuments et musées]  ← Catégorie Commons « Chapelle du château d'Olhain » (commune : Fresnicourt-le-Dolmen)
+   ✗ Meublé Léa & Co - Appartement confortable  [Monuments et musées]
+   ✓ Ruines de l'ancienne église d'Ablain-Saint-Nazaire  [Monuments et musées]  ← Monument historique PA00107931 (base Mérimée) → photo libre de Commons
+   ✗ Nuit européenne des musées - Atelier Filmer la tranchée  [Monuments et musées]
+   ✗ Nuit européenne des musées - Ciné en plain air : 1917  [Monuments et musées]
+   ✗ Nuit européenne des musées - Concert : Musique de Film et année 1920  [Monuments et musées]
+   ✗ Nuit européenne des musées - Jeu de piste : quand le cinéma s'invite au musée !  [Monuments et musées]
+   ✗ La Citadelle Vauban  [Monuments et musées]
+   ✗ La Citadelle Vauban  [Monuments et musées]
+   ✗ Cit'Loisirs, Parcours Aventure de la Citadelle  [Monuments et musées]
+   ✗ spectacle théâtre "Drôles de stars" - Cie Drôles d'Idées  [Monuments et musées]
+   ✗ Théâtre On Demand - T.O.D.  [Monuments et musées]
+   ✗ Killt : les règles du jeu - Théâtre participatif  [Monuments et musées]
+   ✓ La Galerie du Temps – Musée du Louvre-Lens  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
+   ✗ Musée Alexandre Villedieu  [Monuments et musées]
+   ✗ Le Petit Theâtre de Hannah Arendt - Festival Môm'en Mai  [Monuments et musées]
+   ✗ Les musiciens de Brême - Théâtre Mariska  [Monuments et musées]
+   ✗ Spectacle "1, 2, 3... en cirque !" - Théâtre Mariska  [Monuments et musées]
+   ✗ Un si joli conte - Théâtre Mariska  [Monuments et musées]
+   ✗ Comme un livre - Théâtre Mariska  [Monuments et musées]
+   ✗ L’Île Flottante - Théâtre Mariska  [Monuments et musées]
+   ✗ Spectacle "Les Jeux du Stade" - Théâtre Mariska  [Monuments et musées]
+   ✗ Petit Jean et le Chaperon Rouge - Théâtre Mariska  [Monuments et musées]
+   ✗ Automne, la course aux champignons - Théâtre Mariska  [Monuments et musées]
+   ✗ Océane - Théâtre Mariska  [Monuments et musées]
+   ✗ Le gardien des émotions - Théâtre Mariska  [Monuments et musées]
+   ✗ La maison du sucre - Théâtre Mariska  [Monuments et musées]
+   ✗ Le Trésor des Eléments - Théâtre Mariska  [Monuments et musées]
+   ✗ Spectacle "La Capsule Temporelle" - Théâtre Mariska  [Monuments et musées]
+   ✗ Spectacle théâtre "Pinocchio, l'incroyable voyage" - Cie l'Eléphant dans la Boa  [Monuments et musées]
+   ✗ Les Mioches au Cinoche - la Vie de Château  [Monuments et musées]
+   ✗ Tant pis pour King Kong - Maniaka Théâtre  [Monuments et musées]
+   ✗ Les possédés d'Illfurth - Monstrum Théâtre  [Monuments et musées]
+   ✗ La Ferme du Moulin  [Monuments et musées]
+   ✗ Coeur d'Arras Beffroi Cathédrale  [Monuments et musées]
+   ✗ A la ligne - Galiband Théâtre  [Monuments et musées]
+   ✗ Paprika : théâtre amateur - Troupe Mandragore  [Monuments et musées]
+   ✗ Le Musée Vivant de la Vie Rurale  - Ecomusée  [Monuments et musées]
+   ✗ Gaec Du Moulin Pecqueur  [Monuments et musées]
+   ✗ Monument à la gloire de la division Barbot  [Monuments et musées]
+   ✗ Musée de la Vie Foraine  [Monuments et musées]
+   ✗ Ferme de l'Abbaye  [Monuments et musées]
+   ✗ La Ferme du château  [Monuments et musées]
+   ✗ Les étincelles du Festival de la Sainte Barbe - Théâtre La Grève des mineurs  [Monuments et musées]
+   ✗ Le Musée du Compagnonnage, la Maison Robespierre  [Monuments et musées]
+   ✗ Le Musée du Compagnonnage, la Maison Robespierre  [Monuments et musées]
+   ✗ Un chateau de cartes  [Monuments et musées]
+   ✗ Le Gîte du Château  [Monuments et musées]
+   ✗ Le Bois de la Citadelle  [Nature, parcs et points de vue]
+   ✗ Le Bois de la Citadelle  [Nature, parcs et points de vue]
+   ✗ Le Bois de la Citadelle  [Nature, parcs et points de vue]
+   ✓ Musee des Beaux Arts  [Monuments et musées]  ← Wikidata Q75566 (à 26 m) → image
+   ✗ Le Manoir des Cedres  [Monuments et musées]
+   ✓ Parc du château de Barly  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Varlemont » (fichier au nom du lieu)
+   ✗ Le Quartier Abbatial  :  l’Abbaye Saint-Vaast  et la Cathédrale  [Monuments et musées]
+   ✗ Monument a la Memoire des Neo-Zelandais  [Monuments et musées]
+   ✗ Le Manoir de Bellacordelle  [Monuments et musées]
+   ✗ Parc du Château d'Hendecourt  [Nature, parcs et points de vue]
+   ✓ Gîte de l'Abbaye d'Etrun  [Monuments et musées]  ← Wikidata Q2820780 (à 55 m) → image
+   ✓ Parc de l'ancienne Abbaye d'Etrun  [Nature, parcs et points de vue]  ← Wikidata Q2820780 (à 45 m) → image
+   ✗ Le Château  [Monuments et musées]
+   ✓ Musée Jean et Denise Letaille - Bullecourt 1917  [Monuments et musées]  ← Wikidata Q2409429 (à 41 m) → image
+   ✗ Gîte de l'Eglise  [Monuments et musées]
+   ✗ Clos Barthelemy - Chateau d'Eterpigny  [Monuments et musées]
+   ✓ Le Chateau de Saulty  [Monuments et musées]  ← Wikidata Q38666402 (à 74 m) → image
+   ✗ Gîte Le Champêtre- Manoir de Camblain  [Monuments et musées]
+   ✓ Gîte du Manoir de Camblain-l'Abbé  [Monuments et musées]  ← Catégorie Commons « Camblain-l'Abbé railway station » (commune : Camblain-l'Abbé)
+   ✗ Ferme de l'Abbaye  [Monuments et musées]
+   ✗ La Citadelle Vauban  [Monuments et musées]
+   ✗ La Citadelle Vauban  [Monuments et musées]
+   ✗ Les écuries du château  [Monuments et musées]
+   ✗ Musée Militaire de la Targette  [Monuments et musées]
+   ✓ La Cathédrale et l'Abbaye Saint-Vaast  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Saint-Vaast d'Arras » → photo principale
+   ✓ La Cathédrale et l'Abbaye Saint-Vaast  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Saint-Vaast d'Arras » → photo principale
+   ✗ L'abbaye des 15  [Monuments et musées]
+   ✓ Le Musée des Beaux-Arts  [Monuments et musées]  ← Wikidata Q75566 (à 26 m) → image
+   ✓ Le Musée des Beaux-Arts  [Monuments et musées]  ← Wikidata Q75566 (à 26 m) → image
+   ✗ Le Moulin "La Tourelle"  [Monuments et musées]
+   ✗ Le Musée du Compagnonnage, La Salle de l'Harmonie  [Monuments et musées]
+   ✗ Le Musée du Compagnonnage, La Salle de l'Harmonie  [Monuments et musées]
+   ✗ Pisciculture du Moulin du Roy  [Monuments et musées]
+   ✓ Le Théâtre d'Arras  [Monuments et musées]  ← Monument historique PA00107986 (base Mérimée) → photo libre de Commons
+   ✓ Le Théâtre d'Arras  [Monuments et musées]  ← Monument historique PA00107986 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38626247 (à 38 m) → image
+   ✓ Monument de la 37ème division britannique  [Monuments et musées]  ← Catégorie Commons « Monchy-le-Preux » (fichier au nom du lieu)
+   ✓ Le Parc du Château de Hendecourt-les-Cagnicourt  [Nature, parcs et points de vue]  ← Catégorie Commons « Maps of Hendecourt-lès-Cagnicourt » (commune : Hendecourt-lès-Cagnicourt)
+   ✓ Le château de Fresnoy-en-Gohelle  [Monuments et musées]  ← Wikidata Q38410931 (à 115 m) → image
+   ✗ Pharmacie de l'Abbaye  [Monuments et musées]
+   ✓ Musée Vivant 14-18  [Monuments et musées]  ← Catégorie Commons « Musée Vivant 14-18 (Ablain-Saint-Nazaire) » (commune : Ablain-Saint-Nazaire)
+   ✗ Les Écuries de la Chapelle  [Monuments et musées]
+   ✓ Le Monument aux Morts d'Arras  [Monuments et musées]  ← Wikidata Q105174099 (à 12 m) → image
+   ✗ Le Patrimoine Art Déco  [Monuments et musées]
+   ✓ Monument des Fraternisations  [Monuments et musées]  ← Wikipédia (fr) « Monument des fraternisations » → photo principale
+   ✗ Pisciculture du Moulin du Roy  [Monuments et musées]
+   ✓ Château de Villers-Châtel  [Monuments et musées]  ← Wikidata Q22997418 (à 70 m) → image
+   ✓ Ruines des tours de l'abbaye de Mont Saint Eloi  [Nature, parcs et points de vue]  ← Monument historique PA00108351 (base Mérimée) → photo libre de Commons
+   ✓ Ruines de l'église d'Ablain-Saint-Nazaire  [Monuments et musées]  ← Monument historique PA00107931 (base Mérimée) → photo libre de Commons
+   ✗ Pharmacie du Théâtre - Pharmabest  [Monuments et musées]
+   ✓ Le Château de Barly  [Monuments et musées]  ← Wikimedia Commons (photo à 90 m, nom vérifié)
+   ✓ L'Eglise Saint-Laurent  [Monuments et musées]  ← Wikidata Q38658473 (à 11 m) → image
+   ✗ Parc du Manoir  [Nature, parcs et points de vue]
+   ✓ Bullecourt 1917, Musée Jean et Denise Letaille  [Monuments et musées]  ← Wikidata Q2409429 (à 23 m) → image
+   ✗ Monument a la Memoire des Neo-Zelandais  [Monuments et musées]
+   ✗ Le Moulin "la Tourelle"  [Monuments et musées]
+   ✓ Monchy-Le-Preux, Village Patrimoine  [Monuments et musées]  ← Wikipédia (en) « Monchy-le-Preux (Newfoundland) Memorial » → photo principale
+   ✗ Thélus, Village Patrimoine  [Monuments et musées]
+   ✓ Vaulx-Vraucourt, Village Patrimoine Art Déco  [Monuments et musées]  ← Wikidata Q119336858 (à 91 m) → image
+   ✗ La Chapelle Notre-Dame de Lourdes  [Monuments et musées]
+   ✓ Mont-Saint-Eloi, Village Patrimoine  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Mont-Saint-Éloi » → photo principale
+   ✓ Mont-Saint-Eloi, Village Patrimoine  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Mont-Saint-Éloi » → photo principale
+   ✗ Hermaville, Village Patrimoine  [Monuments et musées]
+   ✗ Etrun, Village Patrimoine  [Monuments et musées]
+   ✗ Habarcq, Village Patrimoine  [Monuments et musées]
+   ✗ Bullecourt, Village Patrimoine  [Monuments et musées]
+   ✓ Arleux-en-Gohelle, Village Patrimoine  [Monuments et musées]  ← Wikidata Q119298051 (à 11 m) → image
+   ✗ Eterpigny, Village Patrimoine  [Monuments et musées]
+   ✗ Dury, Village Patrimoine  [Monuments et musées]
+   ✗ Beaumez-les-Loges, Village Patrimoine  [Monuments et musées]
+   ✗ Haucourt, Village Patrimoine  [Monuments et musées]
+   ✗ Saudemont, Village Patrimoine  [Monuments et musées]
+   ✗ Wailly, Village Patrimoine  [Monuments et musées]
+   ✓ Camblain-l'Abbé, Village Patrimoine  [Monuments et musées]  ← Wikidata Q22961802 (à 103 m) → image
+   ✓ Avesnes-le-Comte, Village Patrimoine  [Monuments et musées]  ← Catégorie Commons « Buildings in Avesnes-le-Comte » (commune : Avesnes-le-Comte)
+   ✓ Savy-Berlette, Village Patrimoine  [Monuments et musées]  ← Catégorie Commons « Maps of Savy-Berlette » (commune : Savy-Berlette)
+   ✗ Croisilles, Village Patrimoine  [Monuments et musées]
+   ✓ Neuville-Saint-Vaast, Village Patrimoine  [Monuments et musées]  ← Wikidata Q119320582 (à 10 m) → image
+   ✗ Farbus, Village Patrimoine  [Monuments et musées]
+   ✗ Beffroi et Hôtel de ville d'Arras  [Places et lieux emblématiques]
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Espace Faux Mouvement (liste du code, 49.1195,6.177)
+     ? Beffroi et Hôtel de ville d'Arras (liste du code, 50.2921,2.7817)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   13 req · 14.2 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   commons    544 req · 0.2 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     271 req · 0.4 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   pop        73 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 69 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 22.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       56 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       3 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 11.6 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
+   commons    612 req · 0.3 s · max 3.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     245 req · 0.7 s · max 10.0 s · 4 délais · 4 erreurs · 0 évitées
+   datatourisme 85 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        93 req · 0.5 s · max 5.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 32.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       20 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       6 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       3 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -208,6 +178,7 @@ Avancement (toutes les villes déjà passées) :
    Chalon-sur-Saône : 83 lieux avec vraie photo (mise à jour 2026-12-15)
    Boulogne-sur-Mer : 61 lieux avec vraie photo (mise à jour 2026-12-15)
    Metz : 108 lieux avec vraie photo (mise à jour 2026-12-15)
+   Arras : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
