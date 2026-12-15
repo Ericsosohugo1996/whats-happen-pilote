@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13334 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9605 · sans visuel 0
+TOTAL : 13424 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9695 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -24,6 +24,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Metz : 40 / 127 / 0  (sur 167, 24 % avec vraie photo)
   Charleville-Mézières : 48 / 115 / 0  (sur 163, 29 % avec vraie photo)
   Créteil : 47 / 116 / 0  (sur 163, 29 % avec vraie photo)
+  Versailles : 34 / 127 / 0  (sur 161, 21 % avec vraie photo)
   Chaumont : 37 / 123 / 0  (sur 160, 23 % avec vraie photo)
   Vichy : 37 / 123 / 0  (sur 160, 23 % avec vraie photo)
   Arles : 37 / 122 / 0  (sur 159, 23 % avec vraie photo)
@@ -73,7 +74,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Niort : 24 / 58 / 0  (sur 82, 29 % avec vraie photo)
   Poitiers : 28 / 50 / 0  (sur 78, 36 % avec vraie photo)
   Saint-Tropez : 2 / 74 / 0  (sur 76, 3 % avec vraie photo)
-  Versailles : 34 / 37 / 0  (sur 71, 48 % avec vraie photo)
   Mont-de-Marsan : 33 / 37 / 0  (sur 70, 47 % avec vraie photo)
   Carcassonne : 16 / 53 / 0  (sur 69, 23 % avec vraie photo)
   Orléans : 22 / 46 / 0  (sur 68, 32 % avec vraie photo)

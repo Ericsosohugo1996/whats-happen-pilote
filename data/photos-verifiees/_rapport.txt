@@ -1,94 +1,184 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 12:51 UTC
-Ce passage : 53 avec vraie photo / 25 sans (sur 78)
+Photos vérifiées des lieux touristiques — 2026-12-15 12:55 UTC
+Ce passage : 75 avec vraie photo / 86 sans (sur 161)
 
-Poitiers : 53 lieux touristiques avec vraie photo / 25 sans (sur 78)
-   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
-   · Places et lieux emblématiques : 2 avec vraie photo / 0 sans
-   · Monuments et musées : 49 avec vraie photo / 25 sans
-   ✓ lac du Téléport  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q110357929 → image
-   ✓ place du Maréchal-Leclerc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510178 → image
-   ✓ place de la Liberté  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Liberté (Poitiers) » → photo principale
-   ✓ parc de Blossac  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Blossac » → photo principale
-   ✗ pont Neuf  [Monuments et musées]
-   ✓ pont Joubert  [Monuments et musées]  ← Wikipédia (fr) « Pont Joubert » → photo principale
-   ✓ fontaine du Pont Joubert  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Pont Joubert » → photo principale
-   ✓ Église Saint-Hilaire-le-Grand  [Monuments et musées]  ← Wikidata Q22956253 (à 11 m) → image
-   ✓ Moulin de Ringère  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Ringère » à 0 m (Office de Tourisme du Haut-Poitou)
-   ✓ Abbaye de Saint Benoit  [Monuments et musées]  ← Wikidata Q119326463 (à 38 m) → image
-   ✓ Château d'Avanton  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Avanton » à 0 m (Office de Tourisme du Haut-Poitou)
-   ✓ Le Chateau de ma Mère  [Monuments et musées]  ← DATAtourisme : fiche « Le Chateau de ma Mère » à 0 m (Office de Tourisme du Haut-Poitou)
-   ✓ TAP - Théâtre Auditorium de Poitiers  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Auditorium de Poitiers » → photo principale
-   ✓ Abbaye de Nouaillé-Maupertuis  [Monuments et musées]  ← Monument historique PA00105566 (base Mérimée) → photo libre de Commons
-   ✗ Le Gite du Manoir  [Monuments et musées]
-   ✓ Église Saint-Georges  [Monuments et musées]  ← Catégorie Commons « Église Saint-Georges de Vivonne » (commune : Vivonne)
-   ✓ Église Notre-Dame-la-Grande  [Monuments et musées]  ← Monument historique PA00105596 (base Mérimée) → photo libre de Commons
-   ✓ Les Remparts d'Aliénor - Icare  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts d'Aliénor - Icare » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✓ Château-Larcher, Petite Cité de Caractère  [Monuments et musées]  ← Wikidata Q119305737 (à 7 m) → image
-   ✗ Le Moulin de Corbon  [Monuments et musées]
-   ✓ Chapelle de Montvinard  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de Montvinard » à 0 m (Office de Tourisme des Vallées du Clain)
-   ✓ Les Remparts d'Aliénor - Neptune  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts d'Aliénor - Neptune » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✗ Bel Appartement - Vue Cathédrale  [Monuments et musées]
-   ✓ Les Remparts d'Aliénor - Le Dryade  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts d'Aliénor - Le Dryade » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✓ La Ferme du Château  [Monuments et musées]  ← DATAtourisme : fiche « La Ferme du Château » à 0 m (Office de Tourisme du Haut-Poitou)
-   ✗ Château de Labarom  [Monuments et musées]
-   ✓ Le Confort Moderne  [Monuments et musées]  ← Wikimedia Commons (photo à 50 m, nom vérifié)
-   ✓ Chez Manuel : Musée d'Art Populaire  [Monuments et musées]  ← DATAtourisme : fiche « Chez Manuel : Musée d'Art Populaire » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✓ Église Sainte-Radegonde  [Monuments et musées]  ← Monument historique PA00105601 (base Mérimée) → photo libre de Commons
-   ✗ Plan d'eau de Château-Larcher  [Monuments et musées]
-   ✓ Château de Chiré  [Monuments et musées]  ← Catégorie Commons « Château de Chiré-en-Montreuil » (commune : Chiré-en-Montreuil)
-   ✓ Les Grottes de la Norée  [Monuments et musées]  ← DATAtourisme : fiche « Les Grottes de la Norée » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✓ Le Clos des Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Le Clos des Moulins » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✗ Musée La Vienne dans la Seconde Guerre Mondiale  [Monuments et musées]
-   ✓ Musée Sainte-Croix  [Monuments et musées]  ← Monument historique ACR0001080 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye St Hilaire de la Celle  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye St Hilaire de la Celle » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✓ Abbaye Saint-Martin  [Monuments et musées]  ← Monument historique PA00105495 (base Mérimée) → photo libre de Commons
-   ✓ Panorama des Dunes  [Monuments et musées]  ← DATAtourisme : fiche « Panorama des Dunes » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✓ Eglise Saint-Clément  [Monuments et musées]  ← Wikidata Q38488481 (à 25 m) → image
-   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Monument historique PA00105597 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Porchaire  [Monuments et musées]  ← Monument historique PA00105600 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Protestante Unie de France  [Monuments et musées]
-   ✓ Le Palais  [Monuments et musées]  ← DATAtourisme : fiche « Le Palais » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✓ Chapelle Saint-Louis  [Monuments et musées]  ← Monument historique PA00105591 (base Mérimée) → photo libre de Commons
-   ✓ Château de Montreuil-Bonnin  [Monuments et musées]  ← Wikipédia (fr) « Château de Montreuil-Bonnin » → photo principale
-   ✗ Le Manoir de Rimbard  [Monuments et musées]
-   ✓ Musée La Maison d'Autrefois  [Monuments et musées]  ← DATAtourisme : fiche « Musée La Maison d'Autrefois » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✗ Les Jardins du Moulin  [Monuments et musées]
-   ✓ Église Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Denis de Jaunay-Clan » → photo principale
-   ✓ Cathédrale Saint-Pierre  [Monuments et musées]  ← Monument historique PA00105586 (base Mérimée) → photo libre de Commons
-   ✓ Spa du Château de Dissay  [Monuments et musées]  ← Wikipédia (fr) « Château de Dissay » → photo principale
-   ✓ Bibliothèque de La Chapelle-Montreuil  [Monuments et musées]  ← Wikipédia (fr) « La Chapelle-Montreuil » → photo principale
-   ✓ Église Saint-Jean-de-Montierneuf  [Monuments et musées]  ← Monument historique PA00105595 (base Mérimée) → photo libre de Commons
-   ✗ Le Moulin du Bout du Pont  [Monuments et musées]
-   ✗ Manoir de Lavauguyot  [Monuments et musées]
-   ✓ Aire de Loisirs de Château-Larcher  [Monuments et musées]  ← Wikidata Q136050370 (à 21 m) → image
-   ✗ Eglise de Baptresse  [Monuments et musées]
-   ✓ Office de Tourisme des Vallées du Clain - Bureau de Château-Larcher  [Monuments et musées]  ← Monument historique PA00105394 (base Mérimée) → photo libre de Commons
-   ✗ Les Plumes du Moulin  [Monuments et musées]
-   ✗ Eglise d'Andillé  [Monuments et musées]
-   ✗ Meublé de l'Abbaye  [Monuments et musées]
-   ✗ Le Château de Coudavid  [Monuments et musées]
-   ✓ Balade en trottinette tout terrain et visite des Grottes de la Norée  [Monuments et musées]  ← DATAtourisme : fiche « Balade en trottinette tout terrain et visite des Grottes de la Norée » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✗ Le Château de Vaumoret  [Monuments et musées]
-   ✓ Borne de recharge de véhicules électriques de Château-Larcher  [Monuments et musées]  ← Wikipédia (fr) « Château-Larcher » → photo principale
-   ✓ Palais des Congrès  [Monuments et musées]  ← DATAtourisme : fiche « Palais des Congrès » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✗ Moulins de Clan  [Monuments et musées]
-   ✗ Gîte des Fricassous - Le Moulin  [Monuments et musées]
-   ✗ Le Manoir 1977  [Monuments et musées]
-   ✓ Lanterne des Morts de Château-Larcher  [Monuments et musées]  ← Wikidata Q119305737 (à 7 m) → image
-   ✗ Église Prieurale Notre-Dame  [Monuments et musées]
-   ✓ Moulin Robin  [Monuments et musées]  ← Catégorie Commons « Buildings in Château-Larcher » (fichier au nom du lieu)
-   ✓ Moulin de Ringère  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Ringère » à 0 m (Office de Tourisme du Haut-Poitou)
-   ✗ Église Saint-Jean-Baptiste  [Monuments et musées]
-   ✗ Manoir de Lavauguyot  [Monuments et musées]
-   ✗ Maison forte de Montfaucon  [Monuments et musées]
-   ✓ Abbaye Augustine de Fontaine le Comte  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye Augustine de Fontaine le Comte » à 0 m (Office de Tourisme de Grand Poitiers)
-   ✓ Baptistère Saint-Jean  [Monuments et musées]  ← Monument historique PA00105585 (base Mérimée) → photo libre de Commons
+Versailles : 75 lieux touristiques avec vraie photo / 86 sans (sur 161)
+   · Nature, parcs et points de vue : 41 avec vraie photo / 18 sans
+   · Places et lieux emblématiques : 23 avec vraie photo / 2 sans
+   · Monuments et musées : 11 avec vraie photo / 66 sans
+   ✓ Grand Canal de Versailles  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grand Canal de Versailles » → photo principale
+   ✗ Étang d'Arcy  [Nature, parcs et points de vue]
+   ✗ réservoirs des Deux Portes et dépendances  [Nature, parcs et points de vue]
+   ✓ étang de Saint-Quentin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Étang de Saint-Quentin » → photo principale
+   ✓ place Gambetta  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027070 → image
+   ✓ place d'Armes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Armes (Versailles) » → photo principale
+   ✓ place Hoche  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027071 → image
+   ✓ place Saint-Louis  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027078 → image
+   ✓ place du Maréchal Lyautey  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027074 → image
+   ✓ place André-Mignot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027056 → image
+   ✓ place Charost  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027058 → image
+   ✓ place du Marché Notre-Dame  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Marché Notre-Dame (Versailles) »
+   ✓ place des Francine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027066 → image
+   ✓ place de la Loi  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Loi (Versailles) »
+   ✓ place Élisabeth Brasseur  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134083378 → image
+   ✓ place Raymond-Poincaré  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027076 → image
+   ✓ place Alexandre-Ier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027055 → image
+   ✗ place du 8-Mai-1945  [Places et lieux emblématiques]
+   ✓ place Saint-Symphorien  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027079 → image
+   ✓ place Raymond Aron  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135436616 → image
+   ✓ place Édouard-de-Laboulaye  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027069 → image
+   ✗ place des Tilleuls  [Places et lieux emblématiques]
+   ✓ place de la Paix  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027063 → image
+   ✓ place Thiers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134083429 → image
+   ✓ place Royale  [Places et lieux emblématiques]  ← Catégorie Commons « Place Royale (Versailles) »
+   ✓ place de la Brèche  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027061 → image
+   ✓ place Robert Deny  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134083395 → image
+   ✓ place Louis-XIV  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027072 → image
+   ✓ Tapis vert  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Tapis vert (Versailles) » → photo principale
+   ✓ potager du roi  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Potager du Roi » → photo principale
+   ✓ parc Balbi  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Balbi » → photo principale
+   ✓ parc de Versailles  [Nature, parcs et points de vue]  ← Catégorie Commons « Park of Versailles »
+   ✓ Jardin des étangs Gobert  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22009278 → image
+   ✗ parc de la Pergola ou du château de Bellevue  [Nature, parcs et points de vue]
+   ✓ parc de l'université de Versailles-Saint-Quentin  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 115 m, nom vérifié)
+   ✗ jardins familiaux des Petits-Bois à Montreuil  [Nature, parcs et points de vue]
+   ✗ jardin du pavillon de Musique de Madame  [Nature, parcs et points de vue]
+   ✓ parc du château du Grand Chesnay  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 124 m, nom vérifié)
+   ✗ parc du haras de Jardy  [Nature, parcs et points de vue]
+   ✗ parc de la Saussaie  [Nature, parcs et points de vue]
+   ✗ parc de l'École militaire  [Nature, parcs et points de vue]
+   ✓ parc de Marnes  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96601835 → image
+   ✗ anciens jardins de Maintenon  [Nature, parcs et points de vue]
+   ✗ parc du Fief du Renard  [Nature, parcs et points de vue]
+   ✓ ancienne propriété de Camille Corot  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 43 m, nom vérifié)
+   ✓ ancien parc du château de Bailly  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
+   ✓ parc de Villeneuve-l'Étang  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96601837 → image
+   ✓ jardin des Gogottes  [Nature, parcs et points de vue]  ← Catégorie Commons « Église Saint-Victor de Guyancourt » (fichier au nom du lieu)
+   ✓ parc du Docteur-Bazennerye  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96601858 → image
+   ✓ parc du château de La Celle-Saint-Cloud  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 51 m, nom vérifié)
+   ✗ parc de l'institut Pasteur  [Nature, parcs et points de vue]
+   ✓ propriété du maréchal Joffre  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22923686 → image
+   ✗ parc du musée des Applications de la Recherche  [Nature, parcs et points de vue]
+   ✓ parc des Sources de la Bièvre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc des Sources de la Bièvre » → photo principale
+   ✓ parc du château Mallet-Vernes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 127 m, nom vérifié)
+   ✗ jardin de la maison Mount Vernon  [Nature, parcs et points de vue]
+   ✗ grand parc de chasse de Louis XIV  [Nature, parcs et points de vue]
+   ✓ parc naturel des Gallicourts  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel des Gallicourts » → photo principale
+   ✓ parc du château de Verduron  [Nature, parcs et points de vue]  ← Catégorie Commons « Château du Verduron » (commune : Marly-le-Roi)
+   ✓ parc du Tronchet  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96601885 → image
+   ✗ parc du Val Flory  [Nature, parcs et points de vue]
+   ✓ parc du château du Gavois  [Nature, parcs et points de vue]  ← Catégorie Commons « Buildings in Châteaufort (Yvelines) » (fichier au nom du lieu)
+   ✓ parc de Brimborion  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc de Brimborion »
+   ✓ forêt de Versailles  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Versailles » → photo principale
+   ✗ bois de Satory  [Nature, parcs et points de vue]
+   ✓ forêt de Fausses-Reposes  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Fausses-Reposes » → photo principale
+   ✓ bois de Saint-Cucufa  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bois de Saint-Cucufa » → photo principale
+   ✓ forêt de Meudon  [Nature, parcs et points de vue]  ← Catégorie Commons « Forêt de Meudon »
+   ✓ pont ferroviaire de la rue des Fontaines  [Monuments et musées]  ← OpenStreetMap → Wikidata Q96606276 → image
+   ✗ pont du Maréchal-de-Lattre-de-Tassigny  [Monuments et musées]
+   ✓ passerelle de l'île de la Loge  [Monuments et musées]  ← Wikipédia (fr) « Passerelle de l'île de la Loge » → photo principale
+   ✓ pont de l'île de la Loge  [Monuments et musées]  ← Wikipédia (fr) « Pont de l'île de la Loge » → photo principale
+   ✓ fontaine du Point du Jour  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Point du Jour » → photo principale
+   ✗ bassin de la Pyramide  [Nature, parcs et points de vue]
+   ✓ bain des Nymphes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q2879916 → image
+   ✓ bassin de Latone  [Nature, parcs et points de vue]  ← Wikipédia (en) « Latona Fountain » → photo principale
+   ✓ bassin de Cérès  [Nature, parcs et points de vue]  ← Catégorie Commons « Bassin de Cérès, ou de l'Été »
+   ✓ bassin du Dragon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin du Dragon » → photo principale
+   ✓ bassin de Bacchus  [Nature, parcs et points de vue]  ← Catégorie Commons « Bassin de Bacchus, ou de l'Automne »
+   ✓ bassin de Neptune  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q2887491 → image
+   ✓ bassin de Flore  [Nature, parcs et points de vue]  ← Catégorie Commons « Bassin de Flore, ou du Printemps »
+   ✓ bassin de Saturne  [Nature, parcs et points de vue]  ← Catégorie Commons « Bassin de Saturne, ou de l'Hiver »
+   ✓ bassin du Miroir  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin du Miroir » → photo principale
+   ✓ bassin de l'Encelade  [Nature, parcs et points de vue]  ← Catégorie Commons « Fontaine de l’Encelade »
+   ✓ fontaine de la place Saint-Louis  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q22923944 → image
+   ✓ bassin d'Apollon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin d'Apollon » → photo principale
+   ✓ fontaine des Quatre Pavés  [Monuments et musées]  ← Catégorie Commons « Fontaine des Quatre-Pavés (Versailles) »
+   ✓ bassin du Fer-à-cheval  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
+   ✓ bassin du Trèfle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin du Trèfle » → photo principale
+   ✓ bassin Plat fond  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin Plat fond » → photo principale
+   ✓ Tulip Inn Massy Palaiseau - Résidence  [Monuments et musées]  ← Catégorie Commons « Buildings in Palaiseau » (fichier au nom du lieu)
+   ✓ Château de la Madeleine  [Monuments et musées]  ← Monument historique PA00087405 (base Mérimée) → photo libre de Commons
+   ✓ Musée du Domaine royal de Marly  [Monuments et musées]  ← Wikipédia (fr) « Musée du domaine royal de Marly » → photo principale
+   ✓ Musée Raymond Devos  [Monuments et musées]  ← Wikipédia (fr) « Musée Raymond-Devos » → photo principale
+   ✓ Adagio Access Palaiseau Saclay  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « regard photographique sur les paysages de l'OIN de Paris-Saclay — paysage — Palaiseau, avenue de la Vauve. Allée princip » à 57 m
+   ✗ Le Palais des Congrès Paris Saclay - Châteauform'  [Monuments et musées]
+   ✗ Le Grand Café d'Orléans - Château de Versailles - MUSIAM  [Monuments et musées]
+   ✗ La Chapelle Royale  [Monuments et musées]
+   ✗ Château de Versailles Spectacles  [Monuments et musées]
+   ✗ Château de Versailles  [Monuments et musées]
+   ✗ Musée français de la photographie  [Monuments et musées]
+   ✗ Musée français de la Photographie  [Monuments et musées]
+   ✗ Musée du Domaine royal de Marly  [Monuments et musées]
+   ✗ Château de Saint-Jean-de-Beauregard  [Monuments et musées]
+   ✗ Musée national de Port-Royal des Champs  [Monuments et musées]
+   ✗ Le Musée national et site des Granges de Port-Royal des Champs  [Monuments et musées]
+   ✗ Château de Breteuil  [Monuments et musées]
+   ✗ Eglise de la Métropole Orthodoxe Roumaine  [Monuments et musées]
+   ✗ Jardins du Château de Versailles  [Monuments et musées]
+   ✗ Château de Breteuil  [Monuments et musées]
+   ✗ Musée Lambinet  [Monuments et musées]
+   ✗ ORE - Ducasse au Château de Versailles  [Monuments et musées]
+   ✗ Palais des Congrès Paris-Saclay  [Monuments et musées]
+   ✗ Petit Moulin des Vaux de Cernay  [Monuments et musées]
+   ✗ Monument Café  [Monuments et musées]
+   ✗ Musée de la Toile de Jouy  [Monuments et musées]
+   ✗ Fée au Château  [Monuments et musées]
+   ✗ Eglise Saint Martin de Louveciennes  [Monuments et musées]
+   ✗ Eglise Sainte-Anne  [Monuments et musées]
+   ✗ Eglise Saint-Vigor  [Monuments et musées]
+   ✗ Trampoline Park You Jump Paris Palaiseau  [Monuments et musées]
+   ✗ Eglise Saint-Etienne  [Monuments et musées]
+   ✗ Musée Palaisien du Hurepoix  [Monuments et musées]
+   ✗ Château du Val Fleury  [Monuments et musées]
+   ✗ Château de Versailles Spectacles  [Monuments et musées]
+   ✗ Château de Versailles  [Monuments et musées]
+   ✗ Église Saint-Martin  [Monuments et musées]
+   ✗ Château de Montebello  [Monuments et musées]
+   ✗ Médiathèque de l’Abbaye  [Monuments et musées]
+   ✗ Eglise Saint-Clair  [Monuments et musées]
+   ✗ MJC - Théâtre des 3 vallées  [Monuments et musées]
+   ✗ Château de Belleville  [Monuments et musées]
+   ✗ Angélina Château de Versailles  [Monuments et musées]
+   ✗ Théâtre La Piscine / Le Pédiluve - L'Azimut  [Monuments et musées]
+   ✗ Skatepark - Palaiseau  [Monuments et musées]
+   ✗ City stade - Camille Claudel - Palaiseau  [Monuments et musées]
+   ✗ City stade - Christian Chabrol - Palaiseau  [Monuments et musées]
+   ✗ Street workout - Cabrol - Palaiseau  [Monuments et musées]
+   ✗ La Table du Château - Auberge du Château  [Monuments et musées]
+   ✗ Manoir des Trois Sources  [Monuments et musées]
+   ✗ Château de Bel Ebat  [Monuments et musées]
+   ✗ Fort Boyard Aventures  [Monuments et musées]
+   ✗ Musée sciences - ACO  [Monuments et musées]
+   ✗ Château de Vaugien  [Monuments et musées]
+   ✗ Théâtre La mare au diable  [Monuments et musées]
+   ✗ Le Moulin de Vauboyen  [Monuments et musées]
+   ✗ Living-Room Palaiseau  [Monuments et musées]
+   ✗ Abbaye des Vaux de Cernay  [Monuments et musées]
+   ✗ Le Théâtre Cinéma de la Grange  [Monuments et musées]
+   ✗ Musée Végétal - Centre culturel André Malraux  [Monuments et musées]
+   ✗ Eglise Saint-Croix  [Monuments et musées]
+   ✗ Théâtre Raymond Devos  [Monuments et musées]
+   ✗ Musée de l'outil de Bièvres  [Monuments et musées]
+   ✗ Parc du Château du Haut Buc  [Nature, parcs et points de vue]
+   ✗ Palais de l'Himalaya  [Monuments et musées]
+   ✗ Les moulins bleus  [Monuments et musées]
+   ✗ Le Phare Saint Louis  [Monuments et musées]
+   ✗ Jardins du Château de Breteuil  [Monuments et musées]
+   ✗ Parcours Patrimoine de Beynes  [Monuments et musées]
+   ✗ Château de Versailles  [Monuments et musées]
+   ✗ Musée Lambinet  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   2 req · 8.0 s · max 15.3 s · 0 délais · 1 erreurs · 0 évitées
-   sparql     1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   commons    1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   33 req · 5.7 s · max 60.0 s · 0 délais · 11 erreurs · 0 évitées
+   commons    304 req · 0.3 s · max 4.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 27.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     122 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   idf        22 req · 0.6 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 9 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       38 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   pop        4 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpit       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -159,6 +249,7 @@ Avancement (toutes les villes déjà passées) :
    Rennes : 86 lieux avec vraie photo (mise à jour 2026-12-15)
    Clermont-Ferrand : 78 lieux avec vraie photo (mise à jour 2026-12-15)
    Poitiers : 53 lieux avec vraie photo (mise à jour 2026-12-15)
+   Versailles : 75 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
