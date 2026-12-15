@@ -1,4 +1,4 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 02:52 UTC
+Photos vérifiées des lieux touristiques — 2026-12-15 03:07 UTC
 Ce passage : 50 avec vraie photo / 73 sans (sur 123)
 
 Moulins : 50 lieux touristiques avec vraie photo / 73 sans (sur 123)
@@ -131,13 +131,11 @@ Moulins : 50 lieux touristiques avec vraie photo / 73 sans (sur 123)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   15 req · 12.3 s · max 60.0 s · 0 délais · 1 erreurs · 3 évitées
-   commons    621 req · 0.2 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     207 req · 0.3 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   datatourisme 70 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        55 req · 0.6 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 19.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 5.5 s · max 15.6 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 8 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    30 req · 0.1 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   pop        3 req · 0.6 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     8 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -167,7 +165,7 @@ Avancement (toutes les villes déjà passées) :
    Beaune : 69 lieux avec vraie photo (mise à jour 2026-12-15)
    Cahors : 84 lieux avec vraie photo (mise à jour 2026-12-15)
    Vichy : 84 lieux avec vraie photo (mise à jour 2026-12-15)
-   Moulins : 50 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Moulins : 50 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

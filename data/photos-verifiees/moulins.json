@@ -251,20 +251,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-375c9feb-4e53-324b-882f-04b189c94c03": {
-   "file": "Aubigny eglise IMG6652.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Aubigny_eglise_IMG6652.jpg/960px-Aubigny_eglise_IMG6652.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Aubigny_eglise_IMG6652.jpg",
-   "auteur": "Michel FOUCHER",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Église Saint-Genest d'Aubigny » (fichier au nom du lieu)",
-   "titre": "Église Saint-Genès",
-   "lat": 46.683929,
-   "lng": 3.164085,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-3c47a7a2-6de8-32db-8902-b52689da347c": {
    "file": "Moulins (Allier, France) Eglise St Pierre (1).jpg",
    "u": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Moulins_%28Allier%2C_France%29_Eglise_St_Pierre_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -595,34 +581,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-dcfd10a8-4928-3dfb-9862-27a4d4f51f24": {
-   "file": "Saint-Julien02.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Saint-Julien02.JPG/960px-Saint-Julien02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Saint-Julien02.JPG",
-   "auteur": "Chau7",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Église Saint-Julien de Dornes » (commune : Dornes)",
-   "titre": "Église Saint-Julien",
-   "lat": 46.715023,
-   "lng": 3.352636,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
-  "dt-place-ea57dd9a-f18e-3adc-b03d-a09c95b00633": {
-   "file": "Chaugy 2.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Chaugy_2.JPG/960px-Chaugy_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Chaugy_2.JPG",
-   "auteur": "Banville415",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Château de Chaugy » (commune : Bessay-sur-Allier)",
-   "titre": "Château de Chaugy",
-   "lat": 46.441583,
-   "lng": 3.379695,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-882d5d80-3ff3-3f4f-84c2-97acbbc6b379": {
    "file": "Château du Riau 01.JPG",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ch%C3%A2teau_du_Riau_01.JPG/960px-Ch%C3%A2teau_du_Riau_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -781,6 +739,48 @@
    "lng": 3.322,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-375c9feb-4e53-324b-882f-04b189c94c03": {
+   "file": "Aubigny eglise IMG6652.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Aubigny_eglise_IMG6652.jpg/960px-Aubigny_eglise_IMG6652.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Aubigny_eglise_IMG6652.jpg",
+   "auteur": "Michel FOUCHER",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Église Saint-Genest d'Aubigny » (fichier au nom du lieu)",
+   "titre": "Église Saint-Genès",
+   "lat": 46.683929,
+   "lng": 3.164085,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-dcfd10a8-4928-3dfb-9862-27a4d4f51f24": {
+   "file": "Saint-Julien02.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Saint-Julien02.JPG/960px-Saint-Julien02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Saint-Julien02.JPG",
+   "auteur": "Chau7",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Église Saint-Julien de Dornes » (commune : Dornes)",
+   "titre": "Église Saint-Julien",
+   "lat": 46.715023,
+   "lng": 3.352636,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-ea57dd9a-f18e-3adc-b03d-a09c95b00633": {
+   "file": "Chaugy 2.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Chaugy_2.JPG/960px-Chaugy_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chaugy_2.JPG",
+   "auteur": "Banville415",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Catégorie Commons « Château de Chaugy » (commune : Bessay-sur-Allier)",
+   "titre": "Château de Chaugy",
+   "lat": 46.441583,
+   "lng": 3.379695,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -855,12 +855,11 @@
   "dt-place-be33f4e6-152d-3bab-b15c-81f48ea05973": "2026-12-15",
   "dt-place-4f76d1b3-f1be-31b6-b114-bf24f1876c98": "2026-12-15",
   "dt-place-d37f06b7-a5a1-3952-be50-71e19ead0873": "2026-12-15",
-  "dt-place-543940c9-529a-3137-990f-84833d1eea5b": "2026-12-15"
+  "dt-place-543940c9-529a-3137-990f-84833d1eea5b": "2026-12-15",
+  "dt-place-98001590-02fa-3750-82ed-c942f781f1ef": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-98001590-02fa-3750-82ed-c942f781f1ef": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
