@@ -558,6 +558,21 @@
    "lng": 6.29953342861598,
    "vu": "2026-12-15",
    "groupe": "Nature, parcs et points de vue"
+  },
+  "dt-place-e83f77bf-e38c-361f-8a61-985eaa568250": {
+   "file": "Musée départemental d'art ancien et contemporain d'Épinal.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Mus%C3%A9e_d%C3%A9partemental_d%27art_ancien_et_contemporain_d%27%C3%89pinal.jpg/960px-Mus%C3%A9e_d%C3%A9partemental_d%27art_ancien_et_contemporain_d%27%C3%89pinal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%C3%A9partemental_d%27art_ancien_et_contemporain_d%27%C3%89pinal.jpg",
+   "auteur": "No machine-readable author provided. Richieman assumed (based on copyright claim",
+   "licence": "Public domain",
+   "licenceUrl": "",
+   "how": "Catégorie Commons « Musée départemental d'art ancien et contemporain »",
+   "wikidata": "Q3330515",
+   "titre": "Musée Départemental d'Art Ancien et Contemporain",
+   "lat": 48.1727955810199,
+   "lng": 6.44630720237732,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -571,9 +586,7 @@
   "dt-place-ae010dbf-007a-3511-a1f7-1a0fc424a4dc": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-e83f77bf-e38c-361f-8a61-985eaa568250": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
