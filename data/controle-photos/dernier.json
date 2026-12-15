@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T18:08:01.462Z",
+ "genere": "2026-12-15T18:12:31.067Z",
  "ok": true,
  "total": {
   "lieux": 13854,
-  "vraiePhoto": 3729,
-  "vraiePhotoVerifiee": 558,
-  "vraiePhotoOrigine": 3171,
-  "dessin": 10125,
+  "vraiePhoto": 3738,
+  "vraiePhotoVerifiee": 582,
+  "vraiePhotoOrigine": 3156,
+  "dessin": 10116,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2110,10 +2110,10 @@
   "marseille": {
    "nom": "Marseille",
    "lieux": 340,
-   "aControler": 185,
+   "aControler": 183,
    "vraiePhoto": 108,
-   "vraiePhotoVerifiee": 42,
-   "vraiePhotoOrigine": 66,
+   "vraiePhotoVerifiee": 44,
+   "vraiePhotoOrigine": 64,
    "dessin": 232,
    "sansVisuel": 0,
    "parGroupe": {
@@ -2353,7 +2353,7 @@
   "moug": {
    "nom": "Mougins",
    "lieux": 59,
-   "aControler": 8,
+   "aControler": 28,
    "vraiePhoto": 13,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 13,
@@ -2655,17 +2655,17 @@
   "paris": {
    "nom": "Paris",
    "lieux": 577,
-   "aControler": 70,
-   "vraiePhoto": 464,
-   "vraiePhotoVerifiee": 399,
-   "vraiePhotoOrigine": 65,
-   "dessin": 113,
+   "aControler": 48,
+   "vraiePhoto": 473,
+   "vraiePhotoVerifiee": 421,
+   "vraiePhotoOrigine": 52,
+   "dessin": 104,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 472,
-     "vraiePhoto": 372,
-     "dessin": 100
+     "vraiePhoto": 379,
+     "dessin": 93
     },
     "Nature, parcs et points de vue": {
      "lieux": 14,
@@ -2674,8 +2674,8 @@
     },
     "Places et lieux emblématiques": {
      "lieux": 91,
-     "vraiePhoto": 79,
-     "dessin": 12
+     "vraiePhoto": 81,
+     "dessin": 10
     }
    }
   },

@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 17:58 UTC
-Ce passage : 8 avec vraie photo / 51 sans (sur 59)
+Photos vérifiées des lieux touristiques — 2026-12-15 18:09 UTC
+Ce passage : 28 avec vraie photo / 31 sans (sur 59)
 
-Mougins : 8 lieux touristiques avec vraie photo / 51 sans (sur 59)
+Mougins : 28 lieux touristiques avec vraie photo / 31 sans (sur 59)
    · Plages et baignade : 0 avec vraie photo / 3 sans
-   · Monuments et musées : 6 avec vraie photo / 37 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 11 sans
+   · Monuments et musées : 23 avec vraie photo / 20 sans
+   · Nature, parcs et points de vue : 5 avec vraie photo / 8 sans
    ✗ plage de la Raguette  [Plages et baignade]
    ✗ plage du port  [Plages et baignade]
    ✗ plage de la grotte Gardanne  [Plages et baignade]
@@ -30,50 +30,50 @@ Mougins : 8 lieux touristiques avec vraie photo / 51 sans (sur 59)
    ✓ Musée International de la Parfumerie  [Monuments et musées]  ← Wikipédia (fr) « Musée international de la parfumerie » → photo principale
    ✗ Maison du Patrimoine  [Monuments et musées]
    ✗ Les Jardins du Musée International de la Parfumerie (JmiP)  [Monuments et musées]
-   ✗ Musée d'Art et d'Histoire de Provence  [Monuments et musées]
-   ✗ Eglise Saint-Jacques le Majeur  [Monuments et musées]
-   ✗ Eglise Saint Jacques le Majeur  [Monuments et musées]
+   ✓ Musée d'Art et d'Histoire de Provence  [Monuments et musées]  ← Wikipédia (fr) « Musée d'art et d'histoire de Provence » → photo principale
+   ✓ Eglise Saint-Jacques le Majeur  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques-le-Majeur du Bar-sur-Loup » → photo principale
+   ✓ Eglise Saint Jacques le Majeur  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38622528 → image
    ✗ Moulin à huile communal  [Monuments et musées]
-   ✗ Théâtre de Grasse  [Monuments et musées]
-   ✗ Parc du Château de Mouans-Sartoux  [Nature, parcs et points de vue]
+   ✓ Théâtre de Grasse  [Monuments et musées]  ← OpenStreetMap → Wikidata Q63967226 → image
+   ✓ Parc du Château de Mouans-Sartoux  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Mouans » → photo principale
    ✗ Musée "Reflets d'un monde rural"  [Monuments et musées]
-   ✗ Villa-Musée Fragonard  [Monuments et musées]
-   ✗ Musée de la Marine - Mémorial Amiral de Grasse  [Monuments et musées]
+   ✓ Villa-Musée Fragonard  [Monuments et musées]  ← Monument historique PA00080736 (base Mérimée) → photo libre de Commons
+   ✓ Musée de la Marine - Mémorial Amiral de Grasse  [Monuments et musées]  ← Catégorie Commons « Memorial Napoleon, Grasse » (commune : Grasse)
    ✗ Café du Palais  [Monuments et musées]
-   ✗ L'Aragonite - Grotte de Saint-Cézaire  [Nature, parcs et points de vue]
+   ✓ L'Aragonite - Grotte de Saint-Cézaire  [Nature, parcs et points de vue]  ← Wikidata Q93430610 (à 32 m) → image
    ✗ Musée des Objets Oubliés  [Monuments et musées]
    ✗ Galerie d'Art Opiom Gallery  [Monuments et musées]
    ✗ Galerie d'Art Bertolotti  [Monuments et musées]
-   ✗ Eglise Saint-Gregoire  [Monuments et musées]
-   ✗ Eglise Notre Dame de Peygros  [Monuments et musées]
+   ✓ Eglise Saint-Gregoire  [Monuments et musées]  ← Catégorie Commons « Église Saint-Grégoire-le-Grand de Tourrettes-sur-Loup »
+   ✓ Eglise Notre Dame de Peygros  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41803428 → image
    ✗ Musée d'Histoire Locale de Mougins  [Monuments et musées]
-   ✗ Table d'orientation - Châteauneuf Grasse  [Monuments et musées]
+   ✓ Table d'orientation - Châteauneuf Grasse  [Monuments et musées]  ← Wikipédia (fr) « Châteauneuf-Grasse » → photo principale
    ✗ Musée Lou Casau  [Monuments et musées]
-   ✗ Église Saint-Blaise, Abbaye Sainte-Marie de Valbonne  [Monuments et musées]
-   ✗ Eglise Saint Trophime - Opio  [Monuments et musées]
+   ✓ Église Saint-Blaise, Abbaye Sainte-Marie de Valbonne  [Monuments et musées]  ← Monument historique PA00080901 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Trophime - Opio  [Monuments et musées]  ← Catégorie Commons « Église Saint-Trophime d'Opio »
    ✗ Domaine H - Le Bistro du Moulin  [Monuments et musées]
    ✗ Le Château  [Monuments et musées]
-   ✗ Musée du Parfum Fragonard  [Monuments et musées]
-   ✗ Skate park de Roquefort les Pins  [Monuments et musées]
-   ✗ Jardin du Musée d'art et d'histoire de Provence  [Nature, parcs et points de vue]
+   ✓ Musée du Parfum Fragonard  [Monuments et musées]  ← Wikimedia Commons (photo à 16 m, nom vérifié)
+   ✓ Skate park de Roquefort les Pins  [Monuments et musées]  ← Catégorie Commons « Château de Roquefort-les-Pins » (commune : Roquefort-les-Pins)
+   ✓ Jardin du Musée d'art et d'histoire de Provence  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée d'art et d'histoire de Provence » → photo principale
    ✗ Le Jardin by Château Jasson  [Nature, parcs et points de vue]
-   ✗ Les caves du château du Bar-sur-Loup  [Monuments et musées]
+   ✓ Les caves du château du Bar-sur-Loup  [Monuments et musées]  ← Wikipédia (fr) « Le Bar-sur-Loup » → photo principale
    ✗ Moulin à Farine Saint Cassien des Bois  [Nature, parcs et points de vue]
    ✗ Eglise Notre Dame de l'Assomption  [Monuments et musées]
-   ✗ Eglise Saint-Lambert  [Monuments et musées]
-   ✗ Eglise Saint Vincent  [Monuments et musées]
-   ✗ Musée FAMM  [Monuments et musées]
+   ✓ Eglise Saint-Lambert  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38652608 → image
+   ✓ Eglise Saint Vincent  [Monuments et musées]  ← Monument historique PA00080726 (base Mérimée) → photo libre de Commons
+   ✓ Musée FAMM  [Monuments et musées]  ← Catégorie Commons « Museums in Mougins » (fichier au nom du lieu)
    ✗ Centre de Photographie de Mougins  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   37 req · 4.8 s · max 60.0 s · 0 délais · 7 erreurs · 0 évitées
-   commons    144 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 19.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 12 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     46 req · 0.1 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        7 req · 0.7 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       7 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   commons    149 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 5.2 s · max 13.7 s · 0 délais · 1 erreurs · 0 évitées
+   datatourisme 22 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        23 req · 0.4 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     56 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       7 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -166,7 +166,7 @@ Avancement (toutes les villes déjà passées) :
    Amiens : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Basse-Terre : 33 lieux avec vraie photo (mise à jour 2026-12-15)
    Nevers : 42 lieux avec vraie photo (mise à jour 2026-12-15)
-   Mougins : 8 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Mougins : 28 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
