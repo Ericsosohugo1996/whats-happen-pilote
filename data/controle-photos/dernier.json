@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T17:19:44.707Z",
+ "genere": "2026-12-15T17:29:28.733Z",
  "ok": true,
  "total": {
-  "lieux": 13808,
+  "lieux": 13820,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 10079,
+  "dessin": 10091,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -148,23 +148,23 @@
   },
   "amiens": {
    "nom": "Amiens",
-   "lieux": 55,
-   "aControler": 0,
+   "lieux": 67,
+   "aControler": 36,
    "vraiePhoto": 17,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 17,
-   "dessin": 38,
+   "dessin": 50,
    "sansVisuel": 0,
    "parGroupe": {
     "Nature, parcs et points de vue": {
-     "lieux": 7,
+     "lieux": 16,
      "vraiePhoto": 1,
-     "dessin": 6
+     "dessin": 15
     },
     "Monuments et musées": {
-     "lieux": 48,
+     "lieux": 51,
      "vraiePhoto": 16,
-     "dessin": 32
+     "dessin": 35
     }
    }
   },
