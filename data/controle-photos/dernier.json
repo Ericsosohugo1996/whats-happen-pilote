@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T21:09:46.809Z",
+ "genere": "2026-12-15T21:19:41.703Z",
  "ok": true,
  "total": {
-  "lieux": 14085,
+  "lieux": 14086,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10347,
+  "dessin": 10348,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3281,18 +3281,18 @@
   },
   "stlo": {
    "nom": "Saint-Lô",
-   "lieux": 40,
-   "aControler": 0,
+   "lieux": 41,
+   "aControler": 33,
    "vraiePhoto": 13,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 13,
-   "dessin": 27,
+   "dessin": 28,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 37,
+     "lieux": 38,
      "vraiePhoto": 12,
-     "dessin": 25
+     "dessin": 26
     },
     "Nature, parcs et points de vue": {
      "lieux": 3,

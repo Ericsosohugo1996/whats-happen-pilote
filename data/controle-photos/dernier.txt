@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 14085 lieux · vraie photo 3738 (27 %, dont 582 vérifiées par le robot) · dessin 10347 · sans visuel 0
+TOTAL : 14086 lieux · vraie photo 3738 (27 %, dont 582 vérifiées par le robot) · dessin 10348 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -111,7 +111,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Compiègne : 13 / 30 / 0  (sur 43, 30 % avec vraie photo)
   Aurillac : 15 / 27 / 0  (sur 42, 36 % avec vraie photo)
   La Roche-sur-Yon : 5 / 36 / 0  (sur 41, 12 % avec vraie photo)
-  Saint-Lô : 13 / 27 / 0  (sur 40, 33 % avec vraie photo)
+  Saint-Lô : 13 / 28 / 0  (sur 41, 32 % avec vraie photo)
   Épinal : 12 / 27 / 0  (sur 39, 31 % avec vraie photo)
   Melun : 24 / 15 / 0  (sur 39, 62 % avec vraie photo)
   Cayenne : 0 / 38 / 0  (sur 38, 0 % avec vraie photo)

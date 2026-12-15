@@ -1,64 +1,62 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 21:01 UTC
-Ce passage : 23 avec vraie photo / 20 sans (sur 43)
+Photos vérifiées des lieux touristiques — 2026-12-15 21:11 UTC
+Ce passage : 33 avec vraie photo / 8 sans (sur 41)
 
-Compiègne : 23 lieux touristiques avec vraie photo / 20 sans (sur 43)
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
-   · Monuments et musées : 16 avec vraie photo / 19 sans
-   ✓ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q104100880 → image
-   ✗ jardin et parc du château de Compiègne  [Nature, parcs et points de vue]
-   ✓ pont Saint-Louis  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22966183 → image
-   ✓ Jardin des Roses du Château de Compiègne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin des Roses du Château de Compiègne » à 0 m (Compiègne - Pierrefonds Tourisme)
-   ✓ Musée de la Figurine  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Figurine » à 0 m (Compiègne - Pierrefonds Tourisme)
-   ✓ Château de Pierrefonds - Centre des monuments nationaux  [Monuments et musées]  ← Monument historique PA00114803 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Château de Compiègne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Château de Compiègne » à 0 m (Compiègne - Pierrefonds Tourisme)
-   ✓ Château de Compiègne  [Monuments et musées]  ← DATAtourisme : fiche « Château de Compiègne » à 0 m (Compiègne - Pierrefonds Tourisme)
-   ✓ Château de Compiègne  [Monuments et musées]  ← Catégorie Commons « Château de Compiègne »
-   ✗ Chateau Le Quesnoy  [Monuments et musées]
-   ✗ Moulin Royale  [Monuments et musées]
-   ✗ Le Clos du Moulin  [Monuments et musées]
-   ✗ Le Moulin Joli  [Monuments et musées]
-   ✗ La Maison  du Moulin Joli  [Monuments et musées]
-   ✗ Le moulin de l'Ortille  [Monuments et musées]
-   ✗ L'annexe du Moulin de l'Ortille  [Monuments et musées]
-   ✗ Les Cabanes du Moulin de l'Ortille  [Monuments et musées]
-   ✗ Château de la Follie - Gîte du Berne  [Monuments et musées]
-   ✗ Château de la Follie - Gîte du Halloy  [Monuments et musées]
-   ✗ Château de la Follie - Gîte du Bourgot  [Monuments et musées]
-   ✓ Abbaye Notre Dame d'Ourscamp  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame d'Ourscamp » → photo principale
-   ✓ Parc du Château de Pierrefonds  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Sulpice de Pierrefonds » → photo principale
-   ✓ Château de Pierrefonds  [Monuments et musées]  ← Monument historique PA00114803 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Château d'Orrouy  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Rémi d'Orrouy » → photo principale
-   ✓ Musée Antoine Vivenel  [Monuments et musées]  ← Wikipédia (fr) « Musée Antoine-Vivenel » → photo principale
-   ✓ Abbaye - Forteresse de Saint Jean aux Bois  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Abbaye - Forteresse de Saint Jean aux Bois » à 0 m (Compiègne - Pierrefonds Tourisme)
-   ✓ Golf du Château de Raray  [Monuments et musées]  ← Wikipédia (fr) « Château de Raray » → photo principale
-   ✓ Aire de pique-nique de Noël-Saint-Martin Eglise  [Monuments et musées]  ← Monument historique PA00114958 (base Mérimée) → photo libre de Commons
-   ✓ Aire de pique-nique de Vieux-Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique de Vieux-Moulin » à 0 m (Compiègne - Pierrefonds Tourisme)
-   ✓ Golf du Château d'Humières  [Monuments et musées]  ← Catégorie Commons « Château d'Humières (Monchy-Humières) » (fichier au nom du lieu)
-   ✓ Église Saint-Jacques  [Monuments et musées]  ← Monument historique PA00114614 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Antoine  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antoine de Compiègne » → photo principale
-   ✓ Châteaux et Abbayes de la Forêt de Compiègne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Châteaux et Abbayes de la Forêt de Compiègne » à 0 m (Compiègne - Pierrefonds Tourisme)
-   ✗ L'écurie de Vieux-Moulin : Gîte Les Samuels  [Monuments et musées]
-   ✗ L'écurie de Vieux-Moulin : Gîte Saint-Charles  [Monuments et musées]
-   ✗ L'écurie de Vieux-Moulin : Gîte La Chaumine  [Monuments et musées]
-   ✗ L'écurie de Vieux-Moulin  [Monuments et musées]
-   ✗ Prieuré de Rochefort  [Monuments et musées]
-   ✗ Atelier musée des brosseries  [Monuments et musées]
-   ✗ Château de Roberville  [Monuments et musées]
-   ✓ Compiègne à Pierrefonds par Vieux Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Compiègne à Pierrefonds par Vieux Moulin » à 0 m (Compiègne - Pierrefonds Tourisme)
-   ✗ Château de Vertefeuille  [Monuments et musées]
-   ✓ Clairière de l'Armistice  [Monuments et musées]  ← Monument historique PA60000027 (base Mérimée) → photo libre de Commons
+Saint-Lô : 33 lieux touristiques avec vraie photo / 8 sans (sur 41)
+   · Monuments et musées : 30 avec vraie photo / 8 sans
+   · Nature, parcs et points de vue : 3 avec vraie photo / 0 sans
+   ✗ remparts de Saint-Lô  [Monuments et musées]
+   ✗ Meublé de tourisme > La Chapelle  [Monuments et musées]
+   ✓ Gîtes de France G653 : les Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Gîtes de France G653 : les Moulins » à 0 m (Attitude Manche)
+   ✓ Gîtes de France G456 : Gîte du Château  [Monuments et musées]  ← DATAtourisme : fiche « Gîtes de France G456 : Gîte du Château » à 0 m (Attitude Manche)
+   ✗ Meublé de tourisme > La Citadelle  [Monuments et musées]
+   ✓ Musée de la Meunerie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Meunerie » à 0 m (OT Isigny-Omaha)
+   ✓ Musée des Ballons  [Monuments et musées]  ← Catégorie Commons « Musée des Ballons de Balleroy » (commune : Balleroy)
+   ✓ Château de Balleroy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Balleroy » → photo principale
+   ✓ Chapelle de la Madeleine - Mémorial US  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de la Madeleine de Saint-Lô » → photo principale
+   ✓ Musée d'art et d'histoire  [Monuments et musées]  ← Catégorie Commons « Musée des Beaux-Arts de Saint-Lô »
+   ✓ Château de Cerisy-la-Salle  [Monuments et musées]  ← Monument historique PA00110360 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle de Saint-Quentin-d'Elle  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de Saint-Quentin-d'Elle » → photo principale
+   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00110582 (base Mérimée) → photo libre de Commons
+   ✓ La Chapelle-sur-Vire  [Monuments et musées]  ← Wikidata Q60364177 (à 101 m) → image
+   ✓ Abbaye Saint-Vigor  [Monuments et musées]  ← Wikidata Q38368751 (à 55 m) → image
+   ✗ Eglise Notre-Dame  [Monuments et musées]
+   ✓ Château de Montfort  [Monuments et musées]  ← Wikipédia (fr) « Château de Montfort (Manche) » → photo principale
+   ✓ Eglise Saint-Jean-Baptiste de Pont-Brocard  [Monuments et musées]  ← Wikidata Q38625688 (à 28 m) → image
+   ✓ Eglise Sainte-Croix  [Monuments et musées]  ← Monument historique EA50141212 (base Mérimée) → photo libre de Commons
+   ✓ Meublé de tourisme > Manoir de Saule  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Manoir de Saule » à 0 m (Attitude Manche)
+   ✗ Musée Tancrède  [Monuments et musées]
+   ✓ Château de la Rivière  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Rivière » à 0 m (OT Saint-Lô)
+   ✓ Peintures murales de l’Eglise Saint-Manvieu  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Manvieu de Marchésieux » → photo principale
+   ✓ Parc et Château de Canisy  [Nature, parcs et points de vue]  ← Wikidata Q119304306 (à 24 m) → image
+   ✓ Spa du Château de la Roque  [Monuments et musées]  ← Monument historique PA00110431 (base Mérimée) → photo libre de Commons
+   ✓ Jardin Public des remparts  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin Public des remparts » à 0 m (Attitude Manche)
+   ✓ Monument des Fusillés  [Monuments et musées]  ← Catégorie Commons « Monument des fusillés de Beaucoudray » (commune : Beaucoudray)
+   ✗ Le Château - Litteau  [Monuments et musées]
+   ✓ Roseraie "David Austin" du Château de Montfort  [Monuments et musées]  ← Monument historique PA00110558 (base Mérimée) → photo libre de Commons
+   ✓ Meublé de tourisme > Château de Montmireil  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Château de Montmireil » à 0 m (OT Saint-Lô)
+   ✓ Meublé de tourisme > Les Clés des Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Les Clés des Remparts » à 0 m (OT Saint-Lô)
+   ✗ Meublé de tourisme > Le Moulin de la Soulles  [Monuments et musées]
+   ✓ Meublé de tourisme  > Gîte du Manoir du Butel  [Monuments et musées]  ← DATAtourisme : fiche « Chambre d'Hôtes > Le Manoir du Butel » à 0 m (Attitude Manche)
+   ✓ Chambres d'hôtes > Le Château de Saint Clair  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes > Le Château de Saint Clair » à 0 m (OT Saint-Lô)
+   ✓ Château de Planquery  [Monuments et musées]  ← Wikidata Q136068591 (à 30 m) → image
+   ✓ Jardin Le Pré du Moulin  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin Le Pré du Moulin » à 0 m (Attitude Manche)
+   ✓ Eglise Abbatiale de Saint-Fromond  [Monuments et musées]  ← Wikipédia (fr) « Saint-Fromond » → photo principale
+   ✓ Les Remparts de Saint-Lô  [Monuments et musées]  ← Wikipédia (fr) « Remparts de Saint-Lô » → photo principale
+   ✓ Halte équestre du Moulin Hébert  [Monuments et musées]  ← DATAtourisme : fiche « Halte équestre du Moulin Hébert » à 0 m (Manche Tourisme - Pôle Dév. Produits)
+   ✓ Haras National de Saint-Lô  [Monuments et musées]  ← Monument historique PA00125304 (base Mérimée) → photo libre de Commons
+   ✗ Musée des Beaux-Arts de Saint-Lô  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Musée des Beaux-Arts de Saint-Lô (liste du code, 49.115,-1.0915)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 22.7 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   sparql     75 req · 0.7 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   commons    171 req · 0.3 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 32.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 33 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        27 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       7 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.6 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   sparql     74 req · 0.7 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   commons    101 req · 0.3 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 25.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        28 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 18 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       8 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -167,4 +165,5 @@ Avancement (toutes les villes déjà passées) :
    Aurillac : 22 lieux avec vraie photo (mise à jour 2026-12-15)
    Cherbourg-en-Cotentin : 41 lieux avec vraie photo (mise à jour 2026-12-15)
    Compiègne : 23 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Lô : 33 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
