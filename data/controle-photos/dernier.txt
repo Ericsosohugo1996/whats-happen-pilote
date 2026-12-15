@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13536 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9807 · sans visuel 0
+TOTAL : 13579 lieux · vraie photo 3729 (27 %, dont 558 vérifiées par le robot) · dessin 9850 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -68,6 +68,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Chambéry : 20 / 72 / 0  (sur 92, 22 % avec vraie photo)
   Annecy : 36 / 54 / 0  (sur 90, 40 % avec vraie photo)
   Belfort : 18 / 70 / 0  (sur 88, 20 % avec vraie photo)
+  Reims : 16 / 72 / 0  (sur 88, 18 % avec vraie photo)
   Besançon : 31 / 56 / 0  (sur 87, 36 % avec vraie photo)
   Saint-Étienne : 26 / 61 / 0  (sur 87, 30 % avec vraie photo)
   Tarbes : 2 / 85 / 0  (sur 87, 2 % avec vraie photo)
@@ -99,7 +100,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Châteauroux : 9 / 39 / 0  (sur 48, 19 % avec vraie photo)
   Mougins : 13 / 35 / 0  (sur 48, 27 % avec vraie photo)
   Saint-Brieuc : 10 / 36 / 0  (sur 46, 22 % avec vraie photo)
-  Reims : 16 / 29 / 0  (sur 45, 36 % avec vraie photo)
   Alençon : 14 / 29 / 0  (sur 43, 33 % avec vraie photo)
   Bourg-en-Bresse : 16 / 27 / 0  (sur 43, 37 % avec vraie photo)
   Brest : 4 / 39 / 0  (sur 43, 9 % avec vraie photo)
