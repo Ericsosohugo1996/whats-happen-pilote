@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12133 lieux · vraie photo 3681 (30 %, dont 339 vérifiées par le robot) · dessin 8452 · sans visuel 0
+TOTAL : 12159 lieux · vraie photo 3681 (30 %, dont 339 vérifiées par le robot) · dessin 8478 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -22,13 +22,13 @@ Par ville (vraie photo / dessin / sans visuel) :
   Charleville-Mézières : 48 / 115 / 0  (sur 163, 29 % avec vraie photo)
   Chaumont : 37 / 123 / 0  (sur 160, 23 % avec vraie photo)
   Arles : 37 / 122 / 0  (sur 159, 23 % avec vraie photo)
+  Mulhouse : 34 / 125 / 0  (sur 159, 21 % avec vraie photo)
   Troyes : 54 / 103 / 0  (sur 157, 34 % avec vraie photo)
   Béziers : 17 / 137 / 0  (sur 154, 11 % avec vraie photo)
   Angers : 45 / 108 / 0  (sur 153, 29 % avec vraie photo)
   Boulogne-sur-Mer : 15 / 138 / 0  (sur 153, 10 % avec vraie photo)
   Chalon-sur-Saône : 48 / 101 / 0  (sur 149, 32 % avec vraie photo)
   Arras : 22 / 115 / 0  (sur 137, 16 % avec vraie photo)
-  Mulhouse : 34 / 99 / 0  (sur 133, 26 % avec vraie photo)
   Beaune : 30 / 94 / 0  (sur 124, 24 % avec vraie photo)
   Cahors : 33 / 91 / 0  (sur 124, 27 % avec vraie photo)
   Vichy : 37 / 86 / 0  (sur 123, 30 % avec vraie photo)

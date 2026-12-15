@@ -1,242 +1,182 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 01:35 UTC
-Ce passage : 107 avec vraie photo / 116 sans (sur 223)
+Photos vérifiées des lieux touristiques — 2026-12-15 01:39 UTC
+Ce passage : 113 avec vraie photo / 46 sans (sur 159)
 
-Grenoble : 107 lieux touristiques avec vraie photo / 116 sans (sur 223)
-   · Places et lieux emblématiques : 28 avec vraie photo / 40 sans
-   · Monuments et musées : 65 avec vraie photo / 65 sans
-   · Nature, parcs et points de vue : 14 avec vraie photo / 11 sans
-   ✓ place Victor-Hugo  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Victor-Hugo (Grenoble) » → photo principale
-   ✓ place Vaucanson  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Vaucanson » → photo principale
-   ✓ place de l'Étoile  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Étoile (Grenoble) » → photo principale
-   ✓ place Grenette  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Grenette » → photo principale
-   ✓ place Championnet  [Places et lieux emblématiques]  ← Catégorie Commons « Place Championnet (Grenoble) »
-   ✗ place Jean-Achard  [Places et lieux emblématiques]
-   ✓ place de Philippeville  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Philippeville » → photo principale
-   ✗ place Condorcet  [Places et lieux emblématiques]
-   ✗ place d'Apvril  [Places et lieux emblématiques]
-   ✓ place de Gordes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Gordes » → photo principale
-   ✓ place de Metz  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Metz (Grenoble) » → photo principale
-   ✓ place Hubert-Dubedout  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Hubert-Dubedout » → photo principale
-   ✗ place Jacqueline-Marval  [Places et lieux emblématiques]
-   ✓ place d'Agier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118470792 → image
-   ✗ place André-Malraux  [Places et lieux emblématiques]
-   ✓ place Saint-André  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-André (Grenoble) » → photo principale
-   ✗ place Sainte-Claire  [Places et lieux emblématiques]
-   ✓ place de Verdun  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109018356 → image
-   ✓ place Claveyson  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Claveyson » → photo principale
-   ✓ place de Bérulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Bérulle » → photo principale
-   ✓ place aux Herbes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place aux Herbes » → photo principale
-   ✗ place Valentin-Hauy  [Places et lieux emblématiques]
-   ✗ place Eugène-Chavant  [Places et lieux emblématiques]
-   ✗ place Paul-Vallier  [Places et lieux emblématiques]
-   ✓ place des Tilleuls  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Tilleuls (Grenoble) » → photo principale
-   ✓ place Doyen-Gosse  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118470377 → image
-   ✓ place Notre-Dame  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Notre-Dame (Grenoble) » → photo principale
-   ✗ place Aristide-Briand  [Places et lieux emblématiques]
-   ✓ place de la Cymaise  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118470558 → image
-   ✗ place Pasteur  [Places et lieux emblématiques]
-   ✓ place Gustave-Rivet  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 66 m, nom vérifié)
-   ✓ place de la Gare  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118469980 → image
-   ✗ place du Temple  [Places et lieux emblématiques]
-   ✓ place Paul-Mistral  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 49 m, nom vérifié)
-   ✓ place Saint-Bruno  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Bruno » → photo principale
-   ✗ place Edmond-Arnaud  [Places et lieux emblématiques]
-   ✓ place Xavier-Jouvin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118470171 → image
-   ✓ place de Lavalette  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Lavalette » → photo principale
-   ✗ place Raymond-Perinetti  [Places et lieux emblématiques]
-   ✗ place Bir-Hakeim  [Places et lieux emblématiques]
-   ✗ place Robert-Schuman  [Places et lieux emblématiques]
-   ✗ place Jean-Moulin  [Places et lieux emblématiques]
-   ✓ place Firmin-Gautier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Firmin-Gautier » → photo principale
-   ✗ placette Claude-Debussy  [Places et lieux emblématiques]
-   ✗ place Eme-de-Marcieu  [Places et lieux emblématiques]
-   ✓ place Saint-Laurent  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118470389 → image
-   ✗ place de Sfax  [Places et lieux emblématiques]
-   ✗ place Paul-Huillier  [Places et lieux emblématiques]
-   ✗ place du Docteur-Girard  [Places et lieux emblématiques]
-   ✗ place René-Frappat  [Places et lieux emblématiques]
-   ✗ place Docteur-Gallimard  [Places et lieux emblématiques]
-   ✗ place du Grésivaudan  [Places et lieux emblématiques]
-   ✗ place Nelson-Mandela  [Places et lieux emblématiques]
-   ✗ place du Saint-Eynard  [Places et lieux emblématiques]
-   ✓ place Joseph-Riboud  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
-   ✗ place de la Commune-de-1871  [Places et lieux emblématiques]
-   ✗ place André-Charpin  [Places et lieux emblématiques]
-   ✗ place de l'Amitié  [Places et lieux emblématiques]
-   ✗ place Laurent-Bonnevay  [Places et lieux emblématiques]
-   ✗ place du Lys-Rouge  [Places et lieux emblématiques]
-   ✗ place Charles-Dullin  [Places et lieux emblématiques]
-   ✗ place Louis-Jouvet  [Places et lieux emblématiques]
-   ✗ place de la Résistance  [Places et lieux emblématiques]
-   ✗ place Jean-Racine  [Places et lieux emblématiques]
-   ✗ place Pierre-Gaspard  [Places et lieux emblématiques]
-   ✗ place Lionel-Terray  [Places et lieux emblématiques]
-   ✗ place du Marché  [Places et lieux emblématiques]
-   ✓ porte des Alpes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q124542098 → image
-   ✓ jardin Hoche  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin Hoche, Grenoble »
-   ✗ jardin Gisèle Halimi  [Nature, parcs et points de vue]
-   ✓ Jardin des Dauphins  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin des Dauphins » → photo principale
-   ✓ jardin de Sainte-Marie d'En Haut  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 60 m, nom vérifié)
-   ✗ jardin de l'Évêché  [Nature, parcs et points de vue]
-   ✓ jardin des plantes de Grenoble  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin des plantes Joséphine Baker » → photo principale
-   ✗ parc de l’Exposition internationale de la houille blanche et du tourisme  [Nature, parcs et points de vue]
-   ✓ parc Paul-Mistral  [Nature, parcs et points de vue]  ← Wikipédia (en) « Paul Mistral Park » → photo principale
-   ✓ parc Georges-Pompidou  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Georges-Pompidou » → photo principale
-   ✓ parc Jean-Verlhac  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 234 m, nom vérifié)
-   ✓ parc des Vouillants  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q120302345 → image
-   ✓ parc de Fiancey  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Fiancey » → photo principale
-   ✓ grotte Vallier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte Vallier » → photo principale
-   ✓ pont Marius-Gontard  [Monuments et musées]  ← Wikipédia (fr) « Pont Marius-Gontard » → photo principale
-   ✗ pont Porte-de-France-Kofi-Annan  [Monuments et musées]
-   ✓ passerelle Saint-Laurent  [Monuments et musées]  ← Wikipédia (fr) « Passerelle Saint-Laurent » → photo principale
-   ✓ pont de la Citadelle  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Citadelle (Grenoble) » → photo principale
-   ✗ pont du jardin des plantes de Grenoble  [Nature, parcs et points de vue]
-   ✓ pont de Chartreuse  [Monuments et musées]  ← Wikipédia (fr) « Pont de Chartreuse » → photo principale
-   ✓ pont du Sablon  [Monuments et musées]  ← Wikipédia (fr) « Pont du Sablon » → photo principale
-   ✗ pont Porte-de-Savoie  [Monuments et musées]
-   ✗ pont du Drac  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine adulte  [Monuments et musées]
-   ✗ Méaudre au fil des lauzes, parcours patrimoine  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine enfant  [Monuments et musées]
-   ✓ Musée de la Grande Chartreuse  [Monuments et musées]  ← Wikidata Q133538355 (à 17 m) → image
-   ✓ Domaine de Vizille -  Musée de la Révolution française  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Révolution française » → photo principale
-   ✗ Le Château des Girards  [Monuments et musées]
-   ✗ Le Château des Girards  [Monuments et musées]
-   ✓ Musée Arcabas en Chartreuse  [Monuments et musées]  ← Wikipédia (fr) « Musée Arcabas en Chartreuse » → photo principale
-   ✗ Parcours d'orientation patrimoine Enfant  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine Adulte  [Monuments et musées]
-   ✗ Site d’escalade de la Grotte de la Balme  [Nature, parcs et points de vue]
-   ✓ Maison du Patrimoine  [Monuments et musées]  ← Wikidata Q26257792 (à 14 m) → image
-   ✓ Parcours d'orientation patrimoine enfant - A la découverte du Sappey en Chartreuse  [Monuments et musées]  ← Wikidata Q136060239 (à 20 m) → image
-   ✓ Parcours d'orientation patrimoine adulte - A la découverte du Sappey en Chartreuse  [Monuments et musées]  ← Wikidata Q136060239 (à 20 m) → image
-   ✗ Parcours d'orientation patrimoine enfant  [Monuments et musées]
-   ✗ Amphithéâtre du centre-ville  [Monuments et musées]
-   ✓ Château de la Commanderie  [Monuments et musées]  ← Catégorie Commons « Château de la commanderie » (commune : Eybens)
-   ✗ Cathédrale Notre-Dame et église Saint-Hugues  [Monuments et musées]
-   ✓ Musée de la Chimie  [Monuments et musées]  ← Wikidata Q3330002 (à 4 m) → image
-   ✗ Grenoble - La Bastille Parcours d'orientation Patrimoine  [Monuments et musées]
-   ✓ Château de Séchilienne  [Monuments et musées]  ← Wikipédia (fr) « Château de Séchilienne » → photo principale
-   ✓ Eglise Saint-Martin à Séchilienne  [Monuments et musées]  ← Wikidata Q41765591 (à 16 m) → image
-   ✓ Musée des Troupes de montagne  [Monuments et musées]  ← Wikipédia (fr) « Musée des troupes de montagne » → photo principale
-   ✓ Musée Hébert  [Monuments et musées]  ← Monument historique JAR0000011 (base Mérimée) → photo libre de Commons
-   ✗ Bibliothèque d'étude et du patrimoine  [Monuments et musées]
-   ✗ Château Le Clos aux Combes  [Monuments et musées]
-   ✗ Aconit - Musée de l'informatique  [Monuments et musées]
-   ✗ Bibliothèque Abbaye-les-Bains  [Monuments et musées]
-   ✓ Spa du Château de la Commanderie  [Monuments et musées]  ← Catégorie Commons « Château de la commanderie » (commune : Eybens)
-   ✓ Basilique du Sacré Coeur  [Monuments et musées]  ← Wikipédia (fr) « Basilique du Sacré-Cœur de Grenoble » → photo principale
-   ✓ Théâtre Sainte-Marie-d'en-Bas  [Monuments et musées]  ← Monument historique PA00117179 (base Mérimée) → photo libre de Commons
-   ✓ Fort du Saint-Eynard  [Monuments et musées]  ← Wikipédia (fr) « Fort du Saint-Eynard » → photo principale
-   ✗ Musée Autrefois  [Monuments et musées]
-   ✓ Musée de l'Ancien Évêché  [Monuments et musées]  ← Wikidata Q116503650 (à 13 m) → image
-   ✓ Musée archéologique Saint-Laurent  [Monuments et musées]  ← Wikidata Q120303165 (à 11 m) → image
-   ✓ Château  de Bon Repos  [Monuments et musées]  ← Monument historique PA00117208 (base Mérimée) → photo libre de Commons
-   ✓ Grotte Les Cuves de Sassenage  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cuves de Sassenage » → photo principale
-   ✗ L'Oriel - Salle de spectacle  [Monuments et musées]
-   ✓ Musée de la Résistance et de la Déportation de l'Isère  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Résistance et de la Déportation de l'Isère » → photo principale
-   ✗ Parcours d'orientation patrimoine adulte  [Monuments et musées]
-   ✓ Eglise Saint-Pierre à Brié et Angonnes  [Monuments et musées]  ← Wikidata Q41765315 (à 5 m) → image
-   ✗ Centre des Arts du Récit - Théâtre Prémol  [Monuments et musées]
-   ✓ Musée dauphinois  [Monuments et musées]  ← Wikipédia (fr) « Musée dauphinois » → photo principale
-   ✓ Eglise Saint Bruno  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Bruno de Grenoble » → photo principale
-   ✓ Eglise Saint Jean  [Monuments et musées]  ← Monument historique EA38141239 (base Mérimée) → photo libre de Commons
-   ✓ Château de Sassenage  [Monuments et musées]  ← Monument historique PA00117279 (base Mérimée) → photo libre de Commons
-   ✓ Domaine du Château de Sassenage  [Monuments et musées]  ← Monument historique PA00117279 (base Mérimée) → photo libre de Commons
-   ✗ Parcours d'orientation patrimoine naturel  [Monuments et musées]
-   ✓ Parc du musée Hébert  [Nature, parcs et points de vue]  ← Wikidata Q42308465 (à 23 m) → image
-   ✓ Arhome, Musée de l'Innovation Industrielle  [Monuments et musées]  ← Wikidata Q130051584 (à 142 m) → image
-   ✓ Musée de Grenoble  [Monuments et musées]  ← Wikipédia (fr) « Musée de Grenoble » → photo principale
-   ✗ Auditorium du Musée de Grenoble  [Monuments et musées]
-   ✓ Musée Géo-Charles  [Monuments et musées]  ← Wikipédia (fr) « Musée Géo-Charles » → photo principale
-   ✗ Place du Château  [Places et lieux emblématiques]
-   ✓ Musée grenoblois des Sciences médicales  [Monuments et musées]  ← Wikipédia (fr) « Musée grenoblois des sciences médicales » → photo principale
-   ✓ Musée Stendhal  [Monuments et musées]  ← Wikipédia (fr) « Maison natale de Stendhal » → photo principale
-   ✓ Eglise Saint-Louis  [Monuments et musées]  ← Monument historique PA00117183 (base Mérimée) → photo libre de Commons
-   ✗ Batteries du Quichat  [Monuments et musées]
-   ✗ Le Petit Théâtre  [Monuments et musées]
-   ✗ L' Amphidice - salle de spectacle Université Grenoble Alpes  [Monuments et musées]
-   ✓ Église Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikidata Q41765387 (à 30 m) → image
-   ✗ Église Sainte-Marie-Madeleine  [Monuments et musées]
-   ✓ Ancien Palais du Parlement  [Monuments et musées]  ← Monument historique PA00117198 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikidata Q119329085 (à 22 m) → image
-   ✗ Parcours d'orientation patrimoine adulte  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine enfant  [Monuments et musées]
-   ✓ Château d'Abel Servien, dit château "Serviantin"  [Monuments et musées]  ← Monument historique PA00117123 (base Mérimée) → photo libre de Commons
-   ✓ Musée de la Romanche  [Monuments et musées]  ← Catégorie Commons « Buildings in Livet-et-Gavet » (fichier au nom du lieu)
-   ✓ Le Jardin du Musée de l'Ancien Evêché  [Nature, parcs et points de vue]  ← Wikidata Q116503650 (à 13 m) → image
-   ✗ Parcours d'orientation patrimoine  [Monuments et musées]
-   ✗ Centre Culturel Jeannine Creissels - Le Belvédère  [Nature, parcs et points de vue]
-   ✗ Moulin des Ayes  [Monuments et musées]
-   ✓ Église Notre Dame de Chalais - Monastère des Dominicaines  [Monuments et musées]  ← Monument historique PA00117359 (base Mérimée) → photo libre de Commons
-   ✗ Coin change - Maison du Patrimoine et de l'Environnement  [Monuments et musées]
-   ✗ Maison du Patrimoine et de l'Environnement  [Monuments et musées]
-   ✗ Ancien chalet du Club Alpin Français (CAF) - Maison du Patrimoine et de l'Environnement  [Monuments et musées]
-   ✓ Ancienne église Saint-Didier  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Didier de Voreppe » → photo principale
-   ✓ Eglise St Nicolas  [Monuments et musées]  ← Wikidata Q60389373 (à 4 m) → image
-   ✗ Parcours patrimoine, Autrans glisse dans le temps  [Monuments et musées]
-   ✗ Parcours permanent d'orientation patrimoine adulte  [Monuments et musées]
-   ✓ Fort de Comboire  [Monuments et musées]  ← Wikipédia (fr) « Rochers de Comboire » → photo principale
-   ✗ Musée du Petit Drac  [Monuments et musées]
-   ✗ Château Julien - Circuit Gravel & VTTAE n°88 - Rouge  [Monuments et musées]
-   ✓ Musée Champollion  [Monuments et musées]  ← Monument historique PA00132723 (base Mérimée) → photo libre de Commons
-   ✗ Parcours d'orientation patrimoine adulte  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine enfant  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine adulte  [Monuments et musées]
-   ✗ Parcours d'orientaton patrimoine enfant  [Monuments et musées]
-   ✓ Saint Hilaire du Touvet - Parcours d'orientation Patrimoine  [Monuments et musées]  ← Wikipédia (fr) « Saint-Hilaire (Isère) » → photo principale
-   ✗ Site Naturel d'escalade de la Fauge  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine adulte  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine enfant  [Monuments et musées]
-   ✓ Théâtre en rond  [Monuments et musées]  ← Wikidata Q3527831 (à 29 m) → image
-   ✗ Belvédère Belledonne à la Croix de Chamrousse  [Nature, parcs et points de vue]
-   ✗ Belvédère Oisans à la Croix de Chamrousse  [Nature, parcs et points de vue]
-   ✗ Belvédère / rooftop Grenoble à la Croix de Chamrousse  [Nature, parcs et points de vue]
-   ✗ Eglise Saint-Pierre du Rondeau  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine enfant  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine adulte  [Monuments et musées]
-   ✗ Voie verte Via Chartreuse : de St Joseph de Rivière à St Christophe la Grotte  [Nature, parcs et points de vue]
-   ✗ La Chapelle  [Monuments et musées]
-   ✗ Ecuries du Manoir Grenoble-Brié  [Monuments et musées]
-   ✗ Fort Boyard Aventures  [Monuments et musées]
-   ✓ Moulin à huile  [Monuments et musées]  ← Catégorie Commons « Moulin à huile de Revel » (commune : Revel (Isère))
-   ✗ Parcours d'orientation Fontaine Les Vouillants Patrimoine Naturel  [Monuments et musées]
-   ✓ Saint Pancrasse - Parcours d'orientation Patrimoine  [Monuments et musées]  ← Wikipédia (fr) « Saint-Pancrasse » → photo principale
-   ✗ L'EST  - salle de spectacle Université Grenoble Alpes  [Monuments et musées]
-   ✓ Église de Saint Nizier du Moucherotte  [Monuments et musées]  ← Wikidata Q41765545 (à 2 m) → image
-   ✗ Salle de spectacle - la Jolie Colo  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine à Voreppe  [Monuments et musées]
-   ✓ Église Saint Jean Baptiste  [Monuments et musées]  ← Wikidata Q38638473 (à 8 m) → image
-   ✗ Le Vieux Manoir  [Monuments et musées]
-   ✓ Église Saint-Barthélémy  [Monuments et musées]  ← Monument historique PA00117209 (base Mérimée) → photo libre de Commons
-   ✗ Le Manoir aux Lauzes  [Monuments et musées]
-   ✗ Au Vieux Moulin  [Monuments et musées]
-   ✗ Musée de l'OSUG  [Monuments et musées]
-   ✓ Parc du Château de Miribel  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Miribel (Montbonnot-St-Martin) » (commune : Montbonnot-Saint-Martin)
-   ✗ Parcours d'orientation patrimoine "pendant la Seconde Guerre Mondiale"  [Monuments et musées]
-   ✗ Le Belvédère - Parapente  [Nature, parcs et points de vue]
-   ✓ Église du Sappey en Chartreuse  [Monuments et musées]  ← Wikipédia (fr) « Église du Sappey-en-Chartreuse » → photo principale
-   ✓ Eglise Sainte-Marie à Vizille  [Monuments et musées]  ← Wikidata Q60385596 (à 24 m) → image
-   ✗ Le quartier du Château de Paille  [Monuments et musées]
-   ✗ Site d'escalade du Château du Roy  [Monuments et musées]
-   ✓ Eglise de Saint-Pierre de Mésage  [Monuments et musées]  ← Wikidata Q41765556 (à 1 m) → image
-   ✗ Batteries du Néron  [Monuments et musées]
-   ✓ Eglise Saint-Barthélémy à Séchilienne  [Monuments et musées]  ← Wikipédia (fr) « Saint-Barthélemy-de-Séchilienne » → photo principale
-   ✓ Fort de la Bastille  [Monuments et musées]  ← Monument historique PA00117197 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-André à Champagnier  [Monuments et musées]  ← Wikidata Q38414191 (à 2 m) → image
-   ✓ Eglise Saint-Sulpice à Bresson  [Monuments et musées]  ← Wikidata Q41765309 (à 0 m) → image
-   ✓ Eglise Saint-Pierre à Saint-Georges de Commiers  [Monuments et musées]  ← Monument historique PA00117253 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sainte-Marie à Notre-Dame de Mésage  [Monuments et musées]  ← Wikidata Q22967020 (à 4 m) → image
-   ✓ Eglise Saint-Jean à Vaulnaveys le Haut et Vaulnaveys le Bas  [Monuments et musées]  ← Wikidata Q38637588 (à 4 m) → image
-   ✗ Moulin à huile  [Monuments et musées]
+Mulhouse : 113 lieux touristiques avec vraie photo / 46 sans (sur 159)
+   · Places et lieux emblématiques : 9 avec vraie photo / 9 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 6 sans
+   · Monuments et musées : 102 avec vraie photo / 31 sans
+   ✓ place Franklin  [Places et lieux emblématiques]  ← Catégorie Commons « Place Franklin, Mulhouse »
+   ✗ place des Tonneliers  [Places et lieux emblématiques]
+   ✗ place des Maréchaux  [Places et lieux emblématiques]
+   ✓ place de l'Europe  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 66 m, nom vérifié)
+   ✓ place de la Liberté  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q107353016 → image
+   ✓ place Lambert  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q107353184 → image
+   ✗ place des Victoires  [Places et lieux emblématiques]
+   ✓ place de la Concorde  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Concorde (Mulhouse) »
+   ✓ place de la Réunion  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Réunion, Mulhouse »
+   ✓ place Guillaume Tell  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q107352818 → image
+   ✗ place de la République - Jacques Chirac  [Places et lieux emblématiques]
+   ✓ place de la Paix  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 25 m, nom vérifié)
+   ✓ place du Général de Gaulle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q141106487 → image
+   ✗ place du Printemps  [Places et lieux emblématiques]
+   ✗ place des Maraîchers  [Places et lieux emblématiques]
+   ✗ place Henri Reber  [Places et lieux emblématiques]
+   ✗ place de l'Incorporation  [Places et lieux emblématiques]
+   ✗ ports de Mulhouse-Rhin  [Places et lieux emblématiques]
+   ✗ parc De La Cotonniere  [Nature, parcs et points de vue]
+   ✗ jardin Miquey  [Nature, parcs et points de vue]
+   ✗ parc Alfred Wallach  [Nature, parcs et points de vue]
+   ✗ bois de Nonnenbruch  [Nature, parcs et points de vue]
+   ✓ forêt de Nonnenbruch  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Nonnenbruch » → photo principale
+   ✗ pont de Riedisheim  [Monuments et musées]
+   ✗ pont de la Fonderie  [Monuments et musées]
+   ✓ fontaine Saint Jean Népomucène  [Monuments et musées]  ← OpenStreetMap → Wikidata Q36729528 → image
+   ✓ La Grange à Bécanes - Musée rhénan de la moto  [Monuments et musées]  ← DATAtourisme : fiche « La Grange à Bécanes - Musée rhénan de la moto » à 0 m (Office de Tourisme de l'Agence d'Attractivité Mulhouse Sud A)
+   ✓ Appart'City Confort Mulhouse Centre  [Monuments et musées]  ← DATAtourisme : fiche « Appart'City Confort Mulhouse Centre » à 0 m (Office de Tourisme de l'Agence d'Attractivité Mulhouse Sud A)
+   ✓ Écomusée d'Alsace  [Monuments et musées]  ← Wikipédia (fr) « Écomusée d'Alsace » → photo principale
+   ✓ Musée Electropolis  [Monuments et musées]  ← Wikidata Q3329134 (à 21 m) → image
+   ✓ Maison du patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Maison du patrimoine » à 0 m (Point information d'Ottmarsheim - com com porte de France Rh)
+   ✗ Gîte Les tourterelles des remparts  [Monuments et musées]
+   ✓ Château-Musée du Bucheneck  [Monuments et musées]  ← Monument historique PA00085679 (base Mérimée) → photo libre de Commons
+   ✗ Centre d'Interprétation de l'Architecture et du Patrimoine - Château de la Neuenbourg  [Monuments et musées]
+   ✓ Salon de thé Instan'T Gourmand - Domaine du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Salon de thé Instan'T Gourmand - Domaine du Moulin » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Spa du Domaine du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Spa du Domaine du Moulin » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Musée des Beaux-Arts de Mulhouse  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Mulhouse » → photo principale
+   ✓ Musée Historique de Mulhouse  [Monuments et musées]  ← Monument historique PA00085528 (base Mérimée) → photo libre de Commons
+   ✗ Ancien emplacement de l'église Saint-Etienne  [Monuments et musées]
+   ✓ L'Eglise  Notre Dame d'Altkirch  [Monuments et musées]  ← Monument historique IA68006170 (base Mérimée) → photo libre de Commons
+   ✓ Cité du Train - Patrimoine SNCF  [Monuments et musées]  ← Wikipédia (en) « Cité du Train » → photo principale
+   ✗ Musée des Amis de Thann  [Monuments et musées]
+   ✓ L'Eglise de la Burnkirch  [Monuments et musées]  ← Monument historique PA00085465 (base Mérimée) → photo libre de Commons
+   ✓ Musée du Papier Peint  [Monuments et musées]  ← Wikipédia (fr) « Musée du papier peint de Rixheim » → photo principale
+   ✓ Le moulin de Hundsbach  [Monuments et musées]  ← Catégorie Commons « Hundsbach (Haut-Rhin) » (fichier au nom du lieu)
+   ✗ Site naturel d'escalade de Steinbach  [Monuments et musées]
+   ✓ Monument aux morts  [Monuments et musées]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
+   ✓ Eglise Saint-Erasme  [Monuments et musées]  ← Wikidata Q38565235 (à 21 m) → image
+   ✗ Centre équestre : Le Moulin de la licorne  [Monuments et musées]
+   ✓ Musée National de l'Automobile - Collection Schlumpf  [Monuments et musées]  ← Wikipédia (en) « Cité de l'Automobile » → photo principale
+   ✓ Maison du Patrimoine Edouard Boeglin  [Monuments et musées]  ← DATAtourisme : fiche « Maison du Patrimoine Edouard Boeglin » à 0 m (Office de Tourisme de l'Agence d'Attractivité Mulhouse Sud A)
+   ✓ Musée de l'Impression sur Etoffes  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'impression sur étoffes » → photo principale
+   ✓ Chapelle Saint-Morand  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Morand » à 0 m (Office de tourisme du Sundgau)
+   ✓ Les ruines de l'Eglise Saint-Blaise  [Monuments et musées]  ← Catégorie Commons « Ancienne église de Saint-Blaise, Leimbach (Haut-Rhin) » (fichier au nom du lieu)
+   ✓ Musée de la Mine et de la Potasse  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Mine et de la Potasse » à 0 m (Office de Tourisme de l'Agence d'Attractivité Mulhouse Sud A)
+   ✓ Musée de Cernay  [Monuments et musées]  ← Wikidata Q14628608 (à 30 m) → image
+   ✓ Musée Sundgauvien  [Monuments et musées]  ← Wikidata Q3330815 (à 71 m) → image
+   ✓ Musée Théodore Deck et des pays du Florival  [Monuments et musées]  ← Wikipédia (fr) « Musée Théodore-Deck » → photo principale
+   ✓ Musée de la Régence  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Régence » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Eglise Saints-Pierre-et-Paul  [Monuments et musées]  ← Monument historique PA00085520 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Évangélique Mennonite  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Évangélique Mennonite » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00085584 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Sermensheim  [Monuments et musées]  ← Wikipédia (fr) « Sermensheim » → photo principale
+   ✓ Eglise Sainte-Thérèse  [Monuments et musées]  ← Wikidata Q60369936 (à 10 m) → image
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique IA00074211 (base Mérimée) → photo libre de Commons
+   ✗ Aire de pique-nique du château d'eau  [Monuments et musées]
+   ✓ Le retable de l'église de Luemschwiller  [Monuments et musées]  ← Wikidata Q38483256 (à 24 m) → image
+   ✓ Monument Rodolphe - Fontaine monumentale  [Monuments et musées]  ← DATAtourisme : fiche « Monument Rodolphe - Fontaine monumentale » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Église protestante, ancienne chapelle Saint-Erhard  [Monuments et musées]  ← DATAtourisme : fiche « Église protestante, ancienne chapelle Saint-Erhard » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Eglise Sainte-Jeanne-d'Arc  [Monuments et musées]  ← Monument historique PA00085759 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Etienne  [Monuments et musées]
+   ✗ Micro-folie : musée numérique  [Monuments et musées]
+   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00085438 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Pie X  [Monuments et musées]  ← Monument historique IA00024338 (base Mérimée) → photo libre de Commons
+   ✓ Abbaye Notre-Dame d'Oelenberg  [Monuments et musées]  ← Catégorie Commons « Abbaye Notre-Dame d'Oelenberg »
+   ✓ Magasin monastique de l'Abbaye de l'Oelenberg  [Monuments et musées]  ← Catégorie Commons « Abbaye Notre-Dame d'Oelenberg »
+   ✓ Musée du vigneron  [Monuments et musées]  ← DATAtourisme : fiche « Musée du vigneron » à 0 m (Office de tourisme de la Région de Guebwiller)
+   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Monument historique IA00024173 (base Mérimée) → photo libre de Commons
+   ✓ L'Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA68000035 (base Mérimée) → photo libre de Commons
+   ✗ Le Moulin d'Oscar  [Monuments et musées]
+   ✓ Eglise Saint-Dominique  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Dominique de Vieux-Thann » → photo principale
+   ✗ Gîte urbain tout confort  [Monuments et musées]
+   ✓ Eglise Saint Morand  [Monuments et musées]  ← Monument historique IA68004706 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint Brice  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Brice d'Hausgauen » → photo principale
+   ✗ Des géants et des monuments  [Monuments et musées]
+   ✓ Passage du Théâtre  [Monuments et musées]  ← Wikidata Q107352971 (à 19 m) → image
+   ✗ Château de la Tour - porche de l'Ermitage  [Monuments et musées]
+   ✓ Chapelle Saint-Jean  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Jean de Mulhouse » → photo principale
+   ✓ Golf du château de Hombourg  [Monuments et musées]  ← Wikidata Q67772486 (à 25 m) → image
+   ✗ Les Sheds - Café théâtre  [Monuments et musées]
+   ✓ Crèche de l'Eglise Saint-Antoine  [Monuments et musées]  ← Monument historique IA00096615 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint François d'Assise  [Monuments et musées]  ← Monument historique IA00096618 (base Mérimée) → photo libre de Commons
+   ✓ La chapelle du Birling  [Monuments et musées]  ← DATAtourisme : fiche « La chapelle du Birling » à 0 m (Office de tourisme du pays de Thann-Cernay)
+   ✓ Se ressourcer à la Chapelle de la Croix du Burn à Brunstatt  [Monuments et musées]  ← Wikidata Q60337824 (à 16 m) → image
+   ✓ Le château d'Hagenbach  [Monuments et musées]  ← DATAtourisme : fiche « Le château d'Hagenbach » à 0 m (Office de tourisme du pays de Thann-Cernay)
+   ✓ L'Eglise Saint Jean Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Wattwiller » → photo principale
+   ✗ Au palais des viandes  [Monuments et musées]
+   ✓ Maison du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Maison du Patrimoine » à 0 m (Office de tourisme du pays de Saint Louis - Huningue)
+   ✗ Clos de la Chapelle Saint Urbain - Domaine Eugène Schnebelen et ses filles  [Monuments et musées]
+   ✗ Palais des sports Gilbert Buttazzoni  [Monuments et musées]
+   ✓ Eglise Sainte-Marie  [Monuments et musées]  ← Monument historique IA00096489 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sainte Barbe  [Monuments et musées]  ← Monument historique PA00085762 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Maria auf dem Rain  [Monuments et musées]  ← Catégorie Commons « Chapelle Notre-Dame-de-Lorette (Roderen) » (fichier au nom du lieu)
+   ✓ Jardin des remparts  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin des remparts » à 0 m (Office de tourisme du Sundgau)
+   ✓ Clocher roman de l'Église Saint Sébastien d'Obermorschwiller  [Monuments et musées]  ← Monument historique PA68000025 (base Mérimée) → photo libre de Commons
+   ✓ La Ferme du Château de Pfastatt  [Monuments et musées]  ← Catégorie Commons « Pfastatt » (fichier au nom du lieu)
+   ✓ Eglise Saint-Fridolin  [Monuments et musées]  ← Monument historique IA00096482 (base Mérimée) → photo libre de Commons
+   ✓ Moulin Roos  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Roos » à 0 m (Office de tourisme du pays de Saint Louis - Huningue)
+   ✓ Miellerie des Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Miellerie des Moulins » à 0 m (Office de tourisme du pays de Saint Louis - Huningue)
+   ✓ L'Atypique des Remparts  [Monuments et musées]  ← DATAtourisme : fiche « L'Atypique des Remparts » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✗ Musée Jecker  [Monuments et musées]
+   ✓ Eglise Saint Michel  [Monuments et musées]  ← Monument historique IA68004731 (base Mérimée) → photo libre de Commons
+   ✓ Fortwenger  [Monuments et musées]  ← DATAtourisme : fiche « Fortwenger » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✗ Château de Marsilly  [Monuments et musées]
+   ✓ La Maison Verte des Remparts  [Monuments et musées]  ← DATAtourisme : fiche « La Maison Verte des Remparts » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Chapelle du cimetière Saint-Martin  [Monuments et musées]  ← Wikidata Q60343156 (à 7 m) → image
+   ✓ Terrains de pétanque - Rue du Château  [Monuments et musées]  ← DATAtourisme : fiche « Terrains de pétanque - Rue du Château » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Aire de jeux Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Aire de jeux Remparts » à 0 m (Centre Haut-Rhin - Ensisheim)
+   ✓ Chapelle Saint-Jean  [Monuments et musées]  ← Wikidata Q60375126 (à 6 m) → image
+   ✓ Chapelle Saint-Wendelin  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Wendelin » à 0 m (Office de Tourisme de la Vallée de la Doller et du Soultzbac)
+   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pierre et Saint-Paul » à 0 m (Office de Tourisme de la Vallée de la Doller et du Soultzbac)
+   ✓ Cimetière fortifié de Hartmannswiller  [Monuments et musées]  ← Monument historique PA00085455 (base Mérimée) → photo libre de Commons
+   ✓ La chapelle de la cantine Zeller  [Monuments et musées]  ← DATAtourisme : fiche « La chapelle de la cantine Zeller » à 0 m (Office de tourisme du pays de Thann-Cernay)
+   ✓ Eglise Saint-Joseph  [Monuments et musées]  ← Wikidata Q38643831 (à 41 m) → image
+   ✓ Eglise Sainte Thérèse  [Monuments et musées]  ← Monument historique IA00096619 (base Mérimée) → photo libre de Commons
+   ✓ La chapelle Saint-Thérèse  [Monuments et musées]  ← DATAtourisme : fiche « La chapelle Saint-Thérèse » à 0 m (Office de tourisme du pays de Thann-Cernay)
+   ✓ Les ruines du Château de l'Engelbourg  [Monuments et musées]  ← Monument historique PA00085695 (base Mérimée) → photo libre de Commons
+   ✗ Site naturel d'escalade "Roche du Rosenbourg"  [Monuments et musées]
+   ✗ Site naturel d'escalade "Rocher du Kattenbachy"  [Monuments et musées]
+   ✗ La chapelle-sous-bois, Waldkapelle  [Nature, parcs et points de vue]
+   ✓ La chapelle Saint-Urbain  [Monuments et musées]  ← Wikidata Q60388427 (à 3 m) → image
+   ✓ Chapelle Saint-Morand  [Monuments et musées]  ← Wikidata Q60384292 (à 7 m) → image
+   ✓ Monument aux Morts  [Monuments et musées]  ← DATAtourisme : fiche « Monument aux Morts » à 0 m (Office de tourisme du pays de Thann-Cernay)
+   ✓ Le monument de la Côte 425  [Monuments et musées]  ← DATAtourisme : fiche « Le monument de la Côte 425 » à 0 m (Office de tourisme du pays de Thann-Cernay)
+   ✓ Eglise Saint Maurice  [Monuments et musées]  ← Monument historique PA00085681 (base Mérimée) → photo libre de Commons
+   ✓ La Chapelle de la Litten Littenkapelle  [Monuments et musées]  ← Monument historique IA68005352 (base Mérimée) → photo libre de Commons
+   ✓ Le Monument des Diables Rouges  [Monuments et musées]  ← DATAtourisme : fiche « Le Monument des Diables Rouges » à 0 m (Office de tourisme du pays de Thann-Cernay)
+   ✓ Les ruines du château du Herrenfluh  [Monuments et musées]  ← Wikimedia Commons (photo à 53 m, nom vérifié)
+   ✓ Ancienne tour d'angle de fortification  [Monuments et musées]  ← DATAtourisme : fiche « Ancienne tour d'angle de fortification » à 0 m (Office de tourisme du pays de Thann-Cernay)
+   ✓ Le monument du 152ème Régiment d'Infanterie  [Monuments et musées]  ← Wikidata Q59282159 (à 9 m) → image
+   ✗ Le monument du 297e RI  [Monuments et musées]
+   ✗ Monument de la Libération 1944-45  [Monuments et musées]
+   ✗ L'ancien moulin à farine de Battenheim (appelé moulin Stackler)  [Monuments et musées]
+   ✓ Eglise Saint Imier de Battenheim  [Monuments et musées]  ← Monument historique IA00095928 (base Mérimée) → photo libre de Commons
+   ✗ Château d'eau  [Monuments et musées]
+   ✓ Basilique Notre-Dame de Thierenbach  [Monuments et musées]  ← Wikimedia Commons (photo à 14 m, nom vérifié)
+   ✗ Cité Jeune Bois / église Notre Dame des Mineurs  [Nature, parcs et points de vue]
+   ✗ Moulin Seigneurial  [Monuments et musées]
+   ✓ Eglise Sainte Marie  [Monuments et musées]  ← Wikidata Q38496130 (à 17 m) → image
+   ✗ Panorama sur les Vosges  [Monuments et musées]
+   ✓ Eglise Saint Léger  [Monuments et musées]  ← Monument historique IA00096453 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Adelphe  [Monuments et musées]  ← Monument historique IA00050895 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Monument historique IA68003343 (base Mérimée) → photo libre de Commons
+   ✗ L'ancien moulin à farine de Baldersheim  [Monuments et musées]
+   ✓ Eglise Saint Pierre et Paul  [Monuments et musées]  ← Monument historique IA00096014 (base Mérimée) → photo libre de Commons
+   ✓ Se ressourcer à la Chapelle Notre-Dame du Chêne à Heimsbrunn  [Monuments et musées]  ← Wikidata Q64843632 (à 109 m) → image
+   ✓ Eglise Saint-Boniface  [Monuments et musées]  ← Wikidata Q29569411 (à 140 m) → image
+   ✓ Château du bas et retable du XVIème siècle  [Monuments et musées]  ← DATAtourisme : fiche « Château du bas et retable du XVIème siècle » à 0 m (Office de tourisme du pays de Saint Louis - Huningue)
+   ✗ Cité de l'Automobile - Collection Schlumpf  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Cité de l'Automobile - Collection Schlumpf (liste du code, 47.7355,7.3395)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   3 req · 4.9 s · max 13.6 s · 0 délais · 1 erreurs · 0 évitées
-   datatourisme 8 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        3 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   commons    13 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     6 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.3 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 22.9 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    440 req · 0.3 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     262 req · 0.4 s · max 10.0 s · 5 délais · 0 erreurs · 0 évitées
+   datatourisme 56 req · 0.9 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   pop        80 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 21.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       21 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -261,6 +201,7 @@ Avancement (toutes les villes déjà passées) :
    Metz : 108 lieux avec vraie photo (mise à jour 2026-12-15)
    Arras : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Grenoble : 107 lieux avec vraie photo (mise à jour 2026-12-15)
+   Mulhouse : 113 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

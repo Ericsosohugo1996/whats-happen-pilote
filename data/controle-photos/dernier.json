@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T01:37:13.023Z",
+ "genere": "2026-12-15T01:51:50.178Z",
  "ok": true,
  "total": {
-  "lieux": 12133,
+  "lieux": 12159,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8452,
+  "dessin": 8478,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2291,23 +2291,28 @@
   },
   "mulhouse": {
    "nom": "Mulhouse",
-   "lieux": 133,
-   "aControler": 0,
+   "lieux": 159,
+   "aControler": 113,
    "vraiePhoto": 34,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 34,
-   "dessin": 99,
+   "dessin": 125,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 130,
+     "lieux": 133,
      "vraiePhoto": 34,
-     "dessin": 96
+     "dessin": 99
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 8,
      "vraiePhoto": 0,
-     "dessin": 3
+     "dessin": 8
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 18,
+     "vraiePhoto": 0,
+     "dessin": 18
     }
    }
   },
