@@ -1,129 +1,139 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 03:34 UTC
-Ce passage : 72 avec vraie photo / 40 sans (sur 112)
+Photos vérifiées des lieux touristiques — 2026-12-15 03:38 UTC
+Ce passage : 52 avec vraie photo / 66 sans (sur 118)
 
-Angoulême : 72 lieux touristiques avec vraie photo / 40 sans (sur 112)
-   · Monuments et musées : 70 avec vraie photo / 39 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 1 sans
-   ✓ remparts d'Angoulême  [Monuments et musées]  ← Monument historique PA00104228 (base Mérimée) → photo libre de Commons
-   ✓ Font de Lussac  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q93729131 → image
-   ✓ viaduc de l'Anguienne  [Monuments et musées]  ← Wikipédia (fr) « Viaduc de l'Anguienne » → photo principale
-   ✗ fontaine François Ier  [Monuments et musées]
-   ✓ Bureau saisonnier de Châteauneuf sur Charente  [Monuments et musées]  ← Wikimedia Commons (photo à 96 m, nom vérifié)
-   ✓ Le Musée de la bande dessinée  [Monuments et musées]  ← Wikidata Q30302986 (à 34 m) → image
-   ✗ Site archéologique et Espace d'interprétation du gallo-romain  [Monuments et musées]
-   ✓ Théâtre et sanctuaire gallo-romains des Bouchauds  [Monuments et musées]  ← Catégorie Commons « Gallo-Roman theatre at Les Bouchauds » (commune : Saint-Cybardeaux)
-   ✗ Le Trésor de la Cathédrale  [Monuments et musées]
-   ✓ Eglise Saint-Aignan  [Monuments et musées]  ← Catégorie Commons « Église Saint-Aignan (Torsac) » (commune : Torsac)
-   ✗ les Remparts  [Monuments et musées]
-   ✓ Eglise Saint-Christophe  [Monuments et musées]  ← Monument historique PA00135583 (base Mérimée) → photo libre de Commons
-   ✓ Palais de Justice  [Monuments et musées]  ← Wikimedia Commons (photo à 25 m, nom vérifié)
-   ✓ Eglise Saint-Cybard  [Monuments et musées]  ← Monument historique PA00104457 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint André  [Monuments et musées]  ← Monument historique PA00104207 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre de Linars  [Monuments et musées]  ← Monument historique PA00104398 (base Mérimée) → photo libre de Commons
-   ✗ Parcours de running patrimoine 10 km  [Monuments et musées]
-   ✗ Théâtre d'Angoulême Scène Nationale  [Monuments et musées]
-   ✗ Parcours de santé - Bois du Château de La Rochefoucauld  [Nature, parcs et points de vue]
-   ✓ Abbaye de Saint Amant de Boixe  [Monuments et musées]  ← Monument historique PA00104483 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre-aux-Liens  [Monuments et musées]  ← Monument historique PA00104514 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Estèphe  [Monuments et musées]  ← Monument historique PA00104477 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Jean-Baptiste de La Couronne  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean-Baptiste (La Couronne) » (commune : La Couronne (Charente))
-   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q22976314 (à 4 m) → image
-   ✓ Eglise de Saint Michel  [Monuments et musées]  ← Monument historique PA00104508 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikidata Q29551067 (à 2 m) → image
-   ✓ Eglise Saint Martin d'Asnières-s-Nouère  [Monuments et musées]  ← Wikidata Q29550920 (à 1 m) → image
-   ✓ Eglise Sainte-Marie-Madeleine  [Monuments et musées]  ← Monument historique PA00104524 (base Mérimée) → photo libre de Commons
-   ✓ Location de salles Abbaye de Saint Amant de Boixe  [Monuments et musées]  ← Monument historique PA00104484 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Médard  [Monuments et musées]  ← Wikidata Q29550943 (à 2 m) → image
-   ✓ Eglise Saint-Cybard  [Monuments et musées]  ← Monument historique PA00104355 (base Mérimée) → photo libre de Commons
-   ✓ Eglise St Pierre aux liens  [Monuments et musées]  ← Monument historique PA00104374 (base Mérimée) → photo libre de Commons
-   ✓ Eglise du Sacré Coeur  [Monuments et musées]  ← Wikidata Q29550913 (à 2 m) → image
-   ✓ Eglise de Vénat  [Monuments et musées]  ← Catégorie Commons « Église de Venat (Saint-Yrieix) » (commune : Saint-Yrieix-sur-Charente)
-   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q29577876 (à 4 m) → image
-   ✗ Eglise Notre Dame de la route  [Monuments et musées]
-   ✓ Eglise Notre Dame de Trois Palis  [Monuments et musées]  ← Wikidata Q22954658 (à 3 m) → image
-   ✓ Eglise Saint Saturnin  [Monuments et musées]  ← Monument historique PA00104510 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Martial  [Monuments et musées]  ← Monument historique PA00104356 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre de Nersac  [Monuments et musées]  ← Wikidata Q22954570 (à 9 m) → image
-   ✓ Eglise Sainte Eulalie  [Monuments et musées]  ← Monument historique PA00104280 (base Mérimée) → photo libre de Commons
-   ✓ Eglise St Jean Baptiste de Voeuil et Giget  [Monuments et musées]  ← Wikidata Q29577874 (à 4 m) → image
-   ✓ Eglise Saint-Cybard  [Monuments et musées]  ← Wikidata Q29550910 (à 2 m) → image
-   ✓ Eglise Saint Martial  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martial d'Angoulême » → photo principale
-   ✓ Musée d'Angoulême  [Monuments et musées]  ← Monument historique PA00104208 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Cybard de Pranzac  [Monuments et musées]
-   ✓ Eglise Notre-Dame de Fléac  [Monuments et musées]  ← Monument historique PA00104370 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Cybard  [Monuments et musées]  ← Monument historique PA00104407 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Pierre  [Monuments et musées]
-   ✓ Eglise Saint Orient  [Monuments et musées]  ← Monument historique PA00104518 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Mathieu  [Monuments et musées]  ← Monument historique PA00104520 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint Pierre  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Pierre d'Angoulême » → photo principale
-   ✓ Église Saint-Paul  [Monuments et musées]  ← Monument historique PA00104292 (base Mérimée) → photo libre de Commons
-   ✗ Parcours des monuments d'Angoulême  [Monuments et musées]
-   ✓ Église Saint-Cybard de Rivières et son vieux cimetière  [Monuments et musées]  ← Monument historique PA00104466 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Vincent  [Monuments et musées]  ← Monument historique PA00104462 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Symphorien  [Monuments et musées]
-   ✗ Musée 1900  [Monuments et musées]
-   ✗ Musée du Papier  [Monuments et musées]
-   ✓ Balade à Châteauneuf-sur-Charente  [Monuments et musées]  ← Catégorie Commons « Châteauneuf-sur-Charente in Médiathèque de l'architecture et du patrimoine » (commune : Châteauneuf-sur-Charente)
-   ✗ La galerie de la maison - Boutique et galerie d'art  [Monuments et musées]
-   ✓ Église Saint-Caprais  [Monuments et musées]  ← Monument historique PA00104197 (base Mérimée) → photo libre de Commons
-   ✗ Salles - Château de la Pouyade  [Monuments et musées]
-   ✗ Le Moulin de Churet  [Monuments et musées]
-   ✗ Le moulin de Churet  [Monuments et musées]
-   ✗ Cie Marionnettes d'Angoulême - Théâtre de Poche Michel Bélézy  [Monuments et musées]
-   ✓ Château de la Mercerie  [Monuments et musées]  ← Monument historique PA00104405 (base Mérimée) → photo libre de Commons
-   ✗ Escape Game au Château de la Mercerie  [Monuments et musées]
-   ✓ Eglise Saint-Hilaire  [Monuments et musées]  ← Monument historique PA00104438 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre On Stage  [Monuments et musées]
-   ✓ Eglise Saint-Christophe  [Monuments et musées]  ← Monument historique PA00104276 (base Mérimée) → photo libre de Commons
-   ✗ L'Auberge de l'Abbaye  [Monuments et musées]
-   ✓ Église Saint-Germain  [Monuments et musées]  ← Monument historique PA00104366 (base Mérimée) → photo libre de Commons
-   ✓ Gare de Châteauneuf  [Monuments et musées]  ← Wikipédia (fr) « Gare de Châteauneuf-sur-Charente » → photo principale
-   ✗ Salles - Château de Maumont  [Monuments et musées]
-   ✓ Salle - Château de la Tranchade  [Monuments et musées]  ← Monument historique PA00104373 (base Mérimée) → photo libre de Commons
-   ✓ Ligne bus n°161 - Châteauneuf Angoulême  [Monuments et musées]  ← Catégorie Commons « Châteauneuf-sur-Charente » (fichier au nom du lieu)
-   ✗ Salle - Moulin de l'Abbaye  [Monuments et musées]
-   ✓ Salle - Château de Fléac  [Monuments et musées]  ← Monument historique PA00104370 (base Mérimée) → photo libre de Commons
-   ✗ Bande dessinée et patrimoine  [Monuments et musées]
-   ✓ La Flow Vélo Châteauneuf-sur-Charente - Jarnac - Cognac  [Monuments et musées]  ← Wikipédia (fr) « Gare de Châteauneuf-sur-Charente » → photo principale
-   ✓ La Flow Vélo Angoulême - Châteauneuf-sur-Charente  [Monuments et musées]  ← Wikipédia (fr) « Gare de Châteauneuf-sur-Charente » → photo principale
-   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Monument historique PA00104357 (base Mérimée) → photo libre de Commons
-   ✓ Salle - Château de Sers  [Monuments et musées]  ← Monument historique PA00104514 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre des Martyrs  [Monuments et musées]  ← Monument historique PA00104377 (base Mérimée) → photo libre de Commons
-   ✓ Vélo Modalis | Chateauneuf-sur-Charente - Bain des Dames  [Monuments et musées]  ← Catégorie Commons « Châteauneuf-sur-Charente in Médiathèque de l'architecture et du patrimoine » (commune : Châteauneuf-sur-Charente)
-   ✓ Boucle VTT - Châteauneuf : St Surin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Surin (Châteauneuf-sur-Charente) » (commune : Châteauneuf-sur-Charente)
-   ✓ Station vélos Bain des Dames | Châteauneuf-sur-charente  [Monuments et musées]  ← Catégorie Commons « Châteauneuf-sur-Charente in Médiathèque de l'architecture et du patrimoine » (commune : Châteauneuf-sur-Charente)
-   ✓ Aire de services Bain des Dames | Châteauneuf-sur-Charente  [Monuments et musées]  ← Catégorie Commons « Châteauneuf-sur-Charente in Médiathèque de l'architecture et du patrimoine » (commune : Châteauneuf-sur-Charente)
-   ✓ Cinéma à Châteauneuf-sur-Charente  [Monuments et musées]  ← Catégorie Commons « Châteauneuf-sur-Charente in Médiathèque de l'architecture et du patrimoine » (commune : Châteauneuf-sur-Charente)
-   ✗ Chapelle de la Macarine  [Monuments et musées]
-   ✗ Château de Lussaud  [Monuments et musées]
-   ✗ Châteauneuf Vibrac canoë kayak - Site de Châteauneuf  [Monuments et musées]
-   ✗ Circuit | Un château dans le vignoble | Bouteville  [Monuments et musées]
-   ✗ Châteauneuf Vibrac canoë kayak - Site de Vibrac  [Monuments et musées]
-   ✓ Circuit du Bain des Dames | Châteauneuf-sur-Charente  [Monuments et musées]  ← Catégorie Commons « Châteauneuf-sur-Charente in Médiathèque de l'architecture et du patrimoine » (commune : Châteauneuf-sur-Charente)
-   ✓ Circuit | Chemin des bergers | Châteauneuf-sur-Charente  [Monuments et musées]  ← Monument historique PA00104290 (base Mérimée) → photo libre de Commons
-   ✗ Aire de pique-nique du Château de Lussaud  [Monuments et musées]
-   ✓ Eglise Saint Maurice  [Monuments et musées]  ← Wikidata Q60389093 (à 3 m) → image
-   ✗ Église de Saint-Barthélemy  [Monuments et musées]
-   ✓ Boucle VTT - Châteauneuf : Bain des dames  [Monuments et musées]  ← Catégorie Commons « Châteauneuf-sur-Charente » (fichier au nom du lieu)
-   ✓ Jardin public de Châteauneuf-sur-Charente  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Châteauneuf-sur-Charente » → photo principale
-   ✗ Véloroute Châteauneuf - Boucle locale 21 C  [Monuments et musées]
-   ✗ Véloroute Châteauneuf - Boucle locale 21 A  [Monuments et musées]
-   ✗ Véloroute Châteauneuf - Boucle locale 21 B  [Monuments et musées]
-   ✗ Poney Club Moulin du Got  [Monuments et musées]
-   ✗ Le Moulin d'Emilette  [Monuments et musées]
-   ✗ Le Moulin Neuf  [Monuments et musées]
-   ✗ Moulin de Trotte-Renard  [Monuments et musées]
-   ✓ Moulin de Chazelles  [Monuments et musées]  ← Wikidata Q29550982 (à 89 m) → image
-   ✓ Eglise Saint-Cybard de Roullet St-Estèphe  [Monuments et musées]  ← Monument historique PA00104476 (base Mérimée) → photo libre de Commons
-   ✗ Eglise prieurale Notre Dame  [Monuments et musées]
+Saint-Nazaire : 52 lieux touristiques avec vraie photo / 66 sans (sur 118)
+   · Plages et baignade : 6 avec vraie photo / 3 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 10 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 44 avec vraie photo / 52 sans
+   ✓ plage de la Courance  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322629 → image
+   ✓ plage de monsieur Hulot  [Plages et baignade]  ← OpenStreetMap → Wikidata Q61781827 → image
+   ✓ plage des Jaunais  [Plages et baignade]  ← OpenStreetMap → Wikidata Q120212868 → image
+   ✓ plage de Sainte-Marguerite  [Plages et baignade]  ← Wikipédia (fr) « Plage de Sainte-Marguerite » → photo principale
+   ✗ plage de Bonne-Source  [Plages et baignade]
+   ✓ plage de la Baule  [Plages et baignade]  ← Wikimedia Commons (photo à 238 m, nom vérifié)
+   ✓ plage des Libraires  [Plages et baignade]  ← Wikipédia (fr) « Plage des Libraires » → photo principale
+   ✗ Étang du Bois Joalland  [Nature, parcs et points de vue]
+   ✓ port de Saint-Nazaire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de Saint-Nazaire » → photo principale
+   ✓ balise des Morées  [Monuments et musées]  ← Wikipédia (fr) « Balise des Morées » → photo principale
+   ✓ Ecomusée de Saint-Nazaire  [Monuments et musées]  ← Wikipédia (fr) « Écomusée de Saint-Nazaire » → photo principale
+   ✗ Musée de la Marine en Bois du Brivet  [Nature, parcs et points de vue]
+   ✗ Randortoir Manoir de l'Esperance  [Monuments et musées]
+   ✗ Pêcherie Perchée Manoir de l'Esperance  [Monuments et musées]
+   ✗ Gîte de Groupe - Manoir de l'Espérance  [Monuments et musées]
+   ✗ Manoir de l'Espérance  [Monuments et musées]
+   ✓ Musée des Marais Salants  [Monuments et musées]  ← Wikipédia (fr) « Musée des Marais salants » → photo principale
+   ✓ Musée des Marais Salants  [Monuments et musées]  ← Wikipédia (fr) « Musée des Marais salants » → photo principale
+   ✓ Musée de la Marine  [Monuments et musées]  ← Wikimedia Commons (photo à 2 m, nom vérifié)
+   ✗ Porte Saint-Michel - Château-Musée de Guérande  [Monuments et musées]
+   ✗ Château d'Eau du Moulin du Pé  [Monuments et musées]
+   ✓ Église Saint-Gohard  [Monuments et musées]  ← Monument historique ACR0001231 (base Mérimée) → photo libre de Commons
+   ✗ Le clos du château . - Le Clos du Château suite de charme en centre-ville Pornic Bretagne sud  [Monuments et musées]
+   ✗ Appartement tout confort le pouliguen  [Monuments et musées]
+   ✗ Manoir de Bel Ebat  [Monuments et musées]
+   ✗ Gîte du Moulin neuf  [Monuments et musées]
+   ✗ Le Moulin Grasset  [Monuments et musées]
+   ✗ Côté Remparts 2  [Monuments et musées]
+   ✗ Côté Remparts  [Monuments et musées]
+   ✗ Manoir de la Fontaine Saint-Jean  [Monuments et musées]
+   ✗ La Ferme du Manoir de Kercassier  [Monuments et musées]
+   ✗ Petite location de vacances à Guérande proche des remparts de la Cité Médiévale  [Monuments et musées]
+   ✗ La grotte de la Vierge  [Nature, parcs et points de vue]
+   ✓ Église de Sainte-Marie  [Monuments et musées]  ← Wikidata Q133816054 (à 13 m) → image
+   ✗ Theatre Athenor  [Monuments et musées]
+   ✗ Maison du Patrimoine  [Monuments et musées]
+   ✗ Maison du Patrimoine  [Monuments et musées]
+   ✓ Château de Careil  [Monuments et musées]  ← Wikipédia (fr) « Château de Careil » → photo principale
+   ✗ Musée Aéronautique de la Presqu'Ile Côte d'Amour (MAPICA)  [Monuments et musées]
+   ✓ Eglise Notre Dame  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de La Baule-Escoublac » → photo principale
+   ✓ Le château de Pornic  [Monuments et musées]  ← Wikipédia (fr) « Château de Pornic » → photo principale
+   ✓ Eglise Saint-Gilles  [Monuments et musées]  ← Wikidata Q38596222 (à 6 m) → image
+   ✓ Musée Bernard Boesch  [Monuments et musées]  ← Wikipédia (fr) « Musée Bernard-Boesch » → photo principale
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Catégorie Commons « Église Saint-Nicolas du Pouliguen » (commune : Le Pouliguen)
+   ✓ Eglise Sainte-Thérèse  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de La Baule-Escoublac » (fichier au nom du lieu)
+   ✓ Eglise Saint-Pierre d'Escoublac  [Monuments et musées]  ← Wikidata Q21674489 (à 32 m) → image
+   ✗ Sentier Découverte du Patrimoine Militaire du Pointeau  [Nature, parcs et points de vue]
+   ✓ Calvaire de Pontchâteau  [Monuments et musées]  ← Catégorie Commons « Chemin de Croix du Calvaire de Pontchâteau » (commune : Pontchâteau)
+   ✗ Cale de la plage du Château  [Plages et baignade]
+   ✗ Chapelle Saint Louis de l'Océan  [Monuments et musées]
+   ✗ Le Theatre - Simone Veil  [Monuments et musées]
+   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Sainte-Anne de La Baule-Escoublac » → photo principale
+   ✓ Le Sammy - Monument Americain  [Monuments et musées]  ← Wikipédia (fr) « Monument américain (Saint-Nazaire) » → photo principale
+   ✓ Phare du Vieux Mole  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Nazaire (Loire-Atlantique) » (fichier au nom du lieu)
+   ✗ Panorama et table d'orientation à la Tara  [Monuments et musées]
+   ✗ Point de vue à Port Giraud  [Nature, parcs et points de vue]
+   ✗ Le Monument Commémoratif du Commando  [Monuments et musées]
+   ✗ Manoir de l'Estunière  [Monuments et musées]
+   ✗ Belvédère de Rozé  [Nature, parcs et points de vue]
+   ✓ Mediatheque Gaston Leroux - la Chapelle des Marais  [Monuments et musées]  ← Wikipédia (fr) « La Chapelle-des-Marais » → photo principale
+   ✓ Musée du Grand Blockhaus  [Monuments et musées]  ← Wikipédia (fr) « Le Grand Blockhaus » → photo principale
+   ✗ Service Patrimoine Mairie de Guérande  [Places et lieux emblématiques]
+   ✗ Médiathèque Les Lettres de Mon Moulin  [Monuments et musées]
+   ✗ Galerie d'Art "a Contre Courant"  [Monuments et musées]
+   ✗ Stèle du Moulin-Neuf  [Monuments et musées]
+   ✗ Le Poche, café théâtre  [Monuments et musées]
+   ✗ Aire de jeux de la plage du Château  [Plages et baignade]
+   ✗ Carrousel du Château  [Monuments et musées]
+   ✗ Amphithéâtre Thomas Narcejac  [Monuments et musées]
+   ✗ Compagnie Népenthès Théâtre  [Monuments et musées]
+   ✓ Chapelle de Sainte-Marguerite  [Monuments et musées]  ← Catégorie Commons « Plage de Sainte-Marguerite » (commune : Pornichet)
+   ✗ Aire de jeux du Moulin d'Argent  [Monuments et musées]
+   ✓ Chapelle Sainte-Anne de Penchâteau  [Monuments et musées]  ← Monument historique PA00108779 (base Mérimée) → photo libre de Commons
+   ✓ Jardin du Château de l'Escurays  [Nature, parcs et points de vue]  ← Catégorie Commons « Prinquiau » (fichier au nom du lieu)
+   ✗ Le site de la chapelle  [Monuments et musées]
+   ✗ Eglise de Saint-Nazaire  [Monuments et musées]
+   ✗ Aire de jeux du Val Saint-Martin - Théâtre de verdure  [Monuments et musées]
+   ✗ Le château de Terre-Neuve  [Monuments et musées]
+   ✓ La Chapelle Sainte-Anne de Tharon  [Monuments et musées]  ← Wikidata Q60366763 (à 50 m) → image
+   ✓ Chapelle Saint-Marc de Kervalet  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Marc de Kervalet » → photo principale
+   ✗ Belvedere du Bout du Monde  [Nature, parcs et points de vue]
+   ✓ Eglise de Saint-Michel  [Monuments et musées]  ← Wikidata Q41766828 (à 41 m) → image
+   ✗ Eglise Sainte-Anne  [Monuments et musées]
+   ✗ Belvedere Jacques Higelin  [Nature, parcs et points de vue]
+   ✗ Monument a l'Abolition de l'Esclavage  [Monuments et musées]
+   ✓ La chapelle Saint-Vital  [Monuments et musées]  ← Wikidata Q60388538 (à 3 m) → image
+   ✓ Phare de la Noéveillard  [Monuments et musées]  ← Wikidata Q28374589 (à 7 m) → image
+   ✗ Aire de Pique-Nique de Châteauloup  [Monuments et musées]
+   ✓ Phare de Kerlédé  [Monuments et musées]  ← Wikipédia (fr) « Phare de Kerlédé » → photo principale
+   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikidata Q41766787 (à 3 m) → image
+   ✓ Les remparts de Guérande  [Monuments et musées]  ← Wikidata Q107295556 (à 23 m) → image
+   ✗ Chapelle du Sacré Coeur  [Monuments et musées]
+   ✓ Le Moulin de la Ramée  [Monuments et musées]  ← Monument historique PA00108824 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41766720 (à 1 m) → image
+   ✗ Cadran Solaire Monumental  [Monuments et musées]
+   ✓ Le Phare de Villes Martin  [Monuments et musées]  ← Wikipédia (fr) « Phare de Ville-ès-Martin » → photo principale
+   ✗ Le Manoir du Pasquiaud  [Monuments et musées]
+   ✗ Eglise Paroissiale St Nicolas de l'Estuaire  [Monuments et musées]
+   ✗ Discothèque Le Théâtre  [Monuments et musées]
+   ✓ Phare de Paimboeuf  [Monuments et musées]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
+   ✓ Fort de Villes  [Monuments et musées]  ← Wikidata Q61748723 (à 17 m) → image
+   ✓ Eglise Saint-Louis  [Monuments et musées]  ← Monument historique PA44000037 (base Mérimée) → photo libre de Commons
+   ✓ Manoir de la Hélardière  [Monuments et musées]  ← Monument historique PA44000054 (base Mérimée) → photo libre de Commons
+   ✗ Le Chateau du Deffay  [Monuments et musées]
+   ✗ Le Château de Coëtcaret  [Monuments et musées]
+   ✗ Le Moulin de Beaulieu  [Monuments et musées]
+   ✗ Château de Kermoarel  [Monuments et musées]
+   ✓ Palais des congrès et des festivals La Baule Atlantia  [Monuments et musées]  ← Wikimedia Commons (photo à 89 m, nom vérifié)
+   ✓ Château de Careil  [Monuments et musées]  ← Monument historique PA00108618 (base Mérimée) → photo libre de Commons
+   ✗ Pointe de Penchâteau  [Nature, parcs et points de vue]
+   ✓ Phare d'Aiguillon  [Monuments et musées]  ← Catégorie Commons « Phare d'Aiguillon » (commune : Saint-Nazaire (Loire-Atlantique))
+   ✓ Théâtre Saint-Gilles  [Monuments et musées]  ← Catégorie Commons « Église Saint-Gilles de Pornic » (commune : Pornic)
+   ✗ Aire de jeux - Moulin  [Monuments et musées]
+   ✗ Parc du Manoir de la Gruais  [Nature, parcs et points de vue]
+   ✓ À la Découverte du Patrimoine et du Parcours Photos de Saint-Père-en-Retz  [Monuments et musées]  ← Wikidata Q119330027 (à 10 m) → image
+   ✗ Le petit patrimoine de St Lyphard comme vous ne l'avez jamais Vu !  [Monuments et musées]
+   ✗ Chapelle Saint-Charles  [Monuments et musées]
+   ✓ Escal'Atlantic  [Monuments et musées]  ← Wikipédia (fr) « Escal'Atlantic » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 30.9 s · max 30.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 8 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   commons    18 req · 0.1 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   pop        3 req · 0.7 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     9 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 26.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    501 req · 0.2 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     210 req · 0.2 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   pop        80 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 50 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   datatourisme-liste 1 req · 14.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       21 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -156,6 +166,7 @@ Avancement (toutes les villes déjà passées) :
    Moulins : 50 lieux avec vraie photo (mise à jour 2026-12-15)
    Martigues : 90 lieux avec vraie photo (mise à jour 2026-12-15)
    Angoulême : 72 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Nazaire : 52 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
