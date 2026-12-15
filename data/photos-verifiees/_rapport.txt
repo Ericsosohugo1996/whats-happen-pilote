@@ -1,61 +1,61 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 20:29 UTC
-Ce passage : 16 avec vraie photo / 25 sans (sur 41)
+Photos vérifiées des lieux touristiques — 2026-12-15 20:38 UTC
+Ce passage : 22 avec vraie photo / 20 sans (sur 42)
 
-La Roche-sur-Yon : 16 lieux touristiques avec vraie photo / 25 sans (sur 41)
-   · Monuments et musées : 15 avec vraie photo / 21 sans
-   · Nature, parcs et points de vue : 0 avec vraie photo / 4 sans
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   ✗ Le Moulin de L'Ardouinière  [Monuments et musées]
-   ✓ Église Saint-Médard  [Monuments et musées]  ← Catégorie Commons « Église Saint-Médard de Rosnay » (commune : Rosnay (Vendée))
-   ✗ Aire de pique-nique - Moulin Martin  [Monuments et musées]
-   ✗ Plan d'eau du moulin à Elise  [Monuments et musées]
-   ✗ Château de la Marronnière  [Monuments et musées]
-   ✓ Chapelle Sainte Radegonde  [Monuments et musées]  ← Catégorie Commons « Chapelle Sainte-Radégonde de La Genétouze » (commune : La Genétouze (Vendée))
-   ✗ Musée des ustensiles de cuisine anciens  [Monuments et musées]
-   ✗ Chapelle des Moulières  [Monuments et musées]
-   ✓ Église Saint Georges  [Monuments et musées]  ← Wikipédia (fr) « Saint-Georges-de-Pointindoux » → photo principale
-   ✗ Église Notre Dame de l'Annonciation  [Monuments et musées]
-   ✗ Salle de Théâtre Le Chatbaret  [Monuments et musées]
-   ✓ Église Saint Jean Baptiste  [Monuments et musées]  ← Catégorie Commons « Beaulieu-sous-la-Roche » (fichier au nom du lieu)
-   ✗ Chapelle de Garreau  [Monuments et musées]
-   ✗ Église Saint-Pierre  [Monuments et musées]
-   ✗ Église Saint Pierre (de Martinet)  [Monuments et musées]
-   ✗ Moulin des trois moulins  [Monuments et musées]
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre des Essarts » (commune : Les Essarts (Vendée))
-   ✓ Église Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Saint-Vincent-sur-Graon » → photo principale
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41803501 (à 16 m) → image
-   ✓ Église Saint-Généreux  [Monuments et musées]  ← Wikidata Q38584019 (à 55 m) → image
-   ✓ Château Gaillard  [Monuments et musées]  ← Catégorie Commons « Le Girouard » (fichier au nom du lieu)
-   ✗ Église Saint Jacques  [Monuments et musées]
-   ✓ Église Sainte Flaive  [Monuments et musées]  ← Catégorie Commons « Maps of Sainte-Flaive-des-Loups » (commune : Sainte-Flaive-des-Loups)
-   ✗ L'Annexe des Trois Moulins  [Monuments et musées]
-   ✗ Aire de pique-nique de La Chapelle de Garreau  [Monuments et musées]
-   ✓ Église Notre Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q38392102 (à 6 m) → image
-   ✓ Château de la Grève  [Monuments et musées]  ← Monument historique PA00110253 (base Mérimée) → photo libre de Commons
-   ✓ Église Sainte-Walburge  [Monuments et musées]  ← Wikidata Q38577424 (à 13 m) → image
-   ✗ Bibliothèque des Achards - Quartier La Chapelle  [Monuments et musées]
-   ✗ Les Moulins Munier  [Monuments et musées]
-   ✗ Gîte Le Moulin du Puy Gaudin  [Monuments et musées]
-   ✓ Château des Essarts  [Monuments et musées]  ← Monument historique PA00110091 (base Mérimée) → photo libre de Commons
-   ✗ Aire de Pique - Nique le Beaumanoir  [Monuments et musées]
-   ✗ Gîte La Chapelle à Sarah  [Monuments et musées]
-   ✗ Aire de pique-nique du parc du moulin à Elise  [Nature, parcs et points de vue]
-   ✗ Parc du moulin à Elise  [Nature, parcs et points de vue]
-   ✗ Parc du moulin à Elise  [Nature, parcs et points de vue]
-   ✗ Aire de pique-nique de la grotte  [Nature, parcs et points de vue]
-   ✗ Chapelle Notre Dame de la Miséricorde  [Monuments et musées]
-   ✓ Haras de la Vendée  [Monuments et musées]  ← Wikipédia (fr) « Haras de la Vendée » → photo principale
-   ✓ Place Napoléon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Napoléon (La Roche-sur-Yon) » → photo principale
+Aurillac : 22 lieux touristiques avec vraie photo / 20 sans (sur 42)
+   · Nature, parcs et points de vue : 1 avec vraie photo / 3 sans
+   · Monuments et musées : 21 avec vraie photo / 17 sans
+   ✗ cour jardin de l'hôtel Lasmol  [Nature, parcs et points de vue]
+   ✗ forêt de Branviel  [Nature, parcs et points de vue]
+   ✗ Château de Taussac  [Monuments et musées]
+   ✓ Château de Salles  [Monuments et musées]  ← Catégorie Commons « Vézac (Cantal) » (fichier au nom du lieu)
+   ✓ Château de la Moissetie  [Monuments et musées]  ← Catégorie Commons « Château de La Moissétie »
+   ✓ Musée du Veinazès  [Monuments et musées]  ← Wikidata Q3330396 (à 11 m) → image
+   ✓ Musée d'Art et d'Archéologie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'art et d'archéologie d'Aurillac » → photo principale
+   ✓ Eglise St Thomas de Cantorbéry  [Monuments et musées]  ← Monument historique PA00094077 (base Mérimée) → photo libre de Commons
+   ✗ Eglise de la Forge  [Monuments et musées]
+   ✓ Eglise Saint-Saturnin  [Monuments et musées]  ← Wikimedia Commons (photo à 18 m, nom vérifié)
+   ✗ Ecomusée de la Terre et des Hommes  [Monuments et musées]
+   ✗ Eglise Saint-Jean-Baptiste  [Monuments et musées]
+   ✗ Eglise Saint-Alyre  [Monuments et musées]
+   ✗ Eglise de Saint-Amand  [Monuments et musées]
+   ✗ Théâtre d'Aurillac  [Monuments et musées]
+   ✗ Eglise Saint-Jacques et Saint-Philippe  [Monuments et musées]
+   ✓ Château de Saint-Chamant  [Monuments et musées]  ← Monument historique PA00093603 (base Mérimée) → photo libre de Commons
+   ✓ Musée du Veinazès  [Monuments et musées]  ← Wikidata Q3330396 (à 16 m) → image
+   ✓ Eglise Saint-Jean-Baptiste autrefois « Eglise Sainte Croix de Tournemire ».  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Tournemire » → photo principale
+   ✓ Eglise Saint-Projet  [Monuments et musées]  ← Wikidata Q41746720 (à 4 m) → image
+   ✗ Eglise St-Jean-Baptiste  [Monuments et musées]
+   ✓ Salles d'exposition du Musée d'Art et d'Archéologie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'art et d'archéologie d'Aurillac » → photo principale
+   ✓ Église Saint-Jean de La Salvetat  [Monuments et musées]  ← Monument historique PA00093643 (base Mérimée) → photo libre de Commons
+   ✗ Église Sainte-Thérèse du Rouget  [Monuments et musées]
+   ✓ Église romane de Pers  [Monuments et musées]  ← Wikidata Q60388472 (à 7 m) → image
+   ✓ Tour des Monts du Cantal en vélo électrique VTTAE ou VTCAE – Étape 2 Pailherols - Pierrefort  [Monuments et musées]  ← Catégorie Commons « Vic-sur-Cère » (fichier au nom du lieu)
+   ✓ Château de Messilhac  [Monuments et musées]  ← Wikipédia (fr) « Château de Messilhac » → photo principale
+   ✗ La maison du château  [Monuments et musées]
+   ✓ Château de la Voulte  [Monuments et musées]  ← Wikipédia (fr) « Château de La Voulte » → photo principale
+   ✗ Aire de pique-nique dans le jardin de l'église de Mur-de-Barrez  [Nature, parcs et points de vue]
+   ✗ La Tour de Puechmourriez  [Monuments et musées]
+   ✗ Le Moulin du Vialard  [Monuments et musées]
+   ✗ La Route des Châteaux  [Monuments et musées]
+   ✗ Circuit du Patrimoine - Petite Cité de Caractère® de Marcolès  [Monuments et musées]
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Marcolès » → photo principale
+   ✓ L'Eglise Saint Etienne  [Monuments et musées]  ← Monument historique PA00093729 (base Mérimée) → photo libre de Commons
+   ✓ L'Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA00093520 (base Mérimée) → photo libre de Commons
+   ✓ Château de Sedaiges  [Monuments et musées]  ← Catégorie Commons « Château de Sedaiges » (commune : Marmanhac)
+   ✗ Plan d'eau du Moulin du Teil  [Monuments et musées]
+   ✗ Circuit de découverte du patrimoine et de l'art sacré  [Monuments et musées]
+   ✓ Église de Saint-Mamet  [Monuments et musées]  ← Wikidata Q29550893 (à 12 m) → image
+   ✓ Sentier du patrimoine de Teissières-lès-Bouliès  [Nature, parcs et points de vue]  ← Wikidata Q38374622 (à 19 m) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 22.8 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    158 req · 0.3 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 21.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        33 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 23 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     78 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   21 req · 9.1 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
+   commons    163 req · 0.3 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        25 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 17 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     83 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       10 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -161,4 +161,5 @@ Avancement (toutes les villes déjà passées) :
    Épernay : 27 lieux avec vraie photo (mise à jour 2026-12-15)
    Laval : 59 lieux avec vraie photo (mise à jour 2026-12-15)
    La Roche-sur-Yon : 16 lieux avec vraie photo (mise à jour 2026-12-15)
+   Aurillac : 22 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
