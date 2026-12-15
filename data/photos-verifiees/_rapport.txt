@@ -1,117 +1,133 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 06:30 UTC
-Ce passage : 79 avec vraie photo / 20 sans (sur 99)
+Photos vérifiées des lieux touristiques — 2026-12-15 06:34 UTC
+Ce passage : 87 avec vraie photo / 25 sans (sur 112)
 
-Tulle : 79 lieux touristiques avec vraie photo / 20 sans (sur 99) · 2 photo(s) en double retirée(s)
-   · Nature, parcs et points de vue : 9 avec vraie photo / 4 sans
-   · Monuments et musées : 70 avec vraie photo / 16 sans
-   ✓ cascades de Gimel  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cascades de Gimel » → photo principale
-   ✓ viaduc du Chadon  [Monuments et musées]  ← Wikipédia (fr) « Viaduc du Chadon » → photo principale
-   ✗ fontaine monumentale à Naves  [Monuments et musées]
-   ✓ fontaine de Naves  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22951067 → image
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00099706 (base Mérimée) → photo libre de Commons
-   ✓ Cité de l'Accordéon et des Patrimoines  [Monuments et musées]  ← DATAtourisme : fiche « Cité de l'Accordéon et des Patrimoines » à 0 m (Corrèze Tourisme)
-   ✓ Eglise Abbatiale  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Abbatiale » à 0 m (Corrèze Tourisme)
-   ✓ Eglise Abbatiale  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Abbatiale » à 0 m (Corrèze Tourisme)
-   ✗ La Ferme de Brossard - Ecomusée de la Châtaigne et de la Vannerie  [Monuments et musées]
-   ✓ Église Saint-Côme et Saint-Damien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Côme-et-Saint-Damien de Chamboulive » → photo principale
-   ✓ Château de Sédières  [Monuments et musées]  ← Wikipédia (fr) « Château de Sédières » → photo principale
-   ✓ Retable de l'église Saint-Pierre ès liens  [Monuments et musées]  ← Monument historique PA00099813 (base Mérimée) → photo libre de Commons
-   ✗ Cathédrale Notre-Dame  [Monuments et musées]
-   ✓ La Ferme de la Chapelle Saint Jean  [Monuments et musées]  ← DATAtourisme : fiche « La Ferme de la Chapelle Saint Jean » à 0 m (Corrèze Tourisme)
-   ✓ Moulin L'Official  [Monuments et musées]  ← DATAtourisme : fiche « Moulin L'Official » à 0 m (Corrèze Tourisme)
-   ✓ Gîte Les Vignes - Domaine la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Les Vignes - Domaine la Chapelle en Corrèze » à 0 m (Corrèze Tourisme)
-   ✓ Studio Les Collines - Domaine de la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Studio Les Collines - Domaine de la Chapelle en Corrèze » à 0 m (Corrèze Tourisme)
-   ✓ Location Gîtes de France le Point de Vue  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Location Gîtes de France le Point de Vue » à 0 m (Corrèze Tourisme)
-   ✗ Eglise paroissiale Saint-Martin-de-Tours  [Monuments et musées]
-   ✓ Le Moulin du Juge  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin du Juge » à 0 m (Corrèze Tourisme)
-   ✗ Le Moulin  [Monuments et musées]
-   ✓ Abbaye Cistercienne d'Aubazine  [Monuments et musées]  ← Monument historique PA00099658 (base Mérimée) → photo libre de Commons
-   ✓ Chateauret Chambres d'hôtes et Gîte  [Monuments et musées]  ← DATAtourisme : fiche « Chateauret Chambres d'hôtes et Gîte » à 0 m (Corrèze Tourisme)
-   ✓ Le cloître de la cathédrale de Tulle  [Monuments et musées]  ← Wikipédia (fr) « Cloître de Tulle » → photo principale
-   ✓ Gîte Bellevue - Domaine la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Bellevue - Domaine la Chapelle en Corrèze » à 0 m (Corrèze Tourisme)
-   ✓ Domaine la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Domaine la Chapelle en Corrèze » à 0 m (Brive Tourisme)
-   ✓ La Ferme de la Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « La Ferme de la Chapelle » à 0 m (Conseil Départemental de la Corrèze)
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38626693 (à 25 m) → image
-   ✓ Le Panorama  [Monuments et musées]  ← DATAtourisme : fiche « Le Panorama » à 0 m (Corrèze Tourisme)
-   ✓ Maison du patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Maison du patrimoine » à 0 m (Corrèze Tourisme)
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique PA00099912 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint Jean-Baptiste  [Monuments et musées]
-   ✓ L'Empreinte, scène nationale Brive-Tulle - Théâtre de Tulle  [Monuments et musées]  ← DATAtourisme : fiche « L'Empreinte, scène nationale Brive-Tulle - Théâtre de Tulle » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Manoir XV Domaine de Peyrafort  [Monuments et musées]  ← DATAtourisme : fiche « Manoir XV Domaine de Peyrafort » à 0 m (Corrèze Tourisme)
-   ✓ Location le Jardin - Château de Bellefond  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Location le Lac - Château de Bellefond » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Location le Lac - Château de Bellefond  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Location le Lac - Château de Bellefond » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Location Lune de miel - Château de Bellefond  [Monuments et musées]  ← DATAtourisme : fiche « Location le Lac - Château de Bellefond » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Badefort Solac - Charcuterie du Pays Vert  [Monuments et musées]  ← DATAtourisme : fiche « Badefort Solac - Charcuterie du Pays Vert » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Manoir de Chantemerle  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de Chantemerle » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Théâtre de Tulle  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Tulle » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Chapelle Saint-Léger  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Léger » à 0 m (Office de tourisme Ventadour Egletons Monédières)
-   ✗ Borne de recharge électrique : Point de vue de Travassac  [Nature, parcs et points de vue]
-   ✗ Borne de recharge électrique : Aire de covoiturage Zone du moulin  [Monuments et musées]
-   ✓ Sainte-Fortunade  [Monuments et musées]  ← Monument historique PA19000003 (base Mérimée) → photo libre de Commons
-   ✗ Location Château de Beaufort  [Monuments et musées]
-   ✓ Eglise Saint-Etienne et vestige du château  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Etienne et vestige du château » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Château de Chaunac  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chaunac » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✗ Borne de recharge électrique : Route du Chateau Comtal  [Monuments et musées]
-   ✓ Pisciculture du Moulin de Lagier  [Monuments et musées]  ← DATAtourisme : fiche « Pisciculture du Moulin de Lagier » à 0 m (Corrèze Tourisme)
-   ✗ Point de vue sur Tulle  [Nature, parcs et points de vue]
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikidata Q41747519 (à 6 m) → image
-   ✓ Eglise Notre Dame de Seilhac  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Seilhac » → photo principale
-   ✓ Orangerie et Parc du Château  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Orangerie et Parc du Château » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Eglise Saint Martial  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Martial » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Retable de l'église Saint Martial  [Monuments et musées]  ← Monument historique PA00099749 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame du Pont du Salut  [Monuments et musées]  ← Wikidata Q60347659 (à 6 m) → image
-   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← Wikidata Q22951009 (à 82 m) → image
-   ✓ Eglise Saint-Xantin  [Monuments et musées]  ← Monument historique PA00125506 (base Mérimée) → photo libre de Commons
-   ✓ Second Retable (Eglise St Pierre)  [Monuments et musées]  ← DATAtourisme : fiche « Second Retable (Eglise St Pierre) » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00099774 (base Mérimée) → photo libre de Commons
-   ✓ Retable en bois sculpté du XVII°s (Eglise St Pierre)  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Second Retable (Eglise St Pierre) » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✗ Eglise Saint Martin  [Monuments et musées]
-   ✓ Retable de l'église St Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Retable de l'église St Laurent » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Tabernacle à ailes de l'église Saint Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Tabernacle à ailes du XVII°s (Eglise St Pierre) » à 0 m (Office de tourisme Ventadour Egletons Monédières)
-   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikidata Q38662975 (à 10 m) → image
-   ✓ Eglise Saint Augustin  [Monuments et musées]  ← Monument historique PA00099839 (base Mérimée) → photo libre de Commons
-   ✗ Retable : statues en bois de St Augustin et St Roch - XVI° (Eglise St Augustin)  [Nature, parcs et points de vue]
-   ✓ Eglise Saint-Marcel  [Monuments et musées]  ← Monument historique PA00099782 (base Mérimée) → photo libre de Commons
-   ✓ La forêt de Blanchefort  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « La forêt de Blanchefort » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Eglise Saint-Pierre des Liens  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pierre des Liens » à 0 m (Office de tourisme Ventadour Egletons Monédières)
-   ✓ Tabernacle à ailes du XVII°s (Eglise St Pierre)  [Monuments et musées]  ← DATAtourisme : fiche « Tabernacle à ailes du XVII°s (Eglise St Pierre) » à 0 m (Office de tourisme Ventadour Egletons Monédières)
-   ✗ Eglise Saint-Pierre  [Monuments et musées]
-   ✗ Eglise romane fortifiée du 13 ème siècle  [Monuments et musées]
-   ✓ Eglise Saint-Pardoux  [Monuments et musées]  ← Wikidata Q132774486 (à 3 m) → image
-   ✓ Chapelle Saint Étienne de Braguse  [Monuments et musées]  ← Wikidata Q22951036 (à 10 m) → image
-   ✓ Ruines du château de la Roche Haute  [Monuments et musées]  ← DATAtourisme : fiche « Ruines du château de la Roche Haute » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Point de vue du Chadon  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue du Chadon » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✗ Eglise romane du 12 ème siècle  [Monuments et musées]
-   ✗ Eglise Saint Laurent  [Monuments et musées]
-   ✓ Chapelle byzantine  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle byzantine » à 0 m (Corrèze Tourisme)
-   ✓ Eglise romane  [Monuments et musées]  ← DATAtourisme : fiche « Eglise romane » à 0 m (Corrèze Tourisme)
-   ✓ Eglise Saint-Michel  [Monuments et musées]  ← Wikidata Q22950971 (à 12 m) → image
-   ✓ Tabernacle d'un retable du XVII°s (Eglise)  [Monuments et musées]  ← DATAtourisme : fiche « Tabernacle à ailes du XVII°s (Eglise St Pierre) » à 0 m (Office de tourisme Ventadour Egletons Monédières)
-   ✓ Eglise Saint-Anne  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Anne » à 0 m (Office de tourisme Ventadour Egletons Monédières)
-   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Catégorie Commons « Église Saint-Nicolas de Sérilhac » (commune : Sérilhac)
-   ✓ Eglise St-Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Eglise St-Laurent » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Chapelle Notre Dame de Chastre  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre Dame de Chastre » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✗ Eglise Sainte-Madeleine  [Monuments et musées]
-   ✓ Chapelles des Métayers et de Chabrignac  [Monuments et musées]  ← DATAtourisme : fiche « Chapelles des Métayers et de Chabrignac » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Eglise Saint Martial  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martial de Sainte-Fortunade » → photo principale
-   ✓ Eglise  [Monuments et musées]  ← DATAtourisme : fiche « Eglise » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Ruines du château de la Chapoulie  [Monuments et musées]  ← DATAtourisme : fiche « Ruines du château de la Chapoulie » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✗ Panorama  [Monuments et musées]
-   ✓ Eglise Saint-Mexant-de-Poitiers  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Mexant-de-Poitiers » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Chapelle de Fougères  [Monuments et musées]  ← Wikidata Q109356182 (à 4 m) → image
-   ✓ Eglise Saint-Clément  [Monuments et musées]  ← Wikidata Q38489244 (à 11 m) → image
-   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikidata Q38397695 (à 2 m) → image
-   ✓ Etang de pêche du Vieux Moulin  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Etang de pêche du Vieux Moulin » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✗ Aire de Pique-Nique parc de l'église  [Nature, parcs et points de vue]
+Tours : 87 lieux touristiques avec vraie photo / 25 sans (sur 112)
+   · Nature, parcs et points de vue : 4 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 6 avec vraie photo / 1 sans
+   · Monuments et musées : 77 avec vraie photo / 21 sans
+   ✗ lac de la Bergeonnerie  [Nature, parcs et points de vue]
+   ✓ lac de Saint-Avertin  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q117463265 → image
+   ✓ place Plumereau  [Places et lieux emblématiques]  ← Catégorie Commons « Place Plumereau »
+   ✓ place Anatole-France  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Anatole-France (Tours) » → photo principale
+   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Jaurès (Tours) » → photo principale
+   ✓ square de la préfecture  [Places et lieux emblématiques]  ← Catégorie Commons « Square de la préfecture (Tours) »
+   ✓ place du Général-Leclerc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q136838074 → image
+   ✓ place Choiseul  [Places et lieux emblématiques]  ← Catégorie Commons « Place Choiseul, Tours »
+   ✗ place Meffre  [Places et lieux emblématiques]
+   ✓ enceinte médiévale de Tours  [Monuments et musées]  ← Wikipédia (fr) « Enceinte médiévale de Tours » → photo principale
+   ✓ enceinte bastionnée de Tours  [Monuments et musées]  ← Wikipédia (fr) « Enceinte bastionnée de Tours » → photo principale
+   ✓ enceinte des Arcis  [Monuments et musées]  ← Wikipédia (fr) « Enceinte des Arcis » → photo principale
+   ✓ pont de l'Île-Saint-Jacques  [Monuments et musées]  ← OpenStreetMap → Wikidata Q142378924 → image
+   ✓ pont Napoléon  [Monuments et musées]  ← Wikipédia (fr) « Pont Napoléon (Tours) » → photo principale
+   ✓ pont d'Eudes  [Monuments et musées]  ← Wikipédia (fr) « Pont d'Eudes » → photo principale
+   ✗ pont de l'Île-Aucard  [Monuments et musées]
+   ✓ pont de Fondettes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q142378907 → image
+   ✗ arche du Pin  [Monuments et musées]
+   ✓ fontaine de Beaune-Semblançay  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Beaune-Semblançay » → photo principale
+   ✓ La Table du Château Belmont  [Monuments et musées]  ← DATAtourisme : fiche « La Table du Château Belmont » à 0 m (Tours Val de Loire Tourisme)
+   ✓ Réveillon de la Saint-Sylvestre du Château Belmont  [Monuments et musées]  ← DATAtourisme : fiche « Réveillon de la Saint-Sylvestre du Château Belmont » à 0 m (Tours Val de Loire Tourisme)
+   ✓ Brunch du Jour de l'An du Château Belmont  [Monuments et musées]  ← DATAtourisme : fiche « Brunch du Jour de l'An du Château Belmont » à 0 m (Tours Val de Loire Tourisme)
+   ✓ Brunch de Noël au Château Belmont  [Monuments et musées]  ← DATAtourisme : fiche « Brunch du Jour de l'An du Château Belmont » à 0 m (Tours Val de Loire Tourisme)
+   ✓ Musée de la Vigne et du Vin du Château Moncontour  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Vigne et du Vin du Château Moncontour » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
+   ✓ Abbaye Saint Paul de Cormery  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye Saint Paul de Cormery » à 0 m (Loches Touraine Châteaux de la Loire)
+   ✓ Château de Nitray  [Monuments et musées]  ← Wikipédia (fr) « Château de Nitray » → photo principale
+   ✗ Château de Nitray  [Monuments et musées]
+   ✓ Escape Game Les graines d'Angelier au Château de la Bourdaisière  [Monuments et musées]  ← Wikidata Q136366042 (à 80 m) → image
+   ✓ Centre d'exposition du Château de Tours  [Monuments et musées]  ← DATAtourisme : fiche « Centre d'exposition du Château de Tours » à 0 m (Tours Val de Loire Tourisme)
+   ✓ Château de Jallanges & Spa - proche de Vouvray  [Monuments et musées]  ← Wikipédia (fr) « Château de Jallanges » → photo principale
+   ✓ Château de Jallanges & Spa - Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✓ Gîte de la Mignonerie - Château de Jallanges & Spa - Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✓ Gite de la Longère - Château de Jallanges & Spa- Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✓ Loft au Château de Jallanges & Spa - Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✓ Gite La Fuye - Château de Jallanges & Spa - Vouvray  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✓ Escape game au Château de Jallanges - L'Héritage du Mage  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✓ Escape game au Château de Jallanges - le Traité de Péronne  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✓ Musée des Beaux-Arts de Tours et son jardin  [Nature, parcs et points de vue]  ← Wikidata Q2404549 (à 83 m) → image
+   ✗ Château de Valmer - Vins et Jardins  [Monuments et musées]
+   ✓ Forteresse de Montbazon  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse de Montbazon » à 0 m (Azay-Chinon Val de Loire Tourisme)
+   ✓ Château Moncontour - Vignobles Feray  [Monuments et musées]  ← DATAtourisme : fiche « Château Moncontour - Vignobles Feray » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
+   ✓ Musée Balzac - Château de Saché  [Monuments et musées]  ← Catégorie Commons « Musée Balzac (Saché) » (commune : Saché)
+   ✓ Château et Jardins de Villandry  [Monuments et musées]  ← Wikidata Q122955748 (à 124 m) → image
+   ✓ Château Gaudrelle  [Monuments et musées]  ← DATAtourisme : fiche « Château Gaudrelle » à 0 m (Tours Val de Loire Tourisme)
+   ✓ La Closerie du Chateauvert  [Monuments et musées]  ← DATAtourisme : fiche « La Closerie du Chateauvert » à 0 m (Tours Val de Loire Tourisme)
+   ✗ Château de Valmer  [Monuments et musées]
+   ✗ Gîte Nature Loire et Châteaux  [Monuments et musées]
+   ✗ Gîte Nature et châteaux  [Monuments et musées]
+   ✓ Rétro-Tour Châteaux de la Loire  [Monuments et musées]  ← DATAtourisme : fiche « Rétro-Tour Châteaux de la Loire » à 0 m (Azay-Chinon Val de Loire Tourisme)
+   ✗ Le Manoir de la Guépière  [Monuments et musées]
+   ✓ Le Logis : Préfiguration du Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Le Logis : Préfiguration du Centre d'Interprétation de l'Architecture et du Patrimoine » à 0 m (Tours Val de Loire Tourisme)
+   ✓ Location de vacance à Villandry, vue sur le Château  [Monuments et musées]  ← Wikidata Q122955748 (à 145 m) → image
+   ✓ Autour de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Autour de l'Abbaye » à 0 m (CRT_CENTRE)
+   ✓ Jardin du Manoir des Basses Rivières  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Manoir des Basses-Rivières » → photo principale
+   ✓ Manoir des Basses Rivières  [Monuments et musées]  ← Wikipédia (fr) « Manoir des Basses-Rivières » → photo principale
+   ✓ Le Moulin d'Angibault  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin d'Angibault » à 0 m (CRT Centre)
+   ✓ Gîte du Château Rouge  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Château Rouge » à 0 m (CRT Centre)
+   ✓ Le Grand Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Le Grand Moulin » à 0 m (CRT Centre)
+   ✓ Le Grand Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Le Grand Moulin » à 0 m (CRT Centre)
+   ✓ Manoir de Montfort  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de Montfort » à 0 m (CRT Centre)
+   ✓ Le Moulin de Mondoux  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Mondoux » à 0 m (CRT_CENTRE)
+   ✓ Le Moulin de la Choisille  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de la Choisille » à 0 m (CRT_CENTRE)
+   ✓ Le Rocher du Château  [Monuments et musées]  ← DATAtourisme : fiche « Le Rocher du Château » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
+   ✓ Gîte du Moulin Douzil  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Moulin Douzil » à 0 m (CRT_CENTRE)
+   ✓ Manoir du Plessis  [Monuments et musées]  ← DATAtourisme : fiche « Manoir du Plessis » à 0 m (ADT 37)
+   ✓ Maison de famille – Palais Pépin le Bref  [Monuments et musées]  ← DATAtourisme : fiche « Maison de famille – Palais Pépin le Bref » à 0 m (ADT 37)
+   ✗ Le Moulin de Moquesouris  [Monuments et musées]
+   ✓ Gîte du Manoir de La Frazelière  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Manoir de La Frazelière » à 0 m (Tours Val de Loire Tourisme)
+   ✗ Gîte du Belvédère  [Nature, parcs et points de vue]
+   ✗ Domaine Aurore de Beaufort  [Monuments et musées]
+   ✓ Château de Cinq-Mars  [Monuments et musées]  ← Catégorie Commons « Buildings in Cinq-Mars-la-Pile » (commune : Cinq-Mars-la-Pile)
+   ✓ Basilique Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Basilique Saint-Martin de Tours » → photo principale
+   ✓ Chapelle Saint-Georges  [Monuments et musées]  ← Monument historique PA00098045 (base Mérimée) → photo libre de Commons
+   ✓ SPA du Château d'Artigny  [Monuments et musées]  ← Wikipédia (fr) « Château d'Artigny » → photo principale
+   ✓ Musée du Compagnonnage  [Monuments et musées]  ← Wikidata Q3330340 (à 57 m) → image
+   ✓ Grottes Pétrifiantes de Savonnières-Villandry  [Monuments et musées]  ← Wikipédia (en) « Grottes Pétrifiantes de Savonnières » → photo principale
+   ✓ Cathédrale Saint-Gatien  [Monuments et musées]  ← Monument historique PA00098135 (base Mérimée) → photo libre de Commons
+   ✓ Les Cabanes du Château du Vau  [Monuments et musées]  ← DATAtourisme : fiche « Les Cabanes du Château du Vau » à 0 m (Tours Val de Loire Tourisme)
+   ✗ Manoir de Clairbois  [Monuments et musées]
+   ✗ La calèche des châteaux  [Monuments et musées]
+   ✓ Dolmen de la Grotte aux Fées  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Dolmen de la Grotte aux Fées » à 0 m (Tourisme en Gâtine et Pays de Racan)
+   ✗ Château du Gerfaut  [Monuments et musées]
+   ✓ Moulin des Landes  [Monuments et musées]  ← DATAtourisme : fiche « Moulin des Landes » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
+   ✗ Château Gué Chapelle  [Monuments et musées]
+   ✓ Château Moncontour - Le Repaire de Bacchus  [Monuments et musées]  ← DATAtourisme : fiche « Château Moncontour - Le Repaire de Bacchus » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
+   ✗ Marché de Noël du Château Moncontour  [Monuments et musées]
+   ✓ Musée de la vigne, du vin et de la tonnellerie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la vigne, du vin et de la tonnellerie » à 0 m (Montlouis-Vouvray Touraine Val de Loire)
+   ✓ Lodge de luxe - Manoir de la Mazeraie  [Monuments et musées]  ← DATAtourisme : fiche « Lodge de luxe - Manoir de la Mazeraie » à 0 m (ADT 37)
+   ✗ Le Moulin de Moquesouris  [Monuments et musées]
+   ✓ Manoir de Foncher  [Monuments et musées]  ← Wikipédia (fr) « Manoir de Foncher » → photo principale
+   ✗ Le Moulin du Bondonneau  [Monuments et musées]
+   ✓ Le Moulin d'Abas  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin d'Abas » à 0 m (Tourisme en Gâtine et Pays de Racan)
+   ✓ Château de Thuisseau  [Monuments et musées]  ← DATAtourisme : fiche « Château de Thuisseau » à 0 m (CRT_CENTRE)
+   ✓ L'horloge du moulin - Escape game dans un moulin  [Monuments et musées]  ← DATAtourisme : fiche « L'horloge du moulin - Escape game dans un moulin » à 0 m (Azay-Chinon Val de Loire Tourisme)
+   ✓ Le Château des défis de Jallanges  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✓ Château de Jallanges & Spa espace bien-être  [Monuments et musées]  ← Monument historique PA00098281 (base Mérimée) → photo libre de Commons
+   ✗ Parc et jardins du château de Valmer  [Nature, parcs et points de vue]
+   ✓ Dégustations au "Château de Nitray"  [Monuments et musées]  ← Monument historique PA00097534 (base Mérimée) → photo libre de Commons
+   ✓ Rétro-Tour Châteaux de la Loire  [Monuments et musées]  ← DATAtourisme : fiche « Rétro-Tour Châteaux de la Loire » à 0 m (Administrateur - CDT37)
+   ✓ Plein Phare  [Monuments et musées]  ← DATAtourisme : fiche « PLEIN PHARE » à 0 m (ADT 37)
+   ✓ Plein Phare  [Monuments et musées]  ← DATAtourisme : fiche « PLEIN PHARE » à 0 m (ADT 37)
+   ✓ Plein Phare  [Monuments et musées]  ← DATAtourisme : fiche « PLEIN PHARE » à 0 m (ADT 37)
+   ✓ Le Château de Noizay  [Monuments et musées]  ← Wikipédia (fr) « Château de Noizay » → photo principale
+   ✓ Plein Phare  [Monuments et musées]  ← DATAtourisme : fiche « Plein Phare » à 0 m (ADT 37)
+   ✓ Manoir de l'Alouette  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de l'Alouette » à 0 m (Azay-Chinon Val de Loire Tourisme)
+   ✓ Manoir de la Mazeraie  [Monuments et musées]  ← DATAtourisme : fiche « Lodge de luxe - Manoir de la Mazeraie » à 0 m (ADT 37)
+   ✗ Château du Vau  [Monuments et musées]
+   ✓ Gîte du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Moulin » à 0 m (CRT Centre)
+   ✗ Gîte du château de la Mulonnière  [Monuments et musées]
+   ✗ Château du Breuil  [Monuments et musées]
+   ✗ Musée Balzac - grange  [Monuments et musées]
+   ✓ Muséum d'histoire naturelle de Tours  [Monuments et musées]  ← Wikipédia (fr) « Muséum d'Histoire naturelle de Tours » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 8.7 s · max 49.4 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     11 req · 1.0 s · max 6.6 s · 0 délais · 0 erreurs · 0 évitées
-   commons    19 req · 0.3 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 8 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        3 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 18.2 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   commons    262 req · 0.4 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     164 req · 0.7 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   pop        70 req · 0.4 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 54 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 14.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       23 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -156,6 +172,7 @@ Avancement (toutes les villes déjà passées) :
    Nice : 78 lieux avec vraie photo (mise à jour 2026-12-15)
    Bayonne : 115 lieux avec vraie photo (mise à jour 2026-12-15)
    Tulle : 79 lieux avec vraie photo (mise à jour 2026-12-15)
+   Tours : 87 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
