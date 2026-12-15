@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T05:46:17.728Z",
+ "genere": "2026-12-15T05:54:35.991Z",
  "ok": true,
  "total": {
   "lieux": 12545,
@@ -2437,7 +2437,7 @@
   "nice": {
    "nom": "Nice",
    "lieux": 172,
-   "aControler": 0,
+   "aControler": 52,
    "vraiePhoto": 60,
    "vraiePhotoVerifiee": 25,
    "vraiePhotoOrigine": 35,

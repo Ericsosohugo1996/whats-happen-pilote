@@ -1,122 +1,193 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 05:44 UTC
-Ce passage : 87 avec vraie photo / 16 sans (sur 103)
+Photos vérifiées des lieux touristiques — 2026-12-15 05:48 UTC
+Ce passage : 77 avec vraie photo / 95 sans (sur 172)
 
-Rodez : 87 lieux touristiques avec vraie photo / 16 sans (sur 103)
-   · Nature, parcs et points de vue : 8 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   · Monuments et musées : 78 avec vraie photo / 14 sans
-   · Plages et baignade : 1 avec vraie photo / 0 sans
-   ✗ lac de la Brienne  [Nature, parcs et points de vue]
-   ✗ place d'Armes  [Places et lieux emblématiques]
-   ✓ pont de La Guioule-sous-Rodez  [Monuments et musées]  ← Wikipédia (fr) « Pont de La Guioule-sous-Rodez » → photo principale
-   ✓ viaduc de la Gascarie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3556654 → image
-   ✓ viaduc de Bourran  [Monuments et musées]  ← Wikipédia (fr) « Viaduc de Bourran » → photo principale
-   ✓ Gite des Hospitaliers - Moulin de Cantaranne  [Monuments et musées]  ← DATAtourisme : fiche « Gite des Hospitaliers - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Gîte Le Chataignier - GE08 - Moulin de Cantaranne  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Le Chataignier - GE08 - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Gîte du Moulin - GE23 - Moulin de Cantaranne  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Moulin - GE23 - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Gite des Hospitaliers - Moulin de Cantaranne (groupes)  [Monuments et musées]  ← DATAtourisme : fiche « Gite des Hospitaliers - Moulin de Cantaranne » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Le Moulin de Graunès  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Graunès » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Le Château de Labro et sa Cabane Perchée  [Monuments et musées]  ← DATAtourisme : fiche « Le Château de Labro et sa Cabane Perchée » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Château de Balsac  [Monuments et musées]  ← Wikimedia Commons (photo à 22 m, nom vérifié)
-   ✗ Moulin de Marsende  [Monuments et musées]
-   ✗ Chambre d'Hôte - Chateau de Lacombe -  [Monuments et musées]
-   ✓ Confort et détente sur le causse Comtal  [Monuments et musées]  ← DATAtourisme : fiche « Confort et détente sur le causse Comtal » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Le Moulin des Vignes  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin des Vignes » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✗ Le Moulin de Serre  [Monuments et musées]
-   ✓ Gîte de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Gîte de l'Abbaye » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Site de Cassagnes-Comtaux, point de vue, table d'orientation et tables de pique-nique  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 50 m, nom vérifié)
-   ✓ Cathédrale Notre-Dame de Rodez  [Monuments et musées]  ← DATAtourisme : fiche « Cathédrale Notre-Dame de Rodez » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Parc du Château du Colombier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château du Colombier » → photo principale
-   ✓ Musée Au fil du Rail  [Monuments et musées]  ← DATAtourisme : fiche « Musée Au fil du Rail » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Musée Au fil du Rail (groupes)  [Monuments et musées]  ← DATAtourisme : fiche « Musée Au fil du Rail (groupes) » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Eglise Saint Sauveur de Grandfuel  [Monuments et musées]  ← Wikidata Q60392220 (à 3 m) → image
-   ✓ Musée des Beaux Arts Denys-Puech  [Monuments et musées]  ← Monument historique IA12112930 (base Mérimée) → photo libre de Commons
-   ✓ Musée Denys-Puech (groupes)  [Monuments et musées]  ← Wikipédia (en) « Musée Denys-Puech » → photo principale
-   ✓ Visite guidée : le musée Denys-Puech (groupes)  [Monuments et musées]  ← Wikipédia (en) « Musée Denys-Puech » → photo principale
-   ✓ Château de Tholet  [Monuments et musées]  ← Wikipédia (fr) « Château de Tholet » → photo principale
-   ✓ Pisciculture le Moulin de Gourjan  [Monuments et musées]  ← DATAtourisme : fiche « Pisciculture le Moulin de Gourjan » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Eglise romane de Saint-Austremoine  [Monuments et musées]  ← Monument historique PA00094178 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Fortifiée d'Inières  [Monuments et musées]  ← Monument historique PA00094162 (base Mérimée) → photo libre de Commons
-   ✓ Château de la Roquette  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Roquette » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Musée de la forge et des anciens métiers de Belcastel  [Monuments et musées]  ← Catégorie Commons « Buildings in Belcastel (Aveyron) » (fichier au nom du lieu)
-   ✓ Musée de la forge et des anciens métiers de Belcastel (Groupes)  [Monuments et musées]  ← Catégorie Commons « Buildings in Belcastel (Aveyron) » (fichier au nom du lieu)
-   ✓ Chapelle du Collège Royal, ancienne chapelle des Jésuites  [Monuments et musées]  ← Wikidata Q60364719 (à 19 m) → image
-   ✗ Le Moulin de Limayrac - Gîte rural  [Monuments et musées]
-   ✓ Chapelle St André de Clauzelles  [Monuments et musées]  ← Wikidata Q38414333 (à 16 m) → image
-   ✓ Chapelle Notre-Dame d'Aures  [Monuments et musées]  ← Monument historique PA12000030 (base Mérimée) → photo libre de Commons
-   ✓ Basilique Notre-Dame de Ceignac  [Monuments et musées]  ← Wikipédia (fr) « Basilique Notre-Dame de Ceignac » → photo principale
-   ✓ Chateau de Belcastel  [Monuments et musées]  ← Wikipédia (fr) « Château de Belcastel (Aveyron) » → photo principale
-   ✓ Chambre d'hôte du château de Belcastel  [Monuments et musées]  ← Wikipédia (fr) « Château de Belcastel (Aveyron) » → photo principale
-   ✓ Chateau de Belcastel (Groupes)  [Monuments et musées]  ← Wikipédia (fr) « Château de Belcastel (Aveyron) » → photo principale
-   ✓ Eglise Notre Dame  [Monuments et musées]  ← Wikidata Q64349032 (à 28 m) → image
-   ✓ Eglise Saint-Amans  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Amans de Rodez » → photo principale
-   ✓ Musée Soulages  [Monuments et musées]  ← Wikipédia (fr) « Musée Soulages » → photo principale
-   ✓ Musée Soulages (Groupes)  [Monuments et musées]  ← Wikipédia (fr) « Musée Soulages » → photo principale
-   ✓ Château de Canac  [Monuments et musées]  ← Monument historique PA00094235 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Charroi Rural  [Monuments et musées]  ← Wikidata Q23640611 (à 25 m) → image
-   ✓ Manoir et ferme des Crouzets  [Monuments et musées]  ← DATAtourisme : fiche « Manoir et ferme des Crouzets » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Musée Fenaille  [Monuments et musées]  ← Wikipédia (fr) « Musée Fenaille » → photo principale
-   ✓ Vestiges du Forum  [Monuments et musées]  ← DATAtourisme : fiche « Vestiges du Forum » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Visitez Calmont - village fortifié  [Monuments et musées]  ← DATAtourisme : fiche « Visitez Calmont - village fortifié » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Donjon du château  [Monuments et musées]  ← DATAtourisme : fiche « Donjon du château » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Appartement Neuf Le Belvédère  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Appartement Neuf Le Belvédère » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✗ Le moulin du Bousquet - 4 personnes - Gîte au bord de la rivière  [Monuments et musées]
-   ✗ Visitez Boussac  [Monuments et musées]
-   ✓ Centre équestre du Moulinou  [Monuments et musées]  ← DATAtourisme : fiche « Centre équestre du Moulinou » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✗ Meublé Château de Lacombe  [Monuments et musées]
-   ✓ Saint Jean Le Froid - église  [Monuments et musées]  ← Wikidata Q60377096 (à 22 m) → image
-   ✓ Plage des Moulinoches  [Plages et baignade]  ← DATAtourisme : fiche « Plage des Moulinoches » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Souyri - église  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques de Souyris » → photo principale
-   ✗ Château d'Arvieu accueil de groupe  [Monuments et musées]
-   ✗ Bibliothèque de Sévérac l'Eglise  [Monuments et musées]
-   ✓ Eglise de Saint-Etienne de Carcenac  [Monuments et musées]  ← Catégorie Commons « Église de Carcenac-Salmiech » (commune : Salmiech)
-   ✓ Eglise et objets d'art précieux  [Monuments et musées]  ← DATAtourisme : fiche « Eglise et objets d'art précieux » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Visite guidée : le musée Fenaille (groupes)  [Monuments et musées]  ← Wikipédia (fr) « Musée Fenaille » → photo principale
-   ✓ Musée Fenaille (groupes)  [Monuments et musées]  ← Wikipédia (fr) « Musée Fenaille » → photo principale
-   ✓ Visite guidée : Le centre historique et la cathédrale (groupes)  [Monuments et musées]  ← DATAtourisme : fiche « Visite guidée : Le centre historique et la cathédrale (groupes) » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Visite guidée : La Cathédrale de Notre-Dame (groupes)  [Monuments et musées]  ← DATAtourisme : fiche « Visite guidée : La Cathédrale de Notre-Dame (groupes) » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Amphithéâtre de Rodez  [Monuments et musées]  ← DATAtourisme : fiche « Amphithéâtre de Rodez » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Château de Briane  [Monuments et musées]  ← DATAtourisme : fiche « Château de Briane » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Les Terrasses de Majorac - Le Belvédère  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Les Terrasses de Majorac - La Grange » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Le Moulin de Bozouls  [Monuments et musées]  ← Monument historique PA00093972 (base Mérimée) → photo libre de Commons
-   ✓ MJC d'Onet-le-Château  [Monuments et musées]  ← Wikipédia (fr) « Onet-le-Château » → photo principale
-   ✓ Eglise romane Saint-Paul de Salles-la-Source  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Paul de Salles-la-Source » → photo principale
-   ✓ Eglise Sainte Madeleine  [Monuments et musées]  ← Wikidata Q41746220 (à 2 m) → image
-   ✓ Le Moulin des Attizals  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin des Attizals » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Eglise romane Sainte Fauste  [Monuments et musées]  ← Monument historique PA00093972 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de Salars  [Monuments et musées]  ← Wikidata Q64399554 (à 9 m) → image
-   ✓ Eglise Saint Jean Baptiste du Poujol de CAMBOULAS  [Monuments et musées]  ← Monument historique PA00094102 (base Mérimée) → photo libre de Commons
-   ✓ Site de St Georges de Camboulas  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Georges de Camboulas » → photo principale
-   ✓ Journée du patrimoine Site de St Georges de Camboulas  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Georges de Camboulas » → photo principale
-   ✓ Eglise  De Saint Martin De Cormières  [Monuments et musées]  ← Monument historique PA00094200 (base Mérimée) → photo libre de Commons
-   ✓ EGLISE St Amans de Salmiech  [Monuments et musées]  ← Wikidata Q60385669 (à 10 m) → image
-   ✓ Journées européennes du patrimoine EGLISE St Amans de Salmiech  [Monuments et musées]  ← Wikidata Q60385669 (à 10 m) → image
-   ✓ Point de vue, table d'orientation et tables de pique-nique de "la Croix de Bel" à Goutrens  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue, table d'orientation et tables de pique-nique de "la Croix de Bel" à Goutrens » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Site de Cassagnes-Comtaux, point de vue, table d'orientation et tables de pique-nique  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
-   ✓ Point de vue, table d'orientation et tables de pique-nique de "la Croix de Bel" à Goutrens  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue, table d'orientation et tables de pique-nique de "la Croix de Bel" à Goutrens » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✗ Le Moulin aux étoiles  [Monuments et musées]
-   ✓ Eglise Fortifiée de Sainte Radegonde  [Monuments et musées]  ← Wikipédia (fr) « Sainte-Radegonde (Aveyron) » → photo principale
-   ✗ Château de la Servayrie  [Monuments et musées]
-   ✓ Château de Bertholène  [Monuments et musées]  ← Wikipédia (fr) « Bertholène » → photo principale
-   ✓ Église d'Ayrinhac, Commune de Bertholène  [Monuments et musées]  ← Monument historique PA12000044 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint Maurice d'Anglars, Commune de Bertholène  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
-   ✗ Église Saint Roch de Banc, Commune de Bertholène  [Monuments et musées]
-   ✗ Aire de pique-nique dans la cour du château à Bertholène  [Monuments et musées]
-   ✓ Eglise romane Saint-Blaise de Clairvaux  [Monuments et musées]  ← Monument historique PA12000006 (base Mérimée) → photo libre de Commons
-   ✓ Usine d'eau potable du Moulin de Galat  [Monuments et musées]  ← DATAtourisme : fiche « Usine d'eau potable du Moulin de Galat » à 0 m (HIT Aveyron (ADAT Aveyron))
-   ✓ Cascade de Muret le Château  [Nature, parcs et points de vue]  ← Catégorie Commons « Muret-le-Château »
-   ✓ Village de Muret-le-Château  [Monuments et musées]  ← Wikipédia (fr) « Muret-le-Château » → photo principale
-   ✓ Village de Muret le Château  [Monuments et musées]  ← Wikipédia (fr) « Muret-le-Château » → photo principale
-   ✗ Aire de pique-nique à Muret-le-Château  [Monuments et musées]
-   ✓ Chapelle de Foncourrieu  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame de Foncourrieu » → photo principale
+Nice : 77 lieux touristiques avec vraie photo / 95 sans (sur 172)
+   · Monuments et musées : 50 avec vraie photo / 51 sans
+   · Plages et baignade : 9 avec vraie photo / 37 sans
+   · Nature, parcs et points de vue : 13 avec vraie photo / 6 sans
+   · Places et lieux emblématiques : 5 avec vraie photo / 1 sans
+   ✗ cathédrale Sainte-Marie du château de Nice  [Monuments et musées]
+   ✗ pont Napoléon-III  [Monuments et musées]
+   ✗ pont Neuf  [Monuments et musées]
+   ✓ phare de Nice  [Monuments et musées]  ← Wikipédia (fr) « Phare de Nice » → photo principale
+   ✗ pont des Anges  [Monuments et musées]
+   ✗ viaduc du Var  [Monuments et musées]
+   ✗ fontaine aux Dauphins  [Monuments et musées]
+   ✗ Neptune plage  [Plages et baignade]
+   ✗ parc du Vinaigrier  [Nature, parcs et points de vue]
+   ✗ plage de la Petite Afrique  [Plages et baignade]
+   ✗ pont de Saint-Isidore  [Monuments et musées]
+   ✗ viaduc de l'Oli  [Monuments et musées]
+   ✗ viaduc de la Banquière  [Monuments et musées]
+   ✗ viaduc de la Nuec  [Monuments et musées]
+   ✗ viaduc des Vignasses  [Monuments et musées]
+   ✗ viaduc du Paillon  [Monuments et musées]
+   ✗ viaduc du Vallon des Fleurs  [Monuments et musées]
+   ✗ bains de la plage  [Plages et baignade]
+   ✗ bambou plage  [Plages et baignade]
+   ✗ beau rivage  [Plages et baignade]
+   ✗ le lido  [Plages et baignade]
+   ✗ ruhl plage  [Plages et baignade]
+   ✗ plage du Galion  [Plages et baignade]
+   ✗ le sporting  [Plages et baignade]
+   ✗ plage du centenaire  [Plages et baignade]
+   ✗ opera plage  [Plages et baignade]
+   ✗ forum plage  [Plages et baignade]
+   ✗ plage des Ponchettes  [Plages et baignade]
+   ✗ le voilier plage  [Plages et baignade]
+   ✗ le florida plage  [Plages et baignade]
+   ✓ castel plage  [Plages et baignade]  ← OpenStreetMap → Wikidata Q107261260 → image
+   ✗ miami plage  [Plages et baignade]
+   ✗ plage sainte hélène  [Plages et baignade]
+   ✗ Coco beach  [Plages et baignade]
+   ✗ plage de Carras  [Plages et baignade]
+   ✗ plage de la Darse  [Plages et baignade]
+   ✓ plage des Marinières  [Plages et baignade]  ← Catégorie Commons « Plage des Marinières » (commune : Villefranche-sur-Mer)
+   ✗ plage de Grasseuil Espalmador  [Plages et baignade]
+   ✓ plage de Passable  [Plages et baignade]  ← Wikidata Q129211852 (à 0 m) → image
+   ✓ plage des Fourmis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322724 → image
+   ✗ plage Cros dei Pin  [Plages et baignade]
+   ✓ plage des Fosses  [Plages et baignade]  ← Wikimedia Commons (photo à 233 m, nom vérifié)
+   ✓ plage des Fossettes  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123052845 → image
+   ✓ plage de Paloma  [Plages et baignade]  ← OpenStreetMap → Wikidata Q53848443 → image
+   ✓ plage Paloma  [Plages et baignade]  ← Catégorie Commons « Coasts of Saint-Jean-Cap-Ferrat » (fichier au nom du lieu)
+   ✗ plage du Cousteau  [Plages et baignade]
+   ✗ plage de Lansberg  [Plages et baignade]
+   ✗ plage des Flots Bleus  [Plages et baignade]
+   ✗ plage de Beach Club  [Plages et baignade]
+   ✗ plage des Vespins  [Plages et baignade]
+   ✗ plage du Port  [Plages et baignade]
+   ✗ plage de l'Entrée du Port  [Plages et baignade]
+   ✗ plage de l'Église  [Plages et baignade]
+   ✗ plage de la Serre  [Plages et baignade]
+   ✓ plage de la Mala  [Plages et baignade]  ← OpenStreetMap → Wikidata Q99206280 → image
+   ✗ plage Mogador  [Plages et baignade]
+   ✗ plage du Grand Large  [Plages et baignade]
+   ✗ plage Neptune  [Plages et baignade]
+   ✗ plage du Tonneau  [Plages et baignade]
+   ✗ plage de Galets  [Plages et baignade]
+   ✗ plage de l'Hippodrome  [Plages et baignade]
+   ✓ place de la Croix de Marbre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111443601 → image
+   ✓ place Masséna  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Masséna » → photo principale
+   ✓ place Garibaldi  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Garibaldi » → photo principale
+   ✓ place Rossetti  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rossetti » → photo principale
+   ✓ port Lympia  [Places et lieux emblématiques]  ← Catégorie Commons « Harbour of Nice »
+   ✓ phare du cap Ferrat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Ferrat » → photo principale
+   ✓ jardin de la Légion d’Honneur  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q111305182 → image
+   ✓ parc d'Estienne-d'Orves  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental d'Estienne-d'Orves » → photo principale
+   ✓ jardins Ephrussi de Rothschild  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q123001226 → image
+   ✓ parc de la Grande Corniche  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental de la Grande Corniche » → photo principale
+   ✓ cascade de Gairaut  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q2940840 → image
+   ✓ pont Vieux  [Monuments et musées]  ← Catégorie Commons « Pont-Vieux (Nice) »
+   ✓ pont de la Manda  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Manda » → photo principale
+   ✓ fontaine du soleil  [Monuments et musées]  ← OpenStreetMap → Wikidata Q119557222 → image
+   ✓ fontaine des Tritons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tritons (Nice) » → photo principale
+   ✗ Château Eza  [Monuments et musées]
+   ✓ Grotte du Lazaret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte du Lazaret » → photo principale
+   ✓ Cet été, vivez la Préhistoire à la grotte du Lazaret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte du Lazaret » → photo principale
+   ✓ Musée départemental des Arts Asiatiques  [Monuments et musées]  ← Wikipédia (fr) « Musée départemental des arts asiatiques à Nice » → photo principale
+   ✗ La Maison du Château - Gîtes des Baous  [Monuments et musées]
+   ✗ Le Moulin Camoula  [Monuments et musées]
+   ✓ Eglise du Sacré-Coeur  [Monuments et musées]  ← Wikidata Q27342250 (à 69 m) → image
+   ✗ Château-Musée d'histoire naturelle  [Monuments et musées]
+   ✓ Chateau de Tourrette-Levens  [Monuments et musées]  ← Wikipédia (fr) « Château de Tourrette-Levens » → photo principale
+   ✓ Eglise Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-l'Assomption d'Èze » → photo principale
+   ✓ Palais Lascaris  [Monuments et musées]  ← Monument historique PA00080806 (base Mérimée) → photo libre de Commons
+   ✓ Villa Masséna, musée d'art et d'histoire  [Monuments et musées]  ← Monument historique PA00080805 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Monument historique IA06001026 (base Mérimée) → photo libre de Commons
+   ✗ Eglise anglicane St Michael  [Monuments et musées]
+   ✓ Citadelle Saint-Elme  [Monuments et musées]  ← Wikipédia (fr) « Citadelle Saint-Elme » → photo principale
+   ✓ Eglise Saint-Michel  [Monuments et musées]  ← Monument historique PA00080921 (base Mérimée) → photo libre de Commons
+   ✓ Parc de la Colline du Château  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 91 m, nom vérifié)
+   ✗ Fort Apache  [Monuments et musées]
+   ✓ Musée National Marc Chagall  [Monuments et musées]  ← Wikipédia (fr) « Musée Marc-Chagall (Nice) » → photo principale
+   ✓ Musée Matisse Nice  [Monuments et musées]  ← Wikipédia (fr) « Musée Matisse de Nice » → photo principale
+   ✗ Musée du patrimoine berlugan André Cane  [Monuments et musées]
+   ✗ Musée des arts et traditions populaires de Contes  [Monuments et musées]
+   ✓ Musée Franciscain - Eglise et Monastère de Cimiez  [Monuments et musées]  ← Wikipédia (fr) « Monastère de Cimiez » → photo principale
+   ✓ Cathédrale Notre-Dame de la Nativité  [Monuments et musées]  ← Monument historique PA00080910 (base Mérimée) → photo libre de Commons
+   ✓ Musée d'Archéologie de Nice / Cimiez  [Monuments et musées]  ← Catégorie Commons « Musée archéologique de Nice-Cimiez »
+   ✗ Jardin d'agrumes du Palais de Carnolès - Jardin public  [Nature, parcs et points de vue]
+   ✗ Château de Bellet  [Monuments et musées]
+   ✓ Parc du château des Terrasses  [Nature, parcs et points de vue]  ← Catégorie Commons « Château des Terrasses (Cap-d'Ail) » (commune : Cap-d'Ail)
+   ✓ Musée National du Sport  [Monuments et musées]  ← Catégorie Commons « Musée national du sport (Paris) »
+   ✓ Musée de la Préhistoire Terra Amata  [Monuments et musées]  ← Catégorie Commons « Musée de Terra Amata (Nice) »
+   ✓ Château médiéval de Roquebrune-Cap-Martin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Roquebrune » → photo principale
+   ✗ Musée de la Photographie Charles Nègre  [Monuments et musées]
+   ✗ Théâtre National de Nice - Salle des Franciscains  [Monuments et musées]
+   ✓ Eglise de l'Annonciation, dite de Sainte-Rita  [Monuments et musées]  ← Monument historique PA00080783 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Michel de La Turbie  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Michel de La Turbie » → photo principale
+   ✗ Fort Maginot du Cap Martin  [Nature, parcs et points de vue]
+   ✓ Cathédrale Sainte-Réparate  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Sainte-Réparate de Nice » → photo principale
+   ✗ Bomboniere & Spa du château  [Monuments et musées]
+   ✓ Casino Partouche Nice - Palais de la Méditerranée  [Monuments et musées]  ← Wikipédia (fr) « Palais de la Méditerranée » → photo principale
+   ✓ Eglise Russe  [Monuments et musées]  ← Wikipédia (fr) « Église russe de Menton » → photo principale
+   ✗ Eglise Saint-Joseph  [Monuments et musées]
+   ✓ Cathédrale Orthodoxe Russe de Saint-Nicolas  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Nicolas de Nice » → photo principale
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Roch de Roquebrune-Cap-Martin » (commune : Roquebrune-Cap-Martin)
+   ✓ Château de Crémat  [Monuments et musées]  ← Wikipédia (fr) « Château de Crémat » → photo principale
+   ✗ Théâtre du Bocal  [Monuments et musées]
+   ✗ Théâtre de l'Eau Vive  [Monuments et musées]
+   ✓ Eglise orthodoxe Saint-Nicolas et Sainte-Alexandra  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Nicolas-et-Sainte-Alexandra de Nice » → photo principale
+   ✗ Château-Musée  Lascaris  [Monuments et musées]
+   ✗ Maison du Patrimoine  [Monuments et musées]
+   ✓ Holy Trinity Church - Église Anglicane de Nice  [Monuments et musées]  ← Wikipédia (fr) « Église de la Sainte-Trinité de Nice » → photo principale
+   ✓ Musée International d'Art Naïf Anatole Jakovsky  [Monuments et musées]  ← Wikipédia (fr) « Musée international d'art naïf Anatole-Jakovsky » → photo principale
+   ✗ Théâtre de la Cité  [Monuments et musées]
+   ✓ Eglise Saint Barthélemy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27342786 → image
+   ✓ Musée des Beaux-Arts Jules Chéret  [Monuments et musées]  ← Monument historique PA00080804 (base Mérimée) → photo libre de Commons
+   ✓ Jardin du Musée des Beaux-Arts Jules Chéret  [Nature, parcs et points de vue]  ← Catégorie Commons « Musée des Beaux-Arts de Nice »
+   ✗ Théâtre l'Alphabet  [Monuments et musées]
+   ✓ Les Remparts  [Monuments et musées]  ← Monument historique PA00080847 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre de la Traverse  [Monuments et musées]
+   ✗ Théâtre de la Comédie de Nice  [Monuments et musées]
+   ✓ Eglise Paroissiale Sainte Marguerite  [Monuments et musées]  ← Catégorie Commons « Église Sainte-Marguerite de Roquebrune »
+   ✗ Musée Edward Tuck  [Monuments et musées]
+   ✗ Producteur du Citron de Menton IGP - Au Moulin de Gorbio -  [Monuments et musées]
+   ✗ Le Village fortifié et les portails de l'enceinte médiévale  [Monuments et musées]
+   ✓ Châteauneuf-Villevieille  [Monuments et musées]  ← Wikipédia (fr) « Châteauneuf-Villevieille » → photo principale
+   ✗ Théâtre Bellecour  [Monuments et musées]
+   ✓ Fort Maginot de Sainte Agnès  [Monuments et musées]  ← Wikipédia (fr) « Ouvrage de Sainte-Agnès » → photo principale
+   ✗ Eglise Saint-Joseph  [Monuments et musées]
+   ✓ Musée du Carnaval  [Monuments et musées]  ← Catégorie Commons « Contes (Alpes-Maritimes) » (fichier au nom du lieu)
+   ✗ Fort Apache  [Monuments et musées]
+   ✓ Eglise Saint-Laurent  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Laurent-du-Var » (commune : Saint-Laurent-du-Var)
+   ✓ Théâtre Nice Saleya  [Monuments et musées]  ← Wikipédia (fr) « Cours Saleya » → photo principale
+   ✓ Eglise Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Catégorie Commons « Église Sainte-Rosalie de Tourrette-Levens » (fichier au nom du lieu)
+   ✗ Musée de la Résistance Azuréenne  [Monuments et musées]
+   ✗ Eglise Notre Dame de la Nativité - Saint Martin  [Monuments et musées]
+   ✗ Panneau Place William Ingram - château  [Places et lieux emblématiques]
+   ✓ A la découverte des Forts des Alpes-Maritimes  [Monuments et musées]  ← Wikipédia (fr) « Archives départementales des Alpes-Maritimes » → photo principale
+   ✗ Théâtre de La Semeuse  [Monuments et musées]
+   ✓ my Adventure - Châteauneuf-Villevieille  [Monuments et musées]  ← Wikipédia (fr) « Châteauneuf-Villevieille » → photo principale
+   ✓ Eglise Saint-Antonin de Levens  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antonin de Levens » → photo principale
+   ✗ Théâtre National de Nice - Salle de La Cuisine  [Monuments et musées]
+   ✓ Le Moulin de Saint-Paul  [Monuments et musées]  ← Wikidata Q110391256 (à 131 m) → image
+   ✓ Cimetière du Château de Nice  [Monuments et musées]  ← Wikipédia (fr) « Cimetière du Château (Nice) » → photo principale
+   ✗ Site d'escalade "La Grotte du Rat"  [Nature, parcs et points de vue]
+   ✓ Remparts bastionnés de Saint-Paul-de-Vence  [Monuments et musées]  ← Wikipédia (fr) « Saint-Paul-de-Vence » → photo principale
+   ✗ Théâtre Michel Daner  [Monuments et musées]
+   ✗ L'auberge du château  [Monuments et musées]
+   ✗ L’église Collégiale (XIVe-XVIe-XVIIe-XVIIIe siècles)  [Monuments et musées]
+   ✗ Le moulin à huile  [Monuments et musées]
+   ✗ La grotte des Loubières à Gorbio  [Nature, parcs et points de vue]
+   ✗ Musée "D'A Font"  [Monuments et musées]
+   ✓ Site du Château et Jardin Médiéval  [Nature, parcs et points de vue]  ← Catégorie Commons « Sainte-Agnès (Alpes-Maritimes) » (fichier au nom du lieu)
+   ✓ Sainte-Agnès : un des "Plus beaux villages de France"  [Monuments et musées]  ← Wikidata Q27346571 (à 16 m) → image
+   ✗ Circuit des forts en Menton, Riviera & Merveilles  [Monuments et musées]
+   ✗ Porte de l’ancien château  [Monuments et musées]
+   ✗ Point de vue de "La Colline"  [Nature, parcs et points de vue]
+   ✓ Eglise Saint Trophime- Bouyon  [Monuments et musées]  ← Monument historique IA00128062 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 35.5 s · max 35.5 s · 0 délais · 0 erreurs · 0 évitées
-   commons    23 req · 0.4 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        3 req · 0.4 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     5 req · 0.2 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   commons    363 req · 0.3 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     146 req · 0.4 s · max 8.0 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 36.6 s · max 36.6 s · 0 délais · 0 erreurs · 0 évitées
+   pop        58 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 40 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       34 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -158,7 +229,7 @@ Avancement (toutes les villes déjà passées) :
    Montpellier : 92 lieux avec vraie photo (mise à jour 2026-12-15)
    Nanterre : 158 lieux avec vraie photo (mise à jour 2026-12-15)
    Rodez : 87 lieux avec vraie photo (mise à jour 2026-12-15)
-   Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
+   Nice : 78 lieux avec vraie photo (mise à jour 2026-12-15)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
