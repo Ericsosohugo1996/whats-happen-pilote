@@ -1151,20 +1151,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-962d3c7d-5adf-34bd-b935-ab42249d9e82": {
-   "file": "Fraises en libre cueillette à la ferme du château (Pfastatt).jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Fraises_en_libre_cueillette_%C3%A0_la_ferme_du_ch%C3%A2teau_%28Pfastatt%29.jpg/960px-Fraises_en_libre_cueillette_%C3%A0_la_ferme_du_ch%C3%A2teau_%28Pfastatt%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Fraises_en_libre_cueillette_%C3%A0_la_ferme_du_ch%C3%A2teau_(Pfastatt).jpg",
-   "auteur": "Jorune",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Pfastatt » (fichier au nom du lieu)",
-   "titre": "La Ferme du Château de Pfastatt",
-   "lat": 47.7633539,
-   "lng": 7.2983913,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-6a440c69-dada-3a0e-b02a-9f0fbd4527ec": {
    "file": "Mulhouse - Église Saint-Fridolin3.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Mulhouse_-_%C3%89glise_Saint-Fridolin3.jpg/960px-Mulhouse_-_%C3%89glise_Saint-Fridolin3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1778,6 +1764,20 @@
    "lng": 7.34979450702667,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-962d3c7d-5adf-34bd-b935-ab42249d9e82": {
+   "file": "Fraises en libre cueillette à la ferme du château (Pfastatt).jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Fraises_en_libre_cueillette_%C3%A0_la_ferme_du_ch%C3%A2teau_%28Pfastatt%29.jpg/960px-Fraises_en_libre_cueillette_%C3%A0_la_ferme_du_ch%C3%A2teau_%28Pfastatt%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fraises_en_libre_cueillette_%C3%A0_la_ferme_du_ch%C3%A2teau_(Pfastatt).jpg",
+   "auteur": "Jorune",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Pfastatt » (fichier au nom du lieu)",
+   "titre": "La Ferme du Château de Pfastatt",
+   "lat": 47.7633539,
+   "lng": 7.2983913,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -1823,7 +1823,10 @@
   "dt-place-14ad1036-c958-360c-92ae-06ce55057cf0": "2026-12-15",
   "dt-place-7234257c-4bb2-3f32-96c1-07a3f3e6f118": "2026-12-15",
   "dt-place-8027a667-933b-3433-8120-493c0dcfe4dc": "2026-12-15",
-  "musee11-mulhouse-1": "2026-12-15"
+  "musee11-mulhouse-1": "2026-12-15",
+  "ess-wd-Q107353001": "2026-12-15",
+  "ess-wd-Q107352828": "2026-12-15",
+  "dt-place-db3cdcda-3df7-3457-a969-3c97b079cae2": "2026-12-15"
  },
  "douteux": {
   "musee11-mulhouse-1": {
@@ -1833,11 +1836,7 @@
    "lng": 7.3395
   }
  },
- "essais": {
-  "ess-wd-Q107353001": 1,
-  "ess-wd-Q107352828": 1,
-  "dt-place-db3cdcda-3df7-3457-a969-3c97b079cae2": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

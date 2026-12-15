@@ -1,4 +1,4 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 01:39 UTC
+Photos vérifiées des lieux touristiques — 2026-12-15 01:53 UTC
 Ce passage : 113 avec vraie photo / 46 sans (sur 159)
 
 Mulhouse : 113 lieux touristiques avec vraie photo / 46 sans (sur 159)
@@ -169,14 +169,11 @@ Mulhouse : 113 lieux touristiques avec vraie photo / 46 sans (sur 159)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 22.9 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    440 req · 0.3 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     262 req · 0.4 s · max 10.0 s · 5 délais · 0 erreurs · 0 évitées
-   datatourisme 56 req · 0.9 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        80 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 21.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       21 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 11.6 s · max 40.6 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme 7 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    17 req · 0.2 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        2 req · 0.8 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     6 req · 0.2 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -201,7 +198,7 @@ Avancement (toutes les villes déjà passées) :
    Metz : 108 lieux avec vraie photo (mise à jour 2026-12-15)
    Arras : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Grenoble : 107 lieux avec vraie photo (mise à jour 2026-12-15)
-   Mulhouse : 113 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Mulhouse : 113 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
