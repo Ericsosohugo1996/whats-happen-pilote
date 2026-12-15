@@ -1,85 +1,79 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 17:47 UTC
-Ce passage : 42 avec vraie photo / 22 sans (sur 64)
+Photos vérifiées des lieux touristiques — 2026-12-15 17:58 UTC
+Ce passage : 8 avec vraie photo / 51 sans (sur 59)
 
-Nevers : 42 lieux touristiques avec vraie photo / 22 sans (sur 64)
-   · Places et lieux emblématiques : 3 avec vraie photo / 1 sans
-   · Monuments et musées : 35 avec vraie photo / 18 sans
-   · Nature, parcs et points de vue : 4 avec vraie photo / 3 sans
-   ✓ place Carnot  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Carnot (Nevers) » → photo principale
-   ✓ place Saint-Sébastien  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Sébastien » → photo principale
-   ✓ place Mossé  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Mossé » → photo principale
-   ✓ rempart des Carmélites  [Monuments et musées]  ← Wikipédia (fr) « Rempart des Carmélites » → photo principale
-   ✓ parc Roger-Salengro  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Roger-Salengro (Nevers) » → photo principale
-   ✗ forges de Forgeneuve  [Nature, parcs et points de vue]
-   ✗ bois de Venille  [Nature, parcs et points de vue]
-   ✓ Panorama du Bec d'Allier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Panorama du Bec d'Allier » → photo principale
-   ✗ pont de Loire  [Monuments et musées]
-   ✓ pont Pierre-Bérégovoy  [Monuments et musées]  ← Wikipédia (fr) « Pont Pierre-Bérégovoy » → photo principale
-   ✓ Musée de la Faïence et des Beaux-Arts  [Monuments et musées]  ← Wikidata Q3330651 (à 21 m) → image
-   ✓ Parc Floral d'Apremont-sur-Allier  [Nature, parcs et points de vue]  ← Wikidata Q38388847 (à 78 m) → image
-   ✗ Centre d’interprétation de l’architecture et du patrimoine La Tuilerie  [Monuments et musées]
-   ✗ Château de Prye  [Monuments et musées]
-   ✗ Le pavillon du château de Prye  [Monuments et musées]
-   ✓ La Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « La Chapelle » à 0 m (NIEVRE ATTRACTIVE (COORDINATION DECIBELLES DATA))
-   ✓ Visite guidée de l'église Saint-Étienne du Gravier à La Guerche-sur-l'Aubois  [Monuments et musées]  ← Monument historique PA00096810 (base Mérimée) → photo libre de Commons
-   ✗ La Maison des Grilles du Château de Prye  [Monuments et musées]
-   ✗ Château des Métairies  [Monuments et musées]
-   ✗ La Suite La Chapelle  [Monuments et musées]
-   ✓ Au Château des Bordes  [Monuments et musées]  ← Catégorie Commons « Château des Bordes (Urzy) » (commune : Urzy)
-   ✗ Musée Nivernais de l'Education  [Monuments et musées]
-   ✓ Le Manoir de Curty  [Monuments et musées]  ← DATAtourisme : fiche « Le Manoir de Curty » à 0 m (Nièvre Attractive)
-   ✗ Château Renaud  [Monuments et musées]
-   ✓ Musée Archéologique du Nivernais  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique du Nivernais » → photo principale
-   ✓ Eglise Saint-Genest  [Monuments et musées]  ← Monument historique PA00112941 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint Pierre  [Monuments et musées]
-   ✓ Cathédrale Saint-Cyr Sainte-Julitte  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Cyr-et-Sainte-Julitte de Nevers » → photo principale
-   ✓ Château des Bordes  [Monuments et musées]  ← Catégorie Commons « Château des Bordes (Urzy) » (commune : Urzy)
-   ✓ Chapelle Sainte Marie  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Sainte Marie » à 0 m (Nièvre Attractive)
-   ✓ Chapelle Saint-Sylvain  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Sylvain de Nevers » → photo principale
-   ✓ Eglise Sainte Bernadette du Banlay  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte Bernadette du Banlay » à 0 m (Nièvre Attractive)
-   ✓ Musée Municipal Gautron du Coudray  [Monuments et musées]  ← DATAtourisme : fiche « Musée Municipal Gautron du Coudray » à 0 m (Nièvre Attractive)
-   ✓ Le Palais ducal  [Monuments et musées]  ← Monument historique PA00112964 (base Mérimée) → photo libre de Commons
-   ✗ Domitys Le Belvédère  [Nature, parcs et points de vue]
-   ✗ Château de Meauce  [Monuments et musées]
-   ✗ Musée « Forges et marines » à Guérigny  [Monuments et musées]
-   ✓ Château-fort de Cuffy  [Monuments et musées]  ← DATAtourisme : fiche « Château-fort de Cuffy » à 0 m (Tourisme & Territoires du Cher)
-   ✓ Chateau de Nyon  [Monuments et musées]  ← DATAtourisme : fiche « Chateau de Nyon » à 0 m (Bourgogne-Franche-Comté Tourisme)
-   ✓ Centre d'interprétation d'Architecture et du Patrimoine - CIAP  [Monuments et musées]  ← DATAtourisme : fiche « Centre d'interprétation d'Architecture et du Patrimoine - CIAP » à 0 m (OT Cap Grand Nevers)
-   ✓ Musée de la Résistance Nationale  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Résistance Nationale » à 0 m (OT Cap Grand Nevers)
-   ✓ Promenade des remparts  [Monuments et musées]  ← Wikipédia (fr) « Promenade des Remparts (Nevers) » → photo principale
-   ✓ Musée Bernadette  [Monuments et musées]  ← Wikipédia (en) « Espace Bernadette Soubirous Nevers » → photo principale
-   ✓ Musée Le Cinématographe  [Monuments et musées]  ← DATAtourisme : fiche « Musée Le Cinématographe » à 0 m (OT Cap Grand Nevers)
-   ✗ Les Métairies - La chambre cathédrale  [Monuments et musées]
-   ✓ Eglise romane Saint-Julien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Julien de Mars-sur-Allier » → photo principale
-   ✓ Eglise Saint-Laurent  [Monuments et musées]  ← Monument historique PA00112803 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00112940 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre municipal  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre municipal » à 0 m (OT Cap Grand Nevers)
-   ✓ Manoir de Thiot  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de Thiot » à 0 m (NIEVRE ATTRACTIVE (COORDINATION DECIBELLES DATA))
-   ✗ Les Ateliers du Patrimoine  [Monuments et musées]
-   ✗ L'église Saint-Pierre de Champvoux  [Monuments et musées]
-   ✓ Chambres au Château de Planchevienne  [Monuments et musées]  ← DATAtourisme : fiche « Chambres au Château de Planchevienne » à 0 m (Nièvre Attractive)
-   ✗ Séjourner au Château de Meauce  [Monuments et musées]
-   ✓ Borne de recharge pour voitures électriques - Apremont-sur-Allier - Belvedere - modulo  [Nature, parcs et points de vue]  ← Wikidata Q38388847 (à 114 m) → image
-   ✓ Château du Four de Vaux  [Monuments et musées]  ← Wikidata Q78659741 (à 94 m) → image
-   ✗ Château de Sury  [Monuments et musées]
-   ✓ Château de Villemenant  [Monuments et musées]  ← Wikipédia (fr) « Château de Villemenant » → photo principale
-   ✓ Église Saint-Patrice  [Monuments et musées]  ← Wikidata Q22965382 (à 39 m) → image
-   ✗ Château de la Vernée  [Monuments et musées]
-   ✗ Borne de recharge pour voitures électriques - Cours-les-Barres - Place de l'Eglise - modulo  [Places et lieux emblématiques]
-   ✓ Abbaye de Fontmorigny  [Monuments et musées]  ← Catégorie Commons « Abbaye de Fontmorigny » (commune : Menetou-Couture)
-   ✓ Les Remparts de Nevers  [Monuments et musées]  ← Monument historique PA00112968 (base Mérimée) → photo libre de Commons
-   ✓ Promenade des remparts du château  [Monuments et musées]  ← DATAtourisme : fiche « Promenade des remparts du château » à 0 m (Office de Tourisme Loire en Berry)
+Mougins : 8 lieux touristiques avec vraie photo / 51 sans (sur 59)
+   · Plages et baignade : 0 avec vraie photo / 3 sans
+   · Monuments et musées : 6 avec vraie photo / 37 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 11 sans
+   ✗ plage de la Raguette  [Plages et baignade]
+   ✗ plage du port  [Plages et baignade]
+   ✗ plage de la grotte Gardanne  [Plages et baignade]
+   ✓ phare de Vallauris  [Monuments et musées]  ← Wikipédia (fr) « Phare de Vallauris » → photo principale
+   ✗ rempart de Mougins  [Monuments et musées]
+   ✗ parc de la Valmasque  [Nature, parcs et points de vue]
+   ✓ Square du Caroubier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Square du Caroubier » → photo principale
+   ✗ parc de la Brague  [Nature, parcs et points de vue]
+   ✗ Parc du Paradou  [Nature, parcs et points de vue]
+   ✗ Parc du Sinodon  [Nature, parcs et points de vue]
+   ✗ forêt de Peygros  [Nature, parcs et points de vue]
+   ✗ Moulin Baussy  [Monuments et musées]
+   ✗ Moulin d'Opio  [Monuments et musées]
+   ✗ Musée La Bastide aux Violettes  [Monuments et musées]
+   ✗ La Résidence du Moulin  [Monuments et musées]
+   ✓ FAMM - Femmes Artistes Musée Mougins  [Monuments et musées]  ← Wikipédia (fr) « Femmes artistes du musée de Mougins » → photo principale
+   ✓ Cathédrale Notre-Dame-Du-Puy de Grasse  [Monuments et musées]  ← Monument historique PA00080727 (base Mérimée) → photo libre de Commons
+   ✓ Palais Episcopal de Grasse  [Monuments et musées]  ← Monument historique PA00080740 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA83000031 (base Mérimée) → photo libre de Commons
+   ✓ Grotte de Saint-Cézaire  [Nature, parcs et points de vue]  ← Wikidata Q93430610 (à 10 m) → image
+   ✗ Grotte de Baume Obscure - "Le Souterroscope"  [Nature, parcs et points de vue]
+   ✗ Vestiges du passé  [Monuments et musées]
+   ✓ Musée International de la Parfumerie  [Monuments et musées]  ← Wikipédia (fr) « Musée international de la parfumerie » → photo principale
+   ✗ Maison du Patrimoine  [Monuments et musées]
+   ✗ Les Jardins du Musée International de la Parfumerie (JmiP)  [Monuments et musées]
+   ✗ Musée d'Art et d'Histoire de Provence  [Monuments et musées]
+   ✗ Eglise Saint-Jacques le Majeur  [Monuments et musées]
+   ✗ Eglise Saint Jacques le Majeur  [Monuments et musées]
+   ✗ Moulin à huile communal  [Monuments et musées]
+   ✗ Théâtre de Grasse  [Monuments et musées]
+   ✗ Parc du Château de Mouans-Sartoux  [Nature, parcs et points de vue]
+   ✗ Musée "Reflets d'un monde rural"  [Monuments et musées]
+   ✗ Villa-Musée Fragonard  [Monuments et musées]
+   ✗ Musée de la Marine - Mémorial Amiral de Grasse  [Monuments et musées]
+   ✗ Café du Palais  [Monuments et musées]
+   ✗ L'Aragonite - Grotte de Saint-Cézaire  [Nature, parcs et points de vue]
+   ✗ Musée des Objets Oubliés  [Monuments et musées]
+   ✗ Galerie d'Art Opiom Gallery  [Monuments et musées]
+   ✗ Galerie d'Art Bertolotti  [Monuments et musées]
+   ✗ Eglise Saint-Gregoire  [Monuments et musées]
+   ✗ Eglise Notre Dame de Peygros  [Monuments et musées]
+   ✗ Musée d'Histoire Locale de Mougins  [Monuments et musées]
+   ✗ Table d'orientation - Châteauneuf Grasse  [Monuments et musées]
+   ✗ Musée Lou Casau  [Monuments et musées]
+   ✗ Église Saint-Blaise, Abbaye Sainte-Marie de Valbonne  [Monuments et musées]
+   ✗ Eglise Saint Trophime - Opio  [Monuments et musées]
+   ✗ Domaine H - Le Bistro du Moulin  [Monuments et musées]
+   ✗ Le Château  [Monuments et musées]
+   ✗ Musée du Parfum Fragonard  [Monuments et musées]
+   ✗ Skate park de Roquefort les Pins  [Monuments et musées]
+   ✗ Jardin du Musée d'art et d'histoire de Provence  [Nature, parcs et points de vue]
+   ✗ Le Jardin by Château Jasson  [Nature, parcs et points de vue]
+   ✗ Les caves du château du Bar-sur-Loup  [Monuments et musées]
+   ✗ Moulin à Farine Saint Cassien des Bois  [Nature, parcs et points de vue]
+   ✗ Eglise Notre Dame de l'Assomption  [Monuments et musées]
+   ✗ Eglise Saint-Lambert  [Monuments et musées]
+   ✗ Eglise Saint Vincent  [Monuments et musées]
+   ✗ Musée FAMM  [Monuments et musées]
+   ✗ Centre de Photographie de Mougins  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   13 req · 14.3 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   commons    202 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 29.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 36 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        39 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     105 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       19 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   37 req · 4.8 s · max 60.0 s · 0 délais · 7 erreurs · 0 évitées
+   commons    144 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 12 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     46 req · 0.1 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        7 req · 0.7 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       7 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -172,6 +166,7 @@ Avancement (toutes les villes déjà passées) :
    Amiens : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Basse-Terre : 33 lieux avec vraie photo (mise à jour 2026-12-15)
    Nevers : 42 lieux avec vraie photo (mise à jour 2026-12-15)
+   Mougins : 8 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T17:56:11.445Z",
+ "genere": "2026-12-15T18:08:01.462Z",
  "ok": true,
  "total": {
-  "lieux": 13843,
+  "lieux": 13854,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 10114,
+  "dessin": 10125,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2352,23 +2352,28 @@
   },
   "moug": {
    "nom": "Mougins",
-   "lieux": 48,
-   "aControler": 0,
+   "lieux": 59,
+   "aControler": 8,
    "vraiePhoto": 13,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 13,
-   "dessin": 35,
+   "dessin": 46,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 41,
+     "lieux": 43,
      "vraiePhoto": 10,
-     "dessin": 31
+     "dessin": 33
     },
     "Nature, parcs et points de vue": {
-     "lieux": 7,
+     "lieux": 13,
      "vraiePhoto": 3,
-     "dessin": 4
+     "dessin": 10
+    },
+    "Plages et baignade": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
     }
    }
   },
