@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 23:04 UTC
-Ce passage : 23 avec vraie photo / 19 sans (sur 42)
+Photos vérifiées des lieux touristiques — 2026-12-15 23:15 UTC
+Ce passage : 24 avec vraie photo / 18 sans (sur 42)
 
-Auxerre : 23 lieux touristiques avec vraie photo / 19 sans (sur 42)
+Auxerre : 24 lieux touristiques avec vraie photo / 18 sans (sur 42)
    · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 0 avec vraie photo / 5 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 4 sans
    · Monuments et musées : 19 avec vraie photo / 14 sans
    ✓ esplanade Cécile Brunschvicg  [Places et lieux emblématiques]  ← Catégorie Commons « Esplanade Cécile Brunschvicg (Auxerre) »
    ✓ place Saint-Nicolas  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101804688 → image
@@ -31,7 +31,7 @@ Auxerre : 23 lieux touristiques avec vraie photo / 19 sans (sur 42)
    ✓ Cathédrale Saint-Etienne  [Monuments et musées]  ← Wikidata Q29373458 (à 34 m) → image
    ✓ Musée de la Vigne et du Vieux Pressoir  [Monuments et musées]  ← Wikidata Q51311208 (à 19 m) → image
    ✗ Château de la Resle  [Monuments et musées]
-   ✗ Parc du Moulin de Préblin  [Nature, parcs et points de vue]
+   ✓ Parc du Moulin de Préblin  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
    ✗ Ferme du château de Monfort  [Monuments et musées]
    ✗ Le Manoir des Chapelles  [Monuments et musées]
    ✗ La Maison du Moulin des Roches  [Monuments et musées]
@@ -50,13 +50,11 @@ Auxerre : 23 lieux touristiques avec vraie photo / 19 sans (sur 42)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   sparql     75 req · 1.4 s · max 10.0 s · 5 délais · 2 erreurs · 0 évitées
-   commons    143 req · 0.2 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 32.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 23 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        26 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       6 req · 0.2 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 1.9 s · max 12.2 s · 0 délais · 3 erreurs · 0 évitées
+   commons    19 req · 0.2 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     7 req · 0.5 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 7 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        3 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -175,5 +173,5 @@ Avancement (toutes les villes déjà passées) :
    Arcachon : 43 lieux avec vraie photo (mise à jour 2026-12-15)
    Bourges : 32 lieux avec vraie photo (mise à jour 2026-12-15)
    Calais : 21 lieux avec vraie photo (mise à jour 2026-12-15)
-   Auxerre : 23 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Auxerre : 24 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

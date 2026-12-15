@@ -367,6 +367,21 @@
    "lng": 3.63769,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-0fde5b60-f7b5-3804-bab9-d5b135d57227": {
+   "file": "Migennes - Parc du préblin - boîte à livres.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Migennes_-_Parc_du_pr%C3%A9blin_-_bo%C3%AEte_%C3%A0_livres.jpg/960px-Migennes_-_Parc_du_pr%C3%A9blin_-_bo%C3%AEte_%C3%A0_livres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Migennes_-_Parc_du_pr%C3%A9blin_-_bo%C3%AEte_%C3%A0_livres.jpg",
+   "auteur": "elisabeth",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "d": 11,
+   "how": "Wikimedia Commons (photo à 11 m, nom vérifié)",
+   "titre": "Parc du Moulin de Préblin",
+   "lat": 47.9672236,
+   "lng": 3.5320873,
+   "vu": "2026-12-15",
+   "groupe": "Nature, parcs et points de vue"
   }
  },
  "miss": {
@@ -384,15 +399,13 @@
   "dt-place-b0cff2c6-fafc-3de4-a469-a82cf6812494": "2026-12-15",
   "dt-place-25d081ed-e590-3b03-886f-827a6f624bb6": "2026-12-15",
   "dt-place-a15a6fe0-fbaf-3c83-a2fd-2048f93dde62": "2026-12-15",
-  "dt-place-19b976ca-8899-365b-aac9-04802aaa1d5a": "2026-12-15"
+  "dt-place-19b976ca-8899-365b-aac9-04802aaa1d5a": "2026-12-15",
+  "ess-wd-Q49326447": "2026-12-15",
+  "dt-place-676c679e-ce67-3085-a4e5-ed85e6449e3b": "2026-12-15",
+  "dt-place-cb7176bd-f035-3c43-8a61-ba3dc8b4d47c": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "ess-wd-Q49326447": 1,
-  "dt-place-676c679e-ce67-3085-a4e5-ed85e6449e3b": 1,
-  "dt-place-0fde5b60-f7b5-3804-bab9-d5b135d57227": 1,
-  "dt-place-cb7176bd-f035-3c43-8a61-ba3dc8b4d47c": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
