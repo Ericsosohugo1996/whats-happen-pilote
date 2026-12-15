@@ -1,136 +1,144 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 04:40 UTC
-Ce passage : 39 avec vraie photo / 77 sans (sur 116)
+Photos vérifiées des lieux touristiques — 2026-12-15 04:52 UTC
+Ce passage : 105 avec vraie photo / 19 sans (sur 124)
 
-Valence : 39 lieux touristiques avec vraie photo / 77 sans (sur 116)
-   · Places et lieux emblématiques : 3 avec vraie photo / 1 sans
-   · Nature, parcs et points de vue : 3 avec vraie photo / 7 sans
-   · Monuments et musées : 33 avec vraie photo / 69 sans
-   ✓ place des Clercs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Clercs » → photo principale
-   ✓ place des Ormeaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Ormeaux » → photo principale
-   ✓ port de l'Épervière  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de l'Épervière » → photo principale
-   ✓ parc Jouvet  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jouvet » → photo principale
-   ✓ parc Jean-Perdrix  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jean-Perdrix » → photo principale
-   ✗ parc Marcel-Paul  [Nature, parcs et points de vue]
-   ✗ parc de l'Épervière  [Nature, parcs et points de vue]
-   ✗ domaine de Murat-Fontlozier  [Nature, parcs et points de vue]
-   ✓ grotte de Néron  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte de Néron » → photo principale
-   ✓ pont des Lônes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135339884 → image
-   ✓ pont sur la Véore  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22966778 → image
-   ✓ fontaine monumentale  [Monuments et musées]  ← Wikipédia (fr) « Fontaine monumentale » → photo principale
-   ✗ Grottes de Soyons  [Monuments et musées]
-   ✗ Musée archéologique de Soyons  [Monuments et musées]
-   ✓ Musée de Valence - Art et Archéologie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Archéologie de Valence » → photo principale
-   ✗ Les Amis du Musée de Valence  [Monuments et musées]
-   ✗ Château-Musée  [Monuments et musées]
-   ✗ Centre du Patrimoine Arménien  [Monuments et musées]
-   ✓ La Porte fortifiée  [Monuments et musées]  ← Wikipédia (fr) « Porte fortifiée de Beaumont-lès-Valence » → photo principale
-   ✗ Eglise temple  [Monuments et musées]
-   ✗ L'église Saint-Marcel de Javaisans  [Monuments et musées]
-   ✗ Médiathèque de Châteauneuf  [Monuments et musées]
-   ✗ La Chapelle Sainte Baudile  [Monuments et musées]
-   ✓ Théâtre de la Ville  [Monuments et musées]  ← Wikidata Q46700081 (à 2 m) → image
-   ✓ La porte fortifiée du château des Poitiers  [Monuments et musées]  ← Wikimedia Commons (photo à 14 m, nom vérifié)
-   ✗ Eglise Sainte-Catherine  [Monuments et musées]
-   ✗ Balade : Les canaux de Châteauvert  [Monuments et musées]
-   ✗ Les Amis du Canal des Moulins de Chabeuil  [Monuments et musées]
-   ✗ Le Canal des Moulins  [Monuments et musées]
-   ✗ L'Auberge du Vieux Moulin  [Monuments et musées]
-   ✓ Train Théâtre  [Monuments et musées]  ← Wikipédia (fr) « Train Théâtre » → photo principale
-   ✗ Théâtre Jacques Bodoin  [Monuments et musées]
-   ✗ Théâtre La Fabrique - Comédie de Valence  [Monuments et musées]
-   ✓ Chapelle Saint-Hugues  [Monuments et musées]  ← Wikidata Q60373933 (à 13 m) → image
-   ✓ Eglise Notre Dame  [Monuments et musées]  ← Wikidata Q49306287 (à 23 m) → image
-   ✓ Eglise romane de Saint-Didier-de-Charpey  [Monuments et musées]  ← Catégorie Commons « Église Saint-Didier de Charpey »
-   ✗ Café Théâtre La Charrette  [Monuments et musées]
-   ✗ MJC Jean Moulin  [Monuments et musées]
-   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00116947 (base Mérimée) → photo libre de Commons
-   ✓ La Cathédrale Saint-Apollinaire  [Monuments et musées]  ← Monument historique PA00117085 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikidata Q41750715 (à 44 m) → image
-   ✗ Bibliothèque Arsène Héritier - Musée de Valence  [Monuments et musées]
-   ✗ Musée  Diocésain d'Art Sacré  [Monuments et musées]
-   ✗ Eglise Sainte-Thérèse  [Monuments et musées]
-   ✗ La Porte fortifiée  [Monuments et musées]
-   ✓ La Fontaine Monumentale  [Monuments et musées]  ← Wikipédia (fr) « Fontaine monumentale » → photo principale
-   ✗ Théâtre de verdure  [Monuments et musées]
-   ✓ Le Musée de la Chaussure  [Monuments et musées]  ← Catégorie Commons « Musée de la chaussure » (commune : Romans-sur-Isère)
-   ✓ Eglise Saint Maurice  [Monuments et musées]  ← Wikidata Q41750799 (à 17 m) → image
-   ✗ Théâtre de Surel  [Monuments et musées]
-   ✓ Eglise Notre-Dame-de-Lourdes  [Monuments et musées]  ← Monument historique PA26000039 (base Mérimée) → photo libre de Commons
-   ✗ La Maison du Patrimoine - Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
-   ✓ Eglise Saint Prix  [Monuments et musées]  ← Wikidata Q41750808 (à 55 m) → image
-   ✓ Théâtre le Rhône  [Monuments et musées]  ← Wikipédia (fr) « Le Rhône (théâtre) » → photo principale
-   ✗ Aire de jeux des Moulins  [Monuments et musées]
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Valence » → photo principale
-   ✗ Le Moulin Digital  [Monuments et musées]
-   ✓ Vestiges de la Collégiale Saint Prix  [Monuments et musées]  ← Wikipédia (fr) « Collégiale Saint-Prix de Livron-sur-Drôme » → photo principale
-   ✓ Musée Spiritain des Arts Africains  [Monuments et musées]  ← Wikidata Q106236668 (à 117 m) → image
-   ✗ Sculpture monumentale : Le Derby Tréssé  [Monuments et musées]
-   ✗ Château la Rolière  [Monuments et musées]
-   ✗ Vestiges de l'ancienne église  [Monuments et musées]
-   ✗ Théâtre de la Presle  [Monuments et musées]
-   ✗ Théâtre de la Courte Echelle  [Monuments et musées]
-   ✗ Association Théâtre de La Courte Echelle  [Monuments et musées]
-   ✗ Chabeuil, Histoire et Patrimoine  [Monuments et musées]
-   ✗ Parcours "XIXe - XXIe siècle : le patrimoine contemporain"  [Monuments et musées]
-   ✗ La Maison du Patrimoine - Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
-   ✗ Châteauneuf, Histoire et Patrimoine  [Monuments et musées]
-   ✗ Le Parc du château  [Nature, parcs et points de vue]
-   ✗ Le Comptoir du Théâtre  [Monuments et musées]
-   ✗ Musée de Céloline : Minéraux et Fossiles  [Monuments et musées]
-   ✗ Musée de Céloline :  Minéraux et Fossiles  [Monuments et musées]
-   ✗ Service Patrimoine "Villes & Pays d'Art et d'Histoire" de Valence Romans Agglomération  [Monuments et musées]
-   ✗ GASC Théâtre  [Monuments et musées]
-   ✗ Les Ruines du Château de Barbières  [Monuments et musées]
-   ✗ Le Coffee théatre  [Monuments et musées]
-   ✗ Parking Chamfort  [Monuments et musées]
-   ✗ Interclubs de Football B.B.R.M. (Barbières, Bésayes, Rochefort-Samson, Marches)  [Monuments et musées]
-   ✗ Palais des Congrès et des Expositions Jacques Chirac  [Monuments et musées]
-   ✗ Borne de recharge   - Châteauneuf sur Isère - Quai de l'Isère  [Places et lieux emblématiques]
-   ✗ Archives et Patrimoine site de Valence  [Monuments et musées]
-   ✗ Archives et Patrimoine site de Romans  [Monuments et musées]
-   ✗ Circuit sur le patrimoine de Montoison  [Monuments et musées]
-   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Wikidata Q60389383 (à 10 m) → image
-   ✗ Sculpture du Monument en mémoire du Génocide arméniens de Toros  [Monuments et musées]
-   ✗ Parc François Mitterrand - Belvédère Saint-Romain  [Nature, parcs et points de vue]
-   ✓ Les châteaux d'eau de Philolaos  [Monuments et musées]  ← Wikidata Q134367202 (à 15 m) → image
-   ✗ Sculpture "Hommage à Jean Moulin" de Toros  [Monuments et musées]
-   ✗ Le Moulin d'Aubin - Ferme Roux  [Monuments et musées]
-   ✗ Théâtre des Cordeliers  [Monuments et musées]
-   ✗ Moulin Ferrier  [Monuments et musées]
-   ✗ Table d'orientation du Belvédère St Romain  [Nature, parcs et points de vue]
-   ✓ Balade découverte de Châteauneuf-sur-Isère  [Monuments et musées]  ← Catégorie Commons « Église Saint-Thomas de Châteauneuf-sur-Isère »
-   ✗ Musée des amis de la Station d'Etoile  [Monuments et musées]
-   ✗ Sentier pédestre "Romans et son patrimoine"  [Nature, parcs et points de vue]
-   ✗ Caveau - Château Musée  [Monuments et musées]
-   ✗ Borne de recharge  - Bourg Lès Valence - Ecole Jean Moulin  [Monuments et musées]
-   ✗ Balmes le Château  [Monuments et musées]
-   ✓ Borne de recharge  - Portes Lès Valence - Parking Train Théâtre  [Monuments et musées]  ← Wikipédia (fr) « Train Théâtre » → photo principale
-   ✗ Borne de recharge  - Châteaudouble  [Monuments et musées]
-   ✗ Borne de recharge  - Bourg lès Valence - Parking du Théâtre le Rhône  [Monuments et musées]
-   ✗ Les Remparts  [Monuments et musées]
-   ✗ L'escalier monumental "Les Jardins de la Cathédrale"  [Monuments et musées]
-   ✗ Skate-park de Châteauneuf-sur-Isère  [Monuments et musées]
-   ✓ La Citadelle Mossant  [Monuments et musées]  ← Monument historique PA26000013 (base Mérimée) → photo libre de Commons
-   ✗ Ici Théâtre Compagnie  [Monuments et musées]
-   ✓ Parcours du patrimoine d'Étoile-sur-Rhône  [Monuments et musées]  ← Wikipédia (fr) « Pilori d'Étoile-sur-Rhône » → photo principale
-   ✗ Théatre de la Pierre  [Monuments et musées]
-   ✓ Eglise Saint-Didier  [Monuments et musées]  ← Monument historique PA00116880 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre de verdure  [Monuments et musées]
-   ✗ Au Petit Primeur de Châteauvert  [Monuments et musées]
-   ✓ L'église Saint Jean Baptiste  [Monuments et musées]  ← Wikidata Q38628157 (à 15 m) → image
-   ✓ Châteauneuf-sur-Isère  [Monuments et musées]  ← Wikidata Q119305797 (à 15 m) → image
-   ✗ Château des Cornillans  [Monuments et musées]
-   ✓ Châteaudouble  [Monuments et musées]  ← Wikidata Q60428440 (à 36 m) → image
+Limoges : 105 lieux touristiques avec vraie photo / 19 sans (sur 124)
+   · Places et lieux emblématiques : 6 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 14 avec vraie photo / 4 sans
+   · Monuments et musées : 85 avec vraie photo / 15 sans
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Limoges) » → photo principale
+   ✓ place Jourdan  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jourdan (Limoges) » → photo principale
+   ✓ place Denis-Dussoubs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Denis-Dussoubs » → photo principale
+   ✓ place de la Motte  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Motte »
+   ✓ place d'Aine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Aine » → photo principale
+   ✓ place Carnot  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Carnot (Limoges) » → photo principale
+   ✓ jardin d'Orsay  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin d'Orsay » → photo principale
+   ✓ parc Victor-Thuillat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Victor-Thuillat » → photo principale
+   ✓ parc d'Auzette  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de l'Auzette » → photo principale
+   ✓ parc de la Borie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de la Borie » → photo principale
+   ✓ parc du Mas-Rome  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Mas-Rome » → photo principale
+   ✓ parc du Bas-Fargeas  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Bas-Fargeas » → photo principale
+   ✓ Parc de l'Aurence I  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de l'Aurence I » → photo principale
+   ✗ parc paysager Laplagne  [Nature, parcs et points de vue]
+   ✓ pont Saint-Étienne  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Étienne » → photo principale
+   ✓ pont Neuf  [Monuments et musées]  ← Wikipédia (fr) « Pont Neuf (Limoges) » → photo principale
+   ✓ pont Saint-Martial  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Martial » → photo principale
+   ✓ pont Georges-Guingouin  [Monuments et musées]  ← Wikipédia (fr) « Pont Georges-Guingouin » → photo principale
+   ✓ fontaine des Barres  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Barres » → photo principale
+   ✓ fontaine d'Aigoulène  [Monuments et musées]  ← Monument historique PA00100346 (base Mérimée) → photo libre de Commons
+   ✓ fontaine de l'Hôtel-de-Ville  [Monuments et musées]  ← Catégorie Commons « City Hall Fountain (Limoges) »
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41803726 (à 3 m) → image
+   ✓ Musée Gay-Lussac  [Monuments et musées]  ← Monument historique PA00100474 (base Mérimée) → photo libre de Commons
+   ✗ Parcours de pêche de Beaufort  [Monuments et musées]
+   ✗ Aire de pique-nique de Beaufort  [Monuments et musées]
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00100451 (base Mérimée) → photo libre de Commons
+   ✓ Église de l’Assomption de la Très Sainte-Vierge  [Monuments et musées]  ← Catégorie Commons « Église de l'Assomption-de-la-Très-Sainte-Vierge de Flavignac »
+   ✗ La Ferme du Bas Château  [Monuments et musées]
+   ✓ Château de Losmonerie  [Monuments et musées]  ← Wikidata Q50924231 (à 11 m) → image
+   ✓ Les jardins du Château de Losmonerie  [Monuments et musées]  ← Wikidata Q50924231 (à 11 m) → image
+   ✓ Basilique Saint-Michel-des-Lions  [Monuments et musées]  ← Monument historique PA00100343 (base Mérimée) → photo libre de Commons
+   ✗ La Chapelle Blanche  [Monuments et musées]
+   ✓ Musée de la Résistance  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Résistance et de la Déportation de Limoges » → photo principale
+   ✓ Collégiale romane de Saint-Léonard de Noblat inscrite au patrimoine mondial de l'UNESCO  [Monuments et musées]  ← Monument historique PA00100467 (base Mérimée) → photo libre de Commons
+   ✓ Le Moulin de Pont Pery  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Pont Pery » à 0 m (OT Val de Vienne)
+   ✗ Le Moulin  [Monuments et musées]
+   ✓ Le Château de la Chabroulie  [Monuments et musées]  ← DATAtourisme : fiche « Le Château de la Chabroulie » à 0 m (OT Destination Limoges)
+   ✗ Le Moulin du Got : Musée vivant de la papeterie et de l'imprimerie  [Monuments et musées]
+   ✗ Parcours de pêche sur la Vienne du Moulin du Got  [Monuments et musées]
+   ✓ Domaine de Bort - Château et parc  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Domaine de Bort - Château et parc » à 0 m (OT Monts du Limousin)
+   ✓ Eglise de Cognac la Forêt  [Nature, parcs et points de vue]  ← Wikidata Q41803703 (à 6 m) → image
+   ✓ Musée national Adrien Dubouché, Cité de la Céramique - Sèvres & Limoges  [Monuments et musées]  ← Monument historique PA00100375 (base Mérimée) → photo libre de Commons
+   ✓ Château de Bort  [Monuments et musées]  ← Monument historique PA87000035 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale Saint-Etienne  [Monuments et musées]  ← Monument historique PA00100333 (base Mérimée) → photo libre de Commons
+   ✓ Forteresse de Châlucet  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse de Châlucet » à 0 m (OT Pays de Nexon - Monts de Châlus)
+   ✓ Four des Casseaux - Ancien Four à porcelaine - Monument historique  [Monuments et musées]  ← Wikipédia (fr) « Four des Casseaux » → photo principale
+   ✓ Eglise Sainte Croix  [Monuments et musées]  ← Monument historique IA00123180 (base Mérimée) → photo libre de Commons
+   ✓ Château de Leymarie  [Monuments et musées]  ← Monument historique PA00100480 (base Mérimée) → photo libre de Commons
+   ✓ Église de la Décollation-de-Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00100403 (base Mérimée) → photo libre de Commons
+   ✓ Musée des Beaux-Arts de Limoges  [Monuments et musées]  ← Wikidata Q1840249 (à 57 m) → image
+   ✓ Eglise de Saint Yrieix sous Aixe  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Yrieix de Saint-Yrieix-sous-Aixe » → photo principale
+   ✓ Le Château de Saint Roch  [Monuments et musées]  ← DATAtourisme : fiche « Le Château de Saint Roch » à 0 m (OT Monts du Limousin)
+   ✓ Gîte au Moulin Mazaud  [Monuments et musées]  ← DATAtourisme : fiche « Gîte au Moulin Mazaud » à 0 m (OT Monts du Limousin)
+   ✓ Les 2 Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Les 2 Moulins » à 0 m (OT Destination Limoges)
+   ✓ Parc du Château de Nexon  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Nexon » (commune : Nexon)
+   ✓ Eglise Saint-Pierre-du-Queyroix  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-du-Queyroix » → photo principale
+   ✗ Domaine de la Chapelle Blanche  [Monuments et musées]
+   ✓ Trésor d'église  [Monuments et musées]  ← DATAtourisme : fiche « Trésor d'église » à 0 m (OT Val de Vienne)
+   ✓ Eglise fortifiée Saint-Martin de Tours  [Monuments et musées]  ← Monument historique PA00100286 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Denis  [Monuments et musées]  ← Wikidata Q38496613 (à 4 m) → image
+   ✓ Château de Nieul et son parc  [Nature, parcs et points de vue]  ← Wikidata Q83719477 (à 112 m) → image
+   ✓ Eglise de Ste Marie de Vaux  [Monuments et musées]  ← Wikidata Q38372689 (à 2 m) → image
+   ✓ Musée Archéologique Lémovice Guy Lintz  [Monuments et musées]  ← DATAtourisme : fiche « Musée Archéologique Lémovice Guy Lintz » à 0 m (OT Destination Limoges)
+   ✓ Musée des Distilleries Limougeaudes  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Distilleries Limougeaudes » à 0 m (OT Destination Limoges)
+   ✓ Chapelle d'Arliquet  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle d'Arliquet » à 0 m (OT Val de Vienne)
+   ✓ Eglise Saint Médard de Burgnac  [Monuments et musées]  ← Monument historique IA00123024 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sacré Coeur de Beynac  [Monuments et musées]  ← Monument historique IA00123007 (base Mérimée) → photo libre de Commons
+   ✓ HistoRail®, musée du chemin de fer  [Monuments et musées]  ← Wikipédia (fr) « HistoRail » → photo principale
+   ✓ Eglise de Saint-Hilaire-Bonneval  [Monuments et musées]  ← Wikidata Q38600282 (à 13 m) → image
+   ✓ Château du Boucheron  [Monuments et musées]  ← Wikipédia (fr) « Château du Boucheron » → photo principale
+   ✓ Théâtre de la Passerelle  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de la Passerelle » à 0 m (OT Destination Limoges)
+   ✓ Pêche au Lac Saint-Fortunat  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Pêche au Lac Saint-Fortunat » à 0 m (OT Pays de Nexon - Monts de Châlus)
+   ✓ Bibliothèque Municipale du Palais sur Vienne  [Monuments et musées]  ← Wikipédia (fr) « Le Palais-sur-Vienne » → photo principale
+   ✗ Parc du château de Ligoure  [Nature, parcs et points de vue]
+   ✓ Musée des Cultures du Monde  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Cultures du Monde » à 0 m (OT Destination Limoges)
+   ✓ Musée de la minéralogie et de la pétrographie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la minéralogie et de la pétrographie » à 0 m (OT Monts du Limousin)
+   ✗ Les Ecuries du chateau Rieux  [Monuments et musées]
+   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique IA00123032 (base Mérimée) → photo libre de Commons
+   ✗ Musée du Chanvre et de la Ganterie  [Monuments et musées]
+   ✓ Parc du Moulin Pinard  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Moulin Pinard » à 0 m (OT Destination Limoges)
+   ✓ Musée des compagnons du tour de France et des MOF  [Monuments et musées]  ← DATAtourisme : fiche « Musée des compagnons du tour de France et des MOF » à 0 m (OT Destination Limoges)
+   ✓ Château de Ribagnac  [Monuments et musées]  ← DATAtourisme : fiche « Château de Ribagnac » à 0 m (OT de Noblat)
+   ✓ Eglise Sainte Madeleine  [Monuments et musées]  ← Monument historique IA00123110 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de Saint Genest sur Roselle  [Monuments et musées]  ← Wikidata Q38584593 (à 18 m) → image
+   ✓ Château de Nexon  [Monuments et musées]  ← Catégorie Commons « Château de Nexon » (commune : Nexon)
+   ✓ Chapelle de la Visitation  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de la Visitation » à 0 m (OT Destination Limoges)
+   ✓ Chapelle Saint-Aurélien  [Monuments et musées]  ← Monument historique PA00100334 (base Mérimée) → photo libre de Commons
+   ✓ Espace Izis au musée de la minéralogie et de la pétrographie  [Monuments et musées]  ← DATAtourisme : fiche « Espace Izis au musée de la minéralogie et de la pétrographie » à 0 m (OT Monts du Limousin)
+   ✓ Eglise de Saint-Martin-le-Vieux  [Monuments et musées]  ← Monument historique IA00123062 (base Mérimée) → photo libre de Commons
+   ✓ Apparts Confort 87  [Monuments et musées]  ← DATAtourisme : fiche « Apparts Confort 87 » à 0 m (OT Destination Limoges)
+   ✗ Le Manoir  [Monuments et musées]
+   ✓ Galerie Le Phare  [Monuments et musées]  ← DATAtourisme : fiche « Galerie Le Phare » à 0 m (OT Destination Limoges)
+   ✗ Domaine de Romefort  [Monuments et musées]
+   ✗ Chapelle du Parc  [Nature, parcs et points de vue]
+   ✓ Chapelle des Garennes  [Monuments et musées]  ← Wikimedia Commons (photo à 9 m, nom vérifié)
+   ✓ Théâtre de l'Union - Centre dramatique national du Limousin  [Monuments et musées]  ← Monument historique PA87000051 (base Mérimée) → photo libre de Commons
+   ✓ Le Gîte Sud - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
+   ✓ Le Gîte Couleurs - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
+   ✓ Gîte Les Cornadis - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
+   ✓ Gîte l'Elassier - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
+   ✓ Le Grand Gîte - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
+   ✓ Église Saint-Maurice  [Monuments et musées]  ← Wikidata Q41803747 (à 7 m) → image
+   ✓ Lac Saint-Fortunat  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Lac Saint-Fortunat » à 0 m (OT Pays de Nexon - Monts de Châlus)
+   ✓ Maison Faye Au Palais Des gourmands  [Monuments et musées]  ← DATAtourisme : fiche « Maison Faye Au Palais Des gourmands » à 0 m (OT Destination Limoges)
+   ✓ Château de Salvanet  [Monuments et musées]  ← Monument historique PA00100488 (base Mérimée) → photo libre de Commons
+   ✗ Les Jardins du Moulin - Fondation Delta Plus  [Monuments et musées]
+   ✓ Eglise Saint-Antoine - Châsse reliquaire et dalmatique  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antoine d'Ambazac » → photo principale
+   ✓ Circuit touristique – Petit patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Circuit touristique – Petit patrimoine » à 0 m (OT Monts du Limousin)
+   ✓ Chapelle Notre-Dame-de-Libération  [Monuments et musées]  ← Wikidata Q51159163 (à 102 m) → image
+   ✓ Eglise Saint-Gaudens  [Monuments et musées]  ← Monument historique IA00031501 (base Mérimée) → photo libre de Commons
+   ✗ Château de Montauran  [Monuments et musées]
+   ✓ Eglise Saint Pierre-ès-Liens  [Monuments et musées]  ← Wikidata Q41803722 (à 14 m) → image
+   ✓ Site naturel des Pradelles  [Monuments et musées]  ← DATAtourisme : fiche « Site naturel des Pradelles » à 0 m (OT de Noblat)
+   ✓ Aire de pique-nique du site naturel des Pradelles  [Monuments et musées]  ← DATAtourisme : fiche « Site naturel des Pradelles » à 0 m (OT de Noblat)
+   ✓ Le rucher de la Mouline  [Monuments et musées]  ← DATAtourisme : fiche « Le rucher de la Mouline » à 0 m (OT Monts du Limousin)
+   ✓ Château du Mas de l'Age  [Monuments et musées]  ← DATAtourisme : fiche « Château du Mas de l'Age » à 0 m (OT Destination Limoges)
+   ✓ Château Mas Levrault  [Monuments et musées]  ← DATAtourisme : fiche « Château Mas Levrault » à 0 m (OT Monts du Limousin)
+   ✓ Eglise Sainte-Croix de Pierre-Buffière  [Monuments et musées]  ← Monument historique PA00100415 (base Mérimée) → photo libre de Commons
+   ✗ Aire de pique-nique du Moulin du Got  [Monuments et musées]
+   ✗ Parc du château de la Cosse  [Nature, parcs et points de vue]
+   ✓ Eglise Saint Victurnien  [Monuments et musées]  ← Monument historique PA00100492 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de Saint Priest sous Aixe  [Monuments et musées]  ← Wikidata Q41803752 (à 8 m) → image
+   ✓ Eglise Saint-Priest - Croix reliquaire processionnelle  [Monuments et musées]  ← Wikidata Q41803753 (à 3 m) → image
+   ✓ Eglise de Bonnac La Côte  [Monuments et musées]  ← Wikipédia (fr) « Bonnac-la-Côte » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.5 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    565 req · 0.2 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 67 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 40.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        69 req · 0.6 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     193 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       19 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.4 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    238 req · 0.3 s · max 3.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        60 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 42 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     193 req · 0.1 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 20.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       33 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -168,6 +176,7 @@ Avancement (toutes les villes déjà passées) :
    Cannes : 79 lieux avec vraie photo (mise à jour 2026-12-15)
    Draguignan : 40 lieux avec vraie photo (mise à jour 2026-12-15)
    Valence : 39 lieux avec vraie photo (mise à jour 2026-12-15)
+   Limoges : 105 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
