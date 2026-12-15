@@ -1,63 +1,62 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 22:54 UTC
-Ce passage : 21 avec vraie photo / 20 sans (sur 41)
+Photos vérifiées des lieux touristiques — 2026-12-15 23:04 UTC
+Ce passage : 23 avec vraie photo / 19 sans (sur 42)
 
-Calais : 21 lieux touristiques avec vraie photo / 20 sans (sur 41)
-   · Places et lieux emblématiques : 2 avec vraie photo / 1 sans
-   · Monuments et musées : 17 avec vraie photo / 19 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
-   ✗ rue de la Paix  [Places et lieux emblématiques]
-   ✓ place d'Armes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Armes (Calais) » → photo principale
-   ✓ Calais Ferry Port  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 206 m, nom vérifié)
-   ✓ tour du Guet  [Monuments et musées]  ← Wikipédia (fr) « Tour du Guet » → photo principale
-   ✓ Feu de la jetée Ouest  [Monuments et musées]  ← Catégorie Commons « Landmarks in Calais » (fichier au nom du lieu)
-   ✓ phare de Walde  [Monuments et musées]  ← Catégorie Commons « Phare de Walde »
-   ✓ parc Saint-Pierre  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q85316684 → image
-   ✓ parc Richelieu  [Nature, parcs et points de vue]  ← Catégorie Commons « Parks in Calais » (fichier au nom du lieu)
-   ✗ Château de Cocove  [Monuments et musées]
-   ✗ Studio du Bas Moulin  [Monuments et musées]
-   ✗ Musée des beaux arts  [Monuments et musées]
-   ✗ Musée mémoire 39/45  [Monuments et musées]
-   ✓ Forteresse de Mimoyecques  [Monuments et musées]  ← Wikipédia (fr) « Réserve naturelle régionale de la forteresse de Mimoyecques » → photo principale
-   ✗ Musée de la Mer  [Monuments et musées]
-   ✓ Musée du sauvetage  [Monuments et musées]  ← Catégorie Commons « Grand-Fort-Philippe » (fichier au nom du lieu)
-   ✗ Chapelle Notre-Dame des Flots  [Monuments et musées]
-   ✓ Monument à la Dover Patrol  [Monuments et musées]  ← Catégorie Commons « Dover Patrol Monument (France) » (commune : Escalles)
-   ✓ Phare de Calais  [Monuments et musées]  ← Monument historique PA62000123 (base Mérimée) → photo libre de Commons
-   ✗ Château de la Dame aux Loups  [Monuments et musées]
-   ✓ Les Vélos de la Forteresse de Mimoyecques  [Monuments et musées]  ← Wikipédia (fr) « Réserve naturelle régionale de la forteresse de Mimoyecques » → photo principale
-   ✗ Gîte le Moulin  [Monuments et musées]
-   ✗ Soirée Théâtre  [Monuments et musées]
-   ✗ Château de la Vicomtesse  [Monuments et musées]
-   ✗ Château de la Palme  [Monuments et musées]
-   ✗ Moulins et sécherie  [Monuments et musées]
-   ✓ Moulin du Pont de Guemps  [Monuments et musées]  ← Wikimedia Commons (photo à 19 m, nom vérifié)
-   ✗ Moulin Lianne  [Monuments et musées]
-   ✗ Le Fournil des Deux Églises  [Monuments et musées]
-   ✗ Le Grand Theâtre  [Monuments et musées]
-   ✗ L'Eglise Notre-Dame de Calais  [Monuments et musées]
-   ✓ Le Monument des 6 Bourgeois  [Monuments et musées]  ← Wikidata Q29273401 (à 71 m) → image
-   ✓ La Citadelle  [Monuments et musées]  ← Monument historique PA00108247 (base Mérimée) → photo libre de Commons
-   ✗ Le Fort Nieulay  [Monuments et musées]
-   ✓ Fort Risban  [Monuments et musées]  ← Wikipédia (fr) « Fort Risban » → photo principale
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Nortkerque » → photo principale
-   ✗ Eglise Ste Marie-Madeleine  [Monuments et musées]
-   ✓ Eglise St Martin  [Monuments et musées]  ← Wikidata Q41793842 (à 17 m) → image
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Audruicq » → photo principale
-   ✓ Église St Omer  [Monuments et musées]  ← Wikidata Q41793232 (à 25 m) → image
-   ✓ Cité de la Dentelle et de la Mode  [Monuments et musées]  ← Catégorie Commons « Cité internationale de la Dentelle et de la Mode de Calais » (commune : Calais)
-   ✗ Les Bourgeois de Calais (Rodin)  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Les Bourgeois de Calais (Rodin) (liste du code, 50.96,1.8555)
+Auxerre : 23 lieux touristiques avec vraie photo / 19 sans (sur 42)
+   · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 0 avec vraie photo / 5 sans
+   · Monuments et musées : 19 avec vraie photo / 14 sans
+   ✓ esplanade Cécile Brunschvicg  [Places et lieux emblématiques]  ← Catégorie Commons « Esplanade Cécile Brunschvicg (Auxerre) »
+   ✓ place Saint-Nicolas  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101804688 → image
+   ✓ place du Maréchal Leclerc  [Places et lieux emblématiques]  ← Wikidata Q102349437 (à 0 m) → image
+   ✓ place de l'Arquebuse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Arquebuse » → photo principale
+   ✗ bois de Chaumois  [Nature, parcs et points de vue]
+   ✗ forêt Domaniale du Tureau du Bar  [Nature, parcs et points de vue]
+   ✗ bois de la Biche  [Nature, parcs et points de vue]
+   ✗ bois de Baulche  [Nature, parcs et points de vue]
+   ✓ pont Paul-Bert  [Monuments et musées]  ← Wikipédia (fr) « Pont Paul-Bert » → photo principale
+   ✓ pont Eiffel de Monéteau  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22999221 → image
+   ✓ Abbaye Saint-Germain  [Monuments et musées]  ← Monument historique PA00113579 (base Mérimée) → photo libre de Commons
+   ✓ Site Archéologique d'Escolives  [Monuments et musées]  ← Wikipédia (fr) « Site gallo-romain et mérovingien d'Escolives-Sainte-Camille » → photo principale
+   ✓ Musée Leblanc-Duvernoy  [Monuments et musées]  ← Catégorie Commons « Museum Leblanc-Duvernoy »
+   ✓ Musée de la Vigne et du Tire-Bouchon  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Vigne et du Tire-Bouchon » à 0 m (Yonne Attractivité)
+   ✓ Château de Ribourdin  [Monuments et musées]  ← DATAtourisme : fiche « Château de Ribourdin » à 0 m (Bourgogne-Franche-Comté Tourisme)
+   ✓ Les Granges du Château de Ribourdin  [Monuments et musées]  ← DATAtourisme : fiche « Les Granges du Château de Ribourdin » à 0 m (Yonne Attractivité)
+   ✓ Musée Pierre Merlier  [Monuments et musées]  ← DATAtourisme : fiche « Musée Pierre Merlier » à 0 m (Yonne Attractivité)
+   ✗ Gîte Château de Montboulon  [Monuments et musées]
+   ✗ Château du Val de Mercy  [Monuments et musées]
+   ✗ Gîte Chateau de Montboulon  [Monuments et musées]
+   ✓ Eglise abbatiale de Pontigny  [Monuments et musées]  ← DATAtourisme : fiche « Eglise abbatiale de Pontigny » à 0 m (Yonne Attractivité)
+   ✓ Moulin de Migé  [Monuments et musées]  ← Wikidata Q119318379 (à 11 m) → image
+   ✗ Crypte et trésor de la Cathédrale Saint-Etienne d'Auxerre  [Monuments et musées]
+   ✓ Cathédrale Saint-Etienne  [Monuments et musées]  ← Wikidata Q29373458 (à 34 m) → image
+   ✓ Musée de la Vigne et du Vieux Pressoir  [Monuments et musées]  ← Wikidata Q51311208 (à 19 m) → image
+   ✗ Château de la Resle  [Monuments et musées]
+   ✗ Parc du Moulin de Préblin  [Nature, parcs et points de vue]
+   ✗ Ferme du château de Monfort  [Monuments et musées]
+   ✗ Le Manoir des Chapelles  [Monuments et musées]
+   ✗ La Maison du Moulin des Roches  [Monuments et musées]
+   ✗ La Demeure du Palais  [Monuments et musées]
+   ✗ Vinéa Passion - Musée de la vigne et du vin  [Monuments et musées]
+   ✗ Galerie d'Art Chapelle Bailly  [Monuments et musées]
+   ✓ Château de Villefargeau  [Monuments et musées]  ← Catégorie Commons « Villefargeau » (fichier au nom du lieu)
+   ✓ Ecomusée de la Vigne et du Vin  [Monuments et musées]  ← DATAtourisme : fiche « Ecomusée de la Vigne et du Vin » à 0 m (Yonne Attractivité)
+   ✓ Bar du Théâtre  [Monuments et musées]  ← Wikipédia (fr) « Théâtre d'Auxerre » → photo principale
+   ✗ Chambres d'hôtes Le Petit Manoir des Bruyères  [Monuments et musées]
+   ✓ Église du Christ-Roi  [Monuments et musées]  ← Wikidata Q38383957 (à 40 m) → image
+   ✓ Église Saint-Pancrace du Vieux Migennes  [Monuments et musées]  ← Monument historique PA00113742 (base Mérimée) → photo libre de Commons
+   ✗ La Chapelle  [Monuments et musées]
+   ✗ Domaine des Remparts  [Monuments et musées]
+   ✓ Le château de Vincelles  [Monuments et musées]  ← DATAtourisme : fiche « Le château de Vincelles » à 0 m (OT Auxerrois)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   16 req · 11.9 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
-   commons    184 req · 0.2 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 26.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 21 req · 0.5 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        24 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     78 req · 0.1 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       11 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
+   sparql     75 req · 1.4 s · max 10.0 s · 5 délais · 2 erreurs · 0 évitées
+   commons    143 req · 0.2 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 32.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 23 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        26 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       6 req · 0.2 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -176,4 +175,5 @@ Avancement (toutes les villes déjà passées) :
    Arcachon : 43 lieux avec vraie photo (mise à jour 2026-12-15)
    Bourges : 32 lieux avec vraie photo (mise à jour 2026-12-15)
    Calais : 21 lieux avec vraie photo (mise à jour 2026-12-15)
+   Auxerre : 23 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

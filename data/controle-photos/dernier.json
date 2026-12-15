@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T23:02:21.817Z",
+ "genere": "2026-12-15T23:13:02.680Z",
  "ok": true,
  "total": {
-  "lieux": 14155,
+  "lieux": 14165,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10417,
+  "dessin": 10427,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -440,23 +440,28 @@
   },
   "auxerre": {
    "nom": "Auxerre",
-   "lieux": 32,
-   "aControler": 0,
+   "lieux": 42,
+   "aControler": 23,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
-   "dessin": 27,
+   "dessin": 37,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 31,
+     "lieux": 33,
      "vraiePhoto": 5,
-     "dessin": 26
+     "dessin": 28
     },
     "Nature, parcs et points de vue": {
-     "lieux": 1,
+     "lieux": 5,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 5
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
     }
    }
   },
