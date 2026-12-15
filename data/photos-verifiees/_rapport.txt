@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 04:09 UTC
-Ce passage : 78 avec vraie photo / 49 sans (sur 127)
+Photos vérifiées des lieux touristiques — 2026-12-15 04:22 UTC
+Ce passage : 79 avec vraie photo / 48 sans (sur 127)
 
-Cannes : 78 lieux touristiques avec vraie photo / 49 sans (sur 127)
+Cannes : 79 lieux touristiques avec vraie photo / 48 sans (sur 127)
    · Plages et baignade : 3 avec vraie photo / 4 sans
    · Places et lieux emblématiques : 5 avec vraie photo / 1 sans
-   · Monuments et musées : 65 avec vraie photo / 40 sans
+   · Monuments et musées : 66 avec vraie photo / 39 sans
    · Nature, parcs et points de vue : 5 avec vraie photo / 4 sans
    ✗ plage de la Raguette  [Plages et baignade]
    ✗ plage de la grotte Gardanne  [Plages et baignade]
@@ -52,7 +52,7 @@ Cannes : 78 lieux touristiques avec vraie photo / 49 sans (sur 127)
    ✓ Château de la Napoule  [Monuments et musées]  ← Monument historique PA00080773 (base Mérimée) → photo libre de Commons
    ✓ Domaine des Trois Moulins de la Valmasque  [Monuments et musées]  ← Monument historique PA06000042 (base Mérimée) → photo libre de Commons
    ✗ Villa La Vigie  [Monuments et musées]
-   ✗ Église Notre-Dame-de-Bon-Voyage  [Monuments et musées]
+   ✓ Église Notre-Dame-de-Bon-Voyage  [Monuments et musées]  ← Monument historique IA06000077 (base Mérimée) → photo libre de Commons
    ✗ Musée Magnelli  [Monuments et musées]
    ✓ Château de Mouans-Sartoux  [Monuments et musées]  ← Monument historique PA00080769 (base Mérimée) → photo libre de Commons
    ✓ Chapelle de la Miséricorde dite chapelle des Pénitents Noirs  [Monuments et musées]  ← Monument historique PA00080688 (base Mérimée) → photo libre de Commons
@@ -143,17 +143,9 @@ Cannes : 78 lieux touristiques avec vraie photo / 49 sans (sur 127)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.9 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    398 req · 0.3 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 39.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     177 req · 0.2 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
-   pop        61 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 15 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       36 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       6 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 38.1 s · max 38.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     1 req · 0.9 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   commons    1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -188,7 +180,7 @@ Avancement (toutes les villes déjà passées) :
    Angoulême : 72 lieux avec vraie photo (mise à jour 2026-12-15)
    Saint-Nazaire : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Le Mans : 69 lieux avec vraie photo (mise à jour 2026-12-15)
-   Cannes : 78 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Cannes : 79 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

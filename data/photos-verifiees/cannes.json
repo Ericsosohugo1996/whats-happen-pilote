@@ -1229,6 +1229,21 @@
    "lng": 6.929786,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "osm-place-way-64947867": {
+   "file": "Eglise notre dame bon voyage Cannes.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Eglise_notre_dame_bon_voyage_Cannes.jpg/960px-Eglise_notre_dame_bon_voyage_Cannes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_notre_dame_bon_voyage_Cannes.jpg",
+   "auteur": "Aimelaime at French Wikipedia",
+   "licence": "Public domain",
+   "licenceUrl": "",
+   "how": "Monument historique IA06000077 (base Mérimée) → photo libre de Commons",
+   "merimee": "IA06000077",
+   "titre": "Église Notre-Dame-de-Bon-Voyage",
+   "lat": 43.551587,
+   "lng": 7.018631,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -1319,9 +1334,7 @@
    "lng": 7.0128
   }
  },
- "essais": {
-  "osm-place-way-64947867": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
