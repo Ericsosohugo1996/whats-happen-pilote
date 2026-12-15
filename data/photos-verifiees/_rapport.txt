@@ -1,140 +1,77 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 19:26 UTC
-Ce passage : 91 avec vraie photo / 32 sans (sur 123)
+Photos vérifiées des lieux touristiques — 2026-12-15 19:31 UTC
+Ce passage : 36 avec vraie photo / 20 sans (sur 56)
 
-Bourg-en-Bresse : 91 lieux touristiques avec vraie photo / 32 sans (sur 123)
-   · Nature, parcs et points de vue : 19 avec vraie photo / 12 sans
-   · Places et lieux emblématiques : 50 avec vraie photo / 1 sans
-   · Monuments et musées : 22 avec vraie photo / 19 sans
-   ✓ lac de Bouvent  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q98207861 → image
-   ✓ place Georges-Clemenceau  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070302 → image
-   ✓ place Neuve  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070701 → image
-   ✓ place Bichat  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070998 → image
-   ✓ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q29914521 → image
-   ✓ place Bernard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q28857879 → image
-   ✓ place Carriat  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070301 → image
-   ✓ place de la Grenette  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070304 → image
-   ✓ place des Bons-Enfants  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q29914290 → image
-   ✓ place des Cordeliers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070976 → image
-   ✓ place du Palais  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070305 → image
-   ✓ place des Lices  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070767 → image
-   ✓ place Edgar-Quinet  [Places et lieux emblématiques]  ← Catégorie Commons « Monument à Edgar Quinet (détruit) »
-   ✓ place Georges-Pompidou  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110244675 → image
-   ✓ place de la Prison  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070941 → image
-   ✓ place de la Grenouillère  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070705 → image
-   ✓ place Gustave Doré  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070698 → image
-   ✓ place Charles-Jarrin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070766 → image
-   ✓ place André-Malraux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070751 → image
-   ✓ place Joubert  [Places et lieux emblématiques]  ← Catégorie Commons « Place Joubert (Bourg-en-Bresse) »
-   ✓ place Pierre-Goujon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070702 → image
-   ✓ place Joannès Son  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070896 → image
-   ✓ place du Maquis Colonel Romans Petit  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070708 → image
-   ✓ place Perrier Labalme  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070541 → image
-   ✓ place de la Commune  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070982 → image
-   ✓ place de la Vinaigrerie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070707 → image
-   ✓ place Jean-Michel Bertrand  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070834 → image
-   ✓ place du Fort Saint-Maurice  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070753 → image
-   ✓ place Alexandre-Dumas  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 74 m, nom vérifié)
-   ✓ place Alphonse-Dupont  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070696 → image
-   ✓ place Georges-Loiseau  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070697 → image
-   ✓ place Louis Blériot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070657 → image
-   ✓ place de la Basilique  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070704 → image
-   ✓ place Nicolas Faret  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070918 → image
-   ✓ place du Chanoine Rynois  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070914 → image
-   ✓ place Saint-Vincent de Paul  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070658 → image
-   ✓ place Maryse Bastié  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070802 → image
-   ✓ place du Docteur Touillon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070542 → image
-   ✓ place Charles-Perrault  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070919 → image
-   ✓ place de la Libération  [Places et lieux emblématiques]  ← Wikidata Q101070706 (à 0 m) → image
-   ✓ place Jean-Rozet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070916 → image
-   ✓ place Cyclamens  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070153 → image
-   ✓ place Charles-Démia  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070989 → image
-   ✓ place des Ébaudis  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070972 → image
-   ✓ place Camille-Claudel  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070852 → image
-   ✓ place des Reinettes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070847 → image
-   ✓ place des Enfants du Monde  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070921 → image
-   ✓ place Élisa Blondel  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 14 m, nom vérifié)
-   ✓ place Alfred-de-Musset  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070348 → image
-   ✓ place Fénelon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q101070349 → image
-   ✗ place de la Rochefoucauld  [Places et lieux emblématiques]
-   ✓ promenade du Bastion  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q72692283 → image
-   ✓ parc Saint-Nicolas  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 145 m, nom vérifié)
-   ✓ parc de la Visitation  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q72692456 → image
-   ✓ parc de la Préfecture  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q72692947 → image
-   ✓ jardin d'enfants Émile-Pélicand  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q72692020 → image
-   ✓ espace vert du Champ de Mars  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 12 m, nom vérifié)
-   ✓ square Simone-Veil  [Nature, parcs et points de vue]  ← Catégorie Commons « Square Simone-Veil (Bourg-en-Bresse) »
-   ✓ parc de la Charité  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101078589 → image
-   ✓ parc de la Madeleine  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101078590 → image
-   ✗ jardin du cloître de l'Hôpital de Bourg-en-Bresse  [Nature, parcs et points de vue]
-   ✗ parc des Baudières  [Nature, parcs et points de vue]
-   ✓ parc Jean-Monnet  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101070924 → image
-   ✓ parc de la Gendarmerie  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101078605 → image
-   ✓ parc de Brou  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101078587 → image
-   ✓ Les Jardins de Brou  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q115680304 → image
-   ✓ parc Colette-Besson  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101078601 → image
-   ✗ parc du Pont des Soupirs  [Nature, parcs et points de vue]
-   ✓ parc du Pré Vert  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101078600 → image
-   ✓ parc Nelson Mandela  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101078585 → image
-   ✓ jardin de la Chartreuse de Seillon  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 206 m, nom vérifié)
-   ✗ parc des Sardières  [Nature, parcs et points de vue]
-   ✓ parc de loisirs de Bouvent  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q101078593 → image
-   ✗ parc du Château de la Garde  [Nature, parcs et points de vue]
-   ✗ forêt domaniale de Seillon  [Nature, parcs et points de vue]
-   ✗ bois de Tharlet  [Nature, parcs et points de vue]
-   ✗ forêt de la Rena  [Nature, parcs et points de vue]
-   ✓ pont Jean-Michel Bertrand  [Monuments et musées]  ← OpenStreetMap → Wikidata Q101070835 → image
-   ✓ fontaine Bernard  [Monuments et musées]  ← OpenStreetMap → Wikidata Q62072504 → image
-   ✗ fontaine des Quatre Chemins  [Monuments et musées]
-   ✗ Le Musée numérique  [Monuments et musées]
-   ✗ Le Moulin de Cézille  [Monuments et musées]
-   ✗ L'Abbaye  [Monuments et musées]
-   ✓ Eglise de Pressiat  [Monuments et musées]  ← Wikidata Q90853348 (à 21 m) → image
-   ✗ Écomusée Maison de Pays en Bresse  [Monuments et musées]
-   ✗ Moulin à huile des Bords de l'Ain  [Monuments et musées]
-   ✓ Site naturel " La clairière des petits lapins"  [Monuments et musées]  ← Catégorie Commons « Nature in Journans » (fichier au nom du lieu)
-   ✗ Grotte de la Cabatane, crête et belvédère  [Nature, parcs et points de vue]
-   ✗ Treffort médiéval, une traversée d'histoire  [Monuments et musées]
-   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Wikidata Q27306017 (à 14 m) → image
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikidata Q27305611 (à 28 m) → image
-   ✓ Eglise de Saint-Germain-sur-renon  [Monuments et musées]  ← Wikidata Q90853491 (à 19 m) → image
-   ✓ Eglise St Maurice  [Monuments et musées]  ← Wikidata Q27306136 (à 61 m) → image
-   ✓ Eglise de Drom  [Monuments et musées]  ← Wikidata Q90852780 (à 9 m) → image
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Buellas »
-   ✓ Eglise de Saint-Martin-le-Châtel  [Monuments et musées]  ← Wikidata Q27306234 (à 4 m) → image
-   ✗ Belvédère de Balvay  [Nature, parcs et points de vue]
-   ✓ Panorama du Mont Balvay  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 15 m, nom vérifié)
-   ✓ Le village de Rignat et son église  [Monuments et musées]  ← Wikidata Q90853402 (à 70 m) → image
-   ✗ Parcours d'orientation "Patrimoine adulte" à la Grange du Pin  [Monuments et musées]
-   ✗ Circuit VTTAE 1 noir - Montfort / Mont-Myon - Espace Revermont Base FFvélo  [Nature, parcs et points de vue]
-   ✗ Sentier pieds-nus pour enfants à l'Écomusée  [Nature, parcs et points de vue]
-   ✗ Moulin Nicolas  [Monuments et musées]
-   ✗ Ecomusée les Vieux Clous  [Monuments et musées]
-   ✓ Manoir de la Charme  [Monuments et musées]  ← Monument historique PA00116439 (base Mérimée) → photo libre de Commons
-   ✗ Conservatoire de Grand Bourg Agglomération - Musique Théâtre  [Monuments et musées]
-   ✗ Circuit VTTAE 4 rouge - Forêts et contreforts du Revermont - Espace Revermont Base FFvélo  [Monuments et musées]
-   ✗ Circuit VTTAE 30 noir - Monts de Corveissiat - Belvédères d'Echazeaux  - Espace Revermont Base FFvélo  [Monuments et musées]
-   ✗ Pizzas du château  [Monuments et musées]
-   ✓ Eglise de Saint-Paul-de-Varax  [Monuments et musées]  ← Wikidata Q90853587 (à 17 m) → image
-   ✗ Circuit VTTAE 8 rouge - Château de Rosy et le col des Justices - Espace Revermont Base FFvélo  [Monuments et musées]
-   ✓ Co-cathédrale Notre-Dame  [Monuments et musées]  ← Wikipédia (fr) « Cocathédrale Notre-Dame-de-l'Annonciation de Bourg-en-Bresse » → photo principale
-   ✗ Château de Montfort, éperon barré celte ou site médiéval  [Monuments et musées]
-   ✗ Parcours Patrimoine à Bourg-en-Bresse  [Monuments et musées]
-   ✓ Eglise Saint-Jean-Baptiste de Chaveyriat - site clunisien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Chaveyriat » → photo principale
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q27306435 (à 15 m) → image
-   ✓ Eglise Saint-André  [Monuments et musées]  ← Wikidata Q27306146 (à 9 m) → image
-   ✗ Eglise  [Monuments et musées]
-   ✓ Eglise Saint-Rémy et Saint-Clair  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Rémy de Saint-Rémy » → photo principale
-   ✓ Église Saint-Pierre / Saint-Didier  [Monuments et musées]  ← Wikidata Q27306389 (à 41 m) → image
-   ✓ Église Saint-Pierre / Saint-Didier  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Didier de Montracol » → photo principale
-   ✓ Monastère royal de Brou  [Monuments et musées]  ← Wikipédia (fr) « Monastère royal de Brou » → photo principale
-   ✗ Musée du Monastère de Brou  [Monuments et musées]
+Évry-Courcouronnes : 36 lieux touristiques avec vraie photo / 20 sans (sur 56)
+   · Nature, parcs et points de vue : 4 avec vraie photo / 5 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Monuments et musées : 31 avec vraie photo / 15 sans
+   ✓ lac de Viry-Châtillon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Viry-Châtillon » → photo principale
+   ✓ place des Droits de l'Homme et du Citoyen  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q141821874 → image
+   ✗ parc du pavillon de Choiseul  [Nature, parcs et points de vue]
+   ✓ parc de Villeroy  [Nature, parcs et points de vue]  ← Wikidata Q118774856 (à 0 m) → image
+   ✗ parc du Coquibus  [Nature, parcs et points de vue]
+   ✗ Massif forestier de l'Arc Boisé  [Nature, parcs et points de vue]
+   ✗ pont de Ris  [Monuments et musées]
+   ✗ pont de la gare  [Monuments et musées]
+   ✓ pont Supérieur SNCF  [Monuments et musées]  ← OpenStreetMap → Wikidata Q120494762 → image
+   ✓ pont des Belles Fontaines  [Monuments et musées]  ← Wikipédia (fr) « Pont des Belles Fontaines » → photo principale
+   ✓ fontaine Rouffy  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « fontaine Rouffy — Vue d'ensemble. Fontaine Rouffy » à 3 m
+   ✓ cathédrale Saint-Spire de Corbeil-Essonnes  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Spire de Corbeil-Essonnes » → photo principale
+   ✓ cathédrale de la Vierge-Marie-et-l'Archange-Raphaël  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale de la Vierge-Marie-et-l'Archange-Raphaël » → photo principale
+   ✓ Cathédrale de la Résurrection  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale de la Résurrection Saint-Corbinien d'Évry » → photo principale
+   ✓ Cimetière et église orthodoxe russe de Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Cimetière russe de Sainte-Geneviève-des-Bois » → photo principale
+   ✓ Cathédrale de la Résurrection  [Monuments et musées]  ← Monument historique EA91000005 (base Mérimée) → photo libre de Commons
+   ✓ Basilique Notre-Dame de la Bonne Garde  [Monuments et musées]  ← Wikipédia (fr) « Basilique Notre-Dame-de-Bonne-Garde de Longpont-sur-Orge » → photo principale
+   ✗ Musée Volant Salis  [Monuments et musées]
+   ✗ Le Manoir des Cygnes  [Monuments et musées]
+   ✓ Cathédrale Saint-Spire  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Saint-Spire de Corbeil » → photo principale
+   ✗ Le Phare  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00087966 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00087864 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre de l'Agora Scène nationale  [Monuments et musées]
+   ✓ Eglise Saint-Léonard  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Léonard de Videlles » → photo principale
+   ✗ Le Phare Breton  [Monuments et musées]
+   ✓ Maison du Patrimoine  [Monuments et musées]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
+   ✗ Fort Boyard Aventures  [Monuments et musées]
+   ✗ Médiathèque du Château  [Monuments et musées]
+   ✗ Château de Montagu  [Monuments et musées]
+   ✗ City stade - Parc du Château - Ballainvilliers  [Nature, parcs et points de vue]
+   ✗ Street workout - Parc du Château - Ballainvilliers  [Nature, parcs et points de vue]
+   ✗ Château du Mesnil-Voysin  [Monuments et musées]
+   ✓ Parc du château des Celestins  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 239 m, nom vérifié)
+   ✗ Espace Marcel Carné (EMC) - théâtre  [Monuments et musées]
+   ✗ Théâtre Brétigny  [Monuments et musées]
+   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Wikidata Q29898977 (à 13 m) → image
+   ✓ Domaine du Château de Bruyères  [Monuments et musées]  ← Catégorie Commons « Buildings in Bruyères-le-Châtel » (fichier au nom du lieu)
+   ✗ Découvrir le patrimoine de Longpont-sur-Orge - Parcours Baludik  [Monuments et musées]
+   ✓ Théâtre de l'Arlequin  [Monuments et musées]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
+   ✓ Eglise Sainte-Geneviève  [Monuments et musées]  ← Wikidata Q29898997 (à 13 m) → image
+   ✓ Eglise Saint Didier  [Monuments et musées]  ← Catégorie Commons « Église Saint-Didier de Bruyères-le-Châtel » (commune : Bruyères-le-Châtel)
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q29898922 (à 19 m) → image
+   ✓ Eglise Sainte Marie  [Monuments et musées]  ← Catégorie Commons « Église Sainte-Marie d'Avrainville »
+   ✓ Eglise Saint-Denis de La Norville  [Monuments et musées]  ← Monument historique PA00087982 (base Mérimée) → photo libre de Commons
+   ✓ Château de Morsang - location de salles  [Monuments et musées]  ← Monument historique PA00087980 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikidata Q29899035 (à 8 m) → image
+   ✓ Eglise du Saint-Rédempteur  [Monuments et musées]  ← Wikimedia Commons (photo à 19 m, nom vérifié)
+   ✓ Parc du château du Merle blanc  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
+   ✓ Eglise Saint Jean Baptiste  [Monuments et musées]  ← Monument historique IA91000226 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Clément  [Monuments et musées]  ← Monument historique PA00087802 (base Mérimée) → photo libre de Commons
+   ✓ Église Notre-Dame-de-l'Assomption de Champcueil  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-de-l'Assomption-de-la-Très-Sainte-Vierge de Champcueil » (commune : Champcueil)
+   ✓ Eglise Saint Germain d'Auxerre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Germain de Saint-Germain-lès-Arpajon » → photo principale
+   ✓ Eglise Saint Paul  [Monuments et musées]  ← Wikidata Q29898896 (à 100 m) → image
+   ✗ Château du Grand Veneur  [Monuments et musées]
+   ✓ Musée Paul Delouvrier  [Monuments et musées]  ← Catégorie Commons « Musée Paul Delouvrier »
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 7.4 s · max 28.2 s · 0 délais · 3 erreurs · 0 évitées
-   sparql     9 req · 2.0 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   commons    24 req · 0.2 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        3 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   21 req · 9.0 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
+   sparql     109 req · 1.4 s · max 10.0 s · 6 délais · 3 erreurs · 0 évitées
+   commons    224 req · 0.2 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 27.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        29 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 18 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   idf        20 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       16 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -235,4 +172,5 @@ Avancement (toutes les villes déjà passées) :
    Albi : 22 lieux avec vraie photo (mise à jour 2026-12-15)
    Alençon : 26 lieux avec vraie photo (mise à jour 2026-12-15)
    Bourg-en-Bresse : 91 lieux avec vraie photo (mise à jour 2026-12-15)
+   Évry-Courcouronnes : 36 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

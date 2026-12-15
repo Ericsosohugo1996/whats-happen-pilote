@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T19:29:24.353Z",
+ "genere": "2026-12-15T19:43:26.271Z",
  "ok": true,
  "total": {
-  "lieux": 13953,
+  "lieux": 13966,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10215,
+  "dessin": 10228,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1597,22 +1597,27 @@
   },
   "evry": {
    "nom": "Évry-Courcouronnes",
-   "lieux": 43,
-   "aControler": 0,
+   "lieux": 56,
+   "aControler": 36,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
-   "dessin": 14,
+   "dessin": 27,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 39,
+     "lieux": 46,
      "vraiePhoto": 26,
-     "dessin": 13
+     "dessin": 20
     },
     "Nature, parcs et points de vue": {
-     "lieux": 4,
+     "lieux": 9,
      "vraiePhoto": 3,
+     "dessin": 6
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
      "dessin": 1
     }
    }
