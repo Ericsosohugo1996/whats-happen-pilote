@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12367 lieux · vraie photo 3681 (30 %, dont 339 vérifiées par le robot) · dessin 8686 · sans visuel 0
+TOTAL : 12371 lieux · vraie photo 3681 (30 %, dont 339 vérifiées par le robot) · dessin 8690 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -40,9 +40,9 @@ Par ville (vraie photo / dessin / sans visuel) :
   Martigues : 17 / 100 / 0  (sur 117, 15 % avec vraie photo)
   Angoulême : 31 / 81 / 0  (sur 112, 28 % avec vraie photo)
   Ramatuelle : 31 / 76 / 0  (sur 107, 29 % avec vraie photo)
+  Draguignan : 12 / 93 / 0  (sur 105, 11 % avec vraie photo)
   Valence : 16 / 88 / 0  (sur 104, 15 % avec vraie photo)
   Limoges : 42 / 61 / 0  (sur 103, 41 % avec vraie photo)
-  Draguignan : 12 / 89 / 0  (sur 101, 12 % avec vraie photo)
   Nanterre : 65 / 34 / 0  (sur 99, 66 % avec vraie photo)
   Rodez : 42 / 56 / 0  (sur 98, 43 % avec vraie photo)
   Bayonne : 45 / 50 / 0  (sur 95, 47 % avec vraie photo)

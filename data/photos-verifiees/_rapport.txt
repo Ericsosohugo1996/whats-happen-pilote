@@ -1,151 +1,127 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 04:22 UTC
-Ce passage : 79 avec vraie photo / 48 sans (sur 127)
+Photos vérifiées des lieux touristiques — 2026-12-15 04:27 UTC
+Ce passage : 40 avec vraie photo / 65 sans (sur 105)
 
-Cannes : 79 lieux touristiques avec vraie photo / 48 sans (sur 127)
-   · Plages et baignade : 3 avec vraie photo / 4 sans
-   · Places et lieux emblématiques : 5 avec vraie photo / 1 sans
-   · Monuments et musées : 66 avec vraie photo / 39 sans
-   · Nature, parcs et points de vue : 5 avec vraie photo / 4 sans
-   ✗ plage de la Raguette  [Plages et baignade]
-   ✗ plage de la grotte Gardanne  [Plages et baignade]
-   ✓ plage de la Baie des Milliardaires  [Plages et baignade]  ← Wikimedia Commons (photo à 52 m, nom vérifié)
-   ✗ plage du port  [Plages et baignade]
-   ✓ plage de la Pointe Notre Dame  [Plages et baignade]  ← Catégorie Commons « Coasts of Théoule-sur-Mer » (fichier au nom du lieu)
-   ✓ plage Abel Ballif  [Plages et baignade]  ← Wikimedia Commons (photo à 4 m, nom vérifié)
-   ✓ place Gambetta  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q117752210 → image
-   ✓ place de la Castre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Castre » → photo principale
-   ✓ Vieux-Port de Cannes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Vieux-Port de Cannes » → photo principale
-   ✓ port Pierre-Canto  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port Pierre-Canto » → photo principale
-   ✗ port Pointe Croisette  [Places et lieux emblématiques]
-   ✓ port du Moure Rouge  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 139 m, nom vérifié)
-   ✓ phare de Vallauris  [Monuments et musées]  ← Wikipédia (fr) « Phare de Vallauris » → photo principale
-   ✗ rempart de Mougins  [Monuments et musées]
-   ✓ Square du Caroubier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Square du Caroubier » → photo principale
-   ✗ Parc du Paradou  [Nature, parcs et points de vue]
-   ✗ parc de la Valmasque  [Nature, parcs et points de vue]
-   ✓ parc du château de la Napoule  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q141742683 → image
-   ✗ Parc du San Peyre  [Nature, parcs et points de vue]
-   ✗ parc maritime départemental Estérel-Théoule  [Nature, parcs et points de vue]
-   ✓ parc de la Pointe de l'Aiguille  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q3364218 → image
-   ✓ jardin du musée international de la Parfumerie  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 256 m, nom vérifié)
-   ✓ Eglise Notre Dame des Maures  [Monuments et musées]  ← Wikidata Q41803383 (à 6 m) → image
-   ✓ Musée Bonnard  [Monuments et musées]  ← Wikipédia (fr) « Musée Bonnard » → photo principale
-   ✓ Jardin du Musée Bonnard  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée Bonnard » → photo principale
-   ✓ Musée National Picasso "La Guerre et la Paix"  [Monuments et musées]  ← Wikipédia (fr) « Musée Picasso (Vallauris) » → photo principale
-   ✗ Musée Magnelli - Musée de la Céramique  [Monuments et musées]
-   ✓ Château-Musée de Vallauris  [Monuments et musées]  ← Wikipédia (fr) « Vallauris » → photo principale
-   ✗ Musée de la Poterie  [Monuments et musées]
-   ✗ A la découverte des forts  [Monuments et musées]
-   ✗ Eglise Saint-Charles de Rocheville  [Monuments et musées]
-   ✓ Eglise Sainte Philomène  [Monuments et musées]  ← Wikidata Q27343135 (à 46 m) → image
-   ✗ Musée de la céramique Kitsch  [Monuments et musées]
-   ✓ Tour monastère île Saint-Honorat  [Monuments et musées]  ← Wikipédia (fr) « Monastère fortifié de l'abbaye de Lérins » → photo principale
-   ✗ Plage du Château - Plage publique  [Plages et baignade]
-   ✓ Musée des explorations du monde  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3329886 → image
-   ✗ Villa Domergue  [Monuments et musées]
-   ✓ Musée du Masque de fer et du Fort Royal  [Monuments et musées]  ← Wikipédia (fr) « Musée du Masque de fer et du Fort Royal » → photo principale
-   ✓ Fort Royal  [Monuments et musées]  ← Wikipédia (fr) « Fort Royal de l'île Sainte-Marguerite » → photo principale
-   ✓ Château de Vallauris  [Monuments et musées]  ← Monument historique PA00080906 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Bellini  [Monuments et musées]  ← Monument historique IA06000666 (base Mérimée) → photo libre de Commons
-   ✓ Tour-monastère  [Monuments et musées]  ← Monument historique PA00080693 (base Mérimée) → photo libre de Commons
-   ✓ Musée Bonnard  [Monuments et musées]  ← Wikipédia (fr) « Musée Bonnard » → photo principale
-   ✓ Château de la Napoule  [Monuments et musées]  ← Monument historique PA00080773 (base Mérimée) → photo libre de Commons
-   ✓ Domaine des Trois Moulins de la Valmasque  [Monuments et musées]  ← Monument historique PA06000042 (base Mérimée) → photo libre de Commons
-   ✗ Villa La Vigie  [Monuments et musées]
-   ✓ Église Notre-Dame-de-Bon-Voyage  [Monuments et musées]  ← Monument historique IA06000077 (base Mérimée) → photo libre de Commons
-   ✗ Musée Magnelli  [Monuments et musées]
-   ✓ Château de Mouans-Sartoux  [Monuments et musées]  ← Monument historique PA00080769 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de la Miséricorde dite chapelle des Pénitents Noirs  [Monuments et musées]  ← Monument historique PA00080688 (base Mérimée) → photo libre de Commons
-   ✓ La Malmaison  [Monuments et musées]  ← Wikipédia (fr) « La Malmaison (Cannes) » → photo principale
-   ✗ Espace Miramar  [Monuments et musées]
-   ✓ Musée d'Archéologie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q13397967 → image
-   ✓ Château de la Croë  [Monuments et musées]  ← Wikipédia (fr) « Château de la Croë » → photo principale
-   ✓ Musée Picasso  [Monuments et musées]  ← Wikipédia (fr) « Musée Picasso (Antibes) » → photo principale
-   ✗ Théâtre Philippe Bouvard  [Monuments et musées]
-   ✓ Fort-Carré  [Monuments et musées]  ← Monument historique PA00080656 (base Mérimée) → photo libre de Commons
-   ✓ Église Sainte-Catherine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Catherine du Cannet » → photo principale
-   ✓ Chapelle Notre-Dame-des-Anges du Cannet  [Monuments et musées]  ← Monument historique PA00080697 (base Mérimée) → photo libre de Commons
-   ✗ La Licorne  [Monuments et musées]
-   ✓ Palais des Festivals et des Congrès  [Monuments et musées]  ← Wikipédia (fr) « Palais des festivals et des congrès de Cannes » → photo principale
-   ✓ Château Salé  [Monuments et musées]  ← OpenStreetMap → Wikidata Q78871342 → image
-   ✓ Donation Albers-Honegger  [Monuments et musées]  ← Wikipédia (fr) « Espace de l'art concret » → photo principale
-   ✓ Église Notre-Dame-d'Espérance  [Monuments et musées]  ← Monument historique PA00080689 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame-de-Vie  [Monuments et musées]  ← Monument historique PA00080770 (base Mérimée) → photo libre de Commons
-   ✓ Église du Sacré Coeur du Prado  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27342474 → image
-   ✓ Église Protestante Libre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60427346 → image
-   ✗ Église Saint-Joseph  [Monuments et musées]
-   ✓ Église Saint-Paul  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27342492 → image
-   ✗ Église du Christ-Roi  [Monuments et musées]
-   ✓ Oppidum les Encourdoules (Cordula)  [Monuments et musées]  ← Wikipédia (fr) « Oppidum des Encourdoules » → photo principale
-   ✓ Musée Peynet  [Monuments et musées]  ← Wikipédia (fr) « Musée Peynet et du dessin humoristique » → photo principale
-   ✓ Musee de l'Absinthe  [Monuments et musées]  ← OpenStreetMap → Wikidata Q122946703 → image
-   ✗ Théâtre de la Mer Jean Marais  [Monuments et musées]
-   ✗ Centre de la photographie de Mougins  [Monuments et musées]
-   ✓ Abbatiale de Lérins  [Monuments et musées]  ← Monument historique PA00080693 (base Mérimée) → photo libre de Commons
-   ✓ Château de la Garoupe  [Monuments et musées]  ← OpenStreetMap → Wikidata Q19460950 → image
-   ✓ Chapelle de la Trinité  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de la Trinité de Cannes » → photo principale
-   ✓ Église Notre-Dame-des-Pins  [Monuments et musées]  ← Monument historique IA06000078 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Georges  [Monuments et musées]
-   ✓ Chapelle Saint-Barthélemy  [Monuments et musées]  ← Monument historique PA00080771 (base Mérimée) → photo libre de Commons
-   ✓ Église Orthodoxe Russe Saint-Michel-Archange  [Monuments et musées]  ← Monument historique PA06000070 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Alexandra  [Monuments et musées]  ← Monument historique IA06000610 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Charles  [Monuments et musées]
-   ✓ Tour des Danys  [Monuments et musées]  ← Monument historique PA00080699 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint-Sauveur  [Monuments et musées]  ← Monument historique PA00080691 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle Saint-Antoine  [Monuments et musées]
-   ✓ Église Sainte-Philomène  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27343135 → image
-   ✗ Église Sainte-Marguerite  [Monuments et musées]
-   ✓ Chapelle Saint-Jean  [Monuments et musées]  ← Monument historique PA00080926 (base Mérimée) → photo libre de Commons
-   ✓ Aqueduc de Clausonnes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q2859215 → image
-   ✗ Église Saint-Jean-Baptiste  [Monuments et musées]
-   ✓ Chapelle de la Miséricorde  [Monuments et musées]  ← Monument historique PA00080688 (base Mérimée) → photo libre de Commons
-   ✓ Église Sainte-Anne & Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27346824 → image
-   ✓ Musée national Picasso « La guerre et la paix »  [Monuments et musées]  ← Wikipédia (fr) « Musée Picasso (Vallauris) » → photo principale
-   ✓ Centre Iqraa  [Monuments et musées]  ← Wikipédia (fr) « Mosquée Iqraa de Cannes » → photo principale
-   ✗ Villa Denise  [Monuments et musées]
-   ✗ Villa Numa Blanc  [Monuments et musées]
-   ✗ Villa La Brise  [Monuments et musées]
-   ✗ Chapelle Saint-Roch  [Monuments et musées]
-   ✗ Église Saint-Jean Bosco  [Monuments et musées]
-   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Monument historique PA00080689 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle Saint-Bernard  [Monuments et musées]
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60390044 → image
-   ✗ Chapelle Notre-Dame-des-Grâces  [Monuments et musées]
-   ✗ Butte de Saint-Cassien  [Monuments et musées]
-   ✗ Chapelle Saint-Cassien  [Monuments et musées]
-   ✗ Anthéa  [Monuments et musées]
-   ✓ Chapelle Saint-Bernardin  [Monuments et musées]  ← Monument historique PA00135611 (base Mérimée) → photo libre de Commons
-   ✓ Église Notre-Dame de la Garoupe  [Monuments et musées]  ← Monument historique PA00080652 (base Mérimée) → photo libre de Commons
-   ✓ Antibéa  [Monuments et musées]  ← OpenStreetMap → Wikidata Q63676853 → image
-   ✓ Cathédrale Notre-Dame-de-la-Platea  [Monuments et musées]  ← Monument historique PA00080653 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Jacques-le-Majeur  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38622528 → image
-   ✓ Les jardins de la Roseraie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q117803479 → image
-   ✓ Chapelle Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q55832169 → image
-   ✓ Église Saint-Blaise  [Monuments et musées]  ← Monument historique PA00080901 (base Mérimée) → photo libre de Commons
-   ✓ La Tour de la Chèvre d'Or  [Monuments et musées]  ← Wikipédia (fr) « Tour de la Chèvre d'Or » → photo principale
-   ✗ Promenade de la Croisette  [Monuments et musées]
-   ✗ Chapelle Sainte-Marguerite  [Monuments et musées]
-   ✗ Église Saint-Pons  [Monuments et musées]
-   ✗ Villa Gould  [Monuments et musées]
-   ✓ Église Sainte-Jeanne-d'Arc  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38515102 → image
-   ✗ Chapelle Notre-Dame des Mimosas  [Monuments et musées]
-   ✗ Église Notre-Dame-de-l'Assomption  [Monuments et musées]
-   ✓ Notre-Dame du Liban  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60375203 → image
-   ✗ Palais des Festivals et Allée des Célébrités  [Monuments et musées]
-   ✗ Musée de la Castre  [Monuments et musées]
+Draguignan : 40 lieux touristiques avec vraie photo / 65 sans (sur 105)
+   · Nature, parcs et points de vue : 1 avec vraie photo / 4 sans
+   · Monuments et musées : 39 avec vraie photo / 61 sans
+   ✗ bois de la Cabre d'Or  [Nature, parcs et points de vue]
+   ✗ bois de Prannes  [Nature, parcs et points de vue]
+   ✓ fontaine de Trans-en-Provence  [Monuments et musées]  ← Wikimedia Commons (photo à 36 m, nom vérifié)
+   ✓ fontaine de Flayosc  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22916422 → image
+   ✗ Château l'Arnaude  [Monuments et musées]
+   ✗ Château du Rouët  [Monuments et musées]
+   ✗ Château Matheron  [Monuments et musées]
+   ✓ Château Saint Julien d'Aille  [Monuments et musées]  ← Catégorie Commons « Vidauban » (fichier au nom du lieu)
+   ✗ Château Clarettes  [Monuments et musées]
+   ✓ Château Sainte Roseline  [Monuments et musées]  ← Wikipédia (fr) « Château Sainte-Roseline » → photo principale
+   ✗ Château Mentone  [Monuments et musées]
+   ✗ Château de Berne - Spa Cinq Mondes  [Monuments et musées]
+   ✗ Château de Berne - la cave  [Monuments et musées]
+   ✓ Le Bistrot du Château de Berne  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
+   ✓ Château de Saint Martin  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Martin de Taradeau » (commune : Taradeau)
+   ✗ VinoSpirits Expériences - Château de Saint Martin et la Liquoristerie de Provence  [Monuments et musées]
+   ✗ Domaine viticole Le Château des Selves  [Monuments et musées]
+   ✓ Le Moulin de Callas  [Monuments et musées]  ← Catégorie Commons « Ancien moulin communal de Callas » (commune : Callas)
+   ✓ Abbaye du Thoronet  [Monuments et musées]  ← Monument historique PA00081747 (base Mérimée) → photo libre de Commons
+   ✗ Château Roubine  [Monuments et musées]
+   ✗ Château Rasque  [Monuments et musées]
+   ✓ Musée des Arts et Traditions Populaires  [Monuments et musées]  ← Wikidata Q22680258 (à 120 m) → image
+   ✗ Château Saint-Esprit  [Monuments et musées]
+   ✗ Château Saint Pierre  [Monuments et musées]
+   ✗ Château La Martinette  [Monuments et musées]
+   ✗ Château Saint-Roux  [Monuments et musées]
+   ✗ Château Mentone - Le Mas Du Moulin  [Monuments et musées]
+   ✗ Château Mentone - Les Sévignés  [Monuments et musées]
+   ✗ Château Mentone - Les Lodges  [Monuments et musées]
+   ✗ Musée De Faykod  [Monuments et musées]
+   ✓ Parc des Grottes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 15 m, nom vérifié)
+   ✓ Moulin à huile  [Monuments et musées]  ← Catégorie Commons « Moulin à huile de Tourtour » (commune : Tourtour)
+   ✗ Château de Taurenne  [Monuments et musées]
+   ✗ Château Thuerry - Vins de Provence  [Monuments et musées]
+   ✗ Château Thuerry - Huile d'olive  [Monuments et musées]
+   ✗ Cave du Château de Lagarde  [Monuments et musées]
+   ✓ Eglise du Martyre de Saint Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38384390 (à 30 m) → image
+   ✗ Monument de la Résistance  [Monuments et musées]
+   ✗ Le Moulin de la Gardiole  [Monuments et musées]
+   ✗ Ceramic'Lamerand - Poterie du Château  [Monuments et musées]
+   ✗ Chapelle du Flayosquet  [Monuments et musées]
+   ✗ Eglise Notre Dame de l'Assomption  [Monuments et musées]
+   ✗ Château de Majoulière  [Monuments et musées]
+   ✓ Eglise Saint Sylvestre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Sylvestre de Claviers »
+   ✓ Monument aux morts  [Monuments et musées]  ← Catégorie Commons « Monument aux morts de Bargemon » (commune : Bargemon)
+   ✓ Eglise  Saint Michel  [Monuments et musées]  ← Wikidata Q60389227 (à 23 m) → image
+   ✓ Église Saint Jean Baptiste  [Monuments et musées]  ← Monument historique IA00064460 (base Mérimée) → photo libre de Commons
+   ✗ Musée des fossiles et minéraux  [Monuments et musées]
+   ✓ Château de Valbourgès  [Monuments et musées]  ← Wikimedia Commons (photo à 21 m, nom vérifié)
+   ✗ Galerie d'Art François Charles - Domaine Régis Frères  [Monuments et musées]
+   ✓ L'Ermitage Saint Ferréol - Musée des Arts Sacrés  [Monuments et musées]  ← Wikipédia (fr) « Ermitage Saint-Ferréol de Lorgues » → photo principale
+   ✗ Eglise Notre Dame de l'Assomption  [Monuments et musées]
+   ✗ Musée du Garde-champêtre  [Monuments et musées]
+   ✗ Musée de la mécanographie  [Monuments et musées]
+   ✗ Église Notre Dame du Mont Carmel  [Nature, parcs et points de vue]
+   ✓ Musée de l'Artillerie  [Monuments et musées]  ← Wikipédia (fr) « Monument aux morts de l'Artillerie et du Train des équipages » → photo principale
+   ✗ Les Couteaux du Château  [Monuments et musées]
+   ✓ Eglise Saint Victor  [Monuments et musées]  ← Wikidata Q12951279 (à 15 m) → image
+   ✗ Château Maïme  [Monuments et musées]
+   ✗ Château Font du Broc  [Monuments et musées]
+   ✓ Eglise Sainte Famille  [Monuments et musées]  ← Wikidata Q60389227 (à 30 m) → image
+   ✓ Église Saint Laurent  [Monuments et musées]  ← Wikidata Q38655978 (à 23 m) → image
+   ✗ Château Les Apiès  [Monuments et musées]
+   ✓ Musée des Beaux-Arts / MBA  [Monuments et musées]  ← Wikidata Q22680258 (à 29 m) → image
+   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q38567859 (à 20 m) → image
+   ✗ Château du Grand Jas  [Monuments et musées]
+   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q38389380 (à 21 m) → image
+   ✓ Eglise Sainte Philomène  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Philomène de Comps-sur-Artuby » → photo principale
+   ✓ Monument des martyrs de la Résistance  [Monuments et musées]  ← Wikimedia Commons (photo à 41 m, nom vérifié)
+   ✗ Ruines du château des Ponteves  [Monuments et musées]
+   ✗ La Grotte Italienne  [Nature, parcs et points de vue]
+   ✓ Ancien Moulin Communal de Callas  [Monuments et musées]  ← Catégorie Commons « Ancien moulin communal de Callas » (commune : Callas)
+   ✗ Moulin à huile de la Combette  [Monuments et musées]
+   ✗ Maison du Patrimoine Callassien  [Monuments et musées]
+   ✗ Théâtre de verdure  [Monuments et musées]
+   ✗ Château Raphélis  [Monuments et musées]
+   ✗ Le Moulin bis  [Monuments et musées]
+   ✗ Le Moulin des Voisins  [Monuments et musées]
+   ✓ Théâtre de verdure  [Monuments et musées]  ← Catégorie Commons « Villecroze » (fichier au nom du lieu)
+   ✗ Château Les Preyres  [Monuments et musées]
+   ✗ Aire de jeux du Théâtre de Verdure.  [Monuments et musées]
+   ✗ Le Palais du Café  [Monuments et musées]
+   ✗ Ferme Auberge du Château des Salles  [Monuments et musées]
+   ✗ Musée Malhac  [Monuments et musées]
+   ✗ Moulin de la Bastide  [Monuments et musées]
+   ✗ Musée Benati Motos  [Monuments et musées]
+   ✗ Monument aux Morts  [Monuments et musées]
+   ✓ Eglise Saint Michel  [Monuments et musées]  ← Catégorie Commons « Église Saint-Michel de Figanières »
+   ✗ Eglise paroissiale Saint Roch  [Monuments et musées]
+   ✓ Eglise Saint Victor  [Monuments et musées]  ← Catégorie Commons « Église Saint-Victor de La Motte » (commune : La Motte (Var))
+   ✓ Eglise Notre Dame de l'Annonciation  [Monuments et musées]  ← Wikidata Q38388069 (à 45 m) → image
+   ✗ Chapelle Saint Agustin de Sauveclare  [Monuments et musées]
+   ✗ Eglise Saint Romain Saint Quinis  [Monuments et musées]
+   ✗ 18-Terra Rossa, Musée de la céramique  [Monuments et musées]
+   ✓ Eglise Saint Joseph  [Monuments et musées]  ← Monument historique PA00081785 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sainte Marie du Thoronet  [Monuments et musées]  ← Wikipédia (fr) « Église de la Nativité de la Vierge du Thoronet » → photo principale
+   ✓ Église Paroissiale de St Antonin  [Monuments et musées]  ← Wikidata Q38422104 (à 6 m) → image
+   ✓ Moulin de Sainte-Anne  [Monuments et musées]  ← Wikidata Q60366045 (à 121 m) → image
+   ✗ Théâtre de Verdure  [Monuments et musées]
+   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikidata Q22680258 (à 148 m) → image
+   ✓ Musée des Arts et Traditions Populaires  [Monuments et musées]  ← Wikidata Q22680258 (à 30 m) → image
+   ✓ Tour de l'Horloge  [Monuments et musées]  ← Monument historique PA00081591 (base Mérimée) → photo libre de Commons
+   ✗ Musée des Beaux-Arts  [Monuments et musées]
+   ✗ Musée des Arts et Traditions Populaires  [Monuments et musées]
+   ✓ Dolmen de la Pierre de la Fée  [Monuments et musées]  ← Monument historique PA00081588 (base Mérimée) → photo libre de Commons
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Villa Denise (OpenStreetMap seulement, 43.550776,7.021578)
-     ? Villa Numa Blanc (OpenStreetMap seulement, 43.550696,7.021884)
-     ? Villa La Brise (OpenStreetMap seulement, 43.550659,7.022034)
-     ? Promenade de la Croisette (OpenStreetMap seulement, 43.541526,7.034583)
-     ? Villa Gould (OpenStreetMap seulement, 43.546206,7.046685)
-     ? Musée de la Castre (liste du code, 43.551,7.0128)
+     ? Musée des Beaux-Arts (fiche ville (code))
+     ? Musée des Arts et Traditions Populaires (fiche ville (code))
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 38.1 s · max 38.1 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     1 req · 0.9 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   commons    1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    511 req · 0.2 s · max 3.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 62 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        95 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 39.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     195 req · 0.1 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       9 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -181,6 +157,7 @@ Avancement (toutes les villes déjà passées) :
    Saint-Nazaire : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Le Mans : 69 lieux avec vraie photo (mise à jour 2026-12-15)
    Cannes : 79 lieux avec vraie photo (mise à jour 2026-12-15)
+   Draguignan : 40 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

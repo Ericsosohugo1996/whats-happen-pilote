@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T04:25:24.796Z",
+ "genere": "2026-12-15T04:38:16.542Z",
  "ok": true,
  "total": {
-  "lieux": 12367,
+  "lieux": 12371,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8686,
+  "dessin": 8690,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1412,23 +1412,23 @@
   },
   "drag": {
    "nom": "Draguignan",
-   "lieux": 101,
-   "aControler": 0,
+   "lieux": 105,
+   "aControler": 40,
    "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 12,
-   "dessin": 89,
+   "dessin": 93,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 98,
+     "lieux": 100,
      "vraiePhoto": 11,
-     "dessin": 87
+     "dessin": 89
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 5,
      "vraiePhoto": 1,
-     "dessin": 2
+     "dessin": 4
     }
    }
   },
