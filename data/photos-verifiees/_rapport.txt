@@ -1,11 +1,11 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 17:31 UTC
-Ce passage : 32 avec vraie photo / 36 sans (sur 68)
+Photos vérifiées des lieux touristiques — 2026-12-15 17:42 UTC
+Ce passage : 33 avec vraie photo / 35 sans (sur 68)
 
-Basse-Terre : 32 lieux touristiques avec vraie photo / 36 sans (sur 68)
+Basse-Terre : 33 lieux touristiques avec vraie photo / 35 sans (sur 68)
    · Plages et baignade : 4 avec vraie photo / 1 sans
    · Nature, parcs et points de vue : 6 avec vraie photo / 5 sans
    · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   · Monuments et musées : 22 avec vraie photo / 29 sans
+   · Monuments et musées : 23 avec vraie photo / 28 sans
    ✓ plage de Rocroy  [Plages et baignade]  ← Wikipédia (fr) « Plage de Rocroy » → photo principale
    ✓ plage de Grande Anse  [Plages et baignade]  ← Wikipédia (fr) « Plage de Grande Anse (Trois-Rivières) » → photo principale
    ✓ plage de Simaho  [Plages et baignade]  ← Wikipédia (fr) « Plage de Simaho » → photo principale
@@ -34,7 +34,7 @@ Basse-Terre : 32 lieux touristiques avec vraie photo / 36 sans (sur 68)
    ✓ Habitation La Grivelière  [Monuments et musées]  ← Wikipédia (fr) « Habitation La Grivelière » → photo principale
    ✓ Église Notre-Dame du Mont-Carmel  [Nature, parcs et points de vue]  ← Monument historique PA97100020 (base Mérimée) → photo libre de Commons
    ✓ Habitation l'Ermitage  [Monuments et musées]  ← Monument historique PA97100016 (base Mérimée) → photo libre de Commons
-   ✗ Habitation L'Oiseau  [Monuments et musées]
+   ✓ Habitation L'Oiseau  [Monuments et musées]  ← Monument historique PA97100066 (base Mérimée) → photo libre de Commons
    ✗ Église Sainte-Thérèse  [Monuments et musées]
    ✓ Ancien hôpital du Camps Jacob  [Monuments et musées]  ← Wikipédia (fr) « Bâtiments du Camp Jacob » → photo principale
    ✓ Église Saint-Albert  [Monuments et musées]  ← Monument historique PA00105876 (base Mérimée) → photo libre de Commons
@@ -75,7 +75,6 @@ Basse-Terre : 32 lieux touristiques avec vraie photo / 36 sans (sur 68)
    ✓ Fort Louis Delgrès  [Monuments et musées]  ← Catégorie Commons « Basse-Terre » (fichier au nom du lieu)
    ✗ Cathédrale Notre-Dame-de-Guadeloupe  [Monuments et musées]
    Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Habitation L'Oiseau (OpenStreetMap seulement, 16.056098,-61.754949)
      ? Église Saint-Dominique (OpenStreetMap seulement, 16.021026,-61.745254)
      ? Église Saint-Charles-Borromée (OpenStreetMap seulement, 15.99356,-61.694555)
      ? Jardin Botanique de Basse-Terre (OpenStreetMap seulement, 15.997528,-61.72374)
@@ -103,13 +102,12 @@ Basse-Terre : 32 lieux touristiques avec vraie photo / 36 sans (sur 68)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   7 req · 26.1 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    226 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 38.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     125 req · 0.1 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   pop        16 req · 0.7 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 9 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       24 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 45.2 s · max 45.2 s · 0 délais · 0 erreurs · 0 évitées
+   pop        8 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     51 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 7 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    147 req · 0.0 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -200,7 +198,7 @@ Avancement (toutes les villes déjà passées) :
    Périgueux : 52 lieux avec vraie photo (mise à jour 2026-12-15)
    Blois : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Amiens : 36 lieux avec vraie photo (mise à jour 2026-12-15)
-   Basse-Terre : 32 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Basse-Terre : 33 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
