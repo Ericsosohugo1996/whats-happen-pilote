@@ -1714,20 +1714,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-6825ba18-992a-3108-b13d-7c952fe2fce8": {
-   "file": "20-5-33, match Rowing (contre) Marne (aviron) - btv1b53273969w.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/20-5-33%2C_match_Rowing_%28contre%29_Marne_%28aviron%29_-_btv1b53273969w.jpg/960px-20-5-33%2C_match_Rowing_%28contre%29_Marne_%28aviron%29_-_btv1b53273969w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:20-5-33,_match_Rowing_(contre)_Marne_(aviron)_-_btv1b53273969w.jpg",
-   "auteur": "Agence Rol",
-   "licence": "Public domain",
-   "licenceUrl": "",
-   "how": "Catégorie Commons « Société Nautique de la Marne » (commune : Joinville-le-Pont)",
-   "titre": "Parcours nautique : Patrimoine des bords de Marne autour de l'Île Fanac",
-   "lat": 48.818612,
-   "lng": 2.47021,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-75d76daa-5c37-3433-94fe-5c235605cd85": {
    "file": "Paris, vue sur l'église Saint-Germain-l'Auxerrois.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Paris%2C_vue_sur_l%27%C3%A9glise_Saint-Germain-l%27Auxerrois.jpg/960px-Paris%2C_vue_sur_l%27%C3%A9glise_Saint-Germain-l%27Auxerrois.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2044,6 +2030,53 @@
    "lng": 2.455,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-b09a4720-3345-3b4f-b561-b1b9a0d0524a": {
+   "file": "Pontcarré (77) Église.jpg",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Pontcarr%C3%A9_%2877%29_%C3%89glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pontcarr%C3%A9_(77)_%C3%89glise.jpg",
+   "auteur": "GO69",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "how": "Wikipédia (fr) « Église Saint-Roch de Pontcarré » → photo principale",
+   "wikidata": "Q28123850",
+   "d": 4.489820632741117,
+   "titre": "Eglise Saint-Roch",
+   "lat": 48.80093,
+   "lng": 2.70455,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-6825ba18-992a-3108-b13d-7c952fe2fce8": {
+   "file": "20-5-33, match Rowing (contre) Marne (aviron) - btv1b53273969w.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/20-5-33%2C_match_Rowing_%28contre%29_Marne_%28aviron%29_-_btv1b53273969w.jpg/960px-20-5-33%2C_match_Rowing_%28contre%29_Marne_%28aviron%29_-_btv1b53273969w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:20-5-33,_match_Rowing_(contre)_Marne_(aviron)_-_btv1b53273969w.jpg",
+   "auteur": "Agence Rol",
+   "licence": "Public domain",
+   "licenceUrl": "",
+   "how": "Catégorie Commons « Société Nautique de la Marne » (commune : Joinville-le-Pont)",
+   "titre": "Parcours nautique : Patrimoine des bords de Marne autour de l'Île Fanac",
+   "lat": 48.818612,
+   "lng": 2.47021,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-9a24b807-f52b-3dfe-84c5-bde0525a4a96": {
+   "file": "Église Sts Anges Gardiens St Maurice Val Marne 1.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%C3%89glise_Sts_Anges_Gardiens_St_Maurice_Val_Marne_1.jpg/960px-%C3%89glise_Sts_Anges_Gardiens_St_Maurice_Val_Marne_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Sts_Anges_Gardiens_St_Maurice_Val_Marne_1.jpg",
+   "auteur": "Chabe01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Wikipédia (fr) « Église des Saints-Anges-Gardiens de Saint-Maurice » → photo principale",
+   "wikidata": "Q38383099",
+   "d": 36.65718713472445,
+   "merimee": "IA00060713",
+   "titre": "Eglise des Saints-Anges-Gardiens",
+   "lat": 48.815603,
+   "lng": 2.456388,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -2082,10 +2115,7 @@
   "dt-place-fd9d456d-b8ad-3f9b-8aeb-96c7770b4f47": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-b09a4720-3345-3b4f-b561-b1b9a0d0524a": 1,
-  "dt-place-9a24b807-f52b-3dfe-84c5-bde0525a4a96": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

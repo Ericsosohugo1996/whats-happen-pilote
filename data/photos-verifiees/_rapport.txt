@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 11:43 UTC
-Ce passage : 128 avec vraie photo / 35 sans (sur 163)
+Photos vérifiées des lieux touristiques — 2026-12-15 12:01 UTC
+Ce passage : 130 avec vraie photo / 33 sans (sur 163)
 
-Créteil : 128 lieux touristiques avec vraie photo / 35 sans (sur 163)
+Créteil : 130 lieux touristiques avec vraie photo / 33 sans (sur 163)
    · Nature, parcs et points de vue : 19 avec vraie photo / 7 sans
    · Places et lieux emblématiques : 67 avec vraie photo / 3 sans
-   · Monuments et musées : 41 avec vraie photo / 25 sans
+   · Monuments et musées : 43 avec vraie photo / 23 sans
    · Plages et baignade : 1 avec vraie photo / 0 sans
    ✓ lac de Créteil  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Créteil » → photo principale
    ✓ lac de Gravelle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Gravelle » → photo principale
@@ -124,7 +124,7 @@ Créteil : 128 lieux touristiques avec vraie photo / 35 sans (sur 163)
    ✓ Cartoucherie - Théâtre de l'Aquarium  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de l'Aquarium » → photo principale
    ✓ Cartoucherie - Théâtre de la Tempête  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Tempête » → photo principale
    ✓ Cartoucherie - Théâtre de l'Epée de Bois  [Nature, parcs et points de vue]  ← Catégorie Commons « Théâtre de l'Épée de Bois (Paris) »
-   ✗ Eglise Saint-Roch  [Monuments et musées]
+   ✓ Eglise Saint-Roch  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Roch de Pontcarré » → photo principale
    ✓ Musée Fragonard de l'École vétérinaire de Maisons-Alfort  [Monuments et musées]  ← Wikipédia (fr) « Musée Fragonard de l'École vétérinaire de Maisons-Alfort » → photo principale
    ✓ Théâtre de Bry-sur-Marne  [Monuments et musées]  ← Monument historique PA00079852 (base Mérimée) → photo libre de Commons
    ✓ Eglise Saint-André  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André de Saint-Maurice » → photo principale
@@ -137,7 +137,7 @@ Créteil : 128 lieux touristiques avec vraie photo / 35 sans (sur 163)
    ✓ Parcours nautique : Patrimoine des bords de Marne autour de l'Île Fanac  [Monuments et musées]  ← Catégorie Commons « Société Nautique de la Marne » (commune : Joinville-le-Pont)
    ✓ Eglise Saint-Germain-l'Auxerrois  [Monuments et musées]  ← Monument historique PA00079874 (base Mérimée) → photo libre de Commons
    ✗ Théâtre des 2 rives  [Monuments et musées]
-   ✗ Eglise des Saints-Anges-Gardiens  [Monuments et musées]
+   ✓ Eglise des Saints-Anges-Gardiens  [Monuments et musées]  ← Wikipédia (fr) « Église des Saints-Anges-Gardiens de Saint-Maurice » → photo principale
    ✗ Théâtre du Val d'Osne  [Monuments et musées]
    ✓ La Ferme de Maisons-Alfort  [Monuments et musées]  ← Wikimedia Commons (photo à 19 m, nom vérifié)
    ✓ Musée de Maisons-Alfort au Château de Réghat  [Monuments et musées]  ← Wikipédia (fr) « Château de Réghat » → photo principale
@@ -172,18 +172,12 @@ Créteil : 128 lieux touristiques avec vraie photo / 35 sans (sur 163)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     240 req · 1.0 s · max 10.0 s · 7 délais · 2 erreurs · 0 évitées
-   overpass   13 req · 14.3 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   commons    429 req · 0.3 s · max 3.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 35.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        48 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 31 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   idf        34 req · 0.5 s · max 1.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       36 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       2 req · 0.3 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 55.2 s · max 55.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     4 req · 0.6 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        1 req · 0.9 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   commons    9 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -250,7 +244,7 @@ Avancement (toutes les villes déjà passées) :
    Cergy : 58 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-15)
    Annecy : 54 lieux avec vraie photo (mise à jour 2026-12-15)
-   Créteil : 128 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Créteil : 130 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

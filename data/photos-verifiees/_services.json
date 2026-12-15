@@ -1,101 +1,53 @@
 {
- "date": "2026-12-15T11:58:13.067Z",
+ "date": "2026-12-15T12:02:15.939Z",
  "delaiS": 10,
  "services": {
   "overpass": {
-   "requetes": 13,
-   "ms": 185327,
+   "requetes": 1,
+   "ms": 55236,
    "delaisDepasses": 0,
-   "erreurs": 3,
-   "maxMs": 60002,
-   "coupe": 3
+   "erreurs": 0,
+   "maxMs": 55236,
+   "coupe": 0
   },
   "sparql": {
-   "requetes": 240,
-   "ms": 241339,
-   "delaisDepasses": 7,
-   "erreurs": 2,
-   "maxMs": 10001,
-   "coupe": 0
-  },
-  "wpfr": {
-   "requetes": 36,
-   "ms": 1564,
+   "requetes": 4,
+   "ms": 2563,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 91,
-   "coupe": 0
-  },
-  "commons": {
-   "requetes": 429,
-   "ms": 122756,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 3782,
-   "coupe": 0
-  },
-  "idf": {
-   "requetes": 34,
-   "ms": 17635,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 1892,
+   "maxMs": 1783,
    "coupe": 0
   },
   "pop": {
-   "requetes": 48,
-   "ms": 22051,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 1102,
-   "coupe": 0
-  },
-  "datatourisme-liste": {
    "requetes": 1,
-   "ms": 35702,
+   "ms": 941,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 0,
+   "maxMs": 941,
    "coupe": 0
   },
-  "datatourisme": {
-   "requetes": 31,
-   "ms": 19068,
-   "delaisDepasses": 0,
-   "erreurs": 2,
-   "maxMs": 0,
-   "coupe": 0
-  },
-  "wpen": {
-   "requetes": 1,
-   "ms": 124,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 124,
-   "coupe": 0
-  },
-  "wpde": {
+  "wpfr": {
    "requetes": 2,
-   "ms": 644,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 535,
-   "coupe": 0
-  },
-  "wpit": {
-   "requetes": 1,
-   "ms": 85,
+   "ms": 119,
    "delaisDepasses": 0,
    "erreurs": 0,
    "maxMs": 85,
    "coupe": 0
   },
-  "wpes": {
-   "requetes": 1,
-   "ms": 62,
+  "commons": {
+   "requetes": 9,
+   "ms": 670,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 62,
+   "maxMs": 300,
+   "coupe": 0
+  },
+  "datatourisme": {
+   "requetes": 6,
+   "ms": 2006,
+   "delaisDepasses": 0,
+   "erreurs": 2,
+   "maxMs": 0,
    "coupe": 0
   }
  }
