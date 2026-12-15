@@ -1,106 +1,101 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 13:15 UTC
-Ce passage : 75 avec vraie photo / 10 sans (sur 85)
+Photos vérifiées des lieux touristiques — 2026-12-15 13:25 UTC
+Ce passage : 68 avec vraie photo / 13 sans (sur 81)
 
-Mont-de-Marsan : 75 lieux touristiques avec vraie photo / 10 sans (sur 85)
-   · Places et lieux emblématiques : 6 avec vraie photo / 2 sans
-   · Nature, parcs et points de vue : 4 avec vraie photo / 0 sans
-   · Monuments et musées : 65 avec vraie photo / 8 sans
-   ✓ place du Général-Leclerc  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Général-Leclerc (Mont-de-Marsan) » → photo principale
-   ✓ place Saint-Roch  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Roch » → photo principale
-   ✓ place Charles-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Charles-de-Gaulle (Mont-de-Marsan) » → photo principale
-   ✓ place Joseph-Pancaut  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Joseph-Pancaut » → photo principale
-   ✗ place Jean-Jaurès  [Places et lieux emblématiques]
-   ✓ place Raymond-Poincaré  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Raymond-Poincaré (Mont-de-Marsan) » → photo principale
-   ✗ place Francis-Planté  [Places et lieux emblématiques]
-   ✓ port de Mont-de-Marsan  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de Mont-de-Marsan » → photo principale
-   ✓ remparts de Mont-de-Marsan  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Remparts de Mont-de-Marsan » → photo principale
-   ✓ parc Jean Rameau  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jean-Rameau » → photo principale
-   ✓ pont Gisèle-Halimi  [Monuments et musées]  ← Wikipédia (fr) « Pont Gisèle-Halimi (Mont-de-Marsan) » → photo principale
-   ✓ pont des Droits-de-l'Homme  [Monuments et musées]  ← Wikipédia (fr) « Pont des Droits-de-l'Homme (Mont-de-Marsan) » → photo principale
-   ✓ pont du Lycée  [Monuments et musées]  ← Wikipédia (fr) « Pont du Lycée (Mont-de-Marsan) » → photo principale
-   ✓ pont Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Louis (Mont-de-Marsan) » → photo principale
-   ✗ fontaine des Sourds  [Monuments et musées]
-   ✓ Chapelle de Sainte Croix  [Monuments et musées]  ← Monument historique PA40000004 (base Mérimée) → photo libre de Commons
-   ✓ Château de Ravignan  [Monuments et musées]  ← Monument historique PA00083996 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye bénédictine et son abbatiale  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye bénédictine et son abbatiale » à 0 m (OT Chalosse Tursan)
-   ✓ Musée d'art et d'histoire du Cap de Gascogne  [Nature, parcs et points de vue]  ← Wikipédia (en) « Musée des Jacobins (Saint-Sever) » → photo principale
-   ✓ Eglise Saint Jacques  [Monuments et musées]  ← Monument historique PA00084015 (base Mérimée) → photo libre de Commons
-   ✓ Salle du trésor de l'abbaye et Beatus de Saint-Sever  [Monuments et musées]  ← Wikidata Q22920451 (à 50 m) → image
-   ✓ Château d'Aon  [Monuments et musées]  ← Wikipédia (fr) « Château d'Aon (Hontanx) » → photo principale
-   ✓ Meublé Léglise  [Monuments et musées]  ← DATAtourisme : fiche « Meublé Léglise » à 0 m (Landes Chalosse)
-   ✓ Eglise Saint-Amand  [Monuments et musées]  ← Monument historique PA00083926 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint-Amand  [Monuments et musées]  ← Wikidata Q60364881 (à 10 m) → image
-   ✓ Eglise Saint-Pierre et Saint-Paul du Marsan  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Grenade-sur-l'Adour » → photo principale
-   ✓ Musée Despiau Wlérick  [Monuments et musées]  ← Wikipédia (fr) « Musée Despiau-Wlérick » → photo principale
-   ✓ Château de Campet  [Monuments et musées]  ← Wikipédia (fr) « Château de Campet » → photo principale
-   ✓ Musée des Forges  [Monuments et musées]  ← Wikipédia (fr) « Musée des forges de Brocas » → photo principale
-   ✓ Eglise de Bahus-Juzanx  [Monuments et musées]  ← Wikidata Q38518628 (à 12 m) → image
-   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q38572628 (à 4 m) → image
-   ✓ Eglise Saint Barthélémy  [Monuments et musées]  ← Wikidata Q38430929 (à 3 m) → image
-   ✗ Eglise Notre Dame  [Monuments et musées]
-   ✓ Le Théâtre Municipal  [Monuments et musées]  ← Wikipédia (fr) « Théâtre municipal de Mont-de-Marsan » → photo principale
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Pierre » à 0 m (OT Landes d'Armagnac)
-   ✓ Eglise de saint-Maurice-sur-Adour  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Saint-Maurice-sur-Adour » → photo principale
-   ✓ Chapelle Notre Dame de la Course Landaise  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-la-Course-Landaise » → photo principale
-   ✓ Petit Musée de l'Histoire Landaise  [Monuments et musées]  ← DATAtourisme : fiche « Petit Musée de l'Histoire Landaise » à 0 m (OT Grenade)
-   ✓ Musée du 34ème Régiment d'Infanterie  [Monuments et musées]  ← Wikipédia (fr) « Musée du 34e régiment d'infanterie » → photo principale
-   ✓ JEP - Musée du 34ème Régiment d'Infanterie  [Monuments et musées]  ← Wikipédia (fr) « Musée du 34e régiment d'infanterie » → photo principale
-   ✓ Maison du Patrimoine Castandétois  [Monuments et musées]  ← DATAtourisme : fiche « Maison du Patrimoine Castandétois » à 0 m (OT Grenade)
-   ✗ Théâtre de verdure  [Monuments et musées]
-   ✓ Eglise Sainte-Catherine  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte-Catherine » à 0 m (OT Mont-de-Marsan)
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41766004 (à 19 m) → image
-   ✓ Armagnac du chateau de Castandet  [Monuments et musées]  ← DATAtourisme : fiche « Armagnac du chateau de Castandet » à 0 m (OT Grenade)
-   ✗ Chateau d'Aon  [Monuments et musées]
-   ✓ Château de Campet  [Monuments et musées]  ← Wikipédia (fr) « Château de Campet » → photo principale
-   ✓ Confortable landaise  [Monuments et musées]  ← DATAtourisme : fiche « Confortable landaise » à 0 m (OT Mont-de-Marsan)
-   ✗ Musée "Des siècles d'histoire"  [Monuments et musées]
-   ✓ Fortifications médiévales  [Monuments et musées]  ← DATAtourisme : fiche « Fortifications médiévales » à 0 m (OT Chalosse Tursan)
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38626288 (à 3 m) → image
-   ✓ Chapelle Notre Dame du Rugby et sa salle d'exposition  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-du-Rugby » → photo principale
-   ✗ Manoir de Tampouy  [Monuments et musées]
-   ✓ Chapelle Saint-Blaise  [Monuments et musées]  ← Wikidata Q98380196 (à 139 m) → image
-   ✓ Eglise Saint-Hippolyte  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hippolyte de Villeneuve-de-Marsan » → photo principale
-   ✓ Eglise Saint Hippolyte  [Monuments et musées]  ← Wikidata Q41766068 (à 4 m) → image
-   ✓ Eglise Sainte-Foy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hippolyte de Villeneuve-de-Marsan » → photo principale
-   ✓ Eglise de Laglorieuse  [Monuments et musées]  ← Wikipédia (fr) « Laglorieuse » → photo principale
-   ✓ Eglise de Campagne  [Monuments et musées]  ← Wikidata Q119304214 (à 10 m) → image
-   ✓ Eglise fortifiée de Saint-Martin-d'Oney  [Monuments et musées]  ← Wikidata Q119329082 (à 4 m) → image
-   ✓ Eglise Sainte-Croix de Campet-et-Lamolère  [Monuments et musées]  ← Wikipédia (fr) « Campet-et-Lamolère » → photo principale
-   ✓ Eglise Saint-Cyr  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Cyr de Saint-Cricq-Villeneuve » → photo principale
-   ✓ Eglise romane Sainte Marie de Bostens  [Monuments et musées]  ← DATAtourisme : fiche « Eglise romane Sainte Marie de Bostens » à 0 m (OT Mont-de-Marsan)
-   ✓ Eglise de Saint-Pierre-du-Mont  [Nature, parcs et points de vue]  ← Wikidata Q119330161 (à 57 m) → image
-   ✓ Eglise romane et lavoir de Lucbardez-et-Bargues  [Monuments et musées]  ← Wikidata Q119316429 (à 5 m) → image
-   ✓ La route des Chapelles Sportives  [Monuments et musées]  ← DATAtourisme : fiche « La route des Chapelles Sportives » à 0 m (OT Grenade)
-   ✓ Eglise Saint Laurent d'Uchacq-et-Parentis  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Laurent d'Uchacq-et-Parentis » à 0 m (OT Mont-de-Marsan)
-   ✓ Eglise Saint Etienne d'Uchacq-et-Parentis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne d'Uchacq » → photo principale
-   ✗ Eglise Saint-Martin  [Monuments et musées]
-   ✓ Quartier et église de Saint Christau  [Monuments et musées]  ← Wikidata Q110346908 (à 77 m) → image
-   ✓ Eglise Saint Jean Baptiste de Benquet  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Benquet » → photo principale
-   ✓ Eglise Saint-Médard de Geloux  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Médard de Geloux » → photo principale
-   ✓ L'Eglise de Beaussiet à Mazerolles  [Monuments et musées]  ← Wikidata Q22920437 (à 27 m) → image
-   ✓ Eglise de Saint-Médard  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Saint-Médard » à 0 m (OT Mont-de-Marsan)
-   ✓ Eglise de la Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église de la Madeleine de Mont-de-Marsan » → photo principale
-   ✓ Chapelle de Lamensans  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Lamensans » → photo principale
-   ✓ Eglise de Bougue  [Monuments et musées]  ← Monument historique PA40000014 (base Mérimée) → photo libre de Commons
-   ✓ Eglise et chapelle de Saint-Perdon  [Monuments et musées]  ← Wikidata Q60389646 (à 70 m) → image
-   ✓ Eglise notre-Dame-de-l'Assomption à Gaillères  [Monuments et musées]  ← Wikidata Q41766038 (à 12 m) → image
-   ✓ Eglise de Saint-Avit  [Monuments et musées]  ← Wikidata Q119326273 (à 18 m) → image
-   ✓ Eglise Saint-Aignan  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Aignan » à 0 m (OT Landes d'Armagnac)
-   ✗ Eglise Notre Dame  [Monuments et musées]
-   ✓ Eglise de Lusson  [Monuments et musées]  ← Wikidata Q60385579 (à 4 m) → image
-   ✓ Eglise Sainte Quitterie  [Monuments et musées]  ← Monument historique IA40001484 (base Mérimée) → photo libre de Commons
-   ✓ Donjon Lacataye  [Monuments et musées]  ← Wikipédia (fr) « Donjon Lacataye » → photo principale
+Carcassonne : 68 lieux touristiques avec vraie photo / 13 sans (sur 81)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 3 avec vraie photo / 1 sans
+   · Monuments et musées : 59 avec vraie photo / 9 sans
+   ✓ lac de la Cavayère  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de la Cavayère » → photo principale
+   ✓ place Carnot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q79501640 → image
+   ✓ square Gambetta  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q129175988 → image
+   ✓ place Auguste-Pierre-Pont  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q79501651 → image
+   ✗ place Marcou  [Places et lieux emblématiques]
+   ✓ parc et jardin du château de Pennautier  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 137 m, nom vérifié)
+   ✓ forêt communale de Carcassonne  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q124653982 → image
+   ✓ pont Vieux  [Monuments et musées]  ← Wikipédia (fr) « Pont-Vieux de Carcassonne » → photo principale
+   ✗ pont-Rouge  [Monuments et musées]
+   ✗ pont-aqueduc du Fresquel  [Monuments et musées]
+   ✓ fontaine monumentale  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22953400 → image
+   ✓ fontaine Saint-Michel  [Monuments et musées]  ← Wikimedia Commons (photo à 2 m, nom vérifié)
+   ✓ Château l'Amiral  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU L'AMIRAL » à 0 m (11 - ADT Aude)
+   ✗ Domaine le Fort  [Monuments et musées]
+   ✓ Abbaye de Caunes-Minervois  [Monuments et musées]  ← Monument historique PA00102640 (base Mérimée) → photo libre de Commons
+   ✓ Musée des Beaux-Arts de Carcassonne  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Carcassonne » → photo principale
+   ✓ Château Salitis  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU SALITIS » à 0 m (11 - ADT Aude)
+   ✓ Château du Donjon  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DU DONJON » à 0 m (11 - ADT Aude)
+   ✓ Musée des Arts et Métiers du Livre  [Monuments et musées]  ← Wikidata Q3330443 (à 16 m) → image
+   ✓ Château Guilhem  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU GUILHEM » à 0 m (11 - ADT Aude)
+   ✓ Abbaye de Saint-Hilaire  [Monuments et musées]  ← Wikidata Q38368303 (à 8 m) → image
+   ✗ Eburomagus - Musée Archéologique  [Monuments et musées]
+   ✓ Les Quatre Châteaux de Lastours  [Monuments et musées]  ← Wikimedia Commons (photo à 94 m, nom vérifié)
+   ✓ Grotte de Limousis  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « GROTTE DE LIMOUSIS » à 0 m (11 - ADT)
+   ✓ Château de Pennautier  [Monuments et musées]  ← Wikipédia (fr) « Château de Pennautier » → photo principale
+   ✓ Parc du Château de Pennautier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Pennautier » → photo principale
+   ✓ Château et Remparts de la Cité de Carcassonne  [Monuments et musées]  ← Wikipédia (fr) « Cité de Carcassonne » → photo principale
+   ✓ Abbaye de Villelongue  [Monuments et musées]  ← Monument historique PA00102886 (base Mérimée) → photo libre de Commons
+   ✓ Château Saint Jacques d'Albas  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU SAINT JACQUES D'ALBAS » à 0 m (11 - ADT Aude)
+   ✓ Château de Pennautier - la Table - Cave du Château  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE PENNAUTIER - LA TABLE - CAVE DU CHÂTEAU » à 0 m (11 - ADT Aude)
+   ✗ Le Moulin  [Monuments et musées]
+   ✓ Château Auzias Paretlongue  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU AUZIAS PARETLONGUE » à 0 m (11 - ADT Aude)
+   ✓ Moulin à Papier de Brousses  [Monuments et musées]  ← Catégorie Commons « Brousses-et-Villaret » (fichier au nom du lieu)
+   ✓ Château la Grave  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA GRAVE » à 0 m (11 - ADT Aude)
+   ✓ Château Armoria  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU ARMORIA » à 0 m (11 - OT Grand Carcassonne)
+   ✗ Le Moulin de Camelière  [Monuments et musées]
+   ✓ Le Château - Londres  [Monuments et musées]  ← DATAtourisme : fiche « LE CHÂTEAU - LONDRES » à 0 m (11 - ADT)
+   ✓ Le Château - Wellington  [Monuments et musées]  ← DATAtourisme : fiche « LE CHÂTEAU - WELLINGTON » à 0 m (11 - ADT)
+   ✓ Le Château - le Havre  [Monuments et musées]  ← DATAtourisme : fiche « LE CHÂTEAU - LE HAVRE » à 0 m (11 - ADT)
+   ✓ Le Château - Hong Kong  [Monuments et musées]  ← DATAtourisme : fiche « LE CHÂTEAU - HONG KONG » à 0 m (11 - ADT)
+   ✓ Le Château - Marrakech  [Monuments et musées]  ← DATAtourisme : fiche « LE CHÂTEAU - MARRAKECH » à 0 m (11 - ADT)
+   ✓ La Coopérative - Musée Cérès Franco  [Monuments et musées]  ← DATAtourisme : fiche « LA COOPÉRATIVE - MUSÉE CÉRÈS FRANCO » à 0 m (11 - OT Grand Carcassonne)
+   ✓ Le Plô du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « LE PLÔ DU MOULIN » à 0 m (11 - ADT)
+   ✓ L’Atelier Assemblage - Château Guilhem  [Monuments et musées]  ← DATAtourisme : fiche « L’ATELIER ASSEMBLAGE - CHÂTEAU GUILHEM » à 0 m (11 - OT Limouxin)
+   ✓ Les Remparts  [Monuments et musées]  ← DATAtourisme : fiche « LES REMPARTS » à 0 m (11 - ADT)
+   ✓ Château la Villatade - la Forge  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VILLATADE - LA FORGE » à 0 m (11 - ADT)
+   ✓ Château la Villatade - Côté Vignes  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VILLATADE - CÔTÉ VIGNES » à 0 m (11 - ADT)
+   ✓ Château la Villatade - Suite du Promeneur  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VILLATADE - SUITE DU PROMENEUR » à 0 m (11 - ADT)
+   ✓ Château la Villatade - Côté Cour  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VILLATADE - CÔTÉ COUR » à 0 m (11 - ADT)
+   ✓ Château la Villatade - Côté Lavande  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VILLATADE - CÔTÉ LAVANDE » à 0 m (11 - ADT)
+   ✗ Château de la Prade - l'Olivier  [Monuments et musées]
+   ✓ Le Moulin de Maquens  [Monuments et musées]  ← DATAtourisme : fiche « LE MOULIN DE MAQUENS » à 0 m (11 - ADT)
+   ✓ Le Moulin de Corneille  [Monuments et musées]  ← DATAtourisme : fiche « LE MOULIN DE CORNEILLE » à 0 m (11 - ADT)
+   ✗ Château de la Prade  [Monuments et musées]
+   ✓ Le Moulin du Plô du Roy  [Monuments et musées]  ← DATAtourisme : fiche « LE MOULIN DU PLÔ DU ROY » à 0 m (11 - ADT)
+   ✓ Le Château de Malvies  [Monuments et musées]  ← Wikipédia (fr) « Malviès » → photo principale
+   ✗ Le Moulin  [Monuments et musées]
+   ✓ L'Appartement du Château  [Monuments et musées]  ← DATAtourisme : fiche « L'APPARTEMENT DU CHÂTEAU » à 0 m (11 - ADT)
+   ✓ Chateau de la Seigne  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU DE LA SEIGNE » à 0 m (11 - OT Grand Carcassonne)
+   ✗ Le Belvedère  [Nature, parcs et points de vue]
+   ✗ Le Belvédère  [Nature, parcs et points de vue]
+   ✓ Musée de l'École  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'école de Carcassonne » → photo principale
+   ✓ Château de Caux et Sauzens  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE CAUX ET SAUZENS » à 0 m (11 - OT Grand Carcassonne)
+   ✗ Aventures Parc - Accro Grotte et Rivière Souterraine  [Nature, parcs et points de vue]
+   ✓ Théâtre des 3 Conques  [Monuments et musées]  ← Wikipédia (fr) « Conques-sur-Orbiel » → photo principale
+   ✓ Musée Trésor de Notre Dame de l'Abbaye  [Monuments et musées]  ← Wikidata Q110653830 (à 75 m) → image
+   ✓ Basilique Saint-Nazaire  [Monuments et musées]  ← Monument historique PA00102592 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Vincent  [Monuments et musées]  ← Monument historique PA00102594 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre Na Loba  [Monuments et musées]  ← DATAtourisme : fiche « THÉÂTRE NA LOBA » à 0 m (11 - OT Grand Carcassonne)
+   ✓ Théâtre Jean Alary  [Monuments et musées]  ← Wikidata Q22976286 (à 12 m) → image
+   ✓ Le Théâtre dans les Vignes  [Monuments et musées]  ← DATAtourisme : fiche « LE THÉÂTRE DANS LES VIGNES » à 0 m (11 - ADT Aude)
+   ✓ Château de Couffoulens  [Monuments et musées]  ← Wikipédia (fr) « Couffoulens » → photo principale
+   ✓ Château de Serres  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE SERRES » à 0 m (11 - OT Carcassonne)
+   ✓ Ecomusée Marbre et Terroir  [Monuments et musées]  ← Wikidata Q107615667 (à 10 m) → image
+   ✓ Le Moulin des Rougeats  [Monuments et musées]  ← DATAtourisme : fiche « LE MOULIN DES ROUGEATS » à 0 m (11 - OT Grand Carcassonne)
+   ✓ Atelier Cocktail  - Château Guilhem  [Monuments et musées]  ← DATAtourisme : fiche « ATELIER COCKTAIL  - CHÂTEAU GUILHEM » à 0 m (11 - OT Limouxin)
+   ✓ Musée de l'Inquisition  [Monuments et musées]  ← DATAtourisme : fiche « MUSÉE DE L'INQUISITION » à 0 m (11 - OT Carcassonne)
+   ✓ Belvédère des Quatre Châteaux de Lastours  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « BELVÉDÈRE DES QUATRE CHÂTEAUX DE LASTOURS » à 0 m (11 - ADT)
+   ✓ Cathédrale Saint-Michel  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Michel de Carcassonne » → photo principale
+   ✓ Abbaye Sainte Marie de Rieunette  [Monuments et musées]  ← Catégorie Commons « Abbaye Sainte-Marie de Rieunette »
+   ✓ Chasse au Trésor - Château la Bastide Rougepeyre  [Monuments et musées]  ← DATAtourisme : fiche « CHASSE AU TRÉSOR - CHÂTEAU LA BASTIDE ROUGEPEYRE » à 0 m (11 - OT Grand Carcassonne)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.5 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    148 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   pop        55 req · 0.5 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     146 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 22 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 15.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       38 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    164 req · 0.4 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     121 req · 0.5 s · max 10.0 s · 4 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 35.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 45 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        54 req · 0.5 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       15 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -173,6 +168,7 @@ Avancement (toutes les villes déjà passées) :
    Poitiers : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Versailles : 114 lieux avec vraie photo (mise à jour 2026-12-15)
    Mont-de-Marsan : 75 lieux avec vraie photo (mise à jour 2026-12-15)
+   Carcassonne : 68 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
