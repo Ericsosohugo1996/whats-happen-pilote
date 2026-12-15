@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 14177 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10439 · sans visuel 0
+TOTAL : 14207 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10469 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -99,6 +99,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Guéret : 24 / 37 / 0  (sur 61, 39 % avec vraie photo)
   Montauban : 1 / 60 / 0  (sur 61, 2 % avec vraie photo)
   Saint-Brieuc : 10 / 51 / 0  (sur 61, 16 % avec vraie photo)
+  Antibes : 8 / 52 / 0  (sur 60, 13 % avec vraie photo)
   Mougins : 13 / 46 / 0  (sur 59, 22 % avec vraie photo)
   Ajaccio : 23 / 33 / 0  (sur 56, 41 % avec vraie photo)
   Évry-Courcouronnes : 29 / 27 / 0  (sur 56, 52 % avec vraie photo)
@@ -124,7 +125,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   La Croix-Valmer : 4 / 36 / 0  (sur 40, 10 % avec vraie photo)
   Bourges : 6 / 33 / 0  (sur 39, 15 % avec vraie photo)
   Beauvais : 6 / 30 / 0  (sur 36, 17 % avec vraie photo)
-  Antibes : 8 / 22 / 0  (sur 30, 27 % avec vraie photo)
   Auch : 7 / 23 / 0  (sur 30, 23 % avec vraie photo)
   Saint-Malo : 5 / 25 / 0  (sur 30, 17 % avec vraie photo)
   Sens : 7 / 22 / 0  (sur 29, 24 % avec vraie photo)

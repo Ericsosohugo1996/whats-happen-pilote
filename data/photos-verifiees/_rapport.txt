@@ -1,62 +1,81 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 23:29 UTC
-Ce passage : 13 avec vraie photo / 27 sans (sur 40)
+Photos vérifiées des lieux touristiques — 2026-12-15 23:38 UTC
+Ce passage : 21 avec vraie photo / 39 sans (sur 60)
 
-La Croix-Valmer : 13 lieux touristiques avec vraie photo / 27 sans (sur 40)
-   · Plages et baignade : 6 avec vraie photo / 3 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
-   · Monuments et musées : 5 avec vraie photo / 24 sans
-   ✓ plage de Sylvabelle  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322692 → image
-   ✗ plage d'Héraclée  [Plages et baignade]
-   ✗ plage des Trois Pins  [Plages et baignade]
-   ✓ plage du Brouis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123334065 → image
-   ✗ La Bouillabaisse  [Plages et baignade]
-   ✓ plage des Graniers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123447915 → image
-   ✓ plage du Rayol  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123476302 → image
-   ✓ jardin botanique privé L'Hardy-Denonain  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin L'Hardy-Denonain à Gassin »
-   ✗ Musée du Patrimoine  [Monuments et musées]
-   ✗ Château des Garcinières  [Monuments et musées]
-   ✗ Château de Trémouries  [Monuments et musées]
-   ✗ Château Saint-Maur Cru Classé  [Monuments et musées]
-   ✗ Château de Chausse  [Monuments et musées]
-   ✗ Le Château de Chausse  [Monuments et musées]
-   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Monument historique IA00047545 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint-Sauveur Saint-Etienne  [Monuments et musées]
-   ✗ Domaine Château Saint Marc  [Monuments et musées]
-   ✗ Monument du Débarquement  [Monuments et musées]
-   ✓ Château de Grimaud  [Monuments et musées]  ← Wikipédia (fr) « Château de Grimaud » → photo principale
-   ✗ Moulin Brûlat  [Monuments et musées]
-   ✓ Eglise Saint Louis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louis du Lavandou » → photo principale
-   ✗ Moulin de Saint-Martin  [Monuments et musées]
-   ✓ Église Saint-Michel  [Monuments et musées]  ← Monument historique PA00081633 (base Mérimée) → photo libre de Commons
-   ✗ Café - Théâtre  "Le Lézard"  [Monuments et musées]
-   ✓ Moulin Saint-Roch  [Monuments et musées]  ← Wikipédia (fr) « Moulin Saint-Roch » → photo principale
-   ✗ Galerie d'art La Gassinière  [Monuments et musées]
-   ✗ Le Château  [Monuments et musées]
-   ✗ Le Château  [Monuments et musées]
-   ✗ Aire de fitness du château  [Monuments et musées]
-   ✗ Eglise St Laurent  [Monuments et musées]
-   ✗ Eglise Sainte Magdeleine  [Monuments et musées]
-   ✗ Terrain multisports Jean Moulin  [Monuments et musées]
-   ✗ Monument du débarquement de Provence  [Monuments et musées]
-   ✗ Le Théâtre de l'Eucalyptus  [Monuments et musées]
-   ✗ L'Escalier Monumental et le Drapeau  [Monuments et musées]
-   ✗ La chapelle Sainte Magdeleine  [Monuments et musées]
-   ✓ Plage de Gigaro  [Plages et baignade]  ← Wikidata Q49322593 (même nom, à 3.3 km du centre) → image
-   ✓ Cap Lardier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cap Lardier » → photo principale
-   ✗ Croix de Constantin  [Monuments et musées]
-   ✓ Plage du Débarquement  [Plages et baignade]  ← Wikidata Q135939918 (même nom, à 3.6 km du centre) → image
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Croix de Constantin (fiche ville (code))
+Antibes : 21 lieux touristiques avec vraie photo / 39 sans (sur 60)
+   · Plages et baignade : 1 avec vraie photo / 16 sans
+   · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
+   · Monuments et musées : 14 avec vraie photo / 20 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 3 sans
+   ✗ plage du port  [Plages et baignade]
+   ✓ plage de la Baie des Milliardaires  [Plages et baignade]  ← Wikimedia Commons (photo à 52 m, nom vérifié)
+   ✗ plage de l'Hippodrome  [Plages et baignade]
+   ✗ plage de Galets  [Plages et baignade]
+   ✗ plage du Tonneau  [Plages et baignade]
+   ✗ plage Neptune  [Plages et baignade]
+   ✗ plage du Grand Large  [Plages et baignade]
+   ✗ plage Mogador  [Plages et baignade]
+   ✗ plage de la Serre  [Plages et baignade]
+   ✗ plage du Galion  [Plages et baignade]
+   ✗ plage de l'Église  [Plages et baignade]
+   ✗ plage de l'Entrée du Port  [Plages et baignade]
+   ✗ plage des Vespins  [Plages et baignade]
+   ✗ plage de Beach Club  [Plages et baignade]
+   ✗ plage des Flots Bleus  [Plages et baignade]
+   ✗ plage de Lansberg  [Plages et baignade]
+   ✗ plage du Cousteau  [Plages et baignade]
+   ✓ place Nationale  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q60171939 → image
+   ✓ place Jacques Audiberti  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q60171967 → image
+   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← Catégorie Commons « Place De Gaulle, Antibes »
+   ✓ port Vauban  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port Vauban » → photo principale
+   ✗ phare de l'Ilette  [Monuments et musées]
+   ✓ phare de Vallauris  [Monuments et musées]  ← Wikipédia (fr) « Phare de Vallauris » → photo principale
+   ✓ parc de Vaugrenier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental de Vaugrenier » → photo principale
+   ✗ Parc du Paradou  [Nature, parcs et points de vue]
+   ✗ parc de la Brague  [Nature, parcs et points de vue]
+   ✗ parc de la Valmasque  [Nature, parcs et points de vue]
+   ✗ pont du Bourget  [Monuments et musées]
+   ✗ fontaine de Vence  [Monuments et musées]
+   ✓ cathédrale Notre-Dame-de-la-Platea d'Antibes  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Immaculée-Conception d'Antibes » → photo principale
+   ✗ Musée Escoffier de l'Art Culinaire  [Monuments et musées]
+   ✓ Musée d'Archéologie  [Monuments et musées]  ← Wikidata Q13397967 (à 25 m) → image
+   ✓ Musée d'Histoire et de Céramique Biotoises  [Monuments et musées]  ← Wikidata Q23780781 (à 30 m) → image
+   ✗ Musée d'Histoire & d'Art  [Monuments et musées]
+   ✓ Eglise Sainte Marie-Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Marie-Madeleine de Biot » → photo principale
+   ✓ Musée national Fernand Léger  [Monuments et musées]  ← Monument historique ACR0001266 (base Mérimée) → photo libre de Commons
+   ✓ Le Fort Carré d'Antibes  [Monuments et musées]  ← Wikidata Q60380983 (à 13 m) → image
+   ✓ Parc du Musée Fernand Léger  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée national Fernand-Léger » → photo principale
+   ✗ La Chapelle  [Monuments et musées]
+   ✗ Ecomusée de l'oranger bigaradier et boutique du Nérolium  [Monuments et musées]
+   ✓ Château Musée Grimaldi  [Monuments et musées]  ← Wikidata Q23780901 (à 2 m) → image
+   ✓ Antipolis Palais des Congrès d'Antibes Juan-les-Pins  [Monuments et musées]  ← Catégorie Commons « Juan-les-Pins » (commune : Antibes)
+   ✗ Théâtre Le Tribunal  [Monuments et musées]
+   ✗ Musée de l'Ecole  [Monuments et musées]
+   ✓ Théâtre Antibéa  [Monuments et musées]  ← Wikidata Q63676853 (à 1 m) → image
+   ✓ Phare de la Garoupe  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de la Garoupe » → photo principale
+   ✗ La batterie du Graillon  [Monuments et musées]
+   ✗ Anthéa - Antipolis Théâtre d'Antibes  [Monuments et musées]
+   ✗ Fort Boyard  [Monuments et musées]
+   ✓ Musée du Cros  [Monuments et musées]  ← Wikidata Q30316556 (à 83 m) → image
+   ✗ Château de Vaugrenier  [Monuments et musées]
+   ✗ Micro-Folie : musée numérique  [Monuments et musées]
+   ✗ Galerie d'artiste peintre Blandine Doligez BL-DOL  [Monuments et musées]
+   ✗ La cathédrale Notre Dame de l'immaculée Conception  [Monuments et musées]
+   ✓ Musée Peynet et du Dessin humoristique  [Monuments et musées]  ← Wikipédia (fr) « Musée Peynet et du dessin humoristique » → photo principale
+   ✗ Galerie d'art Transartcafé  [Monuments et musées]
+   ✗ Spa Comfort Zone  [Monuments et musées]
+   ✗ Le Petit Théâtre de Laure en Bar  [Monuments et musées]
+   ✗ Le musée de la carte postale  [Monuments et musées]
+   ✓ Les remparts d'Antibes  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Esprit d'Antibes » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    168 req · 0.2 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 24.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     74 req · 0.3 s · max 3.5 s · 0 délais · 1 erreurs · 0 évitées
-   datatourisme 29 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        23 req · 0.4 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       6 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 23.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   sparql     109 req · 1.1 s · max 10.0 s · 3 délais · 5 erreurs · 0 évitées
+   commons    268 req · 0.3 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 25.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        20 req · 0.7 s · max 4.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 24 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       12 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -178,4 +197,5 @@ Avancement (toutes les villes déjà passées) :
    Auxerre : 24 lieux avec vraie photo (mise à jour 2026-12-15)
    Beauvais : 17 lieux avec vraie photo (mise à jour 2026-12-15)
    La Croix-Valmer : 13 lieux avec vraie photo (mise à jour 2026-12-15)
+   Antibes : 21 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
