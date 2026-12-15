@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 15:31 UTC
-Ce passage : 39 avec vraie photo / 37 sans (sur 76)
+Photos vérifiées des lieux touristiques — 2026-12-15 15:46 UTC
+Ce passage : 41 avec vraie photo / 35 sans (sur 76)
 
-Le Puy-en-Velay : 39 lieux touristiques avec vraie photo / 37 sans (sur 76)
+Le Puy-en-Velay : 41 lieux touristiques avec vraie photo / 35 sans (sur 76)
    · Nature, parcs et points de vue : 0 avec vraie photo / 7 sans
-   · Monuments et musées : 39 avec vraie photo / 30 sans
+   · Monuments et musées : 41 avec vraie photo / 28 sans
    ✗ parc de Le Puy-en-Velay  [Nature, parcs et points de vue]
    ✗ parc d'Espaly-Saint-Marcel  [Nature, parcs et points de vue]
    ✗ parc de la villa d'Espaly  [Nature, parcs et points de vue]
@@ -17,7 +17,7 @@ Le Puy-en-Velay : 39 lieux touristiques avec vraie photo / 37 sans (sur 76)
    ✓ fontaine des Tables  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tables » → photo principale
    ✓ fontaine, rue du Faubourg-Saint-Jean  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22932165 → image
    ✗ fontaine de la nymphe Amalthée  [Monuments et musées]
-   ✗ Eglise Saint-Pierre | Cayres  [Monuments et musées]
+   ✓ Eglise Saint-Pierre | Cayres  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Cayres » → photo principale
    ✗ Les Moulins de Neyzac  [Monuments et musées]
    ✗ Eglise Sainte-Therese du Val-Vert  [Monuments et musées]
    ✗ Eglise des Templiers  [Monuments et musées]
@@ -58,7 +58,7 @@ Le Puy-en-Velay : 39 lieux touristiques avec vraie photo / 37 sans (sur 76)
    ✗ Ferme biologique de découverte au château de Durianne  [Monuments et musées]
    ✗ Château de Durianne  [Monuments et musées]
    ✓ Eglise Saint-Pierre des Carmes  [Monuments et musées]  ← Wikipédia (fr) « Église des Carmes du Puy-en-Velay » → photo principale
-   ✗ Eglise Romane de St Etienne Lardeyrol  [Monuments et musées]
+   ✓ Eglise Romane de St Etienne Lardeyrol  [Monuments et musées]  ← Monument historique PA00092838 (base Mérimée) → photo libre de Commons
    ✗ Moulin du Pinard  [Monuments et musées]
    ✗ Le parc du Château de Mons  [Nature, parcs et points de vue]
    ✓ Eglise Saint-Barthélémy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Barthélémy de Saint-Geneys-près-Saint-Paulien » → photo principale
@@ -70,7 +70,7 @@ Le Puy-en-Velay : 39 lieux touristiques avec vraie photo / 37 sans (sur 76)
    ✗ Au moulin de mon père  [Monuments et musées]
    ✓ Abbaye de Doue  [Monuments et musées]  ← Catégorie Commons « Saint-Germain-Laprade » (fichier au nom du lieu)
    ✓ Château d'Arlempdes  [Monuments et musées]  ← Wikipédia (fr) « Château d'Arlempdes » → photo principale
-   ✓ Eglise Saint-Pierre d'Arlempdes  [Monuments et musées]  ← Catégorie Commons « Arlempdes » (fichier au nom du lieu)
+   ✓ Eglise Saint-Pierre d'Arlempdes  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre d'Arlempdes » → photo principale
    ✗ Galerie d'art, Atelier et Boutique, « Le Peuple des E’Toiles »  [Monuments et musées]
    ✗ Château du Villard  [Monuments et musées]
    ✗ Tennis Club des cinq Châteaux  [Monuments et musées]
@@ -83,13 +83,12 @@ Le Puy-en-Velay : 39 lieux touristiques avec vraie photo / 37 sans (sur 76)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     142 req · 1.3 s · max 10.0 s · 5 délais · 0 erreurs · 0 évitées
-   overpass   18 req · 10.5 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
-   commons    277 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 18.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 29 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        23 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       27 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     14 req · 1.1 s · max 6.9 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 0.6 s · max 1.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    27 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 10 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        1 req · 0.6 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -172,7 +171,7 @@ Avancement (toutes les villes déjà passées) :
    Roanne : 26 lieux avec vraie photo (mise à jour 2026-12-15)
    Nîmes : 33 lieux avec vraie photo (mise à jour 2026-12-15)
    Brest : 49 lieux avec vraie photo (mise à jour 2026-12-15)
-   Le Puy-en-Velay : 39 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Le Puy-en-Velay : 41 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

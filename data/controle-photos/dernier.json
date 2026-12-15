@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T15:44:00.267Z",
+ "genere": "2026-12-15T15:48:49.655Z",
  "ok": true,
  "total": {
   "lieux": 13676,
@@ -1899,7 +1899,7 @@
   "lepuy": {
    "nom": "Le Puy-en-Velay",
    "lieux": 76,
-   "aControler": 39,
+   "aControler": 41,
    "vraiePhoto": 26,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 26,
