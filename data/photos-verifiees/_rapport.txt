@@ -1,71 +1,76 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 21:40 UTC
-Ce passage : 37 avec vraie photo / 12 sans (sur 49)
+Photos vérifiées des lieux touristiques — 2026-12-15 21:51 UTC
+Ce passage : 18 avec vraie photo / 27 sans (sur 45)
 
-Melun : 37 lieux touristiques avec vraie photo / 12 sans (sur 49)
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
-   · Monuments et musées : 30 avec vraie photo / 9 sans
-   ✓ place Saint-Jean  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Jean (Melun) » → photo principale
-   ✓ parc Faucigny-Lucinge  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Faucigny-Lucinge » → photo principale
-   ✓ parc Debreuil  [Nature, parcs et points de vue]  ← Photothèque du patrimoine de la Région Île-de-France : « jardin public, dit parc Debreuil — La pièce d'eau. Jardin public, dit parc Debreuil » à 63 m
-   ✗ parc de Meckenheim  [Nature, parcs et points de vue]
-   ✗ parc du château du Mée  [Nature, parcs et points de vue]
-   ✓ jardin de Vaux-le-Vicomte  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q124213567 → image
-   ✓ bois de Saint-Assise  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Sainte-Assise » (commune : Seine-Port)
-   ✓ pont du Maréchal Leclerc  [Monuments et musées]  ← OpenStreetMap → Wikidata Q95628130 → image
-   ✓ pont de Maincy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q89587866 → image
-   ✓ pont de Chartrettes  [Monuments et musées]  ← Wikipédia (fr) « Pont de Chartrettes » → photo principale
-   ✗ Château des Bouillants  [Monuments et musées]
-   ✓ Musée de la Gendarmerie nationale  [Monuments et musées]  ← Wikidata Q23057803 (à 11 m) → image
-   ✓ Musée départemental Stéphane Mallarmé  [Monuments et musées]  ← Wikidata Q22923142 (à 5 m) → image
-   ✓ Exclusiv Golf - Château de Cély  [Monuments et musées]  ← Catégorie Commons « Nature of Cély » (fichier au nom du lieu)
-   ✗ Musée aéronautique et spatial Safran  [Monuments et musées]
-   ✓ Château de Fontainebleau  [Monuments et musées]  ← Wikidata Q60337945 (à 23 m) → image
-   ✓ Château de Vaux-le-Vicomte  [Monuments et musées]  ← Monument historique PA00087106 (base Mérimée) → photo libre de Commons
-   ✓ Musée départemental des peintres de Barbizon  [Monuments et musées]  ← Monument historique PA00086807 (base Mérimée) → photo libre de Commons
-   ✓ Château de Fontainebleau  [Monuments et musées]  ← Wikidata Q60337945 (à 29 m) → image
-   ✓ Le parc et les jardins du château de Fontainebleau  [Nature, parcs et points de vue]  ← Wikidata Q44017334 (à 96 m) → image
-   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Monument historique PA00087963 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00087872 (base Mérimée) → photo libre de Commons
-   ✓ Le Moulin de Claude François  [Monuments et musées]  ← Catégorie Commons « Moulin de Claude François » (commune : Dannemois)
-   ✓ Eglise Saint-Aignan  [Monuments et musées]  ← Monument historique PA00088019 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Mammès  [Monuments et musées]  ← Monument historique PA00087880 (base Mérimée) → photo libre de Commons
-   ✓ Chateau Rosa Bonheur  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'atelier Rosa-Bonheur » → photo principale
-   ✓ Église orthodoxe Notre-Dame-de-toutes-les-protections de Champagne-sur-Seine  [Monuments et musées]  ← Monument historique EA77000001 (base Mérimée) → photo libre de Commons
-   ✗ Le chalet du Moulin  [Monuments et musées]
-   ✗ La Pause du Château  [Monuments et musées]
-   ✓ Exclusiv Golf du Château de Cély  [Monuments et musées]  ← Catégorie Commons « Nature of Cély » (fichier au nom du lieu)
-   ✗ L'écailler du Château  [Monuments et musées]
-   ✓ L'Âne Vert Théâtre Fontainebleau  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « Théâtre municipal (Fontainebleau) — Le théâtre municipal de Fontainebleau. » à 180 m
-   ✓ Eglise Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louis de Fontainebleau » → photo principale
-   ✓ Musée Jean-François Millet  [Monuments et musées]  ← Monument historique PA00086806 (base Mérimée) → photo libre de Commons
-   ✗ Au Sommelier du Château  [Monuments et musées]
-   ✗ Palais des rencontres  [Monuments et musées]
-   ✓ Salon de thé - Château de Rosa Bonheur  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'atelier Rosa-Bonheur » → photo principale
-   ✓ Théâtre municipal  [Monuments et musées]  ← Wikipédia (fr) « Théâtre municipal de Fontainebleau » → photo principale
-   ✗ Parc du Val du Moulin  [Nature, parcs et points de vue]
-   ✓ Château de Nainville-les-Roches  [Monuments et musées]  ← Wikidata Q119320230 (à 74 m) → image
-   ✓ L'Eglise Russe  [Monuments et musées]  ← Wikimedia Commons (photo à 66 m, nom vérifié)
-   ✓ Église Orthodoxe Notre-Dame-de-Toutes-les-Protections de Champagne-sur-Seine  [Monuments et musées]  ← Monument historique EA77000001 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-François-d’Assise  [Monuments et musées]  ← Monument historique EA77000002 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Amand  [Monuments et musées]  ← Monument historique PA00087295 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre de la Chapelle  [Monuments et musées]
-   ✗ Église Notre-Dame-de-l’Assomption  [Monuments et musées]
-   ✓ Château de Vaux-le-Vicomte  [Monuments et musées]  ← Monument historique PA00087106 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Château de Vaux-le-Vicomte  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Vaux-le-Vicomte » → photo principale
-   ✓ Musée d'Art et d'Histoire de Melun  [Monuments et musées]  ← Wikidata Q104819593 (même nom, à 0.4 km du centre) → image
+Cayenne : 18 lieux touristiques avec vraie photo / 27 sans (sur 45)
+   · Plages et baignade : 1 avec vraie photo / 1 sans
+   · Nature, parcs et points de vue : 0 avec vraie photo / 2 sans
+   · Places et lieux emblématiques : 4 avec vraie photo / 1 sans
+   · Monuments et musées : 13 avec vraie photo / 23 sans
+   ✗ plage de Montravel  [Plages et baignade]
+   ✓ plage de Gosselin  [Plages et baignade]  ← Wikipédia (fr) « Plage de Gosselin » → photo principale
+   ✗ lac de Montjoly  [Nature, parcs et points de vue]
+   ✗ lac Lalouette  [Nature, parcs et points de vue]
+   ✓ place Auguste Horth  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 42 m, nom vérifié)
+   ✗ Vieux Port de Cayenne  [Places et lieux emblématiques]
+   ✓ fontaine de Montravel  [Monuments et musées]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
+   ✓ Fort Cépérou  [Monuments et musées]  ← Wikipédia (fr) « Fort Cépérou » → photo principale
+   ✓ Maison Félix Éboué  [Monuments et musées]  ← Monument historique MDI164 (base Mérimée) → photo libre de Commons
+   ✓ Musée départemental Alexandre Franconie  [Monuments et musées]  ← Monument historique IA97300239 (base Mérimée) → photo libre de Commons
+   ✗ Herbier de Guyane  [Monuments et musées]
+   ✓ Ancienne caserne du Génie, dite Hôtel de l'Inspection  [Monuments et musées]  ← Monument historique PA00135674 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale Saint-Sauveur  [Monuments et musées]  ← Monument historique PA00105932 (base Mérimée) → photo libre de Commons
+   ✗ La Poudrière  [Monuments et musées]
+   ✗ Paroisse Saint-Martin-de-Porrès  [Monuments et musées]
+   ✓ Statue de Félix Éboué  [Monuments et musées]  ← OpenStreetMap → Wikidata Q29612433 → image
+   ✓ Place des Palmistes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Palmistes » → photo principale
+   ✗ Saint-Louis de Mirza  [Monuments et musées]
+   ✗ Église du Christianisme Céleste  [Monuments et musées]
+   ✗ Église Notre-Dame de Fatima  [Monuments et musées]
+   ✗ Église Saint-Paul  [Monuments et musées]
+   ✗ Église de la Sainte-Famille  [Monuments et musées]
+   ✗ Vestige du moulin à vent des jésuites  [Monuments et musées]
+   ✓ Habitation des Jésuites  [Monuments et musées]  ← Monument historique PA00125428 (base Mérimée) → photo libre de Commons
+   ✗ Église Saint-Antoine  [Monuments et musées]
+   ✓ Place Léopold Héder  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Léopold-Héder » → photo principale
+   ✗ Muzé du Nimport'Koi  [Monuments et musées]
+   ✓ Musée des Cultures Guyanaises  [Monuments et musées]  ← Wikipédia (fr) « Musée des Cultures Guyanaises » → photo principale
+   ✗ Église Sainte-Anne  [Monuments et musées]
+   ✗ Église Saint-François-Xavier  [Monuments et musées]
+   ✓ Église Sainte-Thérèse  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38566392 → image
+   ✗ Église de l'Immaculée-Conception  [Monuments et musées]
+   ✗ Église de la Miséricorde-Divine  [Monuments et musées]
+   ✓ Habitation Vidal  [Monuments et musées]  ← Monument historique PA00135691 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Michel  [Monuments et musées]  ← Monument historique ACR0001804 (base Mérimée) → photo libre de Commons
+   ✗ Salle de spectacle  [Monuments et musées]
+   ✗ Ferronnerie D'Art  [Monuments et musées]
+   ✗ Musée Municipal  [Monuments et musées]
+   ✗ Espace Edmonde Rey  [Monuments et musées]
+   ✗ Polissoirs  [Monuments et musées]
+   ✗ Espace Culturel Joseph Ho Ten You  [Monuments et musées]
+   ✗ Le Pagaret  [Monuments et musées]
+   ✗ Pressoir  [Monuments et musées]
+   ✓ Musée des Cultures Guyanaises  [Monuments et musées]  ← Wikipédia (fr) « Musée des Cultures Guyanaises » → photo principale
+   ✓ Place des Palmistes  [Places et lieux emblématiques]  ← Catégorie Commons « Place des palmistes »
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Vestige du moulin à vent des jésuites (OpenStreetMap seulement, 4.902965,-52.274244)
+     ? Muzé du Nimport'Koi (OpenStreetMap seulement, 4.941212,-52.329788)
+     ? Salle de spectacle (OpenStreetMap seulement, 4.944583,-52.3087)
+     ? Ferronnerie D'Art (OpenStreetMap seulement, 4.941892,-52.327749)
+     ? Musée Municipal (OpenStreetMap seulement, 4.850142,-52.33144)
+     ? Espace Edmonde Rey (OpenStreetMap seulement, 4.944045,-52.315849)
+     ? Polissoirs (OpenStreetMap seulement, 4.93752,-52.283045)
+     ? Espace Culturel Joseph Ho Ten You (OpenStreetMap seulement, 4.910971,-52.273895)
+     ? Le Pagaret (OpenStreetMap seulement, 4.912886,-52.272652)
+     ? Pressoir (OpenStreetMap seulement, 4.866284,-52.295567)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   18 req · 10.6 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
-   commons    194 req · 0.2 s · max 2.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 27.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        24 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     90 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 14 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   idf        15 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       9 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 18.4 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   commons    167 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 24.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     71 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   pop        17 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -177,4 +182,5 @@ Avancement (toutes les villes déjà passées) :
    Saint-Lô : 34 lieux avec vraie photo (mise à jour 2026-12-15)
    Épinal : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Melun : 37 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cayenne : 18 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

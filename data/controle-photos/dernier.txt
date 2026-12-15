@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 14101 lieux · vraie photo 3738 (27 %, dont 582 vérifiées par le robot) · dessin 10363 · sans visuel 0
+TOTAL : 14108 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10370 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -108,13 +108,13 @@ Par ville (vraie photo / dessin / sans visuel) :
   Albi : 13 / 37 / 0  (sur 50, 26 % avec vraie photo)
   Châteauroux : 9 / 40 / 0  (sur 49, 18 % avec vraie photo)
   Melun : 24 / 25 / 0  (sur 49, 49 % avec vraie photo)
+  Cayenne : 0 / 45 / 0  (sur 45, 0 % avec vraie photo)
   Alençon : 14 / 30 / 0  (sur 44, 32 % avec vraie photo)
   Épinal : 12 / 32 / 0  (sur 44, 27 % avec vraie photo)
   Compiègne : 13 / 30 / 0  (sur 43, 30 % avec vraie photo)
   Aurillac : 15 / 27 / 0  (sur 42, 36 % avec vraie photo)
   La Roche-sur-Yon : 5 / 36 / 0  (sur 41, 12 % avec vraie photo)
   Saint-Lô : 13 / 28 / 0  (sur 41, 32 % avec vraie photo)
-  Cayenne : 0 / 38 / 0  (sur 38, 0 % avec vraie photo)
   Sainte-Maxime : 6 / 32 / 0  (sur 38, 16 % avec vraie photo)
   Dieppe : 16 / 21 / 0  (sur 37, 43 % avec vraie photo)
   Quimper : 8 / 29 / 0  (sur 37, 22 % avec vraie photo)

@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T21:49:27.046Z",
+ "genere": "2026-12-15T21:59:53.069Z",
  "ok": true,
  "total": {
-  "lieux": 14101,
+  "lieux": 14108,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10363,
+  "dessin": 10370,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1046,23 +1046,33 @@
   },
   "cayenne": {
    "nom": "Cayenne",
-   "lieux": 38,
-   "aControler": 0,
+   "lieux": 45,
+   "aControler": 18,
    "vraiePhoto": 0,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 0,
-   "dessin": 38,
+   "dessin": 45,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 35,
+     "lieux": 36,
      "vraiePhoto": 0,
-     "dessin": 35
+     "dessin": 36
     },
     "Places et lieux emblématiques": {
-     "lieux": 3,
+     "lieux": 5,
      "vraiePhoto": 0,
-     "dessin": 3
+     "dessin": 5
+    },
+    "Plages et baignade": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
     }
    }
   },
