@@ -51,7 +51,8 @@
    "Théâtre de la Porte Saint-Martin"
   ],
   "Jardins du Palais Royal.JPG": [
-   "Théâtre du Palais-Royal"
+   "Théâtre du Palais-Royal",
+   "Palais Royal - Serge Lutens"
   ],
   "The Eiffel Tower from the Palais de Tokyo.jpg": [
    "Palais de Tokyo"
@@ -312,6 +313,9 @@
   ],
   "datatourisme:5050e75b-10a3-3467-b5d0-4763b68a5708": [
    "Théâtre municipal de Fontblanche"
+  ],
+  "P1040530 Paris XI passage de la Bonne-Graine rwk.JPG": [
+   "Théâtre Atelier de la Bonne Graine"
   ]
  },
  "raisons": {
@@ -365,6 +369,8 @@
   "datatourisme:07fa82eb-5ed4-3197-b95d-11ed0d51b45f | Musée des enfants - Préau des Accoules": "image non vue (non chargée) (2026-12-15)",
   "datatourisme:a3207790-7838-3508-b132-5878f4d253e6 | Château de Fontcreuse": "image non vue (non chargée) (2026-12-15)",
   "datatourisme:9c8888dc-565b-3e1a-b22a-c790b8bf0453 | Musée de la Légion étrangère": "image non vue (non chargée) (2026-12-15)",
-  "datatourisme:5050e75b-10a3-3467-b5d0-4763b68a5708 | Théâtre municipal de Fontblanche": "image non vue (non chargée) (2026-12-15)"
+  "datatourisme:5050e75b-10a3-3467-b5d0-4763b68a5708 | Théâtre municipal de Fontblanche": "image non vue (non chargée) (2026-12-15)",
+  "P1040530 Paris XI passage de la Bonne-Graine rwk.JPG | Théâtre Atelier de la Bonne Graine": "vue de rue, le théâtre ne se voit pas (2026-12-15)",
+  "Jardins du Palais Royal.JPG | Palais Royal - Serge Lutens": "vue des jardins du Palais-Royal, la boutique ne se voit pas (2026-12-15)"
  }
 }
