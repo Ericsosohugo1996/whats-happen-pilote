@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T02:50:45.328Z",
+ "genere": "2026-12-15T03:04:59.020Z",
  "ok": true,
  "total": {
-  "lieux": 12291,
+  "lieux": 12302,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8610,
+  "dessin": 8621,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2264,12 +2264,12 @@
   },
   "moulins": {
    "nom": "Moulins",
-   "lieux": 112,
-   "aControler": 0,
+   "lieux": 123,
+   "aControler": 50,
    "vraiePhoto": 24,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 24,
-   "dessin": 88,
+   "dessin": 99,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -2278,14 +2278,14 @@
      "dessin": 85
     },
     "Nature, parcs et points de vue": {
-     "lieux": 2,
+     "lieux": 12,
      "vraiePhoto": 0,
-     "dessin": 2
+     "dessin": 12
     },
     "Places et lieux emblématiques": {
-     "lieux": 2,
+     "lieux": 3,
      "vraiePhoto": 1,
-     "dessin": 1
+     "dessin": 2
     }
    }
   },

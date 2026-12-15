@@ -1,180 +1,143 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 02:37 UTC
-Ce passage : 84 avec vraie photo / 76 sans (sur 160)
+Photos vérifiées des lieux touristiques — 2026-12-15 02:52 UTC
+Ce passage : 50 avec vraie photo / 73 sans (sur 123)
 
-Vichy : 84 lieux touristiques avec vraie photo / 76 sans (sur 160)
-   · Nature, parcs et points de vue : 7 avec vraie photo / 4 sans
-   · Places et lieux emblématiques : 20 avec vraie photo / 6 sans
-   · Monuments et musées : 57 avec vraie photo / 66 sans
-   ✓ lac d'Allier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac d'Allier » → photo principale
-   ✓ place de la Liberté  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118314004 → image
-   ✗ square Michel-Crespin  [Places et lieux emblématiques]
-   ✓ place Louis-Lasteyras  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q115180870 → image
-   ✓ place Jean-Épinat  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jean-Épinat (Vichy) »
-   ✓ place de la Gare  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Gare (Vichy) »
-   ✓ place Pierre-Victor Léger  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118313977 → image
-   ✓ square Roger-Kespy  [Places et lieux emblématiques]  ← Catégorie Commons « Square Roger-Kespy (Vichy) »
-   ✓ square Constantin-Weyer  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118140248 → image
-   ✓ place Victor-Hugo  [Places et lieux emblématiques]  ← Catégorie Commons « Place Victor-Hugo (Vichy) »
-   ✗ esplanade des 11 Jaillissantes  [Places et lieux emblématiques]
-   ✓ place de la Victoire  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Victoire (Vichy) »
-   ✓ place Joseph Aletti  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q118314024 → image
-   ✓ place d'Allier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122240050 → image
-   ✓ place de la Source-de-l'Hôpital  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Source-de-l'Hôpital (Vichy) »
-   ✓ square du Général-Leclerc  [Places et lieux emblématiques]  ← Catégorie Commons « Square du Général-Leclerc (Vichy) »
-   ✗ place de la Vieille-Église  [Places et lieux emblématiques]
-   ✓ square Albert-Ier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105076407 → image
-   ✓ esplanade Arman-Soldin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q136795297 → image
-   ✓ place de la République  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la République (Bellerive-sur-Allier) »
-   ✓ place de la Source-Intermittente  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134726817 → image
-   ✗ place de la Paix  [Places et lieux emblématiques]
-   ✗ place Louis-Blanc  [Places et lieux emblématiques]
-   ✓ square Georges-Roux  [Places et lieux emblématiques]  ← Catégorie Commons « Square Georges-Roux (Cusset) »
-   ✓ place Félix-Cornil  [Places et lieux emblématiques]  ← Catégorie Commons « Place Félix-Cornil (Cusset) »
-   ✓ port de la Rotonde  [Places et lieux emblématiques]  ← Catégorie Commons « Port de la Rotonde »
-   ✓ parc des Sources  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22934157 → image
-   ✓ parc Napoléon-III  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Napoléon-III » → photo principale
-   ✓ parc du Soleil  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc du Soleil (Vichy) »
-   ✓ parc des Bourins  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc des Bourins (Vichy) »
-   ✓ parc omnisports Pierre-Coulon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc omnisports Pierre-Coulon » → photo principale
-   ✓ parc Larbaud  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc Larbaud »
-   ✗ bois de Charmeil  [Nature, parcs et points de vue]
-   ✗ forêt Boucharde  [Nature, parcs et points de vue]
-   ✓ pont de l'Europe  [Monuments et musées]  ← Wikipédia (fr) « Pont de l'Europe (Vichy) » → photo principale
-   ✓ pont Boutiron  [Monuments et musées]  ← Wikipédia (fr) « Pont Boutiron » → photo principale
-   ✓ pont des Sources  [Monuments et musées]  ← Catégorie Commons « Pont des Sources »
-   ✓ Le Château du Bost  [Monuments et musées]  ← Catégorie Commons « Buildings in Bellerive-sur-Allier » (fichier au nom du lieu)
-   ✓ Le Château du Bost  [Monuments et musées]  ← Catégorie Commons « Buildings in Bellerive-sur-Allier » (fichier au nom du lieu)
-   ✗ Château des Edelins  [Monuments et musées]
-   ✗ Le Gîte au Château  [Monuments et musées]
-   ✗ Location de salles - Château des Édelins  [Monuments et musées]
-   ✓ Le Manoir - Domaine les Gandins  [Monuments et musées]  ← Wikimedia Commons (photo à 70 m, nom vérifié)
-   ✗ La table de Nienke au château des Edelins  [Monuments et musées]
-   ✗ Back Step Théâtre  [Monuments et musées]
-   ✗ Back Step Théâtre  [Monuments et musées]
-   ✗ Église Sainte-Anne  [Monuments et musées]
-   ✓ Chapelle Sainte-Madeleine  [Monuments et musées]  ← Wikidata Q60368212 (à 47 m) → image
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Jenzat » → photo principale
-   ✓ Église Sainte-Marie-Madeleine  [Monuments et musées]  ← Wikidata Q27313371 (à 14 m) → image
-   ✓ Église Saint-Blaise - Notre-Dame-des-Malades  [Monuments et musées]  ← Wikidata Q3581117 (à 38 m) → image
-   ✓ Médiathèque - Bibliothèque-musée Valery-Larbaud  [Monuments et musées]  ← Catégorie Commons « Centre culturel Valery-Larbaud » (commune : Vichy)
-   ✓ Église Saint-Saturnin  [Monuments et musées]  ← Monument historique PA03000049 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Sulpice  [Monuments et musées]  ← Monument historique PA00093131 (base Mérimée) → photo libre de Commons
-   ✓ Jardins du château du Méage  [Monuments et musées]  ← Monument historique PA00093259 (base Mérimée) → photo libre de Commons
-   ✓ Château de Montgilbert  [Monuments et musées]  ← Monument historique PA00093102 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Cyr-Sainte-Julitte  [Monuments et musées]
-   ✓ Eglise Sainte-Anne  [Monuments et musées]  ← Monument historique PA00093025 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Étienne  [Monuments et musées]  ← Monument historique PA00093270 (base Mérimée) → photo libre de Commons
-   ✓ Musée James Joyce  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Gérand-le-Puy » (fichier au nom du lieu)
-   ✓ Église Saint-Mayeul  [Monuments et musées]  ← Monument historique PA00093284 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Marcel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Marcel de Bayet » → photo principale
-   ✗ Pisciculture du Moulin Piat  [Monuments et musées]
-   ✓ Église Saint-Mazeran  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Mazeran de Broût-Vernet » → photo principale
-   ✓ Église Saint-Julien  [Monuments et musées]  ← Monument historique PA00093273 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye Saint-Gilbert  [Monuments et musées]  ← Monument historique PA00093268 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Vincent de Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Vincent-de-Paul de Magnet » → photo principale
-   ✓ Église Notre-Dame  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Châtel-Montagne » → photo principale
-   ✗ Petit Théâtre Impérial de Vichy  [Monuments et musées]
-   ✓ Église Sainte-Croix  [Monuments et musées]  ← Monument historique PA00093107 (base Mérimée) → photo libre de Commons
-   ✗ Coteau des Chapelles/Sentier des Orchidées  [Nature, parcs et points de vue]
-   ✗ Crêperie du Théâtre  [Monuments et musées]
-   ✗ Musée Josette Bournet  [Monuments et musées]
-   ✗ La Route des Églises Peintes du Bourbonnais  [Monuments et musées]
-   ✓ Église Saint-Symphorien  [Monuments et musées]  ← Monument historique PA00093007 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Étienne  [Monuments et musées]  ← Monument historique PA00093108 (base Mérimée) → photo libre de Commons
-   ✗ Château des Granges  [Monuments et musées]
-   ✓ Château de Denone  [Monuments et musées]  ← Monument historique PJR63000875 (base Mérimée) → photo libre de Commons
-   ✓ Jardins du Château de Denone  [Monuments et musées]  ← Monument historique PJR63000875 (base Mérimée) → photo libre de Commons
-   ✗ Le vieux moulin - PR n°40  [Monuments et musées]
-   ✗ Busset, au départ du château - PR n°38  [Monuments et musées]
-   ✓ Au Fin Palais  [Monuments et musées]  ← Wikipédia (fr) « Astoria Palace » → photo principale
-   ✗ Musée du jouet  [Monuments et musées]
-   ✗ Location de salles Château d'Effiat  [Monuments et musées]
-   ✗ Location de salle Château de Guérinet  [Monuments et musées]
-   ✓ Basilique Notre-Dame  [Monuments et musées]  ← Wikipédia (fr) « Basilique Notre-Dame de Saint-Germain-des-Fossés » → photo principale
-   ✗ Les contreforts de la Montagne bourbonnaise  [Monuments et musées]
-   ✓ Église Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louis de Vichy » → photo principale
-   ✓ Palais des Parcs  [Monuments et musées]  ← Wikimedia Commons (photo à 19 m, nom vérifié)
-   ✓ Palais des Parcs  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
-   ✓ Le Palais des Parcs  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
-   ✗ Château de Mariol  [Monuments et musées]
-   ✗ Le Manoir de Presle  [Monuments et musées]
-   ✗ Pisciculture du Moulin Piat  [Monuments et musées]
-   ✗ Panorama à la Chapelle Saint Michel  [Monuments et musées]
-   ✓ Salle de réception - Des Roses et et Tours - Château de Saint-genès-du-Retz  [Monuments et musées]  ← Catégorie Commons « Maps of Saint-Genès-du-Retz » (commune : Saint-Genès-du-Retz)
-   ✗ Château de Fontnoble  [Monuments et musées]
-   ✗ Panorama  [Monuments et musées]
-   ✓ Abbaye Saint Gilbert  [Monuments et musées]  ← Monument historique PA00093268 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Léger  [Monuments et musées]  ← Monument historique PA00092974 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q27312476 (à 10 m) → image
-   ✗ PEPIT : De l'eau au château !  [Monuments et musées]
-   ✓ Monument aux morts  [Monuments et musées]  ← Monument historique PA03000056 (base Mérimée) → photo libre de Commons
-   ✗ Manoir de la Saigne  [Monuments et musées]
-   ✗ Parcours d'orientation Patrimoine - Les Hurlevents  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine - Les Vergers  [Monuments et musées]
-   ✗ Église Sainte Jeanne-d 'Arc  [Monuments et musées]
-   ✓ Eglise Sainte-Agathe  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Agathe de Ris » → photo principale
-   ✗ Palais du Lac  [Nature, parcs et points de vue]
-   ✗ Mairie de La Chapelle  [Places et lieux emblématiques]
-   ✓ Château de Saint-Gérand-le-Puy  [Monuments et musées]  ← Monument historique PA00093273 (base Mérimée) → photo libre de Commons
-   ✗ Abbaye Saint-Gilbert - Location de salles de réception  [Monuments et musées]
-   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikidata Q27312207 (à 3 m) → image
-   ✗ Circuit VTT 4 km - Les Chapelles  [Monuments et musées]
-   ✗ Les Chapelles - PR 43 - 4 km  [Monuments et musées]
-   ✗ Circuit de Château Vert  [Monuments et musées]
-   ✗ N°81 – Les Contreforts - Espace VTT-FFC Vichy Montagne  [Monuments et musées]
-   ✗ Château de Charmeil  [Monuments et musées]
-   ✗ Tabac Presse de l'église  [Monuments et musées]
-   ✗ Circuit Limagnes - Route des Châteaux d'Auvergne  [Monuments et musées]
-   ✗ Galerie d'art & estampes Habeo  [Monuments et musées]
-   ✗ Église Saint-Cyr et Sainte-Juliette  [Monuments et musées]
-   ✓ Butte de l'église Sainte-Radegonde  [Monuments et musées]  ← Monument historique PA00093064 (base Mérimée) → photo libre de Commons
-   ✗ Palais des thés  [Monuments et musées]
-   ✗ La Route des Eglises Peintes INTERACTIVE  [Monuments et musées]
-   ✗ Osarium - Musée de la Vannerie  [Monuments et musées]
-   ✗ Théâtre Atelier Bûle  [Monuments et musées]
-   ✗ Circuit cyclo 30 km - Entre Eglises et Viaducs  [Monuments et musées]
-   ✗ Château de Champagnat  [Monuments et musées]
-   ✓ Monument Jean Zay  [Monuments et musées]  ← Wikidata Q117067375 (à 11 m) → image
-   ✓ Village du Breuil autour de son église  [Monuments et musées]  ← Monument historique PA00093025 (base Mérimée) → photo libre de Commons
-   ✓ Eglise saint félix  [Monuments et musées]  ← Wikidata Q27313537 (à 8 m) → image
-   ✗ Palais du Commerce  [Monuments et musées]
-   ✗ Aire de pique-nique - Île des Grottes  [Monuments et musées]
-   ✗ Eglise Saint-Cyr et Sainte-Juliette  [Monuments et musées]
-   ✗ Gîte Château de Charmeil  [Monuments et musées]
-   ✓ Chapelle Notre-Dame de la Salette  [Monuments et musées]  ← Wikidata Q60353327 (à 31 m) → image
-   ✓ Palais des Congrès  [Monuments et musées]  ← Wikipédia (fr) « Palais des congrès-opéra de Vichy » → photo principale
-   ✓ Eglise Saint Cosme et Saint Damien  [Monuments et musées]  ← Wikidata Q27312387 (à 10 m) → image
-   ✗ Aire de pique-nique - À l'Abbaye  [Monuments et musées]
-   ✗ Via Allier à vélo - Étape 07 - Puy-Guillaume > Pont-du-Château  [Monuments et musées]
-   ✓ Chapelle des Missionnaires  [Monuments et musées]  ← Wikipédia (fr) « Maison du Missionnaire » → photo principale
-   ✓ Eglise Saint Blaise et Saint Barthélémy  [Monuments et musées]  ← Wikidata Q27313257 (à 5 m) → image
-   ✓ Eglise Saint Hilaire  [Monuments et musées]  ← Wikidata Q27311784 (à 2 m) → image
-   ✗ Château Lafont - 17.5 km  [Monuments et musées]
-   ✗ Circuit VTT - Château Lafont - 17.5 km  [Monuments et musées]
-   ✗ Résidence Le Palais  [Monuments et musées]
-   ✗ Château de Beaupoirier  [Monuments et musées]
-   ✗ Circuit VTT - La chapelle Saint-Procule  [Monuments et musées]
-   ✗ La chapelle Sainte-Procule - 14.5 km  [Monuments et musées]
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00093009 (base Mérimée) → photo libre de Commons
-   ✗ Association des Musées du Bourbonnais  [Monuments et musées]
-   ✗ Studio Château Franc  [Monuments et musées]
-   ✗ Parcours libre des petits ambassadeurs du patrimoine  [Monuments et musées]
-   ✓ Château des Chaussins  [Monuments et musées]  ← Monument historique PA00092966 (base Mérimée) → photo libre de Commons
-   ✗ Le Palais Angkor  [Monuments et musées]
-   ✗ Comptoir Fort Bayard - Le Distillerie de Vichy  [Monuments et musées]
-   ✗ Balade de Châteauroux  [Monuments et musées]
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikidata Q27312794 (à 13 m) → image
-   ✗ Voie verte - La Boucle des Patrimoines  [Monuments et musées]
+Moulins : 50 lieux touristiques avec vraie photo / 73 sans (sur 123)
+   · Places et lieux emblématiques : 2 avec vraie photo / 1 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 11 sans
+   · Monuments et musées : 47 avec vraie photo / 61 sans
+   ✓ place Marx-Dormoy  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97782675 → image
+   ✗ jardin de l'hôtel de Chavagnac  [Nature, parcs et points de vue]
+   ✗ jardin, 22 rue Michel-de-l'Hospital  [Nature, parcs et points de vue]
+   ✗ jardin, 28 rue Michel-de-l'Hospital  [Nature, parcs et points de vue]
+   ✗ jardin, 34 rue de Paris  [Nature, parcs et points de vue]
+   ✗ jardin de l'hôtel Héron  [Nature, parcs et points de vue]
+   ✗ parc de Bellecroix  [Nature, parcs et points de vue]
+   ✗ parc du château de Nomazy  [Nature, parcs et points de vue]
+   ✗ bois de Pommai  [Nature, parcs et points de vue]
+   ✗ forêt du Prieuré  [Nature, parcs et points de vue]
+   ✓ forêt de Moladier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Moladier » → photo principale
+   ✓ Musée de l'illustration jeunesse  [Monuments et musées]  ← Monument historique PA00093205 (base Mérimée) → photo libre de Commons
+   ✓ Office de Tourisme de Moulins et sa région  [Monuments et musées]  ← Catégorie Commons « Office de tourisme de Moulins (Allier) » (commune : Moulins (Allier))
+   ✓ Boutique de l'Office de Tourisme de Moulins et sa région  [Monuments et musées]  ← Catégorie Commons « Office de tourisme de Moulins (Allier) » (commune : Moulins (Allier))
+   ✗ Moulins - Visite avec audioguide  [Monuments et musées]
+   ✗ 50 balades à vélo à Moulins et ses environs  [Monuments et musées]
+   ✓ Musée Anne de Beaujeu  [Monuments et musées]  ← Monument historique PA00093228 (base Mérimée) → photo libre de Commons
+   ✗ Gîte Style Loft - La ferme du Château  [Monuments et musées]
+   ✓ Église Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Paul de Bagneux » → photo principale
+   ✓ Église du Sacré-Coeur  [Monuments et musées]  ← Monument historique PA00093412 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Barthélémy et Saint-Genès  [Monuments et musées]  ← Wikidata Q27312093 (à 7 m) → image
+   ✗ Église Saint-Vincent  [Monuments et musées]
+   ✗ Musée du Bâtiment  [Monuments et musées]
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00093070 (base Mérimée) → photo libre de Commons
+   ✗ Triptyque du Maître de Moulins  [Monuments et musées]
+   ✓ Château de Panloup  [Monuments et musées]  ← Monument historique PA00093378 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale Notre-Dame de l'Annonciation  [Monuments et musées]  ← Monument historique PA00093188 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Moulins » → photo principale
+   ✓ Église Saint-Pourçain  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pourçain de Marigny » → photo principale
+   ✗ Circuit "Les 3 châteaux de Marigny"  [Monuments et musées]
+   ✗ Circuit "Les 7 châteaux du Bocage bourbonnais"  [Monuments et musées]
+   ✓ Musée du Grand site clunisien de Souvigny  [Monuments et musées]  ← Catégorie Commons « Souvigny priory church (organ) »
+   ✓ Église prieurale Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikidata Q27313775 (à 73 m) → image
+   ✓ Église Saint-Genès  [Monuments et musées]  ← Catégorie Commons « Église Saint-Genest d'Aubigny » (fichier au nom du lieu)
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Monument historique PA00093196 (base Mérimée) → photo libre de Commons
+   ✗ Golf de Moulins Les Avenelles  [Monuments et musées]
+   ✓ Musée de la Visitation  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Visitation de Moulins » → photo principale
+   ✓ Église Saint-Nizier  [Monuments et musées]  ← Wikidata Q27312142 (à 6 m) → image
+   ✗ Aéroclub de Moulins  [Monuments et musées]
+   ✓ Église Saint-Roch  [Monuments et musées]  ← Wikidata Q27312785 (à 6 m) → image
+   ✓ Église Sainte-Marthe  [Monuments et musées]  ← Monument historique PA00093318 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← Wikidata Q27312054 (à 10 m) → image
+   ✗ Église Saint-Marcel  [Monuments et musées]
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00092995 (base Mérimée) → photo libre de Commons
+   ✗ Église Saint-Georges  [Monuments et musées]
+   ✓ Église Notre-Dame  [Monuments et musées]  ← Wikidata Q27314183 (à 1 m) → image
+   ✓ Église Saint-Julien  [Monuments et musées]  ← Wikidata Q27313218 (à 55 m) → image
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Besson » → photo principale
+   ✓ Église Saint-Denis  [Monuments et musées]  ← Monument historique PA00093059 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Laurent  [Monuments et musées]  ← Wikidata Q27313492 (à 5 m) → image
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Montilly » → photo principale
+   ✓ Église Notre-Dame de la Salette  [Monuments et musées]  ← Catégorie Commons « Avermes » (fichier au nom du lieu)
+   ✓ Église Sainte-Jeanne d'Arc  [Monuments et musées]  ← Wikidata Q27314369 (à 52 m) → image
+   ✗ Cinéma CGR Moulins  [Monuments et musées]
+   ✓ Église du Sacré-Coeur  [Monuments et musées]  ← Monument historique PA00093412 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikidata Q27313818 (à 10 m) → image
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Trévol » → photo principale
+   ✓ Église Saint-Sulpice  [Monuments et musées]  ← Wikidata Q27311977 (à 8 m) → image
+   ✓ Château d'Avrilly  [Monuments et musées]  ← Catégorie Commons « Château d'Avrilly » (commune : Trévol)
+   ✓ Église Sainte Anne  [Monuments et musées]  ← Wikidata Q27312381 (à 39 m) → image
+   ✓ Église Saint-Julien  [Monuments et musées]  ← Catégorie Commons « Église Saint-Julien de Dornes » (commune : Dornes)
+   ✗ Étangs et châteaux en Sologne bourbonnaise  [Monuments et musées]
+   ✓ Château de Chaugy  [Monuments et musées]  ← Catégorie Commons « Château de Chaugy » (commune : Bessay-sur-Allier)
+   ✗ Châteaux et belles demeures en Sologne bourbonnaise  [Monuments et musées]
+   ✗ Balade du château de Pannessière  [Monuments et musées]
+   ✗ Circuit "Châteaux en bord de Canal"  [Monuments et musées]
+   ✗ Balade du château d'Embourg  [Monuments et musées]
+   ✗ La faïence de Moulins  [Monuments et musées]
+   ✓ Le Château du Riau  [Monuments et musées]  ← Wikipédia (fr) « Château du Riau » → photo principale
+   ✗ Le Moulin Bouquet  [Monuments et musées]
+   ✗ Circuit "Le manoir de Boudemange"  [Monuments et musées]
+   ✗ Circuit "Le château de Givry"  [Monuments et musées]
+   ✗ Forêts et châteaux au sud de la Sologne bourbonnaise  [Monuments et musées]
+   ✗ Circuit "Les châteaux de Sologne Bourbonnaise"  [Monuments et musées]
+   ✗ Balade du château de Chaugy  [Monuments et musées]
+   ✗ Entre églises et bocage  [Monuments et musées]
+   ✗ Forêts et châteaux au nord de la Sologne bourbonnaise  [Monuments et musées]
+   ✗ Circuit "Châteaux et belles demeures en forêt de Munet"  [Nature, parcs et points de vue]
+   ✓ Balade du château des Vieux Melays  [Monuments et musées]  ← Wikipédia (fr) « Château du Vieux-Melay » → photo principale
+   ✗ De la cathédrale à la prieurale  [Monuments et musées]
+   ✗ Balade au milieu des vignes et des châteaux  [Monuments et musées]
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q27312604 (à 1 m) → image
+   ✓ Mairie de La Chapelles-aux-Chasses  [Places et lieux emblématiques]  ← Wikidata Q119313277 (à 14 m) → image
+   ✗ Château de Beaumont  [Monuments et musées]
+   ✗ Mairie de Moulins  [Places et lieux emblématiques]
+   ✓ Château de Pomay  [Monuments et musées]  ← Wikipédia (fr) « Château de Pomay » → photo principale
+   ✗ Moulins Communauté  [Monuments et musées]
+   ✗ L'Orangerie du Château d'Origny  [Monuments et musées]
+   ✗ Espace bien-être du château d'Origny  [Monuments et musées]
+   ✗ Château d'Origny Neuvy  [Monuments et musées]
+   ✓ Théâtre municipal  [Monuments et musées]  ← Wikidata Q46700361 (à 22 m) → image
+   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikidata Q27312684 (à 9 m) → image
+   ✓ Butte de l'église Saint-Laurent  [Monuments et musées]  ← Monument historique PA00093050 (base Mérimée) → photo libre de Commons
+   ✓ Château de l'Écluse  [Monuments et musées]  ← Catégorie Commons « Buildings in Neuilly-le-Réal » (fichier au nom du lieu)
+   ✗ PR 18 : Tour des châteaux  [Monuments et musées]
+   ✗ PR 3 : Circuit des vignes et châteaux  [Monuments et musées]
+   ✗ Boutique Arts Créateurs & Co Solidaires - Moulins  [Monuments et musées]
+   ✗ PR 32 : Château de Pannessière  [Monuments et musées]
+   ✗ Aux portes de Moulins  [Monuments et musées]
+   ✗ Borne de recharge électrique (voiture) - Moulins  [Monuments et musées]
+   ✗ Borne de recharge électrique (voiture) - Moulins  [Monuments et musées]
+   ✗ Parcours rando-fishing entre Moulins et Bressolles  [Monuments et musées]
+   ✗ Borne de recharge électrique (voiture) - Moulins  [Monuments et musées]
+   ✗ Château d'Embourg - La Ferme  [Monuments et musées]
+   ✗ Château d'Embourg - Le grand gîte  [Monuments et musées]
+   ✗ Château d'Embourg - Le château  [Monuments et musées]
+   ✗ Château d'Embourg - Maison 2  [Monuments et musées]
+   ✗ Château d'Embourg - Maison 5  [Monuments et musées]
+   ✗ Château d'Embourg - Maison 3  [Monuments et musées]
+   ✗ Château d'Embourg - Maison 4  [Monuments et musées]
+   ✗ Château d'Embourg - Maison 1  [Monuments et musées]
+   ✗ Château d'Embourg - Salle de réception  [Monuments et musées]
+   ✗ Borne de recharge électrique (voiture) - Moulins  [Monuments et musées]
+   ✗ Borne de recharge électrique (voiture) - Moulins  [Monuments et musées]
+   ✗ Borne de recharge électrique (voiture) - Moulins  [Monuments et musées]
+   ✗ Aux Fins Palais - Geoffroy Traiteur  [Monuments et musées]
+   ✗ Moulins, capitale des Bourbons et son triptyque  [Monuments et musées]
+   ✗ Auvergne Rhône Alpes Entreprises - Antenne de Moulins  [Monuments et musées]
+   ✗ Gare SNCF de Moulins  [Monuments et musées]
+   ✗ Château de Chavannes  [Monuments et musées]
+   ✗ Circuit "Patrimoine et forêt en Bocage Bourbonnais"  [Nature, parcs et points de vue]
+   ✗ Circuit "Les châteaux de Moladier"  [Monuments et musées]
+   ✓ Centre National du Costume de Scène  [Monuments et musées]  ← Wikipédia (fr) « Centre national du costume et de la scène » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 22.9 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    626 req · 0.2 s · max 2.6 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     263 req · 0.2 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   datatourisme 63 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        76 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 20.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       25 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   15 req · 12.3 s · max 60.0 s · 0 délais · 1 erreurs · 3 évitées
+   commons    621 req · 0.2 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     207 req · 0.3 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   datatourisme 70 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        55 req · 0.6 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -204,6 +167,7 @@ Avancement (toutes les villes déjà passées) :
    Beaune : 69 lieux avec vraie photo (mise à jour 2026-12-15)
    Cahors : 84 lieux avec vraie photo (mise à jour 2026-12-15)
    Vichy : 84 lieux avec vraie photo (mise à jour 2026-12-15)
+   Moulins : 50 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
