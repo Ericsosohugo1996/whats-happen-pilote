@@ -1,80 +1,92 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 16:23 UTC
-Ce passage : 45 avec vraie photo / 16 sans (sur 61)
+Photos vérifiées des lieux touristiques — 2026-12-15 16:26 UTC
+Ce passage : 50 avec vraie photo / 20 sans (sur 70)
 
-Guéret : 45 lieux touristiques avec vraie photo / 16 sans (sur 61)
-   · Nature, parcs et points de vue : 3 avec vraie photo / 3 sans
-   · Monuments et musées : 42 avec vraie photo / 12 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   ✓ Jardin de Val Maubrune  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q105763234 → image
-   ✗ bois de la Ville (lasang sa Pransiya, Limousin)  [Nature, parcs et points de vue]
-   ✓ forêt de Chabrières  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Chabrières » → photo principale
-   ✗ Le Moulin des Myrtilles  [Monuments et musées]
-   ✓ Église romane Saint Sylvain Ahun  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sylvain d'Ahun » → photo principale
-   ✓ Chambres d'hôtes de la Chapelle St Martial  [Monuments et musées]  ← Wikidata Q110336367 (à 110 m) → image
-   ✓ Église abbatiale de Moutier d'Ahun  [Monuments et musées]  ← Wikidata Q41748991 (à 14 m) → image
-   ✗ Le Moulin  [Monuments et musées]
-   ✓ Le Moulin de Chibert  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Chibert » à 0 m (OT Grand Guéret)
-   ✓ Eglise de Guéret  [Monuments et musées]  ← Wikidata Q29014673 (à 23 m) → image
-   ✗ Musée de la Résistance  [Monuments et musées]
-   ✓ Eglise de Saint Léger le Guérétois  [Monuments et musées]  ← Wikipédia (fr) « Saint-Léger-le-Guérétois » → photo principale
-   ✓ Eglise de Glénic  [Monuments et musées]  ← Wikipédia (fr) « Église de la Nativité-de-la-Vierge de Glénic » → photo principale
-   ✓ Eglise de Saint Sulpice le Guérétois  [Monuments et musées]  ← Wikidata Q136077545 (à 8 m) → image
-   ✓ Eglise de Bussière-Dunoise  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Bussière-Dunoise » à 0 m (OT Grand Guéret)
-   ✓ Eglise de Saint Silvain Montaigut  [Monuments et musées]  ← Wikidata Q22951443 (à 11 m) → image
-   ✓ point de vue de Peume  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « point de vue de Peume » à 0 m (Portes de la Creuse en Marche)
-   ✓ Eglise de Saint Vaury  [Monuments et musées]  ← Wikipédia (fr) « Saint-Vaury » → photo principale
-   ✓ Eglise de Saint Laurent  [Monuments et musées]  ← Wikidata Q136075363 (à 5 m) → image
-   ✗ Le Scénovision® de Bénévent l'Abbaye  [Monuments et musées]
-   ✓ Eglise Saint Blaise Pontarion  [Monuments et musées]  ← Monument historique PA00100133 (base Mérimée) → photo libre de Commons
-   ✓ Le Château de Sainte-Feyre  [Monuments et musées]  ← Wikidata Q22951411 (à 10 m) → image
-   ✓ Eglise de La Chapelle Taillefert  [Monuments et musées]  ← Wikipédia (fr) « La Chapelle-Taillefert » → photo principale
-   ✓ Eglise de Saint Fiel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Fidèle de Saint-Fiel » → photo principale
-   ✓ Eglise de la Décollation de Saint Jean Baptiste  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de la Décollation de Saint Jean Baptiste » à 0 m (OT Monts et Rivières Ouest Creuse)
-   ✓ Eglise de Sainte Feyre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Symphorien de Sainte-Feyre » → photo principale
-   ✗ Eglise Saint Michel Archange  [Monuments et musées]
-   ✓ Eglise de Montaigut Le Blanc  [Monuments et musées]  ← Wikipédia (fr) « Montaigut-le-Blanc (Creuse) » → photo principale
-   ✓ Eglise de Bénévent l'Abbaye  [Monuments et musées]  ← Wikidata Q136045211 (à 39 m) → image
-   ✓ Eglise de Gartempe  [Monuments et musées]  ← Wikipédia (fr) « Gartempe (Creuse) » → photo principale
-   ✓ Eglise de La Brionne  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de La Brionne » à 0 m (OT Grand Guéret)
-   ✗ Aire de pique nique place de l'église  [Places et lieux emblématiques]
-   ✓ Eglise de La Saunière  [Monuments et musées]  ← Wikipédia (fr) « La Saunière » → photo principale
-   ✓ Eglise de Saint Victor en Marche  [Monuments et musées]  ← Wikidata Q22951445 (à 15 m) → image
-   ✗ Eglise Saint Julien  [Monuments et musées]
-   ✓ Eglise Saint Priest  [Monuments et musées]  ← Catégorie Commons « Cimetière de Saint-Priest-la-Plaine » (commune : Saint-Priest-la-Plaine)
-   ✗ Point de vue remarquable du rateau  [Nature, parcs et points de vue]
-   ✗ Centre spirituel Notre Dame du Moulin  [Monuments et musées]
-   ✗ Gite du moulin de Lavaugarde  [Monuments et musées]
-   ✓ Orgue de Bénévent l'Abbaye  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Barthélémy de Bénévent-l'Abbaye » → photo principale
-   ✗ Musée à l'Air Libre Roland Vincent  [Monuments et musées]
-   ✗ Boulangerie Au Plaisir du Palais  [Monuments et musées]
-   ✓ Aire de pique nique chapelle de Busseau-Sur-Creuse  [Monuments et musées]  ← Wikipédia (fr) « Gare de Busseau-sur-Creuse » → photo principale
-   ✓ L'aqueduc du Château  [Monuments et musées]  ← DATAtourisme : fiche « L'aqueduc du Château » à 0 m (OT Grand Guéret)
-   ✓ Eglise Sainte Blaise  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte Blaise » à 0 m (OT Monts et Rivières Ouest Creuse)
-   ✗ Eglise Notre Dame  [Monuments et musées]
-   ✓ église de Saint-Martin de Tours  [Monuments et musées]  ← DATAtourisme : fiche « église de Saint-Martin de Tours » à 0 m (Portes de la Creuse en Marche)
-   ✓ Eglise St Pierre - Roches  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Roches » → photo principale
-   ✓ Chapelle du Mas Saint Jean - Saint Sulpice le Dunois  [Monuments et musées]  ← Catégorie Commons « Maps of Saint-Sulpice-le-Dunois » (commune : Saint-Sulpice-le-Dunois)
-   ✓ Eglise Saint Sulpice -Saint Sulpice le Dunois  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sulpice de Saint-Sulpice-le-Dunois » → photo principale
-   ✗ Château Migout  [Monuments et musées]
-   ✓ Eglise Saint Pierre Es Liens - La Celle Dunoise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-ès-Liens de La Celle-Dunoise » → photo principale
-   ✓ Eglise St Thomas de Canterbery Sous Parsat  [Monuments et musées]  ← DATAtourisme : fiche « Eglise St Thomas de Canterbery Sous Parsat » à 0 m (OT Creuse Sud Ouest)
-   ✓ Eglise Saint Sylvain - Bonnat  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sylvain de Bonnat » → photo principale
-   ✓ Eglise du Bourg d'Hem  [Monuments et musées]  ← Wikidata Q38650326 (à 3 m) → image
-   ✓ Eglise Saint Martial  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martial d'Augères » (commune : Augères)
-   ✓ L’Église Saint-Pierre-ès-Liens du XIIe siècle  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-ès-Liens de Châtelus-Malvaleix » → photo principale
-   ✗ Point de vue de la Garenne  [Nature, parcs et points de vue]
-   ✓ Eglise Saint Sébastien Maisonnisses  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Sébastien Maisonnisses » à 0 m (OT Creuse Sud Ouest)
-   ✓ Église Saint Blaise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Blaise de Chamberaud » → photo principale
-   ✓ Château de Montaigut-Le-Blanc  [Monuments et musées]  ← Wikipédia (fr) « Montaigut-le-Blanc (Creuse) » → photo principale
+Sète : 50 lieux touristiques avec vraie photo / 20 sans (sur 70)
+   · Plages et baignade : 3 avec vraie photo / 1 sans
+   · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Monuments et musées : 40 avec vraie photo / 18 sans
+   ✓ crique de la Nau  [Plages et baignade]  ← OpenStreetMap → Wikidata Q140959545 → image
+   ✓ crique de l'Anau  [Plages et baignade]  ← OpenStreetMap → Wikidata Q80178105 → image
+   ✓ crique de la Vigie  [Plages et baignade]  ← OpenStreetMap → Wikidata Q140959606 → image
+   ✗ plage des Quilles  [Plages et baignade]
+   ✓ étang de Thau  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q288968 → image
+   ✓ étang d'Ingril  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Étang d'Ingril » → photo principale
+   ✓ port de Sète  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de commerce de Sète » → photo principale
+   ✓ phare du Môle Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Phare Saint-Louis » → photo principale
+   ✓ phare du Mont-Saint-Clair  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du Mont-Saint-Clair » → photo principale
+   ✓ jardin du Château d'eau  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q104658109 → image
+   ✓ fontaine du Pouffre  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Pouffre » → photo principale
+   ✓ Neptune (Sète)  [Monuments et musées]  ← Wikidata Q106936236 (à 0 m) → image
+   ✓ Musée Paul Valéry  [Monuments et musées]  ← Catégorie Commons « Musée Paul Valéry »
+   ✓ Musée de l'Étang de Thau – Louis Higounet  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « MUSÉE DE L'ÉTANG DE THAU – LOUIS HIGOUNET » à 0 m (34 - Office de Tourisme Archipel de Thau)
+   ✓ Musée de Site Gallo-Romain Villa-Loupian  [Monuments et musées]  ← Wikipédia (fr) « Villa gallo-romaine de Loupian » → photo principale
+   ✗ Domaine Viticole de l’Abbaye de Valmagne  [Monuments et musées]
+   ✓ Abbaye Sainte-Marie de Valmagne  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
+   ✗ Location de Salles de l'Abbaye de Valmagne  [Monuments et musées]
+   ✓ Château de Stony  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE STONY » à 0 m (34 - Office de Tourisme Archipel de Thau)
+   ✗ Chateau de la Peyrade  [Monuments et musées]
+   ✓ Phare Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Phare Saint-Louis » → photo principale
+   ✗ Moulin de la Dentelle  [Monuments et musées]
+   ✓ Musée International des Arts Modestes (Miam)  [Monuments et musées]  ← Wikipédia (fr) « Musée international des arts modestes » → photo principale
+   ✗ Aufort Pascale et Lozé Claire  [Monuments et musées]
+   ✗ Le Belvedere  [Nature, parcs et points de vue]
+   ✓ Musée de l'Éphèbe et d'Archéologie sous-Marine  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Éphèbe » → photo principale
+   ✓ Château de Pinet - Gaujal de Saint Bon  [Monuments et musées]  ← Wikidata Q41764731 (à 91 m) → image
+   ✓ Abbaye Saint-Félix-de-Montceau  [Monuments et musées]  ← DATAtourisme : fiche « ABBAYE SAINT-FÉLIX-DE-MONTCEAU » à 0 m (34 - Office de Tourisme Archipel de Thau)
+   ✓ Musée de la Mer  [Monuments et musées]  ← Catégorie Commons « Musée de la Mer, Sète »
+   ✗ Théâtre de la Mer | Jean-Vilar  [Monuments et musées]
+   ✗ Théâtre de la Mer | Jean-Vilar  [Monuments et musées]
+   ✗ Musée à Ciel Ouvert (Maco)  [Monuments et musées]
+   ✗ Théâtre de Poche  [Monuments et musées]
+   ✓ Chapelle Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Montbazin » → photo principale
+   ✗ Théâtre Molière, Scène Nationale Archipel de Thau  [Monuments et musées]
+   ✓ Le Théâtre Molière, Joyau à l'Italienne  [Monuments et musées]  ← Monument historique PA34000043 (base Mérimée) → photo libre de Commons
+   ✗ Chapelle du Quartier Haut  [Monuments et musées]
+   ✓ Église Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Paul de Frontignan » → photo principale
+   ✓ Musee des Dinosaures  [Monuments et musées]  ← Wikidata Q107363897 (à 102 m) → image
+   ✓ Vestiges de la Basilique Gallo-Romaine  [Monuments et musées]  ← Monument historique PA00103367 (base Mérimée) → photo libre de Commons
+   ✓ Église Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q38388990 (à 15 m) → image
+   ✗ Atelier Galerie d'Art Laydev et d'Artisanat Univerrecréations  [Monuments et musées]
+   ✓ Chapelle des Pénitents  [Monuments et musées]  ← Wikidata Q54556607 (à 17 m) → image
+   ✓ Église Paléochrétienne  [Monuments et musées]  ← Wikimedia Commons (photo à 43 m, nom vérifié)
+   ✓ Église Saint-Hippolyte  [Monuments et musées]  ← DATAtourisme : fiche « ÉGLISE SAINT-HIPPOLYTE » à 0 m (34 - Office de Tourisme Archipel de Thau)
+   ✓ Église Sainte-Cécile  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Cécile de Loupian » → photo principale
+   ✓ Château de la Garenne  [Monuments et musées]  ← Catégorie Commons « Château de la Garenne (Poussan) » (commune : Poussan)
+   ✓ Ancienne Église Saint-Geniès  [Monuments et musées]  ← Wikidata Q38585355 (à 5 m) → image
+   ✓ Château et Espace des Colonnades  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU ET ESPACE DES COLONNADES » à 0 m (34 - Office de Tourisme Archipel de Thau)
+   ✓ Église Saint-Jacques le Majeur  [Monuments et musées]  ← Wikidata Q38619279 (à 3 m) → image
+   ✓ Château de Girard  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE GIRARD » à 0 m (34 - Office de Tourisme Archipel de Thau)
+   ✗ Tunoscope, Musée du Thon Rouge  [Monuments et musées]
+   ✓ Palais des Congrès Cap d'Agde Méditerranée  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Palais des congrès du Cap d'Agde » → photo principale
+   ✗ Le Semaphore de Fort Richelieu  [Monuments et musées]
+   ✓ Phare Saint-Clair  [Monuments et musées]  ← Wikipédia (fr) « Phare du Mont-Saint-Clair » → photo principale
+   ✓ Église Sainte-Léocadie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Léocadie de Vic-la-Gardiole » → photo principale
+   ✓ Chapelle Saint-Hippolyte  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Hippolyte de Loupian » → photo principale
+   ✓ Theatre de Verdure  [Monuments et musées]  ← Wikidata Q101064179 (à 13 m) → image
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41764744 (à 10 m) → image
+   ✓ Château de la Garenne  [Monuments et musées]  ← Wikidata Q22954083 (à 44 m) → image
+   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← Wikidata Q60341467 (à 6 m) → image
+   ✗ Moulin de Juffet  [Monuments et musées]
+   ✓ Château Montlaur  [Monuments et musées]  ← Wikidata Q22976755 (à 6 m) → image
+   ✓ Église Saint-Maurice  [Monuments et musées]  ← Wikidata Q41764641 (à 11 m) → image
+   ✓ Château Malbois  [Monuments et musées]  ← Catégorie Commons « Château de Malbois de Poussan » (commune : Poussan)
+   ✗ Theatre Henri Maurin  [Monuments et musées]
+   ✗ Château Saint Martin de la Garrigue  [Monuments et musées]
+   ✓ Église Saint-Hilaire  [Monuments et musées]  ← Wikidata Q29511082 (à 11 m) → image
+   ✓ Chapelle des Pénitents  [Monuments et musées]  ← Wikidata Q60341452 (à 1 m) → image
+   ✗ Église Saint-Vincent de Jonquières  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 35.9 s · max 35.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        1 req · 0.6 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   commons    6 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     4 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   sparql     122 req · 1.1 s · max 10.0 s · 3 délais · 2 erreurs · 0 évitées
+   commons    205 req · 0.3 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
+   pop        43 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 17.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 30 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       20 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.3 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -160,6 +172,7 @@ Avancement (toutes les villes déjà passées) :
    Le Puy-en-Velay : 41 lieux avec vraie photo (mise à jour 2026-12-15)
    Montauban : 28 lieux avec vraie photo (mise à jour 2026-12-15)
    Guéret : 45 lieux avec vraie photo (mise à jour 2026-12-15)
+   Sète : 50 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

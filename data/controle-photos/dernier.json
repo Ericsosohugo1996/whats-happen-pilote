@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T16:24:54.704Z",
+ "genere": "2026-12-15T16:36:56.326Z",
  "ok": true,
  "total": {
-  "lieux": 13681,
+  "lieux": 13693,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9952,
+  "dessin": 9964,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3039,23 +3039,33 @@
   },
   "sete": {
    "nom": "Sète",
-   "lieux": 58,
-   "aControler": 0,
+   "lieux": 70,
+   "aControler": 50,
    "vraiePhoto": 23,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 23,
-   "dessin": 35,
+   "dessin": 47,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 55,
+     "lieux": 58,
      "vraiePhoto": 22,
-     "dessin": 33
+     "dessin": 36
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 7,
      "vraiePhoto": 1,
-     "dessin": 2
+     "dessin": 6
+    },
+    "Plages et baignade": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
     }
    }
   },
