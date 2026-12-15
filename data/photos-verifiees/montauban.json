@@ -488,7 +488,8 @@
   "osm-place-node-12927350999": "2026-12-15",
   "osm-place-node-12928834263": "2026-12-15",
   "osm-place-way-66395453": "2026-12-15",
-  "osm-place-way-127858608": "2026-12-15"
+  "osm-place-way-127858608": "2026-12-15",
+  "osm-place-way-109447173": "2026-12-15"
  },
  "douteux": {
   "osm-place-way-127809264": {
@@ -558,9 +559,7 @@
    "lng": 1.421607
   }
  },
- "essais": {
-  "osm-place-way-109447173": 2
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
