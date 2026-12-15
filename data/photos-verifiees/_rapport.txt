@@ -1,23 +1,23 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 06:15 UTC
-Ce passage : 76 avec vraie photo / 23 sans (sur 99)
+Photos vérifiées des lieux touristiques — 2026-12-15 06:30 UTC
+Ce passage : 79 avec vraie photo / 20 sans (sur 99)
 
-Tulle : 76 lieux touristiques avec vraie photo / 23 sans (sur 99)
+Tulle : 79 lieux touristiques avec vraie photo / 20 sans (sur 99) · 2 photo(s) en double retirée(s)
    · Nature, parcs et points de vue : 9 avec vraie photo / 4 sans
-   · Monuments et musées : 67 avec vraie photo / 19 sans
+   · Monuments et musées : 70 avec vraie photo / 16 sans
    ✓ cascades de Gimel  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cascades de Gimel » → photo principale
    ✓ viaduc du Chadon  [Monuments et musées]  ← Wikipédia (fr) « Viaduc du Chadon » → photo principale
    ✗ fontaine monumentale à Naves  [Monuments et musées]
-   ✗ fontaine de Naves  [Monuments et musées]
+   ✓ fontaine de Naves  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22951067 → image
    ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00099706 (base Mérimée) → photo libre de Commons
    ✓ Cité de l'Accordéon et des Patrimoines  [Monuments et musées]  ← DATAtourisme : fiche « Cité de l'Accordéon et des Patrimoines » à 0 m (Corrèze Tourisme)
    ✓ Eglise Abbatiale  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Abbatiale » à 0 m (Corrèze Tourisme)
    ✓ Eglise Abbatiale  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Abbatiale » à 0 m (Corrèze Tourisme)
    ✗ La Ferme de Brossard - Ecomusée de la Châtaigne et de la Vannerie  [Monuments et musées]
-   ✓ Église Saint-Côme et Saint-Damien  [Monuments et musées]  ← Catégorie Commons « Église Saint-Côme-et-Saint-Damien de Chamboulive » (commune : Chamboulive)
+   ✓ Église Saint-Côme et Saint-Damien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Côme-et-Saint-Damien de Chamboulive » → photo principale
    ✓ Château de Sédières  [Monuments et musées]  ← Wikipédia (fr) « Château de Sédières » → photo principale
    ✓ Retable de l'église Saint-Pierre ès liens  [Monuments et musées]  ← Monument historique PA00099813 (base Mérimée) → photo libre de Commons
    ✗ Cathédrale Notre-Dame  [Monuments et musées]
-   ✗ La Ferme de la Chapelle Saint Jean  [Monuments et musées]
+   ✓ La Ferme de la Chapelle Saint Jean  [Monuments et musées]  ← DATAtourisme : fiche « La Ferme de la Chapelle Saint Jean » à 0 m (Corrèze Tourisme)
    ✓ Moulin L'Official  [Monuments et musées]  ← DATAtourisme : fiche « Moulin L'Official » à 0 m (Corrèze Tourisme)
    ✓ Gîte Les Vignes - Domaine la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Les Vignes - Domaine la Chapelle en Corrèze » à 0 m (Corrèze Tourisme)
    ✓ Studio Les Collines - Domaine de la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Studio Les Collines - Domaine de la Chapelle en Corrèze » à 0 m (Corrèze Tourisme)
@@ -55,7 +55,7 @@ Tulle : 76 lieux touristiques avec vraie photo / 23 sans (sur 99)
    ✓ Pisciculture du Moulin de Lagier  [Monuments et musées]  ← DATAtourisme : fiche « Pisciculture du Moulin de Lagier » à 0 m (Corrèze Tourisme)
    ✗ Point de vue sur Tulle  [Nature, parcs et points de vue]
    ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikidata Q41747519 (à 6 m) → image
-   ✗ Eglise Notre Dame de Seilhac  [Monuments et musées]
+   ✓ Eglise Notre Dame de Seilhac  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Seilhac » → photo principale
    ✓ Orangerie et Parc du Château  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Orangerie et Parc du Château » à 0 m (Office de Tourisme des Contrées Vertes)
    ✓ Eglise Saint Martial  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Martial » à 0 m (Office de Tourisme des Contrées Vertes)
    ✓ Retable de l'église Saint Martial  [Monuments et musées]  ← Monument historique PA00099749 (base Mérimée) → photo libre de Commons
@@ -65,7 +65,7 @@ Tulle : 76 lieux touristiques avec vraie photo / 23 sans (sur 99)
    ✓ Second Retable (Eglise St Pierre)  [Monuments et musées]  ← DATAtourisme : fiche « Second Retable (Eglise St Pierre) » à 0 m (Office de Tourisme des Contrées Vertes)
    ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00099774 (base Mérimée) → photo libre de Commons
    ✓ Retable en bois sculpté du XVII°s (Eglise St Pierre)  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Second Retable (Eglise St Pierre) » à 0 m (Office de Tourisme des Contrées Vertes)
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique PA00099912 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint Martin  [Monuments et musées]
    ✓ Retable de l'église St Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Retable de l'église St Laurent » à 0 m (Office de Tourisme des Contrées Vertes)
    ✓ Tabernacle à ailes de l'église Saint Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Tabernacle à ailes du XVII°s (Eglise St Pierre) » à 0 m (Office de tourisme Ventadour Egletons Monédières)
    ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikidata Q38662975 (à 10 m) → image
@@ -79,7 +79,7 @@ Tulle : 76 lieux touristiques avec vraie photo / 23 sans (sur 99)
    ✗ Eglise romane fortifiée du 13 ème siècle  [Monuments et musées]
    ✓ Eglise Saint-Pardoux  [Monuments et musées]  ← Wikidata Q132774486 (à 3 m) → image
    ✓ Chapelle Saint Étienne de Braguse  [Monuments et musées]  ← Wikidata Q22951036 (à 10 m) → image
-   ✗ Ruines du château de la Roche Haute  [Monuments et musées]
+   ✓ Ruines du château de la Roche Haute  [Monuments et musées]  ← DATAtourisme : fiche « Ruines du château de la Roche Haute » à 0 m (Office de Tourisme des Contrées Vertes)
    ✓ Point de vue du Chadon  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue du Chadon » à 0 m (Office de Tourisme des Contrées Vertes)
    ✗ Eglise romane du 12 ème siècle  [Monuments et musées]
    ✗ Eglise Saint Laurent  [Monuments et musées]
@@ -106,13 +106,12 @@ Tulle : 76 lieux touristiques avec vraie photo / 23 sans (sur 99)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     149 req · 1.6 s · max 10.0 s · 9 délais · 3 erreurs · 0 évitées
-   overpass   11 req · 16.7 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    195 req · 0.5 s · max 2.9 s · 0 délais · 0 erreurs · 0 évitées
-   pop        65 req · 0.5 s · max 5.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 59 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 19.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 8.7 s · max 49.4 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     11 req · 1.0 s · max 6.6 s · 0 délais · 0 erreurs · 0 évitées
+   commons    19 req · 0.3 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 8 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        3 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -156,7 +155,7 @@ Avancement (toutes les villes déjà passées) :
    Rodez : 87 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 78 lieux avec vraie photo (mise à jour 2026-12-15)
    Bayonne : 115 lieux avec vraie photo (mise à jour 2026-12-15)
-   Tulle : 76 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Tulle : 79 lieux avec vraie photo (mise à jour 2026-12-15)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)

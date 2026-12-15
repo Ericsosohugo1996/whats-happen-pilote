@@ -98,20 +98,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-a2ebd96f-1972-3bf2-8291-a6929a56ee00": {
-   "file": "Eglise de Chamboulive.JPG",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Eglise_de_Chamboulive.JPG/960px-Eglise_de_Chamboulive.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Eglise_de_Chamboulive.JPG",
-   "auteur": "Babsy",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Église Saint-Côme-et-Saint-Damien de Chamboulive » (commune : Chamboulive)",
-   "titre": "Église Saint-Côme et Saint-Damien",
-   "lat": 45.432115,
-   "lng": 1.703932,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-eef9feca-a891-3627-b556-949d4bd67602": {
    "file": "Sedieres castle 01.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Sedieres_castle_01.jpg/960px-Sedieres_castle_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -749,21 +735,6 @@
    "vu": "2026-12-15",
    "groupe": "Nature, parcs et points de vue"
   },
-  "dt-place-301aa8cd-23c7-3a97-9dd5-d19c12db68a5": {
-   "file": "Cathédrale Saint-Martin, actuellement Notre-Dame - Cloître - Vue intérieure d'une galerie - Tulle - Médiathèque de l'architecture et du patrimoine - APMH00033309.jpg",
-   "u": "https://upload.wikimedia.org/wikipedia/commons/9/91/Cath%C3%A9drale_Saint-Martin%2C_actuellement_Notre-Dame_-_Clo%C3%AEtre_-_Vue_int%C3%A9rieure_d%27une_galerie_-_Tulle_-_M%C3%A9diath%C3%A8que_de_l%27architecture_et_du_patrimoine_-_APMH00033309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Saint-Martin,_actuellement_Notre-Dame_-_Clo%C3%AEtre_-_Vue_int%C3%A9rieure_d%27une_galerie_-_Tulle_-_M%C3%A9diath%C3%A8que_de_l%27architecture_et_du_patrimoine_-_APMH00033309.jpg",
-   "auteur": "Camille Enlart",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Monument historique PA00099912 (base Mérimée) → photo libre de Commons",
-   "merimee": "PA00099912",
-   "titre": "Eglise Saint Martin",
-   "lat": 45.359223,
-   "lng": 1.887276,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-b9a5e828-d247-3663-92e8-644d7ba506cf": {
    "u": "https://cdt47.media.tourinsoft.eu/upload/200001306-4.jpg",
    "page": "https://data.datatourisme.fr/23/b9a5e828-d247-3663-92e8-644d7ba506cf",
@@ -1020,20 +991,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-3bae8382-4d01-356b-a105-55dcab90a48f": {
-   "file": "Serilhac - Eglise 07-1997.jpg",
-   "u": "https://upload.wikimedia.org/wikipedia/commons/6/64/Serilhac_-_Eglise_07-1997.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Serilhac_-_Eglise_07-1997.jpg",
-   "auteur": "William Jexpire",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-   "how": "Catégorie Commons « Église Saint-Nicolas de Sérilhac » (commune : Sérilhac)",
-   "titre": "Eglise Saint Nicolas",
-   "lat": 45.0936111,
-   "lng": 1.73527777,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-a97682f3-656d-334a-97ee-c58a33b0fafa": {
    "u": "https://cdt47.media.tourinsoft.eu/upload/200000346-4.jpg",
    "page": "https://data.datatourisme.fr/23/a97682f3-656d-334a-97ee-c58a33b0fafa",
@@ -1210,6 +1167,103 @@
    "lng": 1.64655184,
    "vu": "2026-12-15",
    "groupe": "Nature, parcs et points de vue"
+  },
+  "ess-wd-Q22951067": {
+   "file": "Naves 19 - Fontaine 02.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Naves_19_-_Fontaine_02.JPG/960px-Naves_19_-_Fontaine_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Naves_19_-_Fontaine_02.JPG",
+   "auteur": "Pymouss",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "OpenStreetMap → Wikidata Q22951067 → image",
+   "wikidata": "Q22951067",
+   "d": 0,
+   "merimee": "PA00099814",
+   "titre": "fontaine de Naves",
+   "lat": 45.3131,
+   "lng": 1.7669,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-a2ebd96f-1972-3bf2-8291-a6929a56ee00": {
+   "file": "Eglise de Chamboulive.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Eglise_de_Chamboulive.JPG/960px-Eglise_de_Chamboulive.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_de_Chamboulive.JPG",
+   "auteur": "Babsy",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Wikipédia (fr) « Église Saint-Côme-et-Saint-Damien de Chamboulive » → photo principale",
+   "wikidata": "Q3581305",
+   "d": 34,
+   "merimee": "PA00099705",
+   "titre": "Église Saint-Côme et Saint-Damien",
+   "lat": 45.432115,
+   "lng": 1.703932,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-53e0a249-23db-3aba-8fce-fba86a82d45b": {
+   "u": "https://cdt24.media.tourinsoft.eu/upload/19G2022.jpg",
+   "page": "https://data.datatourisme.fr/23/53e0a249-23db-3aba-8fce-fba86a82d45b",
+   "auteur": "GDF 19",
+   "source": "Corrèze Tourisme",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:53e0a249-23db-3aba-8fce-fba86a82d45b",
+   "d": 0,
+   "how": "DATAtourisme : fiche « La Ferme de la Chapelle Saint Jean » à 0 m (Corrèze Tourisme)",
+   "titre": "La Ferme de la Chapelle Saint Jean",
+   "lat": 45.1445037,
+   "lng": 1.76320428,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-a93fa178-ab74-3fd4-80f5-152e6cca76b3": {
+   "file": "Eglise Notre-Dame de Seilhac 10.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Eglise_Notre-Dame_de_Seilhac_10.jpg/960px-Eglise_Notre-Dame_de_Seilhac_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_Notre-Dame_de_Seilhac_10.jpg",
+   "auteur": "René Hourdry",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Wikipédia (fr) « Église Notre-Dame de Seilhac » → photo principale",
+   "wikidata": "Q22951143",
+   "d": 6.995188787064521,
+   "merimee": "PA00099895",
+   "titre": "Eglise Notre Dame de Seilhac",
+   "lat": 45.3665793,
+   "lng": 1.71137462,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-fb0cbf45-c30c-327a-96a2-fe38d31bbceb": {
+   "u": "https://cdt47.media.tourinsoft.eu/upload/20220621-100450-OT-Tulle-en-Correze-2.jpg",
+   "page": "https://data.datatourisme.fr/23/fb0cbf45-c30c-327a-96a2-fe38d31bbceb",
+   "auteur": "OT Tulle en Corrèze",
+   "source": "Office de Tourisme des Contrées Vertes",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:fb0cbf45-c30c-327a-96a2-fe38d31bbceb",
+   "d": 0,
+   "how": "DATAtourisme : fiche « Ruines du château de la Roche Haute » à 0 m (Office de Tourisme des Contrées Vertes)",
+   "titre": "Ruines du château de la Roche Haute",
+   "lat": 45.2983519,
+   "lng": 1.85139935,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-3bae8382-4d01-356b-a105-55dcab90a48f": {
+   "file": "Serilhac - Eglise 07-1997.jpg",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/6/64/Serilhac_-_Eglise_07-1997.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Serilhac_-_Eglise_07-1997.jpg",
+   "auteur": "William Jexpire",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "how": "Catégorie Commons « Église Saint-Nicolas de Sérilhac » (commune : Sérilhac)",
+   "titre": "Eglise Saint Nicolas",
+   "lat": 45.0936111,
+   "lng": 1.73527777,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -1229,17 +1283,13 @@
   "dt-place-4cb4d53c-3b0b-3bd5-b9e8-06e45e494001": "2026-12-15",
   "dt-place-40dd7c25-0968-3c3f-bc3d-31ab2500ad52": "2026-12-15",
   "dt-place-446d1baa-3cc4-3466-9fa8-bd86289d988b": "2026-12-15",
-  "dt-place-ca5e0c5c-5957-38e1-93bf-adf728cc7714": "2026-12-15"
+  "dt-place-ca5e0c5c-5957-38e1-93bf-adf728cc7714": "2026-12-15",
+  "dt-place-d9ff5df1-046f-39e3-a03e-a856621eb78b": "2026-12-15",
+  "dt-place-301aa8cd-23c7-3a97-9dd5-d19c12db68a5": "2026-12-15",
+  "dt-place-dde26ccf-1181-34c2-8ff3-a36452aba1ab": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "ess-wd-Q22951067": 1,
-  "dt-place-dde26ccf-1181-34c2-8ff3-a36452aba1ab": 1,
-  "dt-place-53e0a249-23db-3aba-8fce-fba86a82d45b": 1,
-  "dt-place-a93fa178-ab74-3fd4-80f5-152e6cca76b3": 1,
-  "dt-place-fb0cbf45-c30c-327a-96a2-fe38d31bbceb": 1,
-  "dt-place-d9ff5df1-046f-39e3-a03e-a856621eb78b": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
