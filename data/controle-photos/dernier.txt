@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 11988 lieux · vraie photo 3681 (31 %, dont 339 vérifiées par le robot) · dessin 8307 · sans visuel 0
+TOTAL : 11994 lieux · vraie photo 3681 (31 %, dont 339 vérifiées par le robot) · dessin 8313 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -23,7 +23,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Troyes : 54 / 103 / 0  (sur 157, 34 % avec vraie photo)
   Béziers : 17 / 137 / 0  (sur 154, 11 % avec vraie photo)
   Angers : 45 / 108 / 0  (sur 153, 29 % avec vraie photo)
-  Chalon-sur-Saône : 48 / 95 / 0  (sur 143, 34 % avec vraie photo)
+  Chalon-sur-Saône : 48 / 101 / 0  (sur 149, 32 % avec vraie photo)
   Boulogne-sur-Mer : 15 / 127 / 0  (sur 142, 11 % avec vraie photo)
   Arras : 22 / 111 / 0  (sur 133, 17 % avec vraie photo)
   Grenoble : 48 / 85 / 0  (sur 133, 36 % avec vraie photo)

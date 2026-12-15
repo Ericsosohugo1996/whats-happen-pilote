@@ -1,174 +1,169 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 23:49 UTC
-Ce passage : 58 avec vraie photo / 96 sans (sur 154)
+Photos vérifiées des lieux touristiques — 2026-12-15 00:05 UTC
+Ce passage : 81 avec vraie photo / 68 sans (sur 149)
 
-Béziers : 58 lieux touristiques avec vraie photo / 96 sans (sur 154)
-   · Nature, parcs et points de vue : 4 avec vraie photo / 5 sans
-   · Monuments et musées : 54 avec vraie photo / 90 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   ✓ Étang de Montady  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Étang de Montady » → photo principale
-   ✓ plateau des Poètes  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Plateau des Poètes » → photo principale
-   ✗ jardin de la Villa Antonine  [Nature, parcs et points de vue]
-   ✓ pont Vieux de Béziers  [Monuments et musées]  ← Wikipédia (fr) « Pont Vieux de Béziers » → photo principale
-   ✓ pont de Tabarka  [Monuments et musées]  ← Wikipédia (fr) « Pont de Tabarka » → photo principale
-   ✓ fontaine du Titan  [Monuments et musées]  ← OpenStreetMap → Wikidata Q61815155 → image
-   ✓ fontaine de l’Enfant au poisson  [Monuments et musées]  ← OpenStreetMap → Wikidata Q106858942 → image
-   ✓ Chateau Abbaye de Cassan  [Monuments et musées]  ← Wikipédia (fr) « Abbaye de Cassan » → photo principale
-   ✓ Chateau de Margon et Son Parc  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Margon » → photo principale
-   ✗ Enserune. Oppidum et Musée Archéologique  [Monuments et musées]
-   ✓ Chateau de Perdiguier  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU DE PERDIGUIER » à 0 m (34 - OT LA DOMITIENNE)
-   ✗ Domaine Moulin de Lene  [Monuments et musées]
-   ✗ Meublé "le Relais du Moulin de Lène"  [Monuments et musées]
-   ✓ Château Bousquette  [Monuments et musées]  ← Catégorie Commons « Cessenon-sur-Orb » (fichier au nom du lieu)
-   ✓ Abbaye de Fontcaude  [Monuments et musées]  ← Wikidata Q60336260 (à 14 m) → image
-   ✓ Château Grezan - Famille Cros Pujol  [Monuments et musées]  ← Wikipédia (fr) « Château de Grézan » → photo principale
-   ✗ Château Viranel  [Monuments et musées]
-   ✗ Chateau de Saint Martin des Champs - Pierre et Michel Birot  [Monuments et musées]
-   ✗ Moulin des Cinq Rameaux  [Monuments et musées]
-   ✗ Château St Pierre de Serjac  [Monuments et musées]
-   ✓ Château Coujan  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU COUJAN » à 0 m (34 - OT AVANT-MONTS)
-   ✓ Ecomusée de la Vie d'Autrefois  [Monuments et musées]  ← DATAtourisme : fiche « ECOMUSÉE DE LA VIE D'AUTREFOIS » à 0 m (34 - OT DU CANAL DU MIDI AU ST-CHINIAN)
-   ✗ Chateau Autignac Gite  "la Clavelle"  [Monuments et musées]
-   ✗ Chateau Autignac Suite Junior "la Tour"  [Monuments et musées]
-   ✗ Chateau Autignac Chambre  "la Maurelle"  [Monuments et musées]
-   ✗ Chateau Autignac Suite "Tabernolles"  [Monuments et musées]
-   ✗ Chateau Autignac Chambre "le Pech"  [Monuments et musées]
-   ✗ "Aux Lavandes du Moulin" le Studio  [Monuments et musées]
-   ✗ "Aux Lavandes du Moulin" le Gite  [Monuments et musées]
-   ✓ "Aux Lavandes du Moulin" la Maison  [Monuments et musées]  ← DATAtourisme : fiche « "AUX LAVANDES DU MOULIN" LA MAISON » à 0 m (34 - OT AVANT-MONTS)
-   ✗ Château Saint Pierre de Serjac  Appartement "la Cave" N°4  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa  "la Maison des Vignes" N°21  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "la Maison des Vignes" N°32  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "l'Écurie" N°23  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa "la Maison des Vignerons" N°15  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "la Distillerie" N°26  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa "l'Atelier" N°7  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Appartement "la Cave" N°6  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Grande Villa "le Four à Pain" N°18  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "l'Atelier" N°10  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa "la Grange" N°28  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "la Maison des Vignes" N°35  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa  "la Maison des Vignes" N°16  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa "la Maison des Vignerons" N°14  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "la Maison des Vignerons" N°30  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "la Distillerie" N°25  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Appartement "la Cave" N°1  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "la Distillerie" N°27  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "l'Écurie" N°9  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Appartement "le Quai de Réception" N°2  [Places et lieux emblématiques]
-   ✗ Château Saint Pierre de Serjac Grande Villa "la Maison du Maréchal Ferrant" N°24  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "la Grange" N°31  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa "la Maison du Jardinier" N°36  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "l'Atelier" N°22  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "la Maison des Vignes" N°29  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa "la Maison des Vignerons" N°20  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Studio "le Grenier" N°17  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "l'Écurie" N°8  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa "la Maison des Vignerons" N°33  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Appartement "la Cave" N°12  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac  Villa "le Chai d'Élevage" N°11  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa  "la Maison des Vignerons" N°34  [Monuments et musées]
-   ✗ Château Saint Pierre de Serjac Villa "la Maison des Vignes" N°12B  [Monuments et musées]
-   ✓ Cave du Chateau de Colombiers  [Monuments et musées]  ← Catégorie Commons « Colombiers (Hérault) » (fichier au nom du lieu)
-   ✓ Moulin Fabregat  [Monuments et musées]  ← DATAtourisme : fiche « MOULIN FABREGAT » à 0 m (34 - OT LA DOMITIENNE)
-   ✗ Chateau Saint Preignan  [Monuments et musées]
-   ✗ Moulin de Pradines (le Bas)  [Monuments et musées]
-   ✓ Château Périès: le Gîte de la Cour  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU PÉRIÈS: LE GÎTE DE LA COUR » à 0 m (34 - OT LA DOMITIENNE)
-   ✓ Château Périès: le Gîte des Chevaliers  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU PÉRIÈS: LE GÎTE DE LA COUR » à 0 m (34 - OT LA DOMITIENNE)
-   ✗ Château Périès  [Monuments et musées]
-   ✗ Le Moulin de Pézenas  [Monuments et musées]
-   ✗ Musée Régional d'Art Contemporain Occitanie / Pyrénées-Méditerranée  [Monuments et musées]
-   ✗ Le Moulin du Mont Ramus  [Nature, parcs et points de vue]
-   ✗ Gîtes les Palmiers - Château de Bayssan  [Monuments et musées]
-   ✗ Gîtes les Pins - Château de Bayssan  [Monuments et musées]
-   ✗ Gîte les Vignes - Château de Bayssan  [Monuments et musées]
-   ✗ Maison la Chapelle  [Monuments et musées]
-   ✗ Château d'Hortes  [Monuments et musées]
-   ✓ Château Mire l'Étang  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « CHÂTEAU MIRE L'ÉTANG » à 0 m (11 - OT Côte du Midi)
-   ✓ Château Pech-Céleyran  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU PECH-CÉLEYRAN » à 0 m (11 - ADT Aude)
-   ✗ Château Camplazens  [Monuments et musées]
-   ✗ Vignobles Woillemont - Château de Marmorières  [Monuments et musées]
-   ✓ Château la Negly  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA NEGLY » à 0 m (11 - OT Côte du Midi)
-   ✓ Chapelle Notre Dame des Pins  [Monuments et musées]  ← Catégorie Commons « Église de Notre-Dame des Pins (Espondeilhan) » (commune : Espondeilhan)
-   ✓ Eglise Saint Etienne de Villeneuve  [Monuments et musées]  ← Wikipédia (fr) « Villeneuve-lès-Béziers » → photo principale
-   ✓ Château la Négly  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA NÉGLY » à 0 m (11 - ADT)
-   ✗ Belvédère de la Criée du Grau d'Agde  [Nature, parcs et points de vue]
-   ✗ Le Belvédère de la Méditerranée  [Nature, parcs et points de vue]
-   ✓ Château Pech-Céleyran - le Four à Pain  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU PECH-CÉLEYRAN - LE FOUR À PAIN » à 0 m (11 - ADT)
-   ✓ Château des Archevêques de Capestang  [Monuments et musées]  ← Monument historique PA00103403 (base Mérimée) → photo libre de Commons
-   ✗ Le Château et la Galerie aux Images Médiévales  [Monuments et musées]
-   ✗ Chateau Autignac Chambre  "Castel Viel"  [Monuments et musées]
-   ✓ Eglise Paroissiale Sainte Colombe et Saint-Sylvestre de Colombiers  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sylvestre-et-Sainte-Colombe de Colombiers » → photo principale
-   ✗ Château de Ramejan - Salle de Réception  [Monuments et musées]
-   ✓ Château la Vidalle - le Massai  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE - LE MASSAI » à 0 m (34 - OT LA DOMITIENNE)
-   ✓ Château la Vidalle - Pantanal  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE - PANTANAL » à 0 m (34 - OT LA DOMITIENNE)
-   ✗ Château les Carrasses  [Monuments et musées]
-   ✗ Chateau la Vernede - Maison Dionysos  [Monuments et musées]
-   ✗ Chateau la Vernede - Maison Bacchus  [Monuments et musées]
-   ✗ Chateau la Vernede - Maison Silene  [Monuments et musées]
-   ✓ Château la Vidalle - Hermès  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE - HERMÈS » à 0 m (34 - OT LA DOMITIENNE)
-   ✗ Château la Vidalle - le Caroual  [Monuments et musées]
-   ✓ Château la Vidalle : Jules Verne  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE : JULES VERNE » à 0 m (34 - OT LA DOMITIENNE)
-   ✗ Domaine de Roueïre - Centre d'Arts et du Patrimoine  [Monuments et musées]
-   ✗ Château de Mus  [Monuments et musées]
-   ✓ Château la Vidalle - la Châtelaine  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE - LA CHÂTELAINE » à 0 m (34 - ADT34)
-   ✓ Château la Vidalle - la Flamboyante  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE - LA FLAMBOYANTE » à 0 m (34 - ADT34)
-   ✓ Château la Vidalle - la Nébuleuse  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE - LA NÉBULEUSE » à 0 m (34 - ADT34)
-   ✓ Château la Vidalle - sous les Toits  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE - SOUS LES TOITS » à 0 m (34 - ADT34)
-   ✓ Château la Vidalle - la Romantique  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU LA VIDALLE - LA ROMANTIQUE » à 0 m (34 - ADT34)
-   ✗ Théâtre des Franciscains  [Monuments et musées]
-   ✗ Musée d'Art Sacré et d'Histoire Ancienne  [Monuments et musées]
-   ✓ Théâtre Municipal de Beziers  [Monuments et musées]  ← Monument historique PA00103393 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre Municipal de Béziers  [Monuments et musées]  ← Monument historique PA00103393 (base Mérimée) → photo libre de Commons
-   ✗ Béziers en Petit Train - Circuit Monuments et Centre Historique  [Monuments et musées]
-   ✓ Gîte des Moulins  [Monuments et musées]  ← DATAtourisme : fiche « GÎTE DES MOULINS » à 0 m (34 - OT LA DOMITIENNE)
-   ✓ Chateau de Rouvignac - Gîte l'Aile Sud  [Monuments et musées]  ← Wikidata Q110303781 (à 37 m) → image
-   ✗ Château de Savignac Studio  [Monuments et musées]
-   ✗ Château de Savignac le Rez-de-Chaussée  [Monuments et musées]
-   ✗ Les Miels de Mon Moulin  [Monuments et musées]
-   ✓ Domaine Chateau Coujan  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU COUJAN » à 0 m (34 - OT AVANT-MONTS)
+Chalon-sur-Saône : 81 lieux touristiques avec vraie photo / 68 sans (sur 149)
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 4 sans
+   · Monuments et musées : 79 avec vraie photo / 64 sans
+   ✓ place de l'Obélisque  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q112063547 → image
+   ✗ Prairie Saint-Nicolas  [Nature, parcs et points de vue]
+   ✗ forêt de Givry  [Nature, parcs et points de vue]
+   ✓ pont de la Thalie  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Thalie » → photo principale
+   ✓ fontaine de Neptune  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Neptune (Chalon-sur-Saône) » → photo principale
+   ✓ cathédrale Saint-Vincent de Chalon-sur-Saône  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Vincent de Chalon-sur-Saône » → photo principale
+   ✓ Musée Nicéphore Niépce  [Monuments et musées]  ← Wikipédia (fr) « Musée Nicéphore-Niépce » → photo principale
+   ✓ Musée Maison Nicéphore Niépce  [Monuments et musées]  ← Wikipédia (fr) « Maison de Nicéphore Niépce » → photo principale
+   ✓ Château de la Villeneuve  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Villeneuve » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
+   ✓ Château de Germolles  [Monuments et musées]  ← Monument historique MDI171 (base Mérimée) → photo libre de Commons
+   ✓ Musée du Blé et du Pain  [Monuments et musées]  ← Wikidata Q30263336 (à 14 m) → image
+   ✗ Domaine du Château d'Etroyes  [Monuments et musées]
+   ✗ Eglise Saint-Martin  [Monuments et musées]
+   ✓ Château de Chamilly  [Monuments et musées]  ← Wikipédia (fr) « Château de Chamilly » → photo principale
+   ✓ Le Château du Mauny  [Monuments et musées]  ← DATAtourisme : fiche « Le Château du Mauny » à 0 m (BUXY │ OT Buxy Sud Côte Chalonnaise | Cat.II)
+   ✓ Musée Denon  [Monuments et musées]  ← Monument historique PA71000019 (base Mérimée) → photo libre de Commons
+   ✗ Château de Chamirey  [Monuments et musées]
+   ✗ Chambres d'Hôtes "Moulin Madame"  [Monuments et musées]
+   ✓ Château de Corcelle - chambres et table d'hôtes  [Monuments et musées]  ← Catégorie Commons « Château de Corcelle (Châtenoy-le-Royal) »
+   ✗ "La Citadelle"  [Monuments et musées]
+   ✓ Gîte du château du Piochy #2  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du château du Piochy #2 » à 0 m (VERDUN-SUR-LE-DOUBS │ OT Saône Doubs Bresse | Cat.III)
+   ✓ Gîte du château du Piochy #3  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du château du Piochy #2 » à 0 m (VERDUN-SUR-LE-DOUBS │ OT Saône Doubs Bresse | Cat.III)
+   ✗ Moulin de la Coudre  [Monuments et musées]
+   ✗ Le Moulin des Buissons Chez Marcel  [Monuments et musées]
+   ✗ Moulin de la Coudre  [Monuments et musées]
+   ✗ Domaine du Château de Garnerot  [Monuments et musées]
+   ✗ Château de Rougeon  [Monuments et musées]
+   ✓ Eglise paroissiale Saint-Julien  [Monuments et musées]  ← Wikimedia Commons (photo à 4 m, nom vérifié)
+   ✗ Jean et Geno Musso - Château de Sassangy  [Monuments et musées]
+   ✗ Gîte "Moulin Madame" (4 pièces)  [Monuments et musées]
+   ✗ Les Champs de l'Abbaye  [Monuments et musées]
+   ✗ Lefort David  [Monuments et musées]
+   ✗ Le Moulin à Vent  [Monuments et musées]
+   ✓ La maison au bord de l'eau du moulin de Lalheue  [Monuments et musées]  ← Catégorie Commons « Buildings in Lalheue » (fichier au nom du lieu)
+   ✗ Gîte du Chateau Mouton  [Monuments et musées]
+   ✗ Gîte du Moulin de la Ratte  [Monuments et musées]
+   ✗ Musée de l'Ecole en Chalonnais  [Monuments et musées]
+   ✓ Espace Patrimoine  [Monuments et musées]  ← Wikimedia Commons (photo à 20 m, nom vérifié)
+   ✓ Château de Rully  [Monuments et musées]  ← Wikipédia (fr) « Château de Rully » → photo principale
+   ✗ La Parenthèse Bourguignonne - Gîte La Conciergerie du Manoir  [Monuments et musées]
+   ✓ Musée du Souvenir du Combattant  [Monuments et musées]  ← Wikimedia Commons (photo à 12 m, nom vérifié)
+   ✓ Eglise Saint-Just  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Just de Fontaines » → photo principale
    ✗ Maison du Patrimoine  [Monuments et musées]
-   ✓ Théâtre des Variétés  [Monuments et musées]  ← Monument historique PA34000041 (base Mérimée) → photo libre de Commons
-   ✗ Château de Raissac  [Monuments et musées]
-   ✓ Basilique Saint Aphrodise  [Monuments et musées]  ← Monument historique PA00103373 (base Mérimée) → photo libre de Commons
-   ✗ Le Palais de la Maquette - Musée du Jouet  [Monuments et musées]
-   ✗ Musée de la Faïence du Château de Raissac  [Monuments et musées]
-   ✗ Musée Archéologique Jean Saluste  [Monuments et musées]
-   ✓ Espace Jean Moulin - Mam  [Monuments et musées]  ← Monument historique MDI268 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint Nazaire et Saint Celse  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Nazaire-et-Saint-Celse de Béziers » → photo principale
-   ✗ Musée de la Distillerie et de l'Écurie  [Monuments et musées]
-   ✗ Musée Chapy  [Monuments et musées]
-   ✓ Théâtre des Variétés  [Monuments et musées]  ← Monument historique PA34000041 (base Mérimée) → photo libre de Commons
-   ✓ Château de Libouriac  [Monuments et musées]  ← Monument historique PA00135388 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre du Minotaure - Salle Berlioz  [Monuments et musées]
-   ✗ Théâtre du Minotaure - Salle Berlioz  [Monuments et musées]
-   ✗ Lo Moulinet - Moulin a Huile  [Monuments et musées]
-   ✗ Villa Spa & Relax Tout Confort  [Monuments et musées]
-   ✗ Le Manoir du Midi - la Provençale  [Monuments et musées]
-   ✗ Le Manoir du Midi - la Caravelle  [Monuments et musées]
-   ✗ Le Manoir du Midi - l'Occitane  [Monuments et musées]
-   ✗ Le Manoir du Midi - la Beach  [Monuments et musées]
-   ✗ Théâtre de l'Ardaillon  [Monuments et musées]
-   ✓ Église Saint Jacques  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques de Béziers » → photo principale
-   ✓ Musée Taurin  [Monuments et musées]  ← Wikidata Q101313740 (à 12 m) → image
-   ✓ Amphithéâtre Romain  [Monuments et musées]  ← Wikimedia Commons (photo à 65 m, nom vérifié)
-   ✓ Chapelle des Penitents Bleus  [Monuments et musées]  ← Wikipédia (fr) « Chapelle des Pénitents bleus de Béziers » → photo principale
-   ✓ Maison Natale de Jean Moulin  [Monuments et musées]  ← Monument historique MDI268 (base Mérimée) → photo libre de Commons
-   ✗ Jardin de la Plantade et Moulins Cordier  [Nature, parcs et points de vue]
-   ✓ Eglise Sainte Eulalie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Eulalie de Montblanc » → photo principale
-   ✓ Monument aux Morts d'Alignan-du-Vent  [Monuments et musées]  ← Wikidata Q136040463 (à 79 m) → image
-   ✓ Eglise Sainte Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église de la Madeleine de Béziers » → photo principale
-   ✓ Chateau Pech Celeyran  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU PECH CELEYRAN » à 0 m (11 - ADT)
-   ✓ Canal du Midi - Écluses de Fonséranes  [Monuments et musées]  ← Wikipédia (fr) « Écluses de Fonseranes » → photo principale
+   ✓ Église Saint-Bénigne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Bénigne de Jambles » → photo principale
+   ✓ Eglise Saint-Germain de Gergy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Germain de Gergy » → photo principale
+   ✓ Cathédrale Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Vincent de Chalon-sur-Saône » → photo principale
+   ✓ Eglise Saint-Jean Baptiste  [Monuments et musées]  ← Wikidata Q38637856 (à 15 m) → image
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Chalon-sur-Saône » → photo principale
+   ✓ Église Saint Laurent de Rully  [Monuments et musées]  ← Wikidata Q38659426 (à 50 m) → image
+   ✓ Curiosités d'Art - Atelier-Galerie d'Art  [Monuments et musées]  ← DATAtourisme : fiche « Curiosités d'Art - Atelier-Galerie d'Art » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
+   ✗ Club de Modélisme Ferroviaire et Musée des Rotondes  [Monuments et musées]
+   ✗ Musée International des Parachutistes du Special Air Service  [Monuments et musées]
+   ✗ Abbaye de la Ferté  [Monuments et musées]
+   ✗ Musée du Vigneron  [Monuments et musées]
+   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Monument historique PA00113149 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Aluze » → photo principale
+   ✓ Eglise Saint-Léger  [Monuments et musées]  ← Wikidata Q119328688 (à 24 m) → image
+   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église de l'Assomption de Mercurey » → photo principale
+   ✓ Eglise Saint-Marcel  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Marcel » à 0 m (CHALON-SUR-SAONE │ OT et des Congrès du Grand Chalon | Cat.I)
+   ✓ Cloître des chanoines de la Cathédrale Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Cloître capitulaire de Saint-Vincent » → photo principale
+   ✓ Église Saint-Marcel  [Monuments et musées]  ← Monument historique PA00113443 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Jean l'Evangéliste  [Monuments et musées]  ← Monument historique PA00113107 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Baudile  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Baudile de Saint-Boil » → photo principale
+   ✓ Église Saint-Martin de Cortiambles  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Cortiambles » → photo principale
+   ✗ Eglise de l'Asomption de la Sainte-Vierge  [Monuments et musées]
+   ✓ Eglise Saint-Martin (Châtel-Moron)  [Monuments et musées]  ← Wikidata Q41795142 (à 4 m) → image
+   ✓ Eglise de Touches  [Monuments et musées]  ← Monument historique PA00113359 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saints-Pierre-et-Paul de Givry » → photo principale
+   ✗ Eglise romane  [Monuments et musées]
+   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✗ Le Gîte du Château  [Monuments et musées]
+   ✗ Eglise Saint-Senoch  [Monuments et musées]
+   ✗ Eglise Saint-Valérien  [Monuments et musées]
+   ✗ Eglise Saint-Germain et Saint-Vincent  [Monuments et musées]
+   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Germain de Buxy » → photo principale
+   ✓ Eglise de la Nativité de la Vierge  [Monuments et musées]  ← Catégorie Commons « Croix de chemin à côté de l'Église de la Nativité de la Vierge (Allerey-sur-Saône) » (commune : Allerey-sur-Saône)
+   ✓ Eglise Saint-Hilaire  [Monuments et musées]  ← Wikidata Q41795299 (à 19 m) → image
+   ✗ Le Parc du Château  [Nature, parcs et points de vue]
+   ✗ Eglise Saint-Fiacre  [Monuments et musées]
+   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Blaise de Chenôves » → photo principale
+   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Bissey-sous-Cruchaud » → photo principale
+   ✓ Château de Saint-Germain-lès-Buxy  [Monuments et musées]  ← Wikipédia (fr) « Château de Saint-Germain-lès-Buxy » → photo principale
+   ✗ Eglise Saint-Symphorien  [Monuments et musées]
+   ✗ Boulangerie de l'Eglise  [Monuments et musées]
+   ✗ Le Château "La Délicate"  [Monuments et musées]
+   ✗ Le Château "L'Elégante"  [Monuments et musées]
+   ✗ Le Château "La Pétillante"  [Monuments et musées]
+   ✗ Le Château "La Nomade"  [Monuments et musées]
+   ✗ Le Château "La Rêveuse"  [Monuments et musées]
+   ✗ Monument des fusillés du 12 juin 1944  [Monuments et musées]
+   ✓ Château de La Chapelle-de-Bragny  [Monuments et musées]  ← Monument historique PA00113190 (base Mérimée) → photo libre de Commons
+   ✗ Point de vue - Statue de la Vierge  [Nature, parcs et points de vue]
+   ✓ Château de Saint Germain du Plain  [Monuments et musées]  ← Wikidata Q136033121 (à 52 m) → image
+   ✗ L'Atelier de Viel Moulin  [Monuments et musées]
+   ✗ Circuit du patrimoine  [Monuments et musées]
+   ✓ Belvédère de la colline Saint-Martin-de-Laives  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Martin de Laives » → photo principale
+   ✗ Le Gîte du Moulin Blot  [Monuments et musées]
+   ✗ Maison du Patrimoine et Café de Pays  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41795098 (à 13 m) → image
+   ✓ Chapelle de Lenoux  [Monuments et musées]  ← Monument historique PA00113304 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Michel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Michel de Guerfand » → photo principale
+   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikidata Q38586479 (à 74 m) → image
+   ✗ Eglise paroissiale  [Monuments et musées]
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikidata Q41795107 (à 69 m) → image
+   ✓ Eglise Saint-Cosme  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Cosme » à 0 m (Département 71/Direction de l'Attractivité et de la Communic)
+   ✓ Eglise Saint-Martin et croix devant l'église  [Monuments et musées]  ← Monument historique PA00113538 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Notre-Dame  [Monuments et musées]  ← Wikidata Q60346860 (à 40 m) → image
+   ✓ Chapelle de la Colombière  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de la Colombière » → photo principale
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikidata Q41795144 (à 45 m) → image
+   ✓ Le Moulin Brochat  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin Brochat » à 0 m (CHALON-SUR-SAONE │ OT et des Congrès du Grand Chalon | Cat.I)
+   ✓ Eglise de l'Assomption  [Monuments et musées]  ← Monument historique PA00113111 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Cyr et Sainte-Julitte  [Monuments et musées]
+   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Monument historique PA00113149 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Romane de Saint-Martin-de-Laives  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Laives » → photo principale
+   ✗ Eglise Romane  [Monuments et musées]
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre de Mellecey » (commune : Mellecey)
+   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre-et-Saint-Paul de Chamilly » (commune : Chamilly (Saône-et-Loire))
+   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Wikidata Q41795138 (à 2 m) → image
+   ✓ Théâtre de Verdure  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
+   ✗ Jeu de Piste " À la découverte du Patrimoine de Laives"  [Monuments et musées]
+   ✓ Eglise Saint-Loup  [Monuments et musées]  ← Catégorie Commons « Château de Saint-Loup-de-Varennes » (fichier au nom du lieu)
+   ✗ Eglise Saint-Médard  [Monuments et musées]
+   ✗ Eglise Sainte-Madeleine  [Monuments et musées]
+   ✗ Chapelle Notre-Dame de la Citadelle  [Monuments et musées]
+   ✗ Eglise Notre-Dame de Lumière  [Monuments et musées]
+   ✓ Abbaye Saint-Pierre (ancienne)  [Monuments et musées]  ← Monument historique PA00113147 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Bénigne  [Monuments et musées]
+   ✗ Eglise Saint-Odilon  [Monuments et musées]
+   ✓ Eglise Saint-Odilon  [Monuments et musées]  ← Wikidata Q41795137 (à 18 m) → image
+   ✗ Eglise Saint-Odilon  [Monuments et musées]
+   ✓ Eglise Saint-André  [Monuments et musées]  ← Wikidata Q38414589 (à 71 m) → image
+   ✗ Eglise Saint-Isidore  [Monuments et musées]
+   ✓ Eglise Saint-Gilles  [Monuments et musées]  ← Catégorie Commons « Maps of Saint-Gilles (Saône-et-Loire) » (commune : Saint-Gilles (Saône-et-Loire))
+   ✗ Eglise de l'Immaculée Conception  [Monuments et musées]
+   ✗ Chapelle Saint-Marcel  [Monuments et musées]
+   ✓ Eglise Saint-Symphorien  [Monuments et musées]  ← Wikidata Q41795158 (à 72 m) → image
+   ✗ Eglise Saint-Bénigne  [Monuments et musées]
+   ✗ Chapelle de Corlay  [Monuments et musées]
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41795225 (à 62 m) → image
+   ✗ Eglise de l'Immaculée Conception  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Martin-sous-Montaigu » (commune : Saint-Martin-sous-Montaigu)
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean-Baptiste de Marnay (Saône-et-Loire) » (commune : Marnay (Saône-et-Loire))
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q119328010 (à 81 m) → image
+   ✗ Eglise Saint-Germain  [Monuments et musées]
+   ✗ Eglise Sainte-Thérèse  [Monuments et musées]
+   ✓ Eglise Saint-Rémy  [Monuments et musées]  ← Wikidata Q119330369 (à 22 m) → image
+   ✓ Eglise Romane Saint-Julien (ancienne)  [Monuments et musées]  ← Monument historique PA00113474 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle du Meix-Saint-Michel  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Michel du Meix-Saint-Michel » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.5 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
-   commons    633 req · 0.2 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     233 req · 0.4 s · max 10.0 s · 2 délais · 1 erreurs · 0 évitées
-   datatourisme 102 req · 0.5 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        122 req · 0.4 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 20.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       17 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    669 req · 0.2 s · max 2.4 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     277 req · 0.6 s · max 10.0 s · 3 délais · 1 erreurs · 0 évitées
+   pop        96 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 71 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 27.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       30 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -188,6 +183,7 @@ Avancement (toutes les villes déjà passées) :
    Lyon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
    Arles : 135 lieux avec vraie photo (mise à jour 2026-12-14)
    Béziers : 58 lieux avec vraie photo (mise à jour 2026-12-14)
+   Chalon-sur-Saône : 81 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
