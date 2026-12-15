@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T21:38:05.692Z",
+ "genere": "2026-12-15T21:49:27.046Z",
  "ok": true,
  "total": {
-  "lieux": 14091,
+  "lieux": 14101,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10353,
+  "dessin": 10363,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2228,22 +2228,27 @@
   },
   "melun": {
    "nom": "Melun",
-   "lieux": 39,
-   "aControler": 0,
+   "lieux": 49,
+   "aControler": 37,
    "vraiePhoto": 24,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 24,
-   "dessin": 15,
+   "dessin": 25,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 36,
+     "lieux": 39,
      "vraiePhoto": 22,
-     "dessin": 14
+     "dessin": 17
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 9,
      "vraiePhoto": 2,
+     "dessin": 7
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
      "dessin": 1
     }
    }

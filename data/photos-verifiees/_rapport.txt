@@ -1,63 +1,71 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 21:36 UTC
-Ce passage : 36 avec vraie photo / 8 sans (sur 44)
+Photos vérifiées des lieux touristiques — 2026-12-15 21:40 UTC
+Ce passage : 37 avec vraie photo / 12 sans (sur 49)
 
-Épinal : 36 lieux touristiques avec vraie photo / 8 sans (sur 44)
-   · Nature, parcs et points de vue : 4 avec vraie photo / 5 sans
+Melun : 37 lieux touristiques avec vraie photo / 12 sans (sur 49)
    · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Monuments et musées : 31 avec vraie photo / 3 sans
-   ✓ réservoir de Bouzey  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de Bouzey »
-   ✓ place des Vosges  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Vosges (Épinal) » → photo principale
-   ✗ forêt du Ban d'Uxegney  [Nature, parcs et points de vue]
-   ✗ forêt d'Épinal  [Nature, parcs et points de vue]
-   ✗ fontaine Jeanne-d'Arc d'Épinal  [Monuments et musées]
-   ✓ Musée Départemental d'Art Ancien et Contemporain  [Monuments et musées]  ← Catégorie Commons « Musée départemental d'art ancien et contemporain »
-   ✓ Le moulin de Xamontarupt  [Monuments et musées]  ← Wikipédia (fr) « Xamontarupt » → photo principale
-   ✓ Musée de l'Image  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Image » à 0 m (OT EPINAL ET SA REGION)
-   ✓ Fort d'Uxegney  [Monuments et musées]  ← Wikipédia (fr) « Fort d'Uxegney » → photo principale
-   ✓ Forteresse du vieux Chatel-sur-Moselle  [Monuments et musées]  ← Wikidata Q119305826 (à 58 m) → image
-   ✓ Eglise Notre-Dame-au-cierge  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-au-Cierge d'Épinal » → photo principale
-   ✓ La chapelle Saint-Michel  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Michel d'Épinal » → photo principale
-   ✗ Le gîte du Château  [Monuments et musées]
-   ✓ Basilique Saint-Maurice  [Monuments et musées]  ← Monument historique PA00107140 (base Mérimée) → photo libre de Commons
-   ✓ Parc et vestiges du Château  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc et vestiges du Château » à 0 m (OT EPINAL ET SA REGION)
-   ✓ Église Saint-Sulpice  [Monuments et musées]  ← Wikidata Q27031543 (à 15 m) → image
-   ✓ Château Lobstein  [Monuments et musées]  ← Monument historique PA00125548 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Valbert  [Monuments et musées]  ← Catégorie Commons « Église Saint-Valbert de Docelles »
-   ✓ La chapelle de Thiélouze  [Monuments et musées]  ← DATAtourisme : fiche « La chapelle de Thiélouze » à 0 m (OT EPINAL ET SA REGION)
-   ✓ Église Saint-Georges  [Monuments et musées]  ← Monument historique PA00107096 (base Mérimée) → photo libre de Commons
-   ✗ Point de vue de la tête des cuveaux  [Nature, parcs et points de vue]
-   ✓ Musée du patrimoine Thaonnais  [Monuments et musées]  ← DATAtourisme : fiche « Musée du patrimoine Thaonnais » à 0 m (OT EPINAL ET SA REGION)
-   ✓ Château des Brasseurs  [Monuments et musées]  ← DATAtourisme : fiche « Château des Brasseurs » à 0 m (OT EPINAL ET SA REGION)
-   ✗ Le belvédère de montiroche  [Nature, parcs et points de vue]
-   ✓ Fort de Sanchey  [Monuments et musées]  ← Wikipédia (fr) « Batterie de Sanchey » → photo principale
-   ✓ Fort du roulon  [Monuments et musées]  ← Catégorie Commons « Fort du Roulon » (commune : Uzemain)
-   ✓ Musée du Chapitre Jacques-Grasser  [Monuments et musées]  ← Wikipédia (fr) « Musée du Chapitre » → photo principale
-   ✓ Église Saint-Nicolas  [Monuments et musées]  ← Wikidata Q29948799 (à 13 m) → image
-   ✗ Théâtre communautaire  [Monuments et musées]
-   ✓ La maison d'histoire et patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « La maison d'histoire et patrimoine » à 0 m (REMIREMONT - PLOMBIERES - TOURISME)
-   ✓ Monument Leclerc  [Monuments et musées]  ← DATAtourisme : fiche « Monument Leclerc » à 0 m (OFFICE DE TOURISME DE MIRECOURT)
-   ✓ Ferme aquaponique de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Ferme aquaponique de l'Abbaye » à 0 m (OT EPINAL ET SA REGION)
-   ✓ La Glucoserie: centre d'interpretation de l'architecture et du patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « La Glucoserie: centre d'interpretation de l'architecture et du patrimoine » à 0 m (OT EPINAL ET SA REGION)
-   ✓ Belvédère de la tête des Cuveaux  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Belvédère de la tête des Cuveaux » à 0 m (REMIREMONT - PLOMBIERES - TOURISME)
-   ✓ Église de l'annonciation de la Sainte-Vierge  [Monuments et musées]  ← Wikidata Q41803938 (à 15 m) → image
-   ✓ Théâtre de la Rotonde  [Monuments et musées]  ← Monument historique PA00107303 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← Wikidata Q22960486 (à 118 m) → image
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikidata Q60387973 (à 7 m) → image
-   ✗ Aire de pique-nique au parc du château  [Nature, parcs et points de vue]
-   ✓ Église Sainte-Walburge  [Monuments et musées]  ← Catégorie Commons « Église Sainte-Walburge de Xertigny » (commune : Xertigny)
-   ✓ Église de Laviéville  [Monuments et musées]  ← Wikipédia (fr) « Lavieville-et-Naglaincourt » → photo principale
-   ✓ Eglise Saint Blaise  [Monuments et musées]  ← Catégorie Commons « Église Saint-Blaise de Bellefontaine »
-   ✓ Église Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Paul de Gorhey » → photo principale
-   ✓ Point de vue  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue » à 0 m (OFFICE DE TOURISME DE MIRECOURT)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
+   · Monuments et musées : 30 avec vraie photo / 9 sans
+   ✓ place Saint-Jean  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Jean (Melun) » → photo principale
+   ✓ parc Faucigny-Lucinge  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Faucigny-Lucinge » → photo principale
+   ✓ parc Debreuil  [Nature, parcs et points de vue]  ← Photothèque du patrimoine de la Région Île-de-France : « jardin public, dit parc Debreuil — La pièce d'eau. Jardin public, dit parc Debreuil » à 63 m
+   ✗ parc de Meckenheim  [Nature, parcs et points de vue]
+   ✗ parc du château du Mée  [Nature, parcs et points de vue]
+   ✓ jardin de Vaux-le-Vicomte  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q124213567 → image
+   ✓ bois de Saint-Assise  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Sainte-Assise » (commune : Seine-Port)
+   ✓ pont du Maréchal Leclerc  [Monuments et musées]  ← OpenStreetMap → Wikidata Q95628130 → image
+   ✓ pont de Maincy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q89587866 → image
+   ✓ pont de Chartrettes  [Monuments et musées]  ← Wikipédia (fr) « Pont de Chartrettes » → photo principale
+   ✗ Château des Bouillants  [Monuments et musées]
+   ✓ Musée de la Gendarmerie nationale  [Monuments et musées]  ← Wikidata Q23057803 (à 11 m) → image
+   ✓ Musée départemental Stéphane Mallarmé  [Monuments et musées]  ← Wikidata Q22923142 (à 5 m) → image
+   ✓ Exclusiv Golf - Château de Cély  [Monuments et musées]  ← Catégorie Commons « Nature of Cély » (fichier au nom du lieu)
+   ✗ Musée aéronautique et spatial Safran  [Monuments et musées]
+   ✓ Château de Fontainebleau  [Monuments et musées]  ← Wikidata Q60337945 (à 23 m) → image
+   ✓ Château de Vaux-le-Vicomte  [Monuments et musées]  ← Monument historique PA00087106 (base Mérimée) → photo libre de Commons
+   ✓ Musée départemental des peintres de Barbizon  [Monuments et musées]  ← Monument historique PA00086807 (base Mérimée) → photo libre de Commons
+   ✓ Château de Fontainebleau  [Monuments et musées]  ← Wikidata Q60337945 (à 29 m) → image
+   ✓ Le parc et les jardins du château de Fontainebleau  [Nature, parcs et points de vue]  ← Wikidata Q44017334 (à 96 m) → image
+   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Monument historique PA00087963 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00087872 (base Mérimée) → photo libre de Commons
+   ✓ Le Moulin de Claude François  [Monuments et musées]  ← Catégorie Commons « Moulin de Claude François » (commune : Dannemois)
+   ✓ Eglise Saint-Aignan  [Monuments et musées]  ← Monument historique PA00088019 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Mammès  [Monuments et musées]  ← Monument historique PA00087880 (base Mérimée) → photo libre de Commons
+   ✓ Chateau Rosa Bonheur  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'atelier Rosa-Bonheur » → photo principale
+   ✓ Église orthodoxe Notre-Dame-de-toutes-les-protections de Champagne-sur-Seine  [Monuments et musées]  ← Monument historique EA77000001 (base Mérimée) → photo libre de Commons
+   ✗ Le chalet du Moulin  [Monuments et musées]
+   ✗ La Pause du Château  [Monuments et musées]
+   ✓ Exclusiv Golf du Château de Cély  [Monuments et musées]  ← Catégorie Commons « Nature of Cély » (fichier au nom du lieu)
+   ✗ L'écailler du Château  [Monuments et musées]
+   ✓ L'Âne Vert Théâtre Fontainebleau  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « Théâtre municipal (Fontainebleau) — Le théâtre municipal de Fontainebleau. » à 180 m
+   ✓ Eglise Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louis de Fontainebleau » → photo principale
+   ✓ Musée Jean-François Millet  [Monuments et musées]  ← Monument historique PA00086806 (base Mérimée) → photo libre de Commons
+   ✗ Au Sommelier du Château  [Monuments et musées]
+   ✗ Palais des rencontres  [Monuments et musées]
+   ✓ Salon de thé - Château de Rosa Bonheur  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'atelier Rosa-Bonheur » → photo principale
+   ✓ Théâtre municipal  [Monuments et musées]  ← Wikipédia (fr) « Théâtre municipal de Fontainebleau » → photo principale
+   ✗ Parc du Val du Moulin  [Nature, parcs et points de vue]
+   ✓ Château de Nainville-les-Roches  [Monuments et musées]  ← Wikidata Q119320230 (à 74 m) → image
+   ✓ L'Eglise Russe  [Monuments et musées]  ← Wikimedia Commons (photo à 66 m, nom vérifié)
+   ✓ Église Orthodoxe Notre-Dame-de-Toutes-les-Protections de Champagne-sur-Seine  [Monuments et musées]  ← Monument historique EA77000001 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-François-d’Assise  [Monuments et musées]  ← Monument historique EA77000002 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Amand  [Monuments et musées]  ← Monument historique PA00087295 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre de la Chapelle  [Monuments et musées]
+   ✗ Église Notre-Dame-de-l’Assomption  [Monuments et musées]
+   ✓ Château de Vaux-le-Vicomte  [Monuments et musées]  ← Monument historique PA00087106 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château de Vaux-le-Vicomte  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Vaux-le-Vicomte » → photo principale
+   ✓ Musée d'Art et d'Histoire de Melun  [Monuments et musées]  ← Wikidata Q104819593 (même nom, à 0.4 km du centre) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 38.7 s · max 38.7 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 0.8 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   commons    4 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     1 req · 0.3 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   18 req · 10.6 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
+   commons    194 req · 0.2 s · max 2.6 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 27.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        24 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     90 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 14 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   idf        15 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       9 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
    wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -168,4 +176,5 @@ Avancement (toutes les villes déjà passées) :
    Compiègne : 23 lieux avec vraie photo (mise à jour 2026-12-15)
    Saint-Lô : 34 lieux avec vraie photo (mise à jour 2026-12-15)
    Épinal : 36 lieux avec vraie photo (mise à jour 2026-12-15)
+   Melun : 37 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
