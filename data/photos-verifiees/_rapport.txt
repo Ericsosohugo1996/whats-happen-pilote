@@ -1,167 +1,177 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 00:21 UTC
-Ce passage : 83 avec vraie photo / 66 sans (sur 149)
+Photos vérifiées des lieux touristiques — 2026-12-15 00:25 UTC
+Ce passage : 25 avec vraie photo / 128 sans (sur 153)
 
-Chalon-sur-Saône : 83 lieux touristiques avec vraie photo / 66 sans (sur 149)
+Boulogne-sur-Mer : 25 lieux touristiques avec vraie photo / 128 sans (sur 153)
+   · Plages et baignade : 1 avec vraie photo / 1 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 6 sans
    · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 1 avec vraie photo / 4 sans
-   · Monuments et musées : 81 avec vraie photo / 62 sans
-   ✓ place de l'Obélisque  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q112063547 → image
-   ✗ Prairie Saint-Nicolas  [Nature, parcs et points de vue]
-   ✗ forêt de Givry  [Nature, parcs et points de vue]
-   ✓ pont de la Thalie  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Thalie » → photo principale
-   ✓ fontaine de Neptune  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Neptune (Chalon-sur-Saône) » → photo principale
-   ✓ cathédrale Saint-Vincent de Chalon-sur-Saône  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Vincent de Chalon-sur-Saône » → photo principale
-   ✓ Musée Nicéphore Niépce  [Monuments et musées]  ← Wikipédia (fr) « Musée Nicéphore-Niépce » → photo principale
-   ✓ Musée Maison Nicéphore Niépce  [Monuments et musées]  ← Wikipédia (fr) « Maison de Nicéphore Niépce » → photo principale
-   ✓ Château de la Villeneuve  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Villeneuve » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
-   ✓ Château de Germolles  [Monuments et musées]  ← Monument historique MDI171 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Blé et du Pain  [Monuments et musées]  ← Wikidata Q30263336 (à 14 m) → image
-   ✗ Domaine du Château d'Etroyes  [Monuments et musées]
+   · Monuments et musées : 21 avec vraie photo / 121 sans
+   ✗ plage des Bains  [Plages et baignade]
+   ✓ plage du Portel  [Plages et baignade]  ← Wikimedia Commons (photo à 81 m, nom vérifié)
+   ✓ lac des miroirs  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac des miroirs » → photo principale
+   ✓ port de Boulogne-sur-Mer  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de Boulogne-sur-Mer » → photo principale
+   ✓ phare de Boulogne-sur-Mer  [Monuments et musées]  ← Wikipédia (fr) « Phare de Boulogne-sur-Mer » → photo principale
+   ✓ phare du Portel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3378535 → image
+   ✓ parc et jardin du château de Conteval  [Nature, parcs et points de vue]  ← Catégorie Commons « La Capelle-lès-Boulogne » (fichier au nom du lieu)
+   ✓ viaduc d'Echinghen  [Monuments et musées]  ← OpenStreetMap → Wikidata Q19407264 → image
+   ✓ fontaine de Boulogne-sur-Mer  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22961789 → image
+   ✓ fontaine Louis XVI  [Monuments et musées]  ← Wikimedia Commons (photo à 26 m, nom vérifié)
+   ✓ fontaine de Wimille  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22962086 → image
+   ✗ Le Phare  [Monuments et musées]
+   ✗ Le Moulin de famille  [Monuments et musées]
+   ✗ Le Moulin de Houbronne  [Monuments et musées]
+   ✓ Le Moulin du Denacre  [Monuments et musées]  ← Catégorie Commons « Cascade du Moulin du Denâcre (Wimille) » (commune : Wimille)
+   ✓ Les Chambres de Souverain Moulin  [Monuments et musées]  ← Wikidata Q78661693 (à 112 m) → image
+   ✗ Appartement du Fort de l'Heurt  [Monuments et musées]
+   ✗ Aux Pieds de la Cathedrale  [Monuments et musées]
+   ✗ Gîte du Château des deux Lions  [Monuments et musées]
+   ✗ Au Clos du Moulin  [Monuments et musées]
+   ✗ Manoir les Camps Greslins  [Monuments et musées]
+   ✗ Ferme de la Chapelle - Le Blanc-Nez  [Monuments et musées]
+   ✗ Le Balcon du Fort Face Mer  [Monuments et musées]
+   ✓ Le Nid du Château  [Monuments et musées]  ← Wikipédia (fr) « Château de Boulogne-sur-Mer » → photo principale
+   ✗ Ferme pédagogique Duchateau  [Monuments et musées]
+   ✓ Le Château d'Hardelot et ses jardins  [Monuments et musées]  ← Catégorie Commons « Château d'Hardelot » (commune : Condette)
+   ✓ Église St Sauveur de Desvres  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sauveur de Desvres » → photo principale
+   ✗ Musée du Libertador San Martin  [Monuments et musées]
+   ✓ Château comtal / Musée de Boulogne-sur-Mer  [Monuments et musées]  ← Wikimedia Commons (photo à 34 m, nom vérifié)
+   ✗ Crypte de la Basilique Notre-Dame  [Monuments et musées]
+   ✓ Eglise Saint Augustin  [Monuments et musées]  ← Wikidata Q38426421 (à 29 m) → image
+   ✗ Musée de la Céramique  [Monuments et musées]
+   ✓ Fort de l'Heurt  [Monuments et musées]  ← Catégorie Commons « Forts in Le Portel » (fichier au nom du lieu)
+   ✓ Fort de la Crèche  [Monuments et musées]  ← Wikipédia (fr) « Fort de la Crèche » → photo principale
+   ✗ Musée historique 39-45  [Monuments et musées]
+   ✗ Le petit manoir de la Berthenlaire  [Monuments et musées]
+   ✗ Manoir de Grisendale  [Monuments et musées]
+   ✗ Musée de la Belle Époque  [Monuments et musées]
+   ✗ Manoir de Bertinghen  [Monuments et musées]
+   ✗ Manoir de Bertinghen  [Monuments et musées]
+   ✓ Fort d'Alprech  [Monuments et musées]  ← Catégorie Commons « Fort d'Alprech » (commune : Le Portel)
+   ✗ Église Saint-Martin Samer  [Monuments et musées]
+   ✓ Château d'Hardelot  [Monuments et musées]  ← Wikipédia (fr) « Château d'Hardelot » → photo principale
+   ✗ Le Jardin du Château  [Nature, parcs et points de vue]
+   ✓ Fort d'Ambleteuse  [Monuments et musées]  ← Wikimedia Commons (photo à 41 m, nom vérifié)
+   ✓ Basilique Notre-Dame de Boulogne  [Monuments et musées]  ← Wikidata Q22961789 (à 35 m) → image
+   ✗ Jardin de la Basilique  [Nature, parcs et points de vue]
+   ✓ Église Saint-Quentin Wirwignes  [Monuments et musées]  ← Monument historique PA62000067 (base Mérimée) → photo libre de Commons
+   ✗ Le Domaine du Vieux Château  [Monuments et musées]
+   ✗ Le Théâtre de la Miaule "Les Gourmandises"  [Monuments et musées]
+   ✗ Le Manoir de Séquières  [Monuments et musées]
+   ✗ Parc Naturel Régional des Caps et Marais d'Opale  [Nature, parcs et points de vue]
+   ✗ Chambres d'Hôtes du Château  [Monuments et musées]
+   ✓ Monument aux morts  [Monuments et musées]  ← Catégorie Commons « Hubersent » (fichier au nom du lieu)
+   ✗ Concert – L'Ymage  (Cie la Filature en résidence au théâtre Monsigny) - Saison Culturelle  [Monuments et musées]
    ✗ Eglise Saint-Martin  [Monuments et musées]
-   ✓ Château de Chamilly  [Monuments et musées]  ← Wikipédia (fr) « Château de Chamilly » → photo principale
-   ✓ Le Château du Mauny  [Monuments et musées]  ← DATAtourisme : fiche « Le Château du Mauny » à 0 m (BUXY │ OT Buxy Sud Côte Chalonnaise | Cat.II)
-   ✓ Musée Denon  [Monuments et musées]  ← Monument historique PA71000019 (base Mérimée) → photo libre de Commons
-   ✗ Château de Chamirey  [Monuments et musées]
-   ✗ Chambres d'Hôtes "Moulin Madame"  [Monuments et musées]
-   ✓ Château de Corcelle - chambres et table d'hôtes  [Monuments et musées]  ← Catégorie Commons « Château de Corcelle (Châtenoy-le-Royal) »
-   ✗ "La Citadelle"  [Monuments et musées]
-   ✓ Gîte du château du Piochy #2  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du château du Piochy #2 » à 0 m (VERDUN-SUR-LE-DOUBS │ OT Saône Doubs Bresse | Cat.III)
-   ✓ Gîte du château du Piochy #3  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du château du Piochy #2 » à 0 m (VERDUN-SUR-LE-DOUBS │ OT Saône Doubs Bresse | Cat.III)
-   ✗ Moulin de la Coudre  [Monuments et musées]
-   ✗ Le Moulin des Buissons Chez Marcel  [Monuments et musées]
-   ✗ Moulin de la Coudre  [Monuments et musées]
-   ✗ Domaine du Château de Garnerot  [Monuments et musées]
-   ✗ Château de Rougeon  [Monuments et musées]
-   ✓ Eglise paroissiale Saint-Julien  [Monuments et musées]  ← Wikimedia Commons (photo à 4 m, nom vérifié)
-   ✗ Jean et Geno Musso - Château de Sassangy  [Monuments et musées]
-   ✗ Gîte "Moulin Madame" (4 pièces)  [Monuments et musées]
-   ✗ Les Champs de l'Abbaye  [Monuments et musées]
-   ✗ Lefort David  [Monuments et musées]
-   ✗ Le Moulin à Vent  [Monuments et musées]
-   ✓ La maison au bord de l'eau du moulin de Lalheue  [Monuments et musées]  ← Catégorie Commons « Buildings in Lalheue » (fichier au nom du lieu)
-   ✗ Gîte du Chateau Mouton  [Monuments et musées]
-   ✗ Gîte du Moulin de la Ratte  [Monuments et musées]
-   ✗ Musée de l'Ecole en Chalonnais  [Monuments et musées]
-   ✓ Espace Patrimoine  [Monuments et musées]  ← Wikimedia Commons (photo à 20 m, nom vérifié)
-   ✓ Château de Rully  [Monuments et musées]  ← Wikipédia (fr) « Château de Rully » → photo principale
-   ✗ La Parenthèse Bourguignonne - Gîte La Conciergerie du Manoir  [Monuments et musées]
-   ✓ Musée du Souvenir du Combattant  [Monuments et musées]  ← Wikimedia Commons (photo à 12 m, nom vérifié)
-   ✓ Eglise Saint-Just  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Just de Fontaines » → photo principale
-   ✗ Maison du Patrimoine  [Monuments et musées]
-   ✓ Église Saint-Bénigne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Bénigne de Jambles » → photo principale
-   ✓ Eglise Saint-Germain de Gergy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Germain de Gergy » → photo principale
-   ✓ Cathédrale Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Vincent de Chalon-sur-Saône » → photo principale
-   ✓ Eglise Saint-Jean Baptiste  [Monuments et musées]  ← Wikidata Q38637856 (à 15 m) → image
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Chalon-sur-Saône » → photo principale
-   ✓ Église Saint Laurent de Rully  [Monuments et musées]  ← Wikidata Q38659426 (à 50 m) → image
-   ✓ Curiosités d'Art - Atelier-Galerie d'Art  [Monuments et musées]  ← DATAtourisme : fiche « Curiosités d'Art - Atelier-Galerie d'Art » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
-   ✗ Club de Modélisme Ferroviaire et Musée des Rotondes  [Monuments et musées]
-   ✗ Musée International des Parachutistes du Special Air Service  [Monuments et musées]
-   ✗ Abbaye de la Ferté  [Monuments et musées]
-   ✗ Musée du Vigneron  [Monuments et musées]
-   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Monument historique PA00113149 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Aluze » → photo principale
-   ✓ Eglise Saint-Léger  [Monuments et musées]  ← Wikidata Q119328688 (à 24 m) → image
-   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église de l'Assomption de Mercurey » → photo principale
-   ✓ Eglise Saint-Marcel  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Marcel » à 0 m (CHALON-SUR-SAONE │ OT et des Congrès du Grand Chalon | Cat.I)
-   ✓ Cloître des chanoines de la Cathédrale Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Cloître capitulaire de Saint-Vincent » → photo principale
-   ✓ Église Saint-Marcel  [Monuments et musées]  ← Monument historique PA00113443 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Jean l'Evangéliste  [Monuments et musées]  ← Monument historique PA00113107 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Baudile  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Baudile de Saint-Boil » → photo principale
-   ✓ Église Saint-Martin de Cortiambles  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Cortiambles » → photo principale
-   ✗ Eglise de l'Asomption de la Sainte-Vierge  [Monuments et musées]
-   ✓ Eglise Saint-Martin (Châtel-Moron)  [Monuments et musées]  ← Wikidata Q41795142 (à 4 m) → image
-   ✓ Eglise de Touches  [Monuments et musées]  ← Monument historique PA00113359 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saints-Pierre-et-Paul de Givry » → photo principale
-   ✗ Eglise romane  [Monuments et musées]
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00113405 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Martin  [Monuments et musées]
+   ✗ Monument aux Morts  [Monuments et musées]
+   ✗ Le Moulin Rouge "Manège"  [Monuments et musées]
+   ✗ Monument aux Morts  [Monuments et musées]
+   ✗ Eglise Saint-Wulmer  [Monuments et musées]
+   ✗ Théâtre " Je préfère qu'on reste amis"  [Monuments et musées]
+   ✗ École-Musée  [Monuments et musées]
+   ✗ Palais des sports Damrémont  [Monuments et musées]
+   ✗ Le Beaufort - Nausicaá  [Monuments et musées]
+   ✗ Eglise de l'Immaculee Conception de Wimereux  [Monuments et musées]
+   ✗ Église Saint-Nicolas  [Monuments et musées]
+   ✗ Le Palais Impérial  [Monuments et musées]
+   ✗ Musée Argos  [Monuments et musées]
+   ✗ Ferme Le Fort Manoir  [Monuments et musées]
+   ✗ Musée Jean-Charles Cazin  [Monuments et musées]
+   ✗ Appartement les Remparts  [Monuments et musées]
+   ✗ Jardin et Promenade des Remparts  [Nature, parcs et points de vue]
+   ✗ Château de la Marine  [Monuments et musées]
+   ✗ Théâtre "Tout va très bien !" - Centre culturel Brassens  [Monuments et musées]
+   ✗ Château du Denacre  [Monuments et musées]
+   ✗ Moulin Moulin  [Monuments et musées]
+   ✗ Quatuor Ludwig - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Le voyage d'Araponga - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Araponga - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ De tête en cape – Cie Balkis Moutashar - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Vaslav – Olivier Normand - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Lignes# – Cats&Snails / Clémentine Vanlerberghe & Jérémy Ternoy - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Théâtre : la Comédie des erreurs  [Monuments et musées]
+   ✗ Théâtre - Le Jardinier  [Monuments et musées]
+   ✗ Théâtre : Richard III  [Monuments et musées]
+   ✗ Théâtre : Le Portrait de Dorian Gray  [Monuments et musées]
+   ✗ M. Brefort  [Monuments et musées]
+   ✗ École musée  [Monuments et musées]
+   ✗ SPLIT - Atome Théâtre - Saison Culturelle  [Monuments et musées]
+   ✗ Appartement Vue Cathédrale  [Monuments et musées]
+   ✗ Centre Phénix : Le Théâtre de la Miaule "Les Gourmandises"  [Monuments et musées]
+   ✗ Ciné-débat - Festival du film d’archéologie - Fête de la Science au théâtre Monsigny  [Monuments et musées]
+   ✗ Walter et Denis - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Anâssor - La Filature - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Cerise au pays de l'Opéra - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Qu'est ce qu'on va faire de Mémé - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Quincaillerie #1  - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Goûter-Rencontre - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Quincaillerie #2 - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Minute Papillon - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ La Boom - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Ubu Roi - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Méchant ! - Anne Sylvestre / Cie Fais-le moi-même, Chloé Thorey - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Solo Arts Martiaux - Saison Culturelle - Cie (&) So Weiter - Théâtre Monsigny  [Monuments et musées]
+   ✗ Les Chuchoteurs - Cie Les Lucioles s’en mêlent / Margaux Darloy - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Du Galet aux étoiles - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✗ Faux départ - théâtre  [Monuments et musées]
+   ✗ Pièce de théâtre : A fond la caisse  [Monuments et musées]
+   ✗ S.P.L.I.T #2 - Cie Atome Théâtre  [Monuments et musées]
+   ✗ Musée du Mur de l'Atlantique  [Monuments et musées]
+   ✗ Boulangerie de l'Église  [Monuments et musées]
+   ✗ Gite au Moulin de Dannes  [Monuments et musées]
+   ✗ Le Délice du Palais  [Monuments et musées]
+   ✗ Manoir d'Isques  [Monuments et musées]
+   ✗ Oparadi "Le Luxueux" - Confort sur la digue de Wimereux  [Monuments et musées]
+   ✗ Galerie d'Art Herve Guyot  [Monuments et musées]
+   ✗ Manoir de Senlecques  [Monuments et musées]
+   ✗ Galerie d'Art Franck Longelin  [Monuments et musées]
+   ✗ Conciergerie du Château  [Monuments et musées]
+   ✗ Chateau Mollack  [Monuments et musées]
+   ✗ Le Manoir du Grand Moulin  [Monuments et musées]
    ✗ Eglise Saint-Pierre  [Monuments et musées]
-   ✗ Le Gîte du Château  [Monuments et musées]
-   ✗ Eglise Saint-Senoch  [Monuments et musées]
-   ✗ Eglise Saint-Valérien  [Monuments et musées]
-   ✗ Eglise Saint-Germain et Saint-Vincent  [Monuments et musées]
-   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Germain de Buxy » → photo principale
-   ✓ Eglise de la Nativité de la Vierge  [Monuments et musées]  ← Catégorie Commons « Croix de chemin à côté de l'Église de la Nativité de la Vierge (Allerey-sur-Saône) » (commune : Allerey-sur-Saône)
-   ✓ Eglise Saint-Hilaire  [Monuments et musées]  ← Wikidata Q41795299 (à 19 m) → image
-   ✗ Le Parc du Château  [Nature, parcs et points de vue]
-   ✗ Eglise Saint-Fiacre  [Monuments et musées]
-   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Blaise de Chenôves » → photo principale
-   ✓ Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Bissey-sous-Cruchaud » → photo principale
-   ✓ Château de Saint-Germain-lès-Buxy  [Monuments et musées]  ← Wikipédia (fr) « Château de Saint-Germain-lès-Buxy » → photo principale
-   ✗ Eglise Saint-Symphorien  [Monuments et musées]
-   ✗ Boulangerie de l'Eglise  [Monuments et musées]
-   ✗ Le Château "La Délicate"  [Monuments et musées]
-   ✗ Le Château "L'Elégante"  [Monuments et musées]
-   ✗ Le Château "La Pétillante"  [Monuments et musées]
-   ✗ Le Château "La Nomade"  [Monuments et musées]
-   ✗ Le Château "La Rêveuse"  [Monuments et musées]
-   ✗ Monument des fusillés du 12 juin 1944  [Monuments et musées]
-   ✓ Château de La Chapelle-de-Bragny  [Monuments et musées]  ← Monument historique PA00113190 (base Mérimée) → photo libre de Commons
-   ✗ Point de vue - Statue de la Vierge  [Nature, parcs et points de vue]
-   ✓ Château de Saint Germain du Plain  [Monuments et musées]  ← Wikidata Q136033121 (à 52 m) → image
-   ✗ L'Atelier de Viel Moulin  [Monuments et musées]
-   ✗ Circuit du patrimoine  [Monuments et musées]
-   ✓ Belvédère de la colline Saint-Martin-de-Laives  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Martin de Laives » → photo principale
-   ✗ Le Gîte du Moulin Blot  [Monuments et musées]
-   ✗ Maison du Patrimoine et Café de Pays  [Monuments et musées]
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41795098 (à 13 m) → image
-   ✓ Chapelle de Lenoux  [Monuments et musées]  ← Monument historique PA00113304 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Michel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Michel de Guerfand » → photo principale
-   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Wikidata Q38586479 (à 74 m) → image
-   ✗ Eglise paroissiale  [Monuments et musées]
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikidata Q41795107 (à 69 m) → image
-   ✓ Eglise Saint-Cosme  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Cosme » à 0 m (Département 71/Direction de l'Attractivité et de la Communic)
-   ✓ Eglise Saint-Martin et croix devant l'église  [Monuments et musées]  ← Monument historique PA00113538 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame  [Monuments et musées]  ← Wikidata Q60346860 (à 40 m) → image
-   ✓ Chapelle de la Colombière  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de la Colombière » → photo principale
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikidata Q41795144 (à 45 m) → image
-   ✓ Le Moulin Brochat  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin Brochat » à 0 m (CHALON-SUR-SAONE │ OT et des Congrès du Grand Chalon | Cat.I)
-   ✓ Eglise de l'Assomption  [Monuments et musées]  ← Monument historique PA00113111 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint-Cyr et Sainte-Julitte  [Monuments et musées]
-   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Monument historique PA00113149 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Romane de Saint-Martin-de-Laives  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Laives » → photo principale
-   ✗ Eglise Romane  [Monuments et musées]
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre de Mellecey » (commune : Mellecey)
-   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre-et-Saint-Paul de Chamilly » (commune : Chamilly (Saône-et-Loire))
-   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Wikidata Q41795138 (à 2 m) → image
-   ✓ Théâtre de Verdure  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
-   ✗ Jeu de Piste " À la découverte du Patrimoine de Laives"  [Monuments et musées]
-   ✓ Eglise Saint-Loup  [Monuments et musées]  ← Catégorie Commons « Château de Saint-Loup-de-Varennes » (fichier au nom du lieu)
-   ✗ Eglise Saint-Médard  [Monuments et musées]
-   ✗ Eglise Sainte-Madeleine  [Monuments et musées]
-   ✗ Chapelle Notre-Dame de la Citadelle  [Monuments et musées]
-   ✗ Eglise Notre-Dame de Lumière  [Monuments et musées]
-   ✓ Abbaye Saint-Pierre (ancienne)  [Monuments et musées]  ← Monument historique PA00113147 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint-Bénigne  [Monuments et musées]
-   ✗ Eglise Saint-Odilon  [Monuments et musées]
-   ✓ Eglise Saint-Odilon  [Monuments et musées]  ← Wikidata Q41795137 (à 18 m) → image
-   ✗ Eglise Saint-Odilon  [Monuments et musées]
-   ✓ Eglise Saint-André  [Monuments et musées]  ← Wikidata Q38414589 (à 71 m) → image
-   ✓ Eglise Saint-Isidore  [Monuments et musées]  ← Catégorie Commons « Église Saint-Isidore de Saint-Désert »
-   ✓ Eglise Saint-Gilles  [Monuments et musées]  ← Catégorie Commons « Maps of Saint-Gilles (Saône-et-Loire) » (commune : Saint-Gilles (Saône-et-Loire))
-   ✗ Eglise de l'Immaculée Conception  [Monuments et musées]
-   ✗ Chapelle Saint-Marcel  [Monuments et musées]
-   ✓ Eglise Saint-Symphorien  [Monuments et musées]  ← Wikidata Q41795158 (à 72 m) → image
-   ✗ Eglise Saint-Bénigne  [Monuments et musées]
-   ✗ Chapelle de Corlay  [Monuments et musées]
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41795225 (à 62 m) → image
-   ✗ Eglise de l'Immaculée Conception  [Monuments et musées]
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Martin-sous-Montaigu » (commune : Saint-Martin-sous-Montaigu)
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean-Baptiste de Marnay (Saône-et-Loire) » (commune : Marnay (Saône-et-Loire))
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q119328010 (à 81 m) → image
-   ✗ Eglise Saint-Germain  [Monuments et musées]
-   ✗ Eglise Sainte-Thérèse  [Monuments et musées]
-   ✓ Eglise Saint-Rémy  [Monuments et musées]  ← Wikidata Q119330369 (à 22 m) → image
-   ✓ Eglise Romane Saint-Julien (ancienne)  [Monuments et musées]  ← Monument historique PA00113474 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle du Meix-Saint-Michel  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Michel du Meix-Saint-Michel » → photo principale
+   ✗ Le Lodge des ânes du Château  [Monuments et musées]
+   ✗ Soirée-Théâtre AQUASPHÈRE  [Monuments et musées]
+   ✗ Pièce de théâtre "Pupuce"  [Monuments et musées]
+   ✗ Pharmacie du Château  [Monuments et musées]
+   ✗ La Mini troupe - Le paradis c'est l'Enfer - Rollmops Théâtre  [Monuments et musées]
+   ✗ Cyranino - Rollmops Théâtre  [Monuments et musées]
+   ✗ To be (Or Not) - Rollmops Théâtre  [Monuments et musées]
+   ✗ Quand viendra la Vague - Rollmops Théâtre  [Monuments et musées]
+   ✗ Théâtre : Je préfère qu'on reste amis  [Monuments et musées]
+   ✗ Octobre rose - Théâtre "Je préfère qu'on reste amis"  [Monuments et musées]
+   ✗ Théâtre : "Mon colocataire est une garce"  [Monuments et musées]
+   ✗ Théatre - Simon la Gadouille  [Monuments et musées]
+   ✗ Gites du Petit Phare  [Monuments et musées]
+   ✗ Centre Socio Culturel : Le Théâtre de la Miaule "Les Gourmandises"  [Monuments et musées]
+   ✗ Soirée Théâtre  [Monuments et musées]
+   ✗ Théâtre: "J'essaie de retenir l'air qu'on respire"  [Monuments et musées]
+   ✗ Aquasphère de la compagnie Atome Théâtre  [Monuments et musées]
+   ✗ Le Petit Moulin  [Monuments et musées]
+   ✗ Le Moulin de Houbronne  [Monuments et musées]
+   ✗ Le Phare  [Monuments et musées]
+   ✗ Centre Audrey Bartier - Téléthon 40 ans  : Théatre "Remue-ménage au Pôle Nord !  [Monuments et musées]
+   ✗ Centre Audrey Bartier - Téléthon 40 ans  : Groupe TTH  Théâtre  [Monuments et musées]
+   ✗ La Forestière du Château  [Monuments et musées]
+   ✗ Association Fort Cap d'Alprech  [Nature, parcs et points de vue]
+   ✗ "Je ne râle pas, je m'exprime" - Théâtre  [Monuments et musées]
+   ✗ Théâtre Débat - Château d'Hardelot  [Monuments et musées]
+   ✗ Gîte dans le Parc du Manoir  [Nature, parcs et points de vue]
+   ✗ Service Culturel de Desvres vous accompagne au Chateau d'hardelot  [Monuments et musées]
+   ✗ Centre Phénix - Théâtre - Les Théâtreux jouent "Feydeau"  [Monuments et musées]
+   ✗ Nausicaá, Centre National de la Mer  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   3 req · 10.4 s · max 29.7 s · 0 délais · 1 erreurs · 0 évitées
-   sparql     8 req · 0.8 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 8 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   commons    25 req · 0.1 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
-   pop        4 req · 0.7 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   20 req · 10.9 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
+   commons    257 req · 0.3 s · max 2.7 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     97 req · 0.5 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 27.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 33 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        35 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       10 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -182,6 +192,7 @@ Avancement (toutes les villes déjà passées) :
    Arles : 135 lieux avec vraie photo (mise à jour 2026-12-14)
    Béziers : 58 lieux avec vraie photo (mise à jour 2026-12-14)
    Chalon-sur-Saône : 83 lieux avec vraie photo (mise à jour 2026-12-15)
+   Boulogne-sur-Mer : 25 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
