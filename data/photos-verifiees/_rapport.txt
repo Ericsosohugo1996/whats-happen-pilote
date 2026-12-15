@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 12:40 UTC
-Ce passage : 52 avec vraie photo / 26 sans (sur 78)
+Photos vérifiées des lieux touristiques — 2026-12-15 12:51 UTC
+Ce passage : 53 avec vraie photo / 25 sans (sur 78)
 
-Poitiers : 52 lieux touristiques avec vraie photo / 26 sans (sur 78)
+Poitiers : 53 lieux touristiques avec vraie photo / 25 sans (sur 78)
    · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
    · Places et lieux emblématiques : 2 avec vraie photo / 0 sans
-   · Monuments et musées : 48 avec vraie photo / 26 sans
+   · Monuments et musées : 49 avec vraie photo / 25 sans
    ✓ lac du Téléport  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q110357929 → image
    ✓ place du Maréchal-Leclerc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510178 → image
    ✓ place de la Liberté  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Liberté (Poitiers) » → photo principale
@@ -45,7 +45,7 @@ Poitiers : 52 lieux touristiques avec vraie photo / 26 sans (sur 78)
    ✓ Panorama des Dunes  [Monuments et musées]  ← DATAtourisme : fiche « Panorama des Dunes » à 0 m (Office de Tourisme de Grand Poitiers)
    ✓ Eglise Saint-Clément  [Monuments et musées]  ← Wikidata Q38488481 (à 25 m) → image
    ✓ Eglise Saint-Germain  [Monuments et musées]  ← Monument historique PA00105597 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint-Porchaire  [Monuments et musées]
+   ✓ Eglise Saint-Porchaire  [Monuments et musées]  ← Monument historique PA00105600 (base Mérimée) → photo libre de Commons
    ✗ Eglise Protestante Unie de France  [Monuments et musées]
    ✓ Le Palais  [Monuments et musées]  ← DATAtourisme : fiche « Le Palais » à 0 m (Office de Tourisme de Grand Poitiers)
    ✓ Chapelle Saint-Louis  [Monuments et musées]  ← Monument historique PA00105591 (base Mérimée) → photo libre de Commons
@@ -86,13 +86,9 @@ Poitiers : 52 lieux touristiques avec vraie photo / 26 sans (sur 78)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   13 req · 14.3 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   commons    210 req · 0.4 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   sparql     132 req · 0.2 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   pop        52 req · 0.5 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 34 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 15.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   2 req · 8.0 s · max 15.3 s · 0 délais · 1 erreurs · 0 évitées
+   sparql     1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   commons    1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -162,7 +158,7 @@ Avancement (toutes les villes déjà passées) :
    Créteil : 130 lieux avec vraie photo (mise à jour 2026-12-15)
    Rennes : 86 lieux avec vraie photo (mise à jour 2026-12-15)
    Clermont-Ferrand : 78 lieux avec vraie photo (mise à jour 2026-12-15)
-   Poitiers : 52 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Poitiers : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
