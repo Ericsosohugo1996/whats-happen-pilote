@@ -1,11 +1,11 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 00:25 UTC
-Ce passage : 25 avec vraie photo / 128 sans (sur 153)
+Photos vérifiées des lieux touristiques — 2026-12-15 00:37 UTC
+Ce passage : 61 avec vraie photo / 92 sans (sur 153)
 
-Boulogne-sur-Mer : 25 lieux touristiques avec vraie photo / 128 sans (sur 153)
+Boulogne-sur-Mer : 61 lieux touristiques avec vraie photo / 92 sans (sur 153)
    · Plages et baignade : 1 avec vraie photo / 1 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 6 sans
+   · Nature, parcs et points de vue : 3 avec vraie photo / 5 sans
    · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Monuments et musées : 21 avec vraie photo / 121 sans
+   · Monuments et musées : 56 avec vraie photo / 86 sans
    ✗ plage des Bains  [Plages et baignade]
    ✓ plage du Portel  [Plages et baignade]  ← Wikimedia Commons (photo à 81 m, nom vérifié)
    ✓ lac des miroirs  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac des miroirs » → photo principale
@@ -59,21 +59,21 @@ Boulogne-sur-Mer : 25 lieux touristiques avec vraie photo / 128 sans (sur 153)
    ✗ Le Manoir de Séquières  [Monuments et musées]
    ✗ Parc Naturel Régional des Caps et Marais d'Opale  [Nature, parcs et points de vue]
    ✗ Chambres d'Hôtes du Château  [Monuments et musées]
-   ✓ Monument aux morts  [Monuments et musées]  ← Catégorie Commons « Hubersent » (fichier au nom du lieu)
+   ✓ Monument aux morts  [Monuments et musées]  ← Monument historique IA62000241 (base Mérimée) → photo libre de Commons
    ✗ Concert – L'Ymage  (Cie la Filature en résidence au théâtre Monsigny) - Saison Culturelle  [Monuments et musées]
-   ✗ Eglise Saint-Martin  [Monuments et musées]
-   ✗ Eglise Saint-Martin  [Monuments et musées]
-   ✗ Monument aux Morts  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Hubersent »
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Frencq »
+   ✓ Monument aux Morts  [Monuments et musées]  ← Monument historique IA62000241 (base Mérimée) → photo libre de Commons
    ✗ Le Moulin Rouge "Manège"  [Monuments et musées]
-   ✗ Monument aux Morts  [Monuments et musées]
-   ✗ Eglise Saint-Wulmer  [Monuments et musées]
+   ✓ Monument aux Morts  [Monuments et musées]  ← Monument historique IA62000241 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Wulmer  [Monuments et musées]  ← Catégorie Commons « Église Saint-Wulmer de Widehem »
    ✗ Théâtre " Je préfère qu'on reste amis"  [Monuments et musées]
-   ✗ École-Musée  [Monuments et musées]
+   ✓ École-Musée  [Monuments et musées]  ← Catégorie Commons « École-musée de Boulogne-sur-Mer » (commune : Boulogne-sur-Mer)
    ✗ Palais des sports Damrémont  [Monuments et musées]
    ✗ Le Beaufort - Nausicaá  [Monuments et musées]
-   ✗ Eglise de l'Immaculee Conception de Wimereux  [Monuments et musées]
-   ✗ Église Saint-Nicolas  [Monuments et musées]
-   ✗ Le Palais Impérial  [Monuments et musées]
+   ✓ Eglise de l'Immaculee Conception de Wimereux  [Monuments et musées]  ← Catégorie Commons « Église de l’Immaculée-Conception de Wimereux » (commune : Wimereux)
+   ✓ Église Saint-Nicolas  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Nicolas de Boulogne-sur-Mer » → photo principale
+   ✓ Le Palais Impérial  [Monuments et musées]  ← Wikipédia (fr) « Palais impérial de Boulogne-sur-Mer » → photo principale
    ✗ Musée Argos  [Monuments et musées]
    ✗ Ferme Le Fort Manoir  [Monuments et musées]
    ✗ Musée Jean-Charles Cazin  [Monuments et musées]
@@ -83,52 +83,52 @@ Boulogne-sur-Mer : 25 lieux touristiques avec vraie photo / 128 sans (sur 153)
    ✗ Théâtre "Tout va très bien !" - Centre culturel Brassens  [Monuments et musées]
    ✗ Château du Denacre  [Monuments et musées]
    ✗ Moulin Moulin  [Monuments et musées]
-   ✗ Quatuor Ludwig - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Le voyage d'Araponga - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Araponga - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ De tête en cape – Cie Balkis Moutashar - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Vaslav – Olivier Normand - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Lignes# – Cats&Snails / Clémentine Vanlerberghe & Jérémy Ternoy - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✓ Quatuor Ludwig - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Le voyage d'Araponga - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Araponga - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ De tête en cape – Cie Balkis Moutashar - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Vaslav – Olivier Normand - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Lignes# – Cats&Snails / Clémentine Vanlerberghe & Jérémy Ternoy - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
    ✗ Théâtre : la Comédie des erreurs  [Monuments et musées]
    ✗ Théâtre - Le Jardinier  [Monuments et musées]
    ✗ Théâtre : Richard III  [Monuments et musées]
    ✗ Théâtre : Le Portrait de Dorian Gray  [Monuments et musées]
    ✗ M. Brefort  [Monuments et musées]
-   ✗ École musée  [Monuments et musées]
+   ✓ École musée  [Monuments et musées]  ← Catégorie Commons « École-musée de Boulogne-sur-Mer » (commune : Boulogne-sur-Mer)
    ✗ SPLIT - Atome Théâtre - Saison Culturelle  [Monuments et musées]
    ✗ Appartement Vue Cathédrale  [Monuments et musées]
    ✗ Centre Phénix : Le Théâtre de la Miaule "Les Gourmandises"  [Monuments et musées]
-   ✗ Ciné-débat - Festival du film d’archéologie - Fête de la Science au théâtre Monsigny  [Monuments et musées]
-   ✗ Walter et Denis - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Anâssor - La Filature - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Cerise au pays de l'Opéra - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Qu'est ce qu'on va faire de Mémé - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Quincaillerie #1  - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Goûter-Rencontre - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Quincaillerie #2 - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Minute Papillon - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ La Boom - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Ubu Roi - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Méchant ! - Anne Sylvestre / Cie Fais-le moi-même, Chloé Thorey - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Solo Arts Martiaux - Saison Culturelle - Cie (&) So Weiter - Théâtre Monsigny  [Monuments et musées]
-   ✗ Les Chuchoteurs - Cie Les Lucioles s’en mêlent / Margaux Darloy - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
-   ✗ Du Galet aux étoiles - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]
+   ✓ Ciné-débat - Festival du film d’archéologie - Fête de la Science au théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Walter et Denis - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Anâssor - La Filature - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Cerise au pays de l'Opéra - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Qu'est ce qu'on va faire de Mémé - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Quincaillerie #1  - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Goûter-Rencontre - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Quincaillerie #2 - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Minute Papillon - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ La Boom - Cie La Rustine - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Ubu Roi - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Méchant ! - Anne Sylvestre / Cie Fais-le moi-même, Chloé Thorey - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Solo Arts Martiaux - Saison Culturelle - Cie (&) So Weiter - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Les Chuchoteurs - Cie Les Lucioles s’en mêlent / Margaux Darloy - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
+   ✓ Du Galet aux étoiles - Saison Culturelle - Théâtre Monsigny  [Monuments et musées]  ← Monument historique IA62000600 (base Mérimée) → photo libre de Commons
    ✗ Faux départ - théâtre  [Monuments et musées]
    ✗ Pièce de théâtre : A fond la caisse  [Monuments et musées]
    ✗ S.P.L.I.T #2 - Cie Atome Théâtre  [Monuments et musées]
-   ✗ Musée du Mur de l'Atlantique  [Monuments et musées]
+   ✓ Musée du Mur de l'Atlantique  [Monuments et musées]  ← Catégorie Commons « Musée du Mur de l'Atlantique » (commune : Audinghen)
    ✗ Boulangerie de l'Église  [Monuments et musées]
    ✗ Gite au Moulin de Dannes  [Monuments et musées]
    ✗ Le Délice du Palais  [Monuments et musées]
    ✗ Manoir d'Isques  [Monuments et musées]
-   ✗ Oparadi "Le Luxueux" - Confort sur la digue de Wimereux  [Monuments et musées]
+   ✓ Oparadi "Le Luxueux" - Confort sur la digue de Wimereux  [Monuments et musées]  ← Wikimedia Commons (photo à 90 m, nom vérifié)
    ✗ Galerie d'Art Herve Guyot  [Monuments et musées]
    ✗ Manoir de Senlecques  [Monuments et musées]
    ✗ Galerie d'Art Franck Longelin  [Monuments et musées]
    ✗ Conciergerie du Château  [Monuments et musées]
    ✗ Chateau Mollack  [Monuments et musées]
    ✗ Le Manoir du Grand Moulin  [Monuments et musées]
-   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Wimille » → photo principale
    ✗ Le Lodge des ânes du Château  [Monuments et musées]
    ✗ Soirée-Théâtre AQUASPHÈRE  [Monuments et musées]
    ✗ Pièce de théâtre "Pupuce"  [Monuments et musées]
@@ -152,26 +152,22 @@ Boulogne-sur-Mer : 25 lieux touristiques avec vraie photo / 128 sans (sur 153)
    ✗ Centre Audrey Bartier - Téléthon 40 ans  : Théatre "Remue-ménage au Pôle Nord !  [Monuments et musées]
    ✗ Centre Audrey Bartier - Téléthon 40 ans  : Groupe TTH  Théâtre  [Monuments et musées]
    ✗ La Forestière du Château  [Monuments et musées]
-   ✗ Association Fort Cap d'Alprech  [Nature, parcs et points de vue]
+   ✓ Association Fort Cap d'Alprech  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fort d'Alprech » → photo principale
    ✗ "Je ne râle pas, je m'exprime" - Théâtre  [Monuments et musées]
    ✗ Théâtre Débat - Château d'Hardelot  [Monuments et musées]
    ✗ Gîte dans le Parc du Manoir  [Nature, parcs et points de vue]
    ✗ Service Culturel de Desvres vous accompagne au Chateau d'hardelot  [Monuments et musées]
    ✗ Centre Phénix - Théâtre - Les Théâtreux jouent "Feydeau"  [Monuments et musées]
-   ✗ Nausicaá, Centre National de la Mer  [Monuments et musées]
+   ✓ Nausicaá, Centre National de la Mer  [Monuments et musées]  ← Catégorie Commons « Nausicaà Centre National de la Mer » (commune : Boulogne-sur-Mer)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   20 req · 10.9 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
-   commons    257 req · 0.3 s · max 2.7 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     97 req · 0.5 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 27.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 33 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        35 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       10 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   commons    463 req · 0.2 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     148 req · 0.3 s · max 7.2 s · 0 délais · 2 erreurs · 0 évitées
+   overpass   6 req · 6.5 s · max 35.4 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme 64 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        69 req · 0.4 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -192,7 +188,7 @@ Avancement (toutes les villes déjà passées) :
    Arles : 135 lieux avec vraie photo (mise à jour 2026-12-14)
    Béziers : 58 lieux avec vraie photo (mise à jour 2026-12-14)
    Chalon-sur-Saône : 83 lieux avec vraie photo (mise à jour 2026-12-15)
-   Boulogne-sur-Mer : 25 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Boulogne-sur-Mer : 61 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
