@@ -1,84 +1,74 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 20:01 UTC
-Ce passage : 36 avec vraie photo / 29 sans (sur 65)
+Photos vérifiées des lieux touristiques — 2026-12-15 20:05 UTC
+Ce passage : 27 avec vraie photo / 26 sans (sur 53)
 
-La Rochelle : 36 lieux touristiques avec vraie photo / 29 sans (sur 65)
-   · Plages et baignade : 3 avec vraie photo / 2 sans
-   · Places et lieux emblématiques : 4 avec vraie photo / 2 sans
-   · Monuments et musées : 28 avec vraie photo / 23 sans
-   · Nature, parcs et points de vue : 1 avec vraie photo / 2 sans
-   ✓ plage des Minimes  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322733 → image
-   ✓ plage de Chef de Baie  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322752 → image
-   ✓ plage d'Aytré  [Plages et baignade]  ← Wikimedia Commons (photo à 213 m, nom vérifié)
-   ✗ plage Nord  [Plages et baignade]
-   ✗ plage Sud  [Plages et baignade]
-   ✗ place de la Fourche  [Places et lieux emblématiques]
-   ✓ port de La Rochelle  [Places et lieux emblématiques]  ← Wikidata Q3398500 (à 0 m) → image
-   ✓ Vieux-Port de La Rochelle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Vieux-Port de La Rochelle » → photo principale
-   ✗ port de plaisance La Rochelle  [Places et lieux emblématiques]
-   ✓ port des Minimes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port des Minimes » → photo principale
-   ✓ phare du Quai Valin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Phare du quai Valin » → photo principale
-   ✓ phare du Gabut  [Monuments et musées]  ← Catégorie Commons « La Rochelle front range light »
-   ✓ tour de la Lanterne  [Monuments et musées]  ← Wikipédia (fr) « Tour de la Lanterne » → photo principale
-   ✓ Tourelle Richelieu  [Monuments et musées]  ← Catégorie Commons « Richelieu lighthouse »
-   ✓ phare du Bout du Monde  [Monuments et musées]  ← Wikipédia (fr) « Phare du Bout du Monde » → photo principale
-   ✗ tourelle du Lavardin  [Monuments et musées]
-   ✓ parc Charruyer  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Charruyer » → photo principale
-   ✗ domaine de la Pommeraie  [Nature, parcs et points de vue]
-   ✗ château du Coudray  [Nature, parcs et points de vue]
-   ✗ pont de l'île de Ré  [Monuments et musées]
-   ✓ fontaine du Pilori  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Pilori de La Rochelle » → photo principale
-   ✗ Les Dames des Salines  [Monuments et musées]
-   ✓ Château de la Péraudière  [Monuments et musées]  ← Catégorie Commons « Château de la Péraudière (Dompierre-sur-Mer) » (commune : Dompierre-sur-Mer)
-   ✗ Tour de Fort Boyard commenté -  Compagnie Interîles  [Monuments et musées]
-   ✗ Escale île d'Aix avec tour de Fort Boyard - Compagnie Interîles  [Monuments et musées]
-   ✗ Après-midi aventure en catamaran à voile vers Fort Boyard – Kapalouest  [Monuments et musées]
-   ✗ Balade en catamaran vers Fort Boyard - Compagnie Interîles  [Monuments et musées]
-   ✗ Escapade sur Fort Boyard au soleil couchant - La Rochelle Croisières  [Monuments et musées]
-   ✓ Musée Rochelais d'Histoire Protestante  [Monuments et musées]  ← Wikipédia (fr) « Musée rochelais d’histoire protestante » → photo principale
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Esnandes » → photo principale
-   ✓ Fort Vauban  [Monuments et musées]  ← Wikimedia Commons (photo à 79 m, nom vérifié)
-   ✓ Musée du Nouveau Monde  [Monuments et musées]  ← Wikipédia (fr) « Musée du Nouveau Monde » → photo principale
-   ✓ Église et prieuré Saint-Martin  [Monuments et musées]  ← Monument historique PA00104713 (base Mérimée) → photo libre de Commons
-   ✗ Café-Théâtre L'Azile  [Monuments et musées]
-   ✓ Musée Maritime de La Rochelle  [Monuments et musées]  ← Catégorie Commons « La Rochelle » (fichier au nom du lieu)
-   ✓ Eglise d'Angoulins-sur-Mer  [Monuments et musées]  ← Monument historique PA00104591 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Sauveur  [Monuments et musées]  ← Wikipédia (fr) « Orgue de tribune de l'église Saint-Sauveur de La Rochelle » → photo principale
-   ✗ Musée Régional du fort Vauban  [Monuments et musées]
-   ✗ Compagnie Interîles : Fouras - Tour de Fort Boyard  [Monuments et musées]
-   ✗ ESAT Le Treuil Moulinier  [Monuments et musées]
-   ✗ Sortie demi-journée Fort Boyard  en catamaran - ​Catamaran La Rochelle  [Monuments et musées]
-   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q29577881 (à 16 m) → image
-   ✗ Musée de la Résidence des Indes  [Monuments et musées]
-   ✓ Musée Africain  [Monuments et musées]  ← Wikipédia (fr) « Musée africain de l'île d'Aix » → photo principale
-   ✗ Musée Napoléon  [Monuments et musées]
-   ✗ Le Phare West  [Monuments et musées]
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikidata Q123966038 (à 6 m) → image
-   ✗ Parking Jean Moulin  [Monuments et musées]
-   ✓ Parking du fort Vauban  [Monuments et musées]  ← Wikimedia Commons (photo à 80 m, nom vérifié)
-   ✗ Plaine de jeux du Moulin Don Quichotte  [Monuments et musées]
-   ✗ Eglise Saint Pierre  [Monuments et musées]
-   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Wikidata Q29582693 (à 19 m) → image
-   ✓ Eglise Notre Dame  [Monuments et musées]  ← Wikidata Q38399340 (à 34 m) → image
-   ✓ Eglise Saint Nazaire  [Monuments et musées]  ← Wikidata Q29577887 (à 16 m) → image
-   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q41747010 (à 4 m) → image
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikidata Q29582743 (à 20 m) → image
-   ✓ Eglise Saint Ouen  [Monuments et musées]  ← Wikidata Q29582775 (à 30 m) → image
-   ✓ Musée de la mytiliculture  [Monuments et musées]  ← Catégorie Commons « Esnandes » (fichier au nom du lieu)
-   ✗ Moulin de Beauregard  [Monuments et musées]
-   ✗ Le Phare West  [Monuments et musées]
-   ✓ Eglise Saint-Pierre de Marsilly  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Marsilly » → photo principale
-   ✓ Cathédrale Saint-Louis  [Monuments et musées]  ← Monument historique PA00104876 (base Mérimée) → photo libre de Commons
-   ✓ Fort Boyard  [Monuments et musées]  ← Wikipédia (fr) « Fort Boyard (monument) » → photo principale
-   ✗ Tours de La Rochelle  [Monuments et musées]
-   ✗ Aquarium La Rochelle  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Tours de La Rochelle (liste du code, 46.1553,-1.152)
-     ? Aquarium La Rochelle (liste du code, 46.1533,-1.1548)
+Épernay : 27 lieux touristiques avec vraie photo / 26 sans (sur 53)
+   · Nature, parcs et points de vue : 5 avec vraie photo / 8 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 21 avec vraie photo / 17 sans
+   ✓ Fosse Tournisse  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fosse Tournisse » → photo principale
+   ✓ place Hugues-Plomb  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Hugues-Plomb » → photo principale
+   ✗ jardin de l'orangerie  [Nature, parcs et points de vue]
+   ✗ jardin de l'Hôtel de ville  [Places et lieux emblématiques]
+   ✗ jardin de la société d’horticulture et de viticulture  [Nature, parcs et points de vue]
+   ✗ jardin de l'horticulture  [Nature, parcs et points de vue]
+   ✓ jardin de la maison des Aulnois  [Nature, parcs et points de vue]  ← Catégorie Commons « Maison Les Aulnois » (commune : Pierry)
+   ✗ forêt d'Épernay  [Nature, parcs et points de vue]
+   ✗ bois de Saint-Marc  [Nature, parcs et points de vue]
+   ✓ pont d'Épernay  [Monuments et musées]  ← Wikipédia (fr) « Pont d'Épernay » → photo principale
+   ✓ pont de Cumières  [Monuments et musées]  ← Wikipédia (fr) « Pont de Cumières » → photo principale
+   ✓ Château de Pierry  [Monuments et musées]  ← Catégorie Commons « Pierry » (fichier au nom du lieu)
+   ✓ Château de Pierry  [Monuments et musées]  ← Catégorie Commons « Pierry » (fichier au nom du lieu)
+   ✗ Champagne Brigitte Beaufort  [Monuments et musées]
+   ✓ Musée du vin de Champagne et d'Archéologie régionale  [Monuments et musées]  ← DATAtourisme : fiche « Musée du vin de Champagne et d'Archéologie régionale » à 0 m (Office de tourisme Epernay en Champagne)
+   ✓ Parc du Château Perrier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château Perrier » → photo principale
+   ✗ Au Vieux Moulin  [Monuments et musées]
+   ✓ Abbaye Saint-Pierre d'Hautvillers  [Monuments et musées]  ← Wikidata Q60336322 (à 46 m) → image
+   ✓ Eglise Saint-Sindulphe  [Monuments et musées]  ← Catégorie Commons « Église Saint-Sindulphe (Hautvillers) » (commune : Hautvillers)
+   ✗ Champagne Claude Beaufort  [Monuments et musées]
+   ✗ Champagne Herbert-Beaufort  [Monuments et musées]
+   ✗ Gîte "Le Château Rose"  [Monuments et musées]
+   ✗ Manoir Henri Giraud  [Monuments et musées]
+   ✓ Visite commentée du site de la statue du Pape Urbain II & de l'Eglise Notre-Dame  [Monuments et musées]  ← Wikidata Q131415923 (à 86 m) → image
+   ✓ Musée du mariage  [Monuments et musées]  ← Catégorie Commons « Oger » (fichier au nom du lieu)
+   ✓ Ecomusée Champenois  [Monuments et musées]  ← DATAtourisme : fiche « Ecomusée Champenois » à 0 m (Office de tourisme des Paysages de la Champagne)
+   ✗ Pavillon du Château  [Monuments et musées]
+   ✗ Le Mont Bernon - Belvédère Pierre Cheval  [Nature, parcs et points de vue]
+   ✗ Eglise Saint Martin  [Monuments et musées]
+   ✓ Musée de la distillerie Guillon  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la distillerie Guillon » à 0 m (Office de tourisme de Hautvillers - Coeur de la Champagne)
+   ✓ Musée Villa Piquart - Parcours de guerres  [Monuments et musées]  ← DATAtourisme : fiche « Musée Villa Piquart - Parcours de guerres » à 0 m (Office de tourisme Epernay en Champagne)
+   ✗ Gite Domaine Renaudin - Les Jardins du Moulin  [Monuments et musées]
+   ✗ Manoir de Montflambert  [Monuments et musées]
+   ✓ Eglise Saint Memmie  [Monuments et musées]  ← Catégorie Commons « Église Saint-Memmie de Bergères-lès-Vertus » (commune : Bergères-lès-Vertus)
+   ✗ La Mongeardière - Maison dîte Le Moulin Bleu  [Monuments et musées]
+   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Catégorie Commons « Église d'Oger » (fichier au nom du lieu)
+   ✗ Réplique de la Grotte de Lourdes  [Nature, parcs et points de vue]
+   ✗ Le Moulin Carré - "Pêche à la Ligne"  [Monuments et musées]
+   ✓ Parc du Château d'Etoges  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château d'Étoges » → photo principale
+   ✓ Parc Naturel Régional de la Montagne de Reims  [Nature, parcs et points de vue]  ← Catégorie Commons « Maison du Parc Naturel de la Montagne de Reims » (commune : Pourcy)
+   ✗ Château de la Malmaison "L'Atre"  [Monuments et musées]
+   ✗ Château de la Malmaison "L'Atelier de Mitsy"  [Monuments et musées]
+   ✗ Château de la Malmaison "L'Atelier de Perrine"  [Monuments et musées]
+   ✓ Musée de la Vigne et du Vin  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Vigne et du Vin » à 0 m (Office de tourisme Epernay en Champagne)
+   ✓ Musée du travail du Champagne et de la vigne  [Monuments et musées]  ← DATAtourisme : fiche « Musée du travail du Champagne et de la vigne » à 0 m (Office de tourisme Epernay en Champagne)
+   ✗ Les vélos du Clos la Chapelle  [Monuments et musées]
+   ✓ Eglise Saint-Rémi  [Monuments et musées]  ← Catégorie Commons « Église d'Athis, Marne » (fichier au nom du lieu)
+   ✓ Eglise Saint Memmie  [Monuments et musées]  ← Monument historique PA00078899 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre Saint-Paul  [Monuments et musées]  ← Monument historique IA51000809 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Notre-Dame  [Monuments et musées]
+   ✓ Eglise de Monthelon  [Monuments et musées]  ← Wikidata Q41780879 (à 13 m) → image
+   ✗ La Croix du Balai - Point de vue de Cuchery  [Nature, parcs et points de vue]
+   ✓ Avenue de Champagne  [Monuments et musées]  ← Catégorie Commons « Avenue de Champagne (Épernay) »
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     1 req · 10.0 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   overpass   10 req · 0.6 s · max 1.2 s · 0 délais · 4 erreurs · 0 évitées
+   overpass   23 req · 8.4 s · max 60.0 s · 0 délais · 8 erreurs · 2 évitées
+   commons    232 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 26.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 37 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     92 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   pop        32 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       8 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -181,4 +171,5 @@ Avancement (toutes les villes déjà passées) :
    Bourg-en-Bresse : 91 lieux avec vraie photo (mise à jour 2026-12-15)
    Évry-Courcouronnes : 37 lieux avec vraie photo (mise à jour 2026-12-15)
    La Rochelle : 36 lieux avec vraie photo (mise à jour 2026-12-15)
+   Épernay : 27 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
