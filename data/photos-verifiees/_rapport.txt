@@ -1,102 +1,107 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 11:06 UTC
-Ce passage : 57 avec vraie photo / 26 sans (sur 83)
+Photos vérifiées des lieux touristiques — 2026-12-15 11:10 UTC
+Ce passage : 58 avec vraie photo / 27 sans (sur 85)
 
-Bar-le-Duc : 57 lieux touristiques avec vraie photo / 26 sans (sur 83)
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+Cergy : 58 lieux touristiques avec vraie photo / 27 sans (sur 85)
    · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
-   · Monuments et musées : 50 avec vraie photo / 23 sans
-   ✓ place Exelmans  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111296793 → image
-   ✓ forêt de Massonge  [Nature, parcs et points de vue]  ← Catégorie Commons « Forêt de Massonges »
-   ✗ bois Saint-Martin (lasang sa Pransiya, Lorraine, Département de la Meuse)  [Nature, parcs et points de vue]
-   ✗ bois du Chêne  [Nature, parcs et points de vue]
-   ✓ pont Notre-Dame de Bar-le-Duc  [Monuments et musées]  ← Wikipédia (fr) « Pont Notre-Dame (Bar-le-Duc) » → photo principale
-   ✓ fontaine de Bar-le-Duc  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Bar-le-Duc » → photo principale
-   ✓ Église Notre-Dame des Vertus  [Monuments et musées]  ← Monument historique PA00106551 (base Mérimée) → photo libre de Commons
-   ✓ Château de la Varenne  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Varenne » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✓ Parc et château de la Varenne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc et château de la Varenne » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✓ Église Saint-Rémi  [Monuments et musées]  ← Monument historique PA00106583 (base Mérimée) → photo libre de Commons
-   ✓ Château de Marbeaumont  [Monuments et musées]  ← Monument historique PA00106462 (base Mérimée) → photo libre de Commons
-   ✗ Abbaye de Jovilliers  [Monuments et musées]
-   ✓ Château de Morlaincourt  [Monuments et musées]  ← Catégorie Commons « Chanteraine » (fichier au nom du lieu)
-   ✓ Église Saint-Étienne  [Monuments et musées]  ← Monument historique PA00106466 (base Mérimée) → photo libre de Commons
-   ✗ Château de Choiseul  [Monuments et musées]
-   ✓ Église Saint-Calixte  [Monuments et musées]  ← Monument historique PA55000010 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Rémi  [Monuments et musées]  ← Monument historique PA00106547 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00106536 (base Mérimée) → photo libre de Commons
-   ✓ Studio Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Studio Moulin » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✗ Gîte du Moulin de Raoul  [Monuments et musées]
-   ✓ Église Saint-Antoine  [Monuments et musées]  ← Monument historique PA00106465 (base Mérimée) → photo libre de Commons
-   ✗ Les fortifications  [Monuments et musées]
-   ✓ Le château des Ducs de Bar  [Monuments et musées]  ← Monument historique PA00106461 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Revigny-sur-Ornain » → photo principale
-   ✓ Église Notre-Dame  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Bar-le-Duc » → photo principale
-   ✓ Église Saint-Hilaire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hilaire de Longeville-en-Barrois » → photo principale
-   ✗ Château Gilles de Trèves  [Monuments et musées]
-   ✓ Église Saint-Mansuy  [Monuments et musées]  ← Wikidata Q22959570 (à 6 m) → image
-   ✓ Château de l'Isle-en-Rigault  [Monuments et musées]  ← Wikipédia (fr) « L'Isle-en-Rigault » → photo principale
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikidata Q41782935 (à 8 m) → image
-   ✗ Chapelle Notre-Dame d'Espérance et Stations de la Voie Douloureuse  [Monuments et musées]
-   ✗ Église Saint-Memmie  [Monuments et musées]
-   ✓ Église Sainte-Catherine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Catherine de Fains-les-Sources » → photo principale
-   ✗ Le Moulin  [Monuments et musées]
-   ✓ Jardin de l'Abbaye de Trois Fontaines  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Trois-Fontaines-l'Abbaye » → photo principale
-   ✓ Abbaye de Trois-Fontaines  [Monuments et musées]  ← Wikipédia (fr) « Trois-Fontaines-l'Abbaye » → photo principale
-   ✗ Chambres d'hôtes château de Nettancourt  [Monuments et musées]
-   ✓ Chambres d'hôtes La Maison Forte  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes La Maison Forte » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✓ Gîte le Biscuit Rose - La Maison Forte  [Monuments et musées]  ← DATAtourisme : fiche « Gîte le Biscuit Rose - La Maison Forte » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✗ Moulin de Chanteraine  [Monuments et musées]
-   ✓ Parc du château Gilles de Trèves  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du château Gilles de Trèves » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✓ Monument aux Morts  [Monuments et musées]  ← Wikidata Q136043809 (à 20 m) → image
-   ✓ Le Théâtre - ACB Scène Nationale  [Monuments et musées]  ← DATAtourisme : fiche « Le Théâtre - ACB Scène Nationale » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✗ Maison du Patrimoine  [Monuments et musées]
-   ✓ Chambres au Château Bourgeoisie  [Monuments et musées]  ← DATAtourisme : fiche « Chambres au Château Bourgeoisie » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✗ Musée Militaire pour la Paix  [Monuments et musées]
-   ✓ Église de la Nativité-de-la-Vierge  [Monuments et musées]  ← Wikidata Q38372848 (à 5 m) → image
-   ✓ Église Saint-Hilaire  [Monuments et musées]  ← Wikidata Q38599445 (à 4 m) → image
-   ✓ Parc du château de Jeand'Heurs  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Jean d'Heurs »
-   ✓ Chapelle Saint-Joseph du Chêne  [Monuments et musées]  ← Wikidata Q60346437 (à 4 m) → image
-   ✗ Au pied des remparts  [Monuments et musées]
-   ✗ La maison forte  [Monuments et musées]
-   ✗ Ruelle et rue des Remparts  [Monuments et musées]
-   ✓ Le château de Marbeaumont  [Monuments et musées]  ← Monument historique PA00106462 (base Mérimée) → photo libre de Commons
-   ✓ Monument André Maginot (1877-1932)  [Monuments et musées]  ← Catégorie Commons « Revigny-sur-Ornain » (fichier au nom du lieu)
-   ✓ La chapelle Notre-Dame-de-Grâce  [Monuments et musées]  ← Wikidata Q38386151 (à 3 m) → image
-   ✓ Château de Combles-en-Barrois  [Monuments et musées]  ← Catégorie Commons « Buildings in Combles-en-Barrois » (commune : Combles-en-Barrois)
-   ✗ Point de vue sur la Ville-Haute depuis le banc de Guédonval  [Nature, parcs et points de vue]
-   ✗ Monument Zeppelin  [Monuments et musées]
-   ✗ Le monument aux Morts  [Monuments et musées]
-   ✓ Église Saint-Jean  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean de Bar-le-Duc » → photo principale
-   ✓ Église Saint-Charles  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60365701 → image
-   ✓ Monument des Déportés  [Monuments et musées]  ← DATAtourisme : fiche « Monument des Déportés » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✓ Monument des Michaux  [Monuments et musées]  ← Wikidata Q60458186 (à 9 m) → image
-   ✓ Chapelle de Notre-Dame des Fossés  [Monuments et musées]  ← Catégorie Commons « Ligny-en-Barrois » (fichier au nom du lieu)
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Saudrupt »
-   ✓ Église Saint-Maurice  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41782577 → image
-   ✓ Église de l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22969293 → image
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Neuville-sur-Ornain »
-   ✗ Chapelle Saint-Jean-Baptiste  [Monuments et musées]
-   ✓ Monument Boncour  [Monuments et musées]  ← Catégorie Commons « Laimont » (fichier au nom du lieu)
-   ✓ Église Saint-Gengoult  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38585043 → image
-   ✓ Théâtre des Bleus de Bar  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre des Bleus de Bar » à 0 m (OFFICE DE TOURISME SUD MEUSE)
-   ✓ Eglise Sainte-Thérèse-du-Vert-Bois de Saint-Dizier  [Nature, parcs et points de vue]  ← Wikidata Q123177049 (à 45 m) → image
-   ✗ Chambres d'hôtes "Le Moulin de Chamouilley"  [Monuments et musées]
-   ✗ Maison-forte de Varney  [Monuments et musées]
-   ✓ Église Saint-Louvent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louvent de Rembercourt-aux-Pots » → photo principale
-   ✗ Monument de la bataille de la Vaux-Marie  [Monuments et musées]
-   ✓ Église de la nativité de la vierge  [Monuments et musées]  ← Monument historique PA00106701 (base Mérimée) → photo libre de Commons
-   ✓ Château de Jean d'Heurs  [Monuments et musées]  ← Monument historique PA00106557 (base Mérimée) → photo libre de Commons
-   ✗ Les Moulins  [Monuments et musées]
-   ✗ Musée du Vélo  [Monuments et musées]
-   ✓ Musée Barrois  [Monuments et musées]  ← Catégorie Commons « Musée barrois »
+   · Monuments et musées : 52 avec vraie photo / 24 sans
+   ✓ parc du château d'Epluches  [Nature, parcs et points de vue]  ← Photothèque du patrimoine de la Région Île-de-France : « Lycée professionnel du Château d'Epluches » à 96 m
+   ✗ parc aux étoiles  [Nature, parcs et points de vue]
+   ✓ forêt de l'Hautil  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q141972914 → image
+   ✓ forêt de Maubuisson  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Maubuisson » → photo principale
+   ✗ pont ferroviaire de Pontoise  [Monuments et musées]
+   ✓ pont de Neuville-sur-Oise  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135105032 → image
+   ✓ pont Boussiron  [Monuments et musées]  ← Wikipédia (fr) « Pont Boussiron » → photo principale
+   ✓ pont de Conflans  [Monuments et musées]  ← Wikipédia (fr) « Pont de Conflans » → photo principale
+   ✓ passerelle Saint-Nicolas  [Monuments et musées]  ← Wikipédia (fr) « Passerelle Saint-Nicolas » → photo principale
+   ✓ Musée du Vexin français  [Monuments et musées]  ← Wikipédia (fr) « Musée du Vexin français » → photo principale
+   ✓ Château d'Auvers-sur-Oise  [Monuments et musées]  ← Wikipédia (fr) « Château d'Auvers » → photo principale
+   ✓ Jardins du château d'Auvers-sur-Oise  [Monuments et musées]  ← Wikipédia (fr) « Château d'Auvers » → photo principale
+   ✓ Maison du Parc naturel régional du Vexin français  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée du Vexin français » → photo principale
+   ✗ Chambres d'hôtes Le Manoir du Cerf  [Monuments et musées]
+   ✓ Abbaye de Maubuisson, site d'art contemporain  [Monuments et musées]  ← Monument historique PA00080199 (base Mérimée) → photo libre de Commons
+   ✓ Abbaye de Maubuisson  [Monuments et musées]  ← Monument historique PA00080199 (base Mérimée) → photo libre de Commons
+   ✓ Musée Daubigny  [Monuments et musées]  ← Wikidata Q105988788 (à 9 m) → image
+   ✗ Musée de la Moisson - Parc naturel régional du Vexin français  [Nature, parcs et points de vue]
+   ✓ Château d'Auvers  [Monuments et musées]  ← Monument historique PA00079992 (base Mérimée) → photo libre de Commons
+   ✗ Le Carré Patrimoine  [Monuments et musées]
+   ✓ Cathédrale Saint Maclou  [Monuments et musées]  ← Monument historique PA00080163 (base Mérimée) → photo libre de Commons
+   ✓ Musée départemental des Sapeurs-Pompiers du Val-d’Oise  [Monuments et musées]  ← Wikimedia Commons (photo à 15 m, nom vérifié)
+   ✓ Le palais d'Auvers  [Monuments et musées]  ← Wikidata Q136042828 (à 112 m) → image
+   ✓ Église Saint-Ouen  [Monuments et musées]  ← Monument historique PA00080201 (base Mérimée) → photo libre de Commons
+   ✓ Musée d'Art et d'Histoire Louis-Senlecq  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Histoire Louis-Senlecq » → photo principale
+   ✓ Musée d’Art et d’Histoire Pissarro-Pontoise (MAHPP)  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Histoire Pissarro-Pontoise » → photo principale
+   ✓ Musée Tavet-Delacour [fermé pour travaux]  [Monuments et musées]  ← Catégorie Commons « Musée Tavet-Delacour »
+   ✓ Musée Daubigny  [Monuments et musées]  ← Wikidata Q105988788 (à 5 m) → image
+   ✓ Collégiale Notre-Dame de Poissy (église)  [Monuments et musées]  ← Monument historique PA00087569 (base Mérimée) → photo libre de Commons
+   ✗ Galerie d'Art contemporain d'Auvers-sur-Oise  [Monuments et musées]
+   ✗ Musée de l'Absinthe  [Monuments et musées]
+   ✓ Musée de la Batellerie et des voies navigables  [Monuments et musées]  ← Wikipédia (fr) « Musée de la batellerie (Conflans-Sainte-Honorine) » → photo principale
+   ✗ Bistrot du Théâtre  [Monuments et musées]
+   ✓ Musée de la Moisson  [Monuments et musées]  ← Catégorie Commons « Buildings in Sagy (Val-d'Oise) » (fichier au nom du lieu)
+   ✓ Musée archéologique du Val d'Oise  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique du Val-d'Oise » → photo principale
+   ✓ Musée Jean Gabin  [Monuments et musées]  ← Catégorie Commons « Buste de Jean Gabin, par Jean Marais » (commune : Mériel)
+   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-l'Assomption d'Auvers-sur-Oise » → photo principale
+   ✓ Château de Médan  [Monuments et musées]  ← Wikimedia Commons (photo à 21 m, nom vérifié)
+   ✗ Théâtre de la Nacelle  [Monuments et musées]
+   ✓ Eglise Saint-Leu-Saint-Gilles  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Leu-Saint-Gilles de Saint-Leu-la-Forêt » → photo principale
+   ✓ Château de Guiry-en-Vexin  [Monuments et musées]  ← Wikidata Q119311697 (à 48 m) → image
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00080095 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Denis de Jouy-le-Comte  [Monuments et musées]  ← Catégorie Commons « Former town hall of Jouy-le-Comte » (commune : Parmain)
+   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Pontoise » → photo principale
+   ✗ Service patrimoine de la ville de Pontoise  [Monuments et musées]
+   ✗ Théâtre Blanche de Castille  [Monuments et musées]
+   ✗ Les étangs de la Ferme du Moulin d'Haubert  [Monuments et musées]
+   ✓ Golf du château de la Chouette  [Monuments et musées]  ← Catégorie Commons « Château de la Chouette » (fichier au nom du lieu)
+   ✗ Huilerie et moulin avernois  [Monuments et musées]
+   ✓ Musée William Thornley  [Monuments et musées]  ← Wikidata Q141757319 (à 23 m) → image
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00087662 (base Mérimée) → photo libre de Commons
+   ✓ Château de Gadancourt  [Monuments et musées]  ← Monument historique PJR95000017 (base Mérimée) → photo libre de Commons
+   ✓ Musée de l'outil - Collection Claude et Françoise Pigeard  [Monuments et musées]  ← Wikidata Q109772058 (à 1 m) → image
+   ✓ Jardins du musée de l'outil  [Monuments et musées]  ← Wikidata Q109772058 (à 146 m) → image
+   ✗ Augustine, la table du château  [Monuments et musées]
+   ✗ Complexe sportif Jean Moulin  [Monuments et musées]
+   ✓ Bateau chapelle Je Sers  [Monuments et musées]  ← Wikimedia Commons (photo à 50 m, nom vérifié)
+   ✓ Eglise Sainte-Thérèse à Élisabethville  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « église paroissiale Sainte-Thérèse de l'Enfant Jésus — Vue d'ensemble de la nef et voûte qui contribuent à donner une ima » à 44 m
+   ✗ Ferme du Moulin du Haubert  [Monuments et musées]
+   ✗ Les étangs du Moulin Neuf  [Monuments et musées]
+   ✗ Au pied de l'église  [Monuments et musées]
+   ✓ Château de Montgeroult  [Monuments et musées]  ← Monument historique PA00080127 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château de Méry-sur-Oise  [Nature, parcs et points de vue]  ← Wikidata Q119318174 (à 5 m) → image
+   ✗ Jardin du Belvédère  [Nature, parcs et points de vue]
+   ✗ Espace Spa & Bien-être Thémaé  du Domaine du Moulin des Marais  [Monuments et musées]
+   ✗ Théâtre 95  [Monuments et musées]
+   ✗ Théâtre des Louvrais  [Monuments et musées]
+   ✓ Église d’Auvers-sur-Oise  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-l'Assomption d'Auvers-sur-Oise » → photo principale
+   ✓ Parc de l'abbaye de Maubuisson  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Abbaye de Maubuisson » → photo principale
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00087782 (base Mérimée) → photo libre de Commons
+   ✗ Musée de l'Aventure Automobile - CAAPY  [Monuments et musées]
+   ✓ Église de la Nativité -de-la Sainte Vierge  [Monuments et musées]  ← Monument historique PA00080098 (base Mérimée) → photo libre de Commons
+   ✓ Église Notre-Dame de-la-Nativité  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-de-la-Nativité de Maurecourt » (commune : Maurecourt)
+   ✗ Halte Patrimoine  [Monuments et musées]
+   ✗ Le LabMusée  [Monuments et musées]
+   ✗ Chapelle Sainte-Anne  [Monuments et musées]
+   ✓ Église Sainte Claire  [Monuments et musées]  ← Wikidata Q29647605 (à 4 m) → image
+   ✓ Eglise Saint-Maclou  [Monuments et musées]  ← Monument historique PA00087411 (base Mérimée) → photo libre de Commons
+   ✓ Château de Romainville  [Monuments et musées]  ← Wikipédia (fr) « Château de Romainville » → photo principale
+   ✓ Église Saint Pierre aux Liens  [Monuments et musées]  ← Monument historique PA00080156 (base Mérimée) → photo libre de Commons
+   ✓ Golf du château de la Chouette  [Monuments et musées]  ← Catégorie Commons « Château de la Chouette » (fichier au nom du lieu)
+   ✓ Église Saint-Maclou  [Monuments et musées]  ← Monument historique PA00087411 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA00087431 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Germain-de-Paris de Mézy-sur-Seine  [Monuments et musées]  ← Catégorie Commons « Buildings in Mézy-sur-Seine » (commune : Mézy-sur-Seine)
+   ✗ Axe majeur de Cergy  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Axe majeur de Cergy (liste du code, 49.038,2.064)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    76 req · 0.3 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   3 req · 4.1 s · max 10.4 s · 0 délais · 0 erreurs · 0 évitées
-   pop        14 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 11 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     38 req · 0.2 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   28 req · 7.8 s · max 60.0 s · 0 délais · 3 erreurs · 2 évitées
+   commons    354 req · 0.3 s · max 4.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 32.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     160 req · 0.2 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   pop        47 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 32 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   idf        30 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       23 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -160,6 +165,7 @@ Avancement (toutes les villes déjà passées) :
    Saint-Tropez : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Tarbes : 67 lieux avec vraie photo (mise à jour 2026-12-15)
    Bar-le-Duc : 57 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cergy : 58 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
