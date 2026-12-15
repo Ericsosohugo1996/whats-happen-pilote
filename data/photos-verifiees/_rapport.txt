@@ -1,89 +1,94 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 14:46 UTC
-Ce passage : 26 avec vraie photo / 42 sans (sur 68)
+Photos vérifiées des lieux touristiques — 2026-12-15 14:58 UTC
+Ce passage : 33 avec vraie photo / 39 sans (sur 72)
 
-Roanne : 26 lieux touristiques avec vraie photo / 42 sans (sur 68)
-   · Nature, parcs et points de vue : 1 avec vraie photo / 2 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   · Monuments et musées : 25 avec vraie photo / 39 sans
-   ✓ lac de Villerest  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Villerest » → photo principale
-   ✗ place de la Paix et de la Légion d'Honneur  [Places et lieux emblématiques]
-   ✗ monument du centenaire  [Monuments et musées]
-   ✓ Eglise Prieurale Saint Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Ambierle » → photo principale
-   ✗ Domaine des Palais  [Monuments et musées]
-   ✗ Relais de l'Abbaye "Le vert Pré"  [Monuments et musées]
-   ✓ Château de Matel  [Monuments et musées]  ← Wikipédia (fr) « Château de Matel » → photo principale
-   ✓ Musée Reflet Brionnais  [Monuments et musées]  ← Catégorie Commons « Musée Reflet Brionnais » (commune : Iguerande)
-   ✗ Église  [Monuments et musées]
-   ✗ Manoir de Malfarat  [Monuments et musées]
-   ✗ Auberge du Belvédère  [Nature, parcs et points de vue]
-   ✗ Musée du Chapeau - Les Ateliers d'Art  [Monuments et musées]
-   ✗ Théâtre municipal de Roanne  [Monuments et musées]
-   ✗ Abbaye cistercienne  [Monuments et musées]
-   ✗ Cinéma Le Grand Palais  [Monuments et musées]
-   ✓ Église de Saint-Maurice  [Monuments et musées]  ← Wikidata Q60389109 (à 22 m) → image
-   ✗ Église Saint-Martin  [Monuments et musées]
-   ✗ Tir à l'Arc - Les Archers des Remparts  [Monuments et musées]
-   ✓ Eglise  [Monuments et musées]  ← Wikidata Q38386635 (à 4 m) → image
-   ✓ Église Saint Eustache  [Monuments et musées]  ← Wikidata Q22967347 (à 122 m) → image
-   ✗ Le Relais du Château  [Monuments et musées]
-   ✗ Eglise  [Monuments et musées]
-   ✗ Les Remparts  [Monuments et musées]
-   ✗ Eglise  [Monuments et musées]
-   ✗ Exposition du Trésor de l'Abbaye  [Monuments et musées]
-   ✗ Eglise  [Monuments et musées]
-   ✓ Église de Saint-Jean  [Monuments et musées]  ← Wikidata Q124438961 (à 30 m) → image
-   ✗ Eglise Romane  [Monuments et musées]
-   ✓ Eglise de Saint Martin de Boisy  [Monuments et musées]  ← Catégorie Commons « Château de Boisy (Château Jacques Cœur) » (fichier au nom du lieu)
-   ✓ Eglise  [Monuments et musées]  ← Wikidata Q38595751 (à 27 m) → image
-   ✗ Musée de la soierie  [Monuments et musées]
-   ✗ Musée Hospitalier  [Monuments et musées]
-   ✗ Église Romane  [Monuments et musées]
-   ✓ Eglise Saint-Philibert  [Monuments et musées]  ← Monument historique PA00117451 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Barthélémy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Barthélemy de Fleury-la-Montagne » → photo principale
-   ✓ Eglise Notre Dame des Victoires  [Monuments et musées]  ← Wikidata Q60385499 (à 70 m) → image
-   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q38572282 (à 35 m) → image
-   ✓ Eglise Ste Marie du Vieux bourg de Cherier  [Monuments et musées]  ← Monument historique PA00117466 (base Mérimée) → photo libre de Commons
-   ✓ Eglise romane Saint-Marcel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Marcel d'Iguerande » → photo principale
-   ✗ Abbaye de Pradines  [Monuments et musées]
-   ✗ Salle du château de Roanne - Salle à louer  [Monuments et musées]
-   ✗ Eglise Saint Denis  [Monuments et musées]
-   ✗ Les Remparts  [Monuments et musées]
-   ✗ Eglise  [Monuments et musées]
-   ✗ Eglise fortifiée  [Monuments et musées]
-   ✓ Eglise Saint-Étienne  [Monuments et musées]  ← Wikidata Q38574083 (à 0 m) → image
-   ✗ Point Information Château de la Roche  [Monuments et musées]
-   ✗ Baludik - Les secrets du Château  [Monuments et musées]
-   ✓ Le Manoir de la Mure Chantois  [Monuments et musées]  ← Catégorie Commons « Manoir de la Mure » (commune : Saint-Jean-Saint-Maurice-sur-Loire)
-   ✓ Eglise de St Cyr de Favières  [Monuments et musées]  ← Wikidata Q22967323 (à 46 m) → image
-   ✓ Église Saint-Étienne  [Monuments et musées]  ← Wikidata Q38569177 (à 2 m) → image
-   ✓ Église paroissiale Saint-Clair et Saint-Héand  [Monuments et musées]  ← Wikidata Q22967440 (à 83 m) → image
-   ✗ L'Aiglon des Moulins  [Monuments et musées]
-   ✗ Chapelle de la Salette  [Monuments et musées]
-   ✗ Château d'Ailly - Salle à louer  [Monuments et musées]
-   ✓ Boucle cyclable F1 : rendez-vous au château à vélo : Saint-Jodard / Château de la Roche  [Monuments et musées]  ← Wikipédia (fr) « Saint-Jodard » → photo principale
-   ✗ Théâtre des Mansardes  [Monuments et musées]
-   ✗ Château de Laforest - 2 espaces de réception  [Monuments et musées]
-   ✗ Chapellerie Traclet  [Monuments et musées]
-   ✗ Le bistrot de Belvédère Aventures  [Nature, parcs et points de vue]
-   ✓ Eglise de Jarnosse  [Monuments et musées]  ← Wikidata Q41766414 (à 7 m) → image
-   ✗ Eglise paroissiale  [Monuments et musées]
-   ✗ Eglise Romane  [Monuments et musées]
-   ✗ Eglise romane  [Monuments et musées]
-   ✓ Château de St Martin de Boisy  [Monuments et musées]  ← Wikimedia Commons (photo à 0 m, nom vérifié)
-   ✓ Monument aux Morts  [Monuments et musées]  ← Wikidata Q136082832 (à 1 m) → image
-   ✗ Les Vitraux de l'église Saint Pierre  [Monuments et musées]
-   ✓ Eglise Saint Gildas  [Monuments et musées]  ← Wikidata Q38595724 (à 6 m) → image
+Nîmes : 33 lieux touristiques avec vraie photo / 39 sans (sur 72)
+   · Places et lieux emblématiques : 3 avec vraie photo / 1 sans
+   · Monuments et musées : 30 avec vraie photo / 35 sans
+   · Nature, parcs et points de vue : 0 avec vraie photo / 2 sans
+   · Plages et baignade : 0 avec vraie photo / 1 sans
+   ✓ place du Marché  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124742111 → image
+   ✗ place de l'Horloge  [Places et lieux emblématiques]
+   ✓ place de la Maison Carrée  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q137532500 → image
+   ✓ square Antonin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Square Antonin » → photo principale
+   ✗ enceinte romaine de Nîmes  [Monuments et musées]
+   ✗ jardins de la Fontaine  [Nature, parcs et points de vue]
+   ✗ bois des espeisses  [Nature, parcs et points de vue]
+   ✓ fontaine Pradier  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Pradier » → photo principale
+   ✗ Le Moulin d'Uzès  [Monuments et musées]
+   ✗ Château Vessière  [Monuments et musées]
+   ✗ Bureau d'information touristique de Remoulins - Office de tourisme Destination Pays d'Uzès Pont du Gard  [Monuments et musées]
+   ✗ Château Beaubois  [Monuments et musées]
+   ✗ Château Saint-Louis La Perdrix  [Monuments et musées]
+   ✗ Château d'Or et de Gueules  [Monuments et musées]
+   ✗ Château de Nages - Domaine Viticole  [Monuments et musées]
+   ✗ Château de Valcombe  [Monuments et musées]
+   ✗ Vinopanorama  [Monuments et musées]
+   ✗ Musée 1900 et ses jouets  [Monuments et musées]
+   ✓ Musée du Bonbon HARIBO  [Monuments et musées]  ← Wikipédia (fr) « Musée du Bonbon à Uzès » → photo principale
+   ✗ Château de Campuget - Domaine viticole  [Monuments et musées]
+   ✗ Carré d'Art - musée d'art contemporain  [Monuments et musées]
+   ✓ Musée de la Romanité  [Monuments et musées]  ← Wikidata Q141932456 (à 91 m) → image
+   ✗ Musée des Cultures Taurines Claude et Henriette Viallat  [Monuments et musées]
+   ✓ Musée d'Histoire Naturelle  [Monuments et musées]  ← Wikipédia (fr) « Muséum d'histoire naturelle de Nîmes » → photo principale
+   ✓ Cathédrale Notre-Dame-et-Saint-Castor  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-et-Saint-Castor de Nîmes » → photo principale
+   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (en) « Musée des Beaux-Arts de Nîmes » → photo principale
+   ✓ Musée du Vieux Nîmes  [Monuments et musées]  ← Monument historique PA00103149 (base Mérimée) → photo libre de Commons
+   ✓ Les Moulins du Roc de Gachone de Calvisson  [Monuments et musées]  ← Catégorie Commons « Chemin du Roc de Gachone, Calvisson » (commune : Calvisson)
+   ✗ Château l'Ermite d'Auzan  [Monuments et musées]
+   ✗ Derrière l'Église  [Monuments et musées]
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00103254 (base Mérimée) → photo libre de Commons
+   ✗ Livret jeux : parcours ludique à Remoulins  [Monuments et musées]
+   ✗ Les Ateliers du Moulin  [Monuments et musées]
+   ✓ L'Église Saint-Paul  [Monuments et musées]  ← Monument historique IA30003002 (base Mérimée) → photo libre de Commons
+   ✗ Les moulins à huile Nicolas  [Monuments et musées]
+   ✓ La Chapelle Sainte-Eugénie  [Monuments et musées]  ← Monument historique PA30000077 (base Mérimée) → photo libre de Commons
+   ✓ Église Sainte Perpétue  [Monuments et musées]  ← Monument historique IA30003004 (base Mérimée) → photo libre de Commons
+   ✓ Église saint Charles  [Monuments et musées]  ← Monument historique PA30000079 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint Baudile  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Baudile de Nîmes » → photo principale
+   ✗ Château Font Barrièle  [Monuments et musées]
+   ✗ Château Font Barrièle  [Monuments et musées]
+   ✓ Château de Garrigues Sainte-Eulalie  [Monuments et musées]  ← Wikidata Q41754722 (à 30 m) → image
+   ✓ Eglise Saint-Michel et ancien cimetière  [Monuments et musées]  ← Wikidata Q41754722 (à 11 m) → image
+   ✓ Eglise Saint-Vincent de Collias  [Monuments et musées]  ← Wikidata Q41754682 (à 11 m) → image
+   ✓ Chapelle Notre-Dame de Laval  [Monuments et musées]  ← Monument historique PA00103044 (base Mérimée) → photo libre de Commons
+   ✗ Chapelle romane de Sainte-Eulalie  [Monuments et musées]
+   ✓ Eglise fortifiée Saint-Pierre d'Aureillac  [Monuments et musées]  ← Wikidata Q68778479 (à 11 m) → image
+   ✓ Château de Moussac  [Monuments et musées]  ← Monument historique PA30000063 (base Mérimée) → photo libre de Commons
+   ✗ La fresque du château  [Monuments et musées]
+   ✓ Musée et Source PERRIER®  [Monuments et musées]  ← Wikidata Q1471021 (à 126 m) → image
+   ✗ Musée Saturnin Garimond  [Monuments et musées]
+   ✗ Musée La Dame de Caissargues  [Monuments et musées]
+   ✗ Le Musée de la Tonnellerie  [Monuments et musées]
+   ✗ Moulin Cavalier  [Monuments et musées]
+   ✗ Moulin à Huile Paradis  [Monuments et musées]
+   ✗ Les Monuments Nîmois  [Monuments et musées]
+   ✗ Château de la Tour  [Monuments et musées]
+   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← Wikidata Q38431026 (à 14 m) → image
+   ✗ Les Moulins des Aires  [Monuments et musées]
+   ✗ Kuriooz - Jeu de découverte du patrimoine et de ses secrets (Uzès et Collias)  [Monuments et musées]
+   ✓ Château de Caveirac  [Monuments et musées]  ← Wikidata Q29229034 (à 12 m) → image
+   ✓ Eglise Saint-Martin d'Aubord  [Monuments et musées]  ← Wikidata Q96935547 (à 8 m) → image
+   ✓ Chapelle Saint-Nazaire-de-Marissargues  [Monuments et musées]  ← Monument historique PA30000122 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre-Dame de Vauvert  [Monuments et musées]  ← Monument historique PA30000094 (base Mérimée) → photo libre de Commons
+   ✗ Eglise de Beauvoisin  [Monuments et musées]
+   ✗ Musée du chemin de fer  [Monuments et musées]
+   ✓ Église Sainte-Agathe de Saint-Chaptes  [Monuments et musées]  ← Wikidata Q97291170 (à 3 m) → image
+   ✗ Maison du Théâtre et de La Poésie  [Monuments et musées]
+   ✗ Baignade à Remoulins  [Plages et baignade]
+   ✓ Eglise Notre-Dame de Bethléem  [Monuments et musées]  ← Monument historique PA30000030 (base Mérimée) → photo libre de Commons
+   ✓ Remoulins  [Monuments et musées]  ← Wikidata Q29569345 (à 70 m) → image
+   ✓ Maison Carrée  [Monuments et musées]  ← Monument historique PA00103125 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   16 req · 11.7 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
-   commons    307 req · 0.3 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
-   pop        54 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 39 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     129 req · 0.2 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 14.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       10 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   28 req · 6.7 s · max 60.0 s · 0 délais · 11 erreurs · 2 évitées
+   commons    300 req · 0.3 s · max 1.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 33.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     137 req · 0.2 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   pop        44 req · 0.5 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 27 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       10 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -164,6 +169,7 @@ Avancement (toutes les villes déjà passées) :
    Besançon : 62 lieux avec vraie photo (mise à jour 2026-12-15)
    Reims : 66 lieux avec vraie photo (mise à jour 2026-12-15)
    Roanne : 26 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nîmes : 33 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

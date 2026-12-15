@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T14:56:29.677Z",
+ "genere": "2026-12-15T15:10:09.485Z",
  "ok": true,
  "total": {
-  "lieux": 13582,
+  "lieux": 13590,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9853,
+  "dessin": 9861,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2548,23 +2548,33 @@
   },
   "nimes": {
    "nom": "Nîmes",
-   "lieux": 64,
-   "aControler": 0,
+   "lieux": 72,
+   "aControler": 33,
    "vraiePhoto": 19,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 19,
-   "dessin": 45,
+   "dessin": 53,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 63,
+     "lieux": 65,
      "vraiePhoto": 19,
-     "dessin": 44
+     "dessin": 46
     },
     "Plages et baignade": {
      "lieux": 1,
      "vraiePhoto": 0,
      "dessin": 1
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
     }
    }
   },
