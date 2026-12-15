@@ -1,109 +1,89 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 14:34 UTC
-Ce passage : 66 avec vraie photo / 22 sans (sur 88)
+Photos vérifiées des lieux touristiques — 2026-12-15 14:46 UTC
+Ce passage : 26 avec vraie photo / 42 sans (sur 68)
 
-Reims : 66 lieux touristiques avec vraie photo / 22 sans (sur 88)
-   · Places et lieux emblématiques : 25 avec vraie photo / 4 sans
-   · Nature, parcs et points de vue : 9 avec vraie photo / 2 sans
-   · Monuments et musées : 32 avec vraie photo / 16 sans
-   ✓ place Jules-Lobet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jules-Lobet » → photo principale
-   ✓ place du Forum  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Forum » → photo principale
-   ✓ place Léon-Bourgeois  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Léon-Bourgeois » → photo principale
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Reims) » → photo principale
-   ✓ place Royale  [Places et lieux emblématiques]  ← Wikipédia (en) « Place Royale, Reims » → photo principale
-   ✓ cour du Chapitre cathédral de Reims  [Places et lieux emblématiques]  ← Wikipédia (fr) « Cour du Chapitre cathédral de Reims » → photo principale
-   ✓ square Colbert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Square Colbert (Reims) » → photo principale
-   ✓ place des Martyrs-de-la-Résistance  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134963282 → image
-   ✓ place Drouet-d’Erlon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3389789 → image
-   ✓ place Aristide-Briand  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Aristide-Briand (Reims) » → photo principale
-   ✓ place du Cardinal-Luçon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Cardinal-Luçon » → photo principale
-   ✓ place Myron-Herrick  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Myron-Herrick » → photo principale
-   ✓ square des Victimes-de-la-Gestapo  [Places et lieux emblématiques]  ← Wikipédia (fr) « Square des Victimes-de-la-Gestapo » → photo principale
-   ✓ place Carnegie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Carnegie » → photo principale
-   ✓ place Godinot  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Godinot » → photo principale
-   ✓ place Paul-Jamot  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Paul-Jamot » → photo principale
-   ✓ place des Six-Cadrans  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Loges-Coquault » → photo principale
-   ✓ place Saint Thomas  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135968704 → image
-   ✓ place Amélie-Doublié  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Amélie-Doublié » → photo principale
-   ✓ place de Stalingrad  [Places et lieux emblématiques]  ← Catégorie Commons « Place Stalingrad de Reims »
-   ✓ place Colin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125406901 → image
-   ✗ place Maurice-Prévost  [Places et lieux emblématiques]
-   ✓ place Saint-Timothée  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Timothée » → photo principale
-   ✗ place du Chanoine Ladame  [Places et lieux emblématiques]
-   ✓ place Jean-Moulin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110983592 → image
-   ✓ place du 11-Novembre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du 11-Novembre » → photo principale
-   ✓ place Pierre-de-Fermat  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108366425 → image
-   ✗ halte nautique de Reims  [Places et lieux emblématiques]
-   ✓ Promenades de Reims  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Promenades de Reims » → photo principale
-   ✓ Jardin Henri Deneux  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q129072258 → image
-   ✓ square des Jacobins  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Square des Jacobins » → photo principale
-   ✓ jardin d'horticulture Schneiter  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin d'horticulture Schneiter »
-   ✓ parc Saint-Remi  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q107751641 → image
-   ✓ parc de Champagne  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Champagne » → photo principale
-   ✓ parc Saint-John-Perse  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Saint-John-Perse » → photo principale
-   ✓ parc de la Cerisaie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de la Cerisaie (Reims) » → photo principale
-   ✗ parc Pierre-Mendès-France  [Nature, parcs et points de vue]
-   ✓ pont de Bétheny  [Monuments et musées]  ← Wikipédia (fr) « Pont de Bétheny » → photo principale
-   ✓ fontaine des Boucheries  [Monuments et musées]  ← Catégorie Commons « Fontaine des Boucheries »
-   ✓ fontaine Subé  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Subé » → photo principale
-   ✓ fontaine de la Solidarité  [Monuments et musées]  ← OpenStreetMap → Wikidata Q102170367 → image
-   ✓ fontaine  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Carmes (Reims) » → photo principale
-   ✗ Faubourg Cérès  [Places et lieux emblématiques]
-   ✗ Maison Fossier Reims Cathédrale  [Monuments et musées]
-   ✓ Basilique Saint-Remi  [Monuments et musées]  ← DATAtourisme : fiche « Basilique Saint-Remi » à 0 m (Reims Tourisme & Congrès)
-   ✓ Cathédrale Notre-Dame de Reims  [Monuments et musées]  ← Wikidata Q65643628 (à 1 m) → image
-   ✗ Visite guidée de la Cathédrale Notre Dame de Reims  [Monuments et musées]
-   ✓ Palais du Tau - Fermé pour travaux  [Monuments et musées]  ← DATAtourisme : fiche « Palais du Tau - Fermé pour travaux » à 0 m (Reims Tourisme & Congrès)
-   ✓ Musée Saint-Remi  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Saint-Remi de Reims » → photo principale
-   ✓ Phare de Verzenay  [Monuments et musées]  ← Wikipédia (fr) « Phare de Verzenay » → photo principale
-   ✗ Le Duplex Cathédrale  [Monuments et musées]
-   ✗ Noctambulle Cathédrale  [Monuments et musées]
-   ✗ Appart'City Confort Reims-Centre  [Monuments et musées]
-   ✗ Entre Phare et Moulin  [Monuments et musées]
-   ✗ Gîte du moulin  [Monuments et musées]
-   ✓ Château de Cormicy  [Monuments et musées]  ← Monument historique PA00078674 (base Mérimée) → photo libre de Commons
-   ✗ MM Suites City House Cathédrale  [Monuments et musées]
-   ✓ Basilique Sainte-Clotilde  [Monuments et musées]  ← Wikipédia (fr) « Basilique Sainte-Clotilde de Reims » → photo principale
-   ✓ Chapelle Foujita  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Foujita » → photo principale
-   ✗ Manoir de Verzy  [Monuments et musées]
-   ✓ Église Saint-Nicaise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Nicaise de Reims » → photo principale
-   ✗ Le Parc du Château  [Nature, parcs et points de vue]
-   ✗ Le Petit Moulin  [Monuments et musées]
-   ✓ Abbaye de Saint Thierry  [Monuments et musées]  ← Wikipédia (fr) « Saint-Thierry » → photo principale
-   ✓ Château de Courmelois  [Monuments et musées]  ← Catégorie Commons « Courmelois » (fichier au nom du lieu)
-   ✗ MV Suite & Spa confort familial  [Monuments et musées]
-   ✓ Musée du Fort de la Pompelle  [Monuments et musées]  ← Monument historique PA00078771 (base Mérimée) → photo libre de Commons
-   ✓ Musée de la Reddition  [Monuments et musées]  ← Monument historique PA00078828 (base Mérimée) → photo libre de Commons
-   ✓ Musée Automobile Reims Champagne  [Monuments et musées]  ← Wikipédia (fr) « Musée Automobile Reims-Champagne » → photo principale
-   ✗ Musée de l'Aéronautique locale  [Monuments et musées]
-   ✓ La Chapelle du Carmel  [Monuments et musées]  ← Wikidata Q60346383 (à 42 m) → image
-   ✗ Chapelle Saint-Lié  [Monuments et musées]
-   ✓ Eglise Saint-Jacques  [Monuments et musées]  ← Monument historique PA00078782 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Reims » → photo principale
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00078351 (base Mérimée) → photo libre de Commons
-   ✓ Moulin de Verzenay  [Monuments et musées]  ← Wikidata Q119337774 (à 4 m) → image
-   ✓ Cap Patrimoine - Rilly-la-Montagne  [Nature, parcs et points de vue]  ← Wikidata Q41780964 (à 160 m) → image
-   ✗ Sculpture monumentale de Bernard Pagès  [Monuments et musées]
-   ✗ Nécropole Nationale "Le Luxembourg" et "Le Moulin de Cauroy"  [Monuments et musées]
-   ✓ Musée des Beaux-Arts de Reims  [Monuments et musées]  ← Monument historique PA00078772 (base Mérimée) → photo libre de Commons
-   ✓ Musée Saint-Remi  [Monuments et musées]  ← Wikipédia (fr) « Musée Saint-Remi de Reims » → photo principale
-   ✓ Musée-hôtel Le Vergeur  [Monuments et musées]  ← Wikipédia (fr) « Musée-hôtel Le Vergeur » → photo principale
-   ✓ Musée de la Reddition  [Monuments et musées]  ← Monument historique PA00078828 (base Mérimée) → photo libre de Commons
-   ✗ Musée du Fort de la Pompelle  [Monuments et musées]
-   ✓ Chapelle Foujita  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Foujita » → photo principale
-   ✓ Cathédrale Notre-Dame de Reims  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame de Reims » → photo principale
-   ✓ Palais du Tau  [Monuments et musées]  ← Monument historique PA00078774 (base Mérimée) → photo libre de Commons
-   ✓ Basilique Saint-Remi  [Monuments et musées]  ← Monument historique PA00078785 (base Mérimée) → photo libre de Commons
+Roanne : 26 lieux touristiques avec vraie photo / 42 sans (sur 68)
+   · Nature, parcs et points de vue : 1 avec vraie photo / 2 sans
+   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
+   · Monuments et musées : 25 avec vraie photo / 39 sans
+   ✓ lac de Villerest  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Villerest » → photo principale
+   ✗ place de la Paix et de la Légion d'Honneur  [Places et lieux emblématiques]
+   ✗ monument du centenaire  [Monuments et musées]
+   ✓ Eglise Prieurale Saint Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Ambierle » → photo principale
+   ✗ Domaine des Palais  [Monuments et musées]
+   ✗ Relais de l'Abbaye "Le vert Pré"  [Monuments et musées]
+   ✓ Château de Matel  [Monuments et musées]  ← Wikipédia (fr) « Château de Matel » → photo principale
+   ✓ Musée Reflet Brionnais  [Monuments et musées]  ← Catégorie Commons « Musée Reflet Brionnais » (commune : Iguerande)
+   ✗ Église  [Monuments et musées]
+   ✗ Manoir de Malfarat  [Monuments et musées]
+   ✗ Auberge du Belvédère  [Nature, parcs et points de vue]
+   ✗ Musée du Chapeau - Les Ateliers d'Art  [Monuments et musées]
+   ✗ Théâtre municipal de Roanne  [Monuments et musées]
+   ✗ Abbaye cistercienne  [Monuments et musées]
+   ✗ Cinéma Le Grand Palais  [Monuments et musées]
+   ✓ Église de Saint-Maurice  [Monuments et musées]  ← Wikidata Q60389109 (à 22 m) → image
+   ✗ Église Saint-Martin  [Monuments et musées]
+   ✗ Tir à l'Arc - Les Archers des Remparts  [Monuments et musées]
+   ✓ Eglise  [Monuments et musées]  ← Wikidata Q38386635 (à 4 m) → image
+   ✓ Église Saint Eustache  [Monuments et musées]  ← Wikidata Q22967347 (à 122 m) → image
+   ✗ Le Relais du Château  [Monuments et musées]
+   ✗ Eglise  [Monuments et musées]
+   ✗ Les Remparts  [Monuments et musées]
+   ✗ Eglise  [Monuments et musées]
+   ✗ Exposition du Trésor de l'Abbaye  [Monuments et musées]
+   ✗ Eglise  [Monuments et musées]
+   ✓ Église de Saint-Jean  [Monuments et musées]  ← Wikidata Q124438961 (à 30 m) → image
+   ✗ Eglise Romane  [Monuments et musées]
+   ✓ Eglise de Saint Martin de Boisy  [Monuments et musées]  ← Catégorie Commons « Château de Boisy (Château Jacques Cœur) » (fichier au nom du lieu)
+   ✓ Eglise  [Monuments et musées]  ← Wikidata Q38595751 (à 27 m) → image
+   ✗ Musée de la soierie  [Monuments et musées]
+   ✗ Musée Hospitalier  [Monuments et musées]
+   ✗ Église Romane  [Monuments et musées]
+   ✓ Eglise Saint-Philibert  [Monuments et musées]  ← Monument historique PA00117451 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Barthélémy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Barthélemy de Fleury-la-Montagne » → photo principale
+   ✓ Eglise Notre Dame des Victoires  [Monuments et musées]  ← Wikidata Q60385499 (à 70 m) → image
+   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q38572282 (à 35 m) → image
+   ✓ Eglise Ste Marie du Vieux bourg de Cherier  [Monuments et musées]  ← Monument historique PA00117466 (base Mérimée) → photo libre de Commons
+   ✓ Eglise romane Saint-Marcel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Marcel d'Iguerande » → photo principale
+   ✗ Abbaye de Pradines  [Monuments et musées]
+   ✗ Salle du château de Roanne - Salle à louer  [Monuments et musées]
+   ✗ Eglise Saint Denis  [Monuments et musées]
+   ✗ Les Remparts  [Monuments et musées]
+   ✗ Eglise  [Monuments et musées]
+   ✗ Eglise fortifiée  [Monuments et musées]
+   ✓ Eglise Saint-Étienne  [Monuments et musées]  ← Wikidata Q38574083 (à 0 m) → image
+   ✗ Point Information Château de la Roche  [Monuments et musées]
+   ✗ Baludik - Les secrets du Château  [Monuments et musées]
+   ✓ Le Manoir de la Mure Chantois  [Monuments et musées]  ← Catégorie Commons « Manoir de la Mure » (commune : Saint-Jean-Saint-Maurice-sur-Loire)
+   ✓ Eglise de St Cyr de Favières  [Monuments et musées]  ← Wikidata Q22967323 (à 46 m) → image
+   ✓ Église Saint-Étienne  [Monuments et musées]  ← Wikidata Q38569177 (à 2 m) → image
+   ✓ Église paroissiale Saint-Clair et Saint-Héand  [Monuments et musées]  ← Wikidata Q22967440 (à 83 m) → image
+   ✗ L'Aiglon des Moulins  [Monuments et musées]
+   ✗ Chapelle de la Salette  [Monuments et musées]
+   ✗ Château d'Ailly - Salle à louer  [Monuments et musées]
+   ✓ Boucle cyclable F1 : rendez-vous au château à vélo : Saint-Jodard / Château de la Roche  [Monuments et musées]  ← Wikipédia (fr) « Saint-Jodard » → photo principale
+   ✗ Théâtre des Mansardes  [Monuments et musées]
+   ✗ Château de Laforest - 2 espaces de réception  [Monuments et musées]
+   ✗ Chapellerie Traclet  [Monuments et musées]
+   ✗ Le bistrot de Belvédère Aventures  [Nature, parcs et points de vue]
+   ✓ Eglise de Jarnosse  [Monuments et musées]  ← Wikidata Q41766414 (à 7 m) → image
+   ✗ Eglise paroissiale  [Monuments et musées]
+   ✗ Eglise Romane  [Monuments et musées]
+   ✗ Eglise romane  [Monuments et musées]
+   ✓ Château de St Martin de Boisy  [Monuments et musées]  ← Wikimedia Commons (photo à 0 m, nom vérifié)
+   ✓ Monument aux Morts  [Monuments et musées]  ← Wikidata Q136082832 (à 1 m) → image
+   ✗ Les Vitraux de l'église Saint Pierre  [Monuments et musées]
+   ✓ Eglise Saint Gildas  [Monuments et musées]  ← Wikidata Q38595724 (à 6 m) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   18 req · 10.6 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
-   commons    241 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     132 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 21.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        30 req · 0.7 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 23 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       47 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 11.7 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
+   commons    307 req · 0.3 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
+   pop        54 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 39 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     129 req · 0.2 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 14.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       10 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -183,6 +163,7 @@ Avancement (toutes les villes déjà passées) :
    Pau : 67 lieux avec vraie photo (mise à jour 2026-12-15)
    Besançon : 62 lieux avec vraie photo (mise à jour 2026-12-15)
    Reims : 66 lieux avec vraie photo (mise à jour 2026-12-15)
+   Roanne : 26 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13579 lieux · vraie photo 3729 (27 %, dont 558 vérifiées par le robot) · dessin 9850 · sans visuel 0
+TOTAL : 13582 lieux · vraie photo 3729 (27 %, dont 558 vérifiées par le robot) · dessin 9853 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -82,7 +82,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Saint-Tropez : 2 / 74 / 0  (sur 76, 3 % avec vraie photo)
   Bastia : 0 / 72 / 0  (sur 72, 0 % avec vraie photo)
   Mende : 22 / 50 / 0  (sur 72, 31 % avec vraie photo)
-  Roanne : 10 / 55 / 0  (sur 65, 15 % avec vraie photo)
+  Roanne : 10 / 58 / 0  (sur 68, 15 % avec vraie photo)
   Nîmes : 19 / 45 / 0  (sur 64, 30 % avec vraie photo)
   Le Puy-en-Velay : 26 / 37 / 0  (sur 63, 41 % avec vraie photo)
   Montauban : 1 / 58 / 0  (sur 59, 2 % avec vraie photo)
