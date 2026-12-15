@@ -1,11 +1,11 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 16:26 UTC
-Ce passage : 50 avec vraie photo / 20 sans (sur 70)
+Photos vérifiées des lieux touristiques — 2026-12-15 16:38 UTC
+Ce passage : 52 avec vraie photo / 18 sans (sur 70)
 
-Sète : 50 lieux touristiques avec vraie photo / 20 sans (sur 70)
+Sète : 52 lieux touristiques avec vraie photo / 18 sans (sur 70)
    · Plages et baignade : 3 avec vraie photo / 1 sans
    · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
    · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Monuments et musées : 40 avec vraie photo / 18 sans
+   · Monuments et musées : 42 avec vraie photo / 16 sans
    ✓ crique de la Nau  [Plages et baignade]  ← OpenStreetMap → Wikidata Q140959545 → image
    ✓ crique de l'Anau  [Plages et baignade]  ← OpenStreetMap → Wikidata Q80178105 → image
    ✓ crique de la Vigie  [Plages et baignade]  ← OpenStreetMap → Wikidata Q140959606 → image
@@ -25,7 +25,7 @@ Sète : 50 lieux touristiques avec vraie photo / 20 sans (sur 70)
    ✓ Abbaye Sainte-Marie de Valmagne  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
    ✗ Location de Salles de l'Abbaye de Valmagne  [Monuments et musées]
    ✓ Château de Stony  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE STONY » à 0 m (34 - Office de Tourisme Archipel de Thau)
-   ✗ Chateau de la Peyrade  [Monuments et musées]
+   ✓ Chateau de la Peyrade  [Monuments et musées]  ← Wikimedia Commons (photo à 65 m, nom vérifié)
    ✓ Phare Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Phare Saint-Louis » → photo principale
    ✗ Moulin de la Dentelle  [Monuments et musées]
    ✓ Musée International des Arts Modestes (Miam)  [Monuments et musées]  ← Wikipédia (fr) « Musée international des arts modestes » → photo principale
@@ -40,7 +40,7 @@ Sète : 50 lieux touristiques avec vraie photo / 20 sans (sur 70)
    ✗ Musée à Ciel Ouvert (Maco)  [Monuments et musées]
    ✗ Théâtre de Poche  [Monuments et musées]
    ✓ Chapelle Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Montbazin » → photo principale
-   ✗ Théâtre Molière, Scène Nationale Archipel de Thau  [Monuments et musées]
+   ✓ Théâtre Molière, Scène Nationale Archipel de Thau  [Monuments et musées]  ← Catégorie Commons « Théâtre Molière, Sète »
    ✓ Le Théâtre Molière, Joyau à l'Italienne  [Monuments et musées]  ← Monument historique PA34000043 (base Mérimée) → photo libre de Commons
    ✗ Chapelle du Quartier Haut  [Monuments et musées]
    ✓ Église Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Paul de Frontignan » → photo principale
@@ -79,14 +79,10 @@ Sète : 50 lieux touristiques avec vraie photo / 20 sans (sur 70)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   sparql     122 req · 1.1 s · max 10.0 s · 3 délais · 2 erreurs · 0 évitées
-   commons    205 req · 0.3 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        43 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 17.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 30 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       20 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.3 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 4.4 s · max 11.5 s · 0 délais · 1 erreurs · 0 évitées
+   sparql     2 req · 1.2 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
+   commons    4 req · 0.3 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   pop        1 req · 0.8 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -172,7 +168,7 @@ Avancement (toutes les villes déjà passées) :
    Le Puy-en-Velay : 41 lieux avec vraie photo (mise à jour 2026-12-15)
    Montauban : 28 lieux avec vraie photo (mise à jour 2026-12-15)
    Guéret : 45 lieux avec vraie photo (mise à jour 2026-12-15)
-   Sète : 50 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Sète : 52 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

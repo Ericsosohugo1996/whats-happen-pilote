@@ -804,6 +804,37 @@
    "lng": 3.7116392,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-c6bca731-3724-39ac-9384-0c9be36f44e3": {
+   "file": "Château de La Peyrade Frontignan 01.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ch%C3%A2teau_de_La_Peyrade_Frontignan_01.jpg/960px-Ch%C3%A2teau_de_La_Peyrade_Frontignan_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_La_Peyrade_Frontignan_01.jpg",
+   "auteur": "Christian Ferrer",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "d": 65,
+   "how": "Wikimedia Commons (photo à 65 m, nom vérifié)",
+   "titre": "Chateau de la Peyrade",
+   "lat": 43.4248787,
+   "lng": 3.72207878,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-ed8f9bb2-ab96-3c47-bd82-7d569a09d301": {
+   "file": "Sete theatre.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sete_theatre.JPG/960px-Sete_theatre.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sete_theatre.JPG",
+   "auteur": "Fagairolles 34",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Théâtre Molière, Sète »",
+   "wikidata": "Q22976733",
+   "merimee": "PA34000043",
+   "titre": "Théâtre Molière, Scène Nationale Archipel de Thau",
+   "lat": 43.4097205,
+   "lng": 3.69798537,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -827,10 +858,7 @@
   "dt-place-78e55ee7-0a1c-3979-bff3-76c7fb56ae94": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-c6bca731-3724-39ac-9384-0c9be36f44e3": 1,
-  "dt-place-ed8f9bb2-ab96-3c47-bd82-7d569a09d301": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
