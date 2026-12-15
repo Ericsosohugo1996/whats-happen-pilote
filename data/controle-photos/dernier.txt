@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13188 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9459 · sans visuel 0
+TOTAL : 13278 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9549 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -34,6 +34,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Angers : 45 / 108 / 0  (sur 153, 29 % avec vraie photo)
   Boulogne-sur-Mer : 15 / 138 / 0  (sur 153, 10 % avec vraie photo)
   Chalon-sur-Saône : 48 / 101 / 0  (sur 149, 32 % avec vraie photo)
+  Rennes : 22 / 126 / 0  (sur 148, 15 % avec vraie photo)
   Rouen : 29 / 117 / 0  (sur 146, 20 % avec vraie photo)
   Lille : 22 / 121 / 0  (sur 143, 15 % avec vraie photo)
   Nancy : 41 / 99 / 0  (sur 140, 29 % avec vraie photo)
@@ -85,7 +86,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Le Puy-en-Velay : 26 / 37 / 0  (sur 63, 41 % avec vraie photo)
   Montauban : 1 / 58 / 0  (sur 59, 2 % avec vraie photo)
   Guéret : 24 / 34 / 0  (sur 58, 41 % avec vraie photo)
-  Rennes : 22 / 36 / 0  (sur 58, 38 % avec vraie photo)
   Sète : 23 / 35 / 0  (sur 58, 40 % avec vraie photo)
   Bobigny : 34 / 23 / 0  (sur 57, 60 % avec vraie photo)
   Périgueux : 17 / 40 / 0  (sur 57, 30 % avec vraie photo)

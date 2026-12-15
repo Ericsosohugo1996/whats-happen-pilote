@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T12:03:02.778Z",
+ "genere": "2026-12-15T12:18:58.057Z",
  "ok": true,
  "total": {
-  "lieux": 13188,
+  "lieux": 13278,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9459,
+  "dessin": 9549,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2812,23 +2812,28 @@
   },
   "rennes": {
    "nom": "Rennes",
-   "lieux": 58,
-   "aControler": 0,
+   "lieux": 148,
+   "aControler": 86,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
-   "dessin": 36,
+   "dessin": 126,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 56,
+     "lieux": 75,
      "vraiePhoto": 22,
-     "dessin": 34
+     "dessin": 53
     },
     "Nature, parcs et points de vue": {
-     "lieux": 2,
+     "lieux": 9,
      "vraiePhoto": 0,
-     "dessin": 2
+     "dessin": 9
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 64,
+     "vraiePhoto": 0,
+     "dessin": 64
     }
    }
   },
