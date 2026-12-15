@@ -311,20 +311,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-2be59f99-ef05-3bca-9177-aae32b0f2097": {
-   "file": "Château d'Arny (Bruyères-le-Châtel).jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Ch%C3%A2teau_d%27Arny_%28Bruy%C3%A8res-le-Ch%C3%A2tel%29.jpg/960px-Ch%C3%A2teau_d%27Arny_%28Bruy%C3%A8res-le-Ch%C3%A2tel%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d%27Arny_(Bruy%C3%A8res-le-Ch%C3%A2tel).jpg",
-   "auteur": "Sdo216",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Buildings in Bruyères-le-Châtel » (fichier au nom du lieu)",
-   "titre": "Domaine du Château de Bruyères",
-   "lat": 48.595199,
-   "lng": 2.193088,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-2200ced3-e92f-36b6-b843-147773c15bb2": {
    "file": "Théâtre Arlequin - Morsang-sur-Orge (FR91) - 2024-05-18 - 2.jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Th%C3%A9%C3%A2tre_Arlequin_-_Morsang-sur-Orge_%28FR91%29_-_2024-05-18_-_2.jpg/960px-Th%C3%A9%C3%A2tre_Arlequin_-_Morsang-sur-Orge_%28FR91%29_-_2024-05-18_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -570,6 +556,36 @@
    "lng": 2.442,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-2be59f99-ef05-3bca-9177-aae32b0f2097": {
+   "file": "Château d'Arny (Bruyères-le-Châtel).jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Ch%C3%A2teau_d%27Arny_%28Bruy%C3%A8res-le-Ch%C3%A2tel%29.jpg/960px-Ch%C3%A2teau_d%27Arny_%28Bruy%C3%A8res-le-Ch%C3%A2tel%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d%27Arny_(Bruy%C3%A8res-le-Ch%C3%A2tel).jpg",
+   "auteur": "Sdo216",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Buildings in Bruyères-le-Châtel » (fichier au nom du lieu)",
+   "titre": "Domaine du Château de Bruyères",
+   "lat": 48.595199,
+   "lng": 2.193088,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-c9ef792b-0e94-3db3-82ed-f7a810ab591a": {
+   "file": "Longpont (91), mairie, place des Combattants.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Longpont_%2891%29%2C_mairie%2C_place_des_Combattants.JPG/960px-Longpont_%2891%29%2C_mairie%2C_place_des_Combattants.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Longpont_(91),_mairie,_place_des_Combattants.JPG",
+   "auteur": "P.poschadel",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Wikidata Q119316145 (à 71 m) → image",
+   "wikidata": "Q119316145",
+   "d": 71,
+   "titre": "Découvrir le patrimoine de Longpont-sur-Orge - Parcours Baludik",
+   "lat": 48.642075,
+   "lng": 2.292277,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -589,14 +605,12 @@
   "dt-place-e2e12413-0555-3b8b-9df2-a3992e403551": "2026-12-15",
   "dt-place-d7fb280d-fa40-3230-9182-4c819131e81e": "2026-12-15",
   "dt-place-a7d0ea14-f13d-31d4-8052-1c8b31e98953": "2026-12-15",
-  "dt-place-7ea10106-c1d0-3023-ab70-5bb3374f88cc": "2026-12-15"
+  "dt-place-7ea10106-c1d0-3023-ab70-5bb3374f88cc": "2026-12-15",
+  "dt-place-4a2aa784-5e2e-3b8c-a125-f5f25242af87": "2026-12-15",
+  "dt-place-2962ab3c-9e21-35ee-aa5d-5a52681bb302": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-4a2aa784-5e2e-3b8c-a125-f5f25242af87": 1,
-  "dt-place-2962ab3c-9e21-35ee-aa5d-5a52681bb302": 1,
-  "dt-place-c9ef792b-0e94-3db3-82ed-f7a810ab591a": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

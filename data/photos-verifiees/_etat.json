@@ -141,13 +141,13 @@
   "montgeron",
   "mamoudzou"
  ],
- "prochain": 98,
- "enCours": "evry",
+ "prochain": 99,
+ "enCours": null,
  "tours": 0,
  "essEssais": {},
  "debutTour": "2026-12-14",
  "liste": "paris,marseille,avignon,aix,toulouse,bordeaux,colmar,caen,macon,strasbourg,charleville,chaumont,troyes,angers,lyon,arles,beziers,chalonsursaone,boulognesurmer,metz,arras,grenoble,mulhouse,nantes,beaune,cahors,vichy,moulins,mart,angouleme,stnazaire,lemans,cannes,drag,valence,limoges,montpellier,nanterre,rodez,nice,bayonne,tulle,tours,nancy,perpignan,deauville,rouen,agen,annemasse,lons,chambery,dijon,toulon,lille,niort,stetienne,belfort,hyeres,st,tarbes,barleduc,cergy,ram,annecy,creteil,rennes,clermont,poitiers,versailles,montdemarsan,carcassonne,orleans,mende,bastia,pau,besancon,reims,roanne,nimes,brest,lepuy,montauban,gueret,sete,bobigny,perigueux,blois,amiens,basseterre,nevers,moug,ajaccio,verdun,chateauroux,stbrieuc,albi,alencon,bourgenbresse,evry,larochelle,epernay,laval,laroche,aurillac,cherbourg,compiegne,stlo,epinal,melun,cayenne,ste,dieppe,quimper,arcachon,bourges,calais,auxerre,beauvais,lcv,antibes,auch,saintmalo,sens,chartres,laon,foix,dunkerque,lorient,vesoul,digne,chalons,vannes,gap,evreux,fortdefrance,privas,stdenisreunion,montgeron,mamoudzou",
- "maj": "2026-12-15T19:42:39.570Z",
+ "maj": "2026-12-15T19:47:27.871Z",
  "faites": {
   "paris": "2026-12-14T10:58:50.607Z",
   "marseille": "2026-12-14T14:43:10.063Z",
@@ -246,6 +246,7 @@
   "stbrieuc": "2026-12-15T18:47:49.814Z",
   "albi": "2026-12-15T18:53:25.519Z",
   "alencon": "2026-12-15T19:08:46.856Z",
-  "bourgenbresse": "2026-12-15T19:28:25.004Z"
+  "bourgenbresse": "2026-12-15T19:28:25.004Z",
+  "evry": "2026-12-15T19:47:27.813Z"
  }
 }
