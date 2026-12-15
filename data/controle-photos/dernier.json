@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T07:01:48.165Z",
+ "genere": "2026-12-15T07:14:31.530Z",
  "ok": true,
  "total": {
-  "lieux": 12680,
+  "lieux": 12693,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8999,
+  "dessin": 9012,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2620,28 +2620,33 @@
   },
   "perpignan": {
    "nom": "Perpignan",
-   "lieux": 92,
-   "aControler": 0,
+   "lieux": 105,
+   "aControler": 82,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
-   "dessin": 63,
+   "dessin": 76,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 83,
+     "lieux": 85,
      "vraiePhoto": 28,
-     "dessin": 55
+     "dessin": 57
     },
     "Nature, parcs et points de vue": {
-     "lieux": 5,
+     "lieux": 10,
      "vraiePhoto": 1,
-     "dessin": 4
+     "dessin": 9
     },
     "Plages et baignade": {
      "lieux": 4,
      "vraiePhoto": 0,
      "dessin": 4
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 6,
+     "vraiePhoto": 0,
+     "dessin": 6
     }
    }
   },

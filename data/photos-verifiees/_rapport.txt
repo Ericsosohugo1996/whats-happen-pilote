@@ -1,161 +1,128 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 06:50 UTC
-Ce passage : 106 avec vraie photo / 34 sans (sur 140)
+Photos vérifiées des lieux touristiques — 2026-12-15 07:03 UTC
+Ce passage : 82 avec vraie photo / 23 sans (sur 105)
 
-Nancy : 106 lieux touristiques avec vraie photo / 34 sans (sur 140)
-   · Places et lieux emblématiques : 29 avec vraie photo / 5 sans
-   · Monuments et musées : 60 avec vraie photo / 13 sans
-   · Nature, parcs et points de vue : 17 avec vraie photo / 16 sans
-   ✓ place Monseigneur-Ruch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510203 → image
-   ✓ place Stanislas  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Stanislas » → photo principale
-   ✓ place d'Alliance  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Alliance » → photo principale
-   ✓ terrasse de la Pépinière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q107508802 → image
-   ✓ place du Colonel-Driant  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Colonel-Driant » → photo principale
-   ✓ place Vaudémont  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Vaudémont » → photo principale
-   ✗ place Lafayette  [Places et lieux emblématiques]
-   ✓ place Charles III  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Charles-III » → photo principale
-   ✓ place Dombasle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Dombasle » → photo principale
-   ✓ place de la Carrière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q2661168 → image
-   ✓ place du Colonel-Fabien  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510197 → image
-   ✓ place Carnot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3389741 → image
-   ✗ place André-Maginot  [Places et lieux emblématiques]
-   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q55087343 → image
-   ✓ place Saint-Epvre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3390082 → image
-   ✓ place Simone-Veil  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Simone-Veil » → photo principale
-   ✗ place Alexandre-1er  [Places et lieux emblématiques]
-   ✓ place de l'Arsenal  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Arsenal » → photo principale
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Nancy) » → photo principale
-   ✓ place des Vosges  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510202 → image
-   ✓ esplanade Saint-Léon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108965022 → image
-   ✓ place de Luxembourg  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Luxembourg » → photo principale
-   ✓ esplanade Philippe-Séguin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q107471475 → image
-   ✓ place de Cincinnati  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Cincinnati » → photo principale
-   ✓ place Godefroy-de-Bouillon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Godefroy-de-Bouillon » → photo principale
-   ✓ place de la Croix-de-Bourgogne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Croix-de-Bourgogne » → photo principale
-   ✓ place de la Commanderie  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Commanderie (Nancy) »
-   ✓ place Paul-Painlevé  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Paul-Painlevé (Nancy) » → photo principale
-   ✓ place de Karlsruhe  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Karlsruhe » → photo principale
-   ✓ place des Ducs-de-Bar  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Ducs-de-Bar » → photo principale
-   ✗ place de Padoue  [Places et lieux emblématiques]
-   ✓ placette Pierre-Anzilutti  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q86725823 → image
-   ✗ place de la 9e Division d'Infanterie Coloniale  [Places et lieux emblématiques]
-   ✗ fortifications  de Nancy  [Monuments et musées]
-   ✓ parc Charles III  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Charles-III » → photo principale
-   ✓ parc de la Pépinière  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de la Pépinière » → photo principale
-   ✓ parc Blondlot  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Blondlot » → photo principale
-   ✓ parc Olry  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Olry » → photo principale
-   ✓ parc Sainte-Marie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Sainte-Marie » → photo principale
-   ✓ parc Richard-Pouille  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Richard-Pouille » → photo principale
-   ✓ parc du château de Fléville-devant-Nancy  [Nature, parcs et points de vue]  ← Catégorie Commons « Quality images of Fléville-devant-Nancy » (commune : Fléville-devant-Nancy)
-   ✓ pont Gustave Nordon  [Monuments et musées]  ← OpenStreetMap → Wikidata Q107301267 → image
-   ✓ pont Paul-Daum  [Monuments et musées]  ← OpenStreetMap → Wikidata Q107301244 → image
-   ✓ pont de Malzéville  [Monuments et musées]  ← Wikipédia (fr) « Pont de Malzéville » → photo principale
-   ✓ pont d'Essey  [Monuments et musées]  ← OpenStreetMap → Wikidata Q107503272 → image
-   ✓ fontaine d’Amphitrite  [Monuments et musées]  ← Catégorie Commons « Fontaine d'Amphitrite (place Stanislas) »
-   ✓ fontaine de Neptune (Place Stanislas)  [Places et lieux emblématiques]  ← Catégorie Commons « Fontaine de Neptune »
-   ✓ fontaine Callot  [Monuments et musées]  ← OpenStreetMap → Wikidata Q105762228 → image
-   ✓ Église Saint-Sébastien  [Monuments et musées]  ← DATAtourisme : fiche « Église Saint-Sébastien » à 0 m (DESTINATION NANCY)
-   ✗ Église réformée Temple- Ville de Nancy  [Monuments et musées]
-   ✓ Basilique Saint-Epvre  [Monuments et musées]  ← Monument historique PA00106109 (base Mérimée) → photo libre de Commons
-   ✓ Musée de l'Ecole de Nancy  [Monuments et musées]  ← Monument historique PA54000010 (base Mérimée) → photo libre de Commons
-   ✓ Église des Cordeliers  [Monuments et musées]  ← Monument historique PA00106105 (base Mérimée) → photo libre de Commons
-   ✓ Palais des Ducs de Lorraine – Musée Lorrain (fermeture temporaire)  [Monuments et musées]  ← Wikidata Q20800700 (à 84 m) → image
-   ✓ Palais Ducal  [Monuments et musées]  ← Monument historique PA00106304 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin - Malzéville  [Monuments et musées]  ← Monument historique IA54002638 (base Mérimée) → photo libre de Commons
-   ✓ Jardin du Musée de l'Ecole de Nancy  [Nature, parcs et points de vue]  ← Wikipédia (en) « Musée de l'École de Nancy » → photo principale
-   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Monument historique PA00106279 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Laurent de Laitre sous Amance  [Monuments et musées]  ← Monument historique PA00106051 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Château de Fléville  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Fléville » (commune : Fléville-devant-Nancy)
-   ✓ Château de Montaigu  [Monuments et musées]  ← DATAtourisme : fiche « Château de Montaigu » à 0 m (DESTINATION NANCY)
-   ✓ Château de Montaigu  [Monuments et musées]  ← DATAtourisme : fiche « Château de Montaigu » à 0 m (DESTINATION NANCY)
-   ✓ Chambres d'hôtes du château de Morey  [Monuments et musées]  ← Monument historique PA00106094 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Gorgon - Jardin du Prieuré  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Gorgon de Varangéville » → photo principale
-   ✓ Château Madame de Graffigny  [Monuments et musées]  ← Catégorie Commons « Parc madame de Graffigny »
-   ✓ Chapelle de Blanzey  [Monuments et musées]  ← Monument historique PA00106002 (base Mérimée) → photo libre de Commons
-   ✓ Porte de la Citadelle  [Monuments et musées]  ← Wikipédia (fr) « Porte de la Citadelle » → photo principale
-   ✓ Église Saint-Sébastien  [Monuments et musées]  ← Wikidata Q22957382 (à 49 m) → image
-   ✓ Basilique de Saint-Nicolas-de-Port  [Monuments et musées]  ← Wikipédia (fr) « Basilique de Saint-Nicolas-de-Port » → photo principale
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00106062 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Notre-Dame de l'Annonciation  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Annonciation de Nancy » → photo principale
-   ✓ Château de Fléville  [Monuments et musées]  ← Catégorie Commons « Château de Fléville » (commune : Fléville-devant-Nancy)
-   ✓ Eglise Saint-Georges - Essey les Nancy  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Georges - Essey les Nancy » à 0 m (DESTINATION NANCY)
-   ✓ Haut Château- Essey les Nancy  [Monuments et musées]  ← DATAtourisme : fiche « Haut Château- Essey les Nancy » à 0 m (DESTINATION NANCY)
-   ✓ Orgue de l'église Saint-Jean Baptiste de Frouard  [Monuments et musées]  ← Wikidata Q22957398 (à 14 m) → image
-   ✓ Église Saint-Léger  [Monuments et musées]  ← Monument historique PA00106020 (base Mérimée) → photo libre de Commons
-   ✗ Eglise romane de Voinemont  [Monuments et musées]
-   ✗ Le cottage du château  [Monuments et musées]
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique PA00106024 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Melaine  [Monuments et musées]  ← Monument historique PA54000098 (base Mérimée) → photo libre de Commons
-   ✓ Château de Ville-au-Val  [Monuments et musées]  ← Monument historique PA00106435 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Château de Montaigu  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Château de Montaigu » à 0 m (DESTINATION NANCY)
-   ✓ Musée du cinéma et de la photographie  [Monuments et musées]  ← DATAtourisme : fiche « Musée du cinéma et de la photographie » à 0 m (MEURTHE ET MOSELLE TOURISME)
-   ✓ Jardin de la Citadelle  [Nature, parcs et points de vue]  ← Wikidata Q107615992 (à 107 m) → image
-   ✓ Château corbin et son parc  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château Corbin » → photo principale
-   ✓ Parc Château Madame de Graffigny  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc madame de Graffigny »
-   ✓ Théâtre de la Manufacture  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Manufacture » → photo principale
-   ✗ Forteresse médievale de Frouard  [Monuments et musées]
-   ✗ Ferme du moulin  [Monuments et musées]
-   ✓ Théâtre de Mon Désert  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Mon Désert » à 0 m (DESTINATION NANCY)
-   ✓ Palais des Sports Jean Weille  [Monuments et musées]  ← Wikipédia (fr) « Palais des sports Jean-Weille » → photo principale
-   ✓ Meublé du Château de Morey - Le Pigeonnier  [Monuments et musées]  ← Monument historique PA00106094 (base Mérimée) → photo libre de Commons
-   ✓ Château de bas de Champigneulles  [Monuments et musées]  ← Wikimedia Commons (photo à 60 m, nom vérifié)
-   ✗ Parc du château de bas  [Nature, parcs et points de vue]
-   ✓ Orgue de l'église Saint-Remy  [Monuments et musées]  ← Wikidata Q29569499 (à 15 m) → image
-   ✗ Parc du château de Marbache  [Nature, parcs et points de vue]
-   ✓ Musée du Château de Dieulouard  [Monuments et musées]  ← Monument historique PA00106022 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q47544027 (à 34 m) → image
-   ✓ Géode et Ancienne Base Aérienne 136 : musée de l'Air et du Solaire  [Monuments et musées]  ← DATAtourisme : fiche « Géode et Ancienne Base Aérienne 136 : musée de l'Air et du Solaire » à 0 m (OFFICE DE TOURISME DU BASSIN DE PONT A MOUSSON)
-   ✓ Eglise Saint-Christophe  [Monuments et musées]  ← Wikidata Q38483074 (à 17 m) → image
-   ✓ Palais du Gouvernement  [Monuments et musées]  ← Monument historique PA00106305 (base Mérimée) → photo libre de Commons
-   ✓ Jardin du Palais du Gouvernement  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Palais du gouvernement de Nancy » → photo principale
-   ✗ Bibliothèque Médiathèque le Château Centre Culturel  [Monuments et musées]
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41781723 (à 24 m) → image
-   ✗ Belvédère chemin de la quetsche  [Nature, parcs et points de vue]
-   ✗ Belvédère les Narvannes ou le Haut-Bois  [Nature, parcs et points de vue]
-   ✗ Belvédère rue de bellevue  [Nature, parcs et points de vue]
-   ✗ Belvédère chemin de la Taye d'Amance  [Nature, parcs et points de vue]
-   ✗ Belvédère chemin de Franche Limon  [Nature, parcs et points de vue]
-   ✗ Belvédère du sentier de belleville  [Nature, parcs et points de vue]
-   ✗ Belvédère chemin chez le curé  [Nature, parcs et points de vue]
-   ✗ Monument aux morts de Pompey  [Monuments et musées]
-   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Wikidata Q60366514 (à 8 m) → image
-   ✗ Belvédère chemin du roseau  [Nature, parcs et points de vue]
-   ✓ Eglise Saint-Georges xix  [Monuments et musées]  ← Wikidata Q38588423 (à 20 m) → image
-   ✗ Belvédère chemin de Biarre  [Nature, parcs et points de vue]
-   ✗ Belvédère Croix Bernard  [Nature, parcs et points de vue]
-   ✗ Belvédère rue de la forêt  [Nature, parcs et points de vue]
-   ✓ Église Saint-Epvre  [Monuments et musées]  ← Monument historique PA00106109 (base Mérimée) → photo libre de Commons
-   ✗ Belvédère lieu-dit Jericho  [Nature, parcs et points de vue]
-   ✗ Belvédère chemin des Rays  [Nature, parcs et points de vue]
-   ✗ Belvédère chemin de Faulx à Bratte  [Nature, parcs et points de vue]
-   ✗ Chapelle de la vierge aux pauvres  [Monuments et musées]
-   ✓ Théâtre gérard philipe  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Gérard-Philipe (Frouard) » → photo principale
-   ✓ Église Notre-Dame de l'assomption  [Monuments et musées]  ← Wikidata Q41782057 (à 71 m) → image
-   ✓ Fort de Villey-le-Sec  [Monuments et musées]  ← Catégorie Commons « Fort de Villey-le-Sec » (commune : Villey-le-Sec)
-   ✓ Chapelle templière de Libdeau  [Monuments et musées]  ← Wikidata Q60388725 (à 8 m) → image
-   ✗ Monument aux morts de Millery  [Monuments et musées]
-   ✓ Théâtre de la Foucotte  [Monuments et musées]  ← Wikidata Q111145760 (à 6 m) → image
-   ✗ Théâtre La Cachette Nancy  [Monuments et musées]
-   ✓ Musée automobile de Lorraine - Parc de la Forêt de Haye  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Musée automobile de Lorraine - Parc de la Forêt de Haye » à 0 m (MAISON DU TOURISME TERRES TOULOISES)
-   ✓ Fort Pélissier - Parc du Fort  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fort Pélissier » → photo principale
-   ✗ Le gîte communal du Château  [Monuments et musées]
-   ✓ Église des Cordeliers  [Monuments et musées]  ← Monument historique PA00106105 (base Mérimée) → photo libre de Commons
-   ✓ Château du Charmois  [Monuments et musées]  ← Wikipédia (fr) « Château du Charmois » → photo principale
-   ✓ Le Musée des Curiosités du Parfum  [Monuments et musées]  ← DATAtourisme : fiche « Le Musée des Curiosités du Parfum » à 0 m (DESTINATION NANCY)
-   ✗ Théâtre La Voyageuse  [Monuments et musées]
-   ✓ Fort du Vieux Canton  [Monuments et musées]  ← Wikipédia (fr) « Fort du Vieux-Canton » → photo principale
-   ✓ Eglise Saint-Jean Baptiste d'Amance  [Monuments et musées]  ← Monument historique PA00105989 (base Mérimée) → photo libre de Commons
-   ✓ Musée de l'Air et du Solaire  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Air et du Solaire » à 0 m (OFFICE DE TOURISME DU BASSIN DE PONT A MOUSSON)
+Perpignan : 82 lieux touristiques avec vraie photo / 23 sans (sur 105)
+   · Nature, parcs et points de vue : 7 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 6 avec vraie photo / 0 sans
+   · Monuments et musées : 65 avec vraie photo / 20 sans
+   · Plages et baignade : 4 avec vraie photo / 0 sans
+   ✓ lac de Villeneuve-de-la-Raho  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Villeneuve-de-la-Raho » → photo principale
+   ✓ étang de Canet-Saint-Nazaire  [Nature, parcs et points de vue]  ← Catégorie Commons « Étang de Canet-Saint-Nazaire »
+   ✓ place Rigaud  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rigaud » → photo principale
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Perpignan) » → photo principale
+   ✓ place Arago  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q74357250 → image
+   ✓ place de Catalogne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Catalogne (Perpignan) » → photo principale
+   ✓ place de la Loge  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Loge » → photo principale
+   ✓ place Léon-Gambetta  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q122382055 → image
+   ✓ Jardin de la Miranda  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q105550743 → image
+   ✓ Square Bir Hakeim  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q107349009 → image
+   ✗ parc Sant-Vincens  [Nature, parcs et points de vue]
+   ✓ Le printemps et Bacchus  [Monuments et musées]  ← Catégorie Commons « Le printemps et Bacchus by Jean-Baptiste Belloc »
+   ✗ Monument de la République  [Monuments et musées]
+   ✓ Chateau Lauriga  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU LAURIGA » à 0 m (OTI ASPRES-THUIR)
+   ✓ Campo Santo et Chapelle de la Funeraria  [Monuments et musées]  ← Wikipédia (fr) « Campo Santo de Perpignan » → photo principale
+   ✓ Eglise Abbatiale de Saint Genis des Fontaines  [Monuments et musées]  ← Wikipédia (fr) « Linteau de l'abbaye de Saint-Génis-des-Fontaines » → photo principale
+   ✓ Palais des Rois de Majorque  [Monuments et musées]  ← Monument historique PA00104069 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre Dame la Real  [Monuments et musées]  ← Monument historique PA00104074 (base Mérimée) → photo libre de Commons
+   ✓ Casa de l'Albera Maison du Patrimoine  [Monuments et musées]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
+   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA00104123 (base Mérimée) → photo libre de Commons
+   ✓ Chateau Montana  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU MONTANA » à 0 m (VIGNOBLES & DECOUVERTES)
+   ✓ Chateau de l'ou  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU DE L'OU » à 0 m (VIGNOBLES & DECOUVERTES)
+   ✓ Villa Tout Confort au Coeur du Village des Sables  [Monuments et musées]  ← DATAtourisme : fiche « VILLA TOUT CONFORT AU COEUR DU VILLAGE DES SABLES » à 0 m (Bureau d'Information Touristique de Torreilles – Destination)
+   ✓ Cathedrale Saint Jean Baptiste  [Monuments et musées]  ← Monument historique PA00104067 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Jean le Vieux  [Monuments et musées]  ← Monument historique PA00104076 (base Mérimée) → photo libre de Commons
+   ✓ Fort du Serrat d'en Vaquer  [Monuments et musées]  ← DATAtourisme : fiche « FORT DU SERRAT D'EN VAQUER » à 0 m (Office de tourisme Perpignan - Perpignan Tourisme)
+   ✓ Forteresse de Salses  [Monuments et musées]  ← Wikipédia (fr) « Forteresse de Salses » → photo principale
+   ✓ Eglise Saint Assiscle  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Assiscle de Trouillas » → photo principale
+   ✓ Chapelle Notre Dame des Anges  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-des-Anges de Perpignan » → photo principale
+   ✓ Chateau l'Esparrou Vignobles Bonfils  [Monuments et musées]  ← Monument historique PA66000032 (base Mérimée) → photo libre de Commons
+   ✓ Chateau de Rey  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU DE REY » à 0 m (CANET TOURISME)
+   ✓ Le Moulin de Minerve  [Monuments et musées]  ← DATAtourisme : fiche « LE MOULIN DE MINERVE » à 0 m (PERPIGNAN MEDITERRANEE TOURISME)
+   ✓ Musee d'Art Hyacinthe Rigaud  [Monuments et musées]  ← Wikipédia (fr) « Musée Hyacinthe-Rigaud » → photo principale
+   ✓ Casa Xanxo Ciap - Centre d Interpretation de l Architecture et du Patrimoine  [Monuments et musées]  ← Monument historique PA00104083 (base Mérimée) → photo libre de Commons
+   ✓ Eglise des Dominicains  [Monuments et musées]  ← Wikidata Q28711726 (à 46 m) → image
+   ✓ Musee de Prehistoire de Tautavel  [Monuments et musées]  ← Wikipédia (fr) « Musée de Tautavel - Centre européen de préhistoire » → photo principale
+   ✓ Eglise de la Nativite de Notre Dame  [Monuments et musées]  ← Monument historique PA00103966 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Sainte Colombe de Cabanes  [Monuments et musées]  ← Monument historique PA00104115 (base Mérimée) → photo libre de Commons
+   ✓ Château de Villeclare  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE VILLECLARE » à 0 m (OTI PYRENEES MEDITERRANEE)
+   ✓ Chapelle de Juhègues  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE DE JUHÈGUES » à 0 m (Bureau d'Information Touristique de Torreilles – Destination)
+   ✓ Eglise Saint Jacques  [Monuments et musées]  ← Monument historique PA00104075 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sainte Marie  [Monuments et musées]  ← Monument historique PA00103970 (base Mérimée) → photo libre de Commons
+   ✓ Chateau Cap de Fouste  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « CHATEAU CAP DE FOUSTE » à 0 m (PERPIGNAN MEDITERRANEE TOURISME)
+   ✓ Château des Hospices  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DES HOSPICES » à 0 m (CANET TOURISME)
+   ✓ Chateau de Pena - Dom Brial  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU DE PENA - DOM BRIAL » à 0 m (PERPIGNAN MEDITERRANEE TOURISME)
+   ✓ Musee des Monnaies et des Medailles Joseph Puig  [Monuments et musées]  ← Wikipédia (fr) « Musée des monnaies et médailles Joseph-Puig » → photo principale
+   ✓ Le Musée Casa Pairal - Castillet  [Monuments et musées]  ← DATAtourisme : fiche « LE MUSÉE CASA PAIRAL - CASTILLET » à 0 m (Office de tourisme Perpignan - Perpignan Tourisme)
+   ✗ Moulin Saint Pierre  [Monuments et musées]
+   ✓ Eglise Sainte Marie d'Espira de l'Agly  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Marie d'Espira-de-l'Agly » → photo principale
+   ✓ Chateau Nadal Hainaut  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU NADAL HAINAUT » à 0 m (PERPIGNAN MEDITERRANEE TOURISME)
+   ✓ Eglise Romane de Saint Andre  [Monuments et musées]  ← Wikidata Q119325754 (à 31 m) → image
+   ✓ Cathedrale Sainte Eulalie et Sainte Julie  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Sainte-Eulalie-et-Sainte-Julie d'Elne » → photo principale
+   ✗ Le Moulin Saint Pierre  [Monuments et musées]
+   ✓ Eglise Sainte Marie  [Monuments et musées]  ← Monument historique PA00103973 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Saturnin  [Monuments et musées]  ← DATAtourisme : fiche « EGLISE SAINT SATURNIN » à 0 m (066 OTI DE ASPRES-THUIR)
+   ✓ Chateau de Castelnou  [Monuments et musées]  ← Wikidata Q23501320 (à 12 m) → image
+   ✓ Jolie Villa Independante Tout Confort dans Quartier Calme  [Monuments et musées]  ← DATAtourisme : fiche « JOLIE VILLA INDEPENDANTE TOUT CONFORT DANS QUARTIER CALME » à 0 m (Office du Tourisme de Saint-Cyprien)
+   ✗ Residence Palais d'Ete 42  [Monuments et musées]
+   ✓ Jolie Maisonette Tout Confort à Proximité de la Plage  [Plages et baignade]  ← DATAtourisme : fiche « JOLIE MAISONETTE TOUT CONFORT À PROXIMITÉ DE LA PLAGE » à 0 m (Bureau d'Information Touristique de Torreilles – Destination)
+   ✓ Le Rivage 237 - Meuble Tout Confort Avec Piscine  [Monuments et musées]  ← DATAtourisme : fiche « LE RIVAGE 237 - MEUBLE TOUT CONFORT AVEC PISCINE » à 0 m (Office du Tourisme de Saint-Cyprien)
+   ✓ Chapelle du Tiers-Ordre  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE DU TIERS-ORDRE » à 0 m (Office de tourisme Perpignan - Perpignan Tourisme)
+   ✓ Appartement Tout Confort au Calme et Climatisé  [Monuments et musées]  ← DATAtourisme : fiche « APPARTEMENT TOUT CONFORT AU CALME ET CLIMATISÉ » à 0 m (Destination Perpignan Méditerranée)
+   ✓ Villa Confortable Casa Del Sol Avec Piscine pour 8 Pers. a 600M. de la Plage  [Plages et baignade]  ← DATAtourisme : fiche « VILLA CONFORTABLE CASA DEL SOL AVEC PISCINE POUR 8 PERS. A 600M. DE LA PLAGE » à 0 m (Bureau d'Information Touristique de Sainte-Marie-la-Mer – De)
+   ✓ Moulin de la Canterrane  [Monuments et musées]  ← DATAtourisme : fiche « MOULIN DE LA CANTERRANE » à 0 m (066 OTI DE ASPRES-THUIR)
+   ✓ Appartement Tout Confort Lumineux Proche Plage et du Port T2  [Plages et baignade]  ← DATAtourisme : fiche « APPARTEMENT TOUT CONFORT LUMINEUX PROCHE PLAGE ET DU PORT T2 » à 0 m (Office du Tourisme de Saint-Cyprien)
+   ✓ Château Nadalhainaut  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU NADALHAINAUT » à 0 m (Destination Perpignan Méditerranée)
+   ✓ T2 Mezzanine Rénové Tout Confort, Proche Plage et Marina  [Plages et baignade]  ← DATAtourisme : fiche « T2 MEZZANINE RÉNOVÉ TOUT CONFORT, PROCHE PLAGE ET MARINA » à 0 m (Office du Tourisme de Saint-Cyprien)
+   ✗ Le Sailfort  [Monuments et musées]
+   ✓ Le Rivage 224 Meuble Climatisé Tout Confort Avec Piscine  [Monuments et musées]  ← DATAtourisme : fiche « LE RIVAGE 224 MEUBLE CLIMATISÉ TOUT CONFORT AVEC PISCINE » à 0 m (Office du Tourisme de Saint-Cyprien)
+   ✗ Le Moulin d'en Burgat  [Monuments et musées]
+   ✗ Le Belvédère des Vignes  [Nature, parcs et points de vue]
+   ✓ Musee Etienne Terrus  et d'Archéologie  [Monuments et musées]  ← DATAtourisme : fiche « MUSEE ETIENNE TERRUS  ET D'ARCHÉOLOGIE » à 0 m (OTI PYRENEES MEDITERRANEE)
+   ✓ Theatre de l'Archipel  [Monuments et musées]  ← DATAtourisme : fiche « THEATRE DE L'ARCHIPEL » à 0 m (PERPIGNAN TOURISME)
+   ✗ Gare SNCF de Salses le Chateau  [Monuments et musées]
+   ✓ Piscine - Espace Aquatique Moulin a Vent  [Monuments et musées]  ← DATAtourisme : fiche « PISCINE - ESPACE AQUATIQUE MOULIN A VENT » à 0 m (PERPIGNAN TOURISME)
+   ✗ Borne de Recharge Vehicule Electrique - Salses le Chateau  [Monuments et musées]
+   ✓ Théâtre de l'Etang  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « THÉÂTRE DE L'ETANG » à 0 m (PERPIGNAN MEDITERRANEE TOURISME)
+   ✓ Eglise Saint Jean l'Evangeliste  [Monuments et musées]  ← Wikipédia (fr) « Saint-Jean-Lasseille » → photo principale
+   ✓ Eglise Sainte Marie de l'Assomption  [Monuments et musées]  ← DATAtourisme : fiche « EGLISE SAINTE MARIE DE L'ASSOMPTION » à 0 m (OTI PYRENEES MEDITERRANEE)
+   ✓ Chateau du Parc Ducup  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Ducup » → photo principale
+   ✓ Palais des Congres et des Expositions de Perpignan  [Monuments et musées]  ← DATAtourisme : fiche « PALAIS DES CONGRES ET DES EXPOSITIONS DE PERPIGNAN » à 0 m (PERPIGNAN TOURISME)
+   ✓ Theatre des Aspres  [Monuments et musées]  ← DATAtourisme : fiche « THEATRE DES ASPRES » à 0 m (OTI ASPRES-THUIR)
+   ✓ Théâtre Jean Piat  [Monuments et musées]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
+   ✓ Creperie du Theatre  [Monuments et musées]  ← DATAtourisme : fiche « CREPERIE DU THEATRE » à 0 m (Office de tourisme Perpignan - Perpignan Tourisme)
+   ✓ Théâtre Primavera - le Bonheur C'Est Tout Droit à Gauche  [Monuments et musées]  ← DATAtourisme : fiche « THÉÂTRE PRIMAVERA - LE BONHEUR C'EST TOUT DROIT À GAUCHE » à 0 m (BIT DE SAINTE MARIE LA MER)
+   ✓ Théâtre Primavera - l'École des Femmes  [Monuments et musées]  ← DATAtourisme : fiche « THÉÂTRE PRIMAVERA - L'ÉCOLE DES FEMMES » à 0 m (BIT DE SAINTE MARIE LA MER)
+   ✓ Théâtre Primavera - Chers Parents  [Monuments et musées]  ← DATAtourisme : fiche « THÉÂTRE PRIMAVERA - CHERS PARENTS » à 0 m (BIT DE SAINTE MARIE LA MER)
+   ✓ Théâtre Primavera - le Dîner de Cons  [Monuments et musées]  ← DATAtourisme : fiche « THÉÂTRE PRIMAVERA - LE DÎNER DE CONS » à 0 m (BIT DE SAINTE MARIE LA MER)
+   ✗ Théâtre de l'Inattendu Saison 2026/2027  [Monuments et musées]
+   ✓ Château de Laroque-des-Albères  [Monuments et musées]  ← Wikidata Q25424316 (à 8 m) → image
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 :Juste Irena  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : Carmen  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : la Mer  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : les Gros Patient Bien  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : Rêves de Sable  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : Passeport  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : Macéra  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : Let'S Twist Again  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : Cycl'Loko  [Monuments et musées]
+   ✗ Théâtre des Aspres -Saison Culturelle 26/27 : Monstre Rose  [Monuments et musées]
+   ✓ Pièce de Théâtre  [Monuments et musées]  ← DATAtourisme
+   ✓ Chateau de Jau  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU DE JAU » à 0 m (PERPIGNAN MEDITERRANEE TOURISME)
+   ✗ Parc Naturel Marin du Golfe du Lion  [Nature, parcs et points de vue]
+   ✓ Chateau Planeres  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU PLANERES » à 0 m (OTI ASPRES-THUIR)
+   ✗ Le Castillet  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Le Castillet (liste du code, 42.6975,2.8955)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 23.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    372 req · 0.3 s · max 4.2 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     223 req · 0.2 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 45 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 32.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        57 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       51 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 13.1 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
+   commons    263 req · 0.3 s · max 3.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 56 req · 0.7 s · max 0.0 s · 0 délais · 13 erreurs · 0 évitées
+   pop        67 req · 0.5 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     151 req · 0.2 s · max 3.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 30.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       22 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -202,6 +169,7 @@ Avancement (toutes les villes déjà passées) :
    Tulle : 79 lieux avec vraie photo (mise à jour 2026-12-15)
    Tours : 87 lieux avec vraie photo (mise à jour 2026-12-15)
    Nancy : 106 lieux avec vraie photo (mise à jour 2026-12-15)
+   Perpignan : 82 lieux avec vraie photo (mise à jour 2026-12-15)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
