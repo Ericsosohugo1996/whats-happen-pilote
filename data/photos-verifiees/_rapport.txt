@@ -1,7 +1,7 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 10:18 UTC
+Photos vérifiées des lieux touristiques — 2026-12-15 10:29 UTC
 Ce passage : 36 avec vraie photo / 40 sans (sur 76)
 
-Saint-Tropez : 36 lieux touristiques avec vraie photo / 40 sans (sur 76) · 2 photo(s) en double retirée(s)
+Saint-Tropez : 36 lieux touristiques avec vraie photo / 40 sans (sur 76)
    · Plages et baignade : 4 avec vraie photo / 4 sans
    · Places et lieux emblématiques : 3 avec vraie photo / 0 sans
    · Monuments et musées : 27 avec vraie photo / 35 sans
@@ -102,17 +102,15 @@ Saint-Tropez : 36 lieux touristiques avec vraie photo / 40 sans (sur 76) · 2 ph
      ? La Citadelle (fiche ville (code))
      ? Plage de Pampelonne (fiche ville (code))
      ? Village de pêcheurs (fiche ville (code))
+     ? Château Pampelonne (OpenStreetMap seulement, 43.235788,6.648246)
+     ? Jean Moulin (OpenStreetMap seulement, 43.269596,6.639378)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   7 req · 26.2 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    277 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     113 req · 0.4 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 22.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        37 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 21 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       20 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 6.0 s · max 27.5 s · 0 délais · 1 erreurs · 0 évitées
+   commons    24 req · 0.1 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     4 req · 0.2 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   pop        2 req · 0.5 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)

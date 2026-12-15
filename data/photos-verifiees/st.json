@@ -715,11 +715,23 @@
   "place-st-3": {
    "titre": "Village de pêcheurs",
    "source": "fiche ville (code)"
+  },
+  "osm-place-way-179923160": {
+   "titre": "Château Pampelonne",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.235788,
+   "lng": 6.648246
+  },
+  "osm-place-node-8941343905": {
+   "titre": "Jean Moulin",
+   "source": "OpenStreetMap seulement",
+   "lat": 43.269596,
+   "lng": 6.639378
   }
  },
  "essais": {
-  "osm-place-way-179923160": 1,
-  "osm-place-node-8941343905": 1
+  "osm-place-way-179923160": 2,
+  "osm-place-node-8941343905": 2
  },
  "reessaye": "",
  "prioVu": {}
