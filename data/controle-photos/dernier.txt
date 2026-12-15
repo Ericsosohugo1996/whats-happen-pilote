@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13678 lieux · vraie photo 3729 (27 %, dont 558 vérifiées par le robot) · dessin 9949 · sans visuel 0
+TOTAL : 13681 lieux · vraie photo 3729 (27 %, dont 558 vérifiées par le robot) · dessin 9952 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -86,8 +86,8 @@ Par ville (vraie photo / dessin / sans visuel) :
   Mende : 22 / 50 / 0  (sur 72, 31 % avec vraie photo)
   Nîmes : 19 / 53 / 0  (sur 72, 26 % avec vraie photo)
   Roanne : 10 / 58 / 0  (sur 68, 15 % avec vraie photo)
+  Guéret : 24 / 37 / 0  (sur 61, 39 % avec vraie photo)
   Montauban : 1 / 60 / 0  (sur 61, 2 % avec vraie photo)
-  Guéret : 24 / 34 / 0  (sur 58, 41 % avec vraie photo)
   Sète : 23 / 35 / 0  (sur 58, 40 % avec vraie photo)
   Bobigny : 34 / 23 / 0  (sur 57, 60 % avec vraie photo)
   Périgueux : 17 / 40 / 0  (sur 57, 30 % avec vraie photo)

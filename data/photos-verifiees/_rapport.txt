@@ -1,90 +1,82 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 16:07 UTC
-Ce passage : 28 avec vraie photo / 33 sans (sur 61)
+Photos vérifiées des lieux touristiques — 2026-12-15 16:12 UTC
+Ce passage : 44 avec vraie photo / 17 sans (sur 61)
 
-Montauban : 28 lieux touristiques avec vraie photo / 33 sans (sur 61)
-   · Places et lieux emblématiques : 2 avec vraie photo / 0 sans
-   · Monuments et musées : 26 avec vraie photo / 32 sans
-   · Nature, parcs et points de vue : 0 avec vraie photo / 1 sans
-   ✓ place Nationale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Nationale (Montauban) » → photo principale
-   ✓ pont Neuf  [Monuments et musées]  ← Wikipédia (fr) « Pont Neuf (Montauban) » → photo principale
-   ✗ L'Auberge du Moulin  [Monuments et musées]
-   ✗ Point de vue de Puylauron  [Nature, parcs et points de vue]
-   ✗ Théâtre de l'Embellie  [Monuments et musées]
-   ✗ Le Violon Dingue - Café Théâtre  [Monuments et musées]
-   ✗ PR1 - Chemin des deux églises  [Monuments et musées]
-   ✗ Chateau Clamens  [Monuments et musées]
-   ✗ Espace des Augustins - Salle de spectacles et d'exposition  [Monuments et musées]
-   ✗ Chateau Cassin  [Monuments et musées]
-   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA00095799 (base Mérimée) → photo libre de Commons
-   ✓ Musée Ingres  [Monuments et musées]  ← Wikipédia (fr) « Musée Ingres-Bourdelle » → photo principale
-   ✓ Église Saint-Jacques  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques de Montauban » → photo principale
-   ✓ Théâtre Olympe de Gouges  [Monuments et musées]  ← OpenStreetMap → Wikidata Q46698164 → image
-   ✓ Cathédrale Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Monument historique PA00095799 (base Mérimée) → photo libre de Commons
-   ✓ Temple des Carmes  [Monuments et musées]  ← Monument historique PA00095835 (base Mérimée) → photo libre de Commons
-   ✓ Château de Riblaye  [Monuments et musées]  ← Wikimedia Commons (photo à 12 m, nom vérifié)
-   ✗ Château de Verlhaget  [Monuments et musées]
-   ✓ Château d'Ardus  [Monuments et musées]  ← Wikipédia (fr) « Château d'Ardus » → photo principale
-   ✓ Église Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38644961 → image
-   ✗ Église Réformée Évangélique  [Monuments et musées]
-   ✗ Église Saint-Jean  [Monuments et musées]
-   ✓ Pont Vieux  [Monuments et musées]  ← Wikipédia (fr) « Pont Vieux (Montauban) » → photo principale
-   ✗ Hospice  [Monuments et musées]
-   ✓ Église Saint-Orens  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Orens de Montauban » → photo principale
-   ✗ Église Notre-Dame-de-la-Paix  [Monuments et musées]
-   ✗ Église Sainte-Thérèse  [Monuments et musées]
-   ✗ Église de la Nativité-de-Notre-Dame  [Monuments et musées]
-   ✗ Hôtel de Colomb  [Monuments et musées]
-   ✓ Muséum d'Histoire Naturelle Victor Brun  [Monuments et musées]  ← Wikipédia (fr) « Muséum d'histoire naturelle Victor-Brun » → photo principale
-   ✓ Château de Montauriol  [Monuments et musées]  ← Wikipédia (fr) « Château de Montauriol » → photo principale
-   ✓ Roseraie François Mitterrand  [Monuments et musées]  ← Wikipédia (fr) « Roseraie François-Mitterrand » → photo principale
-   ✗ Église Saint-Hilaire  [Monuments et musées]
-   ✗ Musée de la Résistance et du Combattant  [Monuments et musées]
-   ✗ Église Sainte-Madeleine  [Monuments et musées]
-   ✓ Église de l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41803362 → image
-   ✗ Église Saint-François-d'Assise  [Monuments et musées]
-   ✗ Église Saint-Martial  [Monuments et musées]
-   ✗ Église Saint-Symphorien  [Monuments et musées]
-   ✓ Église Notre-Dame-de-la-Nativité  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38387369 → image
-   ✗ Le Violon Dingue café théâtre  [Monuments et musées]
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41803343 → image
-   ✓ Église Saint-Pierre-ès-Liens  [Monuments et musées]  ← Monument historique IA00039788 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Abdon et Saint-Sennen  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41803328 → image
-   ✓ Église Saint-Barnabé  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38427554 → image
-   ✓ Église Saint-Fabien et Saint-Sébastien  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22940329 → image
-   ✓ Temple  [Monuments et musées]  ← Wikipédia (fr) « Temple protestant de Barry-d'Islemade » → photo principale
-   ✗ Église Saint-Étienne  [Monuments et musées]
-   ✗ Église Saint-Saturnin  [Monuments et musées]
-   ✓ Église Saint-Félix  [Monuments et musées]  ← Monument historique PA00095917 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Pierre de Campredon  [Monuments et musées]
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38627663 → image
-   ✗ La Maison du Crieur  [Monuments et musées]
-   ✗ Galerie Cortade-art  [Monuments et musées]
-   ✗ Art27 galerie  [Monuments et musées]
-   ✗ Galerie Blandine Roques  [Monuments et musées]
-   ✗ Galerie de L'Arlequin  [Monuments et musées]
-   ✗ Château Jembels  [Monuments et musées]
-   ✗ Eurythmie  [Monuments et musées]
-   ✓ Musée Ingres Bourdelle  [Monuments et musées]  ← Wikipédia (fr) « Musée Ingres-Bourdelle » → photo principale
-   ✓ Place Nationale de Montauban  [Places et lieux emblématiques]  ← Wikidata Q22940244 (à 6 m) → image
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Hôtel de Colomb (OpenStreetMap seulement, 44.018164,1.352801)
-     ? Musée de la Résistance et du Combattant (OpenStreetMap seulement, 44.012935,1.369058)
-     ? Le Violon Dingue café théâtre (OpenStreetMap seulement, 44.018659,1.354288)
-     ? La Maison du Crieur (OpenStreetMap seulement, 44.018136,1.353913)
-     ? Galerie Cortade-art (OpenStreetMap seulement, 44.017515,1.355877)
-     ? Art27 galerie (OpenStreetMap seulement, 44.017099,1.354563)
-     ? Galerie Blandine Roques (OpenStreetMap seulement, 44.016878,1.353831)
-     ? Galerie de L'Arlequin (OpenStreetMap seulement, 44.019082,1.353443)
-     ? Château Jembels (OpenStreetMap seulement, 44.033386,1.46053)
-     ? Eurythmie (OpenStreetMap seulement, 44.024094,1.36144)
-     ? Église Saint-Martial (OpenStreetMap seulement, 43.991412,1.421607)
+Guéret : 44 lieux touristiques avec vraie photo / 17 sans (sur 61)
+   · Nature, parcs et points de vue : 3 avec vraie photo / 3 sans
+   · Monuments et musées : 41 avec vraie photo / 13 sans
+   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
+   ✓ Jardin de Val Maubrune  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q105763234 → image
+   ✗ bois de la Ville (lasang sa Pransiya, Limousin)  [Nature, parcs et points de vue]
+   ✓ forêt de Chabrières  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Chabrières » → photo principale
+   ✗ Le Moulin des Myrtilles  [Monuments et musées]
+   ✓ Église romane Saint Sylvain Ahun  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sylvain d'Ahun » → photo principale
+   ✓ Chambres d'hôtes de la Chapelle St Martial  [Monuments et musées]  ← Wikidata Q110336367 (à 110 m) → image
+   ✓ Église abbatiale de Moutier d'Ahun  [Monuments et musées]  ← Wikidata Q41748991 (à 14 m) → image
+   ✗ Le Moulin  [Monuments et musées]
+   ✓ Le Moulin de Chibert  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Chibert » à 0 m (OT Grand Guéret)
+   ✓ Eglise de Guéret  [Monuments et musées]  ← Wikidata Q29014673 (à 23 m) → image
+   ✗ Musée de la Résistance  [Monuments et musées]
+   ✓ Eglise de Saint Léger le Guérétois  [Monuments et musées]  ← Wikipédia (fr) « Saint-Léger-le-Guérétois » → photo principale
+   ✓ Eglise de Glénic  [Monuments et musées]  ← Wikipédia (fr) « Église de la Nativité-de-la-Vierge de Glénic » → photo principale
+   ✓ Eglise de Saint Sulpice le Guérétois  [Monuments et musées]  ← Wikidata Q136077545 (à 8 m) → image
+   ✓ Eglise de Bussière-Dunoise  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Bussière-Dunoise » à 0 m (OT Grand Guéret)
+   ✓ Eglise de Saint Silvain Montaigut  [Monuments et musées]  ← Wikidata Q22951443 (à 11 m) → image
+   ✓ point de vue de Peume  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « point de vue de Peume » à 0 m (Portes de la Creuse en Marche)
+   ✓ Eglise de Saint Vaury  [Monuments et musées]  ← Wikipédia (fr) « Saint-Vaury » → photo principale
+   ✓ Eglise de Saint Laurent  [Monuments et musées]  ← Wikidata Q136075363 (à 5 m) → image
+   ✗ Le Scénovision® de Bénévent l'Abbaye  [Monuments et musées]
+   ✓ Eglise Saint Blaise Pontarion  [Monuments et musées]  ← Monument historique PA00100133 (base Mérimée) → photo libre de Commons
+   ✓ Le Château de Sainte-Feyre  [Monuments et musées]  ← Wikidata Q22951411 (à 10 m) → image
+   ✓ Eglise de La Chapelle Taillefert  [Monuments et musées]  ← Wikipédia (fr) « La Chapelle-Taillefert » → photo principale
+   ✓ Eglise de Saint Fiel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Fidèle de Saint-Fiel » → photo principale
+   ✓ Eglise de la Décollation de Saint Jean Baptiste  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de la Décollation de Saint Jean Baptiste » à 0 m (OT Monts et Rivières Ouest Creuse)
+   ✓ Eglise de Sainte Feyre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Symphorien de Sainte-Feyre » → photo principale
+   ✗ Eglise Saint Michel Archange  [Monuments et musées]
+   ✓ Eglise de Montaigut Le Blanc  [Monuments et musées]  ← Wikipédia (fr) « Montaigut-le-Blanc (Creuse) » → photo principale
+   ✓ Eglise de Bénévent l'Abbaye  [Monuments et musées]  ← Wikidata Q136045211 (à 39 m) → image
+   ✓ Eglise de Gartempe  [Monuments et musées]  ← Wikipédia (fr) « Gartempe (Creuse) » → photo principale
+   ✓ Eglise de La Brionne  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de La Brionne » à 0 m (OT Grand Guéret)
+   ✗ Aire de pique nique place de l'église  [Places et lieux emblématiques]
+   ✓ Eglise de La Saunière  [Monuments et musées]  ← Wikipédia (fr) « La Saunière » → photo principale
+   ✓ Eglise de Saint Victor en Marche  [Monuments et musées]  ← Wikidata Q22951445 (à 15 m) → image
+   ✗ Eglise Saint Julien  [Monuments et musées]
+   ✓ Eglise Saint Priest  [Monuments et musées]  ← Catégorie Commons « Cimetière de Saint-Priest-la-Plaine » (commune : Saint-Priest-la-Plaine)
+   ✗ Point de vue remarquable du rateau  [Nature, parcs et points de vue]
+   ✗ Centre spirituel Notre Dame du Moulin  [Monuments et musées]
+   ✗ Gite du moulin de Lavaugarde  [Monuments et musées]
+   ✗ Orgue de Bénévent l'Abbaye  [Monuments et musées]
+   ✗ Musée à l'Air Libre Roland Vincent  [Monuments et musées]
+   ✗ Boulangerie Au Plaisir du Palais  [Monuments et musées]
+   ✓ Aire de pique nique chapelle de Busseau-Sur-Creuse  [Monuments et musées]  ← Wikipédia (fr) « Gare de Busseau-sur-Creuse » → photo principale
+   ✓ L'aqueduc du Château  [Monuments et musées]  ← DATAtourisme : fiche « L'aqueduc du Château » à 0 m (OT Grand Guéret)
+   ✓ Eglise Sainte Blaise  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte Blaise » à 0 m (OT Monts et Rivières Ouest Creuse)
+   ✗ Eglise Notre Dame  [Monuments et musées]
+   ✓ église de Saint-Martin de Tours  [Monuments et musées]  ← DATAtourisme : fiche « église de Saint-Martin de Tours » à 0 m (Portes de la Creuse en Marche)
+   ✓ Eglise St Pierre - Roches  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Roches » → photo principale
+   ✓ Chapelle du Mas Saint Jean - Saint Sulpice le Dunois  [Monuments et musées]  ← Catégorie Commons « Maps of Saint-Sulpice-le-Dunois » (commune : Saint-Sulpice-le-Dunois)
+   ✓ Eglise Saint Sulpice -Saint Sulpice le Dunois  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sulpice de Saint-Sulpice-le-Dunois » → photo principale
+   ✗ Château Migout  [Monuments et musées]
+   ✓ Eglise Saint Pierre Es Liens - La Celle Dunoise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-ès-Liens de La Celle-Dunoise » → photo principale
+   ✓ Eglise St Thomas de Canterbery Sous Parsat  [Monuments et musées]  ← DATAtourisme : fiche « Eglise St Thomas de Canterbery Sous Parsat » à 0 m (OT Creuse Sud Ouest)
+   ✓ Eglise Saint Sylvain - Bonnat  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sylvain de Bonnat » → photo principale
+   ✓ Eglise du Bourg d'Hem  [Monuments et musées]  ← Wikidata Q38650326 (à 3 m) → image
+   ✓ Eglise Saint Martial  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martial d'Augères » (commune : Augères)
+   ✓ L’Église Saint-Pierre-ès-Liens du XIIe siècle  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-ès-Liens de Châtelus-Malvaleix » → photo principale
+   ✗ Point de vue de la Garenne  [Nature, parcs et points de vue]
+   ✓ Eglise Saint Sébastien Maisonnisses  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Sébastien Maisonnisses » à 0 m (OT Creuse Sud Ouest)
+   ✓ Église Saint Blaise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Blaise de Chamberaud » → photo principale
+   ✓ Château de Montaigut-Le-Blanc  [Monuments et musées]  ← Wikipédia (fr) « Montaigut-le-Blanc (Creuse) » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   10 req · 3.3 s · max 29.7 s · 0 délais · 4 erreurs · 0 évitées
-   sparql     2 req · 1.5 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 0.7 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   commons    3 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   12 req · 15.4 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
+   sparql     114 req · 0.6 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   commons    161 req · 0.3 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 22.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        38 req · 0.3 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 19 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       22 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -169,6 +161,7 @@ Avancement (toutes les villes déjà passées) :
    Brest : 49 lieux avec vraie photo (mise à jour 2026-12-15)
    Le Puy-en-Velay : 41 lieux avec vraie photo (mise à jour 2026-12-15)
    Montauban : 28 lieux avec vraie photo (mise à jour 2026-12-15)
+   Guéret : 44 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
