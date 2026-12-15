@@ -1,211 +1,144 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 01:58 UTC
-Ce passage : 121 avec vraie photo / 65 sans (sur 186)
+Photos vérifiées des lieux touristiques — 2026-12-15 02:11 UTC
+Ce passage : 69 avec vraie photo / 56 sans (sur 125)
 
-Nantes : 121 lieux touristiques avec vraie photo / 65 sans (sur 186)
-   · Nature, parcs et points de vue : 5 avec vraie photo / 7 sans
-   · Places et lieux emblématiques : 78 avec vraie photo / 11 sans
-   · Monuments et musées : 38 avec vraie photo / 47 sans
-   ✗ plan d'eau du Plessis  [Nature, parcs et points de vue]
-   ✓ place Saint-Jean  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Jean (Nantes) » → photo principale
-   ✓ place Dumoustier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Dumoustier » → photo principale
-   ✓ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Hôtel-de-Ville (Nantes) » → photo principale
-   ✓ place Saint-Vincent  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Vincent (Nantes) » → photo principale
-   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Pierre (Nantes) » → photo principale
-   ✓ place du Port-Communeau  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Port-Communeau » → photo principale
-   ✓ place Dulcie-September  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 9 m, nom vérifié)
-   ✓ place Roger-Salengro  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Roger-Salengro (Nantes) » → photo principale
-   ✓ place du Pont-Morand  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Pont-Morand » → photo principale
-   ✓ place Tirant-Lo-Blanc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510257 → image
-   ✓ place du Pilori  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Pilori (Nantes) » → photo principale
-   ✓ place des Petits-Murs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Petits-Murs » → photo principale
-   ✓ place du Cirque  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Cirque » → photo principale
-   ✓ place Maréchal-Foch  [Places et lieux emblématiques]  ← Catégorie Commons « Place Maréchal-Foch (Nantes) »
-   ✓ place Marc-Elder  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Marc-Elder » → photo principale
-   ✓ place du Change  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Change (Nantes) » → photo principale
-   ✓ place de l'Écluse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Écluse » → photo principale
-   ✓ place Sainte-Croix  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sainte-Croix (Nantes) » → photo principale
-   ✓ place des Jacobins  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Jacobins (Nantes) » → photo principale
-   ✓ place de l'Oratoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Oratoire (Nantes) » → photo principale
-   ✓ place du Bouffay  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Bouffay » → photo principale
-   ✓ place de Bretagne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Bretagne (Nantes) » → photo principale
-   ✓ place Fernand-Soil  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Fernand-Soil » → photo principale
-   ✓ place Saint-Similien  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Similien » → photo principale
-   ✓ place Félix-Fournier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Félix-Fournier » → photo principale
-   ✓ place de la Duchesse-Anne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Duchesse-Anne » → photo principale
-   ✓ place Chateaubriand  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20680924 → image
-   ✓ place du Bon-Pasteur  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Bon-Pasteur » → photo principale
-   ✓ place Royale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Royale (Nantes) » → photo principale
-   ✗ square Fleuriot-de-l'Angle  [Places et lieux emblématiques]
-   ✗ place du Martray  [Places et lieux emblématiques]
-   ✓ place Sainte-Élisabeth  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20682957 → image
-   ✓ place Montaigne  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20682429 → image
-   ✓ place des Volontaires-de-la-Défense-Passive  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Volontaires-de-la-Défense-Passive » → photo principale
-   ✓ place Victoire Durand-Gasselin-Friésé  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135840519 → image
-   ✗ place Sophie-Trébuchet  [Places et lieux emblématiques]
-   ✓ place du Commerce  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Commerce (Nantes) » → photo principale
-   ✓ place Alexis-Ricordeau  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Alexis-Ricordeau » → photo principale
-   ✓ place Aristide-Briand  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Aristide-Briand (Nantes) » → photo principale
-   ✓ place Viarme  [Places et lieux emblématiques]  ← Catégorie Commons « Place Viarme (Nantes) »
-   ✓ place Édouard-Normand  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Édouard-Normand » → photo principale
-   ✓ place de la Petite-Hollande  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Petite-Hollande » → photo principale
-   ✓ place de la Bourse  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Bourse (Nantes) » → photo principale
-   ✗ place Newton  [Places et lieux emblématiques]
-   ✓ place de la Médaille Militaire  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124071672 → image
-   ✗ place Delorme  [Places et lieux emblématiques]
-   ✓ place Charles-le-Roux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20680904 → image
-   ✓ place Graslin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Graslin » → photo principale
-   ✓ place du Saint-Philibert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Saint-Philibert » → photo principale
-   ✓ place des Orangers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q136222913 → image
-   ✓ place de la Fontaine Morgane  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q126018295 → image
-   ✓ place du Lieutenant-Jéhenne  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20682188 → image
-   ✗ place Paul-Émile-Ladmirault  [Places et lieux emblématiques]
-   ✗ place de la Monnaie  [Places et lieux emblématiques]
-   ✓ place Waldeck-Rousseau  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Waldeck-Rousseau » → photo principale
-   ✓ place Aimé-Delrue  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Aimé-Delrue » → photo principale
-   ✓ place de l'Édit-de-Nantes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Édit-de-Nantes (Nantes) » → photo principale
-   ✗ place Jean-V  [Places et lieux emblématiques]
-   ✓ place Alfred-Lallié  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20680461 → image
-   ✓ place Jean-Baptiste-Darbefeuille  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Baptiste-Darbefeuille » → photo principale
-   ✓ place Émile-Sarradin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20681368 → image
-   ✓ place Eugène-Livet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Eugène-Livet » → photo principale
-   ✓ place du Bihoreau-Gris  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20680683 → image
-   ✓ place François-II  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place François-II » → photo principale
-   ✗ place de la Manu  [Places et lieux emblématiques]
-   ✓ place Clémence Lefeuvre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125791719 → image
-   ✓ place du 265e Régiment d'Infanterie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124071357 → image
-   ✓ place des Enfants-Nantais  [Places et lieux emblématiques]  ← Catégorie Commons « Place des Enfants-Nantais (Nantes) »
-   ✓ place Saint-Félix  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 24 m, nom vérifié)
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Nantes) » → photo principale
-   ✓ place du Sanitat  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Sanitat » → photo principale
-   ✓ place Émile-Fritsch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20681362 → image
-   ✓ place Anatole-France  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20680504 → image
-   ✓ place du Commandant-Jean-L'Herminier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Commandant-Jean-L'Herminier » → photo principale
-   ✓ place Beaumanoir  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Beaumanoir » → photo principale
-   ✓ place des Fonderies  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20681507 → image
-   ✓ place du 51e-Régiment-d'Artillerie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20680411 → image
-   ✓ place Catinat  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Catinat » → photo principale
-   ✓ place René-Bouhier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place René-Bouhier » → photo principale
-   ✓ place de la Gare-de-l'État  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20681600 → image
-   ✗ place du Croisic  [Places et lieux emblématiques]
-   ✓ place Albert-Camus  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q121463855 → image
-   ✓ place Canclaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Canclaux » → photo principale
-   ✗ place Wattignies  [Places et lieux emblématiques]
-   ✓ place du 116e-Régiment-d'Infanterie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20680400 → image
-   ✓ cours des Dorides  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q126083406 → image
-   ✓ place Général-Mellinet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3389844 → image
-   ✓ place du 11e Train des Équipages  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124067734 → image
-   ✓ place Rosa Parks  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q133455715 → image
-   ✗ Musée Dobrée - Grand Patrimoine de Loire-Atlantique  [Monuments et musées]
-   ✓ Château des Ducs de Bretagne - Musée d'Histoire de Nantes  [Monuments et musées]  ← Wikidata Q1289258 (à 15 m) → image
-   ✓ Château des Ducs de Bretagne - Cour du Château  [Monuments et musées]  ← Monument historique PA00108657 (base Mérimée) → photo libre de Commons
-   ✗ Château de Pierre Landais  [Monuments et musées]
-   ✓ Chapelle Saint-Barthélémy  [Monuments et musées]  ← Monument historique PA00108806 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint Simon  [Monuments et musées]  ← Wikidata Q60387916 (à 4 m) → image
-   ✓ Chapelle Sainte-Anne  [Monuments et musées]  ← Monument historique PA00108766 (base Mérimée) → photo libre de Commons
-   ✓ Musée d’Arts de Nantes  [Monuments et musées]  ← Monument historique PA00108755 (base Mérimée) → photo libre de Commons
-   ✓ Château de Goulaine  [Monuments et musées]  ← Wikipédia (fr) « Château de Goulaine » → photo principale
-   ✗ Le Moulin du Pé  [Monuments et musées]
-   ✗ Le Moulin du Pé  [Monuments et musées]
-   ✗ Musée du Vignoble Nantais  [Monuments et musées]
-   ✓ Musée Jules Verne  [Monuments et musées]  ← Wikipédia (fr) « Musée Jules-Verne » → photo principale
-   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q57334492 (à 55 m) → image
-   ✓ Panorama sur Saint-Fiacre-Sur-Maine depuis le Moulin de la Faubretière  [Monuments et musées]  ← Catégorie Commons « Maps of Saint-Fiacre-sur-Maine » (commune : Saint-Fiacre-sur-Maine)
-   ✗ La Loire à La Chapelle-Basse-Mer  [Monuments et musées]
-   ✓ Le Porte-Vue Belvédère de Château-Thébaud  [Nature, parcs et points de vue]  ← Wikidata Q105768878 (à 8 m) → image
-   ✗ Belvédère de la colline de Bellevue  [Nature, parcs et points de vue]
-   ✗ Château du Bois de la Noë - Chambres d'Hôtes  [Nature, parcs et points de vue]
-   ✗ Appart'City Confort Nantes Ouest St Herblain  [Monuments et musées]
-   ✗ Appart'City Confort Nantes Centre  [Monuments et musées]
-   ✗ Chateau du Bois de la Noe  [Nature, parcs et points de vue]
-   ✗ Gîte du Pé Bernard - dépendance d'un manoir du XVII ème siècle pour 4 personnes  [Monuments et musées]
-   ✗ Château de la Plinguetière  [Monuments et musées]
-   ✗ Château de la Plinguetière  [Monuments et musées]
-   ✓ Eglise Saint Jean Baptiste  [Monuments et musées]  ← Monument historique PA00108636 (base Mérimée) → photo libre de Commons
-   ✓ Belvédère de la Pierre Percée à Divatte sur Loire  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
-   ✓ Le Porte-Vue à Chateau-Thébaud  [Monuments et musées]  ← Wikidata Q105768878 (à 13 m) → image
-   ✗ Le Moulin de la Justice  [Monuments et musées]
-   ✗ Château du Pé  [Monuments et musées]
-   ✗ Le Moulin des Landes  [Monuments et musées]
-   ✗ Gîte du Château de Saint-Thomas  [Monuments et musées]
-   ✓ Château Saint Thomas  [Monuments et musées]  ← Catégorie Commons « Château de Saint-Thomas (Saint-Étienne-de-Montluc) » (commune : Saint-Étienne-de-Montluc)
-   ✗ Le Jardin du Château de Saint-Thomas  [Nature, parcs et points de vue]
-   ✓ Musee de l'Erdre  [Monuments et musées]  ← Wikidata Q106224777 (à 10 m) → image
-   ✓ Église Saint Martin du Cellier  [Monuments et musées]  ← Monument historique PA44000042 (base Mérimée) → photo libre de Commons
-   ✗ Centre Equestre du Manoir  [Monuments et musées]
-   ✗ Ecomusee Rural du Pays Nantais : Site de la Pâquelais  [Monuments et musées]
-   ✓ Le Château de Briord  [Monuments et musées]  ← Monument historique PA00108778 (base Mérimée) → photo libre de Commons
-   ✓ Point de vue du Moulin de la Minière  [Nature, parcs et points de vue]  ← Catégorie Commons « Monnières (Loire-Atlantique) » (fichier au nom du lieu)
-   ✗ Chambres d'Hôtes Manoir du Perray  [Monuments et musées]
-   ✗ Chambres d'hôtes Château de la Galissonnière  [Monuments et musées]
-   ✗ Gîtes du Château de la Cassemichère  [Monuments et musées]
-   ✗ Gite du Petit Prince Manoir du Perray  [Monuments et musées]
-   ✗ Gite Royal Manoir du Perray  [Monuments et musées]
-   ✗ Gite Imperial Manoir du Perray  [Monuments et musées]
-   ✗ Chambres d'Hôtes Château de la Grand Cour  [Monuments et musées]
-   ✓ Parc Château du Haut Gesvres  [Nature, parcs et points de vue]  ← Catégorie Commons « Treillières » (fichier au nom du lieu)
-   ✗ Résidence Cap West La Chapelle-Heulin  [Nature, parcs et points de vue]
-   ✓ Le Manoir de la Chataigneraie  [Monuments et musées]  ← Catégorie Commons « Manoir de La Châtaigneraie » (commune : Sucé-sur-Erdre)
-   ✗ Château de la Pervenchère - le Gîte Baroque  [Monuments et musées]
-   ✗ Le Gîte Romantique au Château de la Pervenchère  [Monuments et musées]
-   ✗ Château de la Pervenchère - le Gîte Exotique  [Monuments et musées]
-   ✗ Château de la Pervenchère - le Gîte Marin  [Monuments et musées]
-   ✗ Château de la Pervenchère - le Gîte des Cavaliers  [Monuments et musées]
-   ✗ Le Château de John Miles  [Monuments et musées]
-   ✗ Gîte Paulette - Château de la Verrie  [Monuments et musées]
-   ✗ Gîte Albertine - Château de la Verrie  [Monuments et musées]
-   ✗ Gîte Mado - Château de la Verrie  [Monuments et musées]
-   ✗ Gîte Yvonne - Château de la Verrie  [Monuments et musées]
-   ✓ Aire d'arrêt vélo : le Belvédère de la Pierre Percée  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 12 m, nom vérifié)
-   ✗ Au Detour du Moulin  [Monuments et musées]
-   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Wikidata Q41766742 (à 23 m) → image
-   ✗ Le château et la chapelle de la Tour  [Monuments et musées]
-   ✓ Moulin des Places - Saint Mars du Desert  [Monuments et musées]  ← Catégorie Commons « Saint-Mars-du-Désert (Loire-Atlantique) » (fichier au nom du lieu)
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique PA00108844 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint Etienne  [Monuments et musées]  ← Wikidata Q38573317 (à 17 m) → image
-   ✗ Église de la Sainte-Trinité de la Paquelais  [Monuments et musées]
-   ✓ L'église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41766791 (à 32 m) → image
-   ✗ Le château et la chapelle du Pré-Meriet  [Monuments et musées]
-   ✗ Le château de la Rivière  [Monuments et musées]
-   ✓ Le château et la chapelle de Grandville  [Monuments et musées]  ← Monument historique PA00108853 (base Mérimée) → photo libre de Commons
-   ✓ La Chapelle de Recouvrance  [Monuments et musées]  ← Wikidata Q60357743 (à 27 m) → image
-   ✓ La Chapelle de la Ceriseraie  [Monuments et musées]  ← Wikidata Q115042914 (à 11 m) → image
-   ✗ Le château et la chapelle du Bois-Corbeau  [Nature, parcs et points de vue]
-   ✗ Le Manoir du Pre-Nouveau  [Monuments et musées]
-   ✗ Le moulin Lacroix  [Monuments et musées]
-   ✓ Château de la Fremoire  [Monuments et musées]  ← Catégorie Commons « Château de la Frémoire » (commune : Vertou)
-   ✗ Pont du Moulin de la Rivière  [Monuments et musées]
-   ✓ Église de Saint Étienne de Montluc  [Monuments et musées]  ← Monument historique PA44000039 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame-des-Fontaines  [Monuments et musées]  ← Catégorie Commons « Grandchamp-des-Fontaines » (fichier au nom du lieu)
-   ✗ Chapelle Sainte-Anne.  [Monuments et musées]
-   ✓ Eglise Saint-Louis  [Monuments et musées]  ← Wikidata Q41766709 (à 1 m) → image
-   ✓ Château du Haut Gesvres  [Monuments et musées]  ← Wikidata Q56149252 (à 7 m) → image
-   ✓ Chapelle Notre Dame des Dons  [Monuments et musées]  ← Wikidata Q60358926 (à 113 m) → image
-   ✗ La Bouche d'Air — Salle Paul Fort  [Monuments et musées]
-   ✓ Musée d'Arts de Nantes  [Monuments et musées]  ← Monument historique PA00108755 (base Mérimée) → photo libre de Commons
-   ✓ Musée Dobrée  [Monuments et musées]  ← Wikipédia (fr) « Musée Dobrée » → photo principale
-   ✗ Muséum d'Histoire Naturelle  [Monuments et musées]
-   ✓ Musée Jules Verne  [Monuments et musées]  ← Wikipédia (fr) « Musée Jules-Verne » → photo principale
-   ✓ Musée Naval Maillé Brézé  [Monuments et musées]  ← Wikipédia (fr) « Maillé-Brézé (D627) » → photo principale
-   ✗ Musée d'Histoire de Nantes  [Monuments et musées]
-   ✓ Mémorial de l'abolition de l'esclavage  [Monuments et musées]  ← Wikipédia (fr) « Mémorial de l'abolition de l'esclavage » → photo principale
-   ✓ Planétarium de Nantes  [Monuments et musées]  ← Wikipédia (fr) « Planétarium de Nantes » → photo principale
-   ✓ Musée de l'Imprimerie  [Monuments et musées]  ← Wikidata Q106785113 (même nom, à 1.1 km du centre) → image
-   ✗ Musée Compagnonnique (Manoir de la Haultière)  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? La Bouche d'Air — Salle Paul Fort (liste du code, 47.2165,-1.5685)
-     ? Muséum d'Histoire Naturelle (liste du code, 47.214,-1.552)
-     ? Musée Compagnonnique (Manoir de la Haultière) (liste du code, 47.2,-1.573)
+Beaune : 69 lieux touristiques avec vraie photo / 56 sans (sur 125)
+   · Nature, parcs et points de vue : 1 avec vraie photo / 3 sans
+   · Monuments et musées : 68 avec vraie photo / 53 sans
+   ✗ bois des Chartreux  [Nature, parcs et points de vue]
+   ✓ La Moutarderie Fallot- Sensations Fortes  [Monuments et musées]  ← Wikidata Q1466934 (à 18 m) → image
+   ✓ Château Philippe le Hardi  [Monuments et musées]  ← Catégorie Commons « Château de Santenay » (fichier au nom du lieu)
+   ✓ Château de Pommard  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
+   ✓ Musée des Beaux-Arts de Beaune  [Monuments et musées]  ← Wikidata Q18907746 (à 65 m) → image
+   ✓ FERMÉ TEMPORAIREMENT - Musée du Vin de Bourgogne  [Monuments et musées]  ← DATAtourisme : fiche « FERMÉ TEMPORAIREMENT - Musée du Vin de Bourgogne » à 0 m (La Côte-d'Or J'adore)
+   ✗ Le Moulin de la Navette  [Monuments et musées]
+   ✗ Château Vélo Vino en Côte de Beaune  [Monuments et musées]
+   ✓ L'Orée du Château  [Monuments et musées]  ← DATAtourisme : fiche « L'Orée du Château » à 0 m (La Côte-d'Or J'adore)
+   ✗ Château de la Crée  [Monuments et musées]
+   ✓ Château de Meursault  [Monuments et musées]  ← Wikipédia (fr) « Château de Meursault » → photo principale
+   ✓ Château de Meursault  [Monuments et musées]  ← Catégorie Commons « Château de Meursault » (commune : Meursault)
+   ✓ Chambres de Prestige - Château de Chassagne-Montrachet  [Monuments et musées]  ← Catégorie Commons « Quality images of Chassagne-Montrachet » (commune : Chassagne-Montrachet)
+   ✓ Château de Tailly  [Monuments et musées]  ← Catégorie Commons « Buildings in Tailly (Côte-d'Or) » (fichier au nom du lieu)
+   ✓ Château de Tailly  [Monuments et musées]  ← Catégorie Commons « Buildings in Tailly (Côte-d'Or) » (fichier au nom du lieu)
+   ✓ Château de Melin  [Monuments et musées]  ← Monument historique IA21004753 (base Mérimée) → photo libre de Commons
+   ✗ Les Caves de l'Abbaye  [Monuments et musées]
+   ✗ Le Moulin de Thury - Eve et Georges CRISTINA - appartement  [Monuments et musées]
+   ✗ Le Moulin de Thury - Eve et Georges CRISTINA  - studio  [Monuments et musées]
+   ✗ La Cour du Moulin  [Monuments et musées]
+   ✗ Manoir de Villamont - version 14 personnes  [Monuments et musées]
+   ✗ Les Meix sous le Château  [Monuments et musées]
+   ✗ Château de Palleau  [Monuments et musées]
+   ✗ Le Spa du château  [Monuments et musées]
+   ✗ Le Moulin de Thorey  [Monuments et musées]
+   ✗ Château Albert Morot  [Monuments et musées]
+   ✓ Château de Chassagne-Montrachet  [Monuments et musées]  ← Catégorie Commons « Quality images of Chassagne-Montrachet » (commune : Chassagne-Montrachet)
+   ✗ Gîte du Moulin de la Serrée  [Monuments et musées]
+   ✓ Château de Pommard  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
+   ✓ Musée de Nuits-Saint-Georges  [Monuments et musées]  ← Wikidata Q23596332 (à 15 m) → image
+   ✗ Chapelle Jean-Francois  [Monuments et musées]
+   ✗ Clos du Moulin aux Moines  [Monuments et musées]
+   ✓ Château de la Velle  [Monuments et musées]  ← Monument historique PA00112750 (base Mérimée) → photo libre de Commons
+   ✗ Fleurot Larose - Château du Passe Temps  [Monuments et musées]
+   ✓ Château de Lusigny  [Monuments et musées]  ← Wikipédia (fr) « Château de Lusigny-sur-Ouche » → photo principale
+   ✗ Domaine Chapelle & Fils  [Monuments et musées]
+   ✗ Bouzereau Philippe, Château de Cîteaux  [Monuments et musées]
+   ✓ Château Philippe le Hardi  [Monuments et musées]  ← Catégorie Commons « Château de Santenay » (fichier au nom du lieu)
+   ✓ Château de Premeaux  [Monuments et musées]  ← Wikidata Q124318039 (à 60 m) → image
+   ✗ Gîte du château  [Monuments et musées]
+   ✗ Le Moulin Saule  [Monuments et musées]
+   ✗ Le Cocon et le panorama des Hautes-Côtes  [Monuments et musées]
+   ✗ Le panorama des Hautes-Côtes  [Monuments et musées]
+   ✗ Au pied du château  [Monuments et musées]
+   ✗ Les Granges du Château  [Monuments et musées]
+   ✗ La Citadelle  [Monuments et musées]
+   ✗ Gîte de la Marquise - Château de Coraboeuf  [Monuments et musées]
+   ✗ Gîtes du Marquis et de la Marquise- Château de Coraboeuf  [Monuments et musées]
+   ✗ Gîte du Marquis- Château de Coraboeuf  [Monuments et musées]
+   ✗ Gîte de l’Allée du Château  [Monuments et musées]
+   ✗ Le Moulin de Pierre  [Monuments et musées]
+   ✓ Chateau de la Velle  [Monuments et musées]  ← Monument historique PA00112750 (base Mérimée) → photo libre de Commons
+   ✓ Château de Savigny - Musée de la moto, de l'aviation et de la voiture de course  [Monuments et musées]  ← Monument historique PA00112657 (base Mérimée) → photo libre de Commons
+   ✓ Moulin Sorine  [Monuments et musées]  ← Catégorie Commons « Buildings in Santenay (Côte-d'Or) » (fichier au nom du lieu)
+   ✗ Les Remparts de Beaune  [Monuments et musées]
+   ✗ Musée de la vigne et du vin du vigneron  [Monuments et musées]
+   ✓ Gîte des Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Gîte des Remparts » à 0 m (La Côte-d'Or J'adore)
+   ✓ Eglise paroissiale Saint-Gervais  [Monuments et musées]  ← Wikimedia Commons (photo à 82 m, nom vérifié)
+   ✓ Eglise Saint-Cyr-Sainte-Julitte  [Monuments et musées]  ← Monument historique IA71000493 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00113146 (base Mérimée) → photo libre de Commons
+   ✗ Chapelle de la Vierge  [Monuments et musées]
+   ✓ Eglise Saint-André  [Monuments et musées]  ← Monument historique IA71000565 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q136033148 (à 105 m) → image
+   ✗ Eglise Saint-Pierre-aux-Liens  [Monuments et musées]
+   ✓ Le Vieux Château de Puligny-Montrachet  [Monuments et musées]  ← Monument historique IA00061386 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre municipal de Beaune  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de Beaune » → photo principale
+   ✗ Eglise Saint-Roch  [Monuments et musées]
+   ✓ Domaine de l'Abbaye de Maizières  - Le Château  [Monuments et musées]  ← DATAtourisme : fiche « Domaine de l'Abbaye de Maizières  - Le Château » à 0 m (Département 71/Direction de l'Attractivité et de la Communic)
+   ✗ Gîte du Château  [Monuments et musées]
+   ✓ La Cuverie du Château  [Monuments et musées]  ← DATAtourisme : fiche « La Cuverie du Château » à 0 m (La Côte-d'Or J'adore)
+   ✓ Château de Serrigny  [Monuments et musées]  ← Monument historique PA00112780 (base Mérimée) → photo libre de Commons
+   ✗ Château de Coraboeuf  [Monuments et musées]
+   ✓ Château de Savigny  [Monuments et musées]  ← Monument historique PA00112657 (base Mérimée) → photo libre de Commons
+   ✓ Château de Melin  [Monuments et musées]  ← Monument historique IA21004753 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château de Combertault  [Nature, parcs et points de vue]  ← Wikidata Q119306869 (à 29 m) → image
+   ✓ Abbaye Sainte-Marguerite  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye Sainte-Marguerite » à 0 m (La Côte-d'Or J'adore)
+   ✓ La Chapelle de Melin  [Monuments et musées]  ← Monument historique IA21004751 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Dezize-lès-Maranges » → photo principale
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41795295 (à 33 m) → image
+   ✓ Eglise Saint-Marc  [Monuments et musées]  ← Wikidata Q41795247 (à 50 m) → image
+   ✓ Église Templière d'Écharnant  [Monuments et musées]  ← Wikidata Q38638400 (à 5 m) → image
+   ✗ Grotte du Maquis  [Nature, parcs et points de vue]
+   ✓ Église Saint-Germain d'Auxerre  [Monuments et musées]  ← Monument historique PA00112148 (base Mérimée) → photo libre de Commons
+   ✗ Moulin à Vent  [Monuments et musées]
+   ✓ Église Saint-Pierre-et-Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Vic-des-Prés » → photo principale
+   ✗ Chapelle de Grandmont  [Monuments et musées]
+   ✗ Musée Papotte (Artisanat et vie rurale)  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin d'Arcenant » (commune : Arcenant)
+   ✓ Église Saint-Jean-de-Narosse  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean de Narosse » (commune : Santenay (Côte-d'Or))
+   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Catégorie Commons « Buildings in La Rochepot » (fichier au nom du lieu)
+   ✗ Point de vue de Bécoup  [Nature, parcs et points de vue]
+   ✓ Église Saint-Symphorien  [Monuments et musées]  ← Monument historique PA00112575 (base Mérimée) → photo libre de Commons
+   ✗ Site archéologique des Bolards  [Monuments et musées]
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00112109 (base Mérimée) → photo libre de Commons
+   ✓ Maison des Remparts  [Monuments et musées]  ← Monument historique PA00112124 (base Mérimée) → photo libre de Commons
+   ✗ Château de Masse  [Monuments et musées]
+   ✓ Les Caves de l’Orangerie _ Château de Savigny- les-Beaune  [Monuments et musées]  ← Monument historique PA00112657 (base Mérimée) → photo libre de Commons
+   ✗ Le Manoir Equivocal  [Monuments et musées]
+   ✗ Coudray Bizot, Château D. Beaufort  [Monuments et musées]
+   ✓ Château de Laborde  [Monuments et musées]  ← Monument historique IA21005285 (base Mérimée) → photo libre de Commons
+   ✓ Château de la Maltroye  [Monuments et musées]  ← Catégorie Commons « Château de la Maltroye » (commune : Chassagne-Montrachet)
+   ✗ Gîte du Moulin de Cussigny  [Monuments et musées]
+   ✓ Église Saint-Antide  [Monuments et musées]  ← Wikidata Q38419109 (à 13 m) → image
+   ✓ Église Saint-Philoté  [Monuments et musées]  ← Wikidata Q50285513 (à 5 m) → image
+   ✗ Église Saint-Laurent  [Monuments et musées]
+   ✓ Château de Quincey  [Monuments et musées]  ← Monument historique PA00112605 (base Mérimée) → photo libre de Commons
+   ✓ Château de Quincey  [Monuments et musées]  ← Monument historique PA00112605 (base Mérimée) → photo libre de Commons
+   ✗ Église Saint-Symphorien  [Monuments et musées]
+   ✓ Église Saint-Symphorien  [Monuments et musées]  ← Wikidata Q41748116 (à 1 m) → image
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41747715 (à 13 m) → image
+   ✓ Église Saint-Cassien et Saint-Sébastien  [Monuments et musées]  ← Wikidata Q38477217 (à 13 m) → image
+   ✓ Église Saint-Nazaire et Saint Celse  [Monuments et musées]  ← Wikidata Q41747740 (à 2 m) → image
+   ✓ Église Saint-Vincent  [Monuments et musées]  ← Wikidata Q60393119 (à 2 m) → image
+   ✗ Gîte de la Chapelle21  [Monuments et musées]
+   ✓ Chateau de Tailly  [Monuments et musées]  ← Wikidata Q38579968 (à 22 m) → image
+   ✗ Spa Alaena - Château de Cîteaux  [Monuments et musées]
+   ✓ Eglise Saint-Antoine  [Monuments et musées]  ← Monument historique IA71002142 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Loup et Saint-Roch  [Monuments et musées]
+   ✗ Eglise de Combertault  [Monuments et musées]
+   ✗ Eglise Saint-Véran  [Monuments et musées]
+   ✓ Eglise Saint-Martial  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martial-de-Limoges de Demigny » (commune : Demigny)
+   ✓ Église Saint-Quentin  [Monuments et musées]  ← Wikidata Q41747705 (à 4 m) → image
+   ✓ Église Saint-Laurent  [Monuments et musées]  ← Wikidata Q38661058 (à 9 m) → image
+   ✓ Église Saint-Aubin  [Monuments et musées]  ← Wikidata Q38425455 (à 16 m) → image
+   ✓ Hospices de Beaune (Hôtel-Dieu)  [Monuments et musées]  ← Catégorie Commons « Beaune » (fichier au nom du lieu)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.6 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    574 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     274 req · 0.2 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
-   pop        80 req · 0.5 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 40 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 26.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       68 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 22.9 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    525 req · 0.2 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 68 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        89 req · 0.5 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     231 req · 0.2 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 20.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       8 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -232,6 +165,7 @@ Avancement (toutes les villes déjà passées) :
    Grenoble : 107 lieux avec vraie photo (mise à jour 2026-12-15)
    Mulhouse : 113 lieux avec vraie photo (mise à jour 2026-12-15)
    Nantes : 121 lieux avec vraie photo (mise à jour 2026-12-15)
+   Beaune : 69 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
