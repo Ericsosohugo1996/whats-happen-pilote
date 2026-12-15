@@ -1,130 +1,61 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 20:17 UTC
-Ce passage : 59 avec vraie photo / 51 sans (sur 110)
+Photos vérifiées des lieux touristiques — 2026-12-15 20:29 UTC
+Ce passage : 16 avec vraie photo / 25 sans (sur 41)
 
-Laval : 59 lieux touristiques avec vraie photo / 51 sans (sur 110)
-   · Nature, parcs et points de vue : 4 avec vraie photo / 3 sans
-   · Places et lieux emblématiques : 21 avec vraie photo / 28 sans
-   · Monuments et musées : 34 avec vraie photo / 20 sans
-   ✗ lac bleu  [Nature, parcs et points de vue]
-   ✓ place de la Trémoille  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Trémoille » → photo principale
-   ✓ place du 11-Novembre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du 11-Novembre (Laval) » → photo principale
-   ✓ place Saint-Tugal  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Tugal » → photo principale
-   ✗ place des Acacias  [Places et lieux emblématiques]
-   ✓ place Roger Cailleté  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q126363094 → image
-   ✓ place Henry Chanteux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q126363110 → image
-   ✗ place du 18-Juin-1940  [Places et lieux emblématiques]
-   ✓ place du Lieutenant  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125546226 → image
-   ✓ place Guillaume Le Doyen  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 16 m, nom vérifié)
-   ✓ place des Quatre-Docteurs-Bucquet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Quatre-Docteurs-Bucquet » → photo principale
-   ✓ place Jean Moulin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125598317 → image
-   ✓ place Hardy-de-Lévaré  [Places et lieux emblématiques]  ← Catégorie Commons « Place Hardy-de-Lévaré »
-   ✓ carrefour aux Toiles  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134394985 → image
-   ✓ place de Hercé  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Hercé » → photo principale
-   ✓ place du Gast  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Gast » → photo principale
-   ✗ place Notre-Dame  [Places et lieux emblématiques]
-   ✓ place Pierre Mendès France  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135484174 → image
-   ✗ parc Robert Buron  [Places et lieux emblématiques]
-   ✓ place des Archives  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125545422 → image
-   ✓ place Madeleine Laurain-Portemer  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135299430 → image
-   ✓ place de la Gare  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Gare (Laval) »
-   ✗ place des 7 et 15 juin 1944  [Places et lieux emblématiques]
-   ✗ place de Lorraine  [Places et lieux emblématiques]
-   ✗ place du Poitou  [Places et lieux emblématiques]
-   ✗ place de Bourgogne  [Places et lieux emblématiques]
-   ✓ place d'Avesnières  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
-   ✓ place Henri-Bisson  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q139738003 → image
-   ✓ place Saint-Paul  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 81 m, nom vérifié)
-   ✓ place Saint-Exupéry  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q126003462 → image
-   ✗ place du Docteur-Laennec  [Places et lieux emblématiques]
-   ✗ place Saint-Benoît  [Places et lieux emblématiques]
-   ✗ place du Docteur-Fleming  [Places et lieux emblématiques]
-   ✗ place Pasteur  [Places et lieux emblématiques]
-   ✗ place Jules-Baslé  [Places et lieux emblématiques]
-   ✗ place Général-Férrié  [Places et lieux emblématiques]
-   ✗ place Albert-Jacquard  [Places et lieux emblématiques]
-   ✗ place de l'Abbé-de-l'Épée  [Places et lieux emblématiques]
-   ✗ place de Mettmann  [Places et lieux emblématiques]
-   ✗ place des Pommeraies  [Places et lieux emblématiques]
-   ✗ place des Grands-Carrés  [Places et lieux emblématiques]
-   ✗ place Anne-de-Bretagne  [Places et lieux emblématiques]
-   ✗ place Georges-Grimod  [Places et lieux emblématiques]
-   ✗ place d'Anjou  [Places et lieux emblématiques]
-   ✗ place de la Commune  [Places et lieux emblématiques]
-   ✗ place George- Macé  [Places et lieux emblématiques]
-   ✗ place Augustine-Fouillée  [Places et lieux emblématiques]
-   ✗ placette Benoît-Frachon  [Places et lieux emblématiques]
-   ✗ place d'Athènes  [Places et lieux emblématiques]
-   ✗ place Louis-Coulange  [Places et lieux emblématiques]
-   ✓ enceinte de Laval  [Monuments et musées]  ← OpenStreetMap → Wikidata Q14627548 → image
-   ✓ jardin de la Perrine  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin de la Perrine » → photo principale
-   ✓ forêt de Concise  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Concise » → photo principale
-   ✗ chaire de Saint Berthevin  [Nature, parcs et points de vue]
-   ✓ grotte de la Roche  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte de la Roche (Louverné) » → photo principale
-   ✓ grotte de Saint-Trèche  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q94537206 → image
-   ✓ pont Aristide-Briand  [Monuments et musées]  ← Wikipédia (fr) « Pont Aristide-Briand (Laval) » → photo principale
-   ✓ pont Vieux  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22962399 → image
-   ✓ pont de l'Europe  [Monuments et musées]  ← Wikipédia (fr) « Pont de l'Europe (Laval) » → photo principale
-   ✓ pont d'Avesnières  [Monuments et musées]  ← Wikipédia (fr) « Pont d'Avesnières » → photo principale
-   ✗ pont de Paris  [Monuments et musées]
-   ✓ pont de Pritz  [Monuments et musées]  ← Wikipédia (fr) « Pont de Pritz » → photo principale
-   ✗ fontaine du Palais  [Monuments et musées]
-   ✓ fontaine de Saint-Tugal  [Monuments et musées]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
-   ✗ fontaine  [Monuments et musées]
-   ✗ L'Île  [Monuments et musées]
-   ✓ fontaine des Trois Croix  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Trois Croix » → photo principale
-   ✓ fontaine Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Laval » (commune : Laval (Mayenne))
-   ✓ Chapelle St Martin  [Monuments et musées]  ← Monument historique PA00109568 (base Mérimée) → photo libre de Commons
-   ✓ Eglise des Trois Marie de Montsûrs  [Monuments et musées]  ← Monument historique IA00034128 (base Mérimée) → photo libre de Commons
-   ✓ Musée Robert Tatin  [Monuments et musées]  ← Monument historique PA53000042 (base Mérimée) → photo libre de Commons
-   ✓ Musée d'Art Naïf et d'Arts Singuliers  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art naïf et d'Arts singuliers » → photo principale
-   ✗ Le Château de Laval  [Monuments et musées]
-   ✓ Le Château-Neuf  [Monuments et musées]  ← Monument historique PA00109526 (base Mérimée) → photo libre de Commons
-   ✗ Chateau de Bourgon à Montourtier  [Monuments et musées]
-   ✗ Château de la Roche, 11-12 Personnes  [Monuments et musées]
-   ✗ Moulin de Méral  [Monuments et musées]
-   ✗ Moulin de la Rongère, Jusqu'à 14 Personnes  [Monuments et musées]
-   ✗ Gîte de groupes Moulin du Bas Coudray  [Monuments et musées]
-   ✗ Moulin de la Benâtre, Jusqu'à 12 Personnes  [Monuments et musées]
-   ✓ Cathédrale Notre-Dame de la Trinité  [Monuments et musées]  ← Monument historique PA00109523 (base Mérimée) → photo libre de Commons
-   ✓ Les remparts et la porte Beucheresse  [Monuments et musées]  ← Monument historique IA53000370 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre de Parné-sur-Roc  [Monuments et musées]  ← Monument historique PA00109575 (base Mérimée) → photo libre de Commons
-   ✓ Le Théâtre de Laval  [Monuments et musées]  ← Monument historique IA53000010 (base Mérimée) → photo libre de Commons
-   ✗ Abbaye de la Coudre  [Monuments et musées]
-   ✗ Abbaye de Clairmont  [Monuments et musées]
-   ✓ Église Notre-Dame des Cordeliers  [Monuments et musées]  ← Monument historique PA00109528 (base Mérimée) → photo libre de Commons
-   ✗ Musée de la Chouannerie et de la Révolution  [Monuments et musées]
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00109530 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye Notre Dame du Port Salut  [Monuments et musées]  ← Wikidata Q121635053 (à 168 m) → image
-   ✓ Basilique Notre-Dame d'Avesnières  [Monuments et musées]  ← Wikipédia (fr) « Avesnières » → photo principale
-   ✓ Église Saint-Vénérand  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Vénérand de Laval » → photo principale
-   ✓ Eglise Saint Georges à Gesnes  [Monuments et musées]  ← Monument historique IA00034092 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre les 3 Chênes  [Monuments et musées]
-   ✓ Les jardins du Château de la Rongère  [Monuments et musées]  ← Monument historique PA00109647 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame de Pritz  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame de Pritz » → photo principale
-   ✗ Musée Vivant de l'École Publique  [Monuments et musées]
-   ✓ Eglise Saint-Sixte  [Monuments et musées]  ← Monument historique PA53000021 (base Mérimée) → photo libre de Commons
-   ✗ Château de la Lanfrière  [Monuments et musées]
-   ✗ Manoir de la Grand'Cour  [Monuments et musées]
-   ✗ Chateau du Lattay  [Monuments et musées]
-   ✓ Chambres d'hôtes Manoir de la Coudre  [Monuments et musées]  ← Catégorie Commons « Changé (Mayenne) » (fichier au nom du lieu)
-   ✗ Gîte du Moulin Neuf  [Monuments et musées]
-   ✓ Église Saint-Pierre à Changé  [Monuments et musées]  ← Wikidata Q27443164 (à 57 m) → image
-   ✓ La Promenade Anne d'Alègre  [Monuments et musées]  ← Wikidata Q125118246 (à 87 m) → image
-   ✓ Église de Nuillé-sur-Vicoin  [Monuments et musées]  ← Catégorie Commons « Église de la Trinité de Nuillé-sur-Vicoin »
-   ✓ Le rempart Nord  [Monuments et musées]  ← Wikidata Q134985373 (à 136 m) → image
-   ✓ Église d'Argentré  [Monuments et musées]  ← Wikidata Q26761609 (à 19 m) → image
-   ✓ Église de l'Huisserie  [Monuments et musées]  ← Wikidata Q3584487 (à 31 m) → image
-   ✗ Aire de pique-nique du Parc du Château de la Motte  [Nature, parcs et points de vue]
+La Roche-sur-Yon : 16 lieux touristiques avec vraie photo / 25 sans (sur 41)
+   · Monuments et musées : 15 avec vraie photo / 21 sans
+   · Nature, parcs et points de vue : 0 avec vraie photo / 4 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   ✗ Le Moulin de L'Ardouinière  [Monuments et musées]
+   ✓ Église Saint-Médard  [Monuments et musées]  ← Catégorie Commons « Église Saint-Médard de Rosnay » (commune : Rosnay (Vendée))
+   ✗ Aire de pique-nique - Moulin Martin  [Monuments et musées]
+   ✗ Plan d'eau du moulin à Elise  [Monuments et musées]
+   ✗ Château de la Marronnière  [Monuments et musées]
+   ✓ Chapelle Sainte Radegonde  [Monuments et musées]  ← Catégorie Commons « Chapelle Sainte-Radégonde de La Genétouze » (commune : La Genétouze (Vendée))
+   ✗ Musée des ustensiles de cuisine anciens  [Monuments et musées]
+   ✗ Chapelle des Moulières  [Monuments et musées]
+   ✓ Église Saint Georges  [Monuments et musées]  ← Wikipédia (fr) « Saint-Georges-de-Pointindoux » → photo principale
+   ✗ Église Notre Dame de l'Annonciation  [Monuments et musées]
+   ✗ Salle de Théâtre Le Chatbaret  [Monuments et musées]
+   ✓ Église Saint Jean Baptiste  [Monuments et musées]  ← Catégorie Commons « Beaulieu-sous-la-Roche » (fichier au nom du lieu)
+   ✗ Chapelle de Garreau  [Monuments et musées]
+   ✗ Église Saint-Pierre  [Monuments et musées]
+   ✗ Église Saint Pierre (de Martinet)  [Monuments et musées]
+   ✗ Moulin des trois moulins  [Monuments et musées]
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Pierre des Essarts » (commune : Les Essarts (Vendée))
+   ✓ Église Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Saint-Vincent-sur-Graon » → photo principale
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41803501 (à 16 m) → image
+   ✓ Église Saint-Généreux  [Monuments et musées]  ← Wikidata Q38584019 (à 55 m) → image
+   ✓ Château Gaillard  [Monuments et musées]  ← Catégorie Commons « Le Girouard » (fichier au nom du lieu)
+   ✗ Église Saint Jacques  [Monuments et musées]
+   ✓ Église Sainte Flaive  [Monuments et musées]  ← Catégorie Commons « Maps of Sainte-Flaive-des-Loups » (commune : Sainte-Flaive-des-Loups)
+   ✗ L'Annexe des Trois Moulins  [Monuments et musées]
+   ✗ Aire de pique-nique de La Chapelle de Garreau  [Monuments et musées]
+   ✓ Église Notre Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q38392102 (à 6 m) → image
+   ✓ Château de la Grève  [Monuments et musées]  ← Monument historique PA00110253 (base Mérimée) → photo libre de Commons
+   ✓ Église Sainte-Walburge  [Monuments et musées]  ← Wikidata Q38577424 (à 13 m) → image
+   ✗ Bibliothèque des Achards - Quartier La Chapelle  [Monuments et musées]
+   ✗ Les Moulins Munier  [Monuments et musées]
+   ✗ Gîte Le Moulin du Puy Gaudin  [Monuments et musées]
+   ✓ Château des Essarts  [Monuments et musées]  ← Monument historique PA00110091 (base Mérimée) → photo libre de Commons
+   ✗ Aire de Pique - Nique le Beaumanoir  [Monuments et musées]
+   ✗ Gîte La Chapelle à Sarah  [Monuments et musées]
+   ✗ Aire de pique-nique du parc du moulin à Elise  [Nature, parcs et points de vue]
+   ✗ Parc du moulin à Elise  [Nature, parcs et points de vue]
+   ✗ Parc du moulin à Elise  [Nature, parcs et points de vue]
+   ✗ Aire de pique-nique de la grotte  [Nature, parcs et points de vue]
+   ✗ Chapelle Notre Dame de la Miséricorde  [Monuments et musées]
+   ✓ Haras de la Vendée  [Monuments et musées]  ← Wikipédia (fr) « Haras de la Vendée » → photo principale
+   ✓ Place Napoléon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Napoléon (La Roche-sur-Yon) » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    270 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     159 req · 0.3 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 25.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        30 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 19 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       25 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 22.8 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    158 req · 0.3 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 21.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        33 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 23 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     78 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -229,4 +160,5 @@ Avancement (toutes les villes déjà passées) :
    La Rochelle : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Épernay : 27 lieux avec vraie photo (mise à jour 2026-12-15)
    Laval : 59 lieux avec vraie photo (mise à jour 2026-12-15)
+   La Roche-sur-Yon : 16 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
