@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T18:54:12.197Z",
+ "genere": "2026-12-15T19:05:09.810Z",
  "ok": true,
  "total": {
-  "lieux": 13872,
+  "lieux": 13873,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10134,
+  "dessin": 10135,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -121,12 +121,12 @@
   },
   "alencon": {
    "nom": "Alençon",
-   "lieux": 43,
-   "aControler": 0,
+   "lieux": 44,
+   "aControler": 24,
    "vraiePhoto": 14,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 14,
-   "dessin": 29,
+   "dessin": 30,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -135,9 +135,9 @@
      "dessin": 26
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 4,
      "vraiePhoto": 1,
-     "dessin": 2
+     "dessin": 3
     },
     "Places et lieux emblématiques": {
      "lieux": 1,
