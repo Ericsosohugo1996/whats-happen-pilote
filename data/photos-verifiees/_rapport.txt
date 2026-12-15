@@ -1,55 +1,62 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 23:19 UTC
-Ce passage : 17 avec vraie photo / 19 sans (sur 36)
+Photos vérifiées des lieux touristiques — 2026-12-15 23:29 UTC
+Ce passage : 13 avec vraie photo / 27 sans (sur 40)
 
-Beauvais : 17 lieux touristiques avec vraie photo / 19 sans (sur 36)
-   · Nature, parcs et points de vue : 2 avec vraie photo / 2 sans
-   · Monuments et musées : 15 avec vraie photo / 17 sans
-   ✓ plan d'eau du Canada  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Pêche au Plan d'eau du Canada » à 411 m (Office de Tourisme Beauvais & Beauvaisis)
-   ✗ jardin du peintre Van Beek  [Nature, parcs et points de vue]
-   ✗ forêt du Parc Saint-Quentin  [Nature, parcs et points de vue]
-   ✓ forêt du Parc de Saint-Quentin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt du Parc de Saint-Quentin » → photo principale
-   ✓ Fromagerie de la Chapelle Saint-Jean, Fromages Picards  [Monuments et musées]  ← DATAtourisme : fiche « Fromagerie de la Chapelle Saint-Jean, Fromages Picards » à 0 m (Office de Tourisme de la Picardie Verte)
-   ✓ Château de Saint Léger en Bray  [Monuments et musées]  ← DATAtourisme : fiche « Château de Saint Léger en Bray » à 0 m (Office de Tourisme Beauvais & Beauvaisis)
-   ✗ Le Moulin  Alidor  [Monuments et musées]
-   ✗ Château de la poussière  [Monuments et musées]
-   ✗ La cour d'honneur du château  [Monuments et musées]
-   ✗ Au vieux château  [Monuments et musées]
-   ✗ Chambres d'hôtes au Chateau Vert  [Monuments et musées]
-   ✗ Le Gite du Moulin de Saint Felix  [Monuments et musées]
-   ✓ Château de Troissereux  [Monuments et musées]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
-   ✓ Musée de l'Aviation  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Aviation » à 0 m (Office de Tourisme Beauvais & Beauvaisis)
-   ✓ Cathédrale Saint Pierre de Beauvais  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Pierre de Beauvais » → photo principale
-   ✓ Musée Moulin Brosserie de Saint Félix  [Monuments et musées]  ← DATAtourisme : fiche « Musée Moulin Brosserie de Saint Félix » à 0 m (Communauté de communes Thelloise)
-   ✗ Musée des tramways à vapeur et des chemins de fer secondaires français  [Monuments et musées]
-   ✓ Musée de la Poterie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Poterie » à 0 m (Office de Tourisme du Pays de Bray)
-   ✓ Musée Raymond Joly  [Monuments et musées]  ← DATAtourisme : fiche « Musée Raymond Joly » à 0 m (Communauté de communes Thelloise)
-   ✓ Horloge astronomique de la Cathédrale Saint Pierre  [Monuments et musées]  ← Monument historique PA00114502 (base Mérimée) → photo libre de Commons
-   ✗ MUDO-Musée de l'Oise  [Monuments et musées]
-   ✓ Aire de pique-nique de Lachapelle-aux-Pots  [Monuments et musées]  ← Wikidata Q119314425 (à 25 m) → image
-   ✗ Musée des Tramways à Vapeur et Secondaires (MTVS)  [Monuments et musées]
-   ✗ Eglise Saint-Lucien et Saint-Fiacre  [Monuments et musées]
-   ✓ Château de La Houssoye  [Monuments et musées]  ← Catégorie Commons « La Houssoye » (fichier au nom du lieu)
-   ✗ Villa et loft du Château de La Houssoye  [Monuments et musées]
-   ✗ A l'Orée du Château  [Monuments et musées]
-   ✓ Le Moulin vieux à vélo  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin vieux à vélo » à 0 m (Office de Tourisme du Pays de Bray)
-   ✓ Aire de pique nique de Lachapelle sous Gerberoy  [Monuments et musées]  ← Catégorie Commons « Maps of Lachapelle-sous-Gerberoy » (commune : Lachapelle-sous-Gerberoy)
-   ✗ Au Vieux Moulin  [Monuments et musées]
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00114508 (base Mérimée) → photo libre de Commons
-   ✓ Aire de pique-nique / Aire de services Vélo de Lachapelle-aux-Pots  [Monuments et musées]  ← Wikipédia (fr) « Lachapelle-aux-Pots » → photo principale
-   ✗ Le Château d'eau  [Monuments et musées]
-   ✗ Le Moulin de Mathilde  [Monuments et musées]
-   ✗ Le Moulin de Vrocourt  [Monuments et musées]
-   ✗ Atelier florale au Château de Tartigny  [Monuments et musées]
+La Croix-Valmer : 13 lieux touristiques avec vraie photo / 27 sans (sur 40)
+   · Plages et baignade : 6 avec vraie photo / 3 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
+   · Monuments et musées : 5 avec vraie photo / 24 sans
+   ✓ plage de Sylvabelle  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322692 → image
+   ✗ plage d'Héraclée  [Plages et baignade]
+   ✗ plage des Trois Pins  [Plages et baignade]
+   ✓ plage du Brouis  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123334065 → image
+   ✗ La Bouillabaisse  [Plages et baignade]
+   ✓ plage des Graniers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123447915 → image
+   ✓ plage du Rayol  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123476302 → image
+   ✓ jardin botanique privé L'Hardy-Denonain  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin L'Hardy-Denonain à Gassin »
+   ✗ Musée du Patrimoine  [Monuments et musées]
+   ✗ Château des Garcinières  [Monuments et musées]
+   ✗ Château de Trémouries  [Monuments et musées]
+   ✗ Château Saint-Maur Cru Classé  [Monuments et musées]
+   ✗ Château de Chausse  [Monuments et musées]
+   ✗ Le Château de Chausse  [Monuments et musées]
+   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← Monument historique IA00047545 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Sauveur Saint-Etienne  [Monuments et musées]
+   ✗ Domaine Château Saint Marc  [Monuments et musées]
+   ✗ Monument du Débarquement  [Monuments et musées]
+   ✓ Château de Grimaud  [Monuments et musées]  ← Wikipédia (fr) « Château de Grimaud » → photo principale
+   ✗ Moulin Brûlat  [Monuments et musées]
+   ✓ Eglise Saint Louis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louis du Lavandou » → photo principale
+   ✗ Moulin de Saint-Martin  [Monuments et musées]
+   ✓ Église Saint-Michel  [Monuments et musées]  ← Monument historique PA00081633 (base Mérimée) → photo libre de Commons
+   ✗ Café - Théâtre  "Le Lézard"  [Monuments et musées]
+   ✓ Moulin Saint-Roch  [Monuments et musées]  ← Wikipédia (fr) « Moulin Saint-Roch » → photo principale
+   ✗ Galerie d'art La Gassinière  [Monuments et musées]
+   ✗ Le Château  [Monuments et musées]
+   ✗ Le Château  [Monuments et musées]
+   ✗ Aire de fitness du château  [Monuments et musées]
+   ✗ Eglise St Laurent  [Monuments et musées]
+   ✗ Eglise Sainte Magdeleine  [Monuments et musées]
+   ✗ Terrain multisports Jean Moulin  [Monuments et musées]
+   ✗ Monument du débarquement de Provence  [Monuments et musées]
+   ✗ Le Théâtre de l'Eucalyptus  [Monuments et musées]
+   ✗ L'Escalier Monumental et le Drapeau  [Monuments et musées]
+   ✗ La chapelle Sainte Magdeleine  [Monuments et musées]
+   ✓ Plage de Gigaro  [Plages et baignade]  ← Wikidata Q49322593 (même nom, à 3.3 km du centre) → image
+   ✓ Cap Lardier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cap Lardier » → photo principale
+   ✗ Croix de Constantin  [Monuments et musées]
+   ✓ Plage du Débarquement  [Plages et baignade]  ← Wikidata Q135939918 (même nom, à 3.6 km du centre) → image
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Croix de Constantin (fiche ville (code))
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   13 req · 14.1 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   sparql     63 req · 0.8 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   commons    153 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 31.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 23 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        25 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    168 req · 0.2 s · max 1.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 24.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     74 req · 0.3 s · max 3.5 s · 0 délais · 1 erreurs · 0 évitées
+   datatourisme 29 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        23 req · 0.4 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       6 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -170,4 +177,5 @@ Avancement (toutes les villes déjà passées) :
    Calais : 21 lieux avec vraie photo (mise à jour 2026-12-15)
    Auxerre : 24 lieux avec vraie photo (mise à jour 2026-12-15)
    Beauvais : 17 lieux avec vraie photo (mise à jour 2026-12-15)
+   La Croix-Valmer : 13 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
