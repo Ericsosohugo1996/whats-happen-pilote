@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T17:07:46.394Z",
+ "genere": "2026-12-15T17:19:44.707Z",
  "ok": true,
  "total": {
-  "lieux": 13793,
+  "lieux": 13808,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 10064,
+  "dessin": 10079,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -712,23 +712,28 @@
   },
   "blois": {
    "nom": "Blois",
-   "lieux": 56,
-   "aControler": 0,
+   "lieux": 71,
+   "aControler": 53,
    "vraiePhoto": 18,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 18,
-   "dessin": 38,
+   "dessin": 53,
    "sansVisuel": 0,
    "parGroupe": {
     "Nature, parcs et points de vue": {
-     "lieux": 4,
+     "lieux": 11,
      "vraiePhoto": 0,
-     "dessin": 4
+     "dessin": 11
     },
     "Monuments et musées": {
-     "lieux": 52,
+     "lieux": 59,
      "vraiePhoto": 18,
-     "dessin": 34
+     "dessin": 41
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
     }
    }
   },

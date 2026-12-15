@@ -1,88 +1,91 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 16:57 UTC
-Ce passage : 52 avec vraie photo / 15 sans (sur 67)
+Photos vérifiées des lieux touristiques — 2026-12-15 17:09 UTC
+Ce passage : 53 avec vraie photo / 18 sans (sur 71)
 
-Périgueux : 52 lieux touristiques avec vraie photo / 15 sans (sur 67)
-   · Places et lieux emblématiques : 2 avec vraie photo / 2 sans
-   · Nature, parcs et points de vue : 5 avec vraie photo / 2 sans
-   · Monuments et musées : 45 avec vraie photo / 11 sans
-   ✓ place du Coderc  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Coderc » → photo principale
-   ✓ place Plumancy  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Plumancy » → photo principale
-   ✓ Jardin du Thouin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin du Thouin » → photo principale
-   ✓ jardin des Arènes de Périgueux  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q3162533 → image
-   ✗ bois de Chancelade  [Nature, parcs et points de vue]
-   ✓ grotte de Campniac  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q94531775 → image
-   ✓ Raymonden  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Abri de Raymonden I » → photo principale
-   ✓ pont des Barris  [Monuments et musées]  ← Wikipédia (fr) « Pont des Barris » → photo principale
-   ✓ pont Saint-Georges  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Georges (Périgueux) » → photo principale
-   ✗ ensemble urbain de Périgueux  [Places et lieux emblématiques]
-   ✓ Eglise St Front de Bruc  [Monuments et musées]  ← Monument historique PA00082572 (base Mérimée) → photo libre de Commons
-   ✓ Ecomusée de la Truffe  [Monuments et musées]  ← DATAtourisme : fiche « Ecomusée de la Truffe » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Château de Fayolle  [Monuments et musées]  ← Monument historique PA00083021 (base Mérimée) → photo libre de Commons
-   ✓ Château de Caussade  [Monuments et musées]  ← Monument historique PA00083027 (base Mérimée) → photo libre de Commons
-   ✓ Vesunna Site-musée gallo-romain de Périgueux  [Monuments et musées]  ← Monument historique ACR0001587 (base Mérimée) → photo libre de Commons
-   ✓ Château des Bories  [Monuments et musées]  ← Wikipédia (fr) « Château des Bories » → photo principale
-   ✓ Eglise Saint-Pantaléon  [Monuments et musées]  ← Monument historique PA00083045 (base Mérimée) → photo libre de Commons
-   ✓ Château de Château-l'Evêque  [Monuments et musées]  ← Monument historique PA00082484 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre-et-Saint-Paul  [Monuments et musées]  ← Monument historique PA00082423 (base Mérimée) → photo libre de Commons
-   ✓ Château de Bourdeilles  [Monuments et musées]  ← Catégorie Commons « Castles in Bourdeilles » (commune : Bourdeilles)
-   ✓ Château de Borie-Petit  [Monuments et musées]  ← Monument historique PA00082466 (base Mérimée) → photo libre de Commons
-   ✓ Musée d'Art et d'Archéologie du Périgord  [Monuments et musées]  ← Monument historique PA24000099 (base Mérimée) → photo libre de Commons
-   ✓ Le Manoir de Sanilhac  [Monuments et musées]  ← DATAtourisme : fiche « Le Manoir de Sanilhac » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✗ Le Manoir des Lespine  [Monuments et musées]
-   ✗ Appartement de l'Abbaye  [Monuments et musées]
-   ✗ Gite Le Moulin de Lombraud  [Monuments et musées]
-   ✗ Musée du costume et de l’artisanat au 19eme siècle  [Monuments et musées]
-   ✓ Chapelle des Bois  [Nature, parcs et points de vue]  ← Wikidata Q22996203 (à 28 m) → image
-   ✓ Abbaye de Chancelade  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye de Chancelade » à 0 m (Vallée de l'Isle en Périgord)
-   ✓ Moulin de la Maison de la Dronne  [Monuments et musées]  ← Catégorie Commons « Tocane-Saint-Apre » (fichier au nom du lieu)
-   ✓ Église Notre Dame de la Nativité  [Monuments et musées]  ← Wikidata Q38387753 (à 38 m) → image
-   ✓ Château de la Jarthe  [Monuments et musées]  ← Wikidata Q2150238 (à 6 m) → image
-   ✓ Château de Puy St Astier  [Monuments et musées]  ← Wikipédia (fr) « Château du Puy-Saint-Astier » → photo principale
-   ✓ Eglise St Firmin  [Monuments et musées]  ← Wikidata Q22919773 (à 40 m) → image
-   ✓ Eglise Saint-Symphorien  [Monuments et musées]  ← Monument historique IA24001079 (base Mérimée) → photo libre de Commons
-   ✗ Château du But  [Monuments et musées]
-   ✗ Moulin d'Acquit  [Monuments et musées]
-   ✓ Ancienne Abbaye de Ligueux  [Monuments et musées]  ← Monument historique PA00082613 (base Mérimée) → photo libre de Commons
-   ✓ Château des Izards  [Monuments et musées]  ← DATAtourisme : fiche « Château des Izards » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Eglise Saint-Mandé-et-Notre-Dame  [Monuments et musées]  ← Wikidata Q38381242 (à 3 m) → image
-   ✓ Eglise Saint-Cloud  [Monuments et musées]  ← Monument historique IA24001067 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre de Périgueux  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Périgueux » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Eglise St Pierre Es Liens  [Monuments et musées]  ← Monument historique PA00082706 (base Mérimée) → photo libre de Commons
-   ✓ Château de Beauséjour  [Monuments et musées]  ← Catégorie Commons « Château de Beauséjour (Saint-Léon-sur-l'Isle) » (commune : Saint-Léon-sur-l'Isle)
-   ✗ Le Château des Granges  [Monuments et musées]
-   ✗ Parking Indigo Théâtre  [Monuments et musées]
-   ✗ Accueil pèlerins au Château de Puyferrat  [Monuments et musées]
-   ✗ Aire de pique nique place de la mairie à La Chapelle-Gonaguet  [Places et lieux emblématiques]
-   ✗ Au pied du château  [Monuments et musées]
-   ✓ Aire de pique nique Savignac-les-Eglises  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique nique Savignac-les-Eglises » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Château de Château l'Evèque  [Monuments et musées]  ← Wikipédia (fr) « Château-l'Évêque » → photo principale
-   ✓ Atelier Grégoire Mathias - Galerie d'art.  [Monuments et musées]  ← DATAtourisme : fiche « Atelier Grégoire Mathias - Galerie d'art. » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Boudoir du Palais  [Monuments et musées]  ← DATAtourisme : fiche « Boudoir du Palais » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Spa - Château des Reynats  [Monuments et musées]  ← DATAtourisme : fiche « Spa - Château des Reynats » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✗ Aire de pique-nique du parc du Château  [Nature, parcs et points de vue]
-   ✓ Aire de pique nique de l'église  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique nique de l'église » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Eglise Saint-Pierre-es-Liens  [Monuments et musées]  ← Monument historique IA24001068 (base Mérimée) → photo libre de Commons
-   ✓ Château de Sept Fonts  [Monuments et musées]  ← DATAtourisme : fiche « Château de Sept Fonts » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Boutique de la Cathédrale Saint-Front  [Monuments et musées]  ← Monument historique PA00082725 (base Mérimée) → photo libre de Commons
-   ✗ Galerie d'art associative ART9  [Monuments et musées]
-   ✓ Eglise de Saint-Astier  [Monuments et musées]  ← Monument historique PA00082804 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint-Front  [Monuments et musées]  ← Monument historique PA00082725 (base Mérimée) → photo libre de Commons
-   ✓ Musée Militaire du Périgord  [Monuments et musées]  ← DATAtourisme : fiche « Musée Militaire du Périgord » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Eglise Saint-Etienne de la Cité  [Monuments et musées]  ← Catégorie Commons « Église Saint-Étienne-de-la-Cité (Périgueux) » (commune : Périgueux)
-   ✓ Eglise Saint-Marc  [Monuments et musées]  ← Monument historique PA00082684 (base Mérimée) → photo libre de Commons
-   ✓ Aire de pique nique du stade communal de La Chapelle-Gonaguet  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique nique du stade communal de La Chapelle-Gonaguet » à 0 m (Office de Tourisme intercommunal du Grand Périgueux)
-   ✓ Gare de Château-L'Evêque  [Monuments et musées]  ← Wikipédia (fr) « Gare de Château-l'Évêque » → photo principale
+Blois : 53 lieux touristiques avec vraie photo / 18 sans (sur 71)
+   · Nature, parcs et points de vue : 4 avec vraie photo / 7 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Monuments et musées : 48 avec vraie photo / 11 sans
+   ✗ lac de la Pinçonnière  [Nature, parcs et points de vue]
+   ✓ place du Château  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q136428697 → image
+   ✗ parc de la Bouillie  [Nature, parcs et points de vue]
+   ✓ parc des Mées  [Nature, parcs et points de vue]  ← Catégorie Commons « La Chaussée-Saint-Victor » (fichier au nom du lieu)
+   ✗ parc de l'Arrou  [Nature, parcs et points de vue]
+   ✗ forêt de Russy  [Nature, parcs et points de vue]
+   ✗ forêt de Russay  [Nature, parcs et points de vue]
+   ✗ forêt domaniale de Blois  [Nature, parcs et points de vue]
+   ✓ pont Jacques-Gabriel  [Monuments et musées]  ← Wikipédia (fr) « Pont Jacques-Gabriel » → photo principale
+   ✓ pont François-Mitterrand  [Monuments et musées]  ← Wikipédia (fr) « Pont François-Mitterrand (Blois) » → photo principale
+   ✓ pont Charles-de-Gaulle  [Monuments et musées]  ← Wikipédia (fr) « Pont Charles-de-Gaulle (Blois) » → photo principale
+   ✗ pont sur le Cosson  [Monuments et musées]
+   ✓ ponts Chartrains  [Monuments et musées]  ← Wikipédia (fr) « Ponts Chartrains » → photo principale
+   ✓ fontaine Louis XII  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Louis XII » → photo principale
+   ✓ fontaine Saint-Nicolas de Blois  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22942725 → image
+   ✓ Parc & Château de Beauregard  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc & Château de Beauregard » à 0 m (ADT41)
+   ✗ Parc et jardins du château de Saint-Denis-sur-Loire  [Nature, parcs et points de vue]
+   ✓ Châteaux de la Loire à Vélo : 15 boucles royales  [Monuments et musées]  ← DATAtourisme : fiche « Châteaux de la Loire à Vélo : 15 boucles royales » à 0 m (ADT41)
+   ✓ Château de fougères-sur-bièvre  [Monuments et musées]  ← Monument historique PA00098444 (base Mérimée) → photo libre de Commons
+   ✓ Château Royal de Blois  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Blois » → photo principale
+   ✓ La folle Evasion de Marie de Médicis - Escape game au château Royal de Blois  [Monuments et musées]  ← DATAtourisme : fiche « La folle Evasion de Marie de Médicis - Escape game au château Royal de Blois » à 0 m (ADT41)
+   ✓ À toi la vie de château ! ... au château royal de Blois  [Monuments et musées]  ← DATAtourisme : fiche « À toi la vie de château ! ... au château royal de Blois » à 0 m (ADT41)
+   ✓ L'héritage secret d'Antonietta - Escape game au château Royal de Blois  [Monuments et musées]  ← DATAtourisme : fiche « L'héritage secret d'Antonietta - Escape game au château Royal de Blois » à 0 m (ADT41)
+   ✓ La fugue enchantée au Pays des Châteaux - Guide conférencière  [Monuments et musées]  ← DATAtourisme : fiche « La fugue enchantée au Pays des Châteaux - Guide conférencière » à 0 m (ADT41)
+   ✓ Les tournois de Chambord - Jeu de piste au château de Chambord par Cap Découvertes  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Les tournois de Chambord - Jeu de piste au château de Chambord par Cap Découvertes » à 0 m (ADT41)
+   ✓ Déjeuner groupes dans le château de Chambord  [Monuments et musées]  ← Monument historique IA00012822 (base Mérimée) → photo libre de Commons
+   ✓ Rallye nature aux abords du château  [Monuments et musées]  ← DATAtourisme : fiche « Rallye nature aux abords du château » à 0 m (ADT41)
+   ✓ Rencontre un personnage du passé grâce à la visite ludique au château de Chambord  [Monuments et musées]  ← Monument historique IA00012822 (base Mérimée) → photo libre de Commons
+   ✓ Atelier famille "initiation à la taille de pierre" au château de Chambord  [Monuments et musées]  ← Monument historique IA00012822 (base Mérimée) → photo libre de Commons
+   ✓ Visite guidée à la table de Chambord : vestiges et secrets de cuisine  [Monuments et musées]  ← DATAtourisme : fiche « Visite guidée à la table de Chambord : vestiges et secrets de cuisine » à 0 m (ADT41)
+   ✓ Rallye nature connecté au château de Chambord  [Monuments et musées]  ← Monument historique IA00012822 (base Mérimée) → photo libre de Commons
+   ✓ Atelier famille "rando nature" - au château de Chambord  [Monuments et musées]  ← Monument historique IA00012822 (base Mérimée) → photo libre de Commons
+   ✓ Vélos des chateaux - location de vélos (jardi-vert)  [Monuments et musées]  ← DATAtourisme : fiche « Vélos des chateaux - location de vélos (jardi-vert) » à 0 m (ADT41)
+   ✓ Grand gîte des châteaux  [Monuments et musées]  ← DATAtourisme : fiche « Grand gîte des châteaux » à 0 m (ADT41)
+   ✓ À la croisée des châteaux  [Monuments et musées]  ← DATAtourisme : fiche « À la croisée des châteaux » à 0 m (ADT41)
+   ✓ Basilique Notre-Dame de la Trinité  [Monuments et musées]  ← Monument historique PA00132568 (base Mérimée) → photo libre de Commons
+   ✗ Les escargots des châteaux  [Monuments et musées]
+   ✓ Musée diocésain d'Art Religieux de Blois  [Monuments et musées]  ← DATAtourisme : fiche « Musée diocésain d'Art Religieux de Blois » à 0 m (ADT41)
+   ✗ Gîte le coffre fort  [Monuments et musées]
+   ✓ Le Moulin de Bouqueuil  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Bouqueuil » à 0 m (ADT41)
+   ✓ Moulin d'Arrivay  [Monuments et musées]  ← DATAtourisme : fiche « Moulin d'Arrivay » à 0 m (ADT41)
+   ✓ Entre Loire et Châteaux  [Monuments et musées]  ← DATAtourisme : fiche « Entre Loire et Châteaux » à 0 m (ADT41)
+   ✓ Cathédrale - Les Suites de Blois  [Monuments et musées]  ← DATAtourisme : fiche « Cathédrale - Les Suites de Blois » à 0 m (ADT41)
+   ✓ Les Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts » à 0 m (ADT41)
+   ✓ Etap'Châteaux  [Monuments et musées]  ← DATAtourisme : fiche « Etap'Châteaux » à 0 m (ADT41)
+   ✓ Gîte des Grotteaux  [Monuments et musées]  ← DATAtourisme : fiche « Gîte des Grotteaux » à 0 m (ADT41)
+   ✗ Maison d'Hôtes - Château des Basses Roches  [Monuments et musées]
+   ✗ Moulin Rochechouard  [Monuments et musées]
+   ✓ Parc du château de Chantecaille  [Nature, parcs et points de vue]  ← Catégorie Commons « Buildings in Mer (Loir-et-Cher) » (fichier au nom du lieu)
+   ✗ Moulin d'Arrivay  [Monuments et musées]
+   ✗ Moulin de Lonlon  [Monuments et musées]
+   ✓ Château de Villesavin  [Monuments et musées]  ← DATAtourisme : fiche « Château de Villesavin » à 0 m (ADT41)
+   ✓ Musée de la Corbillière  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Corbillière » à 0 m (ADT41)
+   ✓ Château de Troussay  [Monuments et musées]  ← DATAtourisme : fiche « Château de Troussay » à 0 m (ADT41)
+   ✓ Château de Cheverny  [Monuments et musées]  ← Wikidata Q22942975 (à 28 m) → image
+   ✓ Les secrets de Moulinsart au Château de Cheverny  [Monuments et musées]  ← DATAtourisme : fiche « Les secrets de Moulinsart au Château de Cheverny » à 0 m (ADT41)
+   ✗ Moulin de Choiseaux  [Monuments et musées]
+   ✓ Château des Grotteaux  [Monuments et musées]  ← Wikipédia (fr) « Domaine des Grotteaux » → photo principale
+   ✓ Chambres d'Hôtes - Château Troussay  [Monuments et musées]  ← Monument historique MDI265 (base Mérimée) → photo libre de Commons
+   ✓ Entre Loire et Château  [Monuments et musées]  ← DATAtourisme : fiche « Entre Loire et Château » à 0 m (ADT41)
+   ✗ Aux Champs des Châteaux  [Monuments et musées]
+   ✗ Cheverny Château Gaillard  [Monuments et musées]
+   ✓ Château des Grotteaux  [Monuments et musées]  ← Wikipédia (fr) « Domaine des Grotteaux » → photo principale
+   ✓ Musée-Promenade au Château de Conon  [Monuments et musées]  ← DATAtourisme : fiche « Musée-Promenade au Château de Conon » à 0 m (ADT41)
+   ✓ Dégustation de vins aux châteaux avec un jeune vigneron  [Monuments et musées]  ← DATAtourisme : fiche « Dégustation de vins aux châteaux avec un jeune vigneron » à 0 m (ADT41)
+   ✓ Château de Cour-sur-Loire  [Monuments et musées]  ← DATAtourisme : fiche « Château de Cour-sur-Loire » à 0 m (ADT41)
+   ✓ La ferme des p’tits animaux au château de Villesavin  [Monuments et musées]  ← Wikipédia (fr) « Château de Villesavin » → photo principale
+   ✓ La Chambre des Châteaux  [Monuments et musées]  ← DATAtourisme : fiche « La Chambre des Châteaux » à 0 m (ADT41)
+   ✓ Château de Chambord  [Monuments et musées]  ← Monument historique IA00012822 (base Mérimée) → photo libre de Commons
+   ✓ Chambres d'hôtes au Château de Colliers  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes au Château de Colliers » à 0 m (CRT Centre)
+   ✗ Abbaye de cornilly  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   21 req · 10.3 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
-   commons    178 req · 0.3 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 18.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 23 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        29 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     113 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       12 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   23 req · 8.3 s · max 60.0 s · 0 délais · 7 erreurs · 2 évitées
+   commons    181 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 43 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 20.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        31 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     109 req · 0.1 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       16 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -171,6 +174,7 @@ Avancement (toutes les villes déjà passées) :
    Sète : 52 lieux avec vraie photo (mise à jour 2026-12-15)
    Bobigny : 114 lieux avec vraie photo (mise à jour 2026-12-15)
    Périgueux : 52 lieux avec vraie photo (mise à jour 2026-12-15)
+   Blois : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
