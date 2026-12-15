@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T01:17:31.390Z",
+ "genere": "2026-12-15T01:33:42.536Z",
  "ok": true,
  "total": {
-  "lieux": 12043,
+  "lieux": 12133,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8362,
+  "dessin": 8452,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1600,28 +1600,28 @@
   },
   "grenoble": {
    "nom": "Grenoble",
-   "lieux": 133,
-   "aControler": 0,
+   "lieux": 223,
+   "aControler": 106,
    "vraiePhoto": 48,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 48,
-   "dessin": 85,
+   "dessin": 175,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 121,
+     "lieux": 130,
      "vraiePhoto": 46,
-     "dessin": 75
+     "dessin": 84
     },
     "Nature, parcs et points de vue": {
-     "lieux": 11,
+     "lieux": 25,
      "vraiePhoto": 2,
-     "dessin": 9
+     "dessin": 23
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 68,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 68
     }
    }
   },
