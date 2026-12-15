@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T17:45:39.356Z",
+ "genere": "2026-12-15T17:56:11.445Z",
  "ok": true,
  "total": {
-  "lieux": 13833,
+  "lieux": 13843,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 10104,
+  "dessin": 10114,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2509,28 +2509,28 @@
   },
   "nevers": {
    "nom": "Nevers",
-   "lieux": 54,
-   "aControler": 0,
+   "lieux": 64,
+   "aControler": 42,
    "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 12,
-   "dessin": 42,
+   "dessin": 52,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 50,
+     "lieux": 53,
      "vraiePhoto": 12,
-     "dessin": 38
+     "dessin": 41
     },
     "Nature, parcs et points de vue": {
-     "lieux": 3,
+     "lieux": 7,
      "vraiePhoto": 0,
-     "dessin": 3
+     "dessin": 7
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 4,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 4
     }
    }
   },
