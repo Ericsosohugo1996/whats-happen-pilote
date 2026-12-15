@@ -1,144 +1,154 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 04:52 UTC
-Ce passage : 105 avec vraie photo / 19 sans (sur 124)
+Photos vérifiées des lieux touristiques — 2026-12-15 05:04 UTC
+Ce passage : 92 avec vraie photo / 37 sans (sur 129)
 
-Limoges : 105 lieux touristiques avec vraie photo / 19 sans (sur 124)
-   · Places et lieux emblématiques : 6 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 14 avec vraie photo / 4 sans
-   · Monuments et musées : 85 avec vraie photo / 15 sans
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Limoges) » → photo principale
-   ✓ place Jourdan  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jourdan (Limoges) » → photo principale
-   ✓ place Denis-Dussoubs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Denis-Dussoubs » → photo principale
-   ✓ place de la Motte  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Motte »
-   ✓ place d'Aine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Aine » → photo principale
-   ✓ place Carnot  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Carnot (Limoges) » → photo principale
-   ✓ jardin d'Orsay  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin d'Orsay » → photo principale
-   ✓ parc Victor-Thuillat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Victor-Thuillat » → photo principale
-   ✓ parc d'Auzette  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de l'Auzette » → photo principale
-   ✓ parc de la Borie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de la Borie » → photo principale
-   ✓ parc du Mas-Rome  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Mas-Rome » → photo principale
-   ✓ parc du Bas-Fargeas  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Bas-Fargeas » → photo principale
-   ✓ Parc de l'Aurence I  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de l'Aurence I » → photo principale
-   ✗ parc paysager Laplagne  [Nature, parcs et points de vue]
-   ✓ pont Saint-Étienne  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Étienne » → photo principale
-   ✓ pont Neuf  [Monuments et musées]  ← Wikipédia (fr) « Pont Neuf (Limoges) » → photo principale
-   ✓ pont Saint-Martial  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Martial » → photo principale
-   ✓ pont Georges-Guingouin  [Monuments et musées]  ← Wikipédia (fr) « Pont Georges-Guingouin » → photo principale
-   ✓ fontaine des Barres  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Barres » → photo principale
-   ✓ fontaine d'Aigoulène  [Monuments et musées]  ← Monument historique PA00100346 (base Mérimée) → photo libre de Commons
-   ✓ fontaine de l'Hôtel-de-Ville  [Monuments et musées]  ← Catégorie Commons « City Hall Fountain (Limoges) »
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41803726 (à 3 m) → image
-   ✓ Musée Gay-Lussac  [Monuments et musées]  ← Monument historique PA00100474 (base Mérimée) → photo libre de Commons
-   ✗ Parcours de pêche de Beaufort  [Monuments et musées]
-   ✗ Aire de pique-nique de Beaufort  [Monuments et musées]
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00100451 (base Mérimée) → photo libre de Commons
-   ✓ Église de l’Assomption de la Très Sainte-Vierge  [Monuments et musées]  ← Catégorie Commons « Église de l'Assomption-de-la-Très-Sainte-Vierge de Flavignac »
-   ✗ La Ferme du Bas Château  [Monuments et musées]
-   ✓ Château de Losmonerie  [Monuments et musées]  ← Wikidata Q50924231 (à 11 m) → image
-   ✓ Les jardins du Château de Losmonerie  [Monuments et musées]  ← Wikidata Q50924231 (à 11 m) → image
-   ✓ Basilique Saint-Michel-des-Lions  [Monuments et musées]  ← Monument historique PA00100343 (base Mérimée) → photo libre de Commons
-   ✗ La Chapelle Blanche  [Monuments et musées]
-   ✓ Musée de la Résistance  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Résistance et de la Déportation de Limoges » → photo principale
-   ✓ Collégiale romane de Saint-Léonard de Noblat inscrite au patrimoine mondial de l'UNESCO  [Monuments et musées]  ← Monument historique PA00100467 (base Mérimée) → photo libre de Commons
-   ✓ Le Moulin de Pont Pery  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Pont Pery » à 0 m (OT Val de Vienne)
-   ✗ Le Moulin  [Monuments et musées]
-   ✓ Le Château de la Chabroulie  [Monuments et musées]  ← DATAtourisme : fiche « Le Château de la Chabroulie » à 0 m (OT Destination Limoges)
-   ✗ Le Moulin du Got : Musée vivant de la papeterie et de l'imprimerie  [Monuments et musées]
-   ✗ Parcours de pêche sur la Vienne du Moulin du Got  [Monuments et musées]
-   ✓ Domaine de Bort - Château et parc  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Domaine de Bort - Château et parc » à 0 m (OT Monts du Limousin)
-   ✓ Eglise de Cognac la Forêt  [Nature, parcs et points de vue]  ← Wikidata Q41803703 (à 6 m) → image
-   ✓ Musée national Adrien Dubouché, Cité de la Céramique - Sèvres & Limoges  [Monuments et musées]  ← Monument historique PA00100375 (base Mérimée) → photo libre de Commons
-   ✓ Château de Bort  [Monuments et musées]  ← Monument historique PA87000035 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Saint-Etienne  [Monuments et musées]  ← Monument historique PA00100333 (base Mérimée) → photo libre de Commons
-   ✓ Forteresse de Châlucet  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse de Châlucet » à 0 m (OT Pays de Nexon - Monts de Châlus)
-   ✓ Four des Casseaux - Ancien Four à porcelaine - Monument historique  [Monuments et musées]  ← Wikipédia (fr) « Four des Casseaux » → photo principale
-   ✓ Eglise Sainte Croix  [Monuments et musées]  ← Monument historique IA00123180 (base Mérimée) → photo libre de Commons
-   ✓ Château de Leymarie  [Monuments et musées]  ← Monument historique PA00100480 (base Mérimée) → photo libre de Commons
-   ✓ Église de la Décollation-de-Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00100403 (base Mérimée) → photo libre de Commons
-   ✓ Musée des Beaux-Arts de Limoges  [Monuments et musées]  ← Wikidata Q1840249 (à 57 m) → image
-   ✓ Eglise de Saint Yrieix sous Aixe  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Yrieix de Saint-Yrieix-sous-Aixe » → photo principale
-   ✓ Le Château de Saint Roch  [Monuments et musées]  ← DATAtourisme : fiche « Le Château de Saint Roch » à 0 m (OT Monts du Limousin)
-   ✓ Gîte au Moulin Mazaud  [Monuments et musées]  ← DATAtourisme : fiche « Gîte au Moulin Mazaud » à 0 m (OT Monts du Limousin)
-   ✓ Les 2 Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Les 2 Moulins » à 0 m (OT Destination Limoges)
-   ✓ Parc du Château de Nexon  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Nexon » (commune : Nexon)
-   ✓ Eglise Saint-Pierre-du-Queyroix  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-du-Queyroix » → photo principale
-   ✗ Domaine de la Chapelle Blanche  [Monuments et musées]
-   ✓ Trésor d'église  [Monuments et musées]  ← DATAtourisme : fiche « Trésor d'église » à 0 m (OT Val de Vienne)
-   ✓ Eglise fortifiée Saint-Martin de Tours  [Monuments et musées]  ← Monument historique PA00100286 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Denis  [Monuments et musées]  ← Wikidata Q38496613 (à 4 m) → image
-   ✓ Château de Nieul et son parc  [Nature, parcs et points de vue]  ← Wikidata Q83719477 (à 112 m) → image
-   ✓ Eglise de Ste Marie de Vaux  [Monuments et musées]  ← Wikidata Q38372689 (à 2 m) → image
-   ✓ Musée Archéologique Lémovice Guy Lintz  [Monuments et musées]  ← DATAtourisme : fiche « Musée Archéologique Lémovice Guy Lintz » à 0 m (OT Destination Limoges)
-   ✓ Musée des Distilleries Limougeaudes  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Distilleries Limougeaudes » à 0 m (OT Destination Limoges)
-   ✓ Chapelle d'Arliquet  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle d'Arliquet » à 0 m (OT Val de Vienne)
-   ✓ Eglise Saint Médard de Burgnac  [Monuments et musées]  ← Monument historique IA00123024 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sacré Coeur de Beynac  [Monuments et musées]  ← Monument historique IA00123007 (base Mérimée) → photo libre de Commons
-   ✓ HistoRail®, musée du chemin de fer  [Monuments et musées]  ← Wikipédia (fr) « HistoRail » → photo principale
-   ✓ Eglise de Saint-Hilaire-Bonneval  [Monuments et musées]  ← Wikidata Q38600282 (à 13 m) → image
-   ✓ Château du Boucheron  [Monuments et musées]  ← Wikipédia (fr) « Château du Boucheron » → photo principale
-   ✓ Théâtre de la Passerelle  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de la Passerelle » à 0 m (OT Destination Limoges)
-   ✓ Pêche au Lac Saint-Fortunat  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Pêche au Lac Saint-Fortunat » à 0 m (OT Pays de Nexon - Monts de Châlus)
-   ✓ Bibliothèque Municipale du Palais sur Vienne  [Monuments et musées]  ← Wikipédia (fr) « Le Palais-sur-Vienne » → photo principale
-   ✗ Parc du château de Ligoure  [Nature, parcs et points de vue]
-   ✓ Musée des Cultures du Monde  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Cultures du Monde » à 0 m (OT Destination Limoges)
-   ✓ Musée de la minéralogie et de la pétrographie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la minéralogie et de la pétrographie » à 0 m (OT Monts du Limousin)
-   ✗ Les Ecuries du chateau Rieux  [Monuments et musées]
-   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique IA00123032 (base Mérimée) → photo libre de Commons
-   ✗ Musée du Chanvre et de la Ganterie  [Monuments et musées]
-   ✓ Parc du Moulin Pinard  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Moulin Pinard » à 0 m (OT Destination Limoges)
-   ✓ Musée des compagnons du tour de France et des MOF  [Monuments et musées]  ← DATAtourisme : fiche « Musée des compagnons du tour de France et des MOF » à 0 m (OT Destination Limoges)
-   ✓ Château de Ribagnac  [Monuments et musées]  ← DATAtourisme : fiche « Château de Ribagnac » à 0 m (OT de Noblat)
-   ✓ Eglise Sainte Madeleine  [Monuments et musées]  ← Monument historique IA00123110 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de Saint Genest sur Roselle  [Monuments et musées]  ← Wikidata Q38584593 (à 18 m) → image
-   ✓ Château de Nexon  [Monuments et musées]  ← Catégorie Commons « Château de Nexon » (commune : Nexon)
-   ✓ Chapelle de la Visitation  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de la Visitation » à 0 m (OT Destination Limoges)
-   ✓ Chapelle Saint-Aurélien  [Monuments et musées]  ← Monument historique PA00100334 (base Mérimée) → photo libre de Commons
-   ✓ Espace Izis au musée de la minéralogie et de la pétrographie  [Monuments et musées]  ← DATAtourisme : fiche « Espace Izis au musée de la minéralogie et de la pétrographie » à 0 m (OT Monts du Limousin)
-   ✓ Eglise de Saint-Martin-le-Vieux  [Monuments et musées]  ← Monument historique IA00123062 (base Mérimée) → photo libre de Commons
-   ✓ Apparts Confort 87  [Monuments et musées]  ← DATAtourisme : fiche « Apparts Confort 87 » à 0 m (OT Destination Limoges)
-   ✗ Le Manoir  [Monuments et musées]
-   ✓ Galerie Le Phare  [Monuments et musées]  ← DATAtourisme : fiche « Galerie Le Phare » à 0 m (OT Destination Limoges)
-   ✗ Domaine de Romefort  [Monuments et musées]
-   ✗ Chapelle du Parc  [Nature, parcs et points de vue]
-   ✓ Chapelle des Garennes  [Monuments et musées]  ← Wikimedia Commons (photo à 9 m, nom vérifié)
-   ✓ Théâtre de l'Union - Centre dramatique national du Limousin  [Monuments et musées]  ← Monument historique PA87000051 (base Mérimée) → photo libre de Commons
-   ✓ Le Gîte Sud - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
-   ✓ Le Gîte Couleurs - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
-   ✓ Gîte Les Cornadis - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
-   ✓ Gîte l'Elassier - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
-   ✓ Le Grand Gîte - Les Moulins du Daumail  [Monuments et musées]  ← DATAtourisme : fiche « Le Gîte Sud - Les Moulins du Daumail » à 0 m (OT Val de Vienne)
-   ✓ Église Saint-Maurice  [Monuments et musées]  ← Wikidata Q41803747 (à 7 m) → image
-   ✓ Lac Saint-Fortunat  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Lac Saint-Fortunat » à 0 m (OT Pays de Nexon - Monts de Châlus)
-   ✓ Maison Faye Au Palais Des gourmands  [Monuments et musées]  ← DATAtourisme : fiche « Maison Faye Au Palais Des gourmands » à 0 m (OT Destination Limoges)
-   ✓ Château de Salvanet  [Monuments et musées]  ← Monument historique PA00100488 (base Mérimée) → photo libre de Commons
-   ✗ Les Jardins du Moulin - Fondation Delta Plus  [Monuments et musées]
-   ✓ Eglise Saint-Antoine - Châsse reliquaire et dalmatique  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antoine d'Ambazac » → photo principale
-   ✓ Circuit touristique – Petit patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Circuit touristique – Petit patrimoine » à 0 m (OT Monts du Limousin)
-   ✓ Chapelle Notre-Dame-de-Libération  [Monuments et musées]  ← Wikidata Q51159163 (à 102 m) → image
-   ✓ Eglise Saint-Gaudens  [Monuments et musées]  ← Monument historique IA00031501 (base Mérimée) → photo libre de Commons
-   ✗ Château de Montauran  [Monuments et musées]
-   ✓ Eglise Saint Pierre-ès-Liens  [Monuments et musées]  ← Wikidata Q41803722 (à 14 m) → image
-   ✓ Site naturel des Pradelles  [Monuments et musées]  ← DATAtourisme : fiche « Site naturel des Pradelles » à 0 m (OT de Noblat)
-   ✓ Aire de pique-nique du site naturel des Pradelles  [Monuments et musées]  ← DATAtourisme : fiche « Site naturel des Pradelles » à 0 m (OT de Noblat)
-   ✓ Le rucher de la Mouline  [Monuments et musées]  ← DATAtourisme : fiche « Le rucher de la Mouline » à 0 m (OT Monts du Limousin)
-   ✓ Château du Mas de l'Age  [Monuments et musées]  ← DATAtourisme : fiche « Château du Mas de l'Age » à 0 m (OT Destination Limoges)
-   ✓ Château Mas Levrault  [Monuments et musées]  ← DATAtourisme : fiche « Château Mas Levrault » à 0 m (OT Monts du Limousin)
-   ✓ Eglise Sainte-Croix de Pierre-Buffière  [Monuments et musées]  ← Monument historique PA00100415 (base Mérimée) → photo libre de Commons
-   ✗ Aire de pique-nique du Moulin du Got  [Monuments et musées]
-   ✗ Parc du château de la Cosse  [Nature, parcs et points de vue]
-   ✓ Eglise Saint Victurnien  [Monuments et musées]  ← Monument historique PA00100492 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de Saint Priest sous Aixe  [Monuments et musées]  ← Wikidata Q41803752 (à 8 m) → image
-   ✓ Eglise Saint-Priest - Croix reliquaire processionnelle  [Monuments et musées]  ← Wikidata Q41803753 (à 3 m) → image
-   ✓ Eglise de Bonnac La Côte  [Monuments et musées]  ← Wikipédia (fr) « Bonnac-la-Côte » → photo principale
+Montpellier : 92 lieux touristiques avec vraie photo / 37 sans (sur 129)
+   · Places et lieux emblématiques : 27 avec vraie photo / 6 sans
+   · Nature, parcs et points de vue : 7 avec vraie photo / 0 sans
+   · Monuments et musées : 58 avec vraie photo / 31 sans
+   ✓ place des Martyrs-de-la-Résistance  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Martyrs-de-la-Résistance (Montpellier) » → photo principale
+   ✗ place Chabaneau  [Places et lieux emblématiques]
+   ✓ place Castellane  [Places et lieux emblématiques]  ← Catégorie Commons « Place Castellane (Montpellier) »
+   ✓ place du Marché-aux-Fleurs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Marché-aux-Fleurs » → photo principale
+   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Jaurès (Montpellier) » → photo principale
+   ✓ place du Petit-Scel  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
+   ✓ place de la Canourgue  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Canourgue » → photo principale
+   ✓ rue de l'Huile  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58322095 → image
+   ✓ square Saint-Roch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58151769 → image
+   ✓ plan de l'Université  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 3 m, nom vérifié)
+   ✓ place Saint-Roch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57329146 → image
+   ✓ place Saint-Côme  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57840803 → image
+   ✓ Plan-de-l'Olivier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Plan-de-l'Olivier » → photo principale
+   ✓ esplanade Charles-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Esplanade Charles-de-Gaulle (Montpellier) » → photo principale
+   ✗ place d'Aviler  [Places et lieux emblématiques]
+   ✓ place Giral  [Places et lieux emblématiques]  ← Catégorie Commons « Place Giral (Montpellier) »
+   ✓ place Édouard-Adam  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58063310 → image
+   ✓ place Alexandre-Laissac  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58649401 → image
+   ✓ place Albert-Ier  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 20 m, nom vérifié)
+   ✓ place Auguste Gibert  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58655220 → image
+   ✗ plan Cabanes  [Places et lieux emblématiques]
+   ✗ Place Max-Rouquette  [Places et lieux emblématiques]
+   ✓ place Paul-Bec  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57957909 → image
+   ✓ place François-Jaumes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58055268 → image
+   ✓ place du Nombre d'Or  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57949330 → image
+   ✗ place Henri-Krasucki  [Places et lieux emblématiques]
+   ✓ place du Millénaire  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57951019 → image
+   ✓ place Zeus  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57951499 → image
+   ✓ place de Thessalie  [Places et lieux emblématiques]  ← Catégorie Commons « Place de Thessalie (Montpellier) »
+   ✓ place Dionysos  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q57953326 → image
+   ✓ place de la Révolution Française  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q58030906 → image
+   ✗ place Flandres-Dunkerque  [Places et lieux emblématiques]
+   ✓ jardin de la Reine  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22976829 → image
+   ✓ parc d'Arménie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc d'Arménie (Montpellier) » → photo principale
+   ✓ parc de La Lironde  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q67604094 → image
+   ✓ parc et jardin du château de Flaugergues  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 252 m, nom vérifié)
+   ✓ parc et jardin de Verchant  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q141742709 → image
+   ✓ parc et jardin de l'Engarran  [Nature, parcs et points de vue]  ← Catégorie Commons « Château des évêques de Montpellier » (fichier au nom du lieu)
+   ✗ Pont Raymond-Chauliac  [Monuments et musées]
+   ✓ pont André-Lévy  [Monuments et musées]  ← Wikipédia (fr) « Pont André-Lévy » → photo principale
+   ✓ pont de Villeneuve  [Monuments et musées]  ← Catégorie Commons « Pont de Villeneuve »
+   ✓ fontaine de la Préfecture  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22953920 → image
+   ✓ fontaine des Licornes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22953919 → image
+   ✓ fontaine des Trois Grâces  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Trois Grâces (Montpellier) » → photo principale
+   ✓ fontaine de l’Enfant à la rame  [Monuments et musées]  ← OpenStreetMap → Wikidata Q106946927 → image
+   ✓ fontaine des Trois Éphèbes  [Monuments et musées]  ← Catégorie Commons « Fontaine des Trois Éphèbes (Montpellier) »
+   ✗ Chateau de Flaugergues Visites  [Monuments et musées]
+   ✗ Chateau de Flaugergues / Domaine Viticole  [Monuments et musées]
+   ✗ Château de Flaugergues  [Monuments et musées]
+   ✓ Jardins du Chateau de Flaugergues  [Monuments et musées]  ← Monument historique PA00103525 (base Mérimée) → photo libre de Commons
+   ✓ Chateau de Fourques  [Monuments et musées]  ← Wikipédia (fr) « Château de Fourques (Hérault) » → photo principale
+   ✓ Cathedrale Saint Pierre de Maguelone  [Monuments et musées]  ← Monument historique PA00103757 (base Mérimée) → photo libre de Commons
+   ✓ Château Montel  [Monuments et musées]  ← DATAtourisme : fiche « Château Montel » à 0 m (Office de Tourisme du Grand Pic Saint Loup)
+   ✓ Remparts de Cuculles  [Monuments et musées]  ← Monument historique PA00103696 (base Mérimée) → photo libre de Commons
+   ✓ Chateau Bas d'Aumelas  [Monuments et musées]  ← Catégorie Commons « Château d'Aumelas » (commune : Aumelas)
+   ✗ Musée Archéologique Paul Soyris  [Monuments et musées]
+   ✓ Cathedrale Saint-Pierre  [Monuments et musées]  ← Monument historique PA00103522 (base Mérimée) → photo libre de Commons
+   ✓ Musee Fabre de Montpellier Méditerranée Métropole  [Monuments et musées]  ← Wikipédia (fr) « Musée Fabre » → photo principale
+   ✗ Château La Roque  [Monuments et musées]
+   ✓ Château Montel  [Monuments et musées]  ← DATAtourisme : fiche « Château Montel » à 0 m (Office de Tourisme du Grand Pic Saint Loup)
+   ✓ L'écomusée du Château Montel  [Monuments et musées]  ← DATAtourisme : fiche « L'écomusée du Château Montel » à 0 m (Office de Tourisme du Grand Pic Saint Loup)
+   ✗ Musée Albert Dubout  [Monuments et musées]
+   ✗ Musée de la Voiture Miniature et du Train (Mvt)  [Monuments et musées]
+   ✓ Chateau de l'Engarran  [Monuments et musées]  ← Monument historique PA00103474 (base Mérimée) → photo libre de Commons
+   ✓ Domaine - Château de l'Engarran  [Monuments et musées]  ← Monument historique PA00103474 (base Mérimée) → photo libre de Commons
+   ✓ Musee des Moulages  [Monuments et musées]  ← Wikipédia (fr) « Musée des Moulages (Montpellier) » → photo principale
+   ✓ Château des Evêques (Dit Château de Lavérune)  [Monuments et musées]  ← Wikipédia (fr) « Château des évêques de Montpellier » → photo principale
+   ✗ Théâtre Beaux Arts Tabard  [Monuments et musées]
+   ✓ Pharmacie et Chapelle de la Miséricorde  [Monuments et musées]  ← DATAtourisme : fiche « PHARMACIE ET CHAPELLE DE LA MISÉRICORDE » à 0 m (34 - OT MONTPELLIER)
+   ✓ Château de Castries  [Monuments et musées]  ← Monument historique PA00103410 (base Mérimée) → photo libre de Commons
+   ✓ Musée Hofer-Bury  [Monuments et musées]  ← DATAtourisme : fiche « MUSÉE HOFER-BURY » à 0 m (34 - OT MONTPELLIER)
+   ✓ Théâtre des 13 Vents - Centre Dramatique National Montpellier  [Monuments et musées]  ← Wikipédia (fr) « Théâtre des Treize Vents » → photo principale
+   ✓ Site Archeologique Lattara - Musee Henri Prades  [Monuments et musées]  ← Wikidata Q3329411 (à 35 m) → image
+   ✗ Musée d’Art Brut / Montpellier  [Monuments et musées]
+   ✓ Parc du Chateau de Castries  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Castries » → photo principale
+   ✓ Site naturel protégé du Méjean - Maison de la Nature  [Monuments et musées]  ← DATAtourisme : fiche « Site naturel protégé du Méjean - Maison de la Nature » à 0 m (34 - OT MONTPELLIER)
+   ✓ Le Site Naturel Protégé des Salines de Villeneuve  [Monuments et musées]  ← Wikimedia Commons (photo à 85 m, nom vérifié)
+   ✓ Musee Saharien  [Monuments et musées]  ← DATAtourisme : fiche « MUSEE SAHARIEN » à 0 m (34 - OT MONTPELLIER)
+   ✗ Agora-Salle de Spectacle  [Monuments et musées]
+   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← Wikimedia Commons (photo à 24 m, nom vérifié)
+   ✗ Théâtre le Point Comédie  [Monuments et musées]
+   ✓ Chateau de Rieucoulon  [Monuments et musées]  ← DATAtourisme : fiche « CHATEAU DE RIEUCOULON » à 0 m (34 - OT MONTPELLIER)
+   ✗ Théâtre de la Plume  [Monuments et musées]
+   ✗ Théâtre la Vista - la Chapelle  [Monuments et musées]
+   ✓ Château de la Piscine  [Monuments et musées]  ← Wikipédia (fr) « Château de la Piscine » → photo principale
+   ✓ Chateau d'O  [Monuments et musées]  ← Monument historique PA00103529 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre la Comédie du Mas  [Monuments et musées]
+   ✓ Théâtre Odeon Montpellier  [Monuments et musées]  ← DATAtourisme : fiche « THÉÂTRE ODEON MONTPELLIER » à 0 m (34 - OT MONTPELLIER)
+   ✗ "A la Fortune du Pot"  [Monuments et musées]
+   ✗ Musée Art et Fécondité  [Monuments et musées]
+   ✓ Théâtre Bassaget  [Monuments et musées]  ← Catégorie Commons « Buildings in Mauguio » (fichier au nom du lieu)
+   ✓ Chateau de la Piscine  - Location de Salles  [Monuments et musées]  ← Monument historique PA00103524 (base Mérimée) → photo libre de Commons
+   ✓ Musee de la Resistance et de la Deportation  [Monuments et musées]  ← DATAtourisme : fiche « MUSEE DE LA RESISTANCE ET DE LA DEPORTATION » à 0 m (34 - OT MONTPELLIER)
+   ✓ Palais de Justice  [Monuments et musées]  ← Monument historique PA00132613 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Jean de Malte  [Monuments et musées]  ← Wikidata Q38386468 (à 3 m) → image
+   ✓ Archipropre Laverie du Théâtre Montpellier  [Monuments et musées]  ← DATAtourisme : fiche « ARCHIPROPRE LAVERIE DU THÉÂTRE MONTPELLIER » à 0 m (34 - OT MONTPELLIER)
+   ✗ Chapelle Notre-Dame de la Route  [Monuments et musées]
+   ✓ Château d'Assas  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martial d'Assas » → photo principale
+   ✗ Château des Mouchères  [Monuments et musées]
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Palavas-les-Flots » → photo principale
+   ✓ Le Hibou lecteur - Viols-le-Fort  [Monuments et musées]  ← DATAtourisme : fiche « Le Hibou lecteur - Viols-le-Fort » à 0 m (Office de Tourisme du Grand Pic Saint Loup)
+   ✗ Galerie d'Art Municipale Gustave Courbet  [Monuments et musées]
+   ✓ Musée Fougau  [Monuments et musées]  ← Wikidata Q105116745 (à 25 m) → image
+   ✗ Chateau Bas d'Aumelas -  Salle de Reception  [Monuments et musées]
+   ✓ Musee Atger  [Monuments et musées]  ← Wikidata Q34632397 (à 18 m) → image
+   ✗ Musee de la Pharmacie Albert Ciurana  [Monuments et musées]
+   ✓ Chateau de la Mogere  [Monuments et musées]  ← Monument historique PA00103527 (base Mérimée) → photo libre de Commons
+   ✗ Theatre de la Chocolaterie  [Monuments et musées]
+   ✓ Musee et Conservatoire d'Anatomie  [Monuments et musées]  ← Wikidata Q122874856 (à 24 m) → image
+   ✓ Domaine du Château de Bonnier de la Mosson  [Monuments et musées]  ← Monument historique PA00103528 (base Mérimée) → photo libre de Commons
+   ✗ Fort Boyard Aventures  [Monuments et musées]
+   ✓ Appartement Elisa - Mas du Château de la Piscine  [Monuments et musées]  ← Monument historique PA00103524 (base Mérimée) → photo libre de Commons
+   ✓ Appartement Prune - Mas du Château de la Piscine  [Monuments et musées]  ← Monument historique PA00103524 (base Mérimée) → photo libre de Commons
+   ✗ Chateau Sainte Colombe de B  [Monuments et musées]
+   ✓ Le Phare de la Méditerranée  [Monuments et musées]  ← Wikipédia (fr) « Phare de la Méditerranée » → photo principale
+   ✗ Théâtre de l’Étoile  [Monuments et musées]
+   ✗ Maison Tout Confort Située Entre Montpellier et la Mer  [Monuments et musées]
+   ✓ Musée Fabre  [Monuments et musées]  ← Wikipédia (fr) « Musée Fabre » → photo principale
+   ✓ Site archéologique de Lattara  [Monuments et musées]  ← Catégorie Commons « Site archéologique de Lattara » (commune : Lattes (Hérault))
+   ✓ Musée Atger  [Monuments et musées]  ← Wikidata Q34632397 (même nom, à 0.4 km du centre) → image
+   ✓ Musée des Arts Décoratifs Sabatier-d'Espeyran  [Monuments et musées]  ← Wikidata Q23639863 (même nom, à 0.3 km du centre) → image
+   ✓ Musée Fougau  [Monuments et musées]  ← Wikidata Q105116745 (même nom, à 0.1 km du centre) → image
+   ✗ Musée de la Pharmacie Albert-Ciurana  [Monuments et musées]
+   ✗ Musée d'Anatomie  [Monuments et musées]
+   ✗ Crypte Notre-Dame-des-Tables  [Monuments et musées]
+   ✓ Carré Sainte-Anne  [Monuments et musées]  ← Wikidata Q124718980 (même nom, à 0.2 km du centre) → image
+   ✓ Place de la Comédie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Comédie (Montpellier) » → photo principale
+   ✗ Arc de Triomphe  [Monuments et musées]
+   ✓ Promenade du Peyrou  [Monuments et musées]  ← Wikidata Q3407377 (même nom, à 0.5 km du centre) → image
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Musée d'Anatomie (liste du code, 43.612,3.8698)
+     ? Crypte Notre-Dame-des-Tables (liste du code, 43.6085,3.879)
+     ? Arc de Triomphe (fiche ville (code))
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.4 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    238 req · 0.3 s · max 3.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        60 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 42 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     193 req · 0.1 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 20.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       33 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   16 req · 13.3 s · max 60.0 s · 0 délais · 4 erreurs · 3 évitées
+   commons    358 req · 0.3 s · max 1.9 s · 0 délais · 0 erreurs · 0 évitées
+   pop        57 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 40 req · 0.8 s · max 0.0 s · 0 délais · 5 erreurs · 0 évitées
+   sparql     199 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       30 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -177,6 +187,7 @@ Avancement (toutes les villes déjà passées) :
    Draguignan : 40 lieux avec vraie photo (mise à jour 2026-12-15)
    Valence : 39 lieux avec vraie photo (mise à jour 2026-12-15)
    Limoges : 105 lieux avec vraie photo (mise à jour 2026-12-15)
+   Montpellier : 92 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
