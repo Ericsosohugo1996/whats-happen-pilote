@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 16:12 UTC
-Ce passage : 44 avec vraie photo / 17 sans (sur 61)
+Photos vérifiées des lieux touristiques — 2026-12-15 16:23 UTC
+Ce passage : 45 avec vraie photo / 16 sans (sur 61)
 
-Guéret : 44 lieux touristiques avec vraie photo / 17 sans (sur 61)
+Guéret : 45 lieux touristiques avec vraie photo / 16 sans (sur 61)
    · Nature, parcs et points de vue : 3 avec vraie photo / 3 sans
-   · Monuments et musées : 41 avec vraie photo / 13 sans
+   · Monuments et musées : 42 avec vraie photo / 12 sans
    · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
    ✓ Jardin de Val Maubrune  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q105763234 → image
    ✗ bois de la Ville (lasang sa Pransiya, Limousin)  [Nature, parcs et points de vue]
@@ -44,7 +44,7 @@ Guéret : 44 lieux touristiques avec vraie photo / 17 sans (sur 61)
    ✗ Point de vue remarquable du rateau  [Nature, parcs et points de vue]
    ✗ Centre spirituel Notre Dame du Moulin  [Monuments et musées]
    ✗ Gite du moulin de Lavaugarde  [Monuments et musées]
-   ✗ Orgue de Bénévent l'Abbaye  [Monuments et musées]
+   ✓ Orgue de Bénévent l'Abbaye  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Barthélémy de Bénévent-l'Abbaye » → photo principale
    ✗ Musée à l'Air Libre Roland Vincent  [Monuments et musées]
    ✗ Boulangerie Au Plaisir du Palais  [Monuments et musées]
    ✓ Aire de pique nique chapelle de Busseau-Sur-Creuse  [Monuments et musées]  ← Wikipédia (fr) « Gare de Busseau-sur-Creuse » → photo principale
@@ -69,14 +69,12 @@ Guéret : 44 lieux touristiques avec vraie photo / 17 sans (sur 61)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   12 req · 15.4 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   sparql     114 req · 0.6 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   commons    161 req · 0.3 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 22.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        38 req · 0.3 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 19 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       22 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 35.9 s · max 35.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        1 req · 0.6 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   commons    6 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     4 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -161,7 +159,7 @@ Avancement (toutes les villes déjà passées) :
    Brest : 49 lieux avec vraie photo (mise à jour 2026-12-15)
    Le Puy-en-Velay : 41 lieux avec vraie photo (mise à jour 2026-12-15)
    Montauban : 28 lieux avec vraie photo (mise à jour 2026-12-15)
-   Guéret : 44 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Guéret : 45 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
