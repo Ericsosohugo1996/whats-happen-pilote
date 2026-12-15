@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T19:05:09.810Z",
+ "genere": "2026-12-15T19:09:34.237Z",
  "ok": true,
  "total": {
   "lieux": 13873,
@@ -122,7 +122,7 @@
   "alencon": {
    "nom": "Alençon",
    "lieux": 44,
-   "aControler": 24,
+   "aControler": 26,
    "vraiePhoto": 14,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 14,

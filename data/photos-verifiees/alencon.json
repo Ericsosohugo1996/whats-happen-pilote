@@ -353,20 +353,6 @@
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   },
-  "dt-place-70c89d26-12dc-3656-b975-f747a213fe8d": {
-   "file": "QG Leclerc Alençon 20240310.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/QG_Leclerc_Alen%C3%A7on_20240310.jpg/960px-QG_Leclerc_Alen%C3%A7on_20240310.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:QG_Leclerc_Alen%C3%A7on_20240310.jpg",
-   "auteur": "Théo Vansteenkeste",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "how": "Catégorie Commons « Alençon » (fichier au nom du lieu)",
-   "titre": "Le monument du Général Leclerc",
-   "lat": 48.42842,
-   "lng": 0.08874,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-74260b61-e59a-3c8d-bfe6-ea61a9996b68": {
    "file": "Thoigné (Sarthe) église (02).jpg",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Thoign%C3%A9_%28Sarthe%29_%C3%A9glise_%2802%29.jpg/960px-Thoign%C3%A9_%28Sarthe%29_%C3%A9glise_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -380,6 +366,51 @@
    "titre": "Eglise Saint Martin - Thoigné",
    "lat": 48.28916,
    "lng": 0.25373,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-e96212f6-f4d0-3c87-b46d-2f0e93a41fc0": {
+   "file": "Panon (Sarthe) église.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Panon_%28Sarthe%29_%C3%A9glise.jpg/960px-Panon_%28Sarthe%29_%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Panon_(Sarthe)_%C3%A9glise.jpg",
+   "auteur": "Havang(nl)",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "how": "Wikidata Q41795671 (à 143 m) → image",
+   "wikidata": "Q41795671",
+   "d": 143,
+   "titre": "Eglise Saint Sulpice - Panon",
+   "lat": 48.33948,
+   "lng": 0.29608,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-5cb614a9-44a2-3afd-b31e-5fbcbdd87861": {
+   "file": "Église Saint-Rémy-et-Saint-Rigomer de Saint-Rémy-du-Val 1.JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%C3%89glise_Saint-R%C3%A9my-et-Saint-Rigomer_de_Saint-R%C3%A9my-du-Val_1.JPG/960px-%C3%89glise_Saint-R%C3%A9my-et-Saint-Rigomer_de_Saint-R%C3%A9my-du-Val_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-R%C3%A9my-et-Saint-Rigomer_de_Saint-R%C3%A9my-du-Val_1.JPG",
+   "auteur": "Pucesurvitaminee",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Monument historique PA00109956 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00109956",
+   "titre": "Chapelle Notre Dame de Toutes Aydes - Saint Remy du Val",
+   "lat": 48.3508319,
+   "lng": 0.253864,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-70c89d26-12dc-3656-b975-f747a213fe8d": {
+   "file": "QG Leclerc Alençon 20240310.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/QG_Leclerc_Alen%C3%A7on_20240310.jpg/960px-QG_Leclerc_Alen%C3%A7on_20240310.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:QG_Leclerc_Alen%C3%A7on_20240310.jpg",
+   "auteur": "Théo Vansteenkeste",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Alençon » (fichier au nom du lieu)",
+   "titre": "Le monument du Général Leclerc",
+   "lat": 48.42842,
+   "lng": 0.08874,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
   }
@@ -405,10 +436,7 @@
   "dt-place-758efcc8-a53c-3ce7-9181-319274f7b733": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-e96212f6-f4d0-3c87-b46d-2f0e93a41fc0": 1,
-  "dt-place-5cb614a9-44a2-3afd-b31e-5fbcbdd87861": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

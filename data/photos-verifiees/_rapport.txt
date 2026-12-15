@@ -1,9 +1,9 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 18:56 UTC
-Ce passage : 24 avec vraie photo / 20 sans (sur 44)
+Photos vérifiées des lieux touristiques — 2026-12-15 19:07 UTC
+Ce passage : 26 avec vraie photo / 18 sans (sur 44)
 
-Alençon : 24 lieux touristiques avec vraie photo / 20 sans (sur 44)
+Alençon : 26 lieux touristiques avec vraie photo / 18 sans (sur 44)
    · Nature, parcs et points de vue : 1 avec vraie photo / 3 sans
-   · Monuments et musées : 23 avec vraie photo / 16 sans
+   · Monuments et musées : 25 avec vraie photo / 14 sans
    · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
    ✗ bois de Vaux  [Nature, parcs et points de vue]
    ✗ Musée du Point de Beauvais  [Monuments et musées]
@@ -39,10 +39,10 @@ Alençon : 24 lieux touristiques avec vraie photo / 20 sans (sur 44)
    ✓ Eglise Saint Denis - Vezot  [Monuments et musées]  ← Wikidata Q22962874 (à 11 m) → image
    ✓ Eglise de Saint Céneri-le-Gérei  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Céneri de Saint-Céneri-le-Gérei » → photo principale
    ✓ Chapelle de Saint Céneri-le-Gérei  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de Saint-Céneri » → photo principale
-   ✗ Eglise Saint Sulpice - Panon  [Monuments et musées]
+   ✓ Eglise Saint Sulpice - Panon  [Monuments et musées]  ← Wikidata Q41795671 (à 143 m) → image
    ✓ Eglise Saint Pierre - René  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de René » → photo principale
    ✓ Eglise Saint Rigomer et Saint Rémy - Saint Rémy du Val  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Rémy-et-Saint-Rigomer de Saint-Rémy-du-Val » → photo principale
-   ✗ Chapelle Notre Dame de Toutes Aydes - Saint Remy du Val  [Monuments et musées]
+   ✓ Chapelle Notre Dame de Toutes Aydes - Saint Remy du Val  [Monuments et musées]  ← Monument historique PA00109956 (base Mérimée) → photo libre de Commons
    ✓ Motte Féodale de Saint Rémy du Val  [Monuments et musées]  ← Monument historique PA00109956 (base Mérimée) → photo libre de Commons
    ✓ Eglise Saint Malo - les Mées  [Monuments et musées]  ← Wikidata Q119341026 (à 27 m) → image
    ✓ Eglise Saint Germain - Louvigny  [Monuments et musées]  ← Wikidata Q38591033 (à 42 m) → image
@@ -52,14 +52,11 @@ Alençon : 24 lieux touristiques avec vraie photo / 20 sans (sur 44)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.3 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   sparql     94 req · 1.3 s · max 10.0 s · 3 délais · 1 erreurs · 0 évitées
-   commons    144 req · 0.3 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 36.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 25 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        26 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       9 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 0.5 s · max 1.0 s · 0 délais · 4 erreurs · 0 évitées
+   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        2 req · 0.3 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     6 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   commons    9 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -158,5 +155,5 @@ Avancement (toutes les villes déjà passées) :
    Châteauroux : 38 lieux avec vraie photo (mise à jour 2026-12-15)
    Saint-Brieuc : 20 lieux avec vraie photo (mise à jour 2026-12-15)
    Albi : 22 lieux avec vraie photo (mise à jour 2026-12-15)
-   Alençon : 24 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Alençon : 26 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
