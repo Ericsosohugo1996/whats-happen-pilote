@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T18:16:54.976Z",
+ "genere": "2026-12-15T18:27:21.047Z",
  "ok": true,
  "total": {
-  "lieux": 13854,
+  "lieux": 13856,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10116,
+  "dessin": 10118,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3503,18 +3503,18 @@
   },
   "verdun": {
    "nom": "Verdun",
-   "lieux": 49,
-   "aControler": 0,
+   "lieux": 51,
+   "aControler": 44,
    "vraiePhoto": 15,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 15,
-   "dessin": 34,
+   "dessin": 36,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 41,
+     "lieux": 43,
      "vraiePhoto": 13,
-     "dessin": 28
+     "dessin": 30
     },
     "Nature, parcs et points de vue": {
      "lieux": 8,

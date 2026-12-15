@@ -1,88 +1,71 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 18:14 UTC
-Ce passage : 23 avec vraie photo / 33 sans (sur 56)
+Photos vérifiées des lieux touristiques — 2026-12-15 18:18 UTC
+Ce passage : 44 avec vraie photo / 7 sans (sur 51)
 
-Ajaccio : 23 lieux touristiques avec vraie photo / 33 sans (sur 56)
-   · Plages et baignade : 2 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 3 sans
-   · Monuments et musées : 21 avec vraie photo / 29 sans
-   ✓ plage Saint-François  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322819 → image
-   ✓ plage du Ricanto  [Plages et baignade]  ← Wikimedia Commons (photo à 53 m, nom vérifié)
-   ✗ plage d'Agosta  [Plages et baignade]
-   ✗ place Claude-Érignac  [Places et lieux emblématiques]
-   ✗ port des Cannes  [Places et lieux emblématiques]
-   ✗ Ajaccio Harbour  [Places et lieux emblématiques]
-   ✓ cathédrale Notre-Dame-de-l'Assomption d'Ajaccio  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Assomption d'Ajaccio » → photo principale
-   ✓ Palais Fesch  [Monuments et musées]  ← Monument historique PA00099071 (base Mérimée) → photo libre de Commons
-   ✓ Palais Lantivy  [Monuments et musées]  ← Monument historique PA00099128 (base Mérimée) → photo libre de Commons
-   ✓ Maison de Napoléon Bonaparte  [Monuments et musées]  ← Monument historique PA00099066 (base Mérimée) → photo libre de Commons
-   ✗ Citadelle d'Ajaccio  [Monuments et musées]
-   ✓ Château de la Punta  [Monuments et musées]  ← Monument historique PA00099072 (base Mérimée) → photo libre de Commons
-   ✓ Musée Fesch  [Monuments et musées]  ← Wikimedia Commons (photo à 32 m, nom vérifié)
-   ✗ Hôtel Palace-Cyrnos  [Monuments et musées]
-   ✗ Ancien Lazaret d'Aspretto  [Monuments et musées]
-   ✓ Cathédrale Santa-Maria-Assunta  [Monuments et musées]  ← Monument historique PA00099058 (base Mérimée) → photo libre de Commons
-   ✓ Monument commémoratif de Napoléon Ier  [Monuments et musées]  ← OpenStreetMap (photo du lieu sur Commons)
-   ✗ Église Saint-Antoine  [Monuments et musées]
-   ✗ Baptistère paléochrétien de Saint-Jean  [Monuments et musées]
-   ✓ Église Saint-Roch  [Monuments et musées]  ← Wikimedia Commons (photo à 44 m, nom vérifié)
-   ✓ Église San Rucchellu  [Monuments et musées]  ← Monument historique PA00099069 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Paul et Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q114783331 → image
-   ✓ Oratoire Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00099068 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint-Érasme  [Monuments et musées]  ← Monument historique PA00099061 (base Mérimée) → photo libre de Commons
-   ✓ Église du Sacré-Cœur  [Monuments et musées]  ← OpenStreetMap → Wikidata Q112182879 → image
-   ✓ Église Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q114860208 → image
-   ✓ Tour de Capitello  [Monuments et musées]  ← Monument historique PA00099137 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle des Grecs  [Monuments et musées]  ← Monument historique PA00099059 (base Mérimée) → photo libre de Commons
-   ✗ Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
-   ✗ NapoRama  [Monuments et musées]
-   ✓ Citadelle Miollis  [Monuments et musées]  ← Monument historique PA2A000020 (base Mérimée) → photo libre de Commons
-   ✓ Tour de l'Isolella  [Monuments et musées]  ← Wikimedia Commons (photo à 5 m, nom vérifié)
-   ✗ Église Saint-Pierre-aux-Liens  [Monuments et musées]
-   ✗ Tour de Pelusella  [Monuments et musées]
-   ✗ Square Trottel  [Monuments et musées]
-   ✗ Église Saint-Benoît  [Monuments et musées]
-   ✓ Église Saint-Jean-François Régis  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38641324 → image
-   ✗ Église Sainte-Marie  [Monuments et musées]
-   ✓ Église Saint-Antoine-de-Padoue  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38419253 → image
-   ✗ Kallisté  [Monuments et musées]
-   ✗ Site archéologique  [Monuments et musées]
-   ✗ Espace Diamant  [Monuments et musées]
-   ✗ Statue de Fred Scamaroni  [Monuments et musées]
-   ✗ Chapelle San-Chirgu  [Monuments et musées]
-   ✗ Église Paroissiale Notre-Dame-de-l'Assomption  [Monuments et musées]
-   ✗ Fort de Porticcio  [Monuments et musées]
-   ✗ Rond Point des Médailles Militaires  [Monuments et musées]
-   ✗ L'Arcade  [Monuments et musées]
-   ✗ Tombeau des Bonaparte  [Monuments et musées]
-   ✗ Napoléon Ier en empereur romain  [Monuments et musées]
-   ✗ Archipel  [Monuments et musées]
-   ✗ Monument à Emmanuel Arène  [Monuments et musées]
-   ✗ Théâtre de plein air  [Monuments et musées]
-   ✗ Castello della Moneta  [Monuments et musées]
-   ✗ Tour de Frassu  [Monuments et musées]
-   ✗ Castellu di Gozzi  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Centre d'Interprétation de l'Architecture et du Patrimoine (OpenStreetMap seulement, 41.920702,8.739332)
-     ? NapoRama (OpenStreetMap seulement, 41.916721,8.73874)
-     ? Kallisté (OpenStreetMap seulement, 41.928437,8.737774)
-     ? Espace Diamant (OpenStreetMap seulement, 41.917228,8.736427)
-     ? Statue de Fred Scamaroni (OpenStreetMap seulement, 41.915435,8.727304)
-     ? Fort de Porticcio (OpenStreetMap seulement, 41.87615,8.790144)
-     ? Rond Point des Médailles Militaires (OpenStreetMap seulement, 41.926737,8.734752)
-     ? L'Arcade (OpenStreetMap seulement, 41.923187,8.738644)
-     ? Tombeau des Bonaparte (OpenStreetMap seulement, 41.921703,8.738537)
-     ? Napoléon Ier en empereur romain (OpenStreetMap seulement, 41.918849,8.738292)
-     ? Archipel (OpenStreetMap seulement, 41.916373,8.740555)
-     ? Monument à Emmanuel Arène (OpenStreetMap seulement, 41.911694,8.722631)
-     ? Théâtre de plein air (OpenStreetMap seulement, 41.959542,8.667914)
-     ? Castello della Moneta (OpenStreetMap seulement, 41.946236,8.679331)
-     ? Tour de Frassu (OpenStreetMap seulement, 41.885023,8.84168)
-     ? Castellu di Gozzi (OpenStreetMap seulement, 42.005023,8.793974)
-     ? Tour de Pelusella (OpenStreetMap seulement, 41.992747,8.658926)
+Verdun : 44 lieux touristiques avec vraie photo / 7 sans (sur 51)
+   · Monuments et musées : 36 avec vraie photo / 7 sans
+   · Nature, parcs et points de vue : 8 avec vraie photo / 0 sans
+   ✓ pont-écluse Saint-Amand  [Monuments et musées]  ← Wikipédia (fr) « Pont-écluse Saint-Amand » → photo principale
+   ✓ pont de Vacherauville  [Monuments et musées]  ← Wikipédia (fr) « Pont de Vacherauville » → photo principale
+   ✓ Musée de la Princerie  [Monuments et musées]  ← Monument historique PA00106661 (base Mérimée) → photo libre de Commons
+   ✓ Jardin du musée de la Princerie  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin du musée de la Princerie » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Citadelle souterraine  [Monuments et musées]  ← Monument historique PA00106657 (base Mérimée) → photo libre de Commons
+   ✓ Parc du château des Monthairons  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du château des Monthairons » à 0 m (OT VAL DE MEUSE - VOIE SACREE)
+   ✓ Chambres d'hôtes château de Labessière  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes château de Labessière » à 0 m (OT VAL DE MEUSE - VOIE SACREE)
+   ✓ Monument au Général Sarrail  [Monuments et musées]  ← DATAtourisme : fiche « Monument au Général Sarrail » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✗ Moulin de la Bessonnière  [Monuments et musées]
+   ✓ Cathédrale Notre-Dame  [Monuments et musées]  ← Monument historique PA00106656 (base Mérimée) → photo libre de Commons
+   ✗ Gîte le Moulin aux Champs  [Monuments et musées]
+   ✗ Chambres d'hôtes la Métairie du manoir  [Monuments et musées]
+   ✓ Gîte Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Cathédrale » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✗ Musée des jouets Petitcollin  [Monuments et musées]
+   ✓ Église Jeanne d'Arc  [Monuments et musées]  ← DATAtourisme : fiche « Église Jeanne d'Arc » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Monument à la Victoire et aux Soldats de Verdun  [Monuments et musées]  ← Monument historique IA55000347 (base Mérimée) → photo libre de Commons
+   ✓ Point de vue - Centre mondial de la paix  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue - Centre mondial de la paix » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Monument aux enfants de Verdun morts pour la France  [Monuments et musées]  ← Wikidata Q22893739 (à 21 m) → image
+   ✓ Parking de la libération - monument à la victoire  [Monuments et musées]  ← DATAtourisme : fiche « Parking de la libération - monument à la victoire » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Parking de l'église Saint-Sauveur  [Monuments et musées]  ← Wikidata Q56033671 (à 61 m) → image
+   ✓ Parking de la roche - citadelle haute  [Monuments et musées]  ← DATAtourisme : fiche « Parking de la roche - citadelle haute » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✗ Chambres d'hôtes du moulin  [Monuments et musées]
+   ✓ Les Poilus de Verdun - Musée du poste de garde  [Monuments et musées]  ← DATAtourisme : fiche « Les Poilus de Verdun - Musée du poste de garde » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Château Couten  [Monuments et musées]  ← DATAtourisme : fiche « Château Couten » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✗ Bar le palais  [Monuments et musées]
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00106532 (base Mérimée) → photo libre de Commons
+   ✓ Fort de Vaux  [Monuments et musées]  ← Monument historique IA00036852 (base Mérimée) → photo libre de Commons
+   ✓ Fort de Douaumont  [Monuments et musées]  ← Wikipédia (fr) « Fort de Douaumont » → photo principale
+   ✓ Point de vue - Ossuaire de Douaumont  [Nature, parcs et points de vue]  ← Wikipédia (en) « Douaumont Ossuary » → photo principale
+   ✓ Point de vue - Fort de Douaumont  [Nature, parcs et points de vue]  ← Monument historique PA00106527 (base Mérimée) → photo libre de Commons
+   ✓ Point de vue - Fort de Vaux  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 39 m, nom vérifié)
+   ✓ Église Sainte-Marie-Madeleine  [Monuments et musées]  ← Monument historique PA00106526 (base Mérimée) → photo libre de Commons
+   ✓ Monument israélite  [Monuments et musées]  ← DATAtourisme : fiche « Monument israélite » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Massif fortifié de Souville  [Monuments et musées]  ← DATAtourisme : fiche « Massif fortifié de Souville » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Monument Maginot  [Monuments et musées]  ← Monument historique IA00036804 (base Mérimée) → photo libre de Commons
+   ✓ Église romane fortifiée  [Monuments et musées]  ← DATAtourisme : fiche « Église romane fortifiée » à 0 m (OT VAL DE MEUSE - VOIE SACREE)
+   ✗ Grottes de la Falouse  [Monuments et musées]
+   ✓ Chapelle Saint-Joseph  [Monuments et musées]  ← Monument historique PA55000037 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Jean Baptiste  [Monuments et musées]  ← Wikidata Q38637835 (à 22 m) → image
+   ✓ Chapelle Saint-Nicolas - Buvignier  [Monuments et musées]  ← Monument historique PA00106658 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Victor  [Monuments et musées]  ← Monument historique IA55000256 (base Mérimée) → photo libre de Commons
+   ✓ Monument - borne Voie Sacrée  [Monuments et musées]  ← DATAtourisme : fiche « Monument - borne Voie Sacrée » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Monument en honneur aux femmes du monde rural pendant les deux guerres mondiales  [Monuments et musées]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
+   ✓ Église Saint-Sauveur  [Monuments et musées]  ← Wikidata Q56033671 (à 25 m) → image
+   ✓ Monument Schleiter  [Monuments et musées]  ← Wikimedia Commons (photo à 42 m, nom vérifié)
+   ✓ Palais de justice  [Monuments et musées]  ← Monument historique PA00106655 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre municipal  [Monuments et musées]  ← Wikipédia (fr) « Théâtre municipal de Verdun » → photo principale
+   ✓ Parking de la citadelle souterraine  [Monuments et musées]  ← Monument historique PA00106657 (base Mérimée) → photo libre de Commons
+   ✓ Église de Vacherauville  [Monuments et musées]  ← Monument historique IA00035846 (base Mérimée) → photo libre de Commons
+   ✓ Grotte de la Falouse  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Grotte de la Falouse » à 0 m (OFFICE DE TOURISME GRAND VERDUN)
+   ✓ Belvédère du mont d'Osches  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Belvédère du mont d'Osches » à 0 m (OT VAL DE MEUSE - VOIE SACREE)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 40.7 s · max 40.7 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   18 req · 10.5 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
+   commons    101 req · 0.4 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 27 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 13.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        29 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     83 req · 0.1 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -177,5 +160,6 @@ Avancement (toutes les villes déjà passées) :
    Nevers : 42 lieux avec vraie photo (mise à jour 2026-12-15)
    Mougins : 28 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-15)
+   Verdun : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
