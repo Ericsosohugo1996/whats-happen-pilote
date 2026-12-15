@@ -1,137 +1,95 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 15:27 UTC
-Ce passage : 49 avec vraie photo / 67 sans (sur 116)
+Photos vérifiées des lieux touristiques — 2026-12-15 15:31 UTC
+Ce passage : 39 avec vraie photo / 37 sans (sur 76)
 
-Brest : 49 lieux touristiques avec vraie photo / 67 sans (sur 116)
-   · Plages et baignade : 4 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 19 avec vraie photo / 19 sans
-   · Monuments et musées : 23 avec vraie photo / 45 sans
-   · Nature, parcs et points de vue : 3 avec vraie photo / 2 sans
-   ✓ plage du Moulin-Blanc  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322774 → image
-   ✓ Sainte-Anne du Portzic  [Plages et baignade]  ← Catégorie Commons « Sainte-Anne du Portzic »
-   ✓ anse du Dellec  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49372421 → image
-   ✗ anse de Kerhuon  [Plages et baignade]
-   ✓ plage du Petit Minou  [Plages et baignade]  ← Wikipédia (en) « Le Minou » → photo principale
-   ✓ place de la Liberté  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Liberté (Brest) » → photo principale
-   ✓ place des Portes  [Places et lieux emblématiques]  ← Catégorie Commons « Place des Portes (Brest) »
-   ✗ place Saint-Louis  [Places et lieux emblématiques]
-   ✓ place Edouard Mazé  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105962445 → image
-   ✗ place de l'Harteloire  [Places et lieux emblématiques]
-   ✗ parvis Marie-Paul-Kermarec  [Places et lieux emblématiques]
-   ✓ place du 19 ème Régiment d'Infanterie  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 50 m, nom vérifié)
-   ✓ place Wilson  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q36364847 → image
-   ✗ place des Canneurs  [Places et lieux emblématiques]
-   ✗ place Sanquer  [Places et lieux emblématiques]
-   ✓ place Maurice Gillet  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 67 m, nom vérifié)
-   ✓ place Guérin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q66232791 → image
-   ✓ Parc à Chaînes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105962509 → image
-   ✗ place Sané  [Places et lieux emblématiques]
-   ✗ Place Maréchal Joffre  [Places et lieux emblématiques]
-   ✗ place Jean-François-Coatmeur  [Places et lieux emblématiques]
-   ✗ place du Château  [Places et lieux emblématiques]
-   ✗ place Général de Gaulle  [Places et lieux emblématiques]
-   ✗ place Jeanne-Bouilliol  [Places et lieux emblématiques]
-   ✗ place Henri Ansquer  [Places et lieux emblématiques]
-   ✓ place Keruscun  [Places et lieux emblématiques]  ← Catégorie Commons « Place Keruscun »
-   ✗ place Joseph-Goez  [Places et lieux emblématiques]
-   ✗ place Vercingétorix  [Places et lieux emblématiques]
-   ✓ place Vauban  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108428270 → image
-   ✓ rue Amiral-Ronarc'h  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108428226 → image
-   ✗ place de la Porte  [Places et lieux emblématiques]
-   ✓ place Amiral Ronarch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108367982 → image
-   ✗ place de Prat-Lédan  [Places et lieux emblématiques]
-   ✗ place de Metz  [Places et lieux emblématiques]
-   ✓ place de Strasbourg  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108337780 → image
-   ✗ place Maréchal-de-Lattre-de-Tassigny  [Places et lieux emblématiques]
-   ✓ place de Roscanvel  [Places et lieux emblématiques]  ← Catégorie Commons « Place de Roscanvel (Brest) »
-   ✓ place Simon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q108457301 → image
-   ✓ place Vinet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105962964 → image
-   ✓ port de Brest  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de Brest » → photo principale
-   ✗ port du château de Brest  [Places et lieux emblématiques]
-   ✓ port du Château  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port du Château » → photo principale
-   ✓ port de Commerce de Brest  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q34964213 → image
-   ✓ phare du château de Brest  [Monuments et musées]  ← Catégorie Commons « Brest castle lighthouse »
-   ✓ phare du Portzic  [Monuments et musées]  ← Wikipédia (fr) « Phare du Portzic » → photo principale
-   ✗ Jardin de l'observatoire  [Nature, parcs et points de vue]
-   ✓ jardin et conservatoire national botanique de Brest  [Nature, parcs et points de vue]  ← Catégorie Commons « Conservatoire botanique national de Brest » (commune : Saint-Marc (Brest))
-   ✓ bois de Keroual  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bois de Keroual » → photo principale
-   ✓ pont Tréhouart  [Monuments et musées]  ← OpenStreetMap → Wikidata Q116179253 → image
-   ✓ pont Robert Schuman  [Monuments et musées]  ← OpenStreetMap → Wikidata Q105942827 → image
-   ✓ pont Gueydon  [Monuments et musées]  ← OpenStreetMap → Wikidata Q105942640 → image
-   ✓ pont de l'Harteloire  [Monuments et musées]  ← Wikipédia (fr) « Pont de l'Harteloire » → photo principale
-   ✓ pont du Forestou  [Monuments et musées]  ← OpenStreetMap → Wikidata Q105942578 → image
-   ✓ pont de l'Iroise  [Monuments et musées]  ← Wikipédia (fr) « Pont de l'Iroise » → photo principale
-   ✗ fontaines de Poullic al Léas  [Monuments et musées]
-   ✓ fontaine de Keravel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q105944627 → image
-   ✓ fontaine Caffarelli  [Monuments et musées]  ← Catégorie Commons « Fontaine Caffarelli »
-   ✓ fontaine rue Saint-Malo  [Monuments et musées]  ← OpenStreetMap → Wikidata Q116193338 → image
-   ✓ fontaine de Recouvrance  [Monuments et musées]  ← OpenStreetMap → Wikidata Q108342858 → image
-   ✗ fontaine de Lunven  [Monuments et musées]
-   ✗ fontaine de Kergoat  [Monuments et musées]
-   ✗ fontaine de Kervallon  [Monuments et musées]
-   ✗ fontaine rue de Guillers  [Monuments et musées]
-   ✗ fontaine kerraros  [Monuments et musées]
-   ✓ fontaine Saint-Guénolé de Brest  [Monuments et musées]  ← OpenStreetMap → Wikidata Q116186014 → image
-   ✗ fontaine de la Villeneuve  [Monuments et musées]
-   ✓ fontaine de Saint-Pierre  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
-   ✗ fontaine Barullu  [Monuments et musées]
-   ✗ fontaine Sainte Brigitte  [Monuments et musées]
-   ✓ fontaine Margot  [Monuments et musées]  ← Wikimedia Commons (photo à 89 m, nom vérifié)
-   ✗ fontaine du Restic  [Monuments et musées]
-   ✗ fontaine de Sainte Anne du Porzic  [Monuments et musées]
-   ✗ fontaine de Kereval  [Monuments et musées]
-   ✗ Le Musée breton de la photographie et du cinéma  [Monuments et musées]
-   ✗ Crêperie du Manoir de Trouzilit  [Monuments et musées]
-   ✗ Gîte de randonneurs du Manoir de Trouzilit  [Monuments et musées]
-   ✗ Centre équestre du Manoir de Trouzilit  [Monuments et musées]
-   ✓ Chapelle Saint-Urfold  [Monuments et musées]  ← Wikidata Q60388429 (à 57 m) → image
-   ✓ Manoir de Kerscao  [Monuments et musées]  ← Wikipédia (fr) « Manoir de Kerscao » → photo principale
-   ✗ Château et jardins de Kergroadez  [Monuments et musées]
-   ✗ Musée du Ponant  [Monuments et musées]
-   ✓ Fort de Bertheaume  [Monuments et musées]  ← Wikipédia (fr) « Fort de Bertheaume » → photo principale
-   ✗ Musée Ti Gwechall  [Monuments et musées]
-   ✓ Belvédère de Keramézec  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 19 m, nom vérifié)
-   ✓ Château de Kervéatoux  [Monuments et musées]  ← Monument historique PA29000057 (base Mérimée) → photo libre de Commons
-   ✗ Le Bistro des Moulins  [Monuments et musées]
-   ✗ Les Murmures du Musée  [Monuments et musées]
-   ✗ Domaines et Musées Départementaux du Finistère  [Monuments et musées]
-   ✗ Chambres d'hôtes du Manoir de Trouzilit  [Monuments et musées]
-   ✗ Gîte Saint Vincent au Manoir de Trouzilit  [Monuments et musées]
-   ✗ Manoir de Pennendreff  [Monuments et musées]
-   ✗ La Maison du Théâtre - "Souris!"  [Monuments et musées]
-   ✗ La Maison du Théâtre - "Le Mariage"  [Monuments et musées]
-   ✗ La Maison du Théâtre - "Traversée"  [Monuments et musées]
-   ✗ Théâtre jeune public : Prélude, la naissance de Frimousse  [Monuments et musées]
-   ✗ Théâtre : L’homme et le pêcheur  [Monuments et musées]
-   ✗ Théâtre et musique jeune public : Agâr  [Monuments et musées]
-   ✗ Théâtre : Quand l'hiver est venu dans la p'tite boutique au coin d’la rue  [Monuments et musées]
-   ✗ Duo d'impro - Théâtre, improvisation et comédie  [Monuments et musées]
-   ✗ Musée des Mômes - Initiation au théâtre  [Monuments et musées]
-   ✗ Le manoir de Poulyot  [Monuments et musées]
-   ✗ Faces à Face - Théâtre visuel  [Monuments et musées]
-   ✗ Les Braqueuses - Théâtre  [Monuments et musées]
-   ✗ La presse est unanime - Théâtre  [Monuments et musées]
-   ✗ LE LAVOIR Musée du Patrimoine Brestois  [Monuments et musées]
-   ✓ Grottes Marines de Morgat  [Monuments et musées]  ← Wikidata Q93885868 (à 14 m) → image
-   ✗ Vallée des Moulins  [Monuments et musées]
-   ✗ Visites thématiques sur la paléontologie et le patrimoine géologique  [Monuments et musées]
-   ✗ Vallée des Moulins  [Monuments et musées]
-   ✗ Parcours patrimoine naturel de La Franchise  [Monuments et musées]
-   ✗ Belvédère sur l'Aulne Maritime  [Nature, parcs et points de vue]
-   ✓ Musée des Beaux-Arts de Brest  [Monuments et musées]  ← Wikidata Q3330192 (même nom, à 0.6 km du centre) → image
-   ✓ Océanopolis  [Monuments et musées]  ← Wikipédia (fr) « Océanopolis » → photo principale
-   ✗ Musée de la Marine (Château de Brest)  [Monuments et musées]
-   ✓ Tour Tanguy  [Monuments et musées]  ← Wikipédia (fr) « Tour Tanguy » → photo principale
-   ✗ Maison de la Photographie  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Maison de la Photographie (liste du code, 48.391,-4.483)
+Le Puy-en-Velay : 39 lieux touristiques avec vraie photo / 37 sans (sur 76)
+   · Nature, parcs et points de vue : 0 avec vraie photo / 7 sans
+   · Monuments et musées : 39 avec vraie photo / 30 sans
+   ✗ parc de Le Puy-en-Velay  [Nature, parcs et points de vue]
+   ✗ parc d'Espaly-Saint-Marcel  [Nature, parcs et points de vue]
+   ✗ parc de la villa d'Espaly  [Nature, parcs et points de vue]
+   ✗ Pinatelle du Zouave  [Nature, parcs et points de vue]
+   ✓ pont de Roderie  [Monuments et musées]  ← Wikipédia (fr) « Pont de Roderie » → photo principale
+   ✓ pont de la Chartreuse  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Chartreuse » → photo principale
+   ✓ vieux pont de Brives  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22993429 → image
+   ✗ fontaine du Theron  [Monuments et musées]
+   ✗ fontaine du Plot  [Monuments et musées]
+   ✓ fontaine Crozatier  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Crozatier » → photo principale
+   ✓ fontaine des Tables  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Tables » → photo principale
+   ✓ fontaine, rue du Faubourg-Saint-Jean  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22932165 → image
+   ✗ fontaine de la nymphe Amalthée  [Monuments et musées]
+   ✗ Eglise Saint-Pierre | Cayres  [Monuments et musées]
+   ✗ Les Moulins de Neyzac  [Monuments et musées]
+   ✗ Eglise Sainte-Therese du Val-Vert  [Monuments et musées]
+   ✗ Eglise des Templiers  [Monuments et musées]
+   ✓ Chapelle Saint-Roch  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Roch de Montbonnet » → photo principale
+   ✓ Château de la Rochelambert  [Monuments et musées]  ← Wikipédia (fr) « Château de la Rochelambert » → photo principale
+   ✓ Eglise Abbatiale du Monastier  [Monuments et musées]  ← Monument historique PA00092711 (base Mérimée) → photo libre de Commons
+   ✗ Cathédrale Notre-Dame du Puy  [Monuments et musées]
+   ✓ Eglise Sainte-Foy  [Monuments et musées]  ← Monument historique PA00092593 (base Mérimée) → photo libre de Commons
+   ✓ Eglise  [Monuments et musées]  ← Wikidata Q41766661 (à 20 m) → image
+   ✓ Musée Crozatier  [Monuments et musées]  ← Wikipédia (fr) « Musée Crozatier » → photo principale
+   ✓ Eglise  Saint-Julien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Julien de Saint-Julien-Chapteuil » → photo principale
+   ✓ Forteresse de Polignac  [Monuments et musées]  ← Catégorie Commons « Polignac (Haute-Loire) » (fichier au nom du lieu)
+   ✓ Forteresse de Polignac - Volcanisme  [Monuments et musées]  ← Catégorie Commons « Polignac (Haute-Loire) » (fichier au nom du lieu)
+   ✓ Forteresse de Polignac  [Monuments et musées]  ← Catégorie Commons « Polignac (Haute-Loire) » (fichier au nom du lieu)
+   ✓ Eglise Romane de Lavoute-sur-Loire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Lavoûte-sur-Loire » → photo principale
+   ✓ Eglise de Boussoulet  [Monuments et musées]  ← Wikidata Q41766582 (à 16 m) → image
+   ✗ Eglise de Feycenet-la-Tour  [Monuments et musées]
+   ✓ Château de Bouzols  [Monuments et musées]  ← Monument historique PA00092582 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Romane de Beaulieu  [Monuments et musées]
+   ✓ Eglise Saint-Rémy  [Monuments et musées]  ← Monument historique PA00092914 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Symphorien  [Monuments et musées]
+   ✗ Les Anes du Moulin  [Monuments et musées]
+   ✓ Eglise collégiale Saint-Georges  [Monuments et musées]  ← Monument historique PA00092873 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Romane  [Monuments et musées]
+   ✓ Eglise du Collège  [Monuments et musées]  ← Monument historique PA00092749 (base Mérimée) → photo libre de Commons
+   ✗ Atelier du Moulin de L'Herm  [Monuments et musées]
+   ✗ Palais des Congrès et des Spectacles  [Monuments et musées]
+   ✓ Musee gallo-romain Michel Pomarat  [Monuments et musées]  ← Wikimedia Commons (photo à 64 m, nom vérifié)
+   ✓ Eglise Prieurale Romane de Chamalières-sur-Loire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Gilles de Chamalières-sur-Loire » → photo principale
+   ✓ Chapelle de Glavenas  [Monuments et musées]  ← Wikidata Q60346988 (à 8 m) → image
+   ✗ Les Moulins de Blanlhac  [Monuments et musées]
+   ✗ Les moulins de Blanlhac  [Monuments et musées]
+   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Polignac » → photo principale
+   ✓ Eglise Saint-Barthélémy  [Monuments et musées]  ← Monument historique PA00092647 (base Mérimée) → photo libre de Commons
+   ✗ Site Archéologique de Saussac  [Monuments et musées]
+   ✓ Ecomusée Ferme Perrel  [Monuments et musées]  ← Wikipédia (fr) « Ferme Perrel » → photo principale
+   ✓ Château de Volhac  [Monuments et musées]  ← Monument historique PA00092657 (base Mérimée) → photo libre de Commons
+   ✗ Ferme biologique de découverte au château de Durianne  [Monuments et musées]
+   ✗ Château de Durianne  [Monuments et musées]
+   ✓ Eglise Saint-Pierre des Carmes  [Monuments et musées]  ← Wikipédia (fr) « Église des Carmes du Puy-en-Velay » → photo principale
+   ✗ Eglise Romane de St Etienne Lardeyrol  [Monuments et musées]
+   ✗ Moulin du Pinard  [Monuments et musées]
+   ✗ Le parc du Château de Mons  [Nature, parcs et points de vue]
+   ✓ Eglise Saint-Barthélémy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Barthélémy de Saint-Geneys-près-Saint-Paulien » → photo principale
+   ✗ Château et parc du Thiolent  [Nature, parcs et points de vue]
+   ✓ Rocher et Chapelle Saint-Michel d'Aiguilhe  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Michel d'Aiguilhe » → photo principale
+   ✗ Musée des trésors du Monastier  [Monuments et musées]
+   ✓ Château de Lavoûte-Polignac  [Monuments et musées]  ← Wikipédia (fr) « Château de Lavoûte-Polignac » → photo principale
+   ✓ Musée Jules Romains  [Monuments et musées]  ← Catégorie Commons « Saint-Julien-Chapteuil » (fichier au nom du lieu)
+   ✗ Au moulin de mon père  [Monuments et musées]
+   ✓ Abbaye de Doue  [Monuments et musées]  ← Catégorie Commons « Saint-Germain-Laprade » (fichier au nom du lieu)
+   ✓ Château d'Arlempdes  [Monuments et musées]  ← Wikipédia (fr) « Château d'Arlempdes » → photo principale
+   ✓ Eglise Saint-Pierre d'Arlempdes  [Monuments et musées]  ← Catégorie Commons « Arlempdes » (fichier au nom du lieu)
+   ✗ Galerie d'art, Atelier et Boutique, « Le Peuple des E’Toiles »  [Monuments et musées]
+   ✗ Château du Villard  [Monuments et musées]
+   ✗ Tennis Club des cinq Châteaux  [Monuments et musées]
+   ✗ Site d'escalade du Fort  [Monuments et musées]
+   ✗ Tennis Club  des Cinq Châteaux  [Monuments et musées]
+   ✓ Eglise de Montusclat  [Monuments et musées]  ← Catégorie Commons « Église Saint Pierre de Montusclat » (commune : Montusclat)
+   ✗ Chapelle des Reliques  [Monuments et musées]
+   ✓ Eglise de Saint-Pierre-Eynac  [Monuments et musées]  ← Wikidata Q119330179 (à 9 m) → image
+   ✗ Belvédère du Mont Gerbizon  [Nature, parcs et points de vue]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 8.7 s · max 49.8 s · 0 délais · 2 erreurs · 0 évitées
-   commons    7 req · 0.3 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
-   pop        2 req · 0.4 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     3 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     142 req · 1.3 s · max 10.0 s · 5 délais · 0 erreurs · 0 évitées
+   overpass   18 req · 10.5 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
+   commons    277 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 18.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 29 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        23 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       27 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -214,6 +172,7 @@ Avancement (toutes les villes déjà passées) :
    Roanne : 26 lieux avec vraie photo (mise à jour 2026-12-15)
    Nîmes : 33 lieux avec vraie photo (mise à jour 2026-12-15)
    Brest : 49 lieux avec vraie photo (mise à jour 2026-12-15)
+   Le Puy-en-Velay : 39 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
