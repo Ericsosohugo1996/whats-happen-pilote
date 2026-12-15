@@ -1,181 +1,105 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 13:07 UTC
-Ce passage : 114 avec vraie photo / 47 sans (sur 161)
+Photos vérifiées des lieux touristiques — 2026-12-15 13:15 UTC
+Ce passage : 75 avec vraie photo / 10 sans (sur 85)
 
-Versailles : 114 lieux touristiques avec vraie photo / 47 sans (sur 161)
-   · Nature, parcs et points de vue : 42 avec vraie photo / 17 sans
-   · Places et lieux emblématiques : 23 avec vraie photo / 2 sans
-   · Monuments et musées : 49 avec vraie photo / 28 sans
-   ✓ Grand Canal de Versailles  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grand Canal de Versailles » → photo principale
-   ✗ Étang d'Arcy  [Nature, parcs et points de vue]
-   ✗ réservoirs des Deux Portes et dépendances  [Nature, parcs et points de vue]
-   ✓ étang de Saint-Quentin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Étang de Saint-Quentin » → photo principale
-   ✓ place Gambetta  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027070 → image
-   ✓ place d'Armes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Armes (Versailles) » → photo principale
-   ✓ place Hoche  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027071 → image
-   ✓ place Saint-Louis  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027078 → image
-   ✓ place du Maréchal Lyautey  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027074 → image
-   ✓ place André-Mignot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027056 → image
-   ✓ place Charost  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027058 → image
-   ✓ place du Marché Notre-Dame  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Marché Notre-Dame (Versailles) »
-   ✓ place des Francine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027066 → image
-   ✓ place de la Loi  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Loi (Versailles) »
-   ✓ place Élisabeth Brasseur  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134083378 → image
-   ✓ place Raymond-Poincaré  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027076 → image
-   ✓ place Alexandre-Ier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027055 → image
-   ✗ place du 8-Mai-1945  [Places et lieux emblématiques]
-   ✓ place Saint-Symphorien  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027079 → image
-   ✓ place Raymond Aron  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135436616 → image
-   ✓ place Édouard-de-Laboulaye  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027069 → image
-   ✗ place des Tilleuls  [Places et lieux emblématiques]
-   ✓ place de la Paix  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027063 → image
-   ✓ place Thiers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134083429 → image
-   ✓ place Royale  [Places et lieux emblématiques]  ← Catégorie Commons « Place Royale (Versailles) »
-   ✓ place de la Brèche  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027061 → image
-   ✓ place Robert Deny  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q134083395 → image
-   ✓ place Louis-XIV  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q63027072 → image
-   ✓ Tapis vert  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Tapis vert (Versailles) » → photo principale
-   ✓ potager du roi  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Potager du Roi » → photo principale
-   ✓ parc Balbi  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Balbi » → photo principale
-   ✓ parc de Versailles  [Nature, parcs et points de vue]  ← Catégorie Commons « Park of Versailles »
-   ✓ Jardin des étangs Gobert  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22009278 → image
-   ✗ parc de la Pergola ou du château de Bellevue  [Nature, parcs et points de vue]
-   ✓ parc de l'université de Versailles-Saint-Quentin  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 115 m, nom vérifié)
-   ✗ jardins familiaux des Petits-Bois à Montreuil  [Nature, parcs et points de vue]
-   ✗ jardin du pavillon de Musique de Madame  [Nature, parcs et points de vue]
-   ✓ parc du château du Grand Chesnay  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 124 m, nom vérifié)
-   ✗ parc du haras de Jardy  [Nature, parcs et points de vue]
-   ✗ parc de la Saussaie  [Nature, parcs et points de vue]
-   ✗ parc de l'École militaire  [Nature, parcs et points de vue]
-   ✓ parc de Marnes  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96601835 → image
-   ✗ anciens jardins de Maintenon  [Nature, parcs et points de vue]
-   ✗ parc du Fief du Renard  [Nature, parcs et points de vue]
-   ✓ ancienne propriété de Camille Corot  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 43 m, nom vérifié)
-   ✓ ancien parc du château de Bailly  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
-   ✓ parc de Villeneuve-l'Étang  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96601837 → image
-   ✓ jardin des Gogottes  [Nature, parcs et points de vue]  ← Catégorie Commons « Église Saint-Victor de Guyancourt » (fichier au nom du lieu)
-   ✓ parc du Docteur-Bazennerye  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96601858 → image
-   ✓ parc du château de La Celle-Saint-Cloud  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 51 m, nom vérifié)
-   ✗ parc de l'institut Pasteur  [Nature, parcs et points de vue]
-   ✓ propriété du maréchal Joffre  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22923686 → image
-   ✗ parc du musée des Applications de la Recherche  [Nature, parcs et points de vue]
-   ✓ parc des Sources de la Bièvre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc des Sources de la Bièvre » → photo principale
-   ✓ parc du château Mallet-Vernes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 127 m, nom vérifié)
-   ✗ jardin de la maison Mount Vernon  [Nature, parcs et points de vue]
-   ✗ grand parc de chasse de Louis XIV  [Nature, parcs et points de vue]
-   ✓ parc naturel des Gallicourts  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel des Gallicourts » → photo principale
-   ✓ parc du château de Verduron  [Nature, parcs et points de vue]  ← Catégorie Commons « Château du Verduron » (commune : Marly-le-Roi)
-   ✓ parc du Tronchet  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96601885 → image
-   ✗ parc du Val Flory  [Nature, parcs et points de vue]
-   ✓ parc du château du Gavois  [Nature, parcs et points de vue]  ← Catégorie Commons « Buildings in Châteaufort (Yvelines) » (fichier au nom du lieu)
-   ✓ parc de Brimborion  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc de Brimborion »
-   ✓ forêt de Versailles  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Versailles » → photo principale
-   ✗ bois de Satory  [Nature, parcs et points de vue]
-   ✓ forêt de Fausses-Reposes  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt de Fausses-Reposes » → photo principale
-   ✓ bois de Saint-Cucufa  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bois de Saint-Cucufa » → photo principale
-   ✓ forêt de Meudon  [Nature, parcs et points de vue]  ← Catégorie Commons « Forêt de Meudon »
-   ✓ pont ferroviaire de la rue des Fontaines  [Monuments et musées]  ← OpenStreetMap → Wikidata Q96606276 → image
-   ✗ pont du Maréchal-de-Lattre-de-Tassigny  [Monuments et musées]
-   ✓ passerelle de l'île de la Loge  [Monuments et musées]  ← Wikipédia (fr) « Passerelle de l'île de la Loge » → photo principale
-   ✓ pont de l'île de la Loge  [Monuments et musées]  ← Wikipédia (fr) « Pont de l'île de la Loge » → photo principale
-   ✓ fontaine du Point du Jour  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Point du Jour » → photo principale
-   ✗ bassin de la Pyramide  [Nature, parcs et points de vue]
-   ✓ bain des Nymphes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q2879916 → image
-   ✓ bassin de Latone  [Nature, parcs et points de vue]  ← Wikipédia (en) « Latona Fountain » → photo principale
-   ✓ bassin de Cérès  [Nature, parcs et points de vue]  ← Catégorie Commons « Bassin de Cérès, ou de l'Été »
-   ✓ bassin du Dragon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin du Dragon » → photo principale
-   ✓ bassin de Bacchus  [Nature, parcs et points de vue]  ← Catégorie Commons « Bassin de Bacchus, ou de l'Automne »
-   ✓ bassin de Neptune  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q2887491 → image
-   ✓ bassin de Flore  [Nature, parcs et points de vue]  ← Catégorie Commons « Bassin de Flore, ou du Printemps »
-   ✓ bassin de Saturne  [Nature, parcs et points de vue]  ← Catégorie Commons « Bassin de Saturne, ou de l'Hiver »
-   ✓ bassin du Miroir  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin du Miroir » → photo principale
-   ✓ bassin de l'Encelade  [Nature, parcs et points de vue]  ← Catégorie Commons « Fontaine de l’Encelade »
-   ✓ fontaine de la place Saint-Louis  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q22923944 → image
-   ✓ bassin d'Apollon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin d'Apollon » → photo principale
-   ✓ fontaine des Quatre Pavés  [Monuments et musées]  ← Catégorie Commons « Fontaine des Quatre-Pavés (Versailles) »
-   ✓ bassin du Fer-à-cheval  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
-   ✓ bassin du Trèfle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin du Trèfle » → photo principale
-   ✓ bassin Plat fond  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Bassin Plat fond » → photo principale
-   ✓ Tulip Inn Massy Palaiseau - Résidence  [Monuments et musées]  ← Catégorie Commons « Buildings in Palaiseau » (fichier au nom du lieu)
-   ✓ Château de la Madeleine  [Monuments et musées]  ← Monument historique PA00087405 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Domaine royal de Marly  [Monuments et musées]  ← Wikipédia (fr) « Musée du domaine royal de Marly » → photo principale
-   ✓ Musée Raymond Devos  [Monuments et musées]  ← Wikipédia (fr) « Musée Raymond-Devos » → photo principale
-   ✓ Adagio Access Palaiseau Saclay  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « regard photographique sur les paysages de l'OIN de Paris-Saclay — paysage — Palaiseau, avenue de la Vauve. Allée princip » à 57 m
-   ✗ Le Palais des Congrès Paris Saclay - Châteauform'  [Monuments et musées]
-   ✓ Le Grand Café d'Orléans - Château de Versailles - MUSIAM  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
-   ✓ La Chapelle Royale  [Monuments et musées]  ← Wikipédia (fr) « Chapelle royale de Versailles » → photo principale
-   ✗ Château de Versailles Spectacles  [Monuments et musées]
-   ✓ Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
-   ✓ Musée français de la photographie  [Monuments et musées]  ← Wikipédia (fr) « Musée français de la photographie » → photo principale
-   ✓ Musée français de la Photographie  [Monuments et musées]  ← Wikipédia (fr) « Musée français de la photographie » → photo principale
-   ✓ Musée du Domaine royal de Marly  [Monuments et musées]  ← Wikipédia (fr) « Musée du domaine royal de Marly » → photo principale
-   ✓ Château de Saint-Jean-de-Beauregard  [Monuments et musées]  ← Monument historique PJR91000415 (base Mérimée) → photo libre de Commons
-   ✓ Musée national de Port-Royal des Champs  [Monuments et musées]  ← Wikipédia (fr) « Musée national de Port-Royal des Champs » → photo principale
-   ✗ Le Musée national et site des Granges de Port-Royal des Champs  [Monuments et musées]
-   ✓ Château de Breteuil  [Monuments et musées]  ← Monument historique PA00087406 (base Mérimée) → photo libre de Commons
-   ✗ Eglise de la Métropole Orthodoxe Roumaine  [Monuments et musées]
-   ✗ Jardins du Château de Versailles  [Monuments et musées]
-   ✓ Château de Breteuil  [Monuments et musées]  ← Monument historique PA00087406 (base Mérimée) → photo libre de Commons
-   ✓ Musée Lambinet  [Monuments et musées]  ← Monument historique PA00087695 (base Mérimée) → photo libre de Commons
-   ✓ ORE - Ducasse au Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
-   ✗ Palais des Congrès Paris-Saclay  [Monuments et musées]
-   ✓ Petit Moulin des Vaux de Cernay  [Monuments et musées]  ← Wikidata Q109772754 (à 9 m) → image
-   ✗ Monument Café  [Monuments et musées]
-   ✓ Musée de la Toile de Jouy  [Monuments et musées]  ← Wikipédia (fr) « Musée de la toile de Jouy » → photo principale
-   ✗ Fée au Château  [Monuments et musées]
-   ✓ Eglise Saint Martin de Louveciennes  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin-et-Saint-Blaise de Louveciennes » → photo principale
-   ✓ Eglise Sainte-Anne  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Anne de l'Étang-la-Ville » → photo principale
-   ✓ Eglise Saint-Vigor  [Monuments et musées]  ← Monument historique PA00087525 (base Mérimée) → photo libre de Commons
-   ✗ Trampoline Park You Jump Paris Palaiseau  [Monuments et musées]
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00087521 (base Mérimée) → photo libre de Commons
-   ✓ Musée Palaisien du Hurepoix  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
-   ✓ Château du Val Fleury  [Monuments et musées]  ← Wikipédia (fr) « Château de l'Hermitage (Gif-sur-Yvette) » → photo principale
-   ✗ Château de Versailles Spectacles  [Monuments et musées]
-   ✓ Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00087463 (base Mérimée) → photo libre de Commons
-   ✗ Château de Montebello  [Monuments et musées]
-   ✗ Médiathèque de l’Abbaye  [Monuments et musées]
-   ✓ Eglise Saint-Clair  [Monuments et musées]  ← Monument historique PA00087919 (base Mérimée) → photo libre de Commons
-   ✗ MJC - Théâtre des 3 vallées  [Monuments et musées]
-   ✓ Château de Belleville  [Monuments et musées]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
-   ✓ Angélina Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre La Piscine / Le Pédiluve - L'Azimut  [Monuments et musées]  ← Monument historique IA00077093 (base Mérimée) → photo libre de Commons
-   ✓ Skatepark - Palaiseau  [Monuments et musées]  ← Wikimedia Commons (photo à 35 m, nom vérifié)
-   ✗ City stade - Camille Claudel - Palaiseau  [Monuments et musées]
-   ✗ City stade - Christian Chabrol - Palaiseau  [Monuments et musées]
-   ✗ Street workout - Cabrol - Palaiseau  [Monuments et musées]
-   ✗ La Table du Château - Auberge du Château  [Monuments et musées]
-   ✓ Manoir des Trois Sources  [Monuments et musées]  ← Wikimedia Commons (photo à 5 m, nom vérifié)
-   ✗ Château de Bel Ebat  [Monuments et musées]
-   ✗ Fort Boyard Aventures  [Monuments et musées]
-   ✗ Musée sciences - ACO  [Monuments et musées]
-   ✓ Château de Vaugien  [Monuments et musées]  ← Monument historique PA78000014 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre La mare au diable  [Monuments et musées]
-   ✓ Le Moulin de Vauboyen  [Monuments et musées]  ← Wikimedia Commons (photo à 13 m, nom vérifié)
-   ✗ Living-Room Palaiseau  [Monuments et musées]
-   ✓ Abbaye des Vaux de Cernay  [Monuments et musées]  ← Monument historique PA00133024 (base Mérimée) → photo libre de Commons
-   ✗ Le Théâtre Cinéma de la Grange  [Monuments et musées]
-   ✓ Musée Végétal - Centre culturel André Malraux  [Monuments et musées]  ← Catégorie Commons « Centre culturel André-Malraux (Verrières-le-Buisson) » (commune : Verrières-le-Buisson)
-   ✓ Eglise Saint-Croix  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Croix de Fourqueux » → photo principale
-   ✓ Théâtre Raymond Devos  [Monuments et musées]  ← Catégorie Commons « Musée Raymond Devos » (commune : Saint-Rémy-lès-Chevreuse)
-   ✓ Musée de l'outil de Bièvres  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'outil (Bièvres) » → photo principale
-   ✓ Parc du Château du Haut Buc  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château du Haut-Buc » → photo principale
-   ✗ Palais de l'Himalaya  [Monuments et musées]
-   ✗ Les moulins bleus  [Monuments et musées]
-   ✗ Le Phare Saint Louis  [Monuments et musées]
-   ✓ Jardins du Château de Breteuil  [Monuments et musées]  ← Catégorie Commons « Château de Breteuil » (commune : Choisel)
-   ✗ Parcours Patrimoine de Beynes  [Monuments et musées]
-   ✓ Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
-   ✓ Musée Lambinet  [Monuments et musées]  ← Monument historique PA00087695 (base Mérimée) → photo libre de Commons
+Mont-de-Marsan : 75 lieux touristiques avec vraie photo / 10 sans (sur 85)
+   · Places et lieux emblématiques : 6 avec vraie photo / 2 sans
+   · Nature, parcs et points de vue : 4 avec vraie photo / 0 sans
+   · Monuments et musées : 65 avec vraie photo / 8 sans
+   ✓ place du Général-Leclerc  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Général-Leclerc (Mont-de-Marsan) » → photo principale
+   ✓ place Saint-Roch  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Roch » → photo principale
+   ✓ place Charles-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Charles-de-Gaulle (Mont-de-Marsan) » → photo principale
+   ✓ place Joseph-Pancaut  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Joseph-Pancaut » → photo principale
+   ✗ place Jean-Jaurès  [Places et lieux emblématiques]
+   ✓ place Raymond-Poincaré  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Raymond-Poincaré (Mont-de-Marsan) » → photo principale
+   ✗ place Francis-Planté  [Places et lieux emblématiques]
+   ✓ port de Mont-de-Marsan  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de Mont-de-Marsan » → photo principale
+   ✓ remparts de Mont-de-Marsan  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Remparts de Mont-de-Marsan » → photo principale
+   ✓ parc Jean Rameau  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jean-Rameau » → photo principale
+   ✓ pont Gisèle-Halimi  [Monuments et musées]  ← Wikipédia (fr) « Pont Gisèle-Halimi (Mont-de-Marsan) » → photo principale
+   ✓ pont des Droits-de-l'Homme  [Monuments et musées]  ← Wikipédia (fr) « Pont des Droits-de-l'Homme (Mont-de-Marsan) » → photo principale
+   ✓ pont du Lycée  [Monuments et musées]  ← Wikipédia (fr) « Pont du Lycée (Mont-de-Marsan) » → photo principale
+   ✓ pont Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Louis (Mont-de-Marsan) » → photo principale
+   ✗ fontaine des Sourds  [Monuments et musées]
+   ✓ Chapelle de Sainte Croix  [Monuments et musées]  ← Monument historique PA40000004 (base Mérimée) → photo libre de Commons
+   ✓ Château de Ravignan  [Monuments et musées]  ← Monument historique PA00083996 (base Mérimée) → photo libre de Commons
+   ✓ Abbaye bénédictine et son abbatiale  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye bénédictine et son abbatiale » à 0 m (OT Chalosse Tursan)
+   ✓ Musée d'art et d'histoire du Cap de Gascogne  [Nature, parcs et points de vue]  ← Wikipédia (en) « Musée des Jacobins (Saint-Sever) » → photo principale
+   ✓ Eglise Saint Jacques  [Monuments et musées]  ← Monument historique PA00084015 (base Mérimée) → photo libre de Commons
+   ✓ Salle du trésor de l'abbaye et Beatus de Saint-Sever  [Monuments et musées]  ← Wikidata Q22920451 (à 50 m) → image
+   ✓ Château d'Aon  [Monuments et musées]  ← Wikipédia (fr) « Château d'Aon (Hontanx) » → photo principale
+   ✓ Meublé Léglise  [Monuments et musées]  ← DATAtourisme : fiche « Meublé Léglise » à 0 m (Landes Chalosse)
+   ✓ Eglise Saint-Amand  [Monuments et musées]  ← Monument historique PA00083926 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Amand  [Monuments et musées]  ← Wikidata Q60364881 (à 10 m) → image
+   ✓ Eglise Saint-Pierre et Saint-Paul du Marsan  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Grenade-sur-l'Adour » → photo principale
+   ✓ Musée Despiau Wlérick  [Monuments et musées]  ← Wikipédia (fr) « Musée Despiau-Wlérick » → photo principale
+   ✓ Château de Campet  [Monuments et musées]  ← Wikipédia (fr) « Château de Campet » → photo principale
+   ✓ Musée des Forges  [Monuments et musées]  ← Wikipédia (fr) « Musée des forges de Brocas » → photo principale
+   ✓ Eglise de Bahus-Juzanx  [Monuments et musées]  ← Wikidata Q38518628 (à 12 m) → image
+   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q38572628 (à 4 m) → image
+   ✓ Eglise Saint Barthélémy  [Monuments et musées]  ← Wikidata Q38430929 (à 3 m) → image
+   ✗ Eglise Notre Dame  [Monuments et musées]
+   ✓ Le Théâtre Municipal  [Monuments et musées]  ← Wikipédia (fr) « Théâtre municipal de Mont-de-Marsan » → photo principale
+   ✓ Eglise Saint Pierre  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Pierre » à 0 m (OT Landes d'Armagnac)
+   ✓ Eglise de saint-Maurice-sur-Adour  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Saint-Maurice-sur-Adour » → photo principale
+   ✓ Chapelle Notre Dame de la Course Landaise  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-la-Course-Landaise » → photo principale
+   ✓ Petit Musée de l'Histoire Landaise  [Monuments et musées]  ← DATAtourisme : fiche « Petit Musée de l'Histoire Landaise » à 0 m (OT Grenade)
+   ✓ Musée du 34ème Régiment d'Infanterie  [Monuments et musées]  ← Wikipédia (fr) « Musée du 34e régiment d'infanterie » → photo principale
+   ✓ JEP - Musée du 34ème Régiment d'Infanterie  [Monuments et musées]  ← Wikipédia (fr) « Musée du 34e régiment d'infanterie » → photo principale
+   ✓ Maison du Patrimoine Castandétois  [Monuments et musées]  ← DATAtourisme : fiche « Maison du Patrimoine Castandétois » à 0 m (OT Grenade)
+   ✗ Théâtre de verdure  [Monuments et musées]
+   ✓ Eglise Sainte-Catherine  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Sainte-Catherine » à 0 m (OT Mont-de-Marsan)
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41766004 (à 19 m) → image
+   ✓ Armagnac du chateau de Castandet  [Monuments et musées]  ← DATAtourisme : fiche « Armagnac du chateau de Castandet » à 0 m (OT Grenade)
+   ✗ Chateau d'Aon  [Monuments et musées]
+   ✓ Château de Campet  [Monuments et musées]  ← Wikipédia (fr) « Château de Campet » → photo principale
+   ✓ Confortable landaise  [Monuments et musées]  ← DATAtourisme : fiche « Confortable landaise » à 0 m (OT Mont-de-Marsan)
+   ✗ Musée "Des siècles d'histoire"  [Monuments et musées]
+   ✓ Fortifications médiévales  [Monuments et musées]  ← DATAtourisme : fiche « Fortifications médiévales » à 0 m (OT Chalosse Tursan)
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38626288 (à 3 m) → image
+   ✓ Chapelle Notre Dame du Rugby et sa salle d'exposition  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-du-Rugby » → photo principale
+   ✗ Manoir de Tampouy  [Monuments et musées]
+   ✓ Chapelle Saint-Blaise  [Monuments et musées]  ← Wikidata Q98380196 (à 139 m) → image
+   ✓ Eglise Saint-Hippolyte  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hippolyte de Villeneuve-de-Marsan » → photo principale
+   ✓ Eglise Saint Hippolyte  [Monuments et musées]  ← Wikidata Q41766068 (à 4 m) → image
+   ✓ Eglise Sainte-Foy  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hippolyte de Villeneuve-de-Marsan » → photo principale
+   ✓ Eglise de Laglorieuse  [Monuments et musées]  ← Wikipédia (fr) « Laglorieuse » → photo principale
+   ✓ Eglise de Campagne  [Monuments et musées]  ← Wikidata Q119304214 (à 10 m) → image
+   ✓ Eglise fortifiée de Saint-Martin-d'Oney  [Monuments et musées]  ← Wikidata Q119329082 (à 4 m) → image
+   ✓ Eglise Sainte-Croix de Campet-et-Lamolère  [Monuments et musées]  ← Wikipédia (fr) « Campet-et-Lamolère » → photo principale
+   ✓ Eglise Saint-Cyr  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Cyr de Saint-Cricq-Villeneuve » → photo principale
+   ✓ Eglise romane Sainte Marie de Bostens  [Monuments et musées]  ← DATAtourisme : fiche « Eglise romane Sainte Marie de Bostens » à 0 m (OT Mont-de-Marsan)
+   ✓ Eglise de Saint-Pierre-du-Mont  [Nature, parcs et points de vue]  ← Wikidata Q119330161 (à 57 m) → image
+   ✓ Eglise romane et lavoir de Lucbardez-et-Bargues  [Monuments et musées]  ← Wikidata Q119316429 (à 5 m) → image
+   ✓ La route des Chapelles Sportives  [Monuments et musées]  ← DATAtourisme : fiche « La route des Chapelles Sportives » à 0 m (OT Grenade)
+   ✓ Eglise Saint Laurent d'Uchacq-et-Parentis  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Laurent d'Uchacq-et-Parentis » à 0 m (OT Mont-de-Marsan)
+   ✓ Eglise Saint Etienne d'Uchacq-et-Parentis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne d'Uchacq » → photo principale
+   ✗ Eglise Saint-Martin  [Monuments et musées]
+   ✓ Quartier et église de Saint Christau  [Monuments et musées]  ← Wikidata Q110346908 (à 77 m) → image
+   ✓ Eglise Saint Jean Baptiste de Benquet  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Benquet » → photo principale
+   ✓ Eglise Saint-Médard de Geloux  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Médard de Geloux » → photo principale
+   ✓ L'Eglise de Beaussiet à Mazerolles  [Monuments et musées]  ← Wikidata Q22920437 (à 27 m) → image
+   ✓ Eglise de Saint-Médard  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Saint-Médard » à 0 m (OT Mont-de-Marsan)
+   ✓ Eglise de la Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église de la Madeleine de Mont-de-Marsan » → photo principale
+   ✓ Chapelle de Lamensans  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Lamensans » → photo principale
+   ✓ Eglise de Bougue  [Monuments et musées]  ← Monument historique PA40000014 (base Mérimée) → photo libre de Commons
+   ✓ Eglise et chapelle de Saint-Perdon  [Monuments et musées]  ← Wikidata Q60389646 (à 70 m) → image
+   ✓ Eglise notre-Dame-de-l'Assomption à Gaillères  [Monuments et musées]  ← Wikidata Q41766038 (à 12 m) → image
+   ✓ Eglise de Saint-Avit  [Monuments et musées]  ← Wikidata Q119326273 (à 18 m) → image
+   ✓ Eglise Saint-Aignan  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Aignan » à 0 m (OT Landes d'Armagnac)
+   ✗ Eglise Notre Dame  [Monuments et musées]
+   ✓ Eglise de Lusson  [Monuments et musées]  ← Wikidata Q60385579 (à 4 m) → image
+   ✓ Eglise Sainte Quitterie  [Monuments et musées]  ← Monument historique IA40001484 (base Mérimée) → photo libre de Commons
+   ✓ Donjon Lacataye  [Monuments et musées]  ← Wikipédia (fr) « Donjon Lacataye » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    273 req · 0.3 s · max 4.4 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   1 req · 48.5 s · max 48.5 s · 0 délais · 0 erreurs · 0 évitées
-   pop        39 req · 0.9 s · max 5.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 33 req · 0.9 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     97 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   idf        28 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       15 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.5 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    148 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   pop        55 req · 0.5 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     146 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 22 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 15.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       38 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
    wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
@@ -248,6 +172,7 @@ Avancement (toutes les villes déjà passées) :
    Clermont-Ferrand : 78 lieux avec vraie photo (mise à jour 2026-12-15)
    Poitiers : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Versailles : 114 lieux avec vraie photo (mise à jour 2026-12-15)
+   Mont-de-Marsan : 75 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
