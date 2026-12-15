@@ -1,144 +1,149 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 02:11 UTC
-Ce passage : 69 avec vraie photo / 56 sans (sur 125)
+Photos vérifiées des lieux touristiques — 2026-12-15 02:25 UTC
+Ce passage : 84 avec vraie photo / 44 sans (sur 128)
 
-Beaune : 69 lieux touristiques avec vraie photo / 56 sans (sur 125)
-   · Nature, parcs et points de vue : 1 avec vraie photo / 3 sans
-   · Monuments et musées : 68 avec vraie photo / 53 sans
-   ✗ bois des Chartreux  [Nature, parcs et points de vue]
-   ✓ La Moutarderie Fallot- Sensations Fortes  [Monuments et musées]  ← Wikidata Q1466934 (à 18 m) → image
-   ✓ Château Philippe le Hardi  [Monuments et musées]  ← Catégorie Commons « Château de Santenay » (fichier au nom du lieu)
-   ✓ Château de Pommard  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
-   ✓ Musée des Beaux-Arts de Beaune  [Monuments et musées]  ← Wikidata Q18907746 (à 65 m) → image
-   ✓ FERMÉ TEMPORAIREMENT - Musée du Vin de Bourgogne  [Monuments et musées]  ← DATAtourisme : fiche « FERMÉ TEMPORAIREMENT - Musée du Vin de Bourgogne » à 0 m (La Côte-d'Or J'adore)
-   ✗ Le Moulin de la Navette  [Monuments et musées]
-   ✗ Château Vélo Vino en Côte de Beaune  [Monuments et musées]
-   ✓ L'Orée du Château  [Monuments et musées]  ← DATAtourisme : fiche « L'Orée du Château » à 0 m (La Côte-d'Or J'adore)
-   ✗ Château de la Crée  [Monuments et musées]
-   ✓ Château de Meursault  [Monuments et musées]  ← Wikipédia (fr) « Château de Meursault » → photo principale
-   ✓ Château de Meursault  [Monuments et musées]  ← Catégorie Commons « Château de Meursault » (commune : Meursault)
-   ✓ Chambres de Prestige - Château de Chassagne-Montrachet  [Monuments et musées]  ← Catégorie Commons « Quality images of Chassagne-Montrachet » (commune : Chassagne-Montrachet)
-   ✓ Château de Tailly  [Monuments et musées]  ← Catégorie Commons « Buildings in Tailly (Côte-d'Or) » (fichier au nom du lieu)
-   ✓ Château de Tailly  [Monuments et musées]  ← Catégorie Commons « Buildings in Tailly (Côte-d'Or) » (fichier au nom du lieu)
-   ✓ Château de Melin  [Monuments et musées]  ← Monument historique IA21004753 (base Mérimée) → photo libre de Commons
-   ✗ Les Caves de l'Abbaye  [Monuments et musées]
-   ✗ Le Moulin de Thury - Eve et Georges CRISTINA - appartement  [Monuments et musées]
-   ✗ Le Moulin de Thury - Eve et Georges CRISTINA  - studio  [Monuments et musées]
-   ✗ La Cour du Moulin  [Monuments et musées]
-   ✗ Manoir de Villamont - version 14 personnes  [Monuments et musées]
-   ✗ Les Meix sous le Château  [Monuments et musées]
-   ✗ Château de Palleau  [Monuments et musées]
-   ✗ Le Spa du château  [Monuments et musées]
-   ✗ Le Moulin de Thorey  [Monuments et musées]
-   ✗ Château Albert Morot  [Monuments et musées]
-   ✓ Château de Chassagne-Montrachet  [Monuments et musées]  ← Catégorie Commons « Quality images of Chassagne-Montrachet » (commune : Chassagne-Montrachet)
-   ✗ Gîte du Moulin de la Serrée  [Monuments et musées]
-   ✓ Château de Pommard  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
-   ✓ Musée de Nuits-Saint-Georges  [Monuments et musées]  ← Wikidata Q23596332 (à 15 m) → image
-   ✗ Chapelle Jean-Francois  [Monuments et musées]
-   ✗ Clos du Moulin aux Moines  [Monuments et musées]
-   ✓ Château de la Velle  [Monuments et musées]  ← Monument historique PA00112750 (base Mérimée) → photo libre de Commons
-   ✗ Fleurot Larose - Château du Passe Temps  [Monuments et musées]
-   ✓ Château de Lusigny  [Monuments et musées]  ← Wikipédia (fr) « Château de Lusigny-sur-Ouche » → photo principale
-   ✗ Domaine Chapelle & Fils  [Monuments et musées]
-   ✗ Bouzereau Philippe, Château de Cîteaux  [Monuments et musées]
-   ✓ Château Philippe le Hardi  [Monuments et musées]  ← Catégorie Commons « Château de Santenay » (fichier au nom du lieu)
-   ✓ Château de Premeaux  [Monuments et musées]  ← Wikidata Q124318039 (à 60 m) → image
-   ✗ Gîte du château  [Monuments et musées]
-   ✗ Le Moulin Saule  [Monuments et musées]
-   ✗ Le Cocon et le panorama des Hautes-Côtes  [Monuments et musées]
-   ✗ Le panorama des Hautes-Côtes  [Monuments et musées]
-   ✗ Au pied du château  [Monuments et musées]
-   ✗ Les Granges du Château  [Monuments et musées]
-   ✗ La Citadelle  [Monuments et musées]
-   ✗ Gîte de la Marquise - Château de Coraboeuf  [Monuments et musées]
-   ✗ Gîtes du Marquis et de la Marquise- Château de Coraboeuf  [Monuments et musées]
-   ✗ Gîte du Marquis- Château de Coraboeuf  [Monuments et musées]
-   ✗ Gîte de l’Allée du Château  [Monuments et musées]
-   ✗ Le Moulin de Pierre  [Monuments et musées]
-   ✓ Chateau de la Velle  [Monuments et musées]  ← Monument historique PA00112750 (base Mérimée) → photo libre de Commons
-   ✓ Château de Savigny - Musée de la moto, de l'aviation et de la voiture de course  [Monuments et musées]  ← Monument historique PA00112657 (base Mérimée) → photo libre de Commons
-   ✓ Moulin Sorine  [Monuments et musées]  ← Catégorie Commons « Buildings in Santenay (Côte-d'Or) » (fichier au nom du lieu)
-   ✗ Les Remparts de Beaune  [Monuments et musées]
-   ✗ Musée de la vigne et du vin du vigneron  [Monuments et musées]
-   ✓ Gîte des Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Gîte des Remparts » à 0 m (La Côte-d'Or J'adore)
-   ✓ Eglise paroissiale Saint-Gervais  [Monuments et musées]  ← Wikimedia Commons (photo à 82 m, nom vérifié)
-   ✓ Eglise Saint-Cyr-Sainte-Julitte  [Monuments et musées]  ← Monument historique IA71000493 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00113146 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle de la Vierge  [Monuments et musées]
-   ✓ Eglise Saint-André  [Monuments et musées]  ← Monument historique IA71000565 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q136033148 (à 105 m) → image
-   ✗ Eglise Saint-Pierre-aux-Liens  [Monuments et musées]
-   ✓ Le Vieux Château de Puligny-Montrachet  [Monuments et musées]  ← Monument historique IA00061386 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre municipal de Beaune  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de Beaune » → photo principale
-   ✗ Eglise Saint-Roch  [Monuments et musées]
-   ✓ Domaine de l'Abbaye de Maizières  - Le Château  [Monuments et musées]  ← DATAtourisme : fiche « Domaine de l'Abbaye de Maizières  - Le Château » à 0 m (Département 71/Direction de l'Attractivité et de la Communic)
-   ✗ Gîte du Château  [Monuments et musées]
-   ✓ La Cuverie du Château  [Monuments et musées]  ← DATAtourisme : fiche « La Cuverie du Château » à 0 m (La Côte-d'Or J'adore)
-   ✓ Château de Serrigny  [Monuments et musées]  ← Monument historique PA00112780 (base Mérimée) → photo libre de Commons
-   ✗ Château de Coraboeuf  [Monuments et musées]
-   ✓ Château de Savigny  [Monuments et musées]  ← Monument historique PA00112657 (base Mérimée) → photo libre de Commons
-   ✓ Château de Melin  [Monuments et musées]  ← Monument historique IA21004753 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Château de Combertault  [Nature, parcs et points de vue]  ← Wikidata Q119306869 (à 29 m) → image
-   ✓ Abbaye Sainte-Marguerite  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye Sainte-Marguerite » à 0 m (La Côte-d'Or J'adore)
-   ✓ La Chapelle de Melin  [Monuments et musées]  ← Monument historique IA21004751 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Dezize-lès-Maranges » → photo principale
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41795295 (à 33 m) → image
-   ✓ Eglise Saint-Marc  [Monuments et musées]  ← Wikidata Q41795247 (à 50 m) → image
-   ✓ Église Templière d'Écharnant  [Monuments et musées]  ← Wikidata Q38638400 (à 5 m) → image
-   ✗ Grotte du Maquis  [Nature, parcs et points de vue]
-   ✓ Église Saint-Germain d'Auxerre  [Monuments et musées]  ← Monument historique PA00112148 (base Mérimée) → photo libre de Commons
-   ✗ Moulin à Vent  [Monuments et musées]
-   ✓ Église Saint-Pierre-et-Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Vic-des-Prés » → photo principale
-   ✗ Chapelle de Grandmont  [Monuments et musées]
-   ✗ Musée Papotte (Artisanat et vie rurale)  [Monuments et musées]
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin d'Arcenant » (commune : Arcenant)
-   ✓ Église Saint-Jean-de-Narosse  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean de Narosse » (commune : Santenay (Côte-d'Or))
-   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Catégorie Commons « Buildings in La Rochepot » (fichier au nom du lieu)
-   ✗ Point de vue de Bécoup  [Nature, parcs et points de vue]
-   ✓ Église Saint-Symphorien  [Monuments et musées]  ← Monument historique PA00112575 (base Mérimée) → photo libre de Commons
-   ✗ Site archéologique des Bolards  [Monuments et musées]
-   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Monument historique PA00112109 (base Mérimée) → photo libre de Commons
-   ✓ Maison des Remparts  [Monuments et musées]  ← Monument historique PA00112124 (base Mérimée) → photo libre de Commons
-   ✗ Château de Masse  [Monuments et musées]
-   ✓ Les Caves de l’Orangerie _ Château de Savigny- les-Beaune  [Monuments et musées]  ← Monument historique PA00112657 (base Mérimée) → photo libre de Commons
-   ✗ Le Manoir Equivocal  [Monuments et musées]
-   ✗ Coudray Bizot, Château D. Beaufort  [Monuments et musées]
-   ✓ Château de Laborde  [Monuments et musées]  ← Monument historique IA21005285 (base Mérimée) → photo libre de Commons
-   ✓ Château de la Maltroye  [Monuments et musées]  ← Catégorie Commons « Château de la Maltroye » (commune : Chassagne-Montrachet)
-   ✗ Gîte du Moulin de Cussigny  [Monuments et musées]
-   ✓ Église Saint-Antide  [Monuments et musées]  ← Wikidata Q38419109 (à 13 m) → image
-   ✓ Église Saint-Philoté  [Monuments et musées]  ← Wikidata Q50285513 (à 5 m) → image
-   ✗ Église Saint-Laurent  [Monuments et musées]
-   ✓ Château de Quincey  [Monuments et musées]  ← Monument historique PA00112605 (base Mérimée) → photo libre de Commons
-   ✓ Château de Quincey  [Monuments et musées]  ← Monument historique PA00112605 (base Mérimée) → photo libre de Commons
-   ✗ Église Saint-Symphorien  [Monuments et musées]
-   ✓ Église Saint-Symphorien  [Monuments et musées]  ← Wikidata Q41748116 (à 1 m) → image
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41747715 (à 13 m) → image
-   ✓ Église Saint-Cassien et Saint-Sébastien  [Monuments et musées]  ← Wikidata Q38477217 (à 13 m) → image
-   ✓ Église Saint-Nazaire et Saint Celse  [Monuments et musées]  ← Wikidata Q41747740 (à 2 m) → image
-   ✓ Église Saint-Vincent  [Monuments et musées]  ← Wikidata Q60393119 (à 2 m) → image
-   ✗ Gîte de la Chapelle21  [Monuments et musées]
-   ✓ Chateau de Tailly  [Monuments et musées]  ← Wikidata Q38579968 (à 22 m) → image
-   ✗ Spa Alaena - Château de Cîteaux  [Monuments et musées]
-   ✓ Eglise Saint-Antoine  [Monuments et musées]  ← Monument historique IA71002142 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint-Loup et Saint-Roch  [Monuments et musées]
-   ✗ Eglise de Combertault  [Monuments et musées]
-   ✗ Eglise Saint-Véran  [Monuments et musées]
-   ✓ Eglise Saint-Martial  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martial-de-Limoges de Demigny » (commune : Demigny)
-   ✓ Église Saint-Quentin  [Monuments et musées]  ← Wikidata Q41747705 (à 4 m) → image
-   ✓ Église Saint-Laurent  [Monuments et musées]  ← Wikidata Q38661058 (à 9 m) → image
-   ✓ Église Saint-Aubin  [Monuments et musées]  ← Wikidata Q38425455 (à 16 m) → image
-   ✓ Hospices de Beaune (Hôtel-Dieu)  [Monuments et musées]  ← Catégorie Commons « Beaune » (fichier au nom du lieu)
+Cahors : 84 lieux touristiques avec vraie photo / 44 sans (sur 128)
+   · Nature, parcs et points de vue : 9 avec vraie photo / 3 sans
+   · Monuments et musées : 74 avec vraie photo / 41 sans
+   · Plages et baignade : 1 avec vraie photo / 0 sans
+   ✗ parc Tassart  [Nature, parcs et points de vue]
+   ✓ jardins Secrets de Cahors  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Les Jardins Secrets » à 211 m (Lot Tourisme)
+   ✗ viaduc autoroutier sur le Lot  [Monuments et musées]
+   ✓ fontaine Clément Marot  [Monuments et musées]  ← OpenStreetMap → Wikidata Q35573149 → image
+   ✓ Musée La Planète des Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Musée La Planète des Moulins » à 0 m (Lot Tourisme)
+   ✓ Cathédrale Saint-Étienne et son cloître  [Monuments et musées]  ← Wikimedia Commons (photo à 38 m, nom vérifié)
+   ✓ Grotte du Pech-Merle  [Nature, parcs et points de vue]  ← Catégorie Commons « Grotte du Pech Merle »
+   ✗ Château de Cénac - Château du Port  [Monuments et musées]
+   ✓ Les Vignobles St-Didier Parnac - Château Saint-Didier/Prieuré de Cénac/Château de Grézels  [Monuments et musées]  ← DATAtourisme : fiche « Les Vignobles St-Didier Parnac - Château Saint-Didier/Prieuré de Cénac/Château de Grézels » à 0 m (Touristic Vallées Lot et Dordogne)
+   ✓ Château Lagrézette  [Monuments et musées]  ← DATAtourisme : fiche « Château Lagrézette » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Château des Fontanelles  [Monuments et musées]  ← DATAtourisme : fiche « Château des Fontanelles » à 0 m (Lot Tourisme)
+   ✓ Château Eugénie  [Monuments et musées]  ← DATAtourisme : fiche « Château Eugénie » à 0 m (Touristic Vallées Lot et Dordogne)
+   ✓ Château de Mercuès  [Monuments et musées]  ← Monument historique PA00095166 (base Mérimée) → photo libre de Commons
+   ✗ Château de l'Eglantier  [Monuments et musées]
+   ✗ Château Castellas  [Monuments et musées]
+   ✓ Château Vincens  [Monuments et musées]  ← DATAtourisme : fiche « Château Vincens » à 0 m (Lot Tourisme)
+   ✓ Château Combel-La-Serre  [Monuments et musées]  ← DATAtourisme : fiche « Château Combel-La-Serre » à 0 m (OT CVL Vignoble)
+   ✓ Château de Cayx  [Monuments et musées]  ← DATAtourisme : fiche « Château de Cayx » à 0 m (Lot Tourisme)
+   ✓ Château Lamagdelaine Noire  [Monuments et musées]  ← DATAtourisme : fiche « Château Lamagdelaine Noire » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Ferme Départementale d’Anglars-Juillac / Château d'Anglars  [Monuments et musées]  ← Catégorie Commons « Maps of Anglars-Juillac » (commune : Anglars-Juillac)
+   ✗ Château les Grauzils  [Monuments et musées]
+   ✗ Château Ponzac  [Monuments et musées]
+   ✓ Château Plat Faisant  [Monuments et musées]  ← DATAtourisme : fiche « Château Plat Faisant » à 0 m (Lot Tourisme)
+   ✓ Château de Haute Serre  [Monuments et musées]  ← Wikipédia (fr) « Château de Haute-Serre » → photo principale
+   ✓ Moulin de Revel  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Revel » à 0 m (ADT46)
+   ✗ Château Fantou  [Monuments et musées]
+   ✗ Moulin D'Auriol  [Monuments et musées]
+   ✗ Gîte du Moulin à Vent  [Monuments et musées]
+   ✓ Moulin Guillot : Chez Chantal et Philippe  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Guillot : Chez Chantal et Philippe » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Le Moulin de la Borie  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de la Borie » à 0 m (Gîtes de France Lot)
+   ✓ Gîte Château Saint-Didier  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Château Saint-Didier » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Grotte du Pech Merle  [Nature, parcs et points de vue]  ← Catégorie Commons « Grotte du Pech Merle »
+   ✓ Musée de Préhistoire Amédée Lemozi  [Monuments et musées]  ← Catégorie Commons « Cabrerets » (fichier au nom du lieu)
+   ✗ Château de Ginard  [Monuments et musées]
+   ✓ Château de Haute Serre - Parcours d'Orientation  [Monuments et musées]  ← Wikipédia (fr) « Château de Haute-Serre » → photo principale
+   ✓ Le Petit Musée Personnel de Christian Verdun  [Monuments et musées]  ← DATAtourisme : fiche « Le Petit Musée Personnel de Christian Verdun » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Château Combarieu  [Monuments et musées]  ← DATAtourisme : fiche « Château Combarieu » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Musée du Biscuit  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Biscuit » à 0 m (OT CVL Saint-Cirq-Lapopie)
+   ✓ Musée du Patrimoine Ferroviaire de Saint-Géry  [Monuments et musées]  ← Wikipédia (fr) « Gare de Saint-Géry » → photo principale
+   ✓ Musée Mémoriel du Lot : Résistance, Déportation, Libération  [Monuments et musées]  ← DATAtourisme : fiche « Musée Mémoriel du Lot : Résistance, Déportation, Libération » à 0 m (Lot Tourisme)
+   ✗ Cahors Bricks Expo - Animations au cinéma Le Grand Palais  [Monuments et musées]
+   ✗ Château le Pradel  [Monuments et musées]
+   ✓ Château les Bouysses  [Monuments et musées]  ← Monument historique PA00095292 (base Mérimée) → photo libre de Commons
+   ✗ Château Fages  [Monuments et musées]
+   ✗ Musée Municipal Armand Viré - Espace Ammonites / Espace Archéologique  [Monuments et musées]
+   ✓ Moulin de Boisse  [Monuments et musées]  ← Monument historique PA00095214 (base Mérimée) → photo libre de Commons
+   ✗ Château Quattre  [Monuments et musées]
+   ✓ Château Les Croisille  [Monuments et musées]  ← DATAtourisme : fiche « Château Les Croisille » à 0 m (Touristic Vallées Lot et Dordogne)
+   ✗ Gîte du Moulin  [Monuments et musées]
+   ✗ Moulin de Frescaty  [Monuments et musées]
+   ✓ Gîte de la Borie du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Gîte de la Borie du Moulin » à 0 m (Lot Tourisme)
+   ✓ Moulin de Benedicty  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Benedicty » à 0 m (Gîtes de France Lot)
+   ✓ Château de Cabrerets  [Monuments et musées]  ← Monument historique PA00094991 (base Mérimée) → photo libre de Commons
+   ✗ Ferme de la Borie du Moulin  [Monuments et musées]
+   ✓ Gîte Le Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Le Moulin » à 0 m (Lot Tourisme)
+   ✗ Boutique Château Lagrézette  [Monuments et musées]
+   ✓ Château des Cardaillac  [Monuments et musées]  ← Catégorie Commons « Château des Cardaillac (Saint-Cirq-Lapopie) » (commune : Saint-Cirq-Lapopie)
+   ✓ Eglise de Saint-Cirq Lapopie  [Monuments et musées]  ← Wikipédia (fr) « Saint-Cirq-Lapopie » → photo principale
+   ✗ Chapelle Sainte Croix et point de vue  [Nature, parcs et points de vue]
+   ✓ Le Loft du Château du Roi  [Monuments et musées]  ← DATAtourisme : fiche « Le Loft du Château du Roi » à 0 m (OT Cahors - Vallée du Lot)
+   ✗ Biocoop Cathédrale  [Monuments et musées]
+   ✗ Boulangerie Du Moulin au Fournil  [Monuments et musées]
+   ✓ La Mouline  [Monuments et musées]  ← DATAtourisme : fiche « La Mouline » à 0 m (OT Cahors - Vallée du Lot)
+   ✗ Le Moulin du Barbier  [Monuments et musées]
+   ✓ Le Moulin du Château Lagrézette  [Monuments et musées]  ← Monument historique PA00095030 (base Mérimée) → photo libre de Commons
+   ✓ Château de Lagrézette  [Monuments et musées]  ← DATAtourisme : fiche « Château de Lagrézette » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ La Grange du Château  [Monuments et musées]  ← DATAtourisme : fiche « La Grange du Château » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Aire de détente du Square de Verdun - Palais de Justice  [Monuments et musées]  ← DATAtourisme : fiche « Aire de détente du Square de Verdun - Palais de Justice » à 0 m (OT Cahors - Vallée du Lot)
+   ✗ Aire de Pique-Nique Route des Grottes  [Monuments et musées]
+   ✗ Eglise Grande  [Monuments et musées]
+   ✓ Point de Vue du Mont Saint-Cyr  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de Vue du Mont Saint-Cyr » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Pigeonnier et point de vue du Bancourel  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Pigeonnier de Bancourel » → photo principale
+   ✗ Point de vue de la Chapelle Sainte Croix  [Nature, parcs et points de vue]
+   ✓ Château du Roi  [Monuments et musées]  ← Monument historique PA00095011 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Michel  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Michel » à 0 m (OT CVL Vignoble)
+   ✓ Point de vue de la Croix Magne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue de la Croix Magne » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Église Saint-Barthélémy  [Monuments et musées]  ← Monument historique PA00095000 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre Dame de Velles  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre Dame de Velles » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Musée Pierre Andrès  [Monuments et musées]  ← DATAtourisme : fiche « Musée Pierre Andrès » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Vestiges de l'Amphithéâtre  [Monuments et musées]  ← DATAtourisme : fiche « Vestiges de l'Amphithéâtre » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Eglise de la Chaire-de-Saint-Pierre  [Monuments et musées]  ← Monument historique PA00095036 (base Mérimée) → photo libre de Commons
+   ✓ Musée Henri-Martin  [Monuments et musées]  ← Monument historique PA46000015 (base Mérimée) → photo libre de Commons
+   ✓ Le Moulin de Brunard  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Brunard » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Le Moulin de Monsieur  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Monsieur » à 0 m (ADT46)
+   ✓ Chapelle Saint Jean le Froid  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Jean le Froid » à 0 m (OT CVL Castelnau-Montratier)
+   ✗ Moulin Bas Prés de la Rivière  [Monuments et musées]
+   ✓ Horloge monumentale  [Monuments et musées]  ← DATAtourisme : fiche « Horloge monumentale » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Point de vue de Crayssac  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue de Crayssac » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Exposition Permanente : le Patrimoine Bâti de Villesèque  [Monuments et musées]  ← DATAtourisme : fiche « Exposition Permanente : le Patrimoine Bâti de Villesèque » à 0 m (OT CVL Vignoble)
+   ✓ Point de vue de Saint-Géry  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue de Saint-Géry » à 0 m (OT CVL Saint-Cirq-Lapopie)
+   ✓ Point de Vue de Douelle  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de Vue de Douelle » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Château fort de Laroque  [Monuments et musées]  ← Monument historique PA00095127 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Urcisse  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Urcisse de Cahors » → photo principale
+   ✓ Château de Condat à Bouziès  [Monuments et musées]  ← Monument historique PA00094988 (base Mérimée) → photo libre de Commons
+   ✓ Château de Roussillon  [Monuments et musées]  ← DATAtourisme : fiche « Château de Roussillon » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Le Manoir Schneury  [Monuments et musées]  ← DATAtourisme : fiche « Le Manoir Schneury » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Le Moulin de la Cigogne  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de la Cigogne » à 0 m (OT Cahors - Vallée du Lot)
+   ✗ Moulin de Pech Estelle  [Monuments et musées]
+   ✗ Château de Cousserans  [Monuments et musées]
+   ✗ Château des Junies - musée de la presse  [Monuments et musées]
+   ✓ Musée Lou Cantou : musée des arts et traditions populaires  [Monuments et musées]  ← DATAtourisme : fiche « Musée Lou Cantou : musée des arts et traditions populaires » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Le Moulin de Pech Garrigou  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Pech Garrigou » à 0 m (OT Cahors - Vallée du Lot)
+   ✗ Chateau Beauvillain - Monpezat  [Monuments et musées]
+   ✗ Château Tour Labrunie  [Monuments et musées]
+   ✗ Château les Grèzes  [Monuments et musées]
+   ✗ Château Gayet  [Monuments et musées]
+   ✗ Château Lagarde-Rouffiac  [Monuments et musées]
+   ✗ Château Carrigou  [Monuments et musées]
+   ✗ Saveurs et Safran : musée & boutique de producteurs  [Monuments et musées]
+   ✗ Aire de pique-nique Église  [Monuments et musées]
+   ✗ Manoir du Rouergou  [Monuments et musées]
+   ✗ Maison du Patrimoine  [Monuments et musées]
+   ✓ Château la Caminade  [Monuments et musées]  ← DATAtourisme : fiche « Château la Caminade » à 0 m (OT CVL Vignoble)
+   ✓ Baignade du moulin de Cabrerets dans la rivière Célé  [Plages et baignade]  ← Wikimedia Commons (photo à 55 m, nom vérifié)
+   ✗ Moulin de la Pescalerie  [Monuments et musées]
+   ✓ Château des Anglais et maisons troglodytes de Cabrerets  [Monuments et musées]  ← Catégorie Commons « Cabrerets » (fichier au nom du lieu)
+   ✗ Aire de Pique-Nique proche de l'Eglise  [Monuments et musées]
+   ✓ Moulin d'Aulanac  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Cirq-Lapopie » (fichier au nom du lieu)
+   ✓ Château de Labastide Floyras  [Monuments et musées]  ← Monument historique PA00125605 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Notre-Dame de l'Ile  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre-Dame de l'Ile » à 0 m (OT CVL Vignoble)
+   ✓ Château des Anglais de Bouziès  [Monuments et musées]  ← Wikidata Q78658830 (à 76 m) → image
+   ✗ Château du Crabillé  [Monuments et musées]
+   ✓ Château fort de Roussillon à Saint-Pierre-Lafeuille  [Monuments et musées]  ← Catégorie Commons « Château de Roussillon (Saint-Pierre-Lafeuille) » (commune : Saint-Pierre-Lafeuille)
+   ✓ Château des Anglais de Vers  [Monuments et musées]  ← DATAtourisme : fiche « Château des Anglais de Vers » à 0 m (OT Cahors - Vallée du Lot)
+   ✓ Église Saint-Pierre et Saint-Paul de Caillac  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Caillac » → photo principale
+   ✓ Château de Calamane  [Monuments et musées]  ← Monument historique PA00095034 (base Mérimée) → photo libre de Commons
+   ✓ Château du Bousquet à Arcambal  [Monuments et musées]  ← Monument historique PA00094964 (base Mérimée) → photo libre de Commons
+   ✓ Château des Junies  [Monuments et musées]  ← Wikidata Q119340951 (à 74 m) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 22.9 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    525 req · 0.2 s · max 3.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 68 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        89 req · 0.5 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     231 req · 0.2 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 20.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       8 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   commons    381 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 72 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   pop        93 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     200 req · 0.2 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 18.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       14 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -166,6 +171,7 @@ Avancement (toutes les villes déjà passées) :
    Mulhouse : 113 lieux avec vraie photo (mise à jour 2026-12-15)
    Nantes : 121 lieux avec vraie photo (mise à jour 2026-12-15)
    Beaune : 69 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cahors : 84 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)

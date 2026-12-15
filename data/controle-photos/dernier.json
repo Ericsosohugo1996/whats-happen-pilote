@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T02:23:13.629Z",
+ "genere": "2026-12-15T02:36:11.837Z",
  "ok": true,
  "total": {
-  "lieux": 12250,
+  "lieux": 12254,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8569,
+  "dessin": 8573,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -883,23 +883,23 @@
   },
   "cahors": {
    "nom": "Cahors",
-   "lieux": 124,
-   "aControler": 0,
+   "lieux": 128,
+   "aControler": 84,
    "vraiePhoto": 33,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 33,
-   "dessin": 91,
+   "dessin": 95,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 113,
+     "lieux": 115,
      "vraiePhoto": 29,
-     "dessin": 84
+     "dessin": 86
     },
     "Nature, parcs et points de vue": {
-     "lieux": 10,
+     "lieux": 12,
      "vraiePhoto": 3,
-     "dessin": 7
+     "dessin": 9
     },
     "Plages et baignade": {
      "lieux": 1,

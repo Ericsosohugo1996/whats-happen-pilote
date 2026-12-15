@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12250 lieux · vraie photo 3681 (30 %, dont 339 vérifiées par le robot) · dessin 8569 · sans visuel 0
+TOTAL : 12254 lieux · vraie photo 3681 (30 %, dont 339 vérifiées par le robot) · dessin 8573 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -30,8 +30,8 @@ Par ville (vraie photo / dessin / sans visuel) :
   Boulogne-sur-Mer : 15 / 138 / 0  (sur 153, 10 % avec vraie photo)
   Chalon-sur-Saône : 48 / 101 / 0  (sur 149, 32 % avec vraie photo)
   Arras : 22 / 115 / 0  (sur 137, 16 % avec vraie photo)
+  Cahors : 33 / 95 / 0  (sur 128, 26 % avec vraie photo)
   Beaune : 30 / 95 / 0  (sur 125, 24 % avec vraie photo)
-  Cahors : 33 / 91 / 0  (sur 124, 27 % avec vraie photo)
   Vichy : 37 / 86 / 0  (sur 123, 30 % avec vraie photo)
   Moulins : 24 / 88 / 0  (sur 112, 21 % avec vraie photo)
   Angoulême : 31 / 77 / 0  (sur 108, 29 % avec vraie photo)
