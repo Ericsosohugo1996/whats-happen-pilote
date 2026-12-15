@@ -694,6 +694,21 @@
    "lng": 4.435472,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-1d1fd58e-5c79-3a24-ab91-ebc7f1b38b80": {
+   "file": "Eglise d'Aveizieux.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Eglise_d%27Aveizieux.jpg/960px-Eglise_d%27Aveizieux.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_d%27Aveizieux.jpg",
+   "auteur": "O-R",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Église Saint-Léger d'Aveizieux »",
+   "wikidata": "Q38663522",
+   "titre": "Église Saint-Léger",
+   "lat": 45.564515,
+   "lng": 4.372044,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -737,13 +752,11 @@
   "dt-place-14444441-5d4a-3224-a123-050ac139cf40": "2026-12-15",
   "dt-place-88e7bb88-52da-3054-8a9b-e0cdf77030ef": "2026-12-15",
   "dt-place-ee253b1f-442c-33a3-9cc5-806548104ddd": "2026-12-15",
-  "dt-place-4957da77-0631-3704-8131-2a6208517f9d": "2026-12-15"
+  "dt-place-4957da77-0631-3704-8131-2a6208517f9d": "2026-12-15",
+  "dt-place-60a51278-a86a-3cc1-8d5b-48bd6bd5ccc4": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-1d1fd58e-5c79-3a24-ab91-ebc7f1b38b80": 1,
-  "dt-place-60a51278-a86a-3cc1-8d5b-48bd6bd5ccc4": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

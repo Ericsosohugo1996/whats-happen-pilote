@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 09:36 UTC
-Ce passage : 44 avec vraie photo / 43 sans (sur 87)
+Photos vérifiées des lieux touristiques — 2026-12-15 09:50 UTC
+Ce passage : 45 avec vraie photo / 42 sans (sur 87)
 
-Saint-Étienne : 44 lieux touristiques avec vraie photo / 43 sans (sur 87)
+Saint-Étienne : 45 lieux touristiques avec vraie photo / 42 sans (sur 87)
    · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
    · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
-   · Monuments et musées : 37 avec vraie photo / 39 sans
+   · Monuments et musées : 38 avec vraie photo / 38 sans
    ✓ plateau de la Danse  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 463 m, nom vérifié)
    ✓ lac de Grangent  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Grangent » → photo principale
    ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Jaurès (Saint-Étienne) » → photo principale
@@ -24,7 +24,7 @@ Saint-Étienne : 44 lieux touristiques avec vraie photo / 43 sans (sur 87)
    ✗ Eglise Notre Dame  [Monuments et musées]
    ✗ Musée des Sapeurs Pompiers de la Loire  [Monuments et musées]
    ✗ Atelier-musée La Maison du Passementier  [Monuments et musées]
-   ✗ Église Saint-Léger  [Monuments et musées]
+   ✓ Église Saint-Léger  [Monuments et musées]  ← Catégorie Commons « Église Saint-Léger d'Aveizieux »
    ✗ Théâtre de l'Equateur  [Monuments et musées]
    ✓ L'église Saint-Firmin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Firmin de Firminy » → photo principale
    ✓ Jardin du Musée d'Art et d'Industrie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée d'Art et d'Industrie de Saint-Étienne » → photo principale
@@ -95,14 +95,12 @@ Saint-Étienne : 44 lieux touristiques avec vraie photo / 43 sans (sur 87)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   21 req · 10.0 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
-   commons    326 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     167 req · 0.3 s · max 10.0 s · 3 délais · 0 erreurs · 0 évitées
-   datatourisme 43 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        60 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 29.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       18 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 29.5 s · max 29.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 6 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    6 req · 0.2 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   pop        2 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     3 req · 0.3 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -160,7 +158,7 @@ Avancement (toutes les villes déjà passées) :
    Toulon : 39 lieux avec vraie photo (mise à jour 2026-12-15)
    Lille : 81 lieux avec vraie photo (mise à jour 2026-12-15)
    Niort : 69 lieux avec vraie photo (mise à jour 2026-12-15)
-   Saint-Étienne : 44 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Saint-Étienne : 45 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
