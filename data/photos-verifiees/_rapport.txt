@@ -1,61 +1,76 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 20:38 UTC
-Ce passage : 22 avec vraie photo / 20 sans (sur 42)
+Photos vérifiées des lieux touristiques — 2026-12-15 20:48 UTC
+Ce passage : 40 avec vraie photo / 13 sans (sur 53)
 
-Aurillac : 22 lieux touristiques avec vraie photo / 20 sans (sur 42)
-   · Nature, parcs et points de vue : 1 avec vraie photo / 3 sans
-   · Monuments et musées : 21 avec vraie photo / 17 sans
-   ✗ cour jardin de l'hôtel Lasmol  [Nature, parcs et points de vue]
-   ✗ forêt de Branviel  [Nature, parcs et points de vue]
-   ✗ Château de Taussac  [Monuments et musées]
-   ✓ Château de Salles  [Monuments et musées]  ← Catégorie Commons « Vézac (Cantal) » (fichier au nom du lieu)
-   ✓ Château de la Moissetie  [Monuments et musées]  ← Catégorie Commons « Château de La Moissétie »
-   ✓ Musée du Veinazès  [Monuments et musées]  ← Wikidata Q3330396 (à 11 m) → image
-   ✓ Musée d'Art et d'Archéologie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'art et d'archéologie d'Aurillac » → photo principale
-   ✓ Eglise St Thomas de Cantorbéry  [Monuments et musées]  ← Monument historique PA00094077 (base Mérimée) → photo libre de Commons
-   ✗ Eglise de la Forge  [Monuments et musées]
-   ✓ Eglise Saint-Saturnin  [Monuments et musées]  ← Wikimedia Commons (photo à 18 m, nom vérifié)
-   ✗ Ecomusée de la Terre et des Hommes  [Monuments et musées]
-   ✗ Eglise Saint-Jean-Baptiste  [Monuments et musées]
-   ✗ Eglise Saint-Alyre  [Monuments et musées]
-   ✗ Eglise de Saint-Amand  [Monuments et musées]
-   ✗ Théâtre d'Aurillac  [Monuments et musées]
-   ✗ Eglise Saint-Jacques et Saint-Philippe  [Monuments et musées]
-   ✓ Château de Saint-Chamant  [Monuments et musées]  ← Monument historique PA00093603 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Veinazès  [Monuments et musées]  ← Wikidata Q3330396 (à 16 m) → image
-   ✓ Eglise Saint-Jean-Baptiste autrefois « Eglise Sainte Croix de Tournemire ».  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Tournemire » → photo principale
-   ✓ Eglise Saint-Projet  [Monuments et musées]  ← Wikidata Q41746720 (à 4 m) → image
-   ✗ Eglise St-Jean-Baptiste  [Monuments et musées]
-   ✓ Salles d'exposition du Musée d'Art et d'Archéologie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'art et d'archéologie d'Aurillac » → photo principale
-   ✓ Église Saint-Jean de La Salvetat  [Monuments et musées]  ← Monument historique PA00093643 (base Mérimée) → photo libre de Commons
-   ✗ Église Sainte-Thérèse du Rouget  [Monuments et musées]
-   ✓ Église romane de Pers  [Monuments et musées]  ← Wikidata Q60388472 (à 7 m) → image
-   ✓ Tour des Monts du Cantal en vélo électrique VTTAE ou VTCAE – Étape 2 Pailherols - Pierrefort  [Monuments et musées]  ← Catégorie Commons « Vic-sur-Cère » (fichier au nom du lieu)
-   ✓ Château de Messilhac  [Monuments et musées]  ← Wikipédia (fr) « Château de Messilhac » → photo principale
-   ✗ La maison du château  [Monuments et musées]
-   ✓ Château de la Voulte  [Monuments et musées]  ← Wikipédia (fr) « Château de La Voulte » → photo principale
-   ✗ Aire de pique-nique dans le jardin de l'église de Mur-de-Barrez  [Nature, parcs et points de vue]
-   ✗ La Tour de Puechmourriez  [Monuments et musées]
-   ✗ Le Moulin du Vialard  [Monuments et musées]
-   ✗ La Route des Châteaux  [Monuments et musées]
-   ✗ Circuit du Patrimoine - Petite Cité de Caractère® de Marcolès  [Monuments et musées]
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Marcolès » → photo principale
-   ✓ L'Eglise Saint Etienne  [Monuments et musées]  ← Monument historique PA00093729 (base Mérimée) → photo libre de Commons
-   ✓ L'Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA00093520 (base Mérimée) → photo libre de Commons
-   ✓ Château de Sedaiges  [Monuments et musées]  ← Catégorie Commons « Château de Sedaiges » (commune : Marmanhac)
-   ✗ Plan d'eau du Moulin du Teil  [Monuments et musées]
-   ✗ Circuit de découverte du patrimoine et de l'art sacré  [Monuments et musées]
-   ✓ Église de Saint-Mamet  [Monuments et musées]  ← Wikidata Q29550893 (à 12 m) → image
-   ✓ Sentier du patrimoine de Teissières-lès-Bouliès  [Nature, parcs et points de vue]  ← Wikidata Q38374622 (à 19 m) → image
+Cherbourg-en-Cotentin : 40 lieux touristiques avec vraie photo / 13 sans (sur 53)
+   · Plages et baignade : 3 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 4 avec vraie photo / 1 sans
+   · Monuments et musées : 26 avec vraie photo / 10 sans
+   · Nature, parcs et points de vue : 7 avec vraie photo / 1 sans
+   ✗ plage Napoléon  [Plages et baignade]
+   ✓ plage Collignon  [Plages et baignade]  ← DATAtourisme : fiche « Plage de Collignon à Tourlaville » à 18 m (Attitude Manche)
+   ✓ plage de Collignon  [Plages et baignade]  ← Wikipédia (fr) « Plage de Collignon » → photo principale
+   ✓ plage de Bretteville  [Plages et baignade]  ← Wikipédia (fr) « Bretteville (Manche) » → photo principale
+   ✓ place de la République  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la République (Cherbourg-Octeville) »
+   ✓ place Napoléon  [Places et lieux emblématiques]  ← Catégorie Commons « Place Napoléon, Cherbourg-Octeville »
+   ✗ port de Chantereyne  [Places et lieux emblématiques]
+   ✓ port de Cherbourg  [Places et lieux emblématiques]  ← Catégorie Commons « Port of Cherbourg »
+   ✓ port militaire de Cherbourg  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port militaire de Cherbourg » → photo principale
+   ✓ phare du fort de l'Ouest  [Monuments et musées]  ← Wikipédia (fr) « Phare du fort de l'Ouest » → photo principale
+   ✓ jardin public de Cherbourg  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin public de Cherbourg » → photo principale
+   ✗ parc du domaine de Nacqueville  [Nature, parcs et points de vue]
+   ✓ fontaine Mouchel  [Monuments et musées]  ← Catégorie Commons « Fontaine Mouchel (Cherbourg) »
+   ✗ Moulin à eau de Marie Ravenel  [Monuments et musées]
+   ✓ Meublé de tourisme > Le Moulin à Blé  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Le Moulin à Blé » à 0 m (Attitude Manche)
+   ✓ Meublé de tourisme > Le Moulin à Orge  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Le Moulin à Orge » à 0 m (Attitude Manche)
+   ✓ Gîtes de France G677 : Le Moulin Cardin  [Monuments et musées]  ← DATAtourisme : fiche « Gîtes de France G677 : Le Moulin Cardin » à 0 m (Manche Tourisme - Pôle Dév. Produits)
+   ✓ Musée - Manufacture de Parapluies de Cherbourg  [Monuments et musées]  ← DATAtourisme : fiche « Musée - Manufacture de Parapluies de Cherbourg » à 0 m (OT Cotentin)
+   ✓ Parc du Château de Nacqueville  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Château de Nacqueville » à 0 m (OT Cotentin)
+   ✓ Gîte de groupe G4448 > Le Fort du Cap Lévi  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fort du cap Lévi » → photo principale
+   ✓ Gîtes de France G707 : Le château de Briquebosq  [Monuments et musées]  ← DATAtourisme : fiche « Gîtes de France G707 : Le château de Briquebosq » à 0 m (Attitude Manche)
+   ✓ Parc du Château des Ravalet  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château des Ravalet » → photo principale
+   ✓ Château des Ravalet  [Monuments et musées]  ← Monument historique PJR50000259 (base Mérimée) → photo libre de Commons
+   ✓ Meublé de tourisme > Château de Servigny  [Monuments et musées]  ← Wikipédia (fr) « Château de Servigny » → photo principale
+   ✗ Musée Thomas Henry  [Monuments et musées]
+   ✓ Manoir de Dur-Ecu  [Monuments et musées]  ← Monument historique PA00110624 (base Mérimée) → photo libre de Commons
+   ✓ Chambres d'Hôtes > Manoir de la Fieffe  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'Hôtes > Manoir de la Fieffe » à 0 m (OT Cotentin)
+   ✗ Meublé de tourisme > Fort de Vauville  [Monuments et musées]
+   ✗ Meublé de tourisme > La Petite Maison du Fort  [Monuments et musées]
+   ✓ Domaine du Château de Carneville  [Monuments et musées]  ← Monument historique PA00110357 (base Mérimée) → photo libre de Commons
+   ✓ Abbaye du Voeu  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye du Voeu » à 0 m (OT Cotentin)
+   ✓ Musée de la Libération  [Monuments et musées]  ← Wikimedia Commons (photo à 39 m, nom vérifié)
+   ✗ Le Tourp, Maison de la Hague  [Monuments et musées]
+   ✗ Théâtre des Miroirs  [Monuments et musées]
+   ✓ Eglise Notre-Dame du Voeu  [Monuments et musées]  ← Monument historique PA00110364 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Octeville » → photo principale
+   ✓ Musée Connaissance du Cotentin  [Monuments et musées]  ← DATAtourisme : fiche « Musée Connaissance du Cotentin » à 0 m (OT Cotentin)
+   ✓ Moulin de Haut de Bellefontaine  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Haut de Bellefontaine » à 0 m (Attitude Manche)
+   ✓ La Rade artificielle de Cherbourg-en-Cotentin  [Monuments et musées]  ← DATAtourisme : fiche « La Rade artificielle de Cherbourg-en-Cotentin » à 0 m (OT Cotentin)
+   ✓ Le Jardin du Radiophare  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Jardin du Radiophare » à 0 m (OT Cotentin)
+   ✓ Parc du Manoir d'Hainneville  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Manoir d'Hainneville » à 0 m (OT Cotentin)
+   ✓ Phare du Cap Lévi  [Nature, parcs et points de vue]  ← Monument historique PA50000064 (base Mérimée) → photo libre de Commons
+   ✓ Meublé de tourisme > Gîte du Manoir des Anoteux  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Gîte du Manoir des Anoteux » à 0 m (OT Cotentin)
+   ✗ Chambres d'hôtes > Château de Vauville  [Monuments et musées]
+   ✗ Meublé de tourisme > La maison du gardien de Château  [Monuments et musées]
+   ✓ Meublé de Tourisme > La Route du Phare  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de Tourisme > La Route du Phare » à 0 m (OT Cotentin)
+   ✓ Moulin de la Ville  [Monuments et musées]  ← Wikipédia (fr) « Moulin de Négreville » → photo principale
+   ✓ Chambres d'hôtes > Château Le Val  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes > Château Le Val » à 0 m (OT Cotentin)
+   ✓ Théâtre à l'Italienne  [Monuments et musées]  ← Wikidata Q45434483 (à 9 m) → image
+   ✓ Château de Martinvast - L'Épopée des Sens  [Monuments et musées]  ← DATAtourisme : fiche « Château de Martinvast - L'Épopée des Sens » à 0 m (OT Cotentin)
+   ✗ Antenne Brès Croizat - St Pierre Eglise  [Monuments et musées]
+   ✓ Château de Bricquebec  [Monuments et musées]  ← Wikipédia (fr) « Château de Bricquebec » → photo principale
+   ✗ Cité de la Mer  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Cité de la Mer (liste du code, 49.6435,-1.6205)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   21 req · 9.1 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
-   commons    163 req · 0.3 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 19.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        25 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 17 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     83 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       10 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.4 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   sparql     82 req · 0.7 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   commons    129 req · 0.3 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 27.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 24 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        26 req · 0.5 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       14 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -162,4 +177,5 @@ Avancement (toutes les villes déjà passées) :
    Laval : 59 lieux avec vraie photo (mise à jour 2026-12-15)
    La Roche-sur-Yon : 16 lieux avec vraie photo (mise à jour 2026-12-15)
    Aurillac : 22 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cherbourg-en-Cotentin : 40 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
