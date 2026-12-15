@@ -1,76 +1,64 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 20:58 UTC
-Ce passage : 41 avec vraie photo / 12 sans (sur 53)
+Photos vérifiées des lieux touristiques — 2026-12-15 21:01 UTC
+Ce passage : 23 avec vraie photo / 20 sans (sur 43)
 
-Cherbourg-en-Cotentin : 41 lieux touristiques avec vraie photo / 12 sans (sur 53)
-   · Plages et baignade : 3 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 4 avec vraie photo / 1 sans
-   · Monuments et musées : 27 avec vraie photo / 9 sans
-   · Nature, parcs et points de vue : 7 avec vraie photo / 1 sans
-   ✗ plage Napoléon  [Plages et baignade]
-   ✓ plage Collignon  [Plages et baignade]  ← DATAtourisme : fiche « Plage de Collignon à Tourlaville » à 18 m (Attitude Manche)
-   ✓ plage de Collignon  [Plages et baignade]  ← Wikipédia (fr) « Plage de Collignon » → photo principale
-   ✓ plage de Bretteville  [Plages et baignade]  ← Wikipédia (fr) « Bretteville (Manche) » → photo principale
-   ✓ place de la République  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la République (Cherbourg-Octeville) »
-   ✓ place Napoléon  [Places et lieux emblématiques]  ← Catégorie Commons « Place Napoléon, Cherbourg-Octeville »
-   ✗ port de Chantereyne  [Places et lieux emblématiques]
-   ✓ port de Cherbourg  [Places et lieux emblématiques]  ← Catégorie Commons « Port of Cherbourg »
-   ✓ port militaire de Cherbourg  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port militaire de Cherbourg » → photo principale
-   ✓ phare du fort de l'Ouest  [Monuments et musées]  ← Wikipédia (fr) « Phare du fort de l'Ouest » → photo principale
-   ✓ jardin public de Cherbourg  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin public de Cherbourg » → photo principale
-   ✗ parc du domaine de Nacqueville  [Nature, parcs et points de vue]
-   ✓ fontaine Mouchel  [Monuments et musées]  ← Catégorie Commons « Fontaine Mouchel (Cherbourg) »
-   ✗ Moulin à eau de Marie Ravenel  [Monuments et musées]
-   ✓ Meublé de tourisme > Le Moulin à Blé  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Le Moulin à Blé » à 0 m (Attitude Manche)
-   ✓ Meublé de tourisme > Le Moulin à Orge  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Le Moulin à Orge » à 0 m (Attitude Manche)
-   ✓ Gîtes de France G677 : Le Moulin Cardin  [Monuments et musées]  ← DATAtourisme : fiche « Gîtes de France G677 : Le Moulin Cardin » à 0 m (Manche Tourisme - Pôle Dév. Produits)
-   ✓ Musée - Manufacture de Parapluies de Cherbourg  [Monuments et musées]  ← DATAtourisme : fiche « Musée - Manufacture de Parapluies de Cherbourg » à 0 m (OT Cotentin)
-   ✓ Parc du Château de Nacqueville  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Château de Nacqueville » à 0 m (OT Cotentin)
-   ✓ Gîte de groupe G4448 > Le Fort du Cap Lévi  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Fort du cap Lévi » → photo principale
-   ✓ Gîtes de France G707 : Le château de Briquebosq  [Monuments et musées]  ← DATAtourisme : fiche « Gîtes de France G707 : Le château de Briquebosq » à 0 m (Attitude Manche)
-   ✓ Parc du Château des Ravalet  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château des Ravalet » → photo principale
-   ✓ Château des Ravalet  [Monuments et musées]  ← Monument historique PJR50000259 (base Mérimée) → photo libre de Commons
-   ✓ Meublé de tourisme > Château de Servigny  [Monuments et musées]  ← Wikipédia (fr) « Château de Servigny » → photo principale
-   ✓ Musée Thomas Henry  [Monuments et musées]  ← DATAtourisme : fiche « Musée Thomas Henry » à 0 m (OT Cotentin)
-   ✓ Manoir de Dur-Ecu  [Monuments et musées]  ← Monument historique PA00110624 (base Mérimée) → photo libre de Commons
-   ✓ Chambres d'Hôtes > Manoir de la Fieffe  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'Hôtes > Manoir de la Fieffe » à 0 m (OT Cotentin)
-   ✗ Meublé de tourisme > Fort de Vauville  [Monuments et musées]
-   ✗ Meublé de tourisme > La Petite Maison du Fort  [Monuments et musées]
-   ✓ Domaine du Château de Carneville  [Monuments et musées]  ← Monument historique PA00110357 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye du Voeu  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye du Voeu » à 0 m (OT Cotentin)
-   ✓ Musée de la Libération  [Monuments et musées]  ← Wikimedia Commons (photo à 39 m, nom vérifié)
-   ✗ Le Tourp, Maison de la Hague  [Monuments et musées]
-   ✗ Théâtre des Miroirs  [Monuments et musées]
-   ✓ Eglise Notre-Dame du Voeu  [Monuments et musées]  ← Monument historique PA00110364 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Octeville » → photo principale
-   ✓ Musée Connaissance du Cotentin  [Monuments et musées]  ← DATAtourisme : fiche « Musée Connaissance du Cotentin » à 0 m (OT Cotentin)
-   ✓ Moulin de Haut de Bellefontaine  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Haut de Bellefontaine » à 0 m (Attitude Manche)
-   ✓ La Rade artificielle de Cherbourg-en-Cotentin  [Monuments et musées]  ← DATAtourisme : fiche « La Rade artificielle de Cherbourg-en-Cotentin » à 0 m (OT Cotentin)
-   ✓ Le Jardin du Radiophare  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Jardin du Radiophare » à 0 m (OT Cotentin)
-   ✓ Parc du Manoir d'Hainneville  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Manoir d'Hainneville » à 0 m (OT Cotentin)
-   ✓ Phare du Cap Lévi  [Nature, parcs et points de vue]  ← Monument historique PA50000064 (base Mérimée) → photo libre de Commons
-   ✓ Meublé de tourisme > Gîte du Manoir des Anoteux  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme > Gîte du Manoir des Anoteux » à 0 m (OT Cotentin)
-   ✗ Chambres d'hôtes > Château de Vauville  [Monuments et musées]
-   ✗ Meublé de tourisme > La maison du gardien de Château  [Monuments et musées]
-   ✓ Meublé de Tourisme > La Route du Phare  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de Tourisme > La Route du Phare » à 0 m (OT Cotentin)
-   ✓ Moulin de la Ville  [Monuments et musées]  ← Wikipédia (fr) « Moulin de Négreville » → photo principale
-   ✓ Chambres d'hôtes > Château Le Val  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes > Château Le Val » à 0 m (OT Cotentin)
-   ✓ Théâtre à l'Italienne  [Monuments et musées]  ← Wikidata Q45434483 (à 9 m) → image
-   ✓ Château de Martinvast - L'Épopée des Sens  [Monuments et musées]  ← DATAtourisme : fiche « Château de Martinvast - L'Épopée des Sens » à 0 m (OT Cotentin)
-   ✗ Antenne Brès Croizat - St Pierre Eglise  [Monuments et musées]
-   ✓ Château de Bricquebec  [Monuments et musées]  ← Wikipédia (fr) « Château de Bricquebec » → photo principale
-   ✗ Cité de la Mer  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Cité de la Mer (liste du code, 49.6435,-1.6205)
+Compiègne : 23 lieux touristiques avec vraie photo / 20 sans (sur 43)
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
+   · Monuments et musées : 16 avec vraie photo / 19 sans
+   ✓ place de l'Hôtel-de-Ville  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q104100880 → image
+   ✗ jardin et parc du château de Compiègne  [Nature, parcs et points de vue]
+   ✓ pont Saint-Louis  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22966183 → image
+   ✓ Jardin des Roses du Château de Compiègne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin des Roses du Château de Compiègne » à 0 m (Compiègne - Pierrefonds Tourisme)
+   ✓ Musée de la Figurine  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Figurine » à 0 m (Compiègne - Pierrefonds Tourisme)
+   ✓ Château de Pierrefonds - Centre des monuments nationaux  [Monuments et musées]  ← Monument historique PA00114803 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château de Compiègne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Château de Compiègne » à 0 m (Compiègne - Pierrefonds Tourisme)
+   ✓ Château de Compiègne  [Monuments et musées]  ← DATAtourisme : fiche « Château de Compiègne » à 0 m (Compiègne - Pierrefonds Tourisme)
+   ✓ Château de Compiègne  [Monuments et musées]  ← Catégorie Commons « Château de Compiègne »
+   ✗ Chateau Le Quesnoy  [Monuments et musées]
+   ✗ Moulin Royale  [Monuments et musées]
+   ✗ Le Clos du Moulin  [Monuments et musées]
+   ✗ Le Moulin Joli  [Monuments et musées]
+   ✗ La Maison  du Moulin Joli  [Monuments et musées]
+   ✗ Le moulin de l'Ortille  [Monuments et musées]
+   ✗ L'annexe du Moulin de l'Ortille  [Monuments et musées]
+   ✗ Les Cabanes du Moulin de l'Ortille  [Monuments et musées]
+   ✗ Château de la Follie - Gîte du Berne  [Monuments et musées]
+   ✗ Château de la Follie - Gîte du Halloy  [Monuments et musées]
+   ✗ Château de la Follie - Gîte du Bourgot  [Monuments et musées]
+   ✓ Abbaye Notre Dame d'Ourscamp  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame d'Ourscamp » → photo principale
+   ✓ Parc du Château de Pierrefonds  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Sulpice de Pierrefonds » → photo principale
+   ✓ Château de Pierrefonds  [Monuments et musées]  ← Monument historique PA00114803 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château d'Orrouy  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Église Saint-Rémi d'Orrouy » → photo principale
+   ✓ Musée Antoine Vivenel  [Monuments et musées]  ← Wikipédia (fr) « Musée Antoine-Vivenel » → photo principale
+   ✓ Abbaye - Forteresse de Saint Jean aux Bois  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Abbaye - Forteresse de Saint Jean aux Bois » à 0 m (Compiègne - Pierrefonds Tourisme)
+   ✓ Golf du Château de Raray  [Monuments et musées]  ← Wikipédia (fr) « Château de Raray » → photo principale
+   ✓ Aire de pique-nique de Noël-Saint-Martin Eglise  [Monuments et musées]  ← Monument historique PA00114958 (base Mérimée) → photo libre de Commons
+   ✓ Aire de pique-nique de Vieux-Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique de Vieux-Moulin » à 0 m (Compiègne - Pierrefonds Tourisme)
+   ✓ Golf du Château d'Humières  [Monuments et musées]  ← Catégorie Commons « Château d'Humières (Monchy-Humières) » (fichier au nom du lieu)
+   ✓ Église Saint-Jacques  [Monuments et musées]  ← Monument historique PA00114614 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Antoine  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antoine de Compiègne » → photo principale
+   ✓ Châteaux et Abbayes de la Forêt de Compiègne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Châteaux et Abbayes de la Forêt de Compiègne » à 0 m (Compiègne - Pierrefonds Tourisme)
+   ✗ L'écurie de Vieux-Moulin : Gîte Les Samuels  [Monuments et musées]
+   ✗ L'écurie de Vieux-Moulin : Gîte Saint-Charles  [Monuments et musées]
+   ✗ L'écurie de Vieux-Moulin : Gîte La Chaumine  [Monuments et musées]
+   ✗ L'écurie de Vieux-Moulin  [Monuments et musées]
+   ✗ Prieuré de Rochefort  [Monuments et musées]
+   ✗ Atelier musée des brosseries  [Monuments et musées]
+   ✗ Château de Roberville  [Monuments et musées]
+   ✓ Compiègne à Pierrefonds par Vieux Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Compiègne à Pierrefonds par Vieux Moulin » à 0 m (Compiègne - Pierrefonds Tourisme)
+   ✗ Château de Vertefeuille  [Monuments et musées]
+   ✓ Clairière de l'Armistice  [Monuments et musées]  ← Monument historique PA60000027 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 38.6 s · max 38.6 s · 0 délais · 0 erreurs · 0 évitées
-   commons    5 req · 0.4 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        1 req · 0.7 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     1 req · 0.5 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 22.7 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   sparql     75 req · 0.7 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   commons    171 req · 0.3 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 32.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 33 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        27 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       7 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
    wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -178,4 +166,5 @@ Avancement (toutes les villes déjà passées) :
    La Roche-sur-Yon : 16 lieux avec vraie photo (mise à jour 2026-12-15)
    Aurillac : 22 lieux avec vraie photo (mise à jour 2026-12-15)
    Cherbourg-en-Cotentin : 41 lieux avec vraie photo (mise à jour 2026-12-15)
+   Compiègne : 23 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
