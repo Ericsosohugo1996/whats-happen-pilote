@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T10:51:51.015Z",
+ "genere": "2026-12-15T11:04:50.884Z",
  "ok": true,
  "total": {
-  "lieux": 13068,
+  "lieux": 13074,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9339,
+  "dessin": 9345,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -474,23 +474,28 @@
   },
   "barleduc": {
    "nom": "Bar-le-Duc",
-   "lieux": 77,
-   "aControler": 0,
+   "lieux": 83,
+   "aControler": 41,
    "vraiePhoto": 23,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 23,
-   "dessin": 54,
+   "dessin": 60,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 71,
+     "lieux": 73,
      "vraiePhoto": 22,
-     "dessin": 49
+     "dessin": 51
     },
     "Nature, parcs et points de vue": {
-     "lieux": 6,
+     "lieux": 9,
      "vraiePhoto": 1,
-     "dessin": 5
+     "dessin": 8
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
     }
    }
   },

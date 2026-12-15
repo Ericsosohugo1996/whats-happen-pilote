@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13068 lieux · vraie photo 3729 (29 %, dont 558 vérifiées par le robot) · dessin 9339 · sans visuel 0
+TOTAL : 13074 lieux · vraie photo 3729 (29 %, dont 558 vérifiées par le robot) · dessin 9345 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -64,8 +64,8 @@ Par ville (vraie photo / dessin / sans visuel) :
   Belfort : 18 / 70 / 0  (sur 88, 20 % avec vraie photo)
   Saint-Étienne : 26 / 61 / 0  (sur 87, 30 % avec vraie photo)
   Tarbes : 2 / 85 / 0  (sur 87, 2 % avec vraie photo)
+  Bar-le-Duc : 23 / 60 / 0  (sur 83, 28 % avec vraie photo)
   Niort : 24 / 58 / 0  (sur 82, 29 % avec vraie photo)
-  Bar-le-Duc : 23 / 54 / 0  (sur 77, 30 % avec vraie photo)
   Cergy : 35 / 41 / 0  (sur 76, 46 % avec vraie photo)
   Saint-Tropez : 2 / 74 / 0  (sur 76, 3 % avec vraie photo)
   Annecy : 36 / 39 / 0  (sur 75, 48 % avec vraie photo)

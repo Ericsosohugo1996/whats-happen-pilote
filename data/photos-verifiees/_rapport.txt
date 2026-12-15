@@ -1,120 +1,103 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 10:41 UTC
-Ce passage : 67 avec vraie photo / 20 sans (sur 87)
+Photos vérifiées des lieux touristiques — 2026-12-15 10:53 UTC
+Ce passage : 41 avec vraie photo / 42 sans (sur 83)
 
-Tarbes : 67 lieux touristiques avec vraie photo / 20 sans (sur 87)
-   · Places et lieux emblématiques : 2 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 4 avec vraie photo / 3 sans
-   · Monuments et musées : 61 avec vraie photo / 17 sans
-   ✓ place de Verdun  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Verdun (Tarbes) » → photo principale
-   ✓ place Marcadieu  [Places et lieux emblématiques]  ← Catégorie Commons « Place Marcadieu »
-   ✓ parc Paul-Chastellain  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Paul-Chastellain » → photo principale
-   ✓ parc Raymond-Erraçarret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Raymond-Erraçarret » → photo principale
-   ✗ bois du Rubisclou  [Nature, parcs et points de vue]
-   ✗ bois du Commandeur  [Nature, parcs et points de vue]
-   ✓ fontaine Montaut  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Montaut » → photo principale
-   ✓ fontaine des Quatre Vallées  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des quatre vallées » → photo principale
-   ✓ fontaine de l'Inondation  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de l'Inondation » → photo principale
-   ✓ Château de Montaner  [Monuments et musées]  ← Wikipédia (fr) « Château de Montaner » → photo principale
-   ✓ Eglise peinte Saint Michel de Montaner  [Monuments et musées]  ← DATAtourisme : fiche « Eglise peinte Saint Michel de Montaner » à 0 m (Tourisme Béarn - Pays Basque ADT64)
-   ✓ Maison Natale du Maréchal Foch  [Monuments et musées]  ← Monument historique MDI113 (base Mérimée) → photo libre de Commons
-   ✓ Musée Massey  [Monuments et musées]  ← Wikipédia (fr) « Musée Massey » → photo principale
-   ✓ Château de Laloubère  [Monuments et musées]  ← Catégorie Commons « Laloubère » (fichier au nom du lieu)
-   ✓ Église Saint-Jean  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Tarbes » → photo principale
-   ✓ Château d'Odos  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22997676 → image
-   ✓ Théâtre des Nouveautés  [Monuments et musées]  ← Wikipédia (fr) « Théâtre des Nouveautés de Tarbes » → photo principale
-   ✓ Église Sainte-Thérèse  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Thérèse de Tarbes » → photo principale
-   ✓ Cathédrale Notre-Dame-de-la-Sède  [Monuments et musées]  ← Monument historique PA00095426 (base Mérimée) → photo libre de Commons
-   ✓ Église Sainte-Bernadette  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Bernadette de Tarbes » → photo principale
-   ✗ Manoir de Bazet  [Monuments et musées]
-   ✓ Chapelle Marie Saint-Frai  [Monuments et musées]  ← OpenStreetMap → Wikidata Q112220786 → image
-   ✓ Église Protestante Réformée des Hautes-Pyrénées  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60427858 → image
-   ✓ Jardin Massey  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Massey » → photo principale
-   ✓ Statue équestre du Maréchal Foch  [Monuments et musées]  ← OpenStreetMap → Wikidata Q20803762 → image
-   ✗ Chapelle du Sacré-Cœur  [Monuments et musées]
-   ✗ Chapelle de l'aumônerie des lycées  [Monuments et musées]
-   ✓ Parc Bel-Air  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Bel-Air » → photo principale
-   ✓ Église Sainte-Anne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38504620 → image
-   ✓ Église Saint-Antoine  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antoine de Tarbes » → photo principale
-   ✓ Église Saint-Vincent-de-Paul  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60393252 → image
-   ✓ Chapelle Saint-Michel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60384045 → image
-   ✓ Église Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60388156 → image
-   ✓ Église Saint-Guérin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38597885 → image
-   ✗ Église Notre-Dame-des-Neiges  [Monuments et musées]
-   ✓ Collégiale Saint-Laurent  [Monuments et musées]  ← Wikipédia (fr) « Collégiale Saint-Laurent d'Ibos » → photo principale
-   ✓ Église Notre-Dame-de-l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794420 → image
-   ✓ Église Saint-Pierre-Saint-Paul  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60391835 → image
-   ✓ Église Orthodoxe Serbe Saint-Aventin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q76449451 → image
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794430 → image
-   ✓ Église Saint-Barthélemy  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38428329 → image
-   ✓ Église de l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794417 → image
-   ✓ Église Saint-Georges  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38589133 → image
-   ✓ Le Carmel  [Monuments et musées]  ← Wikidata Q60342210 (à 3 m) → image
-   ✗ Maison du Parc National des Pyrénées  [Nature, parcs et points de vue]
-   ✓ Cloître  [Monuments et musées]  ← Monument historique PA00095432 (base Mérimée) → photo libre de Commons
-   ✗ Musée de la Résistance et de la Déportation  [Monuments et musées]
-   ✓ Église Saint-Mauront  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794313 → image
-   ✓ Notre-Dame de Piétat  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60347337 → image
-   ✓ Chapelle Saint-Roch  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60386319 → image
-   ✓ Église Saint-Christophe  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38483516 → image
-   ✓ Église Saint-Michel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794343 → image
-   ✓ Église Saint-André  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38415204 → image
-   ✓ Église de l'Invention-de-Saint-Étienne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38382491 → image
-   ✓ Église Sainte-Foi  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38513212 → image
-   ✓ Église Saint-Fructueux  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22939894 → image
-   ✓ Église Saint-Jean-l'Évangéliste  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38642393 → image
-   ✓ Église Saint-Séréné  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794258 → image
-   ✗ Oppidum du Casterat  [Monuments et musées]
-   ✓ Église Saint-Saturnin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794347 → image
-   ✓ Église Saint-Séverin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794245 → image
-   ✗ Le Pari  [Monuments et musées]
-   ✓ Église Saint-Étienne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38568098 → image
-   ✓ Église Saint-Misselin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794232 → image
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38629767 → image
-   ✓ Église Saints-Pierre-et-Paul  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41794361 → image
-   ✓ Église de la Nativité-de-la-Sainte-Vierge  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38371224 → image
-   ✓ Église Saint-Blaise  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38467624 → image
-   ✓ Église du Martyre-de-Saint-Jean-Baptiste  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38384357 → image
-   ✓ Église Saint-Laurent  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38655244 → image
-   ✓ Menhir  [Monuments et musées]  ← Monument historique PA00084391 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Notre-Dame de Bellau  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60346768 → image
-   ✗ Centre Albert Camus  [Monuments et musées]
-   ✗ Jean Jaurès  [Monuments et musées]
-   ✓ Conservatoire Henri Duparc  [Monuments et musées]  ← Wikimedia Commons (photo à 13 m, nom vérifié)
-   ✗ Statue Larrey  [Monuments et musées]
-   ✗ Galerie Valera  [Monuments et musées]
-   ✗ St Christophe de Coutan  [Monuments et musées]
-   ✗ Atelier 20  [Monuments et musées]
-   ✓ La Gespe  [Monuments et musées]  ← Wikidata Q60388156 (à 100 m) → image
-   ✓ Oppidum du Castérieux  [Monuments et musées]  ← Catégorie Commons « Orleix » (fichier au nom du lieu)
-   ✗ Centre Socio-culturel Pierre Comet  [Monuments et musées]
-   ✗ Oppidum du Turon  [Monuments et musées]
-   ✗ Ancien Oppidum  [Monuments et musées]
-   ✗ Castet Crabé  [Monuments et musées]
-   ✓ Musée Massey  [Monuments et musées]  ← Wikipédia (fr) « Musée Massey » → photo principale
-   ✓ Haras National de Tarbes  [Monuments et musées]  ← Monument historique PA00095428 (base Mérimée) → photo libre de Commons
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Musée de la Résistance et de la Déportation (OpenStreetMap seulement, 43.235186,0.06784)
-     ? Le Pari (OpenStreetMap seulement, 43.233596,0.076524)
-     ? Centre Albert Camus (OpenStreetMap seulement, 43.228234,0.10536)
-     ? Jean Jaurès (OpenStreetMap seulement, 43.232425,0.078019)
-     ? Statue Larrey (OpenStreetMap seulement, 43.230432,0.073441)
-     ? Galerie Valera (OpenStreetMap seulement, 43.230139,0.083108)
-     ? St Christophe de Coutan (OpenStreetMap seulement, 43.237015,0.074968)
-     ? Atelier 20 (OpenStreetMap seulement, 43.230959,0.070234)
-     ? Centre Socio-culturel Pierre Comet (OpenStreetMap seulement, 43.234337,0.000467)
-     ? Oppidum du Turon (OpenStreetMap seulement, 43.276251,0.132625)
-     ? Ancien Oppidum (OpenStreetMap seulement, 43.298548,0.022028)
-     ? Castet Crabé (OpenStreetMap seulement, 43.298784,0.022307)
+Bar-le-Duc : 41 lieux touristiques avec vraie photo / 42 sans (sur 83)
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 5 avec vraie photo / 4 sans
+   · Monuments et musées : 35 avec vraie photo / 38 sans
+   ✓ place Exelmans  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111296793 → image
+   ✓ forêt de Massonge  [Nature, parcs et points de vue]  ← Catégorie Commons « Forêt de Massonges »
+   ✗ bois Saint-Martin (lasang sa Pransiya, Lorraine, Département de la Meuse)  [Nature, parcs et points de vue]
+   ✗ bois du Chêne  [Nature, parcs et points de vue]
+   ✓ pont Notre-Dame de Bar-le-Duc  [Monuments et musées]  ← Wikipédia (fr) « Pont Notre-Dame (Bar-le-Duc) » → photo principale
+   ✓ fontaine de Bar-le-Duc  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Bar-le-Duc » → photo principale
+   ✓ Église Notre-Dame des Vertus  [Monuments et musées]  ← Monument historique PA00106551 (base Mérimée) → photo libre de Commons
+   ✓ Château de la Varenne  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Varenne » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✓ Parc et château de la Varenne  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc et château de la Varenne » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✓ Église Saint-Rémi  [Monuments et musées]  ← Monument historique PA00106583 (base Mérimée) → photo libre de Commons
+   ✓ Château de Marbeaumont  [Monuments et musées]  ← Monument historique PA00106462 (base Mérimée) → photo libre de Commons
+   ✗ Abbaye de Jovilliers  [Monuments et musées]
+   ✓ Château de Morlaincourt  [Monuments et musées]  ← Catégorie Commons « Chanteraine » (fichier au nom du lieu)
+   ✓ Église Saint-Étienne  [Monuments et musées]  ← Monument historique PA00106466 (base Mérimée) → photo libre de Commons
+   ✗ Château de Choiseul  [Monuments et musées]
+   ✓ Église Saint-Calixte  [Monuments et musées]  ← Monument historique PA55000010 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Rémi  [Monuments et musées]  ← Monument historique PA00106547 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00106536 (base Mérimée) → photo libre de Commons
+   ✓ Studio Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Studio Moulin » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✗ Gîte du Moulin de Raoul  [Monuments et musées]
+   ✓ Église Saint-Antoine  [Monuments et musées]  ← Monument historique PA00106465 (base Mérimée) → photo libre de Commons
+   ✗ Les fortifications  [Monuments et musées]
+   ✓ Le château des Ducs de Bar  [Monuments et musées]  ← Monument historique PA00106461 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Revigny-sur-Ornain » → photo principale
+   ✓ Église Notre-Dame  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Bar-le-Duc » → photo principale
+   ✓ Église Saint-Hilaire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hilaire de Longeville-en-Barrois » → photo principale
+   ✗ Château Gilles de Trèves  [Monuments et musées]
+   ✓ Église Saint-Mansuy  [Monuments et musées]  ← Wikidata Q22959570 (à 6 m) → image
+   ✓ Château de l'Isle-en-Rigault  [Monuments et musées]  ← Wikipédia (fr) « L'Isle-en-Rigault » → photo principale
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Wikidata Q41782935 (à 8 m) → image
+   ✗ Chapelle Notre-Dame d'Espérance et Stations de la Voie Douloureuse  [Monuments et musées]
+   ✗ Église Saint-Memmie  [Monuments et musées]
+   ✓ Église Sainte-Catherine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Catherine de Fains-les-Sources » → photo principale
+   ✗ Le Moulin  [Monuments et musées]
+   ✓ Jardin de l'Abbaye de Trois Fontaines  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Trois-Fontaines-l'Abbaye » → photo principale
+   ✓ Abbaye de Trois-Fontaines  [Monuments et musées]  ← Wikipédia (fr) « Trois-Fontaines-l'Abbaye » → photo principale
+   ✗ Chambres d'hôtes château de Nettancourt  [Monuments et musées]
+   ✓ Chambres d'hôtes La Maison Forte  [Monuments et musées]  ← DATAtourisme : fiche « Chambres d'hôtes La Maison Forte » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✓ Gîte le Biscuit Rose - La Maison Forte  [Monuments et musées]  ← DATAtourisme : fiche « Gîte le Biscuit Rose - La Maison Forte » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✗ Moulin de Chanteraine  [Monuments et musées]
+   ✓ Parc du château Gilles de Trèves  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du château Gilles de Trèves » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✓ Monument aux Morts  [Monuments et musées]  ← Wikidata Q136043809 (à 20 m) → image
+   ✓ Le Théâtre - ACB Scène Nationale  [Monuments et musées]  ← DATAtourisme : fiche « Le Théâtre - ACB Scène Nationale » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✗ Maison du Patrimoine  [Monuments et musées]
+   ✓ Chambres au Château Bourgeoisie  [Monuments et musées]  ← DATAtourisme : fiche « Chambres au Château Bourgeoisie » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✗ Musée Militaire pour la Paix  [Monuments et musées]
+   ✓ Église de la Nativité-de-la-Vierge  [Monuments et musées]  ← Wikidata Q38372848 (à 5 m) → image
+   ✓ Église Saint-Hilaire  [Monuments et musées]  ← Wikidata Q38599445 (à 4 m) → image
+   ✓ Parc du château de Jeand'Heurs  [Nature, parcs et points de vue]  ← Catégorie Commons « Château de Jean d'Heurs »
+   ✓ Chapelle Saint-Joseph du Chêne  [Monuments et musées]  ← Wikidata Q60346437 (à 4 m) → image
+   ✗ Au pied des remparts  [Monuments et musées]
+   ✗ La maison forte  [Monuments et musées]
+   ✗ Ruelle et rue des Remparts  [Monuments et musées]
+   ✓ Le château de Marbeaumont  [Monuments et musées]  ← Monument historique PA00106462 (base Mérimée) → photo libre de Commons
+   ✓ Monument André Maginot (1877-1932)  [Monuments et musées]  ← Catégorie Commons « Revigny-sur-Ornain » (fichier au nom du lieu)
+   ✓ La chapelle Notre-Dame-de-Grâce  [Monuments et musées]  ← Wikidata Q38386151 (à 3 m) → image
+   ✓ Château de Combles-en-Barrois  [Monuments et musées]  ← Catégorie Commons « Buildings in Combles-en-Barrois » (commune : Combles-en-Barrois)
+   ✗ Point de vue sur la Ville-Haute depuis le banc de Guédonval  [Nature, parcs et points de vue]
+   ✗ Monument Zeppelin  [Monuments et musées]
+   ✗ Le monument aux Morts  [Monuments et musées]
+   ✓ Église Saint-Jean  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean de Bar-le-Duc » → photo principale
+   ✗ Église Saint-Charles  [Monuments et musées]
+   ✗ Monument des Déportés  [Monuments et musées]
+   ✗ Monument des Michaux  [Monuments et musées]
+   ✗ Chapelle de Notre-Dame des Fossés  [Monuments et musées]
+   ✗ Église Saint-Martin  [Monuments et musées]
+   ✗ Église Saint-Maurice  [Monuments et musées]
+   ✗ Église de l'Assomption  [Monuments et musées]
+   ✗ Église Saint-Martin  [Monuments et musées]
+   ✗ Chapelle Saint-Jean-Baptiste  [Monuments et musées]
+   ✗ Monument Boncour  [Monuments et musées]
+   ✗ Église Saint-Gengoult  [Monuments et musées]
+   ✗ Théâtre des Bleus de Bar  [Monuments et musées]
+   ✗ Eglise Sainte-Thérèse-du-Vert-Bois de Saint-Dizier  [Nature, parcs et points de vue]
+   ✗ Chambres d'hôtes "Le Moulin de Chamouilley"  [Monuments et musées]
+   ✗ Maison-forte de Varney  [Monuments et musées]
+   ✗ Église Saint-Louvent  [Monuments et musées]
+   ✗ Monument de la bataille de la Vaux-Marie  [Monuments et musées]
+   ✗ Église de la nativité de la vierge  [Monuments et musées]
+   ✗ Château de Jean d'Heurs  [Monuments et musées]
+   ✗ Les Moulins  [Monuments et musées]
+   ✗ Musée du Vélo  [Monuments et musées]
+   ✗ Musée Barrois  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   23 req · 8.2 s · max 60.0 s · 0 délais · 2 erreurs · 2 évitées
-   commons    225 req · 0.2 s · max 3.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        48 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 18.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     110 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 6 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       19 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   28 req · 6.9 s · max 60.0 s · 0 délais · 3 erreurs · 2 évitées
+   commons    197 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 29 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        34 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     112 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       11 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -177,6 +160,7 @@ Avancement (toutes les villes déjà passées) :
    Hyères : 31 lieux avec vraie photo (mise à jour 2026-12-15)
    Saint-Tropez : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Tarbes : 67 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bar-le-Duc : 41 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
