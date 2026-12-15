@@ -525,6 +525,21 @@
    "lng": -1.087,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-10a80e83-1cc5-39a8-819f-31c723b78997": {
+   "file": "Savigny – Église Notre-Dame-et-Sainte-Barbe – Nef, vue vers la croisée 2023 08 14.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Savigny_%E2%80%93_%C3%89glise_Notre-Dame-et-Sainte-Barbe_%E2%80%93_Nef%2C_vue_vers_la_crois%C3%A9e_2023_08_14.jpg/960px-Savigny_%E2%80%93_%C3%89glise_Notre-Dame-et-Sainte-Barbe_%E2%80%93_Nef%2C_vue_vers_la_crois%C3%A9e_2023_08_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Savigny_%E2%80%93_%C3%89glise_Notre-Dame-et-Sainte-Barbe_%E2%80%93_Nef,_vue_vers_la_crois%C3%A9e_2023_08_14.jpg",
+   "auteur": "Andreas F. Borchert",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Monument historique PA00110610 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00110610",
+   "titre": "Eglise Notre-Dame",
+   "lat": 49.0486659,
+   "lng": -1.338068,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -533,7 +548,8 @@
   "dt-place-e9ba11a4-c996-3df4-8050-40532f128999": "2026-12-15",
   "dt-place-20d8acb7-b036-32ed-8a1a-f31e58b2767f": "2026-12-15",
   "dt-place-c747e636-649b-3abf-87ea-1cc36de1a015": "2026-12-15",
-  "musee10-stlo-2": "2026-12-15"
+  "musee10-stlo-2": "2026-12-15",
+  "ess-wd-Q22963398": "2026-12-15"
  },
  "douteux": {
   "musee10-stlo-2": {
@@ -543,10 +559,7 @@
    "lng": -1.0915
   }
  },
- "essais": {
-  "ess-wd-Q22963398": 1,
-  "dt-place-10a80e83-1cc5-39a8-819f-31c723b78997": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
