@@ -1,177 +1,118 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 06:11 UTC
-Ce passage : 115 avec vraie photo / 44 sans (sur 159)
+Photos vérifiées des lieux touristiques — 2026-12-15 06:15 UTC
+Ce passage : 76 avec vraie photo / 23 sans (sur 99)
 
-Bayonne : 115 lieux touristiques avec vraie photo / 44 sans (sur 159)
-   · Plages et baignade : 17 avec vraie photo / 3 sans
-   · Nature, parcs et points de vue : 7 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 9 avec vraie photo / 21 sans
-   · Monuments et musées : 82 avec vraie photo / 19 sans
-   ✓ plage de l'Océan  [Plages et baignade]  ← DATAtourisme : fiche « Plage de l'Océan » à 13 m (OT Anglet)
-   ✓ plage des Cavaliers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322719 → image
-   ✓ plage de la Madrague  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322635 → image
-   ✓ plage des Corsaires  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322721 → image
-   ✓ plage des Sables d'Or  [Plages et baignade]  ← OpenStreetMap → Wikidata Q120215810 → image
-   ✓ plage de Marinella  [Plages et baignade]  ← Wikimedia Commons (photo à 94 m, nom vérifié)
-   ✓ petite Chambre d'Amour  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322639 → image
-   ✓ chambre d’Amour  [Plages et baignade]  ← Wikipédia (fr) « Chambre d'Amour » → photo principale
-   ✓ plage du Miramar  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322771 → image
-   ✗ Miramar  [Plages et baignade]
-   ✗ Grande plage  [Plages et baignade]
-   ✓ plage du Vieux port  [Plages et baignade]  ← OpenStreetMap → Wikidata Q25478643 → image
-   ✓ plage du Métro  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322776 → image
-   ✓ plage de la Côte des Basques  [Plages et baignade]  ← OpenStreetMap → Wikidata Q25473942 → image
-   ✓ plage Marbella  [Plages et baignade]  ← OpenStreetMap → Wikidata Q25478632 → image
-   ✓ plage de Milady  [Plages et baignade]  ← OpenStreetMap → Wikidata Q25478634 → image
-   ✓ plage d'Ilbarritz  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322560 → image
-   ✓ plage d'Ondres  [Plages et baignade]  ← OpenStreetMap → Wikidata Q42172663 → image
-   ✓ lac Marion  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q66442428 → image
-   ✓ lac Mouriscot  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac Mouriscot » → photo principale
-   ✗ lac de la Laguibe  [Nature, parcs et points de vue]
-   ✓ place de la Liberté  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q20492942 → image
-   ✓ place Général-de-Gaulle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q24575870 → image
-   ✗ parvis Jean Haritschelhar  [Places et lieux emblématiques]
-   ✓ place des 5 Cantons  [Places et lieux emblématiques]  ← Catégorie Commons « Place des Cinq-Cantons »
-   ✗ place Jacques Portes  [Places et lieux emblématiques]
-   ✗ placette Berthe Baudet-Grimard  [Places et lieux emblématiques]
-   ✗ Parvis Alexandre Mélissinos  [Places et lieux emblématiques]
-   ✗ place du Château Vieux  [Places et lieux emblématiques]
-   ✗ place des Femmes de la Résistance  [Places et lieux emblématiques]
-   ✓ place des Basques  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q24575847 → image
-   ✗ place Louis-Pasteur  [Places et lieux emblématiques]
-   ✗ place Marc Aubert  [Places et lieux emblématiques]
-   ✓ place Patxa  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q82021108 → image
-   ✗ place Michèle et André Pintat  [Places et lieux emblématiques]
-   ✗ Parvis des Anciens Combattants  [Places et lieux emblématiques]
-   ✓ place Montaut  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q24575860 → image
-   ✗ place de l'Arsenal  [Places et lieux emblématiques]
-   ✓ La Plachotte  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q24577498 → image
-   ✗ place Émile-Boeswillwald  [Places et lieux emblématiques]
-   ✓ place des Victoires  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Victoires (Bayonne) » → photo principale
-   ✗ place Pereire  [Places et lieux emblématiques]
-   ✗ place du Marquisat  [Places et lieux emblématiques]
-   ✗ place Jeanne-d'Albret  [Places et lieux emblématiques]
-   ✗ place Manuel Castiella  [Places et lieux emblématiques]
-   ✗ place Simone et Paulette Iribarne  [Places et lieux emblématiques]
-   ✗ place Gandhi  [Places et lieux emblématiques]
-   ✗ place de l'Estambot  [Places et lieux emblématiques]
-   ✗ parvis Étienne Cabillon  [Places et lieux emblématiques]
-   ✗ Place Pierre Espil  [Places et lieux emblématiques]
-   ✓ port de Bayonne  [Places et lieux emblématiques]  ← Catégorie Commons « Port of Bayonne »
-   ✗ Feu de l'Adour jetée Sud  [Monuments et musées]
-   ✓ parc du Maharin  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q137552634 → image
-   ✓ forêt du Pignada  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q20492465 → image
-   ✓ pont Mayou  [Monuments et musées]  ← OpenStreetMap → Wikidata Q17485319 → image
-   ✓ pont Marengo  [Monuments et musées]  ← OpenStreetMap → Wikidata Q20492947 → image
-   ✓ pont Saint-Esprit  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Esprit (Bayonne) » → photo principale
-   ✓ pont Pannecau  [Monuments et musées]  ← OpenStreetMap → Wikidata Q17485737 → image
-   ✓ pont du Génie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q17485745 → image
-   ✓ pont du Labourd  [Monuments et musées]  ← OpenStreetMap → Wikidata Q17485728 → image
-   ✓ pont Henri Grenet  [Monuments et musées]  ← OpenStreetMap → Wikidata Q17485717 → image
-   ✓ pont ferroviaire sur la Nive  [Monuments et musées]  ← OpenStreetMap → Wikidata Q96182817 → image
-   ✓ pont Blanc  [Monuments et musées]  ← Wikimedia Commons (photo à 65 m, nom vérifié)
-   ✓ fontaine Saint-Léon  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22920573 → image
-   ✓ Musée Basque et de l'histoire de Bayonne  [Monuments et musées]  ← Wikipédia (fr) « Musée basque et de l'histoire de Bayonne » → photo principale
-   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Monument historique PA40000032 (base Mérimée) → photo libre de Commons
-   ✗ L'Orangerie du Château de Bordus  [Monuments et musées]
-   ✓ Jardin des Barthes, un jardin remarquable  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin des Barthes, un jardin remarquable » à 0 m (OTI LAS)
-   ✗ Le Nid de l'Orangerie du Château de Bordus  [Monuments et musées]
-   ✓ Eglise Saint Vincent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Vincent de Ciboure » → photo principale
-   ✓ Château des Barons d'Ezpeleta  [Monuments et musées]  ← Wikidata Q22920628 (à 56 m) → image
-   ✓ Le cloître de la Cathédrale de Bayonne  [Monuments et musées]  ← Wikidata Q41161726 (à 69 m) → image
-   ✓ Eglise Orthodoxe  [Monuments et musées]  ← Wikimedia Commons (photo à 23 m, nom vérifié)
-   ✓ Fort de Socoa  [Monuments et musées]  ← Wikidata Q17485556 (à 15 m) → image
-   ✓ Abbaye de Lahonce  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Lahonce » → photo principale
-   ✓ Phare de Biarritz  [Monuments et musées]  ← Monument historique PA64000072 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Saint-Pée-sur-Nivelle » → photo principale
-   ✓ Théâtre Quintaou  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Quintaou » à 0 m (OT Anglet)
-   ✓ Chapelle du Séminaire  [Monuments et musées]  ← Monument historique PA64000055 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Fructueux  [Monuments et musées]  ← Monument historique PA00084411 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Jean Baptiste  [Monuments et musées]  ← Monument historique PA64000091 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Impériale  [Monuments et musées]  ← Monument historique PA00084355 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale Sainte-Marie  [Monuments et musées]  ← Monument historique PA00084329 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA64000040 (base Mérimée) → photo libre de Commons
-   ✓ Monument aux morts  [Monuments et musées]  ← Monument historique PA64000087 (base Mérimée) → photo libre de Commons
-   ✗ Ferme Le Château - Gaec Artzainak  [Monuments et musées]
-   ✓ Musée Bonnat-Helleu  [Monuments et musées]  ← Wikipédia (fr) « Musée Bonnat-Helleu » → photo principale
-   ✗ Eglise Saint Etienne  [Monuments et musées]
-   ✓ Le Château de Brindos  [Monuments et musées]  ← Wikidata Q51159664 (à 10 m) → image
-   ✓ Chapelle Saint Sauveur  [Monuments et musées]  ← Wikidata Q22920883 (à 23 m) → image
-   ✓ Eglise Saint Sébastien  [Monuments et musées]  ← Wikidata Q22997663 (à 33 m) → image
-   ✓ Les Ecuries du Château  [Monuments et musées]  ← DATAtourisme : fiche « Les Ecuries du Château » à 0 m (Relais des Gîtes des Landes)
-   ✓ Résidence Châteauneuf  [Monuments et musées]  ← DATAtourisme : fiche « Résidence Châteauneuf » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Temporésidence Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Temporésidence Cathédrale » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Chapelle du Sacré Coeur  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle du Sacré Coeur » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Château de LARUNQUE  [Monuments et musées]  ← Wikipédia (fr) « Château de Larunque » → photo principale
-   ✗ Location Fortin  [Monuments et musées]
-   ✓ Église Saint-Jean-Baptiste de Mouguerre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Mouguerre (bourg) » → photo principale
-   ✓ Eglise Saint-Jean-Baptiste de Villefranque  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Barthélemy de Villefranque » → photo principale
-   ✓ Musée d'Art Oriental Asiatica  [Monuments et musées]  ← Wikidata Q3329060 (à 16 m) → image
-   ✓ Chapelle Ste Thérèse  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Ste Thérèse » à 0 m (OT Labenne)
-   ✗ La Maison de l'Oralité et du Patrimoine  [Monuments et musées]
-   ✗ Chapelle de la Plage  [Plages et baignade]
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique PA00084008 (base Mérimée) → photo libre de Commons
-   ✗ Pressing Laverie du Phare  [Monuments et musées]
-   ✗ Galerie d'Art Brigitte Capy  [Monuments et musées]
-   ✓ Musée du Chocolat  [Monuments et musées]  ← Wikipédia (fr) « L'Atelier du Chocolat » → photo principale
-   ✓ Eglise Notre Dame  [Monuments et musées]  ← Monument historique PA64000090 (base Mérimée) → photo libre de Commons
-   ✓ Galerie d'Art Anne Broitman  [Monuments et musées]  ← DATAtourisme : fiche « Galerie d'Art Anne Broitman » à 0 m (OT Biarritz)
-   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent de Cambo-les-Bains » → photo principale
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Saint-Jean-de-Luz » → photo principale
-   ✓ Musée du Jambon Charcuterie Aubard  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Jambon Charcuterie Aubard » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Plage du Fort de Socoa  [Plages et baignade]  ← Wikidata Q17485556 (à 73 m) → image
-   ✓ Grotte de la Chambre d'Amour  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
-   ✓ Chapelle de la Madeleine  [Monuments et musées]  ← Wikidata Q46721230 (à 1 m) → image
-   ✓ Eglise Sainte Eugénie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Eugénie de Biarritz » → photo principale
-   ✓ Musée Historique de Biarritz  [Monuments et musées]  ← DATAtourisme : fiche « Musée Historique de Biarritz » à 0 m (OT Biarritz)
-   ✓ Théâtre de la Nature  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de la Nature » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Moulin de Bassilour  [Monuments et musées]  ← Wikidata Q84702902 (à 11 m) → image
-   ✓ Eglise Saint Jean Baptiste de l'Uhabia  [Monuments et musées]  ← Wikidata Q22920550 (à 7 m) → image
-   ✓ Chapelle Ur Onea  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Ur Onea » à 0 m (OT Bidart)
-   ✗ Eglise Saint Nicolas de Labenne  [Monuments et musées]
-   ✓ Musée historique du Biarritz Olympique  [Monuments et musées]  ← DATAtourisme : fiche « Musée historique du Biarritz Olympique » à 0 m (OT Biarritz)
-   ✗ Chocolaterie - Musée - Salon de Thé - Boutique Puyodebat  [Monuments et musées]
-   ✓ Théatre Michel-Portal (de Bayonne)  [Monuments et musées]  ← DATAtourisme : fiche « Théatre Michel-Portal (de Bayonne) » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique IA64000729 (base Mérimée) → photo libre de Commons
-   ✓ Richard Simpson professeur de golf Biarritz le Phare  [Monuments et musées]  ← DATAtourisme : fiche « Richard Simpson professeur de golf Biarritz le Phare » à 0 m (OT Biarritz)
-   ✓ Chapelle Saint Joseph  [Monuments et musées]  ← Wikidata Q46721719 (à 8 m) → image
-   ✗ Musée Chocolaterie Puyodebat  [Monuments et musées]
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Biarritz » → photo principale
-   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Monument historique PA64000041 (base Mérimée) → photo libre de Commons
-   ✗ Galerie d'Art Garralda  [Monuments et musées]
-   ✓ Visite guidée du Musée Basque et de l'Histoire de Bayonne  [Monuments et musées]  ← Wikipédia (fr) « Musée basque et de l'histoire de Bayonne » → photo principale
-   ✓ Parking de l'Eglise  [Monuments et musées]  ← DATAtourisme : fiche « Parking de l'Eglise » à 0 m (OT Bidart)
-   ✗ Dumoulin Jean François  [Monuments et musées]
-   ✓ Golf de Biarritz le Phare  [Monuments et musées]  ← Wikipédia (fr) « Golf du Phare » → photo principale
-   ✗ Galerie d'art  [Monuments et musées]
-   ✗ Galerie d'art Arte Bideak  [Monuments et musées]
-   ✓ Aire de jeux Parc Jean Moulin  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Aire de jeux Parc Jean Moulin » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Théâtre Beheria  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Beheria » à 0 m (OT Bidart)
-   ✗ La Chapelle aux icônes  [Monuments et musées]
-   ✓ CIAP - Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « CIAP - Centre d'Interprétation de l'Architecture et du Patrimoine » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Galerie d'Art Luz 26  [Monuments et musées]  ← DATAtourisme : fiche « Galerie d'Art Luz 26 » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Fromage de l'Abbaye de Belloc  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame de Belloc » → photo principale
-   ✓ Eglise Saint-Laurent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent d'Arbonne » → photo principale
-   ✓ Café-Théâtre Le Petit Bijou  [Monuments et musées]  ← DATAtourisme : fiche « Café-Théâtre Le Petit Bijou » à 0 m (OT Biarritz)
-   ✓ Musée du judaïsme Suzanne et Marcel Suarès  [Monuments et musées]  ← DATAtourisme : fiche « Musée du judaïsme Suzanne et Marcel Suarès » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Château de Larraldia  [Monuments et musées]  ← DATAtourisme : fiche « Château de Larraldia » à 0 m (Office de Tourisme Pays Basque)
-   ✓ Église Sainte-Marie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Marie d'Anglet » → photo principale
-   ✓ Église Saint-Léon  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Léon d'Anglet » → photo principale
-   ✓ Eglise Saint Barthélémy  [Monuments et musées]  ← Monument historique IA64000718 (base Mérimée) → photo libre de Commons
-   ✗ Musee Historique de Biarritz  [Monuments et musées]
-   ✓ Eglise Saint Vincent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Vincent d'Ustaritz » → photo principale
-   ✓ Église Notre-Dame-du-Bon-Secours de Boucau  [Monuments et musées]  ← Wikidata Q41794031 (à 22 m) → image
-   ✓ Eglise Notre Dame de l’Assomption d'Urt  [Monuments et musées]  ← Monument historique IA64000232 (base Mérimée) → photo libre de Commons
-   ✗ Galerie d'Art Librairie Artzaina  [Monuments et musées]
-   ✓ Eglise Saint Jacques  [Monuments et musées]  ← Wikidata Q38622818 (à 6 m) → image
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA00084305 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Etienne d'Urcuit  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne d'Urcuit » → photo principale
+Tulle : 76 lieux touristiques avec vraie photo / 23 sans (sur 99)
+   · Nature, parcs et points de vue : 9 avec vraie photo / 4 sans
+   · Monuments et musées : 67 avec vraie photo / 19 sans
+   ✓ cascades de Gimel  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cascades de Gimel » → photo principale
+   ✓ viaduc du Chadon  [Monuments et musées]  ← Wikipédia (fr) « Viaduc du Chadon » → photo principale
+   ✗ fontaine monumentale à Naves  [Monuments et musées]
+   ✗ fontaine de Naves  [Monuments et musées]
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00099706 (base Mérimée) → photo libre de Commons
+   ✓ Cité de l'Accordéon et des Patrimoines  [Monuments et musées]  ← DATAtourisme : fiche « Cité de l'Accordéon et des Patrimoines » à 0 m (Corrèze Tourisme)
+   ✓ Eglise Abbatiale  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Abbatiale » à 0 m (Corrèze Tourisme)
+   ✓ Eglise Abbatiale  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Abbatiale » à 0 m (Corrèze Tourisme)
+   ✗ La Ferme de Brossard - Ecomusée de la Châtaigne et de la Vannerie  [Monuments et musées]
+   ✓ Église Saint-Côme et Saint-Damien  [Monuments et musées]  ← Catégorie Commons « Église Saint-Côme-et-Saint-Damien de Chamboulive » (commune : Chamboulive)
+   ✓ Château de Sédières  [Monuments et musées]  ← Wikipédia (fr) « Château de Sédières » → photo principale
+   ✓ Retable de l'église Saint-Pierre ès liens  [Monuments et musées]  ← Monument historique PA00099813 (base Mérimée) → photo libre de Commons
+   ✗ Cathédrale Notre-Dame  [Monuments et musées]
+   ✗ La Ferme de la Chapelle Saint Jean  [Monuments et musées]
+   ✓ Moulin L'Official  [Monuments et musées]  ← DATAtourisme : fiche « Moulin L'Official » à 0 m (Corrèze Tourisme)
+   ✓ Gîte Les Vignes - Domaine la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Les Vignes - Domaine la Chapelle en Corrèze » à 0 m (Corrèze Tourisme)
+   ✓ Studio Les Collines - Domaine de la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Studio Les Collines - Domaine de la Chapelle en Corrèze » à 0 m (Corrèze Tourisme)
+   ✓ Location Gîtes de France le Point de Vue  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Location Gîtes de France le Point de Vue » à 0 m (Corrèze Tourisme)
+   ✗ Eglise paroissiale Saint-Martin-de-Tours  [Monuments et musées]
+   ✓ Le Moulin du Juge  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin du Juge » à 0 m (Corrèze Tourisme)
+   ✗ Le Moulin  [Monuments et musées]
+   ✓ Abbaye Cistercienne d'Aubazine  [Monuments et musées]  ← Monument historique PA00099658 (base Mérimée) → photo libre de Commons
+   ✓ Chateauret Chambres d'hôtes et Gîte  [Monuments et musées]  ← DATAtourisme : fiche « Chateauret Chambres d'hôtes et Gîte » à 0 m (Corrèze Tourisme)
+   ✓ Le cloître de la cathédrale de Tulle  [Monuments et musées]  ← Wikipédia (fr) « Cloître de Tulle » → photo principale
+   ✓ Gîte Bellevue - Domaine la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Gîte Bellevue - Domaine la Chapelle en Corrèze » à 0 m (Corrèze Tourisme)
+   ✓ Domaine la Chapelle en Corrèze  [Monuments et musées]  ← DATAtourisme : fiche « Domaine la Chapelle en Corrèze » à 0 m (Brive Tourisme)
+   ✓ La Ferme de la Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « La Ferme de la Chapelle » à 0 m (Conseil Départemental de la Corrèze)
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38626693 (à 25 m) → image
+   ✓ Le Panorama  [Monuments et musées]  ← DATAtourisme : fiche « Le Panorama » à 0 m (Corrèze Tourisme)
+   ✓ Maison du patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Maison du patrimoine » à 0 m (Corrèze Tourisme)
+   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique PA00099912 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint Jean-Baptiste  [Monuments et musées]
+   ✓ L'Empreinte, scène nationale Brive-Tulle - Théâtre de Tulle  [Monuments et musées]  ← DATAtourisme : fiche « L'Empreinte, scène nationale Brive-Tulle - Théâtre de Tulle » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Manoir XV Domaine de Peyrafort  [Monuments et musées]  ← DATAtourisme : fiche « Manoir XV Domaine de Peyrafort » à 0 m (Corrèze Tourisme)
+   ✓ Location le Jardin - Château de Bellefond  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Location le Lac - Château de Bellefond » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Location le Lac - Château de Bellefond  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Location le Lac - Château de Bellefond » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Location Lune de miel - Château de Bellefond  [Monuments et musées]  ← DATAtourisme : fiche « Location le Lac - Château de Bellefond » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Badefort Solac - Charcuterie du Pays Vert  [Monuments et musées]  ← DATAtourisme : fiche « Badefort Solac - Charcuterie du Pays Vert » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Manoir de Chantemerle  [Monuments et musées]  ← DATAtourisme : fiche « Manoir de Chantemerle » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Théâtre de Tulle  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Tulle » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Chapelle Saint-Léger  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Léger » à 0 m (Office de tourisme Ventadour Egletons Monédières)
+   ✗ Borne de recharge électrique : Point de vue de Travassac  [Nature, parcs et points de vue]
+   ✗ Borne de recharge électrique : Aire de covoiturage Zone du moulin  [Monuments et musées]
+   ✓ Sainte-Fortunade  [Monuments et musées]  ← Monument historique PA19000003 (base Mérimée) → photo libre de Commons
+   ✗ Location Château de Beaufort  [Monuments et musées]
+   ✓ Eglise Saint-Etienne et vestige du château  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Etienne et vestige du château » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Château de Chaunac  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chaunac » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✗ Borne de recharge électrique : Route du Chateau Comtal  [Monuments et musées]
+   ✓ Pisciculture du Moulin de Lagier  [Monuments et musées]  ← DATAtourisme : fiche « Pisciculture du Moulin de Lagier » à 0 m (Corrèze Tourisme)
+   ✗ Point de vue sur Tulle  [Nature, parcs et points de vue]
+   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikidata Q41747519 (à 6 m) → image
+   ✗ Eglise Notre Dame de Seilhac  [Monuments et musées]
+   ✓ Orangerie et Parc du Château  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Orangerie et Parc du Château » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Eglise Saint Martial  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint Martial » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Retable de l'église Saint Martial  [Monuments et musées]  ← Monument historique PA00099749 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Notre-Dame du Pont du Salut  [Monuments et musées]  ← Wikidata Q60347659 (à 6 m) → image
+   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← Wikidata Q22951009 (à 82 m) → image
+   ✓ Eglise Saint-Xantin  [Monuments et musées]  ← Monument historique PA00125506 (base Mérimée) → photo libre de Commons
+   ✓ Second Retable (Eglise St Pierre)  [Monuments et musées]  ← DATAtourisme : fiche « Second Retable (Eglise St Pierre) » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00099774 (base Mérimée) → photo libre de Commons
+   ✓ Retable en bois sculpté du XVII°s (Eglise St Pierre)  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Second Retable (Eglise St Pierre) » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Eglise Saint Martin  [Monuments et musées]  ← Monument historique PA00099912 (base Mérimée) → photo libre de Commons
+   ✓ Retable de l'église St Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Retable de l'église St Laurent » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Tabernacle à ailes de l'église Saint Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Tabernacle à ailes du XVII°s (Eglise St Pierre) » à 0 m (Office de tourisme Ventadour Egletons Monédières)
+   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikidata Q38662975 (à 10 m) → image
+   ✓ Eglise Saint Augustin  [Monuments et musées]  ← Monument historique PA00099839 (base Mérimée) → photo libre de Commons
+   ✗ Retable : statues en bois de St Augustin et St Roch - XVI° (Eglise St Augustin)  [Nature, parcs et points de vue]
+   ✓ Eglise Saint-Marcel  [Monuments et musées]  ← Monument historique PA00099782 (base Mérimée) → photo libre de Commons
+   ✓ La forêt de Blanchefort  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « La forêt de Blanchefort » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Eglise Saint-Pierre des Liens  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pierre des Liens » à 0 m (Office de tourisme Ventadour Egletons Monédières)
+   ✓ Tabernacle à ailes du XVII°s (Eglise St Pierre)  [Monuments et musées]  ← DATAtourisme : fiche « Tabernacle à ailes du XVII°s (Eglise St Pierre) » à 0 m (Office de tourisme Ventadour Egletons Monédières)
+   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✗ Eglise romane fortifiée du 13 ème siècle  [Monuments et musées]
+   ✓ Eglise Saint-Pardoux  [Monuments et musées]  ← Wikidata Q132774486 (à 3 m) → image
+   ✓ Chapelle Saint Étienne de Braguse  [Monuments et musées]  ← Wikidata Q22951036 (à 10 m) → image
+   ✗ Ruines du château de la Roche Haute  [Monuments et musées]
+   ✓ Point de vue du Chadon  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Point de vue du Chadon » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✗ Eglise romane du 12 ème siècle  [Monuments et musées]
+   ✗ Eglise Saint Laurent  [Monuments et musées]
+   ✓ Chapelle byzantine  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle byzantine » à 0 m (Corrèze Tourisme)
+   ✓ Eglise romane  [Monuments et musées]  ← DATAtourisme : fiche « Eglise romane » à 0 m (Corrèze Tourisme)
+   ✓ Eglise Saint-Michel  [Monuments et musées]  ← Wikidata Q22950971 (à 12 m) → image
+   ✓ Tabernacle d'un retable du XVII°s (Eglise)  [Monuments et musées]  ← DATAtourisme : fiche « Tabernacle à ailes du XVII°s (Eglise St Pierre) » à 0 m (Office de tourisme Ventadour Egletons Monédières)
+   ✓ Eglise Saint-Anne  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Anne » à 0 m (Office de tourisme Ventadour Egletons Monédières)
+   ✓ Eglise Saint Nicolas  [Monuments et musées]  ← Catégorie Commons « Église Saint-Nicolas de Sérilhac » (commune : Sérilhac)
+   ✓ Eglise St-Laurent  [Monuments et musées]  ← DATAtourisme : fiche « Eglise St-Laurent » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Chapelle Notre Dame de Chastre  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre Dame de Chastre » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✗ Eglise Sainte-Madeleine  [Monuments et musées]
+   ✓ Chapelles des Métayers et de Chabrignac  [Monuments et musées]  ← DATAtourisme : fiche « Chapelles des Métayers et de Chabrignac » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Eglise Saint Martial  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martial de Sainte-Fortunade » → photo principale
+   ✓ Eglise  [Monuments et musées]  ← DATAtourisme : fiche « Eglise » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Ruines du château de la Chapoulie  [Monuments et musées]  ← DATAtourisme : fiche « Ruines du château de la Chapoulie » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✗ Panorama  [Monuments et musées]
+   ✓ Eglise Saint-Mexant-de-Poitiers  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Mexant-de-Poitiers » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✓ Chapelle de Fougères  [Monuments et musées]  ← Wikidata Q109356182 (à 4 m) → image
+   ✓ Eglise Saint-Clément  [Monuments et musées]  ← Wikidata Q38489244 (à 11 m) → image
+   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Wikidata Q38397695 (à 2 m) → image
+   ✓ Etang de pêche du Vieux Moulin  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Etang de pêche du Vieux Moulin » à 0 m (Office de Tourisme des Contrées Vertes)
+   ✗ Aire de Pique-Nique parc de l'église  [Nature, parcs et points de vue]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 40.9 s · max 40.9 s · 0 délais · 0 erreurs · 0 évitées
-   commons    14 req · 0.3 s · max 1.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     4 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     149 req · 1.6 s · max 10.0 s · 9 délais · 3 erreurs · 0 évitées
+   overpass   11 req · 16.7 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   commons    195 req · 0.5 s · max 2.9 s · 0 délais · 0 erreurs · 0 évitées
+   pop        65 req · 0.5 s · max 5.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 59 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -215,6 +156,7 @@ Avancement (toutes les villes déjà passées) :
    Rodez : 87 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 78 lieux avec vraie photo (mise à jour 2026-12-15)
    Bayonne : 115 lieux avec vraie photo (mise à jour 2026-12-15)
+   Tulle : 76 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)

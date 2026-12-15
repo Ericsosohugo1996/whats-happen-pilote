@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12609 lieux · vraie photo 3681 (29 %, dont 339 vérifiées par le robot) · dessin 8928 · sans visuel 0
+TOTAL : 12613 lieux · vraie photo 3681 (29 %, dont 339 vérifiées par le robot) · dessin 8932 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -47,7 +47,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Ramatuelle : 31 / 76 / 0  (sur 107, 29 % avec vraie photo)
   Draguignan : 12 / 93 / 0  (sur 105, 11 % avec vraie photo)
   Rodez : 42 / 61 / 0  (sur 103, 41 % avec vraie photo)
-  Tulle : 12 / 83 / 0  (sur 95, 13 % avec vraie photo)
+  Tulle : 12 / 87 / 0  (sur 99, 12 % avec vraie photo)
   Tours : 33 / 60 / 0  (sur 93, 35 % avec vraie photo)
   Agen : 28 / 64 / 0  (sur 92, 30 % avec vraie photo)
   Nancy : 41 / 51 / 0  (sur 92, 45 % avec vraie photo)
