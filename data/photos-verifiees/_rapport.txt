@@ -1,162 +1,101 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 09:18 UTC
-Ce passage : 81 avec vraie photo / 62 sans (sur 143)
+Photos vérifiées des lieux touristiques — 2026-12-15 09:21 UTC
+Ce passage : 67 avec vraie photo / 15 sans (sur 82)
 
-Lille : 81 lieux touristiques avec vraie photo / 62 sans (sur 143)
-   · Nature, parcs et points de vue : 4 avec vraie photo / 3 sans
-   · Places et lieux emblématiques : 45 avec vraie photo / 42 sans
-   · Monuments et musées : 32 avec vraie photo / 17 sans
-   ✓ réservoirs à eau du Huchon  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22979738 → image
-   ✓ place Sébastopol  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sébastopol » → photo principale
-   ✓ place Philippe Lebon  [Places et lieux emblématiques]  ← Catégorie Commons « Place Philippe-Lebon (Lille) »
-   ✓ place de la République  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la République (Lille) »
-   ✓ place Richebé  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Richebé » → photo principale
-   ✗ place du Temple  [Places et lieux emblématiques]
-   ✓ place de Béthune  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Béthune » → photo principale
-   ✓ place de Strasbourg  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Strasbourg » → photo principale
-   ✓ place du Vieux-Marché-aux-Chevaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Vieux-Marché-aux-Chevaux » → photo principale
-   ✓ place Jacquard  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jacquard (Lille) »
-   ✓ place Jeanne-d'Arc  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jeanne-d'Arc (Lille) »
-   ✓ place de la Nouvelle Aventure  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Nouvelle-Aventure » → photo principale
-   ✗ place Georges-Lyon  [Places et lieux emblématiques]
-   ✗ place Gentil Muiron  [Places et lieux emblématiques]
-   ✗ place des Poètes  [Places et lieux emblématiques]
-   ✓ place de la Solidarité  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Solidarité (Lille) »
-   ✓ place Philippe-de-Girard  [Places et lieux emblématiques]  ← Catégorie Commons « Place Philippe-de-Girard (Lille) »
-   ✓ place Simon Vollant  [Places et lieux emblématiques]  ← Catégorie Commons « Place Simon-Vollant (Lille) »
-   ✓ place Rihour  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rihour » → photo principale
-   ✓ place Roger Salengro  [Places et lieux emblématiques]  ← Catégorie Commons « Place Roger-Salengro (Lille) »
-   ✗ place d'Oujda  [Places et lieux emblématiques]
-   ✓ place Saint-Nicolas  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Nicolas (Lille) »
-   ✓ place Maurice-Schumann  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Maurice-Schumann » → photo principale
-   ✗ place Pierre-Mendès-France  [Places et lieux emblématiques]
-   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3390627 → image
-   ✗ place Casquette  [Places et lieux emblématiques]
-   ✗ place Augustin-Laurent  [Places et lieux emblématiques]
-   ✗ place du Carnaval  [Places et lieux emblématiques]
-   ✗ place Arago  [Places et lieux emblématiques]
-   ✓ place du Théâtre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Théâtre (Lille) » → photo principale
-   ✗ place du Maréchal Leclerc  [Places et lieux emblématiques]
-   ✓ place Jacques Louchart  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jacques-Louchart (Lille) »
-   ✗ place Vanhoenacker  [Places et lieux emblématiques]
-   ✓ place des Reignaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Reignaux » → photo principale
-   ✓ place de la Gare  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Gare (Lille) » → photo principale
-   ✗ place Pétronille Dougnon  [Places et lieux emblématiques]
-   ✗ place Cormontaigne  [Places et lieux emblématiques]
-   ✓ place Gilleson  [Places et lieux emblématiques]  ← Catégorie Commons « Place Gilleson (Lille) »
-   ✗ place Catinat  [Places et lieux emblématiques]
-   ✓ place des Patiniers  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Patiniers » → photo principale
-   ✓ place des Buisses  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Buisses » → photo principale
-   ✓ place Déliot  [Places et lieux emblématiques]  ← Catégorie Commons « Place Déliot (Lille) »
-   ✓ place Barthélémy Dorez  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 47 m, nom vérifié)
-   ✗ place Jacques Febvrier  [Places et lieux emblématiques]
-   ✓ place du Lion-d'Or  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q48760820 → image
-   ✓ place aux Oignons  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place aux Oignons » → photo principale
-   ✓ place Genevières  [Places et lieux emblématiques]  ← Catégorie Commons « Place Genevières (Lille) »
-   ✗ place de l'Arbonnoise  [Places et lieux emblématiques]
-   ✓ place Louise-de-Bettignies  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q18415067 → image
-   ✓ place Saint-Hubert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Hubert » → photo principale
-   ✓ place du Concert  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Concert (Lille) »
-   ✗ place Leroux de Fauquemont  [Places et lieux emblématiques]
-   ✓ place aux Bleuets  [Places et lieux emblématiques]  ← Catégorie Commons « Place aux Bleuets (Lille) »
-   ✓ place Saint-Joseph  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 40 m, nom vérifié)
-   ✓ place Fernig  [Places et lieux emblématiques]  ← Catégorie Commons « Place Fernig (Lille) »
-   ✓ place de l'Europe  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Europe (Lille) »
-   ✓ place Guy de Dampierre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Porte de Valenciennes (Lille) » → photo principale
-   ✓ place François-Mitterrand  [Places et lieux emblématiques]  ← Catégorie Commons « Place François-Mitterrand (Lille) »
-   ✗ place du Gard  [Places et lieux emblématiques]
-   ✓ place de Gand  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Gand » → photo principale
-   ✗ place des Artisans  [Places et lieux emblématiques]
-   ✓ place de Valladolid  [Places et lieux emblématiques]  ← Catégorie Commons « Place de Valladolid (Lille) »
-   ✗ place du Lin  [Places et lieux emblématiques]
-   ✗ place de la Garonne  [Places et lieux emblématiques]
-   ✗ place Antoine-Tacq  [Places et lieux emblématiques]
-   ✗ place de la Méditerranée  [Places et lieux emblématiques]
-   ✓ place Saint-André  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-André (Lille) » → photo principale
-   ✗ place du Faubourg d'Arras  [Places et lieux emblématiques]
-   ✗ place Désiré Bouchée  [Places et lieux emblématiques]
-   ✗ place du Prieuré  [Places et lieux emblématiques]
-   ✗ place Edith-Cavell  [Places et lieux emblématiques]
-   ✗ place Madeleine Caulier  [Places et lieux emblématiques]
-   ✗ place de Suède  [Places et lieux emblématiques]
-   ✗ place de Verdun  [Places et lieux emblématiques]
-   ✗ place Rosette de Mey  [Places et lieux emblématiques]
-   ✗ place Pierre de Geyter  [Places et lieux emblématiques]
-   ✓ place des Ouvriers  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 36 m, nom vérifié)
-   ✓ place Michelet  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 17 m, nom vérifié)
-   ✗ place du Mont de Terre  [Places et lieux emblématiques]
-   ✗ place du Broquelet  [Places et lieux emblématiques]
-   ✗ place de la Gare d'Eau  [Places et lieux emblématiques]
-   ✗ placette du Four à Chaux  [Places et lieux emblématiques]
-   ✗ placette Saint-Hubert  [Places et lieux emblématiques]
-   ✗ placette du Canteleu  [Places et lieux emblématiques]
-   ✗ place Albert-Thomas  [Places et lieux emblématiques]
-   ✗ placette de la Faïencerie de Bruyn  [Places et lieux emblématiques]
-   ✓ place Alexandre-Dumas  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 17 m, nom vérifié)
-   ✗ port Fluvial  [Places et lieux emblématiques]
-   ✓ parc Jean-Baptiste Lebas  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jean-Baptiste-Lebas » → photo principale
-   ✗ jardin, 93 boulevard Vauban  [Nature, parcs et points de vue]
-   ✓ Musée de Plein Air  [Monuments et musées]  ← Wikipédia (fr) « Musée de plein air de Villeneuve-d'Ascq » → photo principale
-   ✓ La Manufacture, musée de de la Mémoire et de la création textile  [Monuments et musées]  ← Catégorie Commons « Manufacture des Flandres Roubaix »
-   ✗ Appart'City Confort Euralille  [Monuments et musées]
-   ✓ Parc du château de Robersart  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Robersart » → photo principale
-   ✓ Le Palais Rihour  [Monuments et musées]  ← Wikipédia (fr) « Palais Rihour » → photo principale
-   ✓ Musée de la Bataille de Fromelles  [Monuments et musées]  ← Wikipédia (fr) « Musée de la bataille de Fromelles » → photo principale
-   ✗ JACK - Théâtre musical  [Monuments et musées]
-   ✓ Appart'City Lille Grand Palais  [Monuments et musées]  ← Wikimedia Commons (photo à 42 m, nom vérifié)
-   ✓ Église Saint-Christophe  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Christophe de Tourcoing » → photo principale
-   ✗ Musée du carillon  [Monuments et musées]
-   ✗ Musée des Moulins - Jean Bruggeman  [Monuments et musées]
-   ✓ LaM - Lille Métropole Musée d'Art Moderne, d'Art Contemporain et d'Art Brut  [Monuments et musées]  ← Wikidata Q1607765 (à 23 m) → image
-   ✓ La Piscine - Musée d'Art et d'Industrie André Diligent  [Monuments et musées]  ← Monument historique EA59000002 (base Mérimée) → photo libre de Commons
-   ✗ Musée de la Vie Rurale  [Monuments et musées]
-   ✓ Musée du Terroir  [Monuments et musées]  ← Wikipédia (fr) « Musée du Terroir de Villeneuve-d'Ascq » → photo principale
-   ✓ Musée de l'Hospice Comtesse  [Monuments et musées]  ← Wikipédia (fr) « Hospice Comtesse » → photo principale
-   ✓ Citadelle de Lille  [Monuments et musées]  ← Wikipédia (fr) « Citadelle de Lille » → photo principale
-   ✓ Musée de l’Institut Pasteur de Lille  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Institut Pasteur de Lille » → photo principale
-   ✗ Musée des petits métiers de la ferme  [Monuments et musées]
-   ✓ Musée d'Histoire Naturelle  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire naturelle de Lille » → photo principale
-   ✗ Musée de la Cité d'Ercan  [Monuments et musées]
-   ✓ Palais des Beaux Arts  [Monuments et musées]  ← Wikipédia (en) « Palais des Beaux-Arts de Lille » → photo principale
-   ✗ Parc de la citadelle  [Nature, parcs et points de vue]
-   ✓ Musée de la résistance  [Monuments et musées]  ← Catégorie Commons « Musée de la Résistance, Bondues » (commune : Bondues)
-   ✓ Fort de Seclin  [Monuments et musées]  ← Wikipédia (fr) « Centre historique de la cavalerie et de l'artillerie au Fort de Seclin » → photo principale
-   ✓ Musée du Mémorial Ascq 1944  [Monuments et musées]  ← Wikipédia (fr) « Mémorial Ascq 1944 » → photo principale
-   ✓ Musée du 5 Juin 1944 - Message Verlaine  [Monuments et musées]  ← Wikipédia (fr) « Musée du 5 juin 1944 » → photo principale
-   ✓ Musée des Arts et Traditions Populaires  [Monuments et musées]  ← Wikipédia (fr) « Musée des Arts et Traditions populaires de Wattrelos » → photo principale
-   ✗ Musée des Télécommunications et de la Radio  [Monuments et musées]
-   ✓ Monument aux Fusillés lillois  [Monuments et musées]  ← Wikipédia (fr) « Les Fusillés lillois » → photo principale
-   ✓ Cathédrale Notre-Dame de la Treille  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-la-Treille » → photo principale
-   ✓ Château et Musée du Château de Flers  [Monuments et musées]  ← Wikipédia (fr) « Château de Flers (Villeneuve-d'Ascq) » → photo principale
-   ✗ Jardin de la Citadelle  [Nature, parcs et points de vue]
-   ✓ Ferme des Orgues - Musée de la musique mécanique  [Monuments et musées]  ← Wikipédia (fr) « Ferme des orgues de Steenwerck » → photo principale
-   ✗ Musée d'histoire locale  [Monuments et musées]
-   ✗ Musée des Écoles  [Monuments et musées]
-   ✓ Château du Vert-Bois et son parc  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 133 m, nom vérifié)
-   ✗ Musée de la Fête foraine  [Monuments et musées]
-   ✓ Musée de la Poupée et du Jouet Ancien  [Monuments et musées]  ← Wikidata Q3329945 (à 126 m) → image
-   ✗ Musée historique de l'union des Anciens Combattants  [Monuments et musées]
-   ✗ Un château de cartes  [Monuments et musées]
-   ✗ Exposition Panorama 28 - Invisibles ?  [Monuments et musées]
-   ✗ Gîte du Vieux-Château  [Monuments et musées]
-   ✓ Maison Folie Wazemmes  [Monuments et musées]  ← Wikipédia (fr) « Maison folie de Wazemmes » → photo principale
-   ✓ Palais des Beaux-Arts de Lille  [Monuments et musées]  ← Wikipédia (en) « Palais des Beaux-Arts de Lille » → photo principale
-   ✓ Musée d'Histoire Naturelle de Lille  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire naturelle de Lille » → photo principale
-   ✓ Musée de l'Hospice Comtesse  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Hospice Comtesse » → photo principale
-   ✓ Musée des Canonniers Sédentaires  [Monuments et musées]  ← Wikipédia (fr) « Musée des canonniers » → photo principale
-   ✗ La Piscine (Musée de Roubaix)  [Monuments et musées]
-   ✓ Musée de l'Institut Pasteur de Lille  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Institut Pasteur de Lille » → photo principale
-   ✓ Maison natale de Charles de Gaulle  [Monuments et musées]  ← Monument historique MDI117 (base Mérimée) → photo libre de Commons
-   ✓ Musée de la Poupée et du Jouet ancien  [Monuments et musées]  ← Wikidata Q3329945 (même nom, à 6.3 km du centre) → image
-   ✗ WAAO — Centre d'architecture et d'urbanisme  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? La Piscine (Musée de Roubaix) (liste du code, 50.692,3.178)
-     ? WAAO — Centre d'architecture et d'urbanisme (liste du code, 50.625,3.085)
+Niort : 67 lieux touristiques avec vraie photo / 15 sans (sur 82) · 1 photo(s) en double retirée(s)
+   · Monuments et musées : 65 avec vraie photo / 13 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 2 sans
+   ✓ Eglise Saint-André de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André de Niort » → photo principale
+   ✓ Eglise Saint-Caprais à Bessines  [Monuments et musées]  ← Monument historique PA00101192 (base Mérimée) → photo libre de Commons
+   ✓ Domaine du Château des Loups - La Maison du Gardien  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - La Maison du Gardien » à 0 m (OT Niort Marais Poitevin)
+   ✓ Domaine du Château des Loups - Les Pommiers  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - Les Pommiers » à 0 m (OT Niort Marais Poitevin)
+   ✓ Domaine du Château des Loups - Les Cyprès  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - Les Cyprès » à 0 m (OT Niort Marais Poitevin)
+   ✓ Domaine du Château des Loups - Les cèdres bleus  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - Les cèdres bleus » à 0 m (OT Niort Marais Poitevin)
+   ✓ Domaine du Château des Loups - Les cèdres bleus  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - Les cèdres bleus » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise Notre-Dame de Champdeniers  [Monuments et musées]  ← Wikidata Q1439679 (à 29 m) → image
+   ✓ Eglise paroissiale Saint-Grégoire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Grégoire d'Augé » → photo principale
+   ✓ Château du Gazeau  [Monuments et musées]  ← Monument historique PA00101358 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Sainte-Pezenne de Niort  [Monuments et musées]
+   ✓ Château de Cherveux  [Monuments et musées]  ← Wikipédia (fr) « Château de Cherveux » → photo principale
+   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00101174 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Hilaire de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hilaire de Niort » → photo principale
+   ✓ Musée du Donjon  [Monuments et musées]  ← Monument historique PA00101283 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00101421 (base Mérimée) → photo libre de Commons
+   ✓ Château de Mursay  [Monuments et musées]  ← DATAtourisme : fiche « Château de Mursay » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise Sainte-Trinité de Coulon  [Monuments et musées]  ← Wikidata Q22952646 (à 11 m) → image
+   ✗ Gîte du Fournil (G 248) - Gîtes du Moulin  [Monuments et musées]
+   ✗ Gîte de l'Etable (G 254) - Gîtes du Moulin  [Monuments et musées]
+   ✗ Gîte de La Ferme (G 246) - Gîtes du Moulin  [Monuments et musées]
+   ✗ Ancienne église Saint-Barthélémy  [Monuments et musées]
+   ✓ La Moulinotte (n° 2930)  [Monuments et musées]  ← DATAtourisme : fiche « La Moulinotte (n° 2930) » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise Sainte-Eugénie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Eugénie de Sainte-Ouenne » → photo principale
+   ✓ Ancienne église Saint-Maurice-de-Mairé (Aiffres)  [Monuments et musées]  ← Monument historique PA00101164 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Eutrope du Cormenier (Beauvoir-sur-Niort)  [Monuments et musées]  ← Wikidata Q22952619 (à 14 m) → image
+   ✓ Château et jardin des Loges  [Nature, parcs et points de vue]  ← Catégorie Commons « La Chapelle-Bâton (Deux-Sèvres) » (fichier au nom du lieu)
+   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Béceleuf » → photo principale
+   ✓ Eglise Notre-Dame de Niort  [Monuments et musées]  ← Monument historique PA00101284 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Roch à Notre-Dame de Niort  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Roch à Notre-Dame de Niort » à 0 m (OT Niort Marais Poitevin)
+   ✓ Appart'City Confort - meublés de tourisme  [Monuments et musées]  ← DATAtourisme : fiche « Appart'City Confort - meublés de tourisme » à 0 m (OT Niort Marais Poitevin)
+   ✗ Gîte du Château (G 270)  [Monuments et musées]
+   ✓ Eglise Sainte-Catherine de Magné  [Monuments et musées]  ← Monument historique PA00101250 (base Mérimée) → photo libre de Commons
+   ✓ Eglise romane Sainte Eugène  [Monuments et musées]  ← Monument historique PA00101401 (base Mérimée) → photo libre de Commons
+   ✓ Domaine du Château des Loups - La Maison des Mariés  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - La Maison des Mariés » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise  [Monuments et musées]  ← Monument historique PA00101362 (base Mérimée) → photo libre de Commons
+   ✓ Aire de pique-nique des Montfortains  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique des Montfortains » à 0 m (CC Val de Gâtine)
+   ✓ Musée Bernard d'Agesci  [Monuments et musées]  ← Wikipédia (fr) « Musée Bernard-d'Agesci » → photo principale
+   ✓ Eglise Saint-Etienne-du-Port  [Monuments et musées]  ← Catégorie Commons « Église Saint-Étienne (Niort) »
+   ✓ Château du Coudray-Salbart  [Monuments et musées]  ← Wikipédia (fr) « Château du Coudray-Salbart » → photo principale
+   ✓ Mazette ! Le Château  [Monuments et musées]  ← DATAtourisme : fiche « Mazette ! Le Château » à 0 m (OT Niort Marais Poitevin)
+   ✗ Gîte du Moulin de la Corbelière  [Monuments et musées]
+   ✗ Gite de la Plaine des Moulins n°1 (G 202)  [Monuments et musées]
+   ✓ Château Sainte Marie (n° 9470)  [Monuments et musées]  ← DATAtourisme : fiche « Château Sainte Marie (n° 9470) » à 0 m (OT Niort Marais Poitevin)
+   ✓ Le Grand Gîte du Château Sainte Marie (G 290)  [Monuments et musées]  ← DATAtourisme : fiche « Le Grand Gîte du Château Sainte Marie (G 290) » à 0 m (OT Niort Marais Poitevin)
+   ✗ Gite de la Plaine des Moulins n°2 (G 289)  [Monuments et musées]
+   ✓ Domaine du Château des Loups - La Longère  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - La Longère » à 0 m (OT Niort Marais Poitevin)
+   ✗ Aire de Pique-Nique à l'Église  [Monuments et musées]
+   ✗ Château du Bois Rattaud  [Nature, parcs et points de vue]
+   ✓ Le moulin à vent  [Monuments et musées]  ← DATAtourisme : fiche « Le moulin à vent » à 0 m (CC Val de Gâtine)
+   ✓ Eglise XII - XIII ème siècle  [Monuments et musées]  ← DATAtourisme : fiche « Eglise XII - XIII ème siècle » à 0 m (CC Val de Gâtine)
+   ✓ Ancienne abbaye de Saint-Liguaire  [Monuments et musées]  ← DATAtourisme : fiche « Ancienne abbaye de Saint-Liguaire » à 0 m (OT Niort Marais Poitevin)
+   ✓ Ancienne chapelle priorale de Croizé  [Monuments et musées]  ← DATAtourisme : fiche « Ancienne chapelle priorale de Croizé » à 0 m (OT Niort Marais Poitevin)
+   ✗ Moulin de Raimbault  [Monuments et musées]
+   ✓ Eglise Saint-Maixent de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maixent de Souché » → photo principale
+   ✗ Grotte Notre-Dame de Lourdes à Antes  [Nature, parcs et points de vue]
+   ✓ Eglise Saint-Vincent de Sansais  [Monuments et musées]  ← Wikidata Q41802153 (à 10 m) → image
+   ✓ Chapelle Sainte-Macrine de Magné  [Monuments et musées]  ← Wikidata Q60368196 (à 1 m) → image
+   ✓ Eglise Saint-Florent de Niort  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Florent de Niort » à 0 m (OT Niort Marais Poitevin)
+   ✓ Le "Moulin du Roc", Scène nationale et cinéma à Niort  [Monuments et musées]  ← DATAtourisme : fiche « Le "Moulin du Roc", Scène nationale et cinéma à Niort » à 0 m (OT Niort Marais Poitevin)
+   ✓ Espace des Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Espace des Moulins » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise Saint-Jacques du Bourdet  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Jacques du Bourdet » à 0 m (OT Niort Marais Poitevin)
+   ✓ Moulin d'Ane  [Monuments et musées]  ← DATAtourisme : fiche « Moulin d'Ane » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise Saint-Eutrope du Vanneau  [Monuments et musées]  ← Wikidata Q38576607 (à 13 m) → image
+   ✓ Eglise Notre-Dame d'Echiré  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame d'Échiré » → photo principale
+   ✓ Église Notre-Dame-des-Neiges  [Monuments et musées]  ← DATAtourisme : fiche « Église Notre-Dame-des-Neiges » à 0 m (OT Haut Val De Sèvre)
+   ✓ Église de Sainte-Néomaye  [Monuments et musées]  ← Catégorie Commons « Maps of Sainte-Néomaye » (commune : Sainte-Néomaye)
+   ✓ Château de Vaudeleignes  [Monuments et musées]  ← DATAtourisme : fiche « Château de Vaudeleignes » à 0 m (OT Haut Val De Sèvre)
+   ✓ Eglise Saint-Maixent de Prahecq  [Monuments et musées]  ← Monument historique PA00101325 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Notre-Dame  [Monuments et musées]
+   ✗ L’Église Saint-Symphorien  [Monuments et musées]
+   ✓ Musée Espace Epona - Secrets de nos patrimoines  [Monuments et musées]  ← DATAtourisme : fiche « Musée Espace Epona - Secrets de nos patrimoines » à 0 m (OT Niort Marais Poitevin)
+   ✓ Micro - Folie - Musée numérique  [Monuments et musées]  ← DATAtourisme : fiche « Micro - Folie - Musée numérique » à 0 m (OT Niort Marais Poitevin)
+   ✓ Parc Naturel Régional du Marais poitevin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel régional du Marais poitevin » → photo principale
+   ✓ Gîte du Vieux Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Vieux Moulin » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise Saint-Médard de Germond  [Monuments et musées]  ← Wikidata Q22952660 (à 13 m) → image
+   ✓ Église Saint Pierre  [Monuments et musées]  ← Monument historique IA00043873 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre de Frontenay-Rohan-Rohan  [Monuments et musées]  ← Monument historique PA00101237 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Les Fosses  [Monuments et musées]  ← Monument historique PA00101235 (base Mérimée) → photo libre de Commons
+   ✓ La Rochenard et son château d'eau observatoire  [Monuments et musées]  ← DATAtourisme : fiche « La Rochenard et son château d'eau observatoire » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise Saint-Pierre de La Rochénard  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pierre de La Rochénard » à 0 m (OT Niort Marais Poitevin)
+   ✓ Eglise Notre-Dame de Dey (Prin-Deyrançon)  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre-Dame de Dey (Prin-Deyrançon) » à 0 m (OT Niort Marais Poitevin)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   3 req · 10.9 s · max 31.8 s · 0 délais · 1 erreurs · 0 évitées
-   commons    1 req · 0.4 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     2 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.1 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    145 req · 0.5 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     141 req · 0.5 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   pop        41 req · 0.6 s · max 3.6 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 22.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 37 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       13 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -213,6 +152,7 @@ Avancement (toutes les villes déjà passées) :
    Dijon : 85 lieux avec vraie photo (mise à jour 2026-12-15)
    Toulon : 39 lieux avec vraie photo (mise à jour 2026-12-15)
    Lille : 81 lieux avec vraie photo (mise à jour 2026-12-15)
+   Niort : 67 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
