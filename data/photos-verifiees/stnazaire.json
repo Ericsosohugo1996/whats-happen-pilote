@@ -810,6 +810,22 @@
    "lng": -2.214,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-7229bd7e-e7ce-3d81-afe1-d485da317f6d": {
+   "file": "2020 Porte Saint-Michel (Guérande) (3).jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2020_Porte_Saint-Michel_%28Gu%C3%A9rande%29_%283%29.jpg/960px-2020_Porte_Saint-Michel_%28Gu%C3%A9rande%29_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2020_Porte_Saint-Michel_(Gu%C3%A9rande)_(3).jpg",
+   "auteur": "Chris06",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "OpenStreetMap → Wikidata Q61748984 → image",
+   "wikidata": "Q61748984",
+   "d": 3.213285977245086,
+   "titre": "Porte Saint-Michel - Château-Musée de Guérande",
+   "lat": 47.32728,
+   "lng": -2.42714,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -880,9 +896,7 @@
   "dt-place-c455fd8e-f96a-3770-a172-cc8feaaedb00": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "dt-place-7229bd7e-e7ce-3d81-afe1-d485da317f6d": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
