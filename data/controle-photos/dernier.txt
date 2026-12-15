@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13514 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9785 · sans visuel 0
+TOTAL : 13536 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9807 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -68,6 +68,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Chambéry : 20 / 72 / 0  (sur 92, 22 % avec vraie photo)
   Annecy : 36 / 54 / 0  (sur 90, 40 % avec vraie photo)
   Belfort : 18 / 70 / 0  (sur 88, 20 % avec vraie photo)
+  Besançon : 31 / 56 / 0  (sur 87, 36 % avec vraie photo)
   Saint-Étienne : 26 / 61 / 0  (sur 87, 30 % avec vraie photo)
   Tarbes : 2 / 85 / 0  (sur 87, 2 % avec vraie photo)
   Cergy : 35 / 50 / 0  (sur 85, 41 % avec vraie photo)
@@ -80,7 +81,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Saint-Tropez : 2 / 74 / 0  (sur 76, 3 % avec vraie photo)
   Bastia : 0 / 72 / 0  (sur 72, 0 % avec vraie photo)
   Mende : 22 / 50 / 0  (sur 72, 31 % avec vraie photo)
-  Besançon : 31 / 34 / 0  (sur 65, 48 % avec vraie photo)
   Roanne : 10 / 55 / 0  (sur 65, 15 % avec vraie photo)
   Nîmes : 19 / 45 / 0  (sur 64, 30 % avec vraie photo)
   Le Puy-en-Velay : 26 / 37 / 0  (sur 63, 41 % avec vraie photo)

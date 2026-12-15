@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T14:21:42.463Z",
+ "genere": "2026-12-15T14:32:48.921Z",
  "ok": true,
  "total": {
-  "lieux": 13514,
+  "lieux": 13536,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9785,
+  "dessin": 9807,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -658,22 +658,27 @@
   },
   "besancon": {
    "nom": "Besançon",
-   "lieux": 65,
-   "aControler": 0,
+   "lieux": 87,
+   "aControler": 62,
    "vraiePhoto": 31,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 31,
-   "dessin": 34,
+   "dessin": 56,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 57,
+     "lieux": 65,
      "vraiePhoto": 29,
-     "dessin": 28
+     "dessin": 36
     },
     "Nature, parcs et points de vue": {
-     "lieux": 8,
+     "lieux": 16,
      "vraiePhoto": 2,
+     "dessin": 14
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 6,
+     "vraiePhoto": 0,
      "dessin": 6
     }
    }

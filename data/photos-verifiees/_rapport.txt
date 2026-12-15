@@ -1,98 +1,108 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 14:13 UTC
-Ce passage : 67 avec vraie photo / 11 sans (sur 78)
+Photos vérifiées des lieux touristiques — 2026-12-15 14:23 UTC
+Ce passage : 62 avec vraie photo / 25 sans (sur 87)
 
-Pau : 67 lieux touristiques avec vraie photo / 11 sans (sur 78)
-   · Places et lieux emblématiques : 6 avec vraie photo / 1 sans
-   · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
-   · Monuments et musées : 55 avec vraie photo / 9 sans
-   ✓ place Clémenceau  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Georges-Clemenceau (Pau) » → photo principale
-   ✓ place Reine-Marguerite  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Reine-Marguerite » → photo principale
-   ✓ place Royale  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Royale (Pau) » → photo principale
-   ✓ place Gramont  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Gramont » → photo principale
-   ✓ place d'Espagne  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97066194 → image
-   ✗ place de Verdun  [Places et lieux emblématiques]
-   ✓ place du Foirail  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Foirail (Pau) » → photo principale
-   ✓ parc Lawrence  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Lawrance » → photo principale
-   ✓ conservatoire des légumes anciens du Béarn  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Conservatoire des Légumes Anciens du Béarn » à 54 m (Tourisme Béarn - Pays Basque ADT64)
-   ✗ bois de Pau  [Nature, parcs et points de vue]
-   ✓ pont d'Assat  [Monuments et musées]  ← Wikipédia (fr) « Pont d'Assat » → photo principale
-   ✓ fontaine Alfred de Vigny  [Monuments et musées]  ← OpenStreetMap → Wikidata Q121019290 → image
-   ✓ Maison Laguilhon - Musée du Foie Gras  [Monuments et musées]  ← DATAtourisme : fiche « Maison Laguilhon - Musée du Foie Gras » à 0 m (Office de Tourisme Communautaire du Pays de Nay)
-   ✗ Château Lafitte  [Monuments et musées]
-   ✓ Château de Rousse  [Monuments et musées]  ← DATAtourisme : fiche « Château de Rousse » à 0 m (OT Pau)
-   ✓ Le Château de Coarraze  [Monuments et musées]  ← Monument historique PA00084381 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Béret  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Béret » à 0 m (Office de Tourisme Communautaire du Pays de Nay)
-   ✓ Chapelle de Piétat  [Monuments et musées]  ← Monument historique IA64000604 (base Mérimée) → photo libre de Commons
-   ✓ Cathédrale  Notre Dame de l'Assomption de Lescar  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Assomption de Lescar » → photo principale
-   ✓ Eglise Sainte-Foy  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Foy de Morlaàs » → photo principale
-   ✓ Je découvre avec "Zoé la curieuse" l'église Sainte-Foy de Morlaàs  [Monuments et musées]  ← Monument historique PA00084454 (base Mérimée) → photo libre de Commons
-   ✓ Jardins et dépendances du Château de Viven  [Monuments et musées]  ← Monument historique PA00084548 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Girons et sa charpente  [Monuments et musées]  ← Monument historique PA00084450 (base Mérimée) → photo libre de Commons
-   ✗ Château de Cuqueron  [Monuments et musées]
-   ✓ Musée national et domaine du château de Pau  [Monuments et musées]  ← Monument historique JAR0000556 (base Mérimée) → photo libre de Commons
-   ✓ Parc du Château  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Château » à 0 m (OT Pau)
-   ✓ Basse-Plante du Musée national et domaine du Château de Pau  [Monuments et musées]  ← DATAtourisme : fiche « Basse-Plante du Musée national et domaine du Château de Pau » à 0 m (OT Pau)
-   ✓ Jardins renaissance au Domaine national du Château de Pau  [Monuments et musées]  ← DATAtourisme : fiche « Jardins renaissance au Domaine national du Château de Pau » à 0 m (OT Pau)
-   ✗ Château Roquehort  [Monuments et musées]
-   ✗ Au Moulin 1771 n°5  [Monuments et musées]
-   ✗ Au Moulin 1771 n°2  [Monuments et musées]
-   ✗ Au Moulin 1771 n°3  [Monuments et musées]
-   ✓ Les remparts de la cité de Lescar  [Monuments et musées]  ← DATAtourisme : fiche « Les remparts de la cité de Lescar » à 0 m (OT Pau)
-   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Pau » → photo principale
-   ✓ Musée Bernadotte  [Monuments et musées]  ← Wikidata Q15952849 (à 5 m) → image
-   ✓ Appartement du Château  [Monuments et musées]  ← DATAtourisme : fiche « Appartement du Château » à 0 m (Gites de France - CDT64)
-   ✓ Orgue de la Cathédrale de Lescar  [Monuments et musées]  ← Monument historique PA00084433 (base Mérimée) → photo libre de Commons
-   ✓ Mosaïque de la Cathédrale de Lescar  [Monuments et musées]  ← Monument historique PA00084433 (base Mérimée) → photo libre de Commons
-   ✓ Trésor de la Cathédrale de Lescar  [Monuments et musées]  ← Monument historique PA00084433 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Jacques  [Monuments et musées]  ← Monument historique PA64000081 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA64000107 (base Mérimée) → photo libre de Commons
-   ✓ Skate Park des remparts  [Monuments et musées]  ← DATAtourisme : fiche « Skate Park des remparts » à 0 m (OT Pau)
-   ✓ Parking des remparts  [Monuments et musées]  ← DATAtourisme : fiche « Parking des remparts » à 0 m (OT Pau)
-   ✓ Aire de jeux - Remparts  [Monuments et musées]  ← DATAtourisme : fiche « Aire de jeux - Remparts » à 0 m (OT Pau)
-   ✓ Usine des Tramways - Archives et Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Usine des Tramways - Archives et Patrimoine » à 0 m (OT Pau)
-   ✓ Le Palais Beaumont - Centre de Congrès Historique de Pau Pyrénées  [Monuments et musées]  ← Wikipédia (fr) « Palais Beaumont » → photo principale
-   ✓ Musée de Lescar  [Monuments et musées]  ← Wikipédia (fr) « Diocèse de Lescar » → photo principale
-   ✓ Palais des Sports  [Monuments et musées]  ← DATAtourisme : fiche « Palais des Sports » à 0 m (OT Pau)
-   ✗ Au Moulin 1771  [Monuments et musées]
-   ✓ Chapelle Mémorial de l'Aviation  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Mémorial de l'Aviation » à 0 m (OT Pau)
-   ✓ Féérie Gourmande - Atelier et Musée des arts sucrés  [Monuments et musées]  ← DATAtourisme : fiche « Féérie Gourmande - Atelier et Musée des arts sucrés » à 0 m (Tourisme Béarn - Pays Basque ADT64)
-   ✓ Mini golf Le Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Mini golf Le Moulin » à 0 m (OT Pau)
-   ✓ SPL Le Palais Beaumont  [Monuments et musées]  ← Wikipédia (fr) « Palais Beaumont » → photo principale
-   ✓ Château de Franqueville  [Monuments et musées]  ← Wikidata Q78655322 (à 41 m) → image
-   ✓ Aire de pique nique - Château de Franqueville  [Monuments et musées]  ← DATAtourisme : fiche « Aire de jeux de Franqueville » à 0 m (OT Pau)
-   ✓ Domaine du château  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du château » à 0 m (Office de Tourisme Communautaire du Pays de Nay)
-   ✓ Moulin Saint Marty  [Monuments et musées]  ← DATAtourisme : fiche « Moulin Saint Marty » à 0 m (Syndicat du tourisme Coteaux Béarn Madiran)
-   ✓ Aire de pique-nique du belvédère  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Aire de pique-nique du belvédère » à 0 m (Syndicat du tourisme Coteaux Béarn Madiran)
-   ✓ Aire de pique-nique remparts  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique remparts » à 0 m (OT Pau)
-   ✓ WonderHost château  [Monuments et musées]  ← DATAtourisme : fiche « WonderHost château » à 0 m (OT Pau)
-   ✓ Théâtre Alexis Peyret  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Alexis Peyret » à 0 m (Syndicat du tourisme Coteaux Béarn Madiran)
-   ✓ L'Art Scène théâtre  [Monuments et musées]  ← DATAtourisme : fiche « L'Art Scène théâtre » à 0 m (OT Pau)
-   ✓ Chapelle de la Persévérance  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de la Persévérance » à 0 m (OT Pau)
-   ✓ La Cave du Palais  [Monuments et musées]  ← DATAtourisme : fiche « La Cave du Palais » à 0 m (OT Pau)
-   ✓ Chapelle de Rousse  [Monuments et musées]  ← Wikidata Q60337702 (à 9 m) → image
-   ✓ Table d'orientation du belvédère  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Table d'orientation du belvédère » à 0 m (Syndicat du tourisme Coteaux Béarn Madiran)
-   ✓ Idécycle - Location de vélos - Station Château Idron  [Monuments et musées]  ← DATAtourisme : fiche « Idécycle - Location de vélos - Station Château Idron » à 0 m (OT Pau)
-   ✓ Toilettes Eglise Saint-Martin  [Monuments et musées]  ← Monument historique PA64000107 (base Mérimée) → photo libre de Commons
-   ✗ Le Moulin bouge  [Monuments et musées]
-   ✓ Toilettes Château de Pau  [Monuments et musées]  ← DATAtourisme : fiche « Toilettes Château de Pau » à 0 m (OT Pau)
-   ✓ Le quartier historique du château de Pau  [Monuments et musées]  ← DATAtourisme : fiche « Le quartier historique du château de Pau » à 0 m (OT Pau)
-   ✓ Église Saint-Joseph  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Joseph de Pau » → photo principale
-   ✓ Théâtre de Verdure  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre de Verdure » à 0 m (OT Pau)
-   ✓ Parc Naturel Urbain des Rives du Gave  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc Naturel Urbain des Rives du Gave » à 0 m (OT Pau)
-   ✗ Eglise Saint Pierre  [Monuments et musées]
-   ✓ Eglise saint Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Sévignacq » → photo principale
-   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikidata Q38653303 (à 49 m) → image
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Wikidata Q41794151 (à 21 m) → image
+Besançon : 62 lieux touristiques avec vraie photo / 25 sans (sur 87)
+   · Places et lieux emblématiques : 6 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 7 avec vraie photo / 9 sans
+   · Monuments et musées : 49 avec vraie photo / 16 sans
+   ✓ place du Huit-Septembre  [Places et lieux emblématiques]  ← Catégorie Commons « Place du 8-Septembre (Besançon) »
+   ✓ place Pasteur  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pasteur (Besançon) » → photo principale
+   ✓ place de la Révolution  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Révolution (Besançon) » → photo principale
+   ✓ place Granvelle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Granvelle » → photo principale
+   ✓ place Victor-Hugo  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Victor-Hugo (Besançon) » → photo principale
+   ✓ place Bacchus  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Bacchus » → photo principale
+   ✓ parc Micaud  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Micaud » → photo principale
+   ✓ Clos Barbisier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Clos Barbisier » → photo principale
+   ✓ jardins de la Gare d'eau  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardins de la Gare-d'Eau » → photo principale
+   ✗ terrasses de Besançon  [Nature, parcs et points de vue]
+   ✗ bois d'Aglans  [Nature, parcs et points de vue]
+   ✗ forêt de Chailluz  [Nature, parcs et points de vue]
+   ✓ cascade du Bout du Monde  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Cascade du Bout du Monde » → photo principale
+   ✓ grotte de la Chère  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q93870985 → image
+   ✓ fontaine des Clarisses  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Clarisses » → photo principale
+   ✓ fontaine des Carmes  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Carmes (Besançon) » → photo principale
+   ✓ fontaine des eaux d'Arcier  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22247961 → image
+   ✓ fontaine de l'État-Major  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de l'État-Major » → photo principale
+   ✓ fontaine du Doubs  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Doubs » → photo principale
+   ✓ fontaine Saint-Quentin  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Saint-Quentin » → photo principale
+   ✓ fontaine des Dames  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Dames » → photo principale
+   ✓ fontaine-lavoir de Pouilley-les-Vignes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q98602774 → image
+   ✓ Musée des Beaux-Arts et d'Archéologie  [Monuments et musées]  ← Wikipédia (en) « Musée des Beaux-Arts et d'Archéologie de Besançon » → photo principale
+   ✓ Musée des Maisons Comtoises  [Monuments et musées]  ← Wikidata Q3280333 (à 22 m) → image
+   ✓ Spa & bien-être - Château de la Dame Blanche  [Monuments et musées]  ← DATAtourisme : fiche « Spa & bien-être - Château de la Dame Blanche » à 0 m (OFFICE DE TOURISME ET DES CONGRES DU GRAND BESANCON)
+   ✓ Citadelle de Besançon  [Monuments et musées]  ← Wikidata Q60370224 (à 133 m) → image
+   ✓ Musée de la Résistance et de la Déportation - Citadelle de Besançon  [Monuments et musées]  ← Wikipédia (fr) « Musée de la Résistance et de la Déportation (Besançon) » → photo principale
+   ✓ Muséum – Citadelle de Besançon  [Monuments et musées]  ← Wikidata Q2942461 (à 54 m) → image
+   ✓ Musée du Temps  [Monuments et musées]  ← Wikipédia (fr) « Musée du Temps » → photo principale
+   ✓ Gite du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Gite du Moulin » à 0 m (OFFICE DE TOURISME DU PAYS DES 7 RIVIERES)
+   ✓ Musée Courbet  [Monuments et musées]  ← Wikipédia (fr) « Musée Courbet » → photo principale
+   ✓ Compagnon  numérique musée Courbet  [Monuments et musées]  ← Monument historique MDI054 (base Mérimée) → photo libre de Commons
+   ✗ ENS - La Motte du Château  [Monuments et musées]
+   ✗ Le Château de la Loue  [Monuments et musées]
+   ✗ Le Belvédère des Buis  [Nature, parcs et points de vue]
+   ✓ Musée des Armées Lucien Roy  [Monuments et musées]  ← Wikipédia (fr) « Musée des Armées Lucien-Roy » → photo principale
+   ✓ Château de Vaire le Grand  [Monuments et musées]  ← Monument historique PA00101731 (base Mérimée) → photo libre de Commons
+   ✓ La Cathédrale Saint-Jean  [Monuments et musées]  ← Monument historique PA00101462 (base Mérimée) → photo libre de Commons
+   ✓ Fromagerie-Musée  [Monuments et musées]  ← Catégorie Commons « Trépot » (fichier au nom du lieu)
+   ✗ Les deux Scènes - le Théâtre Ledoux & Espace  [Monuments et musées]
+   ✓ Les Deux Scènes - Le Théâtre Ledoux & L'Espace  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Ledoux » → photo principale
+   ✓ Château médiéval de Montfaucon  [Monuments et musées]  ← DATAtourisme : fiche « Château médiéval de Montfaucon » à 0 m (OFFICE DE TOURISME ET DES CONGRES DU GRAND BESANCON)
+   ✗ Musée de la Vie d'Avant  [Monuments et musées]
+   ✗ Sentier karstique du Grand Bois et grotte Maëva  [Nature, parcs et points de vue]
+   ✓ Grotte d'Osselle  [Nature, parcs et points de vue]  ← Catégorie Commons « Grotte d'Osselle »
+   ✓ Musée Bost et de l'outil  [Monuments et musées]  ← Wikimedia Commons (photo à 15 m, nom vérifié)
+   ✓ Château de Cléron  [Monuments et musées]  ← Wikidata Q119306636 (à 5 m) → image
+   ✓ Chapelle Notre-Dame du Refuge  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-du-Refuge » → photo principale
+   ✓ Sous le Château  [Monuments et musées]  ← DATAtourisme : fiche « Sous le Château » à 0 m (OFFICE DE TOURISME DESTINATION LOUE LISON)
+   ✓ Le Théâtre Ledoux  [Monuments et musées]  ← Monument historique PA00101611 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Pierre de Boussières  [Monuments et musées]
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikidata Q29190338 (à 18 m) → image
+   ✓ Ermitage Franciscain de la Chapelle des Buis  [Monuments et musées]  ← Catégorie Commons « Chapelle des Buis »
+   ✓ Espace musée Sainte-Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'église Sainte-Madeleine de Besançon » → photo principale
+   ✓ Eglise Sainte Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Madeleine de Besançon » → photo principale
+   ✓ Le Palais de Justice  [Monuments et musées]  ← Wikipédia (fr) « Attentat du palais de justice de Besançon » → photo principale
+   ✓ Chapelle-conservatoire d’art sacré d’Ecole-Valentin  [Monuments et musées]  ← Wikidata Q60337692 (à 83 m) → image
+   ✗ Escape Game "Citadelle assiégée !"  [Monuments et musées]
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41750557 (à 14 m) → image
+   ✗ Réseau des Sites Majeurs de Vauban  [Monuments et musées]
+   ✗ Le Moulin de la Chevanne  [Monuments et musées]
+   ✓ La Comédie de Besançon Café Théâtre  [Monuments et musées]  ← DATAtourisme : fiche « La Comédie de Besançon Café Théâtre » à 0 m (OFFICE DE TOURISME ET DES CONGRES DU GRAND BESANCON)
+   ✗ Belvédère du Rocher d’Ully  [Nature, parcs et points de vue]
+   ✗ Musée du Tacot et des Chemins de fer départementaux  [Monuments et musées]
+   ✓ Château de Moncey  [Monuments et musées]  ← Monument historique PA00101769 (base Mérimée) → photo libre de Commons
+   ✗ Château du Saint Esprit  [Monuments et musées]
+   ✓ Maison du Fort de Fontain  [Monuments et musées]  ← DATAtourisme : fiche « Maison du Fort de Fontain » à 0 m (OFFICE DE TOURISME ET DES CONGRES DU GRAND BESANCON)
+   ✓ Fort de Bregille  [Monuments et musées]  ← Wikipédia (fr) « Mont de Brégille » → photo principale
+   ✓ Belvédère de Montfaucon  [Nature, parcs et points de vue]  ← Catégorie Commons « Montfaucon (Doubs) » (fichier au nom du lieu)
+   ✓ Château de Moncley  [Monuments et musées]  ← Wikipédia (fr) « Château de Moncley » → photo principale
+   ✓ Château de Pin  [Monuments et musées]  ← Wikipédia (fr) « Château de Pin » → photo principale
+   ✓ Château de Marnay  [Monuments et musées]  ← Wikipédia (fr) « Château de Marnay » → photo principale
+   ✓ L'Église Saint-Symphorien  [Monuments et musées]  ← Monument historique PA00102220 (base Mérimée) → photo libre de Commons
+   ✓ Le Moulin de Marnay  [Monuments et musées]  ← Wikipédia (fr) « Château de Marnay » → photo principale
+   ✗ Le Moulin de Guigot  [Monuments et musées]
+   ✗ Application web "l’aqueduc d’Arcier, patrimoine historique"  [Monuments et musées]
+   ✗ Les Fortifications de Vauban inscrites au Patrimoine Mondial de l'Unesco  [Monuments et musées]
+   ✗ Castel Saint-Denis  [Monuments et musées]
+   ✗ Eglise  [Monuments et musées]
+   ✗ Belvédère du Château  [Nature, parcs et points de vue]
+   ✗ Belvédère Notre Dame du Mont  [Nature, parcs et points de vue]
+   ✓ Château de Vregille  [Monuments et musées]  ← Wikidata Q136082978 (à 10 m) → image
+   ✗ Eglise  [Monuments et musées]
+   ✗ Sentier de la Motte du Château  [Nature, parcs et points de vue]
+   ✓ Eglise de Voray-sur-l'Ognon  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de Voray-sur-l'Ognon » à 0 m (OFFICE DE TOURISME DU PAYS DES 7 RIVIERES)
+   ✓ Eglise Cirey-Les-Bellevaux  [Monuments et musées]  ← Monument historique PA00102138 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle de Villers le Temple  [Monuments et musées]  ← Catégorie Commons « Chapelle Notre-Dame-de-l'Assomption de Villers-le-temple » (commune : Perrouse)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.7 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    129 req · 0.4 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 28.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 38 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        44 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     116 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       19 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 22.9 s · max 60.0 s · 0 délais · 2 erreurs · 4 évitées
+   commons    271 req · 0.3 s · max 5.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 35.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        42 req · 0.6 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 30 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     148 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       38 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       4 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -170,6 +180,7 @@ Avancement (toutes les villes déjà passées) :
    Mende : 63 lieux avec vraie photo (mise à jour 2026-12-15)
    Bastia : 46 lieux avec vraie photo (mise à jour 2026-12-15)
    Pau : 67 lieux avec vraie photo (mise à jour 2026-12-15)
+   Besançon : 62 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
