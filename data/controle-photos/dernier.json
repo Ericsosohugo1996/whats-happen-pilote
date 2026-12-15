@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T11:04:50.884Z",
+ "genere": "2026-12-15T11:08:54.804Z",
  "ok": true,
  "total": {
   "lieux": 13074,
@@ -475,7 +475,7 @@
   "barleduc": {
    "nom": "Bar-le-Duc",
    "lieux": 83,
-   "aControler": 41,
+   "aControler": 57,
    "vraiePhoto": 23,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 23,

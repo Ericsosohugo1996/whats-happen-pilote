@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 10:53 UTC
-Ce passage : 41 avec vraie photo / 42 sans (sur 83)
+Photos vérifiées des lieux touristiques — 2026-12-15 11:06 UTC
+Ce passage : 57 avec vraie photo / 26 sans (sur 83)
 
-Bar-le-Duc : 41 lieux touristiques avec vraie photo / 42 sans (sur 83)
+Bar-le-Duc : 57 lieux touristiques avec vraie photo / 26 sans (sur 83)
    · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 5 avec vraie photo / 4 sans
-   · Monuments et musées : 35 avec vraie photo / 38 sans
+   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
+   · Monuments et musées : 50 avec vraie photo / 23 sans
    ✓ place Exelmans  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111296793 → image
    ✓ forêt de Massonge  [Nature, parcs et points de vue]  ← Catégorie Commons « Forêt de Massonges »
    ✗ bois Saint-Martin (lasang sa Pransiya, Lorraine, Département de la Meuse)  [Nature, parcs et points de vue]
@@ -66,38 +66,37 @@ Bar-le-Duc : 41 lieux touristiques avec vraie photo / 42 sans (sur 83)
    ✗ Monument Zeppelin  [Monuments et musées]
    ✗ Le monument aux Morts  [Monuments et musées]
    ✓ Église Saint-Jean  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean de Bar-le-Duc » → photo principale
-   ✗ Église Saint-Charles  [Monuments et musées]
-   ✗ Monument des Déportés  [Monuments et musées]
-   ✗ Monument des Michaux  [Monuments et musées]
-   ✗ Chapelle de Notre-Dame des Fossés  [Monuments et musées]
-   ✗ Église Saint-Martin  [Monuments et musées]
-   ✗ Église Saint-Maurice  [Monuments et musées]
-   ✗ Église de l'Assomption  [Monuments et musées]
-   ✗ Église Saint-Martin  [Monuments et musées]
+   ✓ Église Saint-Charles  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60365701 → image
+   ✓ Monument des Déportés  [Monuments et musées]  ← DATAtourisme : fiche « Monument des Déportés » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✓ Monument des Michaux  [Monuments et musées]  ← Wikidata Q60458186 (à 9 m) → image
+   ✓ Chapelle de Notre-Dame des Fossés  [Monuments et musées]  ← Catégorie Commons « Ligny-en-Barrois » (fichier au nom du lieu)
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Saudrupt »
+   ✓ Église Saint-Maurice  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41782577 → image
+   ✓ Église de l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22969293 → image
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Neuville-sur-Ornain »
    ✗ Chapelle Saint-Jean-Baptiste  [Monuments et musées]
-   ✗ Monument Boncour  [Monuments et musées]
-   ✗ Église Saint-Gengoult  [Monuments et musées]
-   ✗ Théâtre des Bleus de Bar  [Monuments et musées]
-   ✗ Eglise Sainte-Thérèse-du-Vert-Bois de Saint-Dizier  [Nature, parcs et points de vue]
+   ✓ Monument Boncour  [Monuments et musées]  ← Catégorie Commons « Laimont » (fichier au nom du lieu)
+   ✓ Église Saint-Gengoult  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38585043 → image
+   ✓ Théâtre des Bleus de Bar  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre des Bleus de Bar » à 0 m (OFFICE DE TOURISME SUD MEUSE)
+   ✓ Eglise Sainte-Thérèse-du-Vert-Bois de Saint-Dizier  [Nature, parcs et points de vue]  ← Wikidata Q123177049 (à 45 m) → image
    ✗ Chambres d'hôtes "Le Moulin de Chamouilley"  [Monuments et musées]
    ✗ Maison-forte de Varney  [Monuments et musées]
-   ✗ Église Saint-Louvent  [Monuments et musées]
+   ✓ Église Saint-Louvent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louvent de Rembercourt-aux-Pots » → photo principale
    ✗ Monument de la bataille de la Vaux-Marie  [Monuments et musées]
-   ✗ Église de la nativité de la vierge  [Monuments et musées]
-   ✗ Château de Jean d'Heurs  [Monuments et musées]
+   ✓ Église de la nativité de la vierge  [Monuments et musées]  ← Monument historique PA00106701 (base Mérimée) → photo libre de Commons
+   ✓ Château de Jean d'Heurs  [Monuments et musées]  ← Monument historique PA00106557 (base Mérimée) → photo libre de Commons
    ✗ Les Moulins  [Monuments et musées]
    ✗ Musée du Vélo  [Monuments et musées]
-   ✗ Musée Barrois  [Monuments et musées]
+   ✓ Musée Barrois  [Monuments et musées]  ← Catégorie Commons « Musée barrois »
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   28 req · 6.9 s · max 60.0 s · 0 délais · 3 erreurs · 2 évitées
-   commons    197 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 29 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 19.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        34 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     112 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       11 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   commons    76 req · 0.3 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 4.1 s · max 10.4 s · 0 délais · 0 erreurs · 0 évitées
+   pop        14 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 11 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     38 req · 0.2 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -160,7 +159,7 @@ Avancement (toutes les villes déjà passées) :
    Hyères : 31 lieux avec vraie photo (mise à jour 2026-12-15)
    Saint-Tropez : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Tarbes : 67 lieux avec vraie photo (mise à jour 2026-12-15)
-   Bar-le-Duc : 41 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Bar-le-Duc : 57 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
