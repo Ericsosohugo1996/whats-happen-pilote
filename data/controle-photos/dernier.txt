@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12693 lieux · vraie photo 3681 (29 %, dont 339 vérifiées par le robot) · dessin 9012 · sans visuel 0
+TOTAL : 12703 lieux · vraie photo 3681 (29 %, dont 339 vérifiées par le robot) · dessin 9022 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -50,9 +50,9 @@ Par ville (vraie photo / dessin / sans visuel) :
   Draguignan : 12 / 93 / 0  (sur 105, 11 % avec vraie photo)
   Perpignan : 29 / 76 / 0  (sur 105, 28 % avec vraie photo)
   Rodez : 42 / 61 / 0  (sur 103, 41 % avec vraie photo)
+  Deauville : 28 / 73 / 0  (sur 101, 28 % avec vraie photo)
   Tulle : 12 / 87 / 0  (sur 99, 12 % avec vraie photo)
   Agen : 28 / 64 / 0  (sur 92, 30 % avec vraie photo)
-  Deauville : 28 / 63 / 0  (sur 91, 31 % avec vraie photo)
   Annemasse : 32 / 55 / 0  (sur 87, 37 % avec vraie photo)
   Lons-le-Saunier : 26 / 61 / 0  (sur 87, 30 % avec vraie photo)
   Toulon : 17 / 68 / 0  (sur 85, 20 % avec vraie photo)

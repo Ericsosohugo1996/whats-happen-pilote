@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T07:14:31.530Z",
+ "genere": "2026-12-15T07:27:13.376Z",
  "ok": true,
  "total": {
-  "lieux": 12693,
+  "lieux": 12703,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 9012,
+  "dessin": 9022,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1324,28 +1324,33 @@
   },
   "deauville": {
    "nom": "Deauville",
-   "lieux": 91,
-   "aControler": 0,
+   "lieux": 101,
+   "aControler": 60,
    "vraiePhoto": 28,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 28,
-   "dessin": 63,
+   "dessin": 73,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 84,
+     "lieux": 86,
      "vraiePhoto": 26,
-     "dessin": 58
+     "dessin": 60
     },
     "Nature, parcs et points de vue": {
-     "lieux": 6,
+     "lieux": 9,
      "vraiePhoto": 2,
-     "dessin": 4
+     "dessin": 7
     },
     "Plages et baignade": {
-     "lieux": 1,
+     "lieux": 4,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 4
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
     }
    }
   },
