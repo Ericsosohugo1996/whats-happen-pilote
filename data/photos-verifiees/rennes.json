@@ -1439,7 +1439,8 @@
   "dt-place-54b9ed2b-b099-34e0-81c3-b40fea3e0f2b": "2026-12-15",
   "dt-place-6e5d3650-7f23-3d41-a851-316a0a11f013": "2026-12-15",
   "musee-rennes-3": "2026-12-15",
-  "musee-rennes-2": "2026-12-15"
+  "musee-rennes-2": "2026-12-15",
+  "dt-place-a4bf404c-75eb-39d2-80ac-b4275744c506": "2026-12-15"
  },
  "douteux": {
   "musee-rennes-3": {
@@ -1449,9 +1450,7 @@
    "lng": -1.658
   }
  },
- "essais": {
-  "dt-place-a4bf404c-75eb-39d2-80ac-b4275744c506": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

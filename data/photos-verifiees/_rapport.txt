@@ -1,7 +1,7 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 12:05 UTC
+Photos vérifiées des lieux touristiques — 2026-12-15 12:20 UTC
 Ce passage : 86 avec vraie photo / 62 sans (sur 148)
 
-Rennes : 86 lieux touristiques avec vraie photo / 62 sans (sur 148) · 1 photo(s) en double retirée(s)
+Rennes : 86 lieux touristiques avec vraie photo / 62 sans (sur 148)
    · Nature, parcs et points de vue : 7 avec vraie photo / 2 sans
    · Places et lieux emblématiques : 45 avec vraie photo / 19 sans
    · Monuments et musées : 34 avec vraie photo / 41 sans
@@ -158,14 +158,11 @@ Rennes : 86 lieux touristiques avec vraie photo / 62 sans (sur 148) · 1 photo(s
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     208 req · 1.2 s · max 10.0 s · 5 délais · 1 erreurs · 0 évitées
-   overpass   10 req · 18.3 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    437 req · 0.3 s · max 2.6 s · 0 délais · 0 erreurs · 0 évitées
-   pop        46 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 20.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 30 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       21 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       3 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 47.6 s · max 47.6 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 6 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    9 req · 0.3 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   pop        1 req · 1.0 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     2 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -233,7 +230,7 @@ Avancement (toutes les villes déjà passées) :
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-15)
    Annecy : 54 lieux avec vraie photo (mise à jour 2026-12-15)
    Créteil : 130 lieux avec vraie photo (mise à jour 2026-12-15)
-   Rennes : 86 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Rennes : 86 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
