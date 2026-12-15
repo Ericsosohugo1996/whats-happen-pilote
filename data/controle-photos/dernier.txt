@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 14144 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10406 · sans visuel 0
+TOTAL : 14147 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10409 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -119,7 +119,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Aurillac : 15 / 27 / 0  (sur 42, 36 % avec vraie photo)
   La Roche-sur-Yon : 5 / 36 / 0  (sur 41, 12 % avec vraie photo)
   Saint-Lô : 13 / 28 / 0  (sur 41, 32 % avec vraie photo)
-  Bourges : 6 / 30 / 0  (sur 36, 17 % avec vraie photo)
+  Bourges : 6 / 33 / 0  (sur 39, 15 % avec vraie photo)
   Calais : 9 / 24 / 0  (sur 33, 27 % avec vraie photo)
   Auxerre : 5 / 27 / 0  (sur 32, 16 % avec vraie photo)
   Beauvais : 6 / 26 / 0  (sur 32, 19 % avec vraie photo)

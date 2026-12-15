@@ -1,73 +1,59 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 22:33 UTC
-Ce passage : 43 avec vraie photo / 9 sans (sur 52)
+Photos vérifiées des lieux touristiques — 2026-12-15 22:43 UTC
+Ce passage : 32 avec vraie photo / 7 sans (sur 39)
 
-Arcachon : 43 lieux touristiques avec vraie photo / 9 sans (sur 52)
-   · Plages et baignade : 8 avec vraie photo / 5 sans
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 4 avec vraie photo / 2 sans
-   · Monuments et musées : 30 avec vraie photo / 2 sans
-   ✓ plage d'Eyrac  [Plages et baignade]  ← OpenStreetMap → Wikidata Q125548791 → image
-   ✓ plage Pereire  [Plages et baignade]  ← OpenStreetMap → Wikidata Q120218283 → image
-   ✗ plage des Abatilles  [Plages et baignade]
-   ✗ plage des Arbousiers  [Plages et baignade]
-   ✓ plage de la Hume  [Plages et baignade]  ← OpenStreetMap → Wikidata Q120218997 → image
-   ✗ plage des Américains  [Plages et baignade]
-   ✓ plage du Mimbeau  [Plages et baignade]  ← Wikipédia (fr) « Mimbeau » → photo principale
-   ✓ plage de la Corniche  [Plages et baignade]  ← DATAtourisme : fiche « Plage de la Corniche » à 95 m (OT La Teste-de-Buch)
-   ✓ plage de l'océan  [Plages et baignade]  ← DATAtourisme : fiche « Plage océane de l'Horizon » à 150 m (OT Lège-Cap Ferret)
-   ✗ plage de la Torchère  [Plages et baignade]
-   ✓ plage du Truc Vert  [Plages et baignade]  ← DATAtourisme : fiche « Plage océane du Truc Vert » à 204 m (OT Lège-Cap Ferret)
-   ✗ plage de la Croix des Marins  [Plages et baignade]
-   ✓ plage du Betey  [Plages et baignade]  ← OpenStreetMap → Wikidata Q125543392 → image
-   ✓ port d'Arcachon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q34964130 → image
-   ✓ phare du Cap-Ferret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Ferret » → photo principale
-   ✗ forêt d'Arcachon  [Nature, parcs et points de vue]
-   ✓ Chapelle de la Villa Algérienne  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de la Villa Algérienne » à 0 m (OT Lège-Cap Ferret)
-   ✓ Vestiges gallo-romains  [Monuments et musées]  ← Monument historique PA00083111 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Eloi  [Monuments et musées]  ← Wikidata Q38516139 (à 81 m) → image
-   ✓ Eglise Saint Pierre-ès-Liens  [Monuments et musées]  ← Wikidata Q41764602 (à 14 m) → image
-   ✓ Phare du Cap Ferret  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Ferret » → photo principale
-   ✓ Eglise Saint-Vincent de La Teste-de-Buch  [Monuments et musées]  ← Wikidata Q41764600 (à 44 m) → image
-   ✓ Ecomusée Gardarem  [Monuments et musées]  ← DATAtourisme : fiche « Ecomusée Gardarem » à 0 m (Office de Tourisme Coeur du Bassin d'Arcachon)
-   ✓ Eglise Saint-André du Teich  [Monuments et musées]  ← Wikidata Q38418939 (à 29 m) → image
-   ✓ Eglise Saint-Gervais de Biganos  [Monuments et musées]  ← Catégorie Commons « Église Saint-Gervais de Biganos » (commune : Biganos)
-   ✓ Eglise Notre-Dame de Lanton  [Monuments et musées]  ← Wikidata Q38398454 (à 34 m) → image
-   ✓ Les villages et le patrimoine ostréicole  [Monuments et musées]  ← DATAtourisme : fiche « Les villages et le patrimoine ostréicole » à 0 m (OT Lège-Cap Ferret)
-   ✓ Eglise Notre Dame des Passes  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre Dame des Passes » à 0 m (OT Arcachon)
-   ✓ Eglise Saint Martin de Mios  [Monuments et musées]  ← Wikidata Q60388289 (à 4 m) → image
-   ✓ Site naturel des Quinconces  [Monuments et musées]  ← DATAtourisme : fiche « Site naturel des Quinconces » à 0 m (OT Andernos-les-Bains)
-   ✓ Eglise Saint Paul d'Audenge  [Monuments et musées]  ← Wikidata Q41764311 (à 43 m) → image
-   ✗ Club du Phare / Kid Nat  [Monuments et musées]
-   ✓ Eglise Saint-Ferdinand d'Arcachon  [Monuments et musées]  ← Wikidata Q38578782 (à 82 m) → image
-   ✓ Blockhaus du Phare  [Monuments et musées]  ← Wikipédia (fr) « Blockhaus du phare du Cap Ferret » → photo principale
-   ✓ Eglise réformée d'Arcachon  [Monuments et musées]  ← DATAtourisme : fiche « Eglise réformée d'Arcachon » à 0 m (OT Arcachon)
-   ✓ Basilique Notre-Dame d'Arcachon  [Monuments et musées]  ← Wikidata Q108251457 (à 38 m) → image
-   ✓ La Cabane du Phare  [Monuments et musées]  ← DATAtourisme : fiche « La Cabane du Phare » à 0 m (OT Lège-Cap Ferret)
-   ✓ Palais des Congrès d'Arcachon  [Monuments et musées]  ← Wikidata Q112127981 (à 23 m) → image
-   ✓ Jetée de la Chapelle  [Monuments et musées]  ← DATAtourisme : fiche « Jetée de la Chapelle » à 0 m (OT Arcachon)
-   ✓ Musée des anciens combattants  [Monuments et musées]  ← DATAtourisme : fiche « Musée des anciens combattants » à 0 m (Office de Tourisme Coeur du Bassin d'Arcachon)
-   ✓ Musée du combattant  [Monuments et musées]  ← DATAtourisme : fiche « Musée du combattant » à 0 m (Office de Tourisme Coeur du Bassin d'Arcachon)
-   ✓ Théâtre Olympia  [Monuments et musées]  ← Wikidata Q46699688 (à 8 m) → image
-   ✓ Galerie d'art 2 Tours en Détours  [Monuments et musées]  ← DATAtourisme : fiche « Galerie d'art 2 Tours en Détours » à 0 m (OT Andernos-les-Bains)
-   ✗ Le palais de la marée  [Monuments et musées]
-   ✓ Chapelle Saint Louis de Taussat  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint Louis de Taussat » à 0 m (Office de Tourisme Coeur du Bassin d'Arcachon)
-   ✓ Le parc du château et le chemin des lapins  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le parc du château et le chemin des lapins » à 0 m (Office de Tourisme d'Arès)
-   ✓ Racines du Belvédère  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Racines du Belvédère » à 0 m (OT Arcachon)
-   ✗ Atout Point De Vue  [Nature, parcs et points de vue]
-   ✓ Café Théâtre Le Zèbre  [Monuments et musées]  ← DATAtourisme : fiche « Café Théâtre Le Zèbre » à 0 m (OT Arcachon)
-   ✓ Eglise Saint-Vincent de Paul d'Arès  [Monuments et musées]  ← Wikidata Q41764307 (à 12 m) → image
-   ✓ Ville d'Hiver d'Arcachon  [Monuments et musées]  ← Catégorie Commons « Arcachon » (fichier au nom du lieu)
-   ✓ Dune du Pilat  [Monuments et musées]  ← Wikipédia (fr) « Dune du Pilat » → photo principale
+Bourges : 32 lieux touristiques avec vraie photo / 7 sans (sur 39)
+   · Monuments et musées : 30 avec vraie photo / 4 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 2 sans
+   ✓ fontaine Bourdaloue  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22940380 → image
+   ✓ fontaine gallo-romaine de Bourges  [Monuments et musées]  ← Catégorie Commons « Remparts gallo-romains de Bourges » (commune : Bourges)
+   ✗ fontaine de Fer  [Monuments et musées]
+   ✓ Château Charles VII  [Monuments et musées]  ← DATAtourisme : fiche « Château Charles VII » à 0 m (Tourisme & Territoires du Cher)
+   ✓ Cathédrale Saint-Etienne  [Monuments et musées]  ← DATAtourisme : fiche « Cathédrale Saint-Etienne » à 0 m (Tourisme & Territoires du Cher)
+   ✓ Crypte de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Crypte de la Cathédrale » à 0 m (Tourisme & Territoires du Cher)
+   ✓ Château de Menetou-Salon  [Monuments et musées]  ← Wikidata Q22940606 (à 8 m) → image
+   ✗ Jardin du château de Jussy  [Nature, parcs et points de vue]
+   ✓ Puits de Jouvence - Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Puits de Jouvence - Printemps de Bourges » à 0 m (GITES DE FRANCE CHER)
+   ✓ Puits de Jouvence - Palais Jacques Coeur  [Monuments et musées]  ← DATAtourisme : fiche « Puits de Jouvence - Printemps de Bourges » à 0 m (GITES DE FRANCE CHER)
+   ✓ Palais Jacques Coeur  [Monuments et musées]  ← Wikipédia (fr) « Palais Jacques-Cœur » → photo principale
+   ✗ Gîte du Château  [Monuments et musées]
+   ✓ Tout Simplement Confort  [Monuments et musées]  ← DATAtourisme : fiche « Tout Simplement Confort » à 0 m (GITES DE FRANCE CHER)
+   ✓ Musée Estève  [Monuments et musées]  ← Wikimedia Commons (photo à 35 m, nom vérifié)
+   ✓ Le Moulin de Crécy - Le Gingko  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Crécy - Le Gingko » à 0 m (OT BOURGES)
+   ✓ Le Moulin de Crécy - La Grange  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin de Crécy - La Grange » à 0 m (GITES DE FRANCE CHER)
+   ✓ Maison des Musées  [Monuments et musées]  ← DATAtourisme : fiche « Maison des Musées » à 0 m (Tourisme & Territoires du Cher)
+   ✓ Musée du Berry  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Berry » à 0 m (Tourisme & Territoires du Cher)
+   ✓ Château du Sollier  [Monuments et musées]  ← DATAtourisme : fiche « Château du Sollier » à 0 m (GITES DE FRANCE CHER)
+   ✓ Au puits de l'abbaye  [Monuments et musées]  ← DATAtourisme : fiche « Au puits de l'abbaye » à 0 m (BERRY)
+   ✓ Parc du Château de Maubranche  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Parc du Château de Maubranche » à 0 m (BERRY)
+   ✓ Galerie du Phare  [Monuments et musées]  ← DATAtourisme : fiche « Galerie du Phare » à 0 m (BERRY)
+   ✓ Galerie d'Art Laramée  [Monuments et musées]  ← DATAtourisme : fiche « Galerie d'Art Laramée » à 0 m (BERRY)
+   ✓ Château d'Eau - Château d'Art  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Eau - Château d'Art » à 0 m (Tourisme & Territoires du Cher)
+   ✓ Musée du Train et des Equipages Militaires  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Train et des Equipages Militaires » à 0 m (OT BOURGES)
+   ✓ Musée du Matériel et de la maintenance militaire  [Monuments et musées]  ← DATAtourisme : fiche « Musée du Matériel et de la maintenance militaire » à 0 m (BERRY)
+   ✓ Musée de la Fonderie  [Monuments et musées]  ← DATAtourisme : fiche « Musée de la Fonderie » à 0 m (BERRY)
+   ✓ Musée 1939 - 1945 Berrichon Souviens-Toi  [Monuments et musées]  ← DATAtourisme : fiche « Musée 1939 - 1945 Berrichon Souviens-Toi » à 0 m (BERRY)
+   ✓ Le Palais d'Auron  [Monuments et musées]  ← DATAtourisme : fiche « Le Palais d'Auron » à 0 m (BERRY)
+   ✓ Théâtre Jacques Coeur  [Monuments et musées]  ← Monument historique PA18000030 (base Mérimée) → photo libre de Commons
+   ✓ Le Théâtre Saint Bonnet  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Bonnet de Bourges » → photo principale
+   ✓ Montée de la Tour de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Montée de la Tour de la Cathédrale » à 0 m (OT BOURGES)
+   ✓ Aire de pique-nique du Château de Saint-Florent-sur-Cher  [Monuments et musées]  ← Monument historique PA00096884 (base Mérimée) → photo libre de Commons
+   ✗ Aire de Pique-Nique chemin des patureaux - La Chapelle St Ursin  [Monuments et musées]
+   ✗ Aire de Pique-Nique chemin de la grenouille - La Chapelle St Ursin  [Monuments et musées]
+   ✗ Borne de recharge pour voitures électriques - Rians - Place de l'Eglise - modulo  [Places et lieux emblématiques]
+   ✓ Borne de recharge pour voitures électriques - Bourges - Moulin Chappe - modulo  [Monuments et musées]  ← DATAtourisme : fiche « Borne de recharge pour voitures électriques - Bourges - Moulin Chappe - modulo » à 0 m (BERRY)
+   ✓ Borne de recharge pour voitures électriques - La Chapelle St Ursin - Place de la Mairie - modulo  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
+   ✗ Borne de recharge pour voitures électriques - Saint-Germain-du-Puy - Place de l'Eglise - modulo  [Places et lieux emblématiques]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   16 req · 11.6 s · max 60.0 s · 0 délais · 5 erreurs · 3 évitées
-   commons    106 req · 0.4 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 29.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 25 req · 0.6 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        27 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     82 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       5 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   21 req · 10.1 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
+   commons    82 req · 0.4 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 32.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 31 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        28 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     55 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       3 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -184,4 +170,5 @@ Avancement (toutes les villes déjà passées) :
    Dieppe : 24 lieux avec vraie photo (mise à jour 2026-12-15)
    Quimper : 22 lieux avec vraie photo (mise à jour 2026-12-15)
    Arcachon : 43 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bourges : 32 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
