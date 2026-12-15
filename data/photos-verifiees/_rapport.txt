@@ -1,93 +1,107 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 13:52 UTC
-Ce passage : 63 avec vraie photo / 9 sans (sur 72)
+Photos vérifiées des lieux touristiques — 2026-12-15 14:02 UTC
+Ce passage : 46 avec vraie photo / 26 sans (sur 72)
 
-Mende : 63 lieux touristiques avec vraie photo / 9 sans (sur 72)
-   · Nature, parcs et points de vue : 2 avec vraie photo / 2 sans
-   · Monuments et musées : 61 avec vraie photo / 6 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   ✓ étang de Barrandon  [Nature, parcs et points de vue]  ← Catégorie Commons « Étang de Barrandon »
-   ✗ forêt de Mende  [Nature, parcs et points de vue]
-   ✓ pont Notre-Dame de Mende  [Monuments et musées]  ← Wikipédia (fr) « Pont Notre-Dame (Mende) » → photo principale
-   ✓ fontaine de Soubeyran  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Soubeyran » → photo principale
-   ✓ fontaine d'Aigues-Passes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22954241 → image
-   ✓ Monument Commemoratif de Duguesclin  [Monuments et musées]  ← DATAtourisme : fiche « MONUMENT COMMEMORATIF DE DUGUESCLIN » à 0 m (48-CDT48)
-   ✓ Chapelle et Prieure de Saint-Jean-du-Bleymard  [Monuments et musées]  ← Monument historique PA00103792 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Sauveur-de-Chirac  [Monuments et musées]  ← Wikipédia (fr) « Monastère Saint-Sauveur-de-Chirac » → photo principale
-   ✓ Panorama de la Croix du Mont Mimat  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Mont Mimat » → photo principale
-   ✗ Église Romane de Sainte-Lucie  [Monuments et musées]
-   ✓ Musee de la Vie Rurale  [Monuments et musées]  ← DATAtourisme : fiche « MUSEE DE LA VIE RURALE » à 0 m (48-CDT48)
-   ✓ Musee Duguesclin  [Monuments et musées]  ← DATAtourisme : fiche « MUSEE DUGUESCLIN » à 0 m (48-CDT48)
-   ✓ Ancienne Abbaye de Sainte-Enimie  [Monuments et musées]  ← Wikipédia (fr) « Monastère de Sainte-Enimie » → photo principale
-   ✓ Ensemble Fortifie du Villard  [Monuments et musées]  ← Monument historique PA00103812 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Privat  [Monuments et musées]  ← Monument historique IA48900254 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Romain  [Monuments et musées]  ← Monument historique PA00103816 (base Mérimée) → photo libre de Commons
-   ✓ Église du Bleymard  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste du Bleymard » → photo principale
-   ✓ Chapelle de Sainte Thècle  [Monuments et musées]  ← Wikidata Q60369890 (à 8 m) → image
-   ✗ Musée des Deux Albert  [Monuments et musées]
-   ✓ Eglise Saint-Pierre de Lanuejols  [Monuments et musées]  ← Monument historique PA00103832 (base Mérimée) → photo libre de Commons
-   ✓ Chateau du Tournel  [Monuments et musées]  ← Catégorie Commons « Château du Tournel » (commune : Saint-Julien-du-Tournel)
-   ✓ Église Saint-Julien  [Monuments et musées]  ← Wikidata Q38648483 (à 31 m) → image
-   ✓ Monument à la Mémoire des Gardes Forestiers  [Monuments et musées]  ← DATAtourisme : fiche « MONUMENT À LA MÉMOIRE DES GARDES FORESTIERS » à 0 m (48-OT Mende)
-   ✓ Musée du Gévaudan  [Monuments et musées]  ← Wikipédia (fr) « Musée du Gévaudan » → photo principale
-   ✓ Stage Enfants "Mon Petit Musée" au Musée  [Monuments et musées]  ← DATAtourisme : fiche « STAGE ENFANTS "MON PETIT MUSÉE" AU MUSÉE » à 0 m (48-OT Mende)
-   ✓ Atelier "Paysage Noël-Esque" au Musée  [Monuments et musées]  ← DATAtourisme : fiche « ATELIER "PAYSAGE NOËL-ESQUE" AU MUSÉE » à 0 m (48-OT Mende)
-   ✓ Chapelle Saint Jean l'Evangeliste  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE SAINT JEAN L'EVANGELISTE » à 0 m (48-OT Gévaudan Destination)
-   ✓ Visite Guidée : Clocher de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « VISITE GUIDÉE : CLOCHER DE LA CATHÉDRALE » à 0 m (48-OT Mende)
-   ✓ Visite Guidée : Cathédrale & Clocher  [Monuments et musées]  ← DATAtourisme : fiche « VISITE GUIDÉE : CATHÉDRALE & CLOCHER » à 0 m (48-OT Mende)
-   ✓ Visite Guidée : Cathédrale & Trésor  [Monuments et musées]  ← DATAtourisme : fiche « VISITE GUIDÉE : CATHÉDRALE & TRÉSOR » à 0 m (48-OT Mende)
-   ✓ Stage Théâtre Ados (14-18 Ans)  [Monuments et musées]  ← DATAtourisme : fiche « STAGE THÉÂTRE ADOS (14-18 ANS) » à 0 m (48-OT Mont Lozere)
-   ✓ Atelier Théâtre Musical  [Monuments et musées]  ← DATAtourisme : fiche « ATELIER THÉÂTRE MUSICAL » à 0 m (Conseil Départemental)
-   ✓ Stage Théatre  [Monuments et musées]  ← DATAtourisme : fiche « STAGE THÉATRE » à 0 m (Conseil Départemental)
-   ✓ Visite du Musée du Gévaudan  [Monuments et musées]  ← DATAtourisme : fiche « VISITE DU MUSÉE DU GÉVAUDAN » à 0 m (48-OT Mont Lozere)
-   ✓ Maison Forte de Bahours  [Monuments et musées]  ← Monument historique PA00135397 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame de la Rouviere  [Monuments et musées]  ← Monument historique PA00103891 (base Mérimée) → photo libre de Commons
-   ✓ Chateau de Ressouches  [Monuments et musées]  ← Monument historique PA00103811 (base Mérimée) → photo libre de Commons
-   ✓ Pierre Branlante de Chateauneuf  [Monuments et musées]  ← DATAtourisme : fiche « PIERRE BRANLANTE DE CHATEAUNEUF » à 0 m (48-CDT48)
-   ✓ Eglise Saint-Pierre & Paul  [Monuments et musées]  ← DATAtourisme : fiche « EGLISE SAINT-PIERRE & PAUL » à 0 m (48-OT de l'Aubrac aux Gorges du Tarn)
-   ✓ Chapelle de San Chaousou  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE DE SAN CHAOUSOU » à 0 m (48-OT Mende)
-   ✓ Chateau de Montialoux  [Monuments et musées]  ← Wikipédia (fr) « Château de Montialoux » → photo principale
-   ✓ Chateau du Boy  [Monuments et musées]  ← Monument historique PA00103831 (base Mérimée) → photo libre de Commons
-   ✗ Belvédère du Single  [Nature, parcs et points de vue]
-   ✓ Eglise Notre-Dame-de-Bon-Secours  [Monuments et musées]  ← Monument historique IA48900322 (base Mérimée) → photo libre de Commons
-   ✗ Chalets de la Colagne 1/5 Personnes Confort Plus  [Monuments et musées]
-   ✗ Chapelle de Saint Jean  [Monuments et musées]
-   ✓ Centre Historique de Chateauneuf-de-Randon  [Monuments et musées]  ← Wikidata Q38569001 (à 84 m) → image
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← DATAtourisme : fiche « EGLISE SAINT-ETIENNE » à 0 m (48-CDT48)
-   ✓ Eglise Saint-Hippolyte  [Monuments et musées]  ← Monument historique IA48900314 (base Mérimée) → photo libre de Commons
-   ✓ Eglise de Laubert  [Monuments et musées]  ← Wikidata Q41772516 (à 6 m) → image
-   ✓ Panorama de Castelbouc  [Monuments et musées]  ← Wikidata Q109573705 (à 35 m) → image
-   ✓ Chateau et Village de Castelbouc  [Monuments et musées]  ← Wikimedia Commons (photo à 1 m, nom vérifié)
-   ✓ Panorama de Sainte Énimie  [Monuments et musées]  ← Catégorie Commons « Sainte-Enimie » (commune : Gorges du Tarn Causses)
-   ✓ Chapelle Saint-Géniès  [Monuments et musées]  ← DATAtourisme : fiche « CHAPELLE SAINT-GÉNIÈS » à 0 m (Conseil Départemental)
-   ✓ Eglise de Gabrias  [Monuments et musées]  ← Wikidata Q38383188 (à 3 m) → image
-   ✓ Eglise Saint-Julien  [Monuments et musées]  ← Monument historique PA00103929 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint-Privat  [Monuments et musées]
-   ✓ Chateau du Tournel  [Monuments et musées]  ← Catégorie Commons « Château du Tournel » (commune : Saint-Julien-du-Tournel)
-   ✗ Commanderie des Templiers  [Monuments et musées]
-   ✓ La Chapelle de Brugers  [Monuments et musées]  ← DATAtourisme : fiche « LA CHAPELLE DE BRUGERS » à 0 m (48-OT Gévaudan Destination)
-   ✓ Ancienne Eglise de Saint-Bonnet  [Monuments et musées]  ← Wikimedia Commons (photo à 34 m, nom vérifié)
-   ✓ Eglise Saint-Frezal  [Monuments et musées]  ← Monument historique PA48000009 (base Mérimée) → photo libre de Commons
-   ✗ Ancienne Place Forte de Grezes  [Places et lieux emblématiques]
-   ✓ Eglise Saint-Pierre d'Allenc  [Monuments et musées]  ← Monument historique PA00103782 (base Mérimée) → photo libre de Commons
-   ✓ Eglise d'Arzenc de Randon  [Monuments et musées]  ← Wikipédia (fr) « Arzenc-de-Randon » → photo principale
-   ✓ Église Saint Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38632872 (à 9 m) → image
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA48000025 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Gervais-et-Saint-Protais  [Monuments et musées]  ← DATAtourisme : fiche « ÉGLISE SAINT-GERVAIS-ET-SAINT-PROTAIS » à 0 m (48-CDT48)
-   ✓ Eglise Saint-Privat de Brenoux  [Monuments et musées]  ← Monument historique IA48000411 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Privat  [Monuments et musées]  ← DATAtourisme : fiche « EGLISE SAINT-PRIVAT » à 0 m (48-OT de l'Aubrac aux Gorges du Tarn)
-   ✓ Truc de Fortunio  [Monuments et musées]  ← DATAtourisme : fiche « TRUC DE FORTUNIO » à 0 m (48-OTI Coeur Margeride)
-   ✓ Truc de Fortunio  [Monuments et musées]  ← Wikipédia (fr) « Truc de Fortunio » → photo principale
+Bastia : 46 lieux touristiques avec vraie photo / 26 sans (sur 72)
+   · Plages et baignade : 0 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 41 avec vraie photo / 24 sans
+   ✗ Banda Bianca  [Plages et baignade]
+   ✓ place Saint-Nicolas  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Nicolas (Bastia) » → photo principale
+   ✓ port de Bastia  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q34953565 → image
+   ✓ Vieux port de Bastia  [Places et lieux emblématiques]  ← Catégorie Commons « Old Port of Bastia »
+   ✗ jardin Flach  [Nature, parcs et points de vue]
+   ✓ fontaine du Cheval Rouge  [Monuments et musées]  ← Catégorie Commons « Fontaine du Cheval-Rouge (Bastia) »
+   ✓ Musée d'ethnographie de Bastia  [Monuments et musées]  ← OpenStreetMap → Wikidata Q23595341 → image
+   ✓ Palais des Gouverneurs  [Monuments et musées]  ← Wikipédia (fr) « Palais des Gouverneurs (Bastia) » → photo principale
+   ✓ Palais de Justice  [Monuments et musées]  ← Monument historique PA00099163 (base Mérimée) → photo libre de Commons
+   ✗ Château Cagninacci  [Monuments et musées]
+   ✓ Casabianca  [Monuments et musées]  ← Wikipédia (fr) « Casabianca (Q183) » → photo principale
+   ✗ Théâtre Municipal  [Monuments et musées]
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00099160 (base Mérimée) → photo libre de Commons
+   ✓ Pro-cathédrale Sainte-Marie de Bastia  [Monuments et musées]  ← Monument historique PA00099162 (base Mérimée) → photo libre de Commons
+   ✓ Notre-Dame de Lourdes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60385366 → image
+   ✓ Église Saint-Roch  [Monuments et musées]  ← Monument historique PA2B000007 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle de l'Annonciade  [Monuments et musées]  ← OpenStreetMap → Wikidata Q113272688 → image
+   ✓ Église de la Conception  [Monuments et musées]  ← Wikipédia (fr) « Église de la Conception de Bastia » → photo principale
+   ✓ Vieux-Port de Bastia  [Places et lieux emblématiques]  ← Catégorie Commons « Old Port of Bastia »
+   ✓ Église Saint-Charles  [Monuments et musées]  ← Monument historique PA2B000006 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Antoine  [Monuments et musées]  ← OpenStreetMap → Wikidata Q113272722 → image
+   ✓ Église Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q106715328 → image
+   ✓ Église Sainte-Félicité Sainte-Lucie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38518576 → image
+   ✓ Chapelle Saint Pancrace  [Monuments et musées]  ← OpenStreetMap → Wikidata Q61776795 → image
+   ✓ Chapelle Notre-Dame de Monserato  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame de Monserratu » → photo principale
+   ✓ Église Saint-Étienne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22968826 → image
+   ✗ Église Sainte-Dévote  [Monuments et musées]
+   ✓ Chapelle Sant'Antone  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60365017 → image
+   ✓ Centre paroissial Notre-Dame des Victoires  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22996390 → image
+   ✓ Menhir U Nativu  [Monuments et musées]  ← OpenStreetMap → Wikidata Q55441104 → image
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q106613300 → image
+   ✓ Tour Génoise d'Erbalunga  [Monuments et musées]  ← Monument historique PA00135319 (base Mérimée) → photo libre de Commons
+   ✓ Tour de Miomo  [Monuments et musées]  ← Monument historique PA00099244 (base Mérimée) → photo libre de Commons
+   ✗ Église Saint-Théophile  [Monuments et musées]
+   ✓ Jardin Romieu  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q56560172 → image
+   ✓ Église de l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60384082 → image
+   ✗ Villa Lota  [Monuments et musées]
+   ✓ Église Saint-Marcel  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41754347 → image
+   ✗ Casa di è Scenze  [Monuments et musées]
+   ✗ Église de l'Annonciation  [Monuments et musées]
+   ✓ Chapelle Saint-Jean  [Monuments et musées]  ← Monument historique PA00099160 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22949957 → image
+   ✓ Chapelle Santa-Maria-Assunta  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22950139 → image
+   ✓ Chapelle Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00099160 (base Mérimée) → photo libre de Commons
+   ✗ Glacère Nivera Nova  [Monuments et musées]
+   ✗ Couvent San Bartulumeu  [Monuments et musées]
+   ✓ Église Saint-Côme et Saint-Damien  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41754384 → image
+   ✗ Le Petit Theatre de l'Opera  [Monuments et musées]
+   ✗ Église Saint-Érasme  [Monuments et musées]
+   ✓ Église paroissiale Santa Maria Assunta  [Monuments et musées]  ← Monument historique PA2B000026 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-André  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38413868 → image
+   ✓ Chapelle San-Quilico  [Monuments et musées]  ← Monument historique PA00099233 (base Mérimée) → photo libre de Commons
+   ✗ Église Santa Lucia  [Monuments et musées]
+   ✓ Teatru Sant’Anghjuli  [Monuments et musées]  ← Catégorie Commons « Buildings in Bastia » (fichier au nom du lieu)
+   ✗ Théâtre de plein air  [Monuments et musées]
+   ✓ Tour de Farinole  [Monuments et musées]  ← Monument historique PA00125391 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Césaire  [Monuments et musées]  ← Monument historique IA2B001467 (base Mérimée) → photo libre de Commons
+   ✗ Écomusée du Fortin  [Monuments et musées]
+   ✓ Monument de Napoléon 1er  [Monuments et musées]  ← Wikipédia (fr) « Statue de Napoleon Ier (Bastia) » → photo principale
+   ✗ Musée  [Monuments et musées]
+   ✗ Galerie d'art Noir et Blanc  [Monuments et musées]
+   ✗ Centre Culturel Una Volta  [Monuments et musées]
+   ✗ Atelier Dixbis  [Monuments et musées]
+   ✗ L'Arsenale  [Monuments et musées]
+   ✗ Tour de guet  [Monuments et musées]
+   ✗ Tour de la Vetrice  [Monuments et musées]
+   ✓ Théâtre de Verdure d'Erbalunga  [Monuments et musées]  ← Wikimedia Commons (photo à 37 m, nom vérifié)
+   ✓ Ancien couvent  [Monuments et musées]  ← Wikidata Q56189832 (à 18 m) → image
+   ✗ Tour  [Monuments et musées]
+   ✓ Monastère des Bénédictines d'Erbalonga  [Monuments et musées]  ← Wikidata Q38369304 (à 9 m) → image
+   ✗ Bocca di Santa Maria  [Monuments et musées]
+   ✗ Château de Biguglia  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Casa di è Scenze (OpenStreetMap seulement, 42.678805,9.439993)
+     ? Le Petit Theatre de l'Opera (OpenStreetMap seulement, 42.703465,9.450314)
+     ? Théâtre de plein air (OpenStreetMap seulement, 42.693633,9.451537)
+     ? Écomusée du Fortin (OpenStreetMap seulement, 42.641388,9.45126)
+     ? Musée (OpenStreetMap seulement, 42.739762,9.360652)
+     ? Galerie d'art Noir et Blanc (OpenStreetMap seulement, 42.6976,9.450585)
+     ? Centre Culturel Una Volta (OpenStreetMap seulement, 42.697591,9.448123)
+     ? Atelier Dixbis (OpenStreetMap seulement, 42.694712,9.448273)
+     ? L'Arsenale (OpenStreetMap seulement, 42.693082,9.450556)
+     ? Tour de guet (OpenStreetMap seulement, 42.693033,9.452992)
+     ? Tour de la Vetrice (OpenStreetMap seulement, 42.694552,9.429211)
+     ? Tour (OpenStreetMap seulement, 42.77948,9.459092)
+     ? Bocca di Santa Maria (OpenStreetMap seulement, 42.778118,9.415148)
+     ? Château de Biguglia (OpenStreetMap seulement, 42.626644,9.418327)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 23.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    124 req · 0.4 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 35.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        36 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 28 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     121 req · 0.1 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       12 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.7 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   commons    235 req · 0.2 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
+   pop        31 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 16.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     97 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       10 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -163,6 +177,7 @@ Avancement (toutes les villes déjà passées) :
    Carcassonne : 68 lieux avec vraie photo (mise à jour 2026-12-15)
    Orléans : 89 lieux avec vraie photo (mise à jour 2026-12-15)
    Mende : 63 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bastia : 46 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
