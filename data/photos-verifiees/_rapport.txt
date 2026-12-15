@@ -1,68 +1,82 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 18:29 UTC
-Ce passage : 38 avec vraie photo / 11 sans (sur 49)
+Photos vérifiées des lieux touristiques — 2026-12-15 18:38 UTC
+Ce passage : 19 avec vraie photo / 42 sans (sur 61)
 
-Châteauroux : 38 lieux touristiques avec vraie photo / 11 sans (sur 49) · 2 photo(s) en double retirée(s)
-   · Monuments et musées : 35 avec vraie photo / 11 sans
-   · Nature, parcs et points de vue : 3 avec vraie photo / 0 sans
-   ✗ vestiges du Pont-Perrin  [Monuments et musées]
-   ✓ ChâteauKids  [Monuments et musées]  ← DATAtourisme : fiche « ChâteauKids » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Musée et site historique de l'abbaye Notre-Dame de Déols  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame de Déols » → photo principale
-   ✓ Forêt domaniale de Châteauroux  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Forêt domaniale de Châteauroux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✗ Kyriad Châteauroux Saint-Maur  [Monuments et musées]
-   ✓ Le Comptoir Local® de Châteauroux  [Monuments et musées]  ← DATAtourisme : fiche « Le Comptoir Local® de Châteauroux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Visites guidées de Châteauroux  [Monuments et musées]  ← DATAtourisme : fiche « Visites guidées de Châteauroux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Promenade dans le Vieux Châteauroux  [Monuments et musées]  ← DATAtourisme : fiche « Promenade dans le Vieux Châteauroux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ La Maison de l'Abbaye  [Monuments et musées]  ← DATAtourisme : fiche « La Maison de l'Abbaye » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Les Rives du Château  [Monuments et musées]  ← DATAtourisme : fiche « Les Rives du Château » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Les Jardins du Château  [Monuments et musées]  ← DATAtourisme : fiche « Les Jardins du Château » à 0 m (BERRY)
-   ✓ Château Tour  [Monuments et musées]  ← DATAtourisme : fiche « Château Tour » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Les Jardins du Palais  [Monuments et musées]  ← DATAtourisme : fiche « Les Jardins du Palais » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Gîte du Château du Magnet  [Monuments et musées]  ← Wikipédia (fr) « Château du Magnet » → photo principale
-   ✓ Le Palais Des Marins  [Monuments et musées]  ← DATAtourisme : fiche « Le Palais Des Marins » à 0 m (BERRY)
-   ✗ Gîte du Domaine du Château de la Brosse  [Monuments et musées]
-   ✓ Musée Bertrand et son jardin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Hôtel du maréchal Bertrand » → photo principale
-   ✓ Église Saint-André  [Monuments et musées]  ← Monument historique PA36000024 (base Mérimée) → photo libre de Commons
-   ✗ Le Manoir des Fauves  [Monuments et musées]
-   ✓ Clocher de l'Abbaye Notre-Dame  [Monuments et musées]  ← DATAtourisme : fiche « Clocher de l'Abbaye Notre-Dame » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Eglise Saint-Saturnin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Saturnin de Vouillon » (commune : Vouillon)
-   ✗ CGR Cinémas Châteauroux  [Monuments et musées]
-   ✓ Eglise romane Saint-Laurent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent de Neuvy-Pailloux » → photo principale
-   ✓ Église Notre-Dame  [Monuments et musées]  ← Monument historique PA36000023 (base Mérimée) → photo libre de Commons
-   ✓ Equinoxe Scène nationale de Châteauroux  [Monuments et musées]  ← DATAtourisme : fiche « Equinoxe Scène nationale de Châteauroux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✗ River lanes Châteauroux  [Monuments et musées]
-   ✗ Musée du cuir et du parchemin  [Monuments et musées]
-   ✓ Aéroport Marcel Dassault - Châteauroux Centre  [Monuments et musées]  ← DATAtourisme : fiche « Aéroport Marcel Dassault - Châteauroux Centre » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Canoë kayak club de Châteauroux  [Monuments et musées]  ← DATAtourisme : fiche « Canoë kayak club de Châteauroux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Wikidata Q38568470 (à 3 m) → image
-   ✗ Eglise Notre-Dame  [Monuments et musées]
-   ✓ Eglise Sainte-Fauste  [Monuments et musées]  ← Wikidata Q38513059 (à 3 m) → image
-   ✗ Eglise Notre-Dame  [Monuments et musées]
-   ✓ 52ème Stage - Festival International de Châteauroux - DARC  [Monuments et musées]  ← DATAtourisme : fiche « 52ème Stage - Festival International de Châteauroux - DARC » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Aéroclub de Châteauroux  [Monuments et musées]  ← DATAtourisme : fiche « Aéroclub de Châteauroux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Musée militaire de La Martinerie  [Monuments et musées]  ← DATAtourisme : fiche « Musée militaire de La Martinerie » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Pêche à l'étang du Moulin Sault  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Pêche à l'étang du Moulin Sault » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Le Manoir de l'Illusion et du Mystérieux  [Monuments et musées]  ← DATAtourisme : fiche « Le Manoir de l'Illusion et du Mystérieux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Activités du Moulin de Vilaine, Accueil de groupes, séminaires  [Monuments et musées]  ← DATAtourisme : fiche « Activités du Moulin de Vilaine, Accueil de groupes, séminaires » à 0 m (BERRY)
-   ✓ École des Beaux-Arts de Châteauroux Métropole  [Monuments et musées]  ← DATAtourisme : fiche « École des Beaux-Arts de Châteauroux Métropole » à 0 m (OT Châteauroux Berry Tourisme)
-   ✗ Village By CA Châteauroux  [Monuments et musées]
-   ✓ Salle de La Chapelle Saint-Denis  [Monuments et musées]  ← DATAtourisme : fiche « Salle de La Chapelle Saint-Denis » à 0 m (BERRY)
-   ✗ Château Le Plessis Le Sequoia  [Monuments et musées]
-   ✓ Porte de Champagne  [Monuments et musées]  ← Wikidata Q22940971 (à 18 m) → image
-   ✓ Location de kayaks au moulin de Vilaine  [Monuments et musées]  ← DATAtourisme : fiche « Location de kayaks au moulin de Vilaine » à 0 m (BERRY)
-   ✓ Monky Châteauroux  [Monuments et musées]  ← DATAtourisme : fiche « Monky Châteauroux » à 0 m (OT Châteauroux Berry Tourisme)
-   ✓ Cool Raoul  - Votre conciergerie à Châteauroux  [Monuments et musées]  ← DATAtourisme : fiche « Cool Raoul  - Votre conciergerie à Châteauroux » à 0 m (BERRY)
-   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00097263 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Martin d'Arthon  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin d'Arthon » → photo principale
+Saint-Brieuc : 19 lieux touristiques avec vraie photo / 42 sans (sur 61)
+   · Plages et baignade : 1 avec vraie photo / 0 sans
+   · Places et lieux emblématiques : 2 avec vraie photo / 2 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
+   · Monuments et musées : 14 avec vraie photo / 40 sans
+   ✓ plage des Rosaires  [Plages et baignade]  ← Wikimedia Commons (photo à 111 m, nom vérifié)
+   ✗ place du Général-de-Gaulle  [Places et lieux emblématiques]
+   ✓ place Du Guesclin  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Du Guesclin » → photo principale
+   ✗ place François-Mitterrand  [Places et lieux emblématiques]
+   ✓ place de la Cité  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Cité (Saint-Brieuc) » → photo principale
+   ✓ phare de la Pointe-à-l'Aigle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare de la Pointe-à-l'Aigle » → photo principale
+   ✓ villa Rohannec'h  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Villa Rohannec'h » → photo principale
+   ✓ viaduc de Souzain  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3556620 → image
+   ✗ boulevards Waldeck-Rousseau, La Chalotais, Sévigné et Harel de la Noë  [Monuments et musées]
+   ✗ viaduc de Gouédic  [Monuments et musées]
+   ✓ pont des Courses  [Monuments et musées]  ← Wikipédia (fr) « Pont des Courses » → photo principale
+   ✓ pont de la Cage  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Cage » → photo principale
+   ✓ viaduc du Parfond du Gouët  [Monuments et musées]  ← Catégorie Commons « Viaduc du Parfond du Gouët »
+   ✓ fontaine Saint-Brieuc  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22925332 → image
+   ✗ Fontaine  [Monuments et musées]
+   ✓ Château de Quintin  [Monuments et musées]  ← Monument historique PA00089554 (base Mérimée) → photo libre de Commons
+   ✓ Cathédrale Saint-Étienne  [Monuments et musées]  ← Monument historique PA00089582 (base Mérimée) → photo libre de Commons
+   ✗ Chapelle de la Maison Saint-Yves  [Monuments et musées]
+   ✓ Musée Mathurin Méheut  [Monuments et musées]  ← Wikipédia (fr) « Musée Mathurin-Méheut » → photo principale
+   ✓ Chapelle Notre-Dame-du-Tertre  [Monuments et musées]  ← Monument historique PA00089061 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle de Kérégal  [Monuments et musées]  ← Wikidata Q60347034 (à 4 m) → image
+   ✓ La basilique Notre-Dame-de-Délivrance  [Monuments et musées]  ← Wikidata Q29144869 (à 43 m) → image
+   ✗ Théâtre - Réunion d'urgence  [Monuments et musées]
+   ✗ Théâtre - L'invitation  [Monuments et musées]
+   ✗ Théâtre - Les grands enfants  [Monuments et musées]
+   ✗ Théâtre - Echauffement climatique  [Monuments et musées]
+   ✓ Chapelle Notre-Dame de Pitié  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Notre-Dame-de-Pitié de Boqueho » → photo principale
+   ✓ Murder Party au Château de Quintin  [Monuments et musées]  ← Monument historique PA00089554 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre - Jo et Jo  [Monuments et musées]
+   ✗ Théâtre - Toodoo - Théâtre d'Objets, Danse et Musique  [Monuments et musées]
+   ✗ Théâtre - L'Avenir des Reflets  [Monuments et musées]
+   ✗ Théâtre -Le Roi Lear  [Monuments et musées]
+   ✗ Théâtre - Affaires Familiales  [Monuments et musées]
+   ✗ Théâtre - Mystères  [Monuments et musées]
+   ✗ Théâtre - Entre Parenthèses  [Monuments et musées]
+   ✗ Théâtre - Merci d'Être Venu, C'est Courageux  [Monuments et musées]
+   ✗ Théâtre - La Fondation du Rien  [Monuments et musées]
+   ✗ Manoir La Ville Durand  [Monuments et musées]
+   ✗ Appartement l'Epervier, Manoir La Ville Durand  [Monuments et musées]
+   ✗ Appartement Raiponce, Manoir La Ville Durand  [Monuments et musées]
+   ✗ Exposition photos : "Vestiges du temps"  [Monuments et musées]
+   ✗ Théâtre - Mon Père avait Trois Vaches  [Monuments et musées]
+   ✗ Manoir Le Quatre Saisons  [Monuments et musées]
+   ✗ Galerie d'art Athéna  [Monuments et musées]
+   ✗ Lyncéus Festival, théatre en plein air 2027  [Monuments et musées]
+   ✗ Théâtre/Comédie : "Retour vers la rupture"  [Monuments et musées]
+   ✗ Théâtre/Comédie : La faute a pas de chance  [Monuments et musées]
+   ✗ Théâtre/Comédie : 20 ans après  [Monuments et musées]
+   ✗ Stage de théâtre pour comédiens amateurs par Paule Vernin – Le Grand Appétit  [Monuments et musées]
+   ✗ Chapelle de Seigneaux ou Notre-Dame de la Clarté  [Monuments et musées]
+   ✓ Atelier du Patrimoine Maritime  [Monuments et musées]  ← Wikimedia Commons (photo à 41 m, nom vérifié)
+   ✗ Théatre "Le Café corsé"  [Monuments et musées]
+   ✗ Chapelle Saint-Antoine  [Monuments et musées]
+   ✗ Chapelle de la Trinité  [Monuments et musées]
+   ✗ Les grottes marines d'Etables-sur-Mer  [Monuments et musées]
+   ✗ Théatre "Le Café corsé"  [Monuments et musées]
+   ✗ Théatre "Le Café corsé"  [Monuments et musées]
+   ✗ Théatre "Le Café corsé"  [Monuments et musées]
+   ✗ Chapelle de Pabu  [Monuments et musées]
+   ✗ Fortissimo Aventures  [Monuments et musées]
+   ✗ Chapelle Notre-Dame des Vertus  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.6 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    114 req · 0.4 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 35 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   datatourisme-liste 1 req · 18.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        25 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     74 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       6 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 60.0 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    324 req · 0.2 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 34.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     96 req · 0.2 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   pop        36 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 29 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       10 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -159,5 +173,6 @@ Avancement (toutes les villes déjà passées) :
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-15)
    Verdun : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Châteauroux : 38 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Brieuc : 19 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
