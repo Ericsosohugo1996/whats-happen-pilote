@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12888 lieux · vraie photo 3729 (29 %, dont 558 vérifiées par le robot) · dessin 9159 · sans visuel 0
+TOTAL : 12915 lieux · vraie photo 3729 (29 %, dont 558 vérifiées par le robot) · dessin 9186 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -49,6 +49,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Angoulême : 31 / 81 / 0  (sur 112, 28 % avec vraie photo)
   Tours : 33 / 79 / 0  (sur 112, 29 % avec vraie photo)
   Ramatuelle : 31 / 76 / 0  (sur 107, 29 % avec vraie photo)
+  Dijon : 38 / 67 / 0  (sur 105, 36 % avec vraie photo)
   Draguignan : 12 / 93 / 0  (sur 105, 11 % avec vraie photo)
   Perpignan : 29 / 76 / 0  (sur 105, 28 % avec vraie photo)
   Rodez : 42 / 61 / 0  (sur 103, 41 % avec vraie photo)
@@ -62,7 +63,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Saint-Étienne : 26 / 56 / 0  (sur 82, 32 % avec vraie photo)
   Belfort : 18 / 63 / 0  (sur 81, 22 % avec vraie photo)
   Hyères : 8 / 73 / 0  (sur 81, 10 % avec vraie photo)
-  Dijon : 38 / 40 / 0  (sur 78, 49 % avec vraie photo)
   Tarbes : 2 / 76 / 0  (sur 78, 3 % avec vraie photo)
   Bar-le-Duc : 23 / 54 / 0  (sur 77, 30 % avec vraie photo)
   Cergy : 35 / 41 / 0  (sur 76, 46 % avec vraie photo)

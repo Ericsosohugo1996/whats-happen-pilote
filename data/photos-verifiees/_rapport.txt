@@ -1,114 +1,126 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 08:21 UTC
-Ce passage : 51 avec vraie photo / 41 sans (sur 92)
+Photos vérifiées des lieux touristiques — 2026-12-15 08:34 UTC
+Ce passage : 85 avec vraie photo / 20 sans (sur 105)
 
-Chambéry : 51 lieux touristiques avec vraie photo / 41 sans (sur 92)
-   · Plages et baignade : 1 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 10 avec vraie photo / 8 sans
-   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
-   · Monuments et musées : 39 avec vraie photo / 32 sans
-   ✓ Saint Alban Plage  [Plages et baignade]  ← Catégorie Commons « Buildings in Saint-Alban-de-Montbel » (commune : Saint-Alban-de-Montbel)
-   ✓ lac Noir  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac Noir (mont Granier) » → photo principale
-   ✓ lac d'Aiguebelette  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac d'Aiguebelette » → photo principale
-   ✓ lac de Saint-André  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Saint-André » → photo principale
-   ✓ lac de la Thuile  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de la Thuile » → photo principale
-   ✓ place Saint-Léger  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Léger » → photo principale
-   ✓ Grande cascade de la Doria  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q138137836 → image
-   ✓ cascade du haut de la Doria  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q138138511 → image
-   ✗ Trou de la Doria  [Nature, parcs et points de vue]
-   ✓ pont des Barotiers  [Monuments et musées]  ← OpenStreetMap → Wikidata Q122901588 → image
-   ✓ fontaine des deux Bourneaux  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22968425 → image
-   ✓ fontaine des Marmoussets  [Monuments et musées]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
-   ✓ fontaine des éléphants  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Éléphants » → photo principale
-   ✓ fontaine de la Rotonde de l'Imprimerie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q36789921 → image
-   ✓ Château des Comtes de Challes  [Monuments et musées]  ← Wikipédia (fr) « Château des Comtes de Challes » → photo principale
-   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Chambéry » → photo principale
-   ✗ Domaine du Château de Mérande  [Monuments et musées]
-   ✗ Domaine Château de la Violette  [Monuments et musées]
-   ✓ Musée de la vigne et du vin de Savoie  [Monuments et musées]  ← Catégorie Commons « Montmélian » (fichier au nom du lieu)
-   ✗ Salle d'animation du Musée de la vigne et du vin de Savoie  [Monuments et musées]
-   ✗ Croisière Promenade Patrimoine - Abbaye Hautecombe  [Monuments et musées]
-   ✗ Promenade confort : Coteaux viticoles  [Monuments et musées]
-   ✗ EARL du Château  [Monuments et musées]
-   ✗ Musée du château  [Monuments et musées]
-   ✓ Fort  Barraux  [Monuments et musées]  ← Wikimedia Commons (photo à 38 m, nom vérifié)
-   ✗ Le Théâtre 40  [Monuments et musées]
-   ✗ Parcours d'orientation de la Grotte du Loup  [Nature, parcs et points de vue]
-   ✗ Route touristique "Panoramas & Paysages"  [Monuments et musées]
-   ✓ Eglise St Jean Baptiste  [Monuments et musées]  ← Wikidata Q38628711 (à 6 m) → image
-   ✓ Eglise classée de Yenne  [Monuments et musées]  ← Monument historique PA00118316 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-François  [Monuments et musées]  ← Wikidata Q38582609 (à 1 m) → image
-   ✗ Musée du Vigneron  [Monuments et musées]
-   ✗ Salle Notre-Dame, cinéma et théâtre  [Monuments et musées]
-   ✓ Les Vergers de Chateauneuf  [Monuments et musées]  ← Catégorie Commons « Nature of Châteauneuf (Savoie) » (fichier au nom du lieu)
-   ✓ Église Notre Dame  [Monuments et musées]  ← Monument historique PA00118231 (base Mérimée) → photo libre de Commons
-   ✓ L'église des Marches  [Monuments et musées]  ← Wikidata Q41795810 (à 40 m) → image
-   ✓ Théâtre du Casino Grand Cercle  [Monuments et musées]  ← Wikipédia (fr) « Casino Grand-Cercle » → photo principale
-   ✓ Vestiges du Fort de Montmélian  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
-   ✗ Le château du Menuet  [Monuments et musées]
-   ✗ Abbaye de La Rochette  [Monuments et musées]
-   ✓ Théâtre Charles Dullin  [Monuments et musées]  ← Monument historique PA00118243 (base Mérimée) → photo libre de Commons
-   ✓ Théâtre Charles Dullin  [Monuments et musées]  ← Monument historique PA00118243 (base Mérimée) → photo libre de Commons
-   ✗ Le château et les thermes de la Bauche  [Monuments et musées]
-   ✓ L'Eglise des Carmes  [Monuments et musées]  ← Monument historique PA00118288 (base Mérimée) → photo libre de Commons
-   ✓ Musée Saint-Jean  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean-Baptiste de La Rochette » (commune : La Rochette (Savoie))
-   ✗ Arboretum et verger conservatoire du château de Chaffardon  [Monuments et musées]
-   ✗ Circuit voiture ou moto Les Belvédères  [Monuments et musées]
-   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent du Bourget-du-Lac » → photo principale
-   ✗ Le château d'Entremont, dit de Montbel ou des Teppaz  [Monuments et musées]
-   ✓ Musée de la Machine à Bois et de l'Outillage à Main  [Nature, parcs et points de vue]  ← Wikidata Q106854845 (à 136 m) → image
-   ✗ Stéphane Verdet - Guide du Patrimoine Savoie Mont Blanc  [Nature, parcs et points de vue]
-   ✗ Musée de l'ours des cavernes  [Monuments et musées]
-   ✓ Parc de Buisson Rond et Château de Boigne  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Boigne » → photo principale
-   ✓ Eglise de Bourdeau  [Monuments et musées]  ← Wikidata Q41795763 (à 0 m) → image
-   ✗ Eglise Saint-Pierre  [Monuments et musées]
-   ✓ Eglise de St Jean de Chevelu  [Monuments et musées]  ← Wikidata Q38635518 (à 6 m) → image
-   ✗ Théâtre de la Louve  [Monuments et musées]
-   ✓ Eglise Saint-Jean Bosco  [Monuments et musées]  ← Wikidata Q56033683 (à 13 m) → image
-   ✓ Château de Bressieux  [Monuments et musées]  ← Wikimedia Commons (photo à 34 m, nom vérifié)
-   ✓ Monument Charles Emmanuel 2  [Monuments et musées]  ← Monument historique PA00118293 (base Mérimée) → photo libre de Commons
-   ✗ Salle de spectacle Saint-Jean  [Monuments et musées]
-   ✗ Parcours de santé patrimoine  [Monuments et musées]
-   ✗ Promenade confort : Le Bois Vidal  [Nature, parcs et points de vue]
-   ✓ Service patrimoine-musée de la Ville de Montmélian  [Monuments et musées]  ← Wikidata Q22968561 (à 145 m) → image
-   ✗ Promenade confort : Le Forézan  [Monuments et musées]
-   ✗ Promenade confort : Rivièr'Alp  [Monuments et musées]
-   ✗ Promenade confort : Lac Saint-Clair  [Nature, parcs et points de vue]
-   ✗ Promenade Confort : En suivant les éléphants  [Monuments et musées]
-   ✗ Musée Lac et Nature  [Nature, parcs et points de vue]
-   ✓ Musée Savoisien  [Monuments et musées]  ← Monument historique PA00118222 (base Mérimée) → photo libre de Commons
-   ✗ Musée Historique  [Monuments et musées]
-   ✗ Le Bistrot du Palais  [Monuments et musées]
-   ✓ Domaine du Château de la Rive  [Monuments et musées]  ← Wikipédia (fr) « Château de la Rive » → photo principale
-   ✓ Théâtre de Verdure  [Monuments et musées]  ← Wikidata Q104641469 (à 40 m) → image
-   ✓ Parcours d'orientation patrimoine "Au temps du Chevalier Bayard"  [Monuments et musées]  ← Catégorie Commons « Statue équestre du chevalier Bayard à Pontcharra » (commune : Pontcharra)
-   ✓ Promenade confort : Aux sources de Challes les Eaux  [Monuments et musées]  ← Wikimedia Commons (photo à 22 m, nom vérifié)
-   ✓ Eglise du Sacré Cœur  [Monuments et musées]  ← Wikidata Q38385155 (à 48 m) → image
-   ✓ Chapelle Vaugelas  [Monuments et musées]  ← Wikidata Q60388747 (à 3 m) → image
-   ✓ Promenade confort : Les gorges du Sierroz  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 287 m, nom vérifié)
-   ✗ Promenade confort :  Les Mottets  [Monuments et musées]
-   ✗ Via ferrata de La Grotte à Carret  [Nature, parcs et points de vue]
-   ✓ Plan d'eau des Dérouts de Chateauneuf  [Monuments et musées]  ← Catégorie Commons « Nature of Châteauneuf (Savoie) » (fichier au nom du lieu)
-   ✗ Eglise et Mairie  [Places et lieux emblématiques]
-   ✓ Promenade confort : Lac de Carouge  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 292 m, nom vérifié)
-   ✗ Promenade confort : Au fil de l'eau  [Monuments et musées]
-   ✗ Promenade confort : Sentier du lac et randocroquis des rives du Coisétan  [Nature, parcs et points de vue]
-   ✗ Promenade confort : Château Thomas II  [Monuments et musées]
-   ✗ Promenade confort : Notre-Dame de l'Etoile  [Monuments et musées]
-   ✗ Promenade confort : Chemin lacustre  [Monuments et musées]
-   ✓ Village de Rochefort et son château  [Monuments et musées]  ← Catégorie Commons « Rochefort (Savoie) » (fichier au nom du lieu)
-   ✓ Musée Savoisien  [Monuments et musées]  ← Monument historique PA00118222 (base Mérimée) → photo libre de Commons
-   ✓ Musée des Beaux-Arts de Chambéry  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Chambéry » → photo principale
+Dijon : 85 lieux touristiques avec vraie photo / 20 sans (sur 105)
+   · Nature, parcs et points de vue : 8 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 18 avec vraie photo / 2 sans
+   · Monuments et musées : 59 avec vraie photo / 15 sans
+   ✓ lac Kir  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac Kir » → photo principale
+   ✓ place des Ducs de Bourgogne  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105908699 → image
+   ✓ place Notre-Dame  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510156 → image
+   ✓ place de la Libération  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Libération (Dijon) » → photo principale
+   ✓ place du Théâtre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Théâtre (Dijon) » → photo principale
+   ✓ place François-Rude  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place François-Rude » → photo principale
+   ✓ place Grangier  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Grangier » → photo principale
+   ✓ place des Cordeliers  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Cordeliers (Dijon) » → photo principale
+   ✓ place Bossuet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Bossuet » → photo principale
+   ✓ place Saint-Bernard  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Bernard » → photo principale
+   ✓ place Émile-Zola  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Émile-Zola (Dijon) » → photo principale
+   ✓ place Dupuis  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Dupuis » → photo principale
+   ✓ place Darcy  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Darcy » → photo principale
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Dijon) » → photo principale
+   ✓ place du Président-Wilson  [Places et lieux emblématiques]  ← Catégorie Commons « Place Wilson (Dijon) »
+   ✓ place Barbe  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Barbe » → photo principale
+   ✗ place du Trente-Octobre  [Places et lieux emblématiques]
+   ✓ place Jean-Bouhey  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Bouhey » → photo principale
+   ✗ place du Premier-Mai  [Places et lieux emblématiques]
+   ✓ port du canal de Dijon  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port du canal de Dijon » → photo principale
+   ✓ jardin Darcy  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Darcy » → photo principale
+   ✓ parc des Carrières Bacquin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc des Carrières Bacquin » → photo principale
+   ✓ parc de la Colombière  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de la Colombière » → photo principale
+   ✗ bois de Vantoux  [Nature, parcs et points de vue]
+   ✗ bois du Crucifix  [Nature, parcs et points de vue]
+   ✓ fontaine du Bazeurai  [Monuments et musées]  ← Catégorie Commons « Fontaine du Bareuzai »
+   ✗ fontaine aux grenouilles  [Monuments et musées]
+   ✓ Château du Clos de Vougeot  [Monuments et musées]  ← Monument historique PA00112745 (base Mérimée) → photo libre de Commons
+   ✓ Palais des ducs et des États de Bourgogne  [Monuments et musées]  ← Monument historique PA00112427 (base Mérimée) → photo libre de Commons
+   ✓ Ancienne Abbaye Saint-Bénigne - Musée archéologique de Dijon  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique de Dijon » → photo principale
+   ✓ Musée archéologique de Dijon – ancienne abbaye Saint-Bénigne  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique de Dijon » → photo principale
+   ✓ Musée des beaux-arts de Dijon  [Monuments et musées]  ← Wikidata Q1955739 (à 6 m) → image
+   ✓ Musée Rude  [Monuments et musées]  ← Wikipédia (fr) « Musée Rude » → photo principale
+   ✓ Musée de la Vie bourguignonne Perrin de Puycousin  [Monuments et musées]  ← Wikidata Q3329974 (à 40 m) → image
+   ✓ Parc du château d'Arcelot  [Nature, parcs et points de vue]  ← Catégorie Commons « Château d'Arcelot » (commune : Arceau)
+   ✓ Maison du Jardinier - Château de Bretenière  [Monuments et musées]  ← Wikipédia (fr) « Château de Bretenière » → photo principale
+   ✓ Musée national Magnin  [Monuments et musées]  ← Wikipédia (fr) « Musée Magnin » → photo principale
+   ✓ Musée d'Art sacré  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art sacré de Dijon » → photo principale
+   ✓ Monastère des Bernardines (Musée de la Vie bourguignonne Perrin de Puycousin)  [Monuments et musées]  ← Wikipédia (fr) « Musée de la vie bourguignonne Perrin de Puycousin » → photo principale
+   ✓ Domaine du Château de Marsannay  [Monuments et musées]  ← Wikipédia (fr) « Château de Marsannay » → photo principale
+   ✓ Château de Marsannay  [Monuments et musées]  ← DATAtourisme : fiche « Château de Marsannay » à 0 m (La Côte-d'Or J'adore)
+   ✓ Le 1204 - Centre d'interprétation de l'architecture et du patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « Le 1204 - Centre d'interprétation de l'architecture et du patrimoine » à 0 m (Dijon Bourgogne Tourisme & Congrès)
+   ✗ La Ferme du Château  [Monuments et musées]
+   ✗ Le Manoir aux Ecureuils  [Monuments et musées]
+   ✗ Le Manoir aux écureuils - 10 personnes  [Monuments et musées]
+   ✓ Le Château d'Arceau  [Monuments et musées]  ← Wikipédia (fr) « Château d'Arceau » → photo principale
+   ✓ Château d'Entre-Deux-Monts  [Monuments et musées]  ← Monument historique PA00112574 (base Mérimée) → photo libre de Commons
+   ✗ Studio du château  [Monuments et musées]
+   ✓ Orangerie du château de Bressey  [Monuments et musées]  ← Monument historique PA00112746 (base Mérimée) → photo libre de Commons
+   ✓ Château de Bressey  [Monuments et musées]  ← Monument historique PA00112746 (base Mérimée) → photo libre de Commons
+   ✓ Le château de Bretenière  [Monuments et musées]  ← Monument historique PA21000001 (base Mérimée) → photo libre de Commons
+   ✗ Châteauroux  [Monuments et musées]
+   ✓ Château de Bressey  [Monuments et musées]  ← Monument historique PA00112746 (base Mérimée) → photo libre de Commons
+   ✓ Château de Mâlain  [Monuments et musées]  ← Wikipédia (fr) « Château de Mâlain » → photo principale
+   ✓ Crypte Notre-Dame d'Éphèse de l'église Saint-Bernard  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Bernard (Dijon) » → photo principale
+   ✓ Chapelle Sainte-Anne (Musée d'Art sacré)  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art sacré de Dijon » → photo principale
+   ✓ Château d'Arcelot  [Monuments et musées]  ← Monument historique PA00112059 (base Mérimée) → photo libre de Commons
+   ✓ La Chapelle des Elus  [Monuments et musées]  ← Monument historique PA00112427 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Sainte-Bernadette  [Monuments et musées]  ← Monument historique PA21000042 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Philibert  [Monuments et musées]  ← Monument historique PA00112271 (base Mérimée) → photo libre de Commons
+   ✗ Visite commentée de l'église de Gemeaux  [Monuments et musées]
+   ✓ Office de Tourisme Ouche et Montagne - Bureau d'Information Touristique du Château de Mâlain  [Monuments et musées]  ← Wikipédia (fr) « Château de Mâlain » → photo principale
+   ✓ Église Saint Pierre  [Monuments et musées]  ← Wikidata Q41748047 (à 9 m) → image
+   ✓ Église Notre-Dame  [Monuments et musées]  ← Monument historique PA00112392 (base Mérimée) → photo libre de Commons
+   ✗ Musée de l'écluse 62  [Monuments et musées]
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Baulme-la-Roche » (commune : Baulme-la-Roche)
+   ✓ Église Saint-Bernard  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Bernard de Fontaine-lès-Dijon » → photo principale
+   ✓ Cathédrale Saint-Bénigne  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Bénigne de Dijon » → photo principale
+   ✓ Théâtre du Parvis Saint-Jean  [Places et lieux emblématiques]  ← Wikipédia (fr) « Église Saint-Jean de Dijon » → photo principale
+   ✗ Musée de l'Electricité Hippolyte Fontaine  [Monuments et musées]
+   ✓ Château de Beauregard  [Monuments et musées]  ← Monument historique IA21003188 (base Mérimée) → photo libre de Commons
+   ✗ Les trèjes gemelloises  [Monuments et musées]
+   ✗ Galerie d'Arts Lorella Santiago  [Monuments et musées]
+   ✓ Ville de Saint-Apollinaire  [Monuments et musées]  ← Catégorie Commons « Saint-Apollinaire (Côte-d'Or) in Médiathèque de l'architecture et du patrimoine » (commune : Saint-Apollinaire (Côte-d'Or))
+   ✓ Parc du château de Larrey  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
+   ✗ Fort Brûlé Paintball  [Monuments et musées]
+   ✓ Parc du château Stephen Liégeard  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 130 m, nom vérifié)
+   ✓ Château Stephen Liégeard  [Monuments et musées]  ← Wikimedia Commons (photo à 63 m, nom vérifié)
+   ✓ Le Moulin de Plombières  [Monuments et musées]  ← Wikidata Q136068717 (à 32 m) → image
+   ✗ Chapelle du Dieu Pitié  [Monuments et musées]
+   ✗ Belvédère de Molvaux  [Nature, parcs et points de vue]
+   ✓ Église Saint-Michel  [Monuments et musées]  ← Monument historique PA00112270 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Wikidata Q41748074 (à 6 m) → image
+   ✓ Eglise Saint-Barbe  [Monuments et musées]  ← Monument historique IA00059656 (base Mérimée) → photo libre de Commons
+   ✓ Église Notre-Dame de Talant  [Monuments et musées]  ← Wikimedia Commons (photo à 21 m, nom vérifié)
+   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Blaise de Velars-sur-Ouche » → photo principale
+   ✓ Eglise de la Nativité  [Monuments et musées]  ← Monument historique IA00059759 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Denis  [Monuments et musées]  ← Wikidata Q22964374 (à 16 m) → image
+   ✓ Église Saint-Laurent  [Monuments et musées]  ← Wikidata Q38655114 (à 31 m) → image
+   ✓ Eglise Saint-Valérien  [Monuments et musées]  ← Wikidata Q41748135 (à 2 m) → image
+   ✓ Eglise de la Nativité  [Monuments et musées]  ← Monument historique IA00059649 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de la Nativité  [Monuments et musées]  ← Monument historique IA00059657 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00112460 (base Mérimée) → photo libre de Commons
+   ✗ Église fortifiée de Pichanges  [Monuments et musées]
+   ✓ Chapelle Notre-Dame d'Etang  [Nature, parcs et points de vue]  ← Monument historique PA21000007 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Louis  [Monuments et musées]  ← Monument historique PA00112503 (base Mérimée) → photo libre de Commons
+   ✗ L’église Saint-Bénigne  [Monuments et musées]
+   ✓ Église de l’Assomption  [Monuments et musées]  ← Wikidata Q22964784 (à 148 m) → image
+   ✓ Musée des Beaux-Arts de Dijon  [Monuments et musées]  ← Wikidata Q1955739 (même nom, à 0.1 km du centre) → image
+   ✓ Musée Archéologique de Dijon  [Monuments et musées]  ← Wikidata Q3329430 (même nom, à 0.5 km du centre) → image
+   ✓ Musée d'Art Sacré de Dijon  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art sacré de Dijon » → photo principale
+   ✓ Musée Rude  [Monuments et musées]  ← Wikipédia (fr) « Musée Rude » → photo principale
+   ✓ Musée Magnin  [Monuments et musées]  ← Monument historique PA00112307 (base Mérimée) → photo libre de Commons
+   ✓ Musée de la Vie Bourguignonne  [Monuments et musées]  ← Wikidata Q3329974 (même nom, à 0.5 km du centre) → image
+   ✓ Muséum d'Histoire Naturelle de Dijon  [Monuments et musées]  ← Wikipédia (fr) « Muséum d'histoire naturelle de Dijon » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
    overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    407 req · 0.3 s · max 8.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 43.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 37 req · 0.9 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        45 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     167 req · 0.1 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       19 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   commons    244 req · 0.3 s · max 5.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 36.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     181 req · 0.2 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   pop        42 req · 0.6 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 18 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       48 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       3 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -162,6 +174,7 @@ Avancement (toutes les villes déjà passées) :
    Annemasse : 129 lieux avec vraie photo (mise à jour 2026-12-15)
    Lons-le-Saunier : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Chambéry : 51 lieux avec vraie photo (mise à jour 2026-12-15)
+   Dijon : 85 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
