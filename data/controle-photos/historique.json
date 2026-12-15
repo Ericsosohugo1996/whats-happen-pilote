@@ -28,11 +28,11 @@
  {
   "date": "2026-12-15",
   "total": {
-   "lieux": 12326,
+   "lieux": 12345,
    "vraiePhoto": 3681,
    "vraiePhotoVerifiee": 339,
    "vraiePhotoOrigine": 3342,
-   "dessin": 8645,
+   "dessin": 8664,
    "sansVisuel": 0
   },
   "nbAlertes": 0,
