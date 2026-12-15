@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 01:19 UTC
-Ce passage : 106 avec vraie photo / 117 sans (sur 223)
+Photos vérifiées des lieux touristiques — 2026-12-15 01:35 UTC
+Ce passage : 107 avec vraie photo / 116 sans (sur 223)
 
-Grenoble : 106 lieux touristiques avec vraie photo / 117 sans (sur 223)
+Grenoble : 107 lieux touristiques avec vraie photo / 116 sans (sur 223)
    · Places et lieux emblématiques : 28 avec vraie photo / 40 sans
    · Monuments et musées : 65 avec vraie photo / 65 sans
-   · Nature, parcs et points de vue : 13 avec vraie photo / 12 sans
+   · Nature, parcs et points de vue : 14 avec vraie photo / 11 sans
    ✓ place Victor-Hugo  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Victor-Hugo (Grenoble) » → photo principale
    ✓ place Vaucanson  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Vaucanson » → photo principale
    ✓ place de l'Étoile  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Étoile (Grenoble) » → photo principale
@@ -75,7 +75,7 @@ Grenoble : 106 lieux touristiques avec vraie photo / 117 sans (sur 223)
    ✓ porte des Alpes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q124542098 → image
    ✓ jardin Hoche  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin Hoche, Grenoble »
    ✗ jardin Gisèle Halimi  [Nature, parcs et points de vue]
-   ✗ Jardin des Dauphins  [Nature, parcs et points de vue]
+   ✓ Jardin des Dauphins  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin des Dauphins » → photo principale
    ✓ jardin de Sainte-Marie d'En Haut  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 60 m, nom vérifié)
    ✗ jardin de l'Évêché  [Nature, parcs et points de vue]
    ✓ jardin des plantes de Grenoble  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin des plantes Joséphine Baker » → photo principale
@@ -231,15 +231,12 @@ Grenoble : 106 lieux touristiques avec vraie photo / 117 sans (sur 223)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    610 req · 0.3 s · max 3.1 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   13 req · 14.4 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
-   sparql     340 req · 0.2 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   datatourisme 76 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        84 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 23.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       53 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 4.9 s · max 13.6 s · 0 délais · 1 erreurs · 0 évitées
+   datatourisme 8 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        3 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   commons    13 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     6 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       1 req · 0.3 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -263,7 +260,7 @@ Avancement (toutes les villes déjà passées) :
    Boulogne-sur-Mer : 61 lieux avec vraie photo (mise à jour 2026-12-15)
    Metz : 108 lieux avec vraie photo (mise à jour 2026-12-15)
    Arras : 44 lieux avec vraie photo (mise à jour 2026-12-15)
-   Grenoble : 106 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Grenoble : 107 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
