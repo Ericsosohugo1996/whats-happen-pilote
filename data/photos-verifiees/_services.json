@@ -1,53 +1,69 @@
 {
- "date": "2026-12-15T07:51:05.120Z",
+ "date": "2026-12-15T08:06:56.166Z",
  "delaiS": 10,
  "services": {
   "overpass": {
-   "requetes": 3,
-   "ms": 15688,
+   "requetes": 35,
+   "ms": 154365,
    "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 14731,
+   "erreurs": 6,
+   "maxMs": 60001,
    "coupe": 0
   },
   "sparql": {
-   "requetes": 87,
-   "ms": 14667,
+   "requetes": 232,
+   "ms": 34278,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 774,
-   "coupe": 0
-  },
-  "pop": {
-   "requetes": 34,
-   "ms": 17493,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 879,
-   "coupe": 0
-  },
-  "commons": {
-   "requetes": 150,
-   "ms": 55270,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 1237,
+   "maxMs": 1451,
    "coupe": 0
   },
   "wpfr": {
-   "requetes": 4,
-   "ms": 584,
+   "requetes": 69,
+   "ms": 7933,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 153,
+   "maxMs": 165,
+   "coupe": 0
+  },
+  "commons": {
+   "requetes": 473,
+   "ms": 114446,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1773,
+   "coupe": 0
+  },
+  "pop": {
+   "requetes": 129,
+   "ms": 54855,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1636,
+   "coupe": 0
+  },
+  "datatourisme-liste": {
+   "requetes": 1,
+   "ms": 16589,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 0,
    "coupe": 0
   },
   "datatourisme": {
-   "requetes": 39,
-   "ms": 27082,
+   "requetes": 44,
+   "ms": 34824,
    "delaisDepasses": 0,
    "erreurs": 2,
    "maxMs": 0,
+   "coupe": 0
+  },
+  "wpde": {
+   "requetes": 1,
+   "ms": 144,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 144,
    "coupe": 0
   }
  }
