@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T09:16:22.340Z",
+ "genere": "2026-12-15T09:19:51.919Z",
  "ok": true,
  "total": {
   "lieux": 13023,
@@ -1871,7 +1871,7 @@
   "lille": {
    "nom": "Lille",
    "lieux": 143,
-   "aControler": 80,
+   "aControler": 81,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,

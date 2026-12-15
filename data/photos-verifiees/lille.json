@@ -1257,6 +1257,21 @@
    "lng": 3.067,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "musee-lille-7": {
+   "file": "Lille maison de gaulle entree.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Lille_maison_de_gaulle_entree.jpg/960px-Lille_maison_de_gaulle_entree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lille_maison_de_gaulle_entree.jpg",
+   "auteur": "Velvet",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Monument historique MDI117 (base Mérimée) → photo libre de Commons",
+   "merimee": "MDI117",
+   "titre": "Maison natale de Charles de Gaulle",
+   "lat": 50.634,
+   "lng": 3.065,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -1337,9 +1352,7 @@
    "lng": 3.085
   }
  },
- "essais": {
-  "musee-lille-7": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
