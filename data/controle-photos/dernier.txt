@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12545 lieux · vraie photo 3681 (29 %, dont 339 vérifiées par le robot) · dessin 8864 · sans visuel 0
+TOTAL : 12609 lieux · vraie photo 3681 (29 %, dont 339 vérifiées par le robot) · dessin 8928 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -25,6 +25,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Chaumont : 37 / 123 / 0  (sur 160, 23 % avec vraie photo)
   Vichy : 37 / 123 / 0  (sur 160, 23 % avec vraie photo)
   Arles : 37 / 122 / 0  (sur 159, 23 % avec vraie photo)
+  Bayonne : 45 / 114 / 0  (sur 159, 28 % avec vraie photo)
   Mulhouse : 34 / 125 / 0  (sur 159, 21 % avec vraie photo)
   Troyes : 54 / 103 / 0  (sur 157, 34 % avec vraie photo)
   Béziers : 17 / 137 / 0  (sur 154, 11 % avec vraie photo)
@@ -46,7 +47,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Ramatuelle : 31 / 76 / 0  (sur 107, 29 % avec vraie photo)
   Draguignan : 12 / 93 / 0  (sur 105, 11 % avec vraie photo)
   Rodez : 42 / 61 / 0  (sur 103, 41 % avec vraie photo)
-  Bayonne : 45 / 50 / 0  (sur 95, 47 % avec vraie photo)
   Tulle : 12 / 83 / 0  (sur 95, 13 % avec vraie photo)
   Tours : 33 / 60 / 0  (sur 93, 35 % avec vraie photo)
   Agen : 28 / 64 / 0  (sur 92, 30 % avec vraie photo)
