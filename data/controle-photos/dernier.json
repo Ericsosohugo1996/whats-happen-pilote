@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T07:27:13.376Z",
+ "genere": "2026-12-15T07:41:25.868Z",
  "ok": true,
  "total": {
-  "lieux": 12703,
+  "lieux": 12778,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 9022,
+  "dessin": 9097,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2843,23 +2843,28 @@
   },
   "rouen": {
    "nom": "Rouen",
-   "lieux": 71,
-   "aControler": 0,
+   "lieux": 146,
+   "aControler": 100,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
-   "dessin": 42,
+   "dessin": 117,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 66,
+     "lieux": 77,
      "vraiePhoto": 26,
-     "dessin": 40
+     "dessin": 51
     },
     "Nature, parcs et points de vue": {
-     "lieux": 5,
+     "lieux": 11,
      "vraiePhoto": 3,
-     "dessin": 2
+     "dessin": 8
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 58,
+     "vraiePhoto": 0,
+     "dessin": 58
     }
    }
   },
