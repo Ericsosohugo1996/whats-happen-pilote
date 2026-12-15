@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T22:52:10.420Z",
+ "genere": "2026-12-15T23:02:21.817Z",
  "ok": true,
  "total": {
-  "lieux": 14147,
+  "lieux": 14155,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10409,
+  "dessin": 10417,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -980,18 +980,28 @@
   },
   "calais": {
    "nom": "Calais",
-   "lieux": 33,
-   "aControler": 0,
+   "lieux": 41,
+   "aControler": 21,
    "vraiePhoto": 9,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 9,
-   "dessin": 24,
+   "dessin": 32,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 33,
+     "lieux": 36,
      "vraiePhoto": 9,
-     "dessin": 24
+     "dessin": 27
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
     }
    }
   },
