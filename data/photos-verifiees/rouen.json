@@ -1354,20 +1354,6 @@
    "vu": "2026-12-15",
    "groupe": "Nature, parcs et points de vue"
   },
-  "dt-place-7e4d1e6b-c54c-389b-98e6-0e236f75f228": {
-   "file": "2014-Chateau-Robert-LeDiable.jpg",
-   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2014-Chateau-Robert-LeDiable.jpg/960px-2014-Chateau-Robert-LeDiable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:2014-Chateau-Robert-LeDiable.jpg",
-   "auteur": "W.Mechelke / W.Mechelke",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "how": "Catégorie Commons « Château de Robert le Diable » (commune : Moulineaux)",
-   "titre": "Château Robert Le Diable",
-   "lat": 49.3414428,
-   "lng": 0.9654245,
-   "vu": "2026-12-15",
-   "groupe": "Monuments et musées"
-  },
   "dt-place-213c03aa-698d-32e0-86ed-506a8d00cbe8": {
    "file": "76503-Pissy-Pôville-Sols.png",
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/76503-Pissy-P%C3%B4ville-Sols.png/960px-76503-Pissy-P%C3%B4ville-Sols.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1575,6 +1561,35 @@
    "lng": 1.087,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-7e4d1e6b-c54c-389b-98e6-0e236f75f228": {
+   "file": "2014-Chateau-Robert-LeDiable.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2014-Chateau-Robert-LeDiable.jpg/960px-2014-Chateau-Robert-LeDiable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2014-Chateau-Robert-LeDiable.jpg",
+   "auteur": "W.Mechelke / W.Mechelke",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Catégorie Commons « Château de Robert le Diable » (commune : Moulineaux)",
+   "titre": "Château Robert Le Diable",
+   "lat": 49.3414428,
+   "lng": 0.9654245,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-c83922d3-0d4d-3c56-a26c-c7c07652bf83": {
+   "file": "Eglise-Saint-Sauveur--a-Sahurs-DSC 0102.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Eglise-Saint-Sauveur--a-Sahurs-DSC_0102.jpg/960px-Eglise-Saint-Sauveur--a-Sahurs-DSC_0102.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise-Saint-Sauveur--a-Sahurs-DSC_0102.jpg",
+   "auteur": "Pline",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Monument historique PA00101016 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA00101016",
+   "titre": "Eglise Saint-Sauveur de Sahurs",
+   "lat": 49.35517,
+   "lng": 0.9613896,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -1632,9 +1647,7 @@
    "lng": 1.09
   }
  },
- "essais": {
-  "dt-place-c83922d3-0d4d-3c56-a26c-c7c07652bf83": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 07:28 UTC
-Ce passage : 100 avec vraie photo / 46 sans (sur 146)
+Photos vérifiées des lieux touristiques — 2026-12-15 07:43 UTC
+Ce passage : 101 avec vraie photo / 45 sans (sur 146)
 
-Rouen : 100 lieux touristiques avec vraie photo / 46 sans (sur 146)
+Rouen : 101 lieux touristiques avec vraie photo / 45 sans (sur 146)
    · Places et lieux emblématiques : 39 avec vraie photo / 19 sans
    · Nature, parcs et points de vue : 9 avec vraie photo / 2 sans
-   · Monuments et musées : 52 avec vraie photo / 25 sans
+   · Monuments et musées : 53 avec vraie photo / 24 sans
    ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Général-de-Gaulle (Rouen) » → photo principale
    ✓ place du Lieutenant-Aubert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Lieutenant-Aubert » → photo principale
    ✓ place de la Rougemare  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Rougemare » → photo principale
@@ -141,7 +141,7 @@ Rouen : 100 lieux touristiques avec vraie photo / 46 sans (sur 146)
    ✗ Les Grottes de Caumont  [Monuments et musées]
    ✗ Maison de santé pluridisciplinaire de Maromme SISA des deux moulins  [Monuments et musées]
    ✓ Centre hospitalier du Belvédère  [Nature, parcs et points de vue]  ← Catégorie Commons « Centre hospitalier du Belvédère » (commune : Mont-Saint-Aignan)
-   ✗ Eglise Saint-Sauveur de Sahurs  [Monuments et musées]
+   ✓ Eglise Saint-Sauveur de Sahurs  [Monuments et musées]  ← Monument historique PA00101016 (base Mérimée) → photo libre de Commons
    ✗ Les Jardins du Petit Moulin  [Monuments et musées]
    ✓ Musée des Beaux-Arts de Rouen  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Rouen » → photo principale
    ✓ Historial Jeanne d'Arc  [Monuments et musées]  ← Wikipédia (fr) « Historial Jeanne d'Arc » → photo principale
@@ -156,14 +156,11 @@ Rouen : 100 lieux touristiques avec vraie photo / 46 sans (sur 146)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   18 req · 10.4 s · max 60.0 s · 0 délais · 1 erreurs · 3 évitées
-   commons    318 req · 0.3 s · max 4.8 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     221 req · 0.3 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   pop        49 req · 0.7 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 21.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 26 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       68 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 3.1 s · max 26.5 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme 6 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        1 req · 0.9 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     4 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   commons    5 req · 0.1 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -212,7 +209,7 @@ Avancement (toutes les villes déjà passées) :
    Nancy : 106 lieux avec vraie photo (mise à jour 2026-12-15)
    Perpignan : 82 lieux avec vraie photo (mise à jour 2026-12-15)
    Deauville : 60 lieux avec vraie photo (mise à jour 2026-12-15)
-   Rouen : 100 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Rouen : 101 lieux avec vraie photo (mise à jour 2026-12-15)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
