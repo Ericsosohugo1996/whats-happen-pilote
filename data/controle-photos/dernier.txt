@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13327 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9598 · sans visuel 0
+TOTAL : 13334 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9605 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -71,8 +71,8 @@ Par ville (vraie photo / dessin / sans visuel) :
   Cergy : 35 / 50 / 0  (sur 85, 41 % avec vraie photo)
   Bar-le-Duc : 23 / 60 / 0  (sur 83, 28 % avec vraie photo)
   Niort : 24 / 58 / 0  (sur 82, 29 % avec vraie photo)
+  Poitiers : 28 / 50 / 0  (sur 78, 36 % avec vraie photo)
   Saint-Tropez : 2 / 74 / 0  (sur 76, 3 % avec vraie photo)
-  Poitiers : 28 / 43 / 0  (sur 71, 39 % avec vraie photo)
   Versailles : 34 / 37 / 0  (sur 71, 48 % avec vraie photo)
   Mont-de-Marsan : 33 / 37 / 0  (sur 70, 47 % avec vraie photo)
   Carcassonne : 16 / 53 / 0  (sur 69, 23 % avec vraie photo)

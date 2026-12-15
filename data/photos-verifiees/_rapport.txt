@@ -1,145 +1,98 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 12:24 UTC
-Ce passage : 78 avec vraie photo / 43 sans (sur 121)
+Photos vérifiées des lieux touristiques — 2026-12-15 12:40 UTC
+Ce passage : 52 avec vraie photo / 26 sans (sur 78)
 
-Clermont-Ferrand : 78 lieux touristiques avec vraie photo / 43 sans (sur 121)
-   · Nature, parcs et points de vue : 7 avec vraie photo / 4 sans
-   · Places et lieux emblématiques : 28 avec vraie photo / 5 sans
-   · Monuments et musées : 43 avec vraie photo / 34 sans
-   ✗ Le plan d'eau de Cournon-d'Auvergne  [Nature, parcs et points de vue]
-   ✓ place de la Treille  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q100590545 → image
-   ✓ place Royale  [Places et lieux emblématiques]  ← Catégorie Commons « Place Royale (Clermont-Ferrand) »
-   ✓ place de la Victoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Victoire (Clermont-Ferrand) » → photo principale
-   ✓ place du Terrail  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Terrail » → photo principale
-   ✓ place Hippolyte Renoux  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97135228 → image
-   ✓ place Edmond-Lemaigre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Edmond-Lemaigre » → photo principale
-   ✓ place Sugny  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97135411 → image
-   ✓ place de la Bourse  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97067167 → image
-   ✓ place des Gras  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923075 → image
-   ✓ place Philippe-Marcombes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97135348 → image
-   ✓ place du Mazet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q100590578 → image
-   ✓ place du Sauvage  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97066147 → image
-   ✓ place de Jaude  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Jaude » → photo principale
-   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923076 → image
-   ✓ place d'Espagne  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Espagne (Clermont-Ferrand) » → photo principale
-   ✗ place Gilbert-Gaillard  [Places et lieux emblématiques]
-   ✓ place Delille  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Delille » → photo principale
-   ✓ place de l'Étoile  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923147 → image
-   ✓ place Saint-Joseph  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97097358 → image
-   ✓ place des Carmes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923127 → image
-   ✓ place d'Arménie  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place d'Arménie (Clermont-Ferrand) » → photo principale
-   ✗ place des Bughes  [Places et lieux emblématiques]
-   ✓ place Louise Bourgeois  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923156 → image
-   ✗ place du 1er-Mai  [Places et lieux emblématiques]
-   ✓ place de la Rodade  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q100590626 → image
-   ✓ place de la Fontaine  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Fontaine » → photo principale
-   ✓ place Poly  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q109923122 → image
-   ✓ place Marcel Sembat  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q97067147 → image
-   ✓ Jardin Lecoq  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Lecoq » → photo principale
-   ✓ Montjuzet  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Montjuzet » → photo principale
-   ✓ parc Bargoin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Bargoin » → photo principale
-   ✓ parc du château de Blanzat  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 28 m, nom vérifié)
-   ✓ parc Pierre-Montgroux  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q113653719 → image
-   ✗ jardins du château d'Opme  [Nature, parcs et points de vue]
-   ✗ bois Séjour  [Nature, parcs et points de vue]
-   ✓ grotte des Laveuses  [Nature, parcs et points de vue]  ← Catégorie Commons « Grotte des Laveuses »
-   ✓ fontaine Saint-Genès  [Monuments et musées]  ← OpenStreetMap → Wikidata Q66383104 → image
-   ✓ fontaine du Terrail  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Terrail » → photo principale
-   ✗ fontaine de Neptune  [Monuments et musées]
-   ✓ fontaine des Lions  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Lions (Clermont-Ferrand) » → photo principale
-   ✓ fontaine de la Flèche  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Flèche » → photo principale
-   ✓ fontaine d'Amboise  [Monuments et musées]  ← Wikipédia (fr) « Fontaine d'Amboise » → photo principale
-   ✓ fontaine de la Pyramide  [Monuments et musées]  ← Wikipédia (fr) « La Pyramide (Clermont-Ferrand) » → photo principale
-   ✗ fontaine au linteau sculpté  [Monuments et musées]
-   ✓ fontaine Delille  [Monuments et musées]  ← Wikipédia (fr) « Fontaine Delille » → photo principale
-   ✓ fontaine des Quatre-Saisons  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Quatre-Saisons (Clermont-Ferrand) » → photo principale
-   ✗ fontaine du Lion  [Monuments et musées]
-   ✗ fontaine des Ramacles  [Monuments et musées]
-   ✓ Grotte de la Pierre de Volvic  [Nature, parcs et points de vue]  ← Catégorie Commons « Réserve naturelle régionale des cheires et grottes de Volvic » (commune : Volvic)
-   ✓ Musée Archéologique de la Bataille de Gergovie  [Monuments et musées]  ← Wikipédia (fr) « Musée archéologique de la bataille de Gergovie » → photo principale
-   ✗ Musée de la vigne et du vin de Basse-Auvergne  [Monuments et musées]
-   ✗ Espace Patrimoine  [Monuments et musées]
-   ✓ Cathédrale Notre-Dame-de-l'Assomption à Clermont-Ferrand | Pays d'Art et d'Histoire  [Monuments et musées]  ← Monument historique PA00091979 (base Mérimée) → photo libre de Commons
-   ✗ Le château de Saint Mayeul  [Monuments et musées]
-   ✓ Château de Chazeron  [Monuments et musées]  ← Monument historique PA00092157 (base Mérimée) → photo libre de Commons
-   ✓ Château Dauphin  [Monuments et musées]  ← Monument historique PA00092249 (base Mérimée) → photo libre de Commons
-   ✓ Musée régional d'Auvergne  [Monuments et musées]  ← Catégorie Commons « Musée régional d'Auvergne » (commune : Riom)
-   ✓ Église Notre-Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA00092177 (base Mérimée) → photo libre de Commons
-   ✓ Musée Mandet  [Monuments et musées]  ← Monument historique PA63000134 (base Mérimée) → photo libre de Commons
-   ✗ Musée des Chantiers de Jeunesse  [Monuments et musées]
-   ✗ Moulin à huile de Sayat  [Monuments et musées]
-   ✓ Théâtre  [Monuments et musées]  ← Monument historique PA63000061 (base Mérimée) → photo libre de Commons
-   ✓ Location de salle Théâtre de Châtel-Guyon  [Monuments et musées]  ← Wikimedia Commons (photo à 39 m, nom vérifié)
-   ✗ Le Rexy Théâtre  [Monuments et musées]
-   ✗ Parc Dumoulin  [Nature, parcs et points de vue]
-   ✓ Château de Tournoël  [Monuments et musées]  ← Monument historique PA00092478 (base Mérimée) → photo libre de Commons
-   ✗ Petit Musée de l'Objet Quotidien  [Monuments et musées]
-   ✓ Vestiges du Temple de mercure à Orcines | Pays d'Art et d'Histoire  [Monuments et musées]  ← Wikipédia (fr) « Temple de Mercure (puy de Dôme) » → photo principale
-   ✓ Sainte-Chapelle – Église Saint-Pierre : joyau du patrimoine à Vic-le-Comte  [Monuments et musées]  ← Monument historique PA00092460 (base Mérimée) → photo libre de Commons
-   ✓ Maison de la Culture, salle de spectacle à Clermont-Ferrand  [Monuments et musées]  ← Wikidata Q110597455 (à 119 m) → image
-   ✓ Château fort d'Opme à Romagnat | Pays d'Art et d'Histoire  [Monuments et musées]  ← Monument historique PA00092329 (base Mérimée) → photo libre de Commons
-   ✗ Musée de Royat  (Les amis de Royat)  [Monuments et musées]
-   ✗ Le  parc Montjoly et son château-mairie  [Places et lieux emblématiques]
-   ✗ Défonce de rire | Café-théâtre et spectacles d'humour à Clermont-Ferrand  [Monuments et musées]
-   ✓ Le théâtre municipal Cornillon  [Monuments et musées]  ← Catégorie Commons « Gerzat » (fichier au nom du lieu)
-   ✗ Le Petit Théâtre de Vallières  [Monuments et musées]
-   ✓ Abbaye Notre-Dame de Randol  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame de Randol » → photo principale
-   ✗ Musée de la Résistance, de l'Internement et de la Déportation  [Monuments et musées]
-   ✗ Auberge du Château / Caveau du Gay Cœur  [Monuments et musées]
-   ✓ Site archéologique de l’oppidum gaulois de Corent  [Monuments et musées]  ← Wikipédia (fr) « Oppidum de Corent » → photo principale
-   ✗ Au Moulin Avant  [Monuments et musées]
-   ✓ Musée d'art Roger-Quilliot (MARQ) Clermont Auvergne Métropole  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art Roger-Quilliot » → photo principale
-   ✓ Château de Châteaugay  [Monuments et musées]  ← Monument historique PA00091960 (base Mérimée) → photo libre de Commons
-   ✗ Les caves de l'Abbaye  [Monuments et musées]
-   ✗ Location de salles Château de Féligonde  [Monuments et musées]
-   ✓ Location de salles Château de Portabéraud ou la Folie Mercier  [Monuments et musées]  ← Monument historique PA00092211 (base Mérimée) → photo libre de Commons
-   ✗ Château de la Prade à Cebazat | Pays d'Art et d'Histoire  [Monuments et musées]
-   ✓ Château-Mairie de Pérignat-lès-Sarliève | Pays d'Art et d'Histoire  [Places et lieux emblématiques]  ← Wikipédia (fr) « Pérignat-lès-Sarliève » → photo principale
-   ✓ Château de Bezance - Mairie de Romagnat | Pays d'Art et d'Histoire  [Places et lieux emblématiques]  ← Wikidata Q119324192 (à 5 m) → image
-   ✓ Château de Montfleury  [Monuments et musées]  ← Monument historique PA00092151 (base Mérimée) → photo libre de Commons
-   ✗ Route Historique des Châteaux d'Auvergne  [Monuments et musées]
-   ✗ Circuit Livradois-Forez - Route des Châteaux d'Auvergne  [Monuments et musées]
-   ✗ Circuit Volcans et Combrailles - Route des Châteaux d'Auvergne  [Monuments et musées]
-   ✗ Monument aux morts de la Seconde Guerre Mondiale 1939-1945  [Monuments et musées]
-   ✗ Parcours d'orientation patrimoine (niveau adulte)  [Monuments et musées]
-   ✗ Moulin d'Edmond  [Monuments et musées]
-   ✗ Château-Mairie de Pont-du-Château | Pays d'Art et d'Histoire  [Places et lieux emblématiques]
-   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA63000027 (base Mérimée) → photo libre de Commons
-   ✗ Via Allier à vélo - Étape 08 - Pont-du-Château > Vic-le-Comte  [Monuments et musées]
-   ✗ Association Calèches des puys et patrimoine  [Monuments et musées]
-   ✓ Château de Murol en Saint Amant  [Monuments et musées]  ← Monument historique PA00092338 (base Mérimée) → photo libre de Commons
-   ✓ Château-Mairie de Cournon-d'Auvergne | Pays d'Art et d'Histoire  [Places et lieux emblématiques]  ← Wikidata Q119307560 (à 32 m) → image
-   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Catégorie Commons « Église de l'Assomption de Montpeyroux (Puy-de-Dôme) »
-   ✗ Bureau saisonnier de Pont-du-Château  [Monuments et musées]
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Plauzat » → photo principale
-   ✓ Eglise Saint-Julien  [Monuments et musées]  ← Monument historique PA00091974 (base Mérimée) → photo libre de Commons
-   ✓ L'Opéra-Théâtre  [Monuments et musées]  ← Catégorie Commons « Opéra municipal de Clermont-Ferrand »
-   ✓ Château de Davayat - Salle de réception  [Monuments et musées]  ← Monument historique PA00092111 (base Mérimée) → photo libre de Commons
-   ✓ Église Notre-Dame-de-Prospérité à Montferrand | Pays d'Art et d'Histoire  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-Prospérité de Clermont-Ferrand » → photo principale
-   ✓ Église Notre-Dame à Chamalières | Pays d'Art et d'Histoire  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Chamalières » → photo principale
-   ✓ Église romane de Saint-Saturnin  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Saint-Saturnin » → photo principale
-   ✗ Le Moulin de la Tranchère à Ceyrat  | Pays d'Art et d'Histoire  [Monuments et musées]
-   ✗ Eglise Sainte-Martine à Pont-du-Château | Pays d'Art et d'Histoire  [Monuments et musées]
-   ✗ Église Notre-Dame-de-Paulhat à Pont-du-château | Pays d'Art et d'Histoire  [Monuments et musées]
-   ✗ Basilique Notre-Dame-du-Port à Clermont-Ferrand | Pays d'Art et d'Histoire  [Monuments et musées]
-   ✓ Église Saint-Martial à Nohanent | Pays d'Art et d'Histoire  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martial de Nohanent »
-   ✓ Église Sainte-Anne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38503529 → image
-   ✓ Église Saint-Jean-Marie-Vianney à Beaumont | Pays d'Art et d'Histoire  [Monuments et musées]  ← Catégorie Commons « Beaumont (Puy-de-Dôme) » (fichier au nom du lieu)
-   ✓ Église Saint-Étienne à Lempdes | Pays d'Art et d'Histoire  [Monuments et musées]  ← Wikidata Q38382335 (à 20 m) → image
-   ✗ Village fortifié de Plauzat  [Monuments et musées]
+Poitiers : 52 lieux touristiques avec vraie photo / 26 sans (sur 78)
+   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
+   · Places et lieux emblématiques : 2 avec vraie photo / 0 sans
+   · Monuments et musées : 48 avec vraie photo / 26 sans
+   ✓ lac du Téléport  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q110357929 → image
+   ✓ place du Maréchal-Leclerc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q16510178 → image
+   ✓ place de la Liberté  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Liberté (Poitiers) » → photo principale
+   ✓ parc de Blossac  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de Blossac » → photo principale
+   ✗ pont Neuf  [Monuments et musées]
+   ✓ pont Joubert  [Monuments et musées]  ← Wikipédia (fr) « Pont Joubert » → photo principale
+   ✓ fontaine du Pont Joubert  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Pont Joubert » → photo principale
+   ✓ Église Saint-Hilaire-le-Grand  [Monuments et musées]  ← Wikidata Q22956253 (à 11 m) → image
+   ✓ Moulin de Ringère  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Ringère » à 0 m (Office de Tourisme du Haut-Poitou)
+   ✓ Abbaye de Saint Benoit  [Monuments et musées]  ← Wikidata Q119326463 (à 38 m) → image
+   ✓ Château d'Avanton  [Monuments et musées]  ← DATAtourisme : fiche « Château d'Avanton » à 0 m (Office de Tourisme du Haut-Poitou)
+   ✓ Le Chateau de ma Mère  [Monuments et musées]  ← DATAtourisme : fiche « Le Chateau de ma Mère » à 0 m (Office de Tourisme du Haut-Poitou)
+   ✓ TAP - Théâtre Auditorium de Poitiers  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Auditorium de Poitiers » → photo principale
+   ✓ Abbaye de Nouaillé-Maupertuis  [Monuments et musées]  ← Monument historique PA00105566 (base Mérimée) → photo libre de Commons
+   ✗ Le Gite du Manoir  [Monuments et musées]
+   ✓ Église Saint-Georges  [Monuments et musées]  ← Catégorie Commons « Église Saint-Georges de Vivonne » (commune : Vivonne)
+   ✓ Église Notre-Dame-la-Grande  [Monuments et musées]  ← Monument historique PA00105596 (base Mérimée) → photo libre de Commons
+   ✓ Les Remparts d'Aliénor - Icare  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts d'Aliénor - Icare » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✓ Château-Larcher, Petite Cité de Caractère  [Monuments et musées]  ← Wikidata Q119305737 (à 7 m) → image
+   ✗ Le Moulin de Corbon  [Monuments et musées]
+   ✓ Chapelle de Montvinard  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle de Montvinard » à 0 m (Office de Tourisme des Vallées du Clain)
+   ✓ Les Remparts d'Aliénor - Neptune  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts d'Aliénor - Neptune » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✗ Bel Appartement - Vue Cathédrale  [Monuments et musées]
+   ✓ Les Remparts d'Aliénor - Le Dryade  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts d'Aliénor - Le Dryade » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✓ La Ferme du Château  [Monuments et musées]  ← DATAtourisme : fiche « La Ferme du Château » à 0 m (Office de Tourisme du Haut-Poitou)
+   ✗ Château de Labarom  [Monuments et musées]
+   ✓ Le Confort Moderne  [Monuments et musées]  ← Wikimedia Commons (photo à 50 m, nom vérifié)
+   ✓ Chez Manuel : Musée d'Art Populaire  [Monuments et musées]  ← DATAtourisme : fiche « Chez Manuel : Musée d'Art Populaire » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✓ Église Sainte-Radegonde  [Monuments et musées]  ← Monument historique PA00105601 (base Mérimée) → photo libre de Commons
+   ✗ Plan d'eau de Château-Larcher  [Monuments et musées]
+   ✓ Château de Chiré  [Monuments et musées]  ← Catégorie Commons « Château de Chiré-en-Montreuil » (commune : Chiré-en-Montreuil)
+   ✓ Les Grottes de la Norée  [Monuments et musées]  ← DATAtourisme : fiche « Les Grottes de la Norée » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✓ Le Clos des Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Le Clos des Moulins » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✗ Musée La Vienne dans la Seconde Guerre Mondiale  [Monuments et musées]
+   ✓ Musée Sainte-Croix  [Monuments et musées]  ← Monument historique ACR0001080 (base Mérimée) → photo libre de Commons
+   ✓ Abbaye St Hilaire de la Celle  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye St Hilaire de la Celle » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✓ Abbaye Saint-Martin  [Monuments et musées]  ← Monument historique PA00105495 (base Mérimée) → photo libre de Commons
+   ✓ Panorama des Dunes  [Monuments et musées]  ← DATAtourisme : fiche « Panorama des Dunes » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✓ Eglise Saint-Clément  [Monuments et musées]  ← Wikidata Q38488481 (à 25 m) → image
+   ✓ Eglise Saint-Germain  [Monuments et musées]  ← Monument historique PA00105597 (base Mérimée) → photo libre de Commons
+   ✗ Eglise Saint-Porchaire  [Monuments et musées]
+   ✗ Eglise Protestante Unie de France  [Monuments et musées]
+   ✓ Le Palais  [Monuments et musées]  ← DATAtourisme : fiche « Le Palais » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✓ Chapelle Saint-Louis  [Monuments et musées]  ← Monument historique PA00105591 (base Mérimée) → photo libre de Commons
+   ✓ Château de Montreuil-Bonnin  [Monuments et musées]  ← Wikipédia (fr) « Château de Montreuil-Bonnin » → photo principale
+   ✗ Le Manoir de Rimbard  [Monuments et musées]
+   ✓ Musée La Maison d'Autrefois  [Monuments et musées]  ← DATAtourisme : fiche « Musée La Maison d'Autrefois » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✗ Les Jardins du Moulin  [Monuments et musées]
+   ✓ Église Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Denis de Jaunay-Clan » → photo principale
+   ✓ Cathédrale Saint-Pierre  [Monuments et musées]  ← Monument historique PA00105586 (base Mérimée) → photo libre de Commons
+   ✓ Spa du Château de Dissay  [Monuments et musées]  ← Wikipédia (fr) « Château de Dissay » → photo principale
+   ✓ Bibliothèque de La Chapelle-Montreuil  [Monuments et musées]  ← Wikipédia (fr) « La Chapelle-Montreuil » → photo principale
+   ✓ Église Saint-Jean-de-Montierneuf  [Monuments et musées]  ← Monument historique PA00105595 (base Mérimée) → photo libre de Commons
+   ✗ Le Moulin du Bout du Pont  [Monuments et musées]
+   ✗ Manoir de Lavauguyot  [Monuments et musées]
+   ✓ Aire de Loisirs de Château-Larcher  [Monuments et musées]  ← Wikidata Q136050370 (à 21 m) → image
+   ✗ Eglise de Baptresse  [Monuments et musées]
+   ✓ Office de Tourisme des Vallées du Clain - Bureau de Château-Larcher  [Monuments et musées]  ← Monument historique PA00105394 (base Mérimée) → photo libre de Commons
+   ✗ Les Plumes du Moulin  [Monuments et musées]
+   ✗ Eglise d'Andillé  [Monuments et musées]
+   ✗ Meublé de l'Abbaye  [Monuments et musées]
+   ✗ Le Château de Coudavid  [Monuments et musées]
+   ✓ Balade en trottinette tout terrain et visite des Grottes de la Norée  [Monuments et musées]  ← DATAtourisme : fiche « Balade en trottinette tout terrain et visite des Grottes de la Norée » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✗ Le Château de Vaumoret  [Monuments et musées]
+   ✓ Borne de recharge de véhicules électriques de Château-Larcher  [Monuments et musées]  ← Wikipédia (fr) « Château-Larcher » → photo principale
+   ✓ Palais des Congrès  [Monuments et musées]  ← DATAtourisme : fiche « Palais des Congrès » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✗ Moulins de Clan  [Monuments et musées]
+   ✗ Gîte des Fricassous - Le Moulin  [Monuments et musées]
+   ✗ Le Manoir 1977  [Monuments et musées]
+   ✓ Lanterne des Morts de Château-Larcher  [Monuments et musées]  ← Wikidata Q119305737 (à 7 m) → image
+   ✗ Église Prieurale Notre-Dame  [Monuments et musées]
+   ✓ Moulin Robin  [Monuments et musées]  ← Catégorie Commons « Buildings in Château-Larcher » (fichier au nom du lieu)
+   ✓ Moulin de Ringère  [Monuments et musées]  ← DATAtourisme : fiche « Moulin de Ringère » à 0 m (Office de Tourisme du Haut-Poitou)
+   ✗ Église Saint-Jean-Baptiste  [Monuments et musées]
+   ✗ Manoir de Lavauguyot  [Monuments et musées]
+   ✗ Maison forte de Montfaucon  [Monuments et musées]
+   ✓ Abbaye Augustine de Fontaine le Comte  [Monuments et musées]  ← DATAtourisme : fiche « Abbaye Augustine de Fontaine le Comte » à 0 m (Office de Tourisme de Grand Poitiers)
+   ✓ Baptistère Saint-Jean  [Monuments et musées]  ← Monument historique PA00105585 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   38 req · 4.7 s · max 60.0 s · 0 délais · 13 erreurs · 0 évitées
-   commons    424 req · 0.3 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 38 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   datatourisme-liste 1 req · 28.1 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     166 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   pop        41 req · 0.6 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       36 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       3 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       2 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   13 req · 14.3 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
+   commons    210 req · 0.4 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   sparql     132 req · 0.2 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   pop        52 req · 0.5 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 34 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 15.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       14 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -209,6 +162,7 @@ Avancement (toutes les villes déjà passées) :
    Créteil : 130 lieux avec vraie photo (mise à jour 2026-12-15)
    Rennes : 86 lieux avec vraie photo (mise à jour 2026-12-15)
    Clermont-Ferrand : 78 lieux avec vraie photo (mise à jour 2026-12-15)
+   Poitiers : 52 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
