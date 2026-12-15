@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T13:07:13.665Z",
+ "genere": "2026-12-15T13:13:51.715Z",
  "ok": true,
  "total": {
   "lieux": 13424,
@@ -3441,7 +3441,7 @@
   "versailles": {
    "nom": "Versailles",
    "lieux": 161,
-   "aControler": 75,
+   "aControler": 114,
    "vraiePhoto": 34,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 34,

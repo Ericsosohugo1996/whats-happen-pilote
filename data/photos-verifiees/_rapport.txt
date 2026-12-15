@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 12:55 UTC
-Ce passage : 75 avec vraie photo / 86 sans (sur 161)
+Photos vérifiées des lieux touristiques — 2026-12-15 13:07 UTC
+Ce passage : 114 avec vraie photo / 47 sans (sur 161)
 
-Versailles : 75 lieux touristiques avec vraie photo / 86 sans (sur 161)
-   · Nature, parcs et points de vue : 41 avec vraie photo / 18 sans
+Versailles : 114 lieux touristiques avec vraie photo / 47 sans (sur 161)
+   · Nature, parcs et points de vue : 42 avec vraie photo / 17 sans
    · Places et lieux emblématiques : 23 avec vraie photo / 2 sans
-   · Monuments et musées : 11 avec vraie photo / 66 sans
+   · Monuments et musées : 49 avec vraie photo / 28 sans
    ✓ Grand Canal de Versailles  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grand Canal de Versailles » → photo principale
    ✗ Étang d'Arcy  [Nature, parcs et points de vue]
    ✗ réservoirs des Deux Portes et dépendances  [Nature, parcs et points de vue]
@@ -101,83 +101,81 @@ Versailles : 75 lieux touristiques avec vraie photo / 86 sans (sur 161)
    ✓ Musée Raymond Devos  [Monuments et musées]  ← Wikipédia (fr) « Musée Raymond-Devos » → photo principale
    ✓ Adagio Access Palaiseau Saclay  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « regard photographique sur les paysages de l'OIN de Paris-Saclay — paysage — Palaiseau, avenue de la Vauve. Allée princip » à 57 m
    ✗ Le Palais des Congrès Paris Saclay - Châteauform'  [Monuments et musées]
-   ✗ Le Grand Café d'Orléans - Château de Versailles - MUSIAM  [Monuments et musées]
-   ✗ La Chapelle Royale  [Monuments et musées]
+   ✓ Le Grand Café d'Orléans - Château de Versailles - MUSIAM  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
+   ✓ La Chapelle Royale  [Monuments et musées]  ← Wikipédia (fr) « Chapelle royale de Versailles » → photo principale
    ✗ Château de Versailles Spectacles  [Monuments et musées]
-   ✗ Château de Versailles  [Monuments et musées]
-   ✗ Musée français de la photographie  [Monuments et musées]
-   ✗ Musée français de la Photographie  [Monuments et musées]
-   ✗ Musée du Domaine royal de Marly  [Monuments et musées]
-   ✗ Château de Saint-Jean-de-Beauregard  [Monuments et musées]
-   ✗ Musée national de Port-Royal des Champs  [Monuments et musées]
+   ✓ Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
+   ✓ Musée français de la photographie  [Monuments et musées]  ← Wikipédia (fr) « Musée français de la photographie » → photo principale
+   ✓ Musée français de la Photographie  [Monuments et musées]  ← Wikipédia (fr) « Musée français de la photographie » → photo principale
+   ✓ Musée du Domaine royal de Marly  [Monuments et musées]  ← Wikipédia (fr) « Musée du domaine royal de Marly » → photo principale
+   ✓ Château de Saint-Jean-de-Beauregard  [Monuments et musées]  ← Monument historique PJR91000415 (base Mérimée) → photo libre de Commons
+   ✓ Musée national de Port-Royal des Champs  [Monuments et musées]  ← Wikipédia (fr) « Musée national de Port-Royal des Champs » → photo principale
    ✗ Le Musée national et site des Granges de Port-Royal des Champs  [Monuments et musées]
-   ✗ Château de Breteuil  [Monuments et musées]
+   ✓ Château de Breteuil  [Monuments et musées]  ← Monument historique PA00087406 (base Mérimée) → photo libre de Commons
    ✗ Eglise de la Métropole Orthodoxe Roumaine  [Monuments et musées]
    ✗ Jardins du Château de Versailles  [Monuments et musées]
-   ✗ Château de Breteuil  [Monuments et musées]
-   ✗ Musée Lambinet  [Monuments et musées]
-   ✗ ORE - Ducasse au Château de Versailles  [Monuments et musées]
+   ✓ Château de Breteuil  [Monuments et musées]  ← Monument historique PA00087406 (base Mérimée) → photo libre de Commons
+   ✓ Musée Lambinet  [Monuments et musées]  ← Monument historique PA00087695 (base Mérimée) → photo libre de Commons
+   ✓ ORE - Ducasse au Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
    ✗ Palais des Congrès Paris-Saclay  [Monuments et musées]
-   ✗ Petit Moulin des Vaux de Cernay  [Monuments et musées]
+   ✓ Petit Moulin des Vaux de Cernay  [Monuments et musées]  ← Wikidata Q109772754 (à 9 m) → image
    ✗ Monument Café  [Monuments et musées]
-   ✗ Musée de la Toile de Jouy  [Monuments et musées]
+   ✓ Musée de la Toile de Jouy  [Monuments et musées]  ← Wikipédia (fr) « Musée de la toile de Jouy » → photo principale
    ✗ Fée au Château  [Monuments et musées]
-   ✗ Eglise Saint Martin de Louveciennes  [Monuments et musées]
-   ✗ Eglise Sainte-Anne  [Monuments et musées]
-   ✗ Eglise Saint-Vigor  [Monuments et musées]
+   ✓ Eglise Saint Martin de Louveciennes  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin-et-Saint-Blaise de Louveciennes » → photo principale
+   ✓ Eglise Sainte-Anne  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Anne de l'Étang-la-Ville » → photo principale
+   ✓ Eglise Saint-Vigor  [Monuments et musées]  ← Monument historique PA00087525 (base Mérimée) → photo libre de Commons
    ✗ Trampoline Park You Jump Paris Palaiseau  [Monuments et musées]
-   ✗ Eglise Saint-Etienne  [Monuments et musées]
-   ✗ Musée Palaisien du Hurepoix  [Monuments et musées]
-   ✗ Château du Val Fleury  [Monuments et musées]
+   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Monument historique PA00087521 (base Mérimée) → photo libre de Commons
+   ✓ Musée Palaisien du Hurepoix  [Monuments et musées]  ← Wikimedia Commons (photo à 10 m, nom vérifié)
+   ✓ Château du Val Fleury  [Monuments et musées]  ← Wikipédia (fr) « Château de l'Hermitage (Gif-sur-Yvette) » → photo principale
    ✗ Château de Versailles Spectacles  [Monuments et musées]
-   ✗ Château de Versailles  [Monuments et musées]
-   ✗ Église Saint-Martin  [Monuments et musées]
+   ✓ Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Martin  [Monuments et musées]  ← Monument historique PA00087463 (base Mérimée) → photo libre de Commons
    ✗ Château de Montebello  [Monuments et musées]
    ✗ Médiathèque de l’Abbaye  [Monuments et musées]
-   ✗ Eglise Saint-Clair  [Monuments et musées]
+   ✓ Eglise Saint-Clair  [Monuments et musées]  ← Monument historique PA00087919 (base Mérimée) → photo libre de Commons
    ✗ MJC - Théâtre des 3 vallées  [Monuments et musées]
-   ✗ Château de Belleville  [Monuments et musées]
-   ✗ Angélina Château de Versailles  [Monuments et musées]
-   ✗ Théâtre La Piscine / Le Pédiluve - L'Azimut  [Monuments et musées]
-   ✗ Skatepark - Palaiseau  [Monuments et musées]
+   ✓ Château de Belleville  [Monuments et musées]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
+   ✓ Angélina Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre La Piscine / Le Pédiluve - L'Azimut  [Monuments et musées]  ← Monument historique IA00077093 (base Mérimée) → photo libre de Commons
+   ✓ Skatepark - Palaiseau  [Monuments et musées]  ← Wikimedia Commons (photo à 35 m, nom vérifié)
    ✗ City stade - Camille Claudel - Palaiseau  [Monuments et musées]
    ✗ City stade - Christian Chabrol - Palaiseau  [Monuments et musées]
    ✗ Street workout - Cabrol - Palaiseau  [Monuments et musées]
    ✗ La Table du Château - Auberge du Château  [Monuments et musées]
-   ✗ Manoir des Trois Sources  [Monuments et musées]
+   ✓ Manoir des Trois Sources  [Monuments et musées]  ← Wikimedia Commons (photo à 5 m, nom vérifié)
    ✗ Château de Bel Ebat  [Monuments et musées]
    ✗ Fort Boyard Aventures  [Monuments et musées]
    ✗ Musée sciences - ACO  [Monuments et musées]
-   ✗ Château de Vaugien  [Monuments et musées]
+   ✓ Château de Vaugien  [Monuments et musées]  ← Monument historique PA78000014 (base Mérimée) → photo libre de Commons
    ✗ Théâtre La mare au diable  [Monuments et musées]
-   ✗ Le Moulin de Vauboyen  [Monuments et musées]
+   ✓ Le Moulin de Vauboyen  [Monuments et musées]  ← Wikimedia Commons (photo à 13 m, nom vérifié)
    ✗ Living-Room Palaiseau  [Monuments et musées]
-   ✗ Abbaye des Vaux de Cernay  [Monuments et musées]
+   ✓ Abbaye des Vaux de Cernay  [Monuments et musées]  ← Monument historique PA00133024 (base Mérimée) → photo libre de Commons
    ✗ Le Théâtre Cinéma de la Grange  [Monuments et musées]
-   ✗ Musée Végétal - Centre culturel André Malraux  [Monuments et musées]
-   ✗ Eglise Saint-Croix  [Monuments et musées]
-   ✗ Théâtre Raymond Devos  [Monuments et musées]
-   ✗ Musée de l'outil de Bièvres  [Monuments et musées]
-   ✗ Parc du Château du Haut Buc  [Nature, parcs et points de vue]
+   ✓ Musée Végétal - Centre culturel André Malraux  [Monuments et musées]  ← Catégorie Commons « Centre culturel André-Malraux (Verrières-le-Buisson) » (commune : Verrières-le-Buisson)
+   ✓ Eglise Saint-Croix  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Croix de Fourqueux » → photo principale
+   ✓ Théâtre Raymond Devos  [Monuments et musées]  ← Catégorie Commons « Musée Raymond Devos » (commune : Saint-Rémy-lès-Chevreuse)
+   ✓ Musée de l'outil de Bièvres  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'outil (Bièvres) » → photo principale
+   ✓ Parc du Château du Haut Buc  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château du Haut-Buc » → photo principale
    ✗ Palais de l'Himalaya  [Monuments et musées]
    ✗ Les moulins bleus  [Monuments et musées]
    ✗ Le Phare Saint Louis  [Monuments et musées]
-   ✗ Jardins du Château de Breteuil  [Monuments et musées]
+   ✓ Jardins du Château de Breteuil  [Monuments et musées]  ← Catégorie Commons « Château de Breteuil » (commune : Choisel)
    ✗ Parcours Patrimoine de Beynes  [Monuments et musées]
-   ✗ Château de Versailles  [Monuments et musées]
-   ✗ Musée Lambinet  [Monuments et musées]
+   ✓ Château de Versailles  [Monuments et musées]  ← Monument historique PA00087673 (base Mérimée) → photo libre de Commons
+   ✓ Musée Lambinet  [Monuments et musées]  ← Monument historique PA00087695 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   33 req · 5.7 s · max 60.0 s · 0 délais · 11 erreurs · 0 évitées
-   commons    304 req · 0.3 s · max 4.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 27.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     122 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   idf        22 req · 0.6 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 9 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       38 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   pop        4 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   commons    273 req · 0.3 s · max 4.4 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 48.5 s · max 48.5 s · 0 délais · 0 erreurs · 0 évitées
+   pop        39 req · 0.9 s · max 5.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 33 req · 0.9 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     97 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
+   idf        28 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       15 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
    wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
@@ -249,7 +247,7 @@ Avancement (toutes les villes déjà passées) :
    Rennes : 86 lieux avec vraie photo (mise à jour 2026-12-15)
    Clermont-Ferrand : 78 lieux avec vraie photo (mise à jour 2026-12-15)
    Poitiers : 53 lieux avec vraie photo (mise à jour 2026-12-15)
-   Versailles : 75 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Versailles : 114 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
