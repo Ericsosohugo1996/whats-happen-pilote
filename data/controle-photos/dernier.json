@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T13:38:24.045Z",
+ "genere": "2026-12-15T13:51:06.184Z",
  "ok": true,
  "total": {
-  "lieux": 13451,
+  "lieux": 13491,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9722,
+  "dessin": 9762,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2582,23 +2582,28 @@
   },
   "orleans": {
    "nom": "Orléans",
-   "lieux": 68,
-   "aControler": 0,
+   "lieux": 108,
+   "aControler": 89,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
-   "dessin": 46,
+   "dessin": 86,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 62,
+     "lieux": 71,
      "vraiePhoto": 20,
-     "dessin": 42
+     "dessin": 51
     },
     "Nature, parcs et points de vue": {
-     "lieux": 6,
+     "lieux": 10,
      "vraiePhoto": 2,
-     "dessin": 4
+     "dessin": 8
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 27,
+     "vraiePhoto": 0,
+     "dessin": 27
     }
    }
   },

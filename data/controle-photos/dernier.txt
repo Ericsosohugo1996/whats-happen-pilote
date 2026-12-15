@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13451 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9722 · sans visuel 0
+TOTAL : 13491 lieux · vraie photo 3729 (28 %, dont 558 vérifiées par le robot) · dessin 9762 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -53,6 +53,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Valence : 16 / 100 / 0  (sur 116, 14 % avec vraie photo)
   Angoulême : 31 / 81 / 0  (sur 112, 28 % avec vraie photo)
   Tours : 33 / 79 / 0  (sur 112, 29 % avec vraie photo)
+  Orléans : 22 / 86 / 0  (sur 108, 20 % avec vraie photo)
   Ramatuelle : 31 / 76 / 0  (sur 107, 29 % avec vraie photo)
   Dijon : 38 / 67 / 0  (sur 105, 36 % avec vraie photo)
   Draguignan : 12 / 93 / 0  (sur 105, 11 % avec vraie photo)
@@ -76,7 +77,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Carcassonne : 16 / 65 / 0  (sur 81, 20 % avec vraie photo)
   Poitiers : 28 / 50 / 0  (sur 78, 36 % avec vraie photo)
   Saint-Tropez : 2 / 74 / 0  (sur 76, 3 % avec vraie photo)
-  Orléans : 22 / 46 / 0  (sur 68, 32 % avec vraie photo)
   Mende : 22 / 45 / 0  (sur 67, 33 % avec vraie photo)
   Bastia : 0 / 66 / 0  (sur 66, 0 % avec vraie photo)
   Pau : 21 / 45 / 0  (sur 66, 32 % avec vraie photo)
