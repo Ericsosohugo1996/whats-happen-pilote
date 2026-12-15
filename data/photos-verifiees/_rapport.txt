@@ -1,79 +1,88 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 18:09 UTC
-Ce passage : 28 avec vraie photo / 31 sans (sur 59)
+Photos vérifiées des lieux touristiques — 2026-12-15 18:14 UTC
+Ce passage : 23 avec vraie photo / 33 sans (sur 56)
 
-Mougins : 28 lieux touristiques avec vraie photo / 31 sans (sur 59)
-   · Plages et baignade : 0 avec vraie photo / 3 sans
-   · Monuments et musées : 23 avec vraie photo / 20 sans
-   · Nature, parcs et points de vue : 5 avec vraie photo / 8 sans
-   ✗ plage de la Raguette  [Plages et baignade]
-   ✗ plage du port  [Plages et baignade]
-   ✗ plage de la grotte Gardanne  [Plages et baignade]
-   ✓ phare de Vallauris  [Monuments et musées]  ← Wikipédia (fr) « Phare de Vallauris » → photo principale
-   ✗ rempart de Mougins  [Monuments et musées]
-   ✗ parc de la Valmasque  [Nature, parcs et points de vue]
-   ✓ Square du Caroubier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Square du Caroubier » → photo principale
-   ✗ parc de la Brague  [Nature, parcs et points de vue]
-   ✗ Parc du Paradou  [Nature, parcs et points de vue]
-   ✗ Parc du Sinodon  [Nature, parcs et points de vue]
-   ✗ forêt de Peygros  [Nature, parcs et points de vue]
-   ✗ Moulin Baussy  [Monuments et musées]
-   ✗ Moulin d'Opio  [Monuments et musées]
-   ✗ Musée La Bastide aux Violettes  [Monuments et musées]
-   ✗ La Résidence du Moulin  [Monuments et musées]
-   ✓ FAMM - Femmes Artistes Musée Mougins  [Monuments et musées]  ← Wikipédia (fr) « Femmes artistes du musée de Mougins » → photo principale
-   ✓ Cathédrale Notre-Dame-Du-Puy de Grasse  [Monuments et musées]  ← Monument historique PA00080727 (base Mérimée) → photo libre de Commons
-   ✓ Palais Episcopal de Grasse  [Monuments et musées]  ← Monument historique PA00080740 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre-Dame de l'Assomption  [Monuments et musées]  ← Monument historique PA83000031 (base Mérimée) → photo libre de Commons
-   ✓ Grotte de Saint-Cézaire  [Nature, parcs et points de vue]  ← Wikidata Q93430610 (à 10 m) → image
-   ✗ Grotte de Baume Obscure - "Le Souterroscope"  [Nature, parcs et points de vue]
-   ✗ Vestiges du passé  [Monuments et musées]
-   ✓ Musée International de la Parfumerie  [Monuments et musées]  ← Wikipédia (fr) « Musée international de la parfumerie » → photo principale
-   ✗ Maison du Patrimoine  [Monuments et musées]
-   ✗ Les Jardins du Musée International de la Parfumerie (JmiP)  [Monuments et musées]
-   ✓ Musée d'Art et d'Histoire de Provence  [Monuments et musées]  ← Wikipédia (fr) « Musée d'art et d'histoire de Provence » → photo principale
-   ✓ Eglise Saint-Jacques le Majeur  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques-le-Majeur du Bar-sur-Loup » → photo principale
-   ✓ Eglise Saint Jacques le Majeur  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38622528 → image
-   ✗ Moulin à huile communal  [Monuments et musées]
-   ✓ Théâtre de Grasse  [Monuments et musées]  ← OpenStreetMap → Wikidata Q63967226 → image
-   ✓ Parc du Château de Mouans-Sartoux  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Mouans » → photo principale
-   ✗ Musée "Reflets d'un monde rural"  [Monuments et musées]
-   ✓ Villa-Musée Fragonard  [Monuments et musées]  ← Monument historique PA00080736 (base Mérimée) → photo libre de Commons
-   ✓ Musée de la Marine - Mémorial Amiral de Grasse  [Monuments et musées]  ← Catégorie Commons « Memorial Napoleon, Grasse » (commune : Grasse)
-   ✗ Café du Palais  [Monuments et musées]
-   ✓ L'Aragonite - Grotte de Saint-Cézaire  [Nature, parcs et points de vue]  ← Wikidata Q93430610 (à 32 m) → image
-   ✗ Musée des Objets Oubliés  [Monuments et musées]
-   ✗ Galerie d'Art Opiom Gallery  [Monuments et musées]
-   ✗ Galerie d'Art Bertolotti  [Monuments et musées]
-   ✓ Eglise Saint-Gregoire  [Monuments et musées]  ← Catégorie Commons « Église Saint-Grégoire-le-Grand de Tourrettes-sur-Loup »
-   ✓ Eglise Notre Dame de Peygros  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41803428 → image
-   ✗ Musée d'Histoire Locale de Mougins  [Monuments et musées]
-   ✓ Table d'orientation - Châteauneuf Grasse  [Monuments et musées]  ← Wikipédia (fr) « Châteauneuf-Grasse » → photo principale
-   ✗ Musée Lou Casau  [Monuments et musées]
-   ✓ Église Saint-Blaise, Abbaye Sainte-Marie de Valbonne  [Monuments et musées]  ← Monument historique PA00080901 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Trophime - Opio  [Monuments et musées]  ← Catégorie Commons « Église Saint-Trophime d'Opio »
-   ✗ Domaine H - Le Bistro du Moulin  [Monuments et musées]
-   ✗ Le Château  [Monuments et musées]
-   ✓ Musée du Parfum Fragonard  [Monuments et musées]  ← Wikimedia Commons (photo à 16 m, nom vérifié)
-   ✓ Skate park de Roquefort les Pins  [Monuments et musées]  ← Catégorie Commons « Château de Roquefort-les-Pins » (commune : Roquefort-les-Pins)
-   ✓ Jardin du Musée d'art et d'histoire de Provence  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée d'art et d'histoire de Provence » → photo principale
-   ✗ Le Jardin by Château Jasson  [Nature, parcs et points de vue]
-   ✓ Les caves du château du Bar-sur-Loup  [Monuments et musées]  ← Wikipédia (fr) « Le Bar-sur-Loup » → photo principale
-   ✗ Moulin à Farine Saint Cassien des Bois  [Nature, parcs et points de vue]
-   ✗ Eglise Notre Dame de l'Assomption  [Monuments et musées]
-   ✓ Eglise Saint-Lambert  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38652608 → image
-   ✓ Eglise Saint Vincent  [Monuments et musées]  ← Monument historique PA00080726 (base Mérimée) → photo libre de Commons
-   ✓ Musée FAMM  [Monuments et musées]  ← Catégorie Commons « Museums in Mougins » (fichier au nom du lieu)
-   ✗ Centre de Photographie de Mougins  [Monuments et musées]
+Ajaccio : 23 lieux touristiques avec vraie photo / 33 sans (sur 56)
+   · Plages et baignade : 2 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 0 avec vraie photo / 3 sans
+   · Monuments et musées : 21 avec vraie photo / 29 sans
+   ✓ plage Saint-François  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322819 → image
+   ✓ plage du Ricanto  [Plages et baignade]  ← Wikimedia Commons (photo à 53 m, nom vérifié)
+   ✗ plage d'Agosta  [Plages et baignade]
+   ✗ place Claude-Érignac  [Places et lieux emblématiques]
+   ✗ port des Cannes  [Places et lieux emblématiques]
+   ✗ Ajaccio Harbour  [Places et lieux emblématiques]
+   ✓ cathédrale Notre-Dame-de-l'Assomption d'Ajaccio  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Assomption d'Ajaccio » → photo principale
+   ✓ Palais Fesch  [Monuments et musées]  ← Monument historique PA00099071 (base Mérimée) → photo libre de Commons
+   ✓ Palais Lantivy  [Monuments et musées]  ← Monument historique PA00099128 (base Mérimée) → photo libre de Commons
+   ✓ Maison de Napoléon Bonaparte  [Monuments et musées]  ← Monument historique PA00099066 (base Mérimée) → photo libre de Commons
+   ✗ Citadelle d'Ajaccio  [Monuments et musées]
+   ✓ Château de la Punta  [Monuments et musées]  ← Monument historique PA00099072 (base Mérimée) → photo libre de Commons
+   ✓ Musée Fesch  [Monuments et musées]  ← Wikimedia Commons (photo à 32 m, nom vérifié)
+   ✗ Hôtel Palace-Cyrnos  [Monuments et musées]
+   ✗ Ancien Lazaret d'Aspretto  [Monuments et musées]
+   ✓ Cathédrale Santa-Maria-Assunta  [Monuments et musées]  ← Monument historique PA00099058 (base Mérimée) → photo libre de Commons
+   ✓ Monument commémoratif de Napoléon Ier  [Monuments et musées]  ← OpenStreetMap (photo du lieu sur Commons)
+   ✗ Église Saint-Antoine  [Monuments et musées]
+   ✗ Baptistère paléochrétien de Saint-Jean  [Monuments et musées]
+   ✓ Église Saint-Roch  [Monuments et musées]  ← Wikimedia Commons (photo à 44 m, nom vérifié)
+   ✓ Église San Rucchellu  [Monuments et musées]  ← Monument historique PA00099069 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Paul et Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q114783331 → image
+   ✓ Oratoire Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00099068 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle Saint-Érasme  [Monuments et musées]  ← Monument historique PA00099061 (base Mérimée) → photo libre de Commons
+   ✓ Église du Sacré-Cœur  [Monuments et musées]  ← OpenStreetMap → Wikidata Q112182879 → image
+   ✓ Église Saint-Joseph  [Monuments et musées]  ← OpenStreetMap → Wikidata Q114860208 → image
+   ✓ Tour de Capitello  [Monuments et musées]  ← Monument historique PA00099137 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle des Grecs  [Monuments et musées]  ← Monument historique PA00099059 (base Mérimée) → photo libre de Commons
+   ✗ Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
+   ✗ NapoRama  [Monuments et musées]
+   ✓ Citadelle Miollis  [Monuments et musées]  ← Monument historique PA2A000020 (base Mérimée) → photo libre de Commons
+   ✓ Tour de l'Isolella  [Monuments et musées]  ← Wikimedia Commons (photo à 5 m, nom vérifié)
+   ✗ Église Saint-Pierre-aux-Liens  [Monuments et musées]
+   ✗ Tour de Pelusella  [Monuments et musées]
+   ✗ Square Trottel  [Monuments et musées]
+   ✗ Église Saint-Benoît  [Monuments et musées]
+   ✓ Église Saint-Jean-François Régis  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38641324 → image
+   ✗ Église Sainte-Marie  [Monuments et musées]
+   ✓ Église Saint-Antoine-de-Padoue  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38419253 → image
+   ✗ Kallisté  [Monuments et musées]
+   ✗ Site archéologique  [Monuments et musées]
+   ✗ Espace Diamant  [Monuments et musées]
+   ✗ Statue de Fred Scamaroni  [Monuments et musées]
+   ✗ Chapelle San-Chirgu  [Monuments et musées]
+   ✗ Église Paroissiale Notre-Dame-de-l'Assomption  [Monuments et musées]
+   ✗ Fort de Porticcio  [Monuments et musées]
+   ✗ Rond Point des Médailles Militaires  [Monuments et musées]
+   ✗ L'Arcade  [Monuments et musées]
+   ✗ Tombeau des Bonaparte  [Monuments et musées]
+   ✗ Napoléon Ier en empereur romain  [Monuments et musées]
+   ✗ Archipel  [Monuments et musées]
+   ✗ Monument à Emmanuel Arène  [Monuments et musées]
+   ✗ Théâtre de plein air  [Monuments et musées]
+   ✗ Castello della Moneta  [Monuments et musées]
+   ✗ Tour de Frassu  [Monuments et musées]
+   ✗ Castellu di Gozzi  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Centre d'Interprétation de l'Architecture et du Patrimoine (OpenStreetMap seulement, 41.920702,8.739332)
+     ? NapoRama (OpenStreetMap seulement, 41.916721,8.73874)
+     ? Kallisté (OpenStreetMap seulement, 41.928437,8.737774)
+     ? Espace Diamant (OpenStreetMap seulement, 41.917228,8.736427)
+     ? Statue de Fred Scamaroni (OpenStreetMap seulement, 41.915435,8.727304)
+     ? Fort de Porticcio (OpenStreetMap seulement, 41.87615,8.790144)
+     ? Rond Point des Médailles Militaires (OpenStreetMap seulement, 41.926737,8.734752)
+     ? L'Arcade (OpenStreetMap seulement, 41.923187,8.738644)
+     ? Tombeau des Bonaparte (OpenStreetMap seulement, 41.921703,8.738537)
+     ? Napoléon Ier en empereur romain (OpenStreetMap seulement, 41.918849,8.738292)
+     ? Archipel (OpenStreetMap seulement, 41.916373,8.740555)
+     ? Monument à Emmanuel Arène (OpenStreetMap seulement, 41.911694,8.722631)
+     ? Théâtre de plein air (OpenStreetMap seulement, 41.959542,8.667914)
+     ? Castello della Moneta (OpenStreetMap seulement, 41.946236,8.679331)
+     ? Tour de Frassu (OpenStreetMap seulement, 41.885023,8.84168)
+     ? Castellu di Gozzi (OpenStreetMap seulement, 42.005023,8.793974)
+     ? Tour de Pelusella (OpenStreetMap seulement, 41.992747,8.658926)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    149 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   3 req · 5.2 s · max 13.7 s · 0 délais · 1 erreurs · 0 évitées
-   datatourisme 22 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        23 req · 0.4 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     56 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       7 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 40.7 s · max 40.7 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -167,6 +176,6 @@ Avancement (toutes les villes déjà passées) :
    Basse-Terre : 33 lieux avec vraie photo (mise à jour 2026-12-15)
    Nevers : 42 lieux avec vraie photo (mise à jour 2026-12-15)
    Mougins : 28 lieux avec vraie photo (mise à jour 2026-12-15)
-   Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
+   Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-15)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
