@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T09:52:22.564Z",
+ "genere": "2026-12-15T10:05:10.341Z",
  "ok": true,
  "total": {
-  "lieux": 13028,
+  "lieux": 13035,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9299,
+  "dessin": 9306,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -621,23 +621,23 @@
   },
   "belfort": {
    "nom": "Belfort",
-   "lieux": 81,
-   "aControler": 0,
+   "lieux": 88,
+   "aControler": 50,
    "vraiePhoto": 18,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 18,
-   "dessin": 63,
+   "dessin": 70,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 73,
+     "lieux": 74,
      "vraiePhoto": 16,
-     "dessin": 57
+     "dessin": 58
     },
     "Nature, parcs et points de vue": {
-     "lieux": 8,
+     "lieux": 14,
      "vraiePhoto": 2,
-     "dessin": 6
+     "dessin": 12
     }
    }
   },
