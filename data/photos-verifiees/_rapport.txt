@@ -1,123 +1,167 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 08:57 UTC
-Ce passage : 39 avec vraie photo / 64 sans (sur 103)
+Photos vérifiées des lieux touristiques — 2026-12-15 09:04 UTC
+Ce passage : 80 avec vraie photo / 63 sans (sur 143)
 
-Toulon : 39 lieux touristiques avec vraie photo / 64 sans (sur 103)
-   · Plages et baignade : 3 avec vraie photo / 0 sans
-   · Places et lieux emblématiques : 5 avec vraie photo / 2 sans
-   · Nature, parcs et points de vue : 6 avec vraie photo / 6 sans
-   · Monuments et musées : 25 avec vraie photo / 56 sans
-   ✓ Plages du Mourillon  [Plages et baignade]  ← OpenStreetMap → Wikidata Q120181311 → image
-   ✓ plage du Mourillon  [Plages et baignade]  ← OpenStreetMap → Wikidata Q52747891 → image
-   ✓ plage de la Garonne  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322631 → image
-   ✓ place de la Liberté  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Liberté (Toulon) » → photo principale
-   ✓ place Puget  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Puget » → photo principale
-   ✗ place à l'Huile  [Places et lieux emblématiques]
-   ✓ place Paul-Comte  [Places et lieux emblématiques]  ← Catégorie Commons « Place Paul-Comte »
-   ✓ port de Toulon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q22665908 → image
-   ✓ phare du cap Cépet  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du cap Cépet » → photo principale
-   ✓ jardin Alexandre-Ier  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q3162284 → image
-   ✓ jardin de rocaille de la maison Noble  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin de rocaille de la maison Noble » → photo principale
-   ✗ jardin du Las  [Nature, parcs et points de vue]
-   ✗ Jardin départemental du Las  [Nature, parcs et points de vue]
-   ✗ jardin de Baudouvin  [Nature, parcs et points de vue]
-   ✓ jardin de la maison du Cygne  [Nature, parcs et points de vue]  ← Catégorie Commons « Six-Fours-les-Plages » (fichier au nom du lieu)
-   ✗ pont du Las  [Monuments et musées]
-   ✓ fontaine de la Halle aux Grains  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q124317859 → image
-   ✓ statue des Mobiles  [Monuments et musées]  ← OpenStreetMap → Wikidata Q124312230 → image
-   ✓ Musée National de la Marine  [Monuments et musées]  ← Wikidata Q19365734 (à 6 m) → image
-   ✓ Porte monumentale du Musée national de la Marine  [Monuments et musées]  ← Wikidata Q19365734 (à 6 m) → image
-   ✗ Château Canadel  [Monuments et musées]
-   ✗ Château Guilhem Tournier  [Monuments et musées]
-   ✗ Château la Noblesse  [Monuments et musées]
-   ✗ Le Moulin de la Roque  [Monuments et musées]
-   ✗ Château Vannières  [Monuments et musées]
-   ✗ MAA - Musée des Arts Asiatiques  [Monuments et musées]
-   ✗ Domaine Ott - Château Romassan  [Monuments et musées]
-   ✗ Jardin Remarquable de la Maison du Cygne  [Nature, parcs et points de vue]
-   ✗ Musée de l'École Publique  [Monuments et musées]
-   ✓ Palais des Congrès Neptune  [Monuments et musées]  ← Wikipédia (fr) « Palais des congrès de Toulon » → photo principale
-   ✗ Maison du Patrimoine François Flohic  [Monuments et musées]
-   ✓ Musée Balaguier  [Monuments et musées]  ← Monument historique PA00081736 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre du Brusc  [Monuments et musées]  ← Wikidata Q60391563 (à 15 m) → image
-   ✗ Théâtre Daudet  [Monuments et musées]
-   ✓ Batterie du Cap Nègre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Batterie du Cap Nègre » → photo principale
-   ✓ Église Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Louis de Toulon » → photo principale
-   ✓ MAT - Musée d'Art de Toulon  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art de Toulon » → photo principale
-   ✓ Fort Napoléon  [Monuments et musées]  ← Catégorie Commons « Fort Napoléon (La Seyne-sur-Mer) » (commune : La Seyne-sur-Mer)
-   ✗ Jardin botanique du musée Balaguier  [Nature, parcs et points de vue]
-   ✓ Monument aux morts  [Monuments et musées]  ← Monument historique PA83000023 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-François de Paule  [Monuments et musées]  ← Monument historique PA00081750 (base Mérimée) → photo libre de Commons
-   ✗ Musée de la plongée Frédéric Dumas  [Monuments et musées]
-   ✗ Vestiges du château féodal et jardin des Vintimilles  [Nature, parcs et points de vue]
-   ✗ Église Saint-Raymond  [Monuments et musées]
-   ✗ Chapellerie Caprices  [Monuments et musées]
-   ✗ Le Palais d'Or  [Monuments et musées]
-   ✗ Château La Vivonne  [Monuments et musées]
-   ✓ Eglise Saint André  [Monuments et musées]  ← Wikidata Q38415000 (à 12 m) → image
-   ✓ La Tour Royale  [Monuments et musées]  ← Wikipédia (fr) « Tour royale » → photo principale
-   ✓ L'église Saint-Nazaire  [Monuments et musées]  ← Wikidata Q41803427 (à 8 m) → image
-   ✓ Jardin remarquable de Baudouvin  [Nature, parcs et points de vue]  ← Catégorie Commons « La Valette-du-Var » (fichier au nom du lieu)
-   ✗ Musée des technologies ferroviaires  [Monuments et musées]
-   ✗ Galerie d'Art / Atelier de Marie - Artiste peintre  [Monuments et musées]
-   ✓ Eglise Saint-François de Sales  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-François-de-Sales de Bandol » → photo principale
-   ✗ Le Vieux Moulin  [Monuments et musées]
-   ✗ Eglise Saint Christophe  [Monuments et musées]
-   ✗ Château Gaussen  [Monuments et musées]
-   ✗ Château de Cancerilles  [Monuments et musées]
-   ✗ Château Salettes  [Monuments et musées]
-   ✓ Le fort du Gros Cerveau  [Monuments et musées]  ← Wikipédia (fr) « Le Gros Cerveau » → photo principale
-   ✗ Château de Pibarnon  [Monuments et musées]
-   ✗ Théâtre Galli  [Monuments et musées]
-   ✗ Église Notre Dame de l'Assomption  [Monuments et musées]
-   ✗ Château d'Azur  [Monuments et musées]
-   ✗ La Table du château  [Monuments et musées]
-   ✗ Monument du 71ème Génie  [Monuments et musées]
-   ✗ Église Protestante Unie de Sanary  [Monuments et musées]
-   ✓ Musée Gallo-Romain de Tauroentum  [Monuments et musées]  ← Wikidata Q33100680 (à 14 m) → image
-   ✗ Galerie d'Art Cravéro  [Monuments et musées]
-   ✗ Salle Jean Moulin (Ciné 83)  [Monuments et musées]
-   ✗ Eglise Sainte Thérèse  [Monuments et musées]
-   ✓ Maison du Patrimoine - Centre d’Interprétation du Patrimoine Métropolitain  [Monuments et musées]  ← Wikipédia (fr) « Maison du patrimoine d'Ollioules » → photo principale
-   ✗ Château Croix d'Allons  [Monuments et musées]
-   ✗ Écomusée départemental des 4 Frères  [Monuments et musées]
-   ✓ Eglise de la Transfiguration du Sauveur du Castellet  [Monuments et musées]  ← Monument historique PA00081572 (base Mérimée) → photo libre de Commons
-   ✗ Phare de Sanary  [Monuments et musées]
-   ✓ Café théâtre Porte d'Italie  [Monuments et musées]  ← Wikipédia (fr) « Porte d'Italie (Toulon) » → photo principale
-   ✗ Vieux moulin à huile du Partégal  [Monuments et musées]
-   ✗ Maison du Patrimoine  [Monuments et musées]
-   ✗ Théâtre Jules Verne  [Monuments et musées]
-   ✗ Musée numérique Micro-folie  [Monuments et musées]
-   ✗ Musée de la fleur d'Ollioules  [Monuments et musées]
-   ✗ Moulin de Palisson  [Monuments et musées]
-   ✗ Galerie Vieux Moulin  [Monuments et musées]
-   ✗ Monument de la Victoire  [Monuments et musées]
-   ✗ Eglise de la Nativité de Marie  [Monuments et musées]
-   ✓ Église de Saint-Mandrier  [Monuments et musées]  ← Catégorie Commons « Église Saint-Mandrier de Saint-Mandrier-sur-Mer »
-   ✗ Théâtre Le Colbert  [Monuments et musées]
-   ✗ Galerie d'Art Carré d'Artistes  [Monuments et musées]
-   ✓ Église de la nativité de la Vierge  [Monuments et musées]  ← Wikidata Q38387299 (à 14 m) → image
-   ✗ Musée des Compagnons du Tour de France  [Monuments et musées]
-   ✓ Musée d'histoire de Toulon et sa région  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire de Toulon et de sa région » → photo principale
-   ✓ Bibliothèque Musée d'Art  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art de Toulon » → photo principale
-   ✗ Galerie d'Art - Antiquités Guardia  [Monuments et musées]
-   ✗ O Phare  [Monuments et musées]
-   ✓ Cathédrale Notre-Dame de la Seds (Sainte -Marie)  [Monuments et musées]  ← Monument historique PA00081749 (base Mérimée) → photo libre de Commons
-   ✗ Vestiges du couvent des Dominicains (portail)  [Monuments et musées]
-   ✗ Place des Remparts  [Places et lieux emblématiques]
-   ✗ Galerie d'art de l'Espace Touristique Gabriel Tambon  [Monuments et musées]
-   ✗ Le Palais du Dragon  [Monuments et musées]
-   ✗ Eglise Évangélique de Pentecôte  [Monuments et musées]
-   ✗ Théâtre Jean Racine du CNRR Conservatoire TPM  [Monuments et musées]
-   ✗ La Chapelle  [Monuments et musées]
+Lille : 80 lieux touristiques avec vraie photo / 63 sans (sur 143)
+   · Nature, parcs et points de vue : 4 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 45 avec vraie photo / 42 sans
+   · Monuments et musées : 31 avec vraie photo / 18 sans
+   ✓ réservoirs à eau du Huchon  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22979738 → image
+   ✓ place Sébastopol  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sébastopol » → photo principale
+   ✓ place Philippe Lebon  [Places et lieux emblématiques]  ← Catégorie Commons « Place Philippe-Lebon (Lille) »
+   ✓ place de la République  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la République (Lille) »
+   ✓ place Richebé  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Richebé » → photo principale
+   ✗ place du Temple  [Places et lieux emblématiques]
+   ✓ place de Béthune  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Béthune » → photo principale
+   ✓ place de Strasbourg  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Strasbourg » → photo principale
+   ✓ place du Vieux-Marché-aux-Chevaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Vieux-Marché-aux-Chevaux » → photo principale
+   ✓ place Jacquard  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jacquard (Lille) »
+   ✓ place Jeanne-d'Arc  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jeanne-d'Arc (Lille) »
+   ✓ place de la Nouvelle Aventure  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Nouvelle-Aventure » → photo principale
+   ✗ place Georges-Lyon  [Places et lieux emblématiques]
+   ✗ place Gentil Muiron  [Places et lieux emblématiques]
+   ✗ place des Poètes  [Places et lieux emblématiques]
+   ✓ place de la Solidarité  [Places et lieux emblématiques]  ← Catégorie Commons « Place de la Solidarité (Lille) »
+   ✓ place Philippe-de-Girard  [Places et lieux emblématiques]  ← Catégorie Commons « Place Philippe-de-Girard (Lille) »
+   ✓ place Simon Vollant  [Places et lieux emblématiques]  ← Catégorie Commons « Place Simon-Vollant (Lille) »
+   ✓ place Rihour  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Rihour » → photo principale
+   ✓ place Roger Salengro  [Places et lieux emblématiques]  ← Catégorie Commons « Place Roger-Salengro (Lille) »
+   ✗ place d'Oujda  [Places et lieux emblématiques]
+   ✓ place Saint-Nicolas  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Nicolas (Lille) »
+   ✓ place Maurice-Schumann  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Maurice-Schumann » → photo principale
+   ✗ place Pierre-Mendès-France  [Places et lieux emblématiques]
+   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3390627 → image
+   ✗ place Casquette  [Places et lieux emblématiques]
+   ✗ place Augustin-Laurent  [Places et lieux emblématiques]
+   ✗ place du Carnaval  [Places et lieux emblématiques]
+   ✗ place Arago  [Places et lieux emblématiques]
+   ✓ place du Théâtre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du Théâtre (Lille) » → photo principale
+   ✗ place du Maréchal Leclerc  [Places et lieux emblématiques]
+   ✓ place Jacques Louchart  [Places et lieux emblématiques]  ← Catégorie Commons « Place Jacques-Louchart (Lille) »
+   ✗ place Vanhoenacker  [Places et lieux emblématiques]
+   ✓ place des Reignaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Reignaux » → photo principale
+   ✓ place de la Gare  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Gare (Lille) » → photo principale
+   ✗ place Pétronille Dougnon  [Places et lieux emblématiques]
+   ✗ place Cormontaigne  [Places et lieux emblématiques]
+   ✓ place Gilleson  [Places et lieux emblématiques]  ← Catégorie Commons « Place Gilleson (Lille) »
+   ✗ place Catinat  [Places et lieux emblématiques]
+   ✓ place des Patiniers  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Patiniers » → photo principale
+   ✓ place des Buisses  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Buisses » → photo principale
+   ✓ place Déliot  [Places et lieux emblématiques]  ← Catégorie Commons « Place Déliot (Lille) »
+   ✓ place Barthélémy Dorez  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 47 m, nom vérifié)
+   ✗ place Jacques Febvrier  [Places et lieux emblématiques]
+   ✓ place du Lion-d'Or  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q48760820 → image
+   ✓ place aux Oignons  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place aux Oignons » → photo principale
+   ✓ place Genevières  [Places et lieux emblématiques]  ← Catégorie Commons « Place Genevières (Lille) »
+   ✗ place de l'Arbonnoise  [Places et lieux emblématiques]
+   ✓ place Louise-de-Bettignies  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q18415067 → image
+   ✓ place Saint-Hubert  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Hubert » → photo principale
+   ✓ place du Concert  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Concert (Lille) »
+   ✗ place Leroux de Fauquemont  [Places et lieux emblématiques]
+   ✓ place aux Bleuets  [Places et lieux emblématiques]  ← Catégorie Commons « Place aux Bleuets (Lille) »
+   ✓ place Saint-Joseph  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 40 m, nom vérifié)
+   ✓ place Fernig  [Places et lieux emblématiques]  ← Catégorie Commons « Place Fernig (Lille) »
+   ✓ place de l'Europe  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Europe (Lille) »
+   ✓ place Guy de Dampierre  [Places et lieux emblématiques]  ← Wikipédia (fr) « Porte de Valenciennes (Lille) » → photo principale
+   ✓ place François-Mitterrand  [Places et lieux emblématiques]  ← Catégorie Commons « Place François-Mitterrand (Lille) »
+   ✗ place du Gard  [Places et lieux emblématiques]
+   ✓ place de Gand  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de Gand » → photo principale
+   ✗ place des Artisans  [Places et lieux emblématiques]
+   ✓ place de Valladolid  [Places et lieux emblématiques]  ← Catégorie Commons « Place de Valladolid (Lille) »
+   ✗ place du Lin  [Places et lieux emblématiques]
+   ✗ place de la Garonne  [Places et lieux emblématiques]
+   ✗ place Antoine-Tacq  [Places et lieux emblématiques]
+   ✗ place de la Méditerranée  [Places et lieux emblématiques]
+   ✓ place Saint-André  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-André (Lille) » → photo principale
+   ✗ place du Faubourg d'Arras  [Places et lieux emblématiques]
+   ✗ place Désiré Bouchée  [Places et lieux emblématiques]
+   ✗ place du Prieuré  [Places et lieux emblématiques]
+   ✗ place Edith-Cavell  [Places et lieux emblématiques]
+   ✗ place Madeleine Caulier  [Places et lieux emblématiques]
+   ✗ place de Suède  [Places et lieux emblématiques]
+   ✗ place de Verdun  [Places et lieux emblématiques]
+   ✗ place Rosette de Mey  [Places et lieux emblématiques]
+   ✗ place Pierre de Geyter  [Places et lieux emblématiques]
+   ✓ place des Ouvriers  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 36 m, nom vérifié)
+   ✓ place Michelet  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 17 m, nom vérifié)
+   ✗ place du Mont de Terre  [Places et lieux emblématiques]
+   ✗ place du Broquelet  [Places et lieux emblématiques]
+   ✗ place de la Gare d'Eau  [Places et lieux emblématiques]
+   ✗ placette du Four à Chaux  [Places et lieux emblématiques]
+   ✗ placette Saint-Hubert  [Places et lieux emblématiques]
+   ✗ placette du Canteleu  [Places et lieux emblématiques]
+   ✗ place Albert-Thomas  [Places et lieux emblématiques]
+   ✗ placette de la Faïencerie de Bruyn  [Places et lieux emblématiques]
+   ✓ place Alexandre-Dumas  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 17 m, nom vérifié)
+   ✗ port Fluvial  [Places et lieux emblématiques]
+   ✓ parc Jean-Baptiste Lebas  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jean-Baptiste-Lebas » → photo principale
+   ✗ jardin, 93 boulevard Vauban  [Nature, parcs et points de vue]
+   ✓ Musée de Plein Air  [Monuments et musées]  ← Wikipédia (fr) « Musée de plein air de Villeneuve-d'Ascq » → photo principale
+   ✓ La Manufacture, musée de de la Mémoire et de la création textile  [Monuments et musées]  ← Catégorie Commons « Manufacture des Flandres Roubaix »
+   ✗ Appart'City Confort Euralille  [Monuments et musées]
+   ✓ Parc du château de Robersart  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Robersart » → photo principale
+   ✓ Le Palais Rihour  [Monuments et musées]  ← Wikipédia (fr) « Palais Rihour » → photo principale
+   ✓ Musée de la Bataille de Fromelles  [Monuments et musées]  ← Wikipédia (fr) « Musée de la bataille de Fromelles » → photo principale
+   ✗ JACK - Théâtre musical  [Monuments et musées]
+   ✓ Appart'City Lille Grand Palais  [Monuments et musées]  ← Wikimedia Commons (photo à 42 m, nom vérifié)
+   ✓ Église Saint-Christophe  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Christophe de Tourcoing » → photo principale
+   ✗ Musée du carillon  [Monuments et musées]
+   ✗ Musée des Moulins - Jean Bruggeman  [Monuments et musées]
+   ✓ LaM - Lille Métropole Musée d'Art Moderne, d'Art Contemporain et d'Art Brut  [Monuments et musées]  ← Wikidata Q1607765 (à 23 m) → image
+   ✓ La Piscine - Musée d'Art et d'Industrie André Diligent  [Monuments et musées]  ← Monument historique EA59000002 (base Mérimée) → photo libre de Commons
+   ✗ Musée de la Vie Rurale  [Monuments et musées]
+   ✓ Musée du Terroir  [Monuments et musées]  ← Wikipédia (fr) « Musée du Terroir de Villeneuve-d'Ascq » → photo principale
+   ✓ Musée de l'Hospice Comtesse  [Monuments et musées]  ← Wikipédia (fr) « Hospice Comtesse » → photo principale
+   ✓ Citadelle de Lille  [Monuments et musées]  ← Wikipédia (fr) « Citadelle de Lille » → photo principale
+   ✓ Musée de l’Institut Pasteur de Lille  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Institut Pasteur de Lille » → photo principale
+   ✗ Musée des petits métiers de la ferme  [Monuments et musées]
+   ✓ Musée d'Histoire Naturelle  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire naturelle de Lille » → photo principale
+   ✗ Musée de la Cité d'Ercan  [Monuments et musées]
+   ✓ Palais des Beaux Arts  [Monuments et musées]  ← Wikipédia (en) « Palais des Beaux-Arts de Lille » → photo principale
+   ✗ Parc de la citadelle  [Nature, parcs et points de vue]
+   ✓ Musée de la résistance  [Monuments et musées]  ← Catégorie Commons « Musée de la Résistance, Bondues » (commune : Bondues)
+   ✓ Fort de Seclin  [Monuments et musées]  ← Wikipédia (fr) « Centre historique de la cavalerie et de l'artillerie au Fort de Seclin » → photo principale
+   ✓ Musée du Mémorial Ascq 1944  [Monuments et musées]  ← Wikipédia (fr) « Mémorial Ascq 1944 » → photo principale
+   ✓ Musée du 5 Juin 1944 - Message Verlaine  [Monuments et musées]  ← Wikipédia (fr) « Musée du 5 juin 1944 » → photo principale
+   ✓ Musée des Arts et Traditions Populaires  [Monuments et musées]  ← Wikipédia (fr) « Musée des Arts et Traditions populaires de Wattrelos » → photo principale
+   ✗ Musée des Télécommunications et de la Radio  [Monuments et musées]
+   ✓ Monument aux Fusillés lillois  [Monuments et musées]  ← Wikipédia (fr) « Les Fusillés lillois » → photo principale
+   ✓ Cathédrale Notre-Dame de la Treille  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-la-Treille » → photo principale
+   ✓ Château et Musée du Château de Flers  [Monuments et musées]  ← Wikipédia (fr) « Château de Flers (Villeneuve-d'Ascq) » → photo principale
+   ✗ Jardin de la Citadelle  [Nature, parcs et points de vue]
+   ✓ Ferme des Orgues - Musée de la musique mécanique  [Monuments et musées]  ← Wikipédia (fr) « Ferme des orgues de Steenwerck » → photo principale
+   ✗ Musée d'histoire locale  [Monuments et musées]
+   ✗ Musée des Écoles  [Monuments et musées]
+   ✓ Château du Vert-Bois et son parc  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 133 m, nom vérifié)
+   ✗ Musée de la Fête foraine  [Monuments et musées]
+   ✓ Musée de la Poupée et du Jouet Ancien  [Monuments et musées]  ← Wikidata Q3329945 (à 126 m) → image
+   ✗ Musée historique de l'union des Anciens Combattants  [Monuments et musées]
+   ✗ Un château de cartes  [Monuments et musées]
+   ✗ Exposition Panorama 28 - Invisibles ?  [Monuments et musées]
+   ✗ Gîte du Vieux-Château  [Monuments et musées]
+   ✓ Maison Folie Wazemmes  [Monuments et musées]  ← Wikipédia (fr) « Maison folie de Wazemmes » → photo principale
+   ✓ Palais des Beaux-Arts de Lille  [Monuments et musées]  ← Wikipédia (en) « Palais des Beaux-Arts de Lille » → photo principale
+   ✓ Musée d'Histoire Naturelle de Lille  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire naturelle de Lille » → photo principale
+   ✓ Musée de l'Hospice Comtesse  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Hospice Comtesse » → photo principale
+   ✓ Musée des Canonniers Sédentaires  [Monuments et musées]  ← Wikipédia (fr) « Musée des canonniers » → photo principale
+   ✗ La Piscine (Musée de Roubaix)  [Monuments et musées]
+   ✓ Musée de l'Institut Pasteur de Lille  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Institut Pasteur de Lille » → photo principale
+   ✗ Maison natale de Charles de Gaulle  [Monuments et musées]
+   ✓ Musée de la Poupée et du Jouet ancien  [Monuments et musées]  ← Wikidata Q3329945 (même nom, à 6.3 km du centre) → image
+   ✗ WAAO — Centre d'architecture et d'urbanisme  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? La Piscine (Musée de Roubaix) (liste du code, 50.692,3.178)
+     ? WAAO — Centre d'architecture et d'urbanisme (liste du code, 50.625,3.085)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   commons    263 req · 0.3 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     72 req · 0.7 s · max 7.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 36 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        36 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   overpass   3 req · 5.1 s · max 13.8 s · 0 délais · 1 erreurs · 0 évitées
-   wpfr       7 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 19.1 s · max 60.0 s · 0 délais · 3 erreurs · 3 évitées
+   sparql     205 req · 0.7 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   commons    348 req · 0.4 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
+   pop        43 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 15.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 19 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       57 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       4 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -173,6 +217,7 @@ Avancement (toutes les villes déjà passées) :
    Chambéry : 51 lieux avec vraie photo (mise à jour 2026-12-15)
    Dijon : 85 lieux avec vraie photo (mise à jour 2026-12-15)
    Toulon : 39 lieux avec vraie photo (mise à jour 2026-12-15)
+   Lille : 80 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)

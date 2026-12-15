@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 12933 lieux · vraie photo 3729 (29 %, dont 558 vérifiées par le robot) · dessin 9204 · sans visuel 0
+TOTAL : 13023 lieux · vraie photo 3729 (29 %, dont 558 vérifiées par le robot) · dessin 9294 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -34,6 +34,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Boulogne-sur-Mer : 15 / 138 / 0  (sur 153, 10 % avec vraie photo)
   Chalon-sur-Saône : 48 / 101 / 0  (sur 149, 32 % avec vraie photo)
   Rouen : 29 / 117 / 0  (sur 146, 20 % avec vraie photo)
+  Lille : 22 / 121 / 0  (sur 143, 15 % avec vraie photo)
   Nancy : 41 / 99 / 0  (sur 140, 29 % avec vraie photo)
   Arras : 22 / 115 / 0  (sur 137, 16 % avec vraie photo)
   Montpellier : 28 / 101 / 0  (sur 129, 22 % avec vraie photo)
@@ -93,7 +94,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Amiens : 17 / 38 / 0  (sur 55, 31 % avec vraie photo)
   Basse-Terre : 3 / 52 / 0  (sur 55, 5 % avec vraie photo)
   Nevers : 12 / 42 / 0  (sur 54, 22 % avec vraie photo)
-  Lille : 22 / 31 / 0  (sur 53, 42 % avec vraie photo)
   Albi : 13 / 37 / 0  (sur 50, 26 % avec vraie photo)
   Verdun : 15 / 34 / 0  (sur 49, 31 % avec vraie photo)
   Châteauroux : 9 / 39 / 0  (sur 48, 19 % avec vraie photo)

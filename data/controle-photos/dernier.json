@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T09:02:11.275Z",
+ "genere": "2026-12-15T09:16:22.340Z",
  "ok": true,
  "total": {
-  "lieux": 12933,
+  "lieux": 13023,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9204,
+  "dessin": 9294,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1870,12 +1870,12 @@
   },
   "lille": {
    "nom": "Lille",
-   "lieux": 53,
-   "aControler": 0,
+   "lieux": 143,
+   "aControler": 80,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
-   "dessin": 31,
+   "dessin": 121,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -1884,9 +1884,14 @@
      "dessin": 28
     },
     "Nature, parcs et points de vue": {
-     "lieux": 4,
+     "lieux": 7,
      "vraiePhoto": 1,
-     "dessin": 3
+     "dessin": 6
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 87,
+     "vraiePhoto": 0,
+     "dessin": 87
     }
    }
   },
