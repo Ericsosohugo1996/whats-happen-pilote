@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T15:10:09.485Z",
+ "genere": "2026-12-15T15:25:11.713Z",
  "ok": true,
  "total": {
-  "lieux": 13590,
+  "lieux": 13663,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9861,
+  "dessin": 9934,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -869,23 +869,33 @@
   },
   "brest": {
    "nom": "Brest",
-   "lieux": 43,
-   "aControler": 0,
+   "lieux": 116,
+   "aControler": 48,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
-   "dessin": 39,
+   "dessin": 112,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 41,
+     "lieux": 68,
      "vraiePhoto": 4,
-     "dessin": 37
+     "dessin": 64
     },
     "Nature, parcs et points de vue": {
-     "lieux": 2,
+     "lieux": 5,
      "vraiePhoto": 0,
-     "dessin": 2
+     "dessin": 5
+    },
+    "Plages et baignade": {
+     "lieux": 5,
+     "vraiePhoto": 0,
+     "dessin": 5
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 38,
+     "vraiePhoto": 0,
+     "dessin": 38
     }
    }
   },

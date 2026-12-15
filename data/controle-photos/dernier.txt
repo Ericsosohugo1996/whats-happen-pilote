@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13590 lieux · vraie photo 3729 (27 %, dont 558 vérifiées par le robot) · dessin 9861 · sans visuel 0
+TOTAL : 13663 lieux · vraie photo 3729 (27 %, dont 558 vérifiées par le robot) · dessin 9934 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -50,6 +50,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Clermont-Ferrand : 29 / 92 / 0  (sur 121, 24 % avec vraie photo)
   Saint-Nazaire : 35 / 83 / 0  (sur 118, 30 % avec vraie photo)
   Martigues : 17 / 100 / 0  (sur 117, 15 % avec vraie photo)
+  Brest : 4 / 112 / 0  (sur 116, 3 % avec vraie photo)
   Valence : 16 / 100 / 0  (sur 116, 14 % avec vraie photo)
   Angoulême : 31 / 81 / 0  (sur 112, 28 % avec vraie photo)
   Tours : 33 / 79 / 0  (sur 112, 29 % avec vraie photo)
@@ -102,7 +103,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Saint-Brieuc : 10 / 36 / 0  (sur 46, 22 % avec vraie photo)
   Alençon : 14 / 29 / 0  (sur 43, 33 % avec vraie photo)
   Bourg-en-Bresse : 16 / 27 / 0  (sur 43, 37 % avec vraie photo)
-  Brest : 4 / 39 / 0  (sur 43, 9 % avec vraie photo)
   Évry-Courcouronnes : 29 / 14 / 0  (sur 43, 67 % avec vraie photo)
   La Rochelle : 12 / 31 / 0  (sur 43, 28 % avec vraie photo)
   Épernay : 9 / 33 / 0  (sur 42, 21 % avec vraie photo)
