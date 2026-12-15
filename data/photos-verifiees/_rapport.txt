@@ -1,4 +1,4 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 19:50 UTC
+Photos vérifiées des lieux touristiques — 2026-12-15 20:01 UTC
 Ce passage : 36 avec vraie photo / 29 sans (sur 65)
 
 La Rochelle : 36 lieux touristiques avec vraie photo / 29 sans (sur 65)
@@ -77,15 +77,8 @@ La Rochelle : 36 lieux touristiques avec vraie photo / 29 sans (sur 65)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.3 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   sparql     114 req · 1.0 s · max 10.0 s · 2 délais · 3 erreurs · 0 évitées
-   commons    268 req · 0.2 s · max 2.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 28.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        33 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 19 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       18 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     1 req · 10.0 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 0.6 s · max 1.2 s · 0 délais · 4 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -187,5 +180,5 @@ Avancement (toutes les villes déjà passées) :
    Alençon : 26 lieux avec vraie photo (mise à jour 2026-12-15)
    Bourg-en-Bresse : 91 lieux avec vraie photo (mise à jour 2026-12-15)
    Évry-Courcouronnes : 37 lieux avec vraie photo (mise à jour 2026-12-15)
-   La Rochelle : 36 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   La Rochelle : 36 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

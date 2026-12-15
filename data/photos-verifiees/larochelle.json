@@ -605,7 +605,8 @@
   "dt-place-96c186b5-ff69-38f9-8906-94cd827837a1": "2026-12-15",
   "dt-place-6a7a7584-7ad1-378c-bf83-e08784101649": "2026-12-15",
   "musee3-larochelle-1": "2026-12-15",
-  "musee3-larochelle-2": "2026-12-15"
+  "musee3-larochelle-2": "2026-12-15",
+  "dt-place-a056a2f3-0aab-366f-84a3-2597966734e7": "2026-12-15"
  },
  "douteux": {
   "musee3-larochelle-1": {
@@ -621,9 +622,7 @@
    "lng": -1.1548
   }
  },
- "essais": {
-  "dt-place-a056a2f3-0aab-366f-84a3-2597966734e7": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
