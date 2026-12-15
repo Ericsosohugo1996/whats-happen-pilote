@@ -1,11 +1,11 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 08:46 UTC
-Ce passage : 29 avec vraie photo / 74 sans (sur 103)
+Photos vérifiées des lieux touristiques — 2026-12-15 08:57 UTC
+Ce passage : 39 avec vraie photo / 64 sans (sur 103)
 
-Toulon : 29 lieux touristiques avec vraie photo / 74 sans (sur 103)
+Toulon : 39 lieux touristiques avec vraie photo / 64 sans (sur 103)
    · Plages et baignade : 3 avec vraie photo / 0 sans
    · Places et lieux emblématiques : 5 avec vraie photo / 2 sans
    · Nature, parcs et points de vue : 6 avec vraie photo / 6 sans
-   · Monuments et musées : 15 avec vraie photo / 66 sans
+   · Monuments et musées : 25 avec vraie photo / 56 sans
    ✓ Plages du Mourillon  [Plages et baignade]  ← OpenStreetMap → Wikidata Q120181311 → image
    ✓ plage du Mourillon  [Plages et baignade]  ← OpenStreetMap → Wikidata Q52747891 → image
    ✓ plage de la Garonne  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322631 → image
@@ -65,7 +65,7 @@ Toulon : 29 lieux touristiques avec vraie photo / 74 sans (sur 103)
    ✗ Château Gaussen  [Monuments et musées]
    ✗ Château de Cancerilles  [Monuments et musées]
    ✗ Château Salettes  [Monuments et musées]
-   ✗ Le fort du Gros Cerveau  [Monuments et musées]
+   ✓ Le fort du Gros Cerveau  [Monuments et musées]  ← Wikipédia (fr) « Le Gros Cerveau » → photo principale
    ✗ Château de Pibarnon  [Monuments et musées]
    ✗ Théâtre Galli  [Monuments et musées]
    ✗ Église Notre Dame de l'Assomption  [Monuments et musées]
@@ -73,16 +73,16 @@ Toulon : 29 lieux touristiques avec vraie photo / 74 sans (sur 103)
    ✗ La Table du château  [Monuments et musées]
    ✗ Monument du 71ème Génie  [Monuments et musées]
    ✗ Église Protestante Unie de Sanary  [Monuments et musées]
-   ✗ Musée Gallo-Romain de Tauroentum  [Monuments et musées]
+   ✓ Musée Gallo-Romain de Tauroentum  [Monuments et musées]  ← Wikidata Q33100680 (à 14 m) → image
    ✗ Galerie d'Art Cravéro  [Monuments et musées]
    ✗ Salle Jean Moulin (Ciné 83)  [Monuments et musées]
    ✗ Eglise Sainte Thérèse  [Monuments et musées]
-   ✗ Maison du Patrimoine - Centre d’Interprétation du Patrimoine Métropolitain  [Monuments et musées]
+   ✓ Maison du Patrimoine - Centre d’Interprétation du Patrimoine Métropolitain  [Monuments et musées]  ← Wikipédia (fr) « Maison du patrimoine d'Ollioules » → photo principale
    ✗ Château Croix d'Allons  [Monuments et musées]
    ✗ Écomusée départemental des 4 Frères  [Monuments et musées]
-   ✗ Eglise de la Transfiguration du Sauveur du Castellet  [Monuments et musées]
+   ✓ Eglise de la Transfiguration du Sauveur du Castellet  [Monuments et musées]  ← Monument historique PA00081572 (base Mérimée) → photo libre de Commons
    ✗ Phare de Sanary  [Monuments et musées]
-   ✗ Café théâtre Porte d'Italie  [Monuments et musées]
+   ✓ Café théâtre Porte d'Italie  [Monuments et musées]  ← Wikipédia (fr) « Porte d'Italie (Toulon) » → photo principale
    ✗ Vieux moulin à huile du Partégal  [Monuments et musées]
    ✗ Maison du Patrimoine  [Monuments et musées]
    ✗ Théâtre Jules Verne  [Monuments et musées]
@@ -92,16 +92,16 @@ Toulon : 29 lieux touristiques avec vraie photo / 74 sans (sur 103)
    ✗ Galerie Vieux Moulin  [Monuments et musées]
    ✗ Monument de la Victoire  [Monuments et musées]
    ✗ Eglise de la Nativité de Marie  [Monuments et musées]
-   ✗ Église de Saint-Mandrier  [Monuments et musées]
+   ✓ Église de Saint-Mandrier  [Monuments et musées]  ← Catégorie Commons « Église Saint-Mandrier de Saint-Mandrier-sur-Mer »
    ✗ Théâtre Le Colbert  [Monuments et musées]
    ✗ Galerie d'Art Carré d'Artistes  [Monuments et musées]
-   ✗ Église de la nativité de la Vierge  [Monuments et musées]
+   ✓ Église de la nativité de la Vierge  [Monuments et musées]  ← Wikidata Q38387299 (à 14 m) → image
    ✗ Musée des Compagnons du Tour de France  [Monuments et musées]
-   ✗ Musée d'histoire de Toulon et sa région  [Monuments et musées]
-   ✗ Bibliothèque Musée d'Art  [Monuments et musées]
+   ✓ Musée d'histoire de Toulon et sa région  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Histoire de Toulon et de sa région » → photo principale
+   ✓ Bibliothèque Musée d'Art  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art de Toulon » → photo principale
    ✗ Galerie d'Art - Antiquités Guardia  [Monuments et musées]
    ✗ O Phare  [Monuments et musées]
-   ✗ Cathédrale Notre-Dame de la Seds (Sainte -Marie)  [Monuments et musées]
+   ✓ Cathédrale Notre-Dame de la Seds (Sainte -Marie)  [Monuments et musées]  ← Monument historique PA00081749 (base Mérimée) → photo libre de Commons
    ✗ Vestiges du couvent des Dominicains (portail)  [Monuments et musées]
    ✗ Place des Remparts  [Places et lieux emblématiques]
    ✗ Galerie d'art de l'Espace Touristique Gabriel Tambon  [Monuments et musées]
@@ -112,13 +112,12 @@ Toulon : 29 lieux touristiques avec vraie photo / 74 sans (sur 103)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   23 req · 8.4 s · max 60.0 s · 0 délais · 7 erreurs · 2 évitées
-   commons    229 req · 0.2 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 41.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 29 req · 0.8 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        31 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     99 req · 0.2 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       18 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   commons    263 req · 0.3 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     72 req · 0.7 s · max 7.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 36 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        36 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 5.1 s · max 13.8 s · 0 délais · 1 erreurs · 0 évitées
+   wpfr       7 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -173,7 +172,7 @@ Avancement (toutes les villes déjà passées) :
    Lons-le-Saunier : 44 lieux avec vraie photo (mise à jour 2026-12-15)
    Chambéry : 51 lieux avec vraie photo (mise à jour 2026-12-15)
    Dijon : 85 lieux avec vraie photo (mise à jour 2026-12-15)
-   Toulon : 29 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Toulon : 39 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
