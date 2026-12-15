@@ -1,4 +1,4 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 13:25 UTC
+Photos vérifiées des lieux touristiques — 2026-12-15 13:36 UTC
 Ce passage : 68 avec vraie photo / 13 sans (sur 81)
 
 Carcassonne : 68 lieux touristiques avec vraie photo / 13 sans (sur 81)
@@ -89,13 +89,9 @@ Carcassonne : 68 lieux touristiques avec vraie photo / 13 sans (sur 81)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    164 req · 0.4 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     121 req · 0.5 s · max 10.0 s · 4 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 35.5 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 45 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        54 req · 0.5 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       15 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 6.5 s · max 36.0 s · 0 délais · 2 erreurs · 0 évitées
+   commons    4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     2 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -168,7 +164,7 @@ Avancement (toutes les villes déjà passées) :
    Poitiers : 53 lieux avec vraie photo (mise à jour 2026-12-15)
    Versailles : 114 lieux avec vraie photo (mise à jour 2026-12-15)
    Mont-de-Marsan : 75 lieux avec vraie photo (mise à jour 2026-12-15)
-   Carcassonne : 68 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Carcassonne : 68 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
