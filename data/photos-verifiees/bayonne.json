@@ -1827,6 +1827,22 @@
    "lng": -1.3361595,
    "vu": "2026-12-15",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-4d163118-c802-35de-beb4-3eff5af07398": {
+   "u": "https://cdt47.media.tourinsoft.eu/upload/ciap-14.jpg",
+   "page": "https://data.datatourisme.fr/23/4d163118-c802-35de-beb4-3eff5af07398",
+   "auteur": "©mprat",
+   "source": "Office de Tourisme Pays Basque",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:4d163118-c802-35de-beb4-3eff5af07398",
+   "d": 0,
+   "how": "DATAtourisme : fiche « CIAP - Centre d'Interprétation de l'Architecture et du Patrimoine » à 0 m (Office de Tourisme Pays Basque)",
+   "titre": "CIAP - Centre d'Interprétation de l'Architecture et du Patrimoine",
+   "lat": 43.49099,
+   "lng": -1.47759,
+   "vu": "2026-12-15",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -1871,14 +1887,12 @@
   "dt-place-209ae2b4-ed2b-3d30-9983-c76c4fedd828": "2026-12-15",
   "dt-place-a0be4ac8-7124-31b5-a7bb-8175e725ad73": "2026-12-15",
   "dt-place-1518e879-03fe-32d3-9a2d-d4fe071bc4f6": "2026-12-15",
-  "dt-place-7a546962-42f4-3db0-88a3-dd663850d505": "2026-12-15"
+  "dt-place-7a546962-42f4-3db0-88a3-dd663850d505": "2026-12-15",
+  "ess-wd-Q25478600": "2026-12-15",
+  "ess-wd-Q123368838": "2026-12-15"
  },
  "douteux": {},
- "essais": {
-  "ess-wd-Q25478600": 1,
-  "ess-wd-Q123368838": 1,
-  "dt-place-4d163118-c802-35de-beb4-3eff5af07398": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

@@ -1,11 +1,11 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 05:56 UTC
-Ce passage : 114 avec vraie photo / 45 sans (sur 159)
+Photos vérifiées des lieux touristiques — 2026-12-15 06:11 UTC
+Ce passage : 115 avec vraie photo / 44 sans (sur 159)
 
-Bayonne : 114 lieux touristiques avec vraie photo / 45 sans (sur 159)
+Bayonne : 115 lieux touristiques avec vraie photo / 44 sans (sur 159)
    · Plages et baignade : 17 avec vraie photo / 3 sans
    · Nature, parcs et points de vue : 7 avec vraie photo / 1 sans
    · Places et lieux emblématiques : 9 avec vraie photo / 21 sans
-   · Monuments et musées : 81 avec vraie photo / 20 sans
+   · Monuments et musées : 82 avec vraie photo / 19 sans
    ✓ plage de l'Océan  [Plages et baignade]  ← DATAtourisme : fiche « Plage de l'Océan » à 13 m (OT Anglet)
    ✓ plage des Cavaliers  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322719 → image
    ✓ plage de la Madrague  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322635 → image
@@ -147,7 +147,7 @@ Bayonne : 114 lieux touristiques avec vraie photo / 45 sans (sur 159)
    ✓ Aire de jeux Parc Jean Moulin  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Aire de jeux Parc Jean Moulin » à 0 m (Office de Tourisme Pays Basque)
    ✓ Théâtre Beheria  [Monuments et musées]  ← DATAtourisme : fiche « Théâtre Beheria » à 0 m (OT Bidart)
    ✗ La Chapelle aux icônes  [Monuments et musées]
-   ✗ CIAP - Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
+   ✓ CIAP - Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]  ← DATAtourisme : fiche « CIAP - Centre d'Interprétation de l'Architecture et du Patrimoine » à 0 m (Office de Tourisme Pays Basque)
    ✓ Galerie d'Art Luz 26  [Monuments et musées]  ← DATAtourisme : fiche « Galerie d'Art Luz 26 » à 0 m (Office de Tourisme Pays Basque)
    ✓ Fromage de l'Abbaye de Belloc  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame de Belloc » → photo principale
    ✓ Eglise Saint-Laurent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent d'Arbonne » → photo principale
@@ -168,13 +168,10 @@ Bayonne : 114 lieux touristiques avec vraie photo / 45 sans (sur 159)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     236 req · 1.0 s · max 10.0 s · 5 délais · 0 erreurs · 0 évitées
-   overpass   6 req · 30.1 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    318 req · 0.4 s · max 2.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 27.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        55 req · 0.4 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 30 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       28 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 40.9 s · max 40.9 s · 0 délais · 0 erreurs · 0 évitées
+   commons    14 req · 0.3 s · max 1.9 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     4 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -217,7 +214,7 @@ Avancement (toutes les villes déjà passées) :
    Nanterre : 158 lieux avec vraie photo (mise à jour 2026-12-15)
    Rodez : 87 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 78 lieux avec vraie photo (mise à jour 2026-12-15)
-   Bayonne : 114 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
+   Bayonne : 115 lieux avec vraie photo (mise à jour 2026-12-15)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)

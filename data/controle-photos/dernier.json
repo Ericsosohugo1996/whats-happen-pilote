@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T06:09:48.220Z",
+ "genere": "2026-12-15T06:13:12.282Z",
  "ok": true,
  "total": {
   "lieux": 12609,
@@ -541,7 +541,7 @@
   "bayonne": {
    "nom": "Bayonne",
    "lieux": 159,
-   "aControler": 114,
+   "aControler": 115,
    "vraiePhoto": 45,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 45,
