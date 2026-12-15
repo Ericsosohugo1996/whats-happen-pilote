@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T04:07:36.404Z",
+ "genere": "2026-12-15T04:20:35.503Z",
  "ok": true,
  "total": {
-  "lieux": 12345,
+  "lieux": 12367,
   "vraiePhoto": 3681,
   "vraiePhotoVerifiee": 339,
   "vraiePhotoOrigine": 3342,
-  "dessin": 8664,
+  "dessin": 8686,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -927,28 +927,33 @@
   },
   "cannes": {
    "nom": "Cannes",
-   "lieux": 105,
-   "aControler": 0,
+   "lieux": 127,
+   "aControler": 78,
    "vraiePhoto": 3,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 3,
-   "dessin": 102,
+   "dessin": 124,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 103,
+     "lieux": 105,
      "vraiePhoto": 2,
-     "dessin": 101
+     "dessin": 103
     },
     "Nature, parcs et points de vue": {
-     "lieux": 1,
+     "lieux": 9,
      "vraiePhoto": 1,
-     "dessin": 0
+     "dessin": 8
     },
     "Plages et baignade": {
-     "lieux": 1,
+     "lieux": 7,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 7
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 6,
+     "vraiePhoto": 0,
+     "dessin": 6
     }
    }
   },
