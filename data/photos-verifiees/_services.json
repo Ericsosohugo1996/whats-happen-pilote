@@ -1,93 +1,69 @@
 {
- "date": "2026-12-15T08:18:38.837Z",
+ "date": "2026-12-15T08:31:44.106Z",
  "delaiS": 10,
  "services": {
   "overpass": {
-   "requetes": 8,
-   "ms": 184231,
+   "requetes": 11,
+   "ms": 184368,
    "delaisDepasses": 0,
-   "erreurs": 1,
-   "maxMs": 60004,
-   "coupe": 4
+   "erreurs": 2,
+   "maxMs": 60003,
+   "coupe": 3
   },
   "sparql": {
-   "requetes": 179,
-   "ms": 27407,
+   "requetes": 167,
+   "ms": 24173,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 1110,
+   "maxMs": 611,
    "coupe": 0
   },
   "commons": {
-   "requetes": 442,
-   "ms": 98777,
+   "requetes": 407,
+   "ms": 129036,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 2720,
+   "maxMs": 8385,
    "coupe": 0
   },
   "datatourisme-liste": {
    "requetes": 1,
-   "ms": 17696,
+   "ms": 43699,
    "delaisDepasses": 0,
    "erreurs": 0,
    "maxMs": 0,
    "coupe": 0
   },
-  "wpen": {
-   "requetes": 2,
-   "ms": 176,
+  "wpfr": {
+   "requetes": 19,
+   "ms": 1782,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 90,
+   "maxMs": 166,
+   "coupe": 0
+  },
+  "pop": {
+   "requetes": 45,
+   "ms": 27573,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1049,
    "coupe": 0
   },
   "datatourisme": {
-   "requetes": 44,
-   "ms": 38069,
+   "requetes": 37,
+   "ms": 32669,
    "delaisDepasses": 0,
    "erreurs": 2,
    "maxMs": 0,
    "coupe": 0
   },
-  "wpfr": {
-   "requetes": 12,
-   "ms": 1197,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 206,
-   "coupe": 0
-  },
-  "pop": {
-   "requetes": 52,
-   "ms": 29067,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 1027,
-   "coupe": 0
-  },
   "wpde": {
    "requetes": 1,
-   "ms": 135,
+   "ms": 163,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 135,
-   "coupe": 0
-  },
-  "wpit": {
-   "requetes": 1,
-   "ms": 103,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 103,
-   "coupe": 0
-  },
-  "wpes": {
-   "requetes": 1,
-   "ms": 149,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 149,
+   "maxMs": 163,
    "coupe": 0
   }
  }

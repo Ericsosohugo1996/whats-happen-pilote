@@ -1,121 +1,114 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 08:09 UTC
-Ce passage : 44 avec vraie photo / 52 sans (sur 96)
+Photos vérifiées des lieux touristiques — 2026-12-15 08:21 UTC
+Ce passage : 51 avec vraie photo / 41 sans (sur 92)
 
-Lons-le-Saunier : 44 lieux touristiques avec vraie photo / 52 sans (sur 96)
-   · Nature, parcs et points de vue : 7 avec vraie photo / 15 sans
-   · Monuments et musées : 37 avec vraie photo / 37 sans
-   ✗ jardin du lycée Sainte-Marie  [Nature, parcs et points de vue]
-   ✗ jardin des Sœurs hospitalières  [Nature, parcs et points de vue]
-   ✗ jardin des Sœurs franciscaines de l'Immaculée Conception  [Nature, parcs et points de vue]
-   ✗ jardin des Petites Sœurs des Pauvres  [Nature, parcs et points de vue]
-   ✗ parc des Bains  [Nature, parcs et points de vue]
-   ✗ plateau de Montciel  [Nature, parcs et points de vue]
-   ✓ fontaine aux Dauphins  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22953103 → image
-   ✓ fontaine aux dauphins de Conliège  [Monuments et musées]  ← Wikipédia (fr) « Fontaine aux dauphins de Conliège » → photo principale
-   ✗ fontaine de Baume-les-Messieurs  [Monuments et musées]
-   ✗ La Porterie du Château  [Monuments et musées]
-   ✓ Château d'Arlay  [Monuments et musées]  ← Catégorie Commons « Château d'Arlay » (commune : Arlay (commune déléguée))
-   ✓ Domaine du Château d'Arlay  [Monuments et musées]  ← Wikimedia Commons (photo à 208 m, nom vérifié)
-   ✓ Abbaye impériale de Baume-les-Messieurs  [Monuments et musées]  ← Wikipédia (fr) « Baume-les-Messieurs » → photo principale
-   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Lons-le-Saunier » → photo principale
-   ✗ Le Moulin de Rochelle  [Monuments et musées]
-   ✓ Eglise Saint Aignan de Ruffey sur Seille  [Monuments et musées]  ← Monument historique PA00102009 (base Mérimée) → photo libre de Commons
-   ✗ Château de l'Etoile  [Monuments et musées]
-   ✗ Le petit cocon de Château  [Monuments et musées]
-   ✗ Domaine du moulin de Jeanne  [Monuments et musées]
-   ✗ Appartement - Moulin de Nilly  [Monuments et musées]
-   ✗ Ô berges de l'Abbaye  [Monuments et musées]
-   ✓ Domaine du Lynx - Studio "Grotte"  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Domaine du Lynx - Studio "Grotte" » à 0 m (OFFICE DE TOURISME DE LONS LE SAUNIER ET SA REGION)
-   ✗ Le Moulin de la Forge  [Monuments et musées]
-   ✗ Château Gréa  [Monuments et musées]
-   ✗ Château Gréa  [Monuments et musées]
-   ✗ Le moulin de la source  [Monuments et musées]
-   ✗ Le gîte des Grottes  [Monuments et musées]
-   ✗ Des Moulins  [Monuments et musées]
-   ✗ Le Moulin de la Croix  [Monuments et musées]
-   ✓ Église des Cordeliers  [Monuments et musées]  ← Monument historique PA00101943 (base Mérimée) → photo libre de Commons
-   ✗ Château du Pin  [Monuments et musées]
-   ✓ Musée des maquettes  [Monuments et musées]  ← Wikimedia Commons (photo à 52 m, nom vérifié)
-   ✓ Théâtre  [Monuments et musées]  ← Monument historique PA00101944 (base Mérimée) → photo libre de Commons
-   ✗ Musée des salières  [Monuments et musées]
-   ✓ Église romane Saint Désiré  [Monuments et musées]  ← Monument historique PA00101890 (base Mérimée) → photo libre de Commons
-   ✗ Musée de véhicules anciens  [Monuments et musées]
-   ✓ Théâtre  [Monuments et musées]  ← Monument historique PA00101944 (base Mérimée) → photo libre de Commons
-   ✗ Gîte Château de Villeron  [Monuments et musées]
-   ✗ Vestiges du château de la Tour-du-Meix  [Monuments et musées]
-   ✓ Château de Montcony  [Monuments et musées]  ← Monument historique PA00125332 (base Mérimée) → photo libre de Commons
-   ✓ Château de Beaurepaire-en-Bresse  [Monuments et musées]  ← Wikidata Q60342359 (à 54 m) → image
-   ✗ La Forge du Moulin  [Monuments et musées]
-   ✗ Château Gréa  [Monuments et musées]
-   ✓ Chapelle Notre-Dame-du-Chêne  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Notre-Dame-du-Chêne » à 0 m (OFFICE DE TOURISME PORTE DU JURA)
-   ✓ Eglise de Saint-Laurent-la-Roche  [Monuments et musées]  ← Monument historique PA00102018 (base Mérimée) → photo libre de Commons
-   ✗ L'Annexe du Château  [Monuments et musées]
-   ✗ La Conciergerie du Château  [Monuments et musées]
-   ✓ Le  Château  [Monuments et musées]  ← Wikidata Q22953097 (à 24 m) → image
-   ✓ Église Saint-Julien  [Monuments et musées]  ← Wikidata Q38647314 (à 10 m) → image
-   ✓ Église de Sainte-Agnès  [Monuments et musées]  ← Wikipédia (fr) « Sainte-Agnès (Jura) » → photo principale
-   ✗ Musée de la mode du 18ème 19ème siècle  [Monuments et musées]
-   ✗ Le Rempart  [Monuments et musées]
-   ✗ Château  [Monuments et musées]
-   ✓ Vestiges du château de Beaufort  [Monuments et musées]  ← DATAtourisme : fiche « Vestiges du château de Beaufort » à 0 m (OFFICE DE TOURISME PORTE DU JURA)
-   ✓ Château de Frontenay  [Monuments et musées]  ← Monument historique PA00102092 (base Mérimée) → photo libre de Commons
-   ✗ Appartement - La vie de château  [Monuments et musées]
-   ✗ Musée Bourdy  [Monuments et musées]
-   ✗ Gîte 2 - Château de Feschaux  [Monuments et musées]
-   ✗ Gîte 3 - Château de Feschaux  [Monuments et musées]
-   ✗ Le moulin de Marcelot  [Monuments et musées]
-   ✗ Château Guinand  [Monuments et musées]
-   ✓ Eglise Saint-Cloud  [Monuments et musées]  ← Monument historique PA00135335 (base Mérimée) → photo libre de Commons
-   ✗ Belvédère "La Madone"  [Nature, parcs et points de vue]
-   ✓ Église de Vincelles  [Monuments et musées]  ← Wikidata Q60384194 (à 8 m) → image
-   ✓ Église de Rosay  [Monuments et musées]  ← Wikidata Q41765910 (à 6 m) → image
-   ✓ Eglise Notre Dame de Bletterans  [Monuments et musées]  ← Wikidata Q119302342 (à 21 m) → image
-   ✓ Eglise Notre-Dame de Conliège  [Monuments et musées]  ← Wikipédia (fr) « Église de l'Assomption de Conliège » → photo principale
-   ✓ Belvédère de Lavigny  [Nature, parcs et points de vue]  ← Wikidata Q58874319 (à 4 m) → image
-   ✓ Belvédère à Granges-sur-Baume  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 38 m, nom vérifié)
-   ✗ Belvédère des Roches  [Nature, parcs et points de vue]
-   ✓ Belvédère du Château de Mirebel  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Mirebel » → photo principale
-   ✗ Belvédère des 2 chaumois  [Nature, parcs et points de vue]
-   ✗ Belvédère de la Croix de Beaumont  [Nature, parcs et points de vue]
-   ✗ Belvédère Saint-Jean  [Nature, parcs et points de vue]
-   ✓ Château de quintigny  [Monuments et musées]  ← Wikipédia (fr) « Quintigny » → photo principale
-   ✓ Eglise Saint Laurent de Bréry  [Monuments et musées]  ← Wikidata Q38654391 (à 5 m) → image
-   ✗ Belvédère des Roches à Crancot  [Nature, parcs et points de vue]
-   ✗ Belvédère du Cirque  [Nature, parcs et points de vue]
-   ✓ Belvédère du Château d'Arlay  [Nature, parcs et points de vue]  ← Catégorie Commons « Château d'Arlay » (commune : Arlay (commune déléguée))
-   ✓ Château de Mirebel  [Monuments et musées]  ← Catégorie Commons « Château de Mirebel » (commune : Mirebel)
-   ✓ Grottes de Baume-les-Messieurs  [Monuments et musées]  ← Wikidata Q94289016 (à 64 m) → image
-   ✓ Église de Saint-Nithier  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Nithier de Clairvaux-les-Lacs » → photo principale
-   ✓ Église saint-pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Château-Chalon » → photo principale
-   ✓ Belvédère de la rochette à château-chalon  [Nature, parcs et points de vue]  ← Wikidata Q22996746 (à 29 m) → image
-   ✗ Église  [Monuments et musées]
-   ✓ Belvédère de l'ermitage  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Ermitage de Conliège » → photo principale
-   ✗ Belvédère du Chanelet  [Nature, parcs et points de vue]
-   ✓ Château de Rotalier  [Monuments et musées]  ← Catégorie Commons « Rotalier » (fichier au nom du lieu)
-   ✗ Ruines du château et des remparts  [Monuments et musées]
-   ✓ Eglise Notre Dame de l'Assomption d'Orgelet  [Monuments et musées]  ← Monument historique PA00101982 (base Mérimée) → photo libre de Commons
-   ✓ Les moulins de ladoye-sur-seille  [Monuments et musées]  ← Wikimedia Commons (photo à 81 m, nom vérifié)
-   ✓ Vestiges du château de Présilly  [Monuments et musées]  ← Monument historique PA00102003 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-André de Mirebel  [Monuments et musées]  ← Wikidata Q22953170 (à 35 m) → image
-   ✗ Chapelle des Templiers  [Monuments et musées]
-   ✗ Belvédère de Toulouse-le-Château  [Nature, parcs et points de vue]
-   ✗ Puits Salé  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Puits Salé (liste du code, 46.6748,5.5495)
+Chambéry : 51 lieux touristiques avec vraie photo / 41 sans (sur 92)
+   · Plages et baignade : 1 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 10 avec vraie photo / 8 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 39 avec vraie photo / 32 sans
+   ✓ Saint Alban Plage  [Plages et baignade]  ← Catégorie Commons « Buildings in Saint-Alban-de-Montbel » (commune : Saint-Alban-de-Montbel)
+   ✓ lac Noir  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac Noir (mont Granier) » → photo principale
+   ✓ lac d'Aiguebelette  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac d'Aiguebelette » → photo principale
+   ✓ lac de Saint-André  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Saint-André » → photo principale
+   ✓ lac de la Thuile  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de la Thuile » → photo principale
+   ✓ place Saint-Léger  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Saint-Léger » → photo principale
+   ✓ Grande cascade de la Doria  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q138137836 → image
+   ✓ cascade du haut de la Doria  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q138138511 → image
+   ✗ Trou de la Doria  [Nature, parcs et points de vue]
+   ✓ pont des Barotiers  [Monuments et musées]  ← OpenStreetMap → Wikidata Q122901588 → image
+   ✓ fontaine des deux Bourneaux  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22968425 → image
+   ✓ fontaine des Marmoussets  [Monuments et musées]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
+   ✓ fontaine des éléphants  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Éléphants » → photo principale
+   ✓ fontaine de la Rotonde de l'Imprimerie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q36789921 → image
+   ✓ Château des Comtes de Challes  [Monuments et musées]  ← Wikipédia (fr) « Château des Comtes de Challes » → photo principale
+   ✓ Musée des Beaux Arts  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Chambéry » → photo principale
+   ✗ Domaine du Château de Mérande  [Monuments et musées]
+   ✗ Domaine Château de la Violette  [Monuments et musées]
+   ✓ Musée de la vigne et du vin de Savoie  [Monuments et musées]  ← Catégorie Commons « Montmélian » (fichier au nom du lieu)
+   ✗ Salle d'animation du Musée de la vigne et du vin de Savoie  [Monuments et musées]
+   ✗ Croisière Promenade Patrimoine - Abbaye Hautecombe  [Monuments et musées]
+   ✗ Promenade confort : Coteaux viticoles  [Monuments et musées]
+   ✗ EARL du Château  [Monuments et musées]
+   ✗ Musée du château  [Monuments et musées]
+   ✓ Fort  Barraux  [Monuments et musées]  ← Wikimedia Commons (photo à 38 m, nom vérifié)
+   ✗ Le Théâtre 40  [Monuments et musées]
+   ✗ Parcours d'orientation de la Grotte du Loup  [Nature, parcs et points de vue]
+   ✗ Route touristique "Panoramas & Paysages"  [Monuments et musées]
+   ✓ Eglise St Jean Baptiste  [Monuments et musées]  ← Wikidata Q38628711 (à 6 m) → image
+   ✓ Eglise classée de Yenne  [Monuments et musées]  ← Monument historique PA00118316 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-François  [Monuments et musées]  ← Wikidata Q38582609 (à 1 m) → image
+   ✗ Musée du Vigneron  [Monuments et musées]
+   ✗ Salle Notre-Dame, cinéma et théâtre  [Monuments et musées]
+   ✓ Les Vergers de Chateauneuf  [Monuments et musées]  ← Catégorie Commons « Nature of Châteauneuf (Savoie) » (fichier au nom du lieu)
+   ✓ Église Notre Dame  [Monuments et musées]  ← Monument historique PA00118231 (base Mérimée) → photo libre de Commons
+   ✓ L'église des Marches  [Monuments et musées]  ← Wikidata Q41795810 (à 40 m) → image
+   ✓ Théâtre du Casino Grand Cercle  [Monuments et musées]  ← Wikipédia (fr) « Casino Grand-Cercle » → photo principale
+   ✓ Vestiges du Fort de Montmélian  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
+   ✗ Le château du Menuet  [Monuments et musées]
+   ✗ Abbaye de La Rochette  [Monuments et musées]
+   ✓ Théâtre Charles Dullin  [Monuments et musées]  ← Monument historique PA00118243 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre Charles Dullin  [Monuments et musées]  ← Monument historique PA00118243 (base Mérimée) → photo libre de Commons
+   ✗ Le château et les thermes de la Bauche  [Monuments et musées]
+   ✓ L'Eglise des Carmes  [Monuments et musées]  ← Monument historique PA00118288 (base Mérimée) → photo libre de Commons
+   ✓ Musée Saint-Jean  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean-Baptiste de La Rochette » (commune : La Rochette (Savoie))
+   ✗ Arboretum et verger conservatoire du château de Chaffardon  [Monuments et musées]
+   ✗ Circuit voiture ou moto Les Belvédères  [Monuments et musées]
+   ✓ Eglise Saint Laurent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Laurent du Bourget-du-Lac » → photo principale
+   ✗ Le château d'Entremont, dit de Montbel ou des Teppaz  [Monuments et musées]
+   ✓ Musée de la Machine à Bois et de l'Outillage à Main  [Nature, parcs et points de vue]  ← Wikidata Q106854845 (à 136 m) → image
+   ✗ Stéphane Verdet - Guide du Patrimoine Savoie Mont Blanc  [Nature, parcs et points de vue]
+   ✗ Musée de l'ours des cavernes  [Monuments et musées]
+   ✓ Parc de Buisson Rond et Château de Boigne  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Boigne » → photo principale
+   ✓ Eglise de Bourdeau  [Monuments et musées]  ← Wikidata Q41795763 (à 0 m) → image
+   ✗ Eglise Saint-Pierre  [Monuments et musées]
+   ✓ Eglise de St Jean de Chevelu  [Monuments et musées]  ← Wikidata Q38635518 (à 6 m) → image
+   ✗ Théâtre de la Louve  [Monuments et musées]
+   ✓ Eglise Saint-Jean Bosco  [Monuments et musées]  ← Wikidata Q56033683 (à 13 m) → image
+   ✓ Château de Bressieux  [Monuments et musées]  ← Wikimedia Commons (photo à 34 m, nom vérifié)
+   ✓ Monument Charles Emmanuel 2  [Monuments et musées]  ← Monument historique PA00118293 (base Mérimée) → photo libre de Commons
+   ✗ Salle de spectacle Saint-Jean  [Monuments et musées]
+   ✗ Parcours de santé patrimoine  [Monuments et musées]
+   ✗ Promenade confort : Le Bois Vidal  [Nature, parcs et points de vue]
+   ✓ Service patrimoine-musée de la Ville de Montmélian  [Monuments et musées]  ← Wikidata Q22968561 (à 145 m) → image
+   ✗ Promenade confort : Le Forézan  [Monuments et musées]
+   ✗ Promenade confort : Rivièr'Alp  [Monuments et musées]
+   ✗ Promenade confort : Lac Saint-Clair  [Nature, parcs et points de vue]
+   ✗ Promenade Confort : En suivant les éléphants  [Monuments et musées]
+   ✗ Musée Lac et Nature  [Nature, parcs et points de vue]
+   ✓ Musée Savoisien  [Monuments et musées]  ← Monument historique PA00118222 (base Mérimée) → photo libre de Commons
+   ✗ Musée Historique  [Monuments et musées]
+   ✗ Le Bistrot du Palais  [Monuments et musées]
+   ✓ Domaine du Château de la Rive  [Monuments et musées]  ← Wikipédia (fr) « Château de la Rive » → photo principale
+   ✓ Théâtre de Verdure  [Monuments et musées]  ← Wikidata Q104641469 (à 40 m) → image
+   ✓ Parcours d'orientation patrimoine "Au temps du Chevalier Bayard"  [Monuments et musées]  ← Catégorie Commons « Statue équestre du chevalier Bayard à Pontcharra » (commune : Pontcharra)
+   ✓ Promenade confort : Aux sources de Challes les Eaux  [Monuments et musées]  ← Wikimedia Commons (photo à 22 m, nom vérifié)
+   ✓ Eglise du Sacré Cœur  [Monuments et musées]  ← Wikidata Q38385155 (à 48 m) → image
+   ✓ Chapelle Vaugelas  [Monuments et musées]  ← Wikidata Q60388747 (à 3 m) → image
+   ✓ Promenade confort : Les gorges du Sierroz  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 287 m, nom vérifié)
+   ✗ Promenade confort :  Les Mottets  [Monuments et musées]
+   ✗ Via ferrata de La Grotte à Carret  [Nature, parcs et points de vue]
+   ✓ Plan d'eau des Dérouts de Chateauneuf  [Monuments et musées]  ← Catégorie Commons « Nature of Châteauneuf (Savoie) » (fichier au nom du lieu)
+   ✗ Eglise et Mairie  [Places et lieux emblématiques]
+   ✓ Promenade confort : Lac de Carouge  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 292 m, nom vérifié)
+   ✗ Promenade confort : Au fil de l'eau  [Monuments et musées]
+   ✗ Promenade confort : Sentier du lac et randocroquis des rives du Coisétan  [Nature, parcs et points de vue]
+   ✗ Promenade confort : Château Thomas II  [Monuments et musées]
+   ✗ Promenade confort : Notre-Dame de l'Etoile  [Monuments et musées]
+   ✗ Promenade confort : Chemin lacustre  [Monuments et musées]
+   ✓ Village de Rochefort et son château  [Monuments et musées]  ← Catégorie Commons « Rochefort (Savoie) » (fichier au nom du lieu)
+   ✓ Musée Savoisien  [Monuments et musées]  ← Monument historique PA00118222 (base Mérimée) → photo libre de Commons
+   ✓ Musée des Beaux-Arts de Chambéry  [Monuments et musées]  ← Wikipédia (fr) « Musée des Beaux-Arts de Chambéry » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 23.0 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    442 req · 0.2 s · max 2.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 44 req · 0.9 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        52 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     179 req · 0.2 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 17.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       12 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.8 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   commons    407 req · 0.3 s · max 8.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 43.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 37 req · 0.9 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        45 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     167 req · 0.1 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       19 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -168,6 +161,7 @@ Avancement (toutes les villes déjà passées) :
    Agen : 67 lieux avec vraie photo (mise à jour 2026-12-15)
    Annemasse : 129 lieux avec vraie photo (mise à jour 2026-12-15)
    Lons-le-Saunier : 44 lieux avec vraie photo (mise à jour 2026-12-15)
+   Chambéry : 51 lieux avec vraie photo (mise à jour 2026-12-15)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)

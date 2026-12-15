@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T08:19:39.010Z",
+ "genere": "2026-12-15T08:32:44.198Z",
  "ok": true,
  "total": {
-  "lieux": 12874,
-  "vraiePhoto": 3681,
-  "vraiePhotoVerifiee": 339,
-  "vraiePhotoOrigine": 3342,
-  "dessin": 9193,
+  "lieux": 12888,
+  "vraiePhoto": 3729,
+  "vraiePhotoVerifiee": 558,
+  "vraiePhotoOrigine": 3171,
+  "dessin": 9159,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1089,25 +1089,30 @@
   },
   "chambery": {
    "nom": "Chambéry",
-   "lieux": 78,
-   "aControler": 0,
+   "lieux": 92,
+   "aControler": 51,
    "vraiePhoto": 20,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 20,
-   "dessin": 58,
+   "dessin": 72,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 66,
+     "lieux": 71,
      "vraiePhoto": 16,
-     "dessin": 50
+     "dessin": 55
     },
     "Nature, parcs et points de vue": {
-     "lieux": 11,
+     "lieux": 18,
      "vraiePhoto": 4,
-     "dessin": 7
+     "dessin": 14
     },
     "Places et lieux emblématiques": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
+    },
+    "Plages et baignade": {
      "lieux": 1,
      "vraiePhoto": 0,
      "dessin": 1
@@ -2040,17 +2045,17 @@
   "marseille": {
    "nom": "Marseille",
    "lieux": 340,
-   "aControler": 188,
-   "vraiePhoto": 107,
-   "vraiePhotoVerifiee": 39,
-   "vraiePhotoOrigine": 68,
-   "dessin": 233,
+   "aControler": 185,
+   "vraiePhoto": 108,
+   "vraiePhotoVerifiee": 42,
+   "vraiePhotoOrigine": 66,
+   "dessin": 232,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 235,
-     "vraiePhoto": 79,
-     "dessin": 156
+     "vraiePhoto": 80,
+     "dessin": 155
     },
     "Nature, parcs et points de vue": {
      "lieux": 11,
@@ -2560,22 +2565,22 @@
   "paris": {
    "nom": "Paris",
    "lieux": 577,
-   "aControler": 286,
-   "vraiePhoto": 417,
-   "vraiePhotoVerifiee": 183,
-   "vraiePhotoOrigine": 234,
-   "dessin": 160,
+   "aControler": 70,
+   "vraiePhoto": 464,
+   "vraiePhotoVerifiee": 399,
+   "vraiePhotoOrigine": 65,
+   "dessin": 113,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 472,
-     "vraiePhoto": 327,
-     "dessin": 145
+     "vraiePhoto": 372,
+     "dessin": 100
     },
     "Nature, parcs et points de vue": {
      "lieux": 14,
-     "vraiePhoto": 11,
-     "dessin": 3
+     "vraiePhoto": 13,
+     "dessin": 1
     },
     "Places et lieux emblématiques": {
      "lieux": 91,
