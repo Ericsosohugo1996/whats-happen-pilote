@@ -1,127 +1,136 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 04:27 UTC
-Ce passage : 40 avec vraie photo / 65 sans (sur 105)
+Photos vérifiées des lieux touristiques — 2026-12-15 04:40 UTC
+Ce passage : 39 avec vraie photo / 77 sans (sur 116)
 
-Draguignan : 40 lieux touristiques avec vraie photo / 65 sans (sur 105)
-   · Nature, parcs et points de vue : 1 avec vraie photo / 4 sans
-   · Monuments et musées : 39 avec vraie photo / 61 sans
-   ✗ bois de la Cabre d'Or  [Nature, parcs et points de vue]
-   ✗ bois de Prannes  [Nature, parcs et points de vue]
-   ✓ fontaine de Trans-en-Provence  [Monuments et musées]  ← Wikimedia Commons (photo à 36 m, nom vérifié)
-   ✓ fontaine de Flayosc  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22916422 → image
-   ✗ Château l'Arnaude  [Monuments et musées]
-   ✗ Château du Rouët  [Monuments et musées]
-   ✗ Château Matheron  [Monuments et musées]
-   ✓ Château Saint Julien d'Aille  [Monuments et musées]  ← Catégorie Commons « Vidauban » (fichier au nom du lieu)
-   ✗ Château Clarettes  [Monuments et musées]
-   ✓ Château Sainte Roseline  [Monuments et musées]  ← Wikipédia (fr) « Château Sainte-Roseline » → photo principale
-   ✗ Château Mentone  [Monuments et musées]
-   ✗ Château de Berne - Spa Cinq Mondes  [Monuments et musées]
-   ✗ Château de Berne - la cave  [Monuments et musées]
-   ✓ Le Bistrot du Château de Berne  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
-   ✓ Château de Saint Martin  [Monuments et musées]  ← Catégorie Commons « Chapelle Saint-Martin de Taradeau » (commune : Taradeau)
-   ✗ VinoSpirits Expériences - Château de Saint Martin et la Liquoristerie de Provence  [Monuments et musées]
-   ✗ Domaine viticole Le Château des Selves  [Monuments et musées]
-   ✓ Le Moulin de Callas  [Monuments et musées]  ← Catégorie Commons « Ancien moulin communal de Callas » (commune : Callas)
-   ✓ Abbaye du Thoronet  [Monuments et musées]  ← Monument historique PA00081747 (base Mérimée) → photo libre de Commons
-   ✗ Château Roubine  [Monuments et musées]
-   ✗ Château Rasque  [Monuments et musées]
-   ✓ Musée des Arts et Traditions Populaires  [Monuments et musées]  ← Wikidata Q22680258 (à 120 m) → image
-   ✗ Château Saint-Esprit  [Monuments et musées]
-   ✗ Château Saint Pierre  [Monuments et musées]
-   ✗ Château La Martinette  [Monuments et musées]
-   ✗ Château Saint-Roux  [Monuments et musées]
-   ✗ Château Mentone - Le Mas Du Moulin  [Monuments et musées]
-   ✗ Château Mentone - Les Sévignés  [Monuments et musées]
-   ✗ Château Mentone - Les Lodges  [Monuments et musées]
-   ✗ Musée De Faykod  [Monuments et musées]
-   ✓ Parc des Grottes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 15 m, nom vérifié)
-   ✓ Moulin à huile  [Monuments et musées]  ← Catégorie Commons « Moulin à huile de Tourtour » (commune : Tourtour)
-   ✗ Château de Taurenne  [Monuments et musées]
-   ✗ Château Thuerry - Vins de Provence  [Monuments et musées]
-   ✗ Château Thuerry - Huile d'olive  [Monuments et musées]
-   ✗ Cave du Château de Lagarde  [Monuments et musées]
-   ✓ Eglise du Martyre de Saint Jean-Baptiste  [Monuments et musées]  ← Wikidata Q38384390 (à 30 m) → image
-   ✗ Monument de la Résistance  [Monuments et musées]
-   ✗ Le Moulin de la Gardiole  [Monuments et musées]
-   ✗ Ceramic'Lamerand - Poterie du Château  [Monuments et musées]
-   ✗ Chapelle du Flayosquet  [Monuments et musées]
-   ✗ Eglise Notre Dame de l'Assomption  [Monuments et musées]
-   ✗ Château de Majoulière  [Monuments et musées]
-   ✓ Eglise Saint Sylvestre  [Monuments et musées]  ← Catégorie Commons « Église Saint-Sylvestre de Claviers »
-   ✓ Monument aux morts  [Monuments et musées]  ← Catégorie Commons « Monument aux morts de Bargemon » (commune : Bargemon)
-   ✓ Eglise  Saint Michel  [Monuments et musées]  ← Wikidata Q60389227 (à 23 m) → image
-   ✓ Église Saint Jean Baptiste  [Monuments et musées]  ← Monument historique IA00064460 (base Mérimée) → photo libre de Commons
-   ✗ Musée des fossiles et minéraux  [Monuments et musées]
-   ✓ Château de Valbourgès  [Monuments et musées]  ← Wikimedia Commons (photo à 21 m, nom vérifié)
-   ✗ Galerie d'Art François Charles - Domaine Régis Frères  [Monuments et musées]
-   ✓ L'Ermitage Saint Ferréol - Musée des Arts Sacrés  [Monuments et musées]  ← Wikipédia (fr) « Ermitage Saint-Ferréol de Lorgues » → photo principale
-   ✗ Eglise Notre Dame de l'Assomption  [Monuments et musées]
-   ✗ Musée du Garde-champêtre  [Monuments et musées]
-   ✗ Musée de la mécanographie  [Monuments et musées]
-   ✗ Église Notre Dame du Mont Carmel  [Nature, parcs et points de vue]
-   ✓ Musée de l'Artillerie  [Monuments et musées]  ← Wikipédia (fr) « Monument aux morts de l'Artillerie et du Train des équipages » → photo principale
-   ✗ Les Couteaux du Château  [Monuments et musées]
-   ✓ Eglise Saint Victor  [Monuments et musées]  ← Wikidata Q12951279 (à 15 m) → image
-   ✗ Château Maïme  [Monuments et musées]
-   ✗ Château Font du Broc  [Monuments et musées]
-   ✓ Eglise Sainte Famille  [Monuments et musées]  ← Wikidata Q60389227 (à 30 m) → image
-   ✓ Église Saint Laurent  [Monuments et musées]  ← Wikidata Q38655978 (à 23 m) → image
-   ✗ Château Les Apiès  [Monuments et musées]
-   ✓ Musée des Beaux-Arts / MBA  [Monuments et musées]  ← Wikidata Q22680258 (à 29 m) → image
-   ✓ Eglise Saint Etienne  [Monuments et musées]  ← Wikidata Q38567859 (à 20 m) → image
-   ✗ Château du Grand Jas  [Monuments et musées]
-   ✓ Eglise Notre Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q38389380 (à 21 m) → image
-   ✓ Eglise Sainte Philomène  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Philomène de Comps-sur-Artuby » → photo principale
-   ✓ Monument des martyrs de la Résistance  [Monuments et musées]  ← Wikimedia Commons (photo à 41 m, nom vérifié)
-   ✗ Ruines du château des Ponteves  [Monuments et musées]
-   ✗ La Grotte Italienne  [Nature, parcs et points de vue]
-   ✓ Ancien Moulin Communal de Callas  [Monuments et musées]  ← Catégorie Commons « Ancien moulin communal de Callas » (commune : Callas)
-   ✗ Moulin à huile de la Combette  [Monuments et musées]
-   ✗ Maison du Patrimoine Callassien  [Monuments et musées]
+Valence : 39 lieux touristiques avec vraie photo / 77 sans (sur 116)
+   · Places et lieux emblématiques : 3 avec vraie photo / 1 sans
+   · Nature, parcs et points de vue : 3 avec vraie photo / 7 sans
+   · Monuments et musées : 33 avec vraie photo / 69 sans
+   ✓ place des Clercs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Clercs » → photo principale
+   ✓ place des Ormeaux  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Ormeaux » → photo principale
+   ✓ port de l'Épervière  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de l'Épervière » → photo principale
+   ✓ parc Jouvet  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jouvet » → photo principale
+   ✓ parc Jean-Perdrix  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Jean-Perdrix » → photo principale
+   ✗ parc Marcel-Paul  [Nature, parcs et points de vue]
+   ✗ parc de l'Épervière  [Nature, parcs et points de vue]
+   ✗ domaine de Murat-Fontlozier  [Nature, parcs et points de vue]
+   ✓ grotte de Néron  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte de Néron » → photo principale
+   ✓ pont des Lônes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q135339884 → image
+   ✓ pont sur la Véore  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22966778 → image
+   ✓ fontaine monumentale  [Monuments et musées]  ← Wikipédia (fr) « Fontaine monumentale » → photo principale
+   ✗ Grottes de Soyons  [Monuments et musées]
+   ✗ Musée archéologique de Soyons  [Monuments et musées]
+   ✓ Musée de Valence - Art et Archéologie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Archéologie de Valence » → photo principale
+   ✗ Les Amis du Musée de Valence  [Monuments et musées]
+   ✗ Château-Musée  [Monuments et musées]
+   ✗ Centre du Patrimoine Arménien  [Monuments et musées]
+   ✓ La Porte fortifiée  [Monuments et musées]  ← Wikipédia (fr) « Porte fortifiée de Beaumont-lès-Valence » → photo principale
+   ✗ Eglise temple  [Monuments et musées]
+   ✗ L'église Saint-Marcel de Javaisans  [Monuments et musées]
+   ✗ Médiathèque de Châteauneuf  [Monuments et musées]
+   ✗ La Chapelle Sainte Baudile  [Monuments et musées]
+   ✓ Théâtre de la Ville  [Monuments et musées]  ← Wikidata Q46700081 (à 2 m) → image
+   ✓ La porte fortifiée du château des Poitiers  [Monuments et musées]  ← Wikimedia Commons (photo à 14 m, nom vérifié)
+   ✗ Eglise Sainte-Catherine  [Monuments et musées]
+   ✗ Balade : Les canaux de Châteauvert  [Monuments et musées]
+   ✗ Les Amis du Canal des Moulins de Chabeuil  [Monuments et musées]
+   ✗ Le Canal des Moulins  [Monuments et musées]
+   ✗ L'Auberge du Vieux Moulin  [Monuments et musées]
+   ✓ Train Théâtre  [Monuments et musées]  ← Wikipédia (fr) « Train Théâtre » → photo principale
+   ✗ Théâtre Jacques Bodoin  [Monuments et musées]
+   ✗ Théâtre La Fabrique - Comédie de Valence  [Monuments et musées]
+   ✓ Chapelle Saint-Hugues  [Monuments et musées]  ← Wikidata Q60373933 (à 13 m) → image
+   ✓ Eglise Notre Dame  [Monuments et musées]  ← Wikidata Q49306287 (à 23 m) → image
+   ✓ Eglise romane de Saint-Didier-de-Charpey  [Monuments et musées]  ← Catégorie Commons « Église Saint-Didier de Charpey »
+   ✗ Café Théâtre La Charrette  [Monuments et musées]
+   ✗ MJC Jean Moulin  [Monuments et musées]
+   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00116947 (base Mérimée) → photo libre de Commons
+   ✓ La Cathédrale Saint-Apollinaire  [Monuments et musées]  ← Monument historique PA00117085 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikidata Q41750715 (à 44 m) → image
+   ✗ Bibliothèque Arsène Héritier - Musée de Valence  [Monuments et musées]
+   ✗ Musée  Diocésain d'Art Sacré  [Monuments et musées]
+   ✗ Eglise Sainte-Thérèse  [Monuments et musées]
+   ✗ La Porte fortifiée  [Monuments et musées]
+   ✓ La Fontaine Monumentale  [Monuments et musées]  ← Wikipédia (fr) « Fontaine monumentale » → photo principale
    ✗ Théâtre de verdure  [Monuments et musées]
-   ✗ Château Raphélis  [Monuments et musées]
-   ✗ Le Moulin bis  [Monuments et musées]
-   ✗ Le Moulin des Voisins  [Monuments et musées]
-   ✓ Théâtre de verdure  [Monuments et musées]  ← Catégorie Commons « Villecroze » (fichier au nom du lieu)
-   ✗ Château Les Preyres  [Monuments et musées]
-   ✗ Aire de jeux du Théâtre de Verdure.  [Monuments et musées]
-   ✗ Le Palais du Café  [Monuments et musées]
-   ✗ Ferme Auberge du Château des Salles  [Monuments et musées]
-   ✗ Musée Malhac  [Monuments et musées]
-   ✗ Moulin de la Bastide  [Monuments et musées]
-   ✗ Musée Benati Motos  [Monuments et musées]
-   ✗ Monument aux Morts  [Monuments et musées]
-   ✓ Eglise Saint Michel  [Monuments et musées]  ← Catégorie Commons « Église Saint-Michel de Figanières »
-   ✗ Eglise paroissiale Saint Roch  [Monuments et musées]
-   ✓ Eglise Saint Victor  [Monuments et musées]  ← Catégorie Commons « Église Saint-Victor de La Motte » (commune : La Motte (Var))
-   ✓ Eglise Notre Dame de l'Annonciation  [Monuments et musées]  ← Wikidata Q38388069 (à 45 m) → image
-   ✗ Chapelle Saint Agustin de Sauveclare  [Monuments et musées]
-   ✗ Eglise Saint Romain Saint Quinis  [Monuments et musées]
-   ✗ 18-Terra Rossa, Musée de la céramique  [Monuments et musées]
-   ✓ Eglise Saint Joseph  [Monuments et musées]  ← Monument historique PA00081785 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sainte Marie du Thoronet  [Monuments et musées]  ← Wikipédia (fr) « Église de la Nativité de la Vierge du Thoronet » → photo principale
-   ✓ Église Paroissiale de St Antonin  [Monuments et musées]  ← Wikidata Q38422104 (à 6 m) → image
-   ✓ Moulin de Sainte-Anne  [Monuments et musées]  ← Wikidata Q60366045 (à 121 m) → image
-   ✗ Théâtre de Verdure  [Monuments et musées]
-   ✓ Musée des Beaux-Arts  [Monuments et musées]  ← Wikidata Q22680258 (à 148 m) → image
-   ✓ Musée des Arts et Traditions Populaires  [Monuments et musées]  ← Wikidata Q22680258 (à 30 m) → image
-   ✓ Tour de l'Horloge  [Monuments et musées]  ← Monument historique PA00081591 (base Mérimée) → photo libre de Commons
-   ✗ Musée des Beaux-Arts  [Monuments et musées]
-   ✗ Musée des Arts et Traditions Populaires  [Monuments et musées]
-   ✓ Dolmen de la Pierre de la Fée  [Monuments et musées]  ← Monument historique PA00081588 (base Mérimée) → photo libre de Commons
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Musée des Beaux-Arts (fiche ville (code))
-     ? Musée des Arts et Traditions Populaires (fiche ville (code))
+   ✓ Le Musée de la Chaussure  [Monuments et musées]  ← Catégorie Commons « Musée de la chaussure » (commune : Romans-sur-Isère)
+   ✓ Eglise Saint Maurice  [Monuments et musées]  ← Wikidata Q41750799 (à 17 m) → image
+   ✗ Théâtre de Surel  [Monuments et musées]
+   ✓ Eglise Notre-Dame-de-Lourdes  [Monuments et musées]  ← Monument historique PA26000039 (base Mérimée) → photo libre de Commons
+   ✗ La Maison du Patrimoine - Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
+   ✓ Eglise Saint Prix  [Monuments et musées]  ← Wikidata Q41750808 (à 55 m) → image
+   ✓ Théâtre le Rhône  [Monuments et musées]  ← Wikipédia (fr) « Le Rhône (théâtre) » → photo principale
+   ✗ Aire de jeux des Moulins  [Monuments et musées]
+   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jean-Baptiste de Valence » → photo principale
+   ✗ Le Moulin Digital  [Monuments et musées]
+   ✓ Vestiges de la Collégiale Saint Prix  [Monuments et musées]  ← Wikipédia (fr) « Collégiale Saint-Prix de Livron-sur-Drôme » → photo principale
+   ✓ Musée Spiritain des Arts Africains  [Monuments et musées]  ← Wikidata Q106236668 (à 117 m) → image
+   ✗ Sculpture monumentale : Le Derby Tréssé  [Monuments et musées]
+   ✗ Château la Rolière  [Monuments et musées]
+   ✗ Vestiges de l'ancienne église  [Monuments et musées]
+   ✗ Théâtre de la Presle  [Monuments et musées]
+   ✗ Théâtre de la Courte Echelle  [Monuments et musées]
+   ✗ Association Théâtre de La Courte Echelle  [Monuments et musées]
+   ✗ Chabeuil, Histoire et Patrimoine  [Monuments et musées]
+   ✗ Parcours "XIXe - XXIe siècle : le patrimoine contemporain"  [Monuments et musées]
+   ✗ La Maison du Patrimoine - Centre d'Interprétation de l'Architecture et du Patrimoine  [Monuments et musées]
+   ✗ Châteauneuf, Histoire et Patrimoine  [Monuments et musées]
+   ✗ Le Parc du château  [Nature, parcs et points de vue]
+   ✗ Le Comptoir du Théâtre  [Monuments et musées]
+   ✗ Musée de Céloline : Minéraux et Fossiles  [Monuments et musées]
+   ✗ Musée de Céloline :  Minéraux et Fossiles  [Monuments et musées]
+   ✗ Service Patrimoine "Villes & Pays d'Art et d'Histoire" de Valence Romans Agglomération  [Monuments et musées]
+   ✗ GASC Théâtre  [Monuments et musées]
+   ✗ Les Ruines du Château de Barbières  [Monuments et musées]
+   ✗ Le Coffee théatre  [Monuments et musées]
+   ✗ Parking Chamfort  [Monuments et musées]
+   ✗ Interclubs de Football B.B.R.M. (Barbières, Bésayes, Rochefort-Samson, Marches)  [Monuments et musées]
+   ✗ Palais des Congrès et des Expositions Jacques Chirac  [Monuments et musées]
+   ✗ Borne de recharge   - Châteauneuf sur Isère - Quai de l'Isère  [Places et lieux emblématiques]
+   ✗ Archives et Patrimoine site de Valence  [Monuments et musées]
+   ✗ Archives et Patrimoine site de Romans  [Monuments et musées]
+   ✗ Circuit sur le patrimoine de Montoison  [Monuments et musées]
+   ✓ Eglise Saint-Nicolas  [Monuments et musées]  ← Wikidata Q60389383 (à 10 m) → image
+   ✗ Sculpture du Monument en mémoire du Génocide arméniens de Toros  [Monuments et musées]
+   ✗ Parc François Mitterrand - Belvédère Saint-Romain  [Nature, parcs et points de vue]
+   ✓ Les châteaux d'eau de Philolaos  [Monuments et musées]  ← Wikidata Q134367202 (à 15 m) → image
+   ✗ Sculpture "Hommage à Jean Moulin" de Toros  [Monuments et musées]
+   ✗ Le Moulin d'Aubin - Ferme Roux  [Monuments et musées]
+   ✗ Théâtre des Cordeliers  [Monuments et musées]
+   ✗ Moulin Ferrier  [Monuments et musées]
+   ✗ Table d'orientation du Belvédère St Romain  [Nature, parcs et points de vue]
+   ✓ Balade découverte de Châteauneuf-sur-Isère  [Monuments et musées]  ← Catégorie Commons « Église Saint-Thomas de Châteauneuf-sur-Isère »
+   ✗ Musée des amis de la Station d'Etoile  [Monuments et musées]
+   ✗ Sentier pédestre "Romans et son patrimoine"  [Nature, parcs et points de vue]
+   ✗ Caveau - Château Musée  [Monuments et musées]
+   ✗ Borne de recharge  - Bourg Lès Valence - Ecole Jean Moulin  [Monuments et musées]
+   ✗ Balmes le Château  [Monuments et musées]
+   ✓ Borne de recharge  - Portes Lès Valence - Parking Train Théâtre  [Monuments et musées]  ← Wikipédia (fr) « Train Théâtre » → photo principale
+   ✗ Borne de recharge  - Châteaudouble  [Monuments et musées]
+   ✗ Borne de recharge  - Bourg lès Valence - Parking du Théâtre le Rhône  [Monuments et musées]
+   ✗ Les Remparts  [Monuments et musées]
+   ✗ L'escalier monumental "Les Jardins de la Cathédrale"  [Monuments et musées]
+   ✗ Skate-park de Châteauneuf-sur-Isère  [Monuments et musées]
+   ✓ La Citadelle Mossant  [Monuments et musées]  ← Monument historique PA26000013 (base Mérimée) → photo libre de Commons
+   ✗ Ici Théâtre Compagnie  [Monuments et musées]
+   ✓ Parcours du patrimoine d'Étoile-sur-Rhône  [Monuments et musées]  ← Wikipédia (fr) « Pilori d'Étoile-sur-Rhône » → photo principale
+   ✗ Théatre de la Pierre  [Monuments et musées]
+   ✓ Eglise Saint-Didier  [Monuments et musées]  ← Monument historique PA00116880 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre de verdure  [Monuments et musées]
+   ✗ Au Petit Primeur de Châteauvert  [Monuments et musées]
+   ✓ L'église Saint Jean Baptiste  [Monuments et musées]  ← Wikidata Q38628157 (à 15 m) → image
+   ✓ Châteauneuf-sur-Isère  [Monuments et musées]  ← Wikidata Q119305797 (à 15 m) → image
+   ✗ Château des Cornillans  [Monuments et musées]
+   ✓ Châteaudouble  [Monuments et musées]  ← Wikidata Q60428440 (à 36 m) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    511 req · 0.2 s · max 3.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 62 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        95 req · 0.5 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 39.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     195 req · 0.1 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       9 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.5 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    565 req · 0.2 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 67 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   datatourisme-liste 1 req · 40.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        69 req · 0.6 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     193 req · 0.1 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       19 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -158,6 +167,7 @@ Avancement (toutes les villes déjà passées) :
    Le Mans : 69 lieux avec vraie photo (mise à jour 2026-12-15)
    Cannes : 79 lieux avec vraie photo (mise à jour 2026-12-15)
    Draguignan : 40 lieux avec vraie photo (mise à jour 2026-12-15)
+   Valence : 39 lieux avec vraie photo (mise à jour 2026-12-15)
    Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
    Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
