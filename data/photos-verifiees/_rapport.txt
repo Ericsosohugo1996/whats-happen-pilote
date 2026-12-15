@@ -1,88 +1,169 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 16:38 UTC
-Ce passage : 52 avec vraie photo / 18 sans (sur 70)
+Photos vérifiées des lieux touristiques — 2026-12-15 16:41 UTC
+Ce passage : 114 avec vraie photo / 33 sans (sur 147)
 
-Sète : 52 lieux touristiques avec vraie photo / 18 sans (sur 70)
-   · Plages et baignade : 3 avec vraie photo / 1 sans
-   · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Monuments et musées : 42 avec vraie photo / 16 sans
-   ✓ crique de la Nau  [Plages et baignade]  ← OpenStreetMap → Wikidata Q140959545 → image
-   ✓ crique de l'Anau  [Plages et baignade]  ← OpenStreetMap → Wikidata Q80178105 → image
-   ✓ crique de la Vigie  [Plages et baignade]  ← OpenStreetMap → Wikidata Q140959606 → image
-   ✗ plage des Quilles  [Plages et baignade]
-   ✓ étang de Thau  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q288968 → image
-   ✓ étang d'Ingril  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Étang d'Ingril » → photo principale
-   ✓ port de Sète  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de commerce de Sète » → photo principale
-   ✓ phare du Môle Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Phare Saint-Louis » → photo principale
-   ✓ phare du Mont-Saint-Clair  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du Mont-Saint-Clair » → photo principale
-   ✓ jardin du Château d'eau  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q104658109 → image
-   ✓ fontaine du Pouffre  [Monuments et musées]  ← Wikipédia (fr) « Fontaine du Pouffre » → photo principale
-   ✓ Neptune (Sète)  [Monuments et musées]  ← Wikidata Q106936236 (à 0 m) → image
-   ✓ Musée Paul Valéry  [Monuments et musées]  ← Catégorie Commons « Musée Paul Valéry »
-   ✓ Musée de l'Étang de Thau – Louis Higounet  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « MUSÉE DE L'ÉTANG DE THAU – LOUIS HIGOUNET » à 0 m (34 - Office de Tourisme Archipel de Thau)
-   ✓ Musée de Site Gallo-Romain Villa-Loupian  [Monuments et musées]  ← Wikipédia (fr) « Villa gallo-romaine de Loupian » → photo principale
-   ✗ Domaine Viticole de l’Abbaye de Valmagne  [Monuments et musées]
-   ✓ Abbaye Sainte-Marie de Valmagne  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
-   ✗ Location de Salles de l'Abbaye de Valmagne  [Monuments et musées]
-   ✓ Château de Stony  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE STONY » à 0 m (34 - Office de Tourisme Archipel de Thau)
-   ✓ Chateau de la Peyrade  [Monuments et musées]  ← Wikimedia Commons (photo à 65 m, nom vérifié)
-   ✓ Phare Saint-Louis  [Monuments et musées]  ← Wikipédia (fr) « Phare Saint-Louis » → photo principale
-   ✗ Moulin de la Dentelle  [Monuments et musées]
-   ✓ Musée International des Arts Modestes (Miam)  [Monuments et musées]  ← Wikipédia (fr) « Musée international des arts modestes » → photo principale
-   ✗ Aufort Pascale et Lozé Claire  [Monuments et musées]
-   ✗ Le Belvedere  [Nature, parcs et points de vue]
-   ✓ Musée de l'Éphèbe et d'Archéologie sous-Marine  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Éphèbe » → photo principale
-   ✓ Château de Pinet - Gaujal de Saint Bon  [Monuments et musées]  ← Wikidata Q41764731 (à 91 m) → image
-   ✓ Abbaye Saint-Félix-de-Montceau  [Monuments et musées]  ← DATAtourisme : fiche « ABBAYE SAINT-FÉLIX-DE-MONTCEAU » à 0 m (34 - Office de Tourisme Archipel de Thau)
-   ✓ Musée de la Mer  [Monuments et musées]  ← Catégorie Commons « Musée de la Mer, Sète »
-   ✗ Théâtre de la Mer | Jean-Vilar  [Monuments et musées]
-   ✗ Théâtre de la Mer | Jean-Vilar  [Monuments et musées]
-   ✗ Musée à Ciel Ouvert (Maco)  [Monuments et musées]
-   ✗ Théâtre de Poche  [Monuments et musées]
-   ✓ Chapelle Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Montbazin » → photo principale
-   ✓ Théâtre Molière, Scène Nationale Archipel de Thau  [Monuments et musées]  ← Catégorie Commons « Théâtre Molière, Sète »
-   ✓ Le Théâtre Molière, Joyau à l'Italienne  [Monuments et musées]  ← Monument historique PA34000043 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle du Quartier Haut  [Monuments et musées]
-   ✓ Église Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Paul de Frontignan » → photo principale
-   ✓ Musee des Dinosaures  [Monuments et musées]  ← Wikidata Q107363897 (à 102 m) → image
-   ✓ Vestiges de la Basilique Gallo-Romaine  [Monuments et musées]  ← Monument historique PA00103367 (base Mérimée) → photo libre de Commons
-   ✓ Église Notre-Dame de l'Assomption  [Monuments et musées]  ← Wikidata Q38388990 (à 15 m) → image
-   ✗ Atelier Galerie d'Art Laydev et d'Artisanat Univerrecréations  [Monuments et musées]
-   ✓ Chapelle des Pénitents  [Monuments et musées]  ← Wikidata Q54556607 (à 17 m) → image
-   ✓ Église Paléochrétienne  [Monuments et musées]  ← Wikimedia Commons (photo à 43 m, nom vérifié)
-   ✓ Église Saint-Hippolyte  [Monuments et musées]  ← DATAtourisme : fiche « ÉGLISE SAINT-HIPPOLYTE » à 0 m (34 - Office de Tourisme Archipel de Thau)
-   ✓ Église Sainte-Cécile  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Cécile de Loupian » → photo principale
-   ✓ Château de la Garenne  [Monuments et musées]  ← Catégorie Commons « Château de la Garenne (Poussan) » (commune : Poussan)
-   ✓ Ancienne Église Saint-Geniès  [Monuments et musées]  ← Wikidata Q38585355 (à 5 m) → image
-   ✓ Château et Espace des Colonnades  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU ET ESPACE DES COLONNADES » à 0 m (34 - Office de Tourisme Archipel de Thau)
-   ✓ Église Saint-Jacques le Majeur  [Monuments et musées]  ← Wikidata Q38619279 (à 3 m) → image
-   ✓ Château de Girard  [Monuments et musées]  ← DATAtourisme : fiche « CHÂTEAU DE GIRARD » à 0 m (34 - Office de Tourisme Archipel de Thau)
-   ✗ Tunoscope, Musée du Thon Rouge  [Monuments et musées]
-   ✓ Palais des Congrès Cap d'Agde Méditerranée  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Palais des congrès du Cap d'Agde » → photo principale
-   ✗ Le Semaphore de Fort Richelieu  [Monuments et musées]
-   ✓ Phare Saint-Clair  [Monuments et musées]  ← Wikipédia (fr) « Phare du Mont-Saint-Clair » → photo principale
-   ✓ Église Sainte-Léocadie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Léocadie de Vic-la-Gardiole » → photo principale
-   ✓ Chapelle Saint-Hippolyte  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Hippolyte de Loupian » → photo principale
-   ✓ Theatre de Verdure  [Monuments et musées]  ← Wikidata Q101064179 (à 13 m) → image
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41764744 (à 10 m) → image
-   ✓ Château de la Garenne  [Monuments et musées]  ← Wikidata Q22954083 (à 44 m) → image
-   ✓ Chapelle des Pénitents Blancs  [Monuments et musées]  ← Wikidata Q60341467 (à 6 m) → image
-   ✗ Moulin de Juffet  [Monuments et musées]
-   ✓ Château Montlaur  [Monuments et musées]  ← Wikidata Q22976755 (à 6 m) → image
-   ✓ Église Saint-Maurice  [Monuments et musées]  ← Wikidata Q41764641 (à 11 m) → image
-   ✓ Château Malbois  [Monuments et musées]  ← Catégorie Commons « Château de Malbois de Poussan » (commune : Poussan)
-   ✗ Theatre Henri Maurin  [Monuments et musées]
-   ✗ Château Saint Martin de la Garrigue  [Monuments et musées]
-   ✓ Église Saint-Hilaire  [Monuments et musées]  ← Wikidata Q29511082 (à 11 m) → image
-   ✓ Chapelle des Pénitents  [Monuments et musées]  ← Wikidata Q60341452 (à 1 m) → image
-   ✗ Église Saint-Vincent de Jonquières  [Monuments et musées]
+Bobigny : 114 lieux touristiques avec vraie photo / 33 sans (sur 147) · 1 photo(s) en double retirée(s)
+   · Nature, parcs et points de vue : 26 avec vraie photo / 11 sans
+   · Places et lieux emblématiques : 48 avec vraie photo / 7 sans
+   · Monuments et musées : 40 avec vraie photo / 15 sans
+   ✗ eaux de Belleville  [Nature, parcs et points de vue]
+   ✓ réservoir de l'hôpital Saint-Louis  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoir de l'hôpital Saint-Louis » → photo principale
+   ✓ réservoir de Montmartre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoirs de Montmartre » → photo principale
+   ✓ lac des Minimes  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac des Minimes » → photo principale
+   ✓ lac Daumesnil  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac Daumesnil » → photo principale
+   ✓ lac du parc de Bercy  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac du parc de Bercy »
+   ✓ lac des Hautes-Bornes  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 7 m, nom vérifié)
+   ✓ lac de Gravelle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Gravelle » → photo principale
+   ✗ lac des Chanteraines  [Nature, parcs et points de vue]
+   ✓ Réservoirs de Passy  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réservoirs de Passy » → photo principale
+   ✓ place de la Libération  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la Libération (Bobigny) » → photo principale
+   ✗ place Gabriel-Péri  [Places et lieux emblématiques]
+   ✗ place du 11-Novembre-1918  [Places et lieux emblématiques]
+   ✓ place de la Constitution de l'An I  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q138821115 → image
+   ✓ placette des Réfractaires-au-STO  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113489756 → image
+   ✓ place Yitzhak-Rabin-et-Yasser-Arafat  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110485021 → image
+   ✓ place de l'Escadrille-Normandie-Niémen  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de l'Escadrille-Normandie-Niémen » → photo principale
+   ✓ place Rosa Parks  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q131909915 → image
+   ✓ place Veuve Gauvin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113368145 → image
+   ✓ place Alain-Bashung  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110485009 → image
+   ✓ place François-de-Larderel  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110485237 → image
+   ✓ place Jenny Alpha  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q135037656 → image
+   ✓ place du 19 Mars 1962  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113368106 → image
+   ✓ place André-Léonet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106606817 → image
+   ✓ place de l'Hôtel de Ville  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Hôtel-de-Ville (Drancy) »
+   ✓ place Marcel Paul  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q117008618 → image
+   ✓ place Père-Daniel-Brottier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106549965 → image
+   ✓ place Simone Iff  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106627694 → image
+   ✓ place de l'Abbé-Grégoire  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110485260 → image
+   ✗ place du 8-Mai-1945  [Places et lieux emblématiques]
+   ✓ place Johan Barthold Jongkind  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106627695 → image
+   ✓ place Jean-Coquelin  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106549786 → image
+   ✓ place de l'Amitié  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113368554 → image
+   ✓ place François Mitterrand  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106627613 → image
+   ✓ place Cécile Brunschvicg  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106627649 → image
+   ✓ place de South Tyneside  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106549970 → image
+   ✓ place des Nations-Unies  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113474406 → image
+   ✓ place du Maréchal-Foch  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106549750 → image
+   ✓ place des Découvertes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106549866 → image
+   ✓ place Maurice Nilès  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113368271 → image
+   ✓ place Jeanne-d'Arc  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q85835852 → image
+   ✓ place Saint-Just  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110485043 → image
+   ✓ place de la Pointe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106627539 → image
+   ✓ place des Héros de la Résistance  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113368351 → image
+   ✓ place Jacques Cartier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113474418 → image
+   ✓ place Vigneron  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106637550 → image
+   ✓ place de l'Église  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Église (Romainville) »
+   ✓ place Claire-Lacombe  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113026727 → image
+   ✓ place de la Laïcité  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106606734 → image
+   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106549812 → image
+   ✗ place du 8 Mai 1945  [Places et lieux emblématiques]
+   ✓ place des Étoiles  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106606772 → image
+   ✓ place Carnot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q23013098 → image
+   ✗ place des Martyrs du Génocide Arménien de 1915  [Places et lieux emblématiques]
+   ✓ place de la Grande Ceinture  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113368371 → image
+   ✓ place du Moulin Fondu  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106549736 → image
+   ✗ place des Déportés  [Places et lieux emblématiques]
+   ✓ place Arthur-Rimbaud  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111474840 → image
+   ✓ place Pierre-Brossolette  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106644556 → image
+   ✗ place Joffre  [Places et lieux emblématiques]
+   ✓ place Charles-de-Gaulle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111303431 → image
+   ✓ place Marc Sangnier  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106643571 → image
+   ✓ place Jules Boukobza  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q106638246 → image
+   ✓ place Robert Taillade  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q113044617 → image
+   ✓ enceinte de Thiers  [Monuments et musées]  ← Wikipédia (en) « Thiers wall » → photo principale
+   ✓ parc départemental de la Bergère  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc départemental de la Bergère » → photo principale
+   ✓ parc de Ladoucette  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q60849143 → image
+   ✓ square de Stalingrad  [Nature, parcs et points de vue]  ← Catégorie Commons « Square de Stalingrad (Aubervilliers) »
+   ✗ jardin Paule Minck  [Nature, parcs et points de vue]
+   ✗ jardins ouvriers de la rue de Saint-Antoine  [Nature, parcs et points de vue]
+   ✓ parc Georges-Valbon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Georges-Valbon » → photo principale
+   ✓ parc Montreau  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc Montreau »
+   ✓ parc Aretha Franklin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc Aretha-Franklin » → photo principale
+   ✓ jardin Nicole Maestracci  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Nicole-Maestracci » → photo principale
+   ✗ parc des Beaumonts  [Nature, parcs et points de vue]
+   ✓ jardin de la Butte Bergeyre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin de la Butte-Bergeyre » → photo principale
+   ✗ terrain de Pêche-Mêle  [Nature, parcs et points de vue]
+   ✓ jardins Rosa-Luxemburg  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardins Rosa-Luxemburg » → photo principale
+   ✗ parc à l'anglaise du duc d'Orléans  [Nature, parcs et points de vue]
+   ✗ jardin Blanche Hoschedé  [Nature, parcs et points de vue]
+   ✓ parc de la Légion d'Honneur  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc de la Légion d'honneur » → photo principale
+   ✗ jardin Alice-Guy Blaché  [Nature, parcs et points de vue]
+   ✗ jardin Django Reinhardt  [Nature, parcs et points de vue]
+   ✓ jardin Jane Vialle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin Jane-Vialle » → photo principale
+   ✓ éco-parc des Carrières  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q73076005 → image
+   ✓ parc des Olympiades  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q73066617 → image
+   ✓ parc Robert Ballanger d'Aulnay-sous-Bois  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q133247423 → image
+   ✓ jardin du Levant  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q87403031 → image
+   ✓ jardin Japonais  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q87402980 → image
+   ✓ parc des Coteaux-d'Avron  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q81121105 → image
+   ✓ Théâtre de la Commune - Centre dramatique national d'Aubervilliers  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Commune » → photo principale
+   ✓ Musée de la musique  [Monuments et musées]  ← Monument historique ACR0000715 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre Paris-Villette  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Paris-Villette » → photo principale
+   ✓ Musée de l'Air et de l'Espace  [Monuments et musées]  ← Monument historique PA00133016 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre du Garde-Chasse - Les Lilas  [Monuments et musées]  ← Monument historique PA00079969 (base Mérimée) → photo libre de Commons
+   ✓ ARCHÉA-Musée archéologique  [Monuments et musées]  ← Wikimedia Commons (photo à 8 m, nom vérifié)
+   ✓ Théâtre Gérard Philipe - Centre dramatique national de Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Gérard-Philipe (Saint-Denis) » → photo principale
+   ✓ TGP (Théâtre Gérard Philipe)  [Monuments et musées]  ← Wikipédia (fr) « Théâtre Gérard-Philipe (Saint-Denis) » → photo principale
+   ✓ Basilique cathédrale de Saint-Denis  [Monuments et musées]  ← Monument historique PA00079952 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre et cinéma Jacques Prévert  [Monuments et musées]  ← Catégorie Commons « Public buildings in Aulnay-sous-Bois » (fichier au nom du lieu)
+   ✗ Théâtre Darius Milhaud  [Monuments et musées]
+   ✓ Musée national de la Renaissance - Château d'Écouen  [Monuments et musées]  ← Wikipédia (fr) « Château d'Écouen » → photo principale
+   ✗ Théâtre équestre Zingaro  [Monuments et musées]
+   ✗ Théâtre équestre Zingaro  [Monuments et musées]
+   ✓ Église Notre-Dame des Ardents  [Monuments et musées]  ← Monument historique PA00087044 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00087276 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Antoine  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38419537 → image
+   ✓ Eglise saint Pierre saint Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Montreuil » → photo principale
+   ✗ Théâtre de verdure de la Girandole  [Monuments et musées]
+   ✗ Ile de Loisirs La Corniche des Forts  [Monuments et musées]
+   ✓ Musée d'art et d'histoire Paul Eluard  [Monuments et musées]  ← Wikidata Q3329627 (à 35 m) → image
+   ✓ Musée d'art et d'histoire Paul Éluard  [Monuments et musées]  ← Wikidata Q3329627 (à 27 m) → image
+   ✓ Le Palais Saint Thibault  [Monuments et musées]  ← Wikimedia Commons (photo à 27 m, nom vérifié)
+   ✓ Eglise Saint-Liphard  [Monuments et musées]  ← OpenStreetMap → Wikidata Q20030181 → image
+   ✓ Eglise Saint-Acceul  [Monuments et musées]  ← Monument historique PA00080046 (base Mérimée) → photo libre de Commons
+   ✓ Château de Champlâtreux  [Monuments et musées]  ← Monument historique PA00080055 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Eloi  [Monuments et musées]  ← Monument historique PA00080186 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre de La Commune  [Monuments et musées]  ← Wikipédia (fr) « Théâtre de la Commune » → photo principale
+   ✗ Musée naval  [Monuments et musées]
+   ✓ Manoir des Tourelles  [Monuments et musées]  ← Catégorie Commons « Manoir des Tourelles (Écouen) » (commune : Écouen)
+   ✓ Parc du château d'Ecouen  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château d'Écouen » → photo principale
+   ✓ Musée national de la Renaissance - Château d'Écouen  [Monuments et musées]  ← Monument historique PA00080045 (base Mérimée) → photo libre de Commons
+   ✗ Musée de l'Air et de l'Espace  [Monuments et musées]
+   ✗ Théâtre Jean Vilar  [Monuments et musées]
+   ✓ Studio Théâtre de Stains  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « Stains-Palace, Studio théatre de Stains — Le Studio Théâtre de Stains. » à 9 m
+   ✗ MTD (Maison du Théâtre et de la Danse)  [Monuments et musées]
+   ✗ Les 3T - Théâtre du Troisième Type  [Monuments et musées]
+   ✓ Agence POP – Plaine commune vous Ouvre ses Portes - Point Information Tourisme Basilique Saint-Denis  [Monuments et musées]  ← Catégorie Commons « Saint-Denis (Seine-Saint-Denis) »
+   ✓ Musée de l'Histoire Vivante  [Monuments et musées]  ← Wikipédia (fr) « Musée de l'Histoire vivante » → photo principale
+   ✗ Parc Jean Moulin  [Nature, parcs et points de vue]
+   ✓ Square du Moulin Neuf  [Monuments et musées]  ← Wikimedia Commons (photo à 11 m, nom vérifié)
+   ✓ Eglise Notre-Dame-des-Vertus  [Monuments et musées]  ← Monument historique PA00079927 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-Saint-Paul de Pomponne » → photo principale
+   ✓ Eglise Saint-Didier  [Monuments et musées]  ← Monument historique PA00080235 (base Mérimée) → photo libre de Commons
+   ✗ Musée - Fondation Cherqui  [Monuments et musées]
+   ✓ Les vestiges du château de Roissy  [Monuments et musées]  ← Wikimedia Commons (photo à 6 m, nom vérifié)
+   ✗ Le Point Fort  [Monuments et musées]
+   ✓ Le Point fort d'Aubervilliers  [Monuments et musées]  ← Catégorie Commons « Fort d'Aubervilliers » (commune : Aubervilliers)
+   ✓ Église Saint-Étienne  [Monuments et musées]  ← Monument historique PA00080120 (base Mérimée) → photo libre de Commons
+   ✓ Théâtre Halle Roublot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q72335498 → image
+   ✓ Patrimoine industriel - Ancienne manufacture d'allumettes, actuellement siège de la Documentation française  [Monuments et musées]  ← Catégorie Commons « Siège de la Documentation française »
+   ✓ Patrimoine industriel - Ancienne usine de l'Orfèvrerie Christofle  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « Usine de petite métallurgie (usine de couverts et d'orfèvrerie) Christofle, actuellement village d'artisans d'art appelé » à 49 m
+   ✗ La Fabrique du musée  [Monuments et musées]
+   ✓ Musée Jean-Jacques Rousseau  [Monuments et musées]  ← Monument historique PA00080131 (base Mérimée) → photo libre de Commons
+   ✗ Le Château Tigre  [Monuments et musées]
+   ✗ Eglise Notre-Dame de la Consolation  [Monuments et musées]
+   ✓ Bourse du Travail de Bobigny  [Monuments et musées]  ← Monument historique PA93000023 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   3 req · 4.4 s · max 11.5 s · 0 délais · 1 erreurs · 0 évitées
-   sparql     2 req · 1.2 s · max 1.6 s · 0 délais · 0 erreurs · 0 évitées
-   commons    4 req · 0.3 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 0.8 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   33 req · 5.9 s · max 60.0 s · 0 délais · 12 erreurs · 0 évitées
+   commons    451 req · 0.2 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     182 req · 0.2 s · max 6.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 26 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        36 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   idf        35 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 16.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       46 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       4 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -169,6 +250,7 @@ Avancement (toutes les villes déjà passées) :
    Montauban : 28 lieux avec vraie photo (mise à jour 2026-12-15)
    Guéret : 45 lieux avec vraie photo (mise à jour 2026-12-15)
    Sète : 52 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bobigny : 114 lieux avec vraie photo (mise à jour 2026-12-15)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
