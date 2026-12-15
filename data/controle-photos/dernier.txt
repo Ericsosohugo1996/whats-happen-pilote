@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-15
 
-TOTAL : 13023 lieux · vraie photo 3729 (29 %, dont 558 vérifiées par le robot) · dessin 9294 · sans visuel 0
+TOTAL : 13028 lieux · vraie photo 3729 (29 %, dont 558 vérifiées par le robot) · dessin 9299 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -60,8 +60,8 @@ Par ville (vraie photo / dessin / sans visuel) :
   Lons-le-Saunier : 26 / 70 / 0  (sur 96, 27 % avec vraie photo)
   Agen : 28 / 64 / 0  (sur 92, 30 % avec vraie photo)
   Chambéry : 20 / 72 / 0  (sur 92, 22 % avec vraie photo)
+  Saint-Étienne : 26 / 61 / 0  (sur 87, 30 % avec vraie photo)
   Niort : 24 / 58 / 0  (sur 82, 29 % avec vraie photo)
-  Saint-Étienne : 26 / 56 / 0  (sur 82, 32 % avec vraie photo)
   Belfort : 18 / 63 / 0  (sur 81, 22 % avec vraie photo)
   Hyères : 8 / 73 / 0  (sur 81, 10 % avec vraie photo)
   Tarbes : 2 / 76 / 0  (sur 78, 3 % avec vraie photo)

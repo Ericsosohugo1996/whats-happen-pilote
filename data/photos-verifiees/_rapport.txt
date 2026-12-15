@@ -1,99 +1,108 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 09:33 UTC
-Ce passage : 69 avec vraie photo / 13 sans (sur 82)
+Photos vérifiées des lieux touristiques — 2026-12-15 09:36 UTC
+Ce passage : 44 avec vraie photo / 43 sans (sur 87)
 
-Niort : 69 lieux touristiques avec vraie photo / 13 sans (sur 82)
-   · Monuments et musées : 66 avec vraie photo / 12 sans
-   · Nature, parcs et points de vue : 3 avec vraie photo / 1 sans
-   ✓ Eglise Saint-André de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André de Niort » → photo principale
-   ✓ Eglise Saint-Caprais à Bessines  [Monuments et musées]  ← Monument historique PA00101192 (base Mérimée) → photo libre de Commons
-   ✓ Domaine du Château des Loups - La Maison du Gardien  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - La Maison du Gardien » à 0 m (OT Niort Marais Poitevin)
-   ✓ Domaine du Château des Loups - Les Pommiers  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - Les Pommiers » à 0 m (OT Niort Marais Poitevin)
-   ✓ Domaine du Château des Loups - Les Cyprès  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - Les Cyprès » à 0 m (OT Niort Marais Poitevin)
-   ✓ Domaine du Château des Loups - Les cèdres bleus  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - Les cèdres bleus » à 0 m (OT Niort Marais Poitevin)
-   ✓ Domaine du Château des Loups - Les cèdres bleus  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - Les cèdres bleus » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Notre-Dame de Champdeniers  [Monuments et musées]  ← Wikidata Q1439679 (à 29 m) → image
-   ✓ Eglise paroissiale Saint-Grégoire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Grégoire d'Augé » → photo principale
-   ✓ Château du Gazeau  [Monuments et musées]  ← Monument historique PA00101358 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Sainte-Pezenne de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Pezenne de Niort » → photo principale
-   ✓ Château de Cherveux  [Monuments et musées]  ← Wikipédia (fr) « Château de Cherveux » → photo principale
-   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Monument historique PA00101174 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Hilaire de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hilaire de Niort » → photo principale
-   ✓ Musée du Donjon  [Monuments et musées]  ← Monument historique PA00101283 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00101421 (base Mérimée) → photo libre de Commons
-   ✓ Château de Mursay  [Monuments et musées]  ← DATAtourisme : fiche « Château de Mursay » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Sainte-Trinité de Coulon  [Monuments et musées]  ← Wikidata Q22952646 (à 11 m) → image
-   ✗ Gîte du Fournil (G 248) - Gîtes du Moulin  [Monuments et musées]
-   ✗ Gîte de l'Etable (G 254) - Gîtes du Moulin  [Monuments et musées]
-   ✗ Gîte de La Ferme (G 246) - Gîtes du Moulin  [Monuments et musées]
-   ✗ Ancienne église Saint-Barthélémy  [Monuments et musées]
-   ✓ La Moulinotte (n° 2930)  [Monuments et musées]  ← DATAtourisme : fiche « La Moulinotte (n° 2930) » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Sainte-Eugénie  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Eugénie de Sainte-Ouenne » → photo principale
-   ✓ Ancienne église Saint-Maurice-de-Mairé (Aiffres)  [Monuments et musées]  ← Monument historique PA00101164 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Eutrope du Cormenier (Beauvoir-sur-Niort)  [Monuments et musées]  ← Wikidata Q22952619 (à 14 m) → image
-   ✓ Château et jardin des Loges  [Nature, parcs et points de vue]  ← Catégorie Commons « La Chapelle-Bâton (Deux-Sèvres) » (fichier au nom du lieu)
-   ✓ Eglise Saint-Maurice  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maurice de Béceleuf » → photo principale
-   ✓ Eglise Notre-Dame de Niort  [Monuments et musées]  ← Monument historique PA00101284 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle Saint-Roch à Notre-Dame de Niort  [Monuments et musées]  ← DATAtourisme : fiche « Chapelle Saint-Roch à Notre-Dame de Niort » à 0 m (OT Niort Marais Poitevin)
-   ✓ Appart'City Confort - meublés de tourisme  [Monuments et musées]  ← DATAtourisme : fiche « Appart'City Confort - meublés de tourisme » à 0 m (OT Niort Marais Poitevin)
-   ✗ Gîte du Château (G 270)  [Monuments et musées]
-   ✓ Eglise Sainte-Catherine de Magné  [Monuments et musées]  ← Monument historique PA00101250 (base Mérimée) → photo libre de Commons
-   ✓ Eglise romane Sainte Eugène  [Monuments et musées]  ← Monument historique PA00101401 (base Mérimée) → photo libre de Commons
-   ✓ Domaine du Château des Loups - La Maison des Mariés  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - La Maison des Mariés » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise  [Monuments et musées]  ← Monument historique PA00101362 (base Mérimée) → photo libre de Commons
-   ✓ Aire de pique-nique des Montfortains  [Monuments et musées]  ← DATAtourisme : fiche « Aire de pique-nique des Montfortains » à 0 m (CC Val de Gâtine)
-   ✓ Musée Bernard d'Agesci  [Monuments et musées]  ← Wikipédia (fr) « Musée Bernard-d'Agesci » → photo principale
-   ✓ Eglise Saint-Etienne-du-Port  [Monuments et musées]  ← Catégorie Commons « Église Saint-Étienne (Niort) »
-   ✓ Château du Coudray-Salbart  [Monuments et musées]  ← Wikipédia (fr) « Château du Coudray-Salbart » → photo principale
-   ✓ Mazette ! Le Château  [Monuments et musées]  ← DATAtourisme : fiche « Mazette ! Le Château » à 0 m (OT Niort Marais Poitevin)
-   ✗ Gîte du Moulin de la Corbelière  [Monuments et musées]
-   ✗ Gite de la Plaine des Moulins n°1 (G 202)  [Monuments et musées]
-   ✓ Château Sainte Marie (n° 9470)  [Monuments et musées]  ← DATAtourisme : fiche « Château Sainte Marie (n° 9470) » à 0 m (OT Niort Marais Poitevin)
-   ✓ Le Grand Gîte du Château Sainte Marie (G 290)  [Monuments et musées]  ← DATAtourisme : fiche « Le Grand Gîte du Château Sainte Marie (G 290) » à 0 m (OT Niort Marais Poitevin)
-   ✗ Gite de la Plaine des Moulins n°2 (G 289)  [Monuments et musées]
-   ✓ Domaine du Château des Loups - La Longère  [Monuments et musées]  ← DATAtourisme : fiche « Domaine du Château des Loups - La Longère » à 0 m (OT Niort Marais Poitevin)
-   ✗ Aire de Pique-Nique à l'Église  [Monuments et musées]
-   ✗ Château du Bois Rattaud  [Nature, parcs et points de vue]
-   ✓ Le moulin à vent  [Monuments et musées]  ← DATAtourisme : fiche « Le moulin à vent » à 0 m (CC Val de Gâtine)
-   ✓ Eglise XII - XIII ème siècle  [Monuments et musées]  ← DATAtourisme : fiche « Eglise XII - XIII ème siècle » à 0 m (CC Val de Gâtine)
-   ✓ Ancienne abbaye de Saint-Liguaire  [Monuments et musées]  ← DATAtourisme : fiche « Ancienne abbaye de Saint-Liguaire » à 0 m (OT Niort Marais Poitevin)
-   ✓ Ancienne chapelle priorale de Croizé  [Monuments et musées]  ← DATAtourisme : fiche « Ancienne chapelle priorale de Croizé » à 0 m (OT Niort Marais Poitevin)
-   ✗ Moulin de Raimbault  [Monuments et musées]
-   ✓ Eglise Saint-Maixent de Niort  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Maixent de Souché » → photo principale
-   ✓ Grotte Notre-Dame de Lourdes à Antes  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Grotte Notre-Dame de Lourdes à Antes » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Saint-Vincent de Sansais  [Monuments et musées]  ← Wikidata Q41802153 (à 10 m) → image
-   ✓ Chapelle Sainte-Macrine de Magné  [Monuments et musées]  ← Wikidata Q60368196 (à 1 m) → image
-   ✓ Eglise Saint-Florent de Niort  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Florent de Niort » à 0 m (OT Niort Marais Poitevin)
-   ✓ Le "Moulin du Roc", Scène nationale et cinéma à Niort  [Monuments et musées]  ← DATAtourisme : fiche « Le "Moulin du Roc", Scène nationale et cinéma à Niort » à 0 m (OT Niort Marais Poitevin)
-   ✓ Espace des Moulins  [Monuments et musées]  ← DATAtourisme : fiche « Espace des Moulins » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Saint-Jacques du Bourdet  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Jacques du Bourdet » à 0 m (OT Niort Marais Poitevin)
-   ✓ Moulin d'Ane  [Monuments et musées]  ← DATAtourisme : fiche « Moulin d'Ane » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Saint-Eutrope du Vanneau  [Monuments et musées]  ← Wikidata Q38576607 (à 13 m) → image
-   ✓ Eglise Notre-Dame d'Echiré  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame d'Échiré » → photo principale
-   ✓ Église Notre-Dame-des-Neiges  [Monuments et musées]  ← DATAtourisme : fiche « Église Notre-Dame-des-Neiges » à 0 m (OT Haut Val De Sèvre)
-   ✓ Église de Sainte-Néomaye  [Monuments et musées]  ← Catégorie Commons « Maps of Sainte-Néomaye » (commune : Sainte-Néomaye)
-   ✓ Château de Vaudeleignes  [Monuments et musées]  ← DATAtourisme : fiche « Château de Vaudeleignes » à 0 m (OT Haut Val De Sèvre)
-   ✓ Eglise Saint-Maixent de Prahecq  [Monuments et musées]  ← Monument historique PA00101325 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Notre-Dame  [Monuments et musées]
-   ✗ L’Église Saint-Symphorien  [Monuments et musées]
-   ✓ Musée Espace Epona - Secrets de nos patrimoines  [Monuments et musées]  ← DATAtourisme : fiche « Musée Espace Epona - Secrets de nos patrimoines » à 0 m (OT Niort Marais Poitevin)
-   ✓ Micro - Folie - Musée numérique  [Monuments et musées]  ← DATAtourisme : fiche « Micro - Folie - Musée numérique » à 0 m (OT Niort Marais Poitevin)
-   ✓ Parc Naturel Régional du Marais poitevin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel régional du Marais poitevin » → photo principale
-   ✓ Gîte du Vieux Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du Vieux Moulin » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Saint-Médard de Germond  [Monuments et musées]  ← Wikidata Q22952660 (à 13 m) → image
-   ✓ Église Saint Pierre  [Monuments et musées]  ← Monument historique IA00043873 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Pierre de Frontenay-Rohan-Rohan  [Monuments et musées]  ← Monument historique PA00101237 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Les Fosses  [Monuments et musées]  ← Monument historique PA00101235 (base Mérimée) → photo libre de Commons
-   ✓ La Rochenard et son château d'eau observatoire  [Monuments et musées]  ← DATAtourisme : fiche « La Rochenard et son château d'eau observatoire » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Saint-Pierre de La Rochénard  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Saint-Pierre de La Rochénard » à 0 m (OT Niort Marais Poitevin)
-   ✓ Eglise Notre-Dame de Dey (Prin-Deyrançon)  [Monuments et musées]  ← DATAtourisme : fiche « Eglise Notre-Dame de Dey (Prin-Deyrançon) » à 0 m (OT Niort Marais Poitevin)
+Saint-Étienne : 44 lieux touristiques avec vraie photo / 43 sans (sur 87)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 3 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 37 avec vraie photo / 39 sans
+   ✓ plateau de la Danse  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 463 m, nom vérifié)
+   ✓ lac de Grangent  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Grangent » → photo principale
+   ✓ place Jean-Jaurès  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Jaurès (Saint-Étienne) » → photo principale
+   ✗ Square du Père Marey  [Nature, parcs et points de vue]
+   ✓ Gouffre d'Enfer  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q137162343 → image
+   ✗ Chapelle de Notre Dame de Tout Pouvoir  [Monuments et musées]
+   ✓ Eglise de Saint-Didier-en-Velay  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Didier de Saint-Didier-en-Velay » → photo principale
+   ✓ Eglise Notre Dame de Pont-Salomon  [Monuments et musées]  ← Catégorie Commons « Maps of Pont-Salomon » (commune : Pont-Salomon)
+   ✗ Eglise  [Monuments et musées]
+   ✓ Eglise de la Séauve-sur-Semène  [Monuments et musées]  ← Wikipédia (fr) « La Séauve-sur-Semène » → photo principale
+   ✗ Abbaye cistercienne  [Monuments et musées]
+   ✓ Château-Musée du Moine Sacristain  [Monuments et musées]  ← Catégorie Commons « Aurec-sur-Loire » (fichier au nom du lieu)
+   ✗ Théâtre Le Verso  [Monuments et musées]
+   ✓ Château et écomusée des Bruneaux  [Monuments et musées]  ← Monument historique PA00117487 (base Mérimée) → photo libre de Commons
+   ✗ Auberge du Château  [Monuments et musées]
+   ✓ Château d'Essalois et Centre d'Interprétation des Gorges de la Loire  [Nature, parcs et points de vue]  ← Catégorie Commons « Château d'Essalois »
+   ✗ Eglise Notre Dame  [Monuments et musées]
+   ✗ Musée des Sapeurs Pompiers de la Loire  [Monuments et musées]
+   ✗ Atelier-musée La Maison du Passementier  [Monuments et musées]
+   ✗ Église Saint-Léger  [Monuments et musées]
+   ✗ Théâtre de l'Equateur  [Monuments et musées]
+   ✓ L'église Saint-Firmin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Firmin de Firminy » → photo principale
+   ✓ Jardin du Musée d'Art et d'Industrie  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée d'Art et d'Industrie de Saint-Étienne » → photo principale
+   ✓ Musée d'Art et d'Industrie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Industrie de Saint-Étienne » → photo principale
+   ✓ Boutique du musée d'art et d'industrie  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Industrie de Saint-Étienne » → photo principale
+   ✗ Musée des Transports Urbains de Saint-Étienne et sa région  [Monuments et musées]
+   ✗ Musée des Verts  [Monuments et musées]
+   ✓ Église Paroissiale Saint-Maurice  [Monuments et musées]  ← Wikidata Q60389125 (à 22 m) → image
+   ✗ La chapelle de Bonson - A la découverte des bords de Loire  [Monuments et musées]
+   ✓ Église Saint Médard  [Monuments et musées]  ← Monument historique PA00117651 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Laurent  [Monuments et musées]  ← Wikidata Q38655137 (à 16 m) → image
+   ✗ Théâtre du Parc  [Nature, parcs et points de vue]
+   ✗ Eglise de Chamboeuf  [Monuments et musées]
+   ✓ Le Château de Rochetaillée  [Monuments et musées]  ← Wikidata Q38370586 (à 43 m) → image
+   ✓ Château de Bouthéon, entre Terre et Loire  [Monuments et musées]  ← Wikipédia (fr) « Château de Bouthéon » → photo principale
+   ✗ Théâtre de l'Epinoche  [Monuments et musées]
+   ✗ Café théâtre La Ricane  [Monuments et musées]
+   ✓ Musée des Civilisations - Daniel Pouget  [Monuments et musées]  ← Wikipédia (fr) « Musée des civilisations de Saint-Just-Saint-Rambert » → photo principale
+   ✓ Musée d’art moderne et contemporain de Saint-Étienne Métropole  [Monuments et musées]  ← Wikidata Q3329646 (à 22 m) → image
+   ✗ Le Moulin Epicurius  [Monuments et musées]
+   ✗ Jardin du Théâtre Jean Marc  [Nature, parcs et points de vue]
+   ✗ Café-théâtre la Comédie Triomphe  [Monuments et musées]
+   ✓ Couriot Musée de la mine  [Monuments et musées]  ← Monument historique PA42000039 (base Mérimée) → photo libre de Commons
+   ✓ Boutique de Couriot - Musée de la mine  [Monuments et musées]  ← Monument historique PA42000039 (base Mérimée) → photo libre de Commons
+   ✓ Eglise de Saint-Bonnet-les-Oules  [Monuments et musées]  ← Catégorie Commons « Château de Saint-Bonnet-les-Oules » (commune : Saint-Bonnet-les-Oules)
+   ✓ Château de Roche-la-Molière  [Monuments et musées]  ← Wikidata Q60383876 (à 77 m) → image
+   ✗ Salle des Fêtes La Grange du chateau  [Monuments et musées]
+   ✓ Eglise de Saint-Victor-sur-Loire  [Monuments et musées]  ← Catégorie Commons « Château d'Essalois » (fichier au nom du lieu)
+   ✓ Église Saint-Pancrace - bourg  [Monuments et musées]  ← Wikidata Q22967419 (à 8 m) → image
+   ✗ Galerie d'art Pasqui - Creuses  [Monuments et musées]
+   ✗ Musée d'histoire locale villardaire Jean-Marie Somet  [Monuments et musées]
+   ✗ Maison du Patrimoine et des lettres  [Monuments et musées]
+   ✗ Galerie d'art Berthéas Les Tournesols  [Monuments et musées]
+   ✗ Chok Théâtre  [Monuments et musées]
+   ✓ Eglise de Saint-Just-Malmont  [Monuments et musées]  ← Wikidata Q38651913 (à 14 m) → image
+   ✓ Eglise de Saint-Ferréol-d'Auroure  [Monuments et musées]  ← Wikidata Q38659593 (à 13 m) → image
+   ✓ Eglise de Saint-Victor-Malescours  [Monuments et musées]  ← Wikidata Q41766659 (à 9 m) → image
+   ✗ Château Fraisse  [Monuments et musées]
+   ✓ Église de l'Assomption de la Vierge  [Monuments et musées]  ← Wikidata Q60384208 (à 27 m) → image
+   ✓ Les Remparts de St-Rambert  [Monuments et musées]  ← Wikidata Q136077214 (à 141 m) → image
+   ✗ Théâtre de Poche des BRANKIGNOLS  [Monuments et musées]
+   ✓ Chateau d'Aurec-sur-Loire  [Monuments et musées]  ← Wikipédia (fr) « Château d'Aurec » → photo principale
+   ✓ Château d’Aurec  [Monuments et musées]  ← Monument historique PA00092584 (base Mérimée) → photo libre de Commons
+   ✓ Les salons du Château d'Aurec  [Monuments et musées]  ← Monument historique PA00092584 (base Mérimée) → photo libre de Commons
+   ✗ Musée de la mine  [Monuments et musées]
+   ✗ Librairie-salon de thé Les Pages du château  [Monuments et musées]
+   ✗ KFT Café-Théâtre  [Monuments et musées]
+   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA00117590 (base Mérimée) → photo libre de Commons
+   ✗ Galerie d'art Pasqui - Dorian  [Monuments et musées]
+   ✗ Église de l'Immaculée Conception  [Monuments et musées]
+   ✓ Église Saint-Maurice  [Monuments et musées]  ← Monument historique PA00117468 (base Mérimée) → photo libre de Commons
+   ✓ Eglise d'Aurec-sur-Loire  [Monuments et musées]  ← Wikidata Q41766564 (à 2 m) → image
+   ✗ Église Saint-Julien  [Monuments et musées]
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41766408 (à 22 m) → image
+   ✗ Église Saint-Denis  [Monuments et musées]
+   ✗ COMPLET - L'Epallle Théâtre - Gagattitude 2006-2026  [Monuments et musées]
+   ✗ L'Epallle Théâtre - TABLEPLAYERS  [Monuments et musées]
+   ✓ Le Tour des Anciens Remparts de Saint-Galmier  [Monuments et musées]  ← Wikimedia Commons (photo à 117 m, nom vérifié)
+   ✗ Les Potagers du Château  [Monuments et musées]
+   ✓ Eglise Saint Ennemond  [Monuments et musées]  ← Monument historique PA42000058 (base Mérimée) → photo libre de Commons
+   ✗ Chapelle Notre Dame de la Faye  [Monuments et musées]
+   ✗ Place de l'Observatoire, Château de Saint-Ennemond  [Places et lieux emblématiques]
+   ✓ Château de Saint-Victor  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Victor de Saint-Victor-sur-Loire » → photo principale
+   ✗ Théâtre Marie-Hélène Dasté  [Monuments et musées]
+   ✓ Parc du château d'Aurec  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château d'Aurec » → photo principale
+   ✗ La Cantine du Moulin  [Monuments et musées]
+   ✓ Château de Fontanès  [Monuments et musées]  ← Catégorie Commons « Fontanès (Loire) » (fichier au nom du lieu)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 41.1 s · max 41.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 6 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     2 req · 0.3 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   commons    3 req · 0.2 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   21 req · 10.0 s · max 60.0 s · 0 délais · 6 erreurs · 2 évitées
+   commons    326 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     167 req · 0.3 s · max 10.0 s · 3 délais · 0 erreurs · 0 évitées
+   datatourisme 43 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        60 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 29.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       18 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -151,6 +160,7 @@ Avancement (toutes les villes déjà passées) :
    Toulon : 39 lieux avec vraie photo (mise à jour 2026-12-15)
    Lille : 81 lieux avec vraie photo (mise à jour 2026-12-15)
    Niort : 69 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Étienne : 44 lieux avec vraie photo (mise à jour 2026-12-15) — en cours
    Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
    Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
    Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)

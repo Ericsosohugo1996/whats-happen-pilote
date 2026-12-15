@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-15",
- "genere": "2026-12-15T09:34:39.325Z",
+ "genere": "2026-12-15T09:48:47.236Z",
  "ok": true,
  "total": {
-  "lieux": 13023,
+  "lieux": 13028,
   "vraiePhoto": 3729,
   "vraiePhotoVerifiee": 558,
   "vraiePhotoOrigine": 3171,
-  "dessin": 9294,
+  "dessin": 9299,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3064,12 +3064,12 @@
   },
   "stetienne": {
    "nom": "Saint-Étienne",
-   "lieux": 82,
-   "aControler": 0,
+   "lieux": 87,
+   "aControler": 44,
    "vraiePhoto": 26,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 26,
-   "dessin": 56,
+   "dessin": 61,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -3078,14 +3078,14 @@
      "dessin": 53
     },
     "Nature, parcs et points de vue": {
-     "lieux": 5,
+     "lieux": 9,
      "vraiePhoto": 3,
-     "dessin": 2
+     "dessin": 6
     },
     "Places et lieux emblématiques": {
-     "lieux": 1,
+     "lieux": 2,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 2
     }
    }
   },
