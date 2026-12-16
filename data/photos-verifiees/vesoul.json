@@ -381,6 +381,37 @@
    "lng": 6.205227,
    "vu": "2026-12-16",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-2d9ab883-b3b8-3956-b501-329e7e5ae385": {
+   "u": "https://decibelles-data.media.tourinsoft.eu/upload/351000568-11-2.JPG",
+   "page": "https://data.datatourisme.fr/6/2d9ab883-b3b8-3956-b501-329e7e5ae385",
+   "auteur": "OTCS",
+   "source": "OFFICE DE TOURISME DES COMBES A LA  SAÔNE",
+   "licence": "DATAtourisme (Licence Ouverte Etalab 2.0)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+   "file": "datatourisme:2d9ab883-b3b8-3956-b501-329e7e5ae385",
+   "d": 0,
+   "how": "DATAtourisme : fiche « Meublé de tourisme au château » à 0 m (OFFICE DE TOURISME DES COMBES A LA  SAÔNE)",
+   "titre": "Meublé de tourisme au château",
+   "lat": 47.6613458,
+   "lng": 5.96214703,
+   "vu": "2026-12-16",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-cbec752f-3d7d-3bb8-98f0-851ece7b0e11": {
+   "file": "Eglise de Colombier.jpg",
+   "u": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Eglise_de_Colombier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_de_Colombier.jpg",
+   "auteur": "Dfs946",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Monument historique PA70000119 (base Mérimée) → photo libre de Commons",
+   "merimee": "PA70000119",
+   "titre": "Eglise de Colombier - Comberjon",
+   "lat": 47.66376,
+   "lng": 6.20803,
+   "vu": "2026-12-16",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -391,14 +422,11 @@
   "dt-place-b7a3f6f6-2d9b-32a2-b6df-8bc8a74a484e": "2026-12-16",
   "dt-place-b97e01e3-d14c-3f23-acf0-dbd7e20c6ebf": "2026-12-16",
   "dt-place-67f492dd-6d4e-3145-8997-1d412dbd58b6": "2026-12-16",
-  "dt-place-74307b00-c033-3e43-99ce-0cb0d01a30af": "2026-12-16"
+  "dt-place-74307b00-c033-3e43-99ce-0cb0d01a30af": "2026-12-16",
+  "dt-place-f33fec73-0bcd-3fb6-b8e5-e80cb9854637": "2026-12-16"
  },
  "douteux": {},
- "essais": {
-  "dt-place-2d9ab883-b3b8-3956-b501-329e7e5ae385": 1,
-  "dt-place-cbec752f-3d7d-3bb8-98f0-851ece7b0e11": 1,
-  "dt-place-f33fec73-0bcd-3fb6-b8e5-e80cb9854637": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }

@@ -1,10 +1,10 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 02:15 UTC
-Ce passage : 24 avec vraie photo / 11 sans (sur 35)
+Photos vérifiées des lieux touristiques — 2026-12-16 02:25 UTC
+Ce passage : 26 avec vraie photo / 9 sans (sur 35)
 
-Vesoul : 24 lieux touristiques avec vraie photo / 11 sans (sur 35)
+Vesoul : 26 lieux touristiques avec vraie photo / 9 sans (sur 35)
    · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
    · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
-   · Monuments et musées : 14 avec vraie photo / 10 sans
+   · Monuments et musées : 16 avec vraie photo / 8 sans
    ✓ lac de Vaivre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Vaivre » → photo principale
    ✓ place Pierre-Rénet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pierre-Rénet » → photo principale
    ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Vesoul) » → photo principale
@@ -19,10 +19,10 @@ Vesoul : 24 lieux touristiques avec vraie photo / 11 sans (sur 35)
    ✓ Domaine Le Puits du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Domaine Le Puits du Moulin » à 0 m (Bourgogne-Franche-Comté Tourisme)
    ✓ Le Moulin des Prés  [Monuments et musées]  ← Wikimedia Commons (photo à 91 m, nom vérifié)
    ✗ Chateau de la presle  [Monuments et musées]
-   ✗ Meublé de tourisme au château  [Monuments et musées]
+   ✓ Meublé de tourisme au château  [Monuments et musées]  ← DATAtourisme : fiche « Meublé de tourisme au château » à 0 m (OFFICE DE TOURISME DES COMBES A LA  SAÔNE)
    ✓ Musée des vieux Fourneaux et des outils anciens  [Monuments et musées]  ← DATAtourisme : fiche « Musée des vieux Fourneaux et des outils anciens » à 0 m (OFFICE DE TOURISME DU PAYS DES 7 RIVIERES)
    ✓ Grotte de Solborde  [Nature, parcs et points de vue]  ← Catégorie Commons « Grotte de Solborde » (commune : Échenoz-la-Méline)
-   ✗ Eglise de Colombier - Comberjon  [Monuments et musées]
+   ✓ Eglise de Colombier - Comberjon  [Monuments et musées]  ← Monument historique PA70000119 (base Mérimée) → photo libre de Commons
    ✗ Le Moulinot  [Monuments et musées]
    ✗ Café-Brocante du Château de Colombier  [Monuments et musées]
    ✓ Musée Municipal de Vesoul  [Monuments et musées]  ← Monument historique PA00102335 (base Mérimée) → photo libre de Commons
@@ -43,13 +43,11 @@ Vesoul : 24 lieux touristiques avec vraie photo / 11 sans (sur 35)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 22.7 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   sparql     60 req · 1.5 s · max 10.0 s · 4 délais · 4 erreurs · 0 évitées
-   datatourisme-liste 1 req · 30.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   commons    78 req · 0.4 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
-   pop        17 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 15 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       14 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   3 req · 5.0 s · max 14.2 s · 0 délais · 1 erreurs · 0 évitées
+   commons    12 req · 0.5 s · max 1.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 7 req · 0.3 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     5 req · 0.4 s · max 2.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        1 req · 0.7 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -180,5 +178,5 @@ Avancement (toutes les villes déjà passées) :
    Foix : 19 lieux avec vraie photo (mise à jour 2026-12-16)
    Dunkerque : 20 lieux avec vraie photo (mise à jour 2026-12-16)
    Lorient : 20 lieux avec vraie photo (mise à jour 2026-12-16)
-   Vesoul : 24 lieux avec vraie photo (mise à jour 2026-12-16) — en cours
+   Vesoul : 26 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
