@@ -1,79 +1,51 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 23:49 UTC
-Ce passage : 21 avec vraie photo / 39 sans (sur 60)
+Photos vérifiées des lieux touristiques — 2026-12-15 23:53 UTC
+Ce passage : 23 avec vraie photo / 9 sans (sur 32)
 
-Antibes : 21 lieux touristiques avec vraie photo / 39 sans (sur 60)
-   · Plages et baignade : 1 avec vraie photo / 16 sans
-   · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
-   · Monuments et musées : 14 avec vraie photo / 20 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 3 sans
-   ✗ plage du port  [Plages et baignade]
-   ✓ plage de la Baie des Milliardaires  [Plages et baignade]  ← Wikimedia Commons (photo à 52 m, nom vérifié)
-   ✗ plage de l'Hippodrome  [Plages et baignade]
-   ✗ plage de Galets  [Plages et baignade]
-   ✗ plage du Tonneau  [Plages et baignade]
-   ✗ plage Neptune  [Plages et baignade]
-   ✗ plage du Grand Large  [Plages et baignade]
-   ✗ plage Mogador  [Plages et baignade]
-   ✗ plage de la Serre  [Plages et baignade]
-   ✗ plage du Galion  [Plages et baignade]
-   ✗ plage de l'Église  [Plages et baignade]
-   ✗ plage de l'Entrée du Port  [Plages et baignade]
-   ✗ plage des Vespins  [Plages et baignade]
-   ✗ plage de Beach Club  [Plages et baignade]
-   ✗ plage des Flots Bleus  [Plages et baignade]
-   ✗ plage de Lansberg  [Plages et baignade]
-   ✗ plage du Cousteau  [Plages et baignade]
-   ✓ place Nationale  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q60171939 → image
-   ✓ place Jacques Audiberti  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q60171967 → image
-   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← Catégorie Commons « Place De Gaulle, Antibes »
-   ✓ port Vauban  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port Vauban » → photo principale
-   ✗ phare de l'Ilette  [Monuments et musées]
-   ✓ phare de Vallauris  [Monuments et musées]  ← Wikipédia (fr) « Phare de Vallauris » → photo principale
-   ✓ parc de Vaugrenier  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc naturel départemental de Vaugrenier » → photo principale
-   ✗ Parc du Paradou  [Nature, parcs et points de vue]
-   ✗ parc de la Brague  [Nature, parcs et points de vue]
-   ✗ parc de la Valmasque  [Nature, parcs et points de vue]
-   ✗ pont du Bourget  [Monuments et musées]
-   ✗ fontaine de Vence  [Monuments et musées]
-   ✓ cathédrale Notre-Dame-de-la-Platea d'Antibes  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame-de-l'Immaculée-Conception d'Antibes » → photo principale
-   ✗ Musée Escoffier de l'Art Culinaire  [Monuments et musées]
-   ✓ Musée d'Archéologie  [Monuments et musées]  ← Wikidata Q13397967 (à 25 m) → image
-   ✓ Musée d'Histoire et de Céramique Biotoises  [Monuments et musées]  ← Wikidata Q23780781 (à 30 m) → image
-   ✗ Musée d'Histoire & d'Art  [Monuments et musées]
-   ✓ Eglise Sainte Marie-Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Marie-Madeleine de Biot » → photo principale
-   ✓ Musée national Fernand Léger  [Monuments et musées]  ← Monument historique ACR0001266 (base Mérimée) → photo libre de Commons
-   ✓ Le Fort Carré d'Antibes  [Monuments et musées]  ← Wikidata Q60380983 (à 13 m) → image
-   ✓ Parc du Musée Fernand Léger  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Musée national Fernand-Léger » → photo principale
-   ✗ La Chapelle  [Monuments et musées]
-   ✗ Ecomusée de l'oranger bigaradier et boutique du Nérolium  [Monuments et musées]
-   ✓ Château Musée Grimaldi  [Monuments et musées]  ← Wikidata Q23780901 (à 2 m) → image
-   ✓ Antipolis Palais des Congrès d'Antibes Juan-les-Pins  [Monuments et musées]  ← Catégorie Commons « Juan-les-Pins » (commune : Antibes)
-   ✗ Théâtre Le Tribunal  [Monuments et musées]
-   ✗ Musée de l'Ecole  [Monuments et musées]
-   ✓ Théâtre Antibéa  [Monuments et musées]  ← Wikidata Q63676853 (à 1 m) → image
-   ✓ Phare de la Garoupe  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de la Garoupe » → photo principale
-   ✗ La batterie du Graillon  [Monuments et musées]
-   ✗ Anthéa - Antipolis Théâtre d'Antibes  [Monuments et musées]
-   ✗ Fort Boyard  [Monuments et musées]
-   ✓ Musée du Cros  [Monuments et musées]  ← Wikidata Q30316556 (à 83 m) → image
-   ✗ Château de Vaugrenier  [Monuments et musées]
-   ✗ Micro-Folie : musée numérique  [Monuments et musées]
-   ✗ Galerie d'artiste peintre Blandine Doligez BL-DOL  [Monuments et musées]
-   ✗ La cathédrale Notre Dame de l'immaculée Conception  [Monuments et musées]
-   ✓ Musée Peynet et du Dessin humoristique  [Monuments et musées]  ← Wikipédia (fr) « Musée Peynet et du dessin humoristique » → photo principale
-   ✗ Galerie d'art Transartcafé  [Monuments et musées]
-   ✗ Spa Comfort Zone  [Monuments et musées]
-   ✗ Le Petit Théâtre de Laure en Bar  [Monuments et musées]
-   ✗ Le musée de la carte postale  [Monuments et musées]
-   ✓ Les remparts d'Antibes  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Esprit d'Antibes » → photo principale
+Auch : 23 lieux touristiques avec vraie photo / 9 sans (sur 32)
+   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 22 avec vraie photo / 8 sans
+   ✓ parc du Couloumé  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Couloumé » → photo principale
+   ✓ vieux pont sur le Gers  [Monuments et musées]  ← Monument historique PA00094887 (base Mérimée) → photo libre de Commons
+   ✗ Domaine du Château Larroque  [Monuments et musées]
+   ✗ Eglise Saint-Jean-Baptiste  [Monuments et musées]
+   ✓ Le Théâtre d'Auch  [Monuments et musées]  ← Wikipédia (fr) « Hôtel de ville d'Auch » → photo principale
+   ✓ Musée d'Aubiet  [Monuments et musées]  ← Wikipédia (fr) « Aubiet » → photo principale
+   ✓ Eglise Sainte-Eulalie  [Monuments et musées]  ← Wikidata Q38512341 (à 38 m) → image
+   ✓ Eglise Sainte-Madeleine  [Monuments et musées]  ← Wikidata Q41755788 (à 25 m) → image
+   ✓ Cathédrale Sainte-Marie  [Monuments et musées]  ← Monument historique PA00094702 (base Mérimée) → photo libre de Commons
+   ✗ Musée du train et du jouet ancien  [Monuments et musées]
+   ✓ Eglise Saint-Clair  [Monuments et musées]  ← Wikidata Q38486609 (à 23 m) → image
+   ✓ Musée des Amériques - Auch  [Monuments et musées]  ← Monument historique PA00094707 (base Mérimée) → photo libre de Commons
+   ✓ Abbaye Cistercienne de Boulaur  [Monuments et musées]  ← Monument historique PA00094749 (base Mérimée) → photo libre de Commons
+   ✓ Château de Lavardens  [Monuments et musées]  ← Monument historique PA00094836 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Orens  [Monuments et musées]  ← Catégorie Commons « Prieuré de Saint-Orens d'Auch » (commune : Auch)
+   ✓ Moulin à vent de Durban  [Monuments et musées]  ← Wikimedia Commons (photo à 18 m, nom vérifié)
+   ✓ Église Saint-Julien de Mouchès  [Monuments et musées]  ← Wikidata Q38648243 (à 8 m) → image
+   ✗ Le moulin de Saint Arailles et son point de vue remarquable  [Nature, parcs et points de vue]
+   ✗ Eglise Saint-Laurent  [Monuments et musées]
+   ✗ Eglise Sainte-Radegonde  [Monuments et musées]
+   ✓ Village de Roquefort  [Monuments et musées]  ← Wikipédia (fr) « Roquefort (Gers) » → photo principale
+   ✓ Eglise Saint-Caprais  [Monuments et musées]  ← Wikidata Q38475415 (à 11 m) → image
+   ✓ Eglise Saint-Pierre-aux-Liens  [Monuments et musées]  ← Wikidata Q41755996 (à 13 m) → image
+   ✓ Eglise Saint-Côme et Saint-Damien  [Monuments et musées]  ← Wikidata Q38490809 (à 9 m) → image
+   ✓ Escalier Monumental  [Monuments et musées]  ← Monument historique PA00132674 (base Mérimée) → photo libre de Commons
+   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41756087 (à 5 m) → image
+   ✗ Eglise Notre-Dame-de-l'Assomption  [Monuments et musées]
+   ✓ Village de Blanquefort  [Monuments et musées]  ← Wikidata Q119302276 (à 15 m) → image
+   ✓ Église Saint-Sabin  [Monuments et musées]  ← Wikidata Q41755705 (à 16 m) → image
+   ✗ Monument aux morts de L'Isle de Noé  [Monuments et musées]
+   ✗ Monument commémoratif de l'embuscade de Vicnau  [Monuments et musées]
+   ✓ Château de Mazères  [Monuments et musées]  ← Monument historique PA00094723 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 37.4 s · max 37.4 s · 0 délais · 0 erreurs · 0 évitées
-   commons    29 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 7 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        3 req · 0.8 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     5 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.9 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   commons    80 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 24.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     64 req · 0.2 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   pop        21 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 11 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       5 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -196,4 +168,5 @@ Avancement (toutes les villes déjà passées) :
    Beauvais : 17 lieux avec vraie photo (mise à jour 2026-12-15)
    La Croix-Valmer : 13 lieux avec vraie photo (mise à jour 2026-12-15)
    Antibes : 21 lieux avec vraie photo (mise à jour 2026-12-15)
+   Auch : 23 lieux avec vraie photo (mise à jour 2026-12-15)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
