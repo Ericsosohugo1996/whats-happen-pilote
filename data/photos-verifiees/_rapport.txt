@@ -1,49 +1,52 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 00:56 UTC
-Ce passage : 19 avec vraie photo / 15 sans (sur 34)
+Photos vérifiées des lieux touristiques — 2026-12-16 01:00 UTC
+Ce passage : 19 avec vraie photo / 12 sans (sur 31)
 
-Foix : 19 lieux touristiques avec vraie photo / 15 sans (sur 34)
-   · Nature, parcs et points de vue : 3 avec vraie photo / 3 sans
-   · Monuments et musées : 16 avec vraie photo / 12 sans
-   ✗ forêt de Prayols  [Nature, parcs et points de vue]
-   ✗ forêt de Montoulieu  [Nature, parcs et points de vue]
-   ✗ forêt de Ganac  [Nature, parcs et points de vue]
-   ✓ grotte de L'Herm  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte de L'Herm » → photo principale
-   ✓ pont du Diable  [Monuments et musées]  ← Wikipédia (fr) « Pont du Diable (Ariège) » → photo principale
-   ✓ fontaine de l'Oie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q107300365 → image
-   ✗ Fontaine-lavoir de Saint-Paul  [Monuments et musées]
-   ✗ Château de Foix  [Monuments et musées]
-   ✓ Grotte de Niaux  [Nature, parcs et points de vue]  ← Wikidata Q264242 (à 59 m) → image
-   ✓ Abbaye du Pesquié  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame du Pesquié » → photo principale
-   ✓ La Grotte de Lombrives  [Nature, parcs et points de vue]  ← Wikipédia (en) « Lombrives » → photo principale
-   ✓ Musée du textile et du peigne en corne  [Monuments et musées]  ← Wikipédia (fr) « Musée du textile et du peigne en corne de Lavelanet » → photo principale
-   ✓ Château de Fiches  [Monuments et musées]  ← Wikipédia (fr) « Château de Fiches » → photo principale
-   ✗ Ancien palais de justice  [Monuments et musées]
-   ✗ Musée de la Magie  [Monuments et musées]
-   ✓ Le moulin de la Laurède  [Monuments et musées]  ← Catégorie Commons « Burret » (fichier au nom du lieu)
-   ✗ L'atelier des remparts  [Monuments et musées]
-   ✗ Boutique - Les Biscuits du Moulin  [Monuments et musées]
-   ✓ Village de Carla-de-Roquefort  [Monuments et musées]  ← Catégorie Commons « Maps of Carla-de-Roquefort » (commune : Carla-de-Roquefort)
-   ✓ Château de Roquefixade  [Monuments et musées]  ← Catégorie Commons « Château de Roquefixade » (commune : Roquefixade)
-   ✗ Café-Théâtre de la Poste - Foix  [Monuments et musées]
-   ✗ Association Moulin de la Laurède  [Monuments et musées]
-   ✗ Théâtre de la terre  [Monuments et musées]
-   ✓ Musée des Enfants du château de la Hille  [Monuments et musées]  ← Catégorie Commons « Montégut-Plantaurel » (fichier au nom du lieu)
-   ✗ Chapellerie Sire  [Monuments et musées]
-   ✓ Le  Moulin de la Laurède  [Monuments et musées]  ← Catégorie Commons « Burret » (fichier au nom du lieu)
-   ✗ Église de la Décollation-de-Saint-Jean-Baptiste  [Monuments et musées]
-   ✓ Église Notre-Dame-du-Camp  [Monuments et musées]  ← Monument historique PA00093897 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Notre Dame de la Daurade  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-la-Daurade de Tarascon-sur-Ariège » → photo principale
-   ✓ Village de Roquefort-les-Cascades  [Monuments et musées]  ← Catégorie Commons « Maps of Roquefort-les-Cascades » (commune : Roquefort-les-Cascades)
-   ✓ Eglise Saint Hilaire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hilaire d'Arquizat » → photo principale
-   ✓ Château de Roquefort-les-Cascades  [Monuments et musées]  ← Catégorie Commons « Maps of Roquefort-les-Cascades » (commune : Roquefort-les-Cascades)
-   ✗ Eglise Sainte Colombe Les Issards  [Monuments et musées]
-   ✓ Église semi-rupestre de Vals  [Monuments et musées]  ← Monument historique PA00093933 (base Mérimée) → photo libre de Commons
+Dunkerque : 19 lieux touristiques avec vraie photo / 12 sans (sur 31)
+   · Plages et baignade : 0 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Monuments et musées : 16 avec vraie photo / 11 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
+   ✗ plage de Malo-les-Bains  [Plages et baignade]
+   ✓ place Jean-Bart  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Bart » → photo principale
+   ✓ tour du Leughenaer  [Monuments et musées]  ← Wikipédia (fr) « Tour du Leughenaer » → photo principale
+   ✓ phare de Dunkerque  [Monuments et musées]  ← Wikipédia (fr) « Phare de Dunkerque » → photo principale
+   ✓ feu de Saint-Pol  [Monuments et musées]  ← Wikipédia (fr) « Feu de Saint-Pol » → photo principale
+   ✓ Musérial - Fort des Dunes  [Monuments et musées]  ← Wikipédia (fr) « Nécropole nationale du Fort des Dunes » → photo principale
+   ✗ Au petit manoir  [Monuments et musées]
+   ✗ Ecomusée Les racines de la vie rurale  [Monuments et musées]
+   ✗ Les Résidences du Moulin  [Monuments et musées]
+   ✗ Espace Fortifié Vauban  [Monuments et musées]
+   ✓ Musée Jeanne Devos  [Monuments et musées]  ← Wikipédia (fr) « Musée Jeanne-Devos de Wormhout » → photo principale
+   ✓ Jardin du château d'Esquelbecq  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château d'Esquelbecq » → photo principale
+   ✓ Château d'Esquelbecq  [Monuments et musées]  ← Wikidata Q136053816 (à 62 m) → image
+   ✓ Le PLUS Palais de l'Univers et des Sciences  [Monuments et musées]  ← Wikipédia (fr) « Palais de l'univers et des sciences de Cappelle-la-Grande » → photo principale
+   ✓ Carillon de l'église de Bourbourg  [Monuments et musées]  ← Monument historique PA00107383 (base Mérimée) → photo libre de Commons
+   ✓ Musée du Dessin et de l'Estampe Originale  [Monuments et musées]  ← Wikipédia (fr) « Musée du dessin et de l'estampe originale de Gravelines » → photo principale
+   ✓ Musée maritime et portuaire de Dunkerque  [Monuments et musées]  ← Wikipédia (fr) « Musée maritime et portuaire de Dunkerque » → photo principale
+   ✗ Musée Dunkerque 1940 Opération Dynamo  [Monuments et musées]
+   ✓ Musée Municipal du Mont de Piété  [Nature, parcs et points de vue]  ← Monument historique PA00107374 (base Mérimée) → photo libre de Commons
+   ✓ Choeur de Lumière - Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00107383 (base Mérimée) → photo libre de Commons
+   ✓ La Ferme Galamé – Musée des Jeux Traditionnels et d’Estaminets  [Monuments et musées]  ← Wikimedia Commons (photo à 2 m, nom vérifié)
+   ✗ Musée des vendanges Jean-Pierre PINCEEL  [Monuments et musées]
+   ✗ Remparts de Bergues  [Monuments et musées]
+   ✗ Moulin Den Leeuw  [Monuments et musées]
+   ✓ Moulin Spinnewyn  [Monuments et musées]  ← Wikidata Q67579432 (à 8 m) → image
+   ✓ Chapelle Notre-Dame des Dunes  [Monuments et musées]  ← Monument historique IA00075021 (base Mérimée) → photo libre de Commons
+   ✗ La Rempart  [Monuments et musées]
+   ✗ Le Refuge du Moulin  [Monuments et musées]
+   ✗ Phare du Risban  [Monuments et musées]
+   ✓ Église Saint-Éloi  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Éloi de Dunkerque » → photo principale
+   ✓ Les Remparts du Rire  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts du Rire » à 0 m (Terre de Flandre Tourisme)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 50.5 s · max 50.5 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     2 req · 0.5 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   commons    6 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 22.7 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   sparql     57 req · 0.9 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 33.2 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   commons    114 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   pop        17 req · 0.4 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 14 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       12 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -172,4 +175,5 @@ Avancement (toutes les villes déjà passées) :
    Chartres : 31 lieux avec vraie photo (mise à jour 2026-12-16)
    Laon : 16 lieux avec vraie photo (mise à jour 2026-12-16)
    Foix : 19 lieux avec vraie photo (mise à jour 2026-12-16)
+   Dunkerque : 19 lieux avec vraie photo (mise à jour 2026-12-16) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
