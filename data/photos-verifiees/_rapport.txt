@@ -1,41 +1,51 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 03:23 UTC
-Ce passage : 3 avec vraie photo / 16 sans (sur 19)
+Photos vérifiées des lieux touristiques — 2026-12-16 03:31 UTC
+Ce passage : 13 avec vraie photo / 17 sans (sur 30)
 
-Privas : 3 lieux touristiques avec vraie photo / 16 sans (sur 19)
-   · Nature, parcs et points de vue : 0 avec vraie photo / 2 sans
-   · Monuments et musées : 3 avec vraie photo / 14 sans
-   ✗ jardin de Bésignoles  [Nature, parcs et points de vue]
-   ✓ pont sur l'Ouvèze  [Monuments et musées]  ← Catégorie Commons « Pont sur l'Ouvèze (Privas) »
-   ✗ Terre adélice - Salon glacier Le Moulinon  [Monuments et musées]
-   ✗ Moulinage du Pont de Coux  [Monuments et musées]
-   ✗ Boulangerie le Moulin de Bruno  [Monuments et musées]
-   ✗ Le panier pique-nique du Moulin de Bruno  [Monuments et musées]
-   ✗ Galerie d'exposition du Théâtre de Privas / Espace d'Art contemporain  [Monuments et musées]
-   ✗ Théâtre de Privas  [Monuments et musées]
-   ✓ Musée des sports  [Monuments et musées]  ← Catégorie Commons « Cruas » (fichier au nom du lieu)
-   ✗ La Ferme du Moulin  [Monuments et musées]
-   ✗ Théâtre du local  [Monuments et musées]
-   ✗ Musée Montagut "Au fil du temps"  [Monuments et musées]
-   ✗ Escape Game "Le fil des origines" - Musée Montagut  [Monuments et musées]
-   ✓ Le Rempart de Mirmande  [Monuments et musées]  ← Wikipédia (fr) « Mirmande » → photo principale
-   ✗ La Célina Prosper et Fortunée  [Monuments et musées]
-   ✗ La châtaigne, reine du Parc Naturel des Monts d'Ardèche  [Nature, parcs et points de vue]
-   ✗ Table d'orientation église Sainte-Foy  [Monuments et musées]
-   ✗ Vieux Pont de Privas  [Monuments et musées]
-   ✗ Ruines du Château de Privas  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Vieux Pont de Privas (liste du code, 44.7345,4.5975)
-     ? Ruines du Château de Privas (liste du code, 44.7365,4.5995)
+Saint-Denis (La Réunion) : 13 lieux touristiques avec vraie photo / 17 sans (sur 30)
+   · Nature, parcs et points de vue : 3 avec vraie photo / 6 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 2 sans
+   · Monuments et musées : 9 avec vraie photo / 9 sans
+   ✗ bassin du Diable  [Nature, parcs et points de vue]
+   ✓ place Leconte-de-Lisle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3389930 → image
+   ✗ place Sarda Garriga  [Places et lieux emblématiques]
+   ✗ parc de la Trinité  [Nature, parcs et points de vue]
+   ✓ parc du Colorado  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Colorado » → photo principale
+   ✗ jardin de la maison d'Edith  [Nature, parcs et points de vue]
+   ✗ La Vallée heureuse  [Nature, parcs et points de vue]
+   ✓ forêt de La Providence  [Nature, parcs et points de vue]  ← Catégorie Commons « Forêt de La Providence »
+   ✗ cascade Maniquet  [Nature, parcs et points de vue]
+   ✓ rempart de La Montagne  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Rempart de La Montagne » → photo principale
+   ✓ pont de la Rivière des Pluies  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Rivière des Pluies » → photo principale
+   ✓ fontaine de la Cathédrale  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Cathédrale » → photo principale
+   ✓ cathédrale Saint-Denis de Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Denis de Saint-Denis (La Réunion) » → photo principale
+   ✗ Colonial (Le) - Appartement Citybreak Confort  [Monuments et musées]
+   ✗ Meublé Sainte-Thérèse - Maison Citybreak Confort  [Monuments et musées]
+   ✗ Théâtre Vollard  [Monuments et musées]
+   ✗ Musée de la Vraie Fraternité  [Monuments et musées]
+   ✗ Belvédère (Le)  [Nature, parcs et points de vue]
+   ✓ Moulin et la Grande Maison du Domaine du Chaudron (Le)  [Monuments et musées]  ← Monument historique PA00105818 (base Mérimée) → photo libre de Commons
+   ✗ Moulin à Eau (Le)  [Monuments et musées]
+   ✗ Théâtre Vladimir Canter  [Monuments et musées]
+   ✓ Musée Léon Dierx  [Monuments et musées]  ← Monument historique ACR0001729 (base Mérimée) → photo libre de Commons
+   ✗ Théâtre Acta - Le Théâtre sous les Arbres  [Monuments et musées]
+   ✗ Centre Dramatique de l'Océan Indien - Théâtre du Grand Marché  [Monuments et musées]
+   ✗ Tour des Roches - Le Moulin à Eau  [Monuments et musées]
+   ✗ Place de la Mairie et de l'Eglise Notre Dame de l'Assomption  [Places et lieux emblématiques]
+   ✓ Cathédrale Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Cathédrale » → photo principale
+   ✓ Phare de Bel Air  [Monuments et musées]  ← Monument historique PA97400019 (base Mérimée) → photo libre de Commons
+   ✓ Muséum d'Histoire Naturelle de La Réunion  [Monuments et musées]  ← Monument historique PA00105817 (base Mérimée) → photo libre de Commons
+   ✓ Le Barachois  [Monuments et musées]  ← Wikipédia (fr) « Le Barachois » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 23.2 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   commons    136 req · 0.2 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 21.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 14 req · 0.6 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
-   pop        14 req · 0.6 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     39 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   21 req · 11.4 s · max 60.0 s · 0 délais · 7 erreurs · 2 évitées
+   commons    106 req · 0.3 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 23.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 13 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     55 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   pop        10 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       13 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -174,4 +184,5 @@ Avancement (toutes les villes déjà passées) :
    Évreux : 12 lieux avec vraie photo (mise à jour 2026-12-16)
    Fort-de-France : 11 lieux avec vraie photo (mise à jour 2026-12-16)
    Privas : 3 lieux avec vraie photo (mise à jour 2026-12-16)
+   Saint-Denis (La Réunion) : 13 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

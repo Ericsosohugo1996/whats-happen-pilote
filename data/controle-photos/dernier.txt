@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-16
 
-TOTAL : 14427 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10689 · sans visuel 0
+TOTAL : 14440 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10702 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -137,10 +137,10 @@ Par ville (vraie photo / dessin / sans visuel) :
   Auch : 7 / 25 / 0  (sur 32, 22 % avec vraie photo)
   Dunkerque : 10 / 21 / 0  (sur 31, 32 % avec vraie photo)
   Fort-de-France : 4 / 26 / 0  (sur 30, 13 % avec vraie photo)
+  Saint-Denis (La Réunion) : 4 / 26 / 0  (sur 30, 13 % avec vraie photo)
   Digne-les-Bains : 3 / 24 / 0  (sur 27, 11 % avec vraie photo)
   Gap : 4 / 21 / 0  (sur 25, 16 % avec vraie photo)
   Évreux : 4 / 18 / 0  (sur 22, 18 % avec vraie photo)
   Mamoudzou : 7 / 15 / 0  (sur 22, 32 % avec vraie photo)
   Privas : 2 / 17 / 0  (sur 19, 11 % avec vraie photo)
-  Saint-Denis (La Réunion) : 4 / 13 / 0  (sur 17, 24 % avec vraie photo)
   Montgeron : 8 / 7 / 0  (sur 15, 53 % avec vraie photo)
