@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-16
 
-TOTAL : 14314 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10576 · sans visuel 0
+TOTAL : 14321 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10583 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -128,9 +128,9 @@ Par ville (vraie photo / dessin / sans visuel) :
   Chartres : 5 / 34 / 0  (sur 39, 13 % avec vraie photo)
   Laon : 10 / 27 / 0  (sur 37, 27 % avec vraie photo)
   Beauvais : 6 / 30 / 0  (sur 36, 17 % avec vraie photo)
+  Foix : 12 / 22 / 0  (sur 34, 35 % avec vraie photo)
   Sens : 7 / 26 / 0  (sur 33, 21 % avec vraie photo)
   Auch : 7 / 25 / 0  (sur 32, 22 % avec vraie photo)
-  Foix : 12 / 15 / 0  (sur 27, 44 % avec vraie photo)
   Dunkerque : 10 / 16 / 0  (sur 26, 38 % avec vraie photo)
   Lorient : 5 / 20 / 0  (sur 25, 20 % avec vraie photo)
   Vesoul : 10 / 15 / 0  (sur 25, 40 % avec vraie photo)

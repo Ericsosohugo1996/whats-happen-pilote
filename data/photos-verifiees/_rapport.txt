@@ -1,52 +1,54 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 00:42 UTC
-Ce passage : 16 avec vraie photo / 21 sans (sur 37)
+Photos vérifiées des lieux touristiques — 2026-12-16 00:46 UTC
+Ce passage : 19 avec vraie photo / 15 sans (sur 34)
 
-Laon : 16 lieux touristiques avec vraie photo / 21 sans (sur 37)
-   · Nature, parcs et points de vue : 2 avec vraie photo / 9 sans
-   · Monuments et musées : 14 avec vraie photo / 12 sans
-   ✓ lac de Chamouille  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de l'Ailette »
-   ✗ jardin de Monsieur et Madame Plantinet  [Nature, parcs et points de vue]
-   ✗ jardin, 19 rue Arsène-Houssaye  [Nature, parcs et points de vue]
-   ✗ jardin de Monsieur Vandorme  [Nature, parcs et points de vue]
-   ✗ jardin de Monsieur et Madame Nouvian  [Nature, parcs et points de vue]
-   ✗ jardin de Monsieur Goube  [Nature, parcs et points de vue]
-   ✗ jardin de Madame Renard  [Nature, parcs et points de vue]
-   ✗ jardin de Madame Eyre  [Nature, parcs et points de vue]
-   ✗ jardin de Madame Navarre  [Nature, parcs et points de vue]
-   ✗ Gîte du moulin à vent  [Monuments et musées]
-   ✓ Ferme du Château  [Monuments et musées]  ← DATAtourisme : fiche « Ferme du Château » à 0 m (Agence Aisne Tourisme)
-   ✗ Espace aquatique à la Ferme du Château  [Monuments et musées]
-   ✗ L'écrin médiéval au pied de la cathédrale  [Monuments et musées]
-   ✗ Le moulin au bain nordique  [Monuments et musées]
-   ✗ Gîte du Château des Chaînées  [Monuments et musées]
-   ✗ Musée de Vassogne, Centre historique du Monde du Travail  [Monuments et musées]
-   ✓ Abbaye de Vauclair  [Monuments et musées]  ← Monument historique PA00115546 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle des Templiers  [Monuments et musées]  ← Monument historique PA00115712 (base Mérimée) → photo libre de Commons
-   ✓ Musée d'art et d'archéologie du Pays de Laon  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Archéologie de Laon » → photo principale
-   ✓ Vestiges du vieux village de Craonne et son arboretum  [Monuments et musées]  ← Monument historique PA02000048 (base Mérimée) → photo libre de Commons
-   ✓ Jardin de plantes médicinales de l'Abbaye de Vauclair  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin de plantes médicinales de l'Abbaye de Vauclair » à 0 m (OT du Pays de Laon)
-   ✓ Citadelle de Laon  [Monuments et musées]  ← Wikipédia (fr) « Citadelle de Laon » → photo principale
-   ✓ Cathédrale Notre-Dame de Laon  [Monuments et musées]  ← Monument historique PA00115710 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin de Monthenault  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Monthenault » → photo principale
-   ✗ Musée de l'école publique de Chevregny  [Monuments et musées]
-   ✓ Chapelle-Mémorial du Chemin des Dames, Nécropole nationale française et Cimetière militaire allemand de Cerny-en-Laonnois  [Monuments et musées]  ← Wikipédia (fr) « Chapelle du Souvenir et lanterne des morts de Cerny-en-Laonnois » → photo principale
-   ✓ Basilique Notre-Dame de Liesse  [Monuments et musées]  ← Monument historique PA00115786 (base Mérimée) → photo libre de Commons
-   ✓ Monument du 27e Bataillon de Chasseurs Alpins  [Monuments et musées]  ← DATAtourisme : fiche « Monument du 27e Bataillon de Chasseurs Alpins » à 0 m (OT du Pays de Laon)
-   ✓ Eglise Saint-Martin de Martigny-Courpierre  [Monuments et musées]  ← Monument historique PA00132909 (base Mérimée) → photo libre de Commons
-   ✓ Musée de Couvron  [Monuments et musées]  ← Wikidata Q119307691 (à 7 m) → image
-   ✗ Villa Belvédère  [Nature, parcs et points de vue]
-   ✗ Fromagerie des Remparts  [Monuments et musées]
-   ✗ Théâtre à Laon : "Chaos"  [Monuments et musées]
-   ✗ COMPLET // Théâtre à Laon : "En thérapie"  [Monuments et musées]
-   ✗ COMPLET // Théâtre à Laon : "Les gros patinent bien"  [Monuments et musées]
-   ✗ Théâtre à Laon : "À la recherche de Jacques B."  [Monuments et musées]
-   ✓ Musée Corda  [Monuments et musées]  ← DATAtourisme : fiche « Musée Corda » à 0 m (OT du Pays de Laon)
+Foix : 19 lieux touristiques avec vraie photo / 15 sans (sur 34)
+   · Nature, parcs et points de vue : 3 avec vraie photo / 3 sans
+   · Monuments et musées : 16 avec vraie photo / 12 sans
+   ✗ forêt de Prayols  [Nature, parcs et points de vue]
+   ✗ forêt de Montoulieu  [Nature, parcs et points de vue]
+   ✗ forêt de Ganac  [Nature, parcs et points de vue]
+   ✓ grotte de L'Herm  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Grotte de L'Herm » → photo principale
+   ✓ pont du Diable  [Monuments et musées]  ← Wikipédia (fr) « Pont du Diable (Ariège) » → photo principale
+   ✓ fontaine de l'Oie  [Monuments et musées]  ← OpenStreetMap → Wikidata Q107300365 → image
+   ✗ Fontaine-lavoir de Saint-Paul  [Monuments et musées]
+   ✗ Château de Foix  [Monuments et musées]
+   ✓ Grotte de Niaux  [Nature, parcs et points de vue]  ← Wikidata Q264242 (à 59 m) → image
+   ✓ Abbaye du Pesquié  [Monuments et musées]  ← Wikipédia (fr) « Abbaye Notre-Dame du Pesquié » → photo principale
+   ✓ La Grotte de Lombrives  [Nature, parcs et points de vue]  ← Wikipédia (en) « Lombrives » → photo principale
+   ✓ Musée du textile et du peigne en corne  [Monuments et musées]  ← Wikipédia (fr) « Musée du textile et du peigne en corne de Lavelanet » → photo principale
+   ✓ Château de Fiches  [Monuments et musées]  ← Wikipédia (fr) « Château de Fiches » → photo principale
+   ✗ Ancien palais de justice  [Monuments et musées]
+   ✗ Musée de la Magie  [Monuments et musées]
+   ✓ Le moulin de la Laurède  [Monuments et musées]  ← Catégorie Commons « Burret » (fichier au nom du lieu)
+   ✗ L'atelier des remparts  [Monuments et musées]
+   ✗ Boutique - Les Biscuits du Moulin  [Monuments et musées]
+   ✓ Village de Carla-de-Roquefort  [Monuments et musées]  ← Catégorie Commons « Maps of Carla-de-Roquefort » (commune : Carla-de-Roquefort)
+   ✓ Château de Roquefixade  [Monuments et musées]  ← Catégorie Commons « Château de Roquefixade » (commune : Roquefixade)
+   ✗ Café-Théâtre de la Poste - Foix  [Monuments et musées]
+   ✗ Association Moulin de la Laurède  [Monuments et musées]
+   ✗ Théâtre de la terre  [Monuments et musées]
+   ✓ Musée des Enfants du château de la Hille  [Monuments et musées]  ← Catégorie Commons « Montégut-Plantaurel » (fichier au nom du lieu)
+   ✗ Chapellerie Sire  [Monuments et musées]
+   ✓ Le  Moulin de la Laurède  [Monuments et musées]  ← Catégorie Commons « Burret » (fichier au nom du lieu)
+   ✗ Église de la Décollation-de-Saint-Jean-Baptiste  [Monuments et musées]
+   ✓ Église Notre-Dame-du-Camp  [Monuments et musées]  ← Monument historique PA00093897 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Notre Dame de la Daurade  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame-de-la-Daurade de Tarascon-sur-Ariège » → photo principale
+   ✓ Village de Roquefort-les-Cascades  [Monuments et musées]  ← Catégorie Commons « Maps of Roquefort-les-Cascades » (commune : Roquefort-les-Cascades)
+   ✓ Eglise Saint Hilaire  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Hilaire d'Arquizat » → photo principale
+   ✓ Château de Roquefort-les-Cascades  [Monuments et musées]  ← Catégorie Commons « Maps of Roquefort-les-Cascades » (commune : Roquefort-les-Cascades)
+   ✗ Eglise Sainte Colombe Les Issards  [Monuments et musées]
+   ✓ Église semi-rupestre de Vals  [Monuments et musées]  ← Monument historique PA00093933 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 49.6 s · max 49.6 s · 0 délais · 0 erreurs · 0 évitées
-   commons    7 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   11 req · 16.7 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   sparql     70 req · 0.9 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   commons    137 req · 0.2 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 23.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 19 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        18 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       11 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -174,4 +176,5 @@ Avancement (toutes les villes déjà passées) :
    Sens : 17 lieux avec vraie photo (mise à jour 2026-12-16)
    Chartres : 31 lieux avec vraie photo (mise à jour 2026-12-16)
    Laon : 16 lieux avec vraie photo (mise à jour 2026-12-16)
+   Foix : 19 lieux avec vraie photo (mise à jour 2026-12-16) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
