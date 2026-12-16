@@ -1,47 +1,46 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 02:55 UTC
-Ce passage : 5 avec vraie photo / 20 sans (sur 25)
+Photos vérifiées des lieux touristiques — 2026-12-16 03:03 UTC
+Ce passage : 12 avec vraie photo / 10 sans (sur 22)
 
-Gap : 5 lieux touristiques avec vraie photo / 20 sans (sur 25)
-   · Nature, parcs et points de vue : 1 avec vraie photo / 5 sans
-   · Monuments et musées : 4 avec vraie photo / 14 sans
-   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
-   ✗ parc du lycée d'enseignement privé Saint-Joseph  [Nature, parcs et points de vue]
-   ✗ jardin de la villa Les Sources  [Nature, parcs et points de vue]
-   ✗ parc et jardin  [Nature, parcs et points de vue]
-   ✓ parc de la Pépinière  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q123821159 → image
-   ✗ jardin de la villa Julie  [Nature, parcs et points de vue]
-   ✗ bois du Pic Cervier  [Nature, parcs et points de vue]
-   ✓ Eglise Saint André des Cordeliers  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André-les-Cordeliers de Gap » → photo principale
-   ✓ Eglise Saint-Grégoire  [Monuments et musées]  ← Monument historique PA00080629 (base Mérimée) → photo libre de Commons
-   ✗ Musée du Costume et des métiers d’antan  [Monuments et musées]
-   ✓ Cathédrale Notre-Dame et Saint-Arnoux  [Monuments et musées]  ← Monument historique PA00080566 (base Mérimée) → photo libre de Commons
-   ✓ Ecomusée du Cheminot Veynois  [Monuments et musées]  ← Wikidata Q3578609 (à 12 m) → image
-   ✗ L'Auberge du Moulin  [Monuments et musées]
-   ✗ Salle de spectacle "les Variétés" - le Quai des Arts  [Places et lieux emblématiques]
-   ✗ Eglise Saint Sauveur  [Monuments et musées]
-   ✗ Musée du moulin - visite de l'annexe  [Monuments et musées]
-   ✗ Maison du Vigneron - Musée viticole  [Monuments et musées]
-   ✗ Pizzéria du Château  [Monuments et musées]
-   ✗ Théâtre La Passerelle  [Monuments et musées]
-   ✗ La galerie du théâtre  [Monuments et musées]
-   ✗ Musée du Souvenir  [Monuments et musées]
-   ✗ La Ferme de Château Robert  [Monuments et musées]
-   ✗ Visite de la ferme de Chateau Robert  [Monuments et musées]
-   ✗ Pizza du Fort  [Monuments et musées]
-   ✗ Communauté de communes - Service Culture et Patrimoine  [Monuments et musées]
-   ✗ Musée Muséum départemental de Gap  [Monuments et musées]
-   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
-     ? Musée Muséum départemental de Gap (liste du code, 44.5605,6.079)
+Évreux : 12 lieux touristiques avec vraie photo / 10 sans (sur 22)
+   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 10 avec vraie photo / 9 sans
+   ✓ place de Sepmanville  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sepmanville » → photo principale
+   ✗ forêt de Gravigny  [Nature, parcs et points de vue]
+   ✓ forêt d'Évreux  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt d'Évreux » → photo principale
+   ✓ fontaine monumentale d'Évreux  [Monuments et musées]  ← Wikipédia (fr) « Fontaine monumentale d'Évreux » → photo principale
+   ✗ Site archéologique de Gisacum  [Monuments et musées]
+   ✓ Musée d'Art, Histoire et Archéologie d'Evreux  [Monuments et musées]  ← Wikidata Q9047086 (à 67 m) → image
+   ✗ Spa Manoir de Surville  [Monuments et musées]
+   ✓ Musée du Verre François Décorchemont  [Monuments et musées]  ← Catégorie Commons « Musée du verre François-Décorchemont » (commune : Conches-en-Ouche)
+   ✓ Eglise Abbatiale Saint-Taurin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Taurin d'Évreux » → photo principale
+   ✓ Château du Buisson de May  [Monuments et musées]  ← Catégorie Commons « Château du Buisson-de-Mai » (commune : Saint-Aquilin-de-Pacy)
+   ✗ Cathédrale Notre Dame d'Evreux  [Monuments et musées]
+   ✗ Le Tangram : palais des congrès, salle de musiques actuelles, théatre  [Monuments et musées]
+   ✓ Château de Gaillon  [Monuments et musées]  ← Monument historique PA27000001 (base Mérimée) → photo libre de Commons
+   ✗ Musée du Rouloir  [Monuments et musées]
+   ✓ Eglise Sainte-Foy de Conches-en-Ouche  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Foy de Conches-en-Ouche » → photo principale
+   ✗ L' Éco-gîte du Petit Moulin  [Monuments et musées]
+   ✗ Musée Trésors géologiques de Normandie  [Monuments et musées]
+   ✗ Gîte de groupe Le Moulin des Chérottes  [Monuments et musées]
+   ✓ Eglise Saint-Aubin  [Monuments et musées]  ← Monument historique PA00099505 (base Mérimée) → photo libre de Commons
+   ✓ Domaine de Courtmoulin  [Monuments et musées]  ← Monument historique PA27000067 (base Mérimée) → photo libre de Commons
+   ✗ Salle de spectacles Jean-Pierre Bacri  [Monuments et musées]
+   ✓ Église Saint-Pierre d'Houlbec  [Monuments et musées]  ← Monument historique IA27000084 (base Mérimée) → photo libre de Commons
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    146 req · 0.3 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 18.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 14 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        14 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     46 req · 0.2 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 18.4 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
+   datatourisme-liste 1 req · 23.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   commons    86 req · 0.3 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   pop        11 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 10 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     44 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       7 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpes       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -177,4 +176,5 @@ Avancement (toutes les villes déjà passées) :
    Châlons-en-Champagne : 21 lieux avec vraie photo (mise à jour 2026-12-16)
    Vannes : 30 lieux avec vraie photo (mise à jour 2026-12-16)
    Gap : 5 lieux avec vraie photo (mise à jour 2026-12-16)
+   Évreux : 12 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-16",
- "genere": "2026-12-16T03:01:50.766Z",
+ "genere": "2026-12-16T03:10:38.894Z",
  "ok": true,
  "total": {
-  "lieux": 14409,
+  "lieux": 14413,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10671,
+  "dessin": 10675,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1690,18 +1690,28 @@
   },
   "evreux": {
    "nom": "Évreux",
-   "lieux": 18,
-   "aControler": 0,
+   "lieux": 22,
+   "aControler": 12,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
-   "dessin": 14,
+   "dessin": 18,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 18,
+     "lieux": 19,
      "vraiePhoto": 4,
-     "dessin": 14
+     "dessin": 15
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 1,
+     "vraiePhoto": 0,
+     "dessin": 1
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 2,
+     "vraiePhoto": 0,
+     "dessin": 2
     }
    }
   },
