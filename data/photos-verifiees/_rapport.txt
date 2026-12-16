@@ -1,60 +1,57 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 00:24 UTC
-Ce passage : 31 avec vraie photo / 8 sans (sur 39)
+Photos vérifiées des lieux touristiques — 2026-12-16 00:33 UTC
+Ce passage : 16 avec vraie photo / 21 sans (sur 37)
 
-Chartres : 31 lieux touristiques avec vraie photo / 8 sans (sur 39)
-   · Places et lieux emblématiques : 6 avec vraie photo / 0 sans
-   · Monuments et musées : 22 avec vraie photo / 8 sans
-   · Nature, parcs et points de vue : 3 avec vraie photo / 0 sans
-   ✓ place de l'Étape-au-Vin  [Places et lieux emblématiques]  ← Catégorie Commons « Place de l'Étape-au-Vin (Chartres) »
-   ✓ place des Halles  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q123504553 → image
-   ✓ place Marceau  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q123419981 → image
-   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 18 m, nom vérifié)
-   ✓ place du Général-de-Gaulle  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 9 m, nom vérifié)
-   ✓ place Châtelet  [Places et lieux emblématiques]  ← Catégorie Commons « Place Châtelet (Chartres) »
-   ✓ fortifications de Chartres  [Monuments et musées]  ← Catégorie Commons « Enceinte et fortifications de Chartres »
-   ✓ parc des bords de l'Eure  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q119896558 → image
-   ✓ parc André-Gagnon  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96097085 → image
-   ✓ pont Bouju  [Monuments et musées]  ← OpenStreetMap → Wikidata Q28115982 → image
-   ✓ pont Saint-Thomas  [Monuments et musées]  ← Catégorie Commons « Pont Saint-Thomas (Chartres) »
-   ✓ Cathédrale et Trésor de Chartres  [Monuments et musées]  ← DATAtourisme : fiche « Cathédrale et Trésor de Chartres » à 0 m (OT CHARTRES)
-   ✓ Cathédrale de Chartres  [Monuments et musées]  ← Wikipédia (fr) « Cloître Notre-Dame de Chartres » → photo principale
-   ✓ Château de Maintenon  [Monuments et musées]  ← Monument historique PA00097146 (base Mérimée) → photo libre de Commons
-   ✗ Crypte de la Cathédrale  [Monuments et musées]
-   ✓ Gîte du moulin de Blanville  [Monuments et musées]  ← DATAtourisme : fiche « Gîte du moulin de Blanville » à 0 m (OT ENTRE BEAUCE ET PERCHE)
-   ✓ Les Parties hautes de la cathédrale de Chartres  [Monuments et musées]  ← DATAtourisme : fiche « Les Parties hautes de la cathédrale de Chartres » à 0 m (OT CHARTRES)
-   ✓ Guesthouse du Potager du Manoir de Vacheresses  [Monuments et musées]  ← Catégorie Commons « Manoir de Vacheresses-les-Basses » (commune : Vacheresses-les-Basses)
-   ✓ Trésor de la Cathédrale  [Monuments et musées]  ← DATAtourisme : fiche « Trésor de la Cathédrale » à 0 m (OT CHARTRES)
-   ✓ Le manoir de Saint-Piat  [Monuments et musées]  ← Wikipédia (fr) « Saint-Piat » → photo principale
-   ✓ Moulin d'Hartencourt - Le Four à pain  [Monuments et musées]  ← DATAtourisme : fiche « Moulin d'Hartencourt - Le Four à pain » à 0 m (Eure-et-Loir Tourisme)
-   ✗ Château des Boulard  [Monuments et musées]
-   ✓ Manoir du pont  [Monuments et musées]  ← DATAtourisme : fiche « Manoir du pont » à 0 m (OT PORTES EURELIENNES D'ILE DE FRANCE)
-   ✓ Château de Blanville  [Monuments et musées]  ← Wikidata Q22940869 (à 121 m) → image
-   ✓ Musée de l'Ecole de Chartres et d'Eure-et-Loir  [Monuments et musées]  ← DATAtourisme : fiche « Musée de l'Ecole de Chartres et d'Eure-et-Loir » à 0 m (OT CHARTRES)
-   ✓ Eglise Saint Orien, Danse Macabre  [Monuments et musées]  ← Monument historique PA00097150 (base Mérimée) → photo libre de Commons
-   ✓ Musée des mégalithes de Changé  [Monuments et musées]  ← DATAtourisme : fiche « Musée des mégalithes de Changé » à 0 m (OT PORTES EURELIENNES D'ILE DE FRANCE)
-   ✓ Atelier musée des pionniers  [Monuments et musées]  ← DATAtourisme : fiche « Atelier musée des pionniers » à 0 m (OT PORTES EURELIENNES D'ILE DE FRANCE)
-   ✓ Le Jardin Cathédrale  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Jardin Cathédrale » à 0 m (OT CHARTRES)
-   ✗ Golf du château de Maintenon  [Monuments et musées]
-   ✗ "L'Ecurie" Musée du patrimoine et des pratiques locales  [Monuments et musées]
-   ✗ La boucherie du Château  [Monuments et musées]
-   ✓ Compa - Le Musée de l'agriculture  [Monuments et musées]  ← Wikipédia (fr) « Le Compa, le musée de l'agriculture » → photo principale
-   ✗ Jean Moulin - Monument commémoratif  [Monuments et musées]
-   ✓ Musée des Beaux-Arts - Palais épiscopal  [Monuments et musées]  ← DATAtourisme : fiche « Musée des Beaux-Arts - Palais épiscopal » à 0 m (OT CHARTRES)
-   ✗ La longère du domaine du moulin  [Monuments et musées]
-   ✗ Gîte du moulin de Poissac  [Monuments et musées]
-   ✓ Cathédrale Notre-Dame de Chartres  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Notre-Dame de Chartres » → photo principale
-   ✓ Musée des Beaux-Arts de Chartres  [Monuments et musées]  ← Monument historique PA00097000 (base Mérimée) → photo libre de Commons
+Laon : 16 lieux touristiques avec vraie photo / 21 sans (sur 37)
+   · Nature, parcs et points de vue : 2 avec vraie photo / 9 sans
+   · Monuments et musées : 14 avec vraie photo / 12 sans
+   ✓ lac de Chamouille  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de l'Ailette »
+   ✗ jardin de Monsieur et Madame Plantinet  [Nature, parcs et points de vue]
+   ✗ jardin, 19 rue Arsène-Houssaye  [Nature, parcs et points de vue]
+   ✗ jardin de Monsieur Vandorme  [Nature, parcs et points de vue]
+   ✗ jardin de Monsieur et Madame Nouvian  [Nature, parcs et points de vue]
+   ✗ jardin de Monsieur Goube  [Nature, parcs et points de vue]
+   ✗ jardin de Madame Renard  [Nature, parcs et points de vue]
+   ✗ jardin de Madame Eyre  [Nature, parcs et points de vue]
+   ✗ jardin de Madame Navarre  [Nature, parcs et points de vue]
+   ✗ Gîte du moulin à vent  [Monuments et musées]
+   ✓ Ferme du Château  [Monuments et musées]  ← DATAtourisme : fiche « Ferme du Château » à 0 m (Agence Aisne Tourisme)
+   ✗ Espace aquatique à la Ferme du Château  [Monuments et musées]
+   ✗ L'écrin médiéval au pied de la cathédrale  [Monuments et musées]
+   ✗ Le moulin au bain nordique  [Monuments et musées]
+   ✗ Gîte du Château des Chaînées  [Monuments et musées]
+   ✗ Musée de Vassogne, Centre historique du Monde du Travail  [Monuments et musées]
+   ✓ Abbaye de Vauclair  [Monuments et musées]  ← Monument historique PA00115546 (base Mérimée) → photo libre de Commons
+   ✓ Chapelle des Templiers  [Monuments et musées]  ← Monument historique PA00115712 (base Mérimée) → photo libre de Commons
+   ✓ Musée d'art et d'archéologie du Pays de Laon  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Archéologie de Laon » → photo principale
+   ✓ Vestiges du vieux village de Craonne et son arboretum  [Monuments et musées]  ← Monument historique PA02000048 (base Mérimée) → photo libre de Commons
+   ✓ Jardin de plantes médicinales de l'Abbaye de Vauclair  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Jardin de plantes médicinales de l'Abbaye de Vauclair » à 0 m (OT du Pays de Laon)
+   ✓ Citadelle de Laon  [Monuments et musées]  ← Wikipédia (fr) « Citadelle de Laon » → photo principale
+   ✓ Cathédrale Notre-Dame de Laon  [Monuments et musées]  ← Monument historique PA00115710 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint-Martin de Monthenault  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Monthenault » → photo principale
+   ✗ Musée de l'école publique de Chevregny  [Monuments et musées]
+   ✓ Chapelle-Mémorial du Chemin des Dames, Nécropole nationale française et Cimetière militaire allemand de Cerny-en-Laonnois  [Monuments et musées]  ← Wikipédia (fr) « Chapelle du Souvenir et lanterne des morts de Cerny-en-Laonnois » → photo principale
+   ✓ Basilique Notre-Dame de Liesse  [Monuments et musées]  ← Monument historique PA00115786 (base Mérimée) → photo libre de Commons
+   ✓ Monument du 27e Bataillon de Chasseurs Alpins  [Monuments et musées]  ← DATAtourisme : fiche « Monument du 27e Bataillon de Chasseurs Alpins » à 0 m (OT du Pays de Laon)
+   ✓ Eglise Saint-Martin de Martigny-Courpierre  [Monuments et musées]  ← Monument historique PA00132909 (base Mérimée) → photo libre de Commons
+   ✓ Musée de Couvron  [Monuments et musées]  ← Wikidata Q119307691 (à 7 m) → image
+   ✗ Villa Belvédère  [Nature, parcs et points de vue]
+   ✗ Fromagerie des Remparts  [Monuments et musées]
+   ✗ Théâtre à Laon : "Chaos"  [Monuments et musées]
+   ✗ COMPLET // Théâtre à Laon : "En thérapie"  [Monuments et musées]
+   ✗ COMPLET // Théâtre à Laon : "Les gros patinent bien"  [Monuments et musées]
+   ✗ Théâtre à Laon : "À la recherche de Jacques B."  [Monuments et musées]
+   ✓ Musée Corda  [Monuments et musées]  ← DATAtourisme : fiche « Musée Corda » à 0 m (OT du Pays de Laon)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 22.9 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   commons    109 req · 0.3 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 33.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 21 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        26 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     59 req · 0.1 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   idf        9 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       5 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.4 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   sparql     65 req · 0.6 s · max 10.0 s · 1 délais · 1 erreurs · 0 évitées
+   commons    159 req · 0.3 s · max 2.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 32.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 21 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        19 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       6 req · 0.2 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -181,4 +178,5 @@ Avancement (toutes les villes déjà passées) :
    Saint-Malo : 43 lieux avec vraie photo (mise à jour 2026-12-16)
    Sens : 17 lieux avec vraie photo (mise à jour 2026-12-16)
    Chartres : 31 lieux avec vraie photo (mise à jour 2026-12-16)
+   Laon : 16 lieux avec vraie photo (mise à jour 2026-12-16) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
