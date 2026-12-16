@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-16",
- "genere": "2026-12-16T02:53:44.370Z",
+ "genere": "2026-12-16T03:01:50.766Z",
  "ok": true,
  "total": {
-  "lieux": 14403,
+  "lieux": 14409,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10665,
+  "dessin": 10671,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1778,12 +1778,12 @@
   },
   "gap": {
    "nom": "Gap",
-   "lieux": 19,
-   "aControler": 0,
+   "lieux": 25,
+   "aControler": 5,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
-   "dessin": 15,
+   "dessin": 21,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
@@ -1795,6 +1795,11 @@
      "lieux": 1,
      "vraiePhoto": 0,
      "dessin": 1
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 6,
+     "vraiePhoto": 0,
+     "dessin": 6
     }
    }
   },

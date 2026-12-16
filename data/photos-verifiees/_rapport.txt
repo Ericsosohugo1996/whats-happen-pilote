@@ -1,75 +1,47 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 02:46 UTC
-Ce passage : 30 avec vraie photo / 23 sans (sur 53)
+Photos vérifiées des lieux touristiques — 2026-12-16 02:55 UTC
+Ce passage : 5 avec vraie photo / 20 sans (sur 25)
 
-Vannes : 30 lieux touristiques avec vraie photo / 23 sans (sur 53)
-   · Plages et baignade : 6 avec vraie photo / 5 sans
-   · Places et lieux emblématiques : 9 avec vraie photo / 3 sans
-   · Monuments et musées : 13 avec vraie photo / 13 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 2 sans
-   ✗ plage de Kerbilouet  [Plages et baignade]
-   ✓ anse de Mancel  [Plages et baignade]  ← OpenStreetMap → Wikidata Q135901132 → image
-   ✗ plages de Montsarrac  [Plages et baignade]
-   ✓ plage de la Villeneuve  [Plages et baignade]  ← Catégorie Commons « Plage de la Villeneuve (Montsarrac) »
-   ✗ plage de Montsarrac  [Plages et baignade]
-   ✓ plage de Port Miquel  [Plages et baignade]  ← Wikipédia (fr) « Plage de Port Miquel » → photo principale
-   ✗ plage de Brouhel  [Plages et baignade]
-   ✓ anse du Guéric  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49372425 → image
-   ✓ plage du Dréhen  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123259253 → image
-   ✗ plage du Goret de l’Île aux Moines  [Plages et baignade]
-   ✓ anse du Guip  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123240000 → image
-   ✓ place Maurice-Marchais  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Maurice-Marchais » → photo principale
-   ✗ square Jean-Philippe Breton  [Places et lieux emblématiques]
-   ✓ place Henri-IV  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Henri-IV (Vannes) » → photo principale
-   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Pierre (Vannes) »
-   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Vannes) » → photo principale
-   ✓ square Droalen  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125450911 → image
-   ✓ place Valencia  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3390150 → image
-   ✓ place des Lices  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Lices (Vannes) » → photo principale
-   ✗ place de la Libération  [Places et lieux emblématiques]
-   ✓ place Gambetta  [Places et lieux emblématiques]  ← Catégorie Commons « Place Gambetta (Vannes) »
-   ✗ place du Général-de-Gaulle  [Places et lieux emblématiques]
-   ✓ port de Vannes  [Places et lieux emblématiques]  ← Wikipédia (fr) « Port de Vannes » → photo principale
-   ✓ remparts de Vannes  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3424634 → image
-   ✓ jardin de l'hôtel de Limur  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q125450782 → image
-   ✓ jardin de la Préfecture  [Nature, parcs et points de vue]  ← Catégorie Commons « Jardin de la Préfecture (Vannes) »
-   ✗ parc des Vallons de Kérizel  [Nature, parcs et points de vue]
-   ✗ parc de Kermesquel  [Nature, parcs et points de vue]
-   ✓ pont Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Vincent (Vannes) » → photo principale
-   ✓ pont du Vincin  [Monuments et musées]  ← Wikipédia (fr) « Pont du Vincin » → photo principale
-   ✗ pont de Saint-Léonard  [Monuments et musées]
-   ✗ Le Moulin de Treuroux Loc'h Pagaie  [Monuments et musées]
-   ✗ Détour d'Art, visite du patrimoine religieux en pays d'Auray  [Monuments et musées]
-   ✓ Chapelle Saint-Quirin  [Monuments et musées]  ← Monument historique PA00091056 (base Mérimée) → photo libre de Commons
-   ✓ Chapelle de la Trinité  [Monuments et musées]  ← Wikipédia (fr) « Chapelle de la Trinité de Plumergat » → photo principale
-   ✓ Chapelle Notre-Dame de Gornévec  [Monuments et musées]  ← Monument historique PA00091552 (base Mérimée) → photo libre de Commons
-   ✗ Chapelle Sainte-Avoye  [Monuments et musées]
-   ✓ Eglise Saint-Gildas  [Monuments et musées]  ← Wikidata Q3581700 (à 24 m) → image
-   ✓ Chapelle du Saint-Esprit  [Monuments et musées]  ← Monument historique PA00090991 (base Mérimée) → photo libre de Commons
-   ✓ Ecomusée du Pays d’Auray - Saint-Dégan  [Monuments et musées]  ← Catégorie Commons « Écomusée de Saint-Dégan » (commune : Brech)
-   ✓ Chapelle Saint-Thuriau  [Monuments et musées]  ← Catégorie Commons « Buildings in Saint-Jean-Brévelay » (fichier au nom du lieu)
-   ✗ Eglise Saint-Jean-de-Bréveley  [Monuments et musées]
-   ✓ Eglise Notre-Dame de Kerdro  [Monuments et musées]  ← Catégorie Commons « Buildings in Locmariaquer » (fichier au nom du lieu)
-   ✗ Eglise Notre-Dame de la Nativité  [Monuments et musées]
-   ✓ Chapelle du Plas-Kaër  [Monuments et musées]  ← Catégorie Commons « Chapelle Notre-Dame du Plas Kaër » (commune : Crach)
-   ✓ Eglise Charles-de-Blois  [Monuments et musées]  ← Monument historique IA00008624 (base Mérimée) → photo libre de Commons
-   ✗ Le Manoir de Kerbot - Spa - Espace bien-être - Massage et Relaxation  [Monuments et musées]
-   ✗ Théâtre: Elle pas princesse, Lui pas héros  [Monuments et musées]
-   ✗ Théâtre-Polar: Article 353 du code pénal  [Monuments et musées]
-   ✗ Théâtre d'ombres, objets et contes: Filles & Soie pour toutes & tous  [Monuments et musées]
-   ✗ Cirque et théâtre musical - Ballroom - à Arlequin  [Monuments et musées]
-   ✗ Cirque et théâtre musical: Ballroom -au Loch  [Monuments et musées]
-   ✗ Théâtre - La dernière heure  [Monuments et musées]
+Gap : 5 lieux touristiques avec vraie photo / 20 sans (sur 25)
+   · Nature, parcs et points de vue : 1 avec vraie photo / 5 sans
+   · Monuments et musées : 4 avec vraie photo / 14 sans
+   · Places et lieux emblématiques : 0 avec vraie photo / 1 sans
+   ✗ parc du lycée d'enseignement privé Saint-Joseph  [Nature, parcs et points de vue]
+   ✗ jardin de la villa Les Sources  [Nature, parcs et points de vue]
+   ✗ parc et jardin  [Nature, parcs et points de vue]
+   ✓ parc de la Pépinière  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q123821159 → image
+   ✗ jardin de la villa Julie  [Nature, parcs et points de vue]
+   ✗ bois du Pic Cervier  [Nature, parcs et points de vue]
+   ✓ Eglise Saint André des Cordeliers  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André-les-Cordeliers de Gap » → photo principale
+   ✓ Eglise Saint-Grégoire  [Monuments et musées]  ← Monument historique PA00080629 (base Mérimée) → photo libre de Commons
+   ✗ Musée du Costume et des métiers d’antan  [Monuments et musées]
+   ✓ Cathédrale Notre-Dame et Saint-Arnoux  [Monuments et musées]  ← Monument historique PA00080566 (base Mérimée) → photo libre de Commons
+   ✓ Ecomusée du Cheminot Veynois  [Monuments et musées]  ← Wikidata Q3578609 (à 12 m) → image
+   ✗ L'Auberge du Moulin  [Monuments et musées]
+   ✗ Salle de spectacle "les Variétés" - le Quai des Arts  [Places et lieux emblématiques]
+   ✗ Eglise Saint Sauveur  [Monuments et musées]
+   ✗ Musée du moulin - visite de l'annexe  [Monuments et musées]
+   ✗ Maison du Vigneron - Musée viticole  [Monuments et musées]
+   ✗ Pizzéria du Château  [Monuments et musées]
+   ✗ Théâtre La Passerelle  [Monuments et musées]
+   ✗ La galerie du théâtre  [Monuments et musées]
+   ✗ Musée du Souvenir  [Monuments et musées]
+   ✗ La Ferme de Château Robert  [Monuments et musées]
+   ✗ Visite de la ferme de Chateau Robert  [Monuments et musées]
+   ✗ Pizza du Fort  [Monuments et musées]
+   ✗ Communauté de communes - Service Culture et Patrimoine  [Monuments et musées]
+   ✗ Musée Muséum départemental de Gap  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Musée Muséum départemental de Gap (liste du code, 44.5605,6.079)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   8 req · 22.8 s · max 60.0 s · 0 délais · 2 erreurs · 4 évitées
-   commons    232 req · 0.3 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 26.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     81 req · 0.2 s · max 6.2 s · 0 délais · 0 erreurs · 0 évitées
-   pop        17 req · 0.5 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 8 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       15 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.2 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   commons    146 req · 0.3 s · max 3.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 18.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 14 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        14 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     46 req · 0.2 s · max 0.5 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -204,4 +176,5 @@ Avancement (toutes les villes déjà passées) :
    Digne-les-Bains : 8 lieux avec vraie photo (mise à jour 2026-12-16)
    Châlons-en-Champagne : 21 lieux avec vraie photo (mise à jour 2026-12-16)
    Vannes : 30 lieux avec vraie photo (mise à jour 2026-12-16)
+   Gap : 5 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
