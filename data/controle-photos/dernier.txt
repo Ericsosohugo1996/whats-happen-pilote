@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-16
 
-TOTAL : 14326 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10588 · sans visuel 0
+TOTAL : 14346 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10608 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -113,6 +113,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Melun : 24 / 25 / 0  (sur 49, 49 % avec vraie photo)
   Dieppe : 16 / 30 / 0  (sur 46, 35 % avec vraie photo)
   Cayenne : 0 / 45 / 0  (sur 45, 0 % avec vraie photo)
+  Lorient : 5 / 40 / 0  (sur 45, 11 % avec vraie photo)
   Alençon : 14 / 30 / 0  (sur 44, 32 % avec vraie photo)
   Épinal : 12 / 32 / 0  (sur 44, 27 % avec vraie photo)
   Compiègne : 13 / 30 / 0  (sur 43, 30 % avec vraie photo)
@@ -132,7 +133,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Sens : 7 / 26 / 0  (sur 33, 21 % avec vraie photo)
   Auch : 7 / 25 / 0  (sur 32, 22 % avec vraie photo)
   Dunkerque : 10 / 21 / 0  (sur 31, 32 % avec vraie photo)
-  Lorient : 5 / 20 / 0  (sur 25, 20 % avec vraie photo)
   Vesoul : 10 / 15 / 0  (sur 25, 40 % avec vraie photo)
   Digne-les-Bains : 3 / 20 / 0  (sur 23, 13 % avec vraie photo)
   Châlons-en-Champagne : 14 / 8 / 0  (sur 22, 64 % avec vraie photo)

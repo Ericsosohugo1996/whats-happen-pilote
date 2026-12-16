@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-16",
- "genere": "2026-12-16T01:14:26.759Z",
+ "genere": "2026-12-16T02:09:43.043Z",
  "ok": true,
  "total": {
-  "lieux": 14326,
+  "lieux": 14346,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10588,
+  "dessin": 10608,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2136,20 +2136,30 @@
   },
   "lorient": {
    "nom": "Lorient",
-   "lieux": 25,
-   "aControler": 0,
+   "lieux": 45,
+   "aControler": 20,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
-   "dessin": 20,
+   "dessin": 40,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 23,
+     "lieux": 33,
      "vraiePhoto": 5,
-     "dessin": 18
+     "dessin": 28
     },
     "Nature, parcs et points de vue": {
+     "lieux": 5,
+     "vraiePhoto": 0,
+     "dessin": 5
+    },
+    "Plages et baignade": {
+     "lieux": 5,
+     "vraiePhoto": 0,
+     "dessin": 5
+    },
+    "Places et lieux emblématiques": {
      "lieux": 2,
      "vraiePhoto": 0,
      "dessin": 2

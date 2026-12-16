@@ -1,50 +1,67 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 01:09 UTC
-Ce passage : 20 avec vraie photo / 11 sans (sur 31)
+Photos vérifiées des lieux touristiques — 2026-12-16 01:59 UTC
+Ce passage : 20 avec vraie photo / 25 sans (sur 45)
 
-Dunkerque : 20 lieux touristiques avec vraie photo / 11 sans (sur 31)
-   · Plages et baignade : 0 avec vraie photo / 1 sans
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Monuments et musées : 17 avec vraie photo / 10 sans
-   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
-   ✗ plage de Malo-les-Bains  [Plages et baignade]
-   ✓ place Jean-Bart  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Jean-Bart » → photo principale
-   ✓ tour du Leughenaer  [Monuments et musées]  ← Wikipédia (fr) « Tour du Leughenaer » → photo principale
-   ✓ phare de Dunkerque  [Monuments et musées]  ← Wikipédia (fr) « Phare de Dunkerque » → photo principale
-   ✓ feu de Saint-Pol  [Monuments et musées]  ← Wikipédia (fr) « Feu de Saint-Pol » → photo principale
-   ✓ Musérial - Fort des Dunes  [Monuments et musées]  ← Wikipédia (fr) « Nécropole nationale du Fort des Dunes » → photo principale
-   ✗ Au petit manoir  [Monuments et musées]
-   ✗ Ecomusée Les racines de la vie rurale  [Monuments et musées]
-   ✗ Les Résidences du Moulin  [Monuments et musées]
-   ✗ Espace Fortifié Vauban  [Monuments et musées]
-   ✓ Musée Jeanne Devos  [Monuments et musées]  ← Wikipédia (fr) « Musée Jeanne-Devos de Wormhout » → photo principale
-   ✓ Jardin du château d'Esquelbecq  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château d'Esquelbecq » → photo principale
-   ✓ Château d'Esquelbecq  [Monuments et musées]  ← Wikidata Q136053816 (à 62 m) → image
-   ✓ Le PLUS Palais de l'Univers et des Sciences  [Monuments et musées]  ← Wikipédia (fr) « Palais de l'univers et des sciences de Cappelle-la-Grande » → photo principale
-   ✓ Carillon de l'église de Bourbourg  [Monuments et musées]  ← Monument historique PA00107383 (base Mérimée) → photo libre de Commons
-   ✓ Musée du Dessin et de l'Estampe Originale  [Monuments et musées]  ← Wikipédia (fr) « Musée du dessin et de l'estampe originale de Gravelines » → photo principale
-   ✓ Musée maritime et portuaire de Dunkerque  [Monuments et musées]  ← Wikipédia (fr) « Musée maritime et portuaire de Dunkerque » → photo principale
-   ✗ Musée Dunkerque 1940 Opération Dynamo  [Monuments et musées]
-   ✓ Musée Municipal du Mont de Piété  [Nature, parcs et points de vue]  ← Monument historique PA00107374 (base Mérimée) → photo libre de Commons
-   ✓ Choeur de Lumière - Eglise Saint Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00107383 (base Mérimée) → photo libre de Commons
-   ✓ La Ferme Galamé – Musée des Jeux Traditionnels et d’Estaminets  [Monuments et musées]  ← Wikimedia Commons (photo à 2 m, nom vérifié)
-   ✗ Musée des vendanges Jean-Pierre PINCEEL  [Monuments et musées]
-   ✓ Remparts de Bergues  [Monuments et musées]  ← Wikipédia (fr) « Gare de Bergues » → photo principale
-   ✗ Moulin Den Leeuw  [Monuments et musées]
-   ✓ Moulin Spinnewyn  [Monuments et musées]  ← Wikidata Q67579432 (à 8 m) → image
-   ✓ Chapelle Notre-Dame des Dunes  [Monuments et musées]  ← Monument historique IA00075021 (base Mérimée) → photo libre de Commons
-   ✗ La Rempart  [Monuments et musées]
-   ✗ Le Refuge du Moulin  [Monuments et musées]
-   ✗ Phare du Risban  [Monuments et musées]
-   ✓ Église Saint-Éloi  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Éloi de Dunkerque » → photo principale
-   ✓ Les Remparts du Rire  [Monuments et musées]  ← DATAtourisme : fiche « Les Remparts du Rire » à 0 m (Terre de Flandre Tourisme)
+Lorient : 20 lieux touristiques avec vraie photo / 25 sans (sur 45)
+   · Plages et baignade : 3 avec vraie photo / 2 sans
+   · Nature, parcs et points de vue : 3 avec vraie photo / 2 sans
+   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
+   · Monuments et musées : 13 avec vraie photo / 20 sans
+   ✗ plage de Toulhars  [Plages et baignade]
+   ✓ plage de Larmor  [Plages et baignade]  ← Wikimedia Commons (photo à 166 m, nom vérifié)
+   ✓ plage de Kerguélen  [Plages et baignade]  ← Catégorie Commons « Larmor-Plage » (fichier au nom du lieu)
+   ✗ anse de Kerhervy  [Plages et baignade]
+   ✓ petite mer de Gâvres  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Petite mer de Gâvres » → photo principale
+   ✗ place Vincent Auriol  [Places et lieux emblématiques]
+   ✓ port de Pêche  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 213 m, nom vérifié)
+   ✓ tour de la Découverte  [Monuments et musées]  ← Wikipédia (fr) « Tour de la Découverte » → photo principale
+   ✓ phare de Poulfanc  [Monuments et musées]  ← Wikipédia (fr) « Phare de Poulfanc » → photo principale
+   ✓ phare de Kerbel  [Monuments et musées]  ← Wikipédia (fr) « Phare de Kerbel » → photo principale
+   ✗ remparts de Lorient  [Monuments et musées]
+   ✓ parc Jules-Ferry  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc Jules Ferry (Lorient) » (commune : Lorient)
+   ✓ parc à boulets de Port-Louis  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22997223 → image
+   ✗ pont des Indes  [Monuments et musées]
+   ✓ pont Saint-Christophe  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Christophe » → photo principale
+   ✗ pont de Kermelo  [Monuments et musées]
+   ✓ nouveau pont du Bonhomme  [Monuments et musées]  ← Catégorie Commons « Pont du Bonhomme (1974) »
+   ✓ pont du Bonhomme  [Monuments et musées]  ← Catégorie Commons « Pont du Bonhomme (1904) »
+   ✓ fontaine des Récollets  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Récollets de Port-Louis » → photo principale
+   ✓ fontaine Notre-Dame de Larmor-Plage  [Plages et baignade]  ← OpenStreetMap → Wikidata Q3076044 → image
+   ✗ Au Vieux Moulin - Cabane perchée  [Monuments et musées]
+   ✗ Chapelle St Germain  [Monuments et musées]
+   ✓ Chapelle des Sept Saints  [Monuments et musées]  ← Wikidata Q60341683 (à 16 m) → image
+   ✓ Eglise St Pierre et St Paul  [Monuments et musées]  ← Wikidata Q41783159 (à 30 m) → image
+   ✓ Chapelle Lann Groez  [Monuments et musées]  ← Wikimedia Commons (photo à 34 m, nom vérifié)
+   ✗ Musée des Thoniers  [Monuments et musées]
+   ✗ Chapelle Saint-Maurille  [Monuments et musées]
+   ✓ Le Sous-marin Flore-S645 et son Musée  [Monuments et musées]  ← Wikipédia (fr) « Espace Découverte du sous-marin Flore » → photo principale
+   ✓ Eglise Saint-Goal  [Monuments et musées]  ← Wikidata Q38596668 (à 9 m) → image
+   ✓ Chapelle Saint-Cado  [Monuments et musées]  ← Monument historique PA00091024 (base Mérimée) → photo libre de Commons
+   ✗ Château de la Garenne - Rêves de mer  [Monuments et musées]
+   ✗ Château de Lannouan  [Monuments et musées]
+   ✗ Théâtre d'objet "Un océan d'amour"  [Monuments et musées]
+   ✗ Théâtre "Pinocchio"  [Monuments et musées]
+   ✗ Théâtre : "La famille bijoux"  [Monuments et musées]
+   ✗ Théâtre au cinéma : Les Femmes savantes  [Monuments et musées]
+   ✗ Théâtre au cinéma : Ruy Blas  [Monuments et musées]
+   ✗ Théâtre au cinéma : Les Fausses confidences  [Monuments et musées]
+   ✗ Théâtre au cinéma : Le Cid  [Monuments et musées]
+   ✗ Théâtre Comédia - Un trésor sous le potager  [Monuments et musées]
+   ✗ Théâtre Comédia - Un trésor sous le potager  [Monuments et musées]
+   ✗ Théâtre Comédia - Un trésor sous le potager  [Monuments et musées]
+   ✗ Bois de Rémoulin  [Nature, parcs et points de vue]
+   ✗ Bois de la Chapelle  [Nature, parcs et points de vue]
+   ✗ Moulin de Toulan  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   3 req · 8.5 s · max 23.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        1 req · 0.4 s · max 0.4 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   commons    1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   21 req · 9.8 s · max 60.0 s · 0 délais · 8 erreurs · 2 évitées
+   sparql     74 req · 0.8 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
+   commons    216 req · 0.2 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 37.6 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   pop        31 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 17 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       14 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -174,4 +191,5 @@ Avancement (toutes les villes déjà passées) :
    Laon : 16 lieux avec vraie photo (mise à jour 2026-12-16)
    Foix : 19 lieux avec vraie photo (mise à jour 2026-12-16)
    Dunkerque : 20 lieux avec vraie photo (mise à jour 2026-12-16)
+   Lorient : 20 lieux avec vraie photo (mise à jour 2026-12-16) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
