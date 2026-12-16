@@ -1,4 +1,4 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 00:46 UTC
+Photos vérifiées des lieux touristiques — 2026-12-16 00:56 UTC
 Ce passage : 19 avec vraie photo / 15 sans (sur 34)
 
 Foix : 19 lieux touristiques avec vraie photo / 15 sans (sur 34)
@@ -41,14 +41,9 @@ Foix : 19 lieux touristiques avec vraie photo / 15 sans (sur 34)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.7 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   sparql     70 req · 0.9 s · max 10.0 s · 2 délais · 0 erreurs · 0 évitées
-   commons    137 req · 0.2 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 23.9 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 19 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        18 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       11 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 50.5 s · max 50.5 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     2 req · 0.5 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   commons    6 req · 0.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -176,5 +171,5 @@ Avancement (toutes les villes déjà passées) :
    Sens : 17 lieux avec vraie photo (mise à jour 2026-12-16)
    Chartres : 31 lieux avec vraie photo (mise à jour 2026-12-16)
    Laon : 16 lieux avec vraie photo (mise à jour 2026-12-16)
-   Foix : 19 lieux avec vraie photo (mise à jour 2026-12-16) — en cours
+   Foix : 19 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
