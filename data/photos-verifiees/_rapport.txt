@@ -1,51 +1,86 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 03:31 UTC
-Ce passage : 13 avec vraie photo / 17 sans (sur 30)
+Photos vérifiées des lieux touristiques — 2026-12-16 03:43 UTC
+Ce passage : 44 avec vraie photo / 20 sans (sur 64)
 
-Saint-Denis (La Réunion) : 13 lieux touristiques avec vraie photo / 17 sans (sur 30)
-   · Nature, parcs et points de vue : 3 avec vraie photo / 6 sans
-   · Places et lieux emblématiques : 1 avec vraie photo / 2 sans
-   · Monuments et musées : 9 avec vraie photo / 9 sans
-   ✗ bassin du Diable  [Nature, parcs et points de vue]
-   ✓ place Leconte-de-Lisle  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q3389930 → image
-   ✗ place Sarda Garriga  [Places et lieux emblématiques]
-   ✗ parc de la Trinité  [Nature, parcs et points de vue]
-   ✓ parc du Colorado  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Colorado » → photo principale
-   ✗ jardin de la maison d'Edith  [Nature, parcs et points de vue]
-   ✗ La Vallée heureuse  [Nature, parcs et points de vue]
-   ✓ forêt de La Providence  [Nature, parcs et points de vue]  ← Catégorie Commons « Forêt de La Providence »
-   ✗ cascade Maniquet  [Nature, parcs et points de vue]
-   ✓ rempart de La Montagne  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Rempart de La Montagne » → photo principale
-   ✓ pont de la Rivière des Pluies  [Monuments et musées]  ← Wikipédia (fr) « Pont de la Rivière des Pluies » → photo principale
-   ✓ fontaine de la Cathédrale  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Cathédrale » → photo principale
-   ✓ cathédrale Saint-Denis de Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Denis de Saint-Denis (La Réunion) » → photo principale
-   ✗ Colonial (Le) - Appartement Citybreak Confort  [Monuments et musées]
-   ✗ Meublé Sainte-Thérèse - Maison Citybreak Confort  [Monuments et musées]
-   ✗ Théâtre Vollard  [Monuments et musées]
-   ✗ Musée de la Vraie Fraternité  [Monuments et musées]
-   ✗ Belvédère (Le)  [Nature, parcs et points de vue]
-   ✓ Moulin et la Grande Maison du Domaine du Chaudron (Le)  [Monuments et musées]  ← Monument historique PA00105818 (base Mérimée) → photo libre de Commons
-   ✗ Moulin à Eau (Le)  [Monuments et musées]
-   ✗ Théâtre Vladimir Canter  [Monuments et musées]
-   ✓ Musée Léon Dierx  [Monuments et musées]  ← Monument historique ACR0001729 (base Mérimée) → photo libre de Commons
-   ✗ Théâtre Acta - Le Théâtre sous les Arbres  [Monuments et musées]
-   ✗ Centre Dramatique de l'Océan Indien - Théâtre du Grand Marché  [Monuments et musées]
-   ✗ Tour des Roches - Le Moulin à Eau  [Monuments et musées]
-   ✗ Place de la Mairie et de l'Eglise Notre Dame de l'Assomption  [Places et lieux emblématiques]
-   ✓ Cathédrale Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de la Cathédrale » → photo principale
-   ✓ Phare de Bel Air  [Monuments et musées]  ← Monument historique PA97400019 (base Mérimée) → photo libre de Commons
-   ✓ Muséum d'Histoire Naturelle de La Réunion  [Monuments et musées]  ← Monument historique PA00105817 (base Mérimée) → photo libre de Commons
-   ✓ Le Barachois  [Monuments et musées]  ← Wikipédia (fr) « Le Barachois » → photo principale
+Montgeron : 44 lieux touristiques avec vraie photo / 20 sans (sur 64)
+   · Nature, parcs et points de vue : 13 avec vraie photo / 9 sans
+   · Places et lieux emblématiques : 5 avec vraie photo / 0 sans
+   · Monuments et musées : 26 avec vraie photo / 11 sans
+   ✓ lac de Viry-Châtillon  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Viry-Châtillon » → photo principale
+   ✓ lac de Créteil  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Créteil » → photo principale
+   ✓ place Saint-Georges  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111916849 → image
+   ✓ place du 14 Juillet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111916824 → image
+   ✓ place Solférino  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111916821 → image
+   ✓ place Pierre-Semard  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q111916800 → image
+   ✓ ancien parc du château de Limeil  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96483772 → image
+   ✗ parc de la clinique des Charmilles  [Nature, parcs et points de vue]
+   ✓ parc de l'Hôpital Émile Roux  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q111905503 → image
+   ✗ parc d'Ozonville  [Nature, parcs et points de vue]
+   ✓ parc du château de Grosbois  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96483865 → image
+   ✓ parc Camille-Flammarion  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 108 m, nom vérifié)
+   ✓ parc Ducastel  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc Ducastel »
+   ✗ parc du château de Grignon  [Nature, parcs et points de vue]
+   ✓ parc du château du Piple  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q96483868 → image
+   ✗ parc de l'Institution du Hameau de Grignon  [Nature, parcs et points de vue]
+   ✗ jardin du centre de loisirs maternels Branly  [Nature, parcs et points de vue]
+   ✗ parc de la Butte Branly  [Nature, parcs et points de vue]
+   ✗ parc du pavillon de Choiseul  [Nature, parcs et points de vue]
+   ✓ parc du Monastère des Annonciades  [Nature, parcs et points de vue]  ← Wikimedia Commons (photo à 133 m, nom vérifié)
+   ✓ parc interdépartemental des sports  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc interdépartemental des sports »
+   ✓ jardin public dit La Coulée verte  [Nature, parcs et points de vue]  ← Catégorie Commons « Nature of Paray-Vieille-Poste » (fichier au nom du lieu)
+   ✓ parc de la Mairie  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q112625450 → image
+   ✗ Jardin Debussy Champagne  [Nature, parcs et points de vue]
+   ✗ Massif forestier de l'Arc Boisé  [Nature, parcs et points de vue]
+   ✓ terrasse et grotte de rocaille  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22924206 → image
+   ✓ pont de Soulins  [Monuments et musées]  ← Wikipédia (fr) « Pont de Soulins » → photo principale
+   ✗ pont sur l'Yerres  [Monuments et musées]
+   ✓ pont suspendu de Villeneuve-Saint-Georges  [Monuments et musées]  ← Catégorie Commons « Buildings in Villeneuve-Saint-Georges » (commune : Villeneuve-Saint-Georges)
+   ✓ pont de Villeneuve-le-Roi  [Monuments et musées]  ← Catégorie Commons « Pont de Villeneuve-le-Roi »
+   ✗ pont au Diable  [Monuments et musées]
+   ✓ pont de Perronet  [Monuments et musées]  ← Wikipédia (fr) « Pont de Perronet » → photo principale
+   ✓ pont sur la Seine à la hauteur d'Athis-Mons  [Monuments et musées]  ← Wikimedia Commons (photo à 9 m, nom vérifié)
+   ✗ pont sur l'Orge  [Monuments et musées]
+   ✗ pont de chemin de fer  [Monuments et musées]
+   ✗ pont de Ris  [Monuments et musées]
+   ✓ pont Supérieur SNCF  [Monuments et musées]  ← OpenStreetMap → Wikidata Q120494762 → image
+   ✗ pont de la gare  [Monuments et musées]
+   ✓ pont Frederik-de-Klerk  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111909044 → image
+   ✓ pont des Belles Fontaines  [Monuments et musées]  ← Wikipédia (fr) « Pont des Belles Fontaines » → photo principale
+   ✓ pont Nelson Mandela  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111909043 → image
+   ✓ pont des Mariniers  [Monuments et musées]  ← OpenStreetMap → Wikidata Q111532079 → image
+   ✓ pont de Choisy  [Monuments et musées]  ← Wikipédia (fr) « Pont de Choisy » → photo principale
+   ✓ fontaine Budé  [Monuments et musées]  ← Wikimedia Commons (photo à 18 m, nom vérifié)
+   ✓ fontaine Rouffy  [Monuments et musées]  ← Photothèque du patrimoine de la Région Île-de-France : « fontaine Rouffy — Vue d'ensemble. Fontaine Rouffy » à 3 m
+   ✓ fontaine, 2 avenue Constance  [Monuments et musées]  ← Wikimedia Commons (photo à 5 m, nom vérifié)
+   ✓ lavoir du Haut Pays  [Monuments et musées]  ← OpenStreetMap → Wikidata Q96483560 → image
+   ✓ cathédrale de la Vierge-Marie-et-l'Archange-Raphaël  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale de la Vierge-Marie-et-l'Archange-Raphaël » → photo principale
+   ✓ cathédrale Saint-Louis-et-Saint-Nicolas de Choisy-le-Roi  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Louis-et-Saint-Nicolas de Choisy-le-Roi » → photo principale
+   ✓ Musée Delta  [Monuments et musées]  ← Wikidata Q3329126 (à 63 m) → image
+   ✓ Église Sainte-Croix  [Monuments et musées]  ← Wikidata Q38379444 (à 12 m) → image
+   ✓ Théâtres du Val d'Yerres Val de Seine  [Monuments et musées]  ← Catégorie Commons « Théâtre de Yerres » (commune : Yerres)
+   ✓ Musée Robert Dubois-Corneau  [Monuments et musées]  ← Wikidata Q3329327 (à 11 m) → image
+   ✓ Église Saint-Honest  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Honest d'Yerres » → photo principale
+   ✗ Musée Cathelin Lonjumeau  [Monuments et musées]
+   ✗ Musée numérique à Brunoy  [Monuments et musées]
+   ✓ Parc du Château de Villiers  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Château de Villiers (Draveil) » → photo principale
+   ✓ Un Moulin de la Galette  [Monuments et musées]  ← Catégorie Commons « Buildings in Brunoy » (fichier au nom du lieu)
+   ✓ Musée Dunoyer De Segonzac  [Monuments et musées]  ← Wikidata Q23599717 (à 0 m) → image
+   ✗ Musée Municipal Josèphe Jacquiot  [Monuments et musées]
+   ✗ City stade - Jean Moulin Québec - Massy  [Monuments et musées]
+   ✓ Théâtre de Longjumeau  [Monuments et musées]  ← Wikidata Q61854656 (à 21 m) → image
+   ✓ Église Saint-Pierre Es-Liens  [Monuments et musées]  ← Monument historique IA91000900 (base Mérimée) → photo libre de Commons
+   ✗ Palais Mazarin  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   21 req · 11.4 s · max 60.0 s · 0 délais · 7 erreurs · 2 évitées
-   commons    106 req · 0.3 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 23.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 13 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     55 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
-   pop        10 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       13 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   18 req · 10.4 s · max 60.0 s · 0 délais · 1 erreurs · 3 évitées
+   commons    276 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     97 req · 0.2 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 19.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   idf        22 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
+   pop        19 req · 0.6 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 12 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       15 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -185,4 +220,5 @@ Avancement (toutes les villes déjà passées) :
    Fort-de-France : 11 lieux avec vraie photo (mise à jour 2026-12-16)
    Privas : 3 lieux avec vraie photo (mise à jour 2026-12-16)
    Saint-Denis (La Réunion) : 13 lieux avec vraie photo (mise à jour 2026-12-16)
+   Montgeron : 44 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

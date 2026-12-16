@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-16
 
-TOTAL : 14440 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10702 · sans visuel 0
+TOTAL : 14489 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10751 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -96,6 +96,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Amiens : 17 / 50 / 0  (sur 67, 25 % avec vraie photo)
   Périgueux : 17 / 50 / 0  (sur 67, 25 % avec vraie photo)
   La Rochelle : 12 / 53 / 0  (sur 65, 18 % avec vraie photo)
+  Montgeron : 8 / 56 / 0  (sur 64, 13 % avec vraie photo)
   Nevers : 12 / 52 / 0  (sur 64, 19 % avec vraie photo)
   Guéret : 24 / 37 / 0  (sur 61, 39 % avec vraie photo)
   Montauban : 1 / 60 / 0  (sur 61, 2 % avec vraie photo)
@@ -143,4 +144,3 @@ Par ville (vraie photo / dessin / sans visuel) :
   Évreux : 4 / 18 / 0  (sur 22, 18 % avec vraie photo)
   Mamoudzou : 7 / 15 / 0  (sur 22, 32 % avec vraie photo)
   Privas : 2 / 17 / 0  (sur 19, 11 % avec vraie photo)
-  Montgeron : 8 / 7 / 0  (sur 15, 53 % avec vraie photo)
