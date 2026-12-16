@@ -1,4 +1,4 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 00:33 UTC
+Photos vérifiées des lieux touristiques — 2026-12-16 00:42 UTC
 Ce passage : 16 avec vraie photo / 21 sans (sur 37)
 
 Laon : 16 lieux touristiques avec vraie photo / 21 sans (sur 37)
@@ -44,14 +44,9 @@ Laon : 16 lieux touristiques avec vraie photo / 21 sans (sur 37)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 30.4 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
-   sparql     65 req · 0.6 s · max 10.0 s · 1 délais · 1 erreurs · 0 évitées
-   commons    159 req · 0.3 s · max 2.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 32.7 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 21 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        19 req · 0.4 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       6 req · 0.2 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   1 req · 49.6 s · max 49.6 s · 0 délais · 0 erreurs · 0 évitées
+   commons    7 req · 0.0 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -178,5 +173,5 @@ Avancement (toutes les villes déjà passées) :
    Saint-Malo : 43 lieux avec vraie photo (mise à jour 2026-12-16)
    Sens : 17 lieux avec vraie photo (mise à jour 2026-12-16)
    Chartres : 31 lieux avec vraie photo (mise à jour 2026-12-16)
-   Laon : 16 lieux avec vraie photo (mise à jour 2026-12-16) — en cours
+   Laon : 16 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
