@@ -1,47 +1,54 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 02:28 UTC
-Ce passage : 8 avec vraie photo / 19 sans (sur 27)
+Photos vérifiées des lieux touristiques — 2026-12-16 02:37 UTC
+Ce passage : 21 avec vraie photo / 13 sans (sur 34)
 
-Digne-les-Bains : 8 lieux touristiques avec vraie photo / 19 sans (sur 27)
-   · Nature, parcs et points de vue : 2 avec vraie photo / 0 sans
-   · Monuments et musées : 6 avec vraie photo / 19 sans
-   ✓ Rocher de Neuf Heures  [Nature, parcs et points de vue]  ← Catégorie Commons « Rocher de Neuf Heures »
-   ✓ chapelle rupestre Saint-Jean-Baptiste  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Chapelle rupestre Saint-Jean-Baptiste » → photo principale
-   ✗ monument à Pierre Gassendi  [Monuments et musées]
-   ✓ fontaine de Digne-les-Bains  [Monuments et musées]  ← Wikipédia (fr) « Fontaine de Digne-les-Bains » → photo principale
-   ✗ Ecomusée La Javie  [Monuments et musées]
-   ✗ Le site archéologique du Bourguet  [Monuments et musées]
-   ✗ L'église de Notre Dame de la Consolation  [Monuments et musées]
-   ✓ Le Château de Château-Arnoux  [Monuments et musées]  ← Wikipédia (fr) « Château de Château-Arnoux-Saint-Auban » → photo principale
-   ✓ Eglise Saint Pierre de Château-Arnoux  [Monuments et musées]  ← Monument historique PA00080367 (base Mérimée) → photo libre de Commons
-   ✗ Location VTT et VTT électrique à Château-Arnoux  [Monuments et musées]
-   ✗ Musée Promenade  [Monuments et musées]
-   ✗ Camion Pizza du Château  [Monuments et musées]
-   ✓ Le Château de Malijai  [Monuments et musées]  ← Wikipédia (fr) « Château de Malijai » → photo principale
-   ✗ Théâtre Durance  [Monuments et musées]
-   ✗ Musée Gassendi  [Monuments et musées]
-   ✗ Le Vieux Moulin  [Monuments et musées]
-   ✗ Musée de la Lavande  [Monuments et musées]
-   ✗ Site d'escalade de Château-Arnoux  [Monuments et musées]
-   ✗ Salle de mémoire du Maquis Fort de France  [Monuments et musées]
-   ✗ Musée intercommunal de la Distillerie  [Monuments et musées]
-   ✗ Palais des Congrès  [Monuments et musées]
-   ✗ Ravin du Château  [Monuments et musées]
-   ✗ Refuge d'Art "La Chapelle Ste Madeleine"  [Monuments et musées]
-   ✗ Parcours patrimoine de Chaudon  [Monuments et musées]
-   ✗ Parcours patrimoine de Norante  [Monuments et musées]
-   ✓ Parcours patrimoine entre Chaudon et Norante  [Monuments et musées]  ← Catégorie Commons « Buildings in Chaudon-Norante » (commune : Chaudon-Norante)
-   ✓ Cathédrale Saint-Jérôme de Digne  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Jérôme de Digne » → photo principale
+Châlons-en-Champagne : 21 lieux touristiques avec vraie photo / 13 sans (sur 34)
+   · Places et lieux emblématiques : 3 avec vraie photo / 0 sans
+   · Nature, parcs et points de vue : 2 avec vraie photo / 1 sans
+   · Monuments et musées : 16 avec vraie photo / 12 sans
+   ✓ place Maréchal-Foch  [Places et lieux emblématiques]  ← Catégorie Commons « Place Foch de Châlons-en-Champagne »
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Châlons-en-Champagne) » → photo principale
+   ✓ place Notre-Dame  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q112660929 → image
+   ✓ Petit Jard  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q20792022 → image
+   ✓ pont Putte Savate de Châlons-sur-Marne  [Monuments et musées]  ← Wikipédia (fr) « Pont Putte Savate de Châlons-sur-Marne » → photo principale
+   ✗ pont de Nau de Châlons-en-Champagne  [Monuments et musées]
+   ✓ pont des Viviers de Châlons-en-Champagne  [Monuments et musées]  ← Wikipédia (fr) « Pont des Viviers de Châlons-en-Champagne » → photo principale
+   ✓ pont de Jessaint de Châlons-en-Champagne  [Monuments et musées]  ← Wikipédia (fr) « Pont de Jessaint de Châlons-en-Champagne » → photo principale
+   ✗ pont des Mariniers de Châlons-sur-Marne  [Monuments et musées]
+   ✗ Arche Mauvillain  [Monuments et musées]
+   ✗ pont Hurault de Châlons-sur-Marne  [Monuments et musées]
+   ✓ pont de Marne de Châlons-en-Champagne  [Monuments et musées]  ← Catégorie Commons « Marne River at Châlons-en-Champagne » (commune : Châlons-en-Champagne)
+   ✗ Musée Champagne Famille Carbot  [Monuments et musées]
+   ✗ Ferme du Moulin  [Monuments et musées]
+   ✗ Pavillon du Lac au Château de Juvigny  [Nature, parcs et points de vue]
+   ✗ Earl du Moulin  [Monuments et musées]
+   ✗ Porte Sainte Croix  [Monuments et musées]
+   ✓ Visite Audioguidée - Basilique Notre-Dame de l'Epine  [Monuments et musées]  ← Wikipédia (fr) « Basilique Notre-Dame de L'Épine » → photo principale
+   ✓ Château de Juvigny  [Monuments et musées]  ← Monument historique PJR51000608 (base Mérimée) → photo libre de Commons
+   ✓ Parc du Château de Juvigny  [Nature, parcs et points de vue]  ← Wikidata Q29569489 (à 35 m) → image
+   ✗ Cathédrale Saint Etienne  [Monuments et musées]
+   ✓ Eglise Saint Alpin  [Monuments et musées]  ← Monument historique PA00078619 (base Mérimée) → photo libre de Commons
+   ✓ Château de Vitry-la-Ville  [Monuments et musées]  ← Wikidata Q41781148 (à 29 m) → image
+   ✗ Rallye du Patrimoine  [Monuments et musées]
+   ✓ Musée du Cloître de Notre Dame en Vaux  [Monuments et musées]  ← Catégorie Commons « Musée du cloître de Notre-Dame-en-Vaux (Châlons-en-Champagne) »
+   ✗ Musée de la Machine à Coudre  [Monuments et musées]
+   ✓ Musée Garinet  [Monuments et musées]  ← Wikipédia (fr) « Musée Garinet » → photo principale
+   ✓ Musée des Beaux-Arts et d'Archéologie  [Monuments et musées]  ← Monument historique IA51000718 (base Mérimée) → photo libre de Commons
+   ✗ Musée Rural et Artisanal La Bertauge  [Monuments et musées]
+   ✓ Musée Henri Guillaumet  [Monuments et musées]  ← DATAtourisme : fiche « Musée Henri Guillaumet » à 0 m (Office de tourisme de Châlons-en-Champagne)
+   ✓ Eglise Saint-Louvent  [Monuments et musées]  ← Wikidata Q41780932 (à 30 m) → image
+   ✓ Eglise Saint-Jean  [Monuments et musées]  ← Monument historique PA00078620 (base Mérimée) → photo libre de Commons
+   ✓ Eglise Saint Loup  [Monuments et musées]  ← Monument historique PA00078621 (base Mérimée) → photo libre de Commons
+   ✓ Basilique Notre-Dame de l'Epine  [Monuments et musées]  ← Wikidata Q119312992 (à 80 m) → image
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   6 req · 35.6 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
-   sparql     53 req · 1.2 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   commons    167 req · 0.2 s · max 2.1 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 23.8 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   pop        16 req · 0.5 s · max 0.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 15 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       6 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   6 req · 30.4 s · max 60.0 s · 0 délais · 0 erreurs · 4 évitées
+   datatourisme-liste 1 req · 30.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   commons    136 req · 0.2 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
+   pop        20 req · 0.6 s · max 1.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 13 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   sparql     57 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       13 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -174,4 +181,5 @@ Avancement (toutes les villes déjà passées) :
    Lorient : 20 lieux avec vraie photo (mise à jour 2026-12-16)
    Vesoul : 26 lieux avec vraie photo (mise à jour 2026-12-16)
    Digne-les-Bains : 8 lieux avec vraie photo (mise à jour 2026-12-16)
+   Châlons-en-Champagne : 21 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-16
 
-TOTAL : 14360 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10622 · sans visuel 0
+TOTAL : 14372 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10634 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -130,12 +130,12 @@ Par ville (vraie photo / dessin / sans visuel) :
   Laon : 10 / 27 / 0  (sur 37, 27 % avec vraie photo)
   Beauvais : 6 / 30 / 0  (sur 36, 17 % avec vraie photo)
   Vesoul : 10 / 25 / 0  (sur 35, 29 % avec vraie photo)
+  Châlons-en-Champagne : 14 / 20 / 0  (sur 34, 41 % avec vraie photo)
   Foix : 12 / 22 / 0  (sur 34, 35 % avec vraie photo)
   Sens : 7 / 26 / 0  (sur 33, 21 % avec vraie photo)
   Auch : 7 / 25 / 0  (sur 32, 22 % avec vraie photo)
   Dunkerque : 10 / 21 / 0  (sur 31, 32 % avec vraie photo)
   Digne-les-Bains : 3 / 24 / 0  (sur 27, 11 % avec vraie photo)
-  Châlons-en-Champagne : 14 / 8 / 0  (sur 22, 64 % avec vraie photo)
   Mamoudzou : 7 / 15 / 0  (sur 22, 32 % avec vraie photo)
   Vannes : 8 / 14 / 0  (sur 22, 36 % avec vraie photo)
   Gap : 4 / 15 / 0  (sur 19, 21 % avec vraie photo)

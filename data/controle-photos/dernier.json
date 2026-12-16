@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-16",
- "genere": "2026-12-16T02:35:59.616Z",
+ "genere": "2026-12-16T02:44:06.989Z",
  "ok": true,
  "total": {
-  "lieux": 14360,
+  "lieux": 14372,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10622,
+  "dessin": 10634,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -1140,23 +1140,28 @@
   },
   "chalons": {
    "nom": "Châlons-en-Champagne",
-   "lieux": 22,
-   "aControler": 0,
+   "lieux": 34,
+   "aControler": 21,
    "vraiePhoto": 14,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 14,
-   "dessin": 8,
+   "dessin": 20,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 20,
+     "lieux": 28,
      "vraiePhoto": 13,
-     "dessin": 7
+     "dessin": 15
     },
     "Nature, parcs et points de vue": {
-     "lieux": 2,
+     "lieux": 3,
      "vraiePhoto": 1,
-     "dessin": 1
+     "dessin": 2
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 3,
+     "vraiePhoto": 0,
+     "dessin": 3
     }
    }
   },
