@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-16",
- "genere": "2026-12-16T03:21:41.244Z",
+ "genere": "2026-12-16T03:29:51.811Z",
  "ok": true,
  "total": {
-  "lieux": 14425,
+  "lieux": 14427,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10687,
+  "dessin": 10689,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -2969,23 +2969,23 @@
   },
   "privas": {
    "nom": "Privas",
-   "lieux": 17,
-   "aControler": 0,
+   "lieux": 19,
+   "aControler": 3,
    "vraiePhoto": 2,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 2,
-   "dessin": 15,
+   "dessin": 17,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 16,
+     "lieux": 17,
      "vraiePhoto": 2,
-     "dessin": 14
+     "dessin": 15
     },
     "Nature, parcs et points de vue": {
-     "lieux": 1,
+     "lieux": 2,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 2
     }
    }
   },

@@ -1,51 +1,41 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 03:12 UTC
-Ce passage : 11 avec vraie photo / 19 sans (sur 30)
+Photos vérifiées des lieux touristiques — 2026-12-16 03:23 UTC
+Ce passage : 3 avec vraie photo / 16 sans (sur 19)
 
-Fort-de-France : 11 lieux touristiques avec vraie photo / 19 sans (sur 30)
-   · Places et lieux emblématiques : 0 avec vraie photo / 5 sans
-   · Nature, parcs et points de vue : 0 avec vraie photo / 4 sans
-   · Monuments et musées : 11 avec vraie photo / 10 sans
-   ✗ place Stalingrad  [Places et lieux emblématiques]
-   ✗ place François-Mitterrand  [Places et lieux emblématiques]
-   ✗ place de l'Enregistrement  [Places et lieux emblématiques]
-   ✗ place Monseigneur-Romero  [Places et lieux emblématiques]
-   ✗ port de Fort-de-France  [Places et lieux emblématiques]
-   ✗ phare de la Pointe des Négres  [Nature, parcs et points de vue]
-   ✗ parc Aimé-Césaire  [Nature, parcs et points de vue]
-   ✗ jardin de la ferme Perrine  [Nature, parcs et points de vue]
-   ✓ pont de la Rivière Madame  [Monuments et musées]  ← Catégorie Commons « Fort-de-France, pente de la Haute Vallée de la rivière Madame - (photogr.) A. S(alles) - btv1b53185947w » (commune : Fort-de-France)
-   ✓ fontaine Gueydon  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22980899 → image
-   ✗ fontaines du Lamentin  [Monuments et musées]
-   ✓ cathédrale Saint-Louis de Fort-de-France  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Louis de Fort-de-France » → photo principale
-   ✗ Villa la Clemence, Studio Confort 2  [Monuments et musées]
-   ✗ Villa la Clemence, Studio Confort 1  [Monuments et musées]
-   ✗ Jardin Remarquable de l'Habitation Saint-Etienne  [Nature, parcs et points de vue]
-   ✗ Le Petit Train de Belfort  [Monuments et musées]
-   ✗ Fort Savane  [Monuments et musées]
-   ✗ Musee du Pere Pinchon  [Monuments et musées]
-   ✓ Mémorial de la Catastrophe de 1902 - Musée Frank a. Perret  [Monuments et musées]  ← Wikidata Q946089 (à 114 m) → image
-   ✓ Palais des Congres de Madiana  [Monuments et musées]  ← Catégorie Commons « Schœlcher » (fichier au nom du lieu)
-   ✗ Centre d’Interprétation du Patrimoine Paul Gauguin  [Monuments et musées]
-   ✓ Le Théâtre  [Monuments et musées]  ← Monument historique PA00105981 (base Mérimée) → photo libre de Commons
-   ✓ Musee d'Histoire et d'Ethnographie  [Monuments et musées]  ← Wikipédia (fr) « Musée régional d'histoire et d'ethnographie de Martinique » → photo principale
-   ✓ L'Église du Fort  [Monuments et musées]  ← Catégorie Commons « Église du Fort de Saint-Pierre »
-   ✓ Fort Saint Louis  [Monuments et musées]  ← Monument historique PA00105958 (base Mérimée) → photo libre de Commons
-   ✗ Patrimoine Tours  [Monuments et musées]
-   ✗ Théatre du Flamboyant  [Monuments et musées]
-   ✗ Le Chateau Depaz – « Habitation la Montagne »  [Monuments et musées]
-   ✓ Musée d'Histoire et d'Ethnographie de la Martinique  [Monuments et musées]  ← Catégorie Commons « Musée régional d'histoire et d'ethnographie de Martinique » (commune : Fort-de-France)
-   ✓ Bibliothèque Schœlcher  [Monuments et musées]  ← Wikipédia (fr) « Bibliothèque Schœlcher » → photo principale
+Privas : 3 lieux touristiques avec vraie photo / 16 sans (sur 19)
+   · Nature, parcs et points de vue : 0 avec vraie photo / 2 sans
+   · Monuments et musées : 3 avec vraie photo / 14 sans
+   ✗ jardin de Bésignoles  [Nature, parcs et points de vue]
+   ✓ pont sur l'Ouvèze  [Monuments et musées]  ← Catégorie Commons « Pont sur l'Ouvèze (Privas) »
+   ✗ Terre adélice - Salon glacier Le Moulinon  [Monuments et musées]
+   ✗ Moulinage du Pont de Coux  [Monuments et musées]
+   ✗ Boulangerie le Moulin de Bruno  [Monuments et musées]
+   ✗ Le panier pique-nique du Moulin de Bruno  [Monuments et musées]
+   ✗ Galerie d'exposition du Théâtre de Privas / Espace d'Art contemporain  [Monuments et musées]
+   ✗ Théâtre de Privas  [Monuments et musées]
+   ✓ Musée des sports  [Monuments et musées]  ← Catégorie Commons « Cruas » (fichier au nom du lieu)
+   ✗ La Ferme du Moulin  [Monuments et musées]
+   ✗ Théâtre du local  [Monuments et musées]
+   ✗ Musée Montagut "Au fil du temps"  [Monuments et musées]
+   ✗ Escape Game "Le fil des origines" - Musée Montagut  [Monuments et musées]
+   ✓ Le Rempart de Mirmande  [Monuments et musées]  ← Wikipédia (fr) « Mirmande » → photo principale
+   ✗ La Célina Prosper et Fortunée  [Monuments et musées]
+   ✗ La châtaigne, reine du Parc Naturel des Monts d'Ardèche  [Nature, parcs et points de vue]
+   ✗ Table d'orientation église Sainte-Foy  [Monuments et musées]
+   ✗ Vieux Pont de Privas  [Monuments et musées]
+   ✗ Ruines du Château de Privas  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Vieux Pont de Privas (liste du code, 44.7345,4.5975)
+     ? Ruines du Château de Privas (liste du code, 44.7365,4.5995)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   33 req · 4.7 s · max 60.0 s · 0 délais · 8 erreurs · 0 évitées
-   commons    129 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 18.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     52 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 14 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        12 req · 0.7 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpfr       7 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 23.2 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   commons    136 req · 0.2 s · max 2.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 21.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 14 req · 0.6 s · max 0.0 s · 0 délais · 3 erreurs · 0 évitées
+   pop        14 req · 0.6 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     39 req · 0.2 s · max 0.6 s · 0 délais · 0 erreurs · 0 évitées
+   wpfr       2 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -183,4 +173,5 @@ Avancement (toutes les villes déjà passées) :
    Gap : 5 lieux avec vraie photo (mise à jour 2026-12-16)
    Évreux : 12 lieux avec vraie photo (mise à jour 2026-12-16)
    Fort-de-France : 11 lieux avec vraie photo (mise à jour 2026-12-16)
+   Privas : 3 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
