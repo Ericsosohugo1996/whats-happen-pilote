@@ -1,51 +1,134 @@
-Photos vérifiées des lieux touristiques — 2026-12-15 23:53 UTC
-Ce passage : 23 avec vraie photo / 9 sans (sur 32)
+Photos vérifiées des lieux touristiques — 2026-12-16 00:02 UTC
+Ce passage : 43 avec vraie photo / 68 sans (sur 111)
 
-Auch : 23 lieux touristiques avec vraie photo / 9 sans (sur 32)
-   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
-   · Monuments et musées : 22 avec vraie photo / 8 sans
-   ✓ parc du Couloumé  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du Couloumé » → photo principale
-   ✓ vieux pont sur le Gers  [Monuments et musées]  ← Monument historique PA00094887 (base Mérimée) → photo libre de Commons
-   ✗ Domaine du Château Larroque  [Monuments et musées]
-   ✗ Eglise Saint-Jean-Baptiste  [Monuments et musées]
-   ✓ Le Théâtre d'Auch  [Monuments et musées]  ← Wikipédia (fr) « Hôtel de ville d'Auch » → photo principale
-   ✓ Musée d'Aubiet  [Monuments et musées]  ← Wikipédia (fr) « Aubiet » → photo principale
-   ✓ Eglise Sainte-Eulalie  [Monuments et musées]  ← Wikidata Q38512341 (à 38 m) → image
-   ✓ Eglise Sainte-Madeleine  [Monuments et musées]  ← Wikidata Q41755788 (à 25 m) → image
-   ✓ Cathédrale Sainte-Marie  [Monuments et musées]  ← Monument historique PA00094702 (base Mérimée) → photo libre de Commons
-   ✗ Musée du train et du jouet ancien  [Monuments et musées]
-   ✓ Eglise Saint-Clair  [Monuments et musées]  ← Wikidata Q38486609 (à 23 m) → image
-   ✓ Musée des Amériques - Auch  [Monuments et musées]  ← Monument historique PA00094707 (base Mérimée) → photo libre de Commons
-   ✓ Abbaye Cistercienne de Boulaur  [Monuments et musées]  ← Monument historique PA00094749 (base Mérimée) → photo libre de Commons
-   ✓ Château de Lavardens  [Monuments et musées]  ← Monument historique PA00094836 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Orens  [Monuments et musées]  ← Catégorie Commons « Prieuré de Saint-Orens d'Auch » (commune : Auch)
-   ✓ Moulin à vent de Durban  [Monuments et musées]  ← Wikimedia Commons (photo à 18 m, nom vérifié)
-   ✓ Église Saint-Julien de Mouchès  [Monuments et musées]  ← Wikidata Q38648243 (à 8 m) → image
-   ✗ Le moulin de Saint Arailles et son point de vue remarquable  [Nature, parcs et points de vue]
-   ✗ Eglise Saint-Laurent  [Monuments et musées]
-   ✗ Eglise Sainte-Radegonde  [Monuments et musées]
-   ✓ Village de Roquefort  [Monuments et musées]  ← Wikipédia (fr) « Roquefort (Gers) » → photo principale
-   ✓ Eglise Saint-Caprais  [Monuments et musées]  ← Wikidata Q38475415 (à 11 m) → image
-   ✓ Eglise Saint-Pierre-aux-Liens  [Monuments et musées]  ← Wikidata Q41755996 (à 13 m) → image
-   ✓ Eglise Saint-Côme et Saint-Damien  [Monuments et musées]  ← Wikidata Q38490809 (à 9 m) → image
-   ✓ Escalier Monumental  [Monuments et musées]  ← Monument historique PA00132674 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Pierre  [Monuments et musées]  ← Wikidata Q41756087 (à 5 m) → image
-   ✗ Eglise Notre-Dame-de-l'Assomption  [Monuments et musées]
-   ✓ Village de Blanquefort  [Monuments et musées]  ← Wikidata Q119302276 (à 15 m) → image
-   ✓ Église Saint-Sabin  [Monuments et musées]  ← Wikidata Q41755705 (à 16 m) → image
-   ✗ Monument aux morts de L'Isle de Noé  [Monuments et musées]
-   ✗ Monument commémoratif de l'embuscade de Vicnau  [Monuments et musées]
-   ✓ Château de Mazères  [Monuments et musées]  ← Monument historique PA00094723 (base Mérimée) → photo libre de Commons
+Saint-Malo : 43 lieux touristiques avec vraie photo / 68 sans (sur 111)
+   · Plages et baignade : 19 avec vraie photo / 7 sans
+   · Places et lieux emblématiques : 11 avec vraie photo / 40 sans
+   · Monuments et musées : 12 avec vraie photo / 15 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 6 sans
+   ✓ plage de Bon Secours  [Plages et baignade]  ← Catégorie Commons « Plage de Bonsecours (Saint-Malo) »
+   ✓ plage du Mole  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322773 → image
+   ✓ plage de l'Éventail  [Plages et baignade]  ← OpenStreetMap → Wikidata Q49322615 → image
+   ✓ plage des Bas Sablons  [Plages et baignade]  ← OpenStreetMap → Wikidata Q56849077 → image
+   ✓ plage du Sillon  [Plages et baignade]  ← OpenStreetMap → Wikidata Q65550074 → image
+   ✓ plage de La Hoguette  [Plages et baignade]  ← OpenStreetMap → Wikidata Q124789462 → image
+   ✓ plage de l'Écluse  [Plages et baignade]  ← OpenStreetMap → Wikidata Q66930200 → image
+   ✓ plage de la Malouine  [Plages et baignade]  ← OpenStreetMap → Wikidata Q96100224 → image
+   ✗ plage de la Vicomté  [Plages et baignade]
+   ✗ plage de Port-Riou  [Plages et baignade]
+   ✓ plage de Rochebonne  [Plages et baignade]  ← OpenStreetMap → Wikidata Q65550270 → image
+   ✗ plage du Port de la Vicomté  [Plages et baignade]
+   ✓ plage du Prieuré  [Plages et baignade]  ← OpenStreetMap → Wikidata Q66932810 → image
+   ✓ plage de Saint-Énogat  [Plages et baignade]  ← OpenStreetMap → Wikidata Q66932115 → image
+   ✓ plage du Minihic  [Plages et baignade]  ← OpenStreetMap → Wikidata Q125210434 → image
+   ✗ plage de la Roche Pelée  [Plages et baignade]
+   ✓ plage du Pont  [Plages et baignade]  ← OpenStreetMap → Wikidata Q56849089 → image
+   ✓ plage du Port-Blanc  [Plages et baignade]  ← OpenStreetMap → Wikidata Q96099942 → image
+   ✓ plage de la Fourberie  [Plages et baignade]  ← OpenStreetMap → Wikidata Q107170029 → image
+   ✗ plage de la Fosse aux Vaults  [Plages et baignade]
+   ✓ plage du Val  [Plages et baignade]  ← OpenStreetMap → Wikidata Q125210517 → image
+   ✗ plage du Nick  [Plages et baignade]
+   ✓ grande plage de Saint-Lunaire  [Plages et baignade]  ← OpenStreetMap → Wikidata Q107318201 → image
+   ✓ plage de Longchamp  [Plages et baignade]  ← OpenStreetMap → Wikidata Q107318202 → image
+   ✓ plage des Chevrets  [Plages et baignade]  ← OpenStreetMap → Wikidata Q132706695 → image
+   ✗ place Jean de Châtillon  [Places et lieux emblématiques]
+   ✗ place du Pilori  [Places et lieux emblématiques]
+   ✗ place Jean Moulin  [Places et lieux emblématiques]
+   ✗ place Gasnier-Duparc  [Places et lieux emblématiques]
+   ✗ enclos de la Résistance  [Places et lieux emblématiques]
+   ✗ place de la Croix du Fief  [Places et lieux emblématiques]
+   ✗ place aux Herbes  [Places et lieux emblématiques]
+   ✓ place Saint-Aaron  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q92206507 → image
+   ✗ place de la Poissonnerie  [Places et lieux emblématiques]
+   ✗ place du Poids du Roi  [Places et lieux emblématiques]
+   ✗ place des Frères Lamennais  [Places et lieux emblématiques]
+   ✓ place du Marché-aux-Légumes  [Places et lieux emblématiques]  ← Catégorie Commons « Place du Marché aux Légumes (Saint-Malo) »
+   ✗ place Jacques Josseaume  [Places et lieux emblématiques]
+   ✗ placitre  [Places et lieux emblématiques]
+   ✗ place du Québec  [Places et lieux emblématiques]
+   ✗ cour La Houssaye  [Places et lieux emblématiques]
+   ✗ place Brevet  [Places et lieux emblématiques]
+   ✓ place Guy-La-Chambre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q92206484 → image
+   ✗ esplanade Félicité Lamennais  [Places et lieux emblématiques]
+   ✓ place du Guet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125953536 → image
+   ✓ place Vauban  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q125953560 → image
+   ✓ place Chateaubriand  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q92206431 → image
+   ✗ esplanade Saint-Vincent  [Places et lieux emblématiques]
+   ✗ place de la Fontaine  [Places et lieux emblématiques]
+   ✗ place Duguesclin  [Places et lieux emblématiques]
+   ✗ place Charcot  [Places et lieux emblématiques]
+   ✗ place de la Grande Hermine  [Places et lieux emblématiques]
+   ✗ place de la Distillerie  [Places et lieux emblématiques]
+   ✗ esplanade Simone Veil  [Places et lieux emblématiques]
+   ✓ place Bouvet  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 51 m, nom vérifié)
+   ✗ place Monseigneur-Duchesne  [Places et lieux emblématiques]
+   ✓ esplanade de l'Europe  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 24 m, nom vérifié)
+   ✗ place de Rocabey  [Places et lieux emblématiques]
+   ✗ place Monseigneur Duchesne  [Places et lieux emblématiques]
+   ✗ place Anne de Bretagne  [Places et lieux emblématiques]
+   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 47 m, nom vérifié)
+   ✗ esplanade du Commandant Yves Menguy  [Places et lieux emblématiques]
+   ✗ place des Halles  [Places et lieux emblématiques]
+   ✗ place Monseigneur Juhel  [Places et lieux emblématiques]
+   ✗ place du Maréchal Leclerc  [Places et lieux emblématiques]
+   ✗ place de l'Étoile  [Places et lieux emblématiques]
+   ✗ place de la Roulais  [Places et lieux emblématiques]
+   ✗ place Boisouze  [Places et lieux emblématiques]
+   ✗ place de Lambety  [Places et lieux emblématiques]
+   ✗ enclos du Cap  [Places et lieux emblématiques]
+   ✗ place du Poncel  [Places et lieux emblématiques]
+   ✗ place Duclos-Guyot  [Places et lieux emblématiques]
+   ✗ place de la Hure  [Places et lieux emblématiques]
+   ✗ place Père Paul Boulay  [Places et lieux emblématiques]
+   ✓ port de Saint-Malo  [Places et lieux emblématiques]  ← Catégorie Commons « Ports of Saint-Malo »
+   ✓ port de Dinard  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 225 m, nom vérifié)
+   ✓ phare des Bas-Sablons  [Monuments et musées]  ← Wikipédia (fr) « Phare des Bas-Sablons » → photo principale
+   ✓ phare de la Balue  [Monuments et musées]  ← OpenStreetMap → Wikidata Q3378460 → image
+   ✓ phare de Rochebonne  [Monuments et musées]  ← Wikipédia (fr) « Phare de Rochebonne » → photo principale
+   ✓ phare du Grand Jardin  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Phare du Grand Jardin » → photo principale
+   ✓ cathédrale Saint-Pierre d'Aleth  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Pierre d'Aleth » → photo principale
+   ✗ Manoli - Musée et jardin de sculptures  [Nature, parcs et points de vue]
+   ✓ Musée Jacques Cartier  [Monuments et musées]  ← Wikimedia Commons (photo à 9 m, nom vérifié)
+   ✗ Moulin à marée du Prat  [Monuments et musées]
+   ✓ Manoir de la Grand Cour  [Monuments et musées]  ← Monument historique PA00089666 (base Mérimée) → photo libre de Commons
+   ✓ Domaine Départemental - Château du Guildo  [Monuments et musées]  ← Monument historique PA00089069 (base Mérimée) → photo libre de Commons
+   ✗ Croisières Chateaubriand  [Monuments et musées]
+   ✗ Palais des Arts et du Festival  [Monuments et musées]
+   ✗ Théâtre : L'envie  [Monuments et musées]
+   ✗ Théâtre - Al Capone  [Monuments et musées]
+   ✗ Théâtre - Sherlock Holmes et le signe des quatre  [Monuments et musées]
+   ✗ Théâtre : Bob et casquette  [Monuments et musées]
+   ✗ La P'tite Barque des Remparts Mer  [Monuments et musées]
+   ✗ La P'tite Barque des Remparts Plage  [Plages et baignade]
+   ✗ Théâtre - La couleur des souvenirs  [Monuments et musées]
+   ✗ L'Abri des Remparts  [Monuments et musées]
+   ✓ Manoir du Clos Clin  [Monuments et musées]  ← Catégorie Commons « Manoir du Clos-Clin » (commune : Pleurtuit)
+   ✓ L'Abbaye de St-Jacut  [Monuments et musées]  ← Wikipédia (fr) « Abbaye de Saint-Jacut » → photo principale
+   ✗ Soirée Théatre L'Atelier - West Parc  [Nature, parcs et points de vue]
+   ✗ Soirée Théatre L'Atelier - West Parc  [Nature, parcs et points de vue]
+   ✗ Soirée Théatre L'Atelier - West Parc  [Nature, parcs et points de vue]
+   ✗ Soirée Théatre L'Atelier - West Parc  [Nature, parcs et points de vue]
+   ✗ Théâtre - Détenus à tous prix  [Monuments et musées]
+   ✗ Le Manoir du Bois Pertuit  [Nature, parcs et points de vue]
+   ✗ Théâtre – Cinéma m’étais conté  [Monuments et musées]
+   ✗ Théâtre - Le Père Noël est une ordure  [Monuments et musées]
+   ✗ Théâtre - Faut qu'je t'aime  [Monuments et musées]
+   ✓ Le Moulin du Beauchet  [Monuments et musées]  ← Catégorie Commons « Moulin de Beauchet » (commune : Saint-Suliac)
+   ✓ L'Abbaye  [Monuments et musées]  ← Wikipédia (fr) « Abbaye de Saint-Jacut » → photo principale
+   ✓ Remparts de Saint-Malo  [Monuments et musées]  ← Wikipédia (fr) « Remparts de Saint-Malo » → photo principale
+   ✗ Château de Saint-Malo - Musée d'Histoire  [Monuments et musées]
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Château de Saint-Malo - Musée d'Histoire (liste du code, 48.6485,-2.0245)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   11 req · 16.9 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   commons    80 req · 0.3 s · max 2.3 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme-liste 1 req · 24.3 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     64 req · 0.2 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
-   pop        21 req · 0.5 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 11 req · 0.8 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   wpfr       5 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   13 req · 14.2 s · max 60.0 s · 0 délais · 0 erreurs · 3 évitées
+   commons    281 req · 0.3 s · max 1.4 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 30.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     138 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   pop        31 req · 0.6 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 27 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       12 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -169,4 +252,5 @@ Avancement (toutes les villes déjà passées) :
    La Croix-Valmer : 13 lieux avec vraie photo (mise à jour 2026-12-15)
    Antibes : 21 lieux avec vraie photo (mise à jour 2026-12-15)
    Auch : 23 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Malo : 43 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

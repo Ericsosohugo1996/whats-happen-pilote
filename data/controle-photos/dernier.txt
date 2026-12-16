@@ -1,6 +1,6 @@
-Contrôle des photos des lieux touristiques — 2026-12-15
+Contrôle des photos des lieux touristiques — 2026-12-16
 
-TOTAL : 14209 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10471 · sans visuel 0
+TOTAL : 14290 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10552 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -56,6 +56,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Valence : 16 / 100 / 0  (sur 116, 14 % avec vraie photo)
   Angoulême : 31 / 81 / 0  (sur 112, 28 % avec vraie photo)
   Tours : 33 / 79 / 0  (sur 112, 29 % avec vraie photo)
+  Saint-Malo : 5 / 106 / 0  (sur 111, 5 % avec vraie photo)
   Laval : 16 / 94 / 0  (sur 110, 15 % avec vraie photo)
   Orléans : 22 / 86 / 0  (sur 108, 20 % avec vraie photo)
   Ramatuelle : 31 / 76 / 0  (sur 107, 29 % avec vraie photo)
@@ -126,7 +127,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Bourges : 6 / 33 / 0  (sur 39, 15 % avec vraie photo)
   Beauvais : 6 / 30 / 0  (sur 36, 17 % avec vraie photo)
   Auch : 7 / 25 / 0  (sur 32, 22 % avec vraie photo)
-  Saint-Malo : 5 / 25 / 0  (sur 30, 17 % avec vraie photo)
   Sens : 7 / 22 / 0  (sur 29, 24 % avec vraie photo)
   Chartres : 5 / 23 / 0  (sur 28, 18 % avec vraie photo)
   Laon : 10 / 18 / 0  (sur 28, 36 % avec vraie photo)

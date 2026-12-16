@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
- "date": "2026-12-15",
- "genere": "2026-12-16T00:00:17.246Z",
+ "date": "2026-12-16",
+ "genere": "2026-12-16T00:11:59.290Z",
  "ok": true,
  "total": {
-  "lieux": 14209,
+  "lieux": 14290,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10471,
+  "dessin": 10552,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3135,28 +3135,33 @@
   },
   "saintmalo": {
    "nom": "Saint-Malo",
-   "lieux": 30,
-   "aControler": 0,
+   "lieux": 111,
+   "aControler": 43,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
-   "dessin": 25,
+   "dessin": 106,
    "sansVisuel": 0,
    "parGroupe": {
     "Nature, parcs et points de vue": {
-     "lieux": 6,
+     "lieux": 7,
      "vraiePhoto": 0,
-     "dessin": 6
+     "dessin": 7
     },
     "Monuments et musées": {
-     "lieux": 23,
+     "lieux": 27,
      "vraiePhoto": 5,
-     "dessin": 18
+     "dessin": 22
     },
     "Plages et baignade": {
-     "lieux": 1,
+     "lieux": 26,
      "vraiePhoto": 0,
-     "dessin": 1
+     "dessin": 26
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 51,
+     "vraiePhoto": 0,
+     "dessin": 51
     }
    }
   },
