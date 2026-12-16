@@ -307,6 +307,22 @@
    "lng": 2.43423,
    "vu": "2026-12-16",
    "groupe": "Monuments et musées"
+  },
+  "dt-place-64249968-c056-320d-b6ca-a7ac8ee6895b": {
+   "file": "0 Gare de Bergues (Nord) 2 .JPG",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/0_Gare_de_Bergues_%28Nord%29_2_.JPG/960px-0_Gare_de_Bergues_%28Nord%29_2_.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:0_Gare_de_Bergues_(Nord)_2_.JPG",
+   "auteur": "Jean-Pol GRANDMONT",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "how": "Wikipédia (fr) « Gare de Bergues » → photo principale",
+   "wikidata": "Q616824",
+   "d": 334.85827436433027,
+   "titre": "Remparts de Bergues",
+   "lat": 50.9669351,
+   "lng": 2.4290938,
+   "vu": "2026-12-16",
+   "groupe": "Monuments et musées"
   }
  },
  "miss": {
@@ -323,9 +339,7 @@
   "dt-place-47e9c163-ef65-36b8-87c0-154be0bf6b61": "2026-12-16"
  },
  "douteux": {},
- "essais": {
-  "dt-place-64249968-c056-320d-b6ca-a7ac8ee6895b": 1
- },
+ "essais": {},
  "reessaye": "",
  "prioVu": {}
 }
