@@ -1,8 +1,8 @@
 {
  "ville": "paris",
  "_note": "photos déjà contrôlées à l oeil avec Eric (planches des 13-14/12/2026)",
- "maj": "2026-12-15",
- "nombre": 423,
+ "maj": "2026-12-16",
+ "nombre": 424,
  "valide": {
   "dt-place-19b239e6-1cc7-3ad3-b2b6-14497cb9548b": "Parc de Sceaux2.jpg",
   "theatre-paris-10": "Paris FaubTemple-PalaisDesGlaces.JPG",
@@ -426,6 +426,7 @@
   "dt-place-9894577a-7d65-3440-927a-5834a4069cec": "Paris Palais Porte Doree 3.JPG",
   "dt-place-c384697d-c44d-3789-9bb6-a397d8395424": "L'escalier du Palais des Congrés à Paris.jpg",
   "dt-place-7694042a-cb06-3e8d-b9bb-d6ecb895c488": "Rue reaumur 61-5.JPG",
-  "dt-place-55c91d60-1d6a-3483-93d5-f1306a8782ba": "Paris musée des maths Maison Poincarré.jpg"
+  "dt-place-55c91d60-1d6a-3483-93d5-f1306a8782ba": "Paris musée des maths Maison Poincarré.jpg",
+  "dt-place-a3ddeab5-7031-36ae-a7b6-6c37af805eae": "Café des Musées at night (876).jpg"
  }
 }
