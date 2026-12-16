@@ -1,6 +1,6 @@
 Contrôle des photos des lieux touristiques — 2026-12-16
 
-TOTAL : 14290 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10552 · sans visuel 0
+TOTAL : 14294 lieux · vraie photo 3738 (26 %, dont 582 vérifiées par le robot) · dessin 10556 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -126,8 +126,8 @@ Par ville (vraie photo / dessin / sans visuel) :
   La Croix-Valmer : 4 / 36 / 0  (sur 40, 10 % avec vraie photo)
   Bourges : 6 / 33 / 0  (sur 39, 15 % avec vraie photo)
   Beauvais : 6 / 30 / 0  (sur 36, 17 % avec vraie photo)
+  Sens : 7 / 26 / 0  (sur 33, 21 % avec vraie photo)
   Auch : 7 / 25 / 0  (sur 32, 22 % avec vraie photo)
-  Sens : 7 / 22 / 0  (sur 29, 24 % avec vraie photo)
   Chartres : 5 / 23 / 0  (sur 28, 18 % avec vraie photo)
   Laon : 10 / 18 / 0  (sur 28, 36 % avec vraie photo)
   Foix : 12 / 15 / 0  (sur 27, 44 % avec vraie photo)
