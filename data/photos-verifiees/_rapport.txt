@@ -1,62 +1,55 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 02:11 UTC
-Ce passage : 20 avec vraie photo / 25 sans (sur 45)
+Photos vérifiées des lieux touristiques — 2026-12-16 02:15 UTC
+Ce passage : 24 avec vraie photo / 11 sans (sur 35)
 
-Lorient : 20 lieux touristiques avec vraie photo / 25 sans (sur 45)
-   · Plages et baignade : 3 avec vraie photo / 2 sans
-   · Nature, parcs et points de vue : 3 avec vraie photo / 2 sans
-   · Places et lieux emblématiques : 1 avec vraie photo / 1 sans
-   · Monuments et musées : 13 avec vraie photo / 20 sans
-   ✗ plage de Toulhars  [Plages et baignade]
-   ✓ plage de Larmor  [Plages et baignade]  ← Wikimedia Commons (photo à 166 m, nom vérifié)
-   ✓ plage de Kerguélen  [Plages et baignade]  ← Catégorie Commons « Larmor-Plage » (fichier au nom du lieu)
-   ✗ anse de Kerhervy  [Plages et baignade]
-   ✓ petite mer de Gâvres  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Petite mer de Gâvres » → photo principale
-   ✗ place Vincent Auriol  [Places et lieux emblématiques]
-   ✓ port de Pêche  [Places et lieux emblématiques]  ← Wikimedia Commons (photo à 213 m, nom vérifié)
-   ✓ tour de la Découverte  [Monuments et musées]  ← Wikipédia (fr) « Tour de la Découverte » → photo principale
-   ✓ phare de Poulfanc  [Monuments et musées]  ← Wikipédia (fr) « Phare de Poulfanc » → photo principale
-   ✓ phare de Kerbel  [Monuments et musées]  ← Wikipédia (fr) « Phare de Kerbel » → photo principale
-   ✗ remparts de Lorient  [Monuments et musées]
-   ✓ parc Jules-Ferry  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc Jules Ferry (Lorient) » (commune : Lorient)
-   ✓ parc à boulets de Port-Louis  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q22997223 → image
-   ✗ pont des Indes  [Monuments et musées]
-   ✓ pont Saint-Christophe  [Monuments et musées]  ← Wikipédia (fr) « Pont Saint-Christophe » → photo principale
-   ✗ pont de Kermelo  [Monuments et musées]
-   ✓ nouveau pont du Bonhomme  [Monuments et musées]  ← Catégorie Commons « Pont du Bonhomme (1974) »
-   ✓ pont du Bonhomme  [Monuments et musées]  ← Catégorie Commons « Pont du Bonhomme (1904) »
-   ✓ fontaine des Récollets  [Monuments et musées]  ← Wikipédia (fr) « Fontaine des Récollets de Port-Louis » → photo principale
-   ✓ fontaine Notre-Dame de Larmor-Plage  [Plages et baignade]  ← OpenStreetMap → Wikidata Q3076044 → image
-   ✗ Au Vieux Moulin - Cabane perchée  [Monuments et musées]
-   ✗ Chapelle St Germain  [Monuments et musées]
-   ✓ Chapelle des Sept Saints  [Monuments et musées]  ← Wikidata Q60341683 (à 16 m) → image
-   ✓ Eglise St Pierre et St Paul  [Monuments et musées]  ← Wikidata Q41783159 (à 30 m) → image
-   ✓ Chapelle Lann Groez  [Monuments et musées]  ← Wikimedia Commons (photo à 34 m, nom vérifié)
-   ✗ Musée des Thoniers  [Monuments et musées]
-   ✗ Chapelle Saint-Maurille  [Monuments et musées]
-   ✓ Le Sous-marin Flore-S645 et son Musée  [Monuments et musées]  ← Wikipédia (fr) « Espace Découverte du sous-marin Flore » → photo principale
-   ✓ Eglise Saint-Goal  [Monuments et musées]  ← Wikidata Q38596668 (à 9 m) → image
-   ✓ Chapelle Saint-Cado  [Monuments et musées]  ← Monument historique PA00091024 (base Mérimée) → photo libre de Commons
-   ✗ Château de la Garenne - Rêves de mer  [Monuments et musées]
-   ✗ Château de Lannouan  [Monuments et musées]
-   ✗ Théâtre d'objet "Un océan d'amour"  [Monuments et musées]
-   ✗ Théâtre "Pinocchio"  [Monuments et musées]
-   ✗ Théâtre : "La famille bijoux"  [Monuments et musées]
-   ✗ Théâtre au cinéma : Les Femmes savantes  [Monuments et musées]
-   ✗ Théâtre au cinéma : Ruy Blas  [Monuments et musées]
-   ✗ Théâtre au cinéma : Les Fausses confidences  [Monuments et musées]
-   ✗ Théâtre au cinéma : Le Cid  [Monuments et musées]
-   ✗ Théâtre Comédia - Un trésor sous le potager  [Monuments et musées]
-   ✗ Théâtre Comédia - Un trésor sous le potager  [Monuments et musées]
-   ✗ Théâtre Comédia - Un trésor sous le potager  [Monuments et musées]
-   ✗ Bois de Rémoulin  [Nature, parcs et points de vue]
-   ✗ Bois de la Chapelle  [Nature, parcs et points de vue]
-   ✗ Moulin de Toulan  [Monuments et musées]
+Vesoul : 24 lieux touristiques avec vraie photo / 11 sans (sur 35)
+   · Nature, parcs et points de vue : 6 avec vraie photo / 1 sans
+   · Places et lieux emblématiques : 4 avec vraie photo / 0 sans
+   · Monuments et musées : 14 avec vraie photo / 10 sans
+   ✓ lac de Vaivre  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Lac de Vaivre » → photo principale
+   ✓ place Pierre-Rénet  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Pierre-Rénet » → photo principale
+   ✓ place de la République  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place de la République (Vesoul) » → photo principale
+   ✓ place des Allées  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place des Allées » → photo principale
+   ✓ place du 11e-Chasseurs  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place du 11e-Chasseurs » → photo principale
+   ✗ jardin de la fraternité Nicolas Barré  [Nature, parcs et points de vue]
+   ✓ jardin anglais  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Jardin anglais (Vesoul) » → photo principale
+   ✓ réserve naturelle régionale de la grotte de la Baume  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Réserve naturelle régionale de la grotte de la Baume » → photo principale
+   ✓ font de Champdamoy  [Nature, parcs et points de vue]  ← Catégorie Commons « Font de Champdamoy »
+   ✓ baume d'Échenoz  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Baume d'Échenoz » → photo principale
+   ✓ Chateau medieval d'oricourt  [Monuments et musées]  ← Wikipédia (fr) « Château d'Oricourt » → photo principale
+   ✓ Domaine Le Puits du Moulin  [Monuments et musées]  ← DATAtourisme : fiche « Domaine Le Puits du Moulin » à 0 m (Bourgogne-Franche-Comté Tourisme)
+   ✓ Le Moulin des Prés  [Monuments et musées]  ← Wikimedia Commons (photo à 91 m, nom vérifié)
+   ✗ Chateau de la presle  [Monuments et musées]
+   ✗ Meublé de tourisme au château  [Monuments et musées]
+   ✓ Musée des vieux Fourneaux et des outils anciens  [Monuments et musées]  ← DATAtourisme : fiche « Musée des vieux Fourneaux et des outils anciens » à 0 m (OFFICE DE TOURISME DU PAYS DES 7 RIVIERES)
+   ✓ Grotte de Solborde  [Nature, parcs et points de vue]  ← Catégorie Commons « Grotte de Solborde » (commune : Échenoz-la-Méline)
+   ✗ Eglise de Colombier - Comberjon  [Monuments et musées]
+   ✗ Le Moulinot  [Monuments et musées]
+   ✗ Café-Brocante du Château de Colombier  [Monuments et musées]
+   ✓ Musée Municipal de Vesoul  [Monuments et musées]  ← Monument historique PA00102335 (base Mérimée) → photo libre de Commons
+   ✓ Château de Valleroy  [Monuments et musées]  ← Catégorie Commons « Château de Vallerois-le-Bois » (fichier au nom du lieu)
+   ✓ Gîte grand confort  (modulable) dans les écuries du château  [Monuments et musées]  ← DATAtourisme : fiche « Gîte grand confort  (modulable) dans les écuries du château » à 0 m (OFFICE DE TOURISME DES COMBES A LA  SAÔNE)
+   ✗ Musée du 11ème chasseur  [Monuments et musées]
+   ✓ Eglise de Saint Martin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Scey-sur-Saône » → photo principale
+   ✓ Le Château de Chemilly  [Monuments et musées]  ← Wikidata Q83710898 (à 4 m) → image
+   ✓ Église de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église de l'Assomption de Chariez » → photo principale
+   ✓ Château musée de Fondremand  [Monuments et musées]  ← Monument historique PA00102163 (base Mérimée) → photo libre de Commons
+   ✗ Le Manoir d'Arpenans  [Monuments et musées]
+   ✓ Château de Filain  [Monuments et musées]  ← Wikipédia (fr) « Filain (Haute-Saône) » → photo principale
+   ✓ Maison forte de Montbozon  [Monuments et musées]  ← Wikimedia Commons (photo à 33 m, nom vérifié)
+   ✗ Au Moulin de Bougnon  [Monuments et musées]
+   ✗ Château de Gressoux  [Monuments et musées]
+   ✓ Château de Loulans-Verchamp  [Monuments et musées]  ← Wikipédia (fr) « Loulans-Verchamp » → photo principale
+   ✗ Ancienne abbaye cistercienne  [Monuments et musées]
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   1 req · 36.7 s · max 36.7 s · 0 délais · 0 erreurs · 0 évitées
-   commons    17 req · 0.2 s · max 1.5 s · 0 délais · 0 erreurs · 0 évitées
-   sparql     2 req · 0.2 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   8 req · 22.7 s · max 60.0 s · 0 délais · 1 erreurs · 4 évitées
+   sparql     60 req · 1.5 s · max 10.0 s · 4 délais · 4 erreurs · 0 évitées
+   datatourisme-liste 1 req · 30.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   commons    78 req · 0.4 s · max 2.5 s · 0 délais · 0 erreurs · 0 évitées
+   pop        17 req · 0.5 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 15 req · 0.5 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   wpfr       14 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -187,4 +180,5 @@ Avancement (toutes les villes déjà passées) :
    Foix : 19 lieux avec vraie photo (mise à jour 2026-12-16)
    Dunkerque : 20 lieux avec vraie photo (mise à jour 2026-12-16)
    Lorient : 20 lieux avec vraie photo (mise à jour 2026-12-16)
+   Vesoul : 24 lieux avec vraie photo (mise à jour 2026-12-16) — en cours
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
