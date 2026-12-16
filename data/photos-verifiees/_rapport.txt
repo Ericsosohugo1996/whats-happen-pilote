@@ -1,46 +1,51 @@
-Photos vérifiées des lieux touristiques — 2026-12-16 03:03 UTC
-Ce passage : 12 avec vraie photo / 10 sans (sur 22)
+Photos vérifiées des lieux touristiques — 2026-12-16 03:12 UTC
+Ce passage : 11 avec vraie photo / 19 sans (sur 30)
 
-Évreux : 12 lieux touristiques avec vraie photo / 10 sans (sur 22)
-   · Places et lieux emblématiques : 1 avec vraie photo / 0 sans
-   · Nature, parcs et points de vue : 1 avec vraie photo / 1 sans
-   · Monuments et musées : 10 avec vraie photo / 9 sans
-   ✓ place de Sepmanville  [Places et lieux emblématiques]  ← Wikipédia (fr) « Place Sepmanville » → photo principale
-   ✗ forêt de Gravigny  [Nature, parcs et points de vue]
-   ✓ forêt d'Évreux  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Forêt d'Évreux » → photo principale
-   ✓ fontaine monumentale d'Évreux  [Monuments et musées]  ← Wikipédia (fr) « Fontaine monumentale d'Évreux » → photo principale
-   ✗ Site archéologique de Gisacum  [Monuments et musées]
-   ✓ Musée d'Art, Histoire et Archéologie d'Evreux  [Monuments et musées]  ← Wikidata Q9047086 (à 67 m) → image
-   ✗ Spa Manoir de Surville  [Monuments et musées]
-   ✓ Musée du Verre François Décorchemont  [Monuments et musées]  ← Catégorie Commons « Musée du verre François-Décorchemont » (commune : Conches-en-Ouche)
-   ✓ Eglise Abbatiale Saint-Taurin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Taurin d'Évreux » → photo principale
-   ✓ Château du Buisson de May  [Monuments et musées]  ← Catégorie Commons « Château du Buisson-de-Mai » (commune : Saint-Aquilin-de-Pacy)
-   ✗ Cathédrale Notre Dame d'Evreux  [Monuments et musées]
-   ✗ Le Tangram : palais des congrès, salle de musiques actuelles, théatre  [Monuments et musées]
-   ✓ Château de Gaillon  [Monuments et musées]  ← Monument historique PA27000001 (base Mérimée) → photo libre de Commons
-   ✗ Musée du Rouloir  [Monuments et musées]
-   ✓ Eglise Sainte-Foy de Conches-en-Ouche  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Foy de Conches-en-Ouche » → photo principale
-   ✗ L' Éco-gîte du Petit Moulin  [Monuments et musées]
-   ✗ Musée Trésors géologiques de Normandie  [Monuments et musées]
-   ✗ Gîte de groupe Le Moulin des Chérottes  [Monuments et musées]
-   ✓ Eglise Saint-Aubin  [Monuments et musées]  ← Monument historique PA00099505 (base Mérimée) → photo libre de Commons
-   ✓ Domaine de Courtmoulin  [Monuments et musées]  ← Monument historique PA27000067 (base Mérimée) → photo libre de Commons
-   ✗ Salle de spectacles Jean-Pierre Bacri  [Monuments et musées]
-   ✓ Église Saint-Pierre d'Houlbec  [Monuments et musées]  ← Monument historique IA27000084 (base Mérimée) → photo libre de Commons
+Fort-de-France : 11 lieux touristiques avec vraie photo / 19 sans (sur 30)
+   · Places et lieux emblématiques : 0 avec vraie photo / 5 sans
+   · Nature, parcs et points de vue : 0 avec vraie photo / 4 sans
+   · Monuments et musées : 11 avec vraie photo / 10 sans
+   ✗ place Stalingrad  [Places et lieux emblématiques]
+   ✗ place François-Mitterrand  [Places et lieux emblématiques]
+   ✗ place de l'Enregistrement  [Places et lieux emblématiques]
+   ✗ place Monseigneur-Romero  [Places et lieux emblématiques]
+   ✗ port de Fort-de-France  [Places et lieux emblématiques]
+   ✗ phare de la Pointe des Négres  [Nature, parcs et points de vue]
+   ✗ parc Aimé-Césaire  [Nature, parcs et points de vue]
+   ✗ jardin de la ferme Perrine  [Nature, parcs et points de vue]
+   ✓ pont de la Rivière Madame  [Monuments et musées]  ← Catégorie Commons « Fort-de-France, pente de la Haute Vallée de la rivière Madame - (photogr.) A. S(alles) - btv1b53185947w » (commune : Fort-de-France)
+   ✓ fontaine Gueydon  [Monuments et musées]  ← OpenStreetMap → Wikidata Q22980899 → image
+   ✗ fontaines du Lamentin  [Monuments et musées]
+   ✓ cathédrale Saint-Louis de Fort-de-France  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Saint-Louis de Fort-de-France » → photo principale
+   ✗ Villa la Clemence, Studio Confort 2  [Monuments et musées]
+   ✗ Villa la Clemence, Studio Confort 1  [Monuments et musées]
+   ✗ Jardin Remarquable de l'Habitation Saint-Etienne  [Nature, parcs et points de vue]
+   ✗ Le Petit Train de Belfort  [Monuments et musées]
+   ✗ Fort Savane  [Monuments et musées]
+   ✗ Musee du Pere Pinchon  [Monuments et musées]
+   ✓ Mémorial de la Catastrophe de 1902 - Musée Frank a. Perret  [Monuments et musées]  ← Wikidata Q946089 (à 114 m) → image
+   ✓ Palais des Congres de Madiana  [Monuments et musées]  ← Catégorie Commons « Schœlcher » (fichier au nom du lieu)
+   ✗ Centre d’Interprétation du Patrimoine Paul Gauguin  [Monuments et musées]
+   ✓ Le Théâtre  [Monuments et musées]  ← Monument historique PA00105981 (base Mérimée) → photo libre de Commons
+   ✓ Musee d'Histoire et d'Ethnographie  [Monuments et musées]  ← Wikipédia (fr) « Musée régional d'histoire et d'ethnographie de Martinique » → photo principale
+   ✓ L'Église du Fort  [Monuments et musées]  ← Catégorie Commons « Église du Fort de Saint-Pierre »
+   ✓ Fort Saint Louis  [Monuments et musées]  ← Monument historique PA00105958 (base Mérimée) → photo libre de Commons
+   ✗ Patrimoine Tours  [Monuments et musées]
+   ✗ Théatre du Flamboyant  [Monuments et musées]
+   ✗ Le Chateau Depaz – « Habitation la Montagne »  [Monuments et musées]
+   ✓ Musée d'Histoire et d'Ethnographie de la Martinique  [Monuments et musées]  ← Catégorie Commons « Musée régional d'histoire et d'ethnographie de Martinique » (commune : Fort-de-France)
+   ✓ Bibliothèque Schœlcher  [Monuments et musées]  ← Wikipédia (fr) « Bibliothèque Schœlcher » → photo principale
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   overpass   10 req · 18.4 s · max 60.0 s · 0 délais · 2 erreurs · 3 évitées
-   datatourisme-liste 1 req · 23.0 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
-   commons    86 req · 0.3 s · max 1.1 s · 0 délais · 0 erreurs · 0 évitées
-   pop        11 req · 0.7 s · max 0.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 10 req · 0.7 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   sparql     44 req · 0.1 s · max 0.3 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   33 req · 4.7 s · max 60.0 s · 0 délais · 8 erreurs · 0 évitées
+   commons    129 req · 0.3 s · max 1.7 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme-liste 1 req · 18.4 s · max 0.0 s · 0 délais · 0 erreurs · 0 évitées
+   sparql     52 req · 0.2 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
+   datatourisme 14 req · 0.6 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
+   pop        12 req · 0.7 s · max 1.2 s · 0 délais · 0 erreurs · 0 évitées
    wpfr       7 req · 0.1 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpde       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpes       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpen       1 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
-   wpit       1 req · 0.1 s · max 0.1 s · 0 délais · 0 erreurs · 0 évitées
+   wpen       2 req · 0.2 s · max 0.2 s · 0 délais · 0 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -177,4 +182,5 @@ Avancement (toutes les villes déjà passées) :
    Vannes : 30 lieux avec vraie photo (mise à jour 2026-12-16)
    Gap : 5 lieux avec vraie photo (mise à jour 2026-12-16)
    Évreux : 12 lieux avec vraie photo (mise à jour 2026-12-16)
+   Fort-de-France : 11 lieux avec vraie photo (mise à jour 2026-12-16)
    Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)

@@ -1,93 +1,69 @@
 {
- "date": "2026-12-16T03:09:45.261Z",
+ "date": "2026-12-16T03:20:47.638Z",
  "delaiS": 10,
  "services": {
   "overpass": {
-   "requetes": 10,
-   "ms": 183882,
+   "requetes": 33,
+   "ms": 154078,
    "delaisDepasses": 0,
-   "erreurs": 2,
-   "maxMs": 60005,
-   "coupe": 3
+   "erreurs": 8,
+   "maxMs": 60002,
+   "coupe": 0
   },
   "sparql": {
-   "requetes": 44,
-   "ms": 5358,
+   "requetes": 52,
+   "ms": 9549,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 275,
+   "maxMs": 1193,
+   "coupe": 0
+  },
+  "commons": {
+   "requetes": 129,
+   "ms": 36856,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1694,
+   "coupe": 0
+  },
+  "pop": {
+   "requetes": 12,
+   "ms": 8119,
+   "delaisDepasses": 0,
+   "erreurs": 0,
+   "maxMs": 1189,
    "coupe": 0
   },
   "wpfr": {
    "requetes": 7,
-   "ms": 940,
+   "ms": 933,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 185,
-   "coupe": 0
-  },
-  "commons": {
-   "requetes": 86,
-   "ms": 21958,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 1124,
+   "maxMs": 191,
    "coupe": 0
   },
   "datatourisme-liste": {
    "requetes": 1,
-   "ms": 22970,
+   "ms": 18425,
    "delaisDepasses": 0,
    "erreurs": 0,
    "maxMs": 0,
    "coupe": 0
   },
-  "pop": {
-   "requetes": 11,
-   "ms": 7661,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 919,
-   "coupe": 0
-  },
   "datatourisme": {
-   "requetes": 10,
-   "ms": 7152,
+   "requetes": 14,
+   "ms": 8946,
    "delaisDepasses": 0,
    "erreurs": 2,
    "maxMs": 0,
    "coupe": 0
   },
   "wpen": {
-   "requetes": 1,
-   "ms": 175,
+   "requetes": 2,
+   "ms": 356,
    "delaisDepasses": 0,
    "erreurs": 0,
-   "maxMs": 175,
-   "coupe": 0
-  },
-  "wpde": {
-   "requetes": 1,
-   "ms": 195,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 195,
-   "coupe": 0
-  },
-  "wpit": {
-   "requetes": 1,
-   "ms": 149,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 149,
-   "coupe": 0
-  },
-  "wpes": {
-   "requetes": 1,
-   "ms": 178,
-   "delaisDepasses": 0,
-   "erreurs": 0,
-   "maxMs": 178,
+   "maxMs": 233,
    "coupe": 0
   }
  }
