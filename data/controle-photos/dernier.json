@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
  "date": "2026-12-16",
- "genere": "2026-12-16T02:44:06.989Z",
+ "genere": "2026-12-16T02:53:44.370Z",
  "ok": true,
  "total": {
-  "lieux": 14372,
+  "lieux": 14403,
   "vraiePhoto": 3738,
   "vraiePhotoVerifiee": 582,
   "vraiePhotoOrigine": 3156,
-  "dessin": 10634,
+  "dessin": 10665,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -3671,18 +3671,33 @@
   },
   "vannes": {
    "nom": "Vannes",
-   "lieux": 22,
-   "aControler": 0,
+   "lieux": 53,
+   "aControler": 30,
    "vraiePhoto": 8,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 8,
-   "dessin": 14,
+   "dessin": 45,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 22,
+     "lieux": 26,
      "vraiePhoto": 8,
-     "dessin": 14
+     "dessin": 18
+    },
+    "Plages et baignade": {
+     "lieux": 11,
+     "vraiePhoto": 0,
+     "dessin": 11
+    },
+    "Places et lieux emblématiques": {
+     "lieux": 12,
+     "vraiePhoto": 0,
+     "dessin": 12
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 4,
+     "vraiePhoto": 0,
+     "dessin": 4
     }
    }
   },
