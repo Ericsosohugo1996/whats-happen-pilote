@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
- "date": "2026-12-16",
- "genere": "2026-12-16T16:00:33.891Z",
+ "date": "2026-12-17",
+ "genere": "2026-12-17T11:42:41.832Z",
  "ok": true,
  "total": {
-  "lieux": 14489,
-  "vraiePhoto": 3738,
-  "vraiePhotoVerifiee": 582,
-  "vraiePhotoOrigine": 3156,
-  "dessin": 10751,
+  "lieux": 14524,
+  "vraiePhoto": 3859,
+  "vraiePhotoVerifiee": 739,
+  "vraiePhotoOrigine": 3120,
+  "dessin": 10665,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -148,12 +148,12 @@
   },
   "amiens": {
    "nom": "Amiens",
-   "lieux": 67,
+   "lieux": 65,
    "aControler": 36,
    "vraiePhoto": 17,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 17,
-   "dessin": 50,
+   "dessin": 48,
    "sansVisuel": 0,
    "parGroupe": {
     "Nature, parcs et points de vue": {
@@ -162,26 +162,26 @@
      "dessin": 15
     },
     "Monuments et musées": {
-     "lieux": 51,
+     "lieux": 49,
      "vraiePhoto": 16,
-     "dessin": 35
+     "dessin": 33
     }
    }
   },
   "angers": {
    "nom": "Angers",
-   "lieux": 153,
+   "lieux": 152,
    "aControler": 81,
    "vraiePhoto": 45,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 45,
-   "dessin": 108,
+   "dessin": 107,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 134,
+     "lieux": 133,
      "vraiePhoto": 41,
-     "dessin": 93
+     "dessin": 92
     },
     "Nature, parcs et points de vue": {
      "lieux": 9,
@@ -202,18 +202,18 @@
   },
   "angouleme": {
    "nom": "Angoulême",
-   "lieux": 112,
+   "lieux": 111,
    "aControler": 72,
    "vraiePhoto": 31,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 31,
-   "dessin": 81,
+   "dessin": 80,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 109,
+     "lieux": 108,
      "vraiePhoto": 30,
-     "dessin": 79
+     "dessin": 78
     },
     "Nature, parcs et points de vue": {
      "lieux": 3,
@@ -232,15 +232,15 @@
    "dessin": 54,
    "sansVisuel": 0,
    "parGroupe": {
-    "Nature, parcs et points de vue": {
-     "lieux": 11,
-     "vraiePhoto": 0,
-     "dessin": 11
-    },
     "Monuments et musées": {
      "lieux": 75,
      "vraiePhoto": 36,
      "dessin": 39
+    },
+    "Nature, parcs et points de vue": {
+     "lieux": 11,
+     "vraiePhoto": 0,
+     "dessin": 11
     },
     "Places et lieux emblématiques": {
      "lieux": 3,
@@ -379,18 +379,18 @@
   },
   "arras": {
    "nom": "Arras",
-   "lieux": 137,
+   "lieux": 145,
    "aControler": 44,
-   "vraiePhoto": 22,
+   "vraiePhoto": 24,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 22,
-   "dessin": 115,
+   "vraiePhotoOrigine": 24,
+   "dessin": 121,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 124,
-     "vraiePhoto": 17,
-     "dessin": 107
+     "lieux": 132,
+     "vraiePhoto": 19,
+     "dessin": 113
     },
     "Nature, parcs et points de vue": {
      "lieux": 11,
@@ -478,27 +478,27 @@
   "avignon": {
    "nom": "Avignon",
    "lieux": 271,
-   "aControler": 158,
-   "vraiePhoto": 59,
-   "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 59,
-   "dessin": 212,
+   "aControler": 106,
+   "vraiePhoto": 95,
+   "vraiePhotoVerifiee": 52,
+   "vraiePhotoOrigine": 43,
+   "dessin": 176,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 240,
-     "vraiePhoto": 54,
-     "dessin": 186
+     "vraiePhoto": 84,
+     "dessin": 156
     },
     "Nature, parcs et points de vue": {
      "lieux": 20,
-     "vraiePhoto": 4,
-     "dessin": 16
+     "vraiePhoto": 6,
+     "dessin": 14
     },
     "Places et lieux emblématiques": {
      "lieux": 11,
-     "vraiePhoto": 1,
-     "dessin": 10
+     "vraiePhoto": 5,
+     "dessin": 6
     }
    }
   },
@@ -728,15 +728,15 @@
    "dessin": 137,
    "sansVisuel": 0,
    "parGroupe": {
-    "Monuments et musées": {
-     "lieux": 144,
-     "vraiePhoto": 16,
-     "dessin": 128
-    },
     "Nature, parcs et points de vue": {
      "lieux": 9,
      "vraiePhoto": 1,
      "dessin": 8
+    },
+    "Monuments et musées": {
+     "lieux": 144,
+     "vraiePhoto": 16,
+     "dessin": 128
     },
     "Places et lieux emblématiques": {
      "lieux": 1,
@@ -828,18 +828,18 @@
   },
   "boulognesurmer": {
    "nom": "Boulogne-sur-Mer",
-   "lieux": 153,
+   "lieux": 169,
    "aControler": 61,
-   "vraiePhoto": 15,
+   "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 15,
-   "dessin": 138,
+   "vraiePhotoOrigine": 22,
+   "dessin": 147,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 142,
-     "vraiePhoto": 15,
-     "dessin": 127
+     "lieux": 158,
+     "vraiePhoto": 22,
+     "dessin": 136
     },
     "Nature, parcs et points de vue": {
      "lieux": 8,
@@ -887,17 +887,17 @@
   },
   "bourges": {
    "nom": "Bourges",
-   "lieux": 39,
+   "lieux": 40,
    "aControler": 32,
-   "vraiePhoto": 6,
+   "vraiePhoto": 7,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 6,
+   "vraiePhotoOrigine": 7,
    "dessin": 33,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 34,
-     "vraiePhoto": 6,
+     "lieux": 35,
+     "vraiePhoto": 7,
      "dessin": 28
     },
     "Nature, parcs et points de vue": {
@@ -914,18 +914,18 @@
   },
   "brest": {
    "nom": "Brest",
-   "lieux": 116,
+   "lieux": 113,
    "aControler": 49,
    "vraiePhoto": 4,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 4,
-   "dessin": 112,
+   "dessin": 109,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 68,
+     "lieux": 65,
      "vraiePhoto": 4,
-     "dessin": 64
+     "dessin": 61
     },
     "Nature, parcs et points de vue": {
      "lieux": 5,
@@ -973,18 +973,18 @@
   },
   "cahors": {
    "nom": "Cahors",
-   "lieux": 128,
+   "lieux": 127,
    "aControler": 84,
    "vraiePhoto": 33,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 33,
-   "dessin": 95,
+   "dessin": 94,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 115,
+     "lieux": 114,
      "vraiePhoto": 29,
-     "dessin": 86
+     "dessin": 85
     },
     "Nature, parcs et points de vue": {
      "lieux": 12,
@@ -1000,18 +1000,18 @@
   },
   "calais": {
    "nom": "Calais",
-   "lieux": 41,
+   "lieux": 52,
    "aControler": 21,
-   "vraiePhoto": 9,
+   "vraiePhoto": 15,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 9,
-   "dessin": 32,
+   "vraiePhotoOrigine": 15,
+   "dessin": 37,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 36,
-     "vraiePhoto": 9,
-     "dessin": 27
+     "lieux": 47,
+     "vraiePhoto": 15,
+     "dessin": 32
     },
     "Places et lieux emblématiques": {
      "lieux": 3,
@@ -1194,17 +1194,17 @@
   },
   "chambery": {
    "nom": "Chambéry",
-   "lieux": 92,
+   "lieux": 91,
    "aControler": 51,
-   "vraiePhoto": 20,
+   "vraiePhoto": 19,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 20,
+   "vraiePhotoOrigine": 19,
    "dessin": 72,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 71,
-     "vraiePhoto": 16,
+     "lieux": 70,
+     "vraiePhoto": 15,
      "dessin": 55
     },
     "Nature, parcs et points de vue": {
@@ -1332,15 +1332,15 @@
    "dessin": 40,
    "sansVisuel": 0,
    "parGroupe": {
-    "Monuments et musées": {
-     "lieux": 36,
-     "vraiePhoto": 10,
-     "dessin": 26
-    },
     "Nature, parcs et points de vue": {
      "lieux": 8,
      "vraiePhoto": 3,
      "dessin": 5
+    },
+    "Monuments et musées": {
+     "lieux": 36,
+     "vraiePhoto": 10,
+     "dessin": 26
     },
     "Plages et baignade": {
      "lieux": 4,
@@ -1469,18 +1469,18 @@
   },
   "deauville": {
    "nom": "Deauville",
-   "lieux": 101,
+   "lieux": 100,
    "aControler": 60,
    "vraiePhoto": 28,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 28,
-   "dessin": 73,
+   "dessin": 72,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 86,
+     "lieux": 85,
      "vraiePhoto": 26,
-     "dessin": 60
+     "dessin": 59
     },
     "Nature, parcs et points de vue": {
      "lieux": 9,
@@ -1690,18 +1690,18 @@
   },
   "evreux": {
    "nom": "Évreux",
-   "lieux": 22,
+   "lieux": 24,
    "aControler": 12,
-   "vraiePhoto": 4,
+   "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 4,
-   "dessin": 18,
+   "vraiePhotoOrigine": 5,
+   "dessin": 19,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 19,
-     "vraiePhoto": 4,
-     "dessin": 15
+     "lieux": 21,
+     "vraiePhoto": 5,
+     "dessin": 16
     },
     "Places et lieux emblématiques": {
      "lieux": 1,
@@ -1717,17 +1717,17 @@
   },
   "evry": {
    "nom": "Évry-Courcouronnes",
-   "lieux": 56,
+   "lieux": 57,
    "aControler": 37,
-   "vraiePhoto": 29,
+   "vraiePhoto": 30,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 29,
+   "vraiePhotoOrigine": 30,
    "dessin": 27,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 46,
-     "vraiePhoto": 26,
+     "lieux": 47,
+     "vraiePhoto": 27,
      "dessin": 20
     },
     "Nature, parcs et points de vue": {
@@ -1906,23 +1906,23 @@
   },
   "laon": {
    "nom": "Laon",
-   "lieux": 37,
+   "lieux": 43,
    "aControler": 16,
-   "vraiePhoto": 10,
+   "vraiePhoto": 12,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 10,
-   "dessin": 27,
+   "vraiePhotoOrigine": 12,
+   "dessin": 31,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 26,
-     "vraiePhoto": 9,
-     "dessin": 17
+     "lieux": 31,
+     "vraiePhoto": 11,
+     "dessin": 20
     },
     "Nature, parcs et points de vue": {
-     "lieux": 11,
+     "lieux": 12,
      "vraiePhoto": 1,
-     "dessin": 10
+     "dessin": 11
     }
    }
   },
@@ -1955,17 +1955,17 @@
   },
   "larochelle": {
    "nom": "La Rochelle",
-   "lieux": 65,
+   "lieux": 64,
    "aControler": 36,
-   "vraiePhoto": 12,
+   "vraiePhoto": 11,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 12,
+   "vraiePhotoOrigine": 11,
    "dessin": 53,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 51,
-     "vraiePhoto": 12,
+     "lieux": 50,
+     "vraiePhoto": 11,
      "dessin": 39
     },
     "Plages et baignade": {
@@ -2166,18 +2166,18 @@
   },
   "lorient": {
    "nom": "Lorient",
-   "lieux": 45,
+   "lieux": 44,
    "aControler": 20,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
-   "dessin": 40,
+   "dessin": 39,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 33,
+     "lieux": 32,
      "vraiePhoto": 5,
-     "dessin": 28
+     "dessin": 27
     },
     "Nature, parcs et points de vue": {
      "lieux": 5,
@@ -2280,27 +2280,27 @@
   "marseille": {
    "nom": "Marseille",
    "lieux": 340,
-   "aControler": 183,
-   "vraiePhoto": 108,
-   "vraiePhotoVerifiee": 44,
-   "vraiePhotoOrigine": 64,
-   "dessin": 232,
+   "aControler": 79,
+   "vraiePhoto": 172,
+   "vraiePhotoVerifiee": 148,
+   "vraiePhotoOrigine": 24,
+   "dessin": 168,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 235,
-     "vraiePhoto": 80,
-     "dessin": 155
+     "vraiePhoto": 141,
+     "dessin": 94
     },
     "Nature, parcs et points de vue": {
      "lieux": 11,
-     "vraiePhoto": 1,
-     "dessin": 10
+     "vraiePhoto": 3,
+     "dessin": 8
     },
     "Places et lieux emblématiques": {
      "lieux": 90,
-     "vraiePhoto": 25,
-     "dessin": 65
+     "vraiePhoto": 26,
+     "dessin": 64
     },
     "Plages et baignade": {
      "lieux": 4,
@@ -2667,11 +2667,11 @@
   },
   "nantes": {
    "nom": "Nantes",
-   "lieux": 186,
+   "lieux": 187,
    "aControler": 121,
-   "vraiePhoto": 21,
+   "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 21,
+   "vraiePhotoOrigine": 22,
    "dessin": 165,
    "sansVisuel": 0,
    "parGroupe": {
@@ -2681,8 +2681,8 @@
      "dessin": 65
     },
     "Nature, parcs et points de vue": {
-     "lieux": 12,
-     "vraiePhoto": 1,
+     "lieux": 13,
+     "vraiePhoto": 2,
      "dessin": 11
     },
     "Places et lieux emblématiques": {
@@ -2807,23 +2807,23 @@
   },
   "orleans": {
    "nom": "Orléans",
-   "lieux": 108,
+   "lieux": 109,
    "aControler": 89,
-   "vraiePhoto": 22,
+   "vraiePhoto": 23,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 22,
+   "vraiePhotoOrigine": 23,
    "dessin": 86,
    "sansVisuel": 0,
    "parGroupe": {
-    "Monuments et musées": {
-     "lieux": 71,
-     "vraiePhoto": 20,
-     "dessin": 51
-    },
     "Nature, parcs et points de vue": {
      "lieux": 10,
      "vraiePhoto": 2,
      "dessin": 8
+    },
+    "Monuments et musées": {
+     "lieux": 72,
+     "vraiePhoto": 21,
+     "dessin": 51
     },
     "Places et lieux emblématiques": {
      "lieux": 27,
@@ -2835,17 +2835,17 @@
   "paris": {
    "nom": "Paris",
    "lieux": 577,
-   "aControler": 48,
-   "vraiePhoto": 473,
-   "vraiePhotoVerifiee": 421,
+   "aControler": 47,
+   "vraiePhoto": 474,
+   "vraiePhotoVerifiee": 422,
    "vraiePhotoOrigine": 52,
-   "dessin": 104,
+   "dessin": 103,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 472,
-     "vraiePhoto": 379,
-     "dessin": 93
+     "vraiePhoto": 380,
+     "dessin": 92
     },
     "Nature, parcs et points de vue": {
      "lieux": 14,
@@ -2915,18 +2915,18 @@
   },
   "perpignan": {
    "nom": "Perpignan",
-   "lieux": 105,
+   "lieux": 103,
    "aControler": 82,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
-   "dessin": 76,
+   "dessin": 74,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 85,
+     "lieux": 83,
      "vraiePhoto": 28,
-     "dessin": 57
+     "dessin": 55
     },
     "Nature, parcs et points de vue": {
      "lieux": 10,
@@ -2996,17 +2996,17 @@
   },
   "quimper": {
    "nom": "Quimper",
-   "lieux": 43,
+   "lieux": 42,
    "aControler": 22,
-   "vraiePhoto": 8,
+   "vraiePhoto": 7,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 8,
+   "vraiePhotoOrigine": 7,
    "dessin": 35,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 38,
-     "vraiePhoto": 8,
+     "lieux": 37,
+     "vraiePhoto": 7,
      "dessin": 30
     },
     "Places et lieux emblématiques": {
@@ -3082,18 +3082,18 @@
   },
   "rennes": {
    "nom": "Rennes",
-   "lieux": 148,
+   "lieux": 146,
    "aControler": 86,
    "vraiePhoto": 22,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 22,
-   "dessin": 126,
+   "dessin": 124,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 75,
+     "lieux": 73,
      "vraiePhoto": 22,
-     "dessin": 53
+     "dessin": 51
     },
     "Nature, parcs et points de vue": {
      "lieux": 9,
@@ -3168,18 +3168,18 @@
   },
   "rouen": {
    "nom": "Rouen",
-   "lieux": 146,
+   "lieux": 147,
    "aControler": 101,
    "vraiePhoto": 29,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 29,
-   "dessin": 117,
+   "dessin": 118,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 77,
+     "lieux": 78,
      "vraiePhoto": 26,
-     "dessin": 51
+     "dessin": 52
     },
     "Nature, parcs et points de vue": {
      "lieux": 11,
@@ -3195,23 +3195,23 @@
   },
   "saintmalo": {
    "nom": "Saint-Malo",
-   "lieux": 111,
+   "lieux": 112,
    "aControler": 43,
    "vraiePhoto": 5,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 5,
-   "dessin": 106,
+   "dessin": 107,
    "sansVisuel": 0,
    "parGroupe": {
+    "Monuments et musées": {
+     "lieux": 28,
+     "vraiePhoto": 5,
+     "dessin": 23
+    },
     "Nature, parcs et points de vue": {
      "lieux": 7,
      "vraiePhoto": 0,
      "dessin": 7
-    },
-    "Monuments et musées": {
-     "lieux": 27,
-     "vraiePhoto": 5,
-     "dessin": 22
     },
     "Plages et baignade": {
      "lieux": 26,
@@ -3281,18 +3281,18 @@
   },
   "st": {
    "nom": "Saint-Tropez",
-   "lieux": 76,
+   "lieux": 77,
    "aControler": 36,
    "vraiePhoto": 2,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 2,
-   "dessin": 74,
+   "dessin": 75,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 62,
+     "lieux": 63,
      "vraiePhoto": 2,
-     "dessin": 60
+     "dessin": 61
     },
     "Plages et baignade": {
      "lieux": 8,
@@ -3313,18 +3313,18 @@
   },
   "stbrieuc": {
    "nom": "Saint-Brieuc",
-   "lieux": 61,
+   "lieux": 60,
    "aControler": 20,
    "vraiePhoto": 10,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 10,
-   "dessin": 51,
+   "dessin": 50,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 54,
+     "lieux": 53,
      "vraiePhoto": 10,
-     "dessin": 44
+     "dessin": 43
     },
     "Plages et baignade": {
      "lieux": 1,
@@ -3566,18 +3566,18 @@
   },
   "toulouse": {
    "nom": "Toulouse",
-   "lieux": 284,
+   "lieux": 287,
    "aControler": 228,
-   "vraiePhoto": 29,
+   "vraiePhoto": 30,
    "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 29,
-   "dessin": 255,
+   "vraiePhotoOrigine": 30,
+   "dessin": 257,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 177,
-     "vraiePhoto": 27,
-     "dessin": 150
+     "lieux": 180,
+     "vraiePhoto": 28,
+     "dessin": 152
     },
     "Nature, parcs et points de vue": {
      "lieux": 11,
@@ -3593,18 +3593,18 @@
   },
   "tours": {
    "nom": "Tours",
-   "lieux": 112,
+   "lieux": 111,
    "aControler": 87,
    "vraiePhoto": 33,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 33,
-   "dessin": 79,
+   "dessin": 78,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 98,
+     "lieux": 97,
      "vraiePhoto": 30,
-     "dessin": 68
+     "dessin": 67
     },
     "Nature, parcs et points de vue": {
      "lieux": 7,
@@ -3804,18 +3804,18 @@
   },
   "vichy": {
    "nom": "Vichy",
-   "lieux": 160,
+   "lieux": 161,
    "aControler": 84,
    "vraiePhoto": 37,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 37,
-   "dessin": 123,
+   "dessin": 124,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 123,
+     "lieux": 124,
      "vraiePhoto": 36,
-     "dessin": 87
+     "dessin": 88
     },
     "Nature, parcs et points de vue": {
      "lieux": 11,
