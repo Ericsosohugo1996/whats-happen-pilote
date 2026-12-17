@@ -10,7 +10,7 @@
 //          « lot » = les villes terminées par le robot qui ont encore des photos à contrôler (10 au plus)
 //   node outils/controle-humain.js decider <dossier> [refus=3:raison,7:raison] [revoir=5]
 //        → toutes les photos VUES de la planche sont validées, sauf les numéros refusés (ajoutés à photos-refusees.json
-//          pour ce lieu, avec leur raison) et ceux à revoir (laissés en attente). Une photo NON VUE est refusée.
+//          pour ce lieu, avec leur raison) et ceux à revoir (laissés en attente). Une photo NON VUE reste en attente (jamais refusée).
 //          Écrit le point du lot dans <dossier>/point.md.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const ROOT = path.join(__dirname, ".."), OK_DIR = path.join(ROOT, "photos-controlees"), REFUS = path.join(ROOT, "photos-refusees.json");
@@ -86,7 +86,7 @@ async function vignette(it, dir) {
   }
   if (cmd === "decider") {
     // refus=3:autre lieu,7:intérieur sans rapport   revoir=5   → chaque refus porte sa raison ;
-    // une photo que l'on n'a PAS PU VOIR (image non chargée) est REFUSÉE (règle d'Eric, 14/12/2026)
+    // une photo que l'on n'a PAS PU VOIR (image non chargée) reste EN ATTENTE : ni validée ni refusée (règle d'Eric, 17/12/2026)
     const dir = path.resolve(a || "controle"), liste = rj(path.join(dir, "a-controler.json"), []);
     const arg = (k) => ((process.argv.slice(3).find((x) => x.startsWith(k + "=")) || "").slice(k.length + 1));
     const refus = new Map(); for (const x of arg("refus").split(/,(?=\d+:)/).filter(Boolean)) { const m = x.match(/^(\d+):(.+)$/); if (!m) { console.log("refus sans raison : « " + x + " » (écrire n°:raison)"); process.exit(1); } refus.set(+m[1], m[2].trim()); }
@@ -94,7 +94,8 @@ async function vignette(it, dir) {
     const R = rj(REFUS, {}); R.lieux = R.lieux || {}; R.raisons = R.raisons || {};
     const parVille = {}, rap = { valides: [], refuses: [], attente: [] };
     for (const it of liste) {
-      const raison = refus.has(it.n) ? refus.get(it.n) : !it.img ? "image non vue (non chargée)" : null;
+      if (!it.img) { rap.attente.push({ n: it.n, ville: it.ville, titre: it.titre, file: it.file, nonVue: true }); continue; }   // non vue : en attente, même si son numéro est dans refus=
+      const raison = refus.has(it.n) ? refus.get(it.n) : null;
       if (raison) {
         const t = R.lieux[it.file] = [].concat(R.lieux[it.file] || []); if (!t.includes(it.titre)) t.push(it.titre);
         R.raisons[it.file + " | " + it.titre] = raison + " (" + new Date().toISOString().slice(0, 10) + ")";
@@ -116,7 +117,7 @@ async function vignette(it, dir) {
       "Photos validées : " + rap.valides.length + " · refusées : " + rap.refuses.length + " · en attente : " + rap.attente.length, "", "## Refus (avec raison)"];
     for (const x of rap.refuses) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " » : " + x.raison);
     if (!rap.refuses.length) L.push("- aucun");
-    L.push("", "## En attente (doute, à revoir)"); for (const x of rap.attente) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " »"); if (!rap.attente.length) L.push("- aucune");
+    L.push("", "## En attente (doute, à revoir)"); for (const x of rap.attente) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " »" + (x.nonVue ? " (image non chargée)" : "")); if (!rap.attente.length) L.push("- aucune");
     L.push("", "## Validées"); for (const x of rap.valides) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " »");
     fs.writeFileSync(path.join(dir, "point.md"), L.join("\n") + "\n");
     console.log("validées " + rap.valides.length + " · refusées " + rap.refuses.length + " · en attente " + rap.attente.length + " — point écrit dans " + path.join(dir, "point.md"));
