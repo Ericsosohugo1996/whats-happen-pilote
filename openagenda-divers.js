@@ -10,7 +10,7 @@
 const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 // pas un spectacle, même dans une salle de spectacle (sport compris : match, gala de boxe… restent où ils sont)
-const SPORT = /all.?star|\bmatch\b|tournoi|basket|handball|volley|hockey|\bcatch\b|\bboxe\b|\bufc\b|\bwwe\b|\bmma\b|patinage|\bcourse\b|\bgala de (boxe|judo|danse sportive)/;
+const SPORT = /\bmeeting\b|all.?star|\bmatch\b|tournoi|basket|handball|volley|hockey|\bcatch\b|\bboxe\b|\bufc\b|\bwwe\b|\bmma\b|patinage|\bcourse\b|\bgala de (boxe|judo|danse sportive)/;
 const PAS_SPECTACLE = /atelier|conference|rencontre|reunion|permanence|\bcours\b|formation|\bstage\b|initiation|masterclass|visite|exposition|\bexpo\b|vernissage|salon|forum|congres|colloque|seminaire|assemblee|portes? ouvertes?|collecte|don du sang|\bloto\b|\brepas\b|braderie|vide.?grenier|marche\b|projection|cinema|\bfilm\b|ciné|lecture|dedicace|club de|jeux?\b|tricot|couture|yoga|sophro|medita|cancer|sante|depistage|vaccin|emploi|recrut|job|bourse aux|troc|permanence|apero|brunch|degustation|webinaire|questions?|debat|table ronde|inscription|repetition|audition|cafe.?philo|\bvost\b|\bvf\b|photograph|fouilles|entreprise|salaries|transmettre|\bcci\b|\((19|20)\d\d\)/;   // « (2004) » : un film
 // grandes salles (Zénith, Arena…) : on y voit autant d'humoristes que de concerts. Sans mot « concert » dans le titre,
 // la sortie va en « Spectacles » (un humoriste rangé en « Musique » serait une vraie erreur)
