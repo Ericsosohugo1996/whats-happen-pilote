@@ -6,6 +6,7 @@
 //     du Nouvel An, de la Saint-Sylvestre…). Rien avant 17 h le 31 (un « cours de DJ » à 10 h, un menu à midi ne comptent pas).
 // - le nombre affiché est le vrai nombre de soirées de la ville (même calcul que la liste) ;
 //   pendant le chargement des données de la ville, pas de nombre (pour ne pas afficher un chiffre faux)
+// - en bas de la liste : lien vers les pages « Nouvel An » ville par ville (sorties/nouvel-an/, faites par nouvel-an-pages.js)
 // - disparaît tout seul après le 1er janvier (rien à retirer). Pour l'enlever avant : retirer la ligne nouvel-an.js dans index.html.
 (function () {
   "use strict";
@@ -85,7 +86,8 @@
       "#wz-ny-ov .ny-chip{flex:0 0 auto;background:#fff;border:1.5px solid #E3E8F0;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;color:#14213D;cursor:pointer;font-family:inherit}",
       "#wz-ny-ov .ny-chip.on{background:#2B2463;border-color:#2B2463;color:#fff}",
       "#wz-ny-ov .ny-day{font-family:var(--font-display,Georgia,serif);font-size:18px;margin:14px 2px 8px}",
-      "#wz-ny-ov .ny-list .event-card{width:100%;margin-bottom:10px}"
+      "#wz-ny-ov .ny-list .event-card{width:100%;margin-bottom:10px}",
+      "#wz-ny-ov .ny-all{display:block;text-align:center;margin:18px 0 0;padding:12px;border-radius:12px;background:#fff;color:#2B2463;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 6px -3px rgba(20,33,61,.2)}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -119,7 +121,8 @@
     var ov = document.getElementById("wz-ny-ov");
     if (!ov) { ov = document.createElement("div"); ov.id = "wz-ny-ov"; document.body.appendChild(ov); }
     ov.innerHTML = '<div class="ny-in"><div class="ny-top"><button type="button" class="ny-back" data-ny="close">← Retour</button></div>' +
-      '<div id="ny-head">' + headHTML(list) + '</div><div class="ny-list" id="ny-list"></div></div>';
+      '<div id="ny-head">' + headHTML(list) + '</div><div class="ny-list" id="ny-list"></div>' +
+      '<a class="ny-all" href="/sorties/nouvel-an/">Le Nouvel An dans les autres villes →</a></div>';
     ov.style.display = "block"; ov.scrollTop = 0;
     document.documentElement.style.overflow = "hidden";
     ov.__list = list; ov.__sig = sig(list);
