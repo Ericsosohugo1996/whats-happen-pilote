@@ -7,6 +7,7 @@
 // Pour tout retirer : supprimer le dossier sorties/, ce fichier, son workflow, et remettre l'ancien sitemap.xml.
 const fs = require("fs");
 const path = require("path");
+const nouvelAn = require("./nouvel-an-pages.js");
 
 const SITE = "https://whazup.fr";
 const MIN_EVENTS = 15;          // page principale d'une ville : minimum de sorties
@@ -55,7 +56,7 @@ const NOEL_EXC_RE = /recherche d.(artisans|exposants|cr[ée]ateurs)|appel (à|a)
 const NA_RE = /r[ée]veillon|nouvel.?an|saint.?sylvestre|\bnye\b|31 d[ée]cembre|countdown|new year/i;
 const THEMES = [
   ...(NOEL_SEASON ? [{ slug: "noel", label: "Noël", one: "marchés de Noël et sorties de Noël", long: NOEL_END, test: (e) => NOEL_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) }] : []),
-  ...(NA_SEASON ? [{ slug: "nouvel-an", label: "Nouvel An", one: "soirées et sorties du Nouvel An", long: NA_END, test: (e) => (NA_RE.test(String(e.title || "")) || (e.category === "Soirée" && e.date === NOW_D.getFullYear() + "-12-31")) && !NOEL_EXC_RE.test(String(e.title || "")) }] : []),
+  // Nouvel An : pages fabriquées par nouvel-an-pages.js (mêmes règles que le bandeau de l'accueil), voir plus bas.
   ...(HW_SEASON ? [{ slug: "halloween", label: "Halloween", one: "soirées et sorties Halloween", test: (e) => /hallowe.?en/i.test(String(e.title || "")) }] : []),
   { slug: "soirees", label: "Soirées", one: "soirées", test: (e) => e.category === "Soirée" },
   { slug: "concerts", label: "Concerts", one: "concerts", test: (e) => e.category === "Musique" },
@@ -365,7 +366,7 @@ function main() {
 
   // 3. liste des entités qui auront des pages
   const ents = [];
-  const usedSlugs = new Set();
+  const usedSlugs = new Set(["nouvel-an"]);   // sorties/nouvel-an/ : page d'index du Nouvel An
   const take = (base, dept) => { let s = slugify(base); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + (dept || "x"); if (usedSlugs.has(s)) return null; usedSlugs.add(s); return s; };
   for (const key of Object.keys(hubs)) {
     if (hubs[key].length < MIN_EVENTS) continue;
@@ -379,6 +380,13 @@ function main() {
     ents.push({ kind: "commune", slug, name: o.name, key, ev: sortEv(o.ev) });
   }
 
+  // pages « Nouvel An » : toutes les villes ayant au moins 1 soirée le 31 (même calcul que le bandeau), même sans page principale
+  const naWrite = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
+  const mainSlug = {}; for (const x of ents) if (x.kind === "ville") mainSlug[x.key] = x.slug;
+  const naSlugOf = (k) => { if (mainSlug[k]) return mainSlug[k]; let s = slugify(cities[k]); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + k; if (usedSlugs.has(s)) return null; usedSlugs.add(s); return s; };
+  let NA = { urls: [], pages: {} };
+  try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords: readCityCoords(), shell, write: naWrite, SITE, OUT, today, km }); }
+  catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
   const slugByName = new Map(ents.map((x) => [nameKey(x.name), x.slug]));
   // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
   const coords = readCityCoords();
@@ -413,6 +421,7 @@ function main() {
       if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : MIN_THEME)) continue;
       tp.push({ T, sub, from, to });
     }
+    if (E.kind === "ville" && NA.pages[key]) tp.unshift({ T: { slug: "nouvel-an", label: "Nouvel An", external: true } });   // page faite par nouvel-an-pages.js
     const chips = (cur) => {
       const li = ["<li><a" + (cur === "" ? " class=\"on\"" : "") + " href=\"/" + OUT + "/" + slug + "/\">Tout</a></li>"].concat(tp.map((t) => "<li><a" + (cur === t.T.slug ? " class=\"on\"" : "") + " href=\"/" + OUT + "/" + slug + "/" + t.T.slug + "/\">" + esc(t.T.label) + "</a></li>"));
       return li.length > 1 ? "<ul class=\"chips\">\n" + li.join("\n") + "\n</ul>\n" : "";
@@ -443,6 +452,7 @@ function main() {
 
     // pages ciblées
     for (const { T, sub, from, to } of tp) {
+      if (T.external) continue;
       if (T.places) {
         const can = SITE + "/" + OUT + "/" + slug + "/a-voir/";
         const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>Que visiter à " + esc(name) + " ? Les lieux à ne pas manquer</h1>\n<p class=\"lead\">" + sub.length + " lieux à voir à " + esc(name) + " et autour : monuments, musées, patrimoine et sites remarquables.</p>\n" + chips("a-voir") + placesHtml(sub, MAX_PLACES) + (sub.wikidata ? "<p class=\"lead\">Sélection établie à partir de Wikidata (données libres) et de DATAtourisme.</p>\n" : "") +
@@ -614,12 +624,13 @@ function main() {
     title: "Sorties en France, ville par ville | Whazup",
     desc: "Concerts, expositions, spectacles, marchés et sorties gratuites dans " + ents.length + " villes et communes de France, mis à jour chaque jour.",
     canonical: SITE + "/" + OUT + "/",
-    body: "<h1>Sorties en France, ville par ville</h1>\n<p class=\"lead\">Choisis ta ville pour voir les sorties des prochains jours.</p>\n" + lis(V) +
+    body: "<h1>Sorties en France, ville par ville</h1>\n<p class=\"lead\">Choisis ta ville pour voir les sorties des prochains jours.</p>\n" +
+      (NA.urls.length ? "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Nouvel An : les soirées du 31 décembre, ville par ville</a></p>\n" : "") + lis(V) +
       (C.length ? "<h2>Autres communes</h2>\n" + lis(C) : "")
   }));
 
   // 6. plan du site
-  const all2 = [{ u: SITE + "/", p: "1.0" }, { u: SITE + "/" + OUT + "/", p: "0.8" }].concat(urls);
+  const all2 = [{ u: SITE + "/", p: "1.0" }, { u: SITE + "/" + OUT + "/", p: "0.8" }].concat(NA.urls, urls);
   const xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
     all2.map((x) => "  <url>\n    <loc>" + x.u + "</loc>\n    <lastmod>" + today + "</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>" + x.p + "</priority>\n  </url>").join("\n") + "\n</urlset>\n";
   fs.writeFileSync("sitemap.xml", xml);
