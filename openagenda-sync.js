@@ -499,6 +499,10 @@ function imageOf(ev) {
   try { for (const e of await fetchLocal(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Sorties locales : erreur", e.message); }
   try { for (const e of await fetchNice(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Nice : erreur", e.message); }
   out.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+  // « Divers » qui sont en fait des spectacles ou des concerts (d'après le lieu et quelques mots sûrs du titre) : voir openagenda-divers.js
+  { const { reclasseDivers } = require("./openagenda-divers.js"); let nS = 0, nM = 0;
+    for (const e of out) { const k = reclasseDivers(e); if (k) { e.scene = k[0]; e.category = k[1]; if (k[1] === "Musique") nM++; else nS++; } }
+    log("Divers reclassés :", nS, "en Spectacles,", nM, "en Musique"); }
   const by = {}, byCity = {};
   for (const e of out) { by[e.category] = (by[e.category] || 0) + 1; byCity[e.city] = (byCity[e.city] || 0) + 1; }
   log("Résultat :", out.length, "événements — par catégorie :", JSON.stringify(by));
