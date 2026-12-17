@@ -1,0 +1,197 @@
+{
+ "_lisez_moi": "Salles que Ticketmaster place mal (vérifié le 17/12/2026). « tm » = position donnée par Ticketmaster ; la correction ne s applique que si Ticketmaster donne encore cette position (à moins de 300 m) et le même nom de salle. Utilisé par ticketmaster-sync.js. Pour ajouter une salle : la vérifier par une source indépendante (Wikidata, ou deux autres robots d accord).",
+ "salles": [
+  {
+   "nom": "ZENITH NANTES METROPOLE",
+   "ville": "nantes",
+   "tm": [
+    47.214406,
+    -1.638863
+   ],
+   "lat": 47.23041,
+   "lng": -1.630411,
+   "ecart_m": 1891,
+   "preuve": "Wikidata « Zénith de Nantes Métropole » à 295 m de la position corrigée, à 1780 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "LE TRANSBORDEUR",
+   "ville": "lyon",
+   "tm": [
+    45.778753,
+    4.859536
+   ],
+   "lat": 45.783898,
+   "lng": 4.860448,
+   "ecart_m": 577,
+   "preuve": "Wikidata « Le Transbordeur » à 30 m de la position corrigée, à 580 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "VENDESPACE",
+   "ville": "laroche",
+   "tm": [
+    46.719921,
+    -1.459216
+   ],
+   "lat": 46.711954,
+   "lng": -1.436721,
+   "ecart_m": 1930,
+   "preuve": "Wikidata « Vendéspace » à 263 m de la position corrigée, à 2191 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "LE PONANT",
+   "ville": "rennes",
+   "tm": [
+    48.146276,
+    -1.770544
+   ],
+   "lat": 48.142487,
+   "lng": -1.769827,
+   "ecart_m": 425,
+   "preuve": "Wikidata « Le Ponant » à 36 m de la position corrigée, à 393 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "ESPACE AVEL-VOR",
+   "ville": "brest",
+   "tm": [
+    48.372816,
+    -4.350713
+   ],
+   "lat": 48.371964,
+   "lng": -4.366128,
+   "ecart_m": 1143,
+   "preuve": "Wikidata « Espace Avel Vor » à 352 m de la position corrigée, à 829 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "ZENITH D'AUVERGNE",
+   "ville": "clermont",
+   "tm": [
+    45.742359,
+    3.196579
+   ],
+   "lat": 45.740343,
+   "lng": 3.15366,
+   "ecart_m": 3338,
+   "preuve": "Wikidata « Zénith d'Auvergne » à 167 m de la position corrigée, à 3321 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "AXONE",
+   "ville": "belfort",
+   "tm": [
+    47.511885,
+    6.799725
+   ],
+   "lat": 47.493734,
+   "lng": 6.817142,
+   "ecart_m": 2405,
+   "preuve": "Wikidata « Axone » à 262 m de la position corrigée, à 2607 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "BREST ARENA",
+   "ville": "brest",
+   "tm": [
+    48.385922,
+    -4.533007
+   ],
+   "lat": 48.38705,
+   "lng": -4.52061,
+   "ecart_m": 924,
+   "preuve": "Wikidata « Brest Arena » à 60 m de la position corrigée, à 983 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "Antipode",
+   "ville": "rennes",
+   "tm": [
+    48.1007,
+    -1.708849
+   ],
+   "lat": 48.098481,
+   "lng": -1.704551,
+   "ecart_m": 403,
+   "preuve": "Wikidata « L'Antipode » à 23 m de la position corrigée, à 415 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "AGEN AGORA",
+   "ville": "agen",
+   "tm": [
+    44.201505,
+    0.612107
+   ],
+   "lat": 44.181936,
+   "lng": 0.617333,
+   "ecart_m": 2216,
+   "preuve": "6 sorties OpenAgenda au même endroit, confirmé par DATAtourisme (Sarah Schwab à l Agora, à 340 m) ; salle absente de Wikidata"
+  },
+  {
+   "nom": "SUD DE FRANCE ARENA",
+   "ville": "montpellier",
+   "tm": [
+    43.608181,
+    3.879438
+   ],
+   "lat": 43.57224,
+   "lng": 3.952138,
+   "ecart_m": 7089,
+   "preuve": "Wikidata « Sud de France Arena » à 126 m de la position corrigée, à 6995 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "PALAIS BEAUMONT",
+   "ville": "pau",
+   "tm": [
+    43.293289,
+    -0.352233
+   ],
+   "lat": 43.295694,
+   "lng": -0.360126,
+   "ecart_m": 693,
+   "preuve": "Wikidata « Palais Beaumont » à 207 m de la position corrigée, à 809 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "EGLISE ST AMANS",
+   "ville": "rodez",
+   "tm": [
+    44.356291,
+    2.578607
+   ],
+   "lat": 44.347959,
+   "lng": 2.574721,
+   "ecart_m": 977,
+   "preuve": "Wikidata « église Saint-Amans de Rodez » à 13 m de la position corrigée, à 969 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "LES ATLANTES",
+   "ville": "laroche",
+   "tm": [
+    46.496178,
+    -1.771267
+   ],
+   "lat": 46.493802,
+   "lng": -1.792365,
+   "ecart_m": 1636,
+   "preuve": "Wikidata « Centre de Congrès Les Atlantes » à 89 m de la position corrigée, à 1605 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "GLAZ ARENA",
+   "ville": "rennes",
+   "tm": [
+    48.118272,
+    -1.605768
+   ],
+   "lat": 48.11303,
+   "lng": -1.598386,
+   "ecart_m": 800,
+   "preuve": "Wikidata « Glaz Arena » à 225 m de la position corrigée, à 941 m de celle de Ticketmaster"
+  },
+  {
+   "nom": "AMPHITEA",
+   "ville": "angers",
+   "tm": [
+    47.489269,
+    -0.508534
+   ],
+   "lat": 47.498054,
+   "lng": -0.495922,
+   "ecart_m": 1361,
+   "preuve": "Wikidata « Amphitéa » à 133 m de la position corrigée, à 1426 m de celle de Ticketmaster"
+  }
+ ]
+}
