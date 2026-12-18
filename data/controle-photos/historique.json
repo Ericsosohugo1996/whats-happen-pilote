@@ -63,5 +63,18 @@
   },
   "nbAlertes": 0,
   "photosCassees": 0
+ },
+ {
+  "date": "2026-12-18",
+  "total": {
+   "lieux": 14526,
+   "vraiePhoto": 3925,
+   "vraiePhotoVerifiee": 871,
+   "vraiePhotoOrigine": 3054,
+   "dessin": 10601,
+   "sansVisuel": 0
+  },
+  "nbAlertes": 0,
+  "photosCassees": 0
  }
 ]
