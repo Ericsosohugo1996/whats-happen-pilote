@@ -3049,12 +3049,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/nimes/expos/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/nimes/spectacles/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
@@ -4801,6 +4795,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/toulon/gratuit/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/toulon/a-voir/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
@@ -5135,6 +5135,12 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/nanterre/noel/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/nanterre/soirees/</loc>
@@ -6991,30 +6997,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/villeneuve-d-ascq/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/villeneuve-d-ascq/expos/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/villeneuve-d-ascq/gratuit/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/villeneuve-d-ascq/ce-week-end/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/kaysersberg-vignoble/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
@@ -7057,6 +7039,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/villeneuve-d-ascq/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/villeneuve-d-ascq/expos/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/villeneuve-d-ascq/gratuit/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/villeneuve-d-ascq/ce-week-end/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/courseulles-sur-mer/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
@@ -7082,6 +7088,36 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/saint-dizier/ce-week-end/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/pantin/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/pantin/soirees/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/pantin/concerts/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/pantin/gratuit/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/pantin/ce-week-end/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7141,25 +7177,25 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cugnaux/</loc>
+    <loc>https://whazup.fr/sorties/boulogne-billancourt/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cugnaux/spectacles/</loc>
+    <loc>https://whazup.fr/sorties/boulogne-billancourt/soirees/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cugnaux/gratuit/</loc>
+    <loc>https://whazup.fr/sorties/boulogne-billancourt/marches/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cugnaux/ce-week-end/</loc>
+    <loc>https://whazup.fr/sorties/boulogne-billancourt/ce-week-end/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7195,55 +7231,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/pantin/</loc>
+    <loc>https://whazup.fr/sorties/cugnaux/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/pantin/soirees/</loc>
+    <loc>https://whazup.fr/sorties/cugnaux/spectacles/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/pantin/concerts/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/pantin/gratuit/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/pantin/ce-week-end/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/boulogne-billancourt/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/boulogne-billancourt/soirees/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/boulogne-billancourt/marches/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/boulogne-billancourt/ce-week-end/</loc>
+    <loc>https://whazup.fr/sorties/cugnaux/ce-week-end/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7777,12 +7777,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/quimperle/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/pornichet/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
@@ -7951,6 +7945,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/quimperle/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/prefailles/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
@@ -8039,12 +8039,6 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/batz-sur-mer/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/narbonne/</loc>
