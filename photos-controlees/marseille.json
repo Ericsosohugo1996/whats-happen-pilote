@@ -1,8 +1,8 @@
 {
  "ville": "marseille",
  "_note": "photos déjà contrôlées à l oeil avec Eric (planches des 13-14/12/2026)",
- "maj": "2026-12-17",
- "nombre": 175,
+ "maj": "2026-12-18",
+ "nombre": 181,
  "valide": {
   "ess-wd-Q42727222": "La plage des catalans, Marseille - panoramio (2).jpg",
   "ess-wd-Q110956599": "Corniche anse Maldormé (14655677730).jpg",
@@ -178,6 +178,12 @@
   "dt-place-f12a1547-f0b2-3df7-ac78-81b013d12776": "datatourisme:f12a1547-f0b2-3df7-ac78-81b013d12776",
   "dt-place-dce7484d-52ca-3fda-9192-ffb78d8d1785": "Côte Bleue - 01.jpg",
   "dt-place-6254aad9-cbbc-3273-83c8-5a34b57add55": "datatourisme:6254aad9-cbbc-3273-83c8-5a34b57add55",
-  "dt-place-ac7fa9e2-d9c0-3ad1-bdbe-0252d1abfd8b": "datatourisme:ac7fa9e2-d9c0-3ad1-bdbe-0252d1abfd8b"
+  "dt-place-ac7fa9e2-d9c0-3ad1-bdbe-0252d1abfd8b": "datatourisme:ac7fa9e2-d9c0-3ad1-bdbe-0252d1abfd8b",
+  "dt-place-a7584bf7-55ef-3eaf-8821-5c6f33d46196": "datatourisme:a7584bf7-55ef-3eaf-8821-5c6f33d46196",
+  "dt-place-42e718da-2fd7-33be-a1f5-5d35f5c0b9da": "datatourisme:42e718da-2fd7-33be-a1f5-5d35f5c0b9da",
+  "dt-place-82f0484a-2d90-3e2b-a36f-ae3bea94b6a1": "datatourisme:82f0484a-2d90-3e2b-a36f-ae3bea94b6a1",
+  "dt-place-9f48569e-b378-354f-a922-afedaedfd9da": "datatourisme:9f48569e-b378-354f-a922-afedaedfd9da",
+  "dt-place-6f86c7ac-28c2-3b1e-9f8b-65e5d84d64d2": "datatourisme:6f86c7ac-28c2-3b1e-9f8b-65e5d84d64d2",
+  "dt-place-c08e82dc-2320-39ee-9b38-d2f0cc4523c6": "datatourisme:c08e82dc-2320-39ee-9b38-d2f0cc4523c6"
  }
 }
