@@ -1,5 +1,5 @@
 Villes lues dans app.js : 139
-Appels : 476 — erreurs : 0 — événements distincts : 7734
-Résultat : {"annule":30,"horsCategorie":1883,"ok":5345} — salles mal placées corrigées (ticketmaster-salles.json) : 166
-Par catégorie : {"Spectacles":4016,"Musique":1215,"Soirée":65,"Sport":49}
-Villes couvertes : 119 — top : [["paris",830],["bordeaux",403],["nantes",355],["lyon",328],["lille",308],["toulouse",264],["melun",181],["marseille",162]]
+Appels : 476 — erreurs : 0 — événements distincts : 7644
+Résultat : {"annule":30,"horsCategorie":1845,"ok":5253} — salles mal placées corrigées (ticketmaster-salles.json) : 163
+Par catégorie : {"Spectacles":3947,"Musique":1192,"Soirée":64,"Sport":50}
+Villes couvertes : 119 — top : [["paris",812],["bordeaux",394],["nantes",347],["lyon",322],["lille",303],["toulouse",261],["melun",178],["marseille",159]]
