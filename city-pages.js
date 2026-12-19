@@ -153,6 +153,13 @@ function itemsHtml(ev, today, max) {
   if (curDay) html += "</ul>\n";
   return html;
 }
+// statut de l'événement pour Google : « annulé » ou « reporté » seulement si le titre le dit, sinon « prévu »
+function statusOf(e) {
+  const t = String((e && e.title) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\bannule(e|s|es)?\b|\bcancel(l)?ed\b/.test(t)) return "https://schema.org/EventCancelled";
+  if (/\breporte(e|s|es)?\b|\bpostponed\b/.test(t)) return "https://schema.org/EventPostponed";
+  return "https://schema.org/EventScheduled";
+}
 function ldList(name, ev, label) {
   return {
     "@context": "https://schema.org", "@type": "ItemList", name: label + " " + name,
@@ -161,7 +168,7 @@ function ldList(name, ev, label) {
       item: {
         "@type": "Event", name: String(e.title).slice(0, 110),
         startDate: e.date + (e.time ? "T" + e.time : ""),
-        eventStatus: "https://schema.org/EventScheduled",
+        eventStatus: statusOf(e),
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: String(e.place || name).split(",")[0].slice(0, 80), address: String(e.place || name).slice(0, 160) }
       }
@@ -189,9 +196,11 @@ function offerOf(e) {
   if (/^(gratuit(?! sous)|entr[ée]e libre|acc[èe]s libre)/i.test(p)) return { "@type": "Offer", price: "0", priceCurrency: "EUR", ...url };
   let m = p.match(/^(?:payant\s*·\s*)?(?:d[èe]s|[àa] partir de)\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)/i);
   if (m) return { "@type": "AggregateOffer", lowPrice: num(m[1]), priceCurrency: "EUR", ...url };
-  m = p.match(/^(?:payant\s*·\s*)?de\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)?\s*à\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
-  if (m && Number(num(m[1])) > 0) return { "@type": "AggregateOffer", lowPrice: num(m[1]), highPrice: num(m[2]), priceCurrency: "EUR", ...url };
-  m = p.match(/^(?:payant\s*·\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
+  // fourchette écrite en toutes lettres : « De 20 à 35 € », « Tarif : 20 € - 35 € », « 20 € à 35 € » → lowPrice et highPrice
+  // (highPrice n'est mis que si un prix maximum est écrit ; « Dès 20 € » n'en a pas, on n'invente rien)
+  m = p.match(/^(?:payant\s*·\s*)?(?:tarifs?\s*:?\s*)?(?:de\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)?\s*(?:à|-|–)\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
+  if (m && /€|euro/i.test(p) && Number(num(m[1])) > 0 && Number(num(m[2])) > Number(num(m[1]))) return { "@type": "AggregateOffer", lowPrice: num(m[1]), highPrice: num(m[2]), priceCurrency: "EUR", ...url };
+  m = p.match(/^(?:payant\s*·\s*)?(?:tarifs?\s*:?\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
   if (m) return { "@type": "Offer", price: num(m[1]), priceCurrency: "EUR", ...url };
   return null;
 }
@@ -199,7 +208,7 @@ function ldEventRich(e, name) {
   const o = {
     "@type": "Event", name: String(e.title).slice(0, 110),
     startDate: e.date + (e.time ? "T" + e.time : ""),
-    eventStatus: "https://schema.org/EventScheduled",
+    eventStatus: statusOf(e),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: { "@type": "Place", name: String(e.place || name).split(",")[0].slice(0, 80), address: String(e.place || name).slice(0, 160) }
   };
@@ -637,4 +646,4 @@ function main() {
   console.log("pages villes :", V.length, "· communes :", C.length, "· pages principales :", nMain, "· pages ciblées :", nTheme, "· total URLs :", all2.length);
 }
 if (require.main === module) main();
-else module.exports = { FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };
+else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };

@@ -122,6 +122,13 @@ function listHtml(list, n, name) {
   return html + "</ul>\n";
 }
 
+// statut de l'événement pour Google : « annulé » ou « reporté » seulement si le titre le dit, sinon « prévu »
+function statusOf(e) {
+  const t = String((e && e.title) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\bannule(e|s|es)?\b|\bcancel(l)?ed\b/.test(t)) return "https://schema.org/EventCancelled";
+  if (/\breporte(e|s|es)?\b|\bpostponed\b/.test(t)) return "https://schema.org/EventPostponed";
+  return "https://schema.org/EventScheduled";
+}
 function ld(name, list, n, canonical) {
   return {
     "@context": "https://schema.org", "@type": "ItemList", name: "Soirées du Nouvel An " + prep(name), url: canonical,
@@ -131,6 +138,7 @@ function ld(name, list, n, canonical) {
       item: {
         "@type": "Event", name: String(e.title).slice(0, 110),
         startDate: e.date + (e.time ? "T" + e.time : ""),
+        eventStatus: statusOf(e),
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: placeOf(e) || name, address: String(e.place || name).slice(0, 160) }
       }
