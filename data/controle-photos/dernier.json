@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
- "date": "2026-12-19",
- "genere": "2026-12-19T10:49:28.046Z",
+ "date": "2026-12-20",
+ "genere": "2026-12-20T10:52:27.790Z",
  "ok": true,
  "total": {
-  "lieux": 14532,
-  "vraiePhoto": 4079,
-  "vraiePhotoVerifiee": 1055,
-  "vraiePhotoOrigine": 3024,
-  "dessin": 10453,
+  "lieux": 14485,
+  "vraiePhoto": 4144,
+  "vraiePhotoVerifiee": 1153,
+  "vraiePhotoOrigine": 2991,
+  "dessin": 10341,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -46,17 +46,17 @@
   "aix": {
    "nom": "Aix-en-Provence",
    "lieux": 254,
-   "aControler": 53,
-   "vraiePhoto": 156,
-   "vraiePhotoVerifiee": 152,
+   "aControler": 50,
+   "vraiePhoto": 159,
+   "vraiePhotoVerifiee": 155,
    "vraiePhotoOrigine": 4,
-   "dessin": 98,
+   "dessin": 95,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 237,
-     "vraiePhoto": 149,
-     "dessin": 88
+     "vraiePhoto": 152,
+     "dessin": 85
     },
     "Nature, parcs et points de vue": {
      "lieux": 10,
@@ -478,22 +478,22 @@
   "avignon": {
    "nom": "Avignon",
    "lieux": 271,
-   "aControler": 32,
-   "vraiePhoto": 139,
-   "vraiePhotoVerifiee": 126,
+   "aControler": 30,
+   "vraiePhoto": 141,
+   "vraiePhotoVerifiee": 128,
    "vraiePhotoOrigine": 13,
-   "dessin": 132,
+   "dessin": 130,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 240,
-     "vraiePhoto": 126,
-     "dessin": 114
+     "vraiePhoto": 127,
+     "dessin": 113
     },
     "Nature, parcs et points de vue": {
      "lieux": 20,
-     "vraiePhoto": 7,
-     "dessin": 13
+     "vraiePhoto": 8,
+     "dessin": 12
     },
     "Places et lieux emblématiques": {
      "lieux": 11,
@@ -563,18 +563,18 @@
   },
   "bastia": {
    "nom": "Bastia",
-   "lieux": 72,
+   "lieux": 73,
    "aControler": 46,
    "vraiePhoto": 0,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 0,
-   "dessin": 72,
+   "dessin": 73,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 65,
+     "lieux": 66,
      "vraiePhoto": 0,
-     "dessin": 65
+     "dessin": 66
     },
     "Places et lieux emblématiques": {
      "lieux": 4,
@@ -802,27 +802,27 @@
   "bordeaux": {
    "nom": "Bordeaux",
    "lieux": 224,
-   "aControler": 188,
-   "vraiePhoto": 72,
-   "vraiePhotoVerifiee": 0,
-   "vraiePhotoOrigine": 72,
-   "dessin": 152,
+   "aControler": 141,
+   "vraiePhoto": 95,
+   "vraiePhotoVerifiee": 47,
+   "vraiePhotoOrigine": 48,
+   "dessin": 129,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 193,
-     "vraiePhoto": 70,
-     "dessin": 123
+     "vraiePhoto": 79,
+     "dessin": 114
     },
     "Nature, parcs et points de vue": {
      "lieux": 9,
-     "vraiePhoto": 1,
-     "dessin": 8
+     "vraiePhoto": 3,
+     "dessin": 6
     },
     "Places et lieux emblématiques": {
      "lieux": 22,
-     "vraiePhoto": 1,
-     "dessin": 21
+     "vraiePhoto": 13,
+     "dessin": 9
     }
    }
   },
@@ -3345,18 +3345,18 @@
   },
   "stdenisreunion": {
    "nom": "Saint-Denis (La Réunion)",
-   "lieux": 28,
+   "lieux": 70,
    "aControler": 13,
    "vraiePhoto": 3,
    "vraiePhotoVerifiee": 0,
    "vraiePhotoOrigine": 3,
-   "dessin": 25,
+   "dessin": 67,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 16,
+     "lieux": 58,
      "vraiePhoto": 3,
-     "dessin": 13
+     "dessin": 55
     },
     "Places et lieux emblématiques": {
      "lieux": 3,
@@ -3566,28 +3566,28 @@
   },
   "toulouse": {
    "nom": "Toulouse",
-   "lieux": 289,
-   "aControler": 157,
-   "vraiePhoto": 86,
-   "vraiePhotoVerifiee": 71,
-   "vraiePhotoOrigine": 15,
-   "dessin": 203,
+   "lieux": 199,
+   "aControler": 43,
+   "vraiePhoto": 123,
+   "vraiePhotoVerifiee": 117,
+   "vraiePhotoOrigine": 6,
+   "dessin": 76,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 182,
-     "vraiePhoto": 43,
-     "dessin": 139
+     "lieux": 101,
+     "vraiePhoto": 62,
+     "dessin": 39
     },
     "Nature, parcs et points de vue": {
-     "lieux": 11,
+     "lieux": 8,
      "vraiePhoto": 5,
-     "dessin": 6
+     "dessin": 3
     },
     "Places et lieux emblématiques": {
-     "lieux": 96,
-     "vraiePhoto": 38,
-     "dessin": 58
+     "lieux": 90,
+     "vraiePhoto": 56,
+     "dessin": 34
     }
    }
   },

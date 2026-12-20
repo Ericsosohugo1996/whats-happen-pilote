@@ -1,22 +1,22 @@
-Contrôle des photos des lieux touristiques — 2026-12-19
+Contrôle des photos des lieux touristiques — 2026-12-20
 
-TOTAL : 14532 lieux · vraie photo 4079 (28 %, dont 1055 vérifiées par le robot) · dessin 10453 · sans visuel 0
+TOTAL : 14485 lieux · vraie photo 4144 (29 %, dont 1153 vérifiées par le robot) · dessin 10341 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
 Par ville (vraie photo / dessin / sans visuel) :
   Paris : 476 / 101 / 0  (sur 577, 82 % avec vraie photo)
   Marseille : 194 / 146 / 0  (sur 340, 57 % avec vraie photo)
-  Toulouse : 86 / 203 / 0  (sur 289, 30 % avec vraie photo)
-  Avignon : 139 / 132 / 0  (sur 271, 51 % avec vraie photo)
-  Aix-en-Provence : 156 / 98 / 0  (sur 254, 61 % avec vraie photo)
+  Avignon : 141 / 130 / 0  (sur 271, 52 % avec vraie photo)
+  Aix-en-Provence : 159 / 95 / 0  (sur 254, 63 % avec vraie photo)
   Colmar : 92 / 148 / 0  (sur 240, 38 % avec vraie photo)
   Lyon : 52 / 188 / 0  (sur 240, 22 % avec vraie photo)
   Mâcon : 72 / 168 / 0  (sur 240, 30 % avec vraie photo)
-  Bordeaux : 72 / 152 / 0  (sur 224, 32 % avec vraie photo)
+  Bordeaux : 95 / 129 / 0  (sur 224, 42 % avec vraie photo)
   Grenoble : 48 / 175 / 0  (sur 223, 22 % avec vraie photo)
   Strasbourg : 59 / 161 / 0  (sur 220, 27 % avec vraie photo)
   Caen : 64 / 139 / 0  (sur 203, 32 % avec vraie photo)
+  Toulouse : 123 / 76 / 0  (sur 199, 62 % avec vraie photo)
   Nanterre : 65 / 124 / 0  (sur 189, 34 % avec vraie photo)
   Nantes : 22 / 165 / 0  (sur 187, 12 % avec vraie photo)
   Boulogne-sur-Mer : 23 / 160 / 0  (sur 183, 13 % avec vraie photo)
@@ -86,11 +86,12 @@ Par ville (vraie photo / dessin / sans visuel) :
   Poitiers : 28 / 50 / 0  (sur 78, 36 % avec vraie photo)
   Saint-Tropez : 2 / 75 / 0  (sur 77, 3 % avec vraie photo)
   Le Puy-en-Velay : 26 / 50 / 0  (sur 76, 34 % avec vraie photo)
-  Bastia : 0 / 72 / 0  (sur 72, 0 % avec vraie photo)
+  Bastia : 0 / 73 / 0  (sur 73, 0 % avec vraie photo)
   Nîmes : 19 / 53 / 0  (sur 72, 26 % avec vraie photo)
   Blois : 18 / 53 / 0  (sur 71, 25 % avec vraie photo)
   Mende : 22 / 49 / 0  (sur 71, 31 % avec vraie photo)
   Sète : 23 / 47 / 0  (sur 70, 33 % avec vraie photo)
+  Saint-Denis (La Réunion) : 3 / 67 / 0  (sur 70, 4 % avec vraie photo)
   Basse-Terre : 3 / 65 / 0  (sur 68, 4 % avec vraie photo)
   Roanne : 10 / 58 / 0  (sur 68, 15 % avec vraie photo)
   Périgueux : 17 / 50 / 0  (sur 67, 25 % avec vraie photo)
@@ -138,7 +139,6 @@ Par ville (vraie photo / dessin / sans visuel) :
   Auch : 7 / 25 / 0  (sur 32, 22 % avec vraie photo)
   Dunkerque : 10 / 21 / 0  (sur 31, 32 % avec vraie photo)
   Fort-de-France : 4 / 26 / 0  (sur 30, 13 % avec vraie photo)
-  Saint-Denis (La Réunion) : 3 / 25 / 0  (sur 28, 11 % avec vraie photo)
   Digne-les-Bains : 3 / 24 / 0  (sur 27, 11 % avec vraie photo)
   Gap : 4 / 21 / 0  (sur 25, 16 % avec vraie photo)
   Évreux : 4 / 19 / 0  (sur 23, 17 % avec vraie photo)
