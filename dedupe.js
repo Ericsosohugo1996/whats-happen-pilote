@@ -6,6 +6,7 @@
 // celui qui a le plus d'informations (heure, photo, lien de billetterie).
 // Les noms de ville et de salle ne comptent pas comme mots communs (pour ne pas confondre deux sorties du même lieu).
 // Les données des robots ne sont pas modifiées : le tri est fait dans le navigateur.
+// Déc. 2026 (2) : aussi les vrais doublons d'un MÊME robot (même jour, même heure, même lieu, même titre).
 // Pour annuler : retirer la ligne dedupe.js dans index.html.
 (function () {
   "use strict";
@@ -17,8 +18,20 @@
   function placeWords(e){var o={};fold(String(e.place||"")+" "+String(e.city||"")).replace(/[^a-z0-9]+/g," ").split(" ").forEach(function(w){if(w.length>2)o[w]=1;});return o;}
   function hav(a,b,c,d){var R=6371,r=Math.PI/180,x=Math.pow(Math.sin((c-a)*r/2),2)+Math.cos(a*r)*Math.cos(c*r)*Math.pow(Math.sin((d-b)*r/2),2);return 2*R*Math.asin(Math.sqrt(x));}
   function same(a,b){
-    if(a.id===b.id||a.date!==b.date||String(a.source)===String(b.source))return false; // deux robots différents seulement
+    if(a.id===b.id||a.date!==b.date)return false;
     var ta=(a.time||"").slice(0,5),tb=(b.time||"").slice(0,5);if(ta&&tb&&ta!==tb)return false;
+    // déc. 2026 : même robot → seulement si même heure (connue des deux côtés), lieu à moins de 400 m, et même titre :
+    // le titre court se retrouve EN ENTIER dans le long (accents, espaces et ponctuation ignorés ; chiffres gardés).
+    // Ex. « Harry Potter et le Prince de Sang-Mele » / « … de Sang-Mêlé en Ciné-concert », Arkéa Arena, 29/12 à 20 h (OpenAgenda deux fois).
+    // Mais « Mémoires rochelaises #1 » ≠ « #2 », « Puzzle (6-9 ans) » ≠ « Puzzle (+ de 10 ans) ».
+    var oneSrc=String(a.source)===String(b.source);
+    if(oneSrc){
+      if(!ta||ta!==tb)return false;
+      if(!(+a.lat)||!(+b.lat)||hav(+a.lat,+a.lng,+b.lat,+b.lng)>0.4)return false;
+      var na=fold(a.title).replace(/[^a-z0-9]+/g,""),nb=fold(b.title).replace(/[^a-z0-9]+/g,"");
+      var sh=na.length<=nb.length?na:nb,lg=sh===na?nb:na;
+      return sh.length>=8&&lg.indexOf(sh)>=0;
+    }
     if(!(+a.lat)||!(+b.lat)||hav(+a.lat,+a.lng,+b.lat,+b.lng)>0.4)return false;
     // les mots du lieu (nom de la ville, de la salle) ne comptent pas : « Marché de Saint-Denis » ≠ « Apéro — Saint-Denis »
     var A=a.__tk||(a.__tk=toks(a.title,placeWords(a))),B=b.__tk||(b.__tk=toks(b.title,placeWords(b)));
