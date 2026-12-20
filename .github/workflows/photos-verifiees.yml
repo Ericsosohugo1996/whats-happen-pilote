@@ -24,7 +24,7 @@ on:
       plafond:
         description: "Nombre maximum de passages par jour (UTC) pour l'enchaînement automatique"
         required: false
-        default: "24"
+        default: "48"
       budget:
         description: "Minutes de travail par passage (45 conseillé)"
         required: false
@@ -44,7 +44,8 @@ on:
   #   · une seule exécution à la fois (concurrency ci-dessous ; pas de relance si un autre passage attend déjà) ;
   #   · arrêt automatique quand toutes les villes du tour sont terminées (_etat.json) : plus rien ne repart,
   #     ni relance ni horaire, jusqu'à un lancement à la main avec « nouveau_tour = oui » ;
-  #   · plafond de passages par jour (24 par défaut, comptés sur la journée UTC) ;
+  #   · plafond de passages par jour (48 par défaut depuis le 15 déc. 2026, avant 24 ; comptés sur la journée UTC).
+  #     Les passages lancés avant ce changement transmettent « 24 » à leur relance : 24 est lu comme 48 ;
   #   · arrêt d'urgence : variable du dépôt ROBOT_PHOTOS_CHAINE = non (Settings → Secrets and variables → Actions
   #     → Variables), ou annuler le passage en cours dans l'onglet Actions ;
   #   · l'horaire ci-dessous reste en secours : il relance la chaîne si elle s'est arrêtée.
@@ -89,7 +90,7 @@ jobs:
           PAUSE_S: "120"
           ESSAI: ${{ inputs.essai }}
           NOUVEAU_TOUR: ${{ inputs.nouveau_tour }}
-          PLAFOND: ${{ inputs.plafond || '24' }}
+          PLAFOND: ${{ (!inputs.plafond || inputs.plafond == '24') && '48' || inputs.plafond }}
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "whazup-bot"
@@ -143,7 +144,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           R: ${{ github.repository }}
           REF: ${{ github.ref_name }}
-          PLAFOND: ${{ inputs.plafond || '24' }}
+          PLAFOND: ${{ (!inputs.plafond || inputs.plafond == '24') && '48' || inputs.plafond }}
           BUDGET: ${{ inputs.budget || '45' }}
           ESSAI: ${{ inputs.essai }}
           TOUR_FINI: ${{ steps.passage.outputs.tour_fini }}

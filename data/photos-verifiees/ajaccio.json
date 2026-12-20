@@ -1,7 +1,7 @@
 {
  "_v": 2,
  "ville": "Ajaccio",
- "maj": "2026-12-14",
+ "maj": "2026-12-15",
  "items": {
   "ess-wd-Q49322819": {
    "file": "Ajaccio Citadelle et plage Saint-François.jpg",
@@ -497,5 +497,6 @@
   }
  },
  "essais": {},
- "reessaye": ""
+ "reessaye": "",
+ "prioVu": {}
 }

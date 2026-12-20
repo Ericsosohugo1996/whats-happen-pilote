@@ -37,7 +37,9 @@
     return "Divers";
   }
 
-  var GONE = /\bannule(e|s|es)?\b|\bcancel(led|ed|ada|ado)?\b|\breporte(e|s|es)?\b|date reportee/;
+  // déc. 2026 : aussi « [REPORT] », « … – Report » (en fin de titre ou suivi d'une ponctuation) et « temporairement suspendu(es) ».
+  // « reportage », « Temps suspendu », « Poème suspendu » ne sont PAS concernés.
+  var GONE = /\bannule(e|s|es)?\b|\bcancel(led|ed|ada|ado)?\b|\breporte(e|s|es)?\b|date reportee|\[\s*report(e|ee|s|es)?\s*\]|\s[-\u2013\u2014]\s*report(e|ee|s|es)?\s*($|[.!:;,)\]])|temporairement suspendu(e|s|es)?\b/;
   function gone(ev) {
     if (!ev || ev.isPlace) return false;
     if (ev.__wzGone === undefined) { try { ev.__wzGone = GONE.test(fold(ev.title)); } catch (e) { ev.__wzGone = false; } }

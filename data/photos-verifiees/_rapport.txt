@@ -1,258 +1,42 @@
-Photos vérifiées des lieux touristiques — 2026-12-14 21:24 UTC
-Ce passage : 168 avec vraie photo / 72 sans (sur 240)
+Photos vérifiées des lieux touristiques — 2026-12-16 03:54 UTC
+Ce passage : 7 avec vraie photo / 15 sans (sur 22)
 
-Mâcon : 168 lieux touristiques avec vraie photo / 72 sans (sur 240)
-   · Nature, parcs et points de vue : 6 avec vraie photo / 4 sans
-   · Places et lieux emblématiques : 29 avec vraie photo / 12 sans
-   · Monuments et musées : 133 avec vraie photo / 56 sans
-   ✓ lac de Cormoranche-sur-Saône  [Nature, parcs et points de vue]  ← Catégorie Commons « Lac de Cormoranche-sur-Saône »
-   ✓ place de la Barre  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096164 → image
-   ✓ square de la Paix  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096246 → image
-   ✓ place Lamartine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106794 → image
-   ✓ place Émile-Violet  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106677 → image
-   ✓ place de la Baille  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096158 → image
-   ✓ place Saint-Louis  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106668 → image
-   ✓ place des Cordeliers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106671 → image
-   ✓ place Saint-Pierre  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Pierre (Mâcon) »
-   ✓ place aux Herbes  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096222 → image
-   ✓ place Carnot  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096171 → image
-   ✓ place Saint-Vincent  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106667 → image
-   ✓ place des Carmélites  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106672 → image
-   ✓ place Poissonnière  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106676 → image
-   ✓ place Gérard Genevès  [Places et lieux emblématiques]  ← Catégorie Commons « Place Gérard-Genevès (Mâcon) »
-   ✓ place de la Préfecture  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106674 → image
-   ✓ place Saint-Étienne  [Places et lieux emblématiques]  ← Catégorie Commons « Place Saint-Étienne (Mâcon) »
-   ✓ place Saint-Antoine  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096257 → image
-   ✓ place Gardon  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096210 → image
-   ✗ place du Roule  [Places et lieux emblématiques]
-   ✗ place de la République  [Places et lieux emblématiques]
-   ✗ place de l'Église  [Places et lieux emblématiques]
-   ✗ place de la Gare  [Places et lieux emblématiques]
-   ✗ place Jean-Moulin  [Places et lieux emblématiques]
-   ✗ place Jules Goyon  [Places et lieux emblématiques]
-   ✗ place Camille-Pissarro  [Places et lieux emblématiques]
-   ✗ place des Terreaux  [Places et lieux emblématiques]
-   ✓ place Saint-Clément  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106669 → image
-   ✗ place Mommessin  [Places et lieux emblématiques]
-   ✗ place du Souvenir et de la Paix  [Places et lieux emblématiques]
-   ✗ place de l'Abbé Antoine Ferret  [Places et lieux emblématiques]
-   ✓ place de la Déclaration des Droits de l'Homme et du Citoyen  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q65096175 → image
-   ✓ place Robert Schuman  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q138580191 → image
-   ✓ place Albert-Desnoyers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106679 → image
-   ✗ place de l'Europe  [Places et lieux emblématiques]
-   ✓ place des Marronniers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110310733 → image
-   ✓ place du Souvenir Français  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q120758349 → image
-   ✓ place de la Déserte  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110310731 → image
-   ✓ place des Acacias  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106673 → image
-   ✓ place des Cerisiers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q110310732 → image
-   ✓ place des Tulipiers  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106670 → image
-   ✓ place Salvador-Allende  [Places et lieux emblématiques]  ← OpenStreetMap → Wikidata Q105106665 → image
-   ✓ parc de l'Abîme  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q65096152 → image
-   ✓ parc du Château de Pont-de-Veyle  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Parc du château de Pont-de-Veyle » → photo principale
-   ✓ promenade de l'Éperon  [Nature, parcs et points de vue]  ← OpenStreetMap → Wikidata Q72693453 → image
-   ✗ jardin Reponnet  [Nature, parcs et points de vue]
-   ✗ pont François-Mitterrand  [Monuments et musées]
-   ✓ pont des Laboureurs  [Monuments et musées]  ← Wikipédia (fr) « Pont des Laboureurs » → photo principale
-   ✗ pont Pivotant  [Monuments et musées]
-   ✗ pont du Petit-Déchargeur  [Monuments et musées]
-   ✓ pont Américain  [Monuments et musées]  ← Catégorie Commons « Pont américain de Pont-de-Veyle »
-   ✓ pont Suspendu  [Monuments et musées]  ← Catégorie Commons « Pont suspendu de Pont-de-Veyle »
-   ✓ pont à Trois Branches  [Monuments et musées]  ← Catégorie Commons « Pont à trois branches de Pont-de-Veyle »
-   ✗ pont de la Cascade  [Nature, parcs et points de vue]
-   ✓ pont des Collégiens  [Monuments et musées]  ← Catégorie Commons « Pont des Collégiens (Pont-de-Veyle) »
-   ✗ pont des Chiens  [Monuments et musées]
-   ✓ vieux pont de Pont-de-Veyle  [Monuments et musées]  ← OpenStreetMap → Wikidata Q103739011 → image
-   ✗ pont des Gifles  [Monuments et musées]
-   ✗ pont de la Ramaz  [Monuments et musées]
-   ✗ pont du Diable  [Monuments et musées]
-   ✗ pont d'Arciat  [Monuments et musées]
-   ✓ fontaine de la Vigne  [Monuments et musées]  ← OpenStreetMap → Wikidata Q122872681 → image
-   ✗ lavoir-fontaine de Levigny  [Monuments et musées]
-   ✓ cathédrale Vieux-Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Cathédrale Vieux-Saint-Vincent de Mâcon » → photo principale
-   ✓ Musée de préhistoire de Solutré  [Monuments et musées]  ← Wikipédia (fr) « Musée de préhistoire de Solutré » → photo principale
-   ✓ Château de la Greffière  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Greffière » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
-   ✓ Musée des Ursulines  [Monuments et musées]  ← Wikipédia (fr) « Musée des Ursulines de Mâcon » → photo principale
-   ✓ Musée départemental du Compagnonnage  [Monuments et musées]  ← Wikidata Q23600983 (à 35 m) → image
-   ✓ Château de Saint-Point - Lamartine  [Monuments et musées]  ← Wikipédia (fr) « Château de Saint-Point » → photo principale
-   ✓ Musée d'Art et d'Archéologie de Cluny  [Monuments et musées]  ← Wikipédia (fr) « Musée d'Art et d'Archéologie (Cluny) » → photo principale
-   ✗ Château des Bachelards  [Monuments et musées]
-   ✗ Château de Javernand  [Monuments et musées]
-   ✓ Le Cellier de la Vieille Eglise  [Monuments et musées]  ← Catégorie Commons « Vieille église de Juliénas »
-   ✗ Château de Poncié  [Monuments et musées]
-   ✓ Cellier de la Vieille Eglise  [Monuments et musées]  ← Catégorie Commons « Vieille église de Juliénas »
-   ✓ Château de Corcelles  [Monuments et musées]  ← Catégorie Commons « Chapelle du château de Corcelles-en-Beaujolais » (commune : Corcelles-en-Beaujolais)
-   ✗ Le Clos de l'Abbaye  [Monuments et musées]
-   ✓ Chambres d'hôtes du Château de Pierreclos  [Monuments et musées]  ← Monument historique PA00113392 (base Mérimée) → photo libre de Commons
-   ✓ Château de la Greffiere  [Monuments et musées]  ← DATAtourisme : fiche « Château de la Greffiere » à 0 m (Bourgogne-Franche-Comté Tourisme)
-   ✓ Le Moulin à l'Or  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin à l'Or » à 0 m (Bureau Interprofessionnel des Vins de Bourgogne)
-   ✓ Château du Moulin-à-Vent  [Monuments et musées]  ← Wikipédia (fr) « Château du Moulin-à-Vent » → photo principale
-   ✓ Château de Chatenay -  8 personnes  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chatenay -  8 personnes » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
-   ✓ Château de Chatenay - chambre meublée 2 personnes  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chatenay -  8 personnes » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
-   ✓ Château de Chatenay - chambre meublée  2 personnes + lit appoint  [Monuments et musées]  ← DATAtourisme : fiche « Château de Chatenay -  8 personnes » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
-   ✓ Domaine du château de Pierreclos  [Monuments et musées]  ← Wikipédia (fr) « Château de Pierreclos » → photo principale
-   ✗ Le P'tit Musée d'Emile  [Monuments et musées]
-   ✗ Château Gaillard  [Monuments et musées]
-   ✓ Maison d'Amis du Château de Pierreclos  [Monuments et musées]  ← Monument historique PA00113392 (base Mérimée) → photo libre de Commons
-   ✗ L'abeille du Moulin - L'Heure Bleue  [Monuments et musées]
-   ✗ L'abeille du Moulin - D'Or et de Lune  [Monuments et musées]
-   ✗ Manoir des Grandes Vignes  [Monuments et musées]
-   ✗ Manoir des Grandes Vignes  [Monuments et musées]
-   ✓ Château de Lavernette  [Monuments et musées]  ← Wikipédia (fr) « Château de Lavernette » → photo principale
-   ✗ Château Portier  [Monuments et musées]
-   ✗ Château du Clos  [Monuments et musées]
-   ✗ Château des Gimarets  [Monuments et musées]
-   ✗ Le Manoir  [Monuments et musées]
-   ✗ Le Moulin Lingotte  [Monuments et musées]
-   ✓ Le Vieux Château  [Monuments et musées]  ← Wikipédia (fr) « Château de Leynes » → photo principale
-   ✗ Château de Mouhy  [Monuments et musées]
-   ✗ Château de la Corbette  [Monuments et musées]
-   ✓ Grottes d'Azé  [Monuments et musées]  ← Wikipédia (fr) « Grottes d'Azé » → photo principale
-   ✓ Abbaye de Cluny  [Monuments et musées]  ← Wikipédia (fr) « Cluny (Saône-et-Loire) » → photo principale
-   ✓ Forteresse de Berzé  [Monuments et musées]  ← DATAtourisme : fiche « Forteresse de Berzé » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
-   ✓ Site Archéologique de Saint-Clément  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Clément de Mâcon » → photo principale
-   ✓ Eglise Saint-Didier de Cormoranche-sur-Saône  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27305679 → image
-   ✓ Eglise Notre Dame de Perrex  [Monuments et musées]  ← Wikidata Q27306064 (à 18 m) → image
-   ✓ Eglise Saint Denis de Cruzilles-lès-Mépillat  [Monuments et musées]  ← Catégorie Commons « Nature of Cruzilles-lès-Mépillat » (fichier au nom du lieu)
-   ✓ Eglise de Saint-Genis-sur-Menthon  [Monuments et musées]  ← Wikidata Q27306193 (à 11 m) → image
-   ✓ Eglise Saint-André de Saint-André-d'Huiriat  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André de Saint-André-d'Huiriat » → photo principale
-   ✓ Eglise Saint Martin de Bey  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Martin de Bey » → photo principale
-   ✓ Eglise Saint-Laurent de Laiz  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27305864 → image
-   ✓ Eglise de Saint-Cyr-sur-Menthon  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Cyr de Saint-Cyr-sur-Menthon » → photo principale
-   ✓ Eglise Notre Dame de Pont-de-Veyle  [Monuments et musées]  ← Catégorie Commons « Hospice Goujon »
-   ✓ Eglise Saint Paul de Crottet  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27305700 → image
-   ✓ Eglise Saint-Martin de Grièges  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27305790 → image
-   ✓ Église d'Ouroux  [Monuments et musées]  ← Wikipédia (fr) « Ouroux » → photo principale
-   ✓ Église "Sainte Marie-Madeleine"  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306376 → image
-   ✓ Chapelle des Moines  [Monuments et musées]  ← Wikipédia (fr) « Chapelle des moines de Berzé-la-Ville » → photo principale
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306127 → image
-   ✗ Box du Moulin de Saint-Julien  [Monuments et musées]
-   ✓ Eglise Notre Dame  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame-de-l'Assomption de Pont-de-Vaux »
-   ✓ Église Saint-Symphorien et ses fresques  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Symphorien d'Illiat » → photo principale
-   ✓ Eglise Saint Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Vauxrenard »
-   ✗ Château d'Envaux  [Monuments et musées]
-   ✓ Eglise romane de Saint André de Bâgé  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-André de Saint-André-de-Bâgé » → photo principale
-   ✗ Domaine du Château de Grand Pré  [Monuments et musées]
-   ✓ Musée Antoine Chintreuil  [Monuments et musées]  ← Catégorie Commons « Musée Chintreuil »
-   ✓ Domaine de La Chapelle de Vatre  [Monuments et musées]  ← Wikidata Q60376366 (à 42 m) → image
-   ✗ Cave du Château de Chénas  [Monuments et musées]
-   ✗ Château de la Chapelle des Bois  [Nature, parcs et points de vue]
-   ✗ Château de Raousset  [Monuments et musées]
-   ✓ Le Pré du Chateau  [Monuments et musées]  ← DATAtourisme : fiche « Le Pré du Chateau » à 0 m (MATOUR │ OT Verts Vallons de Sud Bourgogne | Cat.III)
-   ✓ Château de Chasselas  [Monuments et musées]  ← Wikipédia (fr) « Château de Chasselas » → photo principale
-   ✓ Le Théâtre, scène nationale de Mâcon  [Monuments et musées]  ← Wikipédia (fr) « Centre culturel Louis-Escande » → photo principale
-   ✓ Chapelle Romane de Domange  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Sainte-Bénédicte de Domange » → photo principale
-   ✓ Musée hors les murs Georges Blanc  [Monuments et musées]  ← Wikidata Q84321389 (à 33 m) → image
-   ✓ Eglise Sainte-Cécile  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38509447 → image
-   ✓ Château de Varennes  [Monuments et musées]  ← Wikidata Q41795319 (à 1 m) → image
-   ✓ Château de Varennes  [Monuments et musées]  ← Wikipédia (fr) « Château de Varennes-lès-Mâcon » → photo principale
-   ✓ Ancienne chapelle Saint-Odilon  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Odilon de Cluny » → photo principale
-   ✓ Eglise Saint-Sébastien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Sébastien de Berzé-le-Châtel » → photo principale
-   ✓ Eglise Saint-Marcel  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Marcel de Cluny » → photo principale
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Monument historique PA71000071 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q124970157 → image
-   ✓ Eglise Notre-Dame  [Monuments et musées]  ← Catégorie Commons « Église Notre-Dame de Cluny »
-   ✗ Eglise Saint-Donat et tombeau de Lamartine  [Monuments et musées]
-   ✓ Eglise Saint-Blaise  [Monuments et musées]  ← Monument historique PA00113351 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Julien  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Julien de Donzy-le-Pertuis » → photo principale
-   ✗ Chapelle des Arts  [Monuments et musées]
-   ✗ Le Château - Maison Familiale Rurale du Clunisois  [Monuments et musées]
-   ✗ Moulin Marion  [Monuments et musées]
-   ✗ Le caveau du Château de Fleurie  [Monuments et musées]
-   ✓ Eglise Romane Sainte-Madeleine  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38518847 → image
-   ✗ Chambres d'Hôtes "Château de Mirande"  [Monuments et musées]
-   ✓ La Chapelle Saint-Roch  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60392011 → image
-   ✓ Eglise Saint-Valentin  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Valentin de Jalogny » → photo principale
-   ✓ Château d'Estours  [Monuments et musées]  ← Monument historique PA00113250 (base Mérimée) → photo libre de Commons
-   ✓ Moulin d'Estours  [Monuments et musées]  ← Wikipédia (fr) « Château d'Estours » → photo principale
-   ✓ Le Clos de l'Eglise  [Monuments et musées]  ← DATAtourisme : fiche « Le Clos de l'Eglise » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
-   ✗ Théâtre Les Arts  [Monuments et musées]
-   ✓ Église  [Monuments et musées]  ← Wikidata Q41795131 (à 48 m) → image
-   ✓ Chapelle de Vaux  [Monuments et musées]  ← Wikidata Q38637646 (à 12 m) → image
-   ✓ Station de location de vélos - Château de la Greffière  [Monuments et musées]  ← DATAtourisme : fiche « Station de location de vélos - Château de la Greffière » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
-   ✗ Station de location de vélos - Château Portier  [Monuments et musées]
-   ✓ Le Monsard et la grotte de Jocelyn  [Nature, parcs et points de vue]  ← DATAtourisme : fiche « Le Monsard et la grotte de Jocelyn » à 0 m (Mâcon Sud Bourgogne, Tourisme et Congrès)
-   ✓ Église Saint-Didier  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306170 → image
-   ✓ Le Vieux Château  [Monuments et musées]  ← Wikipédia (fr) « Château de Saint-Martin-Belle-Roche » → photo principale
-   ✓ Chapelle d'Aigrefeuille  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-André d'Aigrefeuille » → photo principale
-   ✗ Château de la Prat  [Monuments et musées]
-   ✓ Eglise de Saint-Romain-des-Iles  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Romain de Saint-Romain-des-Îles » → photo principale
-   ✓ Eglise Saint-Didier  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Didier de Montbellet » → photo principale
-   ✓ Eglise Saint-Georges  [Monuments et musées]  ← Monument historique PA00113531 (base Mérimée) → photo libre de Commons
-   ✗ Eglise de la Conversion de Saint-Paul  [Monuments et musées]
-   ✓ Cathédrale Saint-Vincent (nouvelle église Saint-Vincent)  [Monuments et musées]  ← Monument historique PA00113557 (base Mérimée) → photo libre de Commons
-   ✗ Château de Thoiriat  [Monuments et musées]
-   ✓ Château de Monceau  [Monuments et musées]  ← Monument historique PA00113394 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Jean Baptiste de Saint-Jean-sur-Veyle  [Monuments et musées]  ← Monument historique PA00116553 (base Mérimée) → photo libre de Commons
-   ✗ Eglise Saint-Pierre  [Monuments et musées]
-   ✓ Parc du Château  [Nature, parcs et points de vue]  ← Catégorie Commons « Parc du Château de Pont-de-Veyle »
-   ✓ Eglise du Sacré Coeur de la Coupée  [Monuments et musées]  ← Wikidata Q38385179 (à 87 m) → image
-   ✓ Eglise Saint Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Mâcon » → photo principale
-   ✓ Église Saint-Symphorien-d'Ancelles  [Monuments et musées]  ← OpenStreetMap → Wikidata Q60392593 → image
-   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Vincent de Sologny » → photo principale
-   ✓ Eglise Saint-Pierre et Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre-et-Saint-Paul de Chânes » → photo principale
-   ✗ Fortune Patrice  [Monuments et musées]
-   ✓ Château de Fuissé - Jean Jacques Vincent  [Monuments et musées]  ← Wikipédia (fr) « Château de Fuissé » → photo principale
-   ✓ Château de Vinzelles  [Monuments et musées]  ← Monument historique PA00113530 (base Mérimée) → photo libre de Commons
-   ✓ Château de Chaintré  [Monuments et musées]  ← Wikipédia (fr) « Château de Chaintré » → photo principale
-   ✗ Le Belvédère  [Nature, parcs et points de vue]
-   ✓ Château des Correaux - Bernard Germain  [Monuments et musées]  ← Wikipédia (fr) « Château des Correaux » → photo principale
-   ✓ Château de Pouilly  [Monuments et musées]  ← Wikipédia (fr) « Château de Pouilly » → photo principale
-   ✗ Château du Carruge  [Monuments et musées]
-   ✓ Caveau du Moulin-à-Vent  [Monuments et musées]  ← DATAtourisme : fiche « Caveau du Moulin-à-Vent » à 0 m (Bureau Interprofessionnel des Vins de Bourgogne)
-   ✓ Société Viticole du Château de Berzé  [Monuments et musées]  ← Wikipédia (fr) « Château de Berzé » → photo principale
-   ✗ Château la Vernaille  [Monuments et musées]
-   ✗ Château de Loche  [Monuments et musées]
-   ✗ Manoir du Capucin  [Monuments et musées]
-   ✗ Château Vitallis - Denis Dutron  [Monuments et musées]
-   ✗ Les vins Corsin – Château de Nancelle  [Monuments et musées]
-   ✗ Château des Jacques  [Monuments et musées]
-   ✓ Musée des Ursulines - Relais d'information touristique  [Monuments et musées]  ← Wikipédia (fr) « Musée des Ursulines de Mâcon » → photo principale
-   ✓ Le Moulin à Vent  [Monuments et musées]  ← DATAtourisme : fiche « Le Moulin à Vent » à 0 m (Direction de l'Attractivité et de la Communication - Départe)
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41795262 → image
-   ✓ Le Château  [Monuments et musées]  ← Monument historique PJR01000386 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint Martin de Vonnas  [Monuments et musées]  ← OpenStreetMap → Wikidata Q27306446 → image
-   ✓ Bâgé-le-Châtel, Village et vestiges des remparts  [Monuments et musées]  ← Wikipédia (fr) « Bâgé-le-Châtel » → photo principale
-   ✓ Eglise Saint-Gengoux  [Monuments et musées]  ← Wikidata Q119327419 (à 6 m) → image
-   ✓ Eglise Saint-Cyr et Sainte-Julitte  [Monuments et musées]  ← Monument historique PA00113116 (base Mérimée) → photo libre de Commons
-   ✓ Église Saint-Antoine  [Monuments et musées]  ← Catégorie Commons « Église Saint-Antoine de Saint-Sulpice (Ain) »
-   ✓ Eglise Saint-Albain  [Monuments et musées]  ← Wikidata Q119325591 (à 28 m) → image
-   ✗ Plan d'eau "Le Moulin Neuf"  [Monuments et musées]
-   ✗ Écurie du Moulin  [Monuments et musées]
-   ✓ Chapelle de Verchizeuil  [Monuments et musées]  ← Wikipédia (fr) « Chapelle Saint-Criat de Verchizeuil » → photo principale
-   ✓ Eglise de Chiroubles  [Monuments et musées]  ← Catégorie Commons « Église Saint-Germain de Chiroubles » (commune : Chiroubles (Rhône))
-   ✓ Eglise Saint-Paul  [Monuments et musées]  ← Wikipédia (fr) « Église de la Conversion-de-Saint-Paul de Bussières » → photo principale
-   ✓ Eglise Saint-Pierre  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Pierre de Solutré » → photo principale
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Monument historique PA00113139 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Bonnet  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Bonnet de Charbonnières » → photo principale
-   ✗ Eglise Saint-Symphorien  [Monuments et musées]
-   ✓ Eglise de la Purification de la Vierge  [Monuments et musées]  ← Wikipédia (fr) « Église de la Purification-de-la-Vierge de Berzé-la-Ville » → photo principale
-   ✓ Eglise de l'Assomption  [Monuments et musées]  ← Wikipédia (fr) « Église Notre-Dame de Clessé » → photo principale
-   ✗ Eglise Saint-Jean-l'Evangéliste de Loché  [Monuments et musées]
-   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Denis de Saint-Maurice-de-Satonnay » → photo principale
-   ✓ Eglise Sainte-Madeleine  [Monuments et musées]  ← Wikipédia (fr) « Église Sainte-Madeleine de Péronne » → photo principale
-   ✓ Eglise Saint-Vincent  [Monuments et musées]  ← Monument historique PA00113557 (base Mérimée) → photo libre de Commons
-   ✓ Eglise Saint-Antoine  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Antoine de Laizé » → photo principale
-   ✗ Eglise  [Monuments et musées]
-   ✓ Eglise Saint-Denis  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Denis de Lugny » → photo principale
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← Catégorie Commons « Église Saint-Martin de Prissé »
-   ✓ Eglise Saint-Cyr et Sainte-Julitte de Viré  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38494088 → image
-   ✓ Eglise Saint-Etienne  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Étienne d'Azé » → photo principale
-   ✓ Eglise de l'Assomption  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38392275 → image
-   ✓ Eglise Saint-Germain  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38590819 → image
-   ✓ Eglise Saint-Amour  [Monuments et musées]  ← OpenStreetMap → Wikidata Q38412830 → image
-   ✓ Eglise de l'Assomption  [Monuments et musées]  ← DATAtourisme : fiche « Eglise de l'Assomption » à 0 m (Département 71/Direction de l'Attractivité et de la Communic)
-   ✓ Eglise Saint-Saturnin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q41795261 → image
-   ✓ Eglise Saint-Martin  [Monuments et musées]  ← OpenStreetMap → Wikidata Q82674890 → image
-   ✓ Eglise Saint-Jacques Le Majeur  [Monuments et musées]  ← Wikipédia (fr) « Église Saint-Jacques-le-Majeur de Milly-Lamartine » → photo principale
-   ✓ Eglise Saint-Jean-Baptiste  [Monuments et musées]  ← Catégorie Commons « Église Saint-Jean-Baptiste de Tramayes »
+Mamoudzou : 7 lieux touristiques avec vraie photo / 15 sans (sur 22)
+   · Plages et baignade : 2 avec vraie photo / 9 sans
+   · Monuments et musées : 4 avec vraie photo / 6 sans
+   · Nature, parcs et points de vue : 1 avec vraie photo / 0 sans
+   ✗ plage des Badamiers  [Plages et baignade]
+   ✗ Mtsanga Hamaha  [Plages et baignade]
+   ✗ Mtsanga Iloni  [Plages et baignade]
+   ✗ Mtsanga Milouani  [Plages et baignade]
+   ✗ Mtsanga Papani  [Plages et baignade]
+   ✗ Mtsanga Ylang-Ylang  [Plages et baignade]
+   ✗ plage de Koungou  [Plages et baignade]
+   ✗ plage de la Bonne Marée  [Plages et baignade]
+   ✗ plage de Longoni  [Plages et baignade]
+   ✗ Canon  [Monuments et musées]
+   ✗ Four à Chaud  [Monuments et musées]
+   ✗ Marché couvert de Mamoudzou  [Monuments et musées]
+   ✗ Savonnerie  [Monuments et musées]
+   ✗ Vestiges de l’ancienne usine sucrière d’Hajangoua  [Monuments et musées]
+   ✗ Vestiges Usines sucrière  [Monuments et musées]
+   ✓ plages de Moya  [Plages et baignade]  ← Wikimedia Commons (photo à 87 m, nom vérifié)
+   ✓ plage de Hamouro  [Plages et baignade]  ← OpenStreetMap → Wikidata Q123807899 → image
+   ✓ lac Dziani  [Nature, parcs et points de vue]  ← Wikipédia (fr) « Dziani Dzaha » → photo principale
+   ✓ Musée de Mayotte  [Monuments et musées]  ← Wikipédia (fr) « Musée de Mayotte » → photo principale
+   ✓ Église Notre-Dame de Fatima  [Monuments et musées]  ← Wikidata Q24538892 (à 4 m)
+   ✓ Chapelle Saint-Michel  [Monuments et musées]  ← Wikidata Q24539060 (à 2 m)
+   ✓ MuMa, Musée de Mayotte  [Monuments et musées]  ← Catégorie Commons « Musée de Mayotte » (fichier au nom du lieu)
+   Noms à vérifier (rien de connu : ni Wikidata, ni base Mérimée, ni photo au même nom) — aucune photo attribuée :
+     ? Canon (OpenStreetMap seulement, -12.798982,45.274819)
+     ? Four à Chaud (OpenStreetMap seulement, -12.831719,45.192684)
+     ? Savonnerie (OpenStreetMap seulement, -12.832913,45.189626)
+     ? Vestiges Usines sucrière (OpenStreetMap seulement, -12.842595,45.183324)
+     ? Marché couvert de Mamoudzou (liste du code, -12.781,45.229)
 
 
 Services (requêtes · durée moyenne · plus longue · délais dépassés de 10 s · erreurs · mis de côté) :
-   sparql     12 req · 1.7 s · max 10.0 s · 1 délais · 0 erreurs · 0 évitées
-   overpass   3 req · 5.1 s · max 14.4 s · 0 délais · 1 erreurs · 0 évitées
-   commons    37 req · 0.1 s · max 2.9 s · 0 délais · 0 erreurs · 0 évitées
-   datatourisme 8 req · 0.4 s · max 0.0 s · 0 délais · 2 erreurs · 0 évitées
-   pop        4 req · 0.6 s · max 0.8 s · 0 délais · 0 erreurs · 0 évitées
+   overpass   10 req · 0.6 s · max 1.3 s · 0 délais · 2 erreurs · 0 évitées
 
 Avancement (toutes les villes déjà passées) :
    Paris : 469 lieux avec vraie photo (mise à jour 2026-12-14)
@@ -264,9 +48,133 @@ Avancement (toutes les villes déjà passées) :
    Colmar : 184 lieux avec vraie photo (mise à jour 2026-12-14)
    Caen : 133 lieux avec vraie photo (mise à jour 2026-12-14)
    Mâcon : 168 lieux avec vraie photo (mise à jour 2026-12-14)
-   Nice : 26 lieux avec vraie photo (mise à jour 2026-12-14)
-   Agen : 9 lieux avec vraie photo (mise à jour 2026-12-14)
-   Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-14)
-   Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-14)
-   Albi : 3 lieux avec vraie photo (mise à jour 2026-12-14)
-   Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-14)
+   Strasbourg : 159 lieux avec vraie photo (mise à jour 2026-12-14)
+   Charleville-Mézières : 96 lieux avec vraie photo (mise à jour 2026-12-14)
+   Chaumont : 132 lieux avec vraie photo (mise à jour 2026-12-14)
+   Troyes : 129 lieux avec vraie photo (mise à jour 2026-12-14)
+   Angers : 81 lieux avec vraie photo (mise à jour 2026-12-14)
+   Lyon : 158 lieux avec vraie photo (mise à jour 2026-12-14)
+   Arles : 135 lieux avec vraie photo (mise à jour 2026-12-14)
+   Béziers : 58 lieux avec vraie photo (mise à jour 2026-12-14)
+   Chalon-sur-Saône : 83 lieux avec vraie photo (mise à jour 2026-12-15)
+   Boulogne-sur-Mer : 61 lieux avec vraie photo (mise à jour 2026-12-15)
+   Metz : 108 lieux avec vraie photo (mise à jour 2026-12-15)
+   Arras : 44 lieux avec vraie photo (mise à jour 2026-12-15)
+   Grenoble : 107 lieux avec vraie photo (mise à jour 2026-12-15)
+   Mulhouse : 113 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nantes : 121 lieux avec vraie photo (mise à jour 2026-12-15)
+   Beaune : 69 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cahors : 84 lieux avec vraie photo (mise à jour 2026-12-15)
+   Vichy : 84 lieux avec vraie photo (mise à jour 2026-12-15)
+   Moulins : 50 lieux avec vraie photo (mise à jour 2026-12-15)
+   Martigues : 90 lieux avec vraie photo (mise à jour 2026-12-15)
+   Angoulême : 72 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Nazaire : 53 lieux avec vraie photo (mise à jour 2026-12-15)
+   Le Mans : 69 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cannes : 79 lieux avec vraie photo (mise à jour 2026-12-15)
+   Draguignan : 40 lieux avec vraie photo (mise à jour 2026-12-15)
+   Valence : 39 lieux avec vraie photo (mise à jour 2026-12-15)
+   Limoges : 105 lieux avec vraie photo (mise à jour 2026-12-15)
+   Montpellier : 92 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nanterre : 158 lieux avec vraie photo (mise à jour 2026-12-15)
+   Rodez : 87 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nice : 78 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bayonne : 115 lieux avec vraie photo (mise à jour 2026-12-15)
+   Tulle : 79 lieux avec vraie photo (mise à jour 2026-12-15)
+   Tours : 87 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nancy : 106 lieux avec vraie photo (mise à jour 2026-12-15)
+   Perpignan : 82 lieux avec vraie photo (mise à jour 2026-12-15)
+   Deauville : 60 lieux avec vraie photo (mise à jour 2026-12-15)
+   Rouen : 101 lieux avec vraie photo (mise à jour 2026-12-15)
+   Agen : 67 lieux avec vraie photo (mise à jour 2026-12-15)
+   Annemasse : 129 lieux avec vraie photo (mise à jour 2026-12-15)
+   Lons-le-Saunier : 44 lieux avec vraie photo (mise à jour 2026-12-15)
+   Chambéry : 51 lieux avec vraie photo (mise à jour 2026-12-15)
+   Dijon : 85 lieux avec vraie photo (mise à jour 2026-12-15)
+   Toulon : 39 lieux avec vraie photo (mise à jour 2026-12-15)
+   Lille : 81 lieux avec vraie photo (mise à jour 2026-12-15)
+   Niort : 69 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Étienne : 45 lieux avec vraie photo (mise à jour 2026-12-15)
+   Belfort : 50 lieux avec vraie photo (mise à jour 2026-12-15)
+   Hyères : 31 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Tropez : 36 lieux avec vraie photo (mise à jour 2026-12-15)
+   Tarbes : 67 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bar-le-Duc : 57 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cergy : 58 lieux avec vraie photo (mise à jour 2026-12-15)
+   Ramatuelle : 32 lieux avec vraie photo (mise à jour 2026-12-15)
+   Annecy : 54 lieux avec vraie photo (mise à jour 2026-12-15)
+   Créteil : 130 lieux avec vraie photo (mise à jour 2026-12-15)
+   Rennes : 86 lieux avec vraie photo (mise à jour 2026-12-15)
+   Clermont-Ferrand : 78 lieux avec vraie photo (mise à jour 2026-12-15)
+   Poitiers : 53 lieux avec vraie photo (mise à jour 2026-12-15)
+   Versailles : 114 lieux avec vraie photo (mise à jour 2026-12-15)
+   Mont-de-Marsan : 75 lieux avec vraie photo (mise à jour 2026-12-15)
+   Carcassonne : 68 lieux avec vraie photo (mise à jour 2026-12-15)
+   Orléans : 89 lieux avec vraie photo (mise à jour 2026-12-15)
+   Mende : 63 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bastia : 46 lieux avec vraie photo (mise à jour 2026-12-15)
+   Pau : 67 lieux avec vraie photo (mise à jour 2026-12-15)
+   Besançon : 62 lieux avec vraie photo (mise à jour 2026-12-15)
+   Reims : 66 lieux avec vraie photo (mise à jour 2026-12-15)
+   Roanne : 26 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nîmes : 33 lieux avec vraie photo (mise à jour 2026-12-15)
+   Brest : 49 lieux avec vraie photo (mise à jour 2026-12-15)
+   Le Puy-en-Velay : 41 lieux avec vraie photo (mise à jour 2026-12-15)
+   Montauban : 28 lieux avec vraie photo (mise à jour 2026-12-15)
+   Guéret : 45 lieux avec vraie photo (mise à jour 2026-12-15)
+   Sète : 52 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bobigny : 114 lieux avec vraie photo (mise à jour 2026-12-15)
+   Périgueux : 52 lieux avec vraie photo (mise à jour 2026-12-15)
+   Blois : 53 lieux avec vraie photo (mise à jour 2026-12-15)
+   Amiens : 36 lieux avec vraie photo (mise à jour 2026-12-15)
+   Basse-Terre : 33 lieux avec vraie photo (mise à jour 2026-12-15)
+   Nevers : 42 lieux avec vraie photo (mise à jour 2026-12-15)
+   Mougins : 28 lieux avec vraie photo (mise à jour 2026-12-15)
+   Ajaccio : 23 lieux avec vraie photo (mise à jour 2026-12-15)
+   Verdun : 44 lieux avec vraie photo (mise à jour 2026-12-15)
+   Châteauroux : 38 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Brieuc : 20 lieux avec vraie photo (mise à jour 2026-12-15)
+   Albi : 22 lieux avec vraie photo (mise à jour 2026-12-15)
+   Alençon : 26 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bourg-en-Bresse : 91 lieux avec vraie photo (mise à jour 2026-12-15)
+   Évry-Courcouronnes : 37 lieux avec vraie photo (mise à jour 2026-12-15)
+   La Rochelle : 36 lieux avec vraie photo (mise à jour 2026-12-15)
+   Épernay : 27 lieux avec vraie photo (mise à jour 2026-12-15)
+   Laval : 59 lieux avec vraie photo (mise à jour 2026-12-15)
+   La Roche-sur-Yon : 16 lieux avec vraie photo (mise à jour 2026-12-15)
+   Aurillac : 22 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cherbourg-en-Cotentin : 41 lieux avec vraie photo (mise à jour 2026-12-15)
+   Compiègne : 23 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Lô : 34 lieux avec vraie photo (mise à jour 2026-12-15)
+   Épinal : 36 lieux avec vraie photo (mise à jour 2026-12-15)
+   Melun : 37 lieux avec vraie photo (mise à jour 2026-12-15)
+   Cayenne : 18 lieux avec vraie photo (mise à jour 2026-12-15)
+   Sainte-Maxime : 16 lieux avec vraie photo (mise à jour 2026-12-15)
+   Dieppe : 24 lieux avec vraie photo (mise à jour 2026-12-15)
+   Quimper : 22 lieux avec vraie photo (mise à jour 2026-12-15)
+   Arcachon : 43 lieux avec vraie photo (mise à jour 2026-12-15)
+   Bourges : 32 lieux avec vraie photo (mise à jour 2026-12-15)
+   Calais : 21 lieux avec vraie photo (mise à jour 2026-12-15)
+   Auxerre : 24 lieux avec vraie photo (mise à jour 2026-12-15)
+   Beauvais : 17 lieux avec vraie photo (mise à jour 2026-12-15)
+   La Croix-Valmer : 13 lieux avec vraie photo (mise à jour 2026-12-15)
+   Antibes : 21 lieux avec vraie photo (mise à jour 2026-12-15)
+   Auch : 23 lieux avec vraie photo (mise à jour 2026-12-15)
+   Saint-Malo : 43 lieux avec vraie photo (mise à jour 2026-12-16)
+   Sens : 17 lieux avec vraie photo (mise à jour 2026-12-16)
+   Chartres : 31 lieux avec vraie photo (mise à jour 2026-12-16)
+   Laon : 16 lieux avec vraie photo (mise à jour 2026-12-16)
+   Foix : 19 lieux avec vraie photo (mise à jour 2026-12-16)
+   Dunkerque : 20 lieux avec vraie photo (mise à jour 2026-12-16)
+   Lorient : 20 lieux avec vraie photo (mise à jour 2026-12-16)
+   Vesoul : 26 lieux avec vraie photo (mise à jour 2026-12-16)
+   Digne-les-Bains : 8 lieux avec vraie photo (mise à jour 2026-12-16)
+   Châlons-en-Champagne : 21 lieux avec vraie photo (mise à jour 2026-12-16)
+   Vannes : 30 lieux avec vraie photo (mise à jour 2026-12-16)
+   Gap : 5 lieux avec vraie photo (mise à jour 2026-12-16)
+   Évreux : 12 lieux avec vraie photo (mise à jour 2026-12-16)
+   Fort-de-France : 11 lieux avec vraie photo (mise à jour 2026-12-16)
+   Privas : 3 lieux avec vraie photo (mise à jour 2026-12-16)
+   Saint-Denis (La Réunion) : 13 lieux avec vraie photo (mise à jour 2026-12-16)
+   Montgeron : 44 lieux avec vraie photo (mise à jour 2026-12-16)
+   Mamoudzou : 7 lieux avec vraie photo (mise à jour 2026-12-16)

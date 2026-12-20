@@ -7,6 +7,7 @@
 // Pour tout retirer : supprimer le dossier sorties/, ce fichier, son workflow, et remettre l'ancien sitemap.xml.
 const fs = require("fs");
 const path = require("path");
+const nouvelAn = require("./nouvel-an-pages.js");
 
 const SITE = "https://whazup.fr";
 const MIN_EVENTS = 15;          // page principale d'une ville : minimum de sorties
@@ -55,7 +56,7 @@ const NOEL_EXC_RE = /recherche d.(artisans|exposants|cr[ée]ateurs)|appel (à|a)
 const NA_RE = /r[ée]veillon|nouvel.?an|saint.?sylvestre|\bnye\b|31 d[ée]cembre|countdown|new year/i;
 const THEMES = [
   ...(NOEL_SEASON ? [{ slug: "noel", label: "Noël", one: "marchés de Noël et sorties de Noël", long: NOEL_END, test: (e) => NOEL_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) }] : []),
-  ...(NA_SEASON ? [{ slug: "nouvel-an", label: "Nouvel An", one: "soirées et sorties du Nouvel An", long: NA_END, test: (e) => (NA_RE.test(String(e.title || "")) || (e.category === "Soirée" && e.date === NOW_D.getFullYear() + "-12-31")) && !NOEL_EXC_RE.test(String(e.title || "")) }] : []),
+  // Nouvel An : pages fabriquées par nouvel-an-pages.js (mêmes règles que le bandeau de l'accueil), voir plus bas.
   ...(HW_SEASON ? [{ slug: "halloween", label: "Halloween", one: "soirées et sorties Halloween", test: (e) => /hallowe.?en/i.test(String(e.title || "")) }] : []),
   { slug: "soirees", label: "Soirées", one: "soirées", test: (e) => e.category === "Soirée" },
   { slug: "concerts", label: "Concerts", one: "concerts", test: (e) => e.category === "Musique" },
@@ -152,6 +153,13 @@ function itemsHtml(ev, today, max) {
   if (curDay) html += "</ul>\n";
   return html;
 }
+// statut de l'événement pour Google : « annulé » ou « reporté » seulement si le titre le dit, sinon « prévu »
+function statusOf(e) {
+  const t = String((e && e.title) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\bannule(e|s|es)?\b|\bcancel(l)?ed\b/.test(t)) return "https://schema.org/EventCancelled";
+  if (/\breporte(e|s|es)?\b|\bpostponed\b/.test(t)) return "https://schema.org/EventPostponed";
+  return "https://schema.org/EventScheduled";
+}
 function ldList(name, ev, label) {
   return {
     "@context": "https://schema.org", "@type": "ItemList", name: label + " " + name,
@@ -160,7 +168,7 @@ function ldList(name, ev, label) {
       item: {
         "@type": "Event", name: String(e.title).slice(0, 110),
         startDate: e.date + (e.time ? "T" + e.time : ""),
-        eventStatus: "https://schema.org/EventScheduled",
+        eventStatus: statusOf(e),
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: String(e.place || name).split(",")[0].slice(0, 80), address: String(e.place || name).slice(0, 160) }
       }
@@ -188,9 +196,11 @@ function offerOf(e) {
   if (/^(gratuit(?! sous)|entr[ée]e libre|acc[èe]s libre)/i.test(p)) return { "@type": "Offer", price: "0", priceCurrency: "EUR", ...url };
   let m = p.match(/^(?:payant\s*·\s*)?(?:d[èe]s|[àa] partir de)\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)/i);
   if (m) return { "@type": "AggregateOffer", lowPrice: num(m[1]), priceCurrency: "EUR", ...url };
-  m = p.match(/^(?:payant\s*·\s*)?de\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)?\s*à\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
-  if (m && Number(num(m[1])) > 0) return { "@type": "AggregateOffer", lowPrice: num(m[1]), highPrice: num(m[2]), priceCurrency: "EUR", ...url };
-  m = p.match(/^(?:payant\s*·\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
+  // fourchette écrite en toutes lettres : « De 20 à 35 € », « Tarif : 20 € - 35 € », « 20 € à 35 € » → lowPrice et highPrice
+  // (highPrice n'est mis que si un prix maximum est écrit ; « Dès 20 € » n'en a pas, on n'invente rien)
+  m = p.match(/^(?:payant\s*·\s*)?(?:tarifs?\s*:?\s*)?(?:de\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)?\s*(?:à|-|–)\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
+  if (m && /€|euro/i.test(p) && Number(num(m[1])) > 0 && Number(num(m[2])) > Number(num(m[1]))) return { "@type": "AggregateOffer", lowPrice: num(m[1]), highPrice: num(m[2]), priceCurrency: "EUR", ...url };
+  m = p.match(/^(?:payant\s*·\s*)?(?:tarifs?\s*:?\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
   if (m) return { "@type": "Offer", price: num(m[1]), priceCurrency: "EUR", ...url };
   return null;
 }
@@ -198,7 +208,7 @@ function ldEventRich(e, name) {
   const o = {
     "@type": "Event", name: String(e.title).slice(0, 110),
     startDate: e.date + (e.time ? "T" + e.time : ""),
-    eventStatus: "https://schema.org/EventScheduled",
+    eventStatus: statusOf(e),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: { "@type": "Place", name: String(e.place || name).split(",")[0].slice(0, 80), address: String(e.place || name).slice(0, 160) }
   };
@@ -365,7 +375,7 @@ function main() {
 
   // 3. liste des entités qui auront des pages
   const ents = [];
-  const usedSlugs = new Set();
+  const usedSlugs = new Set(["nouvel-an"]);   // sorties/nouvel-an/ : page d'index du Nouvel An
   const take = (base, dept) => { let s = slugify(base); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + (dept || "x"); if (usedSlugs.has(s)) return null; usedSlugs.add(s); return s; };
   for (const key of Object.keys(hubs)) {
     if (hubs[key].length < MIN_EVENTS) continue;
@@ -379,6 +389,13 @@ function main() {
     ents.push({ kind: "commune", slug, name: o.name, key, ev: sortEv(o.ev) });
   }
 
+  // pages « Nouvel An » : toutes les villes ayant au moins 1 soirée le 31 (même calcul que le bandeau), même sans page principale
+  const naWrite = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
+  const mainSlug = {}; for (const x of ents) if (x.kind === "ville") mainSlug[x.key] = x.slug;
+  const naSlugOf = (k) => { if (mainSlug[k]) return mainSlug[k]; let s = slugify(cities[k]); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + k; if (usedSlugs.has(s)) return null; usedSlugs.add(s); return s; };
+  let NA = { urls: [], pages: {} };
+  try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords: readCityCoords(), shell, write: naWrite, SITE, OUT, today, km }); }
+  catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
   const slugByName = new Map(ents.map((x) => [nameKey(x.name), x.slug]));
   // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
   const coords = readCityCoords();
@@ -413,6 +430,7 @@ function main() {
       if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : MIN_THEME)) continue;
       tp.push({ T, sub, from, to });
     }
+    if (E.kind === "ville" && NA.pages[key]) tp.unshift({ T: { slug: "nouvel-an", label: "Nouvel An", external: true } });   // page faite par nouvel-an-pages.js
     const chips = (cur) => {
       const li = ["<li><a" + (cur === "" ? " class=\"on\"" : "") + " href=\"/" + OUT + "/" + slug + "/\">Tout</a></li>"].concat(tp.map((t) => "<li><a" + (cur === t.T.slug ? " class=\"on\"" : "") + " href=\"/" + OUT + "/" + slug + "/" + t.T.slug + "/\">" + esc(t.T.label) + "</a></li>"));
       return li.length > 1 ? "<ul class=\"chips\">\n" + li.join("\n") + "\n</ul>\n" : "";
@@ -443,6 +461,7 @@ function main() {
 
     // pages ciblées
     for (const { T, sub, from, to } of tp) {
+      if (T.external) continue;
       if (T.places) {
         const can = SITE + "/" + OUT + "/" + slug + "/a-voir/";
         const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>Que visiter à " + esc(name) + " ? Les lieux à ne pas manquer</h1>\n<p class=\"lead\">" + sub.length + " lieux à voir à " + esc(name) + " et autour : monuments, musées, patrimoine et sites remarquables.</p>\n" + chips("a-voir") + placesHtml(sub, MAX_PLACES) + (sub.wikidata ? "<p class=\"lead\">Sélection établie à partir de Wikidata (données libres) et de DATAtourisme.</p>\n" : "") +
@@ -614,16 +633,17 @@ function main() {
     title: "Sorties en France, ville par ville | Whazup",
     desc: "Concerts, expositions, spectacles, marchés et sorties gratuites dans " + ents.length + " villes et communes de France, mis à jour chaque jour.",
     canonical: SITE + "/" + OUT + "/",
-    body: "<h1>Sorties en France, ville par ville</h1>\n<p class=\"lead\">Choisis ta ville pour voir les sorties des prochains jours.</p>\n" + lis(V) +
+    body: "<h1>Sorties en France, ville par ville</h1>\n<p class=\"lead\">Choisis ta ville pour voir les sorties des prochains jours.</p>\n" +
+      (NA.urls.length ? "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Nouvel An : les soirées du 31 décembre, ville par ville</a></p>\n" : "") + lis(V) +
       (C.length ? "<h2>Autres communes</h2>\n" + lis(C) : "")
   }));
 
   // 6. plan du site
-  const all2 = [{ u: SITE + "/", p: "1.0" }, { u: SITE + "/" + OUT + "/", p: "0.8" }].concat(urls);
+  const all2 = [{ u: SITE + "/", p: "1.0" }, { u: SITE + "/" + OUT + "/", p: "0.8" }].concat(NA.urls, urls);
   const xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
     all2.map((x) => "  <url>\n    <loc>" + x.u + "</loc>\n    <lastmod>" + today + "</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>" + x.p + "</priority>\n  </url>").join("\n") + "\n</urlset>\n";
   fs.writeFileSync("sitemap.xml", xml);
   console.log("pages villes :", V.length, "· communes :", C.length, "· pages principales :", nMain, "· pages ciblées :", nTheme, "· total URLs :", all2.length);
 }
 if (require.main === module) main();
-else module.exports = { FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };
+else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };

@@ -105,5 +105,997 @@
    true,
    true
   ]
+ },
+ "strasbourg": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "charleville": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "chaumont": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "troyes": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "angers": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "lyon": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "arles": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "beziers": {
+  "date": "2026-12-14",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "chalonsursaone": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "boulognesurmer": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "metz": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "arras": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "grenoble": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "mulhouse": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "nantes": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "beaune": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "cahors": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "vichy": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "moulins": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "mart": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "angouleme": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "stnazaire": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "lemans": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "cannes": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "drag": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "valence": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "limoges": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "montpellier": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "nanterre": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "rodez": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "bayonne": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "tulle": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "tours": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "nancy": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "perpignan": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "deauville": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "rouen": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "annemasse": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "lons": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "chambery": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "dijon": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "toulon": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "lille": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "niort": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "stetienne": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "belfort": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "hyeres": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "st": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "tarbes": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "barleduc": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "cergy": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "annecy": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "creteil": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "rennes": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "clermont": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "poitiers": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "versailles": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "montdemarsan": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "carcassonne": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "orleans": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "mende": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "bastia": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "pau": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "besancon": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "reims": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "roanne": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "nimes": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "brest": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "lepuy": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "montauban": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "gueret": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "sete": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "bobigny": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "perigueux": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "blois": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "amiens": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "basseterre": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "nevers": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "moug": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "verdun": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "chateauroux": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "stbrieuc": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "alencon": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "bourgenbresse": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "evry": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "larochelle": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "epernay": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "laval": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "laroche": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "aurillac": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "cherbourg": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "compiegne": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "stlo": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "epinal": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "melun": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "cayenne": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "ste": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "dieppe": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "quimper": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "arcachon": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "bourges": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "calais": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "auxerre": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "beauvais": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "lcv": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "antibes": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "auch": {
+  "date": "2026-12-15",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "saintmalo": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "sens": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "chartres": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "laon": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "foix": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "dunkerque": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "lorient": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "vesoul": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "digne": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "chalons": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "vannes": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "gap": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "evreux": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "fortdefrance": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "privas": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "stdenisreunion": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ "montgeron": {
+  "date": "2026-12-16",
+  "ok": [
+   true,
+   true,
+   true
+  ]
  }
 }

@@ -1,0 +1,235 @@
+// Whazup — pages « Nouvel An » lisibles par Google (une par ville + une page d'index), fabriquées par city-pages.js.
+// Mêmes règles que le bandeau Nouvel An de l'accueil (nouvel-an.js) :
+//   - le 31 décembre à partir de 17 h (ou heure inconnue), ou la nuit du 31 au 1er avant 6 h ;
+//   - rubrique « Soirée » OU titre qui parle du réveillon / Nouvel An / Saint-Sylvestre… ;
+//   - sans les annulés, sans les doublons (même titre le même jour) ;
+//   - seulement les événements de la ville elle-même.
+// Comme dans le navigateur, on passe d'abord la liste dans divers-rescue.js (annulés/reportés retirés, rubriques corrigées)
+// puis dans dedupe.js (même sortie annoncée par deux robots). Ces deux fichiers sont LUS tels quels, jamais modifiés.
+// Les données des robots (data/events/*.json) sont seulement lues.
+// Pages écrites : sorties/<ville>/nouvel-an/ (une par ville ayant au moins 1 soirée le 31) et sorties/nouvel-an/ (index).
+// Saison : du 15 novembre au 31 décembre. Ensuite les pages des villes disparaissent toutes seules (le dossier sorties/ est
+// refait chaque jour) ; la page d'index reste, avec un court texte d'attente, pour que le lien de l'accueil ne mène pas à une erreur.
+// Pour tout retirer : enlever l'appel à nouvel-an-pages.js dans city-pages.js et supprimer ce fichier.
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const NY = /reveillon|nouvel an|saint.?sylvestre|new.?year|\bnye\b|31 dec|nuit du 31|bonne annee|countdown|compte a rebours/;
+const CANC = /(^|[^a-z])(annule[es]?|cancel(l)?ed)([^a-z]|$)/;
+const REPAS = /menu|diner|repas|restaurant|brasserie|bistro|table\b|gastronom|cocktail dinatoire|buffet/;
+const NOTE = "Programmes et tarifs à confirmer auprès des organisateurs.";
+const DAYS_FR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+const fold = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const nFr = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+// saison des pages et nuit visée, d'après la date du jour à Paris (AAAA-MM-JJ)
+function season(today) {
+  const m = +today.slice(5, 7), d = +today.slice(8, 10);
+  return (m === 11 && d >= 15) || m === 12;
+}
+function nights(today) { const y = +today.slice(0, 4); return { d31: y + "-12-31", d1: (y + 1) + "-01-01", y }; }
+
+function isNY(e, n) {
+  if (!e || e.isPlace || !e.date) return false;
+  const h = String(e.time || ""), t = fold(e.title);
+  if (CANC.test(t)) return false;
+  if (!(e.category === "Soirée" || NY.test(t))) return false;
+  if (e.date === n.d31) return !h || h >= "17:00";
+  if (e.date === n.d1) return !!h && h < "06:00";
+  return false;
+}
+const kindOf = (e) => (REPAS.test(fold(e.title)) ? "repas" : "fete");
+
+// les filtres du navigateur (divers-rescue.js puis dedupe.js), chargés sans modification dans un bac à sable
+function browserFilters() {
+  const code = ["divers-rescue.js", "dedupe.js"].map((f) => new vm.Script(fs.readFileSync(f, "utf8"), { filename: f }));
+  // un bac à sable neuf pour chaque ville (dedupe.js garde un cache qui dépend de la longueur de la liste)
+  return (list) => {
+    const ctx = { console: { log() {}, warn() {}, error() {} }, __list: list };
+    ctx.window = ctx;
+    vm.createContext(ctx);
+    vm.runInContext("var allEvents = function () { return __list; };", ctx);
+    for (const c of code) c.runInContext(ctx);
+    return vm.runInContext("allEvents()", ctx);
+  };
+}
+
+// sorties saisies à la main (SEED_EVENTS de app.js), comme dans le navigateur
+function readSeed() {
+  try {
+    const src = fs.readFileSync("app.js", "utf8");
+    const a = src.indexOf("const SEED_EVENTS = ["), b = src.indexOf("\n];", a);
+    if (a < 0 || b < 0) return [];
+    const out = vm.runInNewContext("(" + src.slice(a + "const SEED_EVENTS = ".length, b + 2) + ")", {});
+    return Array.isArray(out) ? out : [];
+  } catch (e) { console.log("nouvel-an : SEED_EVENTS illisible, ignoré :", e.message); return []; }
+}
+
+// soirées du 31 d'une ville (même calcul que items() de nouvel-an.js)
+function itemsFor(key, n, filters, seed) {
+  let list = [];
+  try { list = JSON.parse(fs.readFileSync(path.join("data", "events", key + ".json"), "utf8")); } catch (e) { list = []; }
+  if (!Array.isArray(list)) list = [];
+  const mine = seed.filter((e) => e && e.city === key).concat(list).map((e) => Object.assign({}, e));
+  const seen = new Set();
+  return filters(mine).filter((e) => {
+    if (!isNY(e, n)) return false;
+    if (e.city && e.city !== key) return false;
+    const k = String(e.title).toLowerCase().replace(/[^a-z0-9]+/g, "") + "|" + e.date;
+    if (seen.has(k)) return false; seen.add(k); return true;
+  }).sort((a, b) => {
+    const real = (e) => (e.photo && !e.photoGeneric ? 0 : 1);
+    return (a.date + (a.time || "18:00")).localeCompare(b.date + (b.time || "18:00")) || (real(a) - real(b)) || String(a.title).localeCompare(String(b.title), "fr");
+  });
+}
+
+function dayName(iso) { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()]; }
+function longDate(iso) { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()] + " " + (d.getUTCDate() === 1 ? "1er" : d.getUTCDate()) + " " + MONTHS_FR[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+const prep = (nm) => (/^Le /.test(nm) ? "au " + nm.slice(3) : /^Les /.test(nm) ? "aux " + nm.slice(4) : "à " + nm);
+const placeOf = (e) => String(e.place || "").split(",")[0].trim().slice(0, 70);
+// commune tirée de l'adresse (« …, 47150 Monflanquin, France » → Monflanquin), affichée si ce n'est pas la ville elle-même
+function townOf(e) {
+  const segs = String(e.place || "").split(",").map((x) => x.trim()).filter((x) => x && !/^france$/i.test(x));
+  for (let i = segs.length - 1; i >= 1; i--) { const m = segs[i].match(/^\d{5}\s+(.+)$/); if (m) return m[1].replace(/\s+cedex.*$/i, "").trim(); }
+  const last = segs.length > 1 ? segs[segs.length - 1] : "";
+  return last && !/\d/.test(last) && last.length < 40 ? last : "";
+}
+const sameTown = (a, b) => fold(a).replace(/[^a-z]/g, "") === fold(b).replace(/[^a-z]/g, "");
+// prix : seulement s'il y a un montant ou « gratuit / payant / entrée libre » (pas « Billetterie en ligne »)
+function priceOf(e) {
+  const p = String(e.price || "").replace(/\s+/g, " ").trim();
+  if (!p || /voir sur place|non pr/i.test(p)) return "";
+  if (!/\d|gratuit|payant|entr[ée]e libre|libre participation|prix libre/i.test(p)) return "";
+  if (p.length <= 50) return p;
+  const cut = p.slice(0, 50), sp = cut.lastIndexOf(" ");
+  return (sp > 30 ? cut.slice(0, sp) : cut).replace(/[\s,;:·-]+$/, "") + "…";
+}
+
+function listHtml(list, n, name) {
+  let html = "<ul>\n";
+  for (const e of list) {
+    const when = e.date === n.d1 ? "nuit du 31 au 1er, " + e.time.replace(":", "h") : e.time ? e.time.replace(":", "h") : "heure non précisée";
+    const town = townOf(e), pl = placeOf(e);
+    const where = town && !sameTown(town, name) && !fold(pl).includes(fold(town)) ? (pl ? pl + " (" + town + ")" : town) : pl;
+    const meta = [when, where, priceOf(e)].filter(Boolean).join(" · ");
+    html += "<li><b>" + esc(String(e.title).slice(0, 120)) + "</b><small>" + esc(meta) + "</small></li>\n";
+  }
+  return html + "</ul>\n";
+}
+
+// statut de l'événement pour Google : « annulé » ou « reporté » seulement si le titre le dit, sinon « prévu »
+function statusOf(e) {
+  const t = String((e && e.title) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\bannule(e|s|es)?\b|\bcancel(l)?ed\b/.test(t)) return "https://schema.org/EventCancelled";
+  if (/\breporte(e|s|es)?\b|\bpostponed\b/.test(t)) return "https://schema.org/EventPostponed";
+  return "https://schema.org/EventScheduled";
+}
+function ld(name, list, n, canonical) {
+  return {
+    "@context": "https://schema.org", "@type": "ItemList", name: "Soirées du Nouvel An " + prep(name), url: canonical,
+    numberOfItems: list.length,
+    itemListElement: list.slice(0, 20).map((e, i) => ({
+      "@type": "ListItem", position: i + 1,
+      item: {
+        "@type": "Event", name: String(e.title).slice(0, 110),
+        startDate: e.date + (e.time ? "T" + e.time : ""),
+        eventStatus: statusOf(e),
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "Place", name: placeOf(e) || name, address: String(e.place || name).slice(0, 160) }
+      }
+    }))
+  };
+}
+
+// Point d'entrée, appelé par city-pages.js.
+//   cities : { clé: nom } (CITIES de app.js) ; slugOf(clé) : adresse de la ville (ou null) ; hasMain(clé) : la ville a-t-elle une page « Sorties » ;
+//   coords : { clé: [lat, lng] } ; shell, write, SITE, OUT, today : outils de city-pages.js.
+// Rend { urls, pages: { clé: nombre } }.
+function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today, km }) {
+  const n = nights(today), urls = [], pages = {};
+  const idxCan = SITE + "/" + OUT + "/nouvel-an/";
+  if (!season(today)) {
+    write("nouvel-an", shell({
+      title: "Nouvel An : les soirées du 31 décembre, ville par ville | Whazup",
+      desc: "Les soirées du 31 décembre ville par ville, à partir de mi-novembre.",
+      canonical: idxCan,
+      body: "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › Nouvel An</p>\n<h1>Nouvel An : les soirées du 31 décembre</h1>\n" +
+        "<p class=\"lead\">Les soirées du prochain 31 décembre seront listées ici ville par ville à partir de mi-novembre, dès que les organisateurs les annoncent.</p>\n" +
+        "<a class=\"cta\" href=\"/" + OUT + "/\">Voir les sorties par ville</a>\n"
+    }).replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex\">"));   // page d'attente : pas dans Google
+    console.log("nouvel-an : hors saison, page d'attente seulement");
+    return { urls, pages };
+  }
+  const filters = browserFilters(), seed = readSeed();
+  const per = {};
+  for (const key of Object.keys(cities)) {
+    const it = itemsFor(key, n, filters, seed);
+    const slug = it.length ? slugOf(key) : null;
+    if (slug) { per[key] = { key, name: cities[key], slug, it }; pages[key] = it.length; }
+  }
+  const all = Object.values(per);
+  const updated = longDate(today).replace(/^\S+ /, "");   // « 17 décembre 2026 »
+  const nightLong = longDate(n.d31);                       // « jeudi 31 décembre 2026 »
+  for (const C of all) {
+    const { key, name, slug, it } = C;
+    const N = it.length, fete = it.filter((e) => kindOf(e) === "fete"), repas = it.filter((e) => kindOf(e) === "repas");
+    const nNight = it.filter((e) => e.date === n.d1).length;
+    const can = SITE + "/" + OUT + "/" + slug + "/nouvel-an/";
+    const cta = "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil";
+    const sw = N > 1 ? "soirées" : "soirée";
+    let near = "";
+    const c = coords[key];
+    if (c) {
+      const nb = all.filter((x) => x !== C && coords[x.key]).map((x) => ({ x, d: km(c[0], c[1], coords[x.key][0], coords[x.key][1]) }))
+        .sort((a, b) => a.d - b.d).slice(0, 6);
+      if (nb.length) near = "<h2>Nouvel An dans les villes proches</h2>\n<ul class=\"cities\">\n" + nb.map(({ x }) => "<li><a href=\"/" + OUT + "/" + x.slug + "/nouvel-an/\">" + esc(x.name) + " (" + x.it.length + ")</a></li>").join("\n") + "\n</ul>\n";
+    }
+    const outside = it.filter((e) => { const t = townOf(e); return t && !sameTown(t, name); }).length;
+    const lead = N + " " + sw + " " + prep(name) + (outside ? " et autour" : "") + " le " + nightLong +
+      (repas.length ? ", dont " + repas.length + " réveillon" + (repas.length > 1 ? "s" : "") + " ou dîner" + (repas.length > 1 ? "s" : "") : "") +
+      (nNight ? " ; " + nNight + " commence" + (nNight > 1 ? "nt" : "") + " dans la nuit du 31 au 1er" : "") +
+      ". Liste établie à partir des sorties rassemblées par Whazup, mise à jour le " + updated + ".";
+    let body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/nouvel-an/\">Nouvel An</a> › " +
+      (hasMain(key) ? "<a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a>" : esc(name)) + "</p>\n" +
+      "<h1>Nouvel An " + (n.y + 1) + " " + esc(prep(name)) + " : les soirées du 31 décembre</h1>\n" +
+      "<p class=\"lead\">" + esc(lead) + "</p>\n<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" +
+      "<a class=\"cta\" href=\"" + cta + "\">Voir sur Whazup</a>\n";
+    if (fete.length && repas.length) {
+      body += "<h2>Soirées, concerts, spectacles (" + fete.length + ")</h2>\n" + listHtml(fete, n, name) +
+        "<h2>Réveillons et dîners (" + repas.length + ")</h2>\n" + listHtml(repas, n, name);
+    } else body += "<h2>Les " + sw + " du 31 décembre</h2>\n" + listHtml(it, n, name);
+    body += "<p class=\"lead\"><small>" + esc(NOTE) + " Horaires et prix tels qu'annoncés ; « heure non précisée » quand l'organisateur ne l'a pas donnée.</small></p>\n" +
+      "<a class=\"cta\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + near +
+      "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Le Nouvel An dans toutes les villes</a></p>\n";
+    write(slug + "/nouvel-an", shell({
+      title: "Nouvel An " + (n.y + 1) + " " + prep(name) + " : " + N + " " + sw + " le 31 décembre | Whazup",
+      desc: "Réveillon de la Saint-Sylvestre " + prep(name) + " : " + N + " " + sw + " le 31 décembre " + n.y +
+        (repas.length ? ", dont " + repas.length + " réveillon" + (repas.length > 1 ? "s" : "") + " ou dîner" + (repas.length > 1 ? "s" : "") : "") +
+        ". Horaires, lieux et prix quand ils sont connus. Mis à jour chaque jour.",
+      canonical: can, body, ld: ld(name, it, n, can)
+    }));
+    urls.push({ u: can, p: "0.7" });
+  }
+  // page d'index
+  const byAlpha = all.slice().sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  const total = all.reduce((s, x) => s + x.it.length, 0);
+  write("nouvel-an", shell({
+    title: "Nouvel An " + (n.y + 1) + " : les soirées du 31 décembre dans " + all.length + " villes | Whazup",
+    desc: "Où fêter le Nouvel An ? " + nFr(total) + " soirées le 31 décembre " + n.y + " dans " + all.length + " villes de France, ville par ville. Horaires, lieux et prix quand ils sont connus.",
+    canonical: idxCan,
+    body: "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › Nouvel An</p>\n<h1>Nouvel An " + (n.y + 1) + " : les soirées du 31 décembre, ville par ville</h1>\n" +
+      "<p class=\"lead\">" + nFr(total) + " soirées le " + nightLong + " dans " + all.length + " villes, d'après les sorties rassemblées par Whazup (mise à jour le " + updated + "). Choisis ta ville.</p>\n" +
+      "<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" +
+      "<ul class=\"cities\">\n" + byAlpha.map((x) => "<li><a href=\"/" + OUT + "/" + x.slug + "/nouvel-an/\">" + esc(x.name) + " (" + x.it.length + ")</a></li>").join("\n") + "\n</ul>\n"
+  }));
+  urls.unshift({ u: idxCan, p: "0.8" });
+  console.log("nouvel-an : pages de villes :", all.length, "· soirées :", total);
+  return { urls, pages };
+}
+
+module.exports = { build, isNY, itemsFor, nights, season, browserFilters, readSeed };

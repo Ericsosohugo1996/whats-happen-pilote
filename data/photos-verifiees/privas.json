@@ -1,0 +1,88 @@
+{
+ "_v": 2,
+ "ville": "Privas",
+ "maj": "2026-12-16",
+ "items": {
+  "ess-wd-Q3397603": {
+   "file": "Pont sur l'Ouvèze en mai 2021.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Pont_sur_l%27Ouv%C3%A8ze_en_mai_2021.jpg/960px-Pont_sur_l%27Ouv%C3%A8ze_en_mai_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_sur_l%27Ouv%C3%A8ze_en_mai_2021.jpg",
+   "auteur": "Jean-Paul Corlin",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Pont sur l'Ouvèze (Privas) »",
+   "wikidata": "Q3397603",
+   "merimee": "PA00116750",
+   "titre": "pont sur l'Ouvèze",
+   "lat": 44.728886,
+   "lng": 4.599718,
+   "vu": "2026-12-16",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-bf89370b-145f-326c-83bf-988ef5646d1e": {
+   "file": "Musée des sports de Cruas, prothèse de jambe.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Mus%C3%A9e_des_sports_de_Cruas%2C_proth%C3%A8se_de_jambe.jpg/960px-Mus%C3%A9e_des_sports_de_Cruas%2C_proth%C3%A8se_de_jambe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_des_sports_de_Cruas,_proth%C3%A8se_de_jambe.jpg",
+   "auteur": "Celeda",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "how": "Catégorie Commons « Cruas » (fichier au nom du lieu)",
+   "titre": "Musée des sports",
+   "lat": 44.657415,
+   "lng": 4.764084,
+   "vu": "2026-12-16",
+   "groupe": "Monuments et musées"
+  },
+  "dt-place-42260d82-de1c-330a-a90b-631b54c6707d": {
+   "file": "Mirmande-jul10.jpg",
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mirmande-jul10.jpg/960px-Mirmande-jul10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mirmande-jul10.jpg",
+   "auteur": "Morburre",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "how": "Wikipédia (fr) « Mirmande » → photo principale",
+   "wikidata": "Q682769",
+   "d": 142,
+   "titre": "Le Rempart de Mirmande",
+   "lat": 44.699389,
+   "lng": 4.836577,
+   "vu": "2026-12-16",
+   "groupe": "Monuments et musées"
+  }
+ },
+ "miss": {
+  "ess-wd-Q141742424": "2026-12-16",
+  "dt-place-42aee0d7-d52d-31db-a1fc-4e6285d50412": "2026-12-16",
+  "dt-place-8b60306d-c916-318a-988a-97e4874d66b7": "2026-12-16",
+  "dt-place-7e6a3468-f9a1-3b5a-9e91-cbda571cc4a9": "2026-12-16",
+  "dt-place-5ab551e5-9232-38e3-b6a9-7685ee28354e": "2026-12-16",
+  "dt-place-19d4c280-35ea-3966-a036-1226bc9615fb": "2026-12-16",
+  "dt-place-3a4c78de-7c5c-3b69-82e5-a7a002974902": "2026-12-16",
+  "dt-place-dcb4506d-8cbd-38f2-a9ff-63fe7d578eb3": "2026-12-16",
+  "dt-place-c85db726-186b-37fb-9a05-c780f2fc79dd": "2026-12-16",
+  "dt-place-37ea1926-f443-3513-9fa1-dc37ada30f69": "2026-12-16",
+  "dt-place-b29b628e-a64b-306e-b093-ebfc6f61bfa9": "2026-12-16",
+  "dt-place-b588706e-c7ca-320e-b3aa-60902d64fe28": "2026-12-16",
+  "dt-place-f81d7cfb-be7d-3807-961b-afaf6ea177e6": "2026-12-16",
+  "dt-place-5d0f2b35-42bd-3a1a-8e89-39416ffab9e0": "2026-12-16",
+  "musee10-privas-1": "2026-12-16",
+  "musee10-privas-2": "2026-12-16"
+ },
+ "douteux": {
+  "musee10-privas-1": {
+   "titre": "Vieux Pont de Privas",
+   "source": "liste du code",
+   "lat": 44.7345,
+   "lng": 4.5975
+  },
+  "musee10-privas-2": {
+   "titre": "Ruines du Château de Privas",
+   "source": "liste du code",
+   "lat": 44.7365,
+   "lng": 4.5995
+  }
+ },
+ "essais": {},
+ "reessaye": "",
+ "prioVu": {}
+}

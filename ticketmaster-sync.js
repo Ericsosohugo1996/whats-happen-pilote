@@ -124,8 +124,15 @@ async function getJson(url) {
   log("Appels :", calls, "— erreurs :", errors, "— événements distincts :", found.size);
   if (errors > cities.length / 2) { log("Trop d'erreurs : ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
 
+  // salles que Ticketmaster place mal (vérifiées par une autre source) : voir ticketmaster-salles.json
+  let SALLES = []; try { SALLES = JSON.parse(fs.readFileSync("ticketmaster-salles.json", "utf8")).salles || []; } catch (e) {}
+  const salleKm = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(x)); };
+  const corrigeSalle = (ven, lat, lng) => { const n = fold(ven && ven.name).trim(); const s = SALLES.find((x) => fold(x.nom).trim() === n && salleKm(lat, lng, x.tm[0], x.tm[1]) < 0.3); return s ? [s.lat, s.lng] : null; };
+  let corriges = 0;
   const out = [], seen = new Set(), stats = { annule: 0, horsCategorie: 0, ok: 0 };
-  for (const { ev, city, lat, lng, ven } of found.values()) {
+  for (const { ev, city, lat: lat0, lng: lng0, ven } of found.values()) {
+    const cs = corrigeSalle(ven, lat0, lng0); if (cs) corriges++;
+    const lat = cs ? cs[0] : lat0, lng = cs ? cs[1] : lng0;
     const st = ev.dates && ev.dates.status && ev.dates.status.code;
     if (st === "cancelled" || st === "canceled") { stats.annule++; continue; }
     const cat = classify(ev);
@@ -149,7 +156,7 @@ async function getJson(url) {
     out.push(o); stats.ok++;
   }
   out.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
-  log("Résultat :", JSON.stringify(stats));
+  log("Résultat :", JSON.stringify(stats), "— salles mal placées corrigées (ticketmaster-salles.json) :", corriges);
   const by = {}, byCity = {};
   for (const e of out) { by[e.category] = (by[e.category] || 0) + 1; byCity[e.city] = (byCity[e.city] || 0) + 1; }
   log("Par catégorie :", JSON.stringify(by));
