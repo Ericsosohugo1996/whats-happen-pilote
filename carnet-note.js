@@ -15,6 +15,21 @@
     try { return new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; }
   }
 
+  // nom de la ville d'une sortie (« Bordeaux »), affiché dans chaque résultat
+  function villeDe(ev) {
+    try { if (ev && ev.city && typeof CITIES !== "undefined" && CITIES[ev.city]) return CITIES[ev.city].name; } catch (e) {}
+    return ev && ev.city ? String(ev.city).charAt(0).toUpperCase() + String(ev.city).slice(1) : "";
+  }
+  // déc. 2026 : d'abord les sorties de la ville ouverte (ou, en « autour de moi », du rayon choisi),
+  // puis les autres de la plus proche à la plus lointaine ; à distance égale, l'ordre des dates ci-dessous
+  function rangLieu(ev) {
+    var ref = null, d = Infinity;
+    try { ref = typeof referencePoint === "function" ? referencePoint() : null; } catch (e) { ref = null; }
+    if (ref && ev.lat && ev.lng && typeof haversineKm === "function") d = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng);
+    var ici = false;
+    try { ici = state.userPos ? d <= (state.radiusKm || 20) : ev.city === state.city; } catch (e) {}
+    return ici ? -1 : Math.round(d / 10); // par tranches de 10 km
+  }
   // sorties chargées sur le site dont le nom (ou le lieu) contient tous les mots tapés — toutes dates confondues,
   // les plus proches d'aujourd'hui d'abord (passées récentes, puis à venir)
   function chercher(q) {
@@ -28,10 +43,12 @@
       if (!ev || ev.isPlace || ev.isBar || !ev.title || !ev.date) continue;
       var hay = ev.__wzNote || (ev.__wzNote = fold(ev.title + " " + (ev.place || "")));
       if (!mots.every(function (w) { return hay.indexOf(w) >= 0; })) continue;
-      var cle = fold(ev.title) + "|" + ev.date; if (vus[cle]) continue; vus[cle] = 1;
+      var cle = fold(ev.title) + "|" + ev.date + "|" + ev.city; if (vus[cle]) continue; vus[cle] = 1;
       res.push(ev);
     }
+    res.forEach(function (ev) { ev.__wzRang = rangLieu(ev); });
     res.sort(function (a, b) {
+      if (a.__wzRang !== b.__wzRang) return a.__wzRang - b.__wzRang;
       var pa = a.date <= auj, pb = b.date <= auj;
       if (pa !== pb) return pa ? -1 : 1;
       return pa ? (a.date < b.date ? 1 : a.date > b.date ? -1 : 0) : (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
@@ -81,7 +98,7 @@
       trouves = q.length >= 3 ? chercher(q) : [];
       res.innerHTML = trouves.map(function (ev, i) {
         return '<button type="button" data-i="' + i + '" style="text-align:left;padding:10px 12px;border-radius:12px;border:1px solid #eadccd;background:#fffaf5;color:#14213D;font-size:14px;cursor:pointer;line-height:1.3;">' +
-          '<b>' + esc(ev.title) + '</b><br><span style="font-size:12px;color:#8a4b1f;">' + esc(dateFr(ev.date)) + (ev.place ? " · " + esc(String(ev.place).split(",")[0]) : "") + '</span></button>';
+          '<b>' + esc(ev.title) + '</b><br><span style="font-size:12px;color:#8a4b1f;">' + esc(dateFr(ev.date)) + (ev.place ? " · " + esc(String(ev.place).split(",")[0]) : "") + (villeDe(ev) ? " · <b>" + esc(villeDe(ev)) + "</b>" : "") + '</span></button>';
       }).join("");
     }
     titre.addEventListener("input", function () { choisi = null; clearTimeout(minuteur); minuteur = setTimeout(afficher, 150); });
@@ -92,7 +109,7 @@
       titre.value = ev.title;
       // une sortie à venir (ex. une expo encore ouverte) : on propose aujourd'hui, jamais une date future
       dateEl.value = ev.date && ev.date <= auj ? ev.date : auj;
-      res.innerHTML = '<div style="font-size:12.5px;color:#2f7d4f;">✓ ' + esc(ev.title) + (ev.place ? " · " + esc(String(ev.place).split(",")[0]) : "") + '</div>';
+      res.innerHTML = '<div style="font-size:12.5px;color:#2f7d4f;">✓ ' + esc(ev.title) + (ev.place ? " · " + esc(String(ev.place).split(",")[0]) : "") + (villeDe(ev) ? " · " + esc(villeDe(ev)) : "") + '</div>';
       trouves = [];
     });
 
