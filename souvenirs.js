@@ -1041,6 +1041,7 @@
   }
 
     window.__openAddSouvenirModal = openAddSouvenirModal;
+    window.__wzSaveSouvenir = saveSouvenir; // utilisé par carnet-note.js (noter une sortie sans photo)
   // Si le compte est reconnu (ou change) pendant que le carnet est ouvert, on le recharge :
   // ça évite un carnet vide à tort quand on l'ouvre juste après le démarrage.
   (function () {
