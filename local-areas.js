@@ -70,20 +70,24 @@
   }
   // liste des communes : communes-recherche.json = [nom officiel complet, département, lat, lng, population]
   // (créée par outils/creer-communes-recherche.js : noms avec leur article, outre-mer compris)
-  var COM = null, COMF = null, COMS = null, comLoading = false, comEchec = false;
+  var COM = null, COMF = null, COMS = null, comLoading = false, comEchec = false, comAttente = [];
   function fold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-'’]/g, " ").replace(/\s+/g, " ").trim(); }
   // l'article ne compte pas : « Ciotat » et « La Ciotat » trouvent « La Ciotat »
   function sansArticle(f) { return f.replace(/^(le|la|les|l) /, ""); }
   // la liste des communes (≈1,4 Mo, ≈0,5 Mo compressée) ne se télécharge qu'à la première recherche, pas à l'ouverture du site
+  // déc. 2026 : si la liste est déjà en cours de téléchargement (lancé au clic dans la case), on garde la demande
+  // en attente au lieu de l'oublier — sinon une saisie rapide ou un nom collé n'affichait rien avant la touche suivante
+  function comFin() { var l = comAttente; comAttente = []; l.forEach(function (f) { try { f(); } catch (e) {} }); }
   function loadCom(cb) {
     if (COM) { if (cb) cb(); return; }
+    if (cb) comAttente.push(cb);
     if (comLoading) return; comLoading = true;
     try {
       fetch("communes-recherche.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
         COM = j; COMF = j.map(function (c) { return fold(c[0]); }); COMS = COMF.map(sansArticle);
-        comLoading = false; comEchec = false; if (cb) cb();
-      }).catch(function () { comLoading = false; comEchec = true; if (cb) cb(); });
-    } catch (e) { comLoading = false; comEchec = true; if (cb) cb(); }
+        comLoading = false; comEchec = false; comFin();
+      }).catch(function () { comLoading = false; comEchec = true; comFin(); });
+    } catch (e) { comLoading = false; comEchec = true; comFin(); }
   }
   document.addEventListener("focusin", function (e) { var t = e.target; if (t && (t.id === "city-search-input" || t.id === "sh-q")) loadCom(); }, true);
   function makeBox(idp) {
@@ -163,6 +167,8 @@
       paintCommunes(res, t.value, null);
     } else if (t.id === "sh-q") {
       var rows = document.getElementById("sh-rows"); if (!rows) return;
+      // « Aucune ville de ce nom pour l'instant » ne reste pas au-dessus d'une commune proposée
+      var err = rows.querySelector(".err"); if (err && (communeHits(t.value).length || (!COM && comEchec))) err.remove();
       paintCommunes(rows, t.value, closeSheet);
     }
   }
