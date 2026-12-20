@@ -87,6 +87,14 @@
       '<button type="button" id="wz-note-ok" style="flex:2;padding:12px;border-radius:999px;border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;font-size:13px;font-weight:700;">Enregistrer dans mon carnet</button>' +
       '</div></div>';
     document.body.appendChild(o);
+    // Safari (iPhone) donne aux cases de date une largeur minimale à lui et ignore « width:100% » :
+    // la case dépassait à droite. On retire cet habillage natif (le calendrier s'ouvre toujours au toucher).
+    if (!document.getElementById("wz-note-css")) {
+      var st = document.createElement("style"); st.id = "wz-note-css";
+      st.textContent = "#wz-note-date{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:46px;text-align:left}" +
+        "#wz-note-date::-webkit-date-and-time-value{text-align:left;margin:0}";
+      document.head.appendChild(st);
+    }
 
     var titre = o.querySelector("#wz-note-titre"), res = o.querySelector("#wz-note-res"), dateEl = o.querySelector("#wz-note-date");
     function fermer() { o.remove(); }
