@@ -22,6 +22,8 @@
   css += "body:not(.wz-nocity) #wz-local{display:none}html body.wz-v2.wz-nocity #view-discover > #event-list,html body.wz-v2.wz-nocity #view-discover > #event-list-featured{display:none!important}";
   css += ".wz-local-box summary{cursor:pointer;font-size:14px;font-weight:600;list-style:none;color:#3a2a1e}.wz-local-box summary::-webkit-details-marker{display:none}.wz-local-box details[open] summary{margin-bottom:10px}";
   css += ".wz-com-res{display:flex;flex-direction:column;gap:6px;margin-top:10px}.wz-com-h{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a4b1f}.wz-com-b{text-align:left;padding:11px 12px;border-radius:12px;border:1px solid #eadccd;background:#fff;font-size:15px;cursor:pointer}";
+  // sur ordinateur, la liste des villes est une rangée : les communes passent dessous, sur toute la largeur
+  css += "#city-search-results > .wz-com-res{flex-basis:100%}";
   css += ".wz-com-off{margin:4px 0 0;font-size:14px;color:#8a4b1f}" +
     "#wz-com-msg{margin:8px 16px 10px;padding:10px 12px;border-radius:12px;background:#fff7ef;border:1px solid #f0d9c4;font-size:14px;color:#3a2a1e;line-height:1.35}" +
     // accueil v2 (colonne ordonnée) : juste sous « N sorties cette semaine autour de … », même largeur que la recherche
