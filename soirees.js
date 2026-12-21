@@ -606,11 +606,17 @@
       var q = new URLSearchParams(location.search), id = (q.get("soiree") || "").trim();
       if (!/^[a-z0-9]{10,40}$/.test(id)) return;
       try { localStorage.setItem(PENDING, id); } catch (e) {}
+      freshId = id;
       q.delete("soiree");
       var qs = q.toString();
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     } catch (e) {}
   }
+  // déc. 2026 : invitation arrivée par le lien pendant cette visite (toujours affichée, même après la date).
+  var freshId = "";
+  // « ← » sur la page « Tu es invité(e) » : on ferme ET on oublie l'invitation gardée en mémoire
+  // (sinon elle revenait à chaque ouverture de whazup.fr). « Me connecter » la garde, pour rejoindre ensuite.
+  function closeInvite() { clearPending(); closeAll(); }
   function pendingId() { try { return localStorage.getItem(PENDING) || ""; } catch (e) { return ""; } }
   function clearPending() { try { localStorage.removeItem(PENDING); } catch (e) {} }
 
@@ -646,7 +652,7 @@
   // L'invité ne doit jamais rester devant un écran vide.
   function fallbackScreen(id) {
     id = id || pendingId(); if (!id) return;
-    var r = frame("Tu es invité(e) 🎉", closeAll,
+    var r = frame("Tu es invité(e) 🎉", closeInvite,
       '<div class="so-empty" style="padding:10px 0 0">On n\'arrive pas à ouvrir l\'événement ici.</div>' +
       openElsewhereHtml(id) +
       '<button class="so-btn" id="so-login">Me connecter ou créer mon compte</button>' +
@@ -674,7 +680,10 @@
       var s = d.data(); s.id = id;
       var u = realUser();
       if (!u) {
-        var r = frame("Tu es invité(e) 🎉", closeAll,
+        // Invitation gardée d'une visite précédente : oubliée à partir du lendemain de l'événement.
+        // (une personne connectée est toujours ajoutée, et un lien ouvert maintenant est toujours affiché)
+        if (id !== freshId && s.date && String(s.date) < todayIso()) { clearPending(); return; }
+        var r = frame("Tu es invité(e) 🎉", closeInvite,
           // Invité pas encore connecté : seulement nom, date, heure, lieu. Le mot de l'hôte s'affiche après la connexion.
           '<div class="so-hero"><b>' + esc(s.name) + '</b><span>' + whenWhere(s, true) + '</span></div>' +
           (inAppBrowser() ? openElsewhereHtml(id) : "") +
