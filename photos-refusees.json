@@ -667,13 +667,15 @@
    "fontaine Daurade"
   ],
   "Portets Vue Château.jpg": [
-   "Château de Portets"
+   "Château de Portets",
+   "Parcours \"bas carbone\" au Château de Portets"
   ],
   "Photo facade nuit avec 2 statues.jpg": [
    "Grand Théâtre - Opéra National de Bordeaux"
   ],
   "Cork of Château Pape Clément.jpg": [
-   "Château Pape Clément"
+   "Château Pape Clément",
+   "Les Clés du Vin au Château Pape Clément"
   ],
   "Château du Tertre, Arsac..jpg": [
    "Château d'Arsac"
@@ -683,6 +685,24 @@
   ],
   "Chapelle-lycee-saint-joseph.jpg": [
    "Jardin du Gymnase du Lycée Saint Joseph"
+  ],
+  "Paris Moulin Rouge at night 01a.jpg": [
+   "La Machine du Moulin Rouge"
+  ],
+  "Moulin Rouge facade.jpg": [
+   "La Machine du Moulin Rouge"
+  ],
+  "Tabanac Mairie.jpg": [
+   "Eglise Notre-Dame de Tabanac"
+  ],
+  "Macau - Mairie.jpg": [
+   "Eglise de Macau"
+  ],
+  "Fontaine Sainte-Anne, dans une ancienne meule à grains.jpg": [
+   "Eglise Sainte-Anne"
+  ],
+  "Château du Haut-Ribeaupierre (642 m) (Ribeauvillé) (2).jpg": [
+   "Jardin du Château bas des Ribeaupierre"
   ]
  },
  "raisons": {
@@ -861,6 +881,14 @@
   "Cork of Château Pape Clément.jpg | Château Pape Clément": "bouchon de liège, pas le château (2026-12-19)",
   "Château du Tertre, Arsac..jpg | Château d'Arsac": "montre le château du Tertre, un autre château d'Arsac (2026-12-19)",
   "Fargues-Saint-Hilaire (Gironde) dans son Arrondissement.png | Eglise de Fargues Saint Hilaire": "carte administrative de l'arrondissement, pas l'église (2026-12-19)",
-  "Chapelle-lycee-saint-joseph.jpg | Jardin du Gymnase du Lycée Saint Joseph": "intérieur de chapelle, pas le jardin du gymnase (2026-12-20)"
+  "Chapelle-lycee-saint-joseph.jpg | Jardin du Gymnase du Lycée Saint Joseph": "intérieur de chapelle, pas le jardin du gymnase (2026-12-20)",
+  "Paris Moulin Rouge at night 01a.jpg | La Machine du Moulin Rouge": "autre lieu (le cabaret Moulin Rouge pas La Machine) (2026-12-21)",
+  "Moulin Rouge facade.jpg | La Machine du Moulin Rouge": "autre lieu (le cabaret Moulin Rouge pas La Machine) (2026-12-21)",
+  "Cork of Château Pape Clément.jpg | Les Clés du Vin au Château Pape Clément": "un bouchon de bouteille pas le lieu (2026-12-21)",
+  "Portets Vue Château.jpg | Parcours \"bas carbone\" au Château de Portets": "vue des vignes depuis une terrasse - le château n'apparaît pas (2026-12-21)",
+  "Tabanac Mairie.jpg | Eglise Notre-Dame de Tabanac": "la mairie de Tabanac pas l'église (2026-12-21)",
+  "Macau - Mairie.jpg | Eglise de Macau": "la mairie de Macau pas l'église (2026-12-21)",
+  "Fontaine Sainte-Anne, dans une ancienne meule à grains.jpg | Eglise Sainte-Anne": "une fontaine dans une meule pas l'église (2026-12-21)",
+  "Château du Haut-Ribeaupierre (642 m) (Ribeauvillé) (2).jpg | Jardin du Château bas des Ribeaupierre": "autre lieu (le château du Haut-Ribeaupierre pas le château bas) (2026-12-21)"
  }
 }
