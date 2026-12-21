@@ -11,7 +11,12 @@
 (function () {
   "use strict";
   if (typeof allEvents !== "function") return;
-  var fold=function(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();};
+  var foldRaw=function(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();};
+  // déc. 2026 : chaque titre déjà simplifié (accents, majuscules) est gardé en mémoire. Avant, le même titre était
+  // re-simplifié pour chaque paire comparée (des millions de fois sur Paris). Même résultat, juste plus rapide.
+  // Pour annuler : remplacer cette fonction par « var fold=foldRaw; ».
+  var foldMemo=new Map();
+  var fold=function(s){var k=String(s||"");var v=foldMemo.get(k);if(v===undefined){if(foldMemo.size>200000)foldMemo.clear();v=foldRaw(k);foldMemo.set(k,v);}return v;};
   var STOP={};("le la les de du des d l a au aux et en un une pour sur avec par the of in to on s qu est son sa ses avec chez 2026 2027 1ere 1er").split(" ").forEach(function(w){STOP[w]=1;});
   var GEN={};("marche noel exposition expo concert concerts spectacle theatre visite visites guidee festival menu saint sylvestre soiree nouvel an reveillon atelier ateliers jazz musique live show cie compagnie groupe edition nuit fete journee conference projection film cinema danse tour tournee presente presentent feat avec apero apero de la vie paris lyon marseille bordeaux toulouse nantes lille massy salle maison culture place village").split(" ").forEach(function(w){GEN[w]=1;});
   function toks(t,skip){var o={},n=0;skip=skip||{};fold(t).replace(/[^a-z0-9]+/g," ").split(" ").forEach(function(w){if(w.length>1&&!STOP[w]&&!GEN[w]&&!skip[w]&&!o[w]){o[w]=1;n++;}});o.__n=n;return o;}
