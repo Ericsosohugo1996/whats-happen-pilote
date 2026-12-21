@@ -1,6 +1,6 @@
-Contrôle des photos des lieux touristiques — 2026-12-20
+Contrôle des photos des lieux touristiques — 2026-12-21
 
-TOTAL : 14485 lieux · vraie photo 4144 (29 %, dont 1153 vérifiées par le robot) · dessin 10341 · sans visuel 0
+TOTAL : 14485 lieux · vraie photo 4146 (29 %, dont 1156 vérifiées par le robot) · dessin 10339 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 0
 
 
@@ -8,7 +8,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Paris : 476 / 101 / 0  (sur 577, 82 % avec vraie photo)
   Marseille : 194 / 146 / 0  (sur 340, 57 % avec vraie photo)
   Avignon : 141 / 130 / 0  (sur 271, 52 % avec vraie photo)
-  Aix-en-Provence : 159 / 95 / 0  (sur 254, 63 % avec vraie photo)
+  Aix-en-Provence : 161 / 93 / 0  (sur 254, 63 % avec vraie photo)
   Colmar : 92 / 148 / 0  (sur 240, 38 % avec vraie photo)
   Lyon : 52 / 188 / 0  (sur 240, 22 % avec vraie photo)
   Mâcon : 72 / 168 / 0  (sur 240, 30 % avec vraie photo)

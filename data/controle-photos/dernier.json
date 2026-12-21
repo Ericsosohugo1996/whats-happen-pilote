@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
- "date": "2026-12-20",
- "genere": "2026-12-20T10:52:27.790Z",
+ "date": "2026-12-21",
+ "genere": "2026-12-21T13:01:16.621Z",
  "ok": true,
  "total": {
   "lieux": 14485,
-  "vraiePhoto": 4144,
-  "vraiePhotoVerifiee": 1153,
-  "vraiePhotoOrigine": 2991,
-  "dessin": 10341,
+  "vraiePhoto": 4146,
+  "vraiePhotoVerifiee": 1156,
+  "vraiePhotoOrigine": 2990,
+  "dessin": 10339,
   "sansVisuel": 0
  },
  "nbAlertes": 0,
@@ -46,22 +46,22 @@
   "aix": {
    "nom": "Aix-en-Provence",
    "lieux": 254,
-   "aControler": 50,
-   "vraiePhoto": 159,
-   "vraiePhotoVerifiee": 155,
+   "aControler": 48,
+   "vraiePhoto": 161,
+   "vraiePhotoVerifiee": 157,
    "vraiePhotoOrigine": 4,
-   "dessin": 95,
+   "dessin": 93,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
      "lieux": 237,
-     "vraiePhoto": 152,
-     "dessin": 85
+     "vraiePhoto": 153,
+     "dessin": 84
     },
     "Nature, parcs et points de vue": {
      "lieux": 10,
-     "vraiePhoto": 3,
-     "dessin": 7
+     "vraiePhoto": 4,
+     "dessin": 6
     },
     "Places et lieux emblématiques": {
      "lieux": 7,
@@ -3567,10 +3567,10 @@
   "toulouse": {
    "nom": "Toulouse",
    "lieux": 199,
-   "aControler": 43,
+   "aControler": 41,
    "vraiePhoto": 123,
-   "vraiePhotoVerifiee": 117,
-   "vraiePhotoOrigine": 6,
+   "vraiePhotoVerifiee": 118,
+   "vraiePhotoOrigine": 5,
    "dessin": 76,
    "sansVisuel": 0,
    "parGroupe": {
