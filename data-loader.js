@@ -98,9 +98,37 @@
     } catch (e) { return []; }
   };
 
+  // ---- nouveau visiteur : on attend qu'il ait choisi une ville avant de télécharger des sorties ----
+  // Nouveau visiteur = aucune ville retenue d'une visite précédente (wz_last_open_v1, comme fast-open.js) et lien
+  // sans paramètre (les liens ?ville=…, de partage, d'invitation… gardent le fonctionnement d'avant).
+  // Pendant l'écran de démarrage, __hasPickedCity vaut encore « vrai » par défaut : on attend donc qu'il passe à « faux »
+  // (écran « Où sors-tu ? »), ou un vrai geste de la personne une fois l'écran de démarrage parti (filet de sécurité).
+  // Pour tout annuler : remplacer « waitingForCity() » par « false » dans neededKeys().
+  var newVisitor = false, startupDecided = false;
+  try {
+    var lastOpen = JSON.parse(localStorage.getItem("wz_last_open_v1") || "null");
+    var hasStoredCity = !!(lastOpen && typeof lastOpen.city === "string" && lastOpen.city);
+    if (/[?&]intro=1/.test(location.search)) hasStoredCity = false;
+    newVisitor = !hasStoredCity && !/[?&](?!intro=)[^=&]+=/.test(location.search) && !location.hash.replace("#", "");
+  } catch (e) { newVisitor = false; }
+  if (newVisitor) {
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, function () { if (!document.getElementById("splash-screen")) startupDecided = true; }, true);
+    });
+  }
+  function waitingForCity() {
+    if (typeof __hasPickedCity === "undefined") return false;
+    if (!__hasPickedCity) { startupDecided = true; return true; }
+    return newVisitor && !startupDecided;
+  }
+
   function neededKeys() {
     var keys = [];
     try {
+      // déc. 2026 : visiteur qui n'a encore choisi ni ville ni position (écran « Où sors-tu ? ») : on ne charge rien.
+      // Avant, la ville par défaut (Paris) était téléchargée (1,5 Mo) puis triée, ce qui bloquait un téléphone lent
+      // pendant des dizaines de secondes. Dès qu'une ville, une commune ou la position est choisie, tout se charge comme avant.
+      if (!state.userPos && waitingForCity()) return keys;
       if (!state.userPos) { keys.push(state.city); (window.__wzNeighbors(state.city) || []).forEach(function (k) { keys.push(k); }); }
       else {
         var r = (state.radiusKm || 20) + 45, list = [];
