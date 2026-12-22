@@ -257,6 +257,13 @@ for (const { kind, file } of SOURCES) {
       console.log("lieux OpenStreetMap ajoutés :", added);
     } catch (e) { console.log("osm-places.json illisible :", e.message); }
   }
+  // sorties perdues par la panne de DATAtourisme du 21/12/2026 (voir secours-tourisme.js) ; avant les autres sources, comme les fiches d'origine
+  if (kind === "events" && fs.existsSync("secours-tourisme.json")) {
+    try {
+      const auj = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      console.log("secours tourisme :", JSON.stringify(require("./secours-tourisme.js").ajouterSecours(items, JSON.parse(fs.readFileSync("secours-tourisme.json", "utf8")), auj)));
+    } catch (e) { console.log("secours-tourisme.json illisible :", e.message); }
+  }
   // événements officiels de la Ville de Paris (paris-events-sync.js) : on les ajoute, sans doublon avec DATAtourisme
   if (kind === "events" && fs.existsSync("paris-events.json")) {
     try {
