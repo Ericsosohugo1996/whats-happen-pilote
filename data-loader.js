@@ -122,6 +122,23 @@
     return newVisitor && !startupDecided;
   }
 
+  // ---- visiteur qui revient, ou lien direct : la bonne ville tout de suite ----
+  // Au démarrage state.city vaut encore la ville par défaut (Paris) ; fast-open.js remet la ville du visiteur un peu après.
+  // Avant, toutes les sorties de Paris (1,3 Mo) partaient pour rien et passaient devant celles de sa ville.
+  // Pour tout annuler : remplacer « returningCity() » par « "" » dans neededKeys().
+  var backCity = "", defCity = null, backBorn = Date.now();
+  try {
+    var qs = new URLSearchParams(location.search);   // lien direct vers une ville (?ville=…) ou une sortie (?ev=…&v=…) : la ville du lien d'abord
+    backCity = qs.get("ville") || (qs.get("ev") ? qs.get("v") || "" : hasStoredCity ? lastOpen.city : "");
+  } catch (e) {}
+  ["pointerdown", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { if (!document.getElementById("splash-screen")) backCity = ""; }, true); });
+  function returningCity() {
+    if (!backCity) return "";
+    if (defCity === null) defCity = state.city;
+    if (!CITIES[backCity] || state.userPos || state.city === backCity || state.city !== defCity || Date.now() - backBorn > 20000) { backCity = ""; return ""; }
+    return backCity;
+  }
+
   function neededKeys() {
     var keys = [];
     try {
@@ -129,7 +146,8 @@
       // Avant, la ville par défaut (Paris) était téléchargée (1,5 Mo) puis triée, ce qui bloquait un téléphone lent
       // pendant des dizaines de secondes. Dès qu'une ville, une commune ou la position est choisie, tout se charge comme avant.
       if (!state.userPos && waitingForCity()) return keys;
-      if (!state.userPos) { keys.push(state.city); (window.__wzNeighbors(state.city) || []).forEach(function (k) { keys.push(k); }); }
+      var here = returningCity() || state.city;
+      if (!state.userPos) { keys.push(here); (window.__wzNeighbors(here) || []).forEach(function (k) { keys.push(k); }); }
       else {
         var r = (state.radiusKm || 20) + 45, list = [];
         Object.keys(CITIES).forEach(function (k) {
