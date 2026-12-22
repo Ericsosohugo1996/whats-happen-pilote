@@ -91,6 +91,7 @@
   // ---------- 3. bulle d'aide, une seule fois ----------
   function tip() {
     try {
+      if (!window.__wzFicheVue) { setTimeout(tip, 3000); return; }   // seulement après avoir regardé une sortie : jamais devant l'accueil d'un nouveau venu
       if (ls("wz-tip-photo") || document.body.classList.contains("wz-nocity")) return;
       var vd = document.getElementById("view-detail"), am = document.getElementById("account-modal");
       if ((vd && !vd.classList.contains("hidden")) || (am && !am.classList.contains("hidden"))) return;
