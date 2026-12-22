@@ -60,6 +60,15 @@
 
 const DATATOURISME_FMA_URL = "https://www.data.gouv.fr/api/1/datasets/r/2c6023f2-ffce-4c1a-9728-bdc020e463b5";
 const RADIUS_KM = 20; // même rayon que "autour de moi" dans l'app (state.radiusKm)
+// Zone élargie : entre 20 et 30 km d'une ville Whazup (Bayeux, Agde, Pornic, Brive…), on garde aussi les sorties, mais
+// seulement celles des 30 prochains jours, pour que le fichier et la mémoire du Worker restent raisonnables.
+// Elles servent surtout aux pages de communes (sorties/bayeux/…), faites par city-pages.js d'après l'adresse.
+const RAYON_LARGE_KM = 30;
+const JOURS_ZONE_LARGE = 30;
+// Panne de DataTourisme : une nuit normale, moins de 0,2 % des sorties encore valables disparaissent de l'export.
+// Au-delà de ces deux seuils, un fournisseur entier manque sans doute (vu les 21 et 22/12/2026 : Apidae, Vichy, Lyon,
+// Valence…) : on garde alors les sorties de la veille, au plus JOURS_SECOURS jours.
+const PANNE_MIN = 100, PANNE_PART = 0.005, JOURS_SECOURS = 7;
 const OUTPUT_PATH = "datatourisme-events.json";
 const MAX_DESCRIPTION_LEN = 2000; // licence ouverte : texte entier jusqu'à 2 000 caractères (décision d'Eric, 13/12/2026)
 
@@ -254,7 +263,7 @@ function haversineKm(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-// Trouve la ville Whazup la plus proche d'un point, si elle est à moins de RADIUS_KM.
+// Trouve la ville Whazup la plus proche d'un point, si elle est à moins de RAYON_LARGE_KM : { key, km } (sinon null).
 function nearestCity(lat, lng) {
   let best = null;
   let bestDist = Infinity;
@@ -266,7 +275,7 @@ function nearestCity(lat, lng) {
       best = key;
     }
   }
-  return bestDist <= RADIUS_KM ? best : null;
+  return bestDist <= RAYON_LARGE_KM ? { key: best, km: bestDist } : null;
 }
 
 // ---- lecture d'une ligne CSV (gère les champs entre guillemets, "" pour un guillemet
@@ -474,8 +483,9 @@ async function streamAndFilter(todayIso) {
     const uri = f[14] || "";
     if (uri && seenUris.has(uri)) return;
 
-    const cityKey = nearestCity(lat, lng);
-    if (!cityKey) return; // trop loin de toute ville connue de Whazup
+    const proche = nearestCity(lat, lng);
+    if (!proche) return; // trop loin de toute ville connue de Whazup
+    const cityKey = proche.key;
 
     const periods = parsePeriods(f[6], todayIso);
     if (!periods.length) return; // plus aucune occurrence à venir
@@ -509,6 +519,7 @@ async function streamAndFilter(todayIso) {
       description: description || "Événement importé depuis DataTourisme (licence ouverte, ADN Tourisme).",
     };
     if (!applyPeriods(ev, periods, todayIso)) return;
+    if (proche.km > RADIUS_KM && ev.date > addDays(todayIso, JOURS_ZONE_LARGE)) return; // zone élargie : 30 prochains jours
     matches.push(ev);
     byCity[cityKey] = (byCity[cityKey] || 0) + 1;
   }
@@ -551,6 +562,27 @@ async function streamAndFilter(todayIso) {
   drainBuffer(true);
 
   return { rowCount, matches, byCity };
+}
+
+// Sorties de la veille à garder si l'export du jour a perdu d'un coup beaucoup de sorties encore valables (panne).
+// « absentDepuis » note le premier jour d'absence ; la sortie part d'elle-même quand elle revient dans l'export,
+// quand sa dernière date est passée, ou après JOURS_SECOURS jours.
+function sortiesDeSecours(prevEvents, matches, todayIso) {
+  const ids = new Set(matches.map((e) => e.id));
+  const valables = (prevEvents || []).filter((e) => e && e.id && (e.dateFin || e.date || "") >= todayIso);
+  const absentes = valables.filter((e) => !ids.has(e.id));
+  const nouvelles = absentes.filter((e) => !e.absentDepuis);
+  const panne = nouvelles.length >= PANNE_MIN && nouvelles.length > valables.length * PANNE_PART;
+  const out = [];
+  for (const e of absentes) {
+    if (!e.absentDepuis && !panne) continue; // retrait normal : la sortie a été enlevée par son auteur
+    const depuis = e.absentDepuis || todayIso;
+    if (addDays(depuis, JOURS_SECOURS) <= todayIso) continue;
+    const n = nextOpening(e, todayIso);
+    if (!n) continue;
+    out.push(Object.assign({}, e, { date: n, absentDepuis: depuis }));
+  }
+  return out;
 }
 
 // ---- encodage base64 sûr pour un texte UTF-8 potentiellement volumineux (plusieurs Mo),
@@ -613,6 +645,31 @@ async function commitEventsFile(env, jsonString) {
 // Après l'import du CSV (02h30 UTC), un 2e passage (02h45 UTC, ou ?heures à la main) relit le
 // fichier publié, interroge l'API DATAtourisme ville par ville (pages de 100) et complète le
 // champ "time" des événements. Si l'API échoue, les événements restent simplement sans heure.
+// ---- prix officiel de l'API (offers.priceSpecification : minPrice, maxPrice ou price, en euros) ----
+// Jamais demandé avant : toutes les sorties DataTourisme affichaient un prix inconnu. Rien n'est deviné :
+// pas de montant en euros dans la réponse = "" (prix inconnu). « Gratuit » seulement si tous les montants sont à 0.
+function priceFromApi(o) {
+  const liste = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
+  const champ = (x, nom) => (x && typeof x === "object" ? (x[nom] !== undefined ? x[nom] : x["schema:" + nom]) : undefined);
+  const nombres = (x) => liste(x).map((v) => (v && typeof v === "object" ? v["@value"] : v)).filter((v) => v !== "" && v != null && typeof v !== "boolean")
+    .map((v) => Number(String(v).replace(",", "."))).filter((n) => isFinite(n) && n >= 0 && n <= 1000);
+  const mins = [], tous = [];
+  for (const offre of liste(champ(o, "offers"))) for (const p of liste(champ(offre, "priceSpecification"))) {
+    const devise = champ(p, "priceCurrency");
+    if (devise != null && !/eur|€/i.test(JSON.stringify(devise))) continue;
+    const bas = nombres(champ(p, "minPrice")), haut = nombres(champ(p, "maxPrice")), seul = nombres(champ(p, "price"));
+    for (const n of bas.length ? bas : seul) mins.push(n);
+    for (const n of bas.concat(haut, seul)) tous.push(n);
+  }
+  if (!tous.length) return "";
+  const payants = tous.filter((n) => n > 0);
+  if (!payants.length) return "Gratuit";
+  const bas = mins.filter((n) => n > 0);
+  if (!bas.length) return "Payant";
+  const min = Math.min(...bas), euros = (Number.isInteger(min) ? String(min) : min.toFixed(2).replace(".", ",")) + " €";
+  return payants.every((n) => n === min) ? euros : "Dès " + euros;
+}
+
 const API_BASE = "https://api.datatourisme.fr/v1/catalog";
 const MAX_API_REQUESTS = 850; // marge sous la limite de ~1000 requêtes/heure
 
@@ -680,7 +737,7 @@ function pickLink(o) {
 
 async function runHeures(env, onlyCity) {
   const todayIso = parisIso(0);
-  const stats = { requests: 0, pagesOk: 0, pagesFailed: 0, eventsWithTime: 0, photos: 0, liens: 0, jours: 0, horaires: 0, datesCorrigees: 0, stoppedEarly: false };
+  const stats = { requests: 0, pagesOk: 0, pagesFailed: 0, eventsWithTime: 0, photos: 0, liens: 0, jours: 0, horaires: 0, datesCorrigees: 0, prix: 0, stoppedEarly: false };
   if (!env.DATATOURISME_API_KEY) throw new Error("secret DATATOURISME_API_KEY absent");
 
   // 1) lot 2B : repart du brouillon de 02:30 (même jour) s'il existe ; sinon relit le fichier publié sur GitHub
@@ -815,6 +872,12 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
         const t = pickTime(o.takesPlaceAt, ev.date, todayIso);
         if (t) { ev.time = t; stats.eventsWithTime++; stats[via]++; }
       }
+      // le prix de l'API fait foi : il remplace celui de la veille (ou le retire s'il a disparu)
+      // (sauf si l'API a refusé le champ « offers » cette nuit : on ne touche alors à aucun prix)
+      if (!stats.sansPrix) {
+        const prix = priceFromApi(o) || "Voir sur place";
+        if (prix !== (ev.price || "Voir sur place")) { ev.price = prix; stats.prix++; }
+      }
       if (!ev.photo) {
         const ph = pickPhoto(o);
         if (ph) { ev.photo = ph.url; if (ph.credit) ev.photoCredit = ph.credit; stats.photos++; }
@@ -829,9 +892,14 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
 
   async function doCity(key) {
     const c = CITIES_COORDS[key];
-    const url = API_BASE + "?page_size=100&geo_distance=" + c.lat + "," + c.lng + "," + RADIUS_KM + "km" +
-      "&fields=uuid,id,label,takesPlaceAt,hasMainRepresentation,hasContact&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + addDays(todayIso, -1); // aussi ce qui finit aujourd'hui
-    const first = await getPage(url);
+    const adresse = () => API_BASE + "?page_size=100&geo_distance=" + c.lat + "," + c.lng + "," + RAYON_LARGE_KM + "km" +
+      "&fields=uuid,id,label,takesPlaceAt,hasMainRepresentation,hasContact" + (stats.sansPrix ? "" : ",offers") + "&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + addDays(todayIso, -1); // aussi ce qui finit aujourd'hui
+    let url = adresse(), first = await getPage(url);
+    if (!first && url.includes(",offers") && /^HTTP 4(?!29|01|03)/.test(stats.lastError || "") && !stats.stoppedEarly) {
+      // l'API ne veut pas du champ « offers » : on continue sans les prix, pour ne pas perdre les heures et les photos
+      stats.sansPrix = true;
+      url = adresse(); first = await getPage(url);
+    }
     if (!first) { stats.pagesFailed++; return; }
     stats.pagesOk++;
     apply(first.objects, key);
@@ -858,7 +926,7 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
     await commitEventsFile(env, JSON.stringify(events)); // le seul commit de la nuit (lot 2B)
     await env.DT_KV.delete(BROUILLON);
     stats.committed = true;
-  } else if (stats.eventsWithTime > 0 || stats.photos > 0 || stats.liens > 0 || stats.jours > 0 || stats.horaires > 0 || stats.datesCorrigees > 0) {
+  } else if (stats.eventsWithTime > 0 || stats.photos > 0 || stats.liens > 0 || stats.jours > 0 || stats.horaires > 0 || stats.datesCorrigees > 0 || stats.prix > 0) {
     await commitEventsFile(env, JSON.stringify(events));
     stats.committed = true;
   } else {
@@ -874,7 +942,7 @@ async function runSync(env, opts) {
   const todayIso = parisIso(0);
   const { rowCount, matches, byCity } = await streamAndFilter(todayIso);
   // l'import repart d'un fichier sans heures : on récupère celles déjà trouvées la veille
-  let kept = 0;
+  let kept = 0, secours = 0;
   try {
     const owner = env.GITHUB_OWNER || "Ericsosohugo1996";
     const repo = env.GITHUB_REPO || "whats-happen-pilote";
@@ -884,10 +952,11 @@ async function runSync(env, opts) {
     if (prev.ok) {
       const old = new Map();
       const oldById = new Map();
-      for (const e of await prev.json()) {
+      const veille = await prev.json();
+      for (const e of veille) {
         if (!e) continue;
         if (e.time) old.set(e.id + "|" + e.date, e.time);
-        if (e.photo || e.link || e.phone || e.jours || e.horaires) oldById.set(e.id, e);
+        if (e.photo || e.link || e.phone || e.jours || e.horaires || (e.price && e.price !== "Voir sur place")) oldById.set(e.id, e);
       }
       for (const e of matches) {
         const p = oldById.get(e.id);
@@ -903,8 +972,10 @@ async function runSync(env, opts) {
           if (p.photo && !e.photo) { e.photo = p.photo; if (p.photoCredit) e.photoCredit = p.photoCredit; }
           if (p.link && !e.link) { e.link = p.link; if (p.ticket) e.ticket = true; }
           if (p.phone && !e.phone) e.phone = p.phone;
+          if (p.price) e.price = p.price; // prix de l'API trouvé la veille
         }
       }
+      for (const e of sortiesDeSecours(veille, matches, todayIso)) { matches.push(e); secours++; }
     }
   } catch (err) { /* sans conséquence : le passage des heures les retrouvera */ }
   const jsonString = JSON.stringify(matches);
@@ -921,6 +992,7 @@ async function runSync(env, opts) {
     rowsRead: rowCount,
     eventsRetained: matches.length,
     heuresConservees: kept,
+    sortiesDeSecours: secours, // > 0 : l'export du jour a perdu un fournisseur, les sorties de la veille sont gardées
     sizeKB: Math.round(jsonString.length / 1024),
   };
 }
