@@ -298,6 +298,7 @@
     $$(".event-card").forEach(function (c) {
       if (!c.classList.contains("nv-aff")) {
         var ev = c.dataset.id && evOf(c.dataset.id), info = $(".info", c); if (!ev || !info) return;
+        if (c.dataset.jour) ev = Object.assign({}, ev, { date: c.dataset.jour, time: "" });   // sortie de plusieurs jours rangée à une date précise (Nouvel An)
         var w = whenOf(ev), km = ($(".meta", c) ? $(".meta", c).textContent : "").match(/[0-9,]+ km/), v = $(".venue", c), dist = $(".dist", c);
         c.classList.add("nv-aff"); c.dataset.src = ev.source || "";
         var top = document.createElement("span"); top.className = "nv-top";

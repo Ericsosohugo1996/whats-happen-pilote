@@ -34,13 +34,25 @@
   function prep(n) { if (/^Le /.test(n)) return "au " + n.slice(3); if (/^Les /.test(n)) return "aux " + n.slice(4); return "à " + n; }
   function loading() { return !!window.__wzDataLoading; }
 
+  // réveillon enregistré sur plusieurs jours (menu des 24 et 31 décembre…) : compté s'il a lieu le 31 et si son titre parle du Nouvel An
+  var VUS = /^dt-43581c57-c89a-312d-bc07-21d2dc208a72$/;   // affiche regardée : « Carte à emporter » (Les 7, Tulle)
+  var EMPORTER = /a emporter/;   // un menu à emporter n'est pas une soirée
+  var PAS_SUR_PLACE = /\bmarches?\b|retransmission|marionnette/, TOT = /concert|\bbains?\b|baignade|atelier|\bcours\b|enfants?|dejeuner|\bmidi\b/;
+  var COMPLET = /\bcomplet\b|sold.?out/;
+  function plusieursJours(e, n) {
+    if (VUS.test(e.id) || e.date >= n.d31 || (e.dateFin || e.dateEnd || "") < n.d31 || !NY.test(fold(e.title)) || PAS_SUR_PLACE.test(fold(e.title)) || EMPORTER.test(fold(e.description)) && !/sur place/.test(fold(e.description))) return false;
+    if (e.time && e.time < "16:00" && !REPAS.test(fold(e.title)) || TOT.test(fold(e.title))) return false;
+    try { return window.WzRecurrence.isOpenOn(e, n.d31); } catch (x) { return false; }
+  }
   function isNY(e) {
     if (!e || e.isPlace || !e.date) return false;
     var n = nights(), h = String(e.time || "");
     var t = fold(e.title);
-    if (CANC.test(t)) return false;
+    if (CANC.test(t) || EMPORTER.test(t) && !/sur place/.test(t)) return false;
     var fete = e.category === "Soirée" || NY.test(t);
     if (!fete) return false;
+    if (plusieursJours(e, n)) return true;
+    if (e.date === n.d31 && h >= "16:00" && h < "17:00" && NY.test(t) && !TOT.test(t)) return true;   // « Réveillon » annoncé à 16 h 30
     if (e.date === n.d31) return !h || h >= "17:00";   // le soir : une « soirée » annoncée à 10 h (cours, atelier) ne compte pas
     if (e.date === n.d1) return !!h && h < "06:00";
     return false;
@@ -53,12 +65,15 @@
         if (!state.userPos && e.city && e.city !== state.city) return false;
         var k = String(e.title).toLowerCase().replace(/[^a-z0-9]+/g, "") + "|" + e.date;
         if (seen[k]) return false; seen[k] = 1; return true;
-      }).sort(function (a, b) {
+      }).map(function (e) { return e.date < nights().d31 ? Object.assign({}, e, { date: nights().d31, time: "", jour31: 1 }) : e; }).sort(function (a, b) {   // plusieurs jours : rangé au 31
+        var ca = complet(a), cb = complet(b); if (ca !== cb) return ca ? 1 : -1;   // les soirées complètes à la fin
         function real(e) { return e.photo && !e.photoGeneric ? 0 : 1; }
         return (a.date + (a.time || "18:00")).localeCompare(b.date + (b.time || "18:00")) || (real(a) - real(b));
       });
     } catch (e) { return []; }
   }
+  function complet(e) { return COMPLET.test(fold(e.title)); }
+  function libres(list) { return list.filter(function (e) { return !complet(e); }).length; }   // seul nombre annoncé : ce qui n'est pas complet
   // type : soirées, concerts et spectacles / réveillons et dîners
   function kindOf(e) { return REPAS.test(fold(e.title)) ? "repas" : "fete"; }
 
@@ -100,16 +115,17 @@
     shown.forEach(function (e) {
       var lab = e.date === n.d1 ? "Nuit du 31 au 1er" : "Jeudi 31 décembre";
       if (e.date === n.d31) { var x = new Date(n.d31 + "T12:00:00"); lab = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"][x.getDay()] + " 31 décembre"; }
+      if (complet(e)) lab = "Déjà complet";
       if (lab !== last) { last = lab; h += '<div class="ny-day">' + esc(lab) + "</div>"; }
       try { if (state.userPos || CITIES[state.city]) { var r = referencePoint(); e.distance = haversineKm(r.lat, r.lng, e.lat, e.lng); } } catch (z) {}
-      h += eventCardHTML(e);
+      h += e.jour31 ? eventCardHTML(e).replace(/data-id="/, 'data-jour="' + n.d31 + '" data-id="') : eventCardHTML(e);
     });
     box.innerHTML = h || '<p style="color:#6B7280">Aucune soirée de ce type pour l\'instant.</p>';
   }
   function headHTML(list) {
-    var where = whereName(), nF = list.filter(function (e) { return kindOf(e) === "fete"; }).length, nR = list.length - nF;
+    var where = whereName(), nb = libres(list), nF = list.filter(function (e) { return kindOf(e) === "fete"; }).length, nR = list.length - nF;
     function kchip(k, label, c) { return c ? '<button type="button" class="ny-chip' + (kind === k ? " on" : "") + '" data-kind="' + k + '">' + label + (k === "all" ? "" : " · " + c) + "</button>" : ""; }
-    return '<div class="ny-hero"><h2>🥂 Nouvel An ' + esc(prep(where)) + "</h2><p>" + list.length + (list.length > 1 ? " soirées" : " soirée") + " le 31 décembre</p>" +
+    return '<div class="ny-hero"><h2>🥂 Nouvel An ' + esc(prep(where)) + "</h2><p>" + nb + (nb > 1 ? " soirées" : " soirée") + " le 31 décembre" + (list.length > nb ? " · " + (list.length - nb) + " déjà complète" + (list.length - nb > 1 ? "s" : "") : "") + "</p>" +
       '<div class="ny-note">' + esc(NOTE) + "</div></div>" +
       '<div class="ny-chips">' + kchip("all", "Tout", list.length) + kchip("fete", "🎉 Soirées, concerts, spectacles", nF) + kchip("repas", "🍽️ Réveillons et dîners", nR) + "</div>";
   }
@@ -146,7 +162,7 @@
     var t = e.target.closest && e.target.closest("#wz-ny, #wz-ny-ov [data-ny], #wz-ny-ov .ny-chip, #wz-ny-ov .event-card");
     if (!t) return;
     e.preventDefault(); e.stopPropagation();
-    if (t.id === "wz-ny") { if (loading()) return; return open(); }
+    if (t.id === "wz-ny") { if (loading()) return; if (t.__vers) { track("nouvelan_open"); location.href = t.__vers; return; } return open(); }
     if (t.getAttribute("data-ny") === "close") return close();
     if (t.classList.contains("ny-chip")) {
       kind = t.getAttribute("data-kind");
@@ -156,13 +172,30 @@
     if (t.classList.contains("event-card")) { var id = t.getAttribute("data-id"); close(); track("nouvelan_go"); if (typeof openDetail === "function") openDetail(id); }
   }, true);
 
+  // ville sans soirée trouvée : les 2 villes les plus proches qui en ont (liste déjà publiée dans la page /sorties/nouvel-an/, lue seulement dans ce cas)
+  var VILLES = null, demande = false;
+  function proches() {
+    if (!VILLES) {
+      if (!demande) {
+        demande = true;
+        fetch("/sorties/nouvel-an/").then(function (r) { return r.ok ? r.text() : ""; }).then(function (x) { var m = /window\.NY_V=(\[\[.*?\]\])<\/script>/.exec(x); VILLES = m ? JSON.parse(m[1]) : []; paint(); }).catch(function () { VILLES = []; });
+      }
+      return null;
+    }
+    var r = referencePoint();
+    return VILLES.filter(function (v) { return v[2] >= 3; }).map(function (v) { return v.concat(Math.round(haversineKm(r.lat, r.lng, v[3], v[4]))); })
+      .filter(function (v) { return v[5] > 0 && v[5] <= 90; }).sort(function (a, b) { return a[5] - b[5]; }).slice(0, 2);
+  }
+
   function paint() {
     try {
       var host = document.getElementById("view-discover");
       var band = document.getElementById("wz-ny");
       if (!season() || !host || document.body.classList.contains("wz-nocity")) { if (band) band.remove(); return; }
-      var where = whereName(), wait = loading(), n = wait ? 0 : items().length;
-      if (!where || (!wait && n < 1)) { if (band) band.style.display = "none"; return; }
+      var where = whereName(), wait = loading(), n = wait ? 0 : libres(items());
+      if (!where) { if (band) band.style.display = "none"; return; }
+      var voisines = !wait && n < 1 ? proches() : null;
+      if (!wait && n < 1 && !(voisines && voisines.length)) { if (band) band.style.display = "none"; return; }
       css();
       if (!band) {
         band = document.createElement("button"); band.type = "button"; band.id = "wz-ny";
@@ -171,8 +204,9 @@
         host.insertBefore(band, anchor.nextSibling);
       }
       band.style.display = "";
-      var sub = wait ? "Chargement des soirées du 31 décembre…" : n + (n > 1 ? " soirées" : " soirée") + " le 31 décembre";
-      var html = '<span class="ny-p">🥂</span><span><b>Nouvel An ' + esc(prep(where)) + "</b><small>" + esc(sub) + '</small><span class="ny-note" style="display:block">' + esc(NOTE) + '</span></span><span class="ny-go">→</span>';
+      var sub = wait ? "Chargement des soirées du 31 décembre…" : voisines ? voisines.map(function (v) { return v[2] + " soirées " + prep(v[0]) + " (" + v[5] + " km)"; }).join(", ") : n + (n > 1 ? " soirées" : " soirée") + " le 31 décembre";
+      band.__vers = voisines ? "/sorties/nouvel-an/#autour=" + referencePoint().lat.toFixed(2) + "," + referencePoint().lng.toFixed(2) + "," + encodeURIComponent(where) : "";
+      var html = '<span class="ny-p">🥂</span><span><b>' + esc(voisines ? "Nouvel An près de chez toi" : "Nouvel An " + prep(where)) + "</b><small>" + esc(sub) + '</small><span class="ny-note" style="display:block">' + esc(NOTE) + '</span></span><span class="ny-go">→</span>';
       if (band.__h !== html) { band.innerHTML = html; band.__h = html; }
       // juste après le bandeau Noël quand il est là, sinon à sa place habituelle (même logique que noel.js, pour que l'écran ne saute pas)
       var nl = document.getElementById("wz-nl");

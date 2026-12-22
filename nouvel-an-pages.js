@@ -34,11 +34,26 @@ function season(today) {
 }
 function nights(today) { const y = +today.slice(0, 4); return { d31: y + "-12-31", d1: (y + 1) + "-01-01", y }; }
 
+// mêmes règles que nouvel-an.js : réveillon sur plusieurs jours qui a lieu le 31, « Réveillon » annoncé vers 16 h 30
+const REC = require("./recurrence.js");
+const VUS = /^dt-43581c57-c89a-312d-bc07-21d2dc208a72$/;   // affiche regardée : « Carte à emporter » (Les 7, Tulle)
+const EMPORTER = /a emporter/;   // un menu à emporter n'est pas une soirée
+const PAS_SUR_PLACE = /\bmarches?\b|retransmission|marionnette/, TOT = /concert|\bbains?\b|baignade|atelier|\bcours\b|enfants?|dejeuner|\bmidi\b/;
+const COMPLET = /\bcomplet\b|sold.?out/;
+function plusieursJours(e, n) {
+  const t = fold(e.title);
+  if (VUS.test(e.id) || e.date >= n.d31 || (e.dateFin || e.dateEnd || "") < n.d31 || !NY.test(t) || PAS_SUR_PLACE.test(t) || (EMPORTER.test(fold(e.description)) && !/sur place/.test(fold(e.description))) || TOT.test(t)) return false;
+  if (e.time && e.time < "16:00" && !REPAS.test(t)) return false;
+  try { return REC.isOpenOn(e, n.d31); } catch (x) { return false; }
+}
 function isNY(e, n) {
   if (!e || e.isPlace || !e.date) return false;
   const h = String(e.time || ""), t = fold(e.title);
-  if (CANC.test(t)) return false;
+  if (CANC.test(t) || EMPORTER.test(t) && !/sur place/.test(t)) return false;
   if (!(e.category === "Soirée" || NY.test(t))) return false;
+  if (COMPLET.test(t)) return false;   // déjà complet : pas proposé dans ces pages
+  if (plusieursJours(e, n)) return true;
+  if (e.date === n.d31 && h >= "16:00" && h < "17:00" && NY.test(t) && !TOT.test(t)) return true;
   if (e.date === n.d31) return !h || h >= "17:00";
   if (e.date === n.d1) return !!h && h < "06:00";
   return false;
@@ -83,7 +98,7 @@ function itemsFor(key, n, filters, seed) {
     if (e.city && e.city !== key) return false;
     const k = String(e.title).toLowerCase().replace(/[^a-z0-9]+/g, "") + "|" + e.date;
     if (seen.has(k)) return false; seen.add(k); return true;
-  }).sort((a, b) => {
+  }).map((e) => (e.date < n.d31 ? Object.assign({}, e, { date: n.d31, time: "" }) : e)).sort((a, b) => {
     const real = (e) => (e.photo && !e.photoGeneric ? 0 : 1);
     return (a.date + (a.time || "18:00")).localeCompare(b.date + (b.time || "18:00")) || (real(a) - real(b)) || String(a.title).localeCompare(String(b.title), "fr");
   });
@@ -236,7 +251,7 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
       body += "<h2>Soirées, concerts, spectacles (" + fete.length + ")</h2>\n" + listHtml(fete, n, name, key) +
         "<h2>Réveillons et dîners (" + repas.length + ")</h2>\n" + listHtml(repas, n, name, key);
     } else body += "<h2>Les " + sw + " du 31 décembre</h2>\n" + listHtml(it, n, name, key);
-    body += "<p class=\"lead\"><small>" + esc(NOTE) + " Horaires et prix tels qu'annoncés ; « heure non précisée » quand l'organisateur ne l'a pas donnée.</small></p>\n" +
+    body += "<p class=\"lead\"><small>" + esc(NOTE) + " Horaires et prix tels qu'annoncés ; « voir avec l'organisateur » quand l'heure n'est pas donnée.</small></p>\n" +
       "<a class=\"cta\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + near +
       "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Le Nouvel An dans toutes les villes</a></p>\n" +
       "<script defer src=\"/sorties-partage.js\"></script>\n";

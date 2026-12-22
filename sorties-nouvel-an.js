@@ -46,6 +46,9 @@
   q.addEventListener("focus", communes);
   q.addEventListener("keydown", function (e) { if (e.key !== "Enter") return; e.preventDefault(); var x = res.querySelector("a[href*='/nouvel-an/'],.ny-c"); if (x) x.click(); });
   res.addEventListener("click", function (e) { var b = e.target.closest(".ny-c"); if (!b) return; var c = COM[+b.getAttribute("data-i")]; q.value = c[0]; cur = ""; near(c[2], c[3], c[0]); });
+  // venu de l'accueil d'une ville sans soirée : #autour=<latitude>,<longitude>,<nom> (reste dans le téléphone, jamais envoyé)
+  var h0 = /^#autour=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(.*)$/.exec(location.hash);
+  if (h0) { var nom = ""; try { nom = decodeURIComponent(h0[3]).slice(0, 60); } catch (e) {} q.value = nom; near(+h0[1], +h0[2], nom); }
   if (!navigator.geolocation) geo.hidden = true;
   geo.addEventListener("click", function () {
     var t = geo.textContent; geo.disabled = true; geo.textContent = "Recherche…";
