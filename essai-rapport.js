@@ -6,7 +6,7 @@ const REC = require("./recurrence.js"), { joursDe } = require("./representations
 const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const nom = (e) => fold(e.title).replace(/[^a-z0-9]+/g, "");
 const lire = (d) => Object.fromEntries(fs.readdirSync(d).filter((f) => f.endsWith(".json") && !f.endsWith(".soon.json")).map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(d, f), "utf8"))]));
-const notice = (titre, l) => console.log("::notice title=" + titre + "::" + l.join("\n").slice(0, 60000).replace(/%/g, "%25").replace(/\r/g, "").replace(/\n/g, "%0A"));
+const notice = (titre, l) => console.log("::notice title=" + titre + "::" + l.join("\n").slice(0, 3900).replace(/%/g, "%25").replace(/\r/g, "").replace(/\n/g, "%0A"));
 const heures = (e) => new Set([e.time || ""].concat([...String(e.description || "").matchAll(/(\d{1,2}) h(?: (\d\d))?/g)].map((m) => m[1].padStart(2, "0") + ":" + (m[2] || "00"))));
 
 function comparer(avant, apres, auj) {
@@ -16,9 +16,10 @@ function comparer(avant, apres, auj) {
   for (const [n, a, b] of [["France", tA, tB], ["Paris", avant.paris || [], apres.paris || []]]) for (const [k, f] of [["toutes", null], ["spectacles", (e) => e.category === "Spectacles"]]) {
     out.push(n + " " + k + " par jour, avant : " + parJour(a, f).join(" ")); out.push(n + " " + k + " par jour, après : " + parJour(b, f).join(" "));
   }
-  const cherche = voisins(fold, tB, () => null), perdues = [];
-  for (const e of tA) for (const d of joursDe(e, 60).filter((x) => x >= auj && x <= J[59])) if (!cherche({ title: e.title, lat: +e.lat, lng: +e.lng, place: e.place || "" }).some((x) => REC.isOpenOn(x, d))) { perdues.push(e.id + " " + e.title + " (" + e.city + ") " + d); break; }
-  out.push("sorties d'avant introuvables après : " + perdues.length); out.push(...perdues.slice(0, 40));
+  const cherche = voisins(fold, tB, () => null), perdues = [], parId = new Map();
+  for (const e of tB) for (const id of [e.id].concat(e.anciensIds || [])) { if (!parId.has(id)) parId.set(id, []); parId.get(id).push(e); }
+  for (const e of tA) for (const d of joursDe(e, 60).filter((x) => x > auj && x <= J[59])) if (!(parId.get(e.id) || []).some((x) => REC.isOpenOn(x, d)) && !cherche({ title: e.title, lat: +e.lat, lng: +e.lng, place: e.place || "" }).some((x) => REC.isOpenOn(x, d))) { perdues.push(e.id + " " + e.title + " (" + e.city + ") " + d); break; }
+  out.push("sorties à venir introuvables après (demain et plus tard) : " + perdues.length); out.push(...perdues.slice(0, 40));
   const doubles = (l) => { const cles = new Map(), o = []; for (const e of l) for (const d of joursDe(e, 30)) { const k = d + "|" + nom(e) + "|" + (+e.lat).toFixed(2) + "|" + (+e.lng).toFixed(2), x = cles.get(k); if (x && x !== e && (!x.time || !e.time || x.time === e.time)) { o.push(x.id + " = " + e.id + " " + e.title + " " + d); break; } cles.set(k, e); } return o; };
   const dB = doubles(tB); out.push("mêmes titre, lieu, jour et heure en double, avant : " + doubles(tA).length + ", après : " + dB.length); out.push(...dB.slice(0, 20));
   return out;
