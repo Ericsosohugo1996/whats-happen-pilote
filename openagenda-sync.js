@@ -2,6 +2,7 @@
 // Lancé chaque jour par .github/workflows/openagenda-events.yml. Écrit openagenda-events.json (même format que paris-events.json).
 // La clé publique est lue dans le secret GitHub OPENAGENDA_KEY (en-tête "key"). Chaque événement garde le lien vers sa billetterie / sa page d'origine.
 const fs = require("fs");
+const { prixConditions } = require("./prix.js"); // « Gratuit pour les -12 ans, 8 € » n'est pas « Gratuit »
 const KEY = process.env.OPENAGENDA_KEY || "";
 const BASE = process.env.OA_BASE || "https://api.openagenda.com/v2";
 const OUT = "openagenda-events.json", REPORT = "openagenda-events-report.txt";
@@ -295,7 +296,7 @@ async function fetchBrocantes(cities, nowIso, seen, prev) {
       const place = [r.location_name, r.location_address].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
       const o = {
         id, scene: "marche", city: best.c.key, category: "Brocante", title, date: s2.date, time: s2.time === "00:00" ? "" : s2.time,
-        place, lat, lng, price: /gratuit|entr[ée]e libre|free/i.test(cond) ? "Gratuit" : (cond ? cond.slice(0, 60) : "Voir sur place"),
+        place, lat, lng, price: prixConditions(cond),
         thumb: "", source: "openagenda", createdAt: prev[id] || Date.now(),
         description: texteEntier(strip(r.description_fr || "")) || "Brocante / vide-grenier",   // jeu de données ouvert
       };
@@ -433,7 +434,7 @@ async function fetchLocal(cities, nowIso, seen, prev, dejaPris) {
         const place = [r.location_name, r.location_address].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
         const o = {
           id, scene: cl[0], city: best.c.key, category: cl[1], title, date: s2.date, time: s2.time === "00:00" && !fuseauVille(best.c.key) ? "" : s2.time,
-          place, lat, lng, price: /gratuit|entr[ée]e libre|free/i.test(cond) ? "Gratuit" : (cond ? cond.slice(0, 60) : "Voir sur place"),
+          place, lat, lng, price: prixConditions(cond),
           thumb: "", source: "openagenda", createdAt: prev[id] || Date.now(),
           description: texteEntier(strip(r.description_fr || "")) || "Sortie près de chez vous",   // jeu de données ouvert
         };
@@ -510,7 +511,7 @@ if (require.main === module) (async () => {
         const [scene, category] = forced || classify(title, ev.keywords);
         const id = "oa-" + ev.uid + "-" + s.date;
         const cond = strip(txt(ev.conditions));
-        const price = /gratuit|entr[ée]e libre|free/i.test(cond) ? "Gratuit" : (name === "Shotgun" ? "Billetterie en ligne" : (cond ? cond.slice(0, 60) : "Voir sur place"));
+        const price = name === "Shotgun" && !cond ? "Billetterie en ligne" : prixConditions(cond);
         const place = [txt(loc.name), txt(loc.address)].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
         const o = {
           id, scene, city: best.c.key, category, title, date: s.date, time: s.time === "00:00" && !fuseauVille(best.c.key) ? "" : s.time,
