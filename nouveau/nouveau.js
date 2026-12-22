@@ -325,16 +325,34 @@
     (by["~"] || []).forEach(function (x) { if (out.length < 3) out.push(x); });
     return out.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
   }
+  // la sélection (selection.js) lit toutes les sorties de la date choisie, pas seulement les cartes affichées ; refaite toutes les 10 min au plus
+  var sel = { k: "", l: null };
+  function best(p) {
+    if (!window.WzSelection || window.__wzDataLoading && !sel.l) return null;
+    var s = S(), k = [p, s.city, !!s.userPos, Array.from(s.selectedCategories || []), s.selectedArrondissement, query(), allEvents().length, Object.keys(bad).length, Math.floor(Date.now() / 6e5)].join("|");
+    if (k !== sel.k) {
+      var l = []; try { l = WzSelection.choisir(baseVisibleEvents().filter(function (e) { return !bad[e.id] && matchesPeriod(e, p || null); }), p, 8); } catch (e) { return null; }
+      sel = { k: k, l: l };
+    }
+    return sel.l;
+  }
+  function mini(ev, i) {
+    var w = whenOf(ev), km = ev.distance != null ? (Math.round(ev.distance * 10) / 10).toString().replace(".", ",") + " km" : "";
+    return '<button type="button" class="nv-aff nv-min" data-ev="' + esc(ev.id) + '" data-src="' + esc(ev.source || "") + '"><span class="thumb"><img alt="" decoding="async" referrerpolicy="no-referrer"' + (i > 1 ? ' loading="lazy"' : "") + ' src="' + esc(ev.photo) + '"></span><span class="nv-top">' + (w.pill ? '<span class="nv-when">' + esc(w.pill) + "</span>" : "") + '</span><span class="info"><span class="cat">' + esc(ev.category) + '</span><span class="title">' + esc(WzSelection.titre(ev)) + '</span><span class="nv-l">' + ic("pin", 15) + "<span>" + esc([String(ev.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</span></span>" + (ev.photoCredit ? '<span class="nv-k">📷 ' + esc(ev.photoCredit) + "</span>" : "") + "</span></button>";
+  }
   function strip(p) {
+    var choix = best(p); if (choix && choix.length >= 2) return poser(p, choix.map(mini).join(""));
     var list = $$("#event-list .event-card.nv-aff:not(.event-card--place):not(.nv-dess)").filter(function (c) { return !$(".wz-amb-tag", c) && !bad[c.dataset.id] && !/llustration/.test($(".info", c).textContent); });
     list = vary(list);
     if (list.length < 2) { if (!window.__wzDataLoading && $("#event-list .event-card")) mq.hidden = true; return; }
-    mq.hidden = false;
-    setText($("b", mq), "À ne pas manquer" + ({ today: " aujourd’hui", "wz-tonight": " ce soir", tomorrow: " demain", "wz-weekend": " ce week-end" }[p] || ""));
-    var html = list.map(function (c, i) {
+    poser(p, list.map(function (c, i) {
       var k = $(".info > div[style]:not(.cat)", c), x = function (s) { var e = $(s, c); return e ? e.innerHTML : ""; }, w = $(".nv-when", c);
       return '<button type="button" class="nv-aff nv-min" data-ev="' + esc(c.dataset.id) + '" data-src="' + esc(c.dataset.src) + '"><span class="thumb"><img alt="" decoding="async" referrerpolicy="no-referrer"' + (i > 1 ? ' loading="lazy"' : "") + ' src="' + esc($(".thumb img", c).getAttribute("src")) + '"></span><span class="nv-top">' + (w ? w.outerHTML : "") + '</span><span class="info"><span class="cat">' + x(".cat") + '</span><span class="title">' + x(".title") + '</span><span class="nv-l">' + x(".nv-l") + "</span>" + (k ? '<span class="nv-k">' + k.innerHTML + "</span>" : "") + "</span></button>";
-    }).join("");
+    }).join(""));
+  }
+  function poser(p, html) {
+    mq.hidden = false;
+    setText($("b", mq), "À ne pas manquer" + ({ today: " aujourd’hui", "wz-tonight": " ce soir", tomorrow: " demain", "wz-weekend": " ce week-end" }[p] || ""));
     if (setHTML($(".nv-mqr", mq), html)) $$(".nv-min", mq).forEach(function (b) {
       var im = $("img", b); if (im.complete) shape(im, b); else im.addEventListener("load", function () { shape(im, b); }, { once: true });
     });
