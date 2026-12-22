@@ -189,4 +189,4 @@ async function fetchEnCours(ctx, dejaPris, seen) {
   log("Sorties en cours — trouvées :", total, "— lues :", lus, "— gardées :", out.length, "— pages en erreur :", erreurs, "— écartées :", JSON.stringify(raisons));
   return out;
 }
-module.exports = { fetchEnCours, convertir, calendrier, voisins };
+module.exports = { fetchEnCours, convertir, calendrier, voisins, lireSeances, joursDuTitre, PAS_UNE_SORTIE, MAX_DUREE };

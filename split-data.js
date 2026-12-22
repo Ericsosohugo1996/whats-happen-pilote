@@ -154,6 +154,9 @@ function rememberOldId(keep, gone) {
 }
 // une source ajoute une fiche déjà présente (même ville, même titre, même jour) : elle est ignorée. Si elle était déjà
 // publiée (un favori peut pointer vers elle), son identifiant va dans « anciensIds » de la fiche présente.
+const REP = require("./representations.js"); // spectacles joués plusieurs jours : ne jamais perdre une date
+// fiche de plusieurs jours en double avec une fiche déjà là : on garde ses autres jours (null : rien à garder)
+function resteDuDouble(items, e, keyOf, k) { return e && e.dateFin ? REP.resteDe(e, items.find((x) => x !== e && keyOf(x) === k)) : null; }
 function keepSkippedId(items, e, keyOf, k) {
   if (!e || !(PUBLISHED_IDS.has(String(e.id)) || (Array.isArray(e.anciensIds) && e.anciensIds.some((x) => PUBLISHED_IDS.has(x))))) return;
   const t = items.find((x) => x !== e && keyOf(x) === k);
@@ -196,7 +199,7 @@ function dedupeSure(items, fq) {
   }
   const clusters = new Map();
   for (const i of par.keys()) { const r = find(i); if (!clusters.has(r)) clusters.set(r, []); clusters.get(r).push(i); }
-  const drop = new Set(), removed = [];
+  const drop = new Set(), removed = [], restes = new Map();
   for (const g of clusters.values()) {
     // à égalité : l'identifiant déjà publié sur le site (il a pu être mis en favori), puis la fiche qui a une heure
     // (souvent DATAtourisme, dont l'identifiant ne change jamais), puis la plus ancienne
@@ -205,13 +208,13 @@ function dedupeSure(items, fq) {
     const noTime = (i) => (hm(items[i]) && hm(items[i]) !== "00:00" ? 0 : 1);
     g.sort((i, j) => score(items[j]) - score(items[i]) || pub(i) - pub(j) || noTime(i) - noTime(j) || (+items[i].createdAt || 9e15) - (+items[j].createdAt || 9e15) || i - j);
     const keep = items[g[0]];
-    for (const i of g.slice(1)) { drop.add(i); removed.push({ kept: keep, gone: items[i] }); rememberOldId(keep, items[i]); }
+    for (const i of g.slice(1)) { const reste = REP.resteDe(items[i], keep); if (reste) { restes.set(i, reste); continue; } drop.add(i); removed.push({ kept: keep, gone: items[i] }); rememberOldId(keep, items[i]); }
   }
   if (process.env.WZ_DEDUP_LOG) try {
     const slim = (e) => ({ id: e.id, source: e.source, city: e.city, date: e.date, time: e.time, title: e.title, place: e.place, score: score(e), createdAt: e.createdAt, published: PUBLISHED_IDS.has(e.id) });
     fs.writeFileSync(process.env.WZ_DEDUP_LOG, JSON.stringify(removed.map((r) => ({ kept: slim(r.kept), gone: slim(r.gone) }))));
   } catch (e) {}
-  return { items: items.filter((_, i) => !drop.has(i)), removed };
+  return { items: items.map((e, i) => restes.get(i) || e).filter((_, i) => !drop.has(i)), removed };
 }
 
 for (const { kind, file } of SOURCES) {
@@ -237,7 +240,7 @@ for (const { kind, file } of SOURCES) {
       let added = 0;
       if (Array.isArray(extra)) for (const e of extra) {
         const k = fold(e.title) + "|" + e.date;
-        if (have.has(k)) { keepSkippedId(items, e, (x) => (x.city === "paris" ? fold(x.title) + "|" + x.date : null), k); continue; }
+        if (have.has(k)) { const cle = (x) => (x.city === "paris" ? fold(x.title) + "|" + x.date : null), reste = resteDuDouble(items, e, cle, k); if (reste) { items.push(reste); added++; } else keepSkippedId(items, e, cle, k); continue; }
         have.add(k); items.push(e); added++;
       }
       console.log("événements Ville de Paris ajoutés :", added);
@@ -301,7 +304,7 @@ for (const { kind, file } of SOURCES) {
       for (const x of movedEx) console.log("   ", x);
       if (Array.isArray(extra)) for (const e of extra) {
         const k = e.city + "|" + fold2(e.title) + "|" + e.date;
-        if (have2.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + fold2(x.title) + "|" + x.date, k); continue; }
+        if (have2.has(k)) { const cle = (x) => x.city + "|" + fold2(x.title) + "|" + x.date, reste = resteDuDouble(items, e, cle, k); if (reste) { items.push(reste); added2++; } else keepSkippedId(items, e, cle, k); continue; }
         have2.add(k); items.push(e); added2++;
       }
       console.log("événements Ticketmaster ajoutés :", added2);
@@ -316,7 +319,7 @@ for (const { kind, file } of SOURCES) {
       let addedS = 0;
       if (Array.isArray(extraS)) for (const e of extraS) {
         const k = e.city + "|" + foldS(e.title) + "|" + e.date;
-        if (haveS.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + foldS(x.title) + "|" + x.date, k); continue; }
+        if (haveS.has(k)) { const cle = (x) => x.city + "|" + foldS(x.title) + "|" + x.date, reste = resteDuDouble(items, e, cle, k); if (reste) { items.push(reste); addedS++; } else keepSkippedId(items, e, cle, k); continue; }
         haveS.add(k); items.push(e); addedS++;
       }
       console.log("événements Shotgun ajoutés :", addedS);
@@ -331,7 +334,7 @@ for (const { kind, file } of SOURCES) {
       let added3 = 0;
       if (Array.isArray(extra3)) for (const e of extra3) {
         const k = e.city + "|" + fold3(e.title) + "|" + e.date;
-        if (have3.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + fold3(x.title) + "|" + x.date, k); continue; }
+        if (have3.has(k)) { const cle = (x) => x.city + "|" + fold3(x.title) + "|" + x.date, reste = resteDuDouble(items, e, cle, k); if (reste) { items.push(reste); added3++; } else keepSkippedId(items, e, cle, k); continue; }
         have3.add(k); items.push(e); added3++;
       }
       console.log("événements OpenAgenda ajoutés :", added3);
@@ -384,13 +387,17 @@ for (const { kind, file } of SOURCES) {
     // 8) lot 2C — marchés, marchés de Noël, expositions : vraies dates (rien n'est supprimé, aucun identifiant ne change)
     const rec = recurrenceStep(items, fq, todayParis);
     items = rec.items;
+    // 9) billetterie qui montre un spectacle à toutes ses dates : les fiches d'autres sources pour ces mêmes dates sont des doublons
+    { const fold9 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const sd = REP.sansDoublons(items, require("./openagenda-en-cours.js").voisins, fold9, rememberOldId); items = sd.items;
+      console.log("spectacles réunis : fiches d'autres sources en double retirées", sd.n); }
     // 6) doublons exacts : même ville, même titre normalisé, même date, même lieu -> on garde la première fiche
     const seen = new Map(), nDup = items.length;
-    items = items.filter((ev) => {
+    items = items.map((ev) => {
       const k = safe(ev.city) + "|" + fq(ev.title) + "|" + ev.date + "|" + fq(ev.place);
-      if (seen.has(k)) { rememberOldId(seen.get(k), ev); return false; }
-      seen.set(k, ev); return true;
-    });
+      if (seen.has(k)) { const reste = REP.resteDe(ev, seen.get(k)); if (reste) return reste; rememberOldId(seen.get(k), ev); return null; }
+      seen.set(k, ev); return ev;
+    }).filter(Boolean);
     const dups = nDup - items.length;
     // 7) doublons « très sûrs » (lot 2A) : même ville et même date ; même heure (ou heure absente / 00:00 d'un côté) ;
     //    titres très proches (au moins 75 % de mots communs) ; nom de lieu proche (au moins 50 % de mots communs)

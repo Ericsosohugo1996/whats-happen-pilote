@@ -167,7 +167,10 @@ const AGENDAS = [
   [81916163, "Culture et événements, ville de Carvin", "all"],
   [2897513, "Estevelles Direct", "all"],
 ];
-const { fuseauVille } = require("./fuseaux.js"); // outre-mer : minuit à Paris est une vraie heure là-bas (19 h en Martinique)
+const { fuseauVille, parts } = require("./fuseaux.js"); // outre-mer : minuit à Paris est une vraie heure là-bas (19 h en Martinique)
+const REC = require("./recurrence.js");
+const { etaler, joursDe } = require("./representations.js");
+const { voisins: faireVoisins, lireSeances, joursDuTitre, PAS_UNE_SORTIE, MAX_DUREE } = require("./openagenda-en-cours.js");
 const report = [];
 const log = (...a) => { const s = a.join(" "); console.log(s); report.push(s); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -362,7 +365,30 @@ async function fetchNice(cities, nowIso, seen, prev) {
   return out;
 }
 
-async function fetchLocal(cities, nowIso, seen, prev) {
+// Une sortie jouée plusieurs jours n'était montrée qu'à sa PREMIÈRE date (oubli trouvé le 22/12/2026) : on ajoute ses autres
+// jours, avec leur heure exacte (representations.js). Rend une ou plusieurs fiches ; la première garde son identifiant.
+function tousLesJours(o, r, nowIso, voisins) {
+  const seances = lireSeances(r), t = fold(o.title).replace(/['’]/g, " ");
+  if (seances.length < 2 || PAS_UNE_SORTIE.test(t)) return [o];
+  if (r.lastdate_end && r.firstdate_begin && (Date.parse(r.lastdate_end) - Date.parse(r.firstdate_begin)) / 86400000 > MAX_DUREE) return [o];
+  const tz = fuseauVille(o.city), local = tz ? (x) => parts(x, tz) : parisParts;
+  const l = [], semaine = joursDuTitre(fold(o.title)), limite = REC.addDays(nowIso.slice(0, 10), 180);
+  for (const s of seances) {
+    if (!s || !s.begin || !(Date.parse(s.end || s.begin) > Date.parse(nowIso))) continue;
+    const a = local(s.begin), b = local(s.end || s.begin); if (!a || !b || a.date > limite) continue;
+    if (Date.parse(s.end || s.begin) - Date.parse(s.begin) > 86400000) return [o]; // séance de plusieurs jours d'affilée : laissée telle quelle
+    if (!semaine.length || semaine.includes(REC.dow(a.date))) l.push({ d: a.date, t: a.time, et: b.time });
+  }
+  if (new Set(l.map((x) => x.d)).size < 2) return [o];
+  const base = Object.assign({}, o);
+  if (tz) { const p = l.slice().sort((x, y) => (x.d + x.t).localeCompare(y.d + y.t))[0]; base.date = p.d; base.time = p.t; base.heureLocale = true; }
+  const memes = voisins({ title: o.title, lat: o.lat, lng: o.lng, place: o.place });
+  return etaler(base, l, (d) => !memes.some((e) => REC.isOpenOn(e, d)));
+}
+
+async function fetchLocal(cities, nowIso, seen, prev, dejaPris) {
+  const lireFichier = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return null; } };
+  const voisins = faireVoisins(fold, dejaPris || [], lireFichier); let etalees = 0, joursAjoutes = 0;
   const ODS = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/records";
   const out = [], t0 = Date.now();
   let calls = 0, lus = 0, hors = 0, bruit = 0, erreurs = 0, jours = 0;
@@ -413,13 +439,16 @@ async function fetchLocal(cities, nowIso, seen, prev) {
         };
         if (r.canonicalurl) o.link = r.canonicalurl;
         const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
-        out.push(o);
+        const l = tousLesJours(o, r, nowIso, voisins);
+        if (l.length > 1 || l[0].dateFin) { etalees++; joursAjoutes += l.reduce((n, e) => n + joursDe(e).length, 0) - 1; }
+        for (const e of l) { out.push(e); voisins.ajoute(e); }
       }
       if (list.length < 100) break;
       await sleep(150);
     }
   }
   log("Sorties locales — jours lus :", jours, "— appels :", calls, "— lus :", lus, "— hors villes :", hors, "— écartés (bruit / divers) :", bruit, "— erreurs :", erreurs, "— gardés :", out.length);
+  log("Sorties de plusieurs jours :", etalees, "— jours ajoutés après la première date :", joursAjoutes);
   return out;
 }
 
@@ -489,7 +518,8 @@ function imageOf(ev) {
         };
         const lk = linkOf(ev); if (lk) o.link = lk;
         const im = imageOf(ev); if (im) { o.photo = im; o.photoCredit = name + " (OpenAgenda)"; }
-        out.push(o); kept++;
+        const l = tousLesJours(o, { timings: ev.timings }, nowIso, () => []);
+        for (const e of l) out.push(e); kept++;
       }
       after = r.json.after;
       if (!after || !list.length) break;
@@ -497,7 +527,7 @@ function imageOf(ev) {
     log("Agenda", name, "— reçus :", got, "— gardés :", kept, "— écartés (hors villes / sans position / pas musique-soirée) :", hors);
   }
   try { for (const e of await fetchBrocantes(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Brocantes : erreur", e.message); }
-  try { for (const e of await fetchLocal(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Sorties locales : erreur", e.message); }
+  try { for (const e of await fetchLocal(cities, nowIso, seen, prev, out)) out.push(e); } catch (e) { log("Sorties locales : erreur", e.message); }
   // expos, pièces, marchés déjà commencés et qui continuent : voir openagenda-en-cours.js
   try { for (const e of await require("./openagenda-en-cours.js").fetchEnCours({ cities, km, strip, fold, parisParts, classifyAll, texteEntier, log, sleep, nowIso, prev, maxKm: MAX_LOCAL_KM, joursAvance: DAYS_AHEAD }, out, seen)) out.push(e); } catch (e) { log("Sorties en cours : erreur", e.message); }
   try { for (const e of await fetchNice(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Nice : erreur", e.message); }
