@@ -12,6 +12,8 @@
   var last = null;
   try { last = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { last = null; }
   if (/[?&]intro=1/.test(location.search)) last = null;
+  // lien direct « ?ville=… » (pages « Sorties à … », Instagram) : la ville du lien passe avant la dernière ville visitée
+  if (/[?&]ville=[^&]/.test(location.search)) last = null;
   var fast = !!(last && typeof last.city === "string" && last.city);
 
   // ---- on passe les écrans de bienvenue/choix (uniquement pour ceux qui reviennent) ; le bonhomme d'ouverture reste ----

@@ -264,6 +264,8 @@
     },
     theme: function (b) { var d = document.documentElement, on = d.getAttribute("data-nv") !== "dark"; if (on) d.setAttribute("data-nv", "dark"); else d.removeAttribute("data-nv"); b.setAttribute("aria-pressed", String(on)); }
   };
+  // la barre du haut est la même sur tous les écrans : ces boutons ramènent d'abord à l'accueil
+  ["top", "explore", "city"].forEach(function (k) { var f = A[k]; A[k] = function (t) { if (host.classList.contains("hidden")) { showView("discover"); if (k === "top") return; } f(t); }; });
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-nv],[data-when],[data-cat],[data-ev],#nv-more"); if (!t || !(host.contains(t) || head.contains(t))) return;
     if (t === more) { document.body.classList.remove("nv-short"); more.hidden = true; return; }
