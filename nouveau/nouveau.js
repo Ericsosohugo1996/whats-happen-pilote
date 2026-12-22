@@ -328,7 +328,7 @@
   function strip(p) {
     var list = $$("#event-list .event-card.nv-aff:not(.event-card--place):not(.nv-dess)").filter(function (c) { return !$(".wz-amb-tag", c) && !bad[c.dataset.id] && !/llustration/.test($(".info", c).textContent); });
     list = vary(list);
-    if (list.length < 3) { if (!window.__wzDataLoading && $("#event-list .event-card")) mq.hidden = true; return; }
+    if (list.length < 2) { if (!window.__wzDataLoading && $("#event-list .event-card")) mq.hidden = true; return; }
     mq.hidden = false;
     setText($("b", mq), "À ne pas manquer" + ({ today: " aujourd’hui", "wz-tonight": " ce soir", tomorrow: " demain", "wz-weekend": " ce week-end" }[p] || ""));
     var html = list.map(function (c, i) {
@@ -436,12 +436,13 @@
   }
 
   // ---------- branchement ----------
-  // premier affichage d'une ville : on ouvre sur « Ce soir » s'il y a assez de sorties, sinon « Ce week-end », sinon toutes les dates
+  // premier affichage d'une ville : « Ce soir » s'il y a assez de sorties, sinon aujourd'hui, demain, le week-end, sinon toutes les dates
   var opened = false;
   function openOnTonight() {
     var s = S(); if (opened || !s || noCity() || !ready()) return;
     if (s.selectedPeriod || query() || (s.selectedCategories && s.selectedCategories.size)) { opened = true; return; }
-    var k = chipN("wz-tonight") >= 3 ? "wz-tonight" : window.__wzDataLoading ? "" : chipN("wz-weekend") >= 3 ? "wz-weekend" : "-";
+    var k = chipN("wz-tonight") >= 6 ? "wz-tonight" : window.__wzDataLoading ? "" : ["today", "tomorrow", "wz-weekend"].filter(function (x) { return chipN(x) >= 6; })[0] ||   // soir calme : le moment le mieux rempli
+      ["wz-tonight", "wz-weekend"].filter(function (x) { return chipN(x) >= 3; })[0] || "-";
     if (!k) return; opened = true;
     if (k !== "-") { s.selectedPeriod = k; renderDiscover(); }
   }
@@ -458,4 +459,37 @@
   seg.addEventListener("scroll", function () { seg.classList.toggle("nv-end", seg.scrollLeft + seg.clientWidth > seg.scrollWidth - 8); }, { passive: true });
   new MutationObserver(function () { if (!host.classList.contains("hidden")) { repaintHearts(); later(); } }).observe(host, { attributes: true, attributeFilter: ["class"] });
   run();
+
+  // ---------- fiche : la raison d'y aller sous le titre, et une barre d'action toujours visible (téléphone) ----------
+  (function () {
+    var vd = $("#view-detail"), title = $("#detail-title"); if (!vd || !title || typeof openDetail !== "function") return;
+    var pq = el("p", "nv-pq", ""); pq.hidden = true; title.parentNode.insertBefore(pq, title.nextSibling);
+    var bar = el("div", "nv-fb",
+      '<button type="button" data-fb="btn-favorite" aria-label="Favori" aria-pressed="false">' + ic("heart", 24) + "</button>" +
+      '<button type="button" data-fb="btn-share" aria-label="Partager">' + ic("send", 23) + "</button>" +
+      '<button type="button" class="nv-big nv-coral" data-fb="btn-itinerary">J’y vais</button>');
+    vd.appendChild(bar);
+    bar.addEventListener("click", function (e) { var b = e.target.closest("[data-fb]"), t = b && document.getElementById(b.getAttribute("data-fb")); if (t) t.click(); });
+    // la hauteur suit l'image : une affiche en hauteur est grande, une photo en largeur n'a plus de bandes floues
+    var hero = $("#detail-hero");
+    function fit(im) { if (im && im.naturalWidth > 1 && im.parentNode === hero) hero.style.setProperty("--hh", "calc(" + Math.min(135, Math.max(56, 100 * im.naturalHeight / im.naturalWidth)).toFixed(1) + "vw + 28px)"); }
+    if (hero) hero.addEventListener("load", function (e) { if (e.target.tagName === "IMG") fit(e.target); }, true);
+    var base = openDetail;
+    var w = function (id) {
+      if (hero) hero.style.removeProperty("--hh");
+      var r = base.apply(this, arguments);
+      try {
+        window.__wzFicheVue = true; fit($("#detail-hero > img"));
+        var ev = findEventById(id), y = ev && window.__wzPourquoi ? window.__wzPourquoi(ev) : "";
+        title.textContent = title.textContent.replace(/ ([!?:;»])/g, "\u00a0$1"); pq.textContent = y; pq.hidden = !y;
+        bar.firstChild.setAttribute("aria-pressed", String(!!ev && setHasEvent(state.favorites, ev)));
+        // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là
+        if (ev && !ev.description) { var n = 0, t = setInterval(function () { var e2 = state.currentEventId === ev.id && !vd.classList.contains("hidden") ? findEventById(ev.id) : null; if (e2 && e2.description) $("#detail-desc").textContent = e2.description; if (!e2 || e2.description || ++n > 30) clearInterval(t); }, 700); }
+        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = "Prix : voir sur place";
+      } catch (e) {}
+      return r;
+    };
+    for (var k in base) w[k] = base[k];
+    openDetail = w;   // eslint-disable-line no-global-assign
+  })();
 })();

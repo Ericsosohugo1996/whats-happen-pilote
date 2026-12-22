@@ -283,6 +283,9 @@
     e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
   }, true);
 
+  // la même vraie raison, pour la fiche (nouveau.js) ; rien si on ne sait pas
+  window.__wzPourquoi = function (ev) { try { return ev && !ev.isPlace && ev.date >= D(0) ? why({ ev: ev }) : ""; } catch (e) { return ""; } };
+
   // ---------- ouvertures ----------
   window.__wzEnveloppe = function () {
     if (!api() || !document.body.attachShadow) return false;

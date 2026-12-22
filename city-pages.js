@@ -354,6 +354,7 @@ function main() {
     let list = [];
     try { list = JSON.parse(fs.readFileSync(path.join("data", "events", key + ".json"), "utf8")); } catch (e) { continue; }
     if (!Array.isArray(list)) continue;
+    list = list.filter((e) => !(e && /openagenda\.com\/randodate\//i.test(e.link || "")));   // annonces en série masquées, comme sur le site
     const ev = sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= last));
     hubs[key] = ev;
     const lend = [NOEL_SEASON ? NOEL_END : "", NA_SEASON ? NA_END : ""].sort().pop();

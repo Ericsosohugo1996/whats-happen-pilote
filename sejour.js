@@ -249,7 +249,7 @@
       getJson("/data/places/" + key + ".json"),
       getJson("/data/bars/" + key + ".json")
     ]).then(function (r) {
-      var d = { events: r[0], places: r[1], bars: r[2] };
+      var d = { events: (r[0] || []).filter(function (e) { return !(e && /openagenda\.com\/randodate\//i.test(e.link || "")); }), places: r[1], bars: r[2] };
       if (d.events.length || d.places.length) cache[key] = d;
       return d;
     });
