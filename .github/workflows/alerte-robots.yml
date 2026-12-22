@@ -33,3 +33,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
         run: node alerte-robots.js
+      # Gardien du nombre de sorties (22/12/2026) : compare le site à la source et prévient en cas d'oubli
+      - name: Contrôle du nombre de sorties
+        if: always()
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+        run: node gardien-nombre.js
