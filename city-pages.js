@@ -658,6 +658,8 @@ function main() {
     all2.map((x) => "  <url>\n    <loc>" + x.u + "</loc>\n    <lastmod>" + today + "</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>" + x.p + "</priority>\n  </url>").join("\n") + "\n</urlset>\n";
   fs.writeFileSync("sitemap.xml", xml);
   console.log("pages villes :", V.length, "· communes :", C.length, "· pages principales :", nMain, "· pages ciblées :", nTheme, "· total URLs :", all2.length);
+  // 7. aperçus de partage : une mini-page par sortie (sorties/e/). Un souci ici ne bloque pas les autres pages.
+  require("./partage-pages.js").main(today).catch((e) => console.log("aperçus de partage : échec,", e.message));
 }
 if (require.main === module) main();
 else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };

@@ -267,7 +267,7 @@
       if (G.ids.length >= MAX) return done();
       api().track("surprise_next"); api().mark(G.x.ev, "skip"); return envelope();
     }
-    if (a === "envoi") { api().track("surprise_share"); return send(eventShareUrl(G.x.ev) + "&surprise=1", "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
+    if (a === "envoi") { api().track("surprise_share"); return send("https://whazup.fr/sorties/e/surprise?ev=" + encodeURIComponent(G.x.ev.id) + (G.x.ev.city ? "&v=" + encodeURIComponent(G.x.ev.city) : ""), "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
     if (a === "fiche") return detail(id);
     if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return photo(ev).then(function (im) { if (!R) return; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
     if (a === "menu") return menu();
