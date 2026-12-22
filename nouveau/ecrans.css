@@ -45,7 +45,7 @@ body.nv:not(#_#_#_) :is(#wz-sj .rbtn.on small,.wz-i-c.on *){color:inherit!import
 
 /* champs */
 body.nv:not(#_#_#_) :is(.publish-form,.field,#account-modal,#wz-so,#wz-sj,#wz-ob,#wz-sheet,#wz-bars,#friends-screen,#souvenir-modal,#wz-note-modal,#wz-idea,#propose-outing-modal) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=submit]),select,textarea){min-height:50px;border-radius:14px!important;border:1px solid var(--line)!important;background-color:var(--card)!important;color:var(--ink)!important;font:500 16px/1.4 var(--txt)!important;box-shadow:none!important;transition:border-color .15s,box-shadow .15s}
-body.nv:not(#_#_#_) :is(input,select,textarea):focus{outline:none!important;border-color:var(--indigo)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--indigo) 18%,transparent)!important}
+body.nv:not(#_#_#_) :is(input:not(.nv-qin),select,textarea):focus{outline:none!important;border-color:var(--indigo)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--indigo) 18%,transparent)!important}
 body.nv:not(#_#_#_) ::placeholder{color:var(--muted);opacity:.75}
 body.nv:not(#_#_#_) :is(.field > span,.so-lab,#wz-sj .lab,.wb-l,#wz-sheet .card h3,#souvenir-modal label,#wz-note-modal label){font:600 13.5px/1.35 var(--txt)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important}
 body.nv:not(#_#_#_) button:focus-visible,body.nv:not(#_#_#_) a:focus-visible{outline:2px solid var(--indigo)!important;outline-offset:3px!important}

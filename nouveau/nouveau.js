@@ -53,7 +53,7 @@
     '<div class="nv-pill" aria-live="polite"><b>En direct</b><span class="nv-count">Chargement des sorties…</span></div>' +
     "<h1>Si j’avais su,<br><span>j’y serais allé.</span></h1>" +
     "<p class=\"nv-sub\">Toutes les sorties près de chez toi.</p>" +
-    '<label class="nv-field">' + ic("look", 22) + '<span class="nv-sr">Rechercher une sortie</span><input id="nv-q" type="search" placeholder="Un lieu, un artiste, une envie…" autocomplete="off" enterkeyhint="search"><kbd></kbd></label>' +
+    '<label class="nv-field">' + ic("look", 22) + '<span class="nv-sr">Rechercher une sortie</span><input id="nv-q" class="nv-qin" type="search" placeholder="Un lieu, un artiste, une envie…" autocomplete="off" enterkeyhint="search"><kbd></kbd></label><div class="nv-sug" hidden></div>' +
     '<div class="nv-seg" role="group" aria-label="Choisir un moment">' + SEG.map(function (s) { return '<button type="button" data-when="' + s[0] + '" aria-pressed="false"><span>' + s[1] + "</span><em></em></button>"; }).join("") + "</div>" +
     '<div id="nv-mq"><div class="nv-mqh"><b>À ne pas manquer</b><button type="button" data-nv="explore">Tout voir</button></div><div class="nv-mqr"><i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i></div></div>' +
     '<div class="nv-row"><button type="button" class="nv-big nv-coral" data-nv="surprise" data-mag>' + ic("star") + 'Surprends-moi</button><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("plus") + "Crée ton événement</button></div>" +
@@ -172,7 +172,7 @@
     });
     season.hidden = $$(".nv-sea:not([hidden])", season).length === 0;
     setText($("h2", town), n || "Ta ville");
-    pictures(); strip(p);
+    pictures(); strip(p); suggest();
   }
 
   // bandeau d'images : reprend les sorties des rangées du site actuel, qui ne gardent que les vraies photos
@@ -375,7 +375,7 @@
     back: function () { press("#btn-discover-back"); },
     reset: function () {
       var s = S(); s.selectedPeriod = null; s.selectedCategories = new Set(); s.selectedArrondissement = null;
-      var b = $("#free-search-box"); $("#nv-q").value = ""; if (b && query()) { b.value = ""; b.dispatchEvent(new Event("input", { bubbles: true })); }
+      var b = $("#free-search-box"); $("#nv-q").value = ""; avant = undefined; if (b && query()) { b.value = ""; b.dispatchEvent(new Event("input", { bubbles: true })); }
       redraw();
     },
     theme: function (b) { var d = document.documentElement, on = d.getAttribute("data-nv") !== "dark"; if (on) d.setAttribute("data-nv", "dark"); else d.removeAttribute("data-nv"); b.setAttribute("aria-pressed", String(on)); }
@@ -395,12 +395,44 @@
   });
   // recherche : la vraie case du site fait le travail
   var typing = null;
+  var avant;   // la date choisie avant de chercher, remise quand la case est vidée
+  // ligne sous la case : des idées quand elle est vide, sinon ce que la recherche a compris et le bouton vers les résultats
+  var sug = $(".nv-sug", hero), IDEES = ["Concert ce soir", "Gratuit ce week-end", "Avec les enfants", "Expo", "Humour"], sugOn = false, sugH = "";
+  if (window.__wzIsoDay && window.__wzIsoDay(0).slice(5) >= "12-15") IDEES.splice(2, 0, "Nouvel An");
+  function suggest() {
+    var v = $("#nv-q").value.trim(), R = window.WzRecherche, h = "";
+    if (!v) h = sugOn ? IDEES.map(function (t) { return '<button type="button" class="nv-si">' + t + "</button>"; }).join("") : "";
+    else if (R && query() === v) {
+      var r = R.lire(v), p = S().selectedPeriod, n = countPeriod(p), b = [], tot = function (x) { return x + " sortie" + (x > 1 ? "s" : ""); };
+      if (r.ville) b.push('<button type="button" class="nv-sv" data-ville="' + esc(r.ville.cle) + '">Chercher ' + esc(at(r.ville.nom)) + "</button>");
+      if (n) b.push('<button type="button" class="nv-sgo">Voir ' + (n > 1 ? "les " : "") + (n > 1 ? tot(n.toLocaleString("fr-FR")).replace(/sortie$/, "sorties") : "la sortie") + " ↓</button>");
+      else if (!window.__wzDataLoading && !r.ville) { var j = p === "wz-tonight" ? countPeriod("today") : 0, k = p && !j ? countPeriod(null) : 0; if (j) b.push('<button type="button" class="nv-stt" data-p="today">Voir ' + tot(j) + " aujourd’hui</button>"); if (k) b.push('<button type="button" class="nv-stt">Voir ' + tot(k) + " à d’autres dates</button>"); }
+      h = "<span>" + (n || window.__wzDataLoading ? esc(R.dire(r) || "Toutes les sorties") : "Rien trouvé " + esc(where()) + (r.ville ? "." : " : " + esc(R.dire(r)))) + "</span>" + b.join("");
+    }
+    if (h !== sugH) { sugH = h; sug.innerHTML = h; sug.hidden = !h; }
+  }
+  sug.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  sug.addEventListener("click", function (e) {
+    var b = e.target.closest("button"), i = $("#nv-q"); if (!b) return;
+    if (b.className === "nv-si") { i.value = b.textContent; i.dispatchEvent(new Event("input", { bubbles: true })); i.blur(); }
+    else if (b.className === "nv-sgo") { i.blur(); setTimeout(function () { scrollToEl(xhead); }, 120); }
+    else if (b.className === "nv-stt") { S().selectedPeriod = b.getAttribute("data-p"); redraw(); setTimeout(function () { sync(); suggest(); scrollToEl(xhead); }, 60); }
+    else if (b.className === "nv-sv") {
+      var s = S(), r = window.WzRecherche.lire(i.value); s.city = b.getAttribute("data-ville"); s.userPos = null; s.selectedArrondissement = null; avant = null;
+      i.blur(); window.__wzQuerySig = undefined; __searchQuery = ""; s.selectedPeriod = null; redraw(); sync(); i.value = r.ville.sans; i.dispatchEvent(new Event("input", { bubbles: true }));
+      if (window.__wzEnsureData) Promise.resolve(window.__wzEnsureData()).then(function () { renderDiscover(); sync(); suggest(); }).catch(function () {});
+    }
+  });
+  $("#nv-q").addEventListener("focus", function () { sugOn = true; suggest(); });
+  $("#nv-q").addEventListener("blur", function () { setTimeout(function () { sugOn = false; suggest(); }, 150); });
   $("#nv-q").addEventListener("input", function () {
-    var v = this.value; clearTimeout(typing);
+    var v = this.value; clearTimeout(typing); if (!v.trim()) suggest();
     typing = setTimeout(function () {
       var b = $("#free-search-box"), s = S(); if (!b) return;
-      if (v.trim() && s.selectedPeriod) s.selectedPeriod = null;   // on cherche dans toutes les dates, comme dans la maquette
-      b.value = v; b.dispatchEvent(new Event("input", { bubbles: true })); sync();
+      // la date de la phrase (« demain »), sinon toutes les dates, comme dans la maquette
+      if (v.trim()) { if (avant === undefined) avant = s.selectedPeriod || null; s.selectedPeriod = window.WzRecherche ? window.WzRecherche.lire(v.trim()).p : null; }
+      else if (avant !== undefined) { s.selectedPeriod = avant; avant = undefined; }
+      b.value = v; b.dispatchEvent(new Event("input", { bubbles: true })); sync(); suggest();
     }, 220);
   });
   $("#nv-q").addEventListener("keydown", function (e) { if (e.key === "Enter") { this.blur(); setTimeout(function () { scrollToEl(xhead); }, 260); } });
