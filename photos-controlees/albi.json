@@ -1,11 +1,27 @@
 {
  "ville": "albi",
  "_note": "photos déjà contrôlées à l oeil avec Eric (planches des 13-14/12/2026)",
- "maj": "2026-12-14",
- "nombre": 3,
+ "maj": "2026-12-22",
+ "nombre": 19,
  "valide": {
   "ess-wd-Q16068599": "Rochegude, Albi.JPG",
   "ess-wd-Q18123600": "Viaduc ferroviaire à Albi.jpg",
-  "ess-wd-Q139679460": "Jardins du Palais de la Berbie à Albi (09).jpg"
+  "ess-wd-Q139679460": "Jardins du Palais de la Berbie à Albi (09).jpg",
+  "dt-place-235b29ca-c88c-3b71-8c70-de0f5f32d5fd": "Château de Mauriac commune de Senouillac 2.JPG",
+  "dt-place-e36b706d-e423-3b4c-90bd-4f0de39f08e1": "Chateau de salettes.jpg",
+  "dt-place-ffe52976-d713-32ec-a218-39642272401f": "Église de Roumanou.JPG",
+  "dt-place-f0db5981-ebba-35a3-b7c8-726114da5f87": "(Albi) Entrée du Musée Lapérouse square Botany Bay.jpg",
+  "dt-place-ec4bc404-b363-3dff-9b55-6f794fe8c29d": "Villefranche-d Albigeois Eglise.jpg",
+  "dt-place-03575c3a-e992-3171-afcb-cb35f1710cfa": "(Albi) - Palais de la Berbie vu de la rive droite du Tarn.jpg",
+  "dt-place-fe6e1aa6-a096-33d5-bfad-f70c8c88aba8": "(Albi) Cité épiscopale d'Albi - Le palais de la Berbie et la cathédrale Ste Cécile.jpg",
+  "dt-place-c03185e8-e44c-30ae-aae6-5877a2244115": "(Albi) Entrée du Musée Toulouse-Lautrec sur la place sainte Cécile.jpg",
+  "dt-place-3927bb27-2484-30ff-812e-47102af0c600": "Paroisse Saint-Privat Carmaux.jpg",
+  "dt-place-5987e908-7a47-3e06-abdb-52e93d5b2fb1": "(Albi) Entrée du Musée Toulouse-Lautrec sur la place sainte Cécile.jpg",
+  "dt-place-58b8e8ab-8383-37e6-80b8-2f4c6ccbe4eb": "Église du Taur à Réalmont.jpg",
+  "dt-place-073420e0-81e9-35a0-b142-42efa41b1774": "Église Notre Dame de la Drèche.jpg",
+  "dt-place-72c800b5-63aa-3a69-b717-456c8013ad76": "Castelnau-de-Lévis (château).jpg",
+  "dt-place-6aebc833-d482-3a70-a83e-8113cf354147": "Condomine - Eglise Saint-Pierre - 01.jpg",
+  "dt-place-b1340951-8a52-30b5-aece-946a2933127d": "Église Notre-Dame de la Capelle (Ambialet, 81) - 001.jpg",
+  "dt-place-9ccc694c-9fa3-3d3d-af0e-5dc3a443aa21": "Eglise Saint-Michel (Cestayrols).jpg"
  }
 }

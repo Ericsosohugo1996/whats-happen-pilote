@@ -54,7 +54,6 @@
   "dt-place-914b43ef-11d8-3ceb-8d99-90ba744053cd": "Amphithéâtre romain de Toulouse-Purpan Entrée arène.jpg",
   "dt-place-0e2151f0-d971-3390-975e-cea285447fd7": "31 - Toulouse - Basilique de la Daurade - Façade.jpg",
   "dt-place-e341df8d-1b73-32d2-8e2a-2b2f57a255fc": "Chapelle de l'hôpital Saint-Joseph de la Grave.jpg",
-  "dt-place-f9fd3052-1a1d-3318-97c6-d75e665048e3": "Eglise Saint-Nicolas de Toulouse.jpg",
   "dt-place-c82420a2-9308-3c1d-a09c-fe068fbaf3f5": "Château de Saint-Genies Bellevue - Grille d'entrée.jpg",
   "dt-place-33f87667-238b-395c-83a3-fb9b63f94bd4": "Saubens Notre Dame.jpg",
   "dt-place-c8978a41-7d11-362e-b3bf-e8c9e3b7b98d": "Église de Pinsaguel.JPG",
@@ -203,8 +202,12 @@
   "osm-place-relation-1605507": "Ensemble conventuel des Jacobins 2012-08-01 11-20-28.jpg",
   "osm-place-way-165741912": "Lamamye-cour.jpg",
   "musee-toulouse-2": "CDE Mir.JPG",
-  "ess-wd-Q105734568": "Toulouse - Place Yitzhak Rabin - 20190515 (1).jpg"
+  "ess-wd-Q105734568": "Toulouse - Place Yitzhak Rabin - 20190515 (1).jpg",
+  "dt-place-dc4ce246-2a97-350b-bad2-c506681669b3": "St Martin church in Portet-sur-Garonne 03.jpg",
+  "dt-place-273df4e4-3f9f-330c-9042-aeea45b1f748": "31 - Montjoire - Le monument aux Morts.jpg",
+  "osm-place-way-74787690": "Ecole de musique et mairie.JPG",
+  "osm-place-way-64405100": "Église Saint-Pierre de Blagnac - Ogives d'entrée de vue.jpg"
  },
- "maj": "2026-12-21",
- "nombre": 203
+ "maj": "2026-12-22",
+ "nombre": 206
 }

@@ -1,0 +1,83 @@
+// ---- Vraies photos pour les bars et pour les événements (22 déc. 2026) ----
+// Complète photo-verifiee.js, sans le modifier ni toucher aux données des robots :
+//  1. BARS : photo officielle (offices de tourisme, DATAtourisme) regardée une par une, voir photos-lieux-plus.json ;
+//  2. ÉVÉNEMENTS qui n'ont qu'une illustration : si l'événement a lieu dans un endroit dont la vraie photo a déjà été
+//     contrôlée à l'œil (photos-controlees/), même nom et à moins de 400 m, on montre cet endroit ;
+//  3. SALLES : photo de la salle regardée une par une, voir « salles » dans photos-lieux-plus.json.
+// Une vraie affiche d'événement n'est jamais remplacée. La source est toujours indiquée.
+// À placer juste après photo-verifiee.js. POUR ANNULER : retirer la ligne <script src="photo-du-lieu.js"> dans index.html.
+(function () {
+  "use strict";
+  var R = window.WzPhotoRegles;
+  if (!R || !window.fetch || window.__wzPhotoDuLieu) return;
+  window.__wzPhotoDuLieu = true;
+  var avant = window.fetch, RE = /\/data\/(events|bars)\/([^\/]+?)(\.soon)?\.json$/;
+  var plusP = null, lieuxP = {};
+  function lire(u) { return avant.call(window, u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function plus() { return plusP || (plusP = lire("/photos-lieux-plus.json").then(function (d) { return d || {}; })); }
+  function cle(t) {
+    return R.fold(t).replace(/œ/g, "oe").replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").split(/[^a-z0-9]+/)
+      .filter(function (w) { return w && !/^(le|la|les|l|de|du|des|d|et|a|au|aux|en)$/.test(w); }).join(" ");
+  }
+  function metres(a, b) {
+    var r = Math.PI / 180, x = (b.lng - a.lng) * r * Math.cos((+a.lat + +b.lat) / 2 * r), y = (b.lat - a.lat) * r;
+    return Math.sqrt(x * x + y * y) * 6371000;
+  }
+  // lieux dont la photo a été contrôlée à l'œil, rangés par nom
+  function lieux(v) {
+    if (!lieuxP[v]) lieuxP[v] = Promise.all([lire("/data/photos-verifiees/" + encodeURIComponent(v) + ".json"), lire("/photos-controlees/" + encodeURIComponent(v) + ".json")])
+      .then(function (x) {
+        var it = (x[0] && x[0].items) || {}, ok = (x[1] && x[1].valide) || {}, m = {};
+        Object.keys(ok).forEach(function (id) {
+          var p = it[id]; if (!p || !p.u || p.file !== ok[id] || !isFinite(p.lat)) return;
+          var k = cle(p.titre); if (k) (m[k] = m[k] || []).push(p);
+        });
+        return m;
+      });
+    return lieuxP[v];
+  }
+  function credit(p) {
+    var s = [p.auteur, p.licence].filter(Boolean).join(", "), h = p.how || "", f = p.file || "";
+    return "Photo du lieu : " + (s ? s + " · " : "") + (/mapillary/i.test(h) ? "Mapillary" : /datatourisme/i.test(h) ? "DATAtourisme" : /^idf:/.test(f) ? "Région Île-de-France" : "Wikimedia Commons");
+  }
+  function poser(ev, u, c, page) {
+    ev.photo = u; ev.photoCredit = c; ev.photoPage = page || ""; ev.photoVenue = true; ev.__wzPh = 1;
+    delete ev.photoGeneric; delete ev.photoAmbiance; delete ev.photoNeutral;
+  }
+  function illustre(ev) { return !ev.photo || ev.photoGeneric || ev.photoAmbiance || ev.photoNeutral; }
+  function appliquer(liste, genre, v, d, m) {
+    var bars = (d.bars && d.bars[v]) || {}, salles = (d.salles && d.salles[v]) || [];
+    liste.forEach(function (ev) {
+      if (!ev || !illustre(ev)) return;
+      if (genre === "bars") {
+        var b = bars[ev.id];
+        if (b) { poser(ev, b.u, "Photo : " + [b.a, b.s].filter(Boolean).join(" · ") + " (DATAtourisme)"); delete ev.photoVenue; }
+        return;
+      }
+      if (ev.isPlace || !isFinite(ev.lat) || !ev.lat) return;
+      var k = cle(String(ev.place || "").split(",")[0]), best = null;
+      (m[k] || []).forEach(function (p) { var x = metres(ev, p); if (x < 400 && (!best || x < best.x)) best = { x: x, p: p }; });
+      if (best) { poser(ev, best.p.u, credit(best.p), best.p.page); return; }
+      for (var i = 0; i < salles.length; i++) {
+        var s = salles[i];
+        if (metres(ev, s) > (s.r || 60)) continue;
+        if (s.m && cle(ev.place).indexOf(s.m) < 0) continue;     // plusieurs lieux à la même adresse : le nom doit y être
+        poser(ev, s.u, "Photo du lieu : " + s.c, s.p); return;
+      }
+    });
+  }
+  window.fetch = function (input) {
+    var url = typeof input === "string" ? input : (input && input.url) || "", c = "";
+    try { var U = new URL(url, location.href); if (U.origin === location.origin) c = U.pathname; } catch (e) {}
+    var p = avant.apply(window, arguments), t = c.match(RE);
+    if (!t) return p;
+    var v = decodeURIComponent(t[2]), pret = Promise.all([plus(), t[1] === "events" ? lieux(v) : {}]);
+    return p.then(function (r) {
+      try {
+        var j = r.json.bind(r);
+        r.json = function () { return Promise.all([j(), pret]).then(function (a) { try { if (Array.isArray(a[0])) appliquer(a[0], t[1], v, a[1][0], a[1][1]); } catch (e) {} return a[0]; }); };
+      } catch (e) {}
+      return r;
+    });
+  };
+})();
