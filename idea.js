@@ -140,7 +140,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function wantOk(ev) {
     if (!S.want.length || S.want.indexOf("any") !== -1) { if (ev.category === "Divers" || ev.category === "Brocante") return false; try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; }
     if (S.want.length === 1 && S.want[0] === "social") { if (ev.isPlace || !isSocial(ev)) return false; try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; }
-    return S.want.some(function (k) { if (k === "social") return !ev.isPlace && isSocial(ev); var w = WANT.filter(function (x) { return x[0] === k; })[0]; if (!(w && w[2] && w[2].indexOf(ev.category) !== -1)) return false; if (k === "musee") return isMuseum(ev); try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; });
+    return S.want.some(function (k) { if (k === "social") return !ev.isPlace && isSocial(ev); var w = WANT.filter(function (x) { return x[0] === k; })[0]; if (!(w && w[2] && w[2].indexOf(ev.category) !== -1)) return false; if (k === "musee") return isMuseum(ev); if (k === "soiree" && /\bvisites?\b/i.test(String(ev.title || ""))) return false; /* « Visite guidée : Bal au Grand Hôtel » n'est pas une soirée */ try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; });
   }
   // « Musées » = vrais musées et grands monuments (pas les églises, salles de sport, boutiques…)
   var MUSEUM_RE = /(mus[eé]e|museum|mus[eé]um|galerie|fondation|centre d.art|ch[aâ]teau|panth[eé]on|catacombes|tour eiffel|arc de triomphe|sainte.chapelle|cath[eé]drale|basilique|abbaye|conciergerie|invalides|op[eé]ra garnier)/i;
@@ -531,6 +531,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var R = window.WzRecherche, r = Object.assign({}, R.lire(txt)), lieu = null, pres = /\b(pres de|a cote de|autour de) (moi|chez moi)\b|\ba pied\b|\btout pres\b/.test(r.tape);
     r.reste = r.reste.replace(/\b(pied|tout|cote|euros?|heures?|bonjour|salut|stp|svp|merci|bon|bonne|bien|sympa|peux|trouve[rz]?|propose[rz]?|voudrais|aimerais|connais|as|tu|ai|me|te|quand|comment|possible)\b/g, " ").replace(/\s+/g, " ").trim();
     if (r.ville) r.reste = "";
+    if (/\b(rencontr\w+|connaissances?|(tout|toute) seule?|venir seule?)\b/.test(r.reste)) { r.social = true; r.reste = r.reste.replace(/\b(rencontr\w+|connaissances?|venir|seule?|toute?|monde|gens|nouvelles?|personnes?)\b/g, " ").replace(/\s+/g, " ").trim(); }
     if (!r.types.length) LIEUX.forEach(function (L) { if (!lieu && r.reste.search(L[1]) >= 0) { lieu = L[0]; r.reste = r.reste.replace(L[1], " ").replace(/\s+/g, " ").trim(); } });
     // « à Paris » alors qu'on regarde Lille : on demande avant de changer de ville, au lieu de répondre à côté
     if (r.ville && new RegExp("\\b(a|au|aux|sur|vers) " + normT(r.ville.nom).replace(/^(le|la|les) /, "") + "\\b").test(normT(r.tape))) return { dit: "", l: [], ville: r.ville, ailleurs: true };
@@ -554,6 +555,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         return tout.filter(function (e) {
           if (e.isPlace) { var th = " " + normT(e.title); return W.length && !q.p && !q.heure && !q.types.length && !q.gratuit && W.every(function (w) { return th.indexOf(" " + w) >= 0; }); }   // « louvre » : le lieu lui-même
           if (!R.garde(e, q) || !matchesPeriod(e, q.p || null)) return false;
+          if (q.social && !isSocial(e)) return false;
           if (!W.length) return true;
           var h = " " + normT([e.title, e.place, e.category, e.description].join(" ")); return W.every(function (w) { return h.indexOf(" " + w) >= 0; });
         }).map(function (e) {
@@ -562,12 +564,13 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         }).sort(function (a, b) { return a.score - b.score; }).filter(function (x) { var k = normT(x.ev.title); if (vu[k]) return false; vu[k] = 1; return true; });
       };
       // d'abord exactement ce qui est demandé ; sinon on élargit une chose à la fois, et on le dit
-      var E = [[{}, ""]], precis = r.types.length || r.gratuit || r.reste;
+      var E = [[{}, ""]], precis = r.social || r.types.length || r.gratuit || r.reste;
       if (r.heure) E.push([{ heure: null }, "Pas à cette heure‑là, mais j’ai ça"]);
       if (r.moment) E.push([{ heure: null, moment: "" }, "Pas à ce moment-là, mais j’ai ça"]);
+      if (r.social) E.push([{ social: false }, "Rien de spécial pour rencontrer du monde, mais j’ai ça"], [{ social: false, types: [] }, "Rien de spécial pour rencontrer du monde, mais j’ai ça"]);
       if (r.p && precis) { if (r.heure) E.push([{ p: null, nye: false }, "Pas ce jour-là, mais j’ai ça"]); E.push([{ p: null, nye: false, heure: null, moment: "" }, "Pas ce jour-là, mais j’ai ça"]); }
       if (r.reste && r.compris) E.push([{ reste: "" }, "Rien pour « " + r.mots + " », mais j’ai ça"], [{ reste: "", heure: null, moment: "" }, "Rien pour « " + r.mots + " », mais j’ai ça"]);
-      for (var i = 0; i < E.length; i++) { var l = cherche(E[i][0]); if (l.length) return { dit: E[i][1] ? "Tu cherchais : " + R.dire(r).replace(/^./, function (x) { return x.toLowerCase(); }) : R.dire(r), titre: E[i][1], l: l, ville: r.ville }; }
+      for (var i = 0; i < E.length; i++) { var l = cherche(E[i][0]); if (l.length) return { dit: E[i][1] && !(r.social && !R.dire(r)) ? "Tu cherchais : " + R.dire(r).replace(/^./, function (x) { return x.toLowerCase(); }) : R.dire(r), titre: E[i][1], l: l, ville: r.ville }; }
       return { dit: "", l: [], ville: r.ville };
     } finally { S = s0; }
   }
@@ -621,9 +624,12 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (!lst.length) {
       // jamais de cul-de-sac : seulement les autres moments où il y a vraiment quelque chose
       var ailleurs = WHEN.map(function (w) { return [w[0], w[1], w[0] === S.when ? 0 : idees(w[0], S.want).length]; }).filter(function (w) { return w[2]; });
-      h += "<h1>" + (window.__wzDataLoading ? "Les sorties arrivent…" : "Rien " + (quoi ? quoi.trim() + " " : "") + MOMENT[S.when]) + "</h1>" + seg() + '<div class="wz-i-sub">' + (window.__wzDataLoading ? "Encore un instant." : ailleurs.length ? "Mais il y a de quoi faire à un autre moment :" : S.zone === "near" ? "Regarde un peu plus loin, ou change d’envie." : "Essaie une autre envie : on ne te propose que ce qui existe vraiment.") + '</div><div class="wz-i-col">' +
+      h += "<h1>" + (window.__wzDataLoading ? "Les sorties arrivent…" : "Rien " + (quoi ? quoi.trim() + " " : S.want[0] === "any" ? "" : "pour ce choix ") + MOMENT[S.when]) + "</h1>" + seg() + '<div class="wz-i-sub">' + (window.__wzDataLoading ? "Encore un instant." : ailleurs.length ? "Mais il y a de quoi faire à un autre moment :" : S.zone === "near" ? "Regarde un peu plus loin, ou change d’envie." : "Essaie une autre envie : on ne te propose que ce qui existe vraiment.") + '</div><div class="wz-i-col">' +
         (window.__wzDataLoading ? "" : ailleurs.map(function (w, i) { return '<button type="button" class="' + (i ? "wz-i-alt" : "wz-i-go") + '" data-i="when" data-v="' + w[0] + '">' + w[1] + " · " + nIdees(w[2]) + "</button>"; }).join("") + (S.zone === "near" ? '<button type="button" class="wz-i-alt" data-i="zone" data-v="city">Chercher dans toute la ville</button>' : "")) + "</div>";
-      r.innerHTML = h; if (window.__wzDataLoading) attendre(); return;
+      // rien pour cette envie ne veut pas dire rien du tout : on montre ce qu'il y a d'autre au même moment
+      var autres = window.__wzDataLoading || S.want[0] === "any" ? [] : idees(S.when, ["any"]).slice(0, 4);
+      if (autres.length) h += '<div class="wz-i-lab id-au">Sinon, ' + MOMENT[S.when] + '</div><div class="id-2' + (autres.length < 2 ? " id-1" : "") + '">' + autres.slice(0, autres.length === 3 ? 2 : 4).map(function (y) { return tuile(y, false); }).join("") + "</div>";
+      r.innerHTML = h; formes(r); if (window.__wzDataLoading) attendre(); return;
     }
     // peu de choix pour cette envie : on complète avec d'autres sorties du même moment, dites comme telles
     var plusL = [];
@@ -896,7 +902,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   // repère « on y rencontre du monde » : soirées dansantes, quiz, jeux, conversation, impro… (aucun profil, aucun message : juste une indication)
   var SOCIAL_RE = /(after.?work|\bquiz+\b|blind.?test|\bbal\b|soir[ée]es? jeux|jeux de soci[ée]t[ée]|karaok[ée]|open.?mic|sc[eè]ne ouverte|jam session|\bap[ée]ro\b|caf[ée] (philo|langue|d[ée]bat|rencontre)|conversation|tandem|salsa|bachata|kizomba|tango|lindy|rock.?n.?roll|randonn[ée]e|run club|tournoi|impro\b)/i;
-  var SOCIAL_EXC_RE = /(c[ée]libataires?|speed.?dating|enfants?|minots?|kids?|b[ée]b[ée]|seniors?|s[ée]ance|stage|formation|r[ée]union|assembl|complet)/i;
+  var SOCIAL_EXC_RE = /(\bvisites?\b|exposition|conf[ée]rence|c[ée]libataires?|speed.?dating|enfants?|minots?|kids?|b[ée]b[ée]|seniors?|s[ée]ance|stage|formation|r[ée]union|assembl|complet)/i;
   var SOCIAL2_RE = /(march[ée]s? de nuit|night.?market|nocturne (du|de|des) march|guinguette|soir[ée]e (dansante|[ée]tudiante|latino|afro|disco|r[ée]tro)|dancehall|afrobeat|zouk)/i;
   var BARVENUE_RE = /(\bbar\b|\bpub\b|brasserie|guinguette|taverne|caf[ée]-concert|rooftop)/i;
   var SALLE_RE = /(caf[ée] de la danse|caf[ée] de la gare|caf[ée]-th[ée][âa]tre)/i;
