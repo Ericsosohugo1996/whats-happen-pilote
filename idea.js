@@ -768,7 +768,53 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var b = e.target.closest && e.target.closest("#wz-after-btn"); if (!b) return;
     e.preventDefault(); e.stopPropagation(); openAfter(b.dataset.id);
   });
+  // ---- ce que l'écran « enveloppe » (nouveau/surprise.js) demande : le choix des sorties reste ici ----
+  // de vraies sorties datées, avec une vraie photo, qu'on a encore le temps de rejoindre ; du plus proche moment au week-end
+  function envList(skip) {
+    restosLoad(); wxPrefetch();
+    var h = new Date().getHours(), order = (h >= 22 || h < 5) ? ["tomorrow", "weekend"] : h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["now", "tonight", "tomorrow", "weekend"];
+    var out = [], got = {}, n = nowMin();
+    S = { when: order[0], want: [], sw: loadWant(), zone: "city", offset: 0, ranked: [], refine: false };
+    if (["resto", "bar", "musee"].indexOf(S.sw) !== -1) S.sw = "any";   // des lieux, pas des sorties datées
+    order.forEach(function (w, wi) {
+      if (wi && ((out.length >= 12 && w !== "tonight") || out.length >= 40)) return;
+      S.when = w; surpriseRank();
+      S.ranked.forEach(function (x) {
+        var ev = x.ev, t = String(ev.title || ""), k = normT(t), m = mins(ev.time), open = ev.category === "Expo" || ev.category === "Marché" || ev.category === "Brocante";
+        if (ev.isPlace || !ev.date || m == null || got[k] || skip.indexOf(ev.id) !== -1 || ev.category === "Resto") return;
+        if (!ev.photo || ev.photoGeneric || ev.photoVenue || ev.photoNeutral || /^data:|pexels\.com/i.test(ev.photo) || /illustration|pixabay|pexel|unsplash|freepik|shutterstock|istock|adobe ?stock|getty/i.test(String(ev.photoCredit || ""))) return;
+        if (SLOW_RE.test(t) || PRATIQUE_RE.test(t) || ev.distance > 25) return;
+        if (ev.date === today() && !open && m < n + 10) return;
+        // ce qui dure des semaines (expo, marché…) passe après ce qui n'a lieu que maintenant
+        var end = ev.dateFin || ev.dateEnd, long = !end || end <= ev.date ? 0 : (new Date(end) - new Date(ev.date)) / 864e5;
+        got[k] = 1; out.push({ ev: ev, label: x.label, score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0), when: w });
+      });
+    });
+    out.sort(function (a, b) { return a.score - b.score; });
+    // trois enveloppes, trois genres différents quand c'est possible
+    var res = [], used = {};
+    skip.forEach(function (id) { var e = findEv(id); if (e) used[e.category] = 1; });
+    while (out.length && res.length < 24) { var i = 0; while (i < out.length && used[out[i].ev.category]) i++; if (i >= out.length || out[i].score > out[0].score + 150) { used = {}; i = 0; } used[out[i].ev.category] = 1; res.push(out.splice(i, 1)[0]); }
+    return res;
+  }
+  window.__wzSurpriseApi = {
+    list: envList, track: track, mark: memMark, dinner: dinnerSlot,
+    find: function (id) { var ev = findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
+    stops: function (x) { S.when = x.when || "now"; S.planSkip = []; surpriseRank(); return planStops(x); },
+    open: function (id) { if (barById(id) || isRestoId(id)) { document.body.classList.add("wz-idea-open"); S.fromDinner = false; return screenRoute(id); } openDetail(id); },
+    classic: function (mode) {
+      openClassic();
+      if (mode === "plan") { track("surprise_plan"); S.planSkip = []; var x = S.ranked[0]; if (!x || planFrom(x, planPool()).length < 2) { S.planMsg = true; return screenSurprise(); } return screenPlan(); }
+      if (mode === "dinner") { track("surprise_dinner"); S.dMax = 15; S.dOff = 0; S.dSlot = dinnerSlot(); S.fromDinner = false; return restosLoad().then(screenDinner); }
+      if (mode === "refine") { track("surprise_refine"); S.refine = true; screenSurprise(); }
+    }
+  };
   function openSurprise() {
+    try { var av = document.getElementById("arrival-screen-overlay"); if (av) av.remove(); } catch (e) {}
+    try { if (window.__wzEnveloppe && window.__wzEnveloppe()) return; } catch (e) {}
+    openClassic();
+  }
+  function openClassic() {
     try { var av = document.getElementById("arrival-screen-overlay"); if (av) av.remove(); } catch (e) {}
     surpriseCss(); wxPrefetch();
     restosLoad();

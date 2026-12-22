@@ -361,7 +361,7 @@
     friends: function () { press("#btn-friends-header"); },
     account: function () { press("#btn-account"); },
     suggest: function () { showView("publish"); },
-    surprise: function (b) { var r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2); press("#sc-surprise"); },
+    surprise: function (b) { var r = b.getBoundingClientRect(); if (!window.__wzEnveloppe) confetti(r.left + r.width / 2, r.top + r.height / 2); press("#sc-surprise"); },
     near: function () { if (typeof __nearMeShow === "function") __nearMeShow(); },
     news: function () { press("#sc-new"); },
     photo: function () { press("#wz-nav .wz-cam"); },
