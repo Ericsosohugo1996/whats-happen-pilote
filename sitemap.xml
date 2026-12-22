@@ -1477,12 +1477,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/angers/soirees/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/angers/expos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -2311,12 +2305,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/grenoble/concerts/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/grenoble/spectacles/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -3115,18 +3103,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/vesoul/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/vesoul/a-voir/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/macon/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -3584,12 +3560,6 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/bobigny/a-voir/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/bobigny/ce-week-end/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4531,18 +4501,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/binic-etables-sur-mer/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/binic-etables-sur-mer/expos/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/saint-leonard-de-noblat/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -4567,10 +4525,16 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/istres/</loc>
+    <loc>https://whazup.fr/sorties/binic-etables-sur-mer/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/binic-etables-sur-mer/expos/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/montbeliard/</loc>
@@ -4585,13 +4549,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/andernos-les-bains/</loc>
+    <loc>https://whazup.fr/sorties/frontignan/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/frontignan/</loc>
+    <loc>https://whazup.fr/sorties/istres/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -4639,6 +4603,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/andernos-les-bains/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/courseulles-sur-mer/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -4649,12 +4619,6 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/bonnat/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/concarneau/</loc>
@@ -4687,6 +4651,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/bonnat/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/ornans/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -4703,18 +4673,6 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/cugnaux/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/cugnaux/spectacles/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/villeneuve-d-ascq/</loc>
@@ -4741,13 +4699,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/turckheim/</loc>
+    <loc>https://whazup.fr/sorties/ribeauville/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/ribeauville/</loc>
+    <loc>https://whazup.fr/sorties/turckheim/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -4771,13 +4729,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cambo-les-bains/</loc>
+    <loc>https://whazup.fr/sorties/cugnaux/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cambo-les-bains/expos/</loc>
+    <loc>https://whazup.fr/sorties/cugnaux/spectacles/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4847,5 +4805,17 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cambo-les-bains/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cambo-les-bains/expos/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
