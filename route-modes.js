@@ -161,7 +161,7 @@
     loc.addEventListener("click", locate);
     map.parentNode.insertBefore(loc, map);
     var css = document.createElement("style");
-    css.textContent = "#wz-rt-tabs{display:flex;gap:6px;margin:0 0 10px}#wz-rt-tabs button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}#wz-rt-tabs button.on{background:#E85D3D;border-color:#E85D3D;color:#fff}" +
+    css.textContent = "#wz-rt-tabs button[hidden]{display:none!important}#wz-rt-tabs{display:flex;gap:6px;margin:0 0 10px}#wz-rt-tabs button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}#wz-rt-tabs button.on{background:#E85D3D;border-color:#E85D3D;color:#fff}" +
       "#wz-rt-tabs a{flex:1.35;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 4px;border-radius:12px;border:1.5px solid #D5DAE6;background:#fff;color:#14213D;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}#wz-rt-tabs a[hidden]{display:none}" +
       "#wz-rt-tc-aide[hidden]{display:none}" +
       "#wz-rt-tc-aide{margin:-2px 0 10px;font-size:12.5px;line-height:1.35;color:#4A5568}";
@@ -217,7 +217,7 @@
     if (b) { b.disabled = true; b.textContent = "📍 Localisation…"; }
     navigator.geolocation.getCurrentPosition(function (p) {
       state.userPos = { lat: p.coords.latitude, lng: p.coords.longitude };
-      from = state.userPos; liens();
+      from = state.userPos; liens(); choisir();
       if (b) { b.disabled = false; b.textContent = "📍 Me localiser"; }
       select(cur);
     }, function (err) {
@@ -228,9 +228,18 @@
     }, { timeout: 10000, enableHighAccuracy: true });
   }
 
+  // À pied jusqu'à 6 km, à vélo jusqu'à 25 km (mêmes limites que la fiche). Au-delà, seulement les transports : plus de « 21 h 47 à pied ».
+  function loin() { return distanceToEvent(ev) > 25; }
+  function choisir() {
+    var d = distanceToEvent(ev), f = document.querySelector('#wz-rt-tabs [data-m="foot"]'), b = document.querySelector('#wz-rt-tabs [data-m="bike"]');
+    if (f) f.hidden = d > 15; if (b) b.hidden = loin();
+    cur = d > 6 ? "bike" : "foot";
+  }
+
   function draw(m) {
     var my = ++token;
     showLoc();
+    if (loin()) { lineFallback(m, ""); status("C’est à " + fmtKm(distanceToEvent(ev)) + (from ? " de toi" : " du centre-ville") + ", à vol d’oiseau." + (fiable(ev) ? " Regarde plutôt les transports en commun." : "")); return; }
     if (!from) { lineFallback(m, "Active ta position pour voir le trajet exact."); return; }
     status("Calcul de l'itinéraire…");
     var e0 = ev;
@@ -275,8 +284,7 @@
     }
     var modal = el("itinerary-modal"); modal.classList.remove("hidden");
     from = state.userPos || null;
-    cur = "foot"; if (distanceToEvent(e) > 6) cur = "bike";
-    var go = function () { select(cur); };
+    var go = function () { choisir(); select(cur); };   // choisi une fois la position connue
     if (from) { go(); return; }
     status("Localisation en cours…");
     el("itinerary-map").style.display = "";

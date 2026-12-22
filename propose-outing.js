@@ -43,7 +43,7 @@
       notifyFriends(
         toUids,
         "👥 Nouvelle proposition de sortie",
-        (user.email || "Un ami") + " te propose : " + (ev.title || "une sortie")
+        ((window.__niceName && window.__niceName(user, user.email)) || "Un ami") + " te propose : " + (ev.title || "une sortie")
       );
       return true;
     } catch (err) {
@@ -125,7 +125,7 @@
       friends.map(function (f) {
         return '<label style="display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #f0f0f0;font-size:13px;color:#14213D;">' +
           '<input type="checkbox" class="propose-outing-check" value="' + f.uid + '" style="width:16px;height:16px;">' +
-          (f.email || tt("Ami Whazup")) +
+          String(f.name || tt("Ami Whazup")).replace(/[&<>"]/g, "") +
           '</label>';
       }).join("") +
       '</div>' +

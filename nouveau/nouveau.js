@@ -124,6 +124,7 @@
     bd.hidden = !f; setText(bd, String(f));
     if (noCity()) return;
 
+    if (window.__wzCountPaint) try { window.__wzCountPaint(); } catch (e) {}
     var wc = $("#wz-count"), vis = wc && wc.style.display !== "none";
     setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "") : "Les sorties " + esc(where()));
 
@@ -350,10 +351,18 @@
   }
   window.__nvMini = mini; window.__nvForme = shape;   // aussi pour le bas de la fiche (fiche.js)
   function strip(p) {
-    var choix = best(p); if (choix && choix.length >= 2) return poser(p, choix.map(mini).join(""));
-    var list = $$("#event-list .event-card.nv-aff:not(.event-card--place):not(.nv-dess)").filter(function (c) { return !$(".wz-amb-tag", c) && !bad[c.dataset.id] && !/llustration/.test($(".info", c).textContent); });
+    var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, choix.map(mini).join("")); }
+    // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
+    var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
+    if (strip.cb !== cb) { try { baseVisibleEvents().forEach(function (e) { if (matchesPeriod(e, p || null)) bons[e.id] = 1; }); } catch (e) {} strip.cb = cb; strip.bons = bons; }
+    var list = $$("#event-list .event-card.nv-aff:not(.event-card--place):not(.nv-dess)").filter(function (c) { return bons[c.dataset.id] && !$(".wz-amb-tag", c) && !bad[c.dataset.id] && !/llustration/.test($(".info", c).textContent); });
     list = vary(list);
-    if (list.length < 2) { if (!window.__wzDataLoading && $("#event-list .event-card")) mq.hidden = true; return; }
+    if (list.length < 2) {
+      if (!window.__wzDataLoading && $("#event-list .event-card")) mq.hidden = true;
+      else if (strip.lieu !== lieu) { strip.lieu = lieu; poser(p, '<i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i>'); }   // en attendant : cases vides
+      return;
+    }
+    strip.lieu = lieu;
     poser(p, list.map(function (c, i) {
       var k = $(".info > div[style]:not(.cat)", c), x = function (s) { var e = $(s, c); return e ? e.innerHTML : ""; }, w = $(".nv-when", c);
       return '<button type="button" class="nv-aff nv-min" data-ev="' + esc(c.dataset.id) + '" data-src="' + esc(c.dataset.src) + '"><span class="thumb"><img alt="" decoding="async" referrerpolicy="no-referrer"' + (i > 1 ? ' loading="lazy"' : "") + ' src="' + esc($(".thumb img", c).getAttribute("src")) + '"></span><span class="nv-top">' + (w ? w.outerHTML : "") + '</span><span class="info"><span class="cat">' + x(".cat") + '</span><span class="title">' + x(".title") + '</span><span class="nv-l">' + x(".nv-l") + "</span>" + (k ? '<span class="nv-k">' + k.innerHTML + "</span>" : "") + "</span></button>";
@@ -363,7 +372,7 @@
     mq.hidden = false;
     setText($("b", mq), "À ne pas manquer" + ({ today: " aujourd’hui", "wz-tonight": " ce soir", tomorrow: " demain", "wz-weekend": " ce week-end" }[p] || ""));
     if (setHTML($(".nv-mqr", mq), html)) $$(".nv-min", mq).forEach(function (b) {
-      var im = $("img", b); if (im.complete) shape(im, b); else im.addEventListener("load", function () { shape(im, b); }, { once: true });
+      var im = $("img", b); if (!im) return; if (im.complete) shape(im, b); else im.addEventListener("load", function () { shape(im, b); }, { once: true });
     });
   }
   mq.addEventListener("error", function (e) { var b = e.target.closest && e.target.closest(".nv-min"); if (b) { bad[b.dataset.ev] = 1; b.hidden = true; } }, true);
