@@ -33,6 +33,10 @@ test("dernière séance : une seule date, sans date de fin", () => {
 test("séance d'aujourd'hui déjà finie : on passe à la suivante", () => {
   assert.strictEqual(cal([s("2026-12-22", "10:00", "11:00"), s("2026-12-24", "10:00", "11:00")], "2026-12-22T12:00:00Z").date, "2026-12-24");
 });
+test("pièce à moitié montrée ailleurs : ses autres dates sont gardées ; expo : non répétée", () => {
+  const t = suite("2026-12-23", 6, "20:00", "22:00"), couvert = (d) => d < "2026-12-27", c = (o) => calendrier(t, NOW, LIM, parisParts, Object.assign({ couvert }, o));
+  assert.strictEqual(c({}), null); const x = c({ garderReste: true }); assert.deepStrictEqual([x.date, x.dateFin], ["2026-12-27", "2026-12-28"]);
+});
 test("horaire différent selon le jour : une fiche par horaire, heure toujours vraie", () => {
   const { deplier } = require("../openagenda-en-cours.js"), { joursDe } = require("../representations.js");
   const t = [s("2026-12-23", "17:45", "19:00"), s("2026-12-24", "17:45", "19:00"), s("2026-12-27", "16:00", "17:00"), s("2027-01-02", "17:45", "19:00")];

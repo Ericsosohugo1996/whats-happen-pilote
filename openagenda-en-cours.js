@@ -84,7 +84,9 @@ function calendrier(seances, nowIso, limite, parisParts, opt) {
   if (opt.semaine && opt.semaine.length) for (const d of [...jours]) if (!opt.semaine.includes(REC.dow(d))) jours.delete(d);
   if (opt.couvert) {
     const proches = [...jours].filter((d) => d <= limite), pris = proches.filter(opt.couvert);
-    if (pris.length && pris.length * 2 >= proches.length) return null; // surtout montrée ailleurs : inutile de la répéter
+    // expo ou marché surtout montré ailleurs : les jours d'ouverture diffèrent un peu selon les sources, on ne répète pas.
+    // Spectacle, concert : ses autres dates sont de vraies séances, on les garde toutes (corrigé le 22/12/2026).
+    if (!opt.garderReste && pris.length && pris.length * 2 >= proches.length) return null;
     for (const d of pris) jours.delete(d);
   }
   if (!jours.size) return null;
@@ -128,7 +130,7 @@ function convertir(r, ctx) {
   const place = [r.location_name, r.location_address].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
   const seances = lireSeances(r), limite = parisParts(new Date(now + joursAvance * JOUR)).date, tz = fuseauVille(best.c.key);
   const local = tz ? (x) => parts(x, tz) : parisParts;
-  const opt = { semaine: joursDuTitre(fold(title)) };
+  const opt = { semaine: joursDuTitre(fold(title)), garderReste: !/^(Expo|Marché|Brocante|Festival)$/.test(cl[1]) };
   if (!calendrier(seances, nowIso, limite, local, opt)) return "pas dans la période";
   const memes = ailleurs ? ailleurs({ title, lat, lng, place: place + " " + (r.location_city || "") }) : [];
   if (memes.length) opt.couvert = (d) => memes.some((e) => REC.isOpenOn(e, d));
