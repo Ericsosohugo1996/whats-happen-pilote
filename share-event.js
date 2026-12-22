@@ -13,6 +13,7 @@ function buildShareText(ev) {
   const dateLabel = typeof formatDate === "function" ? formatDate(ev.date) : ev.date;
   let text = ev.title + "\n" + dateLabel;
   if (ev.time) text += " · " + ev.time;
+  else if (window.wzHeureInconnue && window.wzHeureInconnue(ev)) text += " · " + window.WZ_HEURE_INCONNUE;
   if (ev.place) text += "\n" + ev.place;
   text += "\n\nVoir la sortie sur Whazup : " + eventShareUrl(ev);
   return text;

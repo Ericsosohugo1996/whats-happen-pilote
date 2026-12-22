@@ -8519,6 +8519,11 @@ function formatRadius(km){
 function recurrenceLabel(ev){
   try { return (window.WzRecurrence && ev && !ev.isPlace) ? window.WzRecurrence.label(ev, parisIsoDate(0)) : null; } catch (e) { return null; }
 }
+// Heure absente de la source : on le dit, au lieu de laisser un blanc (demande d'Eric).
+const HEURE_INCONNUE = "Horaire : voir avec l'organisateur";
+function heureInconnue(ev){ return !!ev && !ev.isPlace && (!ev.time || ev.time === "00:00") && !(ev.horaires && ev.horaires.debut); }
+function heureOuInfo(ev){ return ev.time || HEURE_INCONNUE; }
+window.wzHeureInconnue = heureInconnue; window.WZ_HEURE_INCONNUE = HEURE_INCONNUE;
 function formatDate(iso){
   const d = new Date(iso + "T00:00:00");
   const o = { weekday: "long", day: "numeric", month: "long" };
@@ -8586,7 +8591,7 @@ function exploreRowHTML(ev, walkMin, isFirst, badgeHtml){
     if (ev.date === today) dateLabel = "Aujourd'hui";
     else if (ev.date === tomorrow) dateLabel = "Demain";
     else dateLabel = formatDate(ev.date);
-    if (ev.time) dateLabel += " · " + ev.time;
+    dateLabel += " · " + heureOuInfo(ev);
     }
   }
   const icon = CATEGORY_ICONS[ev.category] || (typeof iconFor === "function" ? iconFor(ev.category) : "📌");
@@ -8845,7 +8850,7 @@ function renderMap(events){
  
 function eventCardHTML(ev){
   const distTxt = ev.distance != null ? ev.distance.toFixed(1).replace(".", ",") + (state.userPos ? " km" : " km du centre") : "";
-   const dateTimeTxt = ev.isPlace ? (ev.recurring || "Horaires à vérifier") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + ev.time));
+   const dateTimeTxt = ev.isPlace ? (ev.recurring || "Horaires à vérifier") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + heureOuInfo(ev)));
   const metaTxt = distTxt ? ("📍 " + distTxt + "  ·  🕐 " + dateTimeTxt) : ("🕐 " + dateTimeTxt);
   const thumbHTML = eventPhotoHTML(ev);
   const catColor = CATEGORY_COLORS[ev.category] || "#6C757D";
@@ -8909,7 +8914,7 @@ function updateStatsBanner(events){
 }
 function featuredCardHTML(ev){
   const photo = ev.photo || CATEGORY_PHOTOS[ev.category] || "";
-   const dateTimeTxt = ev.isPlace ? (ev.recurring || "Horaires à vérifier") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + ev.time));
+   const dateTimeTxt = ev.isPlace ? (ev.recurring || "Horaires à vérifier") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + heureOuInfo(ev)));
   return `
     <button class="featured-card" data-id="${ev.id}">
       <div class="featured-photo" style="${photo ? "background-image:url('" + photo + "');" : "background:linear-gradient(135deg,#14213D,#0B1526);"}">
@@ -9315,10 +9320,10 @@ function openDetail(id){
       // plusieurs jours : le rythme d'ouverture, puis le prochain jour d'ouverture
       document.getElementById("detail-date").textContent = rl;
       const h = ev.horaires && ev.horaires.debut ? ev.horaires.debut.replace(":", "h") + (ev.horaires.fin ? "-" + ev.horaires.fin.replace(":", "h") : "") : (ev.time || "");
-      document.getElementById("detail-time").textContent = "Prochaine ouverture : " + (ev.date === parisIsoDate(0) ? "aujourd'hui" : formatDate(ev.date)) + (h ? ", " + h : "");
+      document.getElementById("detail-time").textContent = "Prochaine ouverture : " + (ev.date === parisIsoDate(0) ? "aujourd'hui" : formatDate(ev.date)) + (h ? ", " + h : ". " + HEURE_INCONNUE);
     } else {
     document.getElementById("detail-date").textContent = formatDate(ev.date);
-    document.getElementById("detail-time").textContent = "à " + ev.time;
+    document.getElementById("detail-time").textContent = ev.time ? "à " + ev.time : HEURE_INCONNUE;
     }
   } else {
     document.getElementById("detail-date").textContent = ev.recurring || "Horaires à vérifier";

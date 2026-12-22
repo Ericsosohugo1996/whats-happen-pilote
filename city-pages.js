@@ -160,7 +160,7 @@ function itemsHtml(ev, today, max) {
   let html = "", curDay = "";
   for (const e of ev.slice(0, max)) {
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
-    const meta = [e.time ? e.time.replace(":", "h") : "", String(e.place || "").split(",")[0].slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? String(e.price).slice(0, 20) : ""].filter(Boolean).join(" · ");
+    const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", String(e.place || "").split(",")[0].slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? String(e.price).slice(0, 20) : ""].filter(Boolean).join(" · ");
     html += "<li><span class=\"tag\">" + esc(e.category || "Sortie") + "</span><b>" + esc(String(e.title).slice(0, 110)) + "</b>" + (meta ? "<small>" + esc(meta) + "</small>" : "") + "</li>\n";
   }
   if (curDay) html += "</ul>\n";

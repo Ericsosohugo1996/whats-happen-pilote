@@ -1,0 +1,46 @@
+// Lancer :  node tests/fiabilite.test.js
+"use strict";
+const assert = require("assert"), REC = require("../recurrence.js");
+const { fiabiliser } = require("../fiabilite.js");
+const fq = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const ids = []; const rememberOldId = (k, g) => ids.push(k.id + "<" + g.id);
+let i = 0; const ev = (o) => Object.assign({ id: "e" + ++i, city: "paris", source: "openagenda", category: "Divers", scene: "festif", title: "X", date: "2026-12-26", time: "20:00", lat: 48.85, lng: 2.35 }, o);
+const passe = (...l) => fiabiliser(l.map(ev), { fq, rememberOldId }).items;
+let n = 0; const test = (nom, f) => { f(); n++; console.log("ok —", nom); };
+const h = (o) => { const e = passe(o)[0]; return e.date + " " + e.time; };
+test("outre-mer : heure du lieu", () => {
+  assert.strictEqual(h({ source: "shotgun", city: "fortdefrance", date: "2027-01-01", time: "03:00" }), "2026-12-31 22:00");
+  assert.strictEqual(h({ source: "shotgun", city: "basseterre", date: "2027-01-01", time: "00:00" }), "2026-12-31 19:00");
+  assert.strictEqual(h({ source: "shotgun", city: "stdenisreunion", date: "2026-12-22", time: "22:30" }), "2026-12-23 01:30");
+  assert.strictEqual(h({ city: "fortdefrance", date: "2027-07-10", time: "02:00" }), "2027-07-09 20:00"); // heure d'été à Paris
+});
+test("pas de conversion : métropole, Ticketmaster, fiche déjà à l'heure du lieu, heure inconnue", () => {
+  assert.strictEqual(h({ source: "shotgun" }), "2026-12-26 20:00"); assert.strictEqual(h({ source: "ticketmaster", city: "fortdefrance" }), "2026-12-26 20:00");
+  const e = passe({ city: "fortdefrance", heureLocale: true })[0]; assert.strictEqual(e.time, "20:00"); assert(!("heureLocale" in e));
+  assert.strictEqual(h({ city: "fortdefrance", time: "" }), "2026-12-26 ");
+});
+test("pas une sortie : retiré", () => { for (const title of ["Don du sang", "Le Grand Noël à Caen | Don du sang", "Permanence juridique avec l'association", "Conférence en ligne - Astronomie", "Test Fma Jb", "Groupe de parole", "Navettes - New Year 2027", "Abonnement 3 Spectacles", "Parking - PULSE"]) assert.strictEqual(passe({ title }).length, 0, title); });
+test("vraies sorties proches : gardées", () => { for (const title of ["Permanence « oiseaux hivernants » au lac Kir", "Gustave Parking - De Mieux en Mieux", "Inrocks Superb Club — Montevideo vs. Paul Parking", "SPACE CASTLE 2 (navettes toute la nuit)", "Le Don Juan", "Bons baisers du sang", "Déjouer les arnaques en ligne", "Rsko - Nouvelle Date !", "Contest", "Test Match France - Irlande"]) assert.strictEqual(passe({ title }).length, 1, title); });
+test("« Package » : retiré seulement si le concert est là", () => {
+  assert.strictEqual(passe({ title: "Package Vip Adela" }).length, 1); assert.strictEqual(passe({ title: "Package Vip Adela" }, { title: "Adela", time: "19:30" }).length, 1);
+  assert.strictEqual(passe({ title: "Package Vip Adela" }, { title: "Adela", date: "2026-12-27" }).length, 2);
+});
+test("billets datés : une seule carte avec toutes les dates", () => {
+  const r = passe({ title: "Disneyland Paris 1 Jour - 2 Parcs Daté", date: "2026-12-24" }, { title: "Disneyland Paris - Billet Daté 3 Jours / 2 Parcs", date: "2026-12-23" }, { title: "Disneyland Paris 1 Jour - 1 Parc Daté", date: "2026-12-28" });
+  assert.strictEqual(r.length, 1); assert.strictEqual(r[0].title, "Disneyland Paris");
+  assert(REC.isOpenOn(r[0], "2026-12-24") && REC.isOpenOn(r[0], "2026-12-28") && !REC.isOpenOn(r[0], "2026-12-26")); assert.strictEqual(ids.length >= 2, true);
+});
+test("ateliers et cours : « Autres sorties » ; bals, concerts et soirées inchangés", () => {
+  const c = (title, category) => passe({ title, category })[0].category;
+  assert.strictEqual(c("Stage de danse du Haut Léon", "Spectacles"), "Divers"); assert.strictEqual(c("Cours de culture musicale", "Musique"), "Divers");
+  for (const t of ["Atelier et bal trad", "Bal folk et stage", "Cours de salsa + soirée", "Répétition publique : Ballet Preljocaj", "Les ateliers du diable"]) assert.strictEqual(c(t, "Soirée"), "Soirée", t);
+});
+test("parc : la fiche normale qui couvre les mêmes dates suffit, sinon la carte reste", () => {
+  const p = { title: "L'Odyssee Lumineuse - Billet Date", date: "2026-12-27" }, f = (dateFin) => ({ title: "L'Odyssée Lumineuse au Parc floral", dateDebut: "2026-12-20", dateFin, dateEnd: dateFin });
+  assert.strictEqual(passe(p, f("2027-01-10")).length, 1); assert.strictEqual(passe(p, f("2026-12-26")).length, 2);
+});
+test("atelier pour enfants : Famille ; date de fin d'outre-mer jamais avant le début", () => {
+  assert.strictEqual(passe({ title: "Atelier musical parent/enfant", category: "Musique" })[0].category, "Famille");
+  const e = passe({ source: "shotgun", city: "stdenisreunion", time: "22:30", dateFin: "2026-12-26" })[0]; assert(e.dateFin >= e.date);
+});
+console.log(n + " tests réussis");

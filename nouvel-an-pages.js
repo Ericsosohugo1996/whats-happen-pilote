@@ -139,7 +139,7 @@ const shareAll = (can, name, n) => "<button type=\"button\" class=\"ny-sh big\" 
 function listHtml(list, n, name, key) {
   let html = "<ul class=\"ny-list\">\n";
   for (const e of list) {
-    const when = e.date === n.d1 ? "nuit du 31 au 1er, " + e.time.replace(":", "h") : e.time ? e.time.replace(":", "h") : "heure non précisée";
+    const when = e.date === n.d1 ? "nuit du 31 au 1er, " + e.time.replace(":", "h") : e.time ? e.time.replace(":", "h") : "horaire : voir avec l'organisateur";
     const town = townOf(e), pl = placeOf(e);
     const where = town && !sameTown(town, name) && !fold(pl).includes(fold(town)) ? (pl ? pl + " (" + town + ")" : town) : pl;
     const meta = [when, where, priceOf(e)].filter(Boolean).join(" · ");
