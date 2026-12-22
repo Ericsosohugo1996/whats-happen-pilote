@@ -1,5 +1,4 @@
-/* nouveau.css — refonte de l'accueil (aperçu caché /nouveau/). Chargée seulement par nouveau/index.html.
-   Les autres écrans (fiche, favoris, carnet…) gardent leur habillage actuel : la refonte ne porte que sur l'accueil. */
+/* nouveau.css — design de l’accueil + couleurs et polices communes (:root). Les autres écrans : ecrans.css. */
 :root{--bg:#fff;--bg2:#F6F7FB;--ink:#0B0D24;--muted:#575C7C;--line:#E3E6F0;--card:#fff;--coral:#FF6B57;--coralk:#C8381F;--indigo:#5B5CF0;--pink:#E84393;--deep:#0B0D24;
   --h1:rgba(255,107,87,.34);--h2:rgba(91,92,240,.26);--h3:rgba(232,67,147,.2);--sh:0 0 0 1px var(--line),0 28px 60px -26px rgba(11,13,36,.38);
   --disp:'Inter Tight','Inter',system-ui,-apple-system,sans-serif;--txt:'Inter',system-ui,-apple-system,sans-serif}
