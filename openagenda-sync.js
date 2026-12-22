@@ -467,7 +467,7 @@ function imageOf(ev) {
   return "";
 }
 
-module.exports = { classifyAll, tousLesJours }; // gardien-nombre.js et tests
+module.exports = { classifyAll, tousLesJours, fetchLocal, loadCities }; // gardien-nombre.js et tests
 if (require.main === module) (async () => {
   if (!KEY) { log("Pas de clé OPENAGENDA_KEY."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   const cities = loadCities();

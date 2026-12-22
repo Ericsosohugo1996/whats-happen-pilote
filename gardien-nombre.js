@@ -66,7 +66,15 @@ function trous(items, cities, auj) {
 function chutes(avant, apres, min, part) {
   return Object.keys(avant).filter((k) => avant[k] >= min && (apres[k] || 0) < avant[k] * part).map((k) => ({ cle: k, avant: avant[k], apres: apres[k] || 0 }));
 }
-const incomplet = (txt) => { const m = /recherches incomplètes : (\d+) (.*)/.exec(txt || ""); return m && +m[1] ? m[1] + " recherche(s) incomplète(s) " + m[2] : ""; };
+// phrases des rapports qui disent « je n'ai pas tout lu »
+function incomplet(txt) {
+  const t = String(txt || ""), out = [], m = /recherches incomplètes : (\d+) (.*)/.exec(t);
+  if (m && +m[1]) out.push(m[1] + " recherche(s) incomplète(s) " + m[2]);
+  const l = /temps limite atteint au jour (\d+)/.exec(t); if (l) out.push("temps limite atteint au jour " + l[1] + " sur 60 : la suite n'est pas lue");
+  for (const x of t.matchAll(/(Sorties locales|Sorties en cours) — .*?(?:pages en erreur|erreurs) : (\d+)/g)) if (+x[2] > 2) out.push(x[1] + " : " + x[2] + " pages en erreur");
+  if (/ancien fichier conservé/.test(t)) out.push("résultat refusé par le robot, ancien fichier conservé");
+  return out.join(" ; ");
+}
 
 async function source(where, sleepMs) {
   const page = async (offset) => {
@@ -94,7 +102,7 @@ async function controler(o) {
     if (c.attendues >= 40 && c.taux < MIN_COUVERTURE) pb.push("**Sorties absentes le " + fr(d) + "** : sur " + c.attendues + " sorties contrôlées à la source, " + c.absentes.length + " ne sont pas sur le site. Exemples : " + c.absentes.slice(0, 5).join(" ; "));
   }
   if (!lus && o.source !== false) log("Source injoignable : contrôle à la source non fait aujourd'hui");
-  for (const f of ["ticketmaster-report.txt", "openagenda-events-report.txt"]) { let t = ""; try { t = fs.readFileSync(path.join(dossier, f), "utf8"); } catch (e) {} const x = incomplet(t); if (x) pb.push("**Robot qui n'a pas tout lu** (" + f + ") : " + x); }
+  for (const f of ["ticketmaster-report.txt", "openagenda-events-report.txt", "shotgun-report.txt", "paris-events-report.txt"]) { let t = ""; try { t = fs.readFileSync(path.join(dossier, f), "utf8"); } catch (e) {} const x = incomplet(t); if (x) pb.push("**Robot qui n'a pas tout lu** (" + f + ") : " + x); }
   const total = {}, parVille = {};
   for (const f of SOURCES) {
     let l = []; try { l = JSON.parse(fs.readFileSync(path.join(dossier, f), "utf8")); } catch (e) {}

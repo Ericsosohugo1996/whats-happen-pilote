@@ -7,6 +7,7 @@
 const REC = require("./recurrence.js");
 const MIN_JOURS = 4;        // à partir de 4 jours de représentation, on réunit ; en dessous, une fiche par date comme avant
 const MAX_ANCIENS = 80;
+const RECUR = ["dateDebut", "dateFin", "dateEnd", "periodes", "jours"];
 
 // liste exacte de jours -> champs de recurrence.js (aucun jour ajouté, aucun jour perdu)
 function champs(jours) {
@@ -80,7 +81,8 @@ function etaler(o, seances, libre) {
   const out = [];
   for (const [h, l] of groupes) {
     const principale = h === (o.time || "");
-    const c = Object.assign({}, o, champs(l.map((x) => x[0])), { time: h });
+    const c = Object.assign({}, o); for (const k of RECUR) delete c[k];
+    Object.assign(c, champs(l.map((x) => x[0])), { time: h });
     if (!principale) c.id = o.id + "-h" + (h.replace(":", "") || "x");
     delete c.horaires;
     if (c.dateFin && h) { const fins = new Set(l.map((x) => x[1])), f = [...fins][0]; c.horaires = fins.size === 1 && f > h && f < "23:55" ? { debut: h, fin: f } : { debut: h }; }
@@ -103,7 +105,7 @@ function resteDe(e, gardee) {
   const l = joursDe(e), reste = l.filter((d) => !REC.isOpenOn(gardee, d));
   if (!reste.length || reste.length === l.length) return null;
   const c = Object.assign({}, e);
-  for (const k of ["dateDebut", "dateFin", "dateEnd", "periodes", "jours"]) delete c[k];
+  for (const k of RECUR) delete c[k];
   Object.assign(c, champs(reste));
   if (!(c.horaires && c.horaires.debut)) c.time = ""; // l'heure d'un autre jour n'est pas sûre
   return c;

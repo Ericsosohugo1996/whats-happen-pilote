@@ -32,4 +32,8 @@ test("ville en chute, ville disparue ; petite variation et petite ville : rien",
 test("rapport du robot : recherche incomplète détectée", () => {
   assert.strictEqual(incomplet("Périodes coupées : 4 — recherches incomplètes : 0 []"), ""); assert(/^2 recherche/.test(incomplet('— recherches incomplètes : 2 ["paris music"]')));
 });
+test("rapport : temps limite, pages en erreur, ancien fichier conservé", () => {
+  assert(/jour 41 sur 60/.test(incomplet("Sorties locales : temps limite atteint au jour 41"))); assert(/9 pages/.test(incomplet("Sorties locales — jours lus : 60 — appels : 220 — erreurs : 9 — gardés : 10790")));
+  assert.strictEqual(incomplet("Sorties locales — jours lus : 60 — appels : 220 — erreurs : 0 — gardés : 10790\nSorties en cours — trouvées : 2980 — pages en erreur : 0"), "");
+});
 console.log(n + " tests réussis");

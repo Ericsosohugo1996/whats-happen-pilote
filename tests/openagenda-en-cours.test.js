@@ -33,6 +33,13 @@ test("dernière séance : une seule date, sans date de fin", () => {
 test("séance d'aujourd'hui déjà finie : on passe à la suivante", () => {
   assert.strictEqual(cal([s("2026-12-22", "10:00", "11:00"), s("2026-12-24", "10:00", "11:00")], "2026-12-22T12:00:00Z").date, "2026-12-24");
 });
+test("horaire différent selon le jour : une fiche par horaire, heure toujours vraie", () => {
+  const { deplier } = require("../openagenda-en-cours.js"), { joursDe } = require("../representations.js");
+  const t = [s("2026-12-23", "17:45", "19:00"), s("2026-12-24", "17:45", "19:00"), s("2026-12-27", "16:00", "17:00"), s("2027-01-02", "17:45", "19:00")];
+  const r = deplier(Object.assign({ id: "oa-1-2026-12-11", city: "paris" }, cal(t)), { timings: t }, { parisParts, nowIso: NOW });
+  assert.deepStrictEqual(r.flatMap((e) => joursDe(e).map((d) => d + " " + e.time)).sort(), t.map((x) => x.begin.slice(0, 10) + " " + x.begin.slice(11, 16)));
+  assert.strictEqual(r[0].id, "oa-1-2026-12-11");
+});
 test("soirée qui finit après minuit : un seul jour", () => {
   assert.strictEqual(cal([s("2026-12-23", "22:00", "04:00", "2026-12-24")]).dateFin, undefined);
 });
