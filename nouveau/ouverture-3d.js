@@ -154,15 +154,28 @@
 
   // UN SEUL bonhomme : la scène #wz-veil-mascot le joue une fois, puis reste jusqu'à ce que l'accueil soit prêt.
   // #splash-screen reste vide et transparent par-dessus (d'autres fichiers attendent qu'il disparaisse).
-  var veil = null, manual = window.__m3Manual, born = Date.now(), began = 0, root = document.documentElement;
+  var veil = null, leftAt = 0, skip = false, manual = window.__m3Manual, born = Date.now(), began = 0, root = document.documentElement;
   var direct = /[?&](ev|ville)=[^&]/.test(location.search);   // lien direct vers une sortie ou une ville : on n'attend pas la fin
   if (!manual) {
     veil = document.createElement("div"); veil.id = "wz-veil-mascot"; veil.className = "m3"; veil.setAttribute("aria-hidden", "true"); veil.style.cssText = "z-index:199;transition:opacity .35s"; document.body.appendChild(veil);
     nw.classList.remove("m3"); nw.style.background = "transparent";
+    // un toucher (ou une touche du clavier) passe l'animation : l'accueil s'affiche dès qu'il est prêt.
+    // Le geste s'arrête ici : il ne déclenche rien derrière le bonhomme.
+    var held = false;   // geste commencé sur le bonhomme : il est ignoré jusqu'au bout, même si l'accueil apparaît entre-temps
+    ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        if (!e.isTrusted) return;   // seulement un vrai geste : le site clique lui-même sur « Choisir une ville » au démarrage
+        var up = !!veil || (leftAt && Date.now() - leftAt < (skip ? 900 : 450));   // marge pour ceux qui tapotent plusieurs fois
+        if (ev === "pointerdown") held = up;
+        if (!up && !(held && ev !== "keydown")) return;
+        if (ev === "keydown" && (e.ctrlKey || e.metaKey || e.altKey)) return;
+        skip = true; e.stopImmediatePropagation(); if (ev === "click") { e.preventDefault(); held = false; }
+      }, true);
+    });
     (function chk() {
       if (!veil) return;
-      var played = direct || (began && Date.now() - began > (still ? 1500 : 2900));
-      if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
+      var played = direct || skip || (began && Date.now() - began > (still ? 1500 : 2900));
+      if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = Date.now(); gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
       setTimeout(chk, 100);
     })();
   }

@@ -98,12 +98,18 @@ if ("serviceWorker" in navigator) {
     el.style.borderRadius = ["50%","2px","0"][i % 3];
     burst.appendChild(el);
   }
-    setTimeout(() => {
+  const finSplash = () => {
     const splash = document.getElementById("splash-screen");
     if (!splash) return;
     splash.remove();
     showBrandIntroScreen();
-  }, 3400);
+  };
+  // déc. 2026 : quand le bonhomme 3D joue (nouveau/ouverture-3d.js, il couvre tout l'écran jusqu'à la fin de son animation),
+  // l'accueil se prépare derrière lui dès que tous les scripts sont prêts, au lieu d'attendre 3,4 s de plus.
+  if (document.getElementById("wz-veil-mascot")) {
+    if (document.readyState === "complete") setTimeout(finSplash, 60);
+    else document.addEventListener("DOMContentLoaded", () => setTimeout(finSplash, 60));
+  } else setTimeout(finSplash, 3400);
 })();
  
 // ---- écran de bienvenue (photo de ville + accroche + choix) ----

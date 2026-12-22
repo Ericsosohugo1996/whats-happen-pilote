@@ -207,6 +207,7 @@
       if (geoOk) return false;   // position déjà autorisée : l'appli va trouver la ville toute seule, on attend l'accueil
       return !!document.getElementById("wz-locate-top");
     }
+    if (window.__wzHomeReady) return window.__wzHomeReady();   // même règle que le voile de index.html
     return !!document.getElementById("wz-searchbar") && !!document.getElementById("wz-chips");
   }
   function over() { return stop || Date.now() - t0 > 12000; }

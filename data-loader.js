@@ -139,6 +139,8 @@
     return backCity;
   }
 
+  window.__wzCityPending = function () { try { return !!returningCity(); } catch (e) { return false; } };   // lu par le voile de démarrage (index.html)
+
   function neededKeys() {
     var keys = [];
     try {
