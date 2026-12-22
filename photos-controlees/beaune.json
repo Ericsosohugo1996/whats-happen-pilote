@@ -1,0 +1,13 @@
+{
+ "ville": "beaune",
+ "valide": {
+  "dt-place-0df056bd-5a66-3893-b437-b69347e56252": "datatourisme:0df056bd-5a66-3893-b437-b69347e56252",
+  "dt-place-053d620b-0e6a-35e4-9a78-535ae664697f": "datatourisme:053d620b-0e6a-35e4-9a78-535ae664697f",
+  "dt-place-70f57e31-58d0-3008-a8bd-2afb6a57f9a5": "datatourisme:70f57e31-58d0-3008-a8bd-2afb6a57f9a5",
+  "dt-place-0d13100e-1766-39df-801c-10650c409cb4": "datatourisme:0d13100e-1766-39df-801c-10650c409cb4",
+  "dt-place-64a6924e-4c38-3ae1-975b-af3eb06e4989": "datatourisme:64a6924e-4c38-3ae1-975b-af3eb06e4989",
+  "dt-place-c505740d-0193-3467-9517-2e164fe6fde6": "datatourisme:c505740d-0193-3467-9517-2e164fe6fde6"
+ },
+ "maj": "2026-12-22",
+ "nombre": 6
+}

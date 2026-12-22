@@ -1,0 +1,15 @@
+{
+ "ville": "strasbourg",
+ "valide": {
+  "dt-place-dd3da889-0fd6-35c4-b972-8f3735a8f32a": "datatourisme:dd3da889-0fd6-35c4-b972-8f3735a8f32a",
+  "dt-place-28e9ba2b-14b4-3536-98cf-9d220af75996": "datatourisme:28e9ba2b-14b4-3536-98cf-9d220af75996",
+  "dt-place-fe1460ec-c1bd-323f-85a5-4770a056b86e": "datatourisme:fe1460ec-c1bd-323f-85a5-4770a056b86e",
+  "dt-place-90713c9a-3249-3b5a-9078-2457400a844a": "datatourisme:90713c9a-3249-3b5a-9078-2457400a844a",
+  "dt-place-a163cdab-2bf1-3af6-b6e2-09cbfbd4998a": "datatourisme:a163cdab-2bf1-3af6-b6e2-09cbfbd4998a",
+  "dt-place-7d020560-0d3f-346b-b261-10236478bf66": "datatourisme:7d020560-0d3f-346b-b261-10236478bf66",
+  "dt-place-97c7fb97-3873-33bd-9060-2c5d335deff8": "datatourisme:97c7fb97-3873-33bd-9060-2c5d335deff8",
+  "dt-place-5296795f-f4d6-3052-8bb6-7878fcc5cf77": "datatourisme:5296795f-f4d6-3052-8bb6-7878fcc5cf77"
+ },
+ "maj": "2026-12-22",
+ "nombre": 8
+}

@@ -1,0 +1,14 @@
+{
+ "ville": "beziers",
+ "valide": {
+  "dt-place-7fe11188-6e1a-3345-ae6e-dd633a55493f": "datatourisme:7fe11188-6e1a-3345-ae6e-dd633a55493f",
+  "dt-place-fba018ed-b4b4-3d38-a125-d6f42ebe0233": "datatourisme:fba018ed-b4b4-3d38-a125-d6f42ebe0233",
+  "dt-place-a877760c-7482-3254-be0b-c534859aaf99": "datatourisme:a877760c-7482-3254-be0b-c534859aaf99",
+  "dt-place-ab667f53-a7d4-3628-819b-022cadf59f78": "datatourisme:ab667f53-a7d4-3628-819b-022cadf59f78",
+  "dt-place-ca1a0bf7-5ed8-3880-8991-12dab94c8482": "datatourisme:ca1a0bf7-5ed8-3880-8991-12dab94c8482",
+  "dt-place-6c5cae60-496c-355c-bc4c-337b1f6c5760": "datatourisme:6c5cae60-496c-355c-bc4c-337b1f6c5760",
+  "dt-place-08be7f55-9f96-35f0-ae2b-5bcc7c7e3de6": "datatourisme:08be7f55-9f96-35f0-ae2b-5bcc7c7e3de6"
+ },
+ "maj": "2026-12-22",
+ "nombre": 7
+}
