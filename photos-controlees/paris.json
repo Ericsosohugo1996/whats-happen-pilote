@@ -2,7 +2,7 @@
  "ville": "paris",
  "_note": "photos déjà contrôlées à l oeil avec Eric (planches des 13-14/12/2026)",
  "maj": "2026-12-22",
- "nombre": 430,
+ "nombre": 431,
  "valide": {
   "dt-place-19b239e6-1cc7-3ad3-b2b6-14497cb9548b": "Parc de Sceaux2.jpg",
   "theatre-paris-10": "Paris FaubTemple-PalaisDesGlaces.JPG",
@@ -433,6 +433,7 @@
   "dt-place-0e554c83-4cae-3e9b-9be6-41a67d857130": "Entrée du Mouffetard - Théâtre des arts de la marionnette, 5 novembre 2015.jpg",
   "dt-place-8fa0d89c-ff09-3b2c-bb16-0a3d63a37ebe": "idf:5068c85e0000000000000000",
   "dt-place-5b471750-ca61-3148-a3d5-10913ece0014": "92-Châtenay-Malabry-St-Germain-nord.jpg",
-  "dt-place-671703b1-dbef-3410-9c5d-1cb4f02a8740": "idf:5e83bda30000000000000000"
+  "dt-place-671703b1-dbef-3410-9c5d-1cb4f02a8740": "idf:5e83bda30000000000000000",
+  "dt-place-c14ac4ff-09b0-307f-9bbd-3f48a944751e": "Paris 2014 Musée-librairie du compagnonnage 03.jpg"
  }
 }
