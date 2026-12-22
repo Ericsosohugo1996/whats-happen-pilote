@@ -52,7 +52,9 @@
     try { if (nav && nav.offsetParent !== null || (nav && getComputedStyle(nav).position === "fixed")) { var r = nav.getBoundingClientRect(); if (r.height > 0 && r.top < innerHeight) b = Math.round(innerHeight - r.top + 14); } } catch (e) {}
     btn.style.bottom = b + "px";
   }
-  function update() { if (target && top(target) > LIM) { place(); btn.classList.add("on"); } else btn.classList.remove("on"); }
+  // déc. 2026 : la zone qui avait défilé (« Où sors-tu ? », « Une idée ? ») a pu être fermée : le bouton restait posé sur les affiches de l'accueil
+  function finie(t) { return t && t !== window && (!t.isConnected || !t.getClientRects().length); }
+  function update() { if (finie(target)) target = window; if (target && top(target) > LIM) { place(); btn.classList.add("on"); } else btn.classList.remove("on"); }
   document.addEventListener("scroll", function (e) {
     var t = e.target === document || e.target === document.documentElement || e.target === document.body ? window : e.target;
     if (t !== window && !(t.scrollHeight > t.clientHeight + 50)) return;
@@ -63,6 +65,7 @@
   window.addEventListener("hashchange", function () { target = null; update(); });
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest("#wz-top")) return;
+    if (btn.classList.contains("on")) [80, 500, 1200].forEach(function (d) { setTimeout(function () { if (btn.classList.contains("on")) update(); }, d); });
     if (e.target.closest && e.target.closest(".nav-item")) setTimeout(function () { target = window; update(); }, 350);
   }, true);
   btn.addEventListener("click", function () {

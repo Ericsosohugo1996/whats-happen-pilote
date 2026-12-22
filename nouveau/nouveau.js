@@ -268,7 +268,7 @@
   }
   // pastille : le jour et l'heure, comme sur la fiche ; more = le rythme d'ouverture (« Mar. et ven. soir, jusqu'au 29/12 »)
   function whenOf(ev) {
-    if (ev.isPlace || !ev.date) return { pill: "", more: ev.recurring || "Toujours ouvert" };
+    if (ev.isPlace || !ev.date) return { pill: "", more: ev.recurring || "Horaires à vérifier" };
     var rl = null; try { rl = recurrenceLabel(ev); } catch (e) {}
     var D = window.__wzIsoDay, h = hour((ev.horaires && ev.horaires.debut) || ev.time), day;
     if (ev.date === D(0)) day = h && h.h >= 17 ? "Ce soir" : "Aujourd’hui";
