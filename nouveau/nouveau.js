@@ -270,6 +270,7 @@
     else day = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
     return { pill: day.charAt(0).toUpperCase() + day.slice(1) + (h ? " · " + h.t : ""), more: rl || "" };
   }
+  window.__nvQuand = whenOf;   // aussi pour la carte (carte.js)
   // vraie affiche (souvent du texte sur l'image : format vertical ou carré, ou Shotgun) : montrée en entier, titre en dessous
   function shape(im, box) {
     if (!im.naturalWidth) return;
