@@ -146,7 +146,7 @@ function shell({ title, desc, canonical, body, ld, image }) {
   return "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" +
     "<title>" + esc(title) + "</title>\n<meta name=\"description\" content=\"" + esc(desc) + "\">\n<link rel=\"canonical\" href=\"" + esc(canonical) + "\">\n" +
     "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"" + esc(title) + "\">\n<meta property=\"og:description\" content=\"" + esc(desc) + "\">\n" +
-    "<meta property=\"og:url\" content=\"" + esc(canonical) + "\">\n<meta property=\"og:image\" content=\"" + SITE + "/" + (image || "680cfd7d-7105-4e25-bff2-1826063c32d9.jpg") + "\">\n" +
+    "<meta property=\"og:url\" content=\"" + esc(canonical) + "\">\n<meta property=\"og:image\" content=\"" + SITE + "/" + (image || "partage/whazup.jpg") + "\">\n" +
     "<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"icon\" href=\"/favicon.ico\">\n<link rel=\"stylesheet\" href=\"/" + OUT + "/s.css\">\n" +
     (ld ? "<script type=\"application/ld+json\">" + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : "") +
     "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"ad121ae2ee3c49eab1b791fd877d0009\"}'></script>\n" +
