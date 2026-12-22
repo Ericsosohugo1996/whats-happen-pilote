@@ -190,6 +190,8 @@
     try {
       const snap = await col.orderBy("createdAt", "desc").get();
       try { console.info("[carnet] uid=" + auth.currentUser.uid + " anonyme=" + auth.currentUser.isAnonymous + " souvenirs=" + snap.size); } catch (e) {}
+      // sans réseau, Firebase rend une liste vide « de mémoire » au lieu d'une erreur : ce n'est pas un carnet vide
+      if (snap.empty && snap.metadata && snap.metadata.fromCache) return null;
       return snap.docs.map(function (d) { return d.data(); });
     } catch (err) {
       console.error("Erreur de chargement des souvenirs :", err);
@@ -469,9 +471,9 @@
       '<button id="souvenir-detail-close" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(255,255,255,0.15);color:#fff;font-size:14px;cursor:pointer;">✕</button>' +
       '</div>' +
       '<div style="background:#fff;border-radius:16px;padding:14px 14px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,0.5);">' +
-      (s.photoUrl ? '<img src="' + s.photoUrl + '" style="width:100%;border-radius:10px;max-height:280px;object-fit:cover;display:block;" />' : '<div style="width:100%;height:180px;border-radius:10px;background:' + gradientFor(s.id) + ';"></div>') +
-      (s.text ? '<div style="font-family:\'Fraunces\', Georgia, serif; font-style:italic; font-size:14.5px; color:#333; margin-top:14px; line-height:1.5;">' + s.text + (/[❤️😊🎉✨👍🙂😍]/.test(s.text) ? "" : " ❤️") + '</div>' : '') +
-      '<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#999;">' + (s.placeName ? '📍 ' + s.placeName + ' · ' : '') + dateStr + (s.weatherIcon ? ' · ' + s.weatherIcon + ' ' + s.weatherTemp + '°C' : '') + '</div>' +
+      (s.photoUrl ? '<img data-prive src="' + esc(s.photoUrl) + '" style="width:100%;border-radius:10px;max-height:280px;object-fit:cover;display:block;" />' : '') +
+      (s.text ? '<div style="font-family:\'Fraunces\', Georgia, serif; font-style:italic; font-size:14.5px; color:#333; margin-top:14px; line-height:1.5;">' + esc(s.text) + '</div>' : '') +
+      '<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#999;">' + (s.placeName ? '📍 ' + esc(s.placeName) + ' · ' : '') + dateStr + (s.weatherIcon ? ' · ' + s.weatherIcon + ' ' + s.weatherTemp + '°C' : '') + '</div>' +
       '</div>' +
       '<div style="display:flex;justify-content:space-around;margin-top:20px;">' +
       '<button class="souvenir-share-opt" data-net="whatsapp" style="background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:#fff;"><span style="width:46px;height:46px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:20px;">💬</span><span style="font-size:10px;">WhatsApp</span></button>' +
@@ -584,11 +586,11 @@
     const overlay = document.createElement("div");
     overlay.id = "souvenirs-map-overlay";
     overlay.style.cssText = "position:fixed;inset:0;background:#fff;z-index:10001;display:flex;flex-direction:column;";
-    const cityName = (cityKey !== "autre" && CITIES[cityKey]) ? CITIES[cityKey].name : "Autre";
+    const titre = cityKey && cityKey !== "autre" ? "Mon voyage à " + cityLabel(cityKey) : "Mes sorties sur la carte";
     overlay.innerHTML =
       '<div style="display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid #eee;">' +
       '<button id="trip-map-close" style="border:none;background:#f0f0f0;border-radius:999px;padding:8px 14px;font-size:12px;">← Retour</button>' +
-      '<div style="font-size:15px;font-weight:800;color:#14213D;">🗺️ Mon voyage à ' + cityName + '</div>' +
+      '<div style="font-size:15px;font-weight:800;color:#14213D;">🗺️ ' + titre + '</div>' +
       '</div>' +
       '<div id="trip-map-canvas" style="flex:1;"></div>' +
       '<div id="trip-map-list" style="max-height:160px;overflow-y:auto;padding:12px 16px;border-top:1px solid #eee;"></div>';
@@ -604,7 +606,7 @@
     const latlngs = [];
     withCoords.forEach(function (s) {
       const marker = L.circleMarker([s.lat, s.lng], { radius: 10, fillColor: "#E85D3D", color: "#fff", weight: 2, fillOpacity: 1 }).addTo(map);
-      marker.bindPopup("<b>" + (s.placeName || "Souvenir") + "</b>");
+      marker.bindPopup("<b>" + esc(s.placeName || "Souvenir") + "</b>");
       latlngs.push([s.lat, s.lng]);
     });
     if (latlngs.length > 1) {
@@ -617,12 +619,41 @@
       const dateStr = new Date(s.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
       return '<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f5f5f5;">' +
         '<div style="width:8px;height:8px;border-radius:999px;background:#E85D3D;flex-shrink:0;"></div>' +
-        '<div><div style="font-size:12px;font-weight:700;color:#14213D;">' + (s.placeName || "Souvenir libre") + '</div><div style="font-size:10px;color:#888;">' + dateStr + '</div></div>' +
+        '<div><div style="font-size:12px;font-weight:700;color:#14213D;">' + esc(s.placeName || "Souvenir libre") + '</div><div style="font-size:10px;color:#888;">' + dateStr + '</div></div>' +
         '</div>';
     }).join("");
   }
 
-  let souvenirsCurrentCity = "";
+  // tout ce qui a été écrit (par soi ou par la personne qui partage) passe par ici avant l'affichage
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function cityLabel(key) { return (key && key !== "autre" && CITIES[key]) ? CITIES[key].name : "Autre"; }
+  function plural(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+
+  // le bonhomme en photo souvenir (même image que la visite de bienvenue ; le bonnet s'en va le 1er janvier)
+  function bonhommePhoto() {
+    const noel = new Date() < new Date(2027, 0, 1);
+    const img = function (f, x, y, w, h) { return '<img alt="" src="nouveau/bonhomme/' + f + '.webp" style="left:' + (x - 110) / 4 + "%;top:" + (y - 115) / 5.3 + "%;width:" + w / 4 + "%;height:" + h / 5.3 + '%">'; };
+    return '<div class="cn-pola" aria-hidden="true"><div><span>' + img(noel ? "body-noel" : "body", 138, 260, 263, 374) +
+      img("eye", 199, 370, 47, 52) + img("eye", 295, 370, 47, 52) + img("pupil", 208, 382, 28, 35) + img("pupil", 304, 382, 28, 35) + img("mouth", 226, 453, 88, 30) +
+      (noel ? img("pom", 408, 254, 100, 99) + img("hat", 120, 125, 353, 265) : "") + "</span></div><em>J’y étais !</em></div>";
+  }
+
+  let souvenirsCurrentCity = ""; // "" = toutes les villes
+
+  // Haut du carnet : le dernier souvenir en grand, le prénom et les chiffres (jamais de chiffre inventé pendant le chargement).
+  function renderHero(box, list) {
+    const nom = window.__wzCarnetNom ? window.__wzCarnetNom() : "";
+    const de = /^[aeiouàâäéèêëîïôöùûü]/i.test(nom) ? "d’" : "de ";
+    const photo = (list || []).find(function (s) { return s.photoUrl; });
+    const villes = new Set((list || []).map(function (s) { return s.city; }).filter(function (c) { return c && c !== "autre"; })).size;
+    box.className = photo ? "cn-hero photo" : "cn-hero";
+    box.innerHTML = (photo ? '<img data-prive src="' + esc(photo.photoUrl) + '" alt="">' : "") +
+      '<div class="cn-h-t"><small>' + (photo ? "Dernière photo · " + esc(photo.placeName || cityLabel(photo.city)) : "Si j’avais su, j’y serais allé. J’y étais !") + "</small><h2>" +
+      (nom ? "Le carnet " + de + esc(nom) : "Mon carnet") + "</h2>" +
+      (list && list.length ? "<p><b>" + list.length + "</b> souvenir" + (list.length > 1 ? "s" : "") + (villes ? " <i></i> <b>" + villes + "</b> ville" + (villes > 1 ? "s" : "") : "") + "</p>" : "") + "</div>";
+    const im = box.querySelector("img");
+    if (im) im.addEventListener("error", function () { im.remove(); box.className = "cn-hero"; });
+  }
 
   async function renderSouvenirsScreen(preferredCityKey) {
     const existing = document.getElementById("souvenirs-screen");
@@ -630,12 +661,23 @@
 
     const screen = document.createElement("div");
     screen.id = "souvenirs-screen";
-       screen.style.cssText = "position:fixed;inset:0;background:linear-gradient(165deg, #0E1526 0%, #141C36 55%, #1B1440 100%);z-index:9998;overflow-y:auto;padding:16px 16px 84px;";
-       screen.innerHTML = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><button id="souvenirs-close-btn" style="border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;">← Retour</button><div style="font-family:\'Fraunces\', Georgia, serif; font-size:17px;font-weight:600;color:#fff;flex:1;">📖 Mon carnet</div><button id="souvenirs-passport-btn" aria-label="Mon passeport des villes" style="border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;">🛂</button><button id="souvenirs-recap-btn" style="border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;">✨ Récap</button></div><div id="souvenirs-city-tabs" style="display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;"></div><div id="souvenirs-list">Chargement...</div>' +
+    screen.style.cssText = "position:fixed;inset:0;background:linear-gradient(165deg, #0E1526 0%, #141C36 55%, #1B1440 100%);z-index:9998;overflow-y:auto;padding:16px 16px 84px;";
+    screen.innerHTML =
+      '<div class="cn-top"><button type="button" id="souvenirs-close-btn">← Retour</button><div>Mon carnet</div>' +
+      '<button type="button" id="souvenirs-recap-btn" hidden>✨ Récap</button></div>' +
+      '<div id="wz-prof" class="cn-hero"></div>' +
+      '<div class="cn-act"><button type="button" id="cn-photo">📸 Ajouter une photo</button><button type="button" id="wz-note-btn">✏️ Noter sans photo</button></div>' +
+      '<div id="souvenirs-city-tabs"></div>' +
+      '<div id="souvenirs-list" aria-live="polite" aria-busy="true"><span class="cn-sr">Chargement de ton carnet…</span><div class="cn-g" aria-hidden="true"><i class="cn-sq"></i><i class="cn-sq"></i><i class="cn-sq"></i><i class="cn-sq"></i></div></div>' +
+      '<div id="cn-bas"></div>' +
       wzNavbarHtml("memorise");
-    document.body.appendChild(screen); 
+    document.body.appendChild(screen);
+    const listEl = screen.querySelector("#souvenirs-list");
+    const tabsEl = screen.querySelector("#souvenirs-city-tabs");
+    const heroEl = screen.querySelector("#wz-prof");
+    renderHero(heroEl, null);
 
-                 document.getElementById("souvenirs-close-btn").addEventListener("click", function () {
+    screen.querySelector("#souvenirs-close-btn").addEventListener("click", function () {
       screen.remove();
       // le bouton « Souvenirs » de la barre du bas masque tous les écrans : à la fermeture du carnet, on réaffiche l'accueil
       try {
@@ -643,32 +685,38 @@
         if (!anyView && typeof showView === "function") showView("discover");
       } catch (e) {}
       if (window.__arrivalShow && document.body.classList.contains("wz-nocity")) __arrivalShow();
-    });   
+    });
 
     wzNavbarBind(screen, function () { screen.remove(); });
-    document.getElementById("souvenirs-recap-btn").addEventListener("click", function () {
+    screen.querySelector("#souvenirs-recap-btn").addEventListener("click", function () {
       if (window.__openRecap) __openRecap();
     });
-    document.getElementById("souvenirs-passport-btn").addEventListener("click", function () {
-      renderPassportScreen();
-    });
+    // même chemin que le bouton photo de l'accueil (il propose le lieu où l'on se trouve)
+    function addPhoto() {
+      const fab = document.getElementById("souvenir-fab");
+      if (fab) fab.click(); else openAddSouvenirModal({});
+    }
+    function addNote() { if (window.__wzOpenNote) window.__wzOpenNote(); }
+    screen.querySelector("#cn-photo").addEventListener("click", addPhoto);
+    screen.querySelector("#wz-note-btn").addEventListener("click", addNote);
 
-       const list = await loadSouvenirs();
-    window.__souvenirsList = list; // lu par le bandeau profil du carnet (carnet-profile.js)
-    const listEl = document.getElementById("souvenirs-list");
-    const tabsEl = document.getElementById("souvenirs-city-tabs");
+    const list = await loadSouvenirs();
+    if (!screen.isConnected) return; // carnet refermé ou rouvert entre-temps
+    window.__souvenirsList = list;
+    listEl.removeAttribute("aria-busy");
+    renderHero(heroEl, list);
 
     // Sans vrai compte (juste connecté anonymement), le carnet est lié à cet appareil/navigateur
     // seul : il peut sembler "vide" ailleurs. On le signale clairement, avec une action directe.
     if (auth.currentUser && auth.currentUser.isAnonymous) {
       const accountBanner = document.createElement("div");
-      accountBanner.style.cssText = "background:rgba(139,108,242,0.12);border:1px solid rgba(139,108,242,0.35);border-radius:14px;padding:12px 14px;margin-bottom:14px;color:#fff;font-size:12.5px;display:flex;align-items:center;gap:10px;";
+      accountBanner.className = "cn-info";
       accountBanner.innerHTML =
-        '<span style="font-size:18px;">🔒</span>' +
-        '<span style="flex:1;">Connecte-toi pour ne jamais perdre ton carnet, même si tu changes d\'appareil.</span>' +
-        '<button id="souvenirs-connect-btn" style="border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;">Se connecter</button>';
-      screen.insertBefore(accountBanner, tabsEl);
-      document.getElementById("souvenirs-connect-btn").addEventListener("click", function () {
+        "<span>" + (list && list.length ? "Connecte-toi pour ne jamais perdre ton carnet, même si tu changes d’appareil." : "Tu as déjà un carnet ? Connecte-toi : tes souvenirs sont sur ton compte.") + "</span>" +
+        '<button type="button" id="souvenirs-connect-btn">Se connecter</button>';
+      if (list && list.length) screen.insertBefore(accountBanner, tabsEl);
+      else screen.querySelector("#cn-bas").prepend(accountBanner);
+      accountBanner.querySelector("button").addEventListener("click", function () {
         const accountModal = document.getElementById("account-modal");
         if (accountModal) accountModal.classList.remove("hidden");
       });
@@ -683,15 +731,15 @@
         legacyCount = legacyPhotos.length;
       } catch (e) { legacyCount = 0; }
       if (legacyCount > 0) {
-        const cityLabel = (preferredCityKey !== "autre" && CITIES[preferredCityKey]) ? CITIES[preferredCityKey].name : "cette ville";
+        const nomVille = (preferredCityKey !== "autre" && CITIES[preferredCityKey]) ? CITIES[preferredCityKey].name : "cette ville";
         const banner = document.createElement("div");
-        banner.style.cssText = "background:rgba(242,134,75,0.12);border:1px solid rgba(242,134,75,0.35);border-radius:14px;padding:12px 14px;margin-bottom:14px;color:#fff;font-size:12.5px;";
+        banner.className = "cn-info";
         banner.innerHTML =
-          '<div style="margin-bottom:8px;">📥 ' + legacyCount + ' ancienne' + (legacyCount > 1 ? "s photo" + "s" : " photo") + ' de ' + cityLabel + ' trouvée' + (legacyCount > 1 ? "s" : "") + ' sur cet appareil, hors de Mon carnet.</div>' +
-          '<button id="souvenirs-migrate-btn" style="border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;">Importer dans Mon carnet</button>';
+          '<span>' + legacyCount + ' ancienne' + (legacyCount > 1 ? "s photo" + "s" : " photo") + ' de ' + nomVille + ' trouvée' + (legacyCount > 1 ? "s" : "") + ' sur cet appareil, hors de Mon carnet.</span>' +
+          '<button type="button" id="souvenirs-migrate-btn">Importer</button>';
         screen.insertBefore(banner, tabsEl);
-        document.getElementById("souvenirs-migrate-btn").addEventListener("click", async function () {
-          const btn = document.getElementById("souvenirs-migrate-btn");
+        screen.querySelector("#souvenirs-migrate-btn").addEventListener("click", async function () {
+          const btn = screen.querySelector("#souvenirs-migrate-btn");
           btn.textContent = "Import en cours...";
           btn.disabled = true;
           await migrateLegacyPhotosForCity(preferredCityKey);
@@ -700,17 +748,20 @@
       }
     }
 
-       if (list === null) {
+    if (list === null) {
       tabsEl.style.display = "none";
-      listEl.innerHTML = '<div style="text-align:center;color:#9BA5C2;padding:40px 0;">Connexion impossible pour l\'instant.<br>Vérifie ta connexion internet et réessaie.</div>';
+      listEl.innerHTML = '<div class="cn-vide"><h3>Ton carnet ne répond pas</h3><p>Rien n’est perdu. Vérifie ta connexion, puis réessaie.</p><button type="button" class="cn-go">Réessayer</button></div>';
+      listEl.querySelector("button").addEventListener("click", function () { renderSouvenirsScreen(preferredCityKey); });
       return;
     }
 
     if (!list.length) {
       tabsEl.style.display = "none";
-      listEl.innerHTML = '<div style="text-align:center;color:#9BA5C2;padding:40px 0;">Aucun souvenir pour l\'instant.<br>Appuie sur 📸 pour en ajouter un !</div>';
+      screen.classList.add("cn-debut");
+      listEl.innerHTML = '<div class="cn-vide">' + bonhommePhoto() + "<h3>Ta première page t’attend</h3><p>Une photo de ta prochaine sortie, ou juste deux mots sur la dernière.</p></div>";
       return;
     }
+    screen.querySelector("#souvenirs-recap-btn").hidden = false;
 
     const cityGroups = {};
     list.forEach(function (s) {
@@ -718,21 +769,18 @@
       if (!cityGroups[key]) cityGroups[key] = [];
       cityGroups[key].push(s);
     });
-    if (preferredCityKey && !cityGroups[preferredCityKey]) cityGroups[preferredCityKey] = [];
     const cityKeys = Object.keys(cityGroups).sort(function (a, b) { return cityGroups[b].length - cityGroups[a].length; });
-    if (preferredCityKey && cityGroups[preferredCityKey]) {
-      souvenirsCurrentCity = preferredCityKey;
-    } else if (!souvenirsCurrentCity || !cityGroups[souvenirsCurrentCity]) {
-      souvenirsCurrentCity = cityKeys[0];
-    }
+    if (preferredCityKey && cityGroups[preferredCityKey]) souvenirsCurrentCity = preferredCityKey;
+    else if (!cityGroups[souvenirsCurrentCity]) souvenirsCurrentCity = "";
 
     tabsEl.innerHTML = "";
-    cityKeys.forEach(function (key) {
-      const cityName = (key !== "autre" && CITIES[key]) ? CITIES[key].name : "Autre";
+    tabsEl.style.display = cityKeys.length > 1 ? "" : "none";
+    if (cityKeys.length === 1) souvenirsCurrentCity = "";
+    [""].concat(cityKeys).forEach(function (key) {
       const tab = document.createElement("button");
-      tab.textContent = cityName;
-      const active = key === souvenirsCurrentCity;
-          tab.style.cssText = "padding:7px 14px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;" + (active ? "background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;border:none;" : "background:rgba(255,255,255,0.06);color:#9BA5C2;border:1px solid rgba(255,255,255,0.1);");
+      tab.type = "button";
+      tab.dataset.k = key;
+      tab.textContent = key ? cityLabel(key) + " " + cityGroups[key].length : "Tout";
       tab.addEventListener("click", function () {
         souvenirsCurrentCity = key;
         renderCityMemories();
@@ -740,66 +788,52 @@
       tabsEl.appendChild(tab);
     });
 
+    function carte(s) {
+      const date = new Date(s.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+      const nom = esc(s.placeName || (s.text && !s.photoUrl ? "Petit mot" : "Souvenir")), sous = date + (!souvenirsCurrentCity && cityKeys.length > 1 && s.city ? " · " + esc(cityLabel(s.city)) : "");
+      const meteo = s.weatherIcon && s.weatherTemp != null ? '<span class="cn-m">' + esc(s.weatherIcon) + " " + esc(s.weatherTemp) + "°</span>" : "";
+      if (!s.photoUrl) return '<button type="button" class="cn-c mot" data-id="' + esc(s.id) + '"><q>' + esc(s.text || "J’y étais !") + "</q><b>" + nom + "</b><small>" + sous + "</small></button>";
+      return '<button type="button" class="cn-c" data-id="' + esc(s.id) + '"><span class="cn-p"><img data-prive src="' + esc(s.photoUrl) + '" alt="" loading="lazy" decoding="async">' + meteo + "</span><b>" + nom + "</b><small>" + sous + (s.text ? " · ✏️" : "") + "</small></button>";
+    }
+
     function renderCityMemories() {
-      const items = cityGroups[souvenirsCurrentCity] || [];
-      Array.from(tabsEl.children).forEach(function (tab, i) {
-        const active = cityKeys[i] === souvenirsCurrentCity;
-             tab.style.background = active ? "linear-gradient(90deg,#F2864B,#E85D3D)" : "rgba(255,255,255,0.06)";
-        tab.style.color = active ? "#fff" : "#9BA5C2";  
+      const items = souvenirsCurrentCity ? cityGroups[souvenirsCurrentCity] : list;
+      Array.from(tabsEl.children).forEach(function (tab) {
+        const on = tab.dataset.k === souvenirsCurrentCity;
+        tab.classList.toggle("on", on);
+        tab.setAttribute("aria-pressed", on);
       });
 
       const groups = groupByMonth(items);
+      const seule = souvenirsCurrentCity || (cityKeys.length === 1 ? cityKeys[0] : ""); // une seule ville à l'écran
       let html = "";
       Object.keys(groups).forEach(function (monthKey) {
-        const monthItems = groups[monthKey];
-          html += '<div style="font-size:10px;color:#9BA5C2;font-weight:700;margin:18px 0 8px;text-transform:uppercase;letter-spacing:0.3px;">' + monthKey + ' · ' + monthItems.length + ' souvenir' + (monthItems.length > 1 ? 's' : '') + '</div>';
-            html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;">';
-        monthItems.forEach(function (s, idx) {
-          const dateShort = new Date(s.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-                 const bg = "background:" + gradientFor(s.id) + ";" + (s.photoUrl ? "background-image:url('" + s.photoUrl + "');background-size:cover;background-position:center;" : "");
-          const rot = (idx % 2 === 0) ? "-2deg" : "2deg";
-          html += '<div class="souvenir-card" data-id="' + s.id + '" style="background:#fdfbf8;border-radius:6px;padding:8px 8px 12px;cursor:pointer;box-shadow:0 10px 20px -8px rgba(0,0,0,0.45);transform:rotate(' + rot + ');transition:transform .15s ease;">' +
-            '<div style="border-radius:3px;overflow:hidden;position:relative;height:112px;' + bg + '">' +
-              (s.weatherIcon ? '<div style="position:absolute;top:6px;right:6px;background:rgba(255,255,255,0.85);border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:700;color:#14213D;">' + s.weatherIcon + ' ' + s.weatherTemp + '°C</div>' : '') +
-            '</div>' +
-            '<div style="padding-top:8px;text-align:center;">' +
-              '<div style="font-family:\'Caveat\',cursive;font-size:17px;font-weight:700;color:#2a2a2a;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (s.placeName || "Souvenir libre") + '</div>' +
-              '<div style="font-family:\'Caveat\',cursive;font-size:13px;color:#8a8a8a;margin-top:1px;">' + dateShort + '</div>' +
-            '</div>' +
-          '</div>';
-        });
-        html += '</div>';
+        html += '<div class="cn-mois"><h3>' + monthKey + "</h3><span>" + plural(groups[monthKey].length, "souvenir") + '</span></div><div class="cn-g">' + groups[monthKey].map(carte).join("") + "</div>";
       });
-
-           const totalVisits = items.length;
-      const hasCoords = items.some(function (s) { return s.lat && s.lng; });
-      html += '<div style="display:flex; gap:8px; margin-top:18px;">' +
-        '<div style="flex:1; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px; text-align:center;"><div style="font-size:18px; font-weight:800; color:#fff;">' + totalVisits + '</div><div style="font-size:9px; color:#9BA5C2;">SOUVENIRS</div></div>' +
-        (hasCoords ? '<button id="souvenirs-map-btn" style="flex:1; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px; text-align:center; color:#fff; cursor:pointer;"><div style="font-size:18px;">🗺️</div><div style="font-size:9px;">VOIR LA CARTE</div></button>' : '') +
-              '</div>' +
-        '<button id="souvenirs-ai-btn" style="width:100%; margin-top:10px; padding:13px; border-radius:999px; border:none; background:linear-gradient(90deg, #F2864B, #E85D3D); color:#fff; font-size:13px; font-weight:700; box-shadow:0 8px 18px -8px rgba(242,134,75,0.5); cursor:pointer;">✨ Raconte-moi mon voyage</button>' +
-        '<div id="souvenirs-ai-result" style="display:none; margin-top:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:16px;"></div>'; 
+      html += '<div class="cn-plus">' +
+        (items.some(function (s) { return s.lat && s.lng; }) ? '<button type="button" id="souvenirs-map-btn">🗺️ Voir sur la carte</button>' : "") +
+        (seule ? '<button type="button" id="souvenirs-ai-btn">✨ Raconte-moi mon voyage</button>' : "") +
+        '</div><div id="souvenirs-ai-result" class="cn-ai" hidden></div>';
       listEl.innerHTML = html;
-      listEl.querySelectorAll(".souvenir-card").forEach(function (card) {
+      listEl.querySelectorAll(".cn-c").forEach(function (card) {
         card.addEventListener("click", function () {
-          const id = card.getAttribute("data-id");
-          const s = items.find(function (x) { return x.id === id; });
+          const s = items.find(function (x) { return x.id === card.dataset.id; });
           if (s) openSouvenirDetail(s);
         });
       });
-      const mapBtn = document.getElementById("souvenirs-map-btn");
-      if (mapBtn) {
-        mapBtn.addEventListener("click", function () {
-          renderTripMap(souvenirsCurrentCity, items);
-        });
-      }
-      const aiBtn = document.getElementById("souvenirs-ai-btn");
+      // photo illisible (hors connexion, fichier effacé) : un fond de couleur, jamais une image cassée
+      listEl.querySelectorAll(".cn-p img").forEach(function (im) {
+        im.addEventListener("error", function () { im.parentNode.style.background = gradientFor(im.closest(".cn-c").dataset.id); im.remove(); });
+      });
+      const mapBtn = listEl.querySelector("#souvenirs-map-btn");
+      if (mapBtn) mapBtn.addEventListener("click", function () { renderTripMap(seule, items); });
+      const aiBtn = listEl.querySelector("#souvenirs-ai-btn");
       if (aiBtn) {
         aiBtn.addEventListener("click", function () {
           aiBtn.textContent = "✨ Rédaction en cours...";
           aiBtn.disabled = true;
-          const resultBox = document.getElementById("souvenirs-ai-result");
-          const cityName = (souvenirsCurrentCity !== "autre" && CITIES[souvenirsCurrentCity]) ? CITIES[souvenirsCurrentCity].name : "cette ville";
+          const resultBox = listEl.querySelector("#souvenirs-ai-result");
+          const cityName = seule !== "autre" && CITIES[seule] ? CITIES[seule].name : "cette ville";
           const sortedItems = items.slice().sort(function (a, b) { return a.createdAt - b.createdAt; });
           const aiItems = sortedItems.slice(0, 10).map(function (s) {
             const d = new Date(s.createdAt);
@@ -823,15 +857,14 @@
           })
             .then(function (r) { return r.json(); })
             .then(function (data) {
-                          resultBox.style.display = "block";
-              resultBox.innerHTML =
-                       '<div style="font-size:10.5px; color:#F2A57E; font-weight:700; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.3px;">✨ Raconté par Whazup</div>' +
-                '<div style="font-family:\'Fraunces\', Georgia, serif; font-size:13.5px; line-height:1.6; color:#fff;">' + (data.text ? whazupEnrichiToHtml(data.text) : "Une erreur est survenue, réessaie.") + "</div>";
+              if (!data.text) throw new Error("réponse vide");
+              resultBox.hidden = false;
+              resultBox.innerHTML = "<b>Raconté par Whazup</b><div>" + whazupEnrichiToHtml(data.text) + "</div>";
               aiBtn.remove();
             })
             .catch(function () {
-              resultBox.style.display = "block";
-              resultBox.innerHTML = '<div style="color:#c0392b; font-size:13px;">Erreur lors de la génération, réessaie.</div>';
+              resultBox.hidden = false;
+              resultBox.textContent = "Le récit n’a pas pu être écrit. Réessaie dans un instant.";
               aiBtn.textContent = "✨ Raconte-moi mon voyage";
               aiBtn.disabled = false;
             });
@@ -839,13 +872,7 @@
       }
     }
 
-     renderCityMemories();
-  }
-
-  function stampRotation(key) {
-    let hash = 0;
-    for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-    return (hash % 13) - 6;
+    renderCityMemories();
   }
 
   async function renderPassportScreen() {
@@ -858,8 +885,8 @@
        screen.innerHTML =
     '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">' +
       '<button id="passport-close-btn" style="border:none;background:rgba(255,255,255,0.1);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;">← Retour</button>' +
-      '<div style="font-size:16px;font-weight:800;color:#fff;flex:1;">🛂 Mon passeport Whazup</div>' +
-      '<button id="passport-share-btn" style="border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;">🔗 Partager</button>' +
+      '<div style="font-size:16px;font-weight:800;color:#fff;flex:1;">Mon passeport</div>' +
+      '<button id="passport-share-btn" style="border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;">Partager</button>' +
       '</div>' +
       '<div id="passport-progress" style="color:rgba(255,255,255,0.6);font-size:12px;margin:4px 0 18px;"></div>' +
       '<div id="passport-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">Chargement...</div>';
@@ -922,19 +949,12 @@
     gridEl.innerHTML = sortedKeys.map(function (key) {
       const cityName = CITIES[key].name;
       const items = cityGroups[key];
-      const rot = stampRotation(key);
       const firstDate = new Date(Math.min.apply(null, items.map(function (s) { return s.createdAt; })));
       const dateStr = firstDate.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
-         const cityPhoto = (typeof CITY_PHOTOS !== "undefined" && CITY_PHOTOS[key]) || "";
-      const stampBg = cityPhoto
-        ? "background:linear-gradient(rgba(10,15,30,.35),rgba(10,15,30,.55))," + gradientFor(key) + " center/cover; background-image:linear-gradient(rgba(10,15,30,.35),rgba(10,15,30,.55)), url('" + cityPhoto + "'); background-size:cover; background-position:center;"
-        : "background:" + gradientFor(key) + ";";
-      return '<div style="' + stampBg + 'border-radius:16px;padding:16px 10px;text-align:center;transform:rotate(' + rot + 'deg);border:3px dashed rgba(255,255,255,0.5);box-shadow:0 8px 18px -8px rgba(0,0,0,0.4);">' +
-        '<div style="font-size:10px;color:rgba(255,255,255,0.8);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Visité</div>' +
-        '<div style="font-size:14px;color:#fff;font-weight:800;margin:4px 0 2px;font-family:Georgia,serif;">' + cityName + '</div>' +
-        '<div style="font-size:10px;color:rgba(255,255,255,0.85);">' + items.length + ' souvenir' + (items.length > 1 ? 's' : '') + '</div>' +
-        '<div style="font-size:9px;color:rgba(255,255,255,0.65);margin-top:2px;">depuis le ' + dateStr + '</div>' +
-        '</div>';
+      const cityPhoto = (typeof CITY_PHOTOS !== "undefined" && CITY_PHOTOS[key]) || "";
+      const voile = "linear-gradient(to top,rgba(7,9,28,.88),rgba(7,9,28,.12))";
+      return '<div class="cn-ps" style="background-image:' + voile + "," + (cityPhoto ? "url('" + cityPhoto + "')" : gradientFor(key)) + '"><i aria-hidden="true">VISITÉ</i>' +
+        "<b>" + cityName + "</b><small>" + plural(items.length, "souvenir") + "<br>depuis le " + dateStr + "</small></div>";
     }).join("");
   }
 
@@ -1007,9 +1027,9 @@
       overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;";
       overlay.innerHTML = '<div style="background:#fff;border-radius:20px;padding:20px;max-width:380px;width:100%;">' +
         '<div style="font-size:10px;color:#E85D3D;font-weight:700;margin-bottom:10px;">✨ SOUVENIR PARTAGÉ SUR WHAZUP</div>' +
-        (s.photoUrl ? '<img src="' + s.photoUrl + '" style="width:100%;border-radius:14px;margin-bottom:12px;max-height:260px;object-fit:cover;" />' : '<div style="width:100%;height:140px;border-radius:14px;margin-bottom:12px;background:' + gradientFor(s.id) + ';"></div>') +
-        '<div style="font-size:11px;color:#aaa;margin-bottom:6px;">' + dateStr + (s.placeName ? " · " + s.placeName : "") + '</div>' +
-        (s.text ? '<div style="font-size:14px;color:#333;font-style:italic;line-height:1.5;">"' + s.text + '"</div>' : '') +
+        (s.photoUrl ? '<img data-prive src="' + esc(s.photoUrl) + '" style="width:100%;border-radius:14px;margin-bottom:12px;max-height:260px;object-fit:cover;" />' : '<div style="width:100%;height:140px;border-radius:14px;margin-bottom:12px;background:' + gradientFor(s.id) + ';"></div>') +
+        '<div style="font-size:11px;color:#aaa;margin-bottom:6px;">' + dateStr + (s.placeName ? " · " + esc(s.placeName) : "") + '</div>' +
+        (s.text ? '<div style="font-size:14px;color:#333;font-style:italic;line-height:1.5;">"' + esc(s.text) + '"</div>' : '') +
         '<button id="shared-souvenir-close" style="width:100%;margin-top:16px;padding:12px;border-radius:999px;border:none;background:#14213D;color:#fff;font-size:13px;font-weight:600;">Découvrir Whazup</button>' +
         '</div>';
       document.body.appendChild(overlay);

@@ -357,7 +357,7 @@
   function done(img) { img.classList.remove("wz-ld"); img.classList.add("wz-in"); }
   function prep(img) {
     try {
-      if (!img || img.tagName !== "IMG" || img._wz) return;
+      if (!img || img.tagName !== "IMG" || img._wz || img.hasAttribute("data-prive")) return;   // data-prive : photo personnelle (carnet), jamais envoyée au service d'images
       var u = img.getAttribute("src");
       if (!u || !eligible(u)) return;
       var c = candidates(img, u), h = hash(u);
