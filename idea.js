@@ -151,7 +151,38 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     return MUSEUM_RE.test(t) && !NOT_MUSEUM_RE.test(t);
   }
   // renvoie { label, score } ou null si la sortie ne convient pas au moment choisi
+  // marchés réguliers : leurs jours et heures sont écrits (« Mardi et vendredi, 7h-13h30 ») → jamais proposés un jour ou à une heure où ils sont fermés
+  var JS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  function marcheLe(txt, iso) {   // null = fermé ou inconnu ; sinon { a, b } en minutes et t = « 7h-13h30 »
+    var t = String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), j = new Date(iso + "T12:00:00").getDay(), n = JS[j], non, tot, tous, seg, i, k, h = null;
+    if (/-(12-25|01-01)$/.test(iso)) return null;   // Noël et jour de l'an : on ne promet rien
+    t = t.replace(/\b(lun|mar|mer|jeu|ven|sam|dim)\./g, function (x, a) { return JS.filter(function (y) { return y.slice(0, 3) === a; })[0]; }).replace(/\b(\w+di|dimanche) ?(?:-|au) ?(\w+di|dimanche)\b/g, "du $1 au $2").replace(/du du /g, "du ");
+    non = (t.match(/(sauf|ferme)( le| les)?[^,;()]*/g) || []).join(" "); tot = t.match(new RegExp("\\((\\d{1,2})h(\\d{2})? le " + n));
+    if (non.indexOf(n) >= 0) return null;
+    t = t.replace(/\([^)]*\)/g, " ").replace(/(sauf|ferme)( le| les)?[^,;]*/g, " ").replace(/du (\w+) au (\w+)/g, function (x, a, b) { var A = JS.indexOf(a), B = JS.indexOf(b), l = []; if (A < 0 || B < 0) return x; for (var q = A; ; q = (q + 1) % 7) { l.push(JS[q]); if (q === B) break; } return l.join(" "); });
+    if (/ete seulement|en ete|d'avril|de mai|juin|juillet|aout/.test(t) && !/toute l'annee/.test(t)) return null;
+    tous = /tous les (jours|matins)|tlj|quotidien/.test(t); seg = t.split(/[,;]/);
+    for (i = 0; i < seg.length; i++) if (tous || seg[i].indexOf(n) >= 0) break;
+    if (i === seg.length) return null;
+    for (k = i; k < seg.length && !h; k++) h = seg[k].match(/(\d{1,2}) ?h ?(\d{2})? ?(?:-|–|a) ?(\d{1,2}) ?h ?(\d{2})?/);
+    if (h && tot) { h[3] = tot[1]; h[4] = tot[2]; }   // « 8h-20h (13h30 le dimanche) »
+    if (h) return { a: +h[1] * 60 + (+h[2] || 0), b: +h[3] * 60 + (+h[4] || 0), t: h[1] + "h" + (h[2] || "") + "-" + h[3] + "h" + (h[4] || "") };
+    return /matin/.test(t) ? { a: 480, b: 750, t: "le matin" } : { a: 480, b: 750, t: "" };
+  }
+  function marche(ev) {
+    var jours = S.when === "tomorrow" ? [plus(1)] : S.when === "weekend" ? weekendDates() : [today()], n = nowMin(), r = null;
+    jours.forEach(function (d) {
+      var m = r ? null : marcheLe(ev.recurring, d); if (!m) return;
+      if (S.when === "now" && (n < m.a - 15 || n > m.b - 30)) return;
+      if (S.when === "tonight" && m.b < Math.max(n + 45, 19 * 60)) return;
+      if (S.when === "today" && n > m.b - 30 || S.when === "weekend" && d < today()) return;
+      var nom = d === today() ? S.when === "now" ? "Ouvert" : S.when === "tonight" ? "Ce soir" : "Aujourd’hui" : d === plus(1) ? "Demain" : JS[new Date(d + "T12:00:00").getDay()].replace(/^./, function (c) { return c.toUpperCase(); });
+      r = { label: nom + (m.t ? " · " + m.t : ""), score: 200 };
+    });
+    return r;
+  }
   function timing(ev) {
+    if (ev.isPlace && ev.category === "Marché" && ev.recurring) return marche(ev);
     var n = nowMin(), t = today();
     if (ev.category === "Resto") {
       if (!ev.envies) return { label: "Table à découvrir · vérifie les horaires", score: 250 - (ev.sc || 0) * 8 };
@@ -164,6 +195,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       if (S.when === "now" || S.when === "tonight") {
         // un monument n'est pas une idée de soirée ; et on ne peut pas promettre qu'un lieu est ouvert : on dit « vérifie les horaires »
         if (ev.category === "À voir") return S.when === "now" && nowMin() >= 540 && nowMin() < 1050 ? { label: "À visiter · vérifie les horaires", score: 200 } : null;
+        if (ev.category === "Marché" && (S.when === "tonight" || nowMin() > 13 * 60)) return null;   // jours inconnus : pas le soir
         return { label: (ev.category === "Bar" ? "Bar" : "Lieu") + " · vérifie les horaires", score: S.when === "tonight" ? 650 : 200 };   // ce soir : les vrais événements d'abord, les bars ensuite
       }
       if (ev.category === "À voir") return { label: "À visiter · vérifie les horaires", score: 470 };
@@ -287,20 +319,24 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     res.forEach(function (r) { if (r.ev.isPlace && S.when === "now" && FAMOUS_RE.test(String(r.ev.title || ""))) r.score -= 90; });
     res.sort(function (a, b) { return a.score - b.score; });
     // pas deux fois le même endroit ni la même photo (ex. « Musée X » et « Jardin du musée X »)
-    var locSeen = {}, phSeen = {};
+    // déc. 2026 : ces sorties-là ne disparaissent plus, elles passent APRÈS. Avant, toutes celles qui partagent la même image d'illustration
+    // (76 bars à Reims) ou la même salle étaient supprimées sauf une : on croyait qu'il n'y avait rien.
+    var locSeen = {}, phSeen = {}, tiSeen = {}, apres = [];
     res = res.filter(function (r) {
       var e = r.ev, lk = e.lat && e.lng ? (+e.lat).toFixed(3) + "," + (+e.lng).toFixed(3) : "t:" + String(e.title || "").toLowerCase().slice(0, 30);
       var pk = e.photo ? String(e.photo).split("?")[0] : "";
       var fm = e.isPlace ? String(e.title || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(FAMOUS_RE) : null;
       if (fm) { if (locSeen["F:" + fm[0]]) return false; locSeen["F:" + fm[0]] = 1; }
-      if (locSeen[lk] || (pk && phSeen[pk])) return false;
+      var tk = normT(e.title) + "|" + lk; if (tiSeen[tk]) return false; tiSeen[tk] = 1;
+      if (e.source === "openstreetmap") { if (e.distance <= 3) apres.push(r); return false; }   // un nom et une adresse seulement : à la suite des adresses choisies
+      if (locSeen[lk] || (pk && phSeen[pk])) { if (!e.isPlace || e.photoGeneric && !locSeen[lk]) apres.push(r); return false; }
       locSeen[lk] = 1; if (pk) phSeen[pk] = 1; return true;
     });
     // variété : on évite 3 fois la même catégorie quand on peut
     var out = [], seen = {};
     res.forEach(function (r) { var c = r.ev.category; if ((seen[c] || 0) < 2) { out.push(r); seen[c] = (seen[c] || 0) + 1; } });
     res.forEach(function (r) { if (out.indexOf(r) === -1) out.push(r); });
-    return out;
+    return out.concat(apres);
   }
 
   // ---- « Voir ma soirée / journée complète » : on enchaîne, à pied, ce qui suit la première idée ----
@@ -462,7 +498,12 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function champ() {
     return '<form class="id-q" action="#"><input type="text" id="id-q" enterkeyhint="search" autocomplete="off" maxlength="120" aria-label="Pose ta question" placeholder="Ex. : un concert demain vers 20h" value="' + esc(S.q || "") + '"><button type="submit" aria-label="Demander">→</button></form>';
   }
-  function nIdees(n) { return n ? n + " idée" + (n > 1 ? "s" : "") : window.__wzDataLoading ? "…" : "rien"; }
+  function nIdees(n) { return n ? n.toLocaleString("fr-FR") + " idée" + (n > 1 ? "s" : "") : window.__wzDataLoading ? "…" : "rien"; }
+  var QUAND2 = { tonight: "ce soir", tomorrow: "demain", weekend: "ce week\u2011end" };
+  function prochain(want) {   // le premier moment suivant où cette envie a des sorties
+    for (var o = ["now", "tonight", "tomorrow", "weekend"], i = o.indexOf(S.when) + 1, n; i < o.length; i++) { n = 0; try { n = idees(o[i], want).length; } catch (e) {} if (n) return { w: o[i], n: n }; }
+    return null;
+  }
   function screenAsk() {
     var r = root(); S.ecran = "ask";
     var h = head() + '<div class="wz-i-k id-k">Une idée ?</div><h1>Tu cherches quoi ?</h1>' + champ() +
@@ -486,7 +527,12 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       var r = document.getElementById("wz-idea"); if (moi !== tour || !r || S.ecran !== "ask") return;
       if (i < MOODS.length) {
         var m = MOODS[i++], b = r.querySelector(".id-" + m[0]), n = 0; try { n = idees(S.when, m[3]).length; } catch (e) {}
-        if (b) { b.querySelector("small").textContent = nIdees(n); b.classList.toggle("id-0", !n && !window.__wzDataLoading); }
+        if (b) {
+          // rien à ce moment-là : on dit quand il y en a (« 4 demain »), et toucher la case y mène
+          var p = n || window.__wzDataLoading ? null : prochain(m[3]);
+          b.querySelector("small").textContent = p ? p.n + " " + QUAND2[p.w] : nIdees(n); b.classList.toggle("id-0", !n && !p && !window.__wzDataLoading);
+          if (p) b.setAttribute("data-w", p.w); else b.removeAttribute("data-w");
+        }
         return setTimeout(suite, 0);
       }
       if (window.__wzDataLoading) { i = 0; setTimeout(suite, 900); }
@@ -527,7 +573,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (when) S.when = when;
     S.g.n = !when ? 1 : !qui ? 2 : 3; screenGuide();
   }
-  function gAller(n) { var g = S.g; g.pile.push(g.n); g.n = n; n === 5 ? screenTrouve() : screenGuide(); }
+  function gAller(n) { var g = S.g; S.nb = 0; g.pile.push(g.n); g.n = n; n === 5 ? screenTrouve() : screenGuide(); }
   function gSuite() {   // la question suivante, ou l'idée si on était seulement venu changer une réponse
     var g = S.g; if (g.vu) return gAller(5);
     if (g.n === 1) return gAller(g.qui ? 3 : 2);
@@ -711,7 +757,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var x = repondre(q), moi = ++essai; if (q !== S.q) S.debut = Date.now();
     // sorties encore en route : on attend avant de répondre « pas ce jour-là » (8 s au plus), et on complète la réponse ensuite
     var att = (window.__wzDataLoading || enRoute) && !x.ailleurs, pret = !att || x.l.length && !x.titre || Date.now() - S.debut > 8000;
-    S.q = q; S.mood = null; S.want = []; S.rep = pret ? x : { l: [], attend: true }; S.ranked = pret ? x.l : []; S.offset = 0; screenReponse();
+    S.q = q; S.mood = null; S.want = []; S.rep = pret ? x : { l: [], attend: true }; S.ranked = pret ? x.l : []; S.offset = 0; S.nb = 0; screenReponse();
     if (att && Date.now() - S.debut < 20000) (function encore() { setTimeout(function () {
       var r = document.getElementById("wz-idea"); if (moi !== essai || !r || S.q !== q || S.offset || r.scrollTop > 40 || r.querySelector("#wz-i-map") || (document.activeElement && document.activeElement.id === "id-q")) return;
       if ((window.__wzDataLoading || enRoute) && pret) return encore(); demander(q);
@@ -725,7 +771,23 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       (pq || x.ev.category === "Resto" && x.ev.description ? '<p class="id-pq">' + esc(pq || shortDesc(x.ev.description)) + "</p>" : "") + (isSocial(x.ev) ? '<p class="id-pq">🤝 Facile d’y aller seul(e).</p>' : "") +
       '<div class="id-a">' + (x.ev.lat && x.ev.lng ? '<button type="button" class="wz-i-alt" data-i="route" data-id="' + esc(x.ev.id) + '">🧭 Y aller</button>' : "") + (x.ev.isPlace ? "" : '<button type="button" class="wz-i-alt" data-i="ishare" data-id="' + esc(x.ev.id) + '">Envoyer à un ami</button>') + "</div>" +
       (lst.length > 1 ? '<div class="id-2' + (lst.length < 3 ? " id-1" : "") + '">' + lst.slice(1).map(function (y) { return tuile(y, false); }).join("") + "</div>" : "") +
-      (reste > 0 ? '<button type="button" class="wz-i-go" data-i="more">' + (reste > 1 ? "Voir " + Math.min(3, reste) + " autres idées" : "Voir une autre idée") + "</button>" : S.offset ? '<button type="button" class="wz-i-go" data-i="debut">Revoir les premières idées</button>' : "");
+      (reste > 0 ? '<div class="wz-i-lab id-au">' + (reste > 1 ? "Encore " + reste.toLocaleString("fr-FR") + " idées" : "Encore une idée") + '</div><div class="id-l" id="id-suite">' + lignes() + "</div>" + (S.ranked.slice(S.offset + 3).some(function (y) { return / · vérifie les horaires$/.test(y.label || ""); }) ? '<p class="id-pq id-vh">Bars, tables et lieux : vérifie les horaires avant de partir.</p>' : "") + plusDe() : "");
+  }
+  // tout le reste du choix, en liste : 8 lignes d'abord, puis 10 de plus à chaque fois, sans perdre ce qu'on a déjà vu
+  var EMO = { "Bar": "🍸", "Resto": "🍽️", "Musique": "🎶", "Spectacles": "🎭", "Expo": "🖼️", "Soirée": "🪩", "Festival": "🎪", "Famille": "🎈", "Sport": "⚽", "Marché": "🧺", "Brocante": "🏺", "À voir": "🏛️" };
+  function ligne(x) {
+    var ev = x.ev, t = ev.title, lab = String(x.label || "").replace(/ · vérifie les horaires$/, "").replace(/ h 00$/, " h"), v = ev.place ? String(ev.place).split(",")[0].trim() : "";
+    try { t = window.WzSelection.titre(ev) || t; } catch (e) {}
+    if (!/[a-zà-ÿ]{3}/i.test(v) || normT(v) === normT(ev.city)) v = "";
+    var d = ev.distance <= 3 ? Math.max(2, Math.round(ev.distance * 12 / 5) * 5) + " min à pied" : ev.distance.toFixed(1).replace(".", ",") + " km";
+    var im = '<i aria-hidden="true">' + (EMO[ev.category] || "✨") + "</i>" + (ev.photo && !ev.photoGeneric && !ev.mystery ? eventPhotoHTML(ev) : "");
+    return '<button type="button" class="id-r" data-i="open" data-id="' + esc(ev.id) + '" data-src="' + esc(ev.source || "") + '"><span class="id-ri">' + im + '</span><span class="id-rt"><b>' + esc(t) + "</b><small>" + esc([lab, v, d].filter(Boolean).join(" · ")) + "</small></span></button>";
+  }
+  function lignes(de) { var a = S.offset + 3; return S.ranked.slice(de || a, a + (S.nb || 8)).map(ligne).join(""); }
+  function plusDe() { var n = S.ranked.length - S.offset - 3 - (S.nb || 8); return n > 0 ? '<button type="button" class="wz-i-alt" data-i="more">Voir plus d’idées · ' + n.toLocaleString("fr-FR") + "</button>" : ""; }
+  function encorePlus(b) {
+    var de = S.offset + 3 + (S.nb || 8), l = document.getElementById("id-suite"), p; S.nb = (S.nb || 8) + 10; if (!l) return screenResult();
+    l.insertAdjacentHTML("beforeend", lignes(de)); p = l.children[de - S.offset - 3]; b.outerHTML = plusDe(); if (p) p.focus({ preventScroll: true });
   }
   function formes(r) {
     [].forEach.call(r.querySelectorAll(".id-c .thumb > img"), function (im) {
@@ -752,13 +814,20 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     // peu de choix pour cette envie : on complète avec d'autres sorties du même moment, dites comme telles
     var plusL = [];
     if (S.ranked.length < 3 && S.want[0] !== "any") { var pris = S.ranked.map(function (x) { return x.ev.id; }); plusL = idees(S.when, ["any"]).filter(function (x) { return pris.indexOf(x.ev.id) < 0; }).slice(0, 2); }
-    h += "<h1>" + (lst.length > 1 ? lst.length + " idées" : "Une idée") + quoi + "</h1>" + seg() + blocs(lst, reste) +
-      (plusL.length ? '<div class="wz-i-lab">Et aussi ' + MOMENT[S.when] + '</div><div class="id-2' + (plusL.length < 2 ? " id-1" : "") + '">' + plusL.map(function (y) { return tuile(y, false); }).join("") + "</div>" : "");
+    h += "<h1>" + (lst.length > 1 ? S.ranked.length.toLocaleString("fr-FR") + " idées" : "Une idée") + quoi + "</h1>" + seg() + blocs(lst, reste) +
+      plusTard() + (plusL.length ? '<div class="wz-i-lab">Et aussi ' + MOMENT[S.when] + '</div><div class="id-2' + (plusL.length < 2 ? " id-1" : "") + '">' + plusL.map(function (y) { return tuile(y, false); }).join("") + "</div>" : "");
     r.innerHTML = h; r.scrollTop = 0; formes(r);
+  }
+  // moins de 6 idées pour cette envie : on montre aussi celles des moments suivants, chaque ligne dit son jour
+  function plusTard() {
+    if (S.ranked.length > 5 || S.want[0] === "any") return "";
+    var vu = {}, l = [], o = ["now", "tonight", "tomorrow", "weekend"]; S.ranked.forEach(function (x) { vu[x.ev.id] = 1; });
+    o.slice(o.indexOf(S.when) + 1).forEach(function (w) { idees(w, S.want).forEach(function (x) { if (!vu[x.ev.id] && l.length < 8) { vu[x.ev.id] = 1; l.push(x); } }); });
+    return l.length ? '<div class="wz-i-lab id-au">Un peu plus tard</div><div class="id-l">' + l.map(ligne).join("") + "</div>" : "";
   }
   // écran ouvert avant l'arrivée des sorties : on réessaie tout seul
   function attendre() { setTimeout(function () { if (document.getElementById("wz-idea") && S.ecran === "res" && !S.ranked.length) go(); }, 700); }
-  function go() { S.ranked = idees(S.when, S.want); S.offset = 0; screenResult(); }
+  function go() { S.ranked = idees(S.when, S.want); S.offset = 0; S.nb = 0; screenResult(); }
 
   // retour depuis une fiche : on retrouve ses idées, à la même place (sauf si on est parti ailleurs par la barre du bas)
   var suite = null;
@@ -782,7 +851,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function screenRoute(id) {
     var ev = findEv(id), r = root();
     if (!ev || !ev.lat || !ev.lng) return screenResult();
-    killMap();
+    killMap(); if (S.ecran === "res" && !document.getElementById("wz-i-map")) S.yr = r.scrollTop;
     r.innerHTML = head() + '<div class="wz-i-k">Itinéraire à pied</div><h1 style="font-size:22px">' + esc(ev.title) + '</h1>' +
       '<div id="wz-i-map" style="height:300px;border-radius:18px;overflow:hidden;background:#EEF0F4;margin:8px 0 10px"></div>' +
       '<div id="wz-i-rinfo" class="wz-i-sub" style="font-weight:700">Calcul du trajet…</div>' + (ev.credit || ev.category === "Resto" ? '<div class="wz-i-sub" style="font-size:12px;opacity:.6">' + (ev.credit ? esc(ev.credit) + ' · ' : '') + 'vérifie les horaires avant de partir</div>' : '') +
@@ -1165,7 +1234,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var a = b.dataset.i, v = b.dataset.v;
     if (a === "close") { killMap(); return close(); }
     if (a === "route") { e.preventDefault(); S.fromDinner = false; return screenRoute(b.dataset.id); }
-    if (a === "back") { killMap(); return S.fromDinner ? screenDinner() : screenResult(); }
+    if (a === "back") { var yr = S.yr || 0; S.yr = 0; killMap(); if (S.fromDinner) return screenDinner(); screenResult(); if (yr) root().scrollTop = yr; return; }
     if (a === "dinner") { track("surprise_dinner"); S.dMax = 15; S.dOff = 0; S.dSlot = dinnerSlot(); S.fromDinner = false; return restosLoad().then(screenDinner); }
     if (a === "dnext") { track("surprise_dinner_next"); S.dOff = (S.dOff || 0) + 1; return screenDinner(); }
     if (a === "dfar") { track("surprise_dinner_far"); S.dMax = 30; S.dOff = 0; return screenDinner(); }
@@ -1173,11 +1242,11 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (a === "droute") { track("surprise_dinner_go"); S.fromDinner = true; e.preventDefault(); return screenRoute(b.dataset.id); }
     if (a === "when") { S.when = v; return S.ecran === "res" ? go() : screenAsk(); }
     if (a === "zone") { S.zone = v; return S.ecran === "res" ? go() : screenAsk(); }
-    if (a === "mood") { track("idea_mood", { mood: v }); S.q = ""; S.mood = v; S.want = v === "any" ? ["any"] : mood(v)[3].slice(); return go(); }
+    if (a === "mood") { track("idea_mood", { mood: v }); if (b.getAttribute("data-w")) S.when = b.getAttribute("data-w"); S.q = ""; S.mood = v; S.want = v === "any" ? ["any"] : mood(v)[3].slice(); return go(); }
     if (a === "guide") return guide();
     if (a === "gback") return gRetour();
     if (a === "gwhen") { S.when = v; S.offset = 0; return gSuite(); }
-    if (a === "gwhen2") { S.when = v; S.offset = 0; return screenTrouve(); }
+    if (a === "gwhen2") { S.when = v; S.offset = 0; S.nb = 0; return screenTrouve(); }
     if (a === "gqui") { S.g.qui = v; S.offset = 0; S.g.envies = S.g.envies.filter(function (k) { return POUR[v].indexOf(k) >= 0; }); return gSuite(); }
     if (a === "genv") { var ge = S.g.envies, gi = ge.indexOf(v); if (gi < 0) ge.push(v); else ge.splice(gi, 1); b.setAttribute("aria-checked", gi < 0); root().querySelector("[data-i=gok]").textContent = gBouton(); return; }
     if (a === "gok") { S.offset = 0; return gSuite(); }
@@ -1191,7 +1260,6 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       return demander(sq);
     }
     if (a === "ishare") return shareEv(b.dataset.id);
-    if (a === "debut") { S.offset = 0; return screenResult(); }
     if (a === "want") {
       if (S.mood) { S.mood = null; S.want = []; }
       S.want = S.want.filter(function (x) { return x !== "any"; }); var i = S.want.indexOf(v); if (i === -1) S.want.push(v); else S.want.splice(i, 1);
@@ -1228,7 +1296,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (a === "sshare") { track("surprise_share"); return shareEv(b.dataset.id); }
     if (a === "full") { killMap(); return openIdea(); }
     if (a === "go") { S.q = ""; return go(); }
-    if (a === "more") { S.offset += 3; return screenResult(); }
+    if (a === "more") return encorePlus(b);
     if (a === "again") { if (S.q) { S.q = ""; S.rep = null; S.want = []; } screenAsk(); root().scrollTop = 0; return; }
     if (a === "open") { var id = b.dataset.id; if (barById(id)) { track("surprise_bar"); return screenRoute(id); } if (isRestoId(id)) { track("surprise_resto"); return screenRoute(id); } if (root().querySelector(".wz-s-btns")) track("surprise_go"); garder(); close(); try { openDetail(id); } catch (x) {} }
   }, true);
