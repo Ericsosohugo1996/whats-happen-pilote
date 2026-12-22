@@ -9,7 +9,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var vd = $("#view-detail"), vl = $("#view-discover"), back = $("#btn-back-detail");
   if (!vd || !vl || !back || typeof openDetail !== "function" || typeof showView !== "function") return;
-  var place = null, revenir = false, pile = [];
+  var vf = $("#view-favorites"), place = null, revenir = false, pile = [], favoris = null;   // favoris : fiche ouverte depuis « Mes favoris »
   var visible = function (v) { return !v.classList.contains("hidden"); };
 
   // ---------- retrouver sa place ----------
@@ -17,7 +17,7 @@
   showView = function (nom) {   // eslint-disable-line no-global-assign
     var p = nom === "discover" && revenir ? place : null; revenir = false;
     var r = baseVue.apply(this, arguments);
-    if (nom !== "detail") { place = null; pile = []; }
+    if (nom !== "detail") { place = null; pile = []; favoris = null; }
     if (p) remettre(p);
     return r;
   };
@@ -33,11 +33,12 @@
   // appelé juste avant de fermer la fiche ; renvoie true si on est revenu à une fiche précédente
   function retour() {
     var f = pile.pop();
+    if (!f && favoris) { var y = favoris.y; showView("favorites"); window.scrollTo(0, y); sync(); return true; }
     if (!f) { revenir = true; setTimeout(function () { revenir = false; }, 0); return false; }
     openDetail(f.id); window.scrollTo(0, f.y); sync(); return true;
   }
   function sync() { if (window.__wzNavSync) window.__wzNavSync(); }
-  window.__nvFiche = { retour: retour, combien: function () { return visible(vd) ? pile.length : 0; } };   // pour nav-back.js (bouton retour du téléphone)
+  window.__nvFiche = { retour: retour, combien: function () { return visible(vd) ? pile.length + (favoris ? 1 : 0) : 0; } };   // pour nav-back.js (bouton retour du téléphone)
   back.addEventListener("click", function (e) { if (retour()) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
   // ---------- date et lieu ----------
@@ -102,6 +103,7 @@
 
   var base = openDetail;
   var w = function (id) {
+    if (vf && visible(vf)) { favoris = { y: window.scrollY }; pile = []; }
     if (visible(vl)) {
       var c = document.querySelector('#event-list .event-card[data-id="' + CSS.escape(String(id)) + '"]'), b = c && c.getBoundingClientRect();
       place = { y: window.scrollY, id: b && b.bottom > 0 && b.top < innerHeight ? String(id) : "", haut: b ? b.top : null };

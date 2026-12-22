@@ -189,7 +189,7 @@
   }
   marq.addEventListener("error", function (e) { var b = e.target.closest && e.target.closest(".nv-mp"); if (b) b.remove(); }, true);
 
-  // ---------- cœurs sur les cartes : mêmes règles que le cœur de la fiche (compte demandé, synchronisation) ----------
+  // ---------- cœurs sur les cartes : mêmes règles que le cœur de la fiche (sans compte : sur l'appareil ; avec compte : synchronisé) ----------
   // la recherche d'une fiche relit toute la base : on ne la fait que pour les favoris (peu nombreux), jamais pour chaque carte
   var fav = { k: "", ids: {} };
   function favIds() {
@@ -199,7 +199,7 @@
   }
   function isFav(id) { try { return !!favIds()[id]; } catch (e) { return false; } }
   function hearts() {
-    $$("#event-list .event-card:not(.nv-c), #event-list-featured .featured-card:not(.nv-c)").forEach(function (c) {
+    $$("#event-list .event-card:not(.nv-c), #favorites-list .event-card:not(.nv-c), #event-list-featured .featured-card:not(.nv-c)").forEach(function (c) {
       c.classList.add("nv-c"); if (!c.dataset.id) return;
       var h = document.createElement("span"); h.className = "nv-heart"; h.tabIndex = 0; h.setAttribute("role", "button"); h.setAttribute("aria-label", "Ajouter aux favoris");
       h.setAttribute("aria-pressed", String(isFav(c.dataset.id))); h.innerHTML = ic("heart"); c.appendChild(h);
@@ -207,11 +207,12 @@
   }
   function repaintHearts() { $$(".nv-heart").forEach(function (h) { h.setAttribute("aria-pressed", String(isFav(h.parentNode.dataset.id))); }); }
   function toggleFav(id) {
-    if (needAccountFor("🔒 Crée un compte gratuit pour garder tes favoris ♥ et les retrouver sur tous tes appareils.", id)) return;
+    // sans compte : gardé sur l'appareil, exactement comme le cœur de la fiche (idea.js) ; la même proposition de compte vient ensuite
     var ids = eventIdsOf(findEventById(id)); if (!ids.length) ids = [id];
     var had = ids.some(function (i) { return state.favorites.has(i); });
     if (had) ids.forEach(function (i) { state.favorites.delete(i); }); else state.favorites.add(id);
     saveFavorites(); repaintHearts(); sync(); toast(had ? "Retiré de tes favoris" : "Ajouté à tes favoris ♥");
+    try { var u = auth.currentUser; if (!had && (!u || u.isAnonymous) && window.__wzFavNudge) window.__wzFavNudge(); } catch (e) {}
   }
   // capture : avant l'ouverture de la fiche par la carte
   function heartEvent(e) {
@@ -309,6 +310,8 @@
       look(c);
     });
   }
+
+  window.__nvCartes = function () { try { hearts(); posters(); } catch (e) {} };   // aussi pour les favoris (favoris.js)
 
   // « À ne pas manquer » : les premières sorties de la liste affichée qui ont une vraie photo (jamais un dessin ni une photo d'illustration)
   // au plus 8, chaque genre de sortie à son tour, sans deux fois le même titre ou la même image ; stages, cours et ateliers passent après
