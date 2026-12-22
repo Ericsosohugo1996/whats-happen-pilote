@@ -1,0 +1,13 @@
+{
+ "ville": "besancon",
+ "valide": {
+  "dt-place-7c464733-8fa4-33e2-97ce-57ddfe362099": "datatourisme:7c464733-8fa4-33e2-97ce-57ddfe362099",
+  "dt-place-2c9cfff5-49ae-3a84-85f8-cec6d59d259a": "datatourisme:2c9cfff5-49ae-3a84-85f8-cec6d59d259a",
+  "dt-place-3747fb41-0f49-3e5c-a405-ffcfe7025899": "datatourisme:3747fb41-0f49-3e5c-a405-ffcfe7025899",
+  "dt-place-8c47666e-6890-33fb-aa58-0ed1a4ed12b7": "datatourisme:8c47666e-6890-33fb-aa58-0ed1a4ed12b7",
+  "dt-place-b187e7b3-03ed-373b-a918-71878915d530": "datatourisme:b187e7b3-03ed-373b-a918-71878915d530",
+  "dt-place-917622db-3abf-3fc8-96ad-e62ec0fb48d3": "datatourisme:917622db-3abf-3fc8-96ad-e62ec0fb48d3"
+ },
+ "maj": "2026-12-22",
+ "nombre": 6
+}

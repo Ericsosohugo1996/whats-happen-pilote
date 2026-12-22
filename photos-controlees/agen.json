@@ -2,7 +2,7 @@
  "ville": "agen",
  "_note": "photos déjà contrôlées à l oeil avec Eric (planches des 13-14/12/2026)",
  "maj": "2026-12-22",
- "nombre": 27,
+ "nombre": 40,
  "valide": {
   "dt-place-da45e372-e063-32e9-a3e8-12b0c2cddecc": "(Agen) Musée des Beaux-Arts vu de la place du Dr Esquirol.jpg",
   "dt-place-ac975c11-0c87-353c-b4a7-dc85e140e00a": "Montpezat - Église Saint-Jean de Balerme -1.JPG",
@@ -30,6 +30,19 @@
   "dt-place-348ec046-769f-38db-bf6d-2fcac2a0e6ca": "datatourisme:348ec046-769f-38db-bf6d-2fcac2a0e6ca",
   "dt-place-983da409-8623-3316-acc1-14fc75b43f44": "datatourisme:983da409-8623-3316-acc1-14fc75b43f44",
   "dt-place-f04622c0-9668-3d2d-8867-dc2c47abc9a0": "datatourisme:f04622c0-9668-3d2d-8867-dc2c47abc9a0",
-  "dt-place-59341993-ad24-3836-9170-00a2dbc4e237": "datatourisme:59341993-ad24-3836-9170-00a2dbc4e237"
+  "dt-place-59341993-ad24-3836-9170-00a2dbc4e237": "datatourisme:59341993-ad24-3836-9170-00a2dbc4e237",
+  "dt-place-09aaac0b-eb9e-3587-8f96-83e4982a57bf": "datatourisme:09aaac0b-eb9e-3587-8f96-83e4982a57bf",
+  "dt-place-bfc58f93-4337-3191-bd85-c107a44b6b24": "datatourisme:bfc58f93-4337-3191-bd85-c107a44b6b24",
+  "dt-place-a4d1340f-bf6e-359d-a47b-0085b7a3b389": "datatourisme:a4d1340f-bf6e-359d-a47b-0085b7a3b389",
+  "dt-place-d6afdebe-4a45-3208-923b-fa35388870b4": "datatourisme:d6afdebe-4a45-3208-923b-fa35388870b4",
+  "dt-place-f26c74b7-b1c7-307d-bcb9-326365d4e4d6": "datatourisme:f3a2fcfe-732e-3af5-8332-e05535335c01",
+  "dt-place-23681c52-539d-3acb-be9e-97b559a0eadb": "datatourisme:f3a2fcfe-732e-3af5-8332-e05535335c01",
+  "dt-place-286bccb6-94be-3467-b96c-2d77319d69af": "datatourisme:f3a2fcfe-732e-3af5-8332-e05535335c01",
+  "dt-place-b8863a9a-e4e0-366b-8ee4-50a7b4529825": "datatourisme:b8863a9a-e4e0-366b-8ee4-50a7b4529825",
+  "dt-place-b69a71f2-9610-3ff3-911e-d36da1a1d91b": "datatourisme:b69a71f2-9610-3ff3-911e-d36da1a1d91b",
+  "dt-place-ad159e83-65fc-3edd-b406-cd2fa59d6c2a": "datatourisme:ad159e83-65fc-3edd-b406-cd2fa59d6c2a",
+  "dt-place-c9985e91-a740-34b9-9ccd-79b99f6d9a02": "datatourisme:c9985e91-a740-34b9-9ccd-79b99f6d9a02",
+  "dt-place-e5d5e1dd-5c7d-33c9-8f52-c1267a9c239d": "datatourisme:e5d5e1dd-5c7d-33c9-8f52-c1267a9c239d",
+  "dt-place-c102b6f7-7e08-3299-aaab-0a82c0440a89": "datatourisme:c102b6f7-7e08-3299-aaab-0a82c0440a89"
  }
 }

@@ -1,0 +1,12 @@
+{
+ "ville": "compiegne",
+ "valide": {
+  "dt-place-4b0bce3a-3cfd-3465-8418-8b5b691811c6": "datatourisme:4b0bce3a-3cfd-3465-8418-8b5b691811c6",
+  "dt-place-071f27b7-c9fd-3c06-a728-3b10c258264d": "datatourisme:071f27b7-c9fd-3c06-a728-3b10c258264d",
+  "dt-place-f306ff98-ab83-3629-aa5e-4e6c2df5422b": "datatourisme:f306ff98-ab83-3629-aa5e-4e6c2df5422b",
+  "dt-place-d3c0d0f6-2c5b-3919-ba65-fb5b9ffad5aa": "datatourisme:d3c0d0f6-2c5b-3919-ba65-fb5b9ffad5aa",
+  "dt-place-c67c8e5a-95d9-36b2-9804-156d2ca06545": "datatourisme:c67c8e5a-95d9-36b2-9804-156d2ca06545"
+ },
+ "maj": "2026-12-22",
+ "nombre": 5
+}

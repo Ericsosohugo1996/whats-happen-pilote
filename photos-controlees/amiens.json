@@ -1,0 +1,10 @@
+{
+ "ville": "amiens",
+ "valide": {
+  "dt-place-93f41968-ef2f-3ece-84c6-e2c616c780a7": "datatourisme:93f41968-ef2f-3ece-84c6-e2c616c780a7",
+  "dt-place-7c5306b5-1d6c-32f2-a0ff-18dcf8be9ae4": "datatourisme:7c5306b5-1d6c-32f2-a0ff-18dcf8be9ae4",
+  "dt-place-a0b2ef7f-b3e9-33c4-bd87-60c6afebe6ad": "datatourisme:a0b2ef7f-b3e9-33c4-bd87-60c6afebe6ad"
+ },
+ "maj": "2026-12-22",
+ "nombre": 3
+}
