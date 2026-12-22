@@ -7,6 +7,7 @@
 // Pour annuler : retirer la ligne fetchEnCours dans openagenda-sync.js.
 "use strict";
 const fs = require("fs");
+const { prixConditions } = require("./prix.js"); // « Gratuit pour les -12 ans, 8 € » n'est pas « Gratuit »
 const REC = require("./recurrence.js");
 const { fuseauVille, parts } = require("./fuseaux.js"); // outre-mer : heure du lieu
 const { etaler, joursDe } = require("./representations.js");
@@ -142,7 +143,7 @@ function convertir(r, ctx) {
   const o = Object.assign({
     id, scene: cl[0], city: best.c.key, category: cl[1], title, date, time,
     place,
-    lat, lng, price: /gratuit|entr[ée]e libre|free/i.test(cond) ? "Gratuit" : (cond ? cond.slice(0, 60) : "Voir sur place"),
+    lat, lng, price: prixConditions(cond),
     thumb: "", source: "openagenda", createdAt: prev[id] || Date.parse(r.firstdate_begin),
     description: texteEntier(strip(r.description_fr || "")) || "Sortie près de chez vous",
   }, recurrence);

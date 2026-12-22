@@ -1,0 +1,128 @@
+// prix.js — un prix juste, ou pas de prix (déc. 2026). Utilisé par les robots OpenAgenda et par split-data.js.
+// Règle : on ne devine JAMAIS. Un prix affiché est toujours écrit par l'organisateur (champ « conditions », texte de la fiche,
+// ou même sortie annoncée par une autre source).
+//  1) prixConditions : texte « conditions » d'OpenAgenda. Avant, « Gratuit pour les moins de 12 ans, 8 € » devenait « Gratuit ».
+//  2) prixDuTexte : la description dit « Tarif : 10 € » ou « Entrée libre » alors que la fiche n'a pas de prix.
+//  3) fauxGratuit : la billetterie dit « Gratuit » (premier billet à 0 €) mais le texte annonce une entrée payante ou gratuite avant une heure.
+//  4) prixDesAutresSources : la même sortie (même ville, titre, jour, heure) a un prix chez une autre source.
+// Pour annuler : retirer les lignes « prix.js » de split-data.js et openagenda-*.js.
+"use strict";
+const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, " ").trim();
+const INCONNU = "Voir sur place";
+const sansPrix = (p) => { const t = fold(p); return !t || t === "voir sur place"; };
+const sansMontant = (p) => sansPrix(p) || /^(billetterie|payant$)/.test(fold(p)) && !/\d/.test(p);
+
+const MONTANT = /(\d{1,3}(?:[ .]\d{3})+|\d{1,4})(?:[.,](\d{1,2}))?\s*(?:€|euros?\b|eur\b)(?:\s?(\d{2})\b(?!\s*(?:h|€|euro|pers|ans|min|places?)))?/g;
+// montants qui ne sont pas un prix d'entrée : lots, bons d'achat, consommations, adhésion, stand, supplément…
+const PAS_ENTREE_AVANT = /(lots?|gagner|gains?|cadeaux?|bons?( d'achat)?|valeur|cagnotte|jackpot|dotation|dons?|reverses?|bi[eè]res?|pintes?|shots?|shooters?|cocktails?|consos?|consommations?|boissons?|softs?|verres?|bouteilles?|bottles?|vestiaires?|happy hour|planches?|vins?|champagne|burgers?|pizzas?|tapas|snacks?|spritz|sangria|menus?|formules?|plats?|desserts?|repas|diner|dejeuner|brunch|buffet|assiettes?|adhesion|cotisation|abonnement|carnets?|cartes?|pass|stands?|emplacements?|metres?|exposants?|caution|supplement|parking|navette|location|livret|remise|reduction|economisez|pieces?|friperie|bacs?|stock|cours d'initiation|cours|tables?)\b[^.;!?€]{0,28}$|\+ ?$/;
+const PAS_ENTREE_APRES = /^\s*(de|d'|en) (lots?|cadeaux?|gains?|bons?|dotation|remise|reduction|supplement|caution|consommation)|^\s*(le |la |\/ ?|par )?(metre|ml|stand|emplacement|carnet|carte|kg|kilo|verre|bouteille|l'annee|an\b|trimestre|mois|semaine|cours|boisson|repas)|^\s*(d'|de |l')?(adhesion|cotisation)|^\s*(en |de )?(supplement|moins)|^\s*les? \d+ |^\s*:? ?pour les (adherents|membres|abonnes)/;
+const MOT_PRIX = /\b(tarifs?( [a-z]+){0,3}|plein tarif|(?<!\bau )prix( [a-z]+){0,2}|entree( [a-z]+){0,2}|p\.?a\.?f\.?|participation( [a-z]+){0,3}|droit d'entree|(places?|billets?|tickets?) ?(:|a |a partir|des |de (?=\d)))/g;
+
+function montants(t) {
+  const out = []; let m; MONTANT.lastIndex = 0;
+  while ((m = MONTANT.exec(t))) {
+    const v = parseFloat(m[1].replace(/[ .]/g, "") + "." + (m[2] || m[3] || "0"));
+    out.push({ v, i: m.index, fin: m.index + m[0].length });
+  }
+  return out;
+}
+const euros = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",")) + " €";
+// montants d'entrée : annoncés par « tarif », « entrée », « prix », « PAF »… dans les 90 signes qui précèdent
+function montantsEntree(texte) {
+  const t = fold(texte), mots = []; let m; MOT_PRIX.lastIndex = 0;
+  while ((m = MOT_PRIX.exec(t))) mots.push(m.index);
+  return montants(t).filter((x) => {
+    const avant = t.slice(Math.max(0, x.i - 45), x.i), apres = t.slice(x.fin, x.fin + 30);
+    if (x.v > 500 || PAS_ENTREE_AVANT.test(avant) || PAS_ENTREE_APRES.test(apres)) return false;
+    return mots.some((i) => i < x.i && x.i - i <= 90) ;
+  });
+}
+const COND_GRATUIT = /\b(moins de|- ?de|-\s?\d+|jusqu'a|avant|enfants?|adherents?|abonnes?|etudiants?|accompagnateurs?|sous condition|sous reserve d'achat|pour les|premiers?|chomeurs?|demandeurs?|rsa|habitants?|residents?|beneficiaires?|membres?|scolaires?|pass)\b/;
+const NON_GRATUIT = /\b(non|pas|ne sont pas|n'est pas) gratuit/;
+const MOT_GRATUIT = /\bgratuit(e|s|es|ement)?\b|\b(entree|acces) libre\b|\bfree\b(?! (style|jazz|party|ride|parking|fight))/;
+
+function prixConditions(cond) {
+  const brut = String(cond || "").replace(/\s+/g, " ").trim(), t = fold(brut);
+  if (!t) return INCONNU;
+  const court = brut.length > 60 ? brut.slice(0, 60) : brut, payants = montants(t).filter((x) => x.v > 0);
+  if (NON_GRATUIT.test(t)) return "Payant · " + court;
+  if (!MOT_GRATUIT.test(t)) return montants(t).length && !payants.length ? "Gratuit" : court;
+  if (payants.length) return "Payant · " + court; // « Gratuit pour les moins de 12 ans, 8 € » : l'appli lit « Payant »
+  if (/\bpayant/.test(t)) return "Gratuit sous conditions";
+  // « Gratuit pour tous », « Gratuit, enfants accompagnés » restent gratuits ; « Gratuit pour les moins de 26 ans » : sous conditions
+  if (/gratuit(e|s|es)?( et libre)? ?[(:,-]? ?(pour|aux|jusqu'a|avant|sous|avec|des|reserve|- ?de|- ?\d|le premier|moins)\b(?! (tous|toutes|tout|le public|publics?|reservation|inscription))/.test(t)) return "Gratuit sous conditions";
+  return "Gratuit";
+}
+
+// gratuité clairement annoncée pour la sortie elle-même (pas le parking, le vin chaud, la navette…)
+const SUJET = "(?:evenements?|spectacles?|concerts?|animations?|ateliers?|visites?|expositions?|expo|seances?|projections?|conferences?|rencontres?|manifestations?|festival|soirees?|marche|entree|acces|participation|activites?|initiations?)";
+const GRATUIT_SUR = new RegExp("(?:^|[.!?;:•|()\\n*–—-]|,)\\s*(?:tarifs? ?:? ?|prix ?:? ?|entree ?:? ?|c'est |acces )?(?:100 ?% |totalement |entierement )?gratuit(?:e|s|es)?\\s*(?:et (?:ouvert|libre|accessible|sans)[^.;!?]{0,40}|,? ?(?:sur|sans) (?:reservation|inscription)[^.;!?]{0,20}|pour tous|a tous)?\\s*(?:$|[.!?;,•|()\\n*–—-])"
+  + "|\\b(?:entree|acces) libre\\b");
+// « spectacle gratuit », « conférences gratuites » : seulement si c'est bien la sortie elle-même (le mot est dans le titre) ;
+// « ateliers gratuits pour les enfants » dans un marché de Noël ne dit rien du reste
+const SUJET_GRATUIT = new RegExp("\\b(" + SUJET.slice(3, -1) + ") (?:est |sont |entierement |totalement )?(?:libre et )?gratuit(?:e|s|es)?\\b");
+function sujetGratuit(t, titre) {
+  const m = SUJET_GRATUIT.exec(t); if (!m) return false;
+  return /^(entree|acces|participation|evenement|manifestation)/.test(m[1]) || titre.includes(m[1].replace(/s$/, ""));
+}
+const GRATUIT_AUTRE = /\b(parking|navettes?|degustations?|boissons?|vin chaud|chocolat chaud|verre|cafe|gouter|essai|transport|bus|stationnement|vestiaire|consommation|livraison|application|catalogue|livret) (est |sont |offerte?s? et )?(gratuit|offert)|gratuit(e|es|s)? (pour|aux|jusqu|avant|des|- ?de|sous|le premier|moins)\b(?! (tous|toutes|petits et grands))|\b(visite|entree|acces)( est)? (gratuite?|libre) (pour|aux|des|jusqu|avant|avec|sous)\b(?! (tous|toutes))|\binscription (est )?gratuite/;
+const PAYANT = /\bpayant|\bbillet(terie|s)?\b|\btarif (reduit|plein|normal)|\bparticipation (financiere|aux frais)|\bchapeau\b|\breglement\b|\ba regler\b|\bachat\b/;
+
+function prixDuTexte(ev) {
+  const t = fold(String(ev.title || "") + " . " + String(ev.description || "").replace(/source : datatourisme.*$/i, ""));
+  const tous = montants(t);
+  if (!tous.length) {
+    if ((GRATUIT_SUR.test(t) || sujetGratuit(t, fold(ev.title))) && !GRATUIT_AUTRE.test(t) && !NON_GRATUIT.test(t) && !PAYANT.test(t)) return "Gratuit";
+    return "";
+  }
+  const l = montantsEntree(t).filter((x) => x.v > 0); if (!l.length) return "";
+  const min = Math.min(...l.map((x) => x.v));
+  return l.every((x) => x.v === min) && tous.length === l.length && !/\b(a partir de|des) ?$/.test(t.slice(Math.max(0, l[0].i - 14), l[0].i)) ? euros(min) : "Dès " + euros(min);
+}
+
+const HEURE = "(?:\\d{1,2} ?(?:h|:)|minuit|midnight|\\d{1,2} ?(?:am|pm))";
+const GRATUIT_AVANT = new RegExp("\\b(?:gratuite?s?|free(?: pass| entry| entrance)?|offerte?|entree libre)\\b[^.!?;]{0,25}\\b(?:avant|before|until|till|jusqu'a|jusqu'au)\\b ?(?:l')?" + HEURE + "|\\bpayante? (?:a partir de|apres|des)\\b|\\bpuis \\d+ ?(?:€|euros?)");
+const MONTANT_AVANT = new RegExp("\\d+ ?(?:€|euros?) ?(?:avant|before|apres|after)\\b");
+function fauxGratuit(ev) {
+  if (!/^gratuit$/i.test(String(ev.price || "").trim())) return "";
+  const t = fold(ev.title + " . " + (ev.description || ""));
+  if (GRATUIT_AVANT.test(t)) return "Gratuit sous conditions";
+  if (/friperie/.test(t)) return ""; // les montants sont ceux des vêtements
+  if (MONTANT_AVANT.test(t) || montantsEntree(t).some((x) => x.v > 0)) return MOT_GRATUIT.test(t) ? "Gratuit sous conditions" : "Prix : voir la description";
+  return "";
+}
+
+const cle = (e, h) => String(e.city) + "|" + fold(e.title).replace(/[^a-z0-9]+/g, " ").trim() + "|" + e.date + (h ? "|" + String(e.time || "").slice(0, 5) : "");
+function indexPrix(listes) {
+  const parId = new Map(), parCle = new Map();
+  for (const l of listes) for (const e of l || []) {
+    if (!e || sansMontant(e.price) || !/\d ?(€|eur)|gratuit|libre/i.test(e.price)) continue; // « Billet: 24 » sans euro : pas repris
+    parId.set(String(e.id), e);
+    const k = cle(e, true); if (!parCle.has(k)) parCle.set(k, e); else if (parCle.get(k) && parCle.get(k).price !== e.price) parCle.set(k, null); // deux prix différents : on ne choisit pas
+  }
+  return { parId, parCle };
+}
+function prixAutreSource(ev, idx) {
+  if (!sansMontant(ev.price)) return null;
+  const vus = (Array.isArray(ev.anciensIds) ? ev.anciensIds : []).map((x) => idx.parId.get(String(x))).filter(Boolean)
+    .filter((x) => x.date === ev.date && (!x.time || !ev.time || x.time === ev.time));
+  if (vus.length && new Set(vus.map((x) => x.price)).size === 1) return vus[0];
+  return (ev.time && idx.parCle.get(cle(ev, true))) || null;
+}
+
+// passage complet dans split-data.js (après le tri des doublons)
+function completerPrix(items, sources) {
+  const n = { autreSource: 0, texte: 0, texteGratuit: 0, fauxGratuit: 0 }, idx = indexPrix(sources);
+  for (const ev of items) {
+    if (ev.isPlace) continue;
+    const f = fauxGratuit(ev); if (f) { ev.price = f; n.fauxGratuit++; continue; }
+    if (!sansMontant(ev.price)) continue;
+    const a = prixAutreSource(ev, idx);
+    if (a) { ev.price = a.price; ev.priceSource = a.source; n.autreSource++; const g = fauxGratuit(ev); if (g) ev.price = g; continue; }
+    if (!sansPrix(ev.price)) continue; // « Billetterie en ligne » : le prix est chez la billetterie, le texte n'est qu'un résumé
+    const p = prixDuTexte(ev);
+    if (p) { ev.price = p; ev.priceSource = "description"; if (p === "Gratuit") n.texteGratuit++; else n.texte++; }
+  }
+  return n;
+}
+module.exports = { prixConditions, prixDuTexte, fauxGratuit, completerPrix, sansPrix, sansMontant, INCONNU };
