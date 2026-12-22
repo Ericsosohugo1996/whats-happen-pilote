@@ -14,7 +14,7 @@
 
   var SLIDES = [
     { ico: "🌙", t: "Trouve quoi faire, ce soir", p: "Des milliers de sorties dans toute la France : concerts, expos, marchés, spectacles, soirées. Choisis « Ce soir », « Demain » ou « Ce week-end »." },
-    { ico: "❤️", t: "Garde tes envies", p: "Touche le cœur d’une sortie pour la retrouver plus tard dans « Mon carnet ». Partage-la à un ami en un geste." },
+    { ico: "❤️", t: "Garde tes envies", p: "Touche le cœur d’une sortie pour la retrouver plus tard dans tes favoris, avec le cœur en haut de l’écran. Partage-la à un ami en un geste." },
     { ico: "📸", t: "Garde un souvenir", p: "Après la sortie, prends une photo avec le bouton du milieu. Elle rejoint ton carnet. « Si j’avais su, j’y serais allé » devient « J’y étais »." }
   ];
   var idx = 0, box = null;

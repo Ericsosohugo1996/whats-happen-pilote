@@ -937,6 +937,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     track("fav_nudge_show");
     setTimeout(function () { if (d.parentNode) d.remove(); }, 20000);
   }
+  window.__wzFavNudge = favNudge;   // aussi pour les cœurs des cartes (nouveau.js)
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#btn-favorite"); if (!b) return;
     var u = null; try { u = auth.currentUser; } catch (x) {}

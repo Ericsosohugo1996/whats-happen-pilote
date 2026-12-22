@@ -362,3 +362,15 @@ body.nv #nv-aussi{position:relative;z-index:2;background:var(--bg);padding:30px 
 body.nv #nv-aussi h2{font:800 21px/1.2 var(--disp);letter-spacing:-.03em;color:var(--ink);margin:0 0 14px;padding:0 20px}
 body.nv #nv-aussi .nv-mqr{padding:0 20px 18px;scroll-padding:0 20px}
 @media (min-width:981px){body.nv:not(#_#_#_#_) #view-detail:has(#nv-aussi:not([hidden])) .detail-hero{position:relative!important;top:0}body.nv #nv-aussi{padding-top:46px}body.nv #nv-aussi h2{font-size:26px;padding:0}body.nv #nv-aussi .nv-mqr{padding:0 0 18px}}
+/* favoris.js */
+body.nv #view-favorites [hidden],body.nv:not(#_#_#_) #btn-invite-friend.nv-cache{display:none!important}
+body.nv #nv-fav-n{font:500 16px/1.45 var(--txt);color:var(--muted);margin:6px 0 4px}
+body.nv #view-favorites h2{grid-column:1/-1;font:800 21px/1.2 var(--disp);letter-spacing:-.03em;color:var(--ink);margin:20px 0 -4px}
+body.nv #nv-fav-vide h2{margin:38px 0 14px}
+body.nv #nv-fav-note{font:500 14px/1.5 var(--txt);color:var(--muted);margin:22px 0 0}
+body.nv .nv-fv{margin:18px 0 0;padding:30px 22px;border-radius:24px;background:var(--bg2);text-align:center;color:var(--ink)}
+body.nv p.nv-fv{color:var(--muted);font:500 16px/1.4 var(--txt)}
+body.nv .nv-fv b{display:block;font:800 23px/1.2 var(--disp);letter-spacing:-.03em}body.nv .nv-fv p{font:400 16px/1.5 var(--txt);color:var(--muted);margin:8px 0 20px}
+body.nv:not(#_#_#_) .nv-fv button{min-height:52px;padding:0 28px!important;width:auto!important}
+body.nv #nv-fav-vide .nv-mqr{margin:0 -24px;padding:0 24px 18px;scroll-padding:0 24px}
+body.nv:not(#_#_#_#_) #view-favorites #btn-invite-friend{width:100%!important;margin:30px 0 0!important;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
