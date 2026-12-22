@@ -32,6 +32,7 @@
     MODALS.forEach(function (id) { var el = document.getElementById(id); if (el && shown(el)) now.push(id); });
     OVERLAYS.forEach(function (id) { var el = document.getElementById(id); if (el && el.isConnected) now.push(id); });
     if (document.getElementById("wz-sheet")) now.push("wz-sheet");
+    if (document.getElementById("wz-sur")) now.push("wz-sur");   // « Surprends-moi » (nouveau/surprise.js) : le retour quittait le site
     [].slice.call(document.querySelectorAll('[role="dialog"]')).forEach(function (el, i) {
       if (el.id === "wz-sheet" || MODALS.indexOf(el.id) >= 0) return;
       watch(el);
@@ -84,6 +85,7 @@
       if (key === "view:detail" && window.__nvFiche) window.__nvFiche.retour();   // la liste retrouve sa place
       if (key.indexOf("view:") === 0) { if (typeof showView === "function") { showView("discover"); return true; } return false; }
       if (key === "wz-sheet") { var x = document.querySelector("#wz-sheet .sh-x"); if (x) { x.click(); return true; } return false; }
+      if (key === "wz-sur") { var su = document.getElementById("wz-sur"), sx = su && su.shadowRoot && su.shadowRoot.getElementById("x"); if (sx) { sx.click(); return true; } return false; }
       if (OVERLAYS.indexOf(key) >= 0) { var ov = document.getElementById(key); if (ov) { ov.remove(); return true; } return false; }
       var el = null;
       if (MODALS.indexOf(key) >= 0) el = document.getElementById(key);

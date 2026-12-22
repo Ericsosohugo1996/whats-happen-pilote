@@ -1,4 +1,4 @@
-// « Je ne sais pas quoi faire » : 2 questions (quand ? quoi ?) -> 3 idées classées (pas tirées au hasard).
+// « Une idée ? » : une envie, un toucher -> 3 idées classées (pas tirées au hasard).
 // date du jour à Paris et règle « Ce soir » (lot 2A) : mêmes règles partout, même si ce fichier se charge avant app.js
 window.__wzIsoDay = window.__wzIsoDay || function (n) {
   n = n || 0;
@@ -102,7 +102,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     st.textContent = "#wz-idea .wz-mys{width:100%;height:100%;min-height:120px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 18px;background:linear-gradient(135deg,#14213D 0%,#1c2f5a 55%,#E85D3D 140%);color:#fff;text-align:left}#wz-idea .wz-mys-a{font:800 10px/1 system-ui,sans-serif;letter-spacing:.14em;color:#f3b4a4}#wz-idea .wz-mys-k{font:italic 600 24px/1.1 Georgia,serif}#wz-idea .wz-mys-c{font:600 13px/1 system-ui,sans-serif;opacity:.75}";
     document.head.appendChild(st); })();
   function pool() {
-    var ref = referencePoint(), out = [];
+    var ref = referencePoint(), out = [], nb = null;
     if (S.want && S.want.indexOf("resto") !== -1 && window.__wzRestos) {
       window.__wzRestos.forEach(function (r) {
         var d = haversineKm(ref.lat, ref.lng, r.la, r.lo);
@@ -110,9 +110,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         // pas de photo : adresse quand même proposée (« à découvrir », volontairement sans photo)
         var mo = new Date().getMonth(); // guinguettes, cabanes et péniches : saison d'avril à septembre
         if ((r.k === "Guinguette" || r.k === "Cabane" || r.k === "Sur l'eau") && (mo < 3 || mo > 8)) return;
-        var o = restoEv(r); o.distance = d; out.push(o);
+        var o = restoEv(r); o.distance = d; if (S.zone === "near" && d > 2) return; out.push(o);
       });
-      return out;
+      if (S.want.length === 1) return out;
     }
     if (S.want && S.want.indexOf("bar") !== -1 && window.__wzBars) {
       var mb = new Date().getMonth();
@@ -122,13 +122,15 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         if ((r.k === "Guinguette" || r.k === "Bar sur l'eau" || r.k === "Sur les toits") && (mb < 3 || mb > 8)) return; // lieux d'été
         var d = haversineKm(ref.lat, ref.lng, r.la, r.lo);
         if (d > Math.max(state.userPos ? (state.radiusKm || 20) : 25, 25)) return;
+        if (S.zone === "near" && d > 2) return;
         var o = barEv(r); o.distance = d; out.push(o);
       });
     }
     allEvents().forEach(function (ev) {
       if (!ev.lat || !ev.lng) return;
-      if (state.userPos ? false : ev.city !== state.city) return;
-      var d = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng);
+      var vois = !state.userPos && ev.city !== state.city; if (vois && (!S.large || ev.isPlace || ev.isBar)) return;
+      if (vois && (nb = nb || (window.__wzNeighbors ? window.__wzNeighbors(state.city) || [] : [])).indexOf(ev.city) < 0) return;
+      var d = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); if (vois && d > 15) return;
       if (state.userPos && d > Math.max(state.radiusKm || 20, 20)) return;
       if (S.zone === "near" && d > 2) return;
       var o = {}; for (var k in ev) o[k] = ev[k]; o.distance = d; out.push(o);
@@ -137,8 +139,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   function wantOk(ev) {
     if (!S.want.length || S.want.indexOf("any") !== -1) { if (ev.category === "Divers" || ev.category === "Brocante") return false; try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; }
-    if (S.want.indexOf("social") !== -1) { if (ev.isPlace || !isSocial(ev)) return false; try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; }
-    return S.want.some(function (k) { var w = WANT.filter(function (x) { return x[0] === k; })[0]; if (!(w && w[2] && w[2].indexOf(ev.category) !== -1)) return false; if (k === "musee") return isMuseum(ev); try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; });
+    if (S.want.length === 1 && S.want[0] === "social") { if (ev.isPlace || !isSocial(ev)) return false; try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; }
+    return S.want.some(function (k) { if (k === "social") return !ev.isPlace && isSocial(ev); var w = WANT.filter(function (x) { return x[0] === k; })[0]; if (!(w && w[2] && w[2].indexOf(ev.category) !== -1)) return false; if (k === "musee") return isMuseum(ev); if (k === "soiree" && /\bvisites?\b/i.test(String(ev.title || ""))) return false; /* « Visite guidée : Bal au Grand Hôtel » n'est pas une soirée */ try { if (window.__wzCatOk && !window.__wzCatOk(ev, ev.category)) return false; } catch (e) {} return true; });
   }
   // « Musées » = vrais musées et grands monuments (pas les églises, salles de sport, boutiques…)
   var MUSEUM_RE = /(mus[eé]e|museum|mus[eé]um|galerie|fondation|centre d.art|ch[aâ]teau|panth[eé]on|catacombes|tour eiffel|arc de triomphe|sainte.chapelle|cath[eé]drale|basilique|abbaye|conciergerie|invalides|op[eé]ra garnier)/i;
@@ -161,7 +163,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       // lieux ouverts (bars, sites à visiter) : seulement pour maintenant / ce soir
       if (S.when === "now" || S.when === "tonight") {
         // un monument n'est pas une idée de soirée ; et on ne peut pas promettre qu'un lieu est ouvert : on dit « vérifie les horaires »
-        if (ev.category === "À voir") return S.when === "now" ? { label: "À visiter · vérifie les horaires", score: 200 } : null;
+        if (ev.category === "À voir") return S.when === "now" && nowMin() >= 540 && nowMin() < 1050 ? { label: "À visiter · vérifie les horaires", score: 200 } : null;
         return { label: (ev.category === "Bar" ? "Bar" : "Lieu") + " · vérifie les horaires", score: S.when === "tonight" ? 650 : 200 };   // ce soir : les vrais événements d'abord, les bars ensuite
       }
       if (ev.category === "À voir") return { label: "À visiter · vérifie les horaires", score: 470 };
@@ -203,7 +205,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   var DATING_RE = /c[ée]libataires?|speed.?dating/i;
   var STAGE_RE = /\b(stages?|formations?)\b/i;
   // activités du quotidien (yoga, bébés, bricolage, débats…) : pas des « top, on y va » : elles passent après
-  var PRATIQUE_RE = /(yoga|m[ée]ditati|pilates|gym douce|baby.?gym|reprise des? s[ée]ances?|portage|b[ée]b[ée]s?\b|0.3 ans|\bpapas?\b|\bmamans?\b|parentalit|r[ée]par|jardinage|disco.?soupe|cyclofficine|permanence|d[ée]bat|groupe de parole|m[ée]diation|lutte contre|seniors?)/i;
+  var PRATIQUE_RE = /(yoga|m[ée]ditati|pilates|gym douce|baby.?gym|reprise des? s[ée]ances?|portage|b[ée]b[ée]s?\b|0.3 ans|\bpapas?\b|\bmamans?\b|parentalit|r[ée]par|jardinage|disco.?soupe|cyclofficine|permanence|d[ée]bat|(groupe|cercle)s? de paroles?|m[ée]diation|lutte contre|seniors?)/i;
   // complet / annulé / reporté : on ne propose pas une sortie qu'on ne peut pas faire
   var CLOSED_START_RE = /^\s*\W*(complet|annul[ée]e?|report[ée]e?|sold.?out)\b/i, CLOSED_CAPS_RE = /\b(COMPLET|ANNUL[ÉE]E?|REPORT[ÉE]E?)\b/;
   function isClosed(t) { t = String(t || ""); return CLOSED_START_RE.test(t) || CLOSED_CAPS_RE.test(t); }
@@ -269,9 +271,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     }
     return d;
   }
-  function rank() {
+  function rank(liste) {
     var res = [], ctx = { mem: memLoad(), visited: visitedSet(), wx: wxLoad() };
-    pool().forEach(function (ev) {
+    (liste || pool()).forEach(function (ev) {
       if (!wantOk(ev) || !surpriseOk(ev)) return;
       if (SKIP_RE.test(String(ev.title || ""))) return; // annonces qui ne sont pas des sorties précises, et sujets sensibles : jamais proposés dans « Surprends-moi »
       var tm = timing(ev); if (!tm) return;
@@ -427,23 +429,72 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     return r;
   }
   function close() { var r = document.getElementById("wz-idea"); if (r) r.remove(); document.body.classList.remove("wz-idea-open"); }
-  function steps(n) { return '<div class="wz-i-steps">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? "on" : "") + '"></i>'; }).join("") + "</div>"; }
-  function head(n) { return '<button type="button" class="wz-i-x" data-i="close" aria-label="Fermer">✕</button>' + steps(n); }
+  function head() { return '<button type="button" class="wz-i-x" data-i="close" aria-label="Fermer">✕</button>'; }
 
+  // neuf envies, chacune regroupe une ou plusieurs catégories ; un toucher suffit
+  var MOODS = [
+    ["vibrer", "🎶", "Vibrer", ["musique", "soiree", "festival"], "pour vibrer"],
+    ["rire", "🎭", "Un spectacle", ["spectacle"], "de spectacle"],
+    ["voir", "🖼️", "Une expo", ["expo", "musee"], "d’expo ou de musée"],
+    ["table", "🍽️", "Bien manger", ["resto"], "pour bien manger"],
+    ["verre", "🍸", "Boire un verre", ["bar"], "pour boire un verre"],
+    ["monde", "🤝", "Rencontrer", ["social"], "pour rencontrer du monde"],
+    ["famille", "👨‍👩‍👧", "En famille", ["famille"], "à faire en famille"],
+    ["flaner", "🧺", "Flâner", ["marche", "brocante"], "pour flâner"],
+    ["bouger", "⚽", "Du sport", ["sport"], "de sport"]
+  ];
+  var MOMENT = { now: "maintenant", tonight: "ce soir", tomorrow: "demain", weekend: "ce week-end" };
+  function mood(k) { return MOODS.filter(function (m) { return m[0] === k; })[0]; }
+  // les idées d'un moment et d'une envie : le même calcul sert au nombre affiché et à la liste, ils sont donc toujours d'accord
+  var memo = { k: "", pools: {}, r: {} };
+  function idees(when, want) {
+    var s0 = S, u = state.userPos, k = [state.city, u ? u.lat + "," + u.lng : "", state.radiusKm, S.zone, allEvents().length, (window.__wzRestos || []).length, (window.__wzBars || []).length, Math.floor(Date.now() / 3e5)].join("|");
+    if (memo.k !== k) memo = { k: k, pools: {}, r: {} };
+    var id = when + "/" + want.join("+"); if (memo.r[id]) return memo.r[id];
+    var sorte = want.length === 1 && want[0] === "resto" ? "resto" : want.indexOf("resto") !== -1 ? want.join("+") : want.indexOf("bar") !== -1 ? "bar" : "tout";
+    S = { when: when, want: want, zone: s0.zone, large: true };
+    try { if (!memo.pools[sorte]) memo.pools[sorte] = pool(); return (memo.r[id] = rank(memo.pools[sorte])); } finally { S = s0; }
+  }
+  function seg() {
+    return '<div class="id-seg" role="group" aria-label="Quand ?">' + WHEN.map(function (w) { return '<button type="button" data-i="when" data-v="' + w[0] + '" aria-pressed="' + (S.when === w[0]) + '">' + (w[0] === "weekend" ? "Week-end" : w[1]) + "</button>"; }).join("") + "</div>";
+  }
+  // la question écrite (ou dictée avec le micro du clavier)
+  function champ() {
+    return '<form class="id-q" action="#"><input type="text" id="id-q" enterkeyhint="search" autocomplete="off" maxlength="120" aria-label="Pose ta question" placeholder="Ex. : un concert demain vers 20h" value="' + esc(S.q || "") + '"><button type="submit" aria-label="Demander">→</button></form>';
+  }
+  function nIdees(n) { return n ? n + " idée" + (n > 1 ? "s" : "") : window.__wzDataLoading ? "…" : "rien"; }
   function screenAsk() {
-    var r = root();
-    var h = head(S.when ? 2 : 1) + '<div class="wz-i-k">Je ne sais pas quoi faire</div><h1>Quand es-tu libre ?</h1><div class="wz-i-sub">On ne te propose que ce qui se passe vraiment.</div><div class="wz-i-row">';
-    WHEN.forEach(function (w) { h += '<button type="button" class="wz-i-c' + (S.when === w[0] ? " on" : "") + '" data-i="when" data-v="' + w[0] + '">' + w[1] + "</button>"; });
-    h += '</div><div class="wz-i-lab">Plutôt quoi ? <small>(plusieurs choix possibles)</small></div><div class="wz-i-row">';
-    WANT.forEach(function (w) { h += '<button type="button" class="wz-i-c' + (S.want.indexOf(w[0]) !== -1 ? " on" : "") + '" data-i="want" data-v="' + w[0] + '">' + w[1] + "</button>"; });
-    h += '</div><div class="wz-i-lab">Autour de moi</div><div class="wz-i-row"><button type="button" class="wz-i-c' + (S.zone === "near" ? " on" : "") + '" data-i="zone" data-v="near">Dans mon quartier</button><button type="button" class="wz-i-c' + (S.zone === "city" ? " on" : "") + '" data-i="zone" data-v="city">Dans la ville</button></div>';
-    h += '<div class="wz-i-spacer"></div><button type="button" class="wz-i-go" data-i="go"' + (S.when ? "" : " disabled") + ">Trouve-moi une idée ✨</button>";
-    r.innerHTML = h;
+    var r = root(); S.ecran = "ask";
+    var h = head() + '<div class="wz-i-k id-k">Une idée ?</div><h1>Tu cherches quoi ?</h1>' + champ() + seg() + '<div class="id-g">';
+    MOODS.forEach(function (m) { h += '<button type="button" class="id-m id-' + m[0] + '" data-i="mood" data-v="' + m[0] + '"><i aria-hidden="true">' + m[1] + "</i><b>" + m[2] + "</b><small></small></button>"; });
+    h += '</div><button type="button" class="wz-i-go" data-i="mood" data-v="any">Peu importe, montre-moi ✨</button>' +
+      '<button type="button" class="id-z" data-i="zone" data-v="' + (S.zone === "near" ? "city" : "near") + '" role="switch" aria-checked="' + (S.zone === "near") + '"><span>Seulement tout près<small>À moins de 2 km ' + (state.userPos ? "de toi" : "du centre-ville") + '</small></span><i aria-hidden="true"></i></button>' +
+      '<button type="button" class="id-p" data-i="precis" aria-expanded="' + !!S.precis + '">Choisir plus précisément</button>';
+    if (S.precis) {
+      h += '<div class="wz-i-row">';
+      WANT.forEach(function (w) { if (w[0] !== "any") h += '<button type="button" class="wz-i-c' + (S.want.indexOf(w[0]) !== -1 ? " on" : "") + '" data-i="want" data-v="' + w[0] + '" aria-pressed="' + (S.want.indexOf(w[0]) !== -1) + '">' + w[1] + "</button>"; });
+      h += '</div><button type="button" class="wz-i-alt" data-i="go"' + (S.want.length ? "" : " disabled") + ">Voir ces idées</button>";
+    }
+    r.innerHTML = h; compter();
+  }
+  // le nombre d'idées de chaque envie, calculé une envie à la fois pour ne pas bloquer l'écran ; refait tant que les sorties arrivent
+  var tour = 0;
+  function compter() {
+    var moi = ++tour, i = 0;
+    (function suite() {
+      var r = document.getElementById("wz-idea"); if (moi !== tour || !r || S.ecran !== "ask") return;
+      if (i < MOODS.length) {
+        var m = MOODS[i++], b = r.querySelector(".id-" + m[0]), n = 0; try { n = idees(S.when, m[3]).length; } catch (e) {}
+        if (b) { b.querySelector("small").textContent = nIdees(n); b.classList.toggle("id-0", !n && !window.__wzDataLoading); }
+        return setTimeout(suite, 0);
+      }
+      if (window.__wzDataLoading) { i = 0; setTimeout(suite, 900); }
+    })();
   }
 // « Pourquoi cette idée » : une phrase courte, seulement avec des faits sûrs (distance, prix, moment, lieu connu)
   function whyText(x, price) {
     var ev = x.ev, p = [], l = String(x.label || "");
-    if (ev.distance != null && ev.distance <= 1) p.push("tout près de toi");
+    if (ev.distance != null && ev.distance <= 1) p.push(state.userPos ? "tout près de toi" : "tout près du centre-ville");
     if (price === "free") p.push("gratuit");
     if (ev.isPlace && FAMOUS_RE.test(String(ev.title || ""))) p.push("un incontournable de la ville");
     var mm = l.match(/^Commence dans (\d+) min/);
@@ -461,23 +512,150 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       '<span class="wz-i-pill" style="--c:' + color + '">' + icon + " " + esc(catLabel(ev).toUpperCase()) + (price === "free" ? " · Gratuit" : "") + '</span></div>' +
       '<div class="wz-i-bd"><div class="wz-i-t">' + esc(ev.title) + '</div><div class="wz-i-v">' + esc(venue) + (venue ? " · " : "") + dist + '</div>' + (ev.category === "Resto" && ev.description ? '<div style="margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.8">' + esc(shortDesc(ev.description)) + '</div>' : '') + (isSocial(ev) ? '<div class="wz-i-soc" style="display:inline-block;margin:6px 0 0;padding:4px 10px;border-radius:999px;background:#E6F4F2;color:#13655F;font:800 12px inherit;font-family:inherit">🤝 Facile d’y aller seul(e)</div>' : '') + '<div class="wz-i-why">' + esc(x.label) + '</div>' + (big && whyText(x, price) ? '<div class="wz-i-why2" style="margin-top:6px;font-size:12.5px;font-weight:600;line-height:1.4;opacity:.85">Pourquoi cette idée : ' + esc(whyText(x, price)) + '</div>' : '') + (ev.lat && ev.lng ? '<span role="button" tabindex="0" class="wz-i-route" data-i="route" data-id="' + esc(ev.id) + '" style="display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#E85D3D;color:#fff;font:800 13px inherit;font-family:inherit;cursor:pointer">🚶 Itinéraire</span>' : "") + "</div></button>";
   }
-  function screenResult() {
-    var r = root(), lst = S.ranked.slice(S.offset, S.offset + 3);
-    var wl = (WHEN.filter(function (w) { return w[0] === S.when; })[0] || [0, ""])[1].toLowerCase();
-    if (!lst.length) {
-      var nextW = { now: ["tonight", "Voir ce soir"], tonight: ["tomorrow", "Voir demain"], tomorrow: ["weekend", "Voir ce week-end"] }[S.when];
-      r.innerHTML = head(3) + '<div class="wz-i-k">Aucune sortie pour ce moment</div><h1>' + (S.offset ? "Plus d’autres idées" : "Rien de prévu " + (S.when === "now" ? "maintenant" : S.when === "tonight" ? "ce soir" : S.when === "tomorrow" ? "demain" : "ce week-end")) + '</h1><div class="wz-i-sub">' + (nextW ? "Mais on peut regarder plus tard : il y a sûrement de quoi faire." : "Essaie d’autres envies ou une autre zone.") + '</div><div class="wz-i-col">' +
-        (nextW ? '<button type="button" class="wz-i-go" data-i="when2" data-v="' + nextW[0] + '">' + nextW[1] + "</button>" : "") +
-        '<button type="button" class="wz-i-alt" data-i="again">Changer mes envies</button></div>';
-      return;
-    }
-    r.innerHTML = head(3) + '<div class="wz-i-k">Tes idées · ' + esc(wl) + "</div><h1>" + (lst.length > 1 ? "On a trouvé " + lst.length + " sorties pour toi" : "On a trouvé une sortie pour toi") + "</h1>" +
-      lst.map(function (x, i) { return card(x, i === 0); }).join("") +
-      (S.ranked.length > S.offset + 3 ? '<button type="button" class="wz-i-alt" data-i="more">🔄 Voir 3 autres idées</button>' : "") +
-      '<button type="button" class="wz-i-alt ghost" data-i="again">Changer mes réponses</button>';
-    r.scrollTop = 0;
+  function tuile(x, big) {
+    var ev = x.ev, venue = ev.place ? String(ev.place).split(",")[0] : "", titre = ev.title;
+    try { titre = window.WzSelection.titre(ev) || titre; } catch (e) {}
+    var d = ev.distance <= 3 ? Math.max(2, Math.round(ev.distance * 12 / 5) * 5) + " min à pied" : ev.distance.toFixed(1).replace(".", ",") + " km", free = !ev.isPlace && typeof eventPriceType === "function" && eventPriceType(ev) === "free";
+    var lab = String(x.label || ""), verif = / · vérifie les horaires$/.test(lab); lab = lab.replace(/ · vérifie les horaires$/, "").replace(/ h 00$/, " h");
+    return '<button type="button" class="nv-aff id-c' + (big ? " id-big" : "") + (ev.mystery ? " id-mys" : "") + '" data-i="open" data-id="' + esc(ev.id) + '" data-src="' + esc(ev.source || "") + '"><span class="thumb">' + phHTML(ev) + '</span><span class="nv-top"><span class="nv-when">' + esc(lab) + "</span>" + (free && big ? '<span class="dist free">Gratuit</span>' : "") +
+      '</span><span class="info"><span class="cat">' + esc(catLabel(ev)) + (free && !big ? " · Gratuit" : "") + '</span><span class="title">' + esc(titre) + '</span><span class="nv-l"><span>' + esc(big ? [venue, d].filter(Boolean).join(" · ") : d) + "</span></span>" +
+      (verif ? '<span class="nv-k">Vérifie les horaires avant de partir</span>' : "") + "</span></button>";
   }
-  function go() { S.ranked = rank(); S.offset = 0; screenResult(); }
+  // ---- « un concert demain vers 20h » : la phrase est lue par nouveau/recherche.js, la réponse vient des vraies sorties ; tout se passe sur le téléphone ----
+  function jourDe(ev, j) {   // j : le jour où on irait (une expo ou une pièce qui dure des semaines a commencé avant)
+    var d = j === today() ? (window.__wzIsTonight(ev) ? "Ce soir" : "Aujourd’hui") : j === plus(1) ? "Demain" : new Date(j + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+    return d.charAt(0).toUpperCase() + d.slice(1) + (mins(ev.time) != null && ev.time !== "00:00" ? " · " + hh(ev.time).replace(/^0/, "") : "");
+  }
+  var LIEUX = [["resto", /\b(restos?|restaurants?|manger|diner|dejeuner|brunch(er)?|gouter|bistrots?)\b/g], ["bar", /\b(bars?|boire|verres?|cocktails?|apero)\b/g], ["musee", /\bmusees?\b/g]];
+  function repondre(txt) {
+    var R = window.WzRecherche, r = Object.assign({}, R.lire(txt)), lieu = null, pres = /\b(pres de|a cote de|autour de) (moi|chez moi)\b|\ba pied\b|\btout pres\b/.test(r.tape);
+    r.reste = r.reste.replace(/\b(pied|tout|cote|euros?|heures?|bonjour|salut|stp|svp|merci|bon|bonne|bien|sympa|peux|trouve[rz]?|propose[rz]?|voudrais|aimerais|connais|as|tu|ai|me|te|quand|comment|possible)\b/g, " ").replace(/\s+/g, " ").trim();
+    if (r.ville) r.reste = "";
+    if (/\b(rencontr\w+|connaissances?|(tout|toute) seule?|venir seule?)\b/.test(r.reste)) { r.social = true; r.reste = r.reste.replace(/\b(rencontr\w+|connaissances?|venir|seule?|toute?|monde|gens|nouvelles?|personnes?)\b/g, " ").replace(/\s+/g, " ").trim(); }
+    if (!r.types.length) LIEUX.forEach(function (L) { if (!lieu && r.reste.search(L[1]) >= 0) { lieu = L[0]; r.reste = r.reste.replace(L[1], " ").replace(/\s+/g, " ").trim(); } });
+    // « à Paris » alors qu'on regarde Lille : on demande avant de changer de ville, au lieu de répondre à côté
+    if (r.ville && new RegExp("\\b(a|au|aux|sur|vers) " + normT(r.ville.nom).replace(/^(le|la|les) /, "") + "\\b").test(normT(r.tape))) return { dit: "", l: [], ville: r.ville, ailleurs: true };
+    var s0 = S, n = nowMin(), t = today(), dit = R.dire(Object.assign({}, r, { reste: "" }));
+    S = { when: "today", want: ["any"], zone: pres ? "near" : "city", large: true };
+    try {
+      if (lieu && !r.reste) {
+        var soir = r.p === "wz-tonight" || r.moment === "soir" || r.heure && r.heure.a >= 1020;
+        S.want = [lieu]; S.when = r.p === "tomorrow" ? "tomorrow" : r.p && r.p !== "today" && r.p !== "wz-tonight" ? "weekend" : soir ? "tonight" : "now";
+        if (lieu === "musee" && S.when === "tonight") S.when = "tomorrow";
+        var lx = rank(); if (lx.length) return { dit: { resto: "Bonnes tables", bar: "Bars", musee: "Musées et monuments" }[lieu] + (dit ? " · " + dit.charAt(0).toLowerCase() + dit.slice(1) : ""), l: lx, lieux: true, ville: r.ville };
+      }
+      var tout = pool().filter(function (e) {
+        if (e.isPlace) return !JUNK_PLACE_RE.test(String(e.title || ""));
+        if (!e.date || (e.dateFin || e.dateEnd || e.date) < t || isClosed(e.title) || SKIP_RE.test(String(e.title || ""))) return false;
+        var m = mins(e.time); return !(e.date === t && m != null && e.time !== "00:00" && m < n - 30 && !/^(Expo|Marché|Brocante)/.test(e.category));
+      });
+      var cherche = function (o) {
+        var q = Object.assign({}, r, o), W = q.reste ? q.reste.split(" ") : [], vu = {}, c = q.heure ? (q.heure.b >= 1440 ? q.heure.a : q.heure.a <= 0 ? q.heure.b : (q.heure.a + q.heure.b) / 2) : null;
+        var debut = q.p === "tomorrow" ? plus(1) : q.p === "wz-weekend" ? weekendDates()[0] : /^range:/.test(q.p || "") ? q.p.slice(6, 16) : /^\d{4}-/.test(q.p || "") ? q.p : t; if (debut < t) debut = t;
+        return tout.filter(function (e) {
+          if (e.isPlace) { var th = " " + normT(e.title); return W.length && !q.p && !q.heure && !q.types.length && !q.gratuit && W.every(function (w) { return th.indexOf(" " + w) >= 0; }); }   // « louvre » : le lieu lui-même
+          if (!R.garde(e, q) || !matchesPeriod(e, q.p || null)) return false;
+          if (q.social && !isSocial(e)) return false;
+          if (!W.length) return true;
+          var h = " " + normT([e.title, e.place, e.category, e.description].join(" ")); return W.every(function (w) { return h.indexOf(" " + w) >= 0; });
+        }).map(function (e) {
+          var m = mins(e.time), ti = normT(e.title), le = e.date > debut ? e.date : debut, j = Math.round((new Date(le) - new Date(t)) / 864e5);
+          return { ev: e, label: e.isPlace ? "À visiter · vérifie les horaires" : jourDe(e, le), score: e.isPlace ? -200 + e.distance * 6 : j * 60 + (c != null && m != null ? Math.abs(m - c) / 2 : m == null || e.time === "00:00" ? 60 : 0) + e.distance * 6 - (e.photo && !e.photoGeneric && !e.photoVenue ? 40 : 0) - (W.length && W.every(function (w) { return (" " + ti).indexOf(" " + w) >= 0; }) ? 120 : 0) + (PRATIQUE_RE.test(e.title) || SLOW_RE.test(e.title) ? 120 : 0) + (STAGE_RE.test(e.title) ? 300 : 0) };
+        }).sort(function (a, b) { return a.score - b.score; }).filter(function (x) { var k = normT(x.ev.title); if (vu[k]) return false; vu[k] = 1; return true; });
+      };
+      // d'abord exactement ce qui est demandé ; sinon on élargit une chose à la fois, et on le dit
+      var E = [[{}, ""]], precis = r.social || r.types.length || r.gratuit || r.reste;
+      if (r.heure) E.push([{ heure: null }, "Pas à cette heure‑là, mais j’ai ça"]);
+      if (r.moment) E.push([{ heure: null, moment: "" }, "Pas à ce moment-là, mais j’ai ça"]);
+      if (r.social) E.push([{ social: false }, "Rien de spécial pour rencontrer du monde, mais j’ai ça"], [{ social: false, types: [] }, "Rien de spécial pour rencontrer du monde, mais j’ai ça"]);
+      if (r.p && precis) { if (r.heure) E.push([{ p: null, nye: false }, "Pas ce jour-là, mais j’ai ça"]); E.push([{ p: null, nye: false, heure: null, moment: "" }, "Pas ce jour-là, mais j’ai ça"]); }
+      if (r.reste && r.compris) E.push([{ reste: "" }, "Rien pour « " + r.mots + " », mais j’ai ça"], [{ reste: "", heure: null, moment: "" }, "Rien pour « " + r.mots + " », mais j’ai ça"]);
+      for (var i = 0; i < E.length; i++) { var l = cherche(E[i][0]); if (l.length) return { dit: E[i][1] && !(r.social && !R.dire(r)) ? "Tu cherchais : " + R.dire(r).replace(/^./, function (x) { return x.toLowerCase(); }) : R.dire(r), titre: E[i][1], l: l, ville: r.ville }; }
+      return { dit: "", l: [], ville: r.ville };
+    } finally { S = s0; }
+  }
+  function screenReponse() {
+    var r = root(), lst = S.ranked.slice(S.offset, S.offset + 3), n = S.ranked.length, reste = n - S.offset - 3, rep = S.rep || {}; S.ecran = "res";
+    var h = head() + '<button type="button" class="id-b" data-i="again">← Toutes les envies</button>' + champ();
+    var v = rep.ville ? '<button type="button" class="wz-i-alt" data-i="qville" data-v="' + esc(rep.ville.cle) + '">' + (rep.ailleurs ? "Oui, chercher " : "Chercher ") + esc(aVille(rep.ville.nom)) + "</button>" : "";
+    if (!lst.length) {
+      if (rep.ailleurs) v = v.replace("wz-i-alt", "wz-i-go");
+      h += "<h1>" + (rep.ailleurs ? "Tu cherches " + esc(aVille(rep.ville.nom)) + " ?" : rep.attend ? "Je cherche…" : "Je n’ai pas trouvé") + '</h1><div class="wz-i-sub">' + (rep.attend ? "Les sorties arrivent, encore un instant." : rep.ailleurs ? "Le site passera sur cette ville. Tu pourras revenir quand tu veux." : v ? "Je regarde seulement dans ta ville." : "Dis-moi un type de sortie, un jour, une heure. Par exemple :") + '</div><div class="wz-i-col">' + v +
+        (rep.attend || v ? "" : ["Concert ce soir", "Expo demain après-midi", "Gratuit ce week-end"].map(function (x) { return '<button type="button" class="wz-i-alt" data-i="qex">' + x + "</button>"; }).join("")) + "</div>";
+      r.innerHTML = h; r.scrollTop = 0; return;
+    }
+    h += "<h1>" + esc(rep.titre || (n > 1 ? "J’ai trouvé " + n + (rep.lieux ? " idées" : " sorties") : "J’ai trouvé ça")) + "</h1>" + (rep.dit ? '<div class="wz-i-sub">' + esc(rep.dit) + "</div>" : "") + (v ? '<div class="id-a">' + v + "</div>" : "") + blocs(lst, reste);
+    r.innerHTML = h; r.scrollTop = 0; formes(r);
+  }
+  function aVille(n) { return /^Le /.test(n) ? "au " + n.slice(3) : /^Les /.test(n) ? "aux " + n.slice(4) : "à " + n; }
+  var essai = 0, enRoute = false;   // enRoute : les sorties d'une nouvelle ville n'ont pas encore commencé à arriver
+  function demander(q) {
+    q = String(q || "").trim(); if (!q || !window.WzRecherche) return;
+    var x = repondre(q), moi = ++essai; if (q !== S.q) S.debut = Date.now();
+    // sorties encore en route : on attend avant de répondre « pas ce jour-là » (8 s au plus), et on complète la réponse ensuite
+    var att = (window.__wzDataLoading || enRoute) && !x.ailleurs, pret = !att || x.l.length && !x.titre || Date.now() - S.debut > 8000;
+    S.q = q; S.mood = null; S.want = []; S.rep = pret ? x : { l: [], attend: true }; S.ranked = pret ? x.l : []; S.offset = 0; screenReponse();
+    if (att && Date.now() - S.debut < 20000) (function encore() { setTimeout(function () {
+      var r = document.getElementById("wz-idea"); if (moi !== essai || !r || S.q !== q || S.offset || r.scrollTop > 40 || r.querySelector("#wz-i-map") || (document.activeElement && document.activeElement.id === "id-q")) return;
+      if ((window.__wzDataLoading || enRoute) && pret) return encore(); demander(q);
+    }, 500); })();
+  }
+  document.addEventListener("submit", function (e) { var f = e.target.closest && e.target.closest(".id-q"); if (!f) return; e.preventDefault(); var i = f.querySelector("input"); if (!i.value.trim()) return i.focus(); i.blur(); track("idea_question"); demander(i.value); }, true);
+  // la première idée en grand, les deux suivantes côte à côte
+  function blocs(lst, reste) {
+    var x = lst[0], pq = whyText(x, "");
+    return tuile(x, true) +
+      (pq || x.ev.category === "Resto" && x.ev.description ? '<p class="id-pq">' + esc(pq || shortDesc(x.ev.description)) + "</p>" : "") + (isSocial(x.ev) ? '<p class="id-pq">🤝 Facile d’y aller seul(e).</p>' : "") +
+      '<div class="id-a">' + (x.ev.lat && x.ev.lng ? '<button type="button" class="wz-i-alt" data-i="route" data-id="' + esc(x.ev.id) + '">🧭 Y aller</button>' : "") + (x.ev.isPlace ? "" : '<button type="button" class="wz-i-alt" data-i="ishare" data-id="' + esc(x.ev.id) + '">Envoyer à un ami</button>') + "</div>" +
+      (lst.length > 1 ? '<div class="id-2' + (lst.length < 3 ? " id-1" : "") + '">' + lst.slice(1).map(function (y) { return tuile(y, false); }).join("") + "</div>" : "") +
+      (reste > 0 ? '<button type="button" class="wz-i-go" data-i="more">' + (reste > 1 ? "Voir " + Math.min(3, reste) + " autres idées" : "Voir une autre idée") + "</button>" : S.offset ? '<button type="button" class="wz-i-go" data-i="debut">Revoir les premières idées</button>' : "");
+  }
+  function formes(r) {
+    [].forEach.call(r.querySelectorAll(".id-c .thumb > img"), function (im) {
+      var f = function () { if (window.__nvForme) window.__nvForme(im, im.closest(".id-c")); };
+      if (im.complete) f(); else im.addEventListener("load", f);
+    });
+  }
+  function screenResult() {
+    if (S.q) return screenReponse();
+    var r = root(); S.ecran = "res";
+    var lst = S.ranked.slice(S.offset, S.offset + 3), m = mood(S.mood), quoi = m ? " " + m[4] : "", reste = S.ranked.length - S.offset - 3;
+    var h = head() + '<button type="button" class="id-b" data-i="again">← Changer d’envie</button>';
+    if (!lst.length) {
+      // jamais de cul-de-sac : seulement les autres moments où il y a vraiment quelque chose
+      var ailleurs = WHEN.map(function (w) { return [w[0], w[1], w[0] === S.when ? 0 : idees(w[0], S.want).length]; }).filter(function (w) { return w[2]; });
+      h += "<h1>" + (window.__wzDataLoading ? "Les sorties arrivent…" : "Rien " + (quoi ? quoi.trim() + " " : S.want[0] === "any" ? "" : "pour ce choix ") + MOMENT[S.when]) + "</h1>" + seg() + '<div class="wz-i-sub">' + (window.__wzDataLoading ? "Encore un instant." : ailleurs.length ? "Mais il y a de quoi faire à un autre moment :" : S.zone === "near" ? "Regarde un peu plus loin, ou change d’envie." : "Essaie une autre envie : on ne te propose que ce qui existe vraiment.") + '</div><div class="wz-i-col">' +
+        (window.__wzDataLoading ? "" : ailleurs.map(function (w, i) { return '<button type="button" class="' + (i ? "wz-i-alt" : "wz-i-go") + '" data-i="when" data-v="' + w[0] + '">' + w[1] + " · " + nIdees(w[2]) + "</button>"; }).join("") + (S.zone === "near" ? '<button type="button" class="wz-i-alt" data-i="zone" data-v="city">Chercher dans toute la ville</button>' : "")) + "</div>";
+      // rien pour cette envie ne veut pas dire rien du tout : on montre ce qu'il y a d'autre au même moment
+      var autres = window.__wzDataLoading || S.want[0] === "any" ? [] : idees(S.when, ["any"]).slice(0, 4);
+      if (autres.length) h += '<div class="wz-i-lab id-au">Sinon, ' + MOMENT[S.when] + '</div><div class="id-2' + (autres.length < 2 ? " id-1" : "") + '">' + autres.slice(0, autres.length === 3 ? 2 : 4).map(function (y) { return tuile(y, false); }).join("") + "</div>";
+      r.innerHTML = h; formes(r); if (window.__wzDataLoading) attendre(); return;
+    }
+    // peu de choix pour cette envie : on complète avec d'autres sorties du même moment, dites comme telles
+    var plusL = [];
+    if (S.ranked.length < 3 && S.want[0] !== "any") { var pris = S.ranked.map(function (x) { return x.ev.id; }); plusL = idees(S.when, ["any"]).filter(function (x) { return pris.indexOf(x.ev.id) < 0; }).slice(0, 2); }
+    h += "<h1>" + (lst.length > 1 ? lst.length + " idées" : "Une idée") + quoi + "</h1>" + seg() + blocs(lst, reste) +
+      (plusL.length ? '<div class="wz-i-lab">Et aussi ' + MOMENT[S.when] + '</div><div class="id-2' + (plusL.length < 2 ? " id-1" : "") + '">' + plusL.map(function (y) { return tuile(y, false); }).join("") + "</div>" : "");
+    r.innerHTML = h; r.scrollTop = 0; formes(r);
+  }
+  // écran ouvert avant l'arrivée des sorties : on réessaie tout seul
+  function attendre() { setTimeout(function () { if (document.getElementById("wz-idea") && S.ecran === "res" && !S.ranked.length) go(); }, 700); }
+  function go() { S.ranked = idees(S.when, S.want); S.offset = 0; screenResult(); }
+
+  // retour depuis une fiche : on retrouve ses idées, à la même place (sauf si on est parti ailleurs par la barre du bas)
+  var suite = null;
+  function garder() { var r = document.getElementById("wz-idea"); suite = r && S.ecran === "res" ? { s: S, y: r.scrollTop } : null; }
+  document.addEventListener("click", function (e) { if (suite && e.isTrusted && e.target.closest && e.target.closest("#wz-nav, .bottomnav, #nv-head")) suite = null; }, true);
+  function guetter() {
+    var d = document.getElementById("view-detail"); if (!d) return;
+    new MutationObserver(function () {
+      if (!suite || !d.classList.contains("hidden")) return;
+      var x = suite, a = document.getElementById("view-discover"); suite = null;
+      if (!a || a.classList.contains("hidden")) return;
+      S = x.s; document.body.classList.add("wz-idea-open"); screenResult(); root().scrollTop = x.y;
+    }).observe(d, { attributes: true, attributeFilter: ["class"] });
+  }
+  guetter();
 
   // ---- itinéraire à pied, affiché dans le site (carte Leaflet + tracé) ----
   var rmap = null;
@@ -487,7 +665,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var ev = findEv(id), r = root();
     if (!ev || !ev.lat || !ev.lng) return screenResult();
     killMap();
-    r.innerHTML = head(3) + '<div class="wz-i-k">Itinéraire à pied</div><h1 style="font-size:22px">' + esc(ev.title) + '</h1>' +
+    r.innerHTML = head() + '<div class="wz-i-k">Itinéraire à pied</div><h1 style="font-size:22px">' + esc(ev.title) + '</h1>' +
       '<div id="wz-i-map" style="height:300px;border-radius:18px;overflow:hidden;background:#EEF0F4;margin:8px 0 10px"></div>' +
       '<div id="wz-i-rinfo" class="wz-i-sub" style="font-weight:700">Calcul du trajet…</div>' + (ev.credit || ev.category === "Resto" ? '<div class="wz-i-sub" style="font-size:12px;opacity:.6">' + (ev.credit ? esc(ev.credit) + ' · ' : '') + 'vérifie les horaires avant de partir</div>' : '') +
       '<button type="button" class="wz-i-alt ghost" data-i="back">← Retour aux idées</button>';
@@ -724,7 +902,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   // repère « on y rencontre du monde » : soirées dansantes, quiz, jeux, conversation, impro… (aucun profil, aucun message : juste une indication)
   var SOCIAL_RE = /(after.?work|\bquiz+\b|blind.?test|\bbal\b|soir[ée]es? jeux|jeux de soci[ée]t[ée]|karaok[ée]|open.?mic|sc[eè]ne ouverte|jam session|\bap[ée]ro\b|caf[ée] (philo|langue|d[ée]bat|rencontre)|conversation|tandem|salsa|bachata|kizomba|tango|lindy|rock.?n.?roll|randonn[ée]e|run club|tournoi|impro\b)/i;
-  var SOCIAL_EXC_RE = /(c[ée]libataires?|speed.?dating|enfants?|minots?|kids?|b[ée]b[ée]|seniors?|s[ée]ance|stage|formation|r[ée]union|assembl|complet)/i;
+  var SOCIAL_EXC_RE = /(\bvisites?\b|exposition|conf[ée]rence|c[ée]libataires?|speed.?dating|enfants?|minots?|kids?|b[ée]b[ée]|seniors?|s[ée]ance|stage|formation|r[ée]union|assembl|complet)/i;
   var SOCIAL2_RE = /(march[ée]s? de nuit|night.?market|nocturne (du|de|des) march|guinguette|soir[ée]e (dansante|[ée]tudiante|latino|afro|disco|r[ée]tro)|dancehall|afrobeat|zouk)/i;
   var BARVENUE_RE = /(\bbar\b|\bpub\b|brasserie|guinguette|taverne|caf[ée]-concert|rooftop)/i;
   var SALLE_RE = /(caf[ée] de la danse|caf[ée] de la gare|caf[ée]-th[ée][âa]tre)/i;
@@ -852,10 +1030,15 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
 
   function openIdea() {
     try { var av = document.getElementById("arrival-screen-overlay"); if (av) av.remove(); } catch (e) {}
-    var h = new Date().getHours();
-    S = { when: h >= 18 ? "tonight" : "now", want: [], zone: "city", offset: 0, ranked: [] };
+    var h = new Date().getHours(), order = h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["now", "tonight", "tomorrow", "weekend"], i = 0;
+    suite = null; surpriseCss(); restosLoad(); wxPrefetch();
+    S = { when: order[0], want: ["any"], zone: "city", offset: 0, ranked: [] };
+    // on part du premier moment où il y a vraiment le choix
+    if (!window.__wzDataLoading) { try { while (i < order.length - 1 && idees(order[i], ["any"]).length < 3) i++; if (idees(order[i], ["any"]).length) S.when = order[i]; } catch (e) {} }
+    S.want = [];
     try { showView("discover"); } catch (e) {}
-    document.body.classList.add("wz-idea-open"); screenAsk();
+    document.body.classList.add("wz-idea-open"); screenAsk(); root().scrollTop = 0;
+    restosLoad().then(function () { if (document.getElementById("wz-idea") && S.ecran === "ask") compter(); });
   }
   document.addEventListener("click", function (e) {
     var t = e.target.closest("#sc-surprise, #nav-idea");
@@ -870,12 +1053,21 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (a === "dfar") { track("surprise_dinner_far"); S.dMax = 30; S.dOff = 0; return screenDinner(); }
     if (a === "dback") { S.fromDinner = false; return screenSurprise(); }
     if (a === "droute") { track("surprise_dinner_go"); S.fromDinner = true; e.preventDefault(); return screenRoute(b.dataset.id); }
-    if (a === "when") { S.when = v; return screenAsk(); }
-    if (a === "when2") { S.when = v; return go(); }
-    if (a === "zone") { S.zone = v; return screenAsk(); }
+    if (a === "when") { S.when = v; return S.ecran === "res" ? go() : screenAsk(); }
+    if (a === "zone") { S.zone = v; return S.ecran === "res" ? go() : screenAsk(); }
+    if (a === "mood") { track("idea_mood", { mood: v }); S.q = ""; S.mood = v; S.want = v === "any" ? ["any"] : mood(v)[3].slice(); return go(); }
+    if (a === "precis") { S.precis = !S.precis; if (S.mood) { S.mood = null; S.want = []; } return screenAsk(); }
+    if (a === "qex") return demander(b.textContent);
+    if (a === "qville") {
+      var sq = S.rep.ville.sans || "sorties"; state.city = v; state.userPos = null; state.selectedArrondissement = null; state.selectedPeriod = null; enRoute = !!window.__wzEnsureData; try { renderDiscover(); } catch (x) {}
+      if (window.__wzEnsureData) Promise.resolve(window.__wzEnsureData()).then(function () { enRoute = false; try { renderDiscover(); } catch (x) {} if (S.q === sq && document.getElementById("wz-idea")) demander(sq); }).catch(function () { enRoute = false; });
+      return demander(sq);
+    }
+    if (a === "ishare") return shareEv(b.dataset.id);
+    if (a === "debut") { S.offset = 0; return screenResult(); }
     if (a === "want") {
-      if (v === "any") S.want = S.want.indexOf("any") !== -1 ? [] : ["any"];
-      else { S.want = S.want.filter(function (x) { return x !== "any"; }); var i = S.want.indexOf(v); if (i === -1) S.want.push(v); else S.want.splice(i, 1); }
+      if (S.mood) { S.mood = null; S.want = []; }
+      S.want = S.want.filter(function (x) { return x !== "any"; }); var i = S.want.indexOf(v); if (i === -1) S.want.push(v); else S.want.splice(i, 1);
       return screenAsk();
     }
     if (a === "tab") {
@@ -908,10 +1100,10 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (a === "snext") { track("surprise_next"); try { memMark(S.ranked[S.offset] && S.ranked[S.offset].ev, "skip"); } catch (x) {} S.offset = S.ranked.length ? (S.offset + 1) % S.ranked.length : 0; return screenSurprise(); }
     if (a === "sshare") { track("surprise_share"); return shareEv(b.dataset.id); }
     if (a === "full") { killMap(); return openIdea(); }
-    if (a === "go") return go();
+    if (a === "go") { S.q = ""; return go(); }
     if (a === "more") { S.offset += 3; return screenResult(); }
-    if (a === "again") return screenAsk();
-    if (a === "open") { var id = b.dataset.id; if (barById(id)) { track("surprise_bar"); return screenRoute(id); } if (isRestoId(id)) { track("surprise_resto"); return screenRoute(id); } if (root().querySelector(".wz-s-btns")) track("surprise_go"); close(); try { openDetail(id); } catch (x) {} }
+    if (a === "again") { if (S.q) { S.q = ""; S.rep = null; S.want = []; } screenAsk(); root().scrollTop = 0; return; }
+    if (a === "open") { var id = b.dataset.id; if (barById(id)) { track("surprise_bar"); return screenRoute(id); } if (isRestoId(id)) { track("surprise_resto"); return screenRoute(id); } if (root().querySelector(".wz-s-btns")) track("surprise_go"); garder(); close(); try { openDetail(id); } catch (x) {} }
   }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   window.__wzIdeaOpen = openIdea; window.__wzSurpriseOpen = openSurprise; surpriseCss(); setTimeout(function () { wxPrefetch(); restosLoad(); }, 4000);

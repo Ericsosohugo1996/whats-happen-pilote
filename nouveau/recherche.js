@@ -1,4 +1,4 @@
-// Whazup — la recherche comprend les phrases de tous les jours : « concert demain », « gratuit ce week-end », « avec les enfants samedi »…
+// Whazup — la recherche comprend les phrases de tous les jours : « concert demain », « gratuit ce week-end », « vers 20h », « avec les enfants samedi »…
 // Lu par free-search.js (filtre) et nouveau.js (date, phrase sous la case). Tout se passe sur le téléphone : rien n'est envoyé ni enregistré.
 // - les mots de date deviennent la date choisie ; les types, « gratuit », « enfants », « soir » deviennent des filtres ;
 // - les autres mots (artiste, lieu, titre) sont cherchés comme avant ;
@@ -94,6 +94,34 @@
     function date(j, mo, an) { if (mo < 1 || mo > 12 || j < 1 || j > new Date(Date.UTC(2028, mo, 0)).getUTCDate()) return null; var d = an ? an + "-" + p2(mo) + "-" + p2(j) : annee(mo, j); return new Date(d + "T12:00:00Z").toISOString().slice(0, 10) === d ? d : null; }
   }
 
+  // heure : « à 20h », « vers 21h30 », « après 19h », « avant 18h », « entre 18h et 20h », « à midi », « dans 2 heures » -> r.heure = { a, b } en minutes
+  function heure(q, r) {
+    var H = "(\\d{1,2}) ?(?:h(?:eures?)?|:) ?(\\d{2})?(?![a-z0-9])", m;
+    function mn(h, mi) { h = +h; mi = +(mi || 0); return h > 24 || mi > 59 ? null : h * 60 + mi; }
+    function soir(x) { return x != null && x < 720 && (r.moment === "soir" || r.p === "wz-tonight") ? x + 720 : x; }   // « demain soir à 8h » = 20 h
+    function dit(x) { return x === 720 ? "midi" : x === 1440 ? "minuit" : Math.floor(x / 60) % 24 + " h" + (x % 60 ? " " + p2(x % 60) : ""); }
+    function pose(a, b, d) { r.heure = { a: a, b: b, d: d }; q = q.slice(0, m.index) + " " + q.slice(m.index + m[0].length); }
+    var x, y;
+    if (!/apres[- ]midi/.test(q)) q = q.replace(/\bmidi\b/, "12h");
+    q = q.replace(/\bminuit\b/, "24h");
+    if ((m = new RegExp("\\bdans (une|un|\\d{1,2}) ?h(?:eures?)?\\b").exec(q))) { var n = new Date(); try { n = new Date(n.toLocaleString("en-US", { timeZone: "Europe/Paris" })); } catch (e) {} x = n.getHours() * 60 + n.getMinutes() + (+m[1] || 1) * 60; if (x < 1440) { if (!r.p) r.p = "today"; pose(x - 30, x + 60, "vers " + dit(Math.round(x / 30) * 30)); } return q; }
+    if ((m = new RegExp("\\b(?:entre|de) (\\d{1,2}) ?(?:h(?:eures?)?|:)? ?(\\d{2})? (?:et|a) " + H).exec(q))) { x = soir(mn(m[1], m[2])); y = soir(mn(m[3], m[4])); if (x != null && y != null && x < y) { pose(x, y, "entre " + dit(x) + " et " + dit(y)); return q; } }
+    if ((m = new RegExp("\\b(a partir de|des|apres|avant|jusqu'?a|vers|autour de|a|pour)? ?(?:les )?" + H).exec(q)) || (m = /\b(vers|apres|avant|a partir de) (\d{1,2})()(?! ?(ans?|euros?|e|km|min|minutes?|jours?)\b)(?![\d€\/])\b/.exec(q))) {
+      x = soir(mn(m[2], m[3])); if (x == null || !m[1] && /^ ?(de|du|des|non)\b/.test(q.slice(m.index + m[0].length))) return q;   // « 24h du Mans », « 2h de marche » : pas une heure
+      var k = m[1] || "a";
+      if (/partir|des|apres/.test(k)) pose(x, 1440, "à partir de " + dit(x)); else if (/avant|jusqu/.test(k)) pose(0, x, "avant " + dit(x));
+      else if (/vers|autour/.test(k)) pose(x - 60, x + 90, "vers " + dit(x)); else pose(x - 30, x + 60, "à " + dit(x));
+    }
+    return q;
+  }
+  function min(t) { var m = /^(\d{1,2})[:h](\d{2})/.exec(String(t || "")); return m && t !== "00:00" ? +m[1] * 60 + +m[2] : null; }
+  function aLHeure(e, h) {
+    var d = min(e.horaires && e.horaires.debut || e.time), f = min(e.horaires && e.horaires.fin); if (d == null) return false;
+    if (d >= h.a && d <= h.b) return true;
+    // déjà ouvert à cette heure-là : expo, marché, brocante
+    return /^(Expo|Exposition|Marché|Marché de Noël|Brocante)$/.test(e.category) && d < h.a && h.a + 30 < (f != null ? f : Math.min(d + 240, 1080));
+  }
+
   // une autre ville dans la phrase : proposée par un bouton, jamais changée toute seule (« Nice », « Tours » sont aussi des mots)
   function ville(q, r) {
     var C; try { C = CITIES; } catch (e) { return q; }
@@ -110,14 +138,15 @@
   function lire(txt) {
     var v = "", n = !!window.__wzDataLoading; try { v = state.city; } catch (e) {}
     if (memo.q === txt && memo.v === v && memo.n === n && memo.j === today()) return memo.r;
-    var r = { p: null, moment: "", nye: false, types: [], gratuit: false, ville: null }, q = corrige(fold(txt).replace(/\s+/g, " ").trim()); r.tape = q;
+    var r = { p: null, moment: "", nye: false, heure: null, types: [], gratuit: false, ville: null }, q = corrige(fold(txt).replace(/\s+/g, " ").trim()); r.tape = q;
     q = quand(q, r);
+    q = heure(q, r);
     q = q.replace(/\b(gratuite?s?|gratos|free)\b/g, function () { r.gratuit = true; return " "; });
     TYPES.forEach(function (T) { if (T[0].test(q)) { r.types.push(T); q = q.replace(new RegExp(T[0].source, "g"), " "); } });
     q = ville(q, r);
     r.reste = q.split(/[^a-z0-9]+/).filter(function (w) { return w && !VIDES.test(w); }).join(" ");
     var W = r.reste.split(" "); r.mots = txt.split(/[\s,;:!?]+/).filter(function (w) { return fold(w).split(/[^a-z0-9]+/).some(function (x) { return x && W.indexOf(x) >= 0; }); }).join(" ") || r.reste;   // tels que tapés, avec les accents
-    r.compris = !!(r.p || r.moment || r.types.length || r.gratuit);
+    r.compris = !!(r.p || r.moment || r.heure || r.types.length || r.gratuit);
     r.vide = !r.compris && !r.reste;     // que des petits mots (« quoi faire ») : tout montrer
     r.entier = fold(txt).trim();
     memo = { q: txt, j: today(), v: v, n: n, r: r };
@@ -131,6 +160,7 @@
     if (r.entier.length > 3 && c.t.indexOf(r.entier) >= 0) return true;
     if (r.gratuit) { try { if (eventPriceType(e) !== "free") return false; } catch (x) {} }
     if (r.moment && !e.isPlace) { var h = e.time || ""; if (!h || h === "00:00") return false; if (r.moment === "soir" ? h < "17:00" && h > "04:00" : r.moment === "matin" ? h >= "12:00" || h < "05:00" : h < "12:00" || h >= "18:00") return false; }
+    if (r.heure && !e.isPlace && !aLHeure(e, r.heure)) return false;
     if (r.nye && !(e.category === "Soirée" || /nouvel an|jour de l.an|reveillon|sylvestre|new year|\bnye\b|2027|31 dec/.test(c.t))) return false;
     // plusieurs types : « brocante marché » = l'un ou l'autre ; « spectacle enfants » = les deux
     var fam = r.types.filter(function (T) { return T[1] === "Avec les enfants"; }), aut = r.types.filter(function (T) { return T[1] !== "Avec les enfants"; });
@@ -145,6 +175,7 @@
     else if (r.mois) d = "en " + r.mois;
     else if (r.p) d = { today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[r.p] || (/^range/.test(r.p) ? "du " + court(r.p.slice(6, 16)) + " au " + court(r.p.slice(17)) : new Date(r.p + "T12:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).replace(/ 1 /, " 1er "));
     if (d) l.push(d + (r.moment ? (r.p === "tomorrow" ? " " : r.moment === "après-midi" ? ", l’" : ", le ") + r.moment : ""));
+    if (r.heure) l.push(r.heure.d);
     if (r.gratuit) l.push("gratuit");
     if (r.reste) l.push("« " + r.mots + " »");
     var s = l.join(" · "); return s.charAt(0).toUpperCase() + s.slice(1);
