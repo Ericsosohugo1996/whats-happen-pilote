@@ -147,7 +147,7 @@
     veil = document.createElement("div"); veil.id = "wz-veil-mascot"; veil.className = "m3"; veil.setAttribute("aria-hidden", "true"); veil.style.cssText = "z-index:199;transition:opacity .35s"; document.body.appendChild(veil);
     (function chk() {
       if (!veil) return;
-      if (!root.classList.contains("wz-boot") || Date.now() - born > 7500) { var gone = veil; gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
+      if (!root.classList.contains("wz-boot") || Date.now() - born > 12500) { var gone = veil; gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
       setTimeout(chk, 100);
     })();
   }
@@ -165,5 +165,5 @@
   }
   window.__m3Start = function () { [].slice.call(nw.children).forEach(function (c) { if (c !== burst) c.remove(); }); done = false; start(); };
   Promise.all(names.map(function (n) { var i = new Image(); i.src = file(n); return i.decode ? i.decode() : new Promise(function (r, x) { i.onload = r; i.onerror = x; }); })).then(start, flat);
-  if (!manual) setTimeout(flat, 1400);
+  if (!manual) setTimeout(flat, 4500);
 })();

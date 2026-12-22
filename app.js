@@ -8606,8 +8606,10 @@ function exploreRowHTML(ev, walkMin, isFirst, badgeHtml){
   );
 }
 function toggleCategoryFilter(cat){
-  if (state.selectedCategories.has(cat)) state.selectedCategories.delete(cat);
-  else state.selectedCategories.add(cat);
+  // une seule catégorie à la fois : cliquer sur « Expo » remplace « Musique » ; recliquer sur la même la retire
+  const only = state.selectedCategories.size === 1 && state.selectedCategories.has(cat);
+  state.selectedCategories.clear();
+  if (!only) state.selectedCategories.add(cat);
   renderCategoryChips();
   renderDiscover();
 }

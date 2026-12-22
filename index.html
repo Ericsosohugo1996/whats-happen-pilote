@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <title>Whazup — Les sorties près de chez toi, partout en France</title>
 <!-- images du bonhomme d'ouverture, demandées tôt pour être prêtes à temps (nouveau/ouverture-3d.js) -->
-<script>(function(){var n=new Date()<new Date(2027,0,1);window.__m3img=[n?"body-noel":"body","eye","pupil","wink","mouth"].concat(n?["hat","pom"]:[]).map(function(f){var i=new Image();i.src="/nouveau/bonhomme/"+f+".webp";return i})})()</script>
+<script>(function(){var n=new Date()<new Date(2027,0,1);window.__m3img=[n?"body-noel":"body","eye","pupil","wink","mouth"].concat(n?["hat","pom"]:[]).map(function(f){var i=new Image();i.fetchPriority="high";i.src="/nouveau/bonhomme/"+f+".webp";return i})})()</script>
 <meta name="description" content="Concerts, expos, spectacles, marchés, soirées… Trouve ce qui se passe ce soir, demain ou ce week-end près de toi. Si j’avais su, j’y serais allé.">
 <link rel="canonical" href="https://whazup.fr/">
 <!-- Open Graph / réseaux sociaux (aperçu affiché quand le lien whazup.fr est partagé) -->
@@ -43,6 +43,8 @@
 <style id="wz-veil-css">html.wz-boot #view-discover,html.wz-boot .topbar,html.wz-boot .bottomnav,html.wz-boot #wz-nav,html.wz-boot #unified-explore-btn{visibility:hidden !important}
 /* déc. 2026 : tant que le petit écran du début (ancien logo) est affiché, le fond de la page est lui aussi bleu nuit. Sur iPhone, Safari peut ne dessiner un court instant que ce fond (en attendant une feuille de style) : il était clair, d'où un flash blanc juste avant la mascotte. */
 html:has(> body > #splash-screen > .splash-logo),html:has(> body > #splash-screen > .splash-logo) body{background:#050e22 !important}
+/* l'ancien bonhomme plat reste caché : il s'animait avant celui en 3D, on croyait voir l'ouverture deux fois */
+#splash-screen>.splash-logo{display:none !important}
 html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;text-align:center;z-index:1;font:600 34px/1 Fraunces,Georgia,serif;color:#E85D3D;opacity:.75;pointer-events:none}</style>
 <script id="wz-veil-js">
 /* Voile de démarrage : l'accueil reste invisible tant que son habillage n'est pas prêt (évite de voir défiler plusieurs versions). Filet : 5,5 s maximum.
@@ -109,6 +111,8 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     </svg>
         <div class="splash-confetti-burst" id="splashConfettiBurst"></div>
  </div>
+<!-- juste après l'écran d'ouverture : le bonhomme en 3D démarre tout de suite, sans attendre la fin de la page -->
+<script src="nouveau/ouverture-3d.js"></script>
 
         <div id="brand-intro-screen" class="brand-intro-screen hidden">
     <div class="brand-intro-photo" id="brand-intro-photo"></div>
@@ -678,7 +682,6 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
  <script defer src="bonnes-adresses-home.js"></script>
 <script defer src="creer-evenement.js"></script>  
 <script defer src="decouvrir.js"></script>
-<script src="nouveau/ouverture-3d.js"></script>       
 <script defer src="noel.js"></script>
 <script defer src="nouvel-an.js"></script>
 <script defer src="nouveau/nouveau.js"></script>
