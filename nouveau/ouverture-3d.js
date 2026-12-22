@@ -1,4 +1,4 @@
-// ouverture-3d.js — écran d'ouverture de l'aperçu /nouveau/ : le bonhomme en volume, avec son clin d'œil.
+// ouverture-3d.js — écran d'ouverture du site : le bonhomme en volume, avec son clin d'œil.
 // Le bonhomme est fait de quelques images rendues en 3D (corps, yeux, bouche, bonnet, pompon). Quand il tourne la tête,
 // les yeux et la bouche glissent sur la courbure du visage : c'est ce qui donne le relief en mouvement.
 // Tout bouge avec transform et opacity, joués par la carte graphique : pas de saccade pendant le chargement du site.

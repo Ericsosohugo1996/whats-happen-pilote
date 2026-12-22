@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google" content="notranslate">
 <title>Whazup — Les sorties près de chez toi, partout en France</title>
+<!-- images du bonhomme d'ouverture, demandées tôt pour être prêtes à temps (nouveau/ouverture-3d.js) -->
+<script>(function(){var n=new Date()<new Date(2027,0,1);window.__m3img=[n?"body-noel":"body","eye","pupil","wink","mouth"].concat(n?["hat","pom"]:[]).map(function(f){var i=new Image();i.src="/nouveau/bonhomme/"+f+".webp";return i})})()</script>
 <meta name="description" content="Concerts, expos, spectacles, marchés, soirées… Trouve ce qui se passe ce soir, demain ou ce week-end près de toi. Si j’avais su, j’y serais allé.">
 <link rel="canonical" href="https://whazup.fr/">
 <!-- Open Graph / réseaux sociaux (aperçu affiché quand le lien whazup.fr est partagé) -->
@@ -27,15 +29,16 @@
 <link rel="icon" href="logo.svg">
 <link rel="apple-touch-icon" href="logo-192.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FBF6EE">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Whazup">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="nouveau/nouveau.css">
 <style id="wz-seo-links-css">#wz-seo-links,html body.wz-v2 #view-discover > #wz-seo-links{order:89}#wz-seo-links{text-align:center;font-size:12px;line-height:1.7;color:#9BA5C2;padding:18px 16px 4px}#wz-seo-links a{color:#9BA5C2;text-decoration:none}</style>
 <style id="wz-veil-css">html.wz-boot #view-discover,html.wz-boot .topbar,html.wz-boot .bottomnav,html.wz-boot #wz-nav,html.wz-boot #unified-explore-btn{visibility:hidden !important}
 /* déc. 2026 : tant que le petit écran du début (ancien logo) est affiché, le fond de la page est lui aussi bleu nuit. Sur iPhone, Safari peut ne dessiner un court instant que ce fond (en attendant une feuille de style) : il était clair, d'où un flash blanc juste avant la mascotte. */
@@ -74,7 +77,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
-<body>
+<body class="nv">
 <noscript>
   <main style="font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.5;color:#14213D">
     <h1>Whazup — Les sorties près de chez toi, partout en France</h1>
@@ -673,8 +676,9 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
  <script defer src="bonnes-adresses-home.js"></script>
 <script defer src="creer-evenement.js"></script>  
 <script defer src="decouvrir.js"></script>
-<script src="ouverture.js"></script>       
+<script src="nouveau/ouverture-3d.js"></script>       
 <script defer src="noel.js"></script>
 <script defer src="nouvel-an.js"></script>
+<script defer src="nouveau/nouveau.js"></script>
 </body>
 </html>
