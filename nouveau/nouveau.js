@@ -1,0 +1,346 @@
+// nouveau.js — refonte de l'accueil (aperçu caché /nouveau/). Chargé seulement par nouveau/index.html.
+// Principe : le moteur du site n'est pas réécrit. Ce script pose le nouveau décor et chaque bouton appuie sur le
+// bouton d'origine (masqué) : mêmes données, mêmes règles, mêmes mesures, mêmes nombres.
+// Rien n'est enregistré ici : pas de cookie, pas de stockage, pas d'appel réseau.
+(function () {
+  "use strict";
+  if (window.__nv) return; window.__nv = true;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var host = $("#view-discover"); if (!host) return;
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  var small = matchMedia("(max-width: 700px)");
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function press(sel) { var b = $(sel); if (b) b.click(); return !!b; }
+  function setText(el, t) { if (el && el.textContent !== t) el.textContent = t; }
+  function setHTML(el, h) { if (el && el.__h !== h) { el.__h = h; el.innerHTML = h; return true; } return false; }
+  function scrollToEl(el) { if (el) el.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); }
+
+  // les liens d'invitation construits depuis l'adresse de la page ne doivent pas révéler l'aperçu caché
+  function clean(t) { return typeof t === "string" ? t.replace(location.origin + "/nouveau/", location.origin + "/") : t; }
+  try {
+    if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { return sh(Object.assign({}, d, d && d.url ? { url: clean(d.url) } : {}, d && d.text ? { text: clean(d.text) } : {})); }; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { var wt = navigator.clipboard.writeText.bind(navigator.clipboard); navigator.clipboard.writeText = function (t) { return wt(clean(t)); }; }
+  } catch (e) {}
+
+  var P = {
+    pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    look: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    star: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    cup: '<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>',
+    bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>',
+    user: '<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>',
+    users: '<path d="M16 21a6 6 0 0 0-12 0"/><circle cx="10" cy="8" r="4"/><path d="M22 20a5 5 0 0 0-5-5"/><path d="M16 4a4 4 0 0 1 0 8"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
+    cal: '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/>'
+  };
+  function ic(n, s) { return '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + "</svg>"; }
+
+  // ---------- décor ----------
+  function el(tag, id, html, cls) { var e = document.createElement(tag); e.id = id; if (cls) e.className = cls; e.innerHTML = html; return e; }
+
+  var head = el("header", "nv-head",
+    '<div class="nv-bar"><button type="button" class="nv-logo" data-nv="top" aria-label="Whazup, haut de la page"><img src="logo.svg" width="30" height="30" alt=""><span>Whazup</span></button>' +
+    '<nav aria-label="Navigation principale"><button type="button" data-nv="explore">Explorer</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="carnet">Mon carnet</button><button type="button" data-nv="create">Créer un événement</button></nav>' +
+    '<span class="nv-sp"></span>' +
+    '<button type="button" class="nv-btn" data-nv="city" aria-label="Changer de ville">' + ic("pin", 16) + '<span class="nv-city">Ville</span></button>' +
+    '<button type="button" class="nv-btn nv-ic" data-nv="favs" aria-label="Mes favoris">' + ic("heart", 18) + '<span class="nv-badge" hidden></span></button>' +
+    '<button type="button" class="nv-btn nv-ic" data-nv="friends" aria-label="Mes amis">' + ic("users", 18) + "</button>" +
+    '<button type="button" class="nv-btn nv-ic" data-nv="account" aria-label="Mon compte">' + ic("user", 18) + "</button>" +
+    '<button type="button" class="nv-btn nv-ic nv-theme" data-nv="theme" aria-label="Thème sombre" aria-pressed="false">' + ic("moon", 18) + "</button></div>");
+  host.parentNode.insertBefore(head, host);
+
+  var SEG = [["today", "Aujourd'hui"], ["wz-tonight", "Ce soir"], ["tomorrow", "Demain"], ["wz-weekend", "Ce week-end"], ["cal", "Date"], ["", "Toutes les dates"]];
+  var hero = el("section", "nv-hero",
+    '<div class="nv-pill" aria-live="polite"><b>En direct</b><span class="nv-count">Chargement des sorties…</span></div>' +
+    "<h1>Si j’avais su,<br><span>j’y serais allé.</span></h1>" +
+    "<p class=\"nv-sub\">Marchés, concerts, expos, brocantes : toutes les sorties près de chez toi, au même endroit. Sans inscription pour parcourir.</p>" +
+    '<label class="nv-field">' + ic("look", 22) + '<span class="nv-sr">Rechercher une sortie</span><input id="nv-q" type="search" placeholder="Un lieu, un artiste, une envie…" autocomplete="off" enterkeyhint="search"><kbd></kbd></label>' +
+    '<div class="nv-seg" role="group" aria-label="Choisir un moment">' + SEG.map(function (s) { return '<button type="button" data-when="' + s[0] + '" aria-pressed="false"><span>' + s[1] + "</span><em></em></button>"; }).join("") + "</div>" +
+    '<div class="nv-row"><button type="button" class="nv-big nv-coral" data-nv="surprise" data-mag>' + ic("star") + 'Surprends-moi</button><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("plus") + "Crée ton événement</button></div>" +
+    '<button type="button" class="nv-mine" data-nv="mine" hidden></button>');
+
+  function qa(key, icon, col, t, s, tag) { return "<" + (tag || "button") + (tag === "a" ? ' href="adresses.html"' : ' type="button"') + ' class="nv-qa" data-nv="' + key + '"><span class="nv-qi" style="--c:' + col + '">' + ic(icon, 22) + "</span><b>" + t + "</b><small>" + s + "</small></" + (tag || "button") + ">"; }
+  var quick = el("section", "nv-quick",
+    '<div class="nv-qg">' + qa("cafe", "cup", "#C8381F", "Cafés &amp; tables sympas", "Où déjeuner, goûter ou dîner.", "a") +
+    '<div class="nv-qa nv-thu" hidden><span class="nv-qi" style="--c:#4B4CE0">' + ic("bell", 22) + "</span><b>Ton week-end, chaque jeudi</b><small></small><span class=\"nv-thu-a\"><button type=\"button\" data-nv=\"thu\">Activer</button><button type=\"button\" data-nv=\"thu-no\">Plus tard</button></span></div>" +
+    qa("create", "send", "#C2257A", "Invite tes amis", "Soirée, sortie, rendez-vous, en 1 minute.") +
+    qa("suggest", "pen", "#0B7A46", "Suggérer un événement", "Un bon plan manque ? Ajoute-le.") + "</div>" +
+    '<div class="nv-links"><button type="button" data-nv="near">📍 Autour de moi</button><button type="button" data-nv="news">🆕 Nouveautés</button><button type="button" data-nv="wishes">💫 Mes envies</button><button type="button" data-nv="photo">📸 Photo souvenir</button><button type="button" data-nv="trip">🧳 Prépare ton séjour</button><button type="button" data-nv="about">ℹ️ À propos de la ville</button></div>');
+
+  var xhead = el("section", "nv-xhead",
+    '<div class="nv-h"><div><div class="nv-kick">Explorer</div><h2></h2></div><div class="nv-weather"></div></div>' +
+    '<div class="nv-chips" role="group" aria-label="Catégories"></div>' +
+    '<div class="nv-meta"><span aria-live="polite"></span><button type="button" class="nv-btn" data-nv="reset">Tout réinitialiser</button></div>');
+  var more = el("button", "nv-more", ""); more.type = "button"; more.hidden = true;
+  var marq = el("section", "nv-marq", '<div class="nv-track"></div>'); marq.hidden = true; marq.setAttribute("aria-label", "Sorties en images");
+  var season = el("section", "nv-season", '<div class="nv-kick">En ce moment</div><h2>Noël et Nouvel An</h2><div class="nv-two"><button type="button" class="nv-sea nv-nl" data-nv="noel" hidden></button><button type="button" class="nv-sea nv-ny" data-nv="nye" hidden></button></div>'); season.hidden = true;
+  var town = el("div", "nv-town", '<div class="nv-kick">Sur place</div><h2></h2>');
+  var links = $$("#wz-seo-links a").map(function (a) { return { h: a.getAttribute("href"), t: a.textContent }; });
+  var villes = el("section", "nv-villes", '<div class="nv-kick">Partout en France</div><h2>Sorties par ville</h2><div class="nv-cities">' +
+    links.map(function (l) { return '<a href="' + esc(l.h) + '">' + esc(l.t) + "</a>"; }).join("") + "</div>");
+  var news = el("section", "nv-news", '<div><div class="nv-kick">Alertes</div><h2>Reçois les nouveaux événements par email.</h2><p>On t’écrit quand il y a du nouveau. Tu te désinscris quand tu veux.</p></div><button type="button" class="nv-big nv-coral" data-nv="mail">M’avertir par email</button>');
+  var foot = el("footer", "nv-foot",
+    '<div><span class="nv-logo"><img src="logo.svg" width="28" height="28" alt="" loading="lazy"><span>Whazup</span></span><p>Les sorties autour de toi.</p></div>' +
+    '<div><b>Explorer</b><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="city">Changer de ville</button><button type="button" data-nv="back">Retour aux choix</button></div>' +
+    '<div><b>Participer</b><button type="button" data-nv="create">Créer un événement</button><button type="button" data-nv="suggest">Suggérer un événement</button><button type="button" data-nv="friends">Mes amis</button></div>' +
+    '<div><b>Whazup</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>');
+  var aurora = el("div", "nv-aurora", "<i></i><i></i><i></i>"); aurora.setAttribute("aria-hidden", "true");
+  [aurora, hero, quick, xhead, more, marq, season, town, villes, news, foot].forEach(function (e) { host.appendChild(e); });
+  $("kbd", hero).textContent = /Mac/.test(navigator.platform || "") ? "⌘ K" : "Ctrl K";
+
+  // ---------- état lu dans le moteur ----------
+  function S() { try { return state; } catch (e) { return null; } }
+  function ready() { return document.body.classList.contains("wz-v2") && !!$("#wz-chips"); }
+  function noCity() { return document.body.classList.contains("wz-nocity"); }
+  function place() {
+    var s = S(); if (!s) return "";
+    try { var L = window.__wzLocal; if (s.userPos && L && L.lat === s.userPos.lat && L.lng === s.userPos.lng) return L.label; } catch (e) {}
+    try { return CITIES[s.userPos && typeof nearestCityKey === "function" ? nearestCityKey() : s.city].name; } catch (e) { return ""; }
+  }
+  function at(n) { return /^Le /.test(n) ? "au " + n.slice(3) : /^Les /.test(n) ? "aux " + n.slice(4) : "à " + n; }
+  function where() { var s = S(), n = place(); return s && s.userPos ? "autour de toi" + (n ? " (" + n + ")" : "") : n ? at(n) : ""; }
+  function query() { try { return __searchQuery || ""; } catch (e) { return ""; } }
+  function catLabel(b) { var l = $(".quick-cat-label", b); return ((l || b).textContent || "").replace(/\s+/g, " ").trim(); }
+  function cats() { return $$("#home-category-quickbar .quick-cat").filter(function (b) { return b.style.display !== "none"; }); }
+  function whenLabel(p) {
+    for (var i = 0; i < SEG.length; i++) if (SEG[i][0] === (p || "")) return p ? SEG[i][1] : "Toutes les sorties";
+    var l = ""; try { l = window.__wzWhenLabel(p) || ""; } catch (e) {}
+    return l ? "Sorties du " + l : "Sorties";
+  }
+
+  // même calcul que les boutons du site actuel (home-v2.js) : sorties datées, à venir, sans les lieux permanents
+  function countPeriod(p) {
+    try { var t = window.__wzIsoDay(0); return baseVisibleEvents().filter(function (e) { return !e.isPlace && e.date && e.date >= t && matchesPeriod(e, p); }).length; } catch (e) { return 0; }
+  }
+  function chipN(k) { var n = $('#wz-chips [data-key="' + k + '"] .wz-chip-n'); return n ? parseInt(n.textContent, 10) || 0 : 0; }
+
+  // ---------- mise à jour du décor (ne touche au DOM que si quelque chose a changé) ----------
+  var cnt = { k: "", n: 0 };
+  function sync() {
+    var s = S(); if (!s || !ready()) return;
+    var p = s.selectedPeriod || "", n = place(), q = query();
+    setText($(".nv-city", head), noCity() ? "Choisir ma ville" : n || "Ville");
+    var f = s.favorites ? s.favorites.size : 0, bd = $(".nv-badge", head);
+    bd.hidden = !f; setText(bd, String(f));
+    if (noCity()) return;
+
+    var wc = $("#wz-count"), vis = wc && wc.style.display !== "none";
+    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "") : "Les sorties " + esc(where()));
+
+    $$(".nv-seg button", hero).forEach(function (b) {
+      var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === p && x[0] !== "cal"; });
+      var on = k === "cal" ? !std : k === p;
+      if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
+      if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(p) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
+      else if (k) setText($("em", b), chipN(k) ? chipN(k).toLocaleString("fr-FR") : "");
+    });
+    var qi = $("#nv-q"); if (document.activeElement !== qi && qi.value !== q) qi.value = q;
+
+    // événements créés par la personne connectée
+    var mb = $("#wz-ce .ce-mine"), mine = $(".nv-mine", hero), mOn = !!(mb && !mb.hidden);
+    mine.hidden = !mOn; if (mOn) setText(mine, "📅 " + $(".cm-n", mb).textContent + " ›");
+
+    // alerte du jeudi : proposée exactement quand le site actuel la propose
+    var wk = $("#wz-wk"), thu = $(".nv-thu", quick), granted = false;
+    try { granted = "Notification" in window && Notification.permission === "granted"; } catch (e) {}
+    thu.hidden = !(wk || granted); $(".nv-thu-a", thu).hidden = !wk;
+    setText($("small", thu), wk ? "Le meilleur du week-end, à 18 h." : "Notifications activées ✓");
+
+    // catégories
+    var act = [], h = cats().map(function (b, i) { var on = b.classList.contains("active"); if (on) act.push(catLabel(b)); return '<button type="button" data-cat="' + i + '" aria-pressed="' + on + '">' + esc(catLabel(b)) + "</button>"; }).join("");
+    setHTML($(".nv-chips", xhead), '<button type="button" data-cat="all" aria-pressed="' + !act.length + '">Tout</button>' + h);
+
+    setText($("h2", xhead), (act.length ? act.join(", ") + " · " : "") + whenLabel(p) + " " + where());
+    var w = $("#weather-mini"); setText($(".nv-weather", xhead), w ? w.textContent.replace(/\s+/g, " ").trim() : "");
+    var key = p ? p : "cal", nb;
+    if ($('#wz-chips [data-key="' + key + '"]')) nb = chipN(key);
+    else { var ck = p + "|" + s.city + "|" + act + "|" + q + "|" + document.querySelectorAll("#event-list .event-card").length; if (cnt.k !== ck) cnt = { k: ck, n: countPeriod(p) }; nb = cnt.n; }
+    setText($(".nv-meta span", xhead), nb ? nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
+    $(".nv-meta button", xhead).hidden = !(p || act.length || q);
+
+    // liste : d'abord une sélection courte, puis tout
+    var sig = [p, s.city, !!s.userPos, act, q].join("|");
+    if (sig !== sync.sig) { sync.sig = sig; document.body.classList.add("nv-short"); }
+    var all = $$("#event-list .event-card").length, lim = small.matches ? 6 : 12;
+    more.hidden = !(document.body.classList.contains("nv-short") && all > lim);
+    setText(more, "Voir plus de sorties" + (nb > lim ? " (" + nb.toLocaleString("fr-FR") + ")" : ""));
+
+    // temps forts : textes et nombres repris des bandeaux du site
+    [["#wz-nl", ".nv-nl"], ["#wz-ny", ".nv-ny"]].forEach(function (x) {
+      var o = $(x[0]), c = $(x[1], season), on = !!(o && o.style.display !== "none" && $("b", o)); c.hidden = !on;
+      if (on) { var nt = $(".ny-note", o), sm = $("small", o); setHTML(c, "<span><b>" + esc($("b", o).textContent) + "</b><small>" + esc(sm ? sm.textContent : "") + "</small>" + (nt && !(sm && sm.contains(nt)) ? '<small class="nv-nt">' + esc(nt.textContent) + "</small>" : "") + "</span><i>Voir les sorties →</i>"); }
+    });
+    season.hidden = $$(".nv-sea:not([hidden])", season).length === 0;
+    setText($("h2", town), n || "Ta ville");
+    pictures();
+  }
+
+  // bandeau d'images : reprend les sorties des rangées du site actuel, qui ne gardent que les vraies photos
+  function pictures() {
+    var seen = {}, list = [];
+    $$("#wz-rows .wzr-c").forEach(function (c) {
+      var im = $("img.wzr-i", c), src = im && im.getAttribute("src"); if (!src || seen[src] || $(".wz-amb-tag", c) || list.length >= 10) return;
+      seen[src] = 1; list.push('<button type="button" class="nv-mp" data-ev="' + esc(c.getAttribute("data-id")) + '"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + esc(src) + '"><span>' + esc($(".wzr-t", c).textContent) + "</span></button>");
+    });
+    if (list.length < 4) { if (!$("#wz-rows .wzr-c")) return; marq.hidden = true; return; }
+    marq.hidden = false;
+    var once = list.join("");
+    setHTML($(".nv-track", marq), '<div class="nv-set">' + once + "</div>" + (calm.matches ? "" : '<div class="nv-set" aria-hidden="true">' + once.replace(/<button /g, '<button tabindex="-1" ') + "</div>"));
+  }
+  marq.addEventListener("error", function (e) { var b = e.target.closest && e.target.closest(".nv-mp"); if (b) b.remove(); }, true);
+
+  // ---------- cœurs sur les cartes : mêmes règles que le cœur de la fiche (compte demandé, synchronisation) ----------
+  // la recherche d'une fiche relit toute la base : on ne la fait que pour les favoris (peu nombreux), jamais pour chaque carte
+  var fav = { k: "", ids: {} };
+  function favIds() {
+    var l = Array.from(state.favorites), k = l.join("|") + "/" + !!window.__wzDataLoading + "/" + state.city; if (k === fav.k) return fav.ids;
+    var ids = {}; l.forEach(function (f) { ids[f] = 1; try { eventIdsOf(findEventById(f)).forEach(function (i) { ids[i] = 1; }); } catch (e) {} });
+    fav = { k: k, ids: ids }; return ids;
+  }
+  function isFav(id) { try { return !!favIds()[id]; } catch (e) { return false; } }
+  function hearts() {
+    $$("#event-list .event-card:not(.nv-c), #event-list-featured .featured-card:not(.nv-c)").forEach(function (c) {
+      c.classList.add("nv-c"); if (!c.dataset.id) return;
+      var h = document.createElement("span"); h.className = "nv-heart"; h.tabIndex = 0; h.setAttribute("role", "button"); h.setAttribute("aria-label", "Ajouter aux favoris");
+      h.setAttribute("aria-pressed", String(isFav(c.dataset.id))); h.innerHTML = ic("heart"); c.appendChild(h);
+    });
+  }
+  function repaintHearts() { $$(".nv-heart").forEach(function (h) { h.setAttribute("aria-pressed", String(isFav(h.parentNode.dataset.id))); }); }
+  function toggleFav(id) {
+    if (needAccountFor("🔒 Crée un compte gratuit pour garder tes favoris ♥ et les retrouver sur tous tes appareils.", id)) return;
+    var ids = eventIdsOf(findEventById(id)); if (!ids.length) ids = [id];
+    var had = ids.some(function (i) { return state.favorites.has(i); });
+    if (had) ids.forEach(function (i) { state.favorites.delete(i); }); else state.favorites.add(id);
+    saveFavorites(); repaintHearts(); sync(); toast(had ? "Retiré de tes favoris" : "Ajouté à tes favoris ♥");
+  }
+  // capture : avant l'ouverture de la fiche par la carte
+  function heartEvent(e) {
+    var h = e.target.closest && e.target.closest(".nv-heart"); if (!h) return;
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); toggleFav(h.parentNode.dataset.id);
+  }
+  window.addEventListener("click", heartEvent, true); window.addEventListener("keydown", heartEvent, true);
+
+  function toast(t) {
+    var b = $("#nv-toast"); if (!b) { b = el("div", "nv-toast", ""); b.setAttribute("role", "status"); document.body.appendChild(b); }
+    b.textContent = t; b.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { b.classList.remove("on"); }, 2400);
+  }
+
+  // ---------- actions ----------
+  function redraw() { try { renderCategoryChips(); } catch (e) {} renderDiscover(); }
+  function setPeriod(k) {
+    var s = S(); if (!s) return;
+    if (k === "cal") { if (window.__wzOpenCalendar) window.__wzOpenCalendar(); return; }
+    if (k && (s.selectedPeriod || "") !== k) press('#wz-chips [data-key="' + k + '"]');   // le vrai bouton du site
+    else if (!k && s.selectedPeriod) { s.selectedPeriod = null; renderDiscover(); }
+  }
+  var A = {
+    top: function () { window.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); },
+    explore: function () { scrollToEl(noCity() ? host : xhead); },
+    city: function () { if (noCity()) { var i = $("#wz-city-q") || $("#city-search-input"); if (i && i.offsetHeight) i.focus(); else A.top(); } else press("#wz-searchbar"); },
+    wishes: function () { if (window.__questOpen) window.__questOpen(); },
+    carnet: function () { if (window.__renderSouvenirsScreen) window.__renderSouvenirsScreen(); },
+    create: function () { if (!press("#wz-ce .ce-card") && window.__wzSoireeStartCreate) window.__wzSoireeStartCreate(); },
+    mine: function () { press("#wz-ce .ce-mine"); },
+    favs: function () { showView("favorites"); },
+    friends: function () { press("#btn-friends-header"); },
+    account: function () { press("#btn-account"); },
+    suggest: function () { showView("publish"); },
+    surprise: function (b) { var r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2); press("#sc-surprise"); },
+    near: function () { if (typeof __nearMeShow === "function") __nearMeShow(); },
+    news: function () { press("#sc-new"); },
+    photo: function () { press("#wz-nav .wz-cam"); },
+    trip: function () { press("#sejour-btn"); },
+    about: function () { var c = $("#city-info"); if (c && !c.classList.contains("wz-open")) press("#wz-ci-toggle"); scrollToEl(town); },
+    thu: function () { press("#wz-wk .wk-go"); },
+    "thu-no": function () { press("#wz-wk .wk-no"); },
+    noel: function () { press("#wz-nl"); },
+    nye: function () { press("#wz-ny"); },
+    mail: function () { press("#btn-newsletter"); },
+    back: function () { press("#btn-discover-back"); },
+    reset: function () {
+      var s = S(); s.selectedPeriod = null; s.selectedCategories = new Set(); s.selectedArrondissement = null;
+      var b = $("#free-search-box"); $("#nv-q").value = ""; if (b && query()) { b.value = ""; b.dispatchEvent(new Event("input", { bubbles: true })); }
+      redraw();
+    },
+    theme: function (b) { var d = document.documentElement, on = d.getAttribute("data-nv") !== "dark"; if (on) d.setAttribute("data-nv", "dark"); else d.removeAttribute("data-nv"); b.setAttribute("aria-pressed", String(on)); }
+  };
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-nv],[data-when],[data-cat],[data-ev],#nv-more"); if (!t || !(host.contains(t) || head.contains(t))) return;
+    if (t === more) { document.body.classList.remove("nv-short"); more.hidden = true; return; }
+    if (t.hasAttribute("data-when")) { if (t.closest("#nv-hero")) setPeriod(t.getAttribute("data-when")); }
+    else if (t.hasAttribute("data-ev")) openDetail(t.getAttribute("data-ev"));
+    else if (t.hasAttribute("data-cat") && t.closest(".nv-chips")) {
+      var c = t.getAttribute("data-cat");
+      if (c === "all") { S().selectedCategories = new Set(); redraw(); } else { var b = cats()[+c]; if (b) b.click(); }
+    } else { var a = A[t.getAttribute("data-nv")]; if (a) a(t); }
+    setTimeout(sync, 60);
+  });
+  // recherche : la vraie case du site fait le travail
+  var typing = null;
+  $("#nv-q").addEventListener("input", function () {
+    var v = this.value; clearTimeout(typing);
+    typing = setTimeout(function () {
+      var b = $("#free-search-box"), s = S(); if (!b) return;
+      if (v.trim() && s.selectedPeriod) s.selectedPeriod = null;   // on cherche dans toutes les dates, comme dans la maquette
+      b.value = v; b.dispatchEvent(new Event("input", { bubbles: true })); sync();
+    }, 220);
+  });
+  $("#nv-q").addEventListener("keydown", function (e) { if (e.key === "Enter") { this.blur(); setTimeout(function () { scrollToEl(xhead); }, 260); } });
+  document.addEventListener("keydown", function (e) { if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k" && !host.classList.contains("hidden") && !noCity()) { e.preventDefault(); A.top(); $("#nv-q").focus({ preventScroll: true }); } });
+
+  // ---------- confettis (créés seulement au clic) ----------
+  function confetti(x, y) {
+    if (calm.matches) return;
+    var c = document.createElement("canvas"), g = c.getContext("2d"), col = ["#FF6B57", "#E84393", "#5B5CF0", "#FFC857", "#4CC79B"], a = [];
+    c.className = "nv-fx"; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+    for (var i = 0; i < (small.matches ? 60 : 110); i++) { var r = Math.random() * 6.28, v = 4 + Math.random() * 9; a.push({ x: x, y: y, u: Math.cos(r) * v, v: Math.sin(r) * v - 6, r: r, w: (Math.random() - .5) * .4, s: 5 + Math.random() * 7, c: col[i % 5], l: 70 + Math.random() * 40 }); }
+    (function loop() {
+      g.clearRect(0, 0, c.width, c.height); a = a.filter(function (p) { return p.l > 0; });
+      a.forEach(function (p) { p.v += .28; p.u *= .99; p.x += p.u; p.y += p.v; p.r += p.w; p.l--; g.save(); g.globalAlpha = Math.min(1, p.l / 30); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
+      if (a.length) requestAnimationFrame(loop); else c.remove();
+    })();
+  }
+
+  // ---------- inclinaison et bouton aimanté : souris seulement, jamais si « réduire les animations » ----------
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var cur = null, ev = null, tick = 0;
+    var off = function () { if (cur) { cur.style.removeProperty("transform"); cur = null; } };
+    host.addEventListener("mousemove", function (e) {
+      if (calm.matches) return off(); ev = e; if (tick) return;
+      tick = requestAnimationFrame(function () {
+        tick = 0; var c = ev.target.closest && ev.target.closest(".event-card,[data-mag]"); if (c !== cur) off(); if (!c) return; cur = c;
+        var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        c.style.setProperty("transform", c.hasAttribute("data-mag") ? "translate(" + (x - .5) * 12 + "px," + ((y - .5) * 8 - 2) + "px)" : "perspective(900px) rotateX(" + (.5 - y) * 6 + "deg) rotateY(" + (x - .5) * 8 + "deg) translateY(-5px)", "important");
+        c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
+      });
+    }, { passive: true });
+    host.addEventListener("mouseleave", off);
+  }
+
+  // ---------- branchement ----------
+  // premier affichage d'une ville : on ouvre sur « Ce soir » s'il y a assez de sorties, sinon « Ce week-end », sinon toutes les dates
+  var opened = false;
+  function openOnTonight() {
+    var s = S(); if (opened || !s || noCity() || !ready()) return;
+    if (s.selectedPeriod || query() || (s.selectedCategories && s.selectedCategories.size)) { opened = true; return; }
+    var k = chipN("wz-tonight") >= 3 ? "wz-tonight" : window.__wzDataLoading ? "" : chipN("wz-weekend") >= 3 ? "wz-weekend" : "-";
+    if (!k) return; opened = true;
+    if (k !== "-") { s.selectedPeriod = k; renderDiscover(); }
+  }
+  document.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest(".nv-seg,.nv-chips,.nv-field")) opened = true; }, true);
+  document.body.classList.add("nv-short");
+  var t = 0;
+  function later() { if (!t) t = setTimeout(function () { t = 0; run(); }, 60); }
+  function run() { try { document.body.classList.remove("wz-lc"); openOnTonight(); hearts(); sync(); } catch (e) { console.error("Nouveau design", e); } }
+  var lists = [$("#event-list"), $("#event-list-featured"), $("#home-category-quickbar"), $("#wz-chips")].filter(Boolean);
+  var mo = new MutationObserver(later); lists.forEach(function (l) { mo.observe(l, { childList: true }); });
+  setInterval(function () { if (!document.hidden && !host.classList.contains("hidden")) run(); }, 1000);
+  new MutationObserver(function () { if (!host.classList.contains("hidden")) { repaintHearts(); later(); } }).observe(host, { attributes: true, attributeFilter: ["class"] });
+  run();
+})();
