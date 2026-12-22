@@ -38,6 +38,7 @@
       watch(el);
       if (shown(el)) now.push(genericKey(el, i));
     });
+    for (var g = 1, ng = window.__wzIdee ? window.__wzIdee.combien() : 0; g <= ng; g++) now.push("idee:" + g);   // étapes de « Une idée ? » (idea.js)
     return now.filter(function (k) { return !bad[k]; });
   }
 
@@ -82,6 +83,7 @@
   function closeLayer(key) {
     try {
       if (key.indexOf("fiche:") === 0) return !!(window.__nvFiche && window.__nvFiche.retour());
+      if (key.indexOf("idee:") === 0) return !!(window.__wzIdee && window.__wzIdee.retour());
       if (key === "view:detail" && window.__nvFiche) window.__nvFiche.retour();   // la liste retrouve sa place
       if (key.indexOf("view:") === 0) { if (typeof showView === "function") { showView("discover"); return true; } return false; }
       if (key === "wz-sheet") { var x = document.querySelector("#wz-sheet .sh-x"); if (x) { x.click(); return true; } return false; }
