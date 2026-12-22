@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://whazup.fr/sitemap.xml
+Sitemap: https://whazup.fr/sorties/sitemap.xml
