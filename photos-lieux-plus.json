@@ -531,6 +531,33 @@
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Lille_palais_rameau.jpg/960px-Lille_palais_rameau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Velvet, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Lille_palais_rameau.jpg"
+   },
+   {
+    "lat": 50.63692,
+    "lng": 3.06412,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Lille_gd_place.jpg/960px-Lille_gd_place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Velvet, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Lille_gd_place.jpg",
+    "m": "place general gaulle lille"
+   },
+   {
+    "lat": 50.7004,
+    "lng": 3.15516,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Tourcoing_le_fresnoy.jpg/960px-Tourcoing_le_fresnoy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Velvet, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Tourcoing_le_fresnoy.jpg",
+    "m": "22 rue fresnoy"
+   },
+   {
+    "lat": 50.63705,
+    "lng": 3.06401,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Lille_vieille_bourse_place_theatre.jpg/960px-Lille_vieille_bourse_place_theatre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Velvet, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Lille_vieille_bourse_place_theatre.jpg",
+    "m": "place general gaulle cour interieure vieille bourse"
    }
   ],
   "marseille": [
@@ -622,6 +649,222 @@
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG/960px-Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Charlotte Noblet, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG"
+   },
+   {
+    "lat": 43.2978,
+    "lng": 5.37547,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Le_jardin_des_vestiges_%28Marseille%29_%2814225076473%29.jpg/960px-Le_jardin_des_vestiges_%28Marseille%29_%2814225076473%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jean-Pierre Dalbéra from Paris, France, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_jardin_des_vestiges_(Marseille)_(14225076473).jpg",
+    "m": "centre bourse musee histoire marseille mhm 2 rue henri barbusse"
+   },
+   {
+    "lat": 43.30392,
+    "lng": 5.39454,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Palais_Longchamps_MHN_Marseille.JPG/960px-Palais_Longchamps_MHN_Marseille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Moumousse13, CC BY 2.5 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Palais_Longchamps_MHN_Marseille.JPG",
+    "m": "museum histoire naturelle palais longchamp aile droite boulevard philippon"
+   },
+   {
+    "lat": 43.29702,
+    "lng": 5.36204,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Panneau_des_chevaux_-_Cosquer_M%C3%A9diterran%C3%A9e.jpg/960px-Panneau_des_chevaux_-_Cosquer_M%C3%A9diterran%C3%A9e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kleber Rossillon & Région Provence-Alpes-Côte d’Azur / Sourc, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Panneau_des_chevaux_-_Cosquer_M%C3%A9diterran%C3%A9e.jpg",
+    "m": "villa cosquer mediterranee esplanade gisele halimi"
+   },
+   {
+    "lat": 43.21439,
+    "lng": 5.54036,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/H%C3%B4tel_de_ville_de_Cassis.jpg/960px-H%C3%B4tel_de_ville_de_Cassis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Sinjid, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_ville_de_Cassis.jpg",
+    "m": "hotel ville cassis place baragnon rue xavier authier musee municipal"
+   },
+   {
+    "lat": 43.29562,
+    "lng": 5.36246,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/M%C3%A9morial_des_camps_de_la_mort.JPG/960px-M%C3%A9morial_des_camps_de_la_mort.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "13Malik88, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:M%C3%A9morial_des_camps_de_la_mort.JPG",
+    "m": "avenue vaudoyer memorial deportations"
+   },
+   {
+    "lat": 43.29748,
+    "lng": 5.36352,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Mus%C3%A9e_Regards_de_Provence.JPG/960px-Mus%C3%A9e_Regards_de_Provence.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Likemonkeys, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Regards_de_Provence.JPG",
+    "m": "musee regards provence allees regards provence avenue vaudoyer"
+   },
+   {
+    "lat": 43.29177,
+    "lng": 5.38503,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Eglise_ND_du_Mont_Marseille.jpg/960px-Eglise_ND_du_Mont_Marseille.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kim, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Eglise_ND_du_Mont_Marseille.jpg",
+    "m": "eglise notre dame mont place notre dame mont"
+   },
+   {
+    "lat": 43.29259,
+    "lng": 5.37873,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Temple_protestant_Marseille_2.jpg/960px-Temple_protestant_Marseille_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Hypsibius, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Temple_protestant_Marseille_2.jpg",
+    "m": "temple grignan 15 rue grignan"
+   },
+   {
+    "lat": 43.27081,
+    "lng": 5.38558,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/%C3%89glise_Saint-Giniez%2C_ext%C3%A9rieur.jpg/960px-%C3%89glise_Saint-Giniez%2C_ext%C3%A9rieur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fr.Latreille, CC BY 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Giniez,_ext%C3%A9rieur.jpg",
+    "m": "19 bd emile sicard eglise saint giniez"
+   },
+   {
+    "lat": 43.29318,
+    "lng": 5.57049,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Aubagne_-_%C3%89glise_Saint-Sauveur-01.jpg/960px-Aubagne_-_%C3%89glise_Saint-Sauveur-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Wayne77, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Aubagne_-_%C3%89glise_Saint-Sauveur-01.jpg",
+    "m": "eglise saint sauveur 1 cour clastres"
+   },
+   {
+    "lat": 43.29566,
+    "lng": 5.38685,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Place_Jean_Jaur%C3%A8s_Marseille.JPG/960px-Place_Jean_Jaur%C3%A8s_Marseille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rvalette, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_Jean_Jaur%C3%A8s_Marseille.JPG",
+    "m": "place jean jaures"
+   },
+   {
+    "lat": 43.29521,
+    "lng": 5.38698,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Place_Jean_Jaur%C3%A8s_Marseille.JPG/960px-Place_Jean_Jaur%C3%A8s_Marseille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rvalette, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_Jean_Jaur%C3%A8s_Marseille.JPG",
+    "m": "plaine place jean jaures"
+   },
+   {
+    "lat": 43.29034,
+    "lng": 5.37771,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Marseille_-_Place_Estrangin_Pastr%C3%A9_%2816426422416%29.jpg/960px-Marseille_-_Place_Estrangin_Pastr%C3%A9_%2816426422416%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fred Romero from Paris, France, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Marseille_-_Place_Estrangin_Pastr%C3%A9_(16426422416).jpg",
+    "m": "place estrangin pastre"
+   },
+   {
+    "lat": 43.29949,
+    "lng": 5.38532,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Square_stalingrad_marseille.jpg/960px-Square_stalingrad_marseille.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Bertrand SOUBEYRAND, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Square_stalingrad_marseille.jpg",
+    "m": "square stalingrad"
+   },
+   {
+    "lat": 43.30998,
+    "lng": 5.40156,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Les_chartreux%2C_fa%C3%A7ade..jpg/960px-Les_chartreux%2C_fa%C3%A7ade..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Robert Valette, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Les_chartreux,_fa%C3%A7ade..jpg",
+    "m": "place edmond audran eglise sainte marie magdeleine chartreux"
+   },
+   {
+    "lat": 43.29009,
+    "lng": 5.36536,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Marseille-Saint-Victor-bjs180810-01.jpg/960px-Marseille-Saint-Victor-bjs180810-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Bjs, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Marseille-Saint-Victor-bjs180810-01.jpg",
+    "m": "3 rue abbaye abbaye saint victor"
+   },
+   {
+    "lat": 43.25059,
+    "lng": 5.39042,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Le_mus%C3%A9e_d%27art_contemporain_de_Marseille_%2852853199142%29.jpg/960px-Le_mus%C3%A9e_d%27art_contemporain_de_Marseille_%2852853199142%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jean-Pierre Dalbéra, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_mus%C3%A9e_d%27art_contemporain_de_Marseille_(52853199142).jpg",
+    "m": "69 avenue haifa mac musee art contemporain centre vieille charite"
+   },
+   {
+    "lat": 43.21461,
+    "lng": 5.53765,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Cassis-Port.jpg/960px-Cassis-Port.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jean-Christophe BENOIST, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cassis-Port.jpg",
+    "m": "port cassis"
+   },
+   {
+    "lat": 43.28411,
+    "lng": 5.37126,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Notre_Dame_de_la_Garde.jpg/960px-Notre_Dame_de_la_Garde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Benh LIEU SONG, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Notre_Dame_de_la_Garde.jpg",
+    "m": "basilique notre dame garde place colonel edon musee notre dame ga"
+   },
+   {
+    "lat": 43.28181,
+    "lng": 5.38687,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Basilique_du_Sacr%C3%A9_Coeur_%C3%A0_Marseille_13.JPG/960px-Basilique_du_Sacr%C3%A9_Coeur_%C3%A0_Marseille_13.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Robert Valette, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Basilique_du_Sacr%C3%A9_Coeur_%C3%A0_Marseille_13.JPG",
+    "m": "81 avenue prado basilique sacre coeur"
+   },
+   {
+    "lat": 43.23828,
+    "lng": 5.36562,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Eglise_Sainte-Eusebie_20180815_07.jpg/960px-Eglise_Sainte-Eusebie_20180815_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Georges Seguin (Okki), CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Eglise_Sainte-Eusebie_20180815_07.jpg",
+    "m": "eglise saint eusebie place engalieres"
+   },
+   {
+    "lat": 43.29492,
+    "lng": 5.37591,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Place_du_G%C3%A9n%C3%A9ral_de_Gaulle.jpg/960px-Place_du_G%C3%A9n%C3%A9ral_de_Gaulle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "No machine-readable author provided. Ulayiti assumed (based , CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_du_G%C3%A9n%C3%A9ral_de_Gaulle.jpg",
+    "m": "place general gaulle"
+   },
+   {
+    "lat": 43.29281,
+    "lng": 5.57237,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chapelle_des_p%C3%A9nitents_noirs_Aubagne_%28vue_sud%29_5689b.jpg/960px-Chapelle_des_p%C3%A9nitents_noirs_Aubagne_%28vue_sud%29_5689b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "SombreSanglier, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chapelle_des_p%C3%A9nitents_noirs_Aubagne_(vue_sud)_5689b.jpg",
+    "m": "aires saint michel centre art contemporain penitents noirs impasse col"
+   },
+   {
+    "lat": 43.29496,
+    "lng": 5.38657,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Place_Jean_Jaur%C3%A8s_Marseille.JPG/960px-Place_Jean_Jaur%C3%A8s_Marseille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rvalette, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_Jean_Jaur%C3%A8s_Marseille.JPG",
+    "m": "place jean jaures plaine"
    }
   ],
   "nantes": [
@@ -659,6 +902,24 @@
     "c": "Kalepom, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Cin%C3%A9ma_Bonne_Garde.jpg",
     "m": "bonne"
+   },
+   {
+    "lat": 47.34073,
+    "lng": -1.52663,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Suc%C3%A9-sur-Erdre_%C3%A9glise.jpg/960px-Suc%C3%A9-sur-Erdre_%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Pymouss, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Suc%C3%A9-sur-Erdre_%C3%A9glise.jpg",
+    "m": "eglise"
+   },
+   {
+    "lat": 47.18159,
+    "lng": -1.8156,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cheix-en-Retz_44_%C3%A9glise.jpg/960px-Cheix-en-Retz_44_%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Simon de l'Ouest, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cheix-en-Retz_44_%C3%A9glise.jpg",
+    "m": "place eglise"
    }
   ],
   "paris": [
@@ -751,6 +1012,24 @@
     "c": "Thomas Laconis, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:GrandRexFacade90ans.jpg",
     "m": "rex"
+   },
+   {
+    "lat": 48.84099,
+    "lng": 2.33965,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/%C3%89glise_%C3%89vang%C3%A9lique_Saint_Marcel_-_Paris_V_%28FR75%29_-_2025-04-27_-_2.jpg/960px-%C3%89glise_%C3%89vang%C3%A9lique_Saint_Marcel_-_Paris_V_%28FR75%29_-_2025-04-27_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:%C3%89glise_%C3%89vang%C3%A9lique_Saint_Marcel_-_Paris_V_(FR75)_-_2025-04-27_-_2.jpg",
+    "m": "eglise lutherienne saint marcel"
+   },
+   {
+    "lat": 48.86753,
+    "lng": 2.30112,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Holy_Trinity_American_Episcopal_Cathedral%2C_Paris.jpg/960px-Holy_Trinity_American_Episcopal_Cathedral%2C_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Guilhem Vellut from Paris, France (changes by Rabanus Flavus, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Holy_Trinity_American_Episcopal_Cathedral,_Paris.jpg",
+    "m": "cathedrale americaine"
    }
   ],
   "sete": [
@@ -899,6 +1178,114 @@
     "c": "Cdicatherine, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:La_Cave_po%C3%A9sie.JPG",
     "m": "poesie"
+   },
+   {
+    "lat": 43.60729,
+    "lng": 1.44327,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Chapelle_des_Carm%C3%A9lites_-_Exterieur.jpg/960px-Chapelle_des_Carm%C3%A9lites_-_Exterieur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chapelle_des_Carm%C3%A9lites_-_Exterieur.jpg",
+    "m": "1 rue perigord chapelle carmelites"
+   },
+   {
+    "lat": 43.60438,
+    "lng": 1.44479,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Capitole_Toulouse_-_Le_donjon.jpg/960px-Capitole_Toulouse_-_Le_donjon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Capitole_Toulouse_-_Le_donjon.jpg",
+    "m": "donjon capitole office tourisme rue ernest roschach"
+   },
+   {
+    "lat": 43.5941,
+    "lng": 1.44929,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Grand_carr%C3%A9_MHNT.jpg/960px-Grand_carr%C3%A9_MHNT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Grand_carr%C3%A9_MHNT.jpg",
+    "m": "35 allees jules guesde museum toulouse"
+   },
+   {
+    "lat": 43.5745,
+    "lng": 1.47632,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Envol_des_pionniers.jpg/960px-Envol_des_pionniers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Frédéric Neupont, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Envol_des_pionniers.jpg",
+    "m": "envol pionniers 6 rue jacqueline auriol"
+   },
+   {
+    "lat": 43.60391,
+    "lng": 1.44471,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Capitole_Toulouse_-_Le_donjon.jpg/960px-Capitole_Toulouse_-_Le_donjon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Capitole_Toulouse_-_Le_donjon.jpg",
+    "m": "donjon capitole square general gaulle office tourisme toulouse"
+   },
+   {
+    "lat": 43.57403,
+    "lng": 1.47562,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Envol_des_pionniers.jpg/960px-Envol_des_pionniers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Frédéric Neupont, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Envol_des_pionniers.jpg",
+    "m": "6 rue jacqueline auriol envol pionniers"
+   },
+   {
+    "lat": 43.60942,
+    "lng": 1.33477,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Pavillon_Blanc_-_Colomiers.JPG/960px-Pavillon_Blanc_-_Colomiers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Nicolas Sautel-Caillé, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Pavillon_Blanc_-_Colomiers.JPG",
+    "m": "4 place alex raymond pavillon blanc henri molina"
+   },
+   {
+    "lat": 43.60438,
+    "lng": 1.43992,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Couvent_des_Jacobins_de_Toulouse.jpg/960px-Couvent_des_Jacobins_de_Toulouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Couvent_des_Jacobins_de_Toulouse.jpg",
+    "m": "couvent jacobins cloitre jacobins 69 rue pargaminieres"
+   },
+   {
+    "lat": 43.60455,
+    "lng": 1.43248,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Usine_du_Bazacle.jpg/960px-Usine_du_Bazacle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Don-vip, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Usine_du_Bazacle.jpg",
+    "m": "11 quai saint pierre espace edf bazacle"
+   },
+   {
+    "lat": 43.60092,
+    "lng": 1.42961,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Les_abattoirs_-_Mus%C3%A9e_d%27art_moderne_de_Toulouse.jpg/960px-Les_abattoirs_-_Mus%C3%A9e_d%27art_moderne_de_Toulouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Les_abattoirs_-_Mus%C3%A9e_d%27art_moderne_de_Toulouse.jpg",
+    "m": "76 allees charles fitte abattoirs"
+   },
+   {
+    "lat": 43.60103,
+    "lng": 1.43972,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/31_-_Toulouse_-_Basilique_de_la_Daurade_-_Fa%C3%A7ade.jpg/960px-31_-_Toulouse_-_Basilique_de_la_Daurade_-_Fa%C3%A7ade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:31_-_Toulouse_-_Basilique_de_la_Daurade_-_Fa%C3%A7ade.jpg",
+    "m": "1 place daurade basilique notre dame daurade"
+   },
+   {
+    "lat": 43.5833,
+    "lng": 1.43405,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/StadiumToulouse3.JPG/960px-StadiumToulouse3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Luc-Éric Manneville Lucio fr, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:StadiumToulouse3.JPG",
+    "m": "1 allee gabriel bienes stadium toulouse"
    }
   ],
   "deauville": [
@@ -946,6 +1333,123 @@
     "c": "Velvet, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Le_havre_musee_int.jpg",
     "m": "moderne"
+   },
+   {
+    "lat": 49.35442,
+    "lng": 0.06661,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ancien_Couvent_Franciscaines_-_Deauville_%28FR14%29_-_2021-11-12_-_3.jpg/960px-Ancien_Couvent_Franciscaines_-_Deauville_%28FR14%29_-_2021-11-12_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ancien_Couvent_Franciscaines_-_Deauville_(FR14)_-_2021-11-12_-_3.jpg",
+    "m": "franciscaines deauville"
+   },
+   {
+    "lat": 49.4878,
+    "lng": 0.10909,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Le_Mus%C3%A9um_d%27histoire_naturelle_du_Havre%2C_15_septembre_2021.jpg/960px-Le_Mus%C3%A9um_d%27histoire_naturelle_du_Havre%2C_15_septembre_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jean-Pierre Dalbéra, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Mus%C3%A9um_d%27histoire_naturelle_du_Havre,_15_septembre_2021.jpg",
+    "m": "place vieux marche museum histoire naturelle"
+   },
+   {
+    "lat": 49.48688,
+    "lng": 0.11272,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Maison_armateur_3.JPG/960px-Maison_armateur_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Philippe Alès, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Maison_armateur_3.JPG",
+    "m": "3 quai ile maison armateur"
+   },
+   {
+    "lat": 49.34243,
+    "lng": 0.10319,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Touques-eglise-StPierre8.jpg/960px-Touques-eglise-StPierre8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Roland Godefroy, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Touques-eglise-StPierre8.jpg",
+    "m": "eglise saint pierre place saint pierre"
+   },
+   {
+    "lat": 49.42028,
+    "lng": 0.23445,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Honfleur_89.jpg/960px-Honfleur_89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Own work, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Honfleur_89.jpg",
+    "m": "place hotel ville"
+   },
+   {
+    "lat": 49.37135,
+    "lng": 0.08427,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Trouville-sur-Mer_VillaMontebello-01.jpg/960px-Trouville-sur-Mer_VillaMontebello-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Pymouss, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Trouville-sur-Mer_VillaMontebello-01.jpg",
+    "m": "musee villa montebello 64 rue general leclerc"
+   },
+   {
+    "lat": 49.27836,
+    "lng": 0.11114,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Beaumont_en_Auge_10.jpg/960px-Beaumont_en_Auge_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Devisme.alain, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Beaumont_en_Auge_10.jpg",
+    "m": "eglise"
+   },
+   {
+    "lat": 49.35959,
+    "lng": 0.06942,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Deauville-Casino-20120915.jpg/960px-Deauville-Casino-20120915.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Daniel VILLAFRUELA., CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Deauville-Casino-20120915.jpg",
+    "m": "2 rue edmond blanc casino barriere deauville galerie theatre"
+   },
+   {
+    "lat": 49.29365,
+    "lng": -0.11635,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Casino_Cabourg.JPG/960px-Casino_Cabourg.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Sylenius, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Casino_Cabourg.JPG",
+    "m": "jardin casino discotheque gatsby"
+   },
+   {
+    "lat": 49.33655,
+    "lng": 0.30818,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Quetteville_-_Eglise_Saint-Laurent.jpg/960px-Quetteville_-_Eglise_Saint-Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Antoine Garnier, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Quetteville_-_Eglise_Saint-Laurent.jpg",
+    "m": "eglise saint laurent"
+   },
+   {
+    "lat": 49.50705,
+    "lng": 0.19994,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Eglise_harfleur.jpg/960px-Eglise_harfleur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "The original uploader was Snip at French Wikipedia., CC BY-SA 1.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Eglise_harfleur.jpg",
+    "m": "eglise saint martin 19 rue 104"
+   },
+   {
+    "lat": 49.49448,
+    "lng": 0.10209,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Garden_Saint-Roch_in_Le_Havre_%28France%29%2C_April_2012.JPG/960px-Garden_Saint-Roch_in_Le_Havre_%28France%29%2C_April_2012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Philippe Alès, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Garden_Saint-Roch_in_Le_Havre_(France),_April_2012.JPG",
+    "m": "square saint roch 44 avenue foch"
+   },
+   {
+    "lat": 49.28634,
+    "lng": -0.09677,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Dives-sur-Mer_Halle_7534.JPG/960px-Dives-sur-Mer_Halle_7534.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Reinhardhauke, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Dives-sur-Mer_Halle_7534.JPG",
+    "m": "halles medievales rue paul canta"
    }
   ],
   "rennes": [
@@ -997,6 +1501,60 @@
     "c": "Le Mans, CC BY 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Salle_des_Saulni%C3%A8res.JPG",
     "m": "saulnieres"
+   },
+   {
+    "lat": 48.00268,
+    "lng": 0.19275,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/M%C3%A9diath%C3%A8que_Louis_Aragon.jpg/960px-M%C3%A9diath%C3%A8que_Louis_Aragon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "JF Gaulon, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:M%C3%A9diath%C3%A8que_Louis_Aragon.jpg",
+    "m": "54 rue port mediatheque aragon"
+   },
+   {
+    "lat": 48.00864,
+    "lng": 0.19947,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Jacobins2014.JPG/960px-Jacobins2014.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Alefredumans, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Jacobins2014.JPG",
+    "m": "place jet eau place jacobins"
+   },
+   {
+    "lat": 48.00733,
+    "lng": 0.19889,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Jacobins2014.JPG/960px-Jacobins2014.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Alefredumans, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Jacobins2014.JPG",
+    "m": "place jacobins scarron"
+   },
+   {
+    "lat": 47.99093,
+    "lng": 0.24191,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Yvre_-_Abbaye_Epau_18.jpg/960px-Yvre_-_Abbaye_Epau_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Selbymay, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Yvre_-_Abbaye_Epau_18.jpg",
+    "m": "route change abbaye royale epau"
+   },
+   {
+    "lat": 48.00739,
+    "lng": 0.19899,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Jacobins2014.JPG/960px-Jacobins2014.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Alefredumans, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Jacobins2014.JPG",
+    "m": "8 place jacobins scarron"
+   },
+   {
+    "lat": 48.00375,
+    "lng": 0.19322,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Temple_r%C3%A9form%C3%A9_des_halles_-_Le_Mans.JPG/960px-Temple_r%C3%A9form%C3%A9_des_halles_-_Le_Mans.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Le Mans, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Temple_r%C3%A9form%C3%A9_des_halles_-_Le_Mans.JPG",
+    "m": "temple protestant rue barbier"
    }
   ],
   "mulhouse": [
@@ -1016,6 +1574,78 @@
     "c": "Ji-Elle, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Mulhouse-Th%C3%A9%C3%A2tre_de_la_Sinne.jpg",
     "m": "sinne"
+   },
+   {
+    "lat": 47.90954,
+    "lng": 7.2115,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Guebwiller_H%C3%B4telVille_01.JPG/960px-Guebwiller_H%C3%B4telVille_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "© Ralph Hammann - Wikimedia Commons, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Guebwiller_H%C3%B4telVille_01.JPG",
+    "m": "place hotel ville"
+   },
+   {
+    "lat": 47.80761,
+    "lng": 7.12483,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Vieux-Thann%2C_Eglise_Saint-Dominique.jpg/960px-Vieux-Thann%2C_Eglise_Saint-Dominique.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rauenstein, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Vieux-Thann,_Eglise_Saint-Dominique.jpg",
+    "m": "rue eglise"
+   },
+   {
+    "lat": 47.79365,
+    "lng": 7.09881,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Leimbach%2C_Nouvelle_%C3%A9glise_de_Saint-Blaise.jpg/960px-Leimbach%2C_Nouvelle_%C3%A9glise_de_Saint-Blaise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rauenstein, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Leimbach,_Nouvelle_%C3%A9glise_de_Saint-Blaise.jpg",
+    "m": "rue eglise"
+   },
+   {
+    "lat": 47.90928,
+    "lng": 7.20976,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Guebwiller_H%C3%B4telVille_01.JPG/960px-Guebwiller_H%C3%B4telVille_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "© Ralph Hammann - Wikimedia Commons, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Guebwiller_H%C3%B4telVille_01.JPG",
+    "m": "18 rue hotel ville"
+   },
+   {
+    "lat": 47.54922,
+    "lng": 7.47898,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Wentzwiller%2C_%C3%89glise_Saint-Martin.jpg/960px-Wentzwiller%2C_%C3%89glise_Saint-Martin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rauenstein, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Wentzwiller,_%C3%89glise_Saint-Martin.jpg",
+    "m": "place eglise"
+   },
+   {
+    "lat": 47.91172,
+    "lng": 7.20923,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Guebwiller_StL%C3%A9ger34.JPG/960px-Guebwiller_StL%C3%A9ger34.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "© Ralph Hammann - Wikimedia Commons, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Guebwiller_StL%C3%A9ger34.JPG",
+    "m": "place saint leger"
+   },
+   {
+    "lat": 47.86565,
+    "lng": 7.35236,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Ensisheim%2C_%C3%89glise_Paroissiale_Saint-Martin_3.jpg/960px-Ensisheim%2C_%C3%89glise_Paroissiale_Saint-Martin_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rauenstein, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ensisheim,_%C3%89glise_Paroissiale_Saint-Martin_3.jpg",
+    "m": "place eglise"
+   },
+   {
+    "lat": 47.9077,
+    "lng": 7.21444,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Guebwiller_Dominicains_06.JPG/960px-Guebwiller_Dominicains_06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "© Ralph Hammann - Wikimedia Commons, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Guebwiller_Dominicains_06.JPG",
+    "m": "34 rue dominicains"
    }
   ],
   "strasbourg": [
@@ -1045,6 +1675,69 @@
     "c": "Tux 67, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Rhenus_Sport_2013.jpg",
     "m": "rhenus"
+   },
+   {
+    "lat": 48.57609,
+    "lng": 7.72978,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Strasbourg-Laiterie.jpg/960px-Strasbourg-Laiterie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ji-Elle, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Strasbourg-Laiterie.jpg",
+    "m": "laiterie"
+   },
+   {
+    "lat": 48.58378,
+    "lng": 7.7458,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Place_Kl%C3%A9ber_on_a_rainy_day.jpg/960px-Place_Kl%C3%A9ber_on_a_rainy_day.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "hesdes, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_Kl%C3%A9ber_on_a_rainy_day.jpg",
+    "m": "31 place kleber"
+   },
+   {
+    "lat": 48.54222,
+    "lng": 7.49223,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Molsheim_-_H%C3%B4tel_de_ville_-1.JPG/960px-Molsheim_-_H%C3%B4tel_de_ville_-1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "MOSSOT, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Molsheim_-_H%C3%B4tel_de_ville_-1.JPG",
+    "m": "19 place hotel ville"
+   },
+   {
+    "lat": 48.582,
+    "lng": 7.74996,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/16_Place_de_la_Chath%C3%A9drale_Strasbourg_20200124_005.jpg/960px-16_Place_de_la_Chath%C3%A9drale_Strasbourg_20200124_005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Tilman2007, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:16_Place_de_la_Chath%C3%A9drale_Strasbourg_20200124_005.jpg",
+    "m": "17 place cathedrale"
+   },
+   {
+    "lat": 48.58317,
+    "lng": 7.74814,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Strasbourg-Place_du_Temple-Neuf_%2815%29.jpg/960px-Strasbourg-Place_du_Temple-Neuf_%2815%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ji-Elle, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Strasbourg-Place_du_Temple-Neuf_(15).jpg",
+    "m": "place temple neuf"
+   },
+   {
+    "lat": 48.54184,
+    "lng": 7.49213,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Molsheim_-_H%C3%B4tel_de_ville_-1.JPG/960px-Molsheim_-_H%C3%B4tel_de_ville_-1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "MOSSOT, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Molsheim_-_H%C3%B4tel_de_ville_-1.JPG",
+    "m": "place hotel ville"
+   },
+   {
+    "lat": 48.39502,
+    "lng": 7.624,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Matzenheim%2C_Mairie.jpg/960px-Matzenheim%2C_Mairie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rauenstein, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Matzenheim,_Mairie.jpg",
+    "m": "place mairie"
    }
   ],
   "brest": [
@@ -1127,6 +1820,96 @@
     "c": "Mairie Ploudalmézeau, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:L%27Arcadie_Centre_Culturel_Ploudalm%C3%A9zeau_-_02.jpg",
     "m": "arcadie"
+   },
+   {
+    "lat": 48.27568,
+    "lng": -4.59763,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Cm_sillon_20061001.jpg/960px-Cm_sillon_20061001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Michael Rapp, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cm_sillon_20061001.jpg",
+    "m": "camaret sur mer"
+   },
+   {
+    "lat": 48.45298,
+    "lng": -4.25354,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Fonds_H%C3%A9l%C3%A8ne_et_Edouard_Leclerc_pour_la_culture%2C_domaine_des_Capucins_Landerneau.jpg/960px-Fonds_H%C3%A9l%C3%A8ne_et_Edouard_Leclerc_pour_la_culture%2C_domaine_des_Capucins_Landerneau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Lemra ou pas, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Fonds_H%C3%A9l%C3%A8ne_et_Edouard_Leclerc_pour_la_culture,_domaine_des_Capucins_Landerneau.jpg",
+    "m": "4 rue capucins fonds helene edouard leclerc"
+   },
+   {
+    "lat": 48.38172,
+    "lng": -4.49289,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg/960px-Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Thesupermat, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg",
+    "m": "boulevard marine musee national marine"
+   },
+   {
+    "lat": 48.38207,
+    "lng": -4.49944,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Maison_de_la_Fontaine-Brest.jpg/960px-Maison_de_la_Fontaine-Brest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "User:HaguardDuNord, CC BY 2.5 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Maison_de_la_Fontaine-Brest.jpg",
+    "m": "maison fontaine 18 rue eglise"
+   },
+   {
+    "lat": 48.38105,
+    "lng": -4.49278,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg/960px-Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Thesupermat, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg",
+    "m": "boulevard marine musee national marine"
+   },
+   {
+    "lat": 48.52619,
+    "lng": -4.4572,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Chapelle_de_Saint-Jaoua_Plouvien.JPG/960px-Chapelle_de_Saint-Jaoua_Plouvien.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Valerie Picolo, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chapelle_de_Saint-Jaoua_Plouvien.JPG",
+    "m": "chapelle saint jaoua lieu dit saint jaoua"
+   },
+   {
+    "lat": 48.37393,
+    "lng": -4.37006,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Calvaire_Plougastel_face_ouest.jpg/960px-Calvaire_Plougastel_face_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Duch.seb, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Calvaire_Plougastel_face_ouest.jpg",
+    "m": "place calvaire calvaire plougastel daoulas"
+   },
+   {
+    "lat": 48.38158,
+    "lng": -4.49295,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg/960px-Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Thesupermat, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Brest_-_le_ch%C3%A2teau_-_PA00089847_-_348.jpg",
+    "m": "musee national marine boulevard del marine"
+   },
+   {
+    "lat": 48.39153,
+    "lng": -4.48472,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Hotel_de_ville_brest.JPG/960px-Hotel_de_ville_brest.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Antoine BRUNET, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Hotel_de_ville_brest.JPG",
+    "m": "hotel ville 2 rue frezier"
+   },
+   {
+    "lat": 48.39122,
+    "lng": -4.48507,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Hotel_de_ville_brest.JPG/960px-Hotel_de_ville_brest.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Antoine BRUNET, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Hotel_de_ville_brest.JPG",
+    "m": "rue frezier facade hotel ville"
    }
   ],
   "rouen": [
@@ -1154,6 +1937,42 @@
     "c": "Jean-noël Lafargue, FAL · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Erba_Rouen_jnl_2.jpg",
     "m": "maclou"
+   },
+   {
+    "lat": 49.44029,
+    "lng": 1.09361,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Place_de_la_cath%C3%A9drale_%28Rouen%29.JPG/960px-Place_de_la_cath%C3%A9drale_%28Rouen%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Giogo, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_de_la_cath%C3%A9drale_(Rouen).JPG",
+    "m": "25 place cathedrale"
+   },
+   {
+    "lat": 49.44241,
+    "lng": 1.09955,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Abbatiale_Saint-Ouen_vue_depuis_la_cath%C3%A9drale_Notre-Dame_de_Rouen.jpg/960px-Abbatiale_Saint-Ouen_vue_depuis_la_cath%C3%A9drale_Notre-Dame_de_Rouen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Frédéric BISSON, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Abbatiale_Saint-Ouen_vue_depuis_la_cath%C3%A9drale_Notre-Dame_de_Rouen.jpg",
+    "m": "devant abbatiale saint ouen"
+   },
+   {
+    "lat": 49.4403,
+    "lng": 1.09366,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Place_de_la_cath%C3%A9drale_%28Rouen%29.JPG/960px-Place_de_la_cath%C3%A9drale_%28Rouen%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Giogo, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_de_la_cath%C3%A9drale_(Rouen).JPG",
+    "m": "place cathedrale"
+   },
+   {
+    "lat": 49.4414,
+    "lng": 1.10167,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Rouen_-_Maison_des_Mariages-01.jpg/960px-Rouen_-_Maison_des_Mariages-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Pymouss, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Rouen_-_Maison_des_Mariages-01.jpg",
+    "m": "185 rue eau robec musee national education"
    }
   ],
   "beziers": [
@@ -1220,6 +2039,96 @@
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Th%C3%A9%C3%A2tre_H%C3%A9rouville_st_clair.jpg/960px-Th%C3%A9%C3%A2tre_H%C3%A9rouville_st_clair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Pradigue, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_H%C3%A9rouville_st_clair.jpg"
+   },
+   {
+    "lat": 49.18639,
+    "lng": -0.35304,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/02_NOR_-_Calvados_-_Caen_-_Abbaye_aux_Dames_%282016-09-08_11-40-32%29.jpg/960px-02_NOR_-_Calvados_-_Caen_-_Abbaye_aux_Dames_%282016-09-08_11-40-32%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Johan Allard, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:02_NOR_-_Calvados_-_Caen_-_Abbaye_aux_Dames_(2016-09-08_11-40-32).jpg",
+    "m": "abbaye dames place reine mathilde"
+   },
+   {
+    "lat": 49.181,
+    "lng": -0.34718,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Le_Carg%C3%B6_-_Caen.jpg/960px-Le_Carg%C3%B6_-_Caen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Arts Attack!, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Carg%C3%B6_-_Caen.jpg",
+    "m": "cargo 9 cours caffarelli"
+   },
+   {
+    "lat": 49.18034,
+    "lng": -0.37323,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Caen_museeinitiationnature.jpg/960px-Caen_museeinitiationnature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Karldupart, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Caen_museeinitiationnature.jpg",
+    "m": "musee initiation nature"
+   },
+   {
+    "lat": 49.18445,
+    "lng": -0.3097,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/FranceNormandieColombellesPlateauTilleuls.jpg/960px-FranceNormandieColombellesPlateauTilleuls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ikmo-ned, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:FranceNormandieColombellesPlateauTilleuls.jpg",
+    "m": "devant theatre renaissance rue hotellerie"
+   },
+   {
+    "lat": 49.18569,
+    "lng": -0.3635,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Caen_Logisgouverneurs_2025-06.jpg/960px-Caen_Logisgouverneurs_2025-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Karldupart, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Caen_Logisgouverneurs_2025-06.jpg",
+    "m": "chateau musee normandie"
+   },
+   {
+    "lat": 49.1817,
+    "lng": -0.37447,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/CaenPalaisDucal_02.jpg/960px-CaenPalaisDucal_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Selbymay, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:CaenPalaisDucal_02.jpg",
+    "m": "impasse duc rollon artotheque"
+   },
+   {
+    "lat": 49.19473,
+    "lng": -0.32335,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Chapelle_grotte_Petit_Lourdes.jpg/960px-Chapelle_grotte_Petit_Lourdes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Loxyger, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chapelle_grotte_Petit_Lourdes.jpg",
+    "m": "708 rue sources eglise petit lourdes"
+   },
+   {
+    "lat": 49.11296,
+    "lng": -0.47249,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/FranceNormandieEsquayNotreDameEglise.jpg/960px-FranceNormandieEsquayNotreDameEglise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ikmo-ned, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:FranceNormandieEsquayNotreDameEglise.jpg",
+    "m": "place eglise"
+   },
+   {
+    "lat": 49.18407,
+    "lng": -0.36069,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/FranceNormandieCaenEgliseStPierre.jpg/960px-FranceNormandieCaenEgliseStPierre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ikmo-ned, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:FranceNormandieCaenEgliseStPierre.jpg",
+    "m": "place saint pierre devant eglise saint pierre"
+   },
+   {
+    "lat": 49.28649,
+    "lng": -0.5396,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Chateau_de_creully_1.JPG/960px-Chateau_de_creully_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "elfabriciodelamancha, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chateau_de_creully_1.JPG",
+    "m": "creully chateau creully place edmond paillaud"
    }
   ],
   "montpellier": [
@@ -1275,6 +2184,42 @@
     "c": "Sapin88, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Chapelle_Cordeliers_Montpellier.jpg",
     "m": "rockstore"
+   },
+   {
+    "lat": 43.67748,
+    "lng": 3.98648,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Ch%C3%A2teau_de_Castries-Cour-20150525.jpg/960px-Ch%C3%A2teau_de_Castries-Cour-20150525.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Daniel VILLAFRUELA., CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Castries-Cour-20150525.jpg",
+    "m": "rue chateau"
+   },
+   {
+    "lat": 43.67735,
+    "lng": 3.98688,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Ch%C3%A2teau_de_Castries-Cour-20150525.jpg/960px-Ch%C3%A2teau_de_Castries-Cour-20150525.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Daniel VILLAFRUELA., CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Castries-Cour-20150525.jpg",
+    "m": "rue chateau"
+   },
+   {
+    "lat": 43.60817,
+    "lng": 3.88613,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Montpellier%2C_France_-_panoramio_%28210%29.jpg/960px-Montpellier%2C_France_-_panoramio_%28210%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Patrick Nouhailler's…, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Montpellier,_France_-_panoramio_(210).jpg",
+    "m": "1 place paul bec"
+   },
+   {
+    "lat": 43.71605,
+    "lng": 3.85919,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ch%C3%A2teau_de_Restincli%C3%A8res%2C_Prades-le-Lez_10.jpg/960px-Ch%C3%A2teau_de_Restincli%C3%A8res%2C_Prades-le-Lez_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Christian Ferrer, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Restincli%C3%A8res,_Prades-le-Lez_10.jpg",
+    "m": "domaine restinclieres"
    }
   ],
   "evreux": [
@@ -1295,6 +2240,15 @@
     "c": "Marc Ryckaert, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Evreux_Th%C3%A9%C3%A2tre_R01.jpg",
     "m": "legendre"
+   },
+   {
+    "lat": 49.16145,
+    "lng": 1.32877,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ch%C3%A2teau_de_Gaillon_2023_004.jpg/960px-Ch%C3%A2teau_de_Gaillon_2023_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chatsam, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Gaillon_2023_004.jpg",
+    "m": "chateau gaillon"
    }
   ],
   "bayonne": [
@@ -1324,6 +2278,15 @@
     "c": "This illustration was made by Peter Potrowl. Please credit t, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Arcangues_-_Th%C3%A9%C3%A2tre_de_la_Nature_-_4.jpg",
     "m": "nature"
+   },
+   {
+    "lat": 43.4842,
+    "lng": -1.57049,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Rocher_de_la_Vierge_2022.jpg/960px-Rocher_de_la_Vierge_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jörg Braukmann, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Rocher_de_la_Vierge_2022.jpg",
+    "m": "esplanade rocher vierge aquarium biarritz"
    }
   ],
   "bordeaux": [
@@ -1409,6 +2372,24 @@
     "c": "This picture belongs to Xavier Caré. Please credit : Xavier , CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Toboggan_D%C3%A9cines.JPG",
     "m": "toboggan"
+   },
+   {
+    "lat": 45.7676,
+    "lng": 4.834,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Place_des_Terreaux_%28Lyon%2C_2025%29.jpg/960px-Place_des_Terreaux_%28Lyon%2C_2025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Corentin Eustacchi, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_des_Terreaux_(Lyon,_2025).jpg",
+    "m": "place terreaux hotel ville"
+   },
+   {
+    "lat": 45.76359,
+    "lng": 4.83713,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Exterior_of_%C3%89glise_Saint-Bonaventure_03.jpg/960px-Exterior_of_%C3%89glise_Saint-Bonaventure_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kent Wang, CC BY 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Exterior_of_%C3%89glise_Saint-Bonaventure_03.jpg",
+    "m": "basilique saint bonaventure"
    }
   ],
   "aix": [
@@ -1456,6 +2437,114 @@
     "c": "Ugo V, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Fondation_Vasarely_avec_bassin.jpg",
     "m": "fondation"
+   },
+   {
+    "lat": 43.52603,
+    "lng": 5.44918,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Aix-H%C3%B4tel_de_Caumont-bjs180814-02.jpg/960px-Aix-H%C3%B4tel_de_Caumont-bjs180814-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Bjs, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Aix-H%C3%B4tel_de_Caumont-bjs180814-02.jpg",
+    "m": "3 rue joseph cabassol caumont centre art"
+   },
+   {
+    "lat": 43.53014,
+    "lng": 5.44103,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/%C3%89cole_sup%C3%A9rieure_d%27art_d%27Aix-en-Provence.jpg/960px-%C3%89cole_sup%C3%A9rieure_d%27art_d%27Aix-en-Provence.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "f.torasso, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:%C3%89cole_sup%C3%A9rieure_d%27art_d%27Aix-en-Provence.jpg",
+    "m": "esaaix ecole superieure art aix provence 57 rue emile tavan"
+   },
+   {
+    "lat": 43.53112,
+    "lng": 5.4421,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Pavillon_de_Vendome_Aix-en-Provence_01.jpg/960px-Pavillon_de_Vendome_Aix-en-Provence_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "vallis-clausa, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Pavillon_de_Vendome_Aix-en-Provence_01.jpg",
+    "m": "musee pavillon vendome 32 rue celony"
+   },
+   {
+    "lat": 43.45499,
+    "lng": 5.5617,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Fuveau-FR-13-eglise-a3.jpg/960px-Fuveau-FR-13-eglise-a3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "François GOGLINS, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Fuveau-FR-13-eglise-a3.jpg",
+    "m": "place verminck eglise saint michel"
+   },
+   {
+    "lat": 43.52996,
+    "lng": 5.44789,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Hoteldeville-aix.JPG/960px-Hoteldeville-aix.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Baptiste Rossi, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Hoteldeville-aix.JPG",
+    "m": "place hotel ville"
+   },
+   {
+    "lat": 43.52934,
+    "lng": 5.45125,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Aix-%C3%89glise_de_la_Madeleine-bjs180805-02.jpg/960px-Aix-%C3%89glise_de_la_Madeleine-bjs180805-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Bjs, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Aix-%C3%89glise_de_la_Madeleine-bjs180805-02.jpg",
+    "m": "face eglise madeleine"
+   },
+   {
+    "lat": 43.53146,
+    "lng": 5.44213,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Pavillon_de_Vendome_Aix-en-Provence_01.jpg/960px-Pavillon_de_Vendome_Aix-en-Provence_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "vallis-clausa, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Pavillon_de_Vendome_Aix-en-Provence_01.jpg",
+    "m": "pavillon vendome 13 rue molle"
+   },
+   {
+    "lat": 43.52983,
+    "lng": 5.44749,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Hoteldeville-aix.JPG/960px-Hoteldeville-aix.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Baptiste Rossi, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Hoteldeville-aix.JPG",
+    "m": "centre ville place hotel ville haut cours mirabeau allees"
+   },
+   {
+    "lat": 43.39595,
+    "lng": 5.54445,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Cadolive_-_hotel_de_Ville.JPG/960px-Cadolive_-_hotel_de_Ville.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "The original uploader was Civodule at French Wikipedia., CC BY-SA 1.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cadolive_-_hotel_de_Ville.JPG",
+    "m": "salle permanences mairie cadolive"
+   },
+   {
+    "lat": 43.53058,
+    "lng": 5.44747,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Aix-H%C3%B4tel_d%27Estienne-de-Saint-Jean-bjs180807-01.jpg/960px-Aix-H%C3%B4tel_d%27Estienne-de-Saint-Jean-bjs180807-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Bjs, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Aix-H%C3%B4tel_d%27Estienne-de-Saint-Jean-bjs180807-01.jpg",
+    "m": "17 rue gaston saporta musee vieil aix hotel estienne saint jean"
+   },
+   {
+    "lat": 43.5262,
+    "lng": 5.44996,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Aix-en-Provence_Rue_du_4_Septembre_2a.jpg/960px-Aix-en-Provence_Rue_du_4_Septembre_2a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "JiriMatejicek, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Aix-en-Provence_Rue_du_4_Septembre_2a.jpg",
+    "m": "musee bibliotheque paul arbaud 2a rue 4 septembre"
+   },
+   {
+    "lat": 43.52645,
+    "lng": 5.45402,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/2017_Chapelle_des_p%C3%A9nitents_blancs_%28Aix-en-Provence%29_%2801%29.jpg/960px-2017_Chapelle_des_p%C3%A9nitents_blancs_%28Aix-en-Provence%29_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chris06, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:2017_Chapelle_des_p%C3%A9nitents_blancs_(Aix-en-Provence)_(01).jpg",
+    "m": "chapelle penitents blancs haut rue marechal joffre place jean boyer ch"
    }
   ],
   "belfort": [
@@ -1476,6 +2565,24 @@
     "c": "No machine-readable author provided. Arnaud 25 assumed (base, Public domain · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Stade_Sochaux_Bonale_2.jpg",
     "m": "auguste"
+   },
+   {
+    "lat": 47.57618,
+    "lng": 6.97158,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Ferme-mus%C3%A9e_de_l%27artisanat_et_des_traditions.jpg/960px-Ferme-mus%C3%A9e_de_l%27artisanat_et_des_traditions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Espirat, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ferme-mus%C3%A9e_de_l%27artisanat_et_des_traditions.jpg",
+    "m": "3 rue fontaine musee artisanat"
+   },
+   {
+    "lat": 47.51032,
+    "lng": 6.7972,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Temple_Saint-Martin_0007.jpg/960px-Temple_Saint-Martin_0007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Arnaud 25, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Temple_Saint-Martin_0007.jpg",
+    "m": "place saint martin temple saint martin"
    }
   ],
   "hyeres": [
@@ -1536,6 +2643,24 @@
     "c": "Florent Pécassou, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Palais_Beaumont.JPG",
     "m": "beaumont"
+   },
+   {
+    "lat": 43.29478,
+    "lng": -0.37557,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Ch%C3%A2teau_Pau_Enceinte.jpg/960px-Ch%C3%A2teau_Pau_Enceinte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Capbourrut, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Pau_Enceinte.jpg",
+    "m": "rue chateau musee national chateau pau"
+   },
+   {
+    "lat": 43.3034,
+    "lng": -0.37886,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/ParcExposPau.JPG/960px-ParcExposPau.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Nono64, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:ParcExposPau.JPG",
+    "m": "7 boulevard champetier ribes parc exposition pau"
    }
   ],
   "reims": [
@@ -1566,6 +2691,15 @@
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Casino_in_Dinard_%281%29.jpg/960px-Casino_in_Dinard_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Avi1111 dr. avishai teicher, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Casino_in_Dinard_(1).jpg"
+   },
+   {
+    "lat": 48.60275,
+    "lng": -2.19111,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Abbaye_de_Saint-Jacut-de-la-Mer.jpg/960px-Abbaye_de_Saint-Jacut-de-la-Mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Thérèse Gaigé, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Abbaye_de_Saint-Jacut-de-la-Mer.jpg",
+    "m": "abbaye 3 rue abbaye"
    }
   ],
   "arles": [
@@ -1595,6 +2729,24 @@
     "c": "Bjs, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Arles-Mus%C3%A9e_R%C3%A9attu-bjs180820-01.jpg",
     "m": "reattu"
+   },
+   {
+    "lat": 43.67635,
+    "lng": 4.62744,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Arles%2C_saint-trophime%2C_chiostro_gotico%2C_corridoi_01.jpg/960px-Arles%2C_saint-trophime%2C_chiostro_gotico%2C_corridoi_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Sailko, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Arles,_saint-trophime,_chiostro_gotico,_corridoi_01.jpg",
+    "m": "place republique cloitre saint trophime"
+   },
+   {
+    "lat": 43.67253,
+    "lng": 4.61687,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Chaland_gallo-romain_du_MD4A.jpg/960px-Chaland_gallo-romain_du_MD4A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Finoskov, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chaland_gallo-romain_du_MD4A.jpg",
+    "m": "avenue jean monnet presqu ile cirque romain musee departemental arles antique"
    }
   ],
   "amiens": [
@@ -1624,6 +2776,24 @@
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cit%C3%A9_des_arts_et_de_la_Culture_de_Besan%C3%A7on.jpg/960px-Cit%C3%A9_des_arts_et_de_la_Culture_de_Besan%C3%A7on.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Arnaud 25, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Cit%C3%A9_des_arts_et_de_la_Culture_de_Besan%C3%A7on.jpg"
+   },
+   {
+    "lat": 47.23467,
+    "lng": 6.0269,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Theatre_Kursaal.jpg/960px-Theatre_Kursaal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Theatre_Kursaal.jpg",
+    "m": "2 place theatre petit kursaal"
+   },
+   {
+    "lat": 47.23608,
+    "lng": 6.03376,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cit%C3%A9_des_Arts_et_de_la_Culture_Besan%C3%A7on_072012.JPG/960px-Cit%C3%A9_des_Arts_et_de_la_Culture_Besan%C3%A7on_072012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Wikipedro, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cit%C3%A9_des_Arts_et_de_la_Culture_Besan%C3%A7on_072012.JPG",
+    "m": "frac franche comte 12 avenue arthur gaulard"
    }
   ],
   "chalonsursaone": [
@@ -1634,6 +2804,15 @@
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Espaces_des_Arts_%28Chalon-sur-Sa%C3%B4ne%29.JPG/960px-Espaces_des_Arts_%28Chalon-sur-Sa%C3%B4ne%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Mpmpmp, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Espaces_des_Arts_(Chalon-sur-Sa%C3%B4ne).JPG"
+   },
+   {
+    "lat": 46.78045,
+    "lng": 4.85598,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Mus%C3%A9e_Nic%C3%A9phore_Ni%C3%A9pce_001.JPG/960px-Mus%C3%A9e_Nic%C3%A9phore_Ni%C3%A9pce_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Arnaud 25, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Nic%C3%A9phore_Ni%C3%A9pce_001.JPG",
+    "m": "28 quai messageries musee nicephore niepce"
    }
   ],
   "nevers": [
@@ -1645,6 +2824,15 @@
     "c": "Original uploader was Olivier2000 at fr.wikipedia, CC BY-SA 1.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Charbon.JPG",
     "m": "charbon"
+   },
+   {
+    "lat": 46.98743,
+    "lng": 3.1586,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/F06.Nevers.Palais_Ducal.1161.JPG/960px-F06.Nevers.Palais_Ducal.1161.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jochen Jahnke 14:40, 16. Mär. 2008 (CET), CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:F06.Nevers.Palais_Ducal.1161.JPG",
+    "m": "1 place hotel ville palais ducal"
    }
   ],
   "annecy": [
@@ -1820,6 +3008,24 @@
     "c": "Aimelaime, Public domain · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Tribune_Ouest_Saint_Symphorien.jpg",
     "m": "symphorien"
+   },
+   {
+    "lat": 49.24553,
+    "lng": 6.12807,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Amn%C3%A9ville_-_Galaxie_-_4.jpg/960px-Amn%C3%A9ville_-_Galaxie_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Own work, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Amn%C3%A9ville_-_Galaxie_-_4.jpg",
+    "m": "rue artistes galaxie amneville"
+   },
+   {
+    "lat": 49.11786,
+    "lng": 6.18556,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Metz_Porte_des_Allemands_R07.jpg/960px-Metz_Porte_des_Allemands_R07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Marc Ryckaert (MJJR), CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Metz_Porte_des_Allemands_R07.jpg",
+    "m": "boulevard andre maginot porte allemands"
    }
   ],
   "stbrieuc": [
@@ -1849,6 +3055,33 @@
     "c": "Spendeau, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Saint-Brieuc_-_Salle_de_Robien.jpg",
     "m": "robien"
+   },
+   {
+    "lat": 48.40304,
+    "lng": -2.90941,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Ch%C3%A2teau_de_Quintin.jpg/960px-Ch%C3%A2teau_de_Quintin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Brieg, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Quintin.jpg",
+    "m": "chateau quintin impasse pompe"
+   },
+   {
+    "lat": 48.56574,
+    "lng": -2.964,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/146_La_Ville_Chevalier.jpg/960px-146_La_Ville_Chevalier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Moreau.henri, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:146_La_Ville_Chevalier.jpg",
+    "m": "chateau ville chevalier 11"
+   },
+   {
+    "lat": 48.65036,
+    "lng": -2.82724,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/W5174_StQuayPortrieux_PlageComtesse_6173XA2.jpg/960px-W5174_StQuayPortrieux_PlageComtesse_6173XA2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Llann Wé², CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:W5174_StQuayPortrieux_PlageComtesse_6173XA2.jpg",
+    "m": "plage comtesse"
    }
   ],
   "albi": [
@@ -1880,6 +3113,15 @@
     "c": "The original uploader was Vicente Auxerre at French Wikipedi, CC BY-SA 2.5 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Auxerrexpo.jpg",
     "m": "auxerrexpo"
+   },
+   {
+    "lat": 47.79694,
+    "lng": 3.56436,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Auxerre_-_Museum_d%27Histoire_Naturelle.jpg/960px-Auxerre_-_Museum_d%27Histoire_Naturelle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Christophe.Finot, CC BY-SA 2.5 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Auxerre_-_Museum_d%27Histoire_Naturelle.jpg",
+    "m": "5 boulevard vauban museum auxerre"
    }
   ],
   "boulognesurmer": [
@@ -1891,6 +3133,15 @@
     "c": "Fraizzz, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Boulognesurmer_theatremonsigny.jpg",
     "m": "monsigny"
+   },
+   {
+    "lat": 50.73049,
+    "lng": 1.5945,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Boulogne_nausicaa.jpg/960px-Boulogne_nausicaa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fraizzz, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Boulogne_nausicaa.jpg",
+    "m": "nausicaa boulevard sainte beuve"
    }
   ],
   "colmar": [
@@ -1910,6 +3161,24 @@
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Munster_plTuilerie_1.jpg/960px-Munster_plTuilerie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "© Ralph Hammann - Wikimedia Commons, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Munster_plTuilerie_1.jpg"
+   },
+   {
+    "lat": 48.16637,
+    "lng": 7.29955,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Riquewihr-0008.jpg/960px-Riquewihr-0008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Psu973, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Riquewihr-0008.jpg",
+    "m": "fontaine face hotel ville"
+   },
+   {
+    "lat": 48.0423,
+    "lng": 7.30532,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Eguisheim_StsPierrePaul02.JPG/960px-Eguisheim_StsPierrePaul02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "© Ralph Hammann - Wikimedia Commons, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Eguisheim_StsPierrePaul02.JPG",
+    "m": "place eglise"
    }
   ],
   "melun": [
@@ -1952,6 +3221,60 @@
     "c": "travail personnel (own work), CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Hermitage_La_Baule_1.jpg",
     "m": "barriere"
+   },
+   {
+    "lat": 47.36418,
+    "lng": -2.34893,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Kerhinet-Maisons_%C3%A0_toit_de_chaume_%282%29.jpg/960px-Kerhinet-Maisons_%C3%A0_toit_de_chaume_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ji-Elle, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Kerhinet-Maisons_%C3%A0_toit_de_chaume_(2).jpg",
+    "m": "village kerhinet parking entree"
+   },
+   {
+    "lat": 47.32728,
+    "lng": -2.42714,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2020_Porte_Saint-Michel_%28Gu%C3%A9rande%29_%283%29.jpg/960px-2020_Porte_Saint-Michel_%28Gu%C3%A9rande%29_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chris06, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:2020_Porte_Saint-Michel_(Gu%C3%A9rande)_(3).jpg",
+    "m": "porte saint michel"
+   },
+   {
+    "lat": 47.28266,
+    "lng": -2.39213,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chapelle_Sainte-Anne_de_La_Baule_02.jpg/960px-Chapelle_Sainte-Anne_de_La_Baule_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Own work, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chapelle_Sainte-Anne_de_La_Baule_02.jpg",
+    "m": "place marechal leclerc espace culturel chapelle sainte anne"
+   },
+   {
+    "lat": 47.27977,
+    "lng": -2.46073,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cadran_solaire%2C_Chapelle_Saint-Marc_de_Kervalet%2C_Batz-sur-Mer_%282%29.jpg/960px-Cadran_solaire%2C_Chapelle_Saint-Marc_de_Kervalet%2C_Batz-sur-Mer_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ibex73, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cadran_solaire,_Chapelle_Saint-Marc_de_Kervalet,_Batz-sur-Mer_(2).jpg",
+    "m": "chapelle saint marc kervalet place chapelle"
+   },
+   {
+    "lat": 47.36419,
+    "lng": -2.34902,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Kerhinet-Maisons_%C3%A0_toit_de_chaume_%282%29.jpg/960px-Kerhinet-Maisons_%C3%A0_toit_de_chaume_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ji-Elle, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Kerhinet-Maisons_%C3%A0_toit_de_chaume_(2).jpg",
+    "m": "village kerhinet"
+   },
+   {
+    "lat": 47.29482,
+    "lng": -2.35926,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/44_La_Baule-Escoublac_%C3%A9glise.jpg/960px-44_La_Baule-Escoublac_%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Simon de l'Ouest, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:44_La_Baule-Escoublac_%C3%A9glise.jpg",
+    "m": "place eglise escoublac"
    }
   ],
   "tarbes": [
@@ -1963,6 +3286,60 @@
     "c": "Florent Pécassou, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Massey_(Tarbes,_Hautes-Pyr%C3%A9n%C3%A9es,_France).JPG",
     "m": "massey"
+   },
+   {
+    "lat": 43.11025,
+    "lng": 0.25641,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Abbaye_de_l%27Escaladieu_-225.JPG/960px-Abbaye_de_l%27Escaladieu_-225.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "MOSSOT, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Abbaye_de_l%27Escaladieu_-225.JPG",
+    "m": "bonnemazon abbaye escaladieu route bagneres bigorre"
+   },
+   {
+    "lat": 43.09651,
+    "lng": -0.04536,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Lourdes_-_chiesa_sacro_cuore.JPG/960px-Lourdes_-_chiesa_sacro_cuore.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Llorenzi, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Lourdes_-_chiesa_sacro_cuore.JPG",
+    "m": "place eglise lourdes eglise sacre coeur"
+   },
+   {
+    "lat": 43.09654,
+    "lng": -0.04873,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/ForteLourdes.JPG/960px-ForteLourdes.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "K.Weise, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:ForteLourdes.JPG",
+    "m": "25 rue fort lourdes chateau fort musee pyreneen"
+   },
+   {
+    "lat": 43.11013,
+    "lng": 0.25675,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Abbaye_de_l%27Escaladieu_-225.JPG/960px-Abbaye_de_l%27Escaladieu_-225.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "MOSSOT, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Abbaye_de_l%27Escaladieu_-225.JPG",
+    "m": "bonnemazon abbaye escaladieu route bagneres bigorre"
+   },
+   {
+    "lat": 43.09638,
+    "lng": -0.04873,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/ForteLourdes.JPG/960px-ForteLourdes.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "K.Weise, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:ForteLourdes.JPG",
+    "m": "25 rue fort lourdes chateau fort musee pyreneen"
+   },
+   {
+    "lat": 43.06542,
+    "lng": 0.15019,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Bagnereseglisestvincent.jpg/960px-Bagnereseglisestvincent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Florent Pécassou, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Bagnereseglisestvincent.jpg",
+    "m": "bagneres bigorre halles grains"
    }
   ],
   "alencon": [
@@ -1996,6 +3373,15 @@
     "c": "JackyM59, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_de_Cambrai_(26434).jpg",
     "m": "cambrai"
+   },
+   {
+    "lat": 50.52983,
+    "lng": 2.64334,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/019_Bethune_%28_62400_%29.JPG/960px-019_Bethune_%28_62400_%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Bastien.pierre, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:019_Bethune_(_62400_).JPG",
+    "m": "theatre municipal"
    }
   ],
   "avignon": [
@@ -2007,6 +3393,33 @@
     "c": "SuperZebra, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Auguste_Chabaud_%C3%A0_Graveson.jpg",
     "m": "auguste"
+   },
+   {
+    "lat": 43.93013,
+    "lng": 5.00842,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Le_Thor_Auditorim_du_Vaucluse_2.jpg/960px-Le_Thor_Auditorim_du_Vaucluse_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Marianne Casamance, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Thor_Auditorim_du_Vaucluse_2.jpg",
+    "m": "auditorium vaucluse"
+   },
+   {
+    "lat": 44.13596,
+    "lng": 4.8076,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Th%C3%A9%C3%A2tre_antique_d%27Orange_2.jpg/960px-Th%C3%A9%C3%A2tre_antique_d%27Orange_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jigaraphale, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_antique_d%27Orange_2.jpg",
+    "m": "theatre antique"
+   },
+   {
+    "lat": 43.78938,
+    "lng": 4.83113,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Saint-R%C3%A9my-de-Provence-Mus%C3%A9e_des_Alpilles_%282%29.jpg/960px-Saint-R%C3%A9my-de-Provence-Mus%C3%A9e_des_Alpilles_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ji-Elle, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Saint-R%C3%A9my-de-Provence-Mus%C3%A9e_des_Alpilles_(2).jpg",
+    "m": "place favier musee alpilles"
    }
   ],
   "barleduc": [
@@ -2039,6 +3452,15 @@
     "c": "Fab5669, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2lons_-_Com%C3%A8te_(1).JPG",
     "m": "comete"
+   },
+   {
+    "lat": 48.95668,
+    "lng": 4.36307,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Salle_du_fond_420.JPG/960px-Salle_du_fond_420.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "G.Garitan, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Salle_du_fond_420.JPG",
+    "m": "impasse chamorin caves medievales"
    }
   ],
   "clermont": [
@@ -2050,6 +3472,15 @@
     "c": "Sanguinez, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:MaisonSportsCF.jpg",
     "m": "maison sports"
+   },
+   {
+    "lat": 45.77074,
+    "lng": 3.08611,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Clermont-Ferrand_International_Short_Film_Festival_20250101_Maison_de_la-culture.jpg/960px-Clermont-Ferrand_International_Short_Film_Festival_20250101_Maison_de_la-culture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Pierre Tribhou, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Clermont-Ferrand_International_Short_Film_Festival_20250101_Maison_de_la-culture.jpg",
+    "m": "maison culture salle boris vian"
    }
   ],
   "creteil": [
@@ -2120,6 +3551,69 @@
     "c": "Speculos, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Theatre_Manufacture_Nancy.jpg",
     "m": "manufacture"
+   },
+   {
+    "lat": 48.69578,
+    "lng": 6.18142,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Nancy_Place_de_la_Carri%C3%A8re_BW_2015-07-18_14-01-09.jpg/960px-Nancy_Place_de_la_Carri%C3%A8re_BW_2015-07-18_14-01-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Berthold Werner, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Nancy_Place_de_la_Carri%C3%A8re_BW_2015-07-18_14-01-09.jpg",
+    "m": "place carriere"
+   },
+   {
+    "lat": 48.69421,
+    "lng": 6.18177,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Place_Vaud%C3%A9mont_00462.JPG/960px-Place_Vaud%C3%A9mont_00462.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "G.Garitan, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_Vaud%C3%A9mont_00462.JPG",
+    "m": "place vaudemont"
+   },
+   {
+    "lat": 48.66318,
+    "lng": 6.19063,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Parc_expos_Nancy.jpg/960px-Parc_expos_Nancy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Speculos, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Parc_expos_Nancy.jpg",
+    "m": "parc expositions rue catherine opalinska"
+   },
+   {
+    "lat": 48.69888,
+    "lng": 6.1778,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Nancy_Porte_de_la_Craffe_1.jpg/960px-Nancy_Porte_de_la_Craffe_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "[[User:RicciSpeziari|photo uploaded by User:RicciSpeziari. P, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Nancy_Porte_de_la_Craffe_1.jpg",
+    "m": "grande rue porte craffe"
+   },
+   {
+    "lat": 48.69478,
+    "lng": 6.18812,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Nancy-Aquarium-Front.jpg/960px-Nancy-Aquarium-Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ji-Elle, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Nancy-Aquarium-Front.jpg",
+    "m": "34 rue sainte catherine museum aquarium nancy"
+   },
+   {
+    "lat": 48.69312,
+    "lng": 6.18266,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Vue_de_nuit_de_la_Place_Stanislas_%C3%A0_Nancy.jpg/960px-Vue_de_nuit_de_la_Place_Stanislas_%C3%A0_Nancy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Nicolas Cornet, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Vue_de_nuit_de_la_Place_Stanislas_%C3%A0_Nancy.jpg",
+    "m": "1 place stanislas"
+   },
+   {
+    "lat": 48.68893,
+    "lng": 6.18241,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/%C3%89glise_Saint-S%C3%A9bastien.jpg/960px-%C3%89glise_Saint-S%C3%A9bastien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Alexandre Prévot, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-S%C3%A9bastien.jpg",
+    "m": "eglise saint sebastien"
    }
   ],
   "nanterre": [
@@ -2142,6 +3636,15 @@
     "c": "Jean-Pierre Dalbéra from Paris, France, CC BY 2.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Le_mus%C3%A9e_d%27Art_Hyacinthe-Rigaud_(Perpignan)_(35657507000).jpg",
     "m": "hyacinthe"
+   },
+   {
+    "lat": 42.69815,
+    "lng": 2.89535,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Perpignan_Theatre_Municipal.jpg/960px-Perpignan_Theatre_Municipal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Palauenc05, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Perpignan_Theatre_Municipal.jpg",
+    "m": "theatre municipal jordi pere cerda"
    }
   ],
   "vichy": [
@@ -2153,6 +3656,161 @@
     "c": "Tabl-trai, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_de_l%27op%C3%A9ra_de_Vichy_depuis_le_parvis_r%C3%A9nov%C3%A9_2025-06-21.JPG",
     "m": "opera"
+   }
+  ],
+  "sens": [
+   {
+    "lat": 48.19787,
+    "lng": 3.28258,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Sens-_Le_march%C3%A9_couvert.JPG/960px-Sens-_Le_march%C3%A9_couvert.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "FLLL, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Sens-_Le_march%C3%A9_couvert.JPG",
+    "m": "marche couvert place republique"
+   },
+   {
+    "lat": 48.19868,
+    "lng": 3.28303,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hotel_de_Vville%2C_Sens-7003.jpg/960px-Hotel_de_Vville%2C_Sens-7003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Raimond Spekking, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Hotel_de_Vville,_Sens-7003.jpg",
+    "m": "place drapes parvis hotel ville"
+   },
+   {
+    "lat": 48.1988,
+    "lng": 3.2828,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hotel_de_Vville%2C_Sens-7003.jpg/960px-Hotel_de_Vville%2C_Sens-7003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Raimond Spekking, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Hotel_de_Vville,_Sens-7003.jpg",
+    "m": "salons hotel ville 100 rue republique"
+   }
+  ],
+  "dieppe": [
+   {
+    "lat": 49.93059,
+    "lng": 1.08368,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Estran%2C_Dieppe.JPG/960px-Estran%2C_Dieppe.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Sygogne, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Estran,_Dieppe.JPG",
+    "m": "estran cite mer 37 rue asile thomas"
+   },
+   {
+    "lat": 49.78194,
+    "lng": 1.11221,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Mairie_Saint_Crespin.jpg/960px-Mairie_Saint_Crespin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Gjv76, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mairie_Saint_Crespin.jpg",
+    "m": "42 route scie mairie saint crespin"
+   }
+  ],
+  "perigueux": [
+   {
+    "lat": 45.32254,
+    "lng": 0.58695,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/PalaisetdonjondeBourdeilles.JPG/960px-PalaisetdonjondeBourdeilles.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Albanst, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:PalaisetdonjondeBourdeilles.JPG",
+    "m": "place halle chateau bourdeilles"
+   }
+  ],
+  "beaune": [
+   {
+    "lat": 47.0221,
+    "lng": 4.83654,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Hostel_Dieu_Beaune.jpg/960px-Hostel_Dieu_Beaune.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Stefan Bauer, http://www.ferras.at, CC BY-SA 2.5 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Hostel_Dieu_Beaune.jpg",
+    "m": "rue hotel dieu hotel dieu hospices beaune cour honneur"
+   }
+  ],
+  "angers": [
+   {
+    "lat": 47.62329,
+    "lng": -0.69791,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/P1280939_Lion-Angers_haras_national_rwk.jpg/960px-P1280939_Lion-Angers_haras_national_rwk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mbzt, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:P1280939_Lion-Angers_haras_national_rwk.jpg",
+    "m": "parc departemental isle briand isle briand"
+   }
+  ],
+  "angouleme": [
+   {
+    "lat": 45.74118,
+    "lng": 0.38429,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Larochef_cloister3.JPG/960px-Larochef_cloister3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jack ma, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Larochef_cloister3.JPG",
+    "m": "carmes"
+   }
+  ],
+  "carcassonne": [
+   {
+    "lat": 43.21266,
+    "lng": 2.3484,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Carcassonne_%28Aude%29%2C_Chapelle_des_J%C3%A9suites_%281%29.JPG/960px-Carcassonne_%28Aude%29%2C_Chapelle_des_J%C3%A9suites_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "GilPe, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Carcassonne_(Aude),_Chapelle_des_J%C3%A9suites_(1).JPG",
+    "m": "auditorium chapelle jesuites"
+   }
+  ],
+  "mart": [
+   {
+    "lat": 43.40584,
+    "lng": 5.23408,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Chapelle_Notre-Dame-de-Piti%C3%A9_3_%28Marignane%2C_Bouches-du-Rh%C3%B4ne%2C_France%29.jpg/960px-Chapelle_Notre-Dame-de-Piti%C3%A9_3_%28Marignane%2C_Bouches-du-Rh%C3%B4ne%2C_France%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Alaric Favier, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chapelle_Notre-Dame-de-Piti%C3%A9_3_(Marignane,_Bouches-du-Rh%C3%B4ne,_France).jpg",
+    "m": "chapelle notre dame pitie plaine notre dame"
+   }
+  ],
+  "orleans": [
+   {
+    "lat": 47.90187,
+    "lng": 1.91008,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Place_Sainte_Croix_-_vue_g%C3%A9n%C3%A9rale.jpg/960px-Place_Sainte_Croix_-_vue_g%C3%A9n%C3%A9rale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "U4you, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Place_Sainte_Croix_-_vue_g%C3%A9n%C3%A9rale.jpg",
+    "m": "place sainte croix"
+   },
+   {
+    "lat": 47.82078,
+    "lng": 1.75581,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/ClerySaintAndre02.jpg/960px-ClerySaintAndre02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Manfred Heyde, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:ClerySaintAndre02.jpg",
+    "m": "rue marechal foch parvis basilique"
+   },
+   {
+    "lat": 47.77659,
+    "lng": 1.63413,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Abbatiale_de_l%27abbaye_de_Beaugency.jpg/960px-Abbatiale_de_l%27abbaye_de_Beaugency.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "E. M., CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Abbatiale_de_l%27abbaye_de_Beaugency.jpg",
+    "m": "abbatiale notre dame beaugency"
+   }
+  ],
+  "quimper": [
+   {
+    "lat": 47.90778,
+    "lng": -3.97979,
+    "r": 40,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/0736_Foret_Fouesnant_-_ND_d%27Izel_Vor.JPG/960px-0736_Foret_Fouesnant_-_ND_d%27Izel_Vor.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Patrice78500, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:0736_Foret_Fouesnant_-_ND_d%27Izel_Vor.JPG",
+    "m": "place eglise eglise notre dame izel vor"
    }
   ]
  }
