@@ -177,7 +177,7 @@ function __ensureSurpriseUI() {
             '<div style="padding:14px;">' +
               '<span style="font-size:10.5px; font-weight:600; color:#E8604C; text-transform:uppercase;">' + ev.category + '</span>' +
               '<div style="font-weight:600; font-size:14.5px; margin:4px 0;">' + ev.title + '</div>' +
-              '<div style="font-size:12px; color:#777; margin-bottom:8px;">' + formatDate(ev.date) + (ev.time ? " · " + ev.time : "") + " · " + (Math.round(ev.distance * 10) / 10) + ' km</div>' +
+              '<div style="font-size:12px; color:#777; margin-bottom:8px;">' + formatDate(ev.date) + " · " + (ev.time || window.WZ_HEURE_INCONNUE) + " · " + (Math.round(ev.distance * 10) / 10) + ' km</div>' +
               '<div style="font-size:11.5px; color:#E8604C; background:rgba(232,96,76,0.08); border-radius:8px; padding:6px 8px;">' + outcome.reason + '</div>' +
             '</div>' +
           '</div>' +
@@ -484,7 +484,7 @@ renderLocateBar = function () {
     if (desc.length > 120) desc = desc.slice(0, 120).replace(/\s+\S*$/, "") + "…";
     return '<button type="button" class="wz-i-card" data-i="open" data-id="' + esc(ev.id) + '" data-m="1"><div class="wz-i-ph">' + ((ev.isPlace && ev.category === "Bar" && !ev.photo) ? barVisual(ev) : (typeof eventPhotoHTML === "function" ? eventPhotoHTML(ev) : "")) +
       '<span class="wz-i-pill" style="--c:#457B9D">' + (ev.isPlace ? (ev.category === "Bar" ? "🍸 BAR" : "🏛️ À VOIR") : esc(String(ev.category || "").toUpperCase())) + '</span></div><div class="wz-i-bd"><div class="wz-i-t">' + esc(ev.title) + '</div>' +
-      ((ev.date && !ev.isPlace) ? '<div class="wz-i-v">' + esc(formatDate(ev.date) + (ev.time ? " · " + ev.time : "") + (dist ? " · " + dist : "")) + '</div>' : (dist ? '<div class="wz-i-v">' + esc(dist) + '</div>' : "")) + (desc ? '<div class="wz-i-why" style="font-weight:600;color:#C9D2EA">' + esc(desc) + '</div>' : "") + '</div></button>';
+      ((ev.date && !ev.isPlace) ? '<div class="wz-i-v">' + esc(formatDate(ev.date) + " · " + (ev.time || window.WZ_HEURE_INCONNUE) + (dist ? " · " + dist : "")) + '</div>' : (dist ? '<div class="wz-i-v">' + esc(dist) + '</div>' : "")) + (desc ? '<div class="wz-i-why" style="font-weight:600;color:#C9D2EA">' + esc(desc) + '</div>' : "") + '</div></button>';
   }
 
   function screen() {

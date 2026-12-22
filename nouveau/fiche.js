@@ -49,7 +49,7 @@
     var mot = ev.date === D(0) ? (h && h.m >= 1020 ? "Ce soir" : "Aujourd’hui") : ev.date === D(1) ? (h && h.m >= 1020 ? "Demain soir" : "Demain") : "";
     var j = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
     a.textContent = mot ? mot + " · " + j : j.charAt(0).toUpperCase() + j.slice(1);
-    if (!h) { b.textContent = ""; return; }
+    if (!h) { b.textContent = window.wzHeureInconnue && window.wzHeureInconnue(ev) ? window.WZ_HEURE_INCONNUE : ""; return; }
     var dans = "";
     if (ev.date === D(0)) { var n = new Date(), r = h.m - n.getHours() * 60 - n.getMinutes(); dans = r > 0 && r <= 360 ? " · dans " + (r < 60 ? r + " min" : Math.floor(r / 60) + " h" + (r % 60 >= 15 ? " " + ("0" + (r % 60 - r % 15)).slice(-2) : "")) : ""; }
     b.textContent = "à " + h.t + dans;

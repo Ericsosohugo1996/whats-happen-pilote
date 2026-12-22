@@ -681,7 +681,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var lab = String(x.label || ""), verif = / · vérifie les horaires$/.test(lab); lab = lab.replace(/ · vérifie les horaires$/, "").replace(/ h 00$/, " h");
     return '<button type="button" class="nv-aff id-c' + (big ? " id-big" : "") + (ev.mystery ? " id-mys" : "") + '" data-i="open" data-id="' + esc(ev.id) + '" data-src="' + esc(ev.source || "") + '"><span class="thumb">' + phHTML(ev) + '</span><span class="nv-top"><span class="nv-when">' + esc(lab) + "</span>" + (free && big ? '<span class="dist free">Gratuit</span>' : "") +
       '</span><span class="info"><span class="cat">' + esc(catLabel(ev)) + (free && !big ? " · Gratuit" : "") + '</span><span class="title">' + esc(titre) + '</span><span class="nv-l"><span>' + esc(big ? [venue, d].filter(Boolean).join(" · ") : d) + "</span></span>" +
-      (verif ? '<span class="nv-k">Vérifie les horaires avant de partir</span>' : "") + "</span></button>";
+      (verif ? '<span class="nv-k">Vérifie les horaires avant de partir</span>' : window.wzHeureInconnue && window.wzHeureInconnue(ev) ? '<span class="nv-k">' + esc(window.WZ_HEURE_INCONNUE) + "</span>" : "") + "</span></button>";
   }
   // ---- « un concert demain vers 20h » : la phrase est lue par nouveau/recherche.js, la réponse vient des vraies sorties ; tout se passe sur le téléphone ----
   function jourDe(ev, j) {   // j : le jour où on irait (une expo ou une pièce qui dure des semaines a commencé avant)
