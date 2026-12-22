@@ -40,14 +40,15 @@
   function mix(t, pts) { for (var i = 1; i < pts.length; i++) if (t <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * ease((t - a[0]) / (b[0] - a[0])); } return pts[pts.length - 1][1]; }
 
   // ---------- la chorégraphie (secondes → pose). Angles en degrés, longueurs en unités du dessin ----------
-  var END = 2.8, WINK = 1.22, OPEN = 1.72;
+  var END = 2.8, WINK = 1.24, OPEN = 1.58;
   var yaw = function (t) { return mix(t, [[0, -46], [.62, 13], [.95, 9], [1.2, 24], [1.75, 21], [2.3, -7], [END, 0]]); };
   var pitch = function (t) { return mix(t, [[0, -14], [.6, 5], [1.0, 0], [1.24, 6], [1.75, 4], [END, 0]]); };
   var tilt = function (t) { return mix(t, [[0, -12], [.55, 4], [.95, 0], [1.24, 6.5], [1.75, 5], [2.35, -2], [END, 0]]); };
   var lift = function (t) { return mix(t, [[0, 210], [.44, -34], [.72, 8], [.98, 6], [1.2, -20], [1.5, 2], [2.1, -5], [END, 0]]); };
   var squash = function (t) { return mix(t, [[0, 1.10], [.44, 1.05], [.70, .93], [.90, 1.02], [1.06, .955], [1.24, 1.045], [1.48, .975], [1.7, 1.01], [2, 1], [END, 1]]); };
   var size = function (t) { return mix(t, [[0, .42], [.5, .97], [.75, .94], [END, .94]]); };
-  var shut = function (t) { return ease((t - (WINK - .13)) / .12) * (1 - ease((t - OPEN) / .16)); };   // 0 ouvert, 1 fermé
+  // 0 ouvert, 1 fermé : la paupière tombe vite, reste close un instant, puis se relève plus doucement (comme un vrai clin d'œil)
+  var shut = function (t) { return ease((t - (WINK - .19)) / .19) * (1 - ease((t - OPEN) / .34)); };
   // le pompon est en retard sur la tête : petit ressort calculé une fois
   var STEP = 1 / 240, lag = [], a = -30, v = 0;
   for (var k = 0; k <= END / STEP; k++) { var tk = k * STEP, goal = (yaw(tk) - yaw(tk + .02)) * 5 + (lift(tk) - lift(tk + .02)) * -1.1; v += ((goal - a) * 190 - v * 9) * STEP; a += v * STEP; lag.push(a * (1 - ease((tk - 2.3) / .5))); }
@@ -98,7 +99,7 @@
     // joues, yeux, bouche : posés sur la courbure (rayon 130 à la hauteur des yeux)
     function part(cx, cy, th, R, sy) { var g = add(m, "m3-l", { left: u(cx), top: u(cy), width: "0", height: "0" }); play(g, function (t) { return { transform: css3(onFace(th, R, sy)(t)) }; }); return g; }
     function inPart(g, n, cx, cy) { var b = PIC[n], e = pic(g, n); e.style.left = u(b[0] - cx); e.style.top = u(b[1] - cy); return e; }
-    [-1, 1].forEach(function (s) { var c = part(270, 446, s * 41 * D, 124); add(c, "m3-ck", { left: u(-36), top: u(-24), width: u(72), height: u(48) }); });
+    [-1, 1].forEach(function (s) { var c = part(270, 446, s * 41 * D, 124); var ck = add(c, "m3-ck", { left: u(-36), top: u(-24), width: u(72), height: u(48) }); if (s === 1) play(ck, function (t) { return { transform: "translate3d(0," + u(-9 * shut(t)) + ",0) scale(" + (1 + .1 * shut(t)).toFixed(4) + ")" }; }); });
     var EY = 398, near = Math.asin(48 / 130);
     [-1, 1].forEach(function (s) {
       var e = part(270, EY, s * near, 130);
@@ -107,13 +108,23 @@
       inPart(ball, "eye", 270, EY);
       var pu = inPart(ball, "pupil", 270, EY);
       play(pu, function (t) { return { transform: "translate3d(" + u(yaw(t) * .17) + "," + u(pitch(t) * .25) + ",0)" }; });
-      if (s === 1) {   // l'œil du clin d'œil
-        play(ball, function (t) { var c = shut(t); return { transform: "translate3d(0," + u(c * 3) + ",0) scale(" + (1 + c * .08).toFixed(4) + "," + (1 - c * .9).toFixed(4) + ")", opacity: String(1 - ease((c - .72) / .28)) }; });
+      if (s === 1) {   // l'œil du clin d'œil : deux paupières de la couleur du visage glissent dans l'orbite et se rejoignent
+        var skin = noel ? "linear-gradient(#c24a3c 0%,#c24a3c 26%,#e56153 40%,#f56b5b 60%,#f56b5c 76%)" : "#f56b5c", ink = "#2b3247";
+        var orb = add(e, "m3-l", { left: u(-24.5), top: u(-29.5), width: u(49), height: u(55), borderRadius: "50%", overflow: "hidden" });
+        // une fois l'œil bien clos, les paupières s'effacent : on ne voit plus que la peau et le trait
+        play(orb, function (t) { return { opacity: String(1 - ease((shut(t) - .9) / .1)) }; });
+        orb.appendChild(ball); ball.style.left = u(24.5); ball.style.top = u(29.5);
+        var up = add(orb, "m3-l", { left: u(-6), top: u(-8), width: u(61), height: u(56), background: skin, borderBottom: u(4) + " solid " + ink, borderRadius: "0 0 50% 50% / 0 0 " + u(14) + " " + u(14) });
+        play(up, function (t) { return { transform: "translate3d(0," + u(5 - (1 - shut(t)) * 59) + ",0)" }; });
+        var low = add(orb, "m3-l", { left: u(-4.5), top: u(23), width: u(58), height: u(60), background: "#f56b5c", borderTop: u(5) + " solid " + ink, borderRadius: "50% 50% 0 0 / " + u(27) + " " + u(27) + " 0 0" });
+        play(low, function (t) { var c = shut(t); return { transform: "translate3d(0," + u((1 - c * c) * 34) + ",0)" }; });
+        play(ball, function (t) { var o = ease((t - OPEN - .2) / .16) * (1 - ease((t - OPEN - .38) / .3)); return { transform: "scale(" + (1 + o * .03).toFixed(4) + "," + (1 + o * .06).toFixed(4) + ")" }; });
         play(e.firstChild, function (t) { return { opacity: String(1 - shut(t)) }; });
-        play(inPart(e, "wink", 270, EY), function (t) { var c = shut(t); return { opacity: String(ease((c - .6) / .35)), transform: "scale(" + (.86 + .2 * c).toFixed(4) + "," + (.4 + .75 * c).toFixed(4) + ")" }; });
+        play(inPart(e, "wink", 270, EY - 9), function (t) { var c = ease((shut(t) - .8) / .14); return { opacity: String(c), transform: "scale(" + (.9 + .1 * c).toFixed(4) + ")" }; });
       } else play(ball, function (t) { var c = shut(t); return { transform: "scale(" + (1 + c * .05).toFixed(4) + "," + (1 - c * .10).toFixed(4) + ")" }; });
     });
-    var mo = part(270, 440, 0, 126); play(inPart(mo, "mouth", 270, 440), function (t) { var c = shut(t); return { transform: "scale(" + (1 + c * .16).toFixed(4) + "," + (1 + c * .42).toFixed(4) + ")", transformOrigin: "50% 0" }; });
+    var mo = part(270, 459, 0, 122);   // bouche descendue de 19 : elle était trop près des yeux
+    play(inPart(mo, "mouth", 270, 440), function (t) { var c = shut(t); return { transform: "translate3d(" + u(4 * c) + ",0,0) rotate(" + (-6 * c).toFixed(3) + "deg) scale(" + (1 + c * .16).toFixed(4) + "," + (1 + c * .42).toFixed(4) + ")", transformOrigin: "50% 0" }; });
     if (noel) {
       var h = add(m, "m3-g", { transformOrigin: "50% 36%" });
       play(h, function (t) { var y = yaw(t), p = pitch(t); return { transform: "translate3d(" + u(y * .14) + "," + u(2 + p * .35) + ",0) rotate(" + (swing(t) * .05).toFixed(3) + "deg) skewX(" + (-y * .16).toFixed(3) + "deg) scale(" + (1 - Math.abs(y) * .0009).toFixed(4) + ",1)" }; });
