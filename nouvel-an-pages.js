@@ -146,6 +146,9 @@ function ld(name, list, n, canonical) {
   };
 }
 
+// recherche de la page d'index (ville ou village, ou position) : animée par sorties-nouvel-an.js ; masquée sans JavaScript
+const FINDER = "<div id=\"ny-find\" hidden><label for=\"ny-q\">Ta ville ou ton village</label><div class=\"ny-row\"><input id=\"ny-q\" type=\"search\" placeholder=\"Ex. : Lyon, Annecy, Cassel…\" autocomplete=\"off\" enterkeyhint=\"search\"><button type=\"button\" id=\"ny-geo\">📍 Près de moi</button></div><div id=\"ny-res\" aria-live=\"polite\"></div></div>\n";
+
 // Point d'entrée, appelé par city-pages.js.
 //   cities : { clé: nom } (CITIES de app.js) ; slugOf(clé) : adresse de la ville (ou null) ; hasMain(clé) : la ville a-t-elle une page « Sorties » ;
 //   coords : { clé: [lat, lng] } ; shell, write, SITE, OUT, today : outils de city-pages.js.
@@ -217,15 +220,19 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
   }
   // page d'index
   const byAlpha = all.slice().sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  const byCount = byAlpha.slice().sort((a, b) => b.it.length - a.it.length).slice(0, 10);
+  const li = (x) => "<li><a href=\"/" + OUT + "/" + x.slug + "/nouvel-an/\">" + esc(x.name) + " (" + x.it.length + ")</a></li>";
   const total = all.reduce((s, x) => s + x.it.length, 0);
   write("nouvel-an", shell({
-    title: "Nouvel An " + (n.y + 1) + " : les soirées du 31 décembre dans " + all.length + " villes | Whazup",
-    desc: "Où fêter le Nouvel An ? " + nFr(total) + " soirées le 31 décembre " + n.y + " dans " + all.length + " villes de France, ville par ville. Horaires, lieux et prix quand ils sont connus.",
+    title: "Nouvel An " + (n.y + 1) + " : les soirées du 31 décembre partout en France | Whazup",
+    desc: "Où fêter le Nouvel An ? " + nFr(total) + " soirées le 31 décembre " + n.y + " partout en France, ville par ville. Horaires, lieux et prix quand ils sont connus.",
     canonical: idxCan,
     body: "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › Nouvel An</p>\n<h1>Nouvel An " + (n.y + 1) + " : les soirées du 31 décembre, ville par ville</h1>\n" +
-      "<p class=\"lead\">" + nFr(total) + " soirées le " + nightLong + " dans " + all.length + " villes, d'après les sorties rassemblées par Whazup (mise à jour le " + updated + "). Choisis ta ville.</p>\n" +
+      "<p class=\"lead\">" + nFr(total) + " soirées déjà trouvées pour le " + nightLong + ", partout en France (mise à jour le " + updated + "). Tape ta ville ou ton village.</p>\n" + FINDER +
       "<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" +
-      "<ul class=\"cities\">\n" + byAlpha.map((x) => "<li><a href=\"/" + OUT + "/" + x.slug + "/nouvel-an/\">" + esc(x.name) + " (" + x.it.length + ")</a></li>").join("\n") + "\n</ul>\n"
+      "<div id=\"ny-all\"><h2>Le plus de choix</h2>\n<ul class=\"cities\">\n" + byCount.map(li).join("\n") + "\n</ul>\n" +
+      "<h2>Toutes les villes, de A à Z</h2>\n<ul class=\"cities\">\n" + byAlpha.map(li).join("\n") + "\n</ul></div>\n" +
+      "<script>window.NY_V=" + JSON.stringify(byAlpha.filter((x) => coords[x.key]).map((x) => [x.name, x.slug, x.it.length, +coords[x.key][0].toFixed(3), +coords[x.key][1].toFixed(3)])).replace(/</g, "\\u003c") + "</script>\n<script defer src=\"/sorties-nouvel-an.js\"></script>\n"
   }));
   urls.unshift({ u: idxCan, p: "0.8" });
   console.log("nouvel-an : pages de villes :", all.length, "· soirées :", total);
