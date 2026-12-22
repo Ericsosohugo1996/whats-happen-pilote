@@ -9091,8 +9091,9 @@ function renderRegionAccordion(){
   }).join("");
 }
  
+// « saint tropez », « Saint-Tropez », « st tropez » : tirets, apostrophes, espaces et « St » se valent
 function normalizeForSearch(s){
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/^ /, "").replace(/\b(st|ste) (?=.)/g, function (m, x) { return x === "st" ? "saint " : "sainte "; });
 }
  
 // Recherche libre parmi toutes les villes de CITIES (pas seulement les villes actives).
@@ -9102,7 +9103,7 @@ function initCitySearch(){
   const accordionEl = document.getElementById("region-accordion");
   if (!input || !resultsEl || !accordionEl) return;
   input.addEventListener("input", () => {
-    const q = normalizeForSearch(input.value.trim());
+    const q = normalizeForSearch(input.value).trim();
     if (!q) {
       resultsEl.classList.add("hidden");
       resultsEl.innerHTML = "";

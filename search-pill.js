@@ -60,7 +60,8 @@
   var sheet = null;
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function fold(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  // « saint tropez », « Saint-Tropez », « st tropez » : tirets, apostrophes, espaces et « St » se valent
+  function fold(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/^ /, "").replace(/\b(st|ste) (?=.)/g, function (m, x) { return x === "st" ? "saint " : "sainte "; }); }
   function cities() { try { return CITIES; } catch (e) { return {}; } }
   function cname(k) { var c = cities()[k]; return c ? c.name : k; }
   function whatOf(id) { for (var i = 0; i < WHAT.length; i++) if (WHAT[i].id === id) return WHAT[i]; return WHAT[0]; }
@@ -143,7 +144,7 @@
   function openSheet() {
     try {
       if (sheet) return;
-      sel.near = !!state.userPos; sel.city = state.city; sel.when = state.selectedPeriod || null; sel.what = currentWhat(); sel.q = ""; sel.err = "";
+      sel.near = !!state.userPos; sel.city = state.city; sel.when = state.selectedPeriod || null; sel.what = currentWhat(); sel.q = ""; sel.tape = false; sel.err = "";
       try { sel.kw = (typeof __searchQuery !== "undefined" && __searchQuery) ? __searchQuery : ""; } catch (e) { sel.kw = ""; }
       sheet = document.createElement("div");
       sheet.id = "wz-sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "Chercher une sortie");
@@ -151,7 +152,7 @@
       sheet.addEventListener("click", onClick);
       sheet.addEventListener("input", function (e) {
         if (e.target && e.target.id === "sh-kw") { sel.kw = e.target.value; return; }
-        if (e.target && e.target.id === "sh-q") { sel.q = e.target.value; var r = sheet.querySelector("#sh-rows"); if (r) r.innerHTML = cityRows(); }
+        if (e.target && e.target.id === "sh-q") { sel.q = e.target.value; sel.tape = true; var r = sheet.querySelector("#sh-rows"); if (r) r.innerHTML = cityRows(); }
       });
       document.addEventListener("keydown", onKey);
       render();
@@ -170,11 +171,11 @@
     if (!t || !sheet || !sheet.contains(t)) return;
     var act = t.getAttribute("data-act");
     if (act === "close") return closeSheet();
-    if (act === "clear") { sel.city = sel.near ? null : sel.city; sel.when = null; sel.what = "all"; sel.q = ""; sel.kw = ""; sel.err = ""; return render(); }
+    if (act === "clear") { sel.city = sel.near ? null : sel.city; sel.when = null; sel.what = "all"; sel.q = ""; sel.tape = false; sel.kw = ""; sel.err = ""; return render(); }
     if (act === "go") return apply();
     if (t.hasAttribute("data-all")) { sel.all = !sel.all; return render(); }
-    if (t.hasAttribute("data-near")) { sel.near = true; sel.err = ""; return render(); }
-    if (t.hasAttribute("data-city")) { sel.near = false; sel.city = t.getAttribute("data-city"); sel.err = ""; return render(); }
+    if (t.hasAttribute("data-near")) { sel.near = true; sel.tape = false; sel.err = ""; return render(); }
+    if (t.hasAttribute("data-city")) { sel.near = false; sel.city = t.getAttribute("data-city"); sel.tape = false; sel.err = ""; return render(); }
     if (t.hasAttribute("data-when")) { sel.when = t.getAttribute("data-when") || null; return render(); }
     if (t.hasAttribute("data-what")) { sel.what = t.getAttribute("data-what"); return render(); }
   }
@@ -202,7 +203,23 @@
       } catch (e) {}
     }, 150);
   }
+  // ville écrite mais pas touchée dans la liste, puis « Voir les sorties » : on prend celle qui porte exactement ce nom (ou la
+  // seule proposée). Avant, ce qui était écrit était ignoré et l'ancienne ville restait, sans rien dire.
+  // Renvoie true si apply() doit s'arrêter là.
+  function villeEcrite() {
+    var q = fold(sel.q).trim(); if (!sel.tape || q.length < 2) return false;
+    var C = cities(), V = Array.from(sheet.querySelectorAll("#sh-rows [data-city]")), K = Array.from(sheet.querySelectorAll("#sh-rows [data-commune]"));
+    var v = V.filter(function (b) { return fold(C[b.getAttribute("data-city")].name).trim() === q; });
+    var k = K.filter(function (b) { return fold(b.getAttribute("data-commune").split("|")[0]).trim() === q; });
+    if (!v.length && !k.length && V.length + K.length === 1) { v = V; k = K; }
+    if (v.length === 1) { sel.near = false; sel.city = v[0].getAttribute("data-city"); sel.tape = false; return false; }
+    if (k.length === 1) { k[0].click(); return true; }
+    sel.err = V.length + K.length ? "Touche ta ville dans la liste, sous « Où ? »." : "Aucune ville de ce nom : vérifie l’orthographe."; render();
+    var i = sheet.querySelector("#sh-q"); if (i) { i.dispatchEvent(new Event("input", { bubbles: true })); i.scrollIntoView({ block: "center" }); }
+    return true;
+  }
   function apply() {
+    if (villeEcrite()) return;
     if (sel.near) {
       if (!navigator.geolocation) { sel.err = "La position n’est pas disponible ici : choisis une ville."; return render(); }
       var go = sheet && sheet.querySelector(".go"); if (go) { go.disabled = true; go.textContent = "Recherche de ta position…"; }

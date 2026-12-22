@@ -64,6 +64,7 @@
   }
 
   function rerender() {
+    if (window.__wzLienAttendu) return;   // on arrive par le lien d'une sortie : la fiche d'abord, l'accueil est dessiné derrière ensuite (share-event.js)
     try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) { console.error(e); }
   }
 
@@ -164,17 +165,39 @@
     return keys.filter(Boolean);
   }
 
+  // ---- lien vers une sortie (?ev=…&v=…) : sa ville part tout de suite ----
+  // Avant : ses sorties n'étaient demandées qu'une fois toute la page chargée. (Pas pour l'accueil : mesuré sur téléphone
+  // lent, cela retardait son affichage.) Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
+  // le fichier complet part directement : le petit paquet des prochains jours ne la contient pas.
+  // Pour tout annuler : retirer ce bloc, « lointain » et prendre() dans loadKey().
+  var avance = {}, lointain = "";
+  try {
+    var ql = new URLSearchParams(location.search), jour = (ql.get("ev") && (ql.get("d") || (/(\d{4}-\d{2}-\d{2})$/.exec(ql.get("ev")) || [])[1])) || "";
+    // le petit paquet couvre 10 jours (split-data.js), 11 par prudence : on ne le saute que si la sortie est sûrement après
+    if (/^\d{4}-\d{2}-\d{2}$/.test(jour) && Date.parse(jour) > Date.now() + 11 * 864e5) lointain = ql.get("v") || "";
+  } catch (e) {}
+  function lire(path) { return origFetch(path).then(function (r) { return r.ok ? r.json() : null; }); }
+  function prendre(path) {   // la réponse déjà en route si elle existe (une seule fois), sinon une demande normale
+    var p = avance[path]; delete avance[path];
+    return p ? p.then(function (d) { return d || lire(path); }, function () { return lire(path); }) : lire(path);
+  }
+  function partirEnAvance() {
+    var v = ""; try { v = ql.get("ev") ? ql.get("v") || "" : ""; } catch (e) {}
+    if (!v || v !== backCity || !index || !index.events[v]) return;
+    var path = "/data/events/" + v + (index.soon && index.soon[v] && lointain !== v ? ".soon" : "") + ".json";
+    avance[path] = lire(path); avance[path].catch(function () {});
+  }
+
   function loadKey(kind, key) {
     var id = kind + "/" + key;
     if (loaded[id] || inflight[id]) return inflight[id] || Promise.resolve();
     if (!index[kind] || !index[kind][key]) { loaded[id] = true; return Promise.resolve(); }
     var sk = STATE_KEY[kind];
-    var hasSoon = kind === "events" && index.soon && index.soon[key];
+    var hasSoon = kind === "events" && index.soon && index.soon[key] && lointain !== key;
     pending++; setLoading();
     function addFull(soonItems) {
       // chargement complet en arrière-plan : il remplace le petit paquet, sans rien perdre
-      return origFetch("/data/" + kind + "/" + key + ".json")
-        .then(function (r) { return r.ok ? r.json() : []; })
+      return prendre("/data/" + kind + "/" + key + ".json")
         .then(function (arr) {
           if (kind === "events") (window.__wzComplet = window.__wzComplet || {})[key] = 1;   // toutes les sorties de la ville sont là (lu par share-event.js)
           if (!Array.isArray(arr) || !arr.length) return;
@@ -187,8 +210,7 @@
     }
     var job;
     if (hasSoon) {
-      job = origFetch("/data/events/" + key + ".soon.json")
-        .then(function (r) { return r.ok ? r.json() : null; })
+      job = prendre("/data/events/" + key + ".soon.json")
         .catch(function () { return null; })
         .then(function (soon) {
           if (Array.isArray(soon) && soon.length) {
@@ -268,7 +290,7 @@
   // tous les scripts de la page sont chargés à l'événement "load"
   if (document.readyState === "complete") setTimeout(install, 0);
   else window.addEventListener("load", function () { setTimeout(install, 0); });
-  getIndex();
+  getIndex().then(partirEnAvance);
 })();
 
 // ---- photos fiables : copie hébergée chez nous → image réduite → image d'origine → nouvel essai → illustration (dernier recours) ----

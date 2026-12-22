@@ -5,7 +5,7 @@ function eventShareUrl(ev) {
   try {
     if (!ev.isPlace && ev.date && /^(oa|dt|tm|sg|pq|onoel|pfidee|nice|pbroc)-[\w.-]+$/.test(ev.id) && (new Date(ev.date) - Date.now()) / 864e5 < 30)
       return "https://whazup.fr/sorties/e/" + ev.id + (ev.city ? "?v=" + encodeURIComponent(ev.city) : "");
-    return "https://whazup.fr/?ev=" + encodeURIComponent(ev.id) + (ev.city ? "&v=" + encodeURIComponent(ev.city) : "");
+    return "https://whazup.fr/?ev=" + encodeURIComponent(ev.id) + (ev.city ? "&v=" + encodeURIComponent(ev.city) : "") + (/^\d{4}-\d{2}-\d{2}$/.test(ev.date || "") ? "&d=" + ev.date : "");
   } catch (e) { return "https://whazup.fr"; }
 }
 
@@ -104,7 +104,8 @@ document.addEventListener("click", (e) => {
     try { hideBrandIntroScreen(); } catch (e) {}
     ["wz-intro", "splash-screen", "wz-ob", "arrival-overlay"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
     var cs = document.getElementById("choice-screen"); if (cs) cs.classList.add("hidden");
-    var ens = (typeof window.__wzEnsureData === "function") ? window.__wzEnsureData() : Promise.resolve();
+    window.__wzLienAttendu = true;   // data-loader.js ne redessine pas l'accueil pour rien pendant l'attente
+    try { if (window.__wzEnsureData) window.__wzEnsureData(); } catch (e) {}
     // petit mot si la sortie tarde (téléphone lent, grande ville) ; il part dès que la fiche s'ouvre
     var done = false, mot = null, motT = setTimeout(function () {
       if (done) return;
@@ -114,32 +115,37 @@ document.addEventListener("click", (e) => {
     }, 700);
     function finMot() { clearTimeout(motT); if (mot) { mot.remove(); mot = null; } }
     // cherche la sortie (ou son ancien identifiant), seulement quand de nouvelles données sont arrivées : relire toute la liste coûte cher
-    var vu = -1, oui = false;
+    var vu = -1, oui = false, court = evId.replace(/^(pq-.+)-\d{4}-\d{2}-\d{2}$/, "$1");
+    function recue() {
+      return Object.keys(state).some(function (k) { return Array.isArray(state[k]) && state[k].some(function (e) { return e && (e.id === evId || e.id === court || (Array.isArray(e.anciensIds) && e.anciensIds.indexOf(evId) >= 0)); }); });
+    }
     function la() {
       try {
         var n = 0; Object.keys(state).forEach(function (k) { if (Array.isArray(state[k])) n += state[k].length; });
-        if (n !== vu) { vu = n; oui = allEvents().some(function (e) { return e.id === evId; }) || !!(window.__wzFindEvent && window.__wzFindEvent(evId)); }
+        if (n === vu) return oui;
+        var premier = vu < 0; vu = n;
+        if (premier || recue()) oui = allEvents().some(function (e) { return e.id === evId; }) || !!(window.__wzFindEvent && window.__wzFindEvent(evId));
         return oui;
       } catch (e) { return false; }
     }
     // la personne est déjà partie ailleurs (autre ville, autre écran) : on ne la dérange pas
     function ailleurs() { try { return (vKey && CITIES[vKey] && state.city !== vKey) || document.getElementById("view-discover").classList.contains("hidden"); } catch (e) { return false; } }
     function fire() {
-      if (done) return; done = true; finMot();
-      try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) {}
-      try {
-        if (la() && !ailleurs()) openDetail(evId);
-      } catch (e) {}
+      if (done) return; done = true; window.__wzLienAttendu = false; finMot();
+      var ouverte = false;
+      try { if (la() && !ailleurs()) { openDetail(evId); ouverte = true; } } catch (e) {}
       unhide();
+      // l'accueil se dessine derrière la fiche, une fois celle-ci à l'écran
+      setTimeout(function () { try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) {} }, ouverte ? 600 : 0);
     }
-    Promise.resolve(ens).then(function () {
+    (function () {   // on regarde tout de suite, sans attendre les bars et les lieux
       var n = 0;
       (function wait() {
         var fini = window.__wzComplet && window.__wzComplet[vKey];   // tout est chargé et la sortie n'y est pas : elle a été retirée
-        if (la() || ailleurs() || (fini && n > 3) || n++ > 80) fire(); else setTimeout(wait, 250);   // 20 s au plus : le reste des sorties d'une grande ville peut tarder
+        if (la() || ailleurs() || (fini && n > 3) || n++ > 160) fire(); else setTimeout(wait, 250);   // 40 s au plus : le reste des sorties d'une grande ville peut tarder
       })();
-    }, fire);
-    setTimeout(fire, 25000);
+    })();
+    setTimeout(fire, 45000);
   }
   if (document.readyState === "complete") setTimeout(start, 50);
   else window.addEventListener("load", function () { setTimeout(start, 50); });
