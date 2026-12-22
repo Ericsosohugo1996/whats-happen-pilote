@@ -249,10 +249,14 @@
     var d = DES[{ Spectacles: "Théâtre", Culture: "Soirée", "Musées": "À voir" }[cat] || cat] || DES[""];
     return '<span class="nv-des" style="--a:' + d[0] + ";--b:" + d[1] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d[2] + "</svg>" + BON + "</span>";
   }
-  var evs = { n: -1, m: {} };
+  var evs = { n: -1, m: {} }, evsT = 0;
   function evOf(id) {
+    // allEvents() refait tout le tri à chaque appel (cher à Paris : 8 000 sorties) : une seule lecture par redessin, pas une par carte
+    if (evs.t && evs.m[id]) return evs.m[id];
     var a = null; try { a = allEvents(); } catch (e) {} if (!a) return null;
+    if (!evsT) evsT = setTimeout(function () { evsT = 0; evs.t = 0; }, 0);
     if (evs.n !== a.length) { evs = { n: a.length, m: {} }; a.forEach(function (e) { evs.m[e.id] = e; }); }
+    evs.t = 1;
     return evs.m[id] || null;
   }
   // heure connue seulement (00:00 et 23:59 = heure inconnue dans les données)

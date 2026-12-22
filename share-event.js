@@ -105,25 +105,41 @@ document.addEventListener("click", (e) => {
     ["wz-intro", "splash-screen", "wz-ob", "arrival-overlay"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
     var cs = document.getElementById("choice-screen"); if (cs) cs.classList.add("hidden");
     var ens = (typeof window.__wzEnsureData === "function") ? window.__wzEnsureData() : Promise.resolve();
-    var done = false;
+    // petit mot si la sortie tarde (téléphone lent, grande ville) ; il part dès que la fiche s'ouvre
+    var done = false, mot = null, motT = setTimeout(function () {
+      if (done) return;
+      mot = document.createElement("div"); mot.id = "wz-evlink-mot"; mot.setAttribute("role", "status"); mot.textContent = "On ouvre la sortie…";
+      mot.style.cssText = "position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99999;padding:13px 20px;border-radius:14px;background:#0B0D24;color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px -8px rgba(11,13,36,.6);white-space:nowrap";
+      document.body.appendChild(mot);
+    }, 700);
+    function finMot() { clearTimeout(motT); if (mot) { mot.remove(); mot = null; } }
+    // cherche la sortie (ou son ancien identifiant), seulement quand de nouvelles données sont arrivées : relire toute la liste coûte cher
+    var vu = -1, oui = false;
+    function la() {
+      try {
+        var n = 0; Object.keys(state).forEach(function (k) { if (Array.isArray(state[k])) n += state[k].length; });
+        if (n !== vu) { vu = n; oui = allEvents().some(function (e) { return e.id === evId; }) || !!(window.__wzFindEvent && window.__wzFindEvent(evId)); }
+        return oui;
+      } catch (e) { return false; }
+    }
+    // la personne est déjà partie ailleurs (autre ville, autre écran) : on ne la dérange pas
+    function ailleurs() { try { return (vKey && CITIES[vKey] && state.city !== vKey) || document.getElementById("view-discover").classList.contains("hidden"); } catch (e) { return false; } }
     function fire() {
-      if (done) return; done = true;
+      if (done) return; done = true; finMot();
       try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) {}
       try {
-        var found = allEvents().some(function (e) { return e.id === evId; }) || !!(window.__wzFindEvent && window.__wzFindEvent(evId)); // ou ancien identifiant
-        if (found) openDetail(evId);
+        if (la() && !ailleurs()) openDetail(evId);
       } catch (e) {}
       unhide();
     }
     Promise.resolve(ens).then(function () {
       var n = 0;
       (function wait() {
-        var has = false;
-        try { has = allEvents().some(function (e) { return e.id === evId; }) || !!(window.__wzFindEvent && window.__wzFindEvent(evId)); } catch (e) {}
-        if (has || n++ > 40) fire(); else setTimeout(wait, 150);
+        var fini = window.__wzComplet && window.__wzComplet[vKey];   // tout est chargé et la sortie n'y est pas : elle a été retirée
+        if (la() || ailleurs() || (fini && n > 3) || n++ > 80) fire(); else setTimeout(wait, 250);   // 20 s au plus : le reste des sorties d'une grande ville peut tarder
       })();
     }, fire);
-    setTimeout(fire, 8000);
+    setTimeout(fire, 25000);
   }
   if (document.readyState === "complete") setTimeout(start, 50);
   else window.addEventListener("load", function () { setTimeout(start, 50); });
