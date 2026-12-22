@@ -12,7 +12,7 @@ const DAYS_AHEAD = 60;
 const RADIUS_KM = 40; // élargi : couvre aussi les petites communes autour des villes
 const PAGES = 5, MAX_CALLS = +process.env.TM_MAX_CALLS || 2000; // 5 000 appels par jour au total, le robot passe 2 fois
 const PAUSE = process.env.TM_BASE ? 0 : 250;
-const { reunir } = require("./representations.js");
+const { reunir, joursDe } = require("./representations.js");
 const report = [];
 const log = (...a) => { const s = a.join(" "); console.log(s); report.push(s); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -94,7 +94,7 @@ async function getJson(url) {
 
   const now = new Date(), end = new Date(now.getTime() + DAYS_AHEAD * 86400000);
   const found = new Map(); // id Ticketmaster -> {ev, dist}
-  let calls = 0, errors = 0, decoupes = 0; const incomplets = [];
+  let calls = 0, errors = 0, decoupes = 0, enPanne = 0, coupe = false; const incomplets = [];
   // Ticketmaster ne donne jamais plus de 1 000 résultats par recherche (5 pages de 200). Autour de Paris, ce plafond était
   // atteint au bout de 4 jours : tout ce qui suivait était perdu (oubli trouvé le 22/12/2026). Maintenant : quand une
   // recherche dépasse 1 000 résultats, on coupe la période en deux et on recommence, jusqu'à tout lire.
@@ -112,7 +112,8 @@ async function getJson(url) {
   };
   async function lire(c, cls, a, b) {
     for (let page = 0; page < PAGES; page++) {
-      if (calls >= MAX_CALLS) { incomplets.push(c.key + " " + cls + " : limite d'appels"); return; }
+      if (enPanne >= 5) { errors++; return; } // Ticketmaster ne répond plus : inutile d'insister
+      if (calls >= MAX_CALLS) { coupe = true; incomplets.push(c.key + " " + cls + " : limite d'appels"); return; }
       const q = new URLSearchParams({
         apikey: KEY, latlong: c.lat + "," + c.lng, radius: String(RADIUS_KM), unit: "km", countryCode: "FR",
         startDateTime: isoZ(a), endDateTime: isoZ(b), size: "200", page: String(page), sort: "date,asc", locale: "*",
@@ -121,7 +122,8 @@ async function getJson(url) {
       calls++;
       const r = await getJson(BASE + "?" + q.toString());
       await sleep(PAUSE); // 5 appels par seconde maximum
-      if (r.error) { errors++; incomplets.push(c.key + " " + cls + " : " + r.error); log("Erreur", c.key, cls, r.error); return; }
+      if (r.error) { errors++; enPanne++; incomplets.push(c.key + " " + cls + " : " + r.error); log("Erreur", c.key, cls, r.error); return; }
+      enPanne = 0;
       const pg = r.json.page || {};
       if (page === 0 && (pg.totalElements || 0) > PAGES * 200) {
         if (b - a > 2 * 3600000) {
@@ -181,6 +183,11 @@ async function getJson(url) {
   log("Par catégorie :", JSON.stringify(by));
   log("Villes couvertes :", Object.keys(byCity).length, "— top :", JSON.stringify(Object.entries(byCity).sort((a, b) => b[1] - a[1]).slice(0, 8)));
   if (out.length < 20) { log("Trop peu d'événements : ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
+  // lecture incomplète (panne, limite d'appels) : on ne remplace jamais un fichier complet par un fichier plus pauvre
+  if (errors || coupe) {
+    const auj = now.toISOString().slice(0, 10), jours = (l) => l.reduce((n, e) => n + joursDe(e).filter((d) => d > auj).length, 0), a = jours(veille), b = jours(out);
+    if (b < a * 0.97) { log("Lecture incomplète (" + b + " séances au lieu de " + a + ") : ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
+  }
   fs.writeFileSync(OUT, JSON.stringify(out));
   fs.writeFileSync(REPORT, report.join("\n") + "\n");
 })();

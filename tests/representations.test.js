@@ -66,17 +66,20 @@ test("fiche « toutes dates » + fiche « une date » : chaque jour une seule fo
 (async () => {
   const deb = Date.now() + 3600000, S = Array.from({ length: 3500 }, (_, i) => { const d = new Date(deb + i * 59 * 86400000 / 3500), iso = d.toISOString();
     return { t: +d, ev: { id: "e" + i, name: "Piece " + (i % 90), dates: { start: { localDate: iso.slice(0, 10), localTime: "20:00:00" } }, classifications: [{ segment: { name: "Arts & Theatre" }, genre: { name: "Theatre" } }], _embedded: { venues: [{ name: "Salle " + (i % 90), location: { latitude: "48.8" + String(i % 90).padStart(3, "0"), longitude: "2.35" } }] } } }; });
-  const srv = http.createServer((q, res) => { const u = new URL(q.url, "http://x"), g = (k) => u.searchParams.get(k); let l = [];
+  let panne = false; const srv = http.createServer((q, res) => { if (panne && --panne < 1) { panne = 1; res.statusCode = 500; return res.end("{}"); } const u = new URL(q.url, "http://x"), g = (k) => u.searchParams.get(k); let l = [];
     if (g("classificationName") === "arts & theatre" && g("latlong").startsWith("48.85")) l = S.filter((s) => s.t >= Date.parse(g("startDateTime")) && s.t <= Date.parse(g("endDateTime")));
     const p = +g("page"); if (p * 200 >= 1000) { res.statusCode = 400; return res.end("{}"); }
     res.end(JSON.stringify({ _embedded: { events: l.slice(p * 200, p * 200 + 200).map((s) => s.ev) }, page: { totalElements: l.length, totalPages: Math.ceil(l.length / 200) } })); }).listen(0);
   await new Promise((r) => srv.once("listening", r));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tm-")), rac = path.join(__dirname, "..");
   fs.copyFileSync(path.join(rac, "app.js"), path.join(dir, "app.js"));
-  const code = await new Promise((r) => spawn(process.execPath, [path.join(rac, "ticketmaster-sync.js")], { cwd: dir, env: Object.assign({}, process.env, { TICKETMASTER_KEY: "x", TM_BASE: "http://127.0.0.1:" + srv.address().port }), stdio: "inherit" }).on("close", r));
-  srv.close(); assert.strictEqual(code, 0);
+  const lance = () => new Promise((r) => spawn(process.execPath, [path.join(rac, "ticketmaster-sync.js")], { cwd: dir, env: Object.assign({}, process.env, { TICKETMASTER_KEY: "x", TM_BASE: "http://127.0.0.1:" + srv.address().port }), stdio: "inherit" }).on("close", r));
+  assert.strictEqual(await lance(), 0);
   const rap = fs.readFileSync(path.join(dir, "ticketmaster-report.txt"), "utf8"), res = JSON.parse(fs.readFileSync(path.join(dir, "ticketmaster-events.json"), "utf8"));
   test("robot Ticketmaster : au-delà de 1 000 résultats, tout est lu", () => { assert(/événements distincts : 3500/.test(rap)); assert(/recherches incomplètes : 0/.test(rap));
     const att = new Set(S.map((s) => s.ev.name + s.ev.dates.start.localDate)), eu = new Set(res.flatMap((e) => joursDe(e).map((d) => e.title + d))); assert.strictEqual(eu.size, att.size); });
+  const avant = fs.readFileSync(path.join(dir, "ticketmaster-events.json"), "utf8"); panne = 14; assert.strictEqual(await lance(), 0); srv.close();
+  test("robot Ticketmaster : panne au milieu de la lecture, l'ancien fichier complet est gardé", () => {
+    assert.strictEqual(fs.readFileSync(path.join(dir, "ticketmaster-events.json"), "utf8"), avant); assert(/ancien fichier conservé/.test(fs.readFileSync(path.join(dir, "ticketmaster-report.txt"), "utf8"))); });
   console.log(n + " tests réussis");
 })().catch((e) => { console.error(e); process.exit(1); });
