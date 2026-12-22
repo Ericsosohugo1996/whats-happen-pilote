@@ -181,6 +181,21 @@
       if (prev && prev.parentNode === host && band.previousElementSibling !== prev) host.insertBefore(band, prev.nextSibling);
     } catch (e) {}
   }
+  // écran « choisis ta ville » (visiteur qui arrive d'une pub, sans ville) : bouton vers la recherche des soirées du 31, jusqu'au 31 décembre
+  function pick() {
+    try {
+      var loc = document.getElementById("wz-locate-top"), a = document.getElementById("wz-ny-pick");
+      if (!loc || a || !season() || new Date().getMonth() !== 11) return;
+      var st = document.createElement("style");
+      st.textContent = "#wz-ny-pick{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;box-sizing:border-box;margin:10px 0 0;padding:12px 18px;border-radius:16px;text-decoration:none;color:#14122B;background:linear-gradient(120deg,#FFE3A0,#F2C879 55%,#E9A93C);box-shadow:0 10px 22px -12px rgba(184,134,43,.8);font-family:inherit;text-align:left}#wz-ny-pick b{display:block;font-size:16px;font-weight:800;line-height:1.25}#wz-ny-pick small{display:block;font-size:12.5px;font-weight:600;line-height:1.35;color:#3A2A05}#wz-ny-pick .p{font-size:24px;line-height:1}#wz-ny-pick:focus-visible{outline:3px solid #14122B;outline-offset:2px}";
+      document.head.appendChild(st);
+      a = document.createElement("a"); a.id = "wz-ny-pick"; a.href = "/sorties/nouvel-an/";
+      a.innerHTML = '<span class="p" aria-hidden="true">🥂</span><span><b>Ma soirée du 31 décembre</b><small>Trouve où fêter le Nouvel An</small></span>';
+      loc.parentNode.insertBefore(a, loc.nextSibling);
+    } catch (e) {}
+  }
+  var tries = 0, iv = setInterval(function () { pick(); if (++tries > 60 || document.getElementById("wz-ny-pick")) clearInterval(iv); }, 250);
+
   function start() { paint(); setInterval(function () { paint(); refreshOpen(); }, 2000); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 1600); });
   else setTimeout(start, 1600);
