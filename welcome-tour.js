@@ -40,7 +40,8 @@
         if (l.length === 3) { r.l = l; r.mot = x[1]; } return l.length === 3;
       });
     } catch (e) {}
-    return choix = r;
+    if (r.l.length) choix = r;   // rien trouvé : on réessaiera à l’écran suivant
+    return r;
   }
   function affiche(e, k) {
     var w = {}; try { w = window.__nvQuand(e) || {}; } catch (x) {}
@@ -162,7 +163,11 @@
     if (!document.body.classList.contains("wz-v2") || document.body.classList.contains("wz-nocity")) return true;
     try { if (typeof __hasPickedCity === "undefined" || !__hasPickedCity) return true; } catch (e) { return true; }
     var ids = ["wz-ob", "wz-sheet", "arrival-overlay", "wz-intro", "splash-screen", "brand-intro-screen", "choice-screen"];
-    for (var i = 0; i < ids.length; i++) { var e = document.getElementById(ids[i]); if (e && e.offsetParent !== null) return true; }
+    for (var i = 0; i < ids.length; i++) { var e = document.getElementById(ids[i]); if (e && e.getClientRects().length) return true; }   // (offsetParent est toujours nul pour un écran « position: fixed »)
+    // l’écran d’ouverture du bonhomme est encore là : il bloque les touchers
+    if (document.querySelector(".m3") || document.documentElement.classList.contains("wz-boot")) return true;
+    // les sorties de la ville arrivent encore : on les attend pour montrer de vraies affiches (20 s au plus)
+    if (window.__wzDataLoading && Date.now() - t0 < 20000) return true;
     var am = document.getElementById("account-modal"); if (am && !am.classList.contains("hidden")) return true;
     var d = document.getElementById("view-discover"); if (!d || d.classList.contains("hidden")) return true;
     return false;
