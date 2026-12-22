@@ -165,7 +165,8 @@
     ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach(function (ev) {
       window.addEventListener(ev, function (e) {
         if (!e.isTrusted) return;   // seulement un vrai geste : le site clique lui-même sur « Choisir une ville » au démarrage
-        var up = !!veil || (leftAt && Date.now() - leftAt < (skip ? 900 : 450));   // marge pour ceux qui tapotent plusieurs fois
+        // e.timeStamp = l'heure réelle du geste : sur un téléphone occupé, il peut être traité bien après. Marge pour ceux qui tapotent plusieurs fois.
+        var up = !!veil || (leftAt && (e.timeStamp || performance.now()) - leftAt < (skip ? 500 : 100));
         if (ev === "pointerdown") held = up;
         if (!up && !(held && ev !== "keydown")) return;
         if (ev === "keydown" && (e.ctrlKey || e.metaKey || e.altKey)) return;
@@ -175,7 +176,7 @@
     (function chk() {
       if (!veil) return;
       var played = direct || skip || (began && Date.now() - began > (still ? 1500 : 2900));
-      if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = Date.now(); gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
+      if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = Infinity; gone.style.opacity = 0; setTimeout(function () { gone.remove(); requestAnimationFrame(function () { leftAt = performance.now(); }); }, 450); return; }
       setTimeout(chk, 100);
     })();
   }
