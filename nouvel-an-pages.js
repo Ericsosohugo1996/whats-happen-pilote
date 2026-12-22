@@ -75,6 +75,7 @@ function itemsFor(key, n, filters, seed) {
   let list = [];
   try { list = JSON.parse(fs.readFileSync(path.join("data", "events", key + ".json"), "utf8")); } catch (e) { list = []; }
   if (!Array.isArray(list)) list = [];
+  list = list.filter((e) => !(e && /openagenda\.com\/randodate\//i.test(e.link || "")));   // annonces en série masquées, comme sur le site
   const mine = seed.filter((e) => e && e.city === key).concat(list).map((e) => Object.assign({}, e));
   const seen = new Set();
   return filters(mine).filter((e) => {

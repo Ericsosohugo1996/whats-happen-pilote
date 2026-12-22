@@ -30,7 +30,7 @@ function loadCity(key) {
   const f = path.join(ROOT, "data", "events", key + ".json");
   let arr = [];
   try { arr = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { arr = []; }
-  return (cityCache[key] = Array.isArray(arr) ? arr : []);
+  return (cityCache[key] = Array.isArray(arr) ? arr.filter((e) => !(e && /openagenda\.com\/randodate\//i.test(e.link || ""))) : [] /* annonces en série masquées, comme sur le site */);
 }
 
 const CATS_LOW = new Set(["Marché", "Divers"]);

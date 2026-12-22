@@ -8206,8 +8206,18 @@ function buildMarketEvents(){
 }
 const MARKET_EVENTS = buildMarketEvents();
 
+// Annonces publiées en série par un même organisateur (même texte dans des centaines de villes) : masquées à l'AFFICHAGE.
+// Les données des robots ne changent pas. Une fiche déjà en favori ou reçue par lien s'ouvre toujours (findEventById).
+// Pour tout annuler : vider cette règle ici et dans sejour.js, city-pages.js, nouvel-an-pages.js, weekend-push.js.
+const EN_SERIE = /openagenda\.com\/randodate\//i;
+const __sansSerie = new WeakMap();
+function sansSerie(list){
+  let out = __sansSerie.get(list);
+  if (!out || out.n !== list.length){ out = { n: list.length, l: list.filter(e => !(e && EN_SERIE.test(e.link || ""))) }; __sansSerie.set(list, out); }
+  return out.l;
+}
 function allEvents(){
-  return [...SEED_EVENTS, ...state.localEvents, ...state.openAgendaEvents, ...state.communityEvents, ...state.brocanteEvents, ...state.dataTourismeEvents, ...state.dataTourismePlaces, ...state.osmBars, ...PLACE_EVENTS, ...MARKET_EVENTS];
+  return [...SEED_EVENTS, ...state.localEvents, ...sansSerie(state.openAgendaEvents), ...state.communityEvents, ...state.brocanteEvents, ...sansSerie(state.dataTourismeEvents), ...state.dataTourismePlaces, ...state.osmBars, ...PLACE_EVENTS, ...MARKET_EVENTS];
 }
  
 // ---- geo helpers ----
@@ -8370,7 +8380,7 @@ const PQ_DATED = /^(pq-.+)-\d{4}-\d{2}-\d{2}$/;
 function findEventById(id){
   if (id == null || id === "") return null;
   const all = allEvents();
-  const hit = all.find(e => e.id === id) || eventAliasMap().get(String(id));
+  const hit = all.find(e => e.id === id) || eventAliasMap().get(String(id)) || state.dataTourismeEvents.find(e => e.id === id);
   if (hit) return hit;
   const m = PQ_DATED.exec(String(id));
   return m ? (all.find(e => e.id === m[1]) || null) : null;
