@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page introuvable | Whazup</title><meta name="robots" content="noindex">
+<script>
+// lien partagé dont la mini-page n'existe pas (encore, ou plus) : on ouvre quand même la fiche sur le site
+(function () { var m = location.pathname.match(/^\/sorties\/e\/([\w.-]+?)(\.html)?$/), v = new URLSearchParams(location.search).get("v"); if (m) location.replace("/?ev=" + encodeURIComponent(m[1]) + (v ? "&v=" + encodeURIComponent(v) : "")); })();
+</script>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;font:18px/1.5 system-ui,sans-serif;color:#0B0D24;background:linear-gradient(160deg,#E4E3FF,#FFE1DC);padding:24px;box-sizing:border-box}h1{font-size:34px;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}a{display:inline-block;margin-top:20px;padding:16px 28px;border-radius:16px;background:#FF6B57;color:#0B0D24;font-weight:700;text-decoration:none}</style>
+</head><body><main><h1>Cette page n’existe plus.</h1><p>Mais il se passe plein de choses près de chez toi.</p><a href="/">Voir les sorties</a></main></body></html>
