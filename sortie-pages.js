@@ -65,12 +65,15 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
   const finDe = (e) => e.dateFin || e.dateEnd || "";
   fs.mkdirSync(path.join(OUT, DIR), { recursive: true });
   for (const p of pages) {
-    const { e, l } = p, ville = cities[p.key], vs = citySlug[p.key], fin = finDe(e), long = fin > e.date, recur = REC.hasRecurrence(e);
+    const { e, l } = p, ville = cities[p.key], vs = citySlug[p.key], fin = l.map((y) => finDe(y.e) || y.e.date).sort().pop(), long = l.some((y) => finDe(y.e) > y.e.date), recur = REC.hasRecurrence(e);
     const dates = [...new Set(l.map((y) => y.e.date + "|" + (y.e.time || "")))].sort().map((s) => s.split("|"));
     const court = long ? "jusqu’au " + longDate(fin) : dates.length > 1 ? "du " + longDate(dates[0][0]) + " au " + longDate(dates[dates.length - 1][0]) : longDate(e.date);
     const meme = new Set(dates.map((d) => d[0])).size === 1;
     const h = hm(e.time) || hm(e.horaires && e.horaires.debut);
-    const quand = long ? "<li>" + esc(maj(court)) + (h ? " · " + h : "") + "</li>" + (recur ? "<li>" + esc(REC.label(e, today) || "") + "</li>" : "")
+    // plusieurs jours : une ligne par fiche, car un même spectacle peut avoir un autre horaire certains jours (dimanche à 16 h)
+    const ligne = (v) => { const f = finDe(v), hv = hm(v.time) || hm(v.horaires && v.horaires.debut), r = REC.hasRecurrence(v) ? REC.label(v, today) : ""; return (f > v.date ? r || "Jusqu’au " + longDate(f) : maj(longDate(v.date))) + (hv ? " · " + hv : ""); };
+    const lignes = long ? [...new Set(l.map((y) => ligne(y.e)))] : [];
+    const quand = long ? lignes.slice(0, MAX_DATES).map((t) => "<li>" + esc(t) + "</li>").join("")
       : dates.slice(0, MAX_DATES).map((d) => "<li>" + esc(maj(longDate(d[0]))) + (hm(d[1]) ? " · " + hm(d[1]) : "") + "</li>").join("") + (dates.length > MAX_DATES ? "<li>et " + (dates.length - MAX_DATES) + " autres dates</li>" : "");
     const venue = venueOf(e), adresse = plat(String(e.place).split(",").slice(1).join(",")).replace(/^[,\s]+/, "");
     const prix = /\d|gratuit|libre/i.test(e.price || "") ? plat(e.price) : "";
@@ -94,7 +97,7 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
       "<p class=\"src\">Un événement peut être modifié ou annulé : vérifie auprès de l’organisateur avant de te déplacer.</p>\n";
 
     // Google : une balise Event seulement si la date de début est sûre (les robots avancent la date des événements déjà commencés)
-    const debut = long && e.dateDebut && e.dateDebut < today ? e.dateDebut : e.date, sur = !(long && debut === today), graph = [];
+    const debut = long && finDe(e) > e.date && e.dateDebut && e.dateDebut < today ? e.dateDebut : e.date, sur = !(long && debut === today), graph = [];
     const miettes = [["Sorties", SITE + "/" + OUT + "/"]].concat(vs ? [[ville, SITE + vUrl]] : [], [[plat(e.title), url]]);
     graph.push({ "@type": "BreadcrumbList", itemListElement: miettes.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m[0], item: m[1] })) });
     if (sur) for (const y of (long ? [l[0]] : l).slice(0, MAX_DATES)) {
@@ -102,7 +105,7 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
         location: { "@type": "Place", name: venue, address: { "@type": "PostalAddress", streetAddress: adresse || venue, addressCountry: "FR" } } };
       const pc = String(v.place).match(/\b\d{5}\b/); if (pc) o.location.address.postalCode = pc[0];
       if (v.lat && v.lng) o.location.geo = { "@type": "GeoCoordinates", latitude: Number(v.lat), longitude: Number(v.lng) };
-      const end = long ? fin : endDateOf(v); if (end) o.endDate = end;
+      const end = long ? finDe(v) : endDateOf(v); if (end) o.endDate = end;
       if (p.desc) o.description = clip(p.desc, 300); if (p.photo) o.image = [p.photo];
       const of = offerOf(v); if (of) o.offers = of;
       graph.push(o);
@@ -110,7 +113,7 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
     const quoi = plat(e.title), ou = nameKey(quoi).includes(nameKey(ville)) ? "" : " – " + ville;
     fs.writeFileSync(path.join(OUT, DIR, p.slug + ".html"), shell({
       title: clip(quoi, 70) + ou + ", " + court + " | Whazup",
-      desc: clip(maj(court) + (meme && h ? " à " + h : "") + ", " + venue + (ou ? " (" + ville + ")" : "") + ". " + (prix ? clip(prix, 40) + ". " : "") + p.desc, 158),
+      desc: clip(maj(court) + (meme && h && lignes.length < 2 ? " à " + h : "") + ", " + venue + (ou ? " (" + ville + ")" : "") + ". " + (prix ? clip(prix, 40) + ". " : "") + p.desc, 158),
       canonical: url, body, ld: { "@context": "https://schema.org", "@graph": graph }, image: p.photo || undefined
     }));
   }
