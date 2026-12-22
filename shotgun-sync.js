@@ -181,6 +181,8 @@ const hide = (u) => String(u).replace(/key=[^&]+/, "key=***");
   log("Par catégorie :", JSON.stringify(by), "— avec photo :", out.filter((e) => e.photo).length);
   log("Villes couvertes :", Object.keys(byCity).length, "— top :", JSON.stringify(Object.entries(byCity).sort((a, b) => b[1] - a[1]).slice(0, 10)));
   if (out.length < 5) { log("Trop peu d'événements reconnus : ancien fichier conservé (voir les champs ci-dessus pour ajuster)."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
+  // source à moitié en panne : on garde l'ancien fichier, complet (voir representations.js)
+  if (require("./representations.js").tropPauvre(OUT, out, 0.8, log)) { fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   fs.writeFileSync(OUT, JSON.stringify(out));
   fs.writeFileSync(REPORT, report.join("\n") + "\n");
 })();

@@ -10,6 +10,9 @@ const KEY = process.env.TICKETMASTER_KEY || "";
 const BASE = process.env.TM_BASE || "https://app.ticketmaster.com/discovery/v2/events.json";
 const DAYS_AHEAD = 60;
 const RADIUS_KM = 40; // élargi : couvre aussi les petites communes autour des villes
+const PAGES = 5, MAX_CALLS = +process.env.TM_MAX_CALLS || 2000; // 5 000 appels par jour au total, le robot passe 2 fois
+const PAUSE = process.env.TM_BASE ? 0 : 250;
+const { reunir, tropPauvre } = require("./representations.js");
 const report = [];
 const log = (...a) => { const s = a.join(" "); console.log(s); report.push(s); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -86,41 +89,57 @@ async function getJson(url) {
   const cities = loadCities();
   log("Villes lues dans app.js :", cities.length);
   if (cities.length < 20) { log("Trop peu de villes : on s'arrête, ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
-  let prev = {};
-  try { for (const e of JSON.parse(fs.readFileSync(OUT, "utf8"))) prev[e.id] = e.createdAt; } catch (e) {}
+  let prev = {}, veille = [];
+  try { veille = JSON.parse(fs.readFileSync(OUT, "utf8")); for (const e of veille) prev[e.id] = e.createdAt; } catch (e) {}
 
   const now = new Date(), end = new Date(now.getTime() + DAYS_AHEAD * 86400000);
   const found = new Map(); // id Ticketmaster -> {ev, dist}
-  let calls = 0, errors = 0;
-  // une recherche séparée par type (musique, sport, spectacles) : sinon un type pousse les autres hors des 5 pages
-  for (const c of cities) {
-   for (const cls of ["music", "sports", "arts & theatre"]) {
-    for (let page = 0; page < 5; page++) {
+  let calls = 0, errors = 0, decoupes = 0, enPanne = 0, coupe = false; const incomplets = [];
+  // Ticketmaster ne donne jamais plus de 1 000 résultats par recherche (5 pages de 200). Autour de Paris, ce plafond était
+  // atteint au bout de 4 jours : tout ce qui suivait était perdu (oubli trouvé le 22/12/2026). Maintenant : quand une
+  // recherche dépasse 1 000 résultats, on coupe la période en deux et on recommence, jusqu'à tout lire.
+  const garder = (c, list) => {
+    for (const ev of list) {
+      const ven = ev._embedded && ev._embedded.venues && ev._embedded.venues[0];
+      const loc = ven && ven.location;
+      if (!loc) continue;
+      const lat = +loc.latitude, lng = +loc.longitude;
+      if (!isFinite(lat) || !isFinite(lng)) continue;
+      const d = km(c.lat, c.lng, lat, lng);
+      const old = found.get(ev.id);
+      if (!old || d < old.dist) found.set(ev.id, { ev, dist: d, city: c.key, lat, lng, ven });
+    }
+  };
+  async function lire(c, cls, a, b) {
+    for (let page = 0; page < PAGES; page++) {
+      if (enPanne >= 5) { errors++; return; } // Ticketmaster ne répond plus : inutile d'insister
+      if (calls >= MAX_CALLS) { coupe = true; incomplets.push(c.key + " " + cls + " : limite d'appels"); return; }
       const q = new URLSearchParams({
         apikey: KEY, latlong: c.lat + "," + c.lng, radius: String(RADIUS_KM), unit: "km", countryCode: "FR",
-        startDateTime: isoZ(now), endDateTime: isoZ(end), size: "200", page: String(page), sort: "date,asc", locale: "*",
+        startDateTime: isoZ(a), endDateTime: isoZ(b), size: "200", page: String(page), sort: "date,asc", locale: "*",
         classificationName: cls,
       });
       calls++;
       const r = await getJson(BASE + "?" + q.toString());
-      await sleep(250); // 5 appels par seconde maximum
-      if (r.error) { errors++; log("Erreur", c.key, cls, r.error); break; }
-      const list = (r.json._embedded && r.json._embedded.events) || [];
-      for (const ev of list) {
-        const ven = ev._embedded && ev._embedded.venues && ev._embedded.venues[0];
-        const loc = ven && ven.location;
-        if (!loc) continue;
-        const lat = +loc.latitude, lng = +loc.longitude;
-        if (!isFinite(lat) || !isFinite(lng)) continue;
-        const d = km(c.lat, c.lng, lat, lng);
-        const old = found.get(ev.id);
-        if (!old || d < old.dist) found.set(ev.id, { ev, dist: d, city: c.key, lat, lng, ven });
-      }
+      await sleep(PAUSE); // 5 appels par seconde maximum
+      if (r.error) { errors++; enPanne++; incomplets.push(c.key + " " + cls + " : " + r.error); log("Erreur", c.key, cls, r.error); return; }
+      enPanne = 0;
       const pg = r.json.page || {};
-      if (page + 1 >= (pg.totalPages || 1)) break;
+      if (page === 0 && (pg.totalElements || 0) > PAGES * 200) {
+        if (b - a > 2 * 3600000) {
+          decoupes++;
+          const m = new Date(Math.floor((+a + +b) / 2000) * 1000);
+          await lire(c, cls, a, m); await lire(c, cls, m, b); return;
+        }
+        incomplets.push(c.key + " " + cls + " : plus de 1 000 résultats en 2 heures");
+      }
+      garder(c, (r.json._embedded && r.json._embedded.events) || []);
+      if (page + 1 >= (pg.totalPages || 1)) return;
     }
-   }
   }
+  // une recherche séparée par type (musique, sport, spectacles)
+  for (const c of cities) for (const cls of ["music", "sports", "arts & theatre"]) await lire(c, cls, now, end);
+  log("Périodes coupées en deux (plus de 1 000 résultats) :", decoupes, "— recherches incomplètes :", incomplets.length, JSON.stringify(incomplets.slice(0, 10)));
   log("Appels :", calls, "— erreurs :", errors, "— événements distincts :", found.size);
   if (errors > cities.length / 2) { log("Trop d'erreurs : ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
 
@@ -129,7 +148,7 @@ async function getJson(url) {
   const salleKm = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(x)); };
   const corrigeSalle = (ven, lat, lng) => { const n = fold(ven && ven.name).trim(); const s = SALLES.find((x) => fold(x.nom).trim() === n && salleKm(lat, lng, x.tm[0], x.tm[1]) < 0.3); return s ? [s.lat, s.lng] : null; };
   let corriges = 0;
-  const out = [], seen = new Set(), stats = { annule: 0, horsCategorie: 0, ok: 0 };
+  let out = []; const seen = new Set(), stats = { annule: 0, horsCategorie: 0, ok: 0 };
   for (const { ev, city, lat: lat0, lng: lng0, ven } of found.values()) {
     const cs = corrigeSalle(ven, lat0, lng0); if (cs) corriges++;
     const lat = cs ? cs[0] : lat0, lng = cs ? cs[1] : lng0;
@@ -141,7 +160,7 @@ async function getJson(url) {
     if (!start || !start.localDate) continue;
     const title = String(ev.name || "").replace(/\s+/g, " ").trim();
     if (!title) continue;
-    const key = fold(title) + "|" + start.localDate + "|" + lat.toFixed(3);
+    const key = fold(title) + "|" + start.localDate + "|" + (start.localTime || "").slice(0, 5) + "|" + lat.toFixed(3);
     if (seen.has(key)) continue; seen.add(key);
     const id = "tm-" + ev.id;
     const place = [ven.name, ven.address && ven.address.line1, [ven.postalCode, ven.city && ven.city.name].filter(Boolean).join(" ")].filter(Boolean).join(", ");
@@ -155,6 +174,8 @@ async function getJson(url) {
     const img = bestImage(ev); if (img) { o.photo = img; o.photoCredit = "Ticketmaster"; }
     out.push(o); stats.ok++;
   }
+  // un spectacle joué au moins 4 jours : une fiche avec tous ses jours (representations.js), pour ne pas alourdir l'appli
+  { const r = reunir(out, fold, veille); out = r.items; log("Spectacles réunis :", r.seances, "séances en", r.fiches, "fiches — total des fiches :", out.length); }
   out.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
   log("Résultat :", JSON.stringify(stats), "— salles mal placées corrigées (ticketmaster-salles.json) :", corriges);
   const by = {}, byCity = {};
@@ -162,6 +183,8 @@ async function getJson(url) {
   log("Par catégorie :", JSON.stringify(by));
   log("Villes couvertes :", Object.keys(byCity).length, "— top :", JSON.stringify(Object.entries(byCity).sort((a, b) => b[1] - a[1]).slice(0, 8)));
   if (out.length < 20) { log("Trop peu d'événements : ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
+  // lecture incomplète (panne, limite d'appels) : on ne remplace jamais un fichier complet par un fichier plus pauvre
+  if (tropPauvre(OUT, out, errors || coupe ? 0.97 : 0.8, log)) { fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   fs.writeFileSync(OUT, JSON.stringify(out));
   fs.writeFileSync(REPORT, report.join("\n") + "\n");
 })();

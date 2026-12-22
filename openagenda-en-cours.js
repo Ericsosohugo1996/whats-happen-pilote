@@ -9,6 +9,7 @@
 const fs = require("fs");
 const REC = require("./recurrence.js");
 const { fuseauVille, parts } = require("./fuseaux.js"); // outre-mer : heure du lieu
+const { etaler, joursDe } = require("./representations.js");
 const ODS = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/records";
 const JOUR = 86400000;
 const MAX_DUREE = 400;      // jours entre la première et la dernière date : au-delà, c'est une activité permanente
@@ -83,7 +84,9 @@ function calendrier(seances, nowIso, limite, parisParts, opt) {
   if (opt.semaine && opt.semaine.length) for (const d of [...jours]) if (!opt.semaine.includes(REC.dow(d))) jours.delete(d);
   if (opt.couvert) {
     const proches = [...jours].filter((d) => d <= limite), pris = proches.filter(opt.couvert);
-    if (pris.length && pris.length * 2 >= proches.length) return null; // surtout montrée ailleurs : inutile de la répéter
+    // expo ou marché surtout montré ailleurs : les jours d'ouverture diffèrent un peu selon les sources, on ne répète pas.
+    // Spectacle, concert : ses autres dates sont de vraies séances, on les garde toutes (corrigé le 22/12/2026).
+    if (!opt.garderReste && pris.length && pris.length * 2 >= proches.length) return null;
     for (const d of pris) jours.delete(d);
   }
   if (!jours.size) return null;
@@ -127,7 +130,7 @@ function convertir(r, ctx) {
   const place = [r.location_name, r.location_address].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
   const seances = lireSeances(r), limite = parisParts(new Date(now + joursAvance * JOUR)).date, tz = fuseauVille(best.c.key);
   const local = tz ? (x) => parts(x, tz) : parisParts;
-  const opt = { semaine: joursDuTitre(fold(title)) };
+  const opt = { semaine: joursDuTitre(fold(title)), garderReste: !/^(Expo|Marché|Brocante|Festival)$/.test(cl[1]) };
   if (!calendrier(seances, nowIso, limite, local, opt)) return "pas dans la période";
   const memes = ailleurs ? ailleurs({ title, lat, lng, place: place + " " + (r.location_city || "") }) : [];
   if (memes.length) opt.couvert = (d) => memes.some((e) => REC.isOpenOn(e, d));
@@ -147,6 +150,21 @@ function convertir(r, ctx) {
   if (r.canonicalurl) o.link = r.canonicalurl;
   const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
   return o;
+}
+
+// l'horaire change selon le jour (samedi 17 h 45, dimanche 16 h) : une fiche par horaire, pour que l'heure affichée soit
+// toujours vraie. Avant, l'heure de la prochaine séance était montrée pour tous les autres jours (corrigé le 22/12/2026).
+function deplier(o, r, ctx) {
+  if (!o.dateFin) return [o];
+  const tz = fuseauVille(o.city), local = tz ? (x) => parts(x, tz) : ctx.parisParts, now = Date.parse(ctx.nowIso);
+  const jours = new Set(joursDe(o)), l = [];
+  for (const s of lireSeances(r)) {
+    if (!s || !s.begin || !(Date.parse(s.end || s.begin) > now)) continue;
+    const a = local(s.begin), b = local(s.end || s.begin); if (a && b && jours.has(a.date)) l.push({ d: a.date, t: a.time, et: b.time });
+  }
+  const connus = new Set(l.map((x) => x.d));
+  if (connus.size < jours.size) return [Object.assign({}, o, o.horaires ? {} : { time: "" })]; // une seule longue séance : pas d'heure sûre
+  return etaler(o, l);
 }
 
 async function lirePage(where, offset, sleep) {
@@ -179,7 +197,7 @@ async function fetchEnCours(ctx, dejaPris, seen) {
       let o = uids.has(String(r.uid)) ? "déjà présente" : convertir(r, ctx);
       if (typeof o !== "string") {
         const k = fold(o.title) + "|" + o.date + "|" + o.lat.toFixed(3);
-        if (seen.has(k)) o = "déjà présente"; else { seen.add(k); uids.add(String(r.uid)); out.push(o); ctx.ailleurs.ajoute(o); continue; }
+        if (seen.has(k)) o = "déjà présente"; else { seen.add(k); uids.add(String(r.uid)); for (const x of deplier(o, r, ctx)) { out.push(x); ctx.ailleurs.ajoute(x); } continue; }
       }
       raisons[o] = (raisons[o] || 0) + 1;
     }
@@ -189,4 +207,4 @@ async function fetchEnCours(ctx, dejaPris, seen) {
   log("Sorties en cours — trouvées :", total, "— lues :", lus, "— gardées :", out.length, "— pages en erreur :", erreurs, "— écartées :", JSON.stringify(raisons));
   return out;
 }
-module.exports = { fetchEnCours, convertir, calendrier, voisins };
+module.exports = { fetchEnCours, convertir, deplier, calendrier, voisins, lireSeances, joursDuTitre, PAS_UNE_SORTIE, MAX_DUREE };
