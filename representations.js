@@ -153,4 +153,14 @@ function sansRepetition(items, fold, rememberOldId) {
   }
   return { items: sortie.filter(Boolean), retirees, raccourcies };
 }
-module.exports = { sansRepetition, champs, reunir, etaler, sansDoublons, joursDe, resteDe, MIN_JOURS };
+// une source en panne peut répondre à moitié : on ne remplace pas un fichier complet par un fichier nettement plus pauvre.
+// On compte les jours de sortie de demain à dans 60 jours. L'ancien fichier se vide de jour en jour : une vraie baisse durable finit
+// donc toujours par être acceptée, et le gardien (gardien-nombre.js) prévient dès le premier refus.
+function tropPauvre(fichier, neuf, part, log, maintenant) {
+  let ancien; try { ancien = JSON.parse(require("fs").readFileSync(fichier, "utf8")); } catch (e) { return false; }
+  const auj = new Date(maintenant || Date.now()).toISOString().slice(0, 10), fin = REC.addDays(auj, 60);
+  const jours = (l) => l.reduce((n, e) => n + joursDe(e).filter((d) => d > auj && d <= fin).length, 0), a = jours(ancien), b = jours(neuf);
+  if (b >= a * part) return false;
+  log("Lecture incomplète (" + b + " jours de sortie au lieu de " + a + ") : ancien fichier conservé."); return true;
+}
+module.exports = { tropPauvre, sansRepetition, champs, reunir, etaler, sansDoublons, joursDe, resteDe, MIN_JOURS };

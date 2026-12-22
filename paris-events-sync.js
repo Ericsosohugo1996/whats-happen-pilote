@@ -208,6 +208,8 @@ function latlon(r) {
   log("Par catégorie :", JSON.stringify(by));
   log("Gratuits :", out.filter((e) => /^Gratuit/.test(e.price)).length, "— avec photo :", out.filter((e) => e.photo).length);
   if (out.length < 50) { log("Trop peu d'événements : on garde l'ancien fichier"); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
+  // source à moitié en panne : on garde l'ancien fichier, complet (voir representations.js)
+  if (require("./representations.js").tropPauvre(OUT, out, 0.8, log)) { fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   fs.writeFileSync(OUT, JSON.stringify(out));
   // textes entiers, chargés seulement à l'ouverture d'une fiche (tous les paquets sont réécrits : pas de texte périmé)
   fs.mkdirSync(TEXTES_DIR, { recursive: true });

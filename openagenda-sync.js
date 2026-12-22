@@ -169,7 +169,7 @@ const AGENDAS = [
 ];
 const { fuseauVille, parts } = require("./fuseaux.js"); // outre-mer : minuit à Paris est une vraie heure là-bas (19 h en Martinique)
 const REC = require("./recurrence.js");
-const { etaler, joursDe } = require("./representations.js");
+const { etaler, joursDe, tropPauvre } = require("./representations.js");
 const { voisins: faireVoisins, lireSeances, joursDuTitre, PAS_UNE_SORTIE, MAX_DUREE } = require("./openagenda-en-cours.js");
 const report = [];
 const log = (...a) => { const s = a.join(" "); console.log(s); report.push(s); };
@@ -543,6 +543,8 @@ if (require.main === module) (async () => {
   log("Villes couvertes :", Object.keys(byCity).length, "— top :", JSON.stringify(Object.entries(byCity).sort((a, b) => b[1] - a[1]).slice(0, 10)));
   if (sample) log("Exemple brut (pour vérifier la structure) :", JSON.stringify(sample).slice(0, 1500));
   if (errors > AGENDAS.length / 2 || out.length < 20) { log("Résultat insuffisant : ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
+  // source à moitié en panne : on garde l'ancien fichier, complet (voir representations.js)
+  if (tropPauvre(OUT, out, 0.9, log)) { fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   fs.writeFileSync(OUT, JSON.stringify(out));
   fs.writeFileSync(REPORT, report.join("\n") + "\n");
 })();

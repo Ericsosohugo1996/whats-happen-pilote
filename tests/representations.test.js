@@ -62,6 +62,14 @@ test("fiche « toutes dates » + fiche « une date » : chaque jour une seule fo
   assert.deepStrictEqual(v, ["a"]); assert.deepStrictEqual(tous(r), [...suite("2026-12-26", 8).map((d) => d + " 20:00"), "2026-12-28 15:00", "2027-01-09 20:00"].sort());
 });
 
+test("source à moitié en panne : ancien fichier gardé ; petite baisse ou premier lancement : accepté", () => {
+  const { tropPauvre } = require("../representations.js"), f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "tp-")), "x.json"), l = suite("2026-12-23", 50).map((d) => tm(d, "20:00")), t = Date.parse("2026-12-22T12:00:00Z"), dit = [];
+  assert.strictEqual(tropPauvre(f, l, 0.9, (x) => dit.push(x), t), false); fs.writeFileSync(f, JSON.stringify(l));
+  assert.strictEqual(tropPauvre(f, l.slice(0, 46), 0.9, (x) => dit.push(x), t), false); assert.strictEqual(dit.length, 0);
+  assert.strictEqual(tropPauvre(f, l.slice(0, 30), 0.9, (x) => dit.push(x), t), true); assert(/ancien fichier conservé/.test(dit[0]));
+  assert.strictEqual(tropPauvre(f, l.slice(25), 0.9, () => {}, t + 26 * 86400000), false); // les jours passés ne comptent pas
+});
+
 // faux Ticketmaster : 3 500 séances en 60 jours, et comme le vrai, jamais plus de 1 000 par recherche
 (async () => {
   const deb = Date.now() + 3600000, S = Array.from({ length: 3500 }, (_, i) => { const d = new Date(deb + i * 59 * 86400000 / 3500), iso = d.toISOString();

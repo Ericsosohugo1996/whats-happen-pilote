@@ -37,7 +37,7 @@ const PREV = [
 
 function run(nowIso) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wz-pq-"));
-  for (const f of ["paris-events-sync.js", "recurrence.js"]) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
+  for (const f of ["paris-events-sync.js", "recurrence.js", "representations.js"]) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
   fs.writeFileSync(path.join(dir, "rows.json"), JSON.stringify(ROWS));
   fs.writeFileSync(path.join(dir, "paris-events.json"), JSON.stringify(PREV));
   fs.writeFileSync(path.join(dir, "mock.js"),

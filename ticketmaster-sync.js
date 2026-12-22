@@ -12,7 +12,7 @@ const DAYS_AHEAD = 60;
 const RADIUS_KM = 40; // élargi : couvre aussi les petites communes autour des villes
 const PAGES = 5, MAX_CALLS = +process.env.TM_MAX_CALLS || 2000; // 5 000 appels par jour au total, le robot passe 2 fois
 const PAUSE = process.env.TM_BASE ? 0 : 250;
-const { reunir, joursDe } = require("./representations.js");
+const { reunir, tropPauvre } = require("./representations.js");
 const report = [];
 const log = (...a) => { const s = a.join(" "); console.log(s); report.push(s); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -184,10 +184,7 @@ async function getJson(url) {
   log("Villes couvertes :", Object.keys(byCity).length, "— top :", JSON.stringify(Object.entries(byCity).sort((a, b) => b[1] - a[1]).slice(0, 8)));
   if (out.length < 20) { log("Trop peu d'événements : ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   // lecture incomplète (panne, limite d'appels) : on ne remplace jamais un fichier complet par un fichier plus pauvre
-  if (errors || coupe) {
-    const auj = now.toISOString().slice(0, 10), jours = (l) => l.reduce((n, e) => n + joursDe(e).filter((d) => d > auj).length, 0), a = jours(veille), b = jours(out);
-    if (b < a * 0.97) { log("Lecture incomplète (" + b + " séances au lieu de " + a + ") : ancien fichier conservé."); fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
-  }
+  if (tropPauvre(OUT, out, errors || coupe ? 0.97 : 0.8, log)) { fs.writeFileSync(REPORT, report.join("\n") + "\n"); return; }
   fs.writeFileSync(OUT, JSON.stringify(out));
   fs.writeFileSync(REPORT, report.join("\n") + "\n");
 })();
