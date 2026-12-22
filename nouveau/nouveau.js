@@ -124,6 +124,7 @@
     bd.hidden = !f; setText(bd, String(f));
     if (noCity()) return;
 
+    if (window.__wzCountPaint) try { window.__wzCountPaint(); } catch (e) {}
     var wc = $("#wz-count"), vis = wc && wc.style.display !== "none";
     setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "") : "Les sorties " + esc(where()));
 

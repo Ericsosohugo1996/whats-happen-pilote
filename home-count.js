@@ -77,6 +77,13 @@
     if (box.__h !== html) { box.innerHTML = html; box.__h = html; }
   }
 
+  // nouveau.js l'appelle avant de recopier le chiffre : jamais « 31 sorties autour de Saint-Tropez » sous « Paris ».
+  // Ne compte que si le lieu vient de changer.
+  window.__wzCountPaint = function () {
+    var box = document.getElementById("wz-count");
+    if (!pend && box && box.__w !== undefined && whereName() !== box.__w) paint();
+  };
+
   function moveSurprise() {
     var sc = document.getElementById("sc-surprise"), chips = document.getElementById("wz-chips");
     if (!sc || !chips) return;
