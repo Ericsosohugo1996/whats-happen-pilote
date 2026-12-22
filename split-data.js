@@ -408,6 +408,9 @@ for (const { kind, file } of SOURCES) {
     //    On garde la fiche la plus complète (description, vraie photo, lien, heure, prix) ; à égalité, la plus ancienne.
     const dd = dedupeSure(items, fq);
     items = dd.items;
+    // 10) même sortie sur une fiche « toutes dates » et une fiche « une date » : chaque jour n'est montré qu'une fois
+    { const f10 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), sr = REP.sansRepetition(items, f10, rememberOldId); items = sr.items;
+      console.log("répétitions : fiches retirées", sr.retirees, "| fiches raccourcies", sr.raccourcies); }
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,

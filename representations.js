@@ -129,4 +129,28 @@ function sansDoublons(items, voisins, fold, rememberOldId) {
   }
   return { items: items.filter((e) => !jeter.has(e)), n: jeter.size };
 }
-module.exports = { champs, reunir, etaler, sansDoublons, joursDe, resteDe, MIN_JOURS };
+// même titre exact, même endroit (300 m), même jour et même heure (ou heure inconnue d'un côté) sur deux fiches : le jour n'est
+// gardé que sur une. Une fiche n'est retirée que s'il ne lui reste aucun jour à elle ; aucune date n'est jamais perdue.
+function sansRepetition(items, fold, rememberOldId) {
+  const groupes = new Map(), pos = (e) => isFinite(+e.lat) && isFinite(+e.lng) && (+e.lat || +e.lng);
+  items.forEach((e, i) => { if (!e.date || !pos(e)) return; const k = e.city + "|" + fold(e.title).replace(/[^a-z0-9]+/g, " ").trim(); if (!groupes.has(k)) groupes.set(k, []); groupes.get(k).push(i); });
+  const sortie = items.slice(); let retirees = 0, raccourcies = 0;
+  const h = (e) => (e.time && e.time !== "00:00" ? e.time : ""), pres = (a, b) => Math.hypot(a.lat - b.lat, (a.lng - b.lng) * Math.cos(a.lat * Math.PI / 180)) * 111 < 0.3;
+  const plusieurs = (e) => /Séances à/.test(String(e.description || ""));
+  for (const l of groupes.values()) {
+    if (l.length < 2 || !l.some((i) => items[i].dateFin)) continue; // que des fiches d'un seul jour : déjà traitées plus haut
+    const note = (e) => (h(e) ? 8 : 0) + (/^tms-/.test(e.id) ? 4 : 0) + (e.dateFin ? 2 : 0) + (e.photo && !e.photoGeneric ? 1 : 0);
+    const tri = l.slice().sort((a, b) => note(items[b]) - note(items[a]) || a - b), gardees = [];
+    for (const i of tri) {
+      const e = items[i], jours = joursDe(e), voisines = gardees.filter((g) => pres(g.e, e)); let par = null;
+      const reste = jours.filter((d) => { const g = voisines.find((x) => x.jours.has(d) && (!h(e) || !h(x.e) || h(x.e) === h(e) || plusieurs(x.e))); if (g) par = g.e; return !g; });
+      if (!jours.length || reste.length === jours.length) { gardees.push({ e, jours: new Set(jours) }); continue; }
+      if (!reste.length) { rememberOldId(par, e); sortie[i] = null; retirees++; continue; }
+      const c = Object.assign({}, e); for (const k of RECUR) delete c[k]; Object.assign(c, champs(reste));
+      if (c.date !== e.date && !(c.horaires && c.horaires.debut)) c.time = "";
+      sortie[i] = c; raccourcies++; gardees.push({ e: c, jours: new Set(reste) });
+    }
+  }
+  return { items: sortie.filter(Boolean), retirees, raccourcies };
+}
+module.exports = { sansRepetition, champs, reunir, etaler, sansDoublons, joursDe, resteDe, MIN_JOURS };

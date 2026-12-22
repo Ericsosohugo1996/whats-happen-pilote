@@ -54,6 +54,14 @@ test("même spectacle ailleurs : retiré seulement si tous ses jours et son heur
   assert.deepStrictEqual(vieux, ["dt-2026-12-2420:00"]); assert.strictEqual(r.items.length, 4);
 });
 
+test("fiche « toutes dates » + fiche « une date » : chaque jour une seule fois, aucune date perdue", () => {
+  const { sansRepetition } = require("../representations.js"), v = [];
+  const m = Object.assign({}, oa, { id: "m", city: "x" }, champs(suite("2026-12-26", 5)), { horaires: { debut: "20:00" } }), u = (id, d, t) => Object.assign({}, oa, { id, city: "x", date: d, time: t });
+  const m2 = Object.assign({}, m, { id: "m2" }, champs(suite("2026-12-29", 5)));
+  const r = sansRepetition([m, u("a", "2026-12-28", "20:00"), u("b", "2026-12-28", "15:00"), u("c", "2027-01-09", "20:00"), m2], fold, (k, e) => v.push(e.id)).items;
+  assert.deepStrictEqual(v, ["a"]); assert.deepStrictEqual(tous(r), [...suite("2026-12-26", 8).map((d) => d + " 20:00"), "2026-12-28 15:00", "2027-01-09 20:00"].sort());
+});
+
 // faux Ticketmaster : 3 500 séances en 60 jours, et comme le vrai, jamais plus de 1 000 par recherche
 (async () => {
   const deb = Date.now() + 3600000, S = Array.from({ length: 3500 }, (_, i) => { const d = new Date(deb + i * 59 * 86400000 / 3500), iso = d.toISOString();
