@@ -28,6 +28,7 @@
   function current() {
     var now = [];
     VIEWS.forEach(function (v) { var el = document.getElementById("view-" + v); if (el && !el.classList.contains("hidden")) now.push("view:" + v); });
+    for (var f = 1, nf = window.__nvFiche ? window.__nvFiche.combien() : 0; f <= nf; f++) now.push("fiche:" + f);   // fiches ouvertes l'une après l'autre (nouveau/fiche.js)
     MODALS.forEach(function (id) { var el = document.getElementById(id); if (el && shown(el)) now.push(id); });
     OVERLAYS.forEach(function (id) { var el = document.getElementById(id); if (el && el.isConnected) now.push(id); });
     if (document.getElementById("wz-sheet")) now.push("wz-sheet");
@@ -64,6 +65,7 @@
     } catch (e) {}
   }
   function schedule() { if (!raf) raf = requestAnimationFrame(sync); }
+  window.__wzNavSync = schedule;
 
   function closeBtn(root) {
     var list = [].slice.call(root.querySelectorAll("button,a,[role=button]"));
@@ -78,6 +80,8 @@
 
   function closeLayer(key) {
     try {
+      if (key.indexOf("fiche:") === 0) return !!(window.__nvFiche && window.__nvFiche.retour());
+      if (key === "view:detail" && window.__nvFiche) window.__nvFiche.retour();   // la liste retrouve sa place
       if (key.indexOf("view:") === 0) { if (typeof showView === "function") { showView("discover"); return true; } return false; }
       if (key === "wz-sheet") { var x = document.querySelector("#wz-sheet .sh-x"); if (x) { x.click(); return true; } return false; }
       if (OVERLAYS.indexOf(key) >= 0) { var ov = document.getElementById(key); if (ov) { ov.remove(); return true; } return false; }
