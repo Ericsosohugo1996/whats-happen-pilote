@@ -36,8 +36,19 @@
   }
 
   // périodes d'ouverture connues, triées ; null si l'événement n'a qu'une date simple
+  // (gardées en mémoire : l'appli les demande des dizaines de fois par événement à l'ouverture)
+  var MEMO = typeof WeakMap === "function" ? new WeakMap() : null;
   function ranges(ev) {
     if (!ev) return null;
+    if (!ev.periodes && !ev.dateDebut && !ev.dateFin && !ev.dateEnd) return null;
+    if (!MEMO || typeof ev !== "object") return calcRanges(ev);
+    var m = MEMO.get(ev);
+    if (m && m.p === ev.periodes && m.n === (ev.periodes ? ev.periodes.length : 0) && m.a === ev.dateDebut && m.b === ev.dateFin && m.c === ev.dateEnd && m.d === ev.date) return m.r;
+    var r = calcRanges(ev);
+    MEMO.set(ev, { p: ev.periodes, n: ev.periodes ? ev.periodes.length : 0, a: ev.dateDebut, b: ev.dateFin, c: ev.dateEnd, d: ev.date, r: r });
+    return r;
+  }
+  function calcRanges(ev) {
     var out = [];
     if (Array.isArray(ev.periodes) && ev.periodes.length) {
       ev.periodes.forEach(function (r) {

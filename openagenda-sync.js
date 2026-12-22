@@ -497,6 +497,8 @@ function imageOf(ev) {
   }
   try { for (const e of await fetchBrocantes(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Brocantes : erreur", e.message); }
   try { for (const e of await fetchLocal(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Sorties locales : erreur", e.message); }
+  // expos, pièces, marchés déjà commencés et qui continuent : voir openagenda-en-cours.js
+  try { for (const e of await require("./openagenda-en-cours.js").fetchEnCours({ cities, km, strip, fold, parisParts, classifyAll, texteEntier, log, sleep, nowIso, prev, maxKm: MAX_LOCAL_KM, joursAvance: DAYS_AHEAD }, out, seen)) out.push(e); } catch (e) { log("Sorties en cours : erreur", e.message); }
   try { for (const e of await fetchNice(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Nice : erreur", e.message); }
   out.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
   // « Divers » qui sont en fait des spectacles ou des concerts (d'après le lieu et quelques mots sûrs du titre) : voir openagenda-divers.js
