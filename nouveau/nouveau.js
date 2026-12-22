@@ -52,9 +52,10 @@
   var hero = el("section", "nv-hero",
     '<div class="nv-pill" aria-live="polite"><b>En direct</b><span class="nv-count">Chargement des sorties…</span></div>' +
     "<h1>Si j’avais su,<br><span>j’y serais allé.</span></h1>" +
-    "<p class=\"nv-sub\">Marchés, concerts, expos, brocantes : toutes les sorties près de chez toi, au même endroit. Sans inscription pour parcourir.</p>" +
+    "<p class=\"nv-sub\">Toutes les sorties près de chez toi.</p>" +
     '<label class="nv-field">' + ic("look", 22) + '<span class="nv-sr">Rechercher une sortie</span><input id="nv-q" type="search" placeholder="Un lieu, un artiste, une envie…" autocomplete="off" enterkeyhint="search"><kbd></kbd></label>' +
     '<div class="nv-seg" role="group" aria-label="Choisir un moment">' + SEG.map(function (s) { return '<button type="button" data-when="' + s[0] + '" aria-pressed="false"><span>' + s[1] + "</span><em></em></button>"; }).join("") + "</div>" +
+    '<div id="nv-mq"><div class="nv-mqh"><b>À ne pas manquer</b><button type="button" data-nv="explore">Tout voir</button></div><div class="nv-mqr"><i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i></div></div>' +
     '<div class="nv-row"><button type="button" class="nv-big nv-coral" data-nv="surprise" data-mag>' + ic("star") + 'Surprends-moi</button><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("plus") + "Crée ton événement</button></div>" +
     '<button type="button" class="nv-mine" data-nv="mine" hidden></button>');
 
@@ -64,7 +65,7 @@
     '<div class="nv-qa nv-thu" hidden><span class="nv-qi" style="--c:#4B4CE0">' + ic("bell", 22) + "</span><b>Ton week-end, chaque jeudi</b><small></small><span class=\"nv-thu-a\"><button type=\"button\" data-nv=\"thu\">Activer</button><button type=\"button\" data-nv=\"thu-no\">Plus tard</button></span></div>" +
     qa("create", "send", "#C2257A", "Invite tes amis", "Soirée, sortie, rendez-vous, en 1 minute.") +
     qa("suggest", "pen", "#0B7A46", "Suggérer un événement", "Un bon plan manque ? Ajoute-le.") + "</div>" +
-    '<div class="nv-links"><button type="button" data-nv="near">📍 Autour de moi</button><button type="button" data-nv="news">🆕 Nouveautés</button><button type="button" data-nv="wishes">💫 Mes envies</button><button type="button" data-nv="photo">📸 Photo souvenir</button><button type="button" data-nv="trip">🧳 Prépare ton séjour</button><button type="button" data-nv="about">ℹ️ À propos de la ville</button></div>');
+    '<div class="nv-links"><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="news">Nouveautés</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="photo">Photo souvenir</button><button type="button" data-nv="trip">Prépare ton séjour</button><button type="button" data-nv="about">À propos de la ville</button></div>');
 
   var xhead = el("section", "nv-xhead",
     '<div class="nv-h"><div><div class="nv-kick">Explorer</div><h2></h2></div><div class="nv-weather"></div></div>' +
@@ -171,7 +172,7 @@
     });
     season.hidden = $$(".nv-sea:not([hidden])", season).length === 0;
     setText($("h2", town), n || "Ta ville");
-    pictures();
+    pictures(); strip(p);
   }
 
   // bandeau d'images : reprend les sorties des rangées du site actuel, qui ne gardent que les vraies photos
@@ -224,6 +225,121 @@
     var b = $("#nv-toast"); if (!b) { b = el("div", "nv-toast", ""); b.setAttribute("role", "status"); document.body.appendChild(b); }
     b.textContent = t; b.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { b.classList.remove("on"); }, 2400);
   }
+
+  // ---------- affiches (déc. 2026) : photo en grand, titre dessus, heure dans une pastille ----------
+  // Le contenu d'origine de la carte reste en place (la mention « Photo d'illustration, pas le lieu », le prix, le cœur…) :
+  // on ajoute seulement une ligne du haut, une ligne « lieu · distance » et, sans photo, un dessin Whazup.
+  var DES = {
+    "Musique": ["#7B3FF2", "#E84393", '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],
+    "Soirée": ["#3A1C8C", "#E84393", '<path d="M5 3h14l-7 9Z"/><path d="M12 12v8M8 21h8"/>'],
+    "Bar": ["#8C2A1C", "#FF8A5B", '<path d="M5 3h14l-7 9Z"/><path d="M12 12v8M8 21h8"/>'],
+    "Théâtre": ["#A31D4B", "#FF6B57", '<path d="M4 4h16v7a8 8 0 0 1-16 0Z"/><path d="M8.5 9h.01M15.5 9h.01M8.5 13.5a5 5 0 0 0 7 0"/>'],
+    "Festival": ["#C8381F", "#FFB03A", '<path d="M3 21h18L12 4Z"/><path d="M12 4V2M12 4 9 21M12 4l3 17"/>'],
+    "Marché": ["#0B7A5A", "#7CC95A", '<path d="M4 9h16l-1.5-5h-13Z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>'],
+    "Brocante": ["#7A4A1E", "#F0A64B", '<path d="M3 8h18v12H3Z"/><path d="M8 8V5h8v3M3 13h18"/>'],
+    "Expo": ["#1B5FA8", "#4CC7C0", '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/><circle cx="15.5" cy="9" r="1.5"/>'],
+    "À voir": ["#25408F", "#6FA8FF", '<path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M3 10h18L12 3Z"/>'],
+    "Sport": ["#0E6B3C", "#38C98B", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>'],
+    "Famille": ["#D9480F", "#FFC24B", '<path d="M12 14c4 0 6-3 6-6a6 6 0 0 0-12 0c0 3 2 6 6 6Z"/><path d="M12 14v7"/>'],
+    "": ["#4B4CE0", "#FF6B57", '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/>']
+  };
+  var BON = '<svg class="nv-bon" viewBox="-86 -82 172 184" aria-hidden="true"><path d="M0-78C-50-78-82-42-82-2-82 38-35 70-10 90L0 98 10 90C35 70 82 38 82-2 82-42 50-78 0-78Z" fill="#fff"/><circle cx="-26" cy="-14" r="10" fill="#14213D"/><path d="M14-14Q26-24 38-14" fill="none" stroke="#14213D" stroke-width="7" stroke-linecap="round"/><path d="M-28 16C-16 34 16 34 28 16" fill="none" stroke="#14213D" stroke-width="7" stroke-linecap="round"/></svg>';
+  function dessin(cat) {
+    var d = DES[{ Spectacles: "Théâtre", Culture: "Soirée", "Musées": "À voir" }[cat] || cat] || DES[""];
+    return '<span class="nv-des" style="--a:' + d[0] + ";--b:" + d[1] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d[2] + "</svg>" + BON + "</span>";
+  }
+  var evs = { n: -1, m: {} };
+  function evOf(id) {
+    var a = null; try { a = allEvents(); } catch (e) {} if (!a) return null;
+    if (evs.n !== a.length) { evs = { n: a.length, m: {} }; a.forEach(function (e) { evs.m[e.id] = e; }); }
+    return evs.m[id] || null;
+  }
+  // heure connue seulement (00:00 et 23:59 = heure inconnue dans les données)
+  function hour(t) {
+    var m = String(t || "").split(":"), h = parseInt(m[0], 10), mi = String(m[1] || "00").slice(0, 2);
+    if (isNaN(h) || (h === 0 && mi === "00") || (h === 23 && mi === "59")) return null;
+    return { h: h, t: h + " h" + (mi === "00" ? "" : " " + mi) };
+  }
+  // pastille : le jour et l'heure, comme sur la fiche ; more = le rythme d'ouverture (« Mar. et ven. soir, jusqu'au 29/12 »)
+  function whenOf(ev) {
+    if (ev.isPlace || !ev.date) return { pill: "", more: ev.recurring || "Toujours ouvert" };
+    var rl = null; try { rl = recurrenceLabel(ev); } catch (e) {}
+    var D = window.__wzIsoDay, h = hour((ev.horaires && ev.horaires.debut) || ev.time), day;
+    if (ev.date === D(0)) day = h && h.h >= 17 ? "Ce soir" : "Aujourd’hui";
+    else if (ev.date === D(1)) day = "Demain";
+    else day = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+    return { pill: day.charAt(0).toUpperCase() + day.slice(1) + (h ? " · " + h.t : ""), more: rl || "" };
+  }
+  // vraie affiche (souvent du texte sur l'image : format vertical ou carré, ou Shotgun) : montrée en entier, titre en dessous
+  function shape(im, box) {
+    if (!im.naturalWidth) return;
+    var b = im.naturalWidth / im.naturalHeight < 1.18 || box.dataset.src === "shotgun";
+    box.classList.toggle("nv-full", b);
+    if (b) box.style.setProperty("--im", "url(" + JSON.stringify(String(im.currentSrc || im.src)) + ")");
+  }
+  function look(c) {   // photo, affiche ou dessin : revu si l'image change ou ne se charge pas
+    var th = $(".thumb", c), im = th && $("img", th); if (!th) return;
+    var src = im ? im.getAttribute("src") || "" : "", no = !im || src.indexOf("data:image/svg") === 0;
+    if (c.__src === src && c.__no === no) return;
+    c.__src = src; c.__no = no; c.classList.toggle("nv-dess", no); c.classList.remove("nv-full");
+    var d = $(".nv-des", th);
+    if (no && !d) th.insertAdjacentHTML("beforeend", dessin(c.dataset.cat)); else if (!no && d) d.remove();
+    if (no) return;
+    if (im.complete) shape(im, c); else im.addEventListener("load", function () { if ($("img", th) === im) shape(im, c); }, { once: true });
+  }
+  function posters() {
+    $$(".event-card").forEach(function (c) {
+      if (!c.classList.contains("nv-aff")) {
+        var ev = c.dataset.id && evOf(c.dataset.id), info = $(".info", c); if (!ev || !info) return;
+        var w = whenOf(ev), km = ($(".meta", c) ? $(".meta", c).textContent : "").match(/[0-9,]+ km/), v = $(".venue", c), dist = $(".dist", c);
+        c.classList.add("nv-aff"); c.dataset.src = ev.source || "";
+        var top = document.createElement("span"); top.className = "nv-top";
+        if (w.pill) top.innerHTML = '<span class="nv-when">' + esc(w.pill) + "</span>";
+        if (dist) top.appendChild(dist);
+        c.appendChild(top);
+        var l = document.createElement("div"); l.className = "nv-l";
+        l.innerHTML = ic("pin", 15) + "<span>" + esc([v ? v.textContent.trim() : "", km ? km[0] : ""].filter(Boolean).join(" · ")) + "</span>";
+        info.insertBefore(l, v || $(".meta", c));
+        if (w.more) {
+          var m = document.createElement("div"); m.className = "nv-m";
+          m.innerHTML = ic("cal", 14) + "<span>" + esc(w.more) + "</span>"; info.insertBefore(m, l.nextSibling);
+        }
+      }
+      look(c);
+    });
+  }
+
+  // « À ne pas manquer » : les premières sorties de la liste affichée qui ont une vraie photo (jamais un dessin ni une photo d'illustration)
+  // au plus 8, chaque genre de sortie à son tour, sans deux fois le même titre ou la même image ; stages, cours et ateliers passent après
+  var mq = $("#nv-mq"), bad = {};
+  function vary(list) {
+    var seen = {}, by = {}, keys = [], out = [];
+    list.forEach(function (c, i) {
+      var t = $(".title", c).textContent.trim().toLowerCase(), s = $(".thumb img", c).getAttribute("src"); if (seen[t] || seen[s]) return;
+      seen[t] = seen[s] = 1;
+      var k = /(^|[^a-zà-ÿ])(stages?|cours|ateliers?|permanence|formation|initiation)([^a-zà-ÿ]|$)/.test(t) ? "~" : c.dataset.cat || "";
+      if (!by[k]) { by[k] = []; if (k !== "~") keys.push(k); }
+      by[k].push([i, c]);
+    });
+    for (var n = 0, more = true; more && out.length < 8; n++) { more = false; keys.forEach(function (k) { if (by[k][n] && out.length < 8) { out.push(by[k][n]); more = true; } }); }
+    (by["~"] || []).forEach(function (x) { if (out.length < 3) out.push(x); });
+    return out.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
+  }
+  function strip(p) {
+    var list = $$("#event-list .event-card.nv-aff:not(.event-card--place):not(.nv-dess)").filter(function (c) { return !$(".wz-amb-tag", c) && !bad[c.dataset.id] && !/llustration/.test($(".info", c).textContent); });
+    list = vary(list);
+    if (list.length < 3) { if (!window.__wzDataLoading && $("#event-list .event-card")) mq.hidden = true; return; }
+    mq.hidden = false;
+    setText($("b", mq), "À ne pas manquer" + ({ today: " aujourd’hui", "wz-tonight": " ce soir", tomorrow: " demain", "wz-weekend": " ce week-end" }[p] || ""));
+    var html = list.map(function (c, i) {
+      var k = $(".info > div[style]:not(.cat)", c), x = function (s) { var e = $(s, c); return e ? e.innerHTML : ""; }, w = $(".nv-when", c);
+      return '<button type="button" class="nv-aff nv-min" data-ev="' + esc(c.dataset.id) + '" data-src="' + esc(c.dataset.src) + '"><span class="thumb"><img alt="" decoding="async" referrerpolicy="no-referrer"' + (i > 1 ? ' loading="lazy"' : "") + ' src="' + esc($(".thumb img", c).getAttribute("src")) + '"></span><span class="nv-top">' + (w ? w.outerHTML : "") + '</span><span class="info"><span class="cat">' + x(".cat") + '</span><span class="title">' + x(".title") + '</span><span class="nv-l">' + x(".nv-l") + "</span>" + (k ? '<span class="nv-k">' + k.innerHTML + "</span>" : "") + "</span></button>";
+    }).join("");
+    if (setHTML($(".nv-mqr", mq), html)) $$(".nv-min", mq).forEach(function (b) {
+      var im = $("img", b); if (im.complete) shape(im, b); else im.addEventListener("load", function () { shape(im, b); }, { once: true });
+    });
+  }
+  mq.addEventListener("error", function (e) { var b = e.target.closest && e.target.closest(".nv-min"); if (b) { bad[b.dataset.ev] = 1; b.hidden = true; } }, true);
 
   // ---------- actions ----------
   function redraw() { try { renderCategoryChips(); } catch (e) {} renderDiscover(); }
@@ -333,10 +449,13 @@
   document.body.classList.add("nv-short");
   var t = 0;
   function later() { if (!t) t = setTimeout(function () { t = 0; run(); }, 60); }
-  function run() { try { document.body.classList.remove("wz-lc"); openOnTonight(); hearts(); sync(); } catch (e) { console.error("Nouveau design", e); } }
+  function run() { try { document.body.classList.remove("wz-lc"); openOnTonight(); hearts(); posters(); sync(); } catch (e) { console.error("Nouveau design", e); } }
   var lists = [$("#event-list"), $("#event-list-featured"), $("#home-category-quickbar"), $("#wz-chips")].filter(Boolean);
   var mo = new MutationObserver(later); lists.forEach(function (l) { mo.observe(l, { childList: true }); });
-  setInterval(function () { if (!document.hidden && !host.classList.contains("hidden")) run(); }, 1000);
+  setInterval(function () { if (document.hidden) return; if (!host.classList.contains("hidden")) run(); else try { posters(); } catch (e) {} }, 1000);
+  // rangée des dates : le fondu de droite disparaît quand on est au bout ; le choix en cours reste visible
+  var seg = $(".nv-seg", hero);
+  seg.addEventListener("scroll", function () { seg.classList.toggle("nv-end", seg.scrollLeft + seg.clientWidth > seg.scrollWidth - 8); }, { passive: true });
   new MutationObserver(function () { if (!host.classList.contains("hidden")) { repaintHearts(); later(); } }).observe(host, { attributes: true, attributeFilter: ["class"] });
   run();
 })();
