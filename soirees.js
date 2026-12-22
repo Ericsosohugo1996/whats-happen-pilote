@@ -723,7 +723,8 @@
     var b = document.createElement("button"); b.id = "wz-so-entry"; b.type = "button";
     b.innerHTML = "<span>🎉</span><span>Mes événements</span><span style=\"margin-left:auto\">›</span>";
     b.onclick = listScreen;
-    tabs.parentNode.insertBefore(b, tabs);
+    var bas = scr.querySelector("#cn-bas");
+    if (bas) bas.appendChild(b); else tabs.parentNode.insertBefore(b, tabs);
   }
 
   // ---- Mon carnet → Souvenirs : les événements passés, avec leur album ----
