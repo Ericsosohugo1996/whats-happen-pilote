@@ -1,8 +1,12 @@
 {
  "ville": "chalons",
  "valide": {
-  "dt-place-fd6dda80-40cd-364c-9f47-3b6396b7cb8f": "datatourisme:fd6dda80-40cd-364c-9f47-3b6396b7cb8f"
+  "dt-place-fd6dda80-40cd-364c-9f47-3b6396b7cb8f": "datatourisme:fd6dda80-40cd-364c-9f47-3b6396b7cb8f",
+  "ess-wd-Q64414887": "5 place du Maréchal Foch.JPG",
+  "ess-wd-Q54957491": "Châlons - place de la République (2).JPG",
+  "ess-wd-Q112660929": "Fontaine chalons 4187.jpg",
+  "ess-wd-Q20792022": "Châlons - Nau (4).JPG"
  },
  "maj": "2026-12-22",
- "nombre": 1
+ "nombre": 5
 }
