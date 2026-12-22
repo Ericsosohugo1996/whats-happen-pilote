@@ -36,9 +36,18 @@
   // OpenAgenda 200 ; on ne retouche que ces textes-là (un texte complet sans point final reste tel quel)
   var COUPES = [160, 200, 255, 300, 400, 500];
   function coupeParSource(t) { var n = t.length; return COUPES.some(function (c) { return n <= c && n >= c - 4; }); }
+  // signes de mise en forme laissés par la source (**gras**, _italique_, # titre, [lien](adresse), \\*) : retirés à l'affichage ; les paragraphes restent
+  function propre(t) {
+    t = String(t || "");
+    if (/^\s*Billetterie : [^\n]{1,70}$/.test(t)) return "";   // répète seulement le nom de la salle, déjà écrit au-dessus
+    return t.replace(/\r/g, "").replace(/!?\[([^\]\n]*)\]\((?:https?:|mailto:)[^)\s]*\)/g, "$1")
+      .replace(/^[ \t]*#{1,6}[ \t]+/gm, "").replace(/^[ \t]*[-*•][ \t]+/gm, "• ")
+      .replace(/\*\*+/g, "").replace(/(^|[\s(«"'’])\*([^\s*][^*\n]*)\*(?=$|[\s.,;:!?)»"'’])/gm, "$1$2").replace(/(^|[\s(«"'’])_+([^\s_][^_\n]*)_+(?=$|[\s.,;:!?)»"'’])/gm, "$1$2")
+      .replace(/\\([_*#\-.!()[\]+])/g, "$1").replace(/[^\S\n]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n");
+  }
   function terminer(t) {
     var raw0 = t;
-    t = String(t || "").replace(/\s+/g, " ").replace(/\s*:\s*\.\s*/g, " : ").trim();
+    t = propre(t).replace(/[^\S\n]*:[^\S\n]*\.[^\S\n]*/g, " : ").trim();
     if (t.length < 150 || FIN.test(t) || !coupeParSource(String(raw0))) return t;
     // dernière phrase complète, si elle garde l'essentiel du texte
     var m = t.match(/^[\s\S]*[.!?…](?=\s)/);

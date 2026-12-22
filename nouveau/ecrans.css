@@ -354,3 +354,11 @@ body.nv #nv-fb{display:none}
 /* première visite : même écriture que le reste du site */
 html body.wz-v2.nv.wz-nocity[data-wz-moment] #bonhomme-banner#bonhomme-banner > div:last-child::before{font:800 31px/1.12 var(--disp)!important;letter-spacing:-.035em;color:var(--ink)!important;text-wrap:balance}
 html body.wz-v2.nv.wz-nocity #bonhomme-banner#bonhomme-banner > div:last-child::after{font:500 16px/1.4 var(--txt)!important;color:var(--muted)!important}
+/* fiche.js : paragraphes, adresse, trajet, autres sorties du jour */
+body.nv #detail-desc{white-space:pre-line}body.nv:not(#_#_#_) #view-detail #detail-desc:empty{display:none!important}
+body.nv #nv-adr[hidden]{display:none}body.nv .info-row-place[role=button]{cursor:pointer}
+body.nv:not(#_#_#_) #view-detail #nv-aller{color:var(--coralk)!important;font-weight:600!important;padding:4px 0}
+body.nv #nv-aussi{position:relative;z-index:2;background:var(--bg);padding:30px 0 0;min-width:0}body.nv #nv-aussi[hidden]{display:none}
+body.nv #nv-aussi h2{font:800 21px/1.2 var(--disp);letter-spacing:-.03em;color:var(--ink);margin:0 0 14px;padding:0 20px}
+body.nv #nv-aussi .nv-mqr{padding:0 20px 18px;scroll-padding:0 20px}
+@media (min-width:981px){body.nv:not(#_#_#_#_) #view-detail:has(#nv-aussi:not([hidden])) .detail-hero{position:relative!important;top:0}body.nv #nv-aussi{padding-top:46px}body.nv #nv-aussi h2{font-size:26px;padding:0}body.nv #nv-aussi .nv-mqr{padding:0 0 18px}}
