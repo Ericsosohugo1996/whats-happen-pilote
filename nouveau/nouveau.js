@@ -1,4 +1,5 @@
-// nouveau.js — refonte de l'accueil (aperçu caché /nouveau/). Chargé seulement par nouveau/index.html.
+// nouveau.js — le design de la page d'accueil. Chargé par index.html.
+// POUR REVENIR À L'ANCIEN DESIGN : annuler la PR qui l'a mis en ligne (bouton Revert sur GitHub).
 // Principe : le moteur du site n'est pas réécrit. Ce script pose le nouveau décor et chaque bouton appuie sur le
 // bouton d'origine (masqué) : mêmes données, mêmes règles, mêmes mesures, mêmes nombres.
 // Rien n'est enregistré ici : pas de cookie, pas de stockage, pas d'appel réseau.
@@ -15,13 +16,6 @@
   function setText(el, t) { if (el && el.textContent !== t) el.textContent = t; }
   function setHTML(el, h) { if (el && el.__h !== h) { el.__h = h; el.innerHTML = h; return true; } return false; }
   function scrollToEl(el) { if (el) el.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); }
-
-  // les liens d'invitation construits depuis l'adresse de la page ne doivent pas révéler l'aperçu caché
-  function clean(t) { return typeof t === "string" ? t.replace(location.origin + "/nouveau/", location.origin + "/") : t; }
-  try {
-    if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { return sh(Object.assign({}, d, d && d.url ? { url: clean(d.url) } : {}, d && d.text ? { text: clean(d.text) } : {})); }; }
-    if (navigator.clipboard && navigator.clipboard.writeText) { var wt = navigator.clipboard.writeText.bind(navigator.clipboard); navigator.clipboard.writeText = function (t) { return wt(clean(t)); }; }
-  } catch (e) {}
 
   var P = {
     pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
