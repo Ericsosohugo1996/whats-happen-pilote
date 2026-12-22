@@ -176,6 +176,7 @@
       return origFetch("/data/" + kind + "/" + key + ".json")
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (arr) {
+          if (kind === "events") (window.__wzComplet = window.__wzComplet || {})[key] = 1;   // toutes les sorties de la ville sont là (lu par share-event.js)
           if (!Array.isArray(arr) || !arr.length) return;
           if (soonItems && soonItems.length) {
             var set = new Set(soonItems);
@@ -196,7 +197,10 @@
             rerender(); // les événements des prochains jours s'affichent tout de suite
             // le reste arrive en arrière-plan puis on redessine
             // on laisse d'abord le site respirer (affichage, photos) : le gros fichier arrive ~4 s plus tard
-            var later = function (f) { setTimeout(f, 4000); };
+            // sauf si on arrive par le lien d'une sortie plus lointaine (?ev=…), absente du petit paquet : le reste tout de suite
+            var vise = ""; try { vise = new URLSearchParams(location.search).get("ev") || ""; } catch (e) {}
+            var absente = vise && !soon.some(function (e) { return e.id === vise || (e.anciensIds || []).indexOf(vise) >= 0; });
+            var later = function (f) { setTimeout(f, absente ? 0 : 4000); };
             later(function () {
               addFull(soon).catch(function (e) { console.error("Chargement complet de " + id + " impossible", e); })
                 .then(function () { rerender(); });

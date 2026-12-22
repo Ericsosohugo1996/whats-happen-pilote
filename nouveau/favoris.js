@@ -8,7 +8,7 @@
   var vue = document.getElementById("view-favorites"), liste = document.getElementById("favorites-list"), ancienVide = document.getElementById("favorites-empty"), titre = vue && vue.querySelector(".favorites-title");
   if (!vue || !liste || !titre || typeof renderFavorites !== "function" || typeof eventCardHTML !== "function") return;
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
-  var sous = document.createElement("p"), vide = document.createElement("div"), note = document.createElement("p"), LOIN = {}, tour = 0, attente = 0;
+  var sous = document.createElement("p"), vide = document.createElement("div"), note = document.createElement("p"), LOIN = {}, tour = 0, attente = 0, essais = 0;
   sous.id = "nv-fav-n"; vide.id = "nv-fav-vide"; note.id = "nv-fav-note"; vide.hidden = note.hidden = sous.hidden = true;
   titre.parentNode.insertBefore(sous, titre.nextSibling); liste.parentNode.insertBefore(vide, liste.nextSibling); liste.parentNode.insertBefore(note, vide.nextSibling);
   var inviter = document.getElementById("btn-invite-friend"); if (inviter) vue.appendChild(inviter);
@@ -32,7 +32,14 @@
 
   function groupe(e) {
     var D = window.__wzIsoDay; if (e.isPlace || !e.date) return 5;
+    if (e.date >= D(0) && e.distance > 60) return 4;   // sortie d'une autre ville encore en mémoire
     return e.date < D(0) ? 6 : e.date === D(0) ? 0 : e.date === D(1) ? 1 : e.date <= D(7) ? 2 : 3;
+  }
+  // déjà commencée aujourd'hui : reste dans la liste, mais n'est plus « la prochaine » (sauf si elle est ouverte jusqu'à une heure connue)
+  function commencee(e) {
+    if (e.date !== window.__wzIsoDay(0) || !e.time || e.time === "00:00") return false;
+    var n = new Date(), h = ("0" + n.getHours()).slice(-2) + ":" + ("0" + n.getMinutes()).slice(-2), f = e.horaires && e.horaires.fin;
+    return e.time < h && !(f && f > h);
   }
   var NOMS = ["Aujourd’hui", "Demain", "Dans la semaine", "Plus tard", "Dans d’autres villes", "Lieux à découvrir", "Déjà passées"];
 
@@ -52,6 +59,7 @@
     if (manquent.length) Promise.all(manquent.slice(0, 30).map(loin)).then(function (r) {
       if (moi !== tour || !visible()) return;
       r = r.filter(Boolean); afficher(L, r, false);
+      if (essais < 4 && r.some(function (x) { return x.ville === state.city; })) { essais++; attente = setTimeout(function () { if (moi === tour && visible()) renderFavorites(); }, 3000); }
       var n = manquent.length - r.length; note.hidden = !n;
       note.textContent = n ? (n > 1 ? n + " favoris ne s’affichent pas" : "1 favori ne s’affiche pas") + " : sortie passée ou retirée, ou prévue dans plus d’un mois dans une autre ville." : "";
     });
@@ -60,11 +68,16 @@
 
   function afficher(L, R, cherche) {
     note.hidden = true;
-    var h = "", g = -1, autres = function () { if (R.length) { h += "<h2>" + NOMS[4] + "</h2>" + R.map(carteLoin).join(""); R = []; } }, n = L.length + R.length;
-    L.forEach(function (e) { var k = groupe(e); if (k !== g) { if (k > 4) autres(); g = k; h += "<h2>" + NOMS[k] + "</h2>"; } h += eventCardHTML(e); });
+    var h = "", g = -1, autres = function () {
+      // même ville, mais pas encore chargée (sorties lointaines d'une grande ville) : c'est « Plus tard », pas une autre ville
+      var ici = R.filter(function (x) { return x.ville === state.city; }); R = R.filter(function (x) { return x.ville !== state.city; });
+      if (ici.length) { h += (g === 3 ? "" : "<h2>" + NOMS[3] + "</h2>") + ici.map(carteLoin).join(""); g = 3; }
+      if (R.length) { h += (g === 4 ? "" : "<h2>" + NOMS[4] + "</h2>") + R.map(carteLoin).join(""); R = []; g = 4; }
+    }, n = L.length + R.length;
+    L.forEach(function (e) { var k = groupe(e); if (k !== g) { if (k > 3 && g < 4) autres(); if (k === g) { h += eventCardHTML(e); return; } g = k; h += "<h2>" + NOMS[k] + "</h2>"; } h += eventCardHTML(e); });
     autres();
     liste.innerHTML = h;
-    var p = L.filter(function (e) { return groupe(e) < 4; })[0], q = p && window.__nvQuand ? window.__nvQuand(p).pill : "";
+    var p = L.filter(function (e) { return groupe(e) < 4 && !commencee(e); })[0], q = p && window.__nvQuand ? window.__nvQuand(p).pill : "";
     sous.hidden = !n; sous.textContent = n + (n > 1 ? " sorties gardées" : " sortie gardée") + (q ? " · la prochaine : " + (q.charAt(0).toLowerCase() + q.slice(1)).replace(/ · /, ", ").replace(/ (h|\d)/g, "\u00a0$1") : "");
     if (inviter) inviter.classList.toggle("nv-cache", !n);
     vide.hidden = !!n;

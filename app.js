@@ -467,11 +467,12 @@ function syncToCloud(){
 }
  
 // fusionner : la personne vient de se connecter après avoir gardé des sorties sans compte -> on ajoute ses favoris de l'appareil à ceux du compte
-function loadFromCloud(user, fusionner){
+// (sauf « deja » : ceux d'un compte quitté juste avant, qui ne doivent pas passer dans un autre compte)
+function loadFromCloud(user, fusionner, deja){
   db.collection("users").doc(user.uid).get().then(doc => {
     if (doc.exists){
       const data = doc.data();
-      if (Array.isArray(data.favorites)) state.favorites = new Set(fusionner ? data.favorites.concat([...state.favorites]) : data.favorites);
+      if (Array.isArray(data.favorites)) state.favorites = new Set(fusionner ? data.favorites.concat([...state.favorites].filter(id => !(deja && deja.has(id)))) : data.favorites);
       if (Array.isArray(data.visitedEvents)) state.visitedEvents = new Set(data.visitedEvents);
       if (data.loyalty && typeof data.loyalty.points === "number") state.loyalty = data.loyalty;
       saveFavorites();
@@ -9437,15 +9438,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
  
-  let invite = false, etaitConnecte = false;   // invite : session sans compte en cours (pas après une déconnexion : ce sont alors les favoris du compte quitté)
+  let invite = false, connecte = false, deja = null;   // invite : session sans compte en cours ; deja : favoris du compte quitté pendant cette visite
   auth.onAuthStateChanged(user => {
   renderAccountState(user);
   if (user) {
-    loadFromCloud(user, invite && !user.isAnonymous);
-    if (!user.isAnonymous) etaitConnecte = true;
-    invite = user.isAnonymous && !etaitConnecte;
+    loadFromCloud(user, invite && !user.isAnonymous, deja);
+    invite = user.isAnonymous; connecte = !user.isAnonymous;
     if (window.__authReadyResolve) { window.__authReadyResolve(); window.__authReadyResolve = null; }
   } else {
+    if (connecte) deja = new Set(state.favorites);
+    connecte = false;
     auth.signInAnonymously().catch(function(e){
       console.error("Connexion anonyme impossible:", e);
       if (window.__wzSoireeAuthFailed) window.__wzSoireeAuthFailed(e); // invité d'une soirée : écran de secours
