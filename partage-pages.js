@@ -69,7 +69,7 @@ async function main(today) {
       if (!e || !e.title || !e.date || !/^[\w.-]{3,120}$/.test(e.id || "") || vus.has(e.id) || SERIE.test(e.link || "")) continue;
       if (e.date > last || (e.dateFin || e.dateEnd || e.date) < today) continue;
       vus.add(e.id);
-      const im = image(e), vers = "/?ev=" + encodeURIComponent(e.id) + (e.city ? "&v=" + encodeURIComponent(e.city) : ""); if (im) photos++;
+      const im = image(e), vers = "/?ev=" + encodeURIComponent(e.id) + (e.city ? "&v=" + encodeURIComponent(e.city) : "") + (/^\d{4}-\d{2}-\d{2}$/.test(e.date) ? "&d=" + e.date : ""); if (im) photos++;
       fs.writeFileSync(path.join(OUT, e.id + ".html"), page({ titre: e.title, desc: [quand(e), lieu(e.place)].filter(Boolean).join(" · "), img: im || GENERALE, url: SITE + "/sorties/e/" + e.id, vers, js: "location.replace(" + JSON.stringify(vers).replace(/</g, "\\u003c") + ")" }));
     }
   }
