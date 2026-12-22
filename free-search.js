@@ -3,10 +3,18 @@ let __searchQuery = "";
 
 const __baseVisibleEventsOriginal = baseVisibleEvents;
 baseVisibleEvents = function () {
-  const events = __baseVisibleEventsOriginal();
+  let events = __baseVisibleEventsOriginal();
   if (!__searchQuery) return events;
   const fold = function (x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
-  const q = fold(__searchQuery);
+  let q = fold(__searchQuery);
+  // nouveau/recherche.js comprend « concert demain gratuit » : il filtre, et on cherche ici les mots qui restent
+  const lu = window.WzRecherche ? window.WzRecherche.lire(__searchQuery) : null;
+  if (lu && (lu.compris || lu.vide)) {
+    events = events.filter(function (ev) { return window.WzRecherche.garde(ev, lu); });
+    if (!lu.reste) return events;
+  }
+  const entier = q;
+  if (lu && lu.reste) q = lu.reste;
   // tolère les petites fautes de frappe (« bansky » trouve « Banksy », « picaso » trouve « Picasso »)
   const qw = q.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 2; });
   function close(a, b) {   // distance d'édition (avec inversion de 2 lettres) <= 1, ou <= 2 pour les mots longs
@@ -29,7 +37,7 @@ baseVisibleEvents = function () {
   }
   return events.filter(function (ev) {
     const hay = fold(ev.title) + " " + fold(ev.category) + " " + fold(ev.description) + " " + fold(ev.place);
-    if (hay.includes(q)) return true;
+    if (hay.includes(q) || hay.includes(entier)) return true;
     if (!qw.length) return false;
     const words = ev.__sw || (ev.__sw = (fold(ev.title) + " " + fold(ev.place)).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }));
     return qw.every(function (w) {
