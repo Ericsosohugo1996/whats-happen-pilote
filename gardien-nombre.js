@@ -103,6 +103,13 @@ async function controler(o) {
   }
   if (!lus && o.source !== false) log("Source injoignable : contrôle à la source non fait aujourd'hui");
   for (const f of ["ticketmaster-report.txt", "openagenda-events-report.txt", "shotgun-report.txt", "paris-events-report.txt"]) { let t = ""; try { t = fs.readFileSync(path.join(dossier, f), "utf8"); } catch (e) {} const x = incomplet(t); if (x) pb.push("**Robot qui n'a pas tout lu** (" + f + ") : " + x); }
+  // 5) tout ce qui est dans les données est-il vraiment montré à l'écran ? (vrais fichiers d'affichage, controle-affichage.js)
+  if (o.affichage !== false) try {
+    const r = require("./controle-affichage.js").tout(dossier, auj);
+    log("Affichage : " + r.controles + " contrôles, " + r.problemes.length + " problème(s)");
+    if (r.problemes.length) pb.push("**Sorties présentes dans les données mais mal affichées** : " + r.problemes.slice(0, 5).map((x) => x.ville + " (" + x.periode + ", " + x.heure + ") : " + x.manque + " manquante(s), " + x.trop + " en trop, " + x.apresLieux + " cachée(s) derrière les lieux, " + x.annonce + " annoncées pour " + x.liste + " montrées" + (x.ex.length ? ", ex. " + x.ex.join(" ; ") : "")).join(" — "));
+    else if (!r.controles) pb.push("**Contrôle de l'affichage impossible** : aucune ville lue");
+  } catch (e) { pb.push("**Contrôle de l'affichage impossible** : " + e.message); }
   const total = {}, parVille = {};
   for (const f of SOURCES) {
     let l = []; try { l = JSON.parse(fs.readFileSync(path.join(dossier, f), "utf8")); } catch (e) {}
