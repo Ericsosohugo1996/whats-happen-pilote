@@ -56,9 +56,11 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     var b=document.body; if(!b||!b.classList.contains("wz-v2")) return false;
     if(document.getElementById("splash-screen")) return false;   /* le bonhomme de départ dure ~3,4 s : on attend qu'il ait disparu */
     var l=document.getElementById("wz-home-v2-css"); if(!l||!l.sheet) return false;
-    if(b.classList.contains("wz-nocity")) return !!document.getElementById("wz-locate-top");
-    return !!document.getElementById("wz-searchbar")&&!!document.getElementById("wz-chips");
+    if(b.classList.contains("wz-nocity")) return !!document.getElementById("wz-locate-top")&&!!document.getElementById("wz-pop-cities");   /* choix de ville : complet */
+    if(window.__wzCityPending&&window.__wzCityPending()) return false;   /* visiteur qui revient : sa ville n'est pas encore remise */
+    return !!document.getElementById("wz-chips")&&!!(document.getElementById("nv-hero")||document.getElementById("wz-searchbar"));
   }
+  window.__wzHomeReady=ready;
   function go(){ if(done) return; done=true; d.classList.remove("wz-boot"); }
   /* Le délai de secours (5,5 s) se compte maintenant À PARTIR de la disparition du bonhomme de départ : sur une connexion lente, il durait plus longtemps que le voile, et on voyait l'accueil se réorganiser juste après. Plafond absolu : 12 s. */
   var seen=false, goneAt=0;
