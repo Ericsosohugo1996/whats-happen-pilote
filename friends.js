@@ -32,18 +32,37 @@
     return { uid: snap.docs[0].id, email: snap.docs[0].data().email };
   }
 
+  // Nom affiché d'un ami : celui de son profil, sinon le début de son adresse. Jamais l'adresse e-mail entière
+  // (elle se voyait à l'écran, donc aussi sur une capture ou une vidéo).
+  const profils = {}; // un seul appel par ami et par visite
+  function nomAmi(nom, email) {
+    const debut = String(email || "").split("@")[0], devine = niceName(null, email);
+    let n = String(nom || "").split("@")[0].trim();
+    if (!n || (n === devine && n.length < 4)) n = devine.length < 4 ? debut : devine; // « com.dupont » donnait « Com »
+    return n || tt("Ami Whazup");
+  }
+  function escNom(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+
   // ---- amis déjà confirmés ----
   async function loadFriends() {
     const user = auth.currentUser;
     if (!user) return [];
     try {
       const snap = await db.collection("friendships").where("members", "array-contains", user.uid).get();
-      return snap.docs.map(function (d) {
+      const amis = snap.docs.map(function (d) {
         const data = d.data();
         const otherUid = data.members.find(function (m) { return m !== user.uid; });
         const info = (data.memberInfo && data.memberInfo[otherUid]) || {};
-        return { uid: otherUid, email: info.email || tt("Ami Whazup"), since: data.createdAt || 0 };
+        return { uid: otherUid, email: info.email || "", since: data.createdAt || 0 };
       }).sort(function (a, b) { return b.since - a.since; });
+      await Promise.all(amis.map(async function (f) {
+        try {
+          profils[f.uid] = profils[f.uid] || db.collection("publicProfiles").doc(f.uid).get();
+          const p = await profils[f.uid];
+          f.name = nomAmi(p.exists && p.data().name, f.email);
+        } catch (e) { delete profils[f.uid]; f.name = nomAmi("", f.email); }
+      }));
+      return amis;
     } catch (err) {
       console.error("Erreur de chargement des amis :", err);
       return null;
@@ -347,7 +366,7 @@
           return;
         }
         resultEl.innerHTML = '<div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);border-radius:12px;padding:10px 12px;">' +
-          '<div style="flex:1;color:#fff;font-size:12.5px;">' + found.email + '</div>' +
+          '<div style="flex:1;color:#fff;font-size:12.5px;">' + escNom(found.email) + '</div>' +
           '<button id="friend-send-request-btn" style="border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:700;white-space:nowrap;">' + tt("Envoyer") + '</button>' +
           '</div>';
         document.getElementById("friend-send-request-btn").addEventListener("click", async function () {
@@ -379,8 +398,8 @@
       const listEl = document.getElementById("friend-requests-list");
       block.style.display = "block";
       listEl.innerHTML = requests.map(function (r) {
-        return '<div class="friend-request-row" data-id="' + r.id + '" data-uid="' + r.fromUid + '" data-email="' + r.fromEmail + '" style="display:flex;align-items:center;gap:10px;background:rgba(139,108,242,0.12);border:1px solid rgba(139,108,242,0.35);border-radius:14px;padding:12px 14px;margin-bottom:10px;">' +
-          '<div style="flex:1;color:#fff;font-size:12.5px;">' + r.fromEmail + '</div>' +
+        return '<div class="friend-request-row" data-id="' + r.id + '" data-uid="' + r.fromUid + '" data-email="' + escNom(r.fromEmail) + '" style="display:flex;align-items:center;gap:10px;background:rgba(139,108,242,0.12);border:1px solid rgba(139,108,242,0.35);border-radius:14px;padding:12px 14px;margin-bottom:10px;">' +
+          '<div style="flex:1;color:#fff;font-size:12.5px;">' + escNom(r.fromEmail) + '</div>' +
           '<button class="friend-accept-btn" style="border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:700;">' + tt("Accepter") + '</button>' +
           '<button class="friend-decline-btn" style="border:1px solid rgba(255,255,255,0.2);background:transparent;color:#9BA5C2;border-radius:999px;padding:7px 12px;font-size:11px;">' + tt("Refuser") + '</button>' +
           '</div>';
@@ -414,8 +433,8 @@
     }
     listEl.innerHTML = friends.map(function (f) {
       return '<div class="friend-row" data-uid="' + f.uid + '" style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px 14px;margin-bottom:10px;">' +
-        '<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#A57CF7,#8B6CF2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0;">' + (f.email ? f.email[0].toUpperCase() : "?") + '</div>' +
-        '<div style="flex:1;color:#fff;font-size:13px;">' + f.email + '</div>' +
+        '<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#A57CF7,#8B6CF2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0;">' + escNom(f.name.charAt(0).toUpperCase()) + '</div>' +
+        '<div style="flex:1;color:#fff;font-size:13px;">' + escNom(f.name) + '</div>' +
         '<button class="friend-remove-btn" data-uid="' + f.uid + '" style="border:none;background:transparent;color:#E85D3D;font-size:11.5px;font-weight:700;cursor:pointer;">' + tt("Retirer") + '</button>' +
       '</div>';
     }).join("");

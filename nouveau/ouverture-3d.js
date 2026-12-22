@@ -156,6 +156,8 @@
   // #splash-screen reste vide et transparent par-dessus (d'autres fichiers attendent qu'il disparaisse).
   var veil = null, leftAt = 0, skip = false, manual = window.__m3Manual, born = Date.now(), began = 0, root = document.documentElement;
   var direct = /[?&](ev|ville)=[^&]/.test(location.search);   // lien direct vers une sortie ou une ville : on n'attend pas la fin
+  // retour depuis « Cafés & tables sympas » ou les mentions légales : le bonhomme a déjà été vu, l'accueil revient dès qu'il est prêt
+  try { var nav = performance.getEntriesByType("navigation")[0]; if ((nav && nav.type === "back_forward") || (document.referrer.indexOf(location.origin + "/") === 0 && /\/(adresses|mentions-legales|confidentialite)\.html/.test(document.referrer))) direct = true; } catch (e) {}
   if (!manual) {
     veil = document.createElement("div"); veil.id = "wz-veil-mascot"; veil.className = "m3"; veil.setAttribute("aria-hidden", "true"); veil.style.cssText = "z-index:199;transition:opacity .35s"; document.body.appendChild(veil);
     nw.classList.remove("m3"); nw.style.background = "transparent";

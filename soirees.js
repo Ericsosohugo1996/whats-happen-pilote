@@ -366,7 +366,7 @@
     else {
       fr.innerHTML = "";
       friends.forEach(function (f) {
-        var nm = (window.__niceName ? window.__niceName(null, f.email) : "") || f.email || "Ami";
+        var nm = f.name || "Ami";
         var row = document.createElement("label"); row.className = "so-row";
         row.innerHTML = "<span>" + esc(nm) + '</span><input type="checkbox" value="' + esc(f.uid) + '">';
         fr.appendChild(row);

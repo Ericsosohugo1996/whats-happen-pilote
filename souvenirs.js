@@ -1091,7 +1091,7 @@
     try {
       await db.collection("sharedPhotos").add({
         ownerUid: user.uid,
-        ownerName: (user.email || "Un ami").split("@")[0],
+        ownerName: (window.__niceName && window.__niceName(user, user.email)) || (user.email || "Un ami").split("@")[0],
         audience: friends.map(function (f) { return f.uid; }),
         photoUrl: s.photoUrl,
         placeName: s.placeName || "",

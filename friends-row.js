@@ -71,8 +71,7 @@
     photos.forEach(function (p) { if (p.ownerUid && p.ownerUid !== u.uid) (by[p.ownerUid] = by[p.ownerUid] || []).push(p); });
     await Promise.all(friends.map(async function (f) {
       f.photos = by[f.uid] || [];
-      f.name = (f.photos[0] && f.photos[0].ownerName) || "";
-      try { var pd = await db.collection("publicProfiles").doc(f.uid).get(); var x = pd && pd.exists ? pd.data() : null; if (x && x.name) f.name = x.name; } catch (e) {}
+      f.name = f.name || (f.photos[0] && f.photos[0].ownerName) || "";   // nom déjà lu par friends.js
       try { var pp = await db.collection("profilePhotos").doc(f.uid).get(); var y = pp && pp.exists ? pp.data() : null; if (y && y.photo) f.avatar = y.photo; } catch (e) {}
     }));
     friends.sort(function (a, b) { return (b.photos.length ? 1 : 0) - (a.photos.length ? 1 : 0); });
