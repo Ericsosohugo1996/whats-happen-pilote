@@ -8,6 +8,7 @@
 "use strict";
 const fs = require("fs");
 const REC = require("./recurrence.js");
+const { fuseauVille, parts } = require("./fuseaux.js"); // outre-mer : heure du lieu
 const ODS = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/records";
 const JOUR = 86400000;
 const MAX_DUREE = 400;      // jours entre la première et la dernière date : au-delà, c'est une activité permanente
@@ -19,21 +20,6 @@ const PAS_UNE_SORTIE = /^tests?\b|\btest expo|\bcours (de|d|du|a|en|hebdo|collec
 function lireSeances(r) {
   try { const t = typeof r.timings === "string" ? JSON.parse(r.timings) : r.timings; return Array.isArray(t) ? t : []; } catch (e) { return []; }
 }
-// outre-mer : l'heure affichée est celle du lieu, pas celle de Paris
-function fuseau(lat, lng) {
-  if (lng < -50 && lng > -65 && lat > 10 && lat < 20) return "America/Martinique"; // et Guadeloupe
-  if (lng < -50 && lng > -56 && lat < 7 && lat > 0) return "America/Cayenne";
-  if (lng > 54 && lng < 57 && lat < 0) return "Indian/Reunion";
-  if (lng > 44 && lng < 46 && lat < 0) return "Indian/Mayotte";
-  return "Europe/Paris";
-}
-function heureLocale(tz) {
-  const f = new Intl.DateTimeFormat("sv-SE", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-  return (s) => { const d = new Date(s); if (isNaN(d)) return null; const p = f.format(d); return { date: p.slice(0, 10), time: p.slice(11, 16) }; };
-}
-const HEURES = {};
-function partsPour(lat, lng) { const z = fuseau(lat, lng); return HEURES[z] || (HEURES[z] = heureLocale(z)); }
-
 // « Marché de Patay - Mardi » : la source l'annonce ouvert tous les jours ; on croit le jour écrit dans le titre
 const SEMAINE = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 function joursDuTitre(t) { return /\bmarche\b/.test(t) ? SEMAINE.map((n, i) => (new RegExp("\\b" + n + "s?\\b").test(t) ? i : -1)).filter((i) => i >= 0) : []; }
@@ -139,7 +125,8 @@ function convertir(r, ctx) {
   const kw = Array.isArray(r.keywords_fr) ? r.keywords_fr : String(r.keywords_fr || "").split(/[,;|]/);
   const cl = classifyAll(title, kw); if (!cl) return "bruit";
   const place = [r.location_name, r.location_address].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
-  const seances = lireSeances(r), limite = parisParts(new Date(now + joursAvance * JOUR)).date, local = partsPour(lat, lng);
+  const seances = lireSeances(r), limite = parisParts(new Date(now + joursAvance * JOUR)).date, tz = fuseauVille(best.c.key);
+  const local = tz ? (x) => parts(x, tz) : parisParts;
   const opt = { semaine: joursDuTitre(fold(title)) };
   if (!calendrier(seances, nowIso, limite, local, opt)) return "pas dans la période";
   const memes = ailleurs ? ailleurs({ title, lat, lng, place: place + " " + (r.location_city || "") }) : [];
@@ -156,6 +143,7 @@ function convertir(r, ctx) {
     thumb: "", source: "openagenda", createdAt: prev[id] || Date.parse(r.firstdate_begin),
     description: texteEntier(strip(r.description_fr || "")) || "Sortie près de chez vous",
   }, recurrence);
+  if (tz) o.heureLocale = true; // déjà à l'heure du lieu : fiabilite.js ne la convertit pas une seconde fois
   if (r.canonicalurl) o.link = r.canonicalurl;
   const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
   return o;

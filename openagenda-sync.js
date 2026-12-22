@@ -167,6 +167,7 @@ const AGENDAS = [
   [81916163, "Culture et événements, ville de Carvin", "all"],
   [2897513, "Estevelles Direct", "all"],
 ];
+const { fuseauVille } = require("./fuseaux.js"); // outre-mer : minuit à Paris est une vraie heure là-bas (19 h en Martinique)
 const report = [];
 const log = (...a) => { const s = a.join(" "); console.log(s); report.push(s); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -405,7 +406,7 @@ async function fetchLocal(cities, nowIso, seen, prev) {
         const cond = strip(r.conditions_fr || "");
         const place = [r.location_name, r.location_address].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
         const o = {
-          id, scene: cl[0], city: best.c.key, category: cl[1], title, date: s2.date, time: s2.time === "00:00" ? "" : s2.time,
+          id, scene: cl[0], city: best.c.key, category: cl[1], title, date: s2.date, time: s2.time === "00:00" && !fuseauVille(best.c.key) ? "" : s2.time,
           place, lat, lng, price: /gratuit|entr[ée]e libre|free/i.test(cond) ? "Gratuit" : (cond ? cond.slice(0, 60) : "Voir sur place"),
           thumb: "", source: "openagenda", createdAt: prev[id] || Date.now(),
           description: texteEntier(strip(r.description_fr || "")) || "Sortie près de chez vous",   // jeu de données ouvert
@@ -482,7 +483,7 @@ function imageOf(ev) {
         const price = /gratuit|entr[ée]e libre|free/i.test(cond) ? "Gratuit" : (name === "Shotgun" ? "Billetterie en ligne" : (cond ? cond.slice(0, 60) : "Voir sur place"));
         const place = [txt(loc.name), txt(loc.address)].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
         const o = {
-          id, scene, city: best.c.key, category, title, date: s.date, time: s.time === "00:00" ? "" : s.time,
+          id, scene, city: best.c.key, category, title, date: s.date, time: s.time === "00:00" && !fuseauVille(best.c.key) ? "" : s.time,
           place, lat, lng, price, thumb: "", source: "openagenda", createdAt: prev[id] || Date.now(),
           description: strip(txt(ev.description)).slice(0, 300) || ("Source : " + name),   // API OpenAgenda (agendas de salles, clubs et billetteries comme Shotgun) : texte court + lien « texte complet »
         };

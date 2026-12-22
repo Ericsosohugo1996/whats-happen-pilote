@@ -349,6 +349,9 @@ for (const { kind, file } of SOURCES) {
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
+    // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
+    const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
+    items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
     // 1) annulés (titre, sans tenir compte des majuscules ni des accents) : « annulé », « annulée », « annulés », « annulation ».
     //    Les « reporté » restent affichés (souvent l'événement a bien lieu à sa nouvelle date) ; « complet » : seulement compté.
     const CANCEL = /\b(annule|annulee|annules|annulation)\b/;
