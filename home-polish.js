@@ -29,6 +29,9 @@
     try { if (window.__wzSortSoon) all = window.__wzSortSoon(all); } catch (e) {}
     // Soirées : filtres (Ce soir, Clubs…) et tri par jour puis heure (soiree-order.js), AVANT de couper la liste
     try { if (window.__wzReorder) all = window.__wzReorder(all); } catch (e) {}
+    // les vraies sorties toujours avant les lieux ouverts toute l'année : pour « Demain » ou une date choisie, les expos et marchés
+    // de plusieurs jours arrivaient après des centaines de musées et de bars, donc personne ne les voyait (22/12/2026)
+    try { all = window.__wzSortiesAvant(all); } catch (e) {}
     full = all; shown = all.length;
     var s = signature();
     if (s !== sig) { sig = s; page = FIRST; }

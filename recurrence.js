@@ -160,7 +160,17 @@
     return out;
   }
 
-  var api = { parisToday: parisToday, ranges: ranges, jours: jours, hasRecurrence: hasRecurrence, isOpenOn: isOpenOn,
+  // nom court du lieu, pour les cartes et les pages : « Le Zénith, 5 rue X, Pau » → « Le Zénith ».
+  // Le numéro de rue seul ne veut rien dire (« 2, Rue de la Poissonnerie » donnait « 2 ») : on garde la rue avec.
+  function lieu(place) {
+    var s = String(place || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (/^\d+$/.test(s[0] || "") && s.length > 1) return /^\d{5}$/.test(s[0]) ? s[1] : s[0] + " " + s[1];
+    if (/^\d+\s*(bis|ter|quater|[a-d])$/i.test(s[0] || "") && s.length > 1) return s[0] + " " + s[1];
+    if (/^(rd?|d|rn|n)\s?\d+$/i.test(s[0] || "") && s.length > 1) return s[0] + ", " + s[1];
+    return s[0] || "";
+  }
+
+  var api = { lieu: lieu, parisToday: parisToday, ranges: ranges, jours: jours, hasRecurrence: hasRecurrence, isOpenOn: isOpenOn,
     nextOpening: nextOpening, label: label, compress: compress, addDays: addDays, dow: dow };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.WzRecurrence = api;

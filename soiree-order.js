@@ -136,6 +136,60 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     return true;
   }
 
+  // ---- ce qui est fini, ce qui est encore ouvert (22/12/2026) ----
+  // Avant : tout ce qui avait commencé depuis plus de 2 h disparaissait de la liste, même une expo ouverte jusqu'à 18 h,
+  // et même en regardant « Demain » ou une autre date. La moitié des sorties annoncées manquait l'après-midi.
+  var REC = window.WzRecurrence;
+  function min(t) { var m = /^(\d{1,2}):(\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; }
+  function multi(ev) { try { return !!(REC && !ev.isPlace && (REC.ranges(ev) || REC.jours(ev))); } catch (e) { return false; } }
+  // état d'une sortie datée d'aujourd'hui : "" (à venir ou heure inconnue), "ouverte", "commencee", "finie"
+  function etat(ev) {
+    if (!ev || ev.isPlace || !ev.date || ev.date !== window.__wzIsoDay(0)) return "";
+    var h = ev.horaires || {}, d = !ev.time || ev.time === "00:00" ? min(h.debut) : min(ev.time), f = min(h.fin);
+    if (f === null) { var m = /\d{1,2}:\d{2}\s*[-–]\s*(\d{1,2}:\d{2})/.exec(String(ev.time || "")); if (m) f = min(m[1]); }
+    if (d === null) return "";
+    var n = new Date(), now = n.getHours() * 60 + n.getMinutes();
+    if (f !== null && f !== d) { if (f > d && f <= now) return "finie"; return d <= now ? "ouverte" : ""; }   // f < d : finit après minuit
+    return d < now - 120 ? "finie" : d < now - 15 ? "commencee" : "";
+  }
+  // jour sous lequel la sortie est montrée pour la période choisie ; null = plus rien à montrer
+  function jourAffiche(ev, p) {
+    if (!ev || ev.isPlace || !ev.date) return ev && ev.date;
+    var auj = window.__wzIsoDay(0), m = multi(ev), j = ev.date, a = null, b = null, r;
+    if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) a = b = p;
+    else if (p === "tomorrow") a = b = window.__wzIsoDay(1);
+    else if (p === "wz-weekend" && window.__wzWeekend) { var w = window.__wzWeekend(); a = w[0]; b = w[w.length - 1]; }
+    else if ((r = /^range:(\d{4}-\d{2}-\d{2}):(\d{4}-\d{2}-\d{2})$/.exec(p || ""))) { a = r[1]; b = r[2]; }
+    else if (p) return j === auj && etat(ev) === "finie" ? null : j;                 // aujourd'hui, ce soir
+    var depart = a && a > j ? a : j;
+    if (depart === auj && etat(ev) === "finie") { if (!m) return null; depart = window.__wzIsoDay(1); }
+    if (!m) return j;
+    try { j = REC.nextOpening(ev, depart); } catch (e) { return ev.date; }
+    return j && (!b || j <= b) ? j : null;
+  }
+  window.__wzJourAffiche = jourAffiche;
+  window.__wzSortiesAvant = function (l) {
+    var s = [], li = [];
+    l.forEach(function (e) { (e && !e.isPlace && e.date ? s : li).push(e); });
+    return s.concat(li);
+  };
+  // nombre de sorties réellement montrées pour une période (boutons « Aujourd'hui », « Ce soir »… et titre de la liste)
+  window.__wzCompte = function (events, p) {
+    var auj = window.__wzIsoDay(0), cats = state.selectedCategories, c = cats && cats.size === 1 ? Array.from(cats)[0] : "", n = 0;
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      if (ev.isPlace || !ev.date || ev.date < auj || !matchesPeriod(ev, p) || (c && !catOk(ev, c))) continue;
+      if (jourAffiche(ev, p)) n++;
+    }
+    return n;
+  };
+  // rang dans la journée : à venir, puis ouvert en ce moment, puis déjà commencé, puis expos longues, puis « Autres sorties »
+  function rang(ev, cats) {
+    if (ev.isPlace) return 0;
+    var e = etat(ev);
+    return (ev.category === "Divers" && !(cats && cats.has("Divers")) ? 8 : 0) + (ev.wzLong ? 4 : 0) + (e === "commencee" ? 2 : e === "ouverte" ? 1 : 0);
+  }
+
   function install() {
     // appelé par home-polish.js (après le filtre de période, avant la coupe « Voir plus »)
     window.__wzReorder = function (all) {
@@ -145,17 +199,15 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       return all
         .filter(passF)
         .filter(function (ev) { if (cats && cats.size === 1) return catOk(ev, Array.from(cats)[0]); return true; })
-        .filter(function (ev) {
-          // « Autres sorties » n'apparaît que dans sa propre case, pas dans « Tout »
-          if (ev.category === "Divers" && !(cats && cats.has("Divers"))) return false;
-          // aujourd'hui : on ne montre plus ce qui est déjà fini depuis plus de 2 h
-          if (ev.isPlace || !ev.date || !ev.time) return true;
-          var n = new Date(), iso = window.__wzIsoDay(0);
-          if (ev.date !== iso) return true;
-          var hh = parseInt(String(ev.time).split(":")[0], 10), mm = parseInt(String(ev.time).split(":")[1] || "0", 10);
-          if (isNaN(hh)) return true;
-          return hh * 60 + (isNaN(mm) ? 0 : mm) >= n.getHours() * 60 + n.getMinutes() - 120;
+        .map(function (ev) {
+          // « Autres sorties » : montrées aussi dans « Tout », à la fin de chaque journée (il y a de vraies pièces et expos dedans)
+          if (ev.isPlace || !ev.date) return ev;
+          var p = state.selectedPeriod, j = jourAffiche(ev, p);
+          if (!j) return null;                                              // fini
+          if (j === ev.date || (p && p !== "wz-weekend")) return ev;         // jour précis et calendrier : multi-day-dates.js s'en charge
+          return Object.assign({}, ev, { date: j, wzLong: true });
         })
+        .filter(Boolean)
         .filter(function (ev) { return !(nightMode && !ev.isPlace && !ev.time && ev.source === "paris-opendata"); })
         .sort(function (a, b) {
           var aD = !a.isPlace && a.date ? a.date : "9999-99-99";
@@ -165,6 +217,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
             var fm = fame(a) - fame(b); if (fm) return fm;
             var pp = placePhoto(a) - placePhoto(b); if (pp) return pp;
           }
+          var rg = a.isPlace || b.isPlace ? 0 : rang(a, cats) - rang(b, cats); if (rg) return rg;
           if (nightMode) {
             if (rank(a) !== rank(b)) return rank(a) - rank(b);
             var dt = photoTier(a) - photoTier(b); // à moment égal, les événements avec une vraie photo d'abord
@@ -292,11 +345,12 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
           }
           return;
         }
-        if (ev.date !== last) {
-          last = ev.date; n++;
+        var jour = jourAffiche(ev, state.selectedPeriod) || ev.date;
+        if (jour !== last) {
+          last = jour; n++;
           var h = document.createElement("div");
           h.className = "wz-day";
-          h.textContent = dayTitle(ev.date);
+          h.textContent = dayTitle(jour);
           card.parentNode.insertBefore(h, card);
         }
       });

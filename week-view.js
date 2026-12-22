@@ -79,6 +79,9 @@ function renderWeekStrip(events) {
   const selected =
     state.selectedPeriod && /^\d{4}-\d{2}-\d{2}$/.test(state.selectedPeriod) ? state.selectedPeriod : null;
 
+  // la bande est redessinée à chaque affichage : on garde sa position, et un jour qu'on vient de choisir est ramené au milieu
+  const avant = banner.querySelector(".week-strip"), pos = avant ? avant.scrollLeft : 0;
+
    banner.innerHTML =
     '<div class="week-strip-hint">' + (typeof t === "function" ? t("← glissez pour voir plus loin →") : "← glissez pour voir plus loin →") + '</div>' +
     '<div class="week-strip">' +
@@ -101,6 +104,14 @@ function renderWeekStrip(events) {
       })
       .join("") +
     "</div>";
+
+  const bande = banner.querySelector(".week-strip"), actif = bande.querySelector(".active");
+  bande.scrollLeft = window.__wzJourChoisi && !selected && state.selectedPeriod ? 0 : pos;   // « Demain », « Ce soir »… : retour au début
+  if (actif && (window.__wzJourChoisi !== selected || !bande.clientWidth)) {
+    const centrer = function () { bande.scrollLeft = actif.offsetLeft - bande.offsetLeft - (bande.clientWidth - actif.offsetWidth) / 2; };
+    centrer(); if (!bande.clientWidth) requestAnimationFrame(centrer);
+  }
+  window.__wzJourChoisi = selected;
 
   banner.querySelectorAll(".week-day-btn").forEach(function (btn) {
     btn.onclick = function () {

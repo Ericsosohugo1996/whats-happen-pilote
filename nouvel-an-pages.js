@@ -107,7 +107,7 @@ function itemsFor(key, n, filters, seed) {
 function dayName(iso) { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()]; }
 function longDate(iso) { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()] + " " + (d.getUTCDate() === 1 ? "1er" : d.getUTCDate()) + " " + MONTHS_FR[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
 const prep = (nm) => (/^Le /.test(nm) ? "au " + nm.slice(3) : /^Les /.test(nm) ? "aux " + nm.slice(4) : "à " + nm);
-const placeOf = (e) => String(e.place || "").split(",")[0].trim().slice(0, 70);
+const placeOf = (e) => REC.lieu(e.place).slice(0, 70);
 // commune tirée de l'adresse (« …, 47150 Monflanquin, France » → Monflanquin), affichée si ce n'est pas la ville elle-même
 function townOf(e) {
   const segs = String(e.place || "").split(",").map((x) => x.trim()).filter((x) => x && !/^france$/i.test(x));
