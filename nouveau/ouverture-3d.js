@@ -152,27 +152,29 @@
   var burst = document.createElement("div"); burst.className = "splash-confetti-burst"; burst.id = "splashConfettiBurst"; burst.style.display = "none"; nw.appendChild(burst);
   old.parentNode.replaceChild(nw, old);
 
-  // voile de démarrage : le même bonhomme, à la même pose, tant que l'accueil n'est pas prêt
-  var veil = null, manual = window.__m3Manual, born = Date.now(), root = document.documentElement;
-  if (root.classList.contains("wz-boot") && !manual) {
+  // UN SEUL bonhomme : la scène #wz-veil-mascot le joue une fois, puis reste jusqu'à ce que l'accueil soit prêt.
+  // #splash-screen reste vide et transparent par-dessus (d'autres fichiers attendent qu'il disparaisse).
+  var veil = null, manual = window.__m3Manual, born = Date.now(), began = 0, root = document.documentElement;
+  var direct = /[?&](ev|ville)=[^&]/.test(location.search);   // lien direct vers une sortie ou une ville : on n'attend pas la fin
+  if (!manual) {
     veil = document.createElement("div"); veil.id = "wz-veil-mascot"; veil.className = "m3"; veil.setAttribute("aria-hidden", "true"); veil.style.cssText = "z-index:199;transition:opacity .35s"; document.body.appendChild(veil);
+    nw.classList.remove("m3"); nw.style.background = "transparent";
     (function chk() {
       if (!veil) return;
-      if (!root.classList.contains("wz-boot") || Date.now() - born > 12500) { var gone = veil; gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
+      var played = direct || (began && Date.now() - began > (still ? 1500 : 2900));
+      if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
       setTimeout(chk, 100);
     })();
   }
 
   var done = false;
   function start() {
-    if (done) return; done = true;
-    var late = manual ? 0 : Date.now() - born, t0 = document.timeline ? document.timeline.currentTime : performance.now();
-    build(nw, t0); if (veil) build(veil, t0);
-    if (!still && !manual && nw.animate) nw.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: Math.max(0, 2900 - late), easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+    if (done) return; done = true; began = Date.now();
+    if (manual || veil) build(veil || nw, document.timeline ? document.timeline.currentTime : performance.now());
   }
   function flat() {   // images absentes ou trop lentes : l'écran actuel
     if (done) return; done = true; if (veil) { veil.remove(); veil = null; }
-    nw.classList.remove("m3"); var s = document.createElement("script"); s.src = "ouverture.js"; document.body.appendChild(s);
+    nw.style.background = BG; nw.classList.remove("m3"); if (!nw.isConnected) return; var s = document.createElement("script"); s.src = "ouverture.js"; document.body.appendChild(s);
   }
   window.__m3Start = function () { [].slice.call(nw.children).forEach(function (c) { if (c !== burst) c.remove(); }); done = false; start(); };
   Promise.all(names.map(function (n) { var i = new Image(); i.src = file(n); return i.decode ? i.decode() : new Promise(function (r, x) { i.onload = r; i.onerror = x; }); })).then(start, flat);
