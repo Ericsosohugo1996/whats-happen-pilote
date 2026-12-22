@@ -496,5 +496,1664 @@
    }
   }
  },
- "salles": {}
+ "salles": {
+  "lille": [
+   {
+    "lat": 50.69217,
+    "lng": 3.16764,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/La_Piscine_Roubaix.jpg/960px-La_Piscine_Roubaix.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Camster2, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:La_Piscine_Roubaix.jpg"
+   },
+   {
+    "lat": 50.69061,
+    "lng": 3.16223,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Colys%C3%A9e_Roubaix_CCN.JPG/960px-Colys%C3%A9e_Roubaix_CCN.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "LPLT, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Colys%C3%A9e_Roubaix_CCN.JPG",
+    "m": "colisee"
+   },
+   {
+    "lat": 50.72469,
+    "lng": 3.15487,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Tourcoing_le_grand_mix.jpg/960px-Tourcoing_le_grand_mix.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Velvet, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Tourcoing_le_grand_mix.jpg",
+    "m": "mix"
+   },
+   {
+    "lat": 50.63448,
+    "lng": 3.04954,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Lille_palais_rameau.jpg/960px-Lille_palais_rameau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Velvet, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Lille_palais_rameau.jpg"
+   }
+  ],
+  "marseille": [
+   {
+    "lat": 43.31047,
+    "lng": 5.36656,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Marseille_-_Le_Silo_%2816436757935%29.jpg/960px-Marseille_-_Le_Silo_%2816436757935%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fred Romero from Paris, France, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Marseille_-_Le_Silo_(16436757935).jpg",
+    "m": "silo"
+   },
+   {
+    "lat": 43.30447,
+    "lng": 5.39396,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Marseille_Palais_Longchamp_At_Night_JD_22052007.jpg/960px-Marseille_Palais_Longchamp_At_Night_JD_22052007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jan Drewes (www.jandrewes.de), CC BY-SA 2.5 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Marseille_Palais_Longchamp_At_Night_JD_22052007.jpg",
+    "m": "beaux arts"
+   },
+   {
+    "lat": 43.30008,
+    "lng": 5.36802,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/La_Vieille_Charit%C3%A9.jpg/960px-La_Vieille_Charit%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Vincent 13, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:La_Vieille_Charit%C3%A9.jpg",
+    "m": "vieille"
+   },
+   {
+    "lat": 43.29335,
+    "lng": 5.37584,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Marseille_-_Op%C3%A9ra_Municipal_%2816265981769%29.jpg/960px-Marseille_-_Op%C3%A9ra_Municipal_%2816265981769%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fred Romero from Paris, France, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Marseille_-_Op%C3%A9ra_Municipal_(16265981769).jpg",
+    "m": "opera"
+   },
+   {
+    "lat": 43.2822,
+    "lng": 5.40289,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Palais_omnisports_Marseille_Grand_Est_-_Int%C3%A9rieur.jpg/960px-Palais_omnisports_Marseille_Grand_Est_-_Int%C3%A9rieur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Hombrey, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Palais_omnisports_Marseille_Grand_Est_-_Int%C3%A9rieur.jpg",
+    "m": "omnisports"
+   },
+   {
+    "lat": 43.26918,
+    "lng": 5.39393,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Stade_V%C3%A9lodrome_closeup.jpg/960px-Stade_V%C3%A9lodrome_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Bernard Ddd, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Stade_V%C3%A9lodrome_closeup.jpg",
+    "m": "velodrome"
+   },
+   {
+    "lat": 43.29566,
+    "lng": 5.5024,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Marseille-Buzine78.JPG/960px-Marseille-Buzine78.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fr.Latreille, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Marseille-Buzine78.JPG",
+    "m": "buzine"
+   },
+   {
+    "lat": 43.3103,
+    "lng": 5.3898,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG/960px-Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Charlotte Noblet, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG",
+    "m": "friche"
+   },
+   {
+    "lat": 43.30945,
+    "lng": 5.39043,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG/960px-Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Charlotte Noblet, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG",
+    "m": "friche"
+   },
+   {
+    "lat": 43.30959,
+    "lng": 5.39037,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG/960px-Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Charlotte Noblet, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Toit_de_la_Friche_Belle_de_Mai_%C3%A0_Marseille.JPG"
+   }
+  ],
+  "nantes": [
+   {
+    "lat": 47.20661,
+    "lng": -1.54211,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Th%C3%A9%C3%A2tre_Beaulieu.jpg/960px-Th%C3%A9%C3%A2tre_Beaulieu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kalepom, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_Beaulieu.jpg",
+    "m": "beaulieu"
+   },
+   {
+    "lat": 47.21386,
+    "lng": -1.54321,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/La-cite-nantes.jpg/960px-La-cite-nantes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "LisaRlld, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:La-cite-nantes.jpg",
+    "m": "cite"
+   },
+   {
+    "lat": 47.22093,
+    "lng": -1.55792,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Le_Pannonica.jpg/960px-Le_Pannonica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kalepom, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Pannonica.jpg"
+   },
+   {
+    "lat": 47.19515,
+    "lng": -1.53819,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Cin%C3%A9ma_Bonne_Garde.jpg/960px-Cin%C3%A9ma_Bonne_Garde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kalepom, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cin%C3%A9ma_Bonne_Garde.jpg",
+    "m": "bonne"
+   }
+  ],
+  "paris": [
+   {
+    "lat": 48.84418,
+    "lng": 2.33033,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Le_Lucernaire.JPG/960px-Le_Lucernaire.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "LPLT, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Lucernaire.JPG",
+    "m": "lucernaire"
+   },
+   {
+    "lat": 48.8346,
+    "lng": 2.4489,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Parc_Floral_pixinn.net.jpg/960px-Parc_Floral_pixinn.net.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Christophe Meneboeuf, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Parc_Floral_pixinn.net.jpg",
+    "m": "floral"
+   },
+   {
+    "lat": 48.86786,
+    "lng": 2.36247,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/P1280509_Paris_III_bd_St-Martin_Theatre_Republique_rwk.jpg/960px-P1280509_Paris_III_bd_St-Martin_Theatre_Republique_rwk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mbzt, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:P1280509_Paris_III_bd_St-Martin_Theatre_Republique_rwk.jpg",
+    "m": "republique"
+   },
+   {
+    "lat": 48.87948,
+    "lng": 2.32931,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/LA_GRANDE_COMEDIE_-_panoramio.jpg/960px-LA_GRANDE_COMEDIE_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "hazis, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:LA_GRANDE_COMEDIE_-_panoramio.jpg",
+    "m": "comedie"
+   },
+   {
+    "lat": 48.86848,
+    "lng": 2.33221,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/P1040998_Paris_II_rue_Louis-le-Grand_th%C3%A9%C3%A2tre_La_P%C3%A9pini%C3%A8re_rwk.JPG/960px-P1040998_Paris_II_rue_Louis-le-Grand_th%C3%A9%C3%A2tre_La_P%C3%A9pini%C3%A8re_rwk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mbzt, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:P1040998_Paris_II_rue_Louis-le-Grand_th%C3%A9%C3%A2tre_La_P%C3%A9pini%C3%A8re_rwk.JPG",
+    "m": "pepiniere"
+   },
+   {
+    "lat": 48.88201,
+    "lng": 2.31928,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Th%C3%A9%C3%A2tre_H%C3%A9bertot_-_Paris_XVII_%28FR75%29_-_2021-08-22_-_2.jpg/960px-Th%C3%A9%C3%A2tre_H%C3%A9bertot_-_Paris_XVII_%28FR75%29_-_2021-08-22_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_H%C3%A9bertot_-_Paris_XVII_(FR75)_-_2021-08-22_-_2.jpg",
+    "m": "hebertot"
+   },
+   {
+    "lat": 48.86423,
+    "lng": 2.36602,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Plafond_Th%C3%A9%C3%A2tre_Dejazet.jpg/960px-Plafond_Th%C3%A9%C3%A2tre_Dejazet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Atelierbpi, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Plafond_Th%C3%A9%C3%A2tre_Dejazet.jpg",
+    "m": "dejazet"
+   },
+   {
+    "lat": 48.87224,
+    "lng": 2.32918,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Theatre_Athenee-Jouvet.JPG/960px-Theatre_Athenee-Jouvet.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "HaguardDuNord, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Theatre_Athenee-Jouvet.JPG",
+    "m": "athenee"
+   },
+   {
+    "lat": 48.87203,
+    "lng": 2.30057,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Le_Lido.jpg/960px-Le_Lido.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "KoS, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Lido.jpg",
+    "m": "lido"
+   },
+   {
+    "lat": 48.87052,
+    "lng": 2.34751,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/GrandRexFacade90ans.jpg/960px-GrandRexFacade90ans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Thomas Laconis, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:GrandRexFacade90ans.jpg",
+    "m": "rex"
+   }
+  ],
+  "sete": [
+   {
+    "lat": 43.40975,
+    "lng": 3.69837,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sete_theatre.JPG/960px-Sete_theatre.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fagairolles 34, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Sete_theatre.JPG"
+   },
+   {
+    "lat": 43.28803,
+    "lng": 3.50769,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/PalaisDesCongr%C3%A8sCapdAgde.jpg/960px-PalaisDesCongr%C3%A8sCapdAgde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mouli10, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:PalaisDesCongr%C3%A8sCapdAgde.jpg",
+    "m": "agde"
+   },
+   {
+    "lat": 43.2874,
+    "lng": 3.5088,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/PalaisDesCongr%C3%A8sCapdAgde.jpg/960px-PalaisDesCongr%C3%A8sCapdAgde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mouli10, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:PalaisDesCongr%C3%A8sCapdAgde.jpg",
+    "m": "agde"
+   }
+  ],
+  "calais": [
+   {
+    "lat": 50.94545,
+    "lng": 1.83977,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Fa%C3%A7ade_du_Channel%2C_sc%C3%A8ne_nationale_de_Calais%2C_le_6_mai_2023.jpg/960px-Fa%C3%A7ade_du_Channel%2C_sc%C3%A8ne_nationale_de_Calais%2C_le_6_mai_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jpmoussally, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_du_Channel,_sc%C3%A8ne_nationale_de_Calais,_le_6_mai_2023.jpg"
+   }
+  ],
+  "toulouse": [
+   {
+    "lat": 43.60628,
+    "lng": 1.45565,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Caf%C3%A9_th%C3%A9atre_les_3T.JPG/960px-Caf%C3%A9_th%C3%A9atre_les_3T.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Cdicatherine, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_th%C3%A9atre_les_3T.JPG",
+    "m": "cafe"
+   },
+   {
+    "lat": 43.60016,
+    "lng": 1.45333,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Halle_aux_grains_Toulouse.jpg/960px-Halle_aux_grains_Toulouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Halle_aux_grains_Toulouse.jpg",
+    "m": "grains"
+   },
+   {
+    "lat": 43.59989,
+    "lng": 1.45418,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Halle_aux_grains_Toulouse.jpg/960px-Halle_aux_grains_Toulouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Halle_aux_grains_Toulouse.jpg",
+    "m": "grains"
+   },
+   {
+    "lat": 43.59412,
+    "lng": 1.44899,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Ancienne_%C3%A9cole_de_M%C3%A9decine_de_Toulouse.jpg/960px-Ancienne_%C3%A9cole_de_M%C3%A9decine_de_Toulouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ancienne_%C3%A9cole_de_M%C3%A9decine_de_Toulouse.jpg",
+    "m": "sorano"
+   },
+   {
+    "lat": 43.60443,
+    "lng": 1.44381,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Capitole_Entr%C3%A9e_du_th%C3%A9atre.jpg/960px-Capitole_Entr%C3%A9e_du_th%C3%A9atre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Capitole_Entr%C3%A9e_du_th%C3%A9atre.jpg",
+    "m": "place capitole"
+   },
+   {
+    "lat": 43.60389,
+    "lng": 1.44349,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Capitole_Entr%C3%A9e_du_th%C3%A9atre.jpg/960px-Capitole_Entr%C3%A9e_du_th%C3%A9atre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Capitole_Entr%C3%A9e_du_th%C3%A9atre.jpg",
+    "m": "place capitole"
+   },
+   {
+    "lat": 43.59826,
+    "lng": 1.40925,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Aerial_view_-_Z%C3%A9nith_Toulouse_M%C3%A9tropole.jpg/960px-Aerial_view_-_Z%C3%A9nith_Toulouse_M%C3%A9tropole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Aerial_view_-_Z%C3%A9nith_Toulouse_M%C3%A9tropole.jpg",
+    "m": "zenith"
+   },
+   {
+    "lat": 43.60148,
+    "lng": 1.4463,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Mus%C3%A9e_des_Augustin_Clocher.jpg/960px-Mus%C3%A9e_des_Augustin_Clocher.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_des_Augustin_Clocher.jpg",
+    "m": "augustins"
+   },
+   {
+    "lat": 43.60267,
+    "lng": 1.4252,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Toulouse_-_Th%C3%A9%C3%A2tre_Garonne_-_20111231_%281%29.jpg/960px-Toulouse_-_Th%C3%A9%C3%A2tre_Garonne_-_20111231_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Anicius Olybrius, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Toulouse_-_Th%C3%A9%C3%A2tre_Garonne_-_20111231_(1).jpg",
+    "m": "garonne"
+   },
+   {
+    "lat": 43.60068,
+    "lng": 1.44316,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hotel_de_Boysson_Toulouse.jpg/960px-Hotel_de_Boysson_Toulouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Hotel_de_Boysson_Toulouse.jpg",
+    "m": "occitanie"
+   },
+   {
+    "lat": 43.60396,
+    "lng": 1.44679,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Utopia2.JPG/960px-Utopia2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Catalarem, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Utopia2.JPG",
+    "m": "cosmograph"
+   },
+   {
+    "lat": 43.60719,
+    "lng": 1.44212,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/La_Cave_po%C3%A9sie.JPG/960px-La_Cave_po%C3%A9sie.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Cdicatherine, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:La_Cave_po%C3%A9sie.JPG",
+    "m": "poesie"
+   }
+  ],
+  "deauville": [
+   {
+    "lat": 49.49053,
+    "lng": 0.10701,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/2017-04_Le_Havre-_015-20170422_%2833868135563%29.jpg/960px-2017-04_Le_Havre-_015-20170422_%2833868135563%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Daniel BRIOT from Rouen (France), CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:2017-04_Le_Havre-_015-20170422_(33868135563).jpg",
+    "m": "volcan"
+   },
+   {
+    "lat": 49.29396,
+    "lng": -0.11587,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/CabourgHotel.jpg/960px-CabourgHotel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ji-Elle 10:05, 15 April 2007 (UTC), Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:CabourgHotel.jpg",
+    "m": "hotel"
+   },
+   {
+    "lat": 49.42244,
+    "lng": 0.23121,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Honfleur%2C_Normandy%2C_France_%2830057854518%29.jpg/960px-Honfleur%2C_Normandy%2C_France_%2830057854518%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Dr Bob Hall from Birmingham, England, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Honfleur,_Normandy,_France_(30057854518).jpg",
+    "m": "eugene"
+   },
+   {
+    "lat": 49.49066,
+    "lng": 0.10608,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Biblioth%C3%A8que_volcan_2.JPG/960px-Biblioth%C3%A8que_volcan_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Clara Boulais, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_volcan_2.JPG",
+    "m": "bibliotheque"
+   },
+   {
+    "lat": 49.48499,
+    "lng": 0.10267,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Le_havre_musee_int.jpg/960px-Le_havre_musee_int.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Velvet, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_havre_musee_int.jpg",
+    "m": "moderne"
+   }
+  ],
+  "rennes": [
+   {
+    "lat": 48.10583,
+    "lng": -1.67626,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Cesson-Rennes_MHB_v_Montpellier_AH_%288%29.jpg/960px-Cesson-Rennes_MHB_v_Montpellier_AH_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "daevon29, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cesson-Rennes_MHB_v_Montpellier_AH_(8).jpg",
+    "m": "liberte"
+   },
+   {
+    "lat": 48.11303,
+    "lng": -1.59839,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Glaz_Arena_-_Entr%C3%A9e_principale.jpg/960px-Glaz_Arena_-_Entr%C3%A9e_principale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Hoolen, CC BY 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Glaz_Arena_-_Entr%C3%A9e_principale.jpg",
+    "m": "arena"
+   }
+  ],
+  "tours": [
+   {
+    "lat": 47.39101,
+    "lng": 0.69351,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Concert_hall_in_Tours_-_panoramio.jpg/960px-Concert_hall_in_Tours_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Alkhimov Maxim, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Concert_hall_in_Tours_-_panoramio.jpg",
+    "m": "tours"
+   }
+  ],
+  "lemans": [
+   {
+    "lat": 47.95675,
+    "lng": 0.22645,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Antar%C3%A8s_Le_Mans.JPG/960px-Antar%C3%A8s_Le_Mans.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Le Mans, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Antar%C3%A8s_Le_Mans.JPG",
+    "m": "antares"
+   },
+   {
+    "lat": 48.02021,
+    "lng": 0.1832,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Salle_des_Saulni%C3%A8res.JPG/960px-Salle_des_Saulni%C3%A8res.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Le Mans, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Salle_des_Saulni%C3%A8res.JPG",
+    "m": "saulnieres"
+   }
+  ],
+  "mulhouse": [
+   {
+    "lat": 47.75357,
+    "lng": 7.34951,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Filaturemulhouse.jpg/960px-Filaturemulhouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jipéto, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Filaturemulhouse.jpg"
+   },
+   {
+    "lat": 47.74504,
+    "lng": 7.3394,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Mulhouse-Th%C3%A9%C3%A2tre_de_la_Sinne.jpg/960px-Mulhouse-Th%C3%A9%C3%A2tre_de_la_Sinne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ji-Elle, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mulhouse-Th%C3%A9%C3%A2tre_de_la_Sinne.jpg",
+    "m": "sinne"
+   }
+  ],
+  "strasbourg": [
+   {
+    "lat": 48.59832,
+    "lng": 7.7609,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Strasbourg%2C_26.04.2019_%2840764375863%29.jpg/960px-Strasbourg%2C_26.04.2019_%2840764375863%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "European People's Party, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Strasbourg,_26.04.2019_(40764375863).jpg",
+    "m": "palais congres"
+   },
+   {
+    "lat": 48.59956,
+    "lng": 7.76787,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Rhenus_Sport_2013.jpg/960px-Rhenus_Sport_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Tux 67, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Rhenus_Sport_2013.jpg",
+    "m": "rhenus"
+   },
+   {
+    "lat": 48.59994,
+    "lng": 7.76483,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Rhenus_Sport_2013.jpg/960px-Rhenus_Sport_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Tux 67, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Rhenus_Sport_2013.jpg",
+    "m": "rhenus"
+   }
+  ],
+  "brest": [
+   {
+    "lat": 48.38918,
+    "lng": -4.48513,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Esplanade_Le_Quartz_Brest.jpg/960px-Esplanade_Le_Quartz_Brest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kergourlay, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Esplanade_Le_Quartz_Brest.jpg",
+    "m": "quartz"
+   },
+   {
+    "lat": 48.41501,
+    "lng": -4.49327,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/028_L%27ancien_cin%C3%A9ma_Stella_devenu_Th%C3%A9tre_de_l%27Instant.jpg/960px-028_L%27ancien_cin%C3%A9ma_Stella_devenu_Th%C3%A9tre_de_l%27Instant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Moreau.henri, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:028_L%27ancien_cin%C3%A9ma_Stella_devenu_Th%C3%A9tre_de_l%27Instant.jpg"
+   },
+   {
+    "lat": 48.44898,
+    "lng": -4.255,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Landerneau_Family.JPG/960px-Landerneau_Family.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Gaëlle Fily, CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Landerneau_Family.JPG",
+    "m": "family"
+   },
+   {
+    "lat": 48.38427,
+    "lng": -4.50278,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Le_Mac_Orlan.jpg/960px-Le_Mac_Orlan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ville de Brest, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Mac_Orlan.jpg",
+    "m": "orlan"
+   },
+   {
+    "lat": 48.38457,
+    "lng": -4.4823,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Bunker_Palace_%C3%A0_La_Car%C3%A8ne.jpg/960px-Bunker_Palace_%C3%A0_La_Car%C3%A8ne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "matthieu le Gall, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Bunker_Palace_%C3%A0_La_Car%C3%A8ne.jpg",
+    "m": "carene"
+   },
+   {
+    "lat": 48.37109,
+    "lng": -4.36159,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Espace_Avel_Vor_Plougastel-Daoulas.jpg/960px-Espace_Avel_Vor_Plougastel-Daoulas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kergourlay, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Espace_Avel_Vor_Plougastel-Daoulas.jpg",
+    "m": "avel"
+   },
+   {
+    "lat": 48.37196,
+    "lng": -4.36613,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Espace_Avel_Vor_Plougastel-Daoulas.jpg/960px-Espace_Avel_Vor_Plougastel-Daoulas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kergourlay, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Espace_Avel_Vor_Plougastel-Daoulas.jpg",
+    "m": "avel"
+   },
+   {
+    "lat": 48.38539,
+    "lng": -4.48838,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Comoedia.jpg/960px-Comoedia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Monsieur W, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Comoedia.jpg",
+    "m": "comoedia"
+   },
+   {
+    "lat": 48.53654,
+    "lng": -4.66241,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/L%27Arcadie_Centre_Culturel_Ploudalm%C3%A9zeau_-_02.jpg/960px-L%27Arcadie_Centre_Culturel_Ploudalm%C3%A9zeau_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mairie Ploudalmézeau, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:L%27Arcadie_Centre_Culturel_Ploudalm%C3%A9zeau_-_02.jpg",
+    "m": "arcadie"
+   }
+  ],
+  "rouen": [
+   {
+    "lat": 49.29065,
+    "lng": 1.0111,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/2016_-_Elbeuf_-_Cirque_th%C3%A9atre.jpg/960px-2016_-_Elbeuf_-_Cirque_th%C3%A9atre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Eponimm, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:2016_-_Elbeuf_-_Cirque_th%C3%A9atre.jpg"
+   },
+   {
+    "lat": 49.44479,
+    "lng": 1.0946,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Rouen%2C_Mus%C3%A9e_des_Beaux-Arts.jpg/960px-Rouen%2C_Mus%C3%A9e_des_Beaux-Arts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Allie_Caulfield, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Rouen,_Mus%C3%A9e_des_Beaux-Arts.jpg"
+   },
+   {
+    "lat": 49.44007,
+    "lng": 1.09989,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Erba_Rouen_jnl_2.jpg/960px-Erba_Rouen_jnl_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jean-noël Lafargue, FAL · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Erba_Rouen_jnl_2.jpg",
+    "m": "maclou"
+   }
+  ],
+  "beziers": [
+   {
+    "lat": 43.32916,
+    "lng": 3.19062,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/B%C3%A9ziers_-_Zinga_Zanga.jpg/960px-B%C3%A9ziers_-_Zinga_Zanga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Michiel1972, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:B%C3%A9ziers_-_Zinga_Zanga.jpg",
+    "m": "colombiers"
+   }
+  ],
+  "caen": [
+   {
+    "lat": 49.18607,
+    "lng": -0.36166,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Caen_-_Musee_Beaux_Arts_1.jpg/960px-Caen_-_Musee_Beaux_Arts_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Own work, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Caen_-_Musee_Beaux_Arts_1.jpg",
+    "m": "beaux arts"
+   },
+   {
+    "lat": 49.27697,
+    "lng": -0.25706,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Cinema_Le_Cabieu-Ouistreham.jpg/960px-Cinema_Le_Cabieu-Ouistreham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Dave osm, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cinema_Le_Cabieu-Ouistreham.jpg",
+    "m": "cabieu"
+   },
+   {
+    "lat": 49.17733,
+    "lng": -0.36858,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Patinoire_de_Caen-la-mer.JPG/960px-Patinoire_de_Caen-la-mer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Benoit-caen, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Patinoire_de_Caen-la-mer.JPG",
+    "m": "patinoire"
+   },
+   {
+    "lat": 49.20269,
+    "lng": -0.33239,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Caf%C3%A9_des_Images.jpg/960px-Caf%C3%A9_des_Images.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Dominik, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_des_Images.jpg",
+    "m": "images"
+   },
+   {
+    "lat": 49.17146,
+    "lng": -0.38519,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Palais_des_sports_Caen-la-Mer%2C_Caen%2C_2024.jpg/960px-Palais_des_sports_Caen-la-Mer%2C_Caen%2C_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "DimiTalen, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Palais_des_sports_Caen-la-Mer,_Caen,_2024.jpg",
+    "m": "mer"
+   },
+   {
+    "lat": 49.20342,
+    "lng": -0.33269,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Th%C3%A9%C3%A2tre_H%C3%A9rouville_st_clair.jpg/960px-Th%C3%A9%C3%A2tre_H%C3%A9rouville_st_clair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Pradigue, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_H%C3%A9rouville_st_clair.jpg"
+   }
+  ],
+  "montpellier": [
+   {
+    "lat": 43.60804,
+    "lng": 3.87894,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg/960px-L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Andreas Sandberg, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg",
+    "m": "comedie"
+   },
+   {
+    "lat": 43.57344,
+    "lng": 3.95149,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Arena_montpellier.jpg/960px-Arena_montpellier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jonath841, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Arena_montpellier.jpg"
+   },
+   {
+    "lat": 43.60959,
+    "lng": 3.88139,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg/960px-L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Andreas Sandberg, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg",
+    "m": "comedie"
+   },
+   {
+    "lat": 43.60827,
+    "lng": 3.87969,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg/960px-L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Andreas Sandberg, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg",
+    "m": "comedie"
+   },
+   {
+    "lat": 43.6125,
+    "lng": 3.88111,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg/960px-L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Andreas Sandberg, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:L%27op%C3%A9ra_Com%C3%A9die_%C3%A0_Montpellier.jpg",
+    "m": "comedie"
+   },
+   {
+    "lat": 43.60626,
+    "lng": 3.88152,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chapelle_Cordeliers_Montpellier.jpg/960px-Chapelle_Cordeliers_Montpellier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Sapin88, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chapelle_Cordeliers_Montpellier.jpg",
+    "m": "rockstore"
+   }
+  ],
+  "evreux": [
+   {
+    "lat": 49.02636,
+    "lng": 1.15128,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Evreux_Th%C3%A9%C3%A2tre_R01.jpg/960px-Evreux_Th%C3%A9%C3%A2tre_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Marc Ryckaert, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Evreux_Th%C3%A9%C3%A2tre_R01.jpg",
+    "m": "legendre"
+   },
+   {
+    "lat": 49.02647,
+    "lng": 1.15176,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Evreux_Th%C3%A9%C3%A2tre_R01.jpg/960px-Evreux_Th%C3%A9%C3%A2tre_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Marc Ryckaert, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Evreux_Th%C3%A9%C3%A2tre_R01.jpg",
+    "m": "legendre"
+   }
+  ],
+  "bayonne": [
+   {
+    "lat": 43.47951,
+    "lng": -1.55861,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Biarritz_-_Gare_du_Midi_%2835234916823%29.jpg/960px-Biarritz_-_Gare_du_Midi_%2835234916823%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fred Romero from Paris, France, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Biarritz_-_Gare_du_Midi_(35234916823).jpg",
+    "m": "gare"
+   },
+   {
+    "lat": 43.48279,
+    "lng": -1.55854,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/H%C3%B4tel_Plaza_%C3%A0_Biarritz_-_2015-09-11.jpg/960px-H%C3%B4tel_Plaza_%C3%A0_Biarritz_-_2015-09-11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jvillafruela, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Plaza_%C3%A0_Biarritz_-_2015-09-11.jpg",
+    "m": "hotel"
+   },
+   {
+    "lat": 43.43613,
+    "lng": -1.52049,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Arcangues_-_Th%C3%A9%C3%A2tre_de_la_Nature_-_4.jpg/960px-Arcangues_-_Th%C3%A9%C3%A2tre_de_la_Nature_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "This illustration was made by Peter Potrowl. Please credit t, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Arcangues_-_Th%C3%A9%C3%A2tre_de_la_Nature_-_4.jpg",
+    "m": "nature"
+   }
+  ],
+  "bordeaux": [
+   {
+    "lat": 44.84478,
+    "lng": -0.65208,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Pin_Galant_Merignac_33.JPG/960px-Pin_Galant_Merignac_33.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mspecht, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Pin_Galant_Merignac_33.JPG",
+    "m": "galant"
+   },
+   {
+    "lat": 44.82584,
+    "lng": -0.52773,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Arkea_Arena.jpg/960px-Arkea_Arena.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Marcel Roblin, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Arkea_Arena.jpg",
+    "m": "arkea"
+   },
+   {
+    "lat": 44.88705,
+    "lng": -0.5646,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Photo_du_Casino_de_Bordeaux.jpg/960px-Photo_du_Casino_de_Bordeaux.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Azarhasard, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Photo_du_Casino_de_Bordeaux.jpg",
+    "m": "barriere"
+   },
+   {
+    "lat": 44.82131,
+    "lng": -0.62498,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Krakatoa3.JPG/960px-Krakatoa3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "3Bjulesferry, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Krakatoa3.JPG",
+    "m": "krakatoa"
+   }
+  ],
+  "lyon": [
+   {
+    "lat": 45.7839,
+    "lng": 4.86045,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Transbordeur_%28Lyon%29.JPG/960px-Transbordeur_%28Lyon%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Nouill, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Transbordeur_(Lyon).JPG",
+    "m": "transbordeur"
+   },
+   {
+    "lat": 45.76883,
+    "lng": 4.95618,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Toboggan_D%C3%A9cines.JPG/960px-Toboggan_D%C3%A9cines.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "This picture belongs to Xavier Caré. Please credit : Xavier , CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Toboggan_D%C3%A9cines.JPG",
+    "m": "toboggan"
+   },
+   {
+    "lat": 45.79789,
+    "lng": 4.86665,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Cin%C3%A9ma_le_M%C3%A9li%C3%A8s_Caluire.JPG/960px-Cin%C3%A9ma_le_M%C3%A9li%C3%A8s_Caluire.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "This picture belongs to Xavier Caré. Please credit : Xavier , CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cin%C3%A9ma_le_M%C3%A9li%C3%A8s_Caluire.JPG",
+    "m": "melies"
+   },
+   {
+    "lat": 45.784,
+    "lng": 4.86088,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Transbordeur_%28Lyon%29.JPG/960px-Transbordeur_%28Lyon%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Nouill, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Transbordeur_(Lyon).JPG",
+    "m": "transbordeur"
+   },
+   {
+    "lat": 45.7689,
+    "lng": 4.95541,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Toboggan_D%C3%A9cines.JPG/960px-Toboggan_D%C3%A9cines.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "This picture belongs to Xavier Caré. Please credit : Xavier , CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Toboggan_D%C3%A9cines.JPG",
+    "m": "toboggan"
+   }
+  ],
+  "aix": [
+   {
+    "lat": 43.63511,
+    "lng": 5.42318,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ch%C3%A2teau_La_Coste_-_Pavillon_de_musique.jpg/960px-Ch%C3%A2teau_La_Coste_-_Pavillon_de_musique.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jfvole, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_La_Coste_-_Pavillon_de_musique.jpg",
+    "m": "coste"
+   },
+   {
+    "lat": 43.63602,
+    "lng": 5.4194,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ch%C3%A2teau_La_Coste_-_Pavillon_de_musique.jpg/960px-Ch%C3%A2teau_La_Coste_-_Pavillon_de_musique.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jfvole, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_La_Coste_-_Pavillon_de_musique.jpg",
+    "m": "coste"
+   },
+   {
+    "lat": 43.52546,
+    "lng": 5.45264,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Aix_en_Provence-FR-13-musee_Granet-a1.jpg/960px-Aix_en_Provence-FR-13-musee_Granet-a1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "François GOGLINS, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Aix_en_Provence-FR-13-musee_Granet-a1.jpg",
+    "m": "granet"
+   },
+   {
+    "lat": 43.56879,
+    "lng": 5.47851,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Chateau_la_Gaude.jpg/960px-Chateau_la_Gaude.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Château de la Gaude, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chateau_la_Gaude.jpg",
+    "m": "gaude"
+   },
+   {
+    "lat": 43.52159,
+    "lng": 5.42448,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Fondation_Vasarely_avec_bassin.jpg/960px-Fondation_Vasarely_avec_bassin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Ugo V, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Fondation_Vasarely_avec_bassin.jpg",
+    "m": "fondation"
+   }
+  ],
+  "belfort": [
+   {
+    "lat": 47.49319,
+    "lng": 6.81958,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Axone_montb%C3%A9liard.JPG/960px-Axone_montb%C3%A9liard.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Roman.b, FAL · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Axone_montb%C3%A9liard.JPG",
+    "m": "axone"
+   },
+   {
+    "lat": 47.51341,
+    "lng": 6.81087,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Stade_Sochaux_Bonale_2.jpg/960px-Stade_Sochaux_Bonale_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "No machine-readable author provided. Arnaud 25 assumed (base, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Stade_Sochaux_Bonale_2.jpg",
+    "m": "auguste"
+   }
+  ],
+  "hyeres": [
+   {
+    "lat": 43.11858,
+    "lng": 6.13142,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Casino_Hy%C3%A8res_les_Palmiers.jpg/960px-Casino_Hy%C3%A8res_les_Palmiers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Baptiste Rossi, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Casino_Hy%C3%A8res_les_Palmiers.jpg",
+    "m": "palmiers"
+   }
+  ],
+  "limoges": [
+   {
+    "lat": 45.86117,
+    "lng": 1.28192,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Limoges_zenith_%283864886466%29.jpg/960px-Limoges_zenith_%283864886466%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Damien, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Limoges_zenith_(3864886466).jpg",
+    "m": "metropole"
+   }
+  ],
+  "pau": [
+   {
+    "lat": 43.33534,
+    "lng": -0.36343,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Z%C3%A9nithdePau.jpg/960px-Z%C3%A9nithdePau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "nono64, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Z%C3%A9nithdePau.jpg",
+    "m": "zenith"
+   },
+   {
+    "lat": 43.29789,
+    "lng": -0.36492,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Mus%C3%A9e_des_Beaux-Arts_de_Pau.jpg/960px-Mus%C3%A9e_des_Beaux-Arts_de_Pau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Patrice Bon, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_des_Beaux-Arts_de_Pau.jpg",
+    "m": "beaux arts"
+   },
+   {
+    "lat": 43.33378,
+    "lng": -0.36435,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Z%C3%A9nithdePau.jpg/960px-Z%C3%A9nithdePau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "nono64, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Z%C3%A9nithdePau.jpg",
+    "m": "zenith"
+   },
+   {
+    "lat": 43.29569,
+    "lng": -0.36013,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Palais_Beaumont.JPG/960px-Palais_Beaumont.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Florent Pécassou, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Palais_Beaumont.JPG",
+    "m": "beaumont"
+   }
+  ],
+  "reims": [
+   {
+    "lat": 49.24976,
+    "lng": 4.02057,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Reims_-_Com%C3%A9die.JPG/960px-Reims_-_Com%C3%A9die.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fab5669, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Reims_-_Com%C3%A9die.JPG",
+    "m": "comedie"
+   },
+   {
+    "lat": 49.25418,
+    "lng": 4.03097,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2026-05-10_19-15-22_-_Reims_-_Op%C3%A9ra.jpg/960px-2026-05-10_19-15-22_-_Reims_-_Op%C3%A9ra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Baidax, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:2026-05-10_19-15-22_-_Reims_-_Op%C3%A9ra.jpg",
+    "m": "reims"
+   }
+  ],
+  "saintmalo": [
+   {
+    "lat": 48.63545,
+    "lng": -2.05342,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Casino_in_Dinard_%281%29.jpg/960px-Casino_in_Dinard_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Avi1111 dr. avishai teicher, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Casino_in_Dinard_(1).jpg"
+   }
+  ],
+  "arles": [
+   {
+    "lat": 43.63849,
+    "lng": 4.81348,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Le_Galet2.jpg/960px-Le_Galet2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Amage9, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Galet2.jpg",
+    "m": "developpement"
+   },
+   {
+    "lat": 43.63871,
+    "lng": 4.81403,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Le_Galet2.jpg/960px-Le_Galet2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Amage9, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Galet2.jpg",
+    "m": "developpement"
+   },
+   {
+    "lat": 43.67914,
+    "lng": 4.62794,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Arles-Mus%C3%A9e_R%C3%A9attu-bjs180820-01.jpg/960px-Arles-Mus%C3%A9e_R%C3%A9attu-bjs180820-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Bjs, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Arles-Mus%C3%A9e_R%C3%A9attu-bjs180820-01.jpg",
+    "m": "reattu"
+   }
+  ],
+  "amiens": [
+   {
+    "lat": 49.89061,
+    "lng": 2.29517,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Mus%C3%A9e_de_Picardie%2C_Amiens.jpg/960px-Mus%C3%A9e_de_Picardie%2C_Amiens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "HaguardDuNord (talk), CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_de_Picardie,_Amiens.jpg"
+   }
+  ],
+  "besancon": [
+   {
+    "lat": 47.23913,
+    "lng": 6.0338,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Nouveau_Th%C3%A9%C3%A2tre_Besan%C3%A7on.JPG/960px-Nouveau_Th%C3%A9%C3%A2tre_Besan%C3%A7on.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "moi-même/myself, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Nouveau_Th%C3%A9%C3%A2tre_Besan%C3%A7on.JPG",
+    "m": "nouveau"
+   },
+   {
+    "lat": 47.2363,
+    "lng": 6.03364,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cit%C3%A9_des_arts_et_de_la_Culture_de_Besan%C3%A7on.jpg/960px-Cit%C3%A9_des_arts_et_de_la_Culture_de_Besan%C3%A7on.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Arnaud 25, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cit%C3%A9_des_arts_et_de_la_Culture_de_Besan%C3%A7on.jpg"
+   }
+  ],
+  "chalonsursaone": [
+   {
+    "lat": 46.77949,
+    "lng": 4.84912,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Espaces_des_Arts_%28Chalon-sur-Sa%C3%B4ne%29.JPG/960px-Espaces_des_Arts_%28Chalon-sur-Sa%C3%B4ne%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mpmpmp, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Espaces_des_Arts_(Chalon-sur-Sa%C3%B4ne).JPG"
+   }
+  ],
+  "nevers": [
+   {
+    "lat": 46.99544,
+    "lng": 3.16888,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Caf%C3%A9_Charbon.JPG/960px-Caf%C3%A9_Charbon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Original uploader was Olivier2000 at fr.wikipedia, CC BY-SA 1.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Charbon.JPG",
+    "m": "charbon"
+   }
+  ],
+  "annecy": [
+   {
+    "lat": 45.90273,
+    "lng": 6.12824,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Centre_culturel_de_Bonlieu.jpg/960px-Centre_culturel_de_Bonlieu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chrbenoit, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Centre_culturel_de_Bonlieu.jpg",
+    "m": "bonlieu"
+   }
+  ],
+  "bobigny": [
+   {
+    "lat": 48.89006,
+    "lng": 2.39797,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Dinosaur_jr_trabendo_20221022.jpg/960px-Dinosaur_jr_trabendo_20221022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Joecuba, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Dinosaur_jr_trabendo_20221022.jpg",
+    "m": "trabendo"
+   },
+   {
+    "lat": 48.89382,
+    "lng": 2.39033,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Dinosaur_jr_trabendo_20221022.jpg/960px-Dinosaur_jr_trabendo_20221022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Joecuba, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Dinosaur_jr_trabendo_20221022.jpg",
+    "m": "trabendo"
+   }
+  ],
+  "bourgenbresse": [
+   {
+    "lat": 46.18689,
+    "lng": 5.24624,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Ekinox_Bourg_Bresse_1.jpg/960px-Ekinox_Bourg_Bresse_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ekinox_Bourg_Bresse_1.jpg",
+    "m": "ekinox"
+   }
+  ],
+  "dijon": [
+   {
+    "lat": 47.3208,
+    "lng": 5.03397,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Th%C3%A9%C3%A2tre_des_feuillants.jpg/960px-Th%C3%A9%C3%A2tre_des_feuillants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Twibo2, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_des_feuillants.jpg",
+    "m": "feuillants"
+   }
+  ],
+  "laval": [
+   {
+    "lat": 48.07893,
+    "lng": -0.7714,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Laval_-_6PAR4.jpg/960px-Laval_-_6PAR4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fab5669, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Laval_-_6PAR4.jpg",
+    "m": "6par4"
+   },
+   {
+    "lat": 48.07083,
+    "lng": -0.7675,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Laval53_th%C3%A9%C3%A2tre.jpg/960px-Laval53_th%C3%A9%C3%A2tre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Pymouss44, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Laval53_th%C3%A9%C3%A2tre.jpg"
+   },
+   {
+    "lat": 47.93081,
+    "lng": -0.89317,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mus%C3%A9e_tatin.jpg/960px-Mus%C3%A9e_tatin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Petit Angevin, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_tatin.jpg",
+    "m": "robert"
+   },
+   {
+    "lat": 48.06506,
+    "lng": -0.77176,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Salle_polyvalente_de_Laval.jpg/960px-Salle_polyvalente_de_Laval.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Kalepom, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Salle_polyvalente_de_Laval.jpg",
+    "m": "polyvalente"
+   }
+  ],
+  "macon": [
+   {
+    "lat": 46.32525,
+    "lng": 4.84307,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Spot_M%C3%A2con_2.jpg/960px-Spot_M%C3%A2con_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Spot_M%C3%A2con_2.jpg",
+    "m": "spot"
+   },
+   {
+    "lat": 46.30734,
+    "lng": 4.83361,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Mus%C3%A9e_Ursulines_M%C3%A2con_4.jpg/960px-Mus%C3%A9e_Ursulines_M%C3%A2con_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Ursulines_M%C3%A2con_4.jpg",
+    "m": "ursulines"
+   },
+   {
+    "lat": 46.43466,
+    "lng": 4.65937,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Palais_Abb%C3%A9_Jean_Bourbon_Cluny_2.jpg/960px-Palais_Abb%C3%A9_Jean_Bourbon_Cluny_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Palais_Abb%C3%A9_Jean_Bourbon_Cluny_2.jpg",
+    "m": "archeologie"
+   }
+  ],
+  "metz": [
+   {
+    "lat": 49.10786,
+    "lng": 6.17786,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Metz_Congr%C3%A8s_Robert_Schuman_%2849719410406%29.jpg/960px-Metz_Congr%C3%A8s_Robert_Schuman_%2849719410406%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Alexandre Prevot from Nancy, France, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Metz_Congr%C3%A8s_Robert_Schuman_(49719410406).jpg",
+    "m": "schuman"
+   },
+   {
+    "lat": 49.12101,
+    "lng": 6.17805,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Mus%C3%A9es_de_Metz.jpg/960px-Mus%C3%A9es_de_Metz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "user:Diligent, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9es_de_Metz.jpg",
+    "m": "cour"
+   },
+   {
+    "lat": 49.11453,
+    "lng": 6.17074,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Metz_Arsenal_R01.jpg/960px-Metz_Arsenal_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Marc Ryckaert (MJJR), CC BY 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Metz_Arsenal_R01.jpg",
+    "m": "arsenal"
+   },
+   {
+    "lat": 49.10967,
+    "lng": 6.15957,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tribune_Ouest_Saint_Symphorien.jpg/960px-Tribune_Ouest_Saint_Symphorien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Aimelaime, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Tribune_Ouest_Saint_Symphorien.jpg",
+    "m": "symphorien"
+   },
+   {
+    "lat": 49.11102,
+    "lng": 6.16153,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tribune_Ouest_Saint_Symphorien.jpg/960px-Tribune_Ouest_Saint_Symphorien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Aimelaime, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Tribune_Ouest_Saint_Symphorien.jpg",
+    "m": "symphorien"
+   },
+   {
+    "lat": 49.1098,
+    "lng": 6.15947,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tribune_Ouest_Saint_Symphorien.jpg/960px-Tribune_Ouest_Saint_Symphorien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Aimelaime, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Tribune_Ouest_Saint_Symphorien.jpg",
+    "m": "symphorien"
+   }
+  ],
+  "stbrieuc": [
+   {
+    "lat": 48.62615,
+    "lng": -2.83398,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Cin%C3%A9ma_le_korrigan%2C_%C3%89tables-sur-Mer.jpg/960px-Cin%C3%A9ma_le_korrigan%2C_%C3%89tables-sur-Mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mel22, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Cin%C3%A9ma_le_korrigan,_%C3%89tables-sur-Mer.jpg",
+    "m": "korrigan"
+   },
+   {
+    "lat": 48.47074,
+    "lng": -2.51697,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mus%C3%A9e_Mathurin-M%C3%A9heut_-_Haras_de_Lamballe.jpg/960px-Mus%C3%A9e_Mathurin-M%C3%A9heut_-_Haras_de_Lamballe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mel22, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Mathurin-M%C3%A9heut_-_Haras_de_Lamballe.jpg",
+    "m": "mathurin"
+   },
+   {
+    "lat": 48.50499,
+    "lng": -2.76282,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Saint-Brieuc_-_Salle_de_Robien.jpg/960px-Saint-Brieuc_-_Salle_de_Robien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Spendeau, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Saint-Brieuc_-_Salle_de_Robien.jpg",
+    "m": "robien"
+   }
+  ],
+  "albi": [
+   {
+    "lat": 43.92581,
+    "lng": 2.14918,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/%28Albi%29_Th%C3%A9%C3%A2tre_des_Lices_-_Fa%C3%A7ade.jpg/960px-%28Albi%29_Th%C3%A9%C3%A2tre_des_Lices_-_Fa%C3%A7ade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Didier Descouens, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:(Albi)_Th%C3%A9%C3%A2tre_des_Lices_-_Fa%C3%A7ade.jpg",
+    "m": "lices"
+   }
+  ],
+  "auxerre": [
+   {
+    "lat": 47.78616,
+    "lng": 3.59627,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Auxerrexpo.jpg/960px-Auxerrexpo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "The original uploader was Vicente Auxerre at French Wikipedi, CC BY-SA 2.5 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Auxerrexpo.jpg",
+    "m": "auxerrexpo"
+   },
+   {
+    "lat": 47.78698,
+    "lng": 3.59495,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Auxerrexpo.jpg/960px-Auxerrexpo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "The original uploader was Vicente Auxerre at French Wikipedi, CC BY-SA 2.5 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Auxerrexpo.jpg",
+    "m": "auxerrexpo"
+   }
+  ],
+  "boulognesurmer": [
+   {
+    "lat": 50.72474,
+    "lng": 1.60572,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Boulognesurmer_theatremonsigny.jpg/960px-Boulognesurmer_theatremonsigny.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fraizzz, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Boulognesurmer_theatremonsigny.jpg",
+    "m": "monsigny"
+   }
+  ],
+  "colmar": [
+   {
+    "lat": 48.04083,
+    "lng": 7.13515,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Munster_plTuilerie_1.jpg/960px-Munster_plTuilerie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "© Ralph Hammann - Wikimedia Commons, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Munster_plTuilerie_1.jpg",
+    "m": "gregoire"
+   },
+   {
+    "lat": 48.04001,
+    "lng": 7.14021,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Munster_plTuilerie_1.jpg/960px-Munster_plTuilerie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "© Ralph Hammann - Wikimedia Commons, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Munster_plTuilerie_1.jpg"
+   }
+  ],
+  "melun": [
+   {
+    "lat": 48.39249,
+    "lng": 2.67274,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/BIP6.jpg/960px-BIP6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Mariedcimn, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:BIP6.jpg",
+    "m": "parquet"
+   }
+  ],
+  "montgeron": [
+   {
+    "lat": 48.73089,
+    "lng": 2.28337,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/CentrePaulBailliartMassy.JPG/960px-CentrePaulBailliartMassy.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Cyrilb1881, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:CentrePaulBailliartMassy.JPG",
+    "m": "paul"
+   }
+  ],
+  "stnazaire": [
+   {
+    "lat": 47.28181,
+    "lng": -2.40494,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/H%C3%B4tel_Royal_La_Baule.jpg/960px-H%C3%B4tel_Royal_La_Baule.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "travail personnel (own work), CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Royal_La_Baule.jpg",
+    "m": "royal"
+   },
+   {
+    "lat": 47.2803,
+    "lng": -2.41011,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/H%C3%B4tel_Hermitage_La_Baule_1.jpg/960px-H%C3%B4tel_Hermitage_La_Baule_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "travail personnel (own work), CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Hermitage_La_Baule_1.jpg",
+    "m": "barriere"
+   }
+  ],
+  "tarbes": [
+   {
+    "lat": 43.23909,
+    "lng": 0.07529,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Mus%C3%A9e_Massey_%28Tarbes%2C_Hautes-Pyr%C3%A9n%C3%A9es%2C_France%29.JPG/960px-Mus%C3%A9e_Massey_%28Tarbes%2C_Hautes-Pyr%C3%A9n%C3%A9es%2C_France%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Florent Pécassou, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Massey_(Tarbes,_Hautes-Pyr%C3%A9n%C3%A9es,_France).JPG",
+    "m": "massey"
+   }
+  ],
+  "alencon": [
+   {
+    "lat": 48.28138,
+    "lng": 0.01939,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Fresnay-sur-Sarthe_-_Halles.jpg/960px-Fresnay-sur-Sarthe_-_Halles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Yodaspirine, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Fresnay-sur-Sarthe_-_Halles.jpg",
+    "m": "voisin"
+   }
+  ],
+  "antibes": [
+   {
+    "lat": 43.5839,
+    "lng": 7.12665,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Port_vauban_antibes_vue_nord_aerienne.JPG/960px-Port_vauban_antibes_vue_nord_aerienne.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Abxbay, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Port_vauban_antibes_vue_nord_aerienne.JPG",
+    "m": "vauban"
+   }
+  ],
+  "arras": [
+   {
+    "lat": 50.17471,
+    "lng": 3.22943,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Th%C3%A9%C3%A2tre_de_Cambrai_%2826434%29.jpg/960px-Th%C3%A9%C3%A2tre_de_Cambrai_%2826434%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "JackyM59, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_de_Cambrai_(26434).jpg",
+    "m": "cambrai"
+   }
+  ],
+  "avignon": [
+   {
+    "lat": 43.85151,
+    "lng": 4.77226,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Mus%C3%A9e_Auguste_Chabaud_%C3%A0_Graveson.jpg/960px-Mus%C3%A9e_Auguste_Chabaud_%C3%A0_Graveson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "SuperZebra, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Auguste_Chabaud_%C3%A0_Graveson.jpg",
+    "m": "auguste"
+   }
+  ],
+  "barleduc": [
+   {
+    "lat": 48.63667,
+    "lng": 4.94722,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Theatre_Saint_Dizier.jpg/960px-Theatre_Saint_Dizier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Aimelaime at French Wikipedia, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Theatre_Saint_Dizier.jpg",
+    "m": "dizier"
+   }
+  ],
+  "beauvais": [
+   {
+    "lat": 49.42734,
+    "lng": 2.07989,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Theatre_beauvais.JPG/960px-Theatre_beauvais.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chatsam, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Theatre_beauvais.JPG"
+   }
+  ],
+  "chalons": [
+   {
+    "lat": 48.95654,
+    "lng": 4.36454,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ch%C3%A2lons_-_Com%C3%A8te_%281%29.JPG/960px-Ch%C3%A2lons_-_Com%C3%A8te_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Fab5669, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2lons_-_Com%C3%A8te_(1).JPG",
+    "m": "comete"
+   }
+  ],
+  "clermont": [
+   {
+    "lat": 45.78524,
+    "lng": 3.08578,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/MaisonSportsCF.jpg/960px-MaisonSportsCF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Sanguinez, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:MaisonSportsCF.jpg",
+    "m": "maison sports"
+   }
+  ],
+  "creteil": [
+   {
+    "lat": 48.84481,
+    "lng": 2.62495,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Ferme_Buisson_-_Noisiel_%28FR77%29_-_2025-05-06_-_9.jpg/960px-Ferme_Buisson_-_Noisiel_%28FR77%29_-_2025-05-06_-_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Ferme_Buisson_-_Noisiel_(FR77)_-_2025-05-06_-_9.jpg",
+    "m": "buisson"
+   },
+   {
+    "lat": 48.83467,
+    "lng": 2.44896,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Th%C3%A9atre_de_l%27%C3%A9p%C3%A9e_de_bois_-_hall.jpg/960px-Th%C3%A9atre_de_l%27%C3%A9p%C3%A9e_de_bois_-_hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Thomas Guillot, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9atre_de_l%27%C3%A9p%C3%A9e_de_bois_-_hall.jpg",
+    "m": "epee"
+   }
+  ],
+  "epinal": [
+   {
+    "lat": 48.2504,
+    "lng": 6.42906,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Thaon-les-Vosges%2C_Rotonde_2.jpg/960px-Thaon-les-Vosges%2C_Rotonde_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Rauenstein, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Thaon-les-Vosges,_Rotonde_2.jpg",
+    "m": "rotonde"
+   }
+  ],
+  "moulins": [
+   {
+    "lat": 46.56209,
+    "lng": 3.33047,
+    "r": 30,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/M%C3%A9diath%C3%A8que_2017_entr%C3%A9e.jpg/960px-M%C3%A9diath%C3%A8que_2017_entr%C3%A9e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Manumericus, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:M%C3%A9diath%C3%A8que_2017_entr%C3%A9e.jpg"
+   },
+   {
+    "lat": 46.5613,
+    "lng": 3.3337,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/M%C3%A9diath%C3%A8que_2017_entr%C3%A9e.jpg/960px-M%C3%A9diath%C3%A8que_2017_entr%C3%A9e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Manumericus, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:M%C3%A9diath%C3%A8que_2017_entr%C3%A9e.jpg",
+    "m": "mediatheque"
+   }
+  ],
+  "nancy": [
+   {
+    "lat": 48.69374,
+    "lng": 6.18308,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Nancy_Place_Stanislas_BW_2015-07-18_13-49-20_1.jpg/960px-Nancy_Place_Stanislas_BW_2015-07-18_13-49-20_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Berthold Werner, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Nancy_Place_Stanislas_BW_2015-07-18_13-49-20_1.jpg",
+    "m": "lorraine"
+   },
+   {
+    "lat": 48.69604,
+    "lng": 6.17172,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Theatre_Manufacture_Nancy.jpg/960px-Theatre_Manufacture_Nancy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Speculos, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Theatre_Manufacture_Nancy.jpg",
+    "m": "manufacture"
+   }
+  ],
+  "nanterre": [
+   {
+    "lat": 48.82613,
+    "lng": 2.23282,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/La_Seine_musicale_at_night.jpg/960px-La_Seine_musicale_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Gerda Arendt, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:La_Seine_musicale_at_night.jpg",
+    "m": "musicale"
+   }
+  ],
+  "perpignan": [
+   {
+    "lat": 42.69803,
+    "lng": 2.89297,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Le_mus%C3%A9e_d%27Art_Hyacinthe-Rigaud_%28Perpignan%29_%2835657507000%29.jpg/960px-Le_mus%C3%A9e_d%27Art_Hyacinthe-Rigaud_%28Perpignan%29_%2835657507000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Jean-Pierre Dalbéra from Paris, France, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_mus%C3%A9e_d%27Art_Hyacinthe-Rigaud_(Perpignan)_(35657507000).jpg",
+    "m": "hyacinthe"
+   }
+  ],
+  "vichy": [
+   {
+    "lat": 46.12338,
+    "lng": 3.41936,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Entr%C3%A9e_de_l%27op%C3%A9ra_de_Vichy_depuis_le_parvis_r%C3%A9nov%C3%A9_2025-06-21.JPG/960px-Entr%C3%A9e_de_l%27op%C3%A9ra_de_Vichy_depuis_le_parvis_r%C3%A9nov%C3%A9_2025-06-21.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Tabl-trai, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_de_l%27op%C3%A9ra_de_Vichy_depuis_le_parvis_r%C3%A9nov%C3%A9_2025-06-21.JPG",
+    "m": "opera"
+   }
+  ]
+ }
 }
