@@ -10,6 +10,8 @@ on:
       - osm-bars.json
       - noel-opendata.json 
       - split-data.js
+      - secours-tourisme.json
+      - secours-tourisme.js
       - .github/workflows/split-data.yml
 
 permissions:
