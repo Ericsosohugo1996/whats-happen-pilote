@@ -40,3 +40,44 @@
   }
   if (document.readyState === "complete") attendre(); else window.addEventListener("load", function () { setTimeout(attendre, 0); });
 })();
+/* Mentions des images (« Photo d'illustration, pas le lieu », « Illustration Whazup ») : photo-verifiee.js les pose une par une, et le
+   navigateur recalculait toute la page à chaque fois (près de 2 s sur un téléphone lent). On pose ici les mêmes, mais toutes d'un coup,
+   juste avant lui : il les trouve en place. Il garde la main (retrait, changement de texte) et complète ce qui manquerait.
+   Pour annuler : retirer ce bloc. */
+(function () {
+  "use strict";
+  var t = null, amb = new Set(), liste = 0, quand = 0;
+  function ambiance() {   // les photos d'ambiance, marquées par photo-verifiee.js sur les sorties et les lieux
+    try {
+      if (typeof allEvents !== "function" || !allEvents.__wzPV) return;
+      var l = allEvents(); if (l.length === liste && Date.now() - quand < 5000) return; liste = l.length; quand = Date.now();
+      [l, typeof SEED_EVENTS !== "undefined" && SEED_EVENTS, typeof PLACE_EVENTS !== "undefined" && PLACE_EVENTS, typeof MARKET_EVENTS !== "undefined" && MARKET_EVENTS].forEach(function (x) {
+        if (x) x.forEach(function (e) { if (e && e.photoAmbiance && e.photo) amb.add(e.photo); });
+      });
+    } catch (e) {}
+  }
+  function adresse(el) {
+    if (el.tagName === "IMG") return el.getAttribute("src") || "";
+    var m = String(el.style.backgroundImage || "").match(/url\(["']?([^"')]+)/); return m ? m[1] : "";
+  }
+  function texte(s) {
+    if (s.indexOf("data:image/svg+xml") === 0) return s.indexOf("Illustration%20Whazup") > 0 ? "Illustration Whazup" : "";
+    var m = amb.has(s) ? null : s.match(/[?&]url=([^&]+)/); try { return amb.has(m ? decodeURIComponent(m[1]) : s) ? "Photo d'illustration, pas le lieu" : ""; } catch (e) { return ""; }
+  }
+  function poser() {
+    t = null; var l = []; ambiance();
+    document.querySelectorAll("img, [style*='background-image']").forEach(function (el) {
+      var h = el.tagName === "IMG" ? el.parentElement : el, x; if (!h || h.querySelector(":scope > .wz-amb-tag") || h.closest("#detail-hero")) return;
+      if ((x = texte(adresse(el)))) l.push([h, x]);
+    });
+    l.forEach(function (a) { a[2] = getComputedStyle(a[0]).position === "static"; });   // on lit tout…
+    l.forEach(function (a) {                                                             // … puis on écrit tout
+      if (a[0].querySelector(":scope > .wz-amb-tag")) return;
+      if (a[2]) a[0].style.position = "relative";
+      var s = document.createElement("span"); s.className = "wz-amb-tag"; s.textContent = a[1]; a[0].appendChild(s);
+    });
+  }
+  function bientot() { if (!t) t = setTimeout(poser, 60); }
+  function go() { try { new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "style"] }); bientot(); } catch (e) {} }
+  if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
+})();

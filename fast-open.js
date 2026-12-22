@@ -80,6 +80,7 @@
   }
 
   function install() {
+    window.__wzVillePosee = true;   // lu par le voile de démarrage (data-loader.js) : la ville du visiteur est en place
     try {
       if (typeof renderDiscover !== "function") return;
       var orig = renderDiscover;

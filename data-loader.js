@@ -140,7 +140,12 @@
     return backCity;
   }
 
-  window.__wzCityPending = function () { try { return !!returningCity(); } catch (e) { return false; } };   // lu par le voile de démarrage (index.html)
+  // déc. 2026 : la ville du visiteur est posée dès le premier affichage (event-links.js). Avant, Paris était dessiné d'abord, et un
+  // téléphone lent le montrait ~2 s avant la bonne ville. Si l'écran « Où sors-tu ? » passe en attendant fast-open.js, le voile reste (20 s au plus).
+  // Pour annuler : retirer __wzVilleRetour ici et dans event-links.js.
+  var retour = hasStoredCity && backCity && backCity === lastOpen.city ? backCity : "";
+  window.__wzVilleRetour = function () { try { return retour && CITIES[retour] ? retour : ""; } catch (e) { return ""; } };
+  window.__wzCityPending = function () { try { return !!returningCity() || document.body.classList.contains("wz-nocity") && !!window.__wzVilleRetour() && !window.__wzVillePosee && Date.now() - backBorn < 20000; } catch (e) { return false; } };   // lu par le voile de démarrage (index.html)
 
   function neededKeys() {
     var keys = [];

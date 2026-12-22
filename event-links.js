@@ -2,7 +2,7 @@
 // bouton « Appeler » et crédit de la photo. Données fournies par DATAtourisme (licence ouverte).
 (function () {
   // ville par défaut = Paris (au lieu d'Aix-en-Provence) tant que la personne n'a pas choisi la sienne
-  try { if (typeof state !== "undefined" && state && state.city === "aix" && !state.userPos) state.city = "paris"; } catch (e) {}
+  try { if (typeof state !== "undefined" && state && state.city === "aix" && !state.userPos) state.city = (window.__wzVilleRetour && window.__wzVilleRetour()) || "paris"; } catch (e) {}
   // fond blanc (au lieu du dégradé crème), cartes d'info bien détachées
   try {
     var st = document.createElement("style");
