@@ -1,0 +1,13 @@
+{
+ "ville": "auxerre",
+ "valide": {
+  "dt-place-c01ad0de-cfde-3361-adb6-23e46272b31f": "datatourisme:c01ad0de-cfde-3361-adb6-23e46272b31f",
+  "dt-place-bc6fe220-84b9-3d97-b257-b12c6321578a": "datatourisme:bc6fe220-84b9-3d97-b257-b12c6321578a",
+  "dt-place-abae3df4-7f23-34d3-b81b-f432a4600d39": "datatourisme:abae3df4-7f23-34d3-b81b-f432a4600d39",
+  "dt-place-610a2649-f09a-3ed5-8e84-6374ac9f8f57": "datatourisme:610a2649-f09a-3ed5-8e84-6374ac9f8f57",
+  "dt-place-d072ca11-e9b4-353e-9be4-e0d3319fd103": "datatourisme:d072ca11-e9b4-353e-9be4-e0d3319fd103",
+  "dt-place-22dc053b-02d3-348a-b0fd-e20ba1722637": "datatourisme:22dc053b-02d3-348a-b0fd-e20ba1722637"
+ },
+ "maj": "2026-12-22",
+ "nombre": 6
+}

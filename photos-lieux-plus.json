@@ -1,0 +1,500 @@
+{
+ "_lisez_moi": "Photos regardées une par une (22 déc. 2026), utilisées par photo-du-lieu.js. bars : par ville puis identifiant du bar. salles : par ville.",
+ "bars": {
+  "agen": {
+   "osm-node-6142848280": {
+    "t": "Le Shot'z",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/le-shotz-bar-destination-agen-tourisme.jpg",
+    "a": "Le Shotz",
+    "s": "OT Destination Agen"
+   },
+   "osm-node-11191111028": {
+    "t": "L'Écluse 34",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Ecluse-34-Agen-03.jpg",
+    "a": "© Ecluse 34",
+    "s": "OT Destination Agen"
+   },
+   "osm-node-14008477327": {
+    "t": "L'Indé",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/agen-l-inde-brasserie-destination-agen-tourisme.JPG",
+    "a": "L'indé",
+    "s": "OT Destination Agen"
+   }
+  },
+  "arcachon": {
+   "osm-node-3855152766": {
+    "t": "white moustache",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/WHITE--MOUSTACHE--1-.jpg",
+    "a": "white moustache",
+    "s": "OT La Teste-de-Buch"
+   }
+  },
+  "barleduc": {
+   "osm-node-6828791414": {
+    "t": "L'Atelier Bar",
+    "u": "https://opendata.sitlor.fr/photos/754/754005570_4_800x600.jpg",
+    "a": "Meuse Attractivité",
+    "s": "OFFICE DE TOURISME SUD MEUSE"
+   }
+  },
+  "bayonne": {
+   "osm-node-597620678": {
+    "t": "Katie Daly's",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Comptoir-29.jpg",
+    "a": "© Katie Daly's",
+    "s": "OT Bayonne"
+   },
+   "osm-node-1361379425": {
+    "t": "Le Petit Coin...",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Le-Petit-Coin-Biarritz-terrasse2-2.jpg",
+    "a": "Office de Tourisme de Biarritz",
+    "s": "OT Biarritz"
+   },
+   "osm-node-1361484299": {
+    "t": "La Tireuse",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/La-Tireuse-devanture2.jpg",
+    "a": "Office de Tourisme Biarritz",
+    "s": "OT Biarritz"
+   },
+   "osm-node-1635643580": {
+    "t": "Bistrot Etxeko",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Etxeco-Biarritz-terrasse-3.jpg",
+    "a": "Office de Tourisme de Biarritz",
+    "s": "OT Biarritz"
+   },
+   "osm-node-2425121543": {
+    "t": "Le Sporting Bar",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/pmu-sporting-casino-hossegor-2020-Landes-Atlantique-Sud.jpg",
+    "a": "©Landes Atlantique sud",
+    "s": "OTI LAS"
+   },
+   "osm-node-3053024436": {
+    "t": "Rock Food",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/4-40.jpg",
+    "a": "rf",
+    "s": "OT Hossegor"
+   },
+   "osm-node-4482436620": {
+    "t": "Kapito Bia",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Kapito-Bia-devanture.jpg",
+    "a": "©Kapito Bia",
+    "s": "OT Bayonne"
+   },
+   "osm-node-4578203599": {
+    "t": "Les Contrebandiers",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Les-contrebadiers-devanture.jpg",
+    "a": "Les contrebadiers Biarritz",
+    "s": "OT Biarritz"
+   },
+   "osm-node-4642074494": {
+    "t": "Chai Beñat",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Chaibenat-2.JPG",
+    "a": "©chai benat",
+    "s": "OT Bayonne"
+   },
+   "osm-node-5128770499": {
+    "t": "Le sportif",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/sportif.jpg",
+    "a": "©",
+    "s": "Office de Tourisme Pays Basque"
+   },
+   "osm-node-6688262351": {
+    "t": "Bar François",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Bar-Francois-devanture.jpg",
+    "a": "Bar François",
+    "s": "OT Bayonne"
+   },
+   "osm-node-7359038705": {
+    "t": "Le Peak",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Le-Peak-burger-bar-bidart-cote-basque--2--2.jpg",
+    "a": "Le Peak",
+    "s": "OT Bidart"
+   },
+   "osm-node-7649509715": {
+    "t": "Bar de la Baleine",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/baleine.jpg",
+    "a": "©",
+    "s": "Office de Tourisme Pays Basque"
+   },
+   "osm-node-7649520007": {
+    "t": "Pub du Corsaire",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Pub--Corsaires-003.jpg",
+    "a": "pub",
+    "s": "Office de Tourisme Pays Basque"
+   },
+   "osm-node-7762180885": {
+    "t": "Bar de la Plage",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Bar-de-la-Plage-Biarritz-Terrasse-1.jpeg",
+    "a": "Bar de la Plage Biarritz",
+    "s": "OT Biarritz"
+   },
+   "osm-node-8289518605": {
+    "t": "Rosny's Rockin' Bar",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/rosny-73.jpeg",
+    "a": "Rosny",
+    "s": "OTI LAS"
+   },
+   "osm-node-8294003459": {
+    "t": "Jo&joe",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/4314-40-2.jpg",
+    "a": "Jo&Joe",
+    "s": "OT Hossegor"
+   },
+   "osm-node-8521345802": {
+    "t": "L'Etiquette",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/etiquette-3.jpg",
+    "a": "l etiquette",
+    "s": "OT Hossegor"
+   },
+   "osm-node-8835277743": {
+    "t": "Tiger Club",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/IMG-8136-5-2.jpg",
+    "a": "ZENCHEF - Myphotoagency / Fran√ßoise WATTEL",
+    "s": "OT Hossegor"
+   },
+   "osm-node-10908505942": {
+    "t": "Apérock Café",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Aperock-cafe-anglet-01.jpg",
+    "a": "Apérock Café",
+    "s": "OT Anglet"
+   },
+   "osm-node-11385209721": {
+    "t": "Pub Mulligan",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Pub-Mulligan-Anglet-03.jpg",
+    "a": "Pub Mulligan",
+    "s": "OT Anglet"
+   },
+   "osm-node-11415500912": {
+    "t": "Bar du Cru",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/107923429-125136852607162-3404854604184546501-n.jpg",
+    "a": "Bar du Cru - Saint-Jean-de-Luz",
+    "s": "Office de Tourisme Pays Basque"
+   },
+   "osm-node-11425819540": {
+    "t": "Le Bar Basque",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/IMG-2003.jpeg",
+    "a": "SJLAC",
+    "s": "Office de Tourisme Pays Basque"
+   },
+   "osm-node-11515851941": {
+    "t": "Garage des Pyrénées",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/20250213-140137-1440x900.jpg",
+    "a": "Hélène OTPB",
+    "s": "Office de Tourisme Pays Basque"
+   },
+   "osm-node-11582054630": {
+    "t": "Bar du Marché",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Bar-du-Marche-Biarritz-Terrasse3-2.jpg",
+    "a": "Office de Tourisme de Biarritz",
+    "s": "OT Biarritz"
+   },
+   "osm-node-11582063063": {
+    "t": "Le Rendez-vous des Halles",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Rendez-vous-des-Halles-Biarritz-bar-1.jpg",
+    "a": "David Council",
+    "s": "OT Biarritz"
+   },
+   "osm-node-11898255369": {
+    "t": "Le Bar Basque",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Bar-Basque-Biarritz-terrasse4.jpg",
+    "a": "Office de Tourisme de Biarritz",
+    "s": "OT Biarritz"
+   },
+   "osm-node-12002745550": {
+    "t": "Bizipoz Bar",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Bizipoz--8-TS-1440x900.jpg",
+    "a": "� 2024 Martin Einer, all rights reserved.",
+    "s": "Office de Tourisme Pays Basque"
+   },
+   "osm-node-12036482952": {
+    "t": "Bizipoz Cave",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Bizipoz--8-TS-1440x900.jpg",
+    "a": "� 2024 Martin Einer, all rights reserved.",
+    "s": "Office de Tourisme Pays Basque"
+   },
+   "osm-node-12956166907": {
+    "t": "Txapel",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/TXAPEL-ANGLET-01.jpg",
+    "a": "©Txapel",
+    "s": "OT Anglet"
+   },
+   "osm-way-72779108": {
+    "t": "Le Soleil des Antilles",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/Le-Soleil-des-Antilles--4-.jpg",
+    "a": "Le Soleil des Antilles",
+    "s": "OT Bidart"
+   }
+  },
+  "besancon": {
+   "osm-node-6293245516": {
+    "t": "Le Cercle des Arômes",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/test-cercle-2.jpg",
+    "a": "cercle des aromes",
+    "s": "OFFICE DE TOURISME ET DES CONGRES DU GRAND BESANCON"
+   },
+   "osm-node-8821048913": {
+    "t": "La Buvette du Conservatoire",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/2020-07-31---011.jpg",
+    "a": "Grand Besançon Métropole",
+    "s": "OFFICE DE TOURISME ET DES CONGRES DU GRAND BESANCON"
+   }
+  },
+  "bordeaux": {
+   "osm-node-13087184537": {
+    "t": "Complan Terra",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/ComplanTerra-CAve-a-Vins.jpg",
+    "a": "Complanterra",
+    "s": "Gironde Tourisme"
+   }
+  },
+  "chartres": {
+   "osm-node-5810328254": {
+    "t": "La Petite Venise",
+    "u": "https://centre.media.tourinsoft.eu/upload/400124612-824331869699518-7230438170860526330-n.jpg",
+    "a": "La Petite Venise Guinguette de Chartres",
+    "s": "OT CHARTRES"
+   }
+  },
+  "colmar": {
+   "osm-node-6263144602": {
+    "t": "Bar des Vosges",
+    "u": "https://opendata.tourisme-alsace.info/photos/munster/photos/231000312_1_800x600.jpg",
+    "a": "©Office de Tourisme de la Vallée de Munster",
+    "s": "Office de tourisme de la vallée de Munster"
+   }
+  },
+  "dijon": {
+   "osm-node-264772080": {
+    "t": "Les Berthom",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/berthom-dijon---Vincent.jpg",
+    "a": "Sensationweb",
+    "s": "Dijon Bourgogne Tourisme & Congrès"
+   },
+   "osm-node-1633233115": {
+    "t": "Le 19",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/Bar-Le-19-Dijon.jpg",
+    "a": "LE 19 DIJON-Bar MaisonPhilippeLeBon",
+    "s": "Dijon Bourgogne Tourisme & Congrès"
+   },
+   "osm-node-2504496260": {
+    "t": "Mac Callaghan",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/mac-callaghan.png",
+    "a": "Mac-Callaghan",
+    "s": "Dijon Bourgogne Tourisme & Congrès"
+   },
+   "osm-node-6587498389": {
+    "t": "Monsieur Moutarde",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/Monsieur-Moutarde.jpg",
+    "a": "Monsieur-Moutarde",
+    "s": "Dijon Bourgogne Tourisme & Congrès"
+   },
+   "osm-node-8735825322": {
+    "t": "Le Brighton",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/4325---Le-Brighton-2.jpg",
+    "a": "Le Brighton",
+    "s": "Dijon Bourgogne Tourisme & Congrès"
+   },
+   "osm-node-11466144157": {
+    "t": "Le club",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/DSC-8020-3.JPG",
+    "a": "Le Comptoir des Colonies le Club",
+    "s": "Dijon Bourgogne Tourisme & Congrès"
+   }
+  },
+  "gueret": {
+   "osm-node-820403017": {
+    "t": "Le Rochefort",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/175004791-4.jpg",
+    "a": "Le Pub Rochefort",
+    "s": "Creuse Tourisme"
+   },
+   "osm-way-67718722": {
+    "t": "Barry Lindon",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/175004794-4.jpg",
+    "a": "Pub Barry Lindon",
+    "s": "OT Grand Guéret"
+   }
+  },
+  "laon": {
+   "osm-node-7925002488": {
+    "t": "Couleur Café",
+    "u": "https://hautsdefrance.media.tourinsoft.eu/upload/SIM-1-16.jpg",
+    "a": "OT Pays de Laon",
+    "s": "OT du Pays de Laon"
+   }
+  },
+  "montpellier": {
+   "osm-node-6432911380": {
+    "t": "La Casa Cubana",
+    "u": "https://cdt34.media.tourinsoft.eu/upload/e9dbce72-3f1d-498f-aac6-dbca06745c89.JPEG",
+    "a": "https://www.facebook.com/casacubanamontpellier/?locale=fr_FR",
+    "s": "34 - OT MONTPELLIER"
+   },
+   "osm-node-8305508173": {
+    "t": "DELI'S CORNER",
+    "u": "https://cdt34.media.tourinsoft.eu/upload/DELI-S-CORNER----M.HESS-OTC3M--7-.jpg",
+    "a": "M.HESS OTC3M",
+    "s": "34 - OT MONTPELLIER"
+   },
+   "osm-node-12007287931": {
+    "t": "BAR MUSICAL CUBANITO",
+    "u": "https://cdt34.media.tourinsoft.eu/upload/Cubanito-Bar-Musical-N-1.png",
+    "a": "Noa Miras",
+    "s": "34 - OT MONTPELLIER"
+   },
+   "osm-node-13119148908": {
+    "t": "Somi",
+    "u": "https://cdt34.media.tourinsoft.eu/upload/2-267.jpg",
+    "a": "somi",
+    "s": "34 - OT MONTPELLIER"
+   }
+  },
+  "mulhouse": {
+   "osm-node-6886481846": {
+    "t": "Diamonds",
+    "u": "https://opendata.tourisme-alsace.info/photos/mulhouse/photos/234003931_1_800x600.jpg",
+    "a": "© Le Club 1900",
+    "s": "Office de Tourisme de l'Agence d'Attractivité Mulhouse Sud A"
+   },
+   "osm-node-7258251974": {
+    "t": "La Quille",
+    "u": "https://opendata.tourisme-alsace.info/photos/mulhouse/photos/234008499_1_800x600.jpg",
+    "a": "© La Quille",
+    "s": "Office de Tourisme de l'Agence d'Attractivité Mulhouse Sud A"
+   },
+   "osm-way-109521534": {
+    "t": "Gambrinus",
+    "u": "https://opendata.tourisme-alsace.info/photos/mulhouse/photos/234007516_1_800x600.jpg",
+    "a": "© Le Gambrinus",
+    "s": "Office de Tourisme de l'Agence d'Attractivité Mulhouse Sud A"
+   },
+   "osm-way-182159282": {
+    "t": "Chez Brigitte",
+    "u": "https://opendata.tourisme-alsace.info/photos/thann/photos/239002550_1_800x600.jpg",
+    "a": "© Café Chez Brigitte",
+    "s": "Office de tourisme du pays de Thann-Cernay"
+   }
+  },
+  "nancy": {
+   "osm-node-10815157305": {
+    "t": "Le Bar du Crystal",
+    "u": "https://opendata.sitlor.fr/photos/737/737017840_4_800x600.jpg",
+    "a": ".",
+    "s": "DESTINATION NANCY"
+   }
+  },
+  "nevers": {
+   "osm-node-3824489696": {
+    "t": "Le continental",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/LE-CONTI-Cap-Grand-Nevers-Web-01.jpg",
+    "a": "OT Cap grand Nevers",
+    "s": "OT Cap Grand Nevers"
+   },
+   "osm-node-3824776170": {
+    "t": "Conti Club",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/LE-CONTI-CLUB-Cap-Grand-Nevers-Web-01.jpg",
+    "a": "OT Cap Grand Nevers",
+    "s": "OT Cap Grand Nevers"
+   },
+   "osm-node-4854013245": {
+    "t": "Donald's Pub",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/DONALD-S-PUB-Cap-Grand-Nevers-Web-01.jpg",
+    "a": "OT Cap Grand Nevers",
+    "s": "OT Cap Grand Nevers"
+   },
+   "osm-node-4854205545": {
+    "t": "Le 13",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/491003079-1298260281775643-351953171594941329-n.jpg",
+    "a": "Bar Le 13",
+    "s": "OT Cap Grand Nevers"
+   }
+  },
+  "orleans": {
+   "osm-node-1313042379": {
+    "t": "Le Lutétia",
+    "u": "https://centre.media.tourinsoft.eu/upload/Lutecia-restaurant-Orleans-terrasse.JPG",
+    "a": "Orléans Val de Loire Tourisme",
+    "s": "OT ORLEANS"
+   },
+   "osm-node-2295600821": {
+    "t": "Le Martroi",
+    "u": "https://centre.media.tourinsoft.eu/upload/Le-grand-Matroi3.JPG",
+    "a": "ADRT-CJamain",
+    "s": "OT ORLEANS"
+   }
+  },
+  "reims": {
+   "osm-node-7050390986": {
+    "t": "La Fontaine",
+    "u": "https://cdt51.media.tourinsoft.eu/upload/fontaine.jpeg",
+    "a": "Restaurant la Fontaine",
+    "s": "Reims Tourisme & Congrès"
+   }
+  },
+  "strasbourg": {
+   "osm-node-10727343006": {
+    "t": "Brasserie Au Soleil",
+    "u": "https://opendata.tourisme-alsace.info/photos/molsheim/photos/218005342_4_800x600.jpg",
+    "a": "©OT Molsheim-Mutzig",
+    "s": "Office de tourisme région de Molsheim-Mutzig"
+   },
+   "osm-node-12162523147": {
+    "t": "Episode 0",
+    "u": "https://opendata.tourisme-alsace.info/photos/strasbourg/photos/223012982_1_800x600.jpg",
+    "a": "Episode 0 - bar à jeux de Dooz",
+    "s": "Office eurométropolitain de tourisme, des loisirs et des con"
+   },
+   "osm-node-14057910419": {
+    "t": "Café Atlantico",
+    "u": "https://opendata.tourisme-alsace.info/photos/strasbourg/photos/223008096_11_800x600.jpg",
+    "a": "Café Atlantico",
+    "s": "Office eurométropolitain de tourisme, des loisirs et des con"
+   }
+  },
+  "tours": {
+   "osm-node-3451907271": {
+    "t": "Le Checkmate",
+    "u": "https://centre.media.tourinsoft.eu/upload/20250605-185324.jpg",
+    "a": "Checkmate-12/2026",
+    "s": "ADT 37"
+   },
+   "osm-node-6296569534": {
+    "t": "Au Temps des Rois",
+    "u": "https://centre.media.tourinsoft.eu/upload/au-temps-des-rois-tours-credit-adt-j-huet-2035.jpg",
+    "a": "ADT Touraine / Jérôme Huet",
+    "s": "Tours Val de Loire Tourisme"
+   }
+  },
+  "verdun": {
+   "osm-node-3726119568": {
+    "t": "Point Central",
+    "u": "https://opendata.sitlor.fr/photos/939/939001622_4_800x600.jpg",
+    "a": "© Rose PERIDONT / Tourisme Grand Verdun",
+    "s": "OFFICE DE TOURISME GRAND VERDUN"
+   },
+   "osm-node-13835846939": {
+    "t": "Vivian's pub",
+    "u": "https://opendata.sitlor.fr/photos/939/939001620_4_800x600.jpg",
+    "a": "© Rose PERIDONT / Tourisme Grand Verdun",
+    "s": "OFFICE DE TOURISME GRAND VERDUN"
+   }
+  },
+  "vesoul": {
+   "osm-node-9833417776": {
+    "t": "Le Hangar",
+    "u": "https://decibelles-data.media.tourinsoft.eu/upload/Le-Hangar.jpg",
+    "a": "Le Hangar bar plein air Mailley et Chazelot",
+    "s": "OFFICE DE TOURISME DES COMBES A LA  SAÔNE"
+   }
+  },
+  "niort": {
+   "osm-node-738814896": {
+    "t": "The Temple Bar",
+    "u": "https://cdt24.media.tourinsoft.eu/upload/188206-bi-arcades-temple-bar-niort-3.jpg",
+    "a": "Temple Bar",
+    "s": "OT Niort Marais Poitevin"
+   }
+  }
+ },
+ "salles": {}
+}

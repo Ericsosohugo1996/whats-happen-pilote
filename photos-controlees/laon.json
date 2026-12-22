@@ -1,0 +1,11 @@
+{
+ "ville": "laon",
+ "valide": {
+  "dt-place-309d44aa-c10f-3f94-b65f-14d22faf65ec": "datatourisme:309d44aa-c10f-3f94-b65f-14d22faf65ec",
+  "dt-place-4e9accf0-1bdc-35d1-a1e8-7782e354c710": "datatourisme:4e9accf0-1bdc-35d1-a1e8-7782e354c710",
+  "dt-place-223b0fe7-36f8-3222-8dc8-e9ed96cc9530": "datatourisme:223b0fe7-36f8-3222-8dc8-e9ed96cc9530",
+  "dt-place-9ddbec1f-b155-3f03-a314-53de0a6f80fa": "datatourisme:9ddbec1f-b155-3f03-a314-53de0a6f80fa"
+ },
+ "maj": "2026-12-22",
+ "nombre": 4
+}

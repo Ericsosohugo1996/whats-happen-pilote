@@ -1,0 +1,11 @@
+{
+ "ville": "beauvais",
+ "valide": {
+  "ess-wd-Q3391214": "datatourisme:24bba6b8-b890-3a27-8573-5d4a085ead1b",
+  "dt-place-2d7842e1-ff71-316f-b8f8-cf0cbf5bc27d": "datatourisme:2d7842e1-ff71-316f-b8f8-cf0cbf5bc27d",
+  "dt-place-0e8b9a6e-8796-3249-9fd7-b43a1874b957": "datatourisme:0e8b9a6e-8796-3249-9fd7-b43a1874b957",
+  "dt-place-d7e2dc7e-4cd5-3fde-bc57-73665e3aa5db": "datatourisme:d7e2dc7e-4cd5-3fde-bc57-73665e3aa5db"
+ },
+ "maj": "2026-12-22",
+ "nombre": 4
+}
