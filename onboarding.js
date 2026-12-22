@@ -64,7 +64,8 @@
   var ob = { step: 1, cityKey: null, usePos: false, q: "", wishes: {}, reminders: { weekend: true, before: true, favorite: true }, counts: null, err: "", busy: false };
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function fold(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  // « saint tropez », « Saint-Tropez », « st tropez » : tirets, apostrophes, espaces et « St » se valent
+  function fold(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/^ /, "").replace(/\b(st|ste) (?=.)/g, function (m, x) { return x === "st" ? "saint " : "sainte "; }); }
   function citiesObj() { try { return CITIES; } catch (e) { return {}; } }
   function cname(k) { var c = citiesObj()[k]; return c ? c.name : k; }
 

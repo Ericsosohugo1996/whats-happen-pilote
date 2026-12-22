@@ -71,7 +71,7 @@
   // liste des communes : communes-recherche.json = [nom officiel complet, département, lat, lng, population]
   // (créée par outils/creer-communes-recherche.js : noms avec leur article, outre-mer compris)
   var COM = null, COMF = null, COMS = null, comLoading = false, comEchec = false, comAttente = [];
-  function fold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-'’]/g, " ").replace(/\s+/g, " ").trim(); }
+  function fold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-‐‑–'’]/g, " ").replace(/\s+/g, " ").trim().replace(/\b(st|ste) (?=.)/g, function (m, x) { return x === "st" ? "saint " : "sainte "; }); }
   // l'article ne compte pas : « Ciotat » et « La Ciotat » trouvent « La Ciotat »
   function sansArticle(f) { return f.replace(/^(le|la|les|l) /, ""); }
   // la liste des communes (≈1,4 Mo, ≈0,5 Mo compressée) ne se télécharge qu'à la première recherche, pas à l'ouverture du site
