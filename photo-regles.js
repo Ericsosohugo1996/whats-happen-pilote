@@ -71,7 +71,8 @@
 
   // groupes de photos d'illustration des robots (type-photos.json) : « ambiance » (une salle, un marché, une foule…)
   // ou « monument » (un vrai château, une vraie église ailleurs en France : jamais montré)
-  var AMBIANCE_POOLS = { theatre: 1, cinema: 1, livre: 1, concert: 1, club: 1, marche: 1, sport: 1, brocante: 1, festival: 1 };
+  // (théâtres et cinémas : ce sont de vraies salles reconnaissables, donc un dessin plutôt que la salle d'une autre ville)
+  var AMBIANCE_POOLS = { livre: 1, concert: 1, club: 1, marche: 1, sport: 1, brocante: 1, festival: 1 };
 
   return { fold: fold, words: words, shareWord: shareWord, isTourist: isTourist, isLarge: isLarge,
     isBarOrResto: isBarOrResto, isMarketLike: isMarketLike, AMBIANCE_POOLS: AMBIANCE_POOLS, COMMON: COMMON };
