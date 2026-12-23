@@ -489,7 +489,7 @@ for (const { kind, file } of SOURCES) {
       const placesOf = (city) => {
         if (pcache[city]) return pcache[city];
         let arr = [];
-        try { arr = JSON.parse(fs.readFileSync(path.join(OUT, "places", safe(city) + ".json"), "utf8")).filter((p) => p.photo && isFinite(p.lat) && isFinite(p.lng)).map((p) => ({ p, t: toks(p.title) })); } catch (e) {}
+        try { arr = JSON.parse(fs.readFileSync(path.join(OUT, "places", safe(city) + ".json"), "utf8")).filter((p) => p.photo && !p.photoGeneric && isFinite(p.lat) && isFinite(p.lng)).map((p) => ({ p, t: toks(p.title) })); } catch (e) {}
         return (pcache[city] = arr);
       };
       let v = 0;

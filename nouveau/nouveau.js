@@ -606,7 +606,10 @@
       var r = base.apply(this, arguments);
       try {
         window.__wzFicheVue = true; fit($("#detail-hero > img"));
-        var ev = findEventById(id), y = ev && window.__wzPourquoi ? window.__wzPourquoi(ev) : "";
+        var ev = findEventById(id), hi = $("#detail-hero > img");
+        // sortie sans photo : la même image Whazup que dans la liste
+        if (ev && !ev.isPlace && hi && /^data:image\/svg/.test(hi.getAttribute("src") || "")) { hero.classList.add("nv-dess-f"); hero.insertAdjacentHTML("beforeend", dessin(ev.category)); }
+        var y = ev && window.__wzPourquoi ? window.__wzPourquoi(ev) : "";
         title.textContent = title.textContent.replace(/ ([!?:;»])/g, "\u00a0$1"); pq.textContent = y; pq.hidden = !y;
         bar.firstChild.setAttribute("aria-pressed", String(!!ev && setHasEvent(state.favorites, ev)));
         // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là

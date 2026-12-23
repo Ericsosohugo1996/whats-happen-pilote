@@ -63,6 +63,8 @@ body.nv:not(#_#_#_) #view-detail{max-width:1160px!important;width:100%;margin:0 
 body.nv:not(#_#_#_) #view-detail .back-btn{position:absolute;left:16px;top:16px;z-index:6;background:color-mix(in srgb,var(--card) 88%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin:0!important}
 body.nv:not(#_#_#_) #view-detail .detail-hero{height:min(74vw,400px)!important;margin:0!important;border-radius:0!important;background:var(--bg2)!important;box-shadow:none!important;position:relative;overflow:hidden}
 body.nv:not(#_#_#_) #view-detail .detail-hero::after{display:none!important}
+body.nv:not(#_#_#_) #view-detail .detail-hero.nv-dess-f{height:min(62vw,340px)!important}
+body.nv #view-detail .detail-hero.nv-dess-f > :is(img,.wz-amb-tag){display:none!important}
 body.nv:not(#_#_#_) #view-detail #detail-hero.wz-affiche>img{height:100%!important;object-position:center!important;padding-bottom:28px;box-sizing:border-box}
 body.nv:not(#_#_#_) #view-detail #wz-ev-credit{bottom:40px!important;border-radius:9px!important;background:rgba(11,13,36,.74)!important}
 body.nv:not(#_#_#_) #view-detail .detail-body{position:relative;z-index:2;margin:-28px 0 0!important;padding:24px 20px 0!important;background:var(--bg)!important;border-radius:28px 28px 0 0}
