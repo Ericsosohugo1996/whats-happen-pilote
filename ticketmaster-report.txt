@@ -1,9 +1,7 @@
 Villes lues dans app.js : 139
-Erreur nanterre arts & theatre échec réseau
-Erreur nanterre arts & theatre échec réseau
-Erreur nanterre arts & theatre échec réseau
-Erreur nanterre arts & theatre échec réseau
-Erreur bobigny music échec réseau
-Périodes coupées en deux (plus de 1 000 résultats) : 94 — recherches incomplètes : 5 ["nanterre arts & theatre : échec réseau","nanterre arts & theatre : échec réseau","nanterre arts & theatre : échec réseau","nanterre arts & theatre : échec réseau","bobigny music : échec réseau"]
-Appels : 798 — erreurs : 106 — événements distincts : 20179
-Trop d'erreurs : ancien fichier conservé.
+Périodes coupées en deux (plus de 1 000 résultats) : 160 — recherches incomplètes : 0 []
+Appels : 1235 — erreurs : 0 — événements distincts : 20433
+Spectacles réunis : 9407 séances en 1192 fiches — total des fiches : 5967
+Résultat : {"annule":30,"horsCategorie":6184,"ok":14182} — salles mal placées corrigées (ticketmaster-salles.json) : 175
+Par catégorie : {"Spectacles":4606,"Musique":1249,"Sport":46,"Soirée":66}
+Villes couvertes : 121 — top : [["paris",2128],["lyon",246],["nantes",239],["bordeaux",221],["lille",207],["toulouse",187],["marseille",149],["rouen",102]]
