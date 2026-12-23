@@ -145,7 +145,7 @@ function cardHtml(e, meta, key) {
 }
 const CARD_CSS = "<style>.ny-list{align-items:stretch}.ny-card{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden}" +
   ".ny-im{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 30% 20%,#3b3f9a,#14122B 70%);display:flex;align-items:center;justify-content:center}.ny-im.r{background:radial-gradient(circle at 30% 20%,#a8752a,#2a1a3a 72%)}.ny-im i{font-style:normal;font-size:54px;line-height:1}" +
-  ".ny-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}.ny-im.ko img,.ny-im.ko .ny-cr{display:none}.ny-cr{position:absolute;right:0;bottom:0;max-width:90%;padding:2px 8px;font-size:11px;line-height:1.5;color:#fff;background:rgba(11,13,36,.72);border-radius:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+  ".ny-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;margin:0;border-radius:0;aspect-ratio:auto}#autour{scroll-margin-top:96px}.ny-im.ko img,.ny-im.ko .ny-cr{display:none}.ny-cr{position:absolute;right:0;bottom:0;max-width:90%;padding:2px 8px;font-size:11px;line-height:1.5;color:#fff;background:rgba(11,13,36,.72);border-radius:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
   ".ny-tx{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}.ny-go{color:inherit;text-decoration:none}.ny-go::after{content:\"\";position:absolute;inset:0;border-radius:18px}.ny-go:focus-visible{outline:0}.ny-card:focus-within{border-color:#5B5CF0}" +
   ".ny-bt{display:flex;gap:9px;margin-top:auto;padding-top:14px}.ny-see,.ny-sh{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:12px;font:700 15px/1.2 'Inter',system-ui,sans-serif}.ny-see{flex:1;background:var(--ink);color:#fff}" +
   ".ny-sh{position:relative;z-index:1;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.ny-sh.big{min-height:54px;font-size:16px;padding:0 22px;border-radius:15px;margin:10px 0 6px 9px}.ny-sh:focus-visible{outline:3px solid #5B5CF0;outline-offset:2px}@media(max-width:480px){.ny-sh.big{margin-left:0;width:100%}.cta.ny-w{display:flex;justify-content:center}}</style>\n";
@@ -159,6 +159,42 @@ function listHtml(list, n, name, key) {
     const where = town && !sameTown(town, name) && !fold(pl).includes(fold(town)) ? (pl ? pl + " (" + town + ")" : town) : pl;
     const meta = [when, where, priceOf(e)].filter(Boolean).join(" · ");
     html += cardHtml(e, meta, key);
+  }
+  return html + "</ul>\n";
+}
+
+// Page peu fournie (moins de PEU soirées) : on montre aussi les soirées des villes proches, à part, avec leur commune et la distance.
+// 60 km d'abord ; 100 km seulement s'il y en a trop peu. Au plus 4 par ville, pour ne pas remplir la page avec une seule grande ville.
+const PEU = 5, PROCHE = 60, LOIN = 100, MAX_AUTOUR = 12, MAX_PAR_VILLE = 4;
+function autourDe(C, all, coords, km) {
+  const c = coords[C.key]; if (!c || C.it.length >= PEU) return [];
+  const cle = (e) => fold(e.title).replace(/[^a-z0-9]+/g, ""), vus = new Set(C.it.flatMap((e) => [e.id, cle(e)])), l = [];
+  for (const x of all) {
+    const v = coords[x.key]; if (x === C || !v || km(c[0], c[1], v[0], v[1]) > LOIN + 40) continue;
+    for (const e of x.it) {
+      const la = parseFloat(e.lat), ln = parseFloat(e.lng), sur = isFinite(la) && isFinite(ln) && km(v[0], v[1], la, ln) < 60;   // position absente ou aberrante : celle de la ville
+      l.push({ e, x, ville: townOf(e) || ((sur && km(v[0], v[1], la, ln) > 4 ? "vers " : "") + x.name), d: sur ? km(c[0], c[1], la, ln) : km(c[0], c[1], v[0], v[1]) });
+    }
+  }
+  l.sort((a, b) => a.d - b.d || String(a.e.title).localeCompare(String(b.e.title), "fr"));
+  const prendre = (max) => {
+    const pris = new Set(vus), par = {}, out = [];
+    for (const o of l) {
+      const k = cle(o.e);
+      if (o.d > max || pris.has(o.e.id) || pris.has(k) || (par[o.x.key] || 0) >= MAX_PAR_VILLE || out.length >= MAX_AUTOUR) continue;
+      pris.add(o.e.id); pris.add(k); par[o.x.key] = (par[o.x.key] || 0) + 1; out.push(o);
+    }
+    return out;
+  };
+  const pres = prendre(PROCHE);
+  return pres.length >= 4 ? pres : prendre(LOIN);
+}
+function autourHtml(l, n, name) {
+  let html = "<h2 id=\"autour\">Autour " + esc(/^Les? /.test(name) ? prep(name).replace(/^au /, "du ").replace(/^aux /, "des ") : (/^[AEIOUYÉÈÊÎÂ]/i.test(name) ? "d’" : "de ") + name) + " (" + l.length + ")</h2>\n" +
+    "<p class=\"lead\"><small>Distances à vol d’oiseau : par la route, c’est souvent plus long.</small></p>\n<ul class=\"ny-list\">\n";
+  for (const { e, x, d, ville } of l) {
+    const when = e.date === n.d1 ? "nuit du 31 au 1er, " + e.time.replace(":", "h") : e.time ? e.time.replace(":", "h") : "horaire : voir avec l'organisateur";
+    html += cardHtml(e, ["📍 " + ville + ", à environ " + Math.max(1, Math.round(d)) + " km", when, placeOf(e), priceOf(e)].filter(Boolean).join(" · "), x.key);
   }
   return html + "</ul>\n";
 }
@@ -230,6 +266,7 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
     const can = SITE + "/" + OUT + "/" + slug + "/nouvel-an/";
     const cta = "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil";
     const sw = N > 1 ? "soirées" : "soirée";
+    const autour = autourDe(C, all, coords, km), plus = autour.length ? " et " + autour.length + " autour" : "";
     let near = "";
     const c = coords[key];
     if (c) {
@@ -242,23 +279,25 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
       (repas.length ? ", dont " + repas.length + " réveillon" + (repas.length > 1 ? "s" : "") + " ou dîner" + (repas.length > 1 ? "s" : "") : "") +
       (nNight ? " ; " + nNight + " commence" + (nNight > 1 ? "nt" : "") + " dans la nuit du 31 au 1er" : "") +
       ". Liste établie à partir des sorties rassemblées par Whazup, mise à jour le " + updated + ".";
+    const suite = autour.length ? "<p class=\"lead\"><a href=\"#autour\">+ " + autour.length + " soirée" + (autour.length > 1 ? "s" : "") + " à moins de " + (autour.some((o) => o.d > PROCHE) ? LOIN : PROCHE) + " km</a></p>\n" : "";
     let body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/nouvel-an/\">Nouvel An</a> › " +
       (hasMain(key) ? "<a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a>" : esc(name)) + "</p>\n" +
       "<h1>Nouvel An " + (n.y + 1) + " " + esc(prep(name)) + " : les soirées du 31 décembre</h1>\n" +
-      "<p class=\"lead\">" + esc(lead) + "</p>\n<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" + CARD_CSS +
+      "<p class=\"lead\">" + esc(lead) + "</p>\n" + suite + "<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" + CARD_CSS +
       "<a class=\"cta ny-w\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + shareAll(can, name, N);
     if (fete.length && repas.length) {
       body += "<h2>Soirées, concerts, spectacles (" + fete.length + ")</h2>\n" + listHtml(fete, n, name, key) +
         "<h2>Réveillons et dîners (" + repas.length + ")</h2>\n" + listHtml(repas, n, name, key);
-    } else body += "<h2>Les " + sw + " du 31 décembre</h2>\n" + listHtml(it, n, name, key);
+    } else body += "<h2>" + (N > 1 ? "Les soirées" : "La soirée") + " du 31 décembre</h2>\n" + listHtml(it, n, name, key);
+    if (autour.length) body += autourHtml(autour, n, name);
     body += "<p class=\"lead\"><small>" + esc(NOTE) + " Horaires et prix tels qu'annoncés ; « voir avec l'organisateur » quand l'heure n'est pas donnée.</small></p>\n" +
       "<a class=\"cta\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + near +
       "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Le Nouvel An dans toutes les villes</a></p>\n" +
       "<script defer src=\"/sorties-partage.js\"></script>\n";
     const img = shareImg(slug);
     write(slug + "/nouvel-an", withSize(shell({ image: img,
-      title: "Nouvel An " + (n.y + 1) + " " + prep(name) + " : " + N + " " + sw + " le 31 décembre | Whazup",
-      desc: "Réveillon de la Saint-Sylvestre " + prep(name) + " : " + N + " " + sw + " le 31 décembre " + n.y +
+      title: "Nouvel An " + (n.y + 1) + " " + prep(name) + " : " + N + " " + sw + (plus || " le 31 décembre") + " | Whazup",
+      desc: "Réveillon de la Saint-Sylvestre " + prep(name) + " : " + N + " " + sw + plus + " le 31 décembre " + n.y +
         (repas.length ? ", dont " + repas.length + " réveillon" + (repas.length > 1 ? "s" : "") + " ou dîner" + (repas.length > 1 ? "s" : "") : "") +
         ". Horaires, lieux et prix quand ils sont connus. Mis à jour chaque jour.",
       canonical: can, body, ld: ld(name, it, n, can)
@@ -287,4 +326,4 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
   return { urls, pages };
 }
 
-module.exports = { build, isNY, itemsFor, nights, season, browserFilters, readSeed };
+module.exports = { build, autourDe, isNY, itemsFor, nights, season, browserFilters, readSeed };
