@@ -424,6 +424,8 @@ function renderAccountState(user){
     if (accountBtn) accountBtn.textContent = "👤✓";
     const modBtn = document.getElementById("btn-open-moderation");
     if (modBtn) modBtn.classList.toggle("hidden", user.email !== "ericbrunebarbe@gmail.com");
+    // administrateur : nombre de demandes en attente, sur le bouton « Modération »
+    if (modBtn && user.email === "ericbrunebarbe@gmail.com") db.collection("communityEvents").where("status", "==", "pending").get().then(s => { modBtn.textContent = "🛡️ Modération" + (s.size ? " (" + s.size + ")" : ""); }).catch(() => {});
     renderProfileStats();
    } else {
     loggedOut.classList.remove("hidden");
@@ -9785,14 +9787,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const ev = doc.data();
         const card = document.createElement("div");
         card.style.cssText = "border:1px solid #e0e0e0; border-radius:12px; padding:12px; margin-bottom:10px;";
+        // textes envoyés par le public : toujours neutralisés avant affichage (pas de code dans la page de l'administrateur)
+        const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+        const bar = String(ev.id || doc.id).startsWith("community-lieu-bar-");
         card.innerHTML =
-          '<div style="font-weight:700; font-size:14px;">' + ev.title + "</div>" +
-          '<div style="font-size:12px; color:#666; margin:4px 0;">' + ev.category + " · " + ev.city + " · " + ev.date + " " + (ev.time || "") + "</div>" +
-          '<div style="font-size:13px; margin-bottom:8px;">' + ev.description + "</div>" +
-          '<div style="font-size:11px; color:#999; margin-bottom:8px;">Par : ' + (ev.authorEmail || "utilisateur anonyme") + "</div>" +
+          (/^https:\/\//.test(ev.photo || "") ? '<img alt="" src="' + h(ev.photo) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
+          '<div style="font-weight:700; font-size:14px;">' + (bar ? "🍸 " : "") + h(ev.title) + "</div>" +
+          '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? "Inscription d'un bar · " + h(ev.place) : h(ev.category) + " · " + h(ev.city) + " · " + h(ev.date) + " " + h(ev.time || "")) + "</div>" +
+          '<div style="font-size:13px; margin-bottom:8px; white-space:pre-line;">' + h(ev.description) + "</div>" +
+          '<div style="font-size:11px; color:#999; margin-bottom:8px;">Par : ' + h(ev.authorEmail || "utilisateur anonyme") + "</div>" +
           '<div style="display:flex; gap:8px;">' +
-          '<button type="button" class="btn-primary" data-approve="' + doc.id + '" style="flex:1; padding:8px;">✅ Valider</button>' +
-          '<button type="button" class="btn-outline" data-reject="' + doc.id + '" style="flex:1; padding:8px;">❌ Rejeter</button>' +
+          '<button type="button" class="btn-primary" data-approve="' + h(doc.id) + '" style="flex:1; padding:8px;">✅ Valider</button>' +
+          '<button type="button" class="btn-outline" data-reject="' + h(doc.id) + '" style="flex:1; padding:8px;">❌ Rejeter</button>' +
           "</div>";
         moderationListEl.appendChild(card);
       });
