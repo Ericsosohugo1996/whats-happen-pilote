@@ -177,12 +177,14 @@
         skip = true; e.stopImmediatePropagation(); if (ev === "click") { e.preventDefault(); held = false; }
       }, true);
     });
-    (function chk() {
+    function voir() {
       if (!veil) return;
       var played = direct || skip || (began && Date.now() - began > (still ? 1500 : revient ? 1300 : 2900));
       if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = Infinity; gone.style.opacity = 0; setTimeout(function () { gone.remove(); requestAnimationFrame(function () { leftAt = performance.now(); }); }, 450); return; }
-      setTimeout(chk, 100);
-    })();
+    }
+    (function chk() { voir(); if (veil) setTimeout(chk, 25); })();
+    // l'accueil vient d'être prêt : on ouvre tout de suite, sans attendre une minuterie (après warm-theme.js, qui peut remettre le voile)
+    try { new MutationObserver(function () { Promise.resolve().then(voir); }).observe(root, { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
   }
 
   var done = false;

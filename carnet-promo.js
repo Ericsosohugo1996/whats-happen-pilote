@@ -19,6 +19,8 @@
         b.type = "button"; b.id = "nav-idea"; b.className = "nav-item";
         b.innerHTML = '<span class="dot">💡</span><span class="nav-label">Une idée ?</span>';
         bar.insertBefore(b, bar.firstChild);
+        // touché avant que l'écran (idea.js) soit arrivé : on l'ouvre dès qu'il est là
+        b.addEventListener("click", function () { if (window.__wzIdee) return; var n = 0, t = setInterval(function () { if (window.__wzIdee || ++n > 50) { clearInterval(t); if (window.__wzIdee) b.click(); } }, 100); });
       }
       // favoris : un cœur dans la barre du haut
       var top = document.querySelector(".topbar"), fr = document.getElementById("btn-friends-header");
@@ -138,6 +140,7 @@
   }, true);
 
   function tick() { nav(); build(); if (Date.now() - lastLoad > 45000) load(build); }
+  nav();   // tout de suite : la barre du bas changeait sous le doigt plus d'une seconde après l'affichage
   setInterval(tick, 1500);
   setTimeout(function () { load(build); tick(); }, 1200);
   setTimeout(tip, 6000);
