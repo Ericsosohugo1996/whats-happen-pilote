@@ -16,6 +16,15 @@ t("ateliers, cours, conférences, lectures, films, emploi, réveillons, ventes :
   for (const x of ["Atelier concert et théâtre", "Stage de cirque", "Conférence sur le jazz et le rock", "Lecture de théâtre", "Projection du concert", "Forum emploi du spectacle", "Vente de vinyles rock et jazz", "Nouvel An concert et rock"]) assert.strictEqual(cat(e(x, "concert, rock, jazz, orchestre")), "Divers", x);
   assert.strictEqual(cat(e("Leonard Cohen", "Conférence musicale avec concert et chanteur")), "Divers");
   assert.strictEqual(cat(e("Épicerie solidaire", "Avec l'association")), "Divers"); });
+t("deuxième passage : une seule preuve forte suffit, sinon rien ne bouge", () => {
+  assert.strictEqual(cat(e("Pierre de Maere", "Pierre de Maere en concert à l'Alhambra")), "Musique");
+  assert.strictEqual(cat(e("Kinoko", "Un spectacle tout doux dès 6 mois")), "Spectacles");
+  assert.strictEqual(cat(e("Habiter Bordeaux à travers les âges", "visite_commentee", { place: "Musée d'Aquitaine, Bordeaux" })), "Expo");
+  assert.strictEqual(cat(e("Paul McCartney, photographe 1963-64", "Le chanteur des Beatles", { place: "Musée Granet, Aix" })), "Expo");
+  assert.strictEqual(cat(e("FC Metz - Asnl", "Ligue 2 BKT Journée 16.")), "Sport");
+  assert.strictEqual(cat(e("GlaGla Race", "Cette course unique de stand up paddle en plein hiver")), "Divers");
+  assert.strictEqual(cat(e("Une heure avec...", "Rencontre autour du spectacle Oüm")), "Divers");
+  assert.strictEqual(cat(e("Dictée à la plume", "Découvrez les collections", { place: "École-Musée" })), "Divers"); });
 t("les autres rubriques, les lieux et Ticketmaster ne sont jamais touchés", () => {
   for (const p of [{ category: "Famille" }, { category: "Marché" }, { category: "Expo" }, { source: "ticketmaster" }, { isPlace: true }]) { const v = e("Mélys", "concert de rock, chanteuse", p), av = v.category; assert.strictEqual(cat(v), av); } });
 t("aucune sortie retirée, aucun identifiant changé", () => { const l = [e("A", "concert de rock"), e("B"), e("C", "Exposition")], ids = l.map((x) => x.id).join(); retrouver(l); assert.strictEqual(l.map((x) => x.id).join(), ids); });

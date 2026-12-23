@@ -70,7 +70,29 @@ function artistesConnus(items) {
   }
   return s;
 }
-const SCENE = { Musique: "musique", Spectacles: "spectacle", Expo: "expo", "Soirée": "village" };
+const SCENE = { Musique: "musique", Spectacles: "spectacle", Expo: "expo", "Soirée": "village", Sport: "sport" };
+// deuxième passage (23/12/2026) : une seule preuve, mais une preuve qui ne trompe pas
+const FORTE = {
+  Musique: /\ben concert\b|^.{0,40}\bconcert (a|au|de|du|d'|en|gratuit|par|avec)\b|\brecital\b|\b(quartet|quintet|quatuor)\b|\bchante [a-z]+ [a-z]+|\bcontrebassiste|\bchanteu(r|se)\b|\bopera de [a-z]|\bnouvel album\b|\bsteelband\b|\bconcerto\b/,
+  Spectacles: /^.{0,60}\b(un|une|ce|le|nouveau|son|notre) (nouveau )?spectacle\b|^spectacle\b|\bseule? en scene\b|\bhumoriste\b|\bone.?(wo)?man.?show|\bstand.?up\b(?! paddle)|\bpiece de theatre\b|\bmise? en scene (de|par|:)|^(theatre|danse|cirque|humour|magie|marionnettes?) ?[/:|(-]|^(comedie|spectacle|piece) (de|en|d')\b/,
+};
+const AUTOUR = /\b(autour|en marge|en lien|a l'issue|avant|apres|decor|coulisses|costumes?) (du|de la|des|d'un|d'une|avec le|avec la)? ?(spectacle|concert|piece)|\bsur scene et|\bparticipez\b|\bvenez (creer|fabriquer|apprendre|decouvrir la pratique)|\bapprene[zr]|\bapprentissage/;
+const MATCH = /\b(fc|as|us|rc|stade|olympique|asvel|rmb)\b.* [/-] .*|.* (vs\.?|contre) .*\b(fc|as|us|rc)\b/, SPORT = /\b(football|foot|basket|handball|hand|rugby|volley|hockey|ligue [12]|championnat de france)\b/;
+const LIEU_EXPO = /\bmusee\b|\bmuseum\b|\bgalerie\b|\bfrac\b|\bartotheque\b|centre d'art|centre photographique|\bfondation\b/;
+const PAS_EXPO = /\bateliers?\b|\bfabrique\b|ferm(e|eture)\b|\bdictee|\blivres?\b|\blitterair|\bcollecte|\bconte\b|\benquete|\bnocturne|\bbebes?\b|\benfants?\b|\bfamille|\bans\b|\banimation|\bseance|\bintervention|\bchant|\bconcert|\bmusique|\bspectacle|\btheatre|\bdanse/;
+const VISITE = /visite[ _](commentee|guidee|libre)|\bphotographies?\b|\bphotographes?\b|\bpeintures?\b|\bpeintres?\b|\bsculpt|\bretrospective|\boeuvres?\b|\bcollections?\b|\bartistes?\b|\bdessins?\b/;
+function trouver2(ev) {
+  const t = fold(ev.title), d0 = fold(ev.description).replace(/\s+/g, " ").slice(0, 500), d = VIDE.test(d0) ? "" : d0, lieu = fold(ev.place);
+  if (/\bpaddle\b/.test(d + t)) return "";
+  if ((MATCH.test(t) && SPORT.test(d + " " + t)) || /\bfc\b.* \/ .*\bfc\b/.test(t)) return "Sport";
+  if (PAS.test(t) || PAS_DEBUT.test(d) || AUTOUR.test(d)) return "";
+  const cherche = (q) => FORTE[q].test(t) || FORTE[q].test(d);
+  const mu = cherche("Musique"), sp = cherche("Spectacles");
+  if (LIEU_EXPO.test(lieu) && /photograph|peintre|sculpt/.test(t) && !/\bconcert\b|\bspectacle\b/.test(t)) return PAS_EXPO.test(t) ? "" : "Expo";
+  if (mu !== sp && !/biblio|mediathe|ecole|universite|\bccas\b/.test(lieu)) return mu ? "Musique" : "Spectacles";
+  if (!mu && !sp && LIEU_EXPO.test(lieu) && VISITE.test(d + " " + t) && !PAS_EXPO.test(t + " " + d.slice(0, 200))) return "Expo";
+  return "";
+}
 function trouver(ev, salles, artistes) {
   const t = fold(ev.title), d0 = fold(ev.description).replace(/\s+/g, " ").slice(0, 600), d = VIDE.test(d0) ? "" : d0;
   if (/\bfest.?(noz|deiz)\b/.test(t)) return "Soirée";
@@ -98,7 +120,7 @@ function retrouver(items) {
   const salles = sallesConnues(items), artistes = artistesConnus(items);
   for (const ev of items || []) {
     if (ev.isPlace || ev.category !== "Divers" || !/^(datatourisme|openagenda|paris-opendata)$/.test(ev.source)) continue;
-    const c = trouver(ev, salles, artistes);
+    const c = trouver(ev, salles, artistes) || trouver2(ev);
     if (c) { ev.category = c; ev.scene = SCENE[c]; n[c] = (n[c] || 0) + 1; }
   }
   return n;
