@@ -201,7 +201,7 @@
 
   // ---------- billetterie ----------
   function billet(ev) {
-    var u; try { u = new URL(ev.link); } catch (e) { return null; }
+    var u; try { u = new URL(ev.billetterie || ev.link); } catch (e) { return null; }
     if (!/^https?:$/.test(u.protocol) || ev.isPlace || !ROBOTS.test(ev.source || "")) return null;
     var fin = ev.dateFin || ev.dateEnd || ev.date, gratuit = false; if (!fin || fin < window.__wzIsoDay(0)) return null;
     try { gratuit = eventPriceType(ev) === "free"; } catch (e) {}

@@ -155,6 +155,8 @@
   // UN SEUL bonhomme : la scène #wz-veil-mascot le joue une fois, puis reste jusqu'à ce que l'accueil soit prêt.
   // #splash-screen reste vide et transparent par-dessus (d'autres fichiers attendent qu'il disparaisse).
   var veil = null, leftAt = 0, skip = false, manual = window.__m3Manual, born = Date.now(), began = 0, root = document.documentElement;
+  // déjà venu sur le site : ouverture plus courte (1,3 s au lieu de 2,9 s)
+  var revient = false; try { revient = !manual && !!localStorage.getItem("wz_ouverture_vue"); if (!manual) localStorage.setItem("wz_ouverture_vue", "1"); } catch (e) {}
   var direct = /[?&](ev|ville)=[^&]/.test(location.search);   // lien direct vers une sortie ou une ville : on n'attend pas la fin
   // retour depuis « Cafés & tables sympas » ou les mentions légales : le bonhomme a déjà été vu, l'accueil revient dès qu'il est prêt
   try { var nav = performance.getEntriesByType("navigation")[0]; if ((nav && nav.type === "back_forward") || (document.referrer.indexOf(location.origin + "/") === 0 && /\/(adresses|mentions-legales|confidentialite)\.html/.test(document.referrer))) direct = true; } catch (e) {}
@@ -177,7 +179,7 @@
     });
     (function chk() {
       if (!veil) return;
-      var played = direct || skip || (began && Date.now() - began > (still ? 1500 : 2900));
+      var played = direct || skip || (began && Date.now() - began > (still ? 1500 : revient ? 1300 : 2900));
       if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = Infinity; gone.style.opacity = 0; setTimeout(function () { gone.remove(); requestAnimationFrame(function () { leftAt = performance.now(); }); }, 450); return; }
       setTimeout(chk, 100);
     })();

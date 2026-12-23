@@ -18,6 +18,7 @@ const VIDES = set("le la les de du des d l un une et a au aux en sur pour par av
 const GENERIQUES = set("marche marches noel exposition expo concert concerts spectacle spectacles theatre visite visites guidee guidees libre festival soiree soirees nouvel an reveillon saint sylvestre new year eve nye atelier ateliers stage cours initiation jazz musique live show club party dj set session cie compagnie groupe edition nuit nuits fete journee conference rencontre projection film cine cinema danse ballet opera cirque humour comedie comedy impro match loto quiz bal karaoke blind test famille enfants jeune public adultes ados bebe contes conte lecture lectures heure histoires vernissage finissage animation animations illuminations programme saison vacances decouverte balade rando randonnee messe village place salle maison centre culturel mediatheque bibliotheque musee janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre janv fevr dec lundi mardi mercredi jeudi vendredi samedi dimanche soir matin 1ere premiere partie one man woman stages loisirs histoire menu diner hip hop rnb rap rock techno house electro afro afrobeat latino salsa disco shatta biggest grande best of crew guest guests friends");
 const FORMULE = /\b(packages?|packs?|vip|meet greet|abonnements?|pass|parking|navette|croisiere|boat)\b/;
 const VARIANTE = /\b(avant premiere|vernissage|finissage|rencontre|dedicace|visite|ateliers?|stages?|initiation|masterclass|conference|before|after|afterparty|brunch|diner|dejeuner|menu|audiodescription|version|vf|vo|vost|lsf|scolaires?|bord de scene|repetition)\b/g;
+const SAISON = /\bsaison 20\d\d\s?[/-]\s?(20)?\d\d\b/i;
 const HEURE = (e) => String(e.time || "").slice(0, 5);
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 
@@ -84,6 +85,9 @@ function retirerDoublons(items, o) {
         let [k, p] = score(f.e) > score(g.e) ? [f.e, g.e] : [g.e, f.e];
         // « Panique au Ministère » / « Panique au Ministère 2 » : on garde le titre qui dit le numéro
         if (f.nums !== g.nums && /^#?\d$/.test(f.nums || g.nums)) [k, p] = f.nums ? [f.e, g.e] : [g.e, f.e];
+        // « Lou Rugby - Saison 2026/2027 » / « Lou Rugby / Racing 92 » : on garde le titre qui dit contre qui on joue
+        const sf = SAISON.test(f.e.title), sg = SAISON.test(g.e.title);
+        if (sf !== sg) [k, p] = sf ? [g.e, f.e] : [f.e, g.e];
         // sortie de plusieurs jours : on ne retire une fiche que si l'autre montre tous ses jours (aucune date perdue)
         if (!couvre(k, p)) { if (!couvre(p, k)) { n.datesDifferentes++; continue; } [k, p] = [p, k]; }
         if (k.city !== p.city) { n.villesVoisines++; if (/\b75\d{3}\b/.test(k.place + " " + p.place) && (k.city === "paris" || p.city === "paris")) k.city = "paris"; } else n.memeVille++;
