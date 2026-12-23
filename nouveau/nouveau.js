@@ -53,7 +53,7 @@
     '<div class="nv-pill" aria-live="polite"><b>En direct</b><span class="nv-count">Chargement des sorties…</span></div>' +
     "<h1>Si j’avais su,<br><span>j’y serais allé.</span></h1>" +
     "<p class=\"nv-sub\">Toutes les sorties près de chez toi.</p>" +
-    '<label class="nv-field">' + ic("look", 22) + '<span class="nv-sr">Rechercher une sortie</span><input id="nv-q" class="nv-qin" type="search" placeholder="Un lieu, un artiste, une envie…" autocomplete="off" enterkeyhint="search"><kbd></kbd></label><div class="nv-sug" hidden></div>' +
+    '<label class="nv-field">' + ic("look", 22) + '<span class="nv-sr">Rechercher une sortie</span><input id="nv-q" class="nv-qin" type="search" placeholder="Un lieu, un artiste, un titre…" autocomplete="off" enterkeyhint="search"><kbd></kbd></label><div class="nv-sug" hidden></div>' +
     '<div class="nv-seg" role="group" aria-label="Choisir un moment">' + SEG.map(function (s) { return '<button type="button" data-when="' + s[0] + '" aria-pressed="false"><span>' + s[1] + "</span><em></em></button>"; }).join("") + "</div>" +
     '<div id="nv-mq"><div class="nv-mqh"><b>À ne pas manquer</b><button type="button" data-nv="explore">Tout voir</button></div><div class="nv-mqr"><i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i></div></div>' +
     '<div class="nv-row"><button type="button" class="nv-big nv-coral" data-nv="surprise" data-mag>' + ic("star") + 'Surprends-moi</button><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("plus") + "Crée ton événement</button></div>" +
