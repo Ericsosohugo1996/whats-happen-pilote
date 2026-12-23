@@ -9567,6 +9567,7 @@ function showView(name){
     b.classList.toggle("active", b.dataset.view === name);
   });
   window.scrollTo(0, 0);
+  if (name === "publish") choisirVillePublication();
   if (name === "favorites") renderFavorites();
 }
  
@@ -9590,6 +9591,15 @@ function populatePublishCitySelect(){
     const options = keys.map(k => '<option value="' + k + '">' + CITIES[k].name + "</option>").join("");
     return '<optgroup label="' + region + '">' + options + "</optgroup>";
   }).join("");
+}
+
+// Le formulaire s'ouvre sur la ville affichée par le visiteur (avant : toujours la première de la liste, Aix-en-Provence).
+// Un choix déjà fait à la main dans le formulaire est gardé.
+function choisirVillePublication(){
+  const select = document.getElementById("publish-city-select");
+  if (!select || select.dataset.choisie) return;
+  if (!select.dataset.suivi) { select.dataset.suivi = "1"; select.addEventListener("change", () => { select.dataset.choisie = "1"; }); }
+  if (state.city && [...select.options].some(o => o.value === state.city)) select.value = state.city;
 }
 
 // ---- wiring ----
@@ -10198,13 +10208,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const eventId = "community-" + Date.now();
 
-    // 1. on tente de localiser précisément l'adresse saisie ; à défaut, un point
-    // aléatoire proche du centre-ville (comportement précédent, conservé en repli).
+    // 1. on tente de localiser précisément l'adresse saisie ; à défaut, le centre-ville
+    // (avant : un point tiré au hasard, donc une fausse adresse sur la carte).
     let coords = await geocodePlace(place, CITIES[city].name);
     if (!coords) {
       coords = {
-        lat: CITIES[city].lat + (Math.random() - 0.5) * 0.01,
-        lng: CITIES[city].lng + (Math.random() - 0.5) * 0.01,
+        lat: CITIES[city].lat,
+        lng: CITIES[city].lng,
       };
     }
 

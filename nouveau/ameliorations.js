@@ -281,6 +281,8 @@
       B + "#view-detail #nv-lien.nv-lr{border:0;background:linear-gradient(95deg,var(--coral),#FF8A5B);color:#0B0D24!important;font-weight:700}",
       // fiche au téléphone : « Réserver » devient l'action principale
       "@media (max-width:980px){" + B + "#nv-fb .nv-res{flex:1;min-height:54px;font-size:17px}" + B + "#nv-fb.nv-av .nv-coral{flex:0 0 auto;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:none;font-size:16px}" + B + "#view-detail:has(#nv-fb.nv-av) :is(#wz-sg-btn,#nv-lien){display:none!important}}",
+      // petits téléphones (320 à 374 px) : « Réserver » sortait de l'écran
+      "@media (max-width:374px){" + B + "#nv-fb.nv-av{gap:6px;padding-left:10px;padding-right:10px}" + B + "#nv-fb.nv-av button{flex-basis:46px}" + B + "#nv-fb.nv-av .nv-coral{flex:0 0 auto;padding:0 10px;font-size:15px}" + B + "#nv-fb.nv-av .nv-res{flex:1 1 0;min-width:0;padding:0 8px;font-size:15px}}",
       // barre du bas
       B2 + "#wz-nav #nav-idea .dot{width:52px!important;height:52px!important;margin:-28px auto 2px!important;border-radius:50%!important;background:linear-gradient(135deg,var(--coral),#FF8A5B)!important;color:#0B0D24!important;box-shadow:0 8px 20px -6px rgba(255,107,87,.8)!important}",
       B2 + "#wz-nav #nav-idea .nav-label{color:var(--coralk)!important}",
