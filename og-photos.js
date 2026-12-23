@@ -9,7 +9,7 @@ const path = require("path");
 const START = Date.now();
 const TIME_UP = () => Date.now() - START > 17 * 60 * 1000;
 const UA = "WhazupBot/1.0 (+https://whazup.fr; image de partage des evenements, respecte robots.txt)";
-const SKIP_HOST = /(^|\.)(facebook|instagram|fb|twitter|x|tiktok|youtube|google|ticketmaster|fnac|openagenda|billetreduc|eventbrite|shotgun|dice)\.(com|fr|co|me|fm)$|(^|\.)(wikipedia|wikimedia)\.org$/i;
+const SKIP_HOST = /(^|\.)(facebook|instagram|fb|twitter|x|tiktok|youtube|google|ticketmaster|fnac|openagenda|billetreduc|eventbrite|shotgun|dice|sortiraparis)\.(com|fr|co|me|fm)$|(^|\.)(wikipedia|wikimedia)\.org$/i;
 const BAD_IMG = /logo|favicon|sprite|placeholder|default|picto|icon|avatar|\.svg|\.gif|blank|no-?image|noimage|header|banner-site|share-default|og-default/i;
 const MAX_PER_RUN = 4000;
 const CACHE = "og-photos.json";
