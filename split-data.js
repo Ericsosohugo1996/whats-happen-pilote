@@ -429,6 +429,8 @@ for (const { kind, file } of SOURCES) {
     items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
     // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
     console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
+    // 13) lien de réservation gardé quand la fiche de la billetterie a été réunie avec une autre (voir billetterie.js)
+    console.log("billetterie gardée :", require("./billetterie.js").garderBilletterie(items, ["ticketmaster-events.json", "shotgun-events.json"].map(lire)));
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,
