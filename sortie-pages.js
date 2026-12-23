@@ -9,7 +9,7 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const REC = require("./recurrence.js");
 const { image, lecteur } = require("./partage-pages.js");
-const FINIES = require("./pages-finies.js");
+const FINIES = require("./pages-finies.js"), { agenda } = require("./agenda-pages.js");
 
 const DIR = "evenement", JOURS = 60, MAX_DATES = 12, MAX_AUTRES = 3;
 const SERIE = /openagenda\.com\/randodate\//i;
@@ -129,6 +129,10 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
     pages.map((p) => "  <url><loc>" + SITE + "/" + OUT + "/" + DIR + "/" + p.slug + "</loc></url>").sort().join("\n") + "\n</urlset>\n");
   console.log("pages de sorties :", pages.length, "· avec photo :", pages.filter((p) => p.photo).length, "· sorties lues :", byId.size, "· villes :", parVille.size);
+  // l'agenda complet de chaque ville : chaque page de sortie est reliée à au moins une liste
+  link.agenda = agenda({ villes: [...parVille].map(([k, ps]) => ({ nom: cities[k], slug: citySlug[k] || slugify(cities[k]), pageVille: citySlug[k] ? "/" + OUT + "/" + citySlug[k] + "/" : "",
+    sorties: ps.map((p) => ({ titre: plat(p.e.title), href: "/" + OUT + "/" + DIR + "/" + p.slug, date: p.e.date, fin: finDe(p.e), lieu: venueOf(p.e) })) })), today, longDate, esc, shell, SITE, OUT });
+  console.log("pages d'agenda :", link.agenda.length);
   return link;
 }
 
