@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - city-pages.js
+      - loin-pages.js
       - nouvel-an-pages.js
       - partage-pages.js
       - indexnow.js
