@@ -11,12 +11,42 @@
     return [uidA, uidB].sort().join("_");
   }
 
-  // ---- annuaire minimal (email → profil), pour permettre la recherche d'un ami ----
+  // ---- annuaire minimal, pour permettre la recherche d'un ami ----
+  // La fiche ne contient que le prénom. L'email sert seulement à calculer une empreinte (SHA-256), qui nomme un document
+  // « emailIndex » contenant l'identifiant du compte : on retrouve un ami si on connaît déjà son adresse, et rien d'autre.
+  // Calcul écrit ici car crypto.subtle n'existe pas quand le site est ouvert en http.
+  function empreinte(email) {
+    const o = Array.from(new TextEncoder().encode(String(email || "").trim().toLowerCase())), n = o.length * 8, K = [], H = [], w = [];
+    const rot = function (x, k) { return (x >>> k) | (x << (32 - k)); }, frac = function (x) { return ((x - Math.floor(x)) * 4294967296) | 0; };
+    for (let p = 2; K.length < 64; p++) {
+      let premier = true; for (let d = 2; d * d <= p; d++) if (p % d === 0) { premier = false; break; }
+      if (premier) { if (H.length < 8) H.push(frac(Math.sqrt(p))); K.push(frac(Math.cbrt(p))); }
+    }
+    o.push(128); while (o.length % 64 !== 56) o.push(0);
+    for (let i = 7; i >= 0; i--) o.push(i > 3 ? 0 : (n >>> (i * 8)) & 255);
+    for (let b = 0; b < o.length; b += 64) {
+      for (let i = 0; i < 64; i++) {
+        if (i < 16) w[i] = (o[b + i * 4] << 24) | (o[b + i * 4 + 1] << 16) | (o[b + i * 4 + 2] << 8) | o[b + i * 4 + 3];
+        else { const x = w[i - 15], y = w[i - 2]; w[i] = (w[i - 16] + w[i - 7] + (rot(x, 7) ^ rot(x, 18) ^ (x >>> 3)) + (rot(y, 17) ^ rot(y, 19) ^ (y >>> 10))) | 0; }
+      }
+      const h = H.slice();
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h[7] + (rot(h[4], 6) ^ rot(h[4], 11) ^ rot(h[4], 25)) + ((h[4] & h[5]) ^ (~h[4] & h[6])) + K[i] + w[i]) | 0;
+        const t2 = ((rot(h[0], 2) ^ rot(h[0], 13) ^ rot(h[0], 22)) + ((h[0] & h[1]) ^ (h[0] & h[2]) ^ (h[1] & h[2]))) | 0;
+        h.pop(); h.unshift((t1 + t2) | 0); h[4] = (h[4] + t1) | 0;
+      }
+      h.forEach(function (v, i) { H[i] = (H[i] + v) | 0; });
+    }
+    return H.map(function (v) { return ("0000000" + (v >>> 0).toString(16)).slice(-8); }).join("");
+  }
+  window.__wzEmpreinteEmail = empreinte;   // aussi pour la suppression du compte et le rangement (app.js)
+
   async function upsertPublicProfile(user) {
     if (!user || user.isAnonymous || !user.email) return;
     try {
+      await db.collection("emailIndex").doc(empreinte(user.email)).set({ uid: user.uid });
       await db.collection("publicProfiles").doc(user.uid).set(
-        { email: user.email, name: niceName(user, user.email) || "", updatedAt: Date.now() },
+        { email: firebase.firestore.FieldValue.delete(), name: niceName(user, user.email) || "", updatedAt: Date.now() },
         { merge: true }
       );
     } catch (err) {
@@ -27,9 +57,15 @@
   async function findUserByEmail(email) {
     const normalized = (email || "").trim().toLowerCase();
     if (!normalized) return null;
-    const snap = await db.collection("publicProfiles").where("email", "==", normalized).limit(1).get();
-    if (snap.empty) return null;
-    return { uid: snap.docs[0].id, email: snap.docs[0].data().email };
+    try {
+      const d = await db.collection("emailIndex").doc(empreinte(normalized)).get();
+      if (d.exists) return { uid: d.data().uid, email: normalized };
+    } catch (err) { console.error("Recherche d'un ami :", err); }
+    // compte pas encore rangé dans « emailIndex »
+    try {
+      const snap = await db.collection("publicProfiles").where("email", "==", normalized).limit(1).get();
+      return snap.empty ? null : { uid: snap.docs[0].id, email: normalized };
+    } catch (err) { return null; }
   }
 
   // Nom affiché d'un ami : celui de son profil, sinon le début de son adresse. Jamais l'adresse e-mail entière

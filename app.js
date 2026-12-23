@@ -9857,7 +9857,12 @@ document.addEventListener("DOMContentLoaded", () => {
         '<p style="color:#5b6075; margin:0 0 8px;">' + (l.length ? enLigne.length + " en ligne · " + finis.length + (finis.length > 1 ? " terminées" : " terminée") : "Aucune fiche validée pour le moment.") + "</p>" +
         (aRanger.length ? '<button type="button" class="btn-primary" data-ranger="' + h(aRanger.map(x => x.id).join(" ")) + '" style="width:100%; padding:10px; min-height:44px; margin-bottom:10px;">🔒 Ranger les contacts à part (' + aRanger.length + ")</button>" : "") +
         enLigne.map(x => ligne(x, "En ligne", bouton(x, "voir", "Voir la fiche") + bouton(x, "retirer", "Retirer du site"))).join("") +
-        finis.map(x => ligne(x, "Terminé : la date est passée", "")).join("") + '<div id="moderation-refuses"></div>';
+        finis.map(x => ligne(x, "Terminé : la date est passée", "")).join("") + '<div id="moderation-refuses"></div><div id="moderation-profils"></div>';
+      // profils qui contiennent encore un email : un bouton pour les ranger (il disparaît quand tout est rangé)
+      profilsARanger().then(p => {
+        const z = document.getElementById("moderation-profils");
+        if (z && p.length) z.innerHTML = '<button type="button" class="btn-primary" data-ranger-profils="1" style="width:100%; padding:10px; min-height:44px; margin-top:10px;">🔒 Ranger les emails des profils (' + p.length + ")</button>";
+      }).catch(() => {});
       // contacts rangés à part : relus ici, pour toi seul
       db.collection("communityContacts").get().then(c => c.docs.forEach(d => {
         const z = [...box.querySelectorAll("[data-contact]")].find(n => n.dataset.contact === d.id), v = d.data();
@@ -9869,6 +9874,17 @@ document.addEventListener("DOMContentLoaded", () => {
         if (z && k.length) z.innerHTML = '<details style="margin-top:10px;"><summary style="cursor:pointer; padding:12px 0; font-weight:700;">Rejetés ou retirés (' + k.length + ")</summary>" + k.map(x => ligne(x, "Pas sur le site", passe(x) ? "" : bouton(x, "remettre", "Mettre sur le site"))).join("") + "</details>";
       }).catch(() => {});
     }).catch(err => { box.innerHTML = '<p style="color:#c0392b;">Mes validations : erreur de chargement (' + h(err.message) + ")</p>"; });
+  }
+  function profilsARanger(){ return db.collection("publicProfiles").where("email", ">", "").get().then(s => s.docs); }
+  // l'email quitte la fiche ; son empreinte garde la recherche d'amis possible (friends.js)
+  function rangerProfils(docs){
+    if (!docs.length) return Promise.resolve();
+    const lot = db.batch();
+    docs.slice(0, 200).forEach(d => {
+      lot.set(db.collection("emailIndex").doc(window.__wzEmpreinteEmail(d.data().email)), { uid: d.id });
+      lot.update(d.ref, { email: firebase.firestore.FieldValue.delete() });
+    });
+    return lot.commit().then(() => rangerProfils(docs.slice(200)));
   }
   function validatedClick(e){
     const b = e.target.closest("button"); if (!b) return;
@@ -9884,6 +9900,10 @@ document.addEventListener("DOMContentLoaded", () => {
         state.communityEvents = state.communityEvents.filter(x => x.id !== id); renderDiscover();
         b.parentNode.innerHTML = '<span style="flex:1; align-self:center;">✓ Retiré du site</span><button type="button" class="btn-outline" data-remettre="' + b.dataset.retirer.replace(/[^\w-]/g, "") + '" style="flex:1; padding:8px; min-height:44px;">Remettre</button>';
       });
+    } else if (b.dataset.rangerProfils){
+      b.disabled = true;
+      profilsARanger().then(rangerProfils).then(renderValidated)
+        .catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); });
     } else if (b.dataset.ranger !== undefined){   // fiches validées avant ce rangement
       b.disabled = true;
       Promise.all(b.dataset.ranger.split(" ").map(validerFiche)).then(renderValidated)
