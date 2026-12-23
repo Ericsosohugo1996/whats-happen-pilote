@@ -10,6 +10,8 @@ const path = require("path");
 const nouvelAn = require("./nouvel-an-pages.js");
 const sortiePages = require("./sortie-pages.js");
 let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
+const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
+const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const { lieu } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
 const SITE = "https://whazup.fr";
@@ -166,12 +168,20 @@ const km = (a, b, c, d) => { const t = (x) => x * Math.PI / 180, dl = t(c - a), 
 
 // page de la sortie si elle existe, sinon sa fiche dans l'application
 const hrefOf = (e) => (PAGES.get(e.id) || {}).href || "/?ev=" + encodeURIComponent(e.id || "") + (e.city ? "&v=" + encodeURIComponent(e.city) : "") + "&d=" + e.date;
+// prix court et jamais coupé au milieu d'un montant : « Tarif : 49,00 € - 69,00 € » → « 49 € - 69 € »
+function prixCourt(p) {
+  const t = String(p).replace(/^\s*tarifs?\s*:\s*/i, "").replace(/(\d)[.,]00(?=\s*(€|euro|-|à|$))/gi, "$1").replace(/\s+/g, " ").trim();
+  if (/^tarifs?( plein| r[ée]duit)?\s*(…|\.{3})?$/i.test(t)) return "";
+  if (t.length <= 24) return t;
+  const c = t.slice(0, 24), m = c.match(/^.*(€|euros?)/i); if (!m && !/\d|gratuit|libre/i.test(c)) return "";   // « Tarif… » ne dit rien
+  return m ? m[0] : c.replace(/\s+\S*$/, "").replace(/[\s,;:(–-]+$/, "") + "…";
+}
 function itemsHtml(ev, today, max) {
   let html = "", curDay = ""; const vus = new Set();
   for (const e of ev.slice(0, max)) {
     const dbl = e.date + (e.time || "") + hrefOf(e); if (vus.has(dbl)) continue; vus.add(dbl);   // même sortie venue de deux sources
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
-    const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? String(e.price).slice(0, 20) : ""].filter(Boolean).join(" · ");
+    const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
     const pg = PAGES.get(e.id);
     html += sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: e.title, meta });
   }
@@ -339,7 +349,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT, "s.css"), CSS + "\n");
 
   // 1. lecture de tous les fichiers de villes
-  const hubs = {}, hubsLong = {}; const all = new Map(); // all : événements dédoublonnés, avec la ville source
+  const hubs = {}, hubsLong = {}, hubsLoin = {}, loin = addDays(today, JOURS_LOIN); const all = new Map(); // all : événements dédoublonnés, avec la ville source
   for (const key of Object.keys(cities)) {
     let list = [];
     try { list = JSON.parse(fs.readFileSync(path.join("data", "events", key + ".json"), "utf8")); } catch (e) { continue; }
@@ -349,6 +359,7 @@ async function main() {
     hubs[key] = ev;
     const lend = [NOEL_SEASON ? NOEL_END : "", NA_SEASON ? NA_END : ""].sort().pop();
     hubsLong[key] = lend ? sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= lend)) : [];
+    hubsLoin[key] = sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= loin && !e.isPlace));
     for (const e of ev) { const id = e.id || (e.title + "|" + e.date + "|" + e.place); if (!all.has(id)) all.set(id, { e, src: key }); }
   }
 
@@ -384,7 +395,7 @@ async function main() {
   for (const key of Object.keys(hubs)) {
     if (hubs[key].length < MIN_EVENTS) continue;
     const slug = take(cities[key], key); if (!slug) continue;
-    ents.push({ kind: "ville", slug, name: cities[key], key, ev: hubs[key], evLong: hubsLong[key] || [] });
+    ents.push({ kind: "ville", slug, name: cities[key], key, ev: hubs[key], evLong: hubsLong[key] || [], evLoin: hubsLoin[key] || [] });
   }
   for (const o of [...com.values()].sort((a, b) => b.ev.length - a.ev.length)) {
     if (o.ev.length < MIN_COMMUNE) continue;
@@ -434,6 +445,7 @@ async function main() {
       let sub, from = today, to = last;
       if (T.weekend) { sub = ev.filter((e) => e.date >= wkA && e.date <= wkB); from = wkA; to = wkB; }
       else if (T.long) { if (E.kind !== "ville") continue; const seenT = new Set(); sub = E.evLong.filter((e) => e.date <= T.long && T.test(e)).filter((e) => { const k = nameKey(e.title) + "|" + nameKey(String(e.place || "").split(",")[0]); if (seenT.has(k)) return false; seenT.add(k); return true; }); to = T.long; }   // un marché qui dure 20 jours n'apparaît qu'une fois (à sa première date)
+      else if (E.kind === "ville" && LOIN_THEMES.has(T.slug)) { sub = regrouper(E.evLoin.filter(T.test), { titleKey, nameKey, venueOf, ville: name }); to = loin; }
       else sub = ev.filter(T.test);
       if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : MIN_THEME)) continue;
       tp.push({ T, sub, from, to });
@@ -525,11 +537,19 @@ async function main() {
         desc = n + " sorties gratuites à " + name + " dans les " + DAYS + " prochains jours : expos, concerts, spectacles, animations en entrée libre.";
         intro2 = n + " sorties gratuites à " + name + " dans les " + DAYS + " prochains jours, répartis sur " + days + " jour" + (days > 1 ? "s" : "") + (places.length ? ", notamment " + joinFr(places) : "") + ".";
       } else {
-        const L = T.label;
+        const L = T.label, long = E.kind === "ville" && LOIN_THEMES.has(T.slug);
         h1 = L + " à " + name;
         title = L + " à " + name + " : " + n + " à venir | Whazup";
         desc = n + " " + T.one + " à " + name + " dans les " + DAYS + " prochains jours, avec dates, horaires et lieux. Mis à jour chaque jour.";
         intro2 = n + " " + T.one + " à " + name + " dans les " + DAYS + " prochains jours, répartis sur " + days + " jour" + (days > 1 ? "s" : "") + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+        if (long) {
+          const nb = new Map(); for (const e of sub) { const x = lieu(e.place); if (x && x.length < 40 && !/^\d|m[ée]diath|biblioth|\b(rue|place|avenue|boulevard)\b/i.test(x)) nb.set(x, (nb.get(x) || 0) + 1); }
+          const places = [...nb.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);   // les salles les plus actives
+          const mois = parMois(sub).map((x) => x.titre), my = mois.length > 1 ? mois[0].toLowerCase() + " à " + mois[mois.length - 1].toLowerCase() : mois[0].toLowerCase();
+          title = L + " à " + name + " : " + nFr(n) + " à venir, dates et horaires | Whazup";
+          desc = nFr(n) + " " + T.one + " à " + name + " et autour, de " + my + (places.length ? " : " + joinFr(places) + "…" : "") + " Dates, horaires, lieux et prix quand ils sont connus. Mis à jour chaque jour.";
+          intro2 = nFr(n) + " " + T.one + " à " + name + " et autour d'ici au " + shortDate(to).replace(/^1 /, "1er ") + (places.length ? ", notamment " + joinFr(places) : "") + ". Une sortie qui se joue plusieurs fois est montrée à sa prochaine date.";
+        }
       }
       // Noël : les marchés d'abord, puis les autres animations.
       let listing, rest, ordered = sub;
@@ -541,6 +561,11 @@ async function main() {
           (others.length ? "<h2>Autres animations de Noël</h2>\n" + itemsHtml(others, today, b) : "");
         rest = n - a - b;
         ordered = mkts.concat(others);
+      } else if (E.kind === "ville" && LOIN_THEMES.has(T.slug)) {
+        const M = parMois(sub), id = (x) => slugify(x.titre);
+        listing = (M.length > 1 ? "<ul class=\"chips\" aria-label=\"Aller au mois\">\n" + M.map((x) => "<li><a href=\"#" + id(x) + "\">" + esc(x.titre.split(" ")[0]) + " (" + nFr(x.l.length + x.reste) + ")</a></li>").join("\n") + "\n</ul>\n" : "") +
+          M.map((x) => "<h2 id=\"" + id(x) + "\" style=\"scroll-margin-top:96px\">" + esc(T.label + " en " + x.titre.toLowerCase()) + "</h2>\n" + itemsHtml(x.l, today, x.l.length) + (x.reste ? "<p class=\"lead\">… et " + nFr(x.reste) + " autres en " + esc(x.titre.toLowerCase()) + " sur Whazup.</p>\n" : "")).join("");
+        rest = 0;
       } else {
         listing = itemsHtml(sub, today, MAX_THEME_LISTED);
         rest = n - MAX_THEME_LISTED;
