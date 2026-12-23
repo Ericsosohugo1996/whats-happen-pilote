@@ -40,6 +40,7 @@
   function propre(t) {
     t = String(t || "");
     if (/^\s*Billetterie : [^\n]{1,70}$/.test(t)) return "";   // répète seulement le nom de la salle, déjà écrit au-dessus
+    if (/^\s*[ÉE]v[ée]nement import[ée] depuis [^\n]{1,70}$/i.test(t)) return "";   // phrase du robot quand la source n'a pas de texte
     return t.replace(/\r/g, "").replace(/!?\[([^\]\n]*)\]\((?:https?:|mailto:)[^)\s]*\)/g, "$1")
       .replace(/^[ \t]*#{1,6}[ \t]+/gm, "").replace(/^[ \t]*[-*•][ \t]+/gm, "• ")
       .replace(/\*\*+/g, "").replace(/(^|[\s(«"'’])\*([^\s*][^*\n]*)\*(?=$|[\s.,;:!?)»"'’])/gm, "$1$2").replace(/(^|[\s(«"'’])_+([^\s_][^_\n]*)_+(?=$|[\s.,;:!?)»"'’])/gm, "$1$2")

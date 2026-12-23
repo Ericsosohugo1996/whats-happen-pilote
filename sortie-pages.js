@@ -9,6 +9,7 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const REC = require("./recurrence.js");
 const { image, lecteur } = require("./partage-pages.js");
+const FINIES = require("./pages-finies.js"), { agenda } = require("./agenda-pages.js");
 
 const DIR = "evenement", JOURS = 60, MAX_DATES = 12, MAX_AUTRES = 3;
 const SERIE = /openagenda\.com\/randodate\//i;
@@ -26,7 +27,7 @@ function texte(e) {
   return t;
 }
 
-async function build({ cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT }) {
+async function build({ cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }) {
   const longDate = (d) => longue(d).replace(/ 1 /, " 1er ");
   const lire = lecteur(), last = addDays(today, JOURS), byId = new Map();
   for (const key of Object.keys(cities)) {
@@ -90,11 +91,11 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
       "<div class=\"infos\"><span class=\"tag\">" + esc(e.category || "Sortie") + "</span>\n<h2>Quand ?</h2>\n<ul class=\"plain\">" + quand + (h || dates.some((d) => hm(d[1])) || recur ? "" : "<li>Horaire : voir avec l’organisateur</li>") + "</ul>\n" +
       "<h2>Où ?</h2>\n<p><b>" + esc(venue) + "</b>" + (adresse ? "<br>" + esc(adresse) : "") + (e.lat && e.lng ? "<br><a rel=\"noopener\" href=\"https://www.openstreetmap.org/?mlat=" + Number(e.lat) + "&amp;mlon=" + Number(e.lng) + "#map=17/" + Number(e.lat) + "/" + Number(e.lng) + "\">Voir sur la carte</a>" : "") + "</p>\n" +
       "<h2>Tarif</h2>\n<p>" + (prix ? esc(prix) : "Non précisé : à vérifier auprès de l’organisateur.") + "</p>\n" +
-      "<a class=\"cta\" href=\"" + esc(app) + "\">J’y vais : trajet et infos sur Whazup</a>" + (site ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.link) + "\">" + (/^(ticketmaster|shotgun)$/.test(e.source) ? "Billetterie" : "Page de l’événement") + " (" + esc(site) + ")</a></p>" : "") + "</div>\n</div>\n" +
+      "<a class=\"cta\" href=\"" + esc(app) + "\">J’y vais : trajet et infos sur Whazup</a>" + (site ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.link) + "\">" + (/^(ticketmaster|shotgun)$/.test(e.source) ? "Billetterie" : "Page de l’événement") + " (" + esc(site) + ")</a></p>" : "") + (isUrl(e.billetterie) ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.billetterie) + "\">Billetterie (" + esc(new URL(e.billetterie).hostname.replace(/^www\./, "")) + ")</a></p>" : "") + "</div>\n</div>\n" +
       (p.desc ? "<h2>À propos</h2>\n<p class=\"lead\">" + esc(p.desc) + "</p>\n" : "") +
       (autres.length ? "<h2>D’autres sorties à " + esc(ville) + "</h2>\n<ul>\n" + autres.map((q) => carte({ esc, href: "/" + OUT + "/" + DIR + "/" + q.slug, photo: q.photo, tag: q.e.category || "Sortie", titre: plat(q.e.title), meta: maj(finDe(q.e) > q.e.date ? "jusqu’au " + longDate(finDe(q.e)) : longDate(q.e.date)) + " · " + venueOf(q.e).slice(0, 60) })).join("") + "</ul>\n" : "") +
       (vs ? "<a class=\"cta\" href=\"" + vUrl + "\">Toutes les sorties à " + esc(ville) + "</a>\n" : "") +
-      "<p class=\"src\">Un événement peut être modifié ou annulé : vérifie auprès de l’organisateur avant de te déplacer.</p>\n";
+      "<p class=\"src\">Un événement peut être modifié ou annulé : vérifie auprès de l’organisateur avant de te déplacer.</p>\n" + FINIES.marque({ fin, v: p.key, ids: l.map((y) => y.e.id).slice(0, 12) });
 
     // Google : une balise Event seulement si la date de début est sûre (les robots avancent la date des événements déjà commencés)
     const debut = long && finDe(e) > e.date && e.dateDebut && e.dateDebut < today ? e.dateDebut : e.date, sur = !(long && debut === today), graph = [];
@@ -117,9 +118,21 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
       canonical: url, body, ld: { "@context": "https://schema.org", "@graph": graph }, image: p.photo || undefined
     }));
   }
+  // sorties terminées ou retirées depuis la nuit dernière : une page utile pendant 30 jours, au lieu d'une erreur
+  if (avant && avant.size) {
+    const versPage = new Map(); for (const { e } of byId.values()) { const h = link.get(e.id); if (h) for (const id of [e.id].concat(e.anciensIds || [])) versPage.set(String(id), h.href); }
+    const prochaines = new Map([...parVille].map(([k, ps]) => [k, ps.filter((q) => q.e.date >= today).sort((a, b) => (a.photo ? 0 : 1) - (b.photo ? 0 : 1) || a.e.date.localeCompare(b.e.date) || a.slug.localeCompare(b.slug))]));
+    const n = FINIES.ecrire({ avant, faites: new Set(pages.map((p) => p.slug)), versPage, parVille: prochaines, cities, citySlug, today, addDays, longDate, esc, clip, shell, SITE, OUT, dossier: path.join(OUT, DIR), base: "/" + OUT + "/" + DIR + "/",
+      carte: (q) => carte({ esc, href: "/" + OUT + "/" + DIR + "/" + q.slug, photo: q.photo, tag: q.e.category || "Sortie", titre: plat(q.e.title), meta: maj(finDe(q.e) > q.e.date ? "jusqu’au " + longDate(finDe(q.e)) : longDate(q.e.date)) + " · " + venueOf(q.e).slice(0, 60) }) });
+    console.log("pages gardées 30 jours :", JSON.stringify(n));
+  }
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
     pages.map((p) => "  <url><loc>" + SITE + "/" + OUT + "/" + DIR + "/" + p.slug + "</loc></url>").sort().join("\n") + "\n</urlset>\n");
   console.log("pages de sorties :", pages.length, "· avec photo :", pages.filter((p) => p.photo).length, "· sorties lues :", byId.size, "· villes :", parVille.size);
+  // l'agenda complet de chaque ville : chaque page de sortie est reliée à au moins une liste
+  link.agenda = agenda({ villes: [...parVille].map(([k, ps]) => ({ nom: cities[k], slug: citySlug[k] || slugify(cities[k]), pageVille: citySlug[k] ? "/" + OUT + "/" + citySlug[k] + "/" : "",
+    sorties: ps.map((p) => ({ titre: plat(p.e.title), href: "/" + OUT + "/" + DIR + "/" + p.slug, date: p.e.date, fin: finDe(p.e), lieu: venueOf(p.e) })) })), today, longDate, esc, shell, SITE, OUT });
+  console.log("pages d'agenda :", link.agenda.length);
   return link;
 }
 

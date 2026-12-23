@@ -229,16 +229,19 @@
     });
     season.hidden = $$(".nv-sea:not([hidden])", season).length === 0;
     setText($("h2", town), n || "Ta ville");
-    pictures(); strip(p); suggest();
+    strip(p); pictures(); suggest();
   }
 
   // bandeau d'images : reprend les sorties des rangées du site actuel, qui ne gardent que les vraies photos
   function pictures() {
-    var seen = {}, list = [];
+    var seen = {}, list = [], deja = [], vues = {};
+    // sorties déjà montrées plus haut (« À ne pas manquer » et la liste) : gardées seulement s'il n'y a pas assez d'autres images
+    $$(".nv-min[data-ev]", mq).forEach(function (b) { vues[b.dataset.ev] = 1; }); $$("#event-list .event-card").forEach(function (c) { if (c.offsetParent) vues[c.dataset.id] = 1; });
     $$("#wz-rows .wzr-c").forEach(function (c) {
       var im = $("img.wzr-i", c), src = im && im.getAttribute("src"); if (!src || seen[src] || $(".wz-amb-tag", c) || list.length >= 10) return;
-      seen[src] = 1; list.push('<button type="button" class="nv-mp" data-ev="' + esc(c.getAttribute("data-id")) + '"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + esc(src) + '"><span>' + esc($(".wzr-t", c).textContent) + "</span></button>");
+      seen[src] = 1; (vues[c.getAttribute("data-id")] ? deja : list).push('<button type="button" class="nv-mp" data-ev="' + esc(c.getAttribute("data-id")) + '"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + esc(src) + '"><span>' + esc($(".wzr-t", c).textContent) + "</span></button>");
     });
+    if (list.length < 6) list = list.concat(deja.slice(0, 6 - list.length));
     if (list.length < 4) { if (!$("#wz-rows .wzr-c")) return; marq.hidden = true; return; }
     marq.hidden = false;
     var once = list.join("");
@@ -606,12 +609,15 @@
       var r = base.apply(this, arguments);
       try {
         window.__wzFicheVue = true; fit($("#detail-hero > img"));
-        var ev = findEventById(id), y = ev && window.__wzPourquoi ? window.__wzPourquoi(ev) : "";
+        var ev = findEventById(id), hi = $("#detail-hero > img");
+        // sortie sans photo : la même image Whazup que dans la liste
+        if (ev && !ev.isPlace && hi && /^data:image\/svg/.test(hi.getAttribute("src") || "")) { hero.classList.add("nv-dess-f"); hero.insertAdjacentHTML("beforeend", dessin(ev.category)); }
+        var y = ev && window.__wzPourquoi ? window.__wzPourquoi(ev) : "";
         title.textContent = title.textContent.replace(/ ([!?:;»])/g, "\u00a0$1"); pq.textContent = y; pq.hidden = !y;
         bar.firstChild.setAttribute("aria-pressed", String(!!ev && setHasEvent(state.favorites, ev)));
         // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là
         if (ev && !ev.description) { var n = 0, t = setInterval(function () { var e2 = state.currentEventId === ev.id && !vd.classList.contains("hidden") ? findEventById(ev.id) : null; if (e2 && e2.description) $("#detail-desc").textContent = e2.description; if (!e2 || e2.description || ++n > 30) clearInterval(t); }, 700); }
-        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = "Prix : voir sur place";
+        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : ev && ev.billetterie ? "Prix : voir la billetterie" : "Prix non communiqué";
       } catch (e) {}
       return r;
     };

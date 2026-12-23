@@ -304,7 +304,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-const analytics = firebase.analytics();
+// Pas de Google Analytics : les visites sont comptées sans cookie par Cloudflare (home-v2.js).
 // Résolu une seule fois, dès qu'un utilisateur (même anonyme) est vraiment disponible sur
 // auth.currentUser — sert à éviter qu'un écran lisant Firestore juste après le chargement
 // (ex. "Mon carnet"/passeport) ne conclue à tort que l'utilisateur n'a aucune donnée.

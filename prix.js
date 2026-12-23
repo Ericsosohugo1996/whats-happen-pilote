@@ -125,4 +125,6 @@ function completerPrix(items, sources) {
   }
   return n;
 }
-module.exports = { prixConditions, prixDuTexte, fauxGratuit, completerPrix, sansPrix, sansMontant, INCONNU };
+// prix d'une fiche que le tri des doublons va retirer : son titre permet encore de la retrouver chez une autre source
+function chercheurPrix(sources) { const idx = indexPrix(sources); return (ev) => prixAutreSource(ev, idx); }
+module.exports = { chercheurPrix, prixConditions, prixDuTexte, fauxGratuit, completerPrix, sansPrix, sansMontant, INCONNU };

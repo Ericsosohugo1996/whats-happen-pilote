@@ -123,6 +123,8 @@
     }
     if (ev.__wzPh) return;
     ev.__wzPh = 1;
+    // illustration reprise d'un lieu voisin et présentée comme « photo du lieu » : c'est une illustration
+    if (!ev.photoGeneric && /^Illustration\s*·/i.test(String(ev.photoCredit || ""))) { ev.photoGeneric = true; delete ev.photoVenue; }
     var u = ev.photo;
     if (u && typeof u === "string" && (/^(data|blob):/i.test(u) || isOwnDrawing(u))) return;
     var tourist = R.isTourist(ev), dup = ev.__wzDup; delete ev.__wzDup;

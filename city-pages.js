@@ -140,7 +140,7 @@ const CSS = [
   ".cities,.chips{display:flex;flex-wrap:wrap;gap:9px}.chips{margin:0 0 14px}.cities li,.chips li{padding:0;background:none;border:0;border-radius:0}",
   ".cities a,.chips a{display:flex;align-items:center;min-height:44px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600}.chips a.on{background:var(--ink);border-color:var(--ink);color:#fff}",
   "li.lien{position:relative}li.lien b a{color:inherit;text-decoration:none}li.lien b a::after{content:\"\";position:absolute;inset:0;border-radius:18px}li.lien:focus-within{border-color:#5B5CF0}li img{display:block;width:calc(100% + 36px);height:auto;aspect-ratio:480/252;object-fit:cover;margin:-16px -18px 14px;border-radius:17px 17px 0 0;background:var(--bg2)}",
-  "h1.ev{font-size:clamp(30px,4.6vw,48px);max-width:26ch;overflow-wrap:anywhere}.fiche{display:grid;gap:28px;margin:22px 0 0}.fiche figure{margin:0}.fiche figure img{display:block;width:100%;height:auto;border-radius:22px;background:var(--bg2)}figcaption,.src{color:var(--muted);font-size:14px}figcaption{margin-top:7px}.infos h2{font-size:19px;letter-spacing:-.02em;margin:16px 0 3px}.infos p{margin:0;overflow-wrap:anywhere}.infos .cta{margin-top:22px}.infos .src{margin-top:10px}ul.plain{display:block}ul.plain li{background:none;border:0;padding:0}",
+  "h1.ev{font-size:clamp(30px,4.6vw,48px);max-width:26ch;overflow-wrap:anywhere}.fiche{display:grid;gap:28px;margin:22px 0 0}.fiche figure{margin:0}.fiche figure img{display:block;width:100%;height:auto;border-radius:22px;background:var(--bg2)}figcaption,.src{color:var(--muted);font-size:14px}figcaption{margin-top:7px}.infos h2{font-size:19px;letter-spacing:-.02em;margin:16px 0 3px}.infos p{margin:0;overflow-wrap:anywhere}.infos .cta{margin-top:22px}.infos .src{margin-top:10px}ul.plain{display:block}ul.plain li{background:none;border:0;padding:0}ul.agenda li{padding:9px 0}ul.agenda small{display:block;margin-top:2px}",
   "@media (min-width:860px){.fiche:has(figure){grid-template-columns:1.35fr 1fr}}",
   "footer{color:var(--muted);font-size:14.5px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}footer a{color:var(--muted)}",
   "@media (max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:2px 20px;scrollbar-width:none}.chips li{flex:none}.chips::-webkit-scrollbar{display:none}}",
@@ -344,6 +344,7 @@ async function main() {
   const cities = readCities();
   const today = parisToday(), last = addDays(today, DAYS);
   const [wkA, wkB] = weekendRange(today);
+  const avant = require("./pages-finies.js").lire(path.join(OUT, "evenement"));   // pages de la nuit dernière, relues avant d'être effacées
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "s.css"), CSS + "\n");
@@ -415,19 +416,20 @@ async function main() {
   // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
   const coords = readCityCoords();
   const villes = ents.filter((x) => x.kind === "ville" && coords[x.key]);
+  const agendaHtml = (E) => ((PAGES.agenda || []).includes(SITE + "/" + OUT + "/agenda/" + E.slug + "/") ? "<a class=\"cta\" href=\"/" + OUT + "/agenda/" + E.slug + "/\">L’agenda complet de " + esc(E.name) + ", mois par mois</a>\n" : "");
   const nearbyHtml = (E) => {
     const c = coords[E.key]; if (!c) return "";
     const near = villes.filter((x) => x !== E).map((x) => ({ x, d: km(c[0], c[1], coords[x.key][0], coords[x.key][1]) }))
       .sort((a, b) => a.d - b.d || a.x.name.localeCompare(b.x.name, "fr"))
       .filter((y, i) => i < NEAR_MIN || (i < NEAR_MAX && y.d <= NEAR_KM));
-    if (near.length < NEAR_MIN) return "";
-    return "<h2>Villes proches</h2>\n<ul class=\"cities\">\n" + near.map(({ x }) => "<li><a href=\"/" + OUT + "/" + x.slug + "/\">" + esc(x.name) + "</a></li>").join("\n") + "\n</ul>\n";
+    if (near.length < NEAR_MIN) return agendaHtml(E);
+    return agendaHtml(E) + "<h2>Villes proches</h2>\n<ul class=\"cities\">\n" + near.map(({ x }) => "<li><a href=\"/" + OUT + "/" + x.slug + "/\">" + esc(x.name) + "</a></li>").join("\n") + "\n</ul>\n";
   };
   let wdCache = {};
   const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
 
   // une vraie page par sortie, pour toutes les villes ; en cas de souci, les listes ouvrent les fiches de l'application
-  try { PAGES = await sortiePages.build({ cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT }); }
+  try { PAGES = await sortiePages.build({ cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
   catch (e) { console.log("pages de sorties : non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4. écriture des pages
@@ -670,12 +672,13 @@ async function main() {
     desc: "Concerts, expositions, spectacles, marchés et sorties gratuites dans " + ents.length + " villes et communes de France, mis à jour chaque jour.",
     canonical: SITE + "/" + OUT + "/",
     body: "<h1>Sorties en France, ville par ville</h1>\n<p class=\"lead\">Choisis ta ville pour voir les sorties des prochains jours.</p>\n" +
-      (NA.urls.length ? "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Nouvel An : les soirées du 31 décembre, ville par ville</a></p>\n" : "") + lis(V) +
+      (NA.urls.length ? "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Nouvel An : les soirées du 31 décembre, ville par ville</a></p>\n" : "") +
+      ((PAGES.agenda || []).length ? "<p class=\"lead\"><a href=\"/" + OUT + "/agenda/\">L’agenda complet, mois par mois</a></p>\n" : "") + lis(V) +
       (C.length ? "<h2>Autres communes</h2>\n" + lis(C) : "")
   }));
 
   // 6. plan du site
-  const all2 = [{ u: SITE + "/", p: "1.0" }, { u: SITE + "/" + OUT + "/", p: "0.8" }].concat(NA.urls, urls);
+  const all2 = [{ u: SITE + "/", p: "1.0" }, { u: SITE + "/" + OUT + "/", p: "0.8" }].concat(NA.urls, urls, (PAGES.agenda || []).map((u) => ({ u, p: "0.5" })));
   const xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
     all2.map((x) => "  <url>\n    <loc>" + x.u + "</loc>\n    <lastmod>" + today + "</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>" + x.p + "</priority>\n  </url>").join("\n") + "\n</urlset>\n";
   fs.writeFileSync("sitemap.xml", xml);
