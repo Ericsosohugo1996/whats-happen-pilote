@@ -1,7 +1,8 @@
 // Whazup — améliorations autour de l'accueil actuel. L'accueil garde son apparence : slogan, couleurs, boutons, rien ne bouge.
 // Chacune se met en marche ou s'arrête toute seule, dans REGLAGES :
-// - recherche : la recherche et « Une idée ? » ouvrent le même écran « tu as envie de quoi ? » : envies, sorties triées par intérêt,
-//               « Réserver », et l'aide en 3 questions, les restos et les bars de « Une idée ? » (idea.js) ;
+// - recherche : un seul écran, deux entrées (demande d'Eric, 23/12/2026 : plus la même chose aux deux endroits) :
+//               · « Une idée ? » (barre du bas) : « tu as envie de quoi ? », les envies, l'aide en 3 questions, les restos et les bars (idea.js) ;
+//               · la recherche de l'accueil : on écrit un lieu, un artiste, un titre ; pas d'envies, et toutes les dates au départ ;
 // - reserver  : fiche avec « Réserver » quand la billetterie est connue, sinon un lien « Voir l'événement » ;
 // - proches   : « Ce soir » et « Aujourd'hui » commencent par les sorties proches, les plus lointaines viennent après ;
 // - visite    : (arrêtée, à décider) la visite guidée ne s'ouvre plus toute seule devant les sorties (elle reste sur ?tour=1) ;
@@ -61,7 +62,7 @@
       '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
     document.body.appendChild(ec);
     var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l", ec), titre = $("h2", ec);
-    var moment = "wz-tonight", duSoir = false, combien = 20, revenir = null, pres = false, parti = false, vu = "", minuteur = 0;
+    var moment = "wz-tonight", duSoir = false, combien = 20, revenir = null, pres = false, parti = false, cherche = false, vu = "", minuteur = 0;   // cherche : ouvert par la recherche de l'accueil
     var ouvert = function () { return !ec.classList.contains("hidden"); };
 
     // mêmes sorties et mêmes règles que la liste de l'accueil, sans rien changer à l'accueil : ses choix sont remis aussitôt
@@ -84,7 +85,7 @@
     function dessiner() {
       var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment, L = trouver(v, p);
       var nom = (MOMENTS.filter(function (m) { return m[0] === p && m[0]; })[0] || [])[1], ou = (window.__nvOu ? window.__nvOu() : "").replace(/ \(.*\)$/, "");
-      titre.textContent = (nom ? nom + (ou ? " " + ou : "") + ", tu as envie de quoi" : "Tu as envie de quoi" + (ou ? " " + ou : "")) + "\u00a0?";
+      titre.textContent = cherche ? "Tu cherches quoi" + (ou ? " " + ou : "") + "\u00a0?" : (nom ? nom + (ou ? " " + ou : "") + ", tu as envie de quoi" : "Tu as envie de quoi" + (ou ? " " + ou : "")) + "\u00a0?";
       ENVIES.forEach(function (e, i) { if (e[2] === "idee") return; var b = $('[data-envie="' + i + '"]', ec), x = choisie(e, lu); b.setAttribute("aria-pressed", String(x)); if (x) b.hidden = false; });
       $(".nr-p", ec).setAttribute("aria-pressed", String(pres));
       MOMENTS.forEach(function (m) { $('[data-moment="' + m[0] + '"]', ec).setAttribute("aria-pressed", String(m[0] === p)); });
@@ -111,14 +112,17 @@
     function passer(f) { parti = true; cacher(); f(window.__wzIdee, { "wz-tonight": "tonight", today: new Date().getHours() >= 17 ? "tonight" : "now", tomorrow: "tomorrow", "wz-weekend": "weekend" }[moment] || "now"); }
     window.__nvEcran = function () { if (parti) { parti = false; montrer(); dessiner(); } else ouvrir(); };
     function montrer() { ec.classList.remove("hidden"); document.documentElement.classList.add("nr-on"); }
-    function ouvrir() {
+    function ouvrir(depuisRecherche) {
       if (ouvert()) return;
+      cherche = depuisRecherche === true; ec.classList.toggle("nr-seul", cherche);
+      q.placeholder = cherche ? "Un lieu, un artiste, un titre…" : "Une sortie en amoureux…";
       parti = false; pres = false; revenir = null;
       champ.blur(); q.value = champ.value.trim(); var p = state.selectedPeriod || "";
       moment = MOMENTS.some(function (m) { return m[0] === p; }) ? p : ""; duSoir = false; combien = 20;
+      if (cherche) moment = "";   // un artiste cherché ne doit pas être caché parce qu'il ne joue pas aujourd'hui
       montrer(); ec.scrollTop = 0; dessiner();
-      // à l'ordinateur on écrit tout de suite ; au téléphone, pas de clavier par-dessus les envies
-      if (matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus(); else titre.focus({ preventScroll: true });
+      // la recherche et l'ordinateur : on écrit tout de suite ; « Une idée ? » au téléphone : pas de clavier par-dessus les envies
+      if (cherche || matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus(); else titre.focus({ preventScroll: true });
     }
     function cacher() { ec.classList.add("hidden"); document.documentElement.classList.remove("nr-on"); }
     function fermer() {
@@ -127,8 +131,9 @@
     }
     // la recherche de l'accueil ouvre l'écran ; elle ne s'écrit plus sur place
     champ.readOnly = true; champ.setAttribute("aria-haspopup", "dialog");
-    champ.addEventListener("click", ouvrir); champ.addEventListener("focus", function () { setTimeout(ouvrir, 0); });
-    champ.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.stopImmediatePropagation(); ouvrir(); } }, true);
+    champ.addEventListener("click", function () { ouvrir(true); q.focus(); });   // focus pendant le toucher : l'iPhone n'ouvre le clavier que là
+    champ.addEventListener("focus", function () { setTimeout(function () { ouvrir(true); }, 0); });
+    champ.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.stopImmediatePropagation(); ouvrir(true); } }, true);
 
     q.addEventListener("input", function () { clearTimeout(minuteur); minuteur = setTimeout(function () { combien = 20; dessiner(); }, 220); });
     q.addEventListener("keydown", function (e) { if (e.key !== "Enter") return;
@@ -256,6 +261,7 @@
       B + ".nr-x{flex:0 0 52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0}" + B + ".nr-x svg{width:24px;height:24px}",
       B + "#nv-rq{flex:1;min-width:0;height:52px;margin:0;padding:0 16px;border:1px solid var(--line)!important;border-radius:16px;background:var(--card)!important;color:var(--ink)!important;font:400 17px var(--txt);box-shadow:none}" + B + "#nv-rq:focus{outline:3px solid var(--pink);outline-offset:1px}" + B + "#nv-rq::placeholder{color:var(--muted);opacity:1}",
       B + ".nr h2{margin:20px 0 14px;font:800 clamp(30px,8.6vw,44px)/1.06 var(--disp)!important;letter-spacing:-.035em;color:var(--ink)!important;text-wrap:balance;outline:0}",
+      B + "#nv-rech.nr-seul :is(.nr-e,.nr-2){display:none}" + B + "#nv-rech.nr-seul .nr-m [data-moment=\"\"]{order:-1}",
       B + ".nr-e{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}",
       B + ".nr-e .id-m{min-height:74px;padding:10px 11px;border-radius:17px}" + B + ".nr-e .id-m[hidden]{display:none}" + B + ".nr-e .id-m i{font-size:21px}" + B + ".nr-e .id-m b{margin-top:7px;font-size:14.5px}",
       B + ".nr-e [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}",
