@@ -52,6 +52,30 @@ test("sorties différentes gardées", () => {
   non({ title: "Adela" }, { title: "Package VIP Adela" }); non({ title: "Exposition Signatures" }, { title: "Vernissage exposition Signatures" });
   non({ title: "One More Time @ O'Sullivans Bastille", place: "O'Sullivans Bastille" }, { title: "One More Time @ O'Sullivans Rebel Bar", place: "O'Sullivans Rebel Bar" });
 });
+test("deux robots : heure absente, chiffre ou mot en plus", () => {
+  const oui = (a, b) => assert.strictEqual(memeSortie(S(a), S(b)), true, a.title + " / " + b.title), non = (a, b) => assert.strictEqual(memeSortie(S(a), S(b)), false, a.title + " / " + b.title);
+  const T = "ticketmaster", stade = "Matmut Stadium de Gerland, 350 Av Jean Jaurès, Lyon", cirque = "Cirque d'Hiver Bouglione, 110 rue Amelot, Paris";
+  oui({ title: "Celtic Legends - 25th Anniversary" }, { title: "Celtic Legends", source: T });
+  oui({ title: "Clubism - Fakear" }, { title: "Clubism - Fakear", source: T, time: "" });
+  oui({ title: "On a aimé… le seul en scène d'Alex Lutz au Cirque d'hiver", place: cirque }, { title: "Alex Lutz", place: cirque, source: T });
+  // un seul robot, deux numéros, un atelier du marché, un seul mot commun sans heure, deux matchs : on garde tout
+  non({ title: "Celtic Legends - 25th Anniversary" }, { title: "Celtic Legends" });
+  non({ title: "La Barbichette Cabaret #43" }, { title: "La Barbichette Cabaret #44", source: T });
+  non({ title: "Marché de Noël So Nadal" }, { title: "Marché de Noël So Nadal : Ateliers", source: T, time: "" });
+  non({ title: "Forever" }, { title: "Forever", source: T, time: "" });
+  non({ title: "Lou Rugby / Racing 92", place: stade }, { title: "Lou Rugby / Newcastle Red Bulls", place: stade, source: T });
+  non({ title: "Celtic Legends", time: "15:00" }, { title: "Celtic Legends - 25th Anniversary", source: T });
+  const un = (a, b) => retirerDoublons([S(a), S(b)], { rememberOldId() {} }).items;
+  assert.deepStrictEqual(un({ title: "Panique au Ministère", photo: "p.jpg", link: "https://exemple.fr" }, { title: "Panique au Ministere 2", source: T }).map((e) => e.title), ["Panique au Ministere 2"]);
+  // le montant annoncé par la fiche retirée n'est pas perdu, « Gratuit » n'est jamais recopié
+  const px = (price) => un({ title: "Celtic Legends - 25th Anniversary", photo: "p.jpg", link: "https://exemple.fr" }, { title: "Celtic Legends", source: T, price })[0];
+  assert.strictEqual(px("Tarif : 35,00 €").price, "Tarif : 35,00 €"); assert.strictEqual(px("Tarif : 35,00 €").priceSource, T); assert.strictEqual(px("Gratuit").price, "Voir sur place");
+  const ch = retirerDoublons([S({ title: "Celtic Legends - 25th Anniversary", photo: "p.jpg", link: "https://exemple.fr" }), S({ title: "Celtic Legends", source: T })], { rememberOldId() {}, prixDe: (p) => p.title === "Celtic Legends" ? { price: "Tarif : 41,00 €", source: "openagenda" } : null }).items;
+  assert.strictEqual(ch[0].price, "Tarif : 41,00 €"); assert.strictEqual(ch[0].priceSource, "openagenda");
+  // trois fiches de la même sortie, dont une sans heure : il en reste une, avec l'heure
+  const l = retirerDoublons([S({ title: "Clubism Fakear" }), S({ title: "Clubism Fakear", source: T, time: "" }), S({ title: "Clubism Fakear", source: "shotgun" })], { rememberOldId() {} }).items;
+  assert.strictEqual(l.length, 1); assert.ok(l[0].time);
+});
 test("fusion : ancien identifiant gardé, Zénith de Paris rangé à Paris", () => {
   const ids = [], a = S({ id: "a", title: "Acid Arab", city: "bobigny", place: "Zénith Paris La Villette, 211 av Jean Jaurès, 75019 Paris", photo: "p.jpg" }), b = S({ id: "b", title: "Acid Arab - Zénith Paris", city: "paris", place: "Zénith Paris La Villette, 75019 Paris" });
   const r = retirerDoublons([a, b], { rememberOldId: (k, g) => ids.push(k.id + "<" + g.id) }).items;
