@@ -30,19 +30,21 @@
     btn.setAttribute("aria-pressed", shown ? "true" : "false");
   }
 
-  function enhance(input) {
-    if (!input || input.dataset.wzPw || !input.parentNode) return;
+  function envelopper(input) {
+    if (!input || input.dataset.wzPw || !input.parentNode) return null;
     input.dataset.wzPw = "1";
     var wrap = document.createElement("span");
     wrap.className = "wz-pw";
     input.parentNode.insertBefore(wrap, input);
     wrap.appendChild(input);
+    return { input: input, wrap: wrap };
+  }
+
+  function enhance(x) {
+    var input = x.input, wrap = x.wrap;
     // La marge du champ passe sur l'enveloppe, pour que le bouton reste centré sur le champ.
-    try {
-      var cs = getComputedStyle(input);
-      if (parseFloat(cs.marginTop)) { wrap.style.marginTop = cs.marginTop; input.style.marginTop = "0"; }
-      if (parseFloat(cs.marginBottom)) { wrap.style.marginBottom = cs.marginBottom; input.style.marginBottom = "0"; }
-    } catch (e) {}
+    if (parseFloat(x.haut)) { wrap.style.marginTop = x.haut; input.style.marginTop = "0"; }
+    if (parseFloat(x.bas)) { wrap.style.marginBottom = x.bas; input.style.marginBottom = "0"; }
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "wz-pw-btn";
@@ -66,7 +68,10 @@
 
   function scan() {
     var list = document.querySelectorAll('input[type="password"]:not([data-wz-pw])');
-    for (var i = 0; i < list.length; i++) enhance(list[i]);
+    // les marges de tous les champs sont lues en une fois, avant d'écrire : la page n'est recalculée qu'une fois
+    var l = Array.from(list).map(envelopper).filter(Boolean);
+    l.forEach(function (x) { try { var cs = getComputedStyle(x.input); x.haut = cs.marginTop; x.bas = cs.marginBottom; } catch (e) {} });
+    l.forEach(enhance);
   }
 
   function start() {

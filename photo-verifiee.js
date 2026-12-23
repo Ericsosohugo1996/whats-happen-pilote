@@ -275,9 +275,19 @@
     var old = host.querySelector(":scope > .wz-amb-tag");
     if (old) { if (old.textContent === text) return; old.remove(); }
     if (text === MENTION && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
-    if (getComputedStyle(host).position === "static") host.style.position = "relative";
     var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = text;
-    host.appendChild(t);
+    aPoser.push([host, t]);
+  }
+  // les mentions sont posées toutes ensemble : d'abord on lit les styles, ensuite on écrit
+  // (lire puis écrire image par image obligeait le téléphone à recalculer la page à chaque fois)
+  var aPoser = [];
+  function poser() {
+    var l = aPoser; aPoser = [];
+    l.map(function (x) { return getComputedStyle(x[0]).position === "static"; }).forEach(function (fixe, i) {
+      if (fixe) l[i][0].style.position = "relative";
+      var deja = l[i][0].querySelector(":scope > .wz-amb-tag"); if (deja) deja.remove();   // deux images dans le même cadre : une seule mention
+      l[i][0].appendChild(l[i][1]);
+    });
   }
   function untag(el) { var host = el.tagName === "IMG" ? el.parentElement : el; var t = host && host.querySelector(":scope > .wz-amb-tag"); if (t) t.remove(); }
   var scanT = null;
@@ -289,6 +299,7 @@
       else if (isAmb(s)) tag(el, MENTION);
       else if (el.tagName === "IMG") untag(el);
     });
+    poser();
   }
   function later() { if (!scanT) scanT = setTimeout(scan, 120); }
   function startObs() {

@@ -37,21 +37,21 @@
     h2.appendChild(em);
   }
 
-  function prepare(sec) {
-    if (sec.getAttribute("data-wz-rv")) return;
-    sec.setAttribute("data-wz-rv", "1");
-    if (!io) return;
-    var r = sec.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.92) return;   // déjà visible : on ne cache rien
-    sec.classList.add("wz-rv");
-    io.observe(sec);
+  // toutes les positions sont lues d'abord, puis les classes sont posées : la page n'est recalculée qu'une fois
+  function prepare(secs) {
+    var neuves = secs.filter(function (sec) { return !sec.getAttribute("data-wz-rv"); });
+    if (!neuves.length) return;
+    var bas = window.innerHeight * 0.92;
+    var cacher = io ? neuves.filter(function (sec) { return sec.getBoundingClientRect().top >= bas; }) : [];   // déjà visible : on ne cache rien
+    neuves.forEach(function (sec) { sec.setAttribute("data-wz-rv", "1"); });
+    cacher.forEach(function (sec) { sec.classList.add("wz-rv"); io.observe(sec); });
   }
 
   function scan() {
     var root = document.getElementById("wz-rows");
     if (!root) return;
     root.querySelectorAll(".wzr-h h2").forEach(emphasise);
-    root.querySelectorAll("section.wzr").forEach(prepare);
+    prepare(Array.from(root.querySelectorAll("section.wzr")));
   }
 
   function revealAll() {
