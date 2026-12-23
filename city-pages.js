@@ -344,6 +344,7 @@ async function main() {
   const cities = readCities();
   const today = parisToday(), last = addDays(today, DAYS);
   const [wkA, wkB] = weekendRange(today);
+  const avant = require("./pages-finies.js").lire(path.join(OUT, "evenement"));   // pages de la nuit dernière, relues avant d'être effacées
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "s.css"), CSS + "\n");
@@ -427,7 +428,7 @@ async function main() {
   const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
 
   // une vraie page par sortie, pour toutes les villes ; en cas de souci, les listes ouvrent les fiches de l'application
-  try { PAGES = await sortiePages.build({ cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT }); }
+  try { PAGES = await sortiePages.build({ cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
   catch (e) { console.log("pages de sorties : non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4. écriture des pages

@@ -1,0 +1,38 @@
+name: Contrôle du site
+
+# Chaque matin, après la mise à jour des données et des pages : ouvre whazup.fr comme un visiteur sur téléphone (voir controle-site.js).
+# Un problème = une issue GitHub (donc un e-mail), fermée toute seule quand tout remarche.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test à blanc (affiche seulement, n'ouvre ni ne ferme aucune issue)"
+        default: "true"
+  schedule:
+    - cron: "25 9 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: controle-site
+  cancel-in-progress: false
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: controle-site.js
+          sparse-checkout-cone-mode: false
+      - name: Installer le pilote de navigateur (Chrome est déjà sur la machine)
+        run: npm install --no-save --ignore-scripts playwright-core@1.56.0
+      - name: Ouvrir le site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+        run: node controle-site.js
