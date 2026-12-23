@@ -8481,9 +8481,11 @@ function matchesPeriod(ev, period){
 function baseVisibleEvents(){
   const ref = referencePoint();
   const nbTowns = (!state.userPos && window.__wzNeighbors) ? window.__wzNeighbors(state.city) : [];
-  const preFiltered = state.userPos ? allEvents() : allEvents().filter(ev => ev.city === state.city || (nbTowns.length && !ev.isPlace && !ev.isBar && nbTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 45));
+  // peu de concerts et de soirées ici : ceux des grandes villes proches (data-loader.js)
+  const caTowns = (!state.userPos && window.__wzConcertsAutour) ? window.__wzConcertsAutour(state.city) : [];
+  const preFiltered = state.userPos ? allEvents() : allEvents().filter(ev => ev.city === state.city || (nbTowns.length && !ev.isPlace && !ev.isBar && nbTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 45) || (caTowns.length && (ev.category === "Musique" || ev.category === "Soirée") && !ev.isPlace && !ev.isBar && caTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 60));
   return preFiltered
-    .map(ev => ({ ...ev, distance: haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) }))
+    .map(ev => ({ ...ev, distance: haversineKm(ref.lat, ref.lng, ev.lat, ev.lng), wzVoisine: caTowns.length > 0 && nbTowns.indexOf(ev.city) < 0 && caTowns.indexOf(ev.city) >= 0 }))
     .filter(ev => state.userPos ? ev.distance <= state.radiusKm : true)
     .filter(ev => state.selectedCategories.size === 0 || state.selectedCategories.has(ev.category))
     .filter(ev => !state.selectedArrondissement || ev.arrondissement === state.selectedArrondissement);
