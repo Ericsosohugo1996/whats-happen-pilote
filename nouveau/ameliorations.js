@@ -1,6 +1,7 @@
 // Whazup — améliorations autour de l'accueil actuel. L'accueil garde son apparence : slogan, couleurs, boutons, rien ne bouge.
 // Chacune se met en marche ou s'arrête toute seule, dans REGLAGES :
-// - recherche : toucher la recherche ouvre un écran « tu as envie de quoi ? » : six envies, sorties triées par intérêt, « Réserver » ;
+// - recherche : la recherche et « Une idée ? » ouvrent le même écran « tu as envie de quoi ? » : envies, sorties triées par intérêt,
+//               « Réserver », et l'aide en 3 questions, les restos et les bars de « Une idée ? » (idea.js) ;
 // - reserver  : fiche avec « Réserver » quand la billetterie est connue, sinon un lien « Voir l'événement » ;
 // - proches   : « Ce soir » et « Aujourd'hui » commencent par les sorties proches, les plus lointaines viennent après ;
 // - visite    : la visite guidée ne s'ouvre plus toute seule devant les sorties (elle reste sur ?tour=1) ;
@@ -34,25 +35,33 @@
 
   // ---------- l'écran de recherche ----------
   function recherche() {
-    // mot écrit dans la recherche, étiquette comprise par recherche.js, dessin, et ce qu'il faut effacer pour l'enlever
+    // nom, mot écrit dans la recherche, étiquettes comprises par recherche.js, dessin, couleur (celles de « Une idée ? »), ce qu'il faut effacer pour l'enlever
     var ENVIES = [
-      ["En amoureux", "En amoureux", '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>', /(en |entre )?(amoureux|couple)|romantiques?/gi],
-      ["Entre amis", "Entre amis", '<path d="M16 21a6 6 0 0 0-12 0"/><circle cx="10" cy="8" r="4"/><path d="M22 20a5 5 0 0 0-5-5"/><path d="M16 4a4 4 0 0 1 0 8"/>', /(entre|avec (mes|des|les)) (amis?|potes?|copains|copines)/gi],
-      ["En famille", "Avec les enfants", '<circle cx="8" cy="6" r="3"/><circle cx="17.5" cy="11" r="2"/><path d="M3 20v-4c0-3 2-5 5-5s5 2 5 5v4M14.5 20v-2c0-2 1-3 3-3s3 1 3 3v2"/>', /avec (les|des|mes) enfants|en famille|enfants?|familles?/gi],
-      ["Rire", "Humour", '<circle cx="12" cy="12" r="9"/><path d="M7.5 13h9a4.5 4.5 0 0 1-9 0ZM9 9h.01M15 9h.01"/>', /stand ?-?up|humour|humoristes?|comedy ?club|rire|rigoler/gi],
-      ["Danser", "Soirées", '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', /soir[ée]es?|clubbing|danser|en bo[iî]te/gi],
-      ["Gratuit", "", '<path d="M3 8h18v2.5a1.8 1.8 0 0 0 0 3.5v3H3v-3a1.8 1.8 0 0 0 0-3.5Z"/><path d="M14 8v9"/>', /gratuite?s?|gratos/gi]
-    ];
+      ["En amoureux", "En amoureux", ["En amoureux"], "💞", "verre", /(en |entre )?(amoureux|couple)|romantiques?/gi],
+      ["Entre amis", "Entre amis", ["Entre amis"], "🎉", "bouger", /(entre|avec (mes|des|les)) (amis?|potes?|copains|copines)/gi],
+      ["En famille", "En famille", ["Avec les enfants"], "👨‍👩‍👧", "flaner", /avec (les|des|mes) enfants|en famille|enfants?|familles?/gi],
+      ["Rire", "Rire", ["Humour"], "😂", "table", /stand ?-?up|humour|humoristes?|comedy ?club|rire|rigoler/gi],
+      ["Danser", "Danser", ["Soirées"], "🪩", "rire", /soir[ée]es?|clubbing|danser|en bo[iî]te/gi],
+      ["Gratuit", "Gratuit", null, "🎁", "voir", /gratuite?s?|gratos/gi],
+      ["Un concert", "Concert", ["Concerts"], "🎶", "vibrer", /concerts?|musiques?|\blive\b/gi],
+      ["Un spectacle", "Spectacle", ["Spectacles"], "🎭", "rire", /spectacles?/gi],
+      ["Une expo", "Expo", ["Expos"], "🖼️", "voir", /expo(sition)?s?/gi],
+      ["Flâner", "Marché brocante", ["Marchés", "Brocantes"], "🧺", "flaner", /march[ée]s?|brocantes?|vides?[ -]greniers?|puces/gi],
+      ["Du sport", "Sport", ["Sport"], "⚽", "bouger", /sports?|matchs?/gi],
+      // réponses de « Une idée ? » : des adresses et des rencontres, pas des sorties datées
+      ["Bien manger", "table", "idee", "🍽️", "table"], ["Boire un verre", "verre", "idee", "🍸", "verre"], ["Rencontrer", "monde", "idee", "🤝", "monde"]
+    ], VISIBLES = 6;
     var MOMENTS = [["wz-tonight", "Ce soir"], ["today", "Aujourd’hui"], ["tomorrow", "Demain"], ["wz-weekend", "Ce week-end"], ["", "Toutes les dates"]];
     var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
     var ec = document.createElement("div"); ec.id = "nv-rech"; ec.className = "hidden"; ec.setAttribute("role", "dialog"); ec.setAttribute("aria-modal", "true"); ec.setAttribute("aria-label", "Rechercher une sortie");
     ec.innerHTML = '<div class="nr"><div class="nr-h"><button type="button" class="nr-x" aria-label="Retour">' + svg('<path d="m15 5-7 7 7 7"/>') + '</button><input id="nv-rq" type="search" aria-label="Décris ton envie" placeholder="Une sortie en amoureux…" autocomplete="off" enterkeyhint="search"></div>' +
-      '<h2 tabindex="-1"></h2><div class="nr-e" role="group" aria-label="Choisir une envie">' + ENVIES.map(function (e, i) { return '<button type="button" data-envie="' + i + '" aria-pressed="false">' + svg(e[2]) + e[0] + "</button>"; }).join("") + "</div>" +
+      '<h2 tabindex="-1"></h2><div class="nr-e" role="group" aria-label="Choisir une envie">' + ENVIES.map(function (e, i) { return '<button type="button" class="id-m id-' + e[4] + '" data-envie="' + i + '"' + (e[2] === "idee" ? "" : ' aria-pressed="false"') + (i < VISIBLES ? "" : " hidden") + '><i aria-hidden="true">' + e[3] + "</i><b>" + e[0] + "</b></button>"; }).join("") + "</div>" +
+      '<div class="nr-2"><button type="button" data-envies aria-expanded="false">Plus d’envies</button><button type="button" class="nr-g" data-guide>Aide-moi à choisir</button></div>' +
       '<div class="nr-m" role="group" aria-label="Choisir un moment">' + MOMENTS.map(function (m) { return '<button type="button" data-moment="' + m[0] + '" aria-pressed="false">' + m[1] + "</button>"; }).join("") + "</div>" +
-      '<div class="nr-d"><span aria-live="polite"></span><i></i></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
+      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
     document.body.appendChild(ec);
     var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l", ec), titre = $("h2", ec);
-    var moment = "wz-tonight", duSoir = false, combien = 20, revenir = null, vu = "", minuteur = 0;
+    var moment = "wz-tonight", duSoir = false, combien = 20, revenir = null, pres = false, parti = false, vu = "", minuteur = 0;
     var ouvert = function () { return !ec.classList.contains("hidden"); };
 
     // mêmes sorties et mêmes règles que la liste de l'accueil, sans rien changer à l'accueil : ses choix sont remis aussitôt
@@ -63,9 +72,9 @@
         L = baseVisibleEvents().filter(function (e) { return !e.isPlace && !e.isBar && e.date && matchesPeriod(e, p || null); });
         if (window.__wzReorder) L = window.__wzReorder(L);
       } finally { __searchQuery = g[0]; s.selectedPeriod = g[1]; s.selectedCategories = g[2]; s.selectedArrondissement = g[3]; }   // eslint-disable-line no-global-assign
-      return L.filter(function (e) { return e.date >= window.__wzIsoDay(0); });
+      return L.filter(function (e) { return e.date >= window.__wzIsoDay(0) && (!pres || e.distance <= 2); });
     }
-    function choisie(e, lu) { return e[1] ? lu.types.some(function (T) { return T[1] === e[1]; }) : lu.gratuit; }
+    function choisie(e, lu) { return e[2] === "idee" ? false : e[2] ? e[2].every(function (x) { return lu.types.some(function (T) { return T[1] === x; }); }) : lu.gratuit; }
     function sorties(n) { return n.toLocaleString("fr-FR") + " sortie" + (n > 1 ? "s" : ""); }
     function prix(e) { var t = ""; try { t = eventPriceType(e) === "free" ? "Gratuit" : /\d.*€/.test(e.price || "") ? e.price : ""; } catch (x) {} return t; }
     function carte(e, i) {
@@ -76,11 +85,12 @@
       var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment, L = trouver(v, p);
       var nom = (MOMENTS.filter(function (m) { return m[0] === p && m[0]; })[0] || [])[1], ou = (window.__nvOu ? window.__nvOu() : "").replace(/ \(.*\)$/, "");
       titre.textContent = (nom ? nom + (ou ? " " + ou : "") + ", tu as envie de quoi" : "Tu as envie de quoi" + (ou ? " " + ou : "")) + "\u00a0?";
-      ENVIES.forEach(function (e, i) { $('[data-envie="' + i + '"]', ec).setAttribute("aria-pressed", String(choisie(e, lu))); });
+      ENVIES.forEach(function (e, i) { if (e[2] === "idee") return; var b = $('[data-envie="' + i + '"]', ec), x = choisie(e, lu); b.setAttribute("aria-pressed", String(x)); if (x) b.hidden = false; });
+      $(".nr-p", ec).setAttribute("aria-pressed", String(pres));
       MOMENTS.forEach(function (m) { $('[data-moment="' + m[0] + '"]', ec).setAttribute("aria-pressed", String(m[0] === p)); });
       var dite = v ? R.dire(lu) : "", charge = !!window.__wzDataLoading, h = "";
       if (lu.ville) h = '<button type="button" data-ville="' + esc(lu.ville.cle) + '">Chercher à ' + esc(lu.ville.nom) + "</button>";
-      else if (!L.length && !charge) { var n = p ? trouver(v, "").length : 0; h = n ? '<button type="button" data-moment="">Voir ' + sorties(n) + " à d’autres dates</button>" : v ? '<button type="button" data-vider>Tout voir</button>' : ""; }
+      else if (!L.length && !charge) { var n = p ? trouver(v, "").length : 0; h = n ? '<button type="button" data-moment="">Voir ' + sorties(n) + " à d’autres dates</button>" : v || pres ? '<button type="button" data-vider>Tout voir</button>' : ""; }
       dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
       var haut = window.WzSelection && window.__nvMini ? window.WzSelection.choisir(L, p, 8) : [], pris = {}; haut.forEach(function (e) { pris[e.id] = 1; });
@@ -97,11 +107,16 @@
       }).join("") + (reste.length > combien ? '<button type="button" class="nr-b" data-plus>Voir plus de sorties</button>' : "") + (L.length ? '<button type="button" class="nr-b" data-liste>Voir ces sorties sur la carte</button>' : "");
     }
 
+    // « Une idée ? » prend la suite (3 questions, adresses) ; son bouton retour ramène ici, comme on l'avait laissé
+    function passer(f) { parti = true; cacher(); f(window.__wzIdee, { "wz-tonight": "tonight", today: new Date().getHours() >= 17 ? "tonight" : "now", tomorrow: "tomorrow", "wz-weekend": "weekend" }[moment] || "now"); }
+    window.__nvEcran = function () { if (parti) { parti = false; montrer(); dessiner(); } else ouvrir(); };
+    function montrer() { ec.classList.remove("hidden"); document.documentElement.classList.add("nr-on"); }
     function ouvrir() {
       if (ouvert()) return;
+      parti = false; pres = false; revenir = null;
       champ.blur(); q.value = champ.value.trim(); var p = state.selectedPeriod || "";
       moment = MOMENTS.some(function (m) { return m[0] === p; }) ? p : ""; duSoir = false; combien = 20;
-      ec.classList.remove("hidden"); ec.scrollTop = 0; document.documentElement.classList.add("nr-on"); dessiner();
+      montrer(); ec.scrollTop = 0; dessiner();
       // à l'ordinateur on écrit tout de suite ; au téléphone, pas de clavier par-dessus les envies
       if (matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus(); else titre.focus({ preventScroll: true });
     }
@@ -116,7 +131,11 @@
     champ.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.stopImmediatePropagation(); ouvrir(); } }, true);
 
     q.addEventListener("input", function () { clearTimeout(minuteur); minuteur = setTimeout(function () { combien = 20; dessiner(); }, 220); });
-    q.addEventListener("keydown", function (e) { if (e.key === "Enter") q.blur(); });
+    q.addEventListener("keydown", function (e) { if (e.key !== "Enter") return;
+      q.blur(); var v = q.value.trim(), I = window.__wzIdee, w = moment === "tomorrow" ? "tomorrow" : moment === "wz-weekend" ? "weekend" : "tonight";
+      // « je m'ennuie », « je ne sais pas quoi faire » : l'aide en 3 questions plutôt qu'une réponse à côté
+      if (v && I && I.phrase && !ENVIES.some(function (x) { return choisie(x, R.lire(v)); }) && I.phrase(v, w)) { q.value = ""; parti = true; cacher(); }
+    });
     ec.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.stopPropagation(); return fermer(); }
       if (e.key !== "Tab") return;
@@ -133,7 +152,10 @@
       if ("liste" in d) return surAccueil();
       if (d.ville) return changerVille(d.ville);
       combien = 20;
-      if ("vider" in d) { q.value = ""; moment = ""; }
+      if ("vider" in d) { q.value = ""; moment = ""; pres = false; }
+      if ("pres" in d) pres = !pres;
+      if ("guide" in d) return passer(function (I, w) { I.guide(w); });
+      if ("envies" in d) { var plus = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(plus)); b.textContent = plus ? "Moins d’envies" : "Plus d’envies"; ENVIES.forEach(function (e, i) { if (i >= VISIBLES) $('[data-envie="' + i + '"]', ec).hidden = !plus; }); }
       if ("moment" in d) {
         moment = d.moment; duSoir = false;
         // un moment écrit dans la phrase (« demain ») laisse la place à celui qu'on touche
@@ -141,10 +163,11 @@
         if (q.value.trim() && R.lire(q.value.trim()).p) q.value = "";
       }
       if (d.envie) {
-        var e = ENVIES[+d.envie], v = q.value.trim(), deja = v && choisie(e, R.lire(v));
+        var e = ENVIES[+d.envie]; if (e[2] === "idee") return passer(function (I, w) { I.envie(e[1], w); });
+        var v = q.value.trim(), deja = v && choisie(e, R.lire(v));
         // les sorties pour enfants sont surtout l'après-midi : « Ce soir » devient « Aujourd'hui », et revient si on enlève l'envie
         if (e[0] === "En famille") { if (!deja && moment === "wz-tonight") { moment = "today"; duSoir = true; } else if (deja && duSoir) { moment = "wz-tonight"; duSoir = false; } }
-        v = (deja ? v.replace(e[3], " ") : v + " " + (v ? e[0].toLowerCase() : e[0])).replace(/\s+/g, " ").trim();
+        v = (deja ? v.replace(e[5], " ") : v + " " + (v ? e[1].toLowerCase() : e[1])).replace(/\s+/g, " ").trim();
         q.value = v.charAt(0).toUpperCase() + v.slice(1);
       }
       dessiner();
@@ -164,7 +187,7 @@
     var vue = showView;
     showView = function (nom) {   // eslint-disable-line no-global-assign
       var r = vue.apply(this, arguments);
-      if (nom !== "detail" && revenir) { var p = revenir; revenir = null; if (nom === "discover") { ec.classList.remove("hidden"); document.documentElement.classList.add("nr-on"); ec.scrollTop = p.y; cartes.scrollLeft = p.x; } }
+      if (nom !== "detail" && revenir) { var p = revenir; revenir = null; if (nom === "discover") { montrer(); ec.scrollTop = p.y; cartes.scrollLeft = p.x; } }
       return r;
     };
     // les sorties arrivent en plusieurs fois : l'écran se complète tout seul
@@ -234,11 +257,12 @@
       B + "#nv-rq{flex:1;min-width:0;height:52px;margin:0;padding:0 16px;border:1px solid var(--line)!important;border-radius:16px;background:var(--card)!important;color:var(--ink)!important;font:400 17px var(--txt);box-shadow:none}" + B + "#nv-rq:focus{outline:3px solid var(--pink);outline-offset:1px}" + B + "#nv-rq::placeholder{color:var(--muted);opacity:1}",
       B + ".nr h2{margin:20px 0 14px;font:800 clamp(30px,8.6vw,44px)/1.06 var(--disp)!important;letter-spacing:-.035em;color:var(--ink)!important;text-wrap:balance;outline:0}",
       B + ".nr-e{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}",
-      B + ".nr-e button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:6px 2px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.2}",
-      B + ".nr-e svg{width:22px;height:22px;color:var(--coralk)}" + B + ".nr-e [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}" + B + ".nr-e [aria-pressed=true] svg{color:inherit}",
+      B + ".nr-e .id-m{min-height:74px;padding:10px 11px;border-radius:17px}" + B + ".nr-e .id-m[hidden]{display:none}" + B + ".nr-e .id-m i{font-size:21px}" + B + ".nr-e .id-m b{margin-top:7px;font-size:14.5px}",
+      B + ".nr-e [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}",
+      B + ".nr-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}" + B + ".nr-2 button{min-height:46px;padding:0 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:14.5px;font-weight:600}" + B + ".nr-2 .nr-g{border:0;background:linear-gradient(120deg,rgba(255,107,87,.24),rgba(91,92,240,.24)) var(--card)}",
       B + ".nr-m{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:16px -16px 0;padding:0 16px;border-bottom:1px solid var(--line)}" + B + ".nr-m::-webkit-scrollbar{display:none}",
       B + ".nr-m button{flex:none;min-height:46px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-size:15.5px;font-weight:600}" + B + ".nr-m [aria-pressed=true]{color:var(--ink);border-color:var(--coral)}",
-      B + ".nr-d{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px;color:var(--muted);font-size:15px}" + B + ".nr-d button{min-height:44px;padding:0 16px;border:0;border-radius:13px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600}",
+      B + ".nr-d{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px;color:var(--muted);font-size:15px}" + B + ".nr-d i{flex:0 0 100%;font-style:normal}" + B + ".nr-d i:empty{display:none}" + B + ".nr-d .nr-p{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}" + B + ".nr-d .nr-p[aria-pressed=true]{background:var(--ink);color:var(--bg)}" + B + ".nr-d i button{min-height:44px;padding:0 16px;border:0;border-radius:13px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600}",
       B + ".nr .nv-mqr{margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px}",
       B + ".nv-cd{flex:none;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}" + B + ".nv-cd[hidden]{display:none}",
       B + ".nr .nv-min{width:min(74vw,300px)!important;flex-basis:auto!important;height:320px!important}" + B + ".nr .nv-min .title{font-size:21px!important}",
