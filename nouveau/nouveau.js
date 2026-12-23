@@ -72,6 +72,7 @@
     '<div class="nv-chips" role="group" aria-label="Catégories"></div>' +
     '<div class="nv-meta"><span aria-live="polite"></span><button type="button" class="nv-btn" data-nv="reset">Tout réinitialiser</button></div><p class="nv-autour" hidden></p><div class="nv-rien" hidden></div>');
   var more = el("button", "nv-more", ""); more.type = "button"; more.hidden = true;
+  var suiv = el("button", "nv-suiv", ""); suiv.type = "button"; suiv.hidden = true;   // liste du jour courte : vers toutes les sorties à venir
   var marq = el("section", "nv-marq", '<div class="nv-track"></div>'); marq.hidden = true; marq.setAttribute("aria-label", "Sorties en images");
   var season = el("section", "nv-season", '<div class="nv-kick">En ce moment</div><h2>Noël et Nouvel An</h2><div class="nv-two"><button type="button" class="nv-sea nv-nl" data-nv="noel" hidden></button><button type="button" class="nv-sea nv-ny" data-nv="nye" hidden></button></div>'); season.hidden = true;
   var town = el("div", "nv-town", '<div class="nv-kick">Sur place</div><h2></h2>');
@@ -85,7 +86,7 @@
     '<div><b>Participer</b><button type="button" data-nv="create">Créer un événement</button><button type="button" data-nv="suggest">Suggérer un événement</button><button type="button" data-nv="friends">Mes amis</button></div>' +
     '<div><b>Whazup</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>');
   var aurora = el("div", "nv-aurora", "<i></i><i></i><i></i>"); aurora.setAttribute("aria-hidden", "true");
-  [aurora, hero, quick, xhead, more, marq, season, town, villes, news, foot].forEach(function (e) { host.appendChild(e); });
+  [aurora, hero, quick, xhead, more, suiv, marq, season, town, villes, news, foot].forEach(function (e) { host.appendChild(e); });
   $("kbd", hero).textContent = /Mac/.test(navigator.platform || "") ? "⌘ K" : "Ctrl K";
 
   // ---------- état lu dans le moteur ----------
@@ -140,6 +141,22 @@
     if (box.hidden === on) box.hidden = !on;
     document.body.classList.toggle("nv-vide", on);
   }
+  // 0 à 5 sorties pour le moment choisi, alors que d'autres arrivent : un bouton sous la liste mène à toutes les sorties à venir,
+  // dans la même rubrique. Pour annuler : ne plus appeler voirSuite() dans sync().
+  var avenir = { k: "", n: 0 };
+  function voirSuite(p, act, nb, q) {
+    var s = S(), F = window.__wzF || {}, fin = act.length && (F.when || F.kind || F.free), on = !!(p && nb <= 5 && act.length < 2 && !q && !fin && !window.__wzDataLoading);
+    if (on) {
+      var k = [s.city, !!s.userPos, s.radiusKm, act, arrivees()].join("|");
+      if (avenir.k !== k) avenir = { k: k, n: countPeriod(null) };
+      on = avenir.n > nb && avenir.n > 1;
+      if (on) setText(suiv, "Voir les " + avenir.n.toLocaleString("fr-FR") + (/^Soir/.test(act[0] || "") ? " soirées" : " sorties" + (act.length ? " « " + act[0] + " »" : "")) + " à venir");
+    }
+    if (suiv.hidden === on) suiv.hidden = !on;
+  }
+  suiv.addEventListener("click", function () {
+    S().selectedPeriod = null; renderDiscover(); setTimeout(function () { sync(); scrollToEl(xhead); }, 60);
+  });
   xhead.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-suite]"); if (!b) return;
     S().selectedPeriod = b.getAttribute("data-suite"); renderDiscover();
@@ -196,6 +213,7 @@
 
     // rien pour ce moment : on le dit, et on propose la prochaine date où il y a quelque chose
     rienDuTout(!nb && p && !q && !window.__wzDataLoading, p, act);
+    voirSuite(p, act, nb, q);
 
     // liste : d'abord une sélection courte, puis tout
     var sig = [p, s.city, !!s.userPos, act, q].join("|");
