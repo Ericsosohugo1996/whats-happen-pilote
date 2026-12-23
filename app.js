@@ -426,6 +426,10 @@ function renderAccountState(user){
     if (modBtn) modBtn.classList.toggle("hidden", user.email !== "ericbrunebarbe@gmail.com");
     // administrateur : nombre de demandes en attente, sur le bouton « Modération »
     if (modBtn && user.email === "ericbrunebarbe@gmail.com") db.collection("communityEvents").where("status", "==", "pending").get().then(s => { modBtn.textContent = "🛡️ Modération" + (s.size ? " (" + s.size + ")" : ""); }).catch(() => {});
+    // raccourci « Mes validations » (administrateur seulement) : ouvre la Modération directement sur ce qui a été validé
+    let mv = document.getElementById("btn-mes-validations");
+    if (modBtn && !mv){ mv = document.createElement("button"); mv.type = "button"; mv.id = "btn-mes-validations"; mv.className = modBtn.className; mv.style.cssText = "margin-bottom:8px;"; mv.textContent = "✅ Mes validations"; modBtn.after(mv); mv.onclick = () => window.__wzMesValidations && window.__wzMesValidations(); }
+    if (mv) mv.classList.toggle("hidden", user.email !== "ericbrunebarbe@gmail.com");
     renderProfileStats();
    } else {
     loggedOut.classList.remove("hidden");
@@ -9817,11 +9821,57 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ce que l'administrateur a déjà validé : revoir, ouvrir la fiche, retirer du site (statut "rejected", rien n'est effacé) ou remettre.
+  function renderValidated(){
+    let box = document.getElementById("moderation-valides");
+    if (!box){ box = document.createElement("div"); box.id = "moderation-valides"; box.style.cssText = "margin-top:18px; font-size:13px;"; moderationListEl.parentNode.insertBefore(box, moderationListEl.nextSibling); box.onclick = validatedClick; }
+    const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    return db.collection("communityEvents").where("status", "==", "approved").get().then(snap => {
+      state.communityEvents = snap.docs.map(d => d.data());   // le site se met à jour tout de suite, sans recharger
+      renderDiscover();
+      const today = parisIsoDate(0), l = snap.docs.map(d => ({ id: d.id, ev: d.data() })).sort((a, b) => (b.ev.createdAt || 0) - (a.ev.createdAt || 0));
+      const lieu = (x) => x.id.startsWith("community-lieu-"), passe = (x) => !lieu(x) && !(x.ev.repeatDay >= 0) && !/🔁 Chaque /.test(x.ev.description || "") && x.ev.date && x.ev.date < today;
+      const bouton = (x, quoi, texte) => '<button type="button" class="btn-outline" data-' + quoi + '="' + h(x.id) + '" style="flex:1; padding:8px; min-height:44px;">' + texte + "</button>";
+      const ligne = (x, etat, boutons) => {
+        const rep = /🔁 (Chaque [a-zé]+)/.exec(x.ev.description || ""), jour = rep ? rep[1] : x.ev.date ? x.ev.date.split("-").reverse().join("/") : "";
+        return '<div style="border-top:1px solid #e0e0e0; padding:10px 0;"><div style="font-size:12px; font-weight:700; color:' + (etat === "En ligne" ? "#0B7A4B" : "#5b6075") + ';">' + (etat === "En ligne" ? "● " : "○ ") + etat + '</div><b style="font-size:14px;">' + (lieu(x) ? (x.id.startsWith("community-lieu-bar-") ? "🍸 " : "🏛️ ") : "📅 ") + h(x.ev.title) + "</b>" +
+          '<div style="color:#5b6075; margin:3px 0;">' + (lieu(x) ? "Fiche permanente" : h(jour + " " + (x.ev.time || ""))) + " · " + h(x.ev.place || x.ev.city) + "</div>" +
+          (boutons ? '<div style="display:flex; gap:8px; margin-top:8px;">' + boutons + "</div>" : "") + "</div>";
+      };
+      const enLigne = l.filter(x => !passe(x)), finis = l.filter(passe);
+      box.innerHTML = '<h2 style="margin:0 0 6px;">Mes validations (' + l.length + ")</h2>" +
+        '<p style="color:#5b6075; margin:0 0 8px;">' + (l.length ? enLigne.length + " en ligne · " + finis.length + (finis.length > 1 ? " terminées" : " terminée") : "Aucune fiche validée pour le moment.") + "</p>" +
+        enLigne.map(x => ligne(x, "En ligne", bouton(x, "voir", "Voir la fiche") + bouton(x, "retirer", "Retirer du site"))).join("") +
+        finis.map(x => ligne(x, "Terminé : la date est passée", "")).join("") + '<div id="moderation-refuses"></div>';
+      // ce qui a été rejeté ou retiré : repliés, avec « Remettre » (un refus de lecture ne gêne pas le reste)
+      return db.collection("communityEvents").where("status", "==", "rejected").get().then(r => {
+        const z = document.getElementById("moderation-refuses"), k = r.docs.map(d => ({ id: d.id, ev: d.data() })).sort((a, b) => (b.ev.createdAt || 0) - (a.ev.createdAt || 0));
+        if (z && k.length) z.innerHTML = '<details style="margin-top:10px;"><summary style="cursor:pointer; padding:12px 0; font-weight:700;">Rejetés ou retirés (' + k.length + ")</summary>" + k.map(x => ligne(x, "Pas sur le site", passe(x) ? "" : bouton(x, "remettre", "Mettre sur le site"))).join("") + "</details>";
+      }).catch(() => {});
+    }).catch(err => { box.innerHTML = '<p style="color:#c0392b;">Mes validations : erreur de chargement (' + h(err.message) + ")</p>"; });
+  }
+  function validatedClick(e){
+    const b = e.target.closest("button"); if (!b) return;
+    const statut = (id, s, ok) => { b.disabled = true; db.collection("communityEvents").doc(id).update({ status: s }).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
+    if (b.dataset.voir){
+      const f = allEvents().find(x => x.id === b.dataset.voir || String(x.id).startsWith(b.dataset.voir + "~"));   // « ~ » : soirée de bar qui revient chaque semaine
+      if (!f){ b.textContent = "Fiche introuvable"; return; }
+      moderationModal.classList.add("hidden"); openDetail(f.id); window.scrollTo(0, 0);
+    } else if (b.dataset.retirer){
+      if (!b.dataset.sur){ b.dataset.sur = "1"; b.textContent = "Sûr ? Touche encore"; setTimeout(() => { if (b.isConnected && !b.disabled){ delete b.dataset.sur; b.textContent = "Retirer du site"; } }, 5000); return; }
+      const id = b.dataset.retirer;
+      statut(id, "rejected", () => {
+        state.communityEvents = state.communityEvents.filter(x => x.id !== id); renderDiscover();
+        b.parentNode.innerHTML = '<span style="flex:1; align-self:center;">✓ Retiré du site</span><button type="button" class="btn-outline" data-remettre="' + b.dataset.retirer.replace(/[^\w-]/g, "") + '" style="flex:1; padding:8px; min-height:44px;">Remettre</button>';
+      });
+    } else if (b.dataset.remettre) statut(b.dataset.remettre, "approved", renderValidated);
+  }
+
   // demandes envoyées par les anciens formulaires (« Proposez-le », « Votre ville n'est pas là ? ») : elles n'étaient affichées nulle part.
   // Lecture seule. Si la base refuse la lecture, on le dit au lieu de laisser croire qu'il n'y a rien.
   function renderOldRequests(){
     let box = document.getElementById("moderation-anciennes");
-    if (!box){ box = document.createElement("div"); box.id = "moderation-anciennes"; moderationListEl.parentNode.insertBefore(box, moderationListEl.nextSibling); }
+    if (!box){ box = document.createElement("div"); box.id = "moderation-anciennes"; moderationListEl.parentNode.insertBefore(box, (document.getElementById("moderation-valides") || moderationListEl).nextSibling); }
     box.innerHTML = "";
     const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
     [["place_requests", "Anciennes demandes de lieux"], ["city_requests", "Villes demandées"]].forEach(([nom, titre]) => {
@@ -9841,9 +9891,17 @@ document.addEventListener("DOMContentLoaded", () => {
       accountModal.classList.add("hidden");
       moderationModal.classList.remove("hidden");
       renderModerationList();
+      renderValidated();
       renderOldRequests();
     };
   }
+  window.__wzMesValidations = () => {
+    accountModal.classList.add("hidden");
+    moderationModal.classList.remove("hidden");
+    renderModerationList();
+    renderOldRequests();
+    renderValidated().then(() => { const v = document.getElementById("moderation-valides"); if (v) v.scrollIntoView({ block: "start" }); });
+  };
   document.getElementById("btn-moderation-close").onclick = () => moderationModal.classList.add("hidden");
   moderationModal.onclick = (e) => {
     if (e.target.id === "moderation-modal") moderationModal.classList.add("hidden");
@@ -9852,7 +9910,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const approveId = e.target.dataset.approve;
     const rejectId = e.target.dataset.reject;
     if (approveId) {
-      db.collection("communityEvents").doc(approveId).update({ status: "approved" }).then(renderModerationList);
+      db.collection("communityEvents").doc(approveId).update({ status: "approved" }).then(() => { renderModerationList(); renderValidated(); });
     } else if (rejectId) {
       db.collection("communityEvents").doc(rejectId).update({ status: "rejected" }).then(renderModerationList);
     }
