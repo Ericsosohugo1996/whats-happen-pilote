@@ -8,7 +8,7 @@ const LIST = process.argv[2] || "changed.txt";
 (async () => {
   let files = [];
   try { files = fs.readFileSync(LIST, "utf8").split("\n").map((s) => s.trim()).filter(Boolean); } catch (e) {}
-  const urls = [...new Set(files.filter((f) => /^sorties\/.*index\.html$/.test(f)).map((f) => "https://" + HOST + "/" + f.replace(/index\.html$/, "")))];
+  const urls = [...new Set(files.filter((f) => /^sorties\/(.*index|evenement\/[\w-]+)\.html$/.test(f)).map((f) => "https://" + HOST + "/" + f.replace(/(index)?\.html$/, "")))];
   if (!urls.length) { console.log("IndexNow : aucune page nouvelle ou modifiée"); return; }
   urls.unshift("https://" + HOST + "/");
   for (let i = 0; i < urls.length; i += 10000) {

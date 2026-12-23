@@ -101,7 +101,7 @@
     var p = String(ev.date).split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
     var s = d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }).replace(/\.$/, "");
     var t = timeOf(ev);
-    return "<b>" + esc(s) + "</b>" + (t ? " · " + esc(t) : "");
+    return "<b>" + esc(s) + "</b>" + (t ? " · " + esc(t) : !ev.time && window.WZ_HEURE_INCONNUE ? " · " + esc(window.WZ_HEURE_INCONNUE) : "");
   }
   function cardHTML(ev) {
     var place = ""; String(ev.place || "").split(",").some(function (p) { p = p.trim(); if (/[A-Za-zÀ-ÿ]{3,}/.test(p) && !/^\d+\s*(bis|ter)?\s+(rue|avenue|av|bd|boulevard|place|chemin|route|impasse|allée)\b/i.test(p)) { place = p; return true; } return false; });

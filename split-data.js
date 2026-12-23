@@ -17,7 +17,7 @@ const SOURCES = [
   { kind: "events", file: "datatourisme-events.json" },
 ];
 const OUT = "data";
-const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {} };
+const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {} };
 
 function safe(key) {
   return String(key || "autre").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
@@ -154,10 +154,39 @@ function rememberOldId(keep, gone) {
 }
 // une source ajoute une fiche déjà présente (même ville, même titre, même jour) : elle est ignorée. Si elle était déjà
 // publiée (un favori peut pointer vers elle), son identifiant va dans « anciensIds » de la fiche présente.
-function keepSkippedId(items, e, keyOf, k) {
-  if (!e || !(PUBLISHED_IDS.has(String(e.id)) || (Array.isArray(e.anciensIds) && e.anciensIds.some((x) => PUBLISHED_IDS.has(x))))) return;
-  const t = items.find((x) => x !== e && keyOf(x) === k);
-  if (t) rememberOldId(t, e);
+const REP = require("./representations.js"); // spectacles joués plusieurs jours : ne jamais perdre une date
+// ajoute les fiches d'une source, sauf celles déjà là : même ville, même titre, même jour (et pas dans une AUTRE salle, voir ailleurs).
+// Avant, l'endroit n'était pas regardé : un festival dans trois salles, ou un atelier dans cinq bibliothèques le même jour,
+// n'était montré qu'une fois (oubli trouvé le 22/12/2026).
+// En double sur un seul jour : les autres jours de la fiche sont gardés (representations.js).
+// Fiche ignorée mais déjà publiée (un favori peut pointer vers elle) : son identifiant va dans « anciensIds » de la fiche présente.
+// Prudence : une même salle est souvent placée à plusieurs km par une des sources. Deux lieux ne sont dits différents que si
+// leurs noms n'ont presque rien en commun, et si l'heure diffère ou si c'est la même source qui annonce les deux.
+const MOTS_LIEU = new Set("salle espace centre theatre rue avenue boulevard place quai impasse route allee chemin cours esplanade square cedex france grand grande petit petite saint sainte les des aux sur sous".split(" "));
+function memeLieu(a, b) {
+  const w = (e) => new Set(String(e.place || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z]+/).filter((x) => x.length > 2 && !MOTS_LIEU.has(x) && !String(e.city).startsWith(x)));
+  const A = w(a), B = w(b); if (!A.size || !B.size) return true;
+  let n = 0; for (const x of A) if (B.has(x)) n++;
+  if (n / Math.min(A.size, B.size) >= 0.34) return true;
+  const ha = String(a.time || ""), hb = String(b.time || "");
+  return !(a.source === b.source || (ha && hb && ha !== hb));
+}
+function ajouterSource(items, extra, keyOf) {
+  const la = new Map(), pos = (e) => (isFinite(+e.lat) && isFinite(+e.lng) && (+e.lat || +e.lng) ? [+e.lat, +e.lng] : null);
+  const range = (e) => { const k = keyOf(e); if (k == null) return; if (!la.has(k)) la.set(k, []); la.get(k).push(e); };
+  for (const e of items) range(e);
+  let n = 0;
+  if (Array.isArray(extra)) for (const e of extra) {
+    const p = pos(e), t = (la.get(keyOf(e)) || []).find((x) => { const q = pos(x); return !p || !q || km(p[0], p[1], q[0], q[1]) <= 1 || memeLieu(e, x); });
+    if (t) {
+      const reste = REP.resteDe(e, t);
+      if (reste) { items.push(reste); range(reste); n++; }
+      else if (PUBLISHED_IDS.has(String(e.id)) || (Array.isArray(e.anciensIds) && e.anciensIds.some((x) => PUBLISHED_IDS.has(x)))) rememberOldId(t, e);
+      continue;
+    }
+    range(e); items.push(e); n++;
+  }
+  return n;
 }
 function dedupeSure(items, fq) {
   const titleToks = (t) => { let x = fq(t); for (let i = 0; i < 2; i++) x = x.replace(DUP_PREFIX, "").trim(); return new Set(x.split(" ").filter((w) => w && !DUP_STOP.has(w))); };
@@ -196,7 +225,7 @@ function dedupeSure(items, fq) {
   }
   const clusters = new Map();
   for (const i of par.keys()) { const r = find(i); if (!clusters.has(r)) clusters.set(r, []); clusters.get(r).push(i); }
-  const drop = new Set(), removed = [];
+  const drop = new Set(), removed = [], restes = new Map();
   for (const g of clusters.values()) {
     // à égalité : l'identifiant déjà publié sur le site (il a pu être mis en favori), puis la fiche qui a une heure
     // (souvent DATAtourisme, dont l'identifiant ne change jamais), puis la plus ancienne
@@ -205,13 +234,13 @@ function dedupeSure(items, fq) {
     const noTime = (i) => (hm(items[i]) && hm(items[i]) !== "00:00" ? 0 : 1);
     g.sort((i, j) => score(items[j]) - score(items[i]) || pub(i) - pub(j) || noTime(i) - noTime(j) || (+items[i].createdAt || 9e15) - (+items[j].createdAt || 9e15) || i - j);
     const keep = items[g[0]];
-    for (const i of g.slice(1)) { drop.add(i); removed.push({ kept: keep, gone: items[i] }); rememberOldId(keep, items[i]); }
+    for (const i of g.slice(1)) { const reste = REP.resteDe(items[i], keep); if (reste) { restes.set(i, reste); continue; } drop.add(i); removed.push({ kept: keep, gone: items[i] }); rememberOldId(keep, items[i]); }
   }
   if (process.env.WZ_DEDUP_LOG) try {
     const slim = (e) => ({ id: e.id, source: e.source, city: e.city, date: e.date, time: e.time, title: e.title, place: e.place, score: score(e), createdAt: e.createdAt, published: PUBLISHED_IDS.has(e.id) });
     fs.writeFileSync(process.env.WZ_DEDUP_LOG, JSON.stringify(removed.map((r) => ({ kept: slim(r.kept), gone: slim(r.gone) }))));
   } catch (e) {}
-  return { items: items.filter((_, i) => !drop.has(i)), removed };
+  return { items: items.map((e, i) => restes.get(i) || e).filter((_, i) => !drop.has(i)), removed };
 }
 
 for (const { kind, file } of SOURCES) {
@@ -228,18 +257,23 @@ for (const { kind, file } of SOURCES) {
       console.log("lieux OpenStreetMap ajoutés :", added);
     } catch (e) { console.log("osm-places.json illisible :", e.message); }
   }
+  // sorties perdues par la panne de DATAtourisme du 21/12/2026 (voir secours-tourisme.js) ; avant les autres sources, comme les fiches d'origine
+  if (kind === "events" && fs.existsSync("secours-tourisme.json")) {
+    try {
+      const auj = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      const sec = JSON.parse(fs.readFileSync("secours-tourisme.json", "utf8"));
+      require("./dernier-jour.js").completer(sec.fiches);
+      console.log("secours tourisme :", JSON.stringify(require("./secours-tourisme.js").ajouterSecours(items, sec, auj)));
+    } catch (e) { console.log("secours-tourisme.json illisible :", e.message); }
+  }
+  // le dernier jour oublié par le fichier officiel du tourisme (« du 14 au 17 janvier » noté jeudi, vendredi, samedi) : voir dernier-jour.js
+  if (kind === "events") console.log("tourisme : dernier jour rétabli :", require("./dernier-jour.js").completer(items));
   // événements officiels de la Ville de Paris (paris-events-sync.js) : on les ajoute, sans doublon avec DATAtourisme
   if (kind === "events" && fs.existsSync("paris-events.json")) {
     try {
       const extra = JSON.parse(fs.readFileSync("paris-events.json", "utf8"));
       const fold = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-      const have = new Set(items.filter((e) => e.city === "paris").map((e) => fold(e.title) + "|" + e.date));
-      let added = 0;
-      if (Array.isArray(extra)) for (const e of extra) {
-        const k = fold(e.title) + "|" + e.date;
-        if (have.has(k)) { keepSkippedId(items, e, (x) => (x.city === "paris" ? fold(x.title) + "|" + x.date : null), k); continue; }
-        have.add(k); items.push(e); added++;
-      }
+      const added = ajouterSource(items, extra, (e) => (e.city === "paris" ? fold(e.title) + "|" + e.date : null));
       console.log("événements Ville de Paris ajoutés :", added);
     } catch (e) { console.log("paris-events.json illisible :", e.message); }
   }
@@ -278,8 +312,6 @@ for (const { kind, file } of SOURCES) {
     try {
       const extra = JSON.parse(fs.readFileSync("ticketmaster-events.json", "utf8"));
       const fold2 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-      const have2 = new Set(items.map((e) => e.city + "|" + fold2(e.title) + "|" + e.date));
-      let added2 = 0;
       // lot 2A : la recherche Ticketmaster autour d'une ville (rayon 40 km) peut ranger une salle de Paris à Melun.
       // Si une autre ville Whazup est plus proche d'au moins 10 km, on range l'événement dans la ville la plus proche.
       // Seul le champ « city » change, jamais l'identifiant.
@@ -299,11 +331,7 @@ for (const { kind, file } of SOURCES) {
       const nMoved = Object.values(movedTo).reduce((x, y) => x + y, 0);
       console.log("Ticketmaster : événements rangés dans la ville la plus proche :", nMoved, JSON.stringify(movedTo));
       for (const x of movedEx) console.log("   ", x);
-      if (Array.isArray(extra)) for (const e of extra) {
-        const k = e.city + "|" + fold2(e.title) + "|" + e.date;
-        if (have2.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + fold2(x.title) + "|" + x.date, k); continue; }
-        have2.add(k); items.push(e); added2++;
-      }
+      const added2 = ajouterSource(items, extra, (e) => e.city + "|" + fold2(e.title) + "|" + e.date);
       console.log("événements Ticketmaster ajoutés :", added2);
     } catch (e) { console.log("ticketmaster-events.json illisible :", e.message); }
   }
@@ -312,13 +340,7 @@ for (const { kind, file } of SOURCES) {
     try {
       const extraS = JSON.parse(fs.readFileSync("shotgun-events.json", "utf8"));
       const foldS = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-      const haveS = new Set(items.map((e) => e.city + "|" + foldS(e.title) + "|" + e.date));
-      let addedS = 0;
-      if (Array.isArray(extraS)) for (const e of extraS) {
-        const k = e.city + "|" + foldS(e.title) + "|" + e.date;
-        if (haveS.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + foldS(x.title) + "|" + x.date, k); continue; }
-        haveS.add(k); items.push(e); addedS++;
-      }
+      const addedS = ajouterSource(items, extraS, (e) => e.city + "|" + foldS(e.title) + "|" + e.date);
       console.log("événements Shotgun ajoutés :", addedS);
     } catch (e) { console.log("shotgun-events.json illisible :", e.message); }
   }
@@ -327,13 +349,7 @@ for (const { kind, file } of SOURCES) {
     try {
       const extra3 = JSON.parse(fs.readFileSync("openagenda-events.json", "utf8"));
       const fold3 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-      const have3 = new Set(items.map((e) => e.city + "|" + fold3(e.title) + "|" + e.date));
-      let added3 = 0;
-      if (Array.isArray(extra3)) for (const e of extra3) {
-        const k = e.city + "|" + fold3(e.title) + "|" + e.date;
-        if (have3.has(k)) { keepSkippedId(items, e, (x) => x.city + "|" + fold3(x.title) + "|" + x.date, k); continue; }
-        have3.add(k); items.push(e); added3++;
-      }
+      const added3 = ajouterSource(items, extra3, (e) => e.city + "|" + fold3(e.title) + "|" + e.date);
       console.log("événements OpenAgenda ajoutés :", added3);
     } catch (e) { console.log("openagenda-events.json illisible :", e.message); }
   }
@@ -349,6 +365,9 @@ for (const { kind, file } of SOURCES) {
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
+    // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
+    const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
+    items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
     // 1) annulés (titre, sans tenir compte des majuscules ni des accents) : « annulé », « annulée », « annulés », « annulation ».
     //    Les « reporté » restent affichés (souvent l'événement a bien lieu à sa nouvelle date) ; « complet » : seulement compté.
     const CANCEL = /\b(annule|annulee|annules|annulation)\b/;
@@ -381,13 +400,17 @@ for (const { kind, file } of SOURCES) {
     // 8) lot 2C — marchés, marchés de Noël, expositions : vraies dates (rien n'est supprimé, aucun identifiant ne change)
     const rec = recurrenceStep(items, fq, todayParis);
     items = rec.items;
+    // 9) billetterie qui montre un spectacle à toutes ses dates : les fiches d'autres sources pour ces mêmes dates sont des doublons
+    { const fold9 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const sd = REP.sansDoublons(items, require("./openagenda-en-cours.js").voisins, fold9, rememberOldId); items = sd.items;
+      console.log("spectacles réunis : fiches d'autres sources en double retirées", sd.n); }
     // 6) doublons exacts : même ville, même titre normalisé, même date, même lieu -> on garde la première fiche
     const seen = new Map(), nDup = items.length;
-    items = items.filter((ev) => {
+    items = items.map((ev) => {
       const k = safe(ev.city) + "|" + fq(ev.title) + "|" + ev.date + "|" + fq(ev.place);
-      if (seen.has(k)) { rememberOldId(seen.get(k), ev); return false; }
-      seen.set(k, ev); return true;
-    });
+      if (seen.has(k)) { const reste = REP.resteDe(ev, seen.get(k)); if (reste) return reste; rememberOldId(seen.get(k), ev); return null; }
+      seen.set(k, ev); return ev;
+    }).filter(Boolean);
     const dups = nDup - items.length;
     // 7) doublons « très sûrs » (lot 2A) : même ville et même date ; même heure (ou heure absente / 00:00 d'un côté) ;
     //    titres très proches (au moins 75 % de mots communs) ; nom de lieu proche (au moins 50 % de mots communs)
@@ -396,6 +419,15 @@ for (const { kind, file } of SOURCES) {
     //    On garde la fiche la plus complète (description, vraie photo, lien, heure, prix) ; à égalité, la plus ancienne.
     const dd = dedupeSure(items, fq);
     items = dd.items;
+    // 10) même sortie sur une fiche « toutes dates » et une fiche « une date » : chaque jour n'est montré qu'une fois
+    { const f10 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), sr = REP.sansRepetition(items, f10, rememberOldId); items = sr.items;
+      console.log("répétitions : fiches retirées", sr.retirees, "| fiches raccourcies", sr.raccourcies); }
+    // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
+    const db = require("./doublons.js").retirerDoublons(items, { rememberOldId });
+    items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
+    // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
+    const lire = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+    console.log("prix :", JSON.stringify(require("./prix.js").completerPrix(items, ["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lire))));
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,
@@ -445,6 +477,9 @@ for (const { kind, file } of SOURCES) {
       if (c !== ev.category) { moved[c] = (moved[c] || 0) + 1; ev.category = c; }
     }
     console.log("événements reclassés depuis « Festival » :", JSON.stringify(moved));
+    console.log("rubriques corrigées :", JSON.stringify(require("./categories.js").corrigerCategories(items))); // matchs, marches à pied, artistes (voir categories.js)
+    console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
+    console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
     try {
       const STOP = new Set(["theatre", "le", "la", "les", "de", "du", "des", "salle", "paris", "et", "au", "aux", "l", "d", "st", "saint", "sainte", "cafe", "bar", "club", "espace", "centre", "maison", "palais"]);
@@ -577,6 +612,8 @@ for (const { kind, file } of SOURCES) {
     const target = path.join(dir, city + ".json");
     if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== json) fs.writeFileSync(target, json);
     index[kind][city] = list.length;
+    // concerts et soirées des 30 prochains jours : data-loader.js s'en sert pour compléter les villes qui en ont peu
+    if (kind === "events") index.concerts[city] = list.filter((e) => (e.category === "Musique" || e.category === "Soirée") && e.date >= REC.parisToday(0) && e.date <= REC.parisToday(30) && !/-12-31$/.test(e.date)).length; // sans le 31 décembre : une ville pleine de réveillons n’a pas forcément de concerts
     // grandes villes : petit fichier « prochains jours » pour que le site s'affiche vite (le fichier complet suit en arrière-plan)
     if (kind === "events") {
       const sp = path.join(dir, city + ".soon.json");
@@ -596,7 +633,7 @@ for (const { kind, file } of SOURCES) {
 const idxPath = path.join(OUT, "index.json");
 try {
   const old = JSON.parse(fs.readFileSync(idxPath, "utf8"));
-  const same = JSON.stringify([old.events, old.places, old.bars, old.soon]) === JSON.stringify([index.events, index.places, index.bars, index.soon]);
+  const same = JSON.stringify([old.events, old.places, old.bars, old.soon, old.concerts]) === JSON.stringify([index.events, index.places, index.bars, index.soon, index.concerts]);
   if (same) index.generatedAt = old.generatedAt;
 } catch (e) {}
 fs.mkdirSync(OUT, { recursive: true });

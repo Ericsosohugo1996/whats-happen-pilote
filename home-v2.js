@@ -63,6 +63,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     return v;
   }
   function dow(iso) { var v = __dowC[iso]; if (v === undefined) v = __dowC[iso] = new Date(iso + "T12:00:00").getDay(); return v; } // 0 = dimanche, 6 = samedi
+  window.__wzWeekend = weekendDates;
   function weekendDates() {
     var out = [];
     for (var i = 0; i <= 7; i++) {
@@ -74,13 +75,18 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
 
   // ---- nouveaux filtres de période (clés propres à v2 : l'appli d'origine ne les connaît pas) ----
+  var R = window.WzRecurrence;
   function matchV2(ev, period) {
     if (ev.isPlace) return true;
     var today = isoPlus(0);
     if (period === "wz-tonight") {
       return window.__wzIsTonight(ev, today);
     }
-    if (period === "wz-weekend") return weekendDates().indexOf(ev.date) !== -1;
+    if (period === "wz-weekend") {
+      var wd = weekendDates(); if (wd.indexOf(ev.date) !== -1) return true;
+      // expo, pièce, patinoire commencée avant samedi : comptée si elle est ouverte ce week-end (oubliée jusqu'au 22/12/2026)
+      return !!R && !ev.__wzDayUnknown && ev.date < wd[wd.length - 1] && wd.some(function (d) { try { return R.isOpenOn(ev, d); } catch (e) { return false; } });
+    }
     return null;
   }
   try {
@@ -103,6 +109,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   ];
 
   function countFor(events, key) {
+    if (window.__wzCompte) return window.__wzCompte(events, key);   // seulement ce que la liste montre vraiment (soiree-order.js)
     var n = 0;
     for (var i = 0; i < events.length; i++) {
       var ev = events[i];

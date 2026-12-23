@@ -1,0 +1,9 @@
+// Récupération des sorties perdues par la panne de DATAtourisme : rien en double, rien de passé, s'efface toute seule
+const assert = require("assert"), fs = require("fs"), path = require("path"), { ajouterSecours } = require("../secours-tourisme.js");
+const F = [{ id: "a", title: "Marché", date: "2026-12-19", dateDebut: "2026-12-01", dateFin: "2026-12-31", jours: [6] }, { id: "b", title: "Concert", date: "2026-12-23" }, { id: "c", title: "Visite", date: "2027-01-03" }, { id: "d", title: "Réunie", date: "2027-01-03" }];
+const S = { jusquAu: "2027-01-05", fiches: F }; let ok = 0; const t = (n, f) => { f(); ok++; console.log("ok —", n); };
+t("les fiches encore valables sont ajoutées, celles du robot jamais remplacées", () => { const I = [{ id: "c", title: "Officielle" }, { id: "z", anciensIds: ["d"] }], n = ajouterSecours(I, S, "2026-12-23"); assert.deepStrictEqual([n.ajoutees, n.revenues, I.length, I[0].title], [2, 2, 4, "Officielle"]); });
+t("une sortie passée n'est plus montrée (marché du samedi : dernier samedi le 26/12)", () => { const I = [], n = ajouterSecours(I, S, "2026-12-27"); assert.deepStrictEqual([n.ajoutees, n.passees], [2, 2]); });
+t("tout s'arrête après la date limite, et un fichier vide ne casse rien", () => { const I = []; assert.ok(ajouterSecours(I, S, "2027-01-06").arretee); ajouterSecours(I, null, "2026-12-23"); ajouterSecours(I, {}, "2026-12-23"); assert.strictEqual(I.length, 0); });
+t("le vrai fichier : identifiants uniques, ville, lieu et position en France", () => { const f = JSON.parse(fs.readFileSync(path.join(__dirname, "../secours-tourisme.json"), "utf8")).fiches; assert.ok(f.length > 1500); assert.strictEqual(new Set(f.map((e) => e.id)).size, f.length); for (const e of f) assert.ok(/^dt-/.test(e.id) && e.city && e.title && e.lat > 41 && e.lat < 51.5 && e.source, JSON.stringify(e).slice(0, 200)); });
+console.log(ok + " tests réussis");

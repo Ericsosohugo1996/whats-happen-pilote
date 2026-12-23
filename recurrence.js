@@ -36,8 +36,19 @@
   }
 
   // périodes d'ouverture connues, triées ; null si l'événement n'a qu'une date simple
+  // (gardées en mémoire : l'appli les demande des dizaines de fois par événement à l'ouverture)
+  var MEMO = typeof WeakMap === "function" ? new WeakMap() : null;
   function ranges(ev) {
     if (!ev) return null;
+    if (!ev.periodes && !ev.dateDebut && !ev.dateFin && !ev.dateEnd) return null;
+    if (!MEMO || typeof ev !== "object") return calcRanges(ev);
+    var m = MEMO.get(ev);
+    if (m && m.p === ev.periodes && m.n === (ev.periodes ? ev.periodes.length : 0) && m.a === ev.dateDebut && m.b === ev.dateFin && m.c === ev.dateEnd && m.d === ev.date) return m.r;
+    var r = calcRanges(ev);
+    MEMO.set(ev, { p: ev.periodes, n: ev.periodes ? ev.periodes.length : 0, a: ev.dateDebut, b: ev.dateFin, c: ev.dateEnd, d: ev.date, r: r });
+    return r;
+  }
+  function calcRanges(ev) {
     var out = [];
     if (Array.isArray(ev.periodes) && ev.periodes.length) {
       ev.periodes.forEach(function (r) {
@@ -149,7 +160,17 @@
     return out;
   }
 
-  var api = { parisToday: parisToday, ranges: ranges, jours: jours, hasRecurrence: hasRecurrence, isOpenOn: isOpenOn,
+  // nom court du lieu, pour les cartes et les pages : « Le Zénith, 5 rue X, Pau » → « Le Zénith ».
+  // Le numéro de rue seul ne veut rien dire (« 2, Rue de la Poissonnerie » donnait « 2 ») : on garde la rue avec.
+  function lieu(place) {
+    var s = String(place || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (/^\d+$/.test(s[0] || "") && s.length > 1) return /^\d{5}$/.test(s[0]) ? s[1] : s[0] + " " + s[1];
+    if (/^\d+\s*(bis|ter|quater|[a-d])$/i.test(s[0] || "") && s.length > 1) return s[0] + " " + s[1];
+    if (/^(rd?|d|rn|n)\s?\d+$/i.test(s[0] || "") && s.length > 1) return s[0] + ", " + s[1];
+    return s[0] || "";
+  }
+
+  var api = { lieu: lieu, parisToday: parisToday, ranges: ranges, jours: jours, hasRecurrence: hasRecurrence, isOpenOn: isOpenOn,
     nextOpening: nextOpening, label: label, compress: compress, addDays: addDays, dow: dow };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.WzRecurrence = api;
