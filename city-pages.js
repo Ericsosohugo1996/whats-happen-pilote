@@ -452,17 +452,20 @@ async function main() {
     const cat = {};
     for (const e of ev) cat[e.category || "Divers"] = (cat[e.category || "Divers"] || 0) + 1;
     const top = Object.entries(cat).sort((a, b) => b[1] - a[1]).filter((x) => x[0] !== "Divers").slice(0, 3).map((x) => x[0].toLowerCase());
+    // au plus 2 marchés ordinaires par jour dans la liste : ils commencent tôt et cachaient les concerts et spectacles (ils restent tous dans la page Marchés)
+    const parJour = {}, shown = ev.filter((e) => !isPlainMarket(e) || (parJour[e.date] = (parJour[e.date] || 0) + 1) <= MAX_MKT_SEL);
     const intro = ev.length + " sorties à " + name + " et autour dans les " + DAYS + " prochains jours" + (top.length ? " : surtout " + joinFr(top) : "") + ". Mise à jour chaque jour.";
     let html = "<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
-      "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + itemsHtml(ev, today, MAX_LISTED);
-    if (ev.length > MAX_LISTED) html += "<p class=\"lead\">… et " + (ev.length - MAX_LISTED) + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
+      "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + itemsHtml(shown, today, MAX_LISTED);
+    const reste = ev.length - Math.min(shown.length, MAX_LISTED);
+    if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
     if (E.kind === "ville") html += nearbyHtml(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
       desc: ev.length + " sorties à " + name + " dans les " + DAYS + " prochains jours : concerts, expositions, spectacles, marchés, soirées. Ce soir, demain ou ce week-end.",
-      canonical, body: html, ld: ldList(name, ev, "Sorties à")
+      canonical, body: html, ld: ldList(name, shown, "Sorties à")
     }));
     urls.push({ u: canonical, p: "0.7" }); nMain++;
     }
