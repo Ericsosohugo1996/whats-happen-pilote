@@ -460,11 +460,25 @@ async function viaCommonsGeo(place, cityName, radiusM) {
 const DT_CSV = "https://www.data.gouv.fr/api/1/datasets/r/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1";
 const DT_API = "https://api.datatourisme.fr", DT_KEY = process.env.DATATOURISME_API_KEY || "";
 const DT_DIR = path.join(OUT_DIR, "_datatourisme");
+// Listes de travail compressées : en clair, elles occupaient 110 Mo sur le site (1 Go au plus chez GitHub), contre moins de 10.
+const zlib = require("zlib");
+function dtLire(file) { return JSON.parse(fs.existsSync(file + ".gz") ? zlib.gunzipSync(fs.readFileSync(file + ".gz")) : fs.readFileSync(file, "utf8")); }
+function dtEcrire(file, o) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file + ".gz", zlib.gzipSync(JSON.stringify(o), { level: 9 }));
+  if (fs.existsSync(file)) fs.unlinkSync(file);   // ancienne liste en clair
+}
+// node photos-verifiees.js --compresser : range les listes déjà enregistrées, sans rien télécharger
+function dtCompresser() {
+  let n = 0;
+  for (const f of fs.readdirSync(DT_DIR)) if (/\.json$/.test(f)) { const p = path.join(DT_DIR, f); dtEcrire(p, JSON.parse(fs.readFileSync(p, "utf8"))); n++; }
+  console.log(n + " listes DATAtourisme compressées"); return n;
+}
 let DT_ROWS = null, DT_FORM = null, DT_REQ = 0;
 async function dtRows(key, city) {
   if (DT_ROWS) return DT_ROWS;
   const file = path.join(DT_DIR, key + ".json");
-  try { const c = JSON.parse(fs.readFileSync(file, "utf8")); if ((Date.now() - Date.parse(c.maj)) / 86400000 < 30) { console.log("   DATAtourisme : " + c.rows.length + " fiches autour (liste du " + c.maj + ")"); return (DT_ROWS = c.rows); } } catch (e) {}
+  try { const c = dtLire(file); if ((Date.now() - Date.parse(c.maj)) / 86400000 < 30) { console.log("   DATAtourisme : " + c.rows.length + " fiches autour (liste du " + c.maj + ")"); return (DT_ROWS = c.rows); } } catch (e) {}
   const t0 = Date.now(), st = stat("datatourisme-liste"); st.requetes++;
   const rows = [];
   try {
@@ -498,8 +512,7 @@ async function dtRows(key, city) {
     console.log("   DATAtourisme : export national lu (" + n + " fiches), " + rows.length + " à moins de 15 km (" + Math.round((Date.now() - t0) / 1000) + " s) ; colonnes : " + (header || []).slice(0, 4).join(", ") + " … " + (header || []).slice(-1));
   } catch (e) { st.erreurs++; console.log("   DATAtourisme : export national indisponible (" + e.message + ")"); return (DT_ROWS = []); }
   finally { st.ms += Date.now() - t0; }
-  fs.mkdirSync(DT_DIR, { recursive: true });
-  fs.writeFileSync(file, JSON.stringify({ maj: TODAY, rows }));
+  dtEcrire(file, { maj: TODAY, rows });
   return (DT_ROWS = rows);
 }
 function dtFirstText(v) {
@@ -1139,8 +1152,9 @@ async function doCity(key, city) {
 
 // ---------- programme ----------
 let CODE = [], LANDMARKS = [];
-module.exports = { corriger, osmPareil: (...a) => osmPareil(...a), memeNom: (...a) => memeNom(...a), nameInFile: (...a) => nameInFile(...a), viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
-if (require.main === module) (async () => {
+module.exports = { dtLire, dtEcrire, dtCompresser, corriger, osmPareil: (...a) => osmPareil(...a), memeNom: (...a) => memeNom(...a), nameInFile: (...a) => nameInFile(...a), viaDatatourismeApi: (...a) => viaDatatourismeApi(...a), viaCommuneCategories: (...a) => viaCommuneCategories(...a), viaWikipedia: (...a) => viaWikipedia(...a), entities: (...a) => entities(...a), essentials: (...a) => essentials(...a), essFromWikidata: (...a) => essFromWikidata(...a), strictOk, groupOf, essQuery, setCity: (c, pos) => { CUR_CITY = c; if (pos) CITY_POS = pos; }, wdBad, pickFiles, popNotice: (p, c) => popNotice(p, c), lastLog: () => LOG, nameOk, badFile, textWords, codePlaces, landmarkPlaces, readCities, setCityWords: (s) => { CITY_WORDS = s; } };
+if (require.main === module && process.argv.includes("--compresser")) dtCompresser();
+else if (require.main === module) (async () => {
   const cities = readCities();
   CODE = codePlaces(); LANDMARKS = landmarkPlaces();
   for (const k of Object.keys(cities)) for (const w of R.fold(cities[k].name).split(/[^a-z0-9]+/)) if (w.length >= 4) {
