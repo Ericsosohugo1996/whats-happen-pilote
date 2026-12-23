@@ -78,5 +78,5 @@ async function main(today) {
     js: "location.replace(\"/\"+location.search+(location.search?\"&surprise=1\":\"\"))" }));
   console.log("aperçus de partage :", vus.size, "· avec leur photo :", photos);
 }
-module.exports = { main, quand, image, lieu };
+module.exports = { main, quand, image, lieu, lecteur };
 if (require.main === module) main(new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })).catch((e) => { console.error(e); process.exit(1); });

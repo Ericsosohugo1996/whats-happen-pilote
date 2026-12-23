@@ -8,6 +8,8 @@
 const fs = require("fs");
 const path = require("path");
 const nouvelAn = require("./nouvel-an-pages.js");
+const sortiePages = require("./sortie-pages.js");
+let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
 const { lieu } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
 const SITE = "https://whazup.fr";
@@ -135,6 +137,9 @@ const CSS = [
   ".tag{display:inline-block;font-size:12.5px;line-height:1.3;font-weight:600;color:var(--coralk);background:var(--soft);border-radius:9px;padding:5px 10px;margin:0 0 10px}",
   ".cities,.chips{display:flex;flex-wrap:wrap;gap:9px}.chips{margin:0 0 14px}.cities li,.chips li{padding:0;background:none;border:0;border-radius:0}",
   ".cities a,.chips a{display:flex;align-items:center;min-height:44px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600}.chips a.on{background:var(--ink);border-color:var(--ink);color:#fff}",
+  "li.lien{position:relative}li.lien b a{color:inherit;text-decoration:none}li.lien b a::after{content:\"\";position:absolute;inset:0;border-radius:18px}li.lien:focus-within{border-color:#5B5CF0}li img{display:block;width:calc(100% + 36px);height:auto;aspect-ratio:480/252;object-fit:cover;margin:-16px -18px 14px;border-radius:17px 17px 0 0;background:var(--bg2)}",
+  "h1.ev{font-size:clamp(30px,4.6vw,48px);max-width:26ch;overflow-wrap:anywhere}.fiche{display:grid;gap:28px;margin:22px 0 0}.fiche figure{margin:0}.fiche figure img{display:block;width:100%;height:auto;border-radius:22px;background:var(--bg2)}figcaption,.src{color:var(--muted);font-size:14px}figcaption{margin-top:7px}.infos h2{font-size:19px;letter-spacing:-.02em;margin:16px 0 3px}.infos p{margin:0;overflow-wrap:anywhere}.infos .cta{margin-top:22px}.infos .src{margin-top:10px}ul.plain{display:block}ul.plain li{background:none;border:0;padding:0}",
+  "@media (min-width:860px){.fiche:has(figure){grid-template-columns:1.35fr 1fr}}",
   "footer{color:var(--muted);font-size:14.5px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}footer a{color:var(--muted)}",
   "@media (max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:2px 20px;scrollbar-width:none}.chips li{flex:none}.chips::-webkit-scrollbar{display:none}}",
   "@media (hover:hover){.cities a:hover,.chips a:not(.on):hover{border-color:var(--muted)}.cta:hover{filter:brightness(1.04)}}",
@@ -149,7 +154,7 @@ function shell({ title, desc, canonical, body, ld, image }) {
   return "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" +
     "<title>" + esc(title) + "</title>\n<meta name=\"description\" content=\"" + esc(desc) + "\">\n<link rel=\"canonical\" href=\"" + esc(canonical) + "\">\n" +
     "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"" + esc(title) + "\">\n<meta property=\"og:description\" content=\"" + esc(desc) + "\">\n" +
-    "<meta property=\"og:url\" content=\"" + esc(canonical) + "\">\n<meta property=\"og:image\" content=\"" + SITE + "/" + (image || "partage/whazup.jpg") + "\">\n" +
+    "<meta property=\"og:url\" content=\"" + esc(canonical) + "\">\n<meta property=\"og:image\" content=\"" + (/^https:/.test(image || "") ? esc(image) : SITE + "/" + (image || "partage/whazup.jpg")) + "\">\n" +
     "<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"icon\" href=\"/favicon.ico\">\n<link rel=\"stylesheet\" href=\"/" + OUT + "/s.css\">\n" +
     (ld ? "<script type=\"application/ld+json\">" + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : "") +
     "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"ad121ae2ee3c49eab1b791fd877d0009\"}'></script>\n" +
@@ -159,12 +164,16 @@ function shell({ title, desc, canonical, body, ld, image }) {
 
 const km = (a, b, c, d) => { const t = (x) => x * Math.PI / 180, dl = t(c - a), dn = t(d - b); const x = Math.sin(dl / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dn / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(x)); };
 
+// page de la sortie si elle existe, sinon sa fiche dans l'application
+const hrefOf = (e) => (PAGES.get(e.id) || {}).href || "/?ev=" + encodeURIComponent(e.id || "") + (e.city ? "&v=" + encodeURIComponent(e.city) : "") + "&d=" + e.date;
 function itemsHtml(ev, today, max) {
-  let html = "", curDay = "";
+  let html = "", curDay = ""; const vus = new Set();
   for (const e of ev.slice(0, max)) {
+    const dbl = e.date + (e.time || "") + hrefOf(e); if (vus.has(dbl)) continue; vus.add(dbl);   // même sortie venue de deux sources
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
     const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? String(e.price).slice(0, 20) : ""].filter(Boolean).join(" · ");
-    html += "<li><span class=\"tag\">" + esc(e.category || "Sortie") + "</span><b>" + esc(String(e.title).slice(0, 110)) + "</b>" + (meta ? "<small>" + esc(meta) + "</small>" : "") + "</li>\n";
+    const pg = PAGES.get(e.id);
+    html += sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: e.title, meta });
   }
   if (curDay) html += "</ul>\n";
   return html;
@@ -176,19 +185,12 @@ function statusOf(e) {
   if (/\breporte(e|s|es)?\b|\bpostponed\b/.test(t)) return "https://schema.org/EventPostponed";
   return "https://schema.org/EventScheduled";
 }
+// listes : seulement l'adresse de chaque sortie. Google demande de mettre la balise Event sur la page de la sortie, pas sur une page qui en liste plusieurs.
+const ldLinks = (ev) => [...new Set(ev.map((e) => (PAGES.get(e.id) || {}).href).filter(Boolean))].slice(0, MAX_LD).map((h, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + h }));
 function ldList(name, ev, label) {
   return {
     "@context": "https://schema.org", "@type": "ItemList", name: label + " " + name,
-    itemListElement: ev.slice(0, MAX_LD).map((e, i) => ({
-      "@type": "ListItem", position: i + 1,
-      item: {
-        "@type": "Event", name: String(e.title).slice(0, 110),
-        startDate: e.date + (e.time ? "T" + e.time : ""),
-        eventStatus: statusOf(e),
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        location: { "@type": "Place", name: (lieu(e.place) || name).slice(0, 80), address: String(e.place || name).slice(0, 160) }
-      }
-    }))
+    itemListElement: ldLinks(ev)
   };
 }
 // --- Lot B : outils de la nouvelle page principale (villes de PILOT) ---
@@ -219,21 +221,6 @@ function offerOf(e) {
   m = p.match(/^(?:payant\s*·\s*)?(?:tarifs?\s*:?\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)\.?$/i);
   if (m) return { "@type": "Offer", price: num(m[1]), priceCurrency: "EUR", ...url };
   return null;
-}
-function ldEventRich(e, name) {
-  const o = {
-    "@type": "Event", name: String(e.title).slice(0, 110),
-    startDate: e.date + (e.time ? "T" + e.time : ""),
-    eventStatus: statusOf(e),
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: { "@type": "Place", name: (lieu(e.place) || name).slice(0, 80), address: String(e.place || name).slice(0, 160) }
-  };
-  const end = endDateOf(e); if (end) o.endDate = end;
-  const d = clip(String(e.description || ""), 200); if (d) o.description = d;
-  if (isUrl(e.photo) && !e.photoGeneric) o.image = e.photo;
-  if (isUrl(e.link)) o.url = e.link;
-  const of = offerOf(e); if (of) o.offers = of;
-  return o;
 }
 // sélection répartie sur les jours : d'abord quelques sorties par jour (les mieux notées), puis on complète par note.
 // Une seule sortie par titre (titleKey) et par lieu au premier tour ; au plus maxMkt marchés ordinaires ; usedTitles : titres déjà pris ailleurs sur la page.
@@ -343,7 +330,7 @@ const isPlainMarket = (e) => (e.category === "Marché" || e.category === "Brocan
 // titre ramené à l'essentiel pour repérer les doublons : « Marché de Noël – Treillières » ≈ « MARCHÉ DE NOËL » ; « Concert X (complet) » ≈ « Concert X »
 const titleKey = (t) => nameKey(String(t || "").replace(/\s*[(\[][^)\]]*[)\]]\s*/g, " ").replace(/\s+[—–|]\s+.*$/, ""));
 
-function main() {
+async function main() {
   const cities = readCities();
   const today = parisToday(), last = addDays(today, DAYS);
   const [wkA, wkB] = weekendRange(today);
@@ -427,6 +414,10 @@ function main() {
   };
   let wdCache = {};
   const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
+
+  // une vraie page par sortie, pour toutes les villes ; en cas de souci, les listes ouvrent les fiches de l'application
+  try { PAGES = await sortiePages.build({ cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT }); }
+  catch (e) { console.log("pages de sorties : non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4. écriture des pages
   const urls = [];
@@ -631,7 +622,7 @@ function main() {
         { "@type": "ListItem", position: 1, name: "Accueil", item: SITE + "/" },
         { "@type": "ListItem", position: 2, name: "Sorties", item: SITE + "/" + OUT + "/" },
         { "@type": "ListItem", position: 3, name: name, item: canonical }] },
-      { "@type": "ItemList", name: "Que faire à " + name + " cette semaine", itemListElement: sel.slice(0, MAX_LD).map((e, i) => ({ "@type": "ListItem", position: i + 1, item: ldEventRich(e, name) })) }
+      { "@type": "ItemList", name: "Que faire à " + name + " cette semaine", itemListElement: ldLinks(sel) }
     ] };
     console.log("page pilote", slug, ":", n, "sorties dans la ville,", around.length, "autour · retirées des listes :", JSON.stringify(skipped), "· Divers en renfort :", notDivers.length < MAX_LISTED ? "oui" : "non");
     const img = fs.existsSync(key + ".jpg") ? key + ".jpg" : "";
@@ -664,5 +655,5 @@ function main() {
   // 7. aperçus de partage : une mini-page par sortie (sorties/e/). Un souci ici ne bloque pas les autres pages.
   require("./partage-pages.js").main(today).catch((e) => console.log("aperçus de partage : échec,", e.message));
 }
-if (require.main === module) main();
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
 else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };
