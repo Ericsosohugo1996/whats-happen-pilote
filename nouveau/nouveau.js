@@ -70,7 +70,7 @@
   var xhead = el("section", "nv-xhead",
     '<div class="nv-h"><div><div class="nv-kick">Explorer</div><h2></h2></div><div class="nv-weather"></div></div>' +
     '<div class="nv-chips" role="group" aria-label="Catégories"></div>' +
-    '<div class="nv-meta"><span aria-live="polite"></span><button type="button" class="nv-btn" data-nv="reset">Tout réinitialiser</button></div><div class="nv-rien" hidden></div>');
+    '<div class="nv-meta"><span aria-live="polite"></span><button type="button" class="nv-btn" data-nv="reset">Tout réinitialiser</button></div><p class="nv-autour" hidden></p><div class="nv-rien" hidden></div>');
   var more = el("button", "nv-more", ""); more.type = "button"; more.hidden = true;
   var marq = el("section", "nv-marq", '<div class="nv-track"></div>'); marq.hidden = true; marq.setAttribute("aria-label", "Sorties en images");
   var season = el("section", "nv-season", '<div class="nv-kick">En ce moment</div><h2>Noël et Nouvel An</h2><div class="nv-two"><button type="button" class="nv-sea nv-nl" data-nv="noel" hidden></button><button type="button" class="nv-sea nv-ny" data-nv="nye" hidden></button></div>'); season.hidden = true;
@@ -189,6 +189,10 @@
     else { var ck = p + "|" + s.city + "|" + act + "|" + q + "|" + document.querySelectorAll("#event-list .event-card").length + "|" + arrivees(); if (cnt.k !== ck) cnt = { k: ck, n: countPeriod(p) }; nb = cnt.n; }
     setText($(".nv-meta span", xhead), nb ? nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
     $(".nv-meta button", xhead).hidden = !(p || act.length || q);
+    // ville avec peu de concerts : on dit clairement que ceux de la grande ville proche sont ajoutés (data-loader.js)
+    var au = $(".nv-autour", xhead), vo = []; try { vo = !S().userPos && nb && (!act.length || act.every(function (c) { return /^(Musique|Soirées?)$/.test(c); })) ? window.__wzConcertsAutour(S().city) : []; } catch (e) {}
+    au.hidden = !vo.length;
+    setText(au, vo.length ? "Avec les concerts et soirées autour de " + vo.map(function (k) { return CITIES[k].name; }).join(" et de ") + "." : "");
 
     // rien pour ce moment : on le dit, et on propose la prochaine date où il y a quelque chose
     rienDuTout(!nb && p && !q && !window.__wzDataLoading, p, act);

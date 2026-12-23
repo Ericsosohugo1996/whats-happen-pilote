@@ -91,6 +91,7 @@ html body.wz-v2.nv.nv #view-discover [id^=nv-] h2{margin:6px 0 0;padding:0;font:
 .nv-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 #view-discover .nv-chips button{flex:none;height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
 #view-discover .nv-chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nv-autour{margin:2px 0 6px;color:var(--muted);font-size:14px;line-height:1.4}
 .nv-meta{margin-top:14px;min-height:42px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:15px}
 
 /* outils d'origine, rhabillés */
