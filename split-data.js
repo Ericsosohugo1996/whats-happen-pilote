@@ -422,12 +422,13 @@ for (const { kind, file } of SOURCES) {
     // 10) même sortie sur une fiche « toutes dates » et une fiche « une date » : chaque jour n'est montré qu'une fois
     { const f10 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), sr = REP.sansRepetition(items, f10, rememberOldId); items = sr.items;
       console.log("répétitions : fiches retirées", sr.retirees, "| fiches raccourcies", sr.raccourcies); }
+    const lire = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+    const sourcesPrix = ["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lire), PRIX = require("./prix.js");
     // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
-    const db = require("./doublons.js").retirerDoublons(items, { rememberOldId });
+    const db = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: PRIX.chercheurPrix(sourcesPrix) });
     items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
     // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
-    const lire = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
-    console.log("prix :", JSON.stringify(require("./prix.js").completerPrix(items, ["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lire))));
+    console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,
