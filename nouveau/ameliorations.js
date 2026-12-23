@@ -4,14 +4,14 @@
 //               « Réserver », et l'aide en 3 questions, les restos et les bars de « Une idée ? » (idea.js) ;
 // - reserver  : fiche avec « Réserver » quand la billetterie est connue, sinon un lien « Voir l'événement » ;
 // - proches   : « Ce soir » et « Aujourd'hui » commencent par les sorties proches, les plus lointaines viennent après ;
-// - visite    : la visite guidée ne s'ouvre plus toute seule devant les sorties (elle reste sur ?tour=1) ;
+// - visite    : (arrêtée, à décider) la visite guidée ne s'ouvre plus toute seule devant les sorties (elle reste sur ?tour=1) ;
 // - idee      : (arrêtée, à décider) « Une idée ? » au milieu de la barre du bas, la photo souvenir à gauche.
-// Pour l'instant, visible seulement avec https://whazup.fr/?essai=accueil (gardé sur l'appareil ; ?essai=non pour arrêter).
-// POUR LE MONTRER À TOUT LE MONDE : mettre POUR_TOUS à true. POUR ANNULER : retirer la ligne <script src="nouveau/ameliorations.js"> dans index.html.
+// En ligne pour tout le monde. Avec POUR_TOUS à false : visible seulement avec ?essai=accueil (?essai=non pour arrêter).
+// POUR ANNULER : mettre POUR_TOUS à false, ou retirer la ligne <script src="nouveau/ameliorations.js"> dans index.html.
 (function () {
   "use strict";
-  var REGLAGES = { recherche: true, reserver: true, proches: true, visite: true, idee: false };
-  var POUR_TOUS = false, CLE = "wz_essai_accueil", on = POUR_TOUS;
+  var REGLAGES = { recherche: true, reserver: true, proches: true, visite: false, idee: false };
+  var POUR_TOUS = true, CLE = "wz_essai_accueil", on = POUR_TOUS;
   try {
     var essai = new URLSearchParams(location.search).get("essai");
     if (essai === "accueil") localStorage.setItem(CLE, "1"); else if (essai === "non") localStorage.removeItem(CLE);

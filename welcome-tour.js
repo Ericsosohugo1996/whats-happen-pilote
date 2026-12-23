@@ -162,7 +162,7 @@
   function busy() {
     if (!document.body.classList.contains("wz-v2") || document.body.classList.contains("wz-nocity")) return true;
     try { if (typeof __hasPickedCity === "undefined" || !__hasPickedCity) return true; } catch (e) { return true; }
-    var ids = ["wz-ob", "wz-sheet", "arrival-overlay", "wz-intro", "splash-screen", "brand-intro-screen", "choice-screen"];
+    var ids = ["wz-ob", "wz-sheet", "arrival-overlay", "wz-intro", "splash-screen", "brand-intro-screen", "choice-screen", "nv-rech", "wz-idea"];
     for (var i = 0; i < ids.length; i++) { var e = document.getElementById(ids[i]); if (e && e.getClientRects().length) return true; }   // (offsetParent est toujours nul pour un écran « position: fixed »)
     // l’écran d’ouverture du bonhomme est encore là : il bloque les touchers
     if (document.querySelector(".m3") || document.documentElement.classList.contains("wz-boot")) return true;
