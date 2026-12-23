@@ -7465,9 +7465,45 @@ async function fetchBrocantesForCity(cityKey){
   }
 }
  
-async function fetchAllBrocantes(){
-  const results = await Promise.allSettled(Object.keys(BROCANTE_CITY_SLUGS).map(fetchBrocantesForCity));
+async function fetchAllBrocantes(villes){
+  const results = await Promise.allSettled(villes.map(fetchBrocantesForCity));
   return results.filter(r => r.status === "fulfilled").map(r => r.value).flat();
+}
+
+// ---- compléments demandés en direct (brocantes, OpenAgenda, Paris Data) : la ville affichée seulement ----
+// Avant : 174 demandes à chaque ouverture, pour toutes les villes de France, alors que l'écran n'en montre qu'une.
+// « villes » : villes utiles (data-loader.js), ou null pour toutes. Chaque ville n'est demandée qu'une fois.
+const __bonusVu = { brocantes: new Set(), agendas: new Set(), debut: false };
+function chargerBonusVilles(villes){
+  const toutes = Array.from(new Set(Object.keys(BROCANTE_CITY_SLUGS).concat(OPENAGENDA_SOURCES.map(s => s.cityKey), "paris")));
+  if (villes && !villes.length) return;   // aucune ville choisie pour l'instant
+  let brocantes = villes || toutes, agendas = villes || toutes;
+  // position : une brocante est rangée à la préfecture de son département, parfois loin de la commune
+  if (villes && state.userPos) {
+    const large = (state.radiusKm || 20) + 90;
+    brocantes = toutes.filter(k => villes.includes(k) || (CITIES[k] && haversineKm(state.userPos.lat, state.userPos.lng, CITIES[k].lat, CITIES[k].lng) <= large));
+  }
+  // favori (ou lien partagé sans ville) qui n'existe que dans ces compléments : sa ville est inconnue, on demande tout comme avant
+  const lien = new URLSearchParams(location.search), suivis = Array.from(state.favorites || []).concat(lien.get("v") ? [] : lien.get("ev") || []).map(String);
+  if (suivis.some(id => /^vg-/.test(id))) brocantes = toutes;
+  if (suivis.some(id => /^oa-\d+$/.test(id))) agendas = toutes;
+  if (suivis.some(id => /^paris-/.test(id))) agendas = agendas.concat("paris");
+
+  const b = brocantes.filter(k => BROCANTE_CITY_SLUGS[k] && !__bonusVu.brocantes.has(k));
+  const a = Array.from(new Set(agendas)).filter(k => !__bonusVu.agendas.has(k) && (k === "paris" || OPENAGENDA_SOURCES.some(s => s.cityKey === k)));
+  b.forEach(k => __bonusVu.brocantes.add(k)); a.forEach(k => __bonusVu.agendas.add(k));
+  // appelé au moins une fois, même sans agenda : c'est ce qui termine le message « Recherche des événements » (loading-mascot.js)
+  if (a.length || !__bonusVu.debut) Promise.all([fetchAllOpenAgendaEvents(a), a.includes("paris") ? fetchParisEvents() : []]).then(([oaEvents, parisEvents]) => {
+    if (!oaEvents.length && !parisEvents.length) return;
+    state.openAgendaEvents = [...state.openAgendaEvents, ...oaEvents, ...parisEvents];
+    renderDiscover();
+  });
+  __bonusVu.debut = true;
+  if (b.length) fetchAllBrocantes(b).then(brocs => {
+    if (!brocs.length) return;
+    state.brocanteEvents = [...state.brocanteEvents, ...brocs];
+    renderDiscover();
+  });
 }
 // fusionnés avec les événements saisis à la main (SEED_EVENTS).
 const OPENAGENDA_KEY = "oa_pk_ZHdDDGNRqTdKzUHsYWAFIigmNoaityfVcVlbNYhWrQxhxPfzpeDDsjVFvWtoDioi";
@@ -7622,8 +7658,8 @@ async function fetchOpenAgendaCityEvents(source){
 }
  
 // Récupère les événements de toutes les sources OpenAgenda configurées, en parallèle.
-async function fetchAllOpenAgendaEvents(){
-  const results = await Promise.allSettled(OPENAGENDA_SOURCES.map(fetchOpenAgendaCityEvents));
+async function fetchAllOpenAgendaEvents(villes){
+  const results = await Promise.allSettled(OPENAGENDA_SOURCES.filter(s => villes.includes(s.cityKey)).map(fetchOpenAgendaCityEvents));
   return results
     .filter(r => r.status === "fulfilled")
     .map(r => r.value)
@@ -9974,17 +10010,11 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
  
-   // Récupération des événements OpenAgenda + Paris Data en arrière-plan, sans bloquer l'affichage
-  // initial : dès qu'ils arrivent, on les fusionne et on rafraîchit l'écran.
-   Promise.all([fetchAllOpenAgendaEvents(), fetchParisEvents()]).then(([oaEvents, parisEvents]) => {
-    state.openAgendaEvents = [...oaEvents, ...parisEvents];
-    renderDiscover();
-  });
- 
-  fetchAllBrocantes().then(brocantes => {
-    state.brocanteEvents = brocantes;
-    renderDiscover();
-  });
+  // Brocantes, OpenAgenda et Paris Data en arrière-plan, sans bloquer l'affichage initial.
+  // Seulement pour la ville affichée et ses voisines (voir chargerBonusVilles) : data-loader.js rappelle cette fonction
+  // à chaque changement de ville ou de position. Sans data-loader.js, toutes les villes sont demandées comme avant.
+  window.__wzBonusVilles = chargerBonusVilles;
+  if (!window.__wzEnsureData) chargerBonusVilles(null);
 
   fetch("/datatourisme-events.json")
     .then(res => (res.ok ? res.json() : []))
