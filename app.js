@@ -9788,6 +9788,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const moderationListEl = document.getElementById("moderation-list");
   const btnOpenModeration = document.getElementById("btn-open-moderation");
 
+  // Mettre une fiche en ligne : l'email et le contact de la personne partent dans « communityContacts » (administrateur seulement),
+  // la fiche publique n'en garde rien. Les deux écritures passent ensemble, ou aucune.
+  function validerFiche(id){
+    const ref = db.collection("communityEvents").doc(id);
+    return ref.get().then(d => {
+      const ev = d.data() || {}, prive = {}, maj = { status: "approved" }, lot = db.batch();
+      ["authorEmail", "contact"].forEach(c => { if (c in ev){ if (ev[c]) prive[c] = ev[c]; maj[c] = firebase.firestore.FieldValue.delete(); } });
+      if (Object.keys(prive).length) lot.set(db.collection("communityContacts").doc(id), prive, { merge: true });
+      lot.update(ref, maj);
+      return lot.commit();
+    });
+  }
+
   function renderModerationList(){
     moderationListEl.innerHTML = "<p style='font-size:13px;color:#666;'>Chargement…</p>";
     db.collection("communityEvents").where("status", "==", "pending").get().then(snap => {
@@ -9836,13 +9849,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const rep = /🔁 (Chaque [a-zé]+)/.exec(x.ev.description || ""), jour = rep ? rep[1] : x.ev.date ? x.ev.date.split("-").reverse().join("/") : "";
         return '<div style="border-top:1px solid #e0e0e0; padding:10px 0;"><div style="font-size:12px; font-weight:700; color:' + (etat === "En ligne" ? "#0B7A4B" : "#5b6075") + ';">' + (etat === "En ligne" ? "● " : "○ ") + etat + '</div><b style="font-size:14px;">' + (lieu(x) ? (x.id.startsWith("community-lieu-bar-") ? "🍸 " : "🏛️ ") : "📅 ") + h(x.ev.title) + "</b>" +
           '<div style="color:#5b6075; margin:3px 0;">' + (lieu(x) ? "Fiche permanente" : h(jour + " " + (x.ev.time || ""))) + " · " + h(x.ev.place || x.ev.city) + "</div>" +
+          '<div data-contact="' + h(x.id) + '" style="color:#5b6075;"></div>' +
           (boutons ? '<div style="display:flex; gap:8px; margin-top:8px;">' + boutons + "</div>" : "") + "</div>";
       };
-      const enLigne = l.filter(x => !passe(x)), finis = l.filter(passe);
+      const enLigne = l.filter(x => !passe(x)), finis = l.filter(passe), aRanger = l.filter(x => "authorEmail" in x.ev || "contact" in x.ev);
       box.innerHTML = '<h2 style="margin:0 0 6px;">Mes validations (' + l.length + ")</h2>" +
         '<p style="color:#5b6075; margin:0 0 8px;">' + (l.length ? enLigne.length + " en ligne · " + finis.length + (finis.length > 1 ? " terminées" : " terminée") : "Aucune fiche validée pour le moment.") + "</p>" +
+        (aRanger.length ? '<button type="button" class="btn-primary" data-ranger="' + h(aRanger.map(x => x.id).join(" ")) + '" style="width:100%; padding:10px; min-height:44px; margin-bottom:10px;">🔒 Ranger les contacts à part (' + aRanger.length + ")</button>" : "") +
         enLigne.map(x => ligne(x, "En ligne", bouton(x, "voir", "Voir la fiche") + bouton(x, "retirer", "Retirer du site"))).join("") +
         finis.map(x => ligne(x, "Terminé : la date est passée", "")).join("") + '<div id="moderation-refuses"></div>';
+      // contacts rangés à part : relus ici, pour toi seul
+      db.collection("communityContacts").get().then(c => c.docs.forEach(d => {
+        const z = [...box.querySelectorAll("[data-contact]")].find(n => n.dataset.contact === d.id), v = d.data();
+        if (z) z.textContent = "Contact : " + [...new Set([v.contact, v.authorEmail].filter(Boolean))].join(" · ");
+      })).catch(() => {});
       // ce qui a été rejeté ou retiré : repliés, avec « Remettre » (un refus de lecture ne gêne pas le reste)
       return db.collection("communityEvents").where("status", "==", "rejected").get().then(r => {
         const z = document.getElementById("moderation-refuses"), k = r.docs.map(d => ({ id: d.id, ev: d.data() })).sort((a, b) => (b.ev.createdAt || 0) - (a.ev.createdAt || 0));
@@ -9852,7 +9872,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function validatedClick(e){
     const b = e.target.closest("button"); if (!b) return;
-    const statut = (id, s, ok) => { b.disabled = true; db.collection("communityEvents").doc(id).update({ status: s }).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
+    const statut = (id, s, ok) => { b.disabled = true; (s === "approved" ? validerFiche(id) : db.collection("communityEvents").doc(id).update({ status: s })).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
     if (b.dataset.voir){
       const f = allEvents().find(x => x.id === b.dataset.voir || String(x.id).startsWith(b.dataset.voir + "~"));   // « ~ » : soirée de bar qui revient chaque semaine
       if (!f){ b.textContent = "Fiche introuvable"; return; }
@@ -9864,6 +9884,10 @@ document.addEventListener("DOMContentLoaded", () => {
         state.communityEvents = state.communityEvents.filter(x => x.id !== id); renderDiscover();
         b.parentNode.innerHTML = '<span style="flex:1; align-self:center;">✓ Retiré du site</span><button type="button" class="btn-outline" data-remettre="' + b.dataset.retirer.replace(/[^\w-]/g, "") + '" style="flex:1; padding:8px; min-height:44px;">Remettre</button>';
       });
+    } else if (b.dataset.ranger !== undefined){   // fiches validées avant ce rangement
+      b.disabled = true;
+      Promise.all(b.dataset.ranger.split(" ").map(validerFiche)).then(renderValidated)
+        .catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); });
     } else if (b.dataset.remettre) statut(b.dataset.remettre, "approved", renderValidated);
   }
 
@@ -9910,7 +9934,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const approveId = e.target.dataset.approve;
     const rejectId = e.target.dataset.reject;
     if (approveId) {
-      db.collection("communityEvents").doc(approveId).update({ status: "approved" }).then(() => { renderModerationList(); renderValidated(); });
+      e.target.disabled = true;
+      validerFiche(approveId).then(() => { renderModerationList(); renderValidated(); })
+        .catch(err => { e.target.disabled = false; e.target.textContent = "Échec, réessaie"; console.error("Modération :", err); });
     } else if (rejectId) {
       db.collection("communityEvents").doc(rejectId).update({ status: "rejected" }).then(renderModerationList);
     }
