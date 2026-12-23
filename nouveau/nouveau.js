@@ -373,6 +373,7 @@
     });
   }
 
+  window.__nvOu = where;   // « à Lyon », « autour de toi (Lyon) » : écran de recherche (ameliorations.js)
   window.__nvCartes = function () { try { hearts(); posters(); } catch (e) {} };   // aussi pour les favoris (favoris.js)
 
   // « À ne pas manquer » : les premières sorties de la liste affichée qui ont une vraie photo (jamais un dessin ni une photo d'illustration)

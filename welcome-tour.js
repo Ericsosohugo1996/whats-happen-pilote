@@ -162,7 +162,7 @@
   function busy() {
     if (!document.body.classList.contains("wz-v2") || document.body.classList.contains("wz-nocity")) return true;
     try { if (typeof __hasPickedCity === "undefined" || !__hasPickedCity) return true; } catch (e) { return true; }
-    var ids = ["wz-ob", "wz-sheet", "arrival-overlay", "wz-intro", "splash-screen", "brand-intro-screen", "choice-screen"];
+    var ids = ["wz-ob", "wz-sheet", "arrival-overlay", "wz-intro", "splash-screen", "brand-intro-screen", "choice-screen", "nv-rech", "wz-idea"];
     for (var i = 0; i < ids.length; i++) { var e = document.getElementById(ids[i]); if (e && e.getClientRects().length) return true; }   // (offsetParent est toujours nul pour un écran « position: fixed »)
     // l’écran d’ouverture du bonhomme est encore là : il bloque les touchers
     if (document.querySelector(".m3") || document.documentElement.classList.contains("wz-boot")) return true;
@@ -175,7 +175,7 @@
   var tries = 0, calm = 0, t0 = Date.now();
   var iv = setInterval(function () {
     if (Date.now() - t0 < 4500) return; // on laisse l'appli finir de démarrer (l'écran de choix de ville apparaît après ~2 s)
-    if (++tries > 400) return clearInterval(iv);
+    if (++tries > 400 || window.__wzSansVisite && !force) return clearInterval(iv);   // nouveau/ameliorations.js : pas de visite devant les sorties
     if (busy()) { calm = 0; return; }
     if (++calm < 4) return; // l'accueil doit être stable ~3 s avant d'afficher la visite
     clearInterval(iv); show();

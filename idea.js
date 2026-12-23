@@ -504,7 +504,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     for (var o = ["now", "tonight", "tomorrow", "weekend"], i = o.indexOf(S.when) + 1, n; i < o.length; i++) { n = 0; try { n = idees(o[i], want).length; } catch (e) {} if (n) return { w: o[i], n: n }; }
     return null;
   }
+  function haut() { var r = document.getElementById("wz-idea"); if (r) r.scrollTop = 0; }
   function screenAsk() {
+    if (window.__nvEcran) { close(); return window.__nvEcran(); }   // l'écran unique « envies + recherche » (nouveau/ameliorations.js) remplace celui-ci
     var r = root(); S.ecran = "ask";
     var h = head() + '<div class="wz-i-k id-k">Une idée ?</div><h1>Tu cherches quoi ?</h1>' + champ() +
       '<button type="button" class="id-z id-ai" data-i="guide"><span>Pas d’idée ? Whazup t’aide<small>3 questions, tu coches, je te trouve une idée</small></span><b aria-hidden="true">→</b></button>' + seg() + '<div class="id-g">';
@@ -581,7 +583,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (g.n === 3) { g.det = ""; return gAller(details().length ? 4 : 5); }
     gAller(5);
   }
-  function gRetour() { var g = S.g, n = g.pile.pop(); S.offset = 0; if (!n) { S.g = null; screenAsk(); root().scrollTop = 0; return; } g.n = n; n === 5 ? screenTrouve() : screenGuide(); }
+  function gRetour() { var g = S.g, n = g.pile.pop(); S.offset = 0; if (!n) { S.g = null; screenAsk(); haut(); return; } g.n = n; n === 5 ? screenTrouve() : screenGuide(); }
   // la dernière question n'est posée que si elle fait vraiment le tri
   function details() { var g = S.g, t = choisies(g.qui, g.envies, "").length; return t < 4 ? [] : Object.keys(DETAILS).filter(function (d) { var n = choisies(g.qui, g.envies, d).length; return n && n < t; }); }
   function gTuile(a, v, cl, ic, txt, n, coche) {
@@ -649,7 +651,12 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   function sansQui(t) { AVEC.forEach(function (a) { t = t.replace(a[1], " "); }); return t.replace(/\s+/g, " ").trim(); }
   // bouton retour du téléphone (nav-back.js) : une étape en arrière, au lieu de fermer « Une idée ? »
+  function depart(w) { suite = null; surpriseCss(); restosLoad(); wxPrefetch(); S = { when: w || "tonight", want: [], zone: "city", offset: 0, ranked: [] }; document.body.classList.add("wz-idea-open"); root(); }
   window.__wzIdee = {
+    // appelés par l'écran unique : les 3 questions, une envie (« Bien manger », « Boire un verre »…), une phrase comme « je m'ennuie »
+    guide: function (w) { depart(w); guide(); },
+    envie: function (k, w) { depart(w); S.mood = k; S.want = mood(k)[3].slice(); restosLoad().then(function () { if (document.getElementById("wz-idea") && S.mood === k && S.ecran === "res") go(); }); go(); },
+    phrase: function (q, w) { var s0 = S; S = { when: w || "tonight", want: [], zone: "city", offset: 0, ranked: [] }; var ok = flou(q); if (!ok) S = s0; else document.body.classList.add("wz-idea-open"); return ok; },
     combien: function () { var r = document.getElementById("wz-idea"); return !r ? 0 : (r.querySelector("#wz-i-map") ? 1 : 0) + (S.g ? S.g.pile.length : S.ecran === "res" ? 1 : 0); },
     retour: function () { var r = document.getElementById("wz-idea"), b = r && r.querySelector("[data-i=back], .id-b"); if (b) b.click(); return !!b; }
   };
@@ -1224,7 +1231,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (!window.__wzDataLoading) { try { while (i < order.length - 1 && idees(order[i], ["any"]).length < 3) i++; if (idees(order[i], ["any"]).length) S.when = order[i]; } catch (e) {} }
     S.want = [];
     try { showView("discover"); } catch (e) {}
-    document.body.classList.add("wz-idea-open"); screenAsk(); root().scrollTop = 0;
+    if (window.__nvEcran) return screenAsk();
+    document.body.classList.add("wz-idea-open"); screenAsk(); haut();
     restosLoad().then(function () { if (document.getElementById("wz-idea") && S.ecran === "ask") compter(); });
   }
   document.addEventListener("click", function (e) {
@@ -1297,7 +1305,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (a === "full") { killMap(); return openIdea(); }
     if (a === "go") { S.q = ""; return go(); }
     if (a === "more") return encorePlus(b);
-    if (a === "again") { if (S.q) { S.q = ""; S.rep = null; S.want = []; } screenAsk(); root().scrollTop = 0; return; }
+    if (a === "again") { if (S.q) { S.q = ""; S.rep = null; S.want = []; } screenAsk(); haut(); return; }
     if (a === "open") { var id = b.dataset.id; if (barById(id)) { track("surprise_bar"); return screenRoute(id); } if (isRestoId(id)) { track("surprise_resto"); return screenRoute(id); } if (root().querySelector(".wz-s-btns")) track("surprise_go"); garder(); close(); try { openDetail(id); } catch (x) {} }
   }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });

@@ -43,7 +43,7 @@
     if (e.time && e.time !== "00:00") n += e.time > "01:00" && e.time < "08:00" ? -18 : 8;
     n += e.photoVenue || e.photoArtist || e.photoOrganizer || /photo du lieu|wikip|wikimedia|commons/i.test(c) ? 0 : 16;
     var k = e.distance; if (k != null) n += k <= 3 ? 12 : k <= 8 ? 6 : k > 25 ? -30 : k > 14 ? -14 : 0;
-    if (PETIT.test(t)) n -= 45;
+    if (PETIT.test(t) || window.__nvLoin && /\b(tombolas?|lotos?)\b/.test(t)) n -= 45;
     if (VISITE.test(t)) n -= 16;
     if (FETES.test(t)) n += 10;
     if (t.length > 75) n -= 6;
