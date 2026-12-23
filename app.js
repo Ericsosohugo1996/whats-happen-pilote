@@ -9807,11 +9807,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ce que l'administrateur a déjà validé : revoir, ouvrir la fiche, retirer du site (statut "rejected", rien n'est effacé) ou remettre.
+  function renderValidated(){
+    let box = document.getElementById("moderation-valides");
+    if (!box){ box = document.createElement("div"); box.id = "moderation-valides"; box.style.cssText = "margin-top:18px; font-size:13px;"; moderationListEl.parentNode.insertBefore(box, moderationListEl.nextSibling); box.onclick = validatedClick; }
+    const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    return db.collection("communityEvents").where("status", "==", "approved").get().then(snap => {
+      state.communityEvents = snap.docs.map(d => d.data());   // le site se met à jour tout de suite, sans recharger
+      renderDiscover();
+      const today = parisIsoDate(0), l = snap.docs.map(d => ({ id: d.id, ev: d.data() })).sort((a, b) => (b.ev.createdAt || 0) - (a.ev.createdAt || 0));
+      const lieu = (x) => x.id.startsWith("community-lieu-"), passe = (x) => !lieu(x) && !(x.ev.repeatDay >= 0) && !/🔁 Chaque /.test(x.ev.description || "") && x.ev.date && x.ev.date < today;
+      const ligne = (x) => {
+        const rep = /🔁 (Chaque [a-zé]+)/.exec(x.ev.description || ""), jour = rep ? rep[1] : x.ev.date ? x.ev.date.split("-").reverse().join("/") : "";
+        return '<div style="border-top:1px solid #e0e0e0; padding:10px 0;"><b style="font-size:14px;">' + (lieu(x) ? (x.id.startsWith("community-lieu-bar-") ? "🍸 " : "🏛️ ") : "📅 ") + h(x.ev.title) + "</b>" +
+          '<div style="color:#666; margin:3px 0 8px;">' + (lieu(x) ? "Fiche permanente" : h(jour + " " + (x.ev.time || ""))) + " · " + h(x.ev.place || x.ev.city) + "</div>" +
+          '<div style="display:flex; gap:8px;">' + (passe(x) ? "" : '<button type="button" class="btn-outline" data-voir="' + h(x.id) + '" style="flex:1; padding:8px; min-height:44px;">Voir la fiche</button>') +
+          '<button type="button" class="btn-outline" data-retirer="' + h(x.id) + '" style="flex:1; padding:8px; min-height:44px;">Retirer du site</button></div></div>';
+      };
+      const enLigne = l.filter(x => !passe(x)), finis = l.filter(passe);
+      box.innerHTML = '<h2 style="margin:0 0 6px;">Déjà validés (' + enLigne.length + ")</h2>" + (enLigne.length ? enLigne.map(ligne).join("") : '<p style="color:#666;">Aucune fiche validée en ligne.</p>') +
+        (finis.length ? '<details style="margin-top:10px;"><summary style="cursor:pointer; padding:10px 0;">Événements passés (' + finis.length + ")</summary>" + finis.map(ligne).join("") + "</details>" : "");
+    }).catch(err => { box.innerHTML = '<p style="color:#c0392b;">Déjà validés : erreur de chargement (' + h(err.message) + ")</p>"; });
+  }
+  function validatedClick(e){
+    const b = e.target.closest("button"); if (!b) return;
+    const statut = (id, s, ok) => { b.disabled = true; db.collection("communityEvents").doc(id).update({ status: s }).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
+    if (b.dataset.voir){
+      const f = allEvents().find(x => x.id === b.dataset.voir || String(x.id).startsWith(b.dataset.voir + "~"));   // « ~ » : soirée de bar qui revient chaque semaine
+      if (!f){ b.textContent = "Fiche introuvable"; return; }
+      moderationModal.classList.add("hidden"); openDetail(f.id); window.scrollTo(0, 0);
+    } else if (b.dataset.retirer){
+      if (!b.dataset.sur){ b.dataset.sur = "1"; b.textContent = "Sûr ? Touche encore"; setTimeout(() => { if (b.isConnected && !b.disabled){ delete b.dataset.sur; b.textContent = "Retirer du site"; } }, 5000); return; }
+      const id = b.dataset.retirer;
+      statut(id, "rejected", () => {
+        state.communityEvents = state.communityEvents.filter(x => x.id !== id); renderDiscover();
+        b.parentNode.innerHTML = '<span style="flex:1; align-self:center;">✓ Retiré du site</span><button type="button" class="btn-outline" data-remettre="' + b.dataset.retirer.replace(/[^\w-]/g, "") + '" style="flex:1; padding:8px; min-height:44px;">Remettre</button>';
+      });
+    } else if (b.dataset.remettre) statut(b.dataset.remettre, "approved", renderValidated);
+  }
+
   // demandes envoyées par les anciens formulaires (« Proposez-le », « Votre ville n'est pas là ? ») : elles n'étaient affichées nulle part.
   // Lecture seule. Si la base refuse la lecture, on le dit au lieu de laisser croire qu'il n'y a rien.
   function renderOldRequests(){
     let box = document.getElementById("moderation-anciennes");
-    if (!box){ box = document.createElement("div"); box.id = "moderation-anciennes"; moderationListEl.parentNode.insertBefore(box, moderationListEl.nextSibling); }
+    if (!box){ box = document.createElement("div"); box.id = "moderation-anciennes"; moderationListEl.parentNode.insertBefore(box, (document.getElementById("moderation-valides") || moderationListEl).nextSibling); }
     box.innerHTML = "";
     const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
     [["place_requests", "Anciennes demandes de lieux"], ["city_requests", "Villes demandées"]].forEach(([nom, titre]) => {
@@ -9831,6 +9870,7 @@ document.addEventListener("DOMContentLoaded", () => {
       accountModal.classList.add("hidden");
       moderationModal.classList.remove("hidden");
       renderModerationList();
+      renderValidated();
       renderOldRequests();
     };
   }
@@ -9842,7 +9882,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const approveId = e.target.dataset.approve;
     const rejectId = e.target.dataset.reject;
     if (approveId) {
-      db.collection("communityEvents").doc(approveId).update({ status: "approved" }).then(renderModerationList);
+      db.collection("communityEvents").doc(approveId).update({ status: "approved" }).then(() => { renderModerationList(); renderValidated(); });
     } else if (rejectId) {
       db.collection("communityEvents").doc(rejectId).update({ status: "rejected" }).then(renderModerationList);
     }
