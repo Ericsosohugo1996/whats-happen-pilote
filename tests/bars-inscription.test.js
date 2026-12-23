@@ -27,6 +27,12 @@ const T = {
   "un bar du même nom ailleurs, ou un autre bar voisin, reste"() {
     assert.strictEqual(monde([fiche()], [osm({ lat: 48.9 }), osm({ id: "osm-2", title: "Le Zinc" })]).allEvents().length, 3);
   },
+  "un lieu à visiter validé va dans « À voir », sans doublon avec l'office de tourisme"() {
+    const v = fiche({ id: "community-lieu-visite-1", title: "Musée du Port", description: "✓ Fiche proposée par le lieu · Musée\nTexte" });
+    const l = monde([v], [osm({ id: "dt-1", category: "À voir", title: "Musée du port" }), osm({ id: "bar-port", title: "Bar du Port" })]).allEvents();
+    assert.deepStrictEqual(Array.from(l, (e) => e.id), ["community-lieu-visite-1", "bar-port"]);
+    assert.deepStrictEqual([l[0].isPlace, l[0].category, l[0].date, l[0].style], [true, "À voir", null, undefined]);
+  },
   "sans bar inscrit, rien ne change"() { assert.strictEqual(monde([], [osm(), osm({ id: "osm-2" })]).allEvents().length, 2); },
   "aucun code dans les textes du public"() {
     const e = monde([fiche({ title: "<img src=x onerror=alert(1)>" })], []).allEvents()[0];

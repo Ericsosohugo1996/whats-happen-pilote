@@ -9789,11 +9789,11 @@ document.addEventListener("DOMContentLoaded", () => {
         card.style.cssText = "border:1px solid #e0e0e0; border-radius:12px; padding:12px; margin-bottom:10px;";
         // textes envoyés par le public : toujours neutralisés avant affichage (pas de code dans la page de l'administrateur)
         const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-        const bar = String(ev.id || doc.id).startsWith("community-lieu-bar-");
+        const idf = String(ev.id || doc.id), bar = idf.startsWith("community-lieu-"), resto = idf.startsWith("community-lieu-bar-");
         card.innerHTML =
           (/^https:\/\//.test(ev.photo || "") ? '<img alt="" src="' + h(ev.photo) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
-          '<div style="font-weight:700; font-size:14px;">' + (bar ? "🍸 " : "") + h(ev.title) + "</div>" +
-          '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? "Inscription d'un bar · " + h(ev.place) : h(ev.category) + " · " + h(ev.city) + " · " + h(ev.date) + " " + h(ev.time || "")) + "</div>" +
+          '<div style="font-weight:700; font-size:14px;">' + (bar ? (resto ? "🍸 " : "🏛️ ") : "") + h(ev.title) + "</div>" +
+          '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? (resto ? "Inscription d'un bar · " : "Inscription d'un lieu · ") + h(ev.place) : h(ev.category) + " · " + h(ev.city) + " · " + h(ev.date) + " " + h(ev.time || "")) + "</div>" +
           '<div style="font-size:13px; margin-bottom:8px; white-space:pre-line;">' + h(ev.description) + "</div>" +
           '<div style="font-size:11px; color:#999; margin-bottom:8px;">Par : ' + h(ev.authorEmail || "utilisateur anonyme") + "</div>" +
           '<div style="display:flex; gap:8px;">' +
@@ -9807,11 +9807,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // demandes envoyées par les anciens formulaires (« Proposez-le », « Votre ville n'est pas là ? ») : elles n'étaient affichées nulle part.
+  // Lecture seule. Si la base refuse la lecture, on le dit au lieu de laisser croire qu'il n'y a rien.
+  function renderOldRequests(){
+    let box = document.getElementById("moderation-anciennes");
+    if (!box){ box = document.createElement("div"); box.id = "moderation-anciennes"; moderationListEl.parentNode.insertBefore(box, moderationListEl.nextSibling); }
+    box.innerHTML = "";
+    const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    [["place_requests", "Anciennes demandes de lieux"], ["city_requests", "Villes demandées"]].forEach(([nom, titre]) => {
+      const d = document.createElement("div"); d.style.cssText = "margin-top:14px; font-size:13px;"; box.appendChild(d);
+      db.collection(nom).get().then(s => {
+        const l = s.docs.map(x => x.data()).sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+        d.innerHTML = '<div style="font-weight:700; margin-bottom:6px;">' + titre + " (" + l.length + ")</div>" + l.slice(0, 50).map(x =>
+          '<div style="border-top:1px solid #e0e0e0; padding:8px 0;"><b>' + h(x.name || x.city) + "</b>" + (x.name ? " · " + h(x.category) + " · " + h([x.address, x.city].filter(Boolean).join(", ")) : "") +
+          (x.createdAt && x.createdAt.toDate ? ' <span style="color:#666;">(' + x.createdAt.toDate().toLocaleDateString("fr-FR") + ")</span>" : "") +
+          (x.description ? "<br>" + h(x.description) : "") + (x.contactEmail || x.email ? '<br><span style="color:#666;">Contact : ' + h(x.contactEmail || x.email) + "</span>" : "") + "</div>").join("");
+      }).catch(() => { d.innerHTML = '<span style="color:#666;">' + titre + " : la base de données n'autorise pas leur lecture ici.</span>"; });
+    });
+  }
+
   if (btnOpenModeration) {
     btnOpenModeration.onclick = () => {
       accountModal.classList.add("hidden");
       moderationModal.classList.remove("hidden");
       renderModerationList();
+      renderOldRequests();
     };
   }
   document.getElementById("btn-moderation-close").onclick = () => moderationModal.classList.add("hidden");
