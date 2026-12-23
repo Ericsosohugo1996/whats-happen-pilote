@@ -21,7 +21,8 @@
     var ev = L.filter(function (e) { return !e.isPlace && !e.isBar && e.date; }), li = L.filter(function (e) { return e.isPlace || e.isBar || !e.date; });
     // déjà terminé aujourd'hui (heure de fin connue, sinon commencé depuis plus d'1 h 30) : pas sur la carte
     var hm = function (d) { return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }, n = new Date(), now = hm(n), tot = n.getHours() * 60 + n.getMinutes() > 90 ? hm(new Date(n - 54e5)) : "";
-    ev = ev.filter(function (e) {
+    if (window.__wzJourAffiche) ev = ev.filter(function (e) { return window.__wzJourAffiche(e, p); });   // même règle que la liste (soiree-order.js)
+    else ev = ev.filter(function (e) {
       if (e.date !== t || (jour && jour !== t) || !e.time || e.time === "00:00") return true;
       var d = (e.horaires && e.horaires.debut) || e.time, f = e.horaires && e.horaires.fin;
       return f && f > d ? f > now : f ? true : d >= tot;

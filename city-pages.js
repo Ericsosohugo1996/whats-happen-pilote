@@ -10,6 +10,7 @@ const path = require("path");
 const nouvelAn = require("./nouvel-an-pages.js");
 const sortiePages = require("./sortie-pages.js");
 let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
+const { lieu } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
 const SITE = "https://whazup.fr";
 const MIN_EVENTS = 15;          // page principale d'une ville : minimum de sorties
@@ -146,6 +147,8 @@ const CSS = [
 ].join("\n");
 
 function shell({ title, desc, canonical, body, ld, image }) {
+  // le logo ramène à l'appli dans la même ville que la page (avant : toujours la dernière ville visitée)
+  const accueil = (/href="(\/\?ville=[^"&]+)/.exec(body) || [])[1];
   // pas de « ? » ou de « : » seul en début de ligne dans les titres
   body = body.replace(/<h([12])>[^<]*<\/h\1>/g, (h) => h.replace(/ ([?!:;»])/g, "\u00a0$1"));
   return "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" +
@@ -155,7 +158,7 @@ function shell({ title, desc, canonical, body, ld, image }) {
     "<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"icon\" href=\"/favicon.ico\">\n<link rel=\"stylesheet\" href=\"/" + OUT + "/s.css\">\n" +
     (ld ? "<script type=\"application/ld+json\">" + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : "") +
     "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"ad121ae2ee3c49eab1b791fd877d0009\"}'></script>\n" +
-    "</head>\n<body>\n<header><a href=\"/\">Wha<span>zup</span></a></header>\n<main>\n" + body +
+    "</head>\n<body>\n<header><a href=\"" + (accueil ? accueil + "&amp;page=accueil" : "/") + "\">Wha<span>zup</span></a></header>\n<main>\n" + body +
     "\n<footer>Whazup rassemble les sorties de toute la France. <a href=\"/sorties/\">Toutes les villes</a> · <a href=\"/mentions-legales.html\">Mentions légales</a> · <a href=\"/confidentialite.html\">Confidentialité</a></footer>\n</main>\n</body>\n</html>\n";
 }
 
@@ -168,7 +171,7 @@ function itemsHtml(ev, today, max) {
   for (const e of ev.slice(0, max)) {
     const dbl = e.date + (e.time || "") + hrefOf(e); if (vus.has(dbl)) continue; vus.add(dbl);   // même sortie venue de deux sources
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
-    const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", String(e.place || "").split(",")[0].slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? String(e.price).slice(0, 20) : ""].filter(Boolean).join(" · ");
+    const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? String(e.price).slice(0, 20) : ""].filter(Boolean).join(" · ");
     const pg = PAGES.get(e.id);
     html += sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: e.title, meta });
   }
@@ -195,7 +198,7 @@ const CAT_PLURAL = { "Soirée": "soirées", "Spectacles": "spectacles", "Musique
 const longDate = (iso) => { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS_FR[d.getUTCMonth()]; };
 const nFr = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 const isUrl = (u) => /^https?:\/\/\S+$/i.test(String(u || ""));
-const venueOf = (e) => String(e.place || "").split(",")[0].trim();
+const venueOf = (e) => lieu(e.place);
 const daySpan = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
 // fin de l'événement, seulement quand elle est sûre : heure de fin du jour même, ou date de fin d'un événement non récurrent
 function endDateOf(e) {
@@ -478,7 +481,7 @@ async function main() {
       }
       const n = sub.length;
       const days = new Set(sub.map((e) => e.date)).size;
-      const places = [...new Set(sub.map((e) => String(e.place || "").split(",")[0].trim()).filter((x) => x && x.length < 50))].slice(0, 3);
+      const places = [...new Set(sub.map((e) => lieu(e.place)).filter((x) => x && x.length < 50 && !/^\d/.test(x)))].slice(0, 3);
       let h1, title, desc, intro2;
       if (T.weekend) {
         h1 = "Sorties à " + name + " ce week-end";

@@ -91,6 +91,7 @@ html body.wz-v2.nv.nv #view-discover [id^=nv-] h2{margin:6px 0 0;padding:0;font:
 .nv-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 #view-discover .nv-chips button{flex:none;height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
 #view-discover .nv-chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nv-autour{margin:2px 0 6px;color:var(--muted);font-size:14px;line-height:1.4}
 .nv-meta{margin-top:14px;min-height:42px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:15px}
 
 /* outils d'origine, rhabillés */
@@ -128,6 +129,7 @@ html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover #event-list .event-card .wz
 @media (max-width:700px){body.nv.nv-short:not(.wz-nocity):not(#_#_#_#_#_#_) #event-list > .event-card:nth-of-type(6) ~ *{display:none!important}}
 @media (min-width:701px){body.nv.nv-short:not(.wz-nocity):not(#_#_#_#_#_#_) #event-list > .event-card:nth-of-type(12) ~ *{display:none!important}}
 html body.wz-v2.nv.nv-short:not(.wz-nocity) #view-discover > #wz-more{display:none!important}
+html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover > #nv-suiv{order:10;align-self:center;justify-self:center;width:100%!important;max-width:420px!important;min-height:50px;margin:22px auto 0!important;padding:0 24px;border:0;border-radius:14px;background:linear-gradient(95deg,#FF6B57,#FF8A5B);color:#0B0D24;font:700 15px var(--txt);cursor:pointer}html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover > #nv-suiv[hidden]{display:none}
 html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover > :is(#nv-more,#wz-more){width:auto!important;align-self:center;min-height:50px;margin:24px 0 0!important;padding:0 26px!important;border-radius:14px!important;border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:none!important;color:var(--ink)!important;font:600 15px var(--txt)!important;cursor:pointer}
 html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover .wz-skel-card{border:1px solid var(--line);background:var(--card)}
 html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover #empty-state{color:var(--muted)!important}
@@ -314,3 +316,5 @@ html body.nv:has(#view-discover:not(.hidden)) > #unified-explore-btn{display:non
 .nv-ci{flex:0 0 72px;width:72px;height:72px;border-radius:13px;overflow:hidden;background:#EEEFF6;display:flex;align-items:center;justify-content:center;font-size:28px}
 .nv-ci img{width:100%;height:100%;object-fit:cover}
 #map-mock .nv-cx{position:absolute;right:14px;top:-52px;width:44px;height:44px;border:0;border-radius:50%;background:#0B0D24;color:#fff;font:400 24px/1 system-ui;cursor:pointer}
+
+.nv-rien{margin:4px 0 14px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:12px}.nv-rien[hidden]{display:none}.nv-rien b{font-size:16px;line-height:1.35;flex:1 1 200px}.nv-rien button{min-height:46px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(95deg,#FF6B57,#FF8A5B);color:#0B0D24;font-family:inherit;font-weight:700;font-size:15.5px;line-height:1.2;cursor:pointer}body.nv-vide #empty-state{display:none!important}

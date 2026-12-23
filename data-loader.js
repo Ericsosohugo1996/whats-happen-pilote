@@ -98,6 +98,25 @@
       return (nbCache[cityKey] = list.slice(0, 3).map(function (x) { return x.k; }));
     } catch (e) { return []; }
   };
+  // villes qui ont moins de 10 concerts et soirées dans le mois : on y ajoute les concerts et soirées (rien d'autre) des 2 villes
+  // les plus proches qui en ont, à 60 km au plus (Rouen pour Dieppe, Bordeaux pour Arcachon…). La distance est écrite sur la carte.
+  // Paris n'est jamais ajouté (fichier trop lourd). Pour tout annuler : remplacer le contenu par « return []; ».
+  var caCache = {};
+  window.__wzConcertsAutour = function (cityKey) {
+    try {
+      if (caCache[cityKey]) return caCache[cityKey];
+      if (!index || !index.concerts || !CITIES[cityKey]) return [];
+      if ((index.concerts[cityKey] || 0) >= 10) return (caCache[cityKey] = []);
+      var me = CITIES[cityKey], list = [];
+      Object.keys(CITIES).forEach(function (k) {
+        if (k === cityKey || (index.concerts[k] || 0) < 5 || (index.events[k] || 0) > 2500) return;
+        var d = haversineKm(me.lat, me.lng, CITIES[k].lat, CITIES[k].lng);
+        if (d <= 60) list.push({ k: k, d: d });
+      });
+      list.sort(function (a, b) { return a.d - b.d; });
+      return (caCache[cityKey] = list.slice(0, 2).map(function (x) { return x.k; }));
+    } catch (e) { return []; }
+  };
 
   // ---- nouveau visiteur : on attend qu'il ait choisi une ville avant de télécharger des sorties ----
   // Nouveau visiteur = aucune ville retenue d'une visite précédente (wz_last_open_v1, comme fast-open.js) et lien
@@ -155,7 +174,7 @@
       // pendant des dizaines de secondes. Dès qu'une ville, une commune ou la position est choisie, tout se charge comme avant.
       if (!state.userPos && waitingForCity()) return keys;
       var here = returningCity() || state.city;
-      if (!state.userPos) { keys.push(here); (window.__wzNeighbors(here) || []).forEach(function (k) { keys.push(k); }); }
+      if (!state.userPos) { keys.push(here); (window.__wzNeighbors(here) || []).concat(window.__wzConcertsAutour(here)).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); }
       else {
         var r = (state.radiusKm || 20) + 45, list = [];
         Object.keys(CITIES).forEach(function (k) {

@@ -12,7 +12,7 @@ function load(nowIso, fetchImpl, fakeStream) {
   let src = fs.readFileSync(FILE, "utf8").replace("export default {", "const __worker = {");
   // lot 2B : l'import du CSV (téléchargement de 58 Mo) est remplacé par une liste fournie par le test
   if (fakeStream) src = src.replace("async function streamAndFilter(", "async function __vraiStreamAndFilter(") + "\nasync function streamAndFilter(t) { return __fakeStream(t); }";
-  src += "\nmodule.exports = { daysFrom, recurrenceFromApi, parsePeriods, applyPeriods, nextOpening, parisIso, runHeures, runSync, runRattrapage, __worker };";
+  src += "\nmodule.exports = { nearestCity, streamAndFilter, sortiesDeSecours, daysFrom, recurrenceFromApi, parsePeriods, applyPeriods, nextOpening, parisIso, priceFromApi, runHeures, runSync, runRattrapage, __worker };";
   const Real = Date, fixed = new Real(nowIso).getTime();
   class FakeDate extends Real { constructor(...a) { if (a.length) super(...a); else super(fixed); } static now() { return fixed; } }
   const ctx = { module: { exports: {} }, Date: FakeDate, Intl, console, Response, TextEncoder, TextDecoder, btoa, atob, URL, setTimeout, Promise, JSON, Math, fetch: fetchImpl || (() => { throw new Error("pas de réseau"); }), __fakeStream: fakeStream };
@@ -56,7 +56,7 @@ test("événement complet : dateFin 2026-12-31, date = samedi 2026-12-05 (pas le
 });
 
 // passage complet « heures » (runHeures) avec GitHub et l'API simulés : c'est le vrai chemin du robot
-async function runHeuresWith(fileEvents) {
+async function runHeuresWith(fileEvents, plus) {
   let published = null;
   const fetchMock = async (url, opts) => {
     opts = opts || {};
@@ -64,7 +64,7 @@ async function runHeuresWith(fileEvents) {
     if (url.startsWith("https://api.datatourisme.fr/")) {
       const city = /geo_distance=([\d.]+),([\d.]+)/.exec(url);
       const paris = city && Math.abs(+city[1] - 48.8566) < 0.01;
-      return json({ meta: { total_pages: 1 }, objects: paris ? [{ uuid: "vieux-pays-0001", label: { "@fr": "Marché du Vieux Pays" }, takesPlaceAt: TAKES_PLACE_AT }] : [] });
+      return json({ meta: { total_pages: 1 }, objects: paris ? [{ uuid: "vieux-pays-0001", label: { "@fr": "Marché du Vieux Pays" }, takesPlaceAt: TAKES_PLACE_AT, ...plus }] : [] });
     }
     if (url.includes("/contents/datatourisme-events.json")) {
       if ((opts.method || "GET") === "PUT") { published = JSON.parse(Buffer.from(JSON.parse(opts.body).content, "base64").toString("utf8")); return json({}); }
@@ -98,6 +98,43 @@ test("passage « heures » complet (ancien fichier sans période) -> la période
   assert.strictEqual(ev.dateDebut, "2026-01-01");
   assert.strictEqual(ev.dateFin, "2026-12-31");
   assert.strictEqual(ev.date, "2026-12-05");
+});
+
+test("prix de l'API : montant, fourchette, gratuit ; rien ou autre devise -> prix inconnu, jamais inventé", () => {
+  const W = load(NOW), prix = (...specs) => W.priceFromApi({ offers: [{ priceSpecification: specs }] });
+  assert.strictEqual(prix({ minPrice: 12, maxPrice: 12, priceCurrency: "EUR" }), "12 €");
+  assert.strictEqual(prix({ minPrice: 7.5, maxPrice: 20 }), "Dès 7,50 €");
+  assert.strictEqual(prix({ price: "10" }, { price: "0" }), "10 €", "gratuit pour certains, 10 € pour les autres");
+  assert.strictEqual(prix({ minPrice: 0, maxPrice: 0 }), "Gratuit");
+  assert.strictEqual(prix({ minPrice: 0, maxPrice: 15 }), "Payant");
+  assert.strictEqual(prix({ price: 30, priceCurrency: "CHF" }), "");
+  assert.strictEqual(prix({ name: "Plein tarif" }), "");
+  assert.strictEqual(W.priceFromApi({}), ""); assert.strictEqual(W.priceFromApi({ offers: null }), "");
+  assert.strictEqual(W.priceFromApi({ offers: { "schema:priceSpecification": { "schema:minPrice": [{ "@value": "5.00" }] } } }), "5 €");
+});
+
+test("passage « heures » : le prix de l'API est publié, et retiré s'il a disparu", async () => {
+  const base = { id: "dt-vieux-pays-0001", city: "paris", title: "Marché du Vieux Pays", date: "2026-12-04", time: "", lat: 48.86, lng: 2.34 };
+  const avec = await runHeuresWith([{ ...base, price: "Voir sur place" }], { offers: [{ priceSpecification: [{ minPrice: 4, maxPrice: 8 }] }] });
+  assert.strictEqual(avec.ev.price, "Dès 4 €"); assert.strictEqual(avec.res.heures.prix, 1);
+  const sans = await runHeuresWith([{ ...base, price: "Dès 4 €" }]);
+  assert.strictEqual(sans.ev.price, "Voir sur place");
+});
+
+test("prix : si l'API refuse le champ « offers », les heures sont quand même ajoutées et aucun prix n'est touché", async () => {
+  let published = null;
+  const W = load("2026-12-04T02:45:00Z", async (url, opts) => {
+    if (String(url).startsWith("https://api.datatourisme.fr/")) {
+      if (url.includes("offers")) return new Response("champ inconnu", { status: 400 });
+      return new Response(JSON.stringify({ meta: { total_pages: 1 }, objects: [{ uuid: "vieux-pays-0001", takesPlaceAt: TAKES_PLACE_AT }] }));
+    }
+    if (opts && opts.method === "PUT") { published = JSON.parse(Buffer.from(JSON.parse(opts.body).content, "base64").toString("utf8")); return new Response("{}"); }
+    if (opts && opts.method === "GET") return new Response(JSON.stringify({ sha: "x" }));
+    return new Response(JSON.stringify([{ id: "dt-vieux-pays-0001", city: "paris", title: "Marché", date: "2026-12-04", time: "", price: "Dès 4 €" }]));
+  });
+  const r = await W.runHeures({ DATATOURISME_API_KEY: "x", GITHUB_TOKEN: "x" });
+  assert.strictEqual(r.heures.sansPrix, true);
+  assert.strictEqual(published[0].time, "09:00"); assert.strictEqual(published[0].price, "Dès 4 €");
 });
 
 test("autres formes acceptées : textes anglais/français, adresses schema.org ; rien -> pas de restriction", () => {
@@ -214,6 +251,39 @@ test("lot 2B — déclencheurs : 02:30 import, 02:45 heures, 03:15 rattrapage ; 
   assert.strictEqual(sim.puts.length, 1, "rattrapage");
   const res = await W.__worker.fetch({ url: "https://x.workers.dev/?run" }, ENV(kv));
   assert.strictEqual(res.status, 200); assert.strictEqual(sim.puts.length, 2, "?run à la main : envoi direct");
+});
+
+test("zone élargie — Bayeux (26 km de Caen) et Agde sont gardées, Cognac (37 km d'Angoulême) reste écartée", () => {
+  const W = load(NOW);
+  const b = W.nearestCity(49.2764, -0.7028); assert.strictEqual(b.key, "caen"); assert.ok(b.km > 20 && b.km < 30);
+  assert.ok(["beziers", "sete"].includes(W.nearestCity(43.310983, 3.470847).key));
+  assert.ok(W.nearestCity(47.2184, -1.5536).km < 1, "Nantes");
+  assert.strictEqual(W.nearestCity(45.6958, -0.3287), null);
+});
+
+test("zone élargie — entre 20 et 30 km, seulement les sorties des 30 prochains jours ; à moins de 20 km, toutes", async () => {
+  const ligne = (n, lat, lng, d) => [n, "", lat, lng, "1 rue X", "14400#Bayeux", d + "<->" + d, "", "", "", "", "", "", "", "https://x/" + n].join(",");
+  const csv = ["Nom,b,c,d,e,f,g,h,i,j,k,l,m,n,o", ligne("proche", 49.2764, -0.7028, "2026-12-20"), ligne("lointaine", 49.2764, -0.7028, "2027-03-01"), ligne("caenLoin", 49.1829, -0.3707, "2027-03-01")].join("\n") + "\n";
+  const W = load(NOW, async () => new Response(csv));
+  const r = await W.streamAndFilter("2026-12-04");
+  assert.deepStrictEqual(plain(r.matches.map((e) => e.title)), ["proche", "caenLoin"]);
+});
+
+test("panne DataTourisme — disparition massive : les sorties de la veille sont gardées 7 jours au plus", () => {
+  const W = load(NOW);
+  const veille = Array.from({ length: 1000 }, (_, i) => ({ id: "dt-" + i, date: "2026-12-10", dateFin: "2026-12-31", dateDebut: "2026-12-10" }));
+  const s = plain(W.sortiesDeSecours(veille, veille.slice(0, 700), "2026-12-04"));
+  assert.strictEqual(s.length, 300); assert.strictEqual(s[0].absentDepuis, "2026-12-04");
+  const j5 = plain(W.sortiesDeSecours(veille.slice(0, 700).concat(s), veille.slice(0, 700), "2026-12-09"));
+  assert.strictEqual(j5.length, 300, "toujours gardées 5 jours après, même sans nouvelle disparition");
+  assert.strictEqual(plain(W.sortiesDeSecours(j5, [], "2026-12-11")).length, 0, "plus après 7 jours");
+});
+
+test("panne DataTourisme — quelques retraits normaux ou des sorties terminées : rien n'est gardé", () => {
+  const W = load(NOW);
+  const veille = Array.from({ length: 20000 }, (_, i) => ({ id: "dt-" + i, date: "2026-12-10" }));
+  assert.strictEqual(W.sortiesDeSecours(veille, veille.slice(25), "2026-12-04").length, 0);
+  assert.strictEqual(W.sortiesDeSecours(veille, [], "2026-12-11").length, 0, "toutes terminées");
 });
 
 (async () => {

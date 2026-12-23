@@ -17,7 +17,7 @@ const SOURCES = [
   { kind: "events", file: "datatourisme-events.json" },
 ];
 const OUT = "data";
-const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {} };
+const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {} };
 
 function safe(key) {
   return String(key || "autre").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
@@ -257,6 +257,17 @@ for (const { kind, file } of SOURCES) {
       console.log("lieux OpenStreetMap ajoutés :", added);
     } catch (e) { console.log("osm-places.json illisible :", e.message); }
   }
+  // sorties perdues par la panne de DATAtourisme du 21/12/2026 (voir secours-tourisme.js) ; avant les autres sources, comme les fiches d'origine
+  if (kind === "events" && fs.existsSync("secours-tourisme.json")) {
+    try {
+      const auj = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      const sec = JSON.parse(fs.readFileSync("secours-tourisme.json", "utf8"));
+      require("./dernier-jour.js").completer(sec.fiches);
+      console.log("secours tourisme :", JSON.stringify(require("./secours-tourisme.js").ajouterSecours(items, sec, auj)));
+    } catch (e) { console.log("secours-tourisme.json illisible :", e.message); }
+  }
+  // le dernier jour oublié par le fichier officiel du tourisme (« du 14 au 17 janvier » noté jeudi, vendredi, samedi) : voir dernier-jour.js
+  if (kind === "events") console.log("tourisme : dernier jour rétabli :", require("./dernier-jour.js").completer(items));
   // événements officiels de la Ville de Paris (paris-events-sync.js) : on les ajoute, sans doublon avec DATAtourisme
   if (kind === "events" && fs.existsSync("paris-events.json")) {
     try {
@@ -411,6 +422,12 @@ for (const { kind, file } of SOURCES) {
     // 10) même sortie sur une fiche « toutes dates » et une fiche « une date » : chaque jour n'est montré qu'une fois
     { const f10 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), sr = REP.sansRepetition(items, f10, rememberOldId); items = sr.items;
       console.log("répétitions : fiches retirées", sr.retirees, "| fiches raccourcies", sr.raccourcies); }
+    // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
+    const db = require("./doublons.js").retirerDoublons(items, { rememberOldId });
+    items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
+    // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
+    const lire = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+    console.log("prix :", JSON.stringify(require("./prix.js").completerPrix(items, ["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lire))));
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,
@@ -460,6 +477,9 @@ for (const { kind, file } of SOURCES) {
       if (c !== ev.category) { moved[c] = (moved[c] || 0) + 1; ev.category = c; }
     }
     console.log("événements reclassés depuis « Festival » :", JSON.stringify(moved));
+    console.log("rubriques corrigées :", JSON.stringify(require("./categories.js").corrigerCategories(items))); // matchs, marches à pied, artistes (voir categories.js)
+    console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
+    console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
     try {
       const STOP = new Set(["theatre", "le", "la", "les", "de", "du", "des", "salle", "paris", "et", "au", "aux", "l", "d", "st", "saint", "sainte", "cafe", "bar", "club", "espace", "centre", "maison", "palais"]);
@@ -592,6 +612,8 @@ for (const { kind, file } of SOURCES) {
     const target = path.join(dir, city + ".json");
     if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== json) fs.writeFileSync(target, json);
     index[kind][city] = list.length;
+    // concerts et soirées des 30 prochains jours : data-loader.js s'en sert pour compléter les villes qui en ont peu
+    if (kind === "events") index.concerts[city] = list.filter((e) => (e.category === "Musique" || e.category === "Soirée") && e.date >= REC.parisToday(0) && e.date <= REC.parisToday(30) && !/-12-31$/.test(e.date)).length; // sans le 31 décembre : une ville pleine de réveillons n’a pas forcément de concerts
     // grandes villes : petit fichier « prochains jours » pour que le site s'affiche vite (le fichier complet suit en arrière-plan)
     if (kind === "events") {
       const sp = path.join(dir, city + ".soon.json");
@@ -611,7 +633,7 @@ for (const { kind, file } of SOURCES) {
 const idxPath = path.join(OUT, "index.json");
 try {
   const old = JSON.parse(fs.readFileSync(idxPath, "utf8"));
-  const same = JSON.stringify([old.events, old.places, old.bars, old.soon]) === JSON.stringify([index.events, index.places, index.bars, index.soon]);
+  const same = JSON.stringify([old.events, old.places, old.bars, old.soon, old.concerts]) === JSON.stringify([index.events, index.places, index.bars, index.soon, index.concerts]);
   if (same) index.generatedAt = old.generatedAt;
 } catch (e) {}
 fs.mkdirSync(OUT, { recursive: true });

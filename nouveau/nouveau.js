@@ -70,8 +70,9 @@
   var xhead = el("section", "nv-xhead",
     '<div class="nv-h"><div><div class="nv-kick">Explorer</div><h2></h2></div><div class="nv-weather"></div></div>' +
     '<div class="nv-chips" role="group" aria-label="Catégories"></div>' +
-    '<div class="nv-meta"><span aria-live="polite"></span><button type="button" class="nv-btn" data-nv="reset">Tout réinitialiser</button></div>');
+    '<div class="nv-meta"><span aria-live="polite"></span><button type="button" class="nv-btn" data-nv="reset">Tout réinitialiser</button></div><p class="nv-autour" hidden></p><div class="nv-rien" hidden></div>');
   var more = el("button", "nv-more", ""); more.type = "button"; more.hidden = true;
+  var suiv = el("button", "nv-suiv", ""); suiv.type = "button"; suiv.hidden = true;   // liste du jour courte : vers toutes les sorties à venir
   var marq = el("section", "nv-marq", '<div class="nv-track"></div>'); marq.hidden = true; marq.setAttribute("aria-label", "Sorties en images");
   var season = el("section", "nv-season", '<div class="nv-kick">En ce moment</div><h2>Noël et Nouvel An</h2><div class="nv-two"><button type="button" class="nv-sea nv-nl" data-nv="noel" hidden></button><button type="button" class="nv-sea nv-ny" data-nv="nye" hidden></button></div>'); season.hidden = true;
   var town = el("div", "nv-town", '<div class="nv-kick">Sur place</div><h2></h2>');
@@ -85,7 +86,7 @@
     '<div><b>Participer</b><button type="button" data-nv="create">Créer un événement</button><button type="button" data-nv="suggest">Suggérer un événement</button><button type="button" data-nv="friends">Mes amis</button></div>' +
     '<div><b>Whazup</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>');
   var aurora = el("div", "nv-aurora", "<i></i><i></i><i></i>"); aurora.setAttribute("aria-hidden", "true");
-  [aurora, hero, quick, xhead, more, marq, season, town, villes, news, foot].forEach(function (e) { host.appendChild(e); });
+  [aurora, hero, quick, xhead, more, suiv, marq, season, town, villes, news, foot].forEach(function (e) { host.appendChild(e); });
   $("kbd", hero).textContent = /Mac/.test(navigator.platform || "") ? "⌘ K" : "Ctrl K";
 
   // ---------- état lu dans le moteur ----------
@@ -109,10 +110,57 @@
   }
 
   // même calcul que les boutons du site actuel (home-v2.js) : sorties datées, à venir, sans les lieux permanents
+  // change dès que des sorties arrivent (le chargement se fait en plusieurs fois), et chaque minute : le nombre affiché reste juste
+  function arrivees() { var s = S(); return ["openAgendaEvents", "dataTourismeEvents", "communityEvents", "localEvents", "brocanteEvents"].map(function (k) { return (s[k] || []).length; }).join(".") + "." + Math.floor(Date.now() / 60000); }
   function countPeriod(p) {
-    try { var t = window.__wzIsoDay(0); return baseVisibleEvents().filter(function (e) { return !e.isPlace && e.date && e.date >= t && matchesPeriod(e, p); }).length; } catch (e) { return 0; }
+    try { var t = window.__wzIsoDay(0); var B = baseVisibleEvents(); return window.__wzCompte ? window.__wzCompte(B, p) : B.filter(function (e) { return !e.isPlace && e.date && e.date >= t && matchesPeriod(e, p); }).length; } catch (e) { return 0; }
   }
   function chipN(k) { var n = $('#wz-chips [data-key="' + k + '"] .wz-chip-n'); return n ? parseInt(n.textContent, 10) || 0 : 0; }
+
+  var suite = { k: "", h: "" };
+  function rienDuTout(on, p, act) {
+    var box = $(".nv-rien", xhead), s = S();
+    if (on) {
+      var k = [p, s.city, !!s.userPos, s.radiusKm, act, arrivees()].join("|");
+      if (suite.k !== k) {
+        suite.k = k; suite.h = "";
+        var B = [], dep = p === "tomorrow" ? 2 : /^\d{4}-/.test(p) || /^range/.test(p) ? 0 : 1, i, n = 0, iso = "";
+        try { B = baseVisibleEvents(); } catch (e) {}
+        for (i = dep; i < 60 && !n; i++) { iso = window.__wzIsoDay(i); if (iso !== p) n = window.__wzCompte ? window.__wzCompte(B, iso) : 0; }
+        if (n) {
+          var d = new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }), dem = iso === window.__wzIsoDay(1);
+          var quoi = act.length === 1 ? " dans « " + act[0] + " »" : act.length ? " dans ces catégories" : "";
+          var quand = { today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[p] || "à cette date";
+          suite.h = "<b>" + (p === "today" || p === "wz-tonight" ? "Plus rien " : "Rien ") + quand + " " + esc(where()) + esc(quoi) + ".</b>" +
+            '<button type="button" class="nv-stt" data-suite="' + (dem ? "tomorrow" : iso) + '">Voir ' + n.toLocaleString("fr-FR") + " sortie" + (n > 1 ? "s" : "") + " " + (dem ? "demain" : d) + "</button>";
+        }
+      }
+    }
+    on = !!(on && suite.h);
+    if (on) setHTML(box, suite.h);
+    if (box.hidden === on) box.hidden = !on;
+    document.body.classList.toggle("nv-vide", on);
+  }
+  // 0 à 5 sorties pour le moment choisi, alors que d'autres arrivent : un bouton sous la liste mène à toutes les sorties à venir,
+  // dans la même rubrique. Pour annuler : ne plus appeler voirSuite() dans sync().
+  var avenir = { k: "", n: 0 };
+  function voirSuite(p, act, nb, q) {
+    var s = S(), F = window.__wzF || {}, fin = act.length && (F.when || F.kind || F.free), on = !!(p && nb <= 5 && act.length < 2 && !q && !fin && !window.__wzDataLoading);
+    if (on) {
+      var k = [s.city, !!s.userPos, s.radiusKm, act, arrivees()].join("|");
+      if (avenir.k !== k) avenir = { k: k, n: countPeriod(null) };
+      on = avenir.n > nb && avenir.n > 1;
+      if (on) setText(suiv, "Voir les " + avenir.n.toLocaleString("fr-FR") + (/^Soir/.test(act[0] || "") ? " soirées" : " sorties" + (act.length ? " « " + act[0] + " »" : "")) + " à venir");
+    }
+    if (suiv.hidden === on) suiv.hidden = !on;
+  }
+  suiv.addEventListener("click", function () {
+    S().selectedPeriod = null; renderDiscover(); setTimeout(function () { sync(); scrollToEl(xhead); }, 60);
+  });
+  xhead.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-suite]"); if (!b) return;
+    S().selectedPeriod = b.getAttribute("data-suite"); renderDiscover();
+  });
 
   // ---------- mise à jour du décor (ne touche au DOM que si quelque chose a changé) ----------
   var cnt = { k: "", n: 0 };
@@ -153,11 +201,19 @@
 
     setText($("h2", xhead), (act.length ? act.join(", ") + " · " : "") + whenLabel(p) + " " + where());
     var w = $("#weather-mini"); setText($(".nv-weather", xhead), w ? w.textContent.replace(/\s+/g, " ").trim() : "");
-    var key = p ? p : "cal", nb;
-    if ($('#wz-chips [data-key="' + key + '"]')) nb = chipN(key);
-    else { var ck = p + "|" + s.city + "|" + act + "|" + q + "|" + document.querySelectorAll("#event-list .event-card").length; if (cnt.k !== ck) cnt = { k: ck, n: countPeriod(p) }; nb = cnt.n; }
+    var key = p ? p : "cal", nb;   // sans date choisie : le vrai total (la case « Date » ne compte qu'une partie)
+    if (p && $('#wz-chips [data-key="' + key + '"]')) nb = chipN(key);
+    else { var ck = p + "|" + s.city + "|" + act + "|" + q + "|" + document.querySelectorAll("#event-list .event-card").length + "|" + arrivees(); if (cnt.k !== ck) cnt = { k: ck, n: countPeriod(p) }; nb = cnt.n; }
     setText($(".nv-meta span", xhead), nb ? nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
     $(".nv-meta button", xhead).hidden = !(p || act.length || q);
+    // ville avec peu de concerts : on dit clairement que ceux de la grande ville proche sont ajoutés (data-loader.js)
+    var au = $(".nv-autour", xhead), vo = []; try { vo = !S().userPos && nb && (!act.length || act.every(function (c) { return /^(Musique|Soirées?)$/.test(c); })) ? window.__wzConcertsAutour(S().city) : []; } catch (e) {}
+    au.hidden = !vo.length;
+    setText(au, vo.length ? "Avec les concerts et soirées autour de " + vo.map(function (k) { return CITIES[k].name; }).join(" et de ") + "." : "");
+
+    // rien pour ce moment : on le dit, et on propose la prochaine date où il y a quelque chose
+    rienDuTout(!nb && p && !q && !window.__wzDataLoading, p, act);
+    voirSuite(p, act, nb, q);
 
     // liste : d'abord une sélection courte, puis tout
     var sig = [p, s.city, !!s.userPos, act, q].join("|");

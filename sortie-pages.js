@@ -75,7 +75,7 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
     const lignes = long ? [...new Set(l.map((y) => ligne(y.e)))] : [];
     const quand = long ? lignes.slice(0, MAX_DATES).map((t) => "<li>" + esc(t) + "</li>").join("")
       : dates.slice(0, MAX_DATES).map((d) => "<li>" + esc(maj(longDate(d[0]))) + (hm(d[1]) ? " · " + hm(d[1]) : "") + "</li>").join("") + (dates.length > MAX_DATES ? "<li>et " + (dates.length - MAX_DATES) + " autres dates</li>" : "");
-    const venue = venueOf(e), adresse = plat(String(e.place).split(",").slice(1).join(",")).replace(/^[,\s]+/, "");
+    const venue = venueOf(e), adresse = plat(String(e.place).split(",").map((x) => x.trim()).filter((x) => x && x !== venue && !venue.startsWith(x + " ") && !(/^\d/.test(venue) && venue.endsWith(" " + x))).join(", "));
     const prix = /\d|gratuit|libre/i.test(e.price || "") ? plat(e.price) : "";
     const app = "/?ev=" + encodeURIComponent(e.id) + "&v=" + encodeURIComponent(e.city || p.key) + "&d=" + e.date;
     const url = SITE + "/" + OUT + "/" + DIR + "/" + p.slug, vUrl = vs ? "/" + OUT + "/" + vs + "/" : "";
