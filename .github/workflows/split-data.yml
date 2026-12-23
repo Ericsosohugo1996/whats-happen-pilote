@@ -12,6 +12,7 @@ on:
       - split-data.js
       - secours-tourisme.json
       - secours-tourisme.js
+      - dernier-jour.js
       - .github/workflows/split-data.yml
 
 permissions:

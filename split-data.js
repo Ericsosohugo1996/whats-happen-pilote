@@ -261,9 +261,13 @@ for (const { kind, file } of SOURCES) {
   if (kind === "events" && fs.existsSync("secours-tourisme.json")) {
     try {
       const auj = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-      console.log("secours tourisme :", JSON.stringify(require("./secours-tourisme.js").ajouterSecours(items, JSON.parse(fs.readFileSync("secours-tourisme.json", "utf8")), auj)));
+      const sec = JSON.parse(fs.readFileSync("secours-tourisme.json", "utf8"));
+      require("./dernier-jour.js").completer(sec.fiches);
+      console.log("secours tourisme :", JSON.stringify(require("./secours-tourisme.js").ajouterSecours(items, sec, auj)));
     } catch (e) { console.log("secours-tourisme.json illisible :", e.message); }
   }
+  // le dernier jour oublié par le fichier officiel du tourisme (« du 14 au 17 janvier » noté jeudi, vendredi, samedi) : voir dernier-jour.js
+  if (kind === "events") console.log("tourisme : dernier jour rétabli :", require("./dernier-jour.js").completer(items));
   // événements officiels de la Ville de Paris (paris-events-sync.js) : on les ajoute, sans doublon avec DATAtourisme
   if (kind === "events" && fs.existsSync("paris-events.json")) {
     try {

@@ -38,6 +38,9 @@ function encoreLe(e, jour, auj, now) {
   const h = e.horaires || {}, d = mn(e.time && e.time !== "00:00" ? e.time : h.debut), f = mn(h.fin);
   if (d === null) return true; if (f !== null && f !== d) return f < d || f > now; return d >= now - 120;
 }
+// source qui se contredit : période pas finie, mais plus aucun jour d'ouverture d'ici la fin (« samedi et dimanche » jusqu'au
+// jeudi 24). La fiche reste datée du jour, avec ses jours d'ouverture affichés : ce n'est pas un oubli d'affichage.
+const contredit = (e, auj) => e.date === auj && !!e.dateFin && Array.isArray(e.jours) && !R.nextOpening(e, auj);
 function controle(dossier, sorties, quand) {
   const w = site(dossier, sorties.filter((e) => e.date).map((e) => Object.assign({}, e)), quand), auj = w.__wzIsoDay(0), [hh, mm] = quand.slice(11, 16).split(":"), now = +hh * 60 + +mm;
   // un lieu ouvert toute l'année : il ne doit jamais passer devant une vraie sortie
@@ -55,7 +58,7 @@ function controle(dossier, sorties, quand) {
     const vu = new Set(L.map((e) => e.id)), ok = new Set(att.map((e) => e.id));
     // deux fiches identiques (titre, lieu, jour, heure) : une seule carte, voulu
     const cle = (e) => [e.title, e.place, e.time].join("|").toLowerCase().replace(/[^a-z0-9|]/g, ""), cles = new Set(L.map(cle));
-    out.push({ periode: p, attendu: att.length, liste: L.length, annonce: w.__wzCompte ? w.__wzCompte(S, per) : L.length, apresLieux: caches, manque: att.filter((e) => !vu.has(e.id) && !cles.has(cle(e))), trop: L.filter((e) => !ok.has(e.id) && !e.__wzDayUnknown) });
+    out.push({ periode: p, attendu: att.length, liste: L.length, annonce: w.__wzCompte ? w.__wzCompte(S, per) : L.length, apresLieux: caches, manque: att.filter((e) => !vu.has(e.id) && !cles.has(cle(e))), trop: L.filter((e) => !ok.has(e.id) && !e.__wzDayUnknown && !contredit(e, auj)) });
   }
   return out;
 }
