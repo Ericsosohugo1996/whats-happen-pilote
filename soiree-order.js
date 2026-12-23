@@ -217,6 +217,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
             var fm = fame(a) - fame(b); if (fm) return fm;
             var pp = placePhoto(a) - placePhoto(b); if (pp) return pp;
           }
+          if (window.__nvLoin && (state.selectedPeriod === "today" || state.selectedPeriod === "wz-tonight")) { var lo = window.__nvLoin(a) - window.__nvLoin(b); if (lo) return lo; }   // nouveau/ameliorations.js : tout près d'abord
           if (!a.wzVoisine !== !b.wzVoisine) return a.wzVoisine ? 1 : -1;   // le même jour, les sorties de la ville avant les concerts de la grande ville proche
           var rg = a.isPlace || b.isPlace ? 0 : rang(a, cats) - rang(b, cats); if (rg) return rg;
           if (nightMode) {

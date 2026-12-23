@@ -175,7 +175,7 @@
   var tries = 0, calm = 0, t0 = Date.now();
   var iv = setInterval(function () {
     if (Date.now() - t0 < 4500) return; // on laisse l'appli finir de démarrer (l'écran de choix de ville apparaît après ~2 s)
-    if (++tries > 400) return clearInterval(iv);
+    if (++tries > 400 || window.__wzSansVisite && !force) return clearInterval(iv);   // nouveau/ameliorations.js : pas de visite devant les sorties
     if (busy()) { calm = 0; return; }
     if (++calm < 4) return; // l'accueil doit être stable ~3 s avant d'afficher la visite
     clearInterval(iv); show();
