@@ -79,7 +79,12 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   // lieux (musées, sites à voir) : les plus célèbres d'abord (donc les plus sûrs d'avoir une belle photo), puis ceux qui ont une vraie photo
   var FAMOUS = /louvre|orsay|pompidou|orangerie|rodin|quai branly|picasso|carnavalet|cluny|grand palais|arts decoratifs|palais de tokyo|petit palais|cite des sciences|louis vuitton|invalides|armee|jacquemart|marmottan|guimet|musee de l.homme|arts et metiers|palais de la decouverte|sainte.chapelle|pantheon|arc de triomphe|tour eiffel|notre.dame|sacre.coeur|opera garnier|conciergerie|catacombes|moulin rouge|chateau de versailles|fondation cartier|bourse de commerce|centre pompidou|mucem|fabre|beaux.arts|confluences|cathedrale|basilique|musee d.orsay/;
-  function fold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  var PLIS = new Map();   // titres et lieux sans accents, gardés : le tri les redemande des milliers de fois
+  function fold(t) {
+    t = String(t || ""); var v = PLIS.get(t);
+    if (v === undefined) { if (PLIS.size > 40000) PLIS.clear(); PLIS.set(t, v = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()); }
+    return v;
+  }
   function fame(ev) { return FAMOUS.test(fold(ev.title)) ? 0 : 1; }
   function placePhoto(ev) { return (!ev.photo || ev.photoGeneric) ? 2 : (ev.photoVenue ? 1 : 0); }
   // moment de la journée : 0 matin, 1 après-midi, 2 soirée, 3 marchés du matin et sans heure (toujours en dernier)
@@ -239,7 +244,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     // séries répétitives (ex. « Les Samedis en Famille · Crèche A / B / C… » avec la même photo) :
     // on en montre 2 par jour et le reste passe en fin de journée, pour ne pas noyer le reste
     var baseReorder = window.__wzReorder;
-    function fold2(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    var fold2 = fold;
     function spread(list) {
       if (!Array.isArray(list)) return list;
       var out = [], keep = [], over = [], curDay = null, c1 = {}, c2 = {};

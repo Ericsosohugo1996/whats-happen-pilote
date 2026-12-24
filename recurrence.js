@@ -20,7 +20,9 @@
     var p = iso.split("-");
     return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10);
   }
-  function dow(iso) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); }
+  var DOW = {};   // jour de la semaine d'une date, gardé : demandé des centaines de milliers de fois pour quelques dizaines de dates
+  function dow(iso) { return iso in DOW ? DOW[iso] : (DOW[iso] = calcDow(iso)); }
+  function calcDow(iso) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); }
   function ok(iso) { return typeof iso === "string" && ISO.test(iso.slice(0, 10)); }
 
   // date du jour à Paris (repli : date du téléphone)
@@ -71,12 +73,11 @@
 
   // ouvert ce jour-là ?
   function isOpenOn(ev, iso) {
-    var r = ranges(ev), j = jours(ev);
-    if (!r) return ev.date === iso && (!j || j.indexOf(dow(iso)) >= 0);
-    for (var i = 0; i < r.length; i++) {
-      if (r[i][0] <= iso && iso <= r[i][1]) return !j || j.indexOf(dow(iso)) >= 0;
-    }
-    return false;
+    var r = ranges(ev), j, dedans = !r && ev.date === iso;
+    if (r) for (var i = 0; i < r.length && !dedans; i++) dedans = r[i][0] <= iso && iso <= r[i][1];
+    if (!dedans) return false;   // les jours de la semaine ne sont lus que si la date convient
+    j = jours(ev);
+    return !j || j.indexOf(dow(iso)) >= 0;
   }
 
   // prochain jour d'ouverture à partir d'aujourd'hui (inclus) ; null si tout est passé ou inconnu
