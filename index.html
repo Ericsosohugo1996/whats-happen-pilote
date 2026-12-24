@@ -37,6 +37,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<!-- demandées plus tard par home-v2.js et event-links.js : sans ces deux lignes, l'accueil restait caché le temps de les recevoir -->
+<link rel="preload" as="style" href="home-v2.css"><link rel="preload" as="style" href="light-theme.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="nouveau/nouveau.css">
 <style id="wz-seo-links-css">#wz-seo-links,html body.wz-v2 #view-discover > #wz-seo-links{order:89}#wz-seo-links{text-align:center;font-size:12px;line-height:1.7;color:#9BA5C2;padding:18px 16px 4px}#wz-seo-links a{color:#9BA5C2;text-decoration:none}</style>
@@ -67,7 +69,9 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   (function loop(){ if(done) return; try{
     var sp=!!document.getElementById("splash-screen"), now=Date.now();
     if(sp) seen=true; else if(seen&&!goneAt) goneAt=now;
-    if(ready()||(goneAt?now-goneAt>2500:(!seen&&now-t0>5500))||now-t0>12000) return setTimeout(go,60); }catch(e){ return go(); } setTimeout(loop,50); })();
+    if(ready()||(goneAt?now-goneAt>2500:(!seen&&now-t0>5500))||now-t0>12000) return setTimeout(go,60); }catch(e){ return go(); } setTimeout(loop,25); })();
+  /* sur un téléphone occupé, les minuteries ci-dessus attendent leur tour : on regarde aussi dès que le bonhomme de départ s'en va */
+  document.addEventListener("DOMContentLoaded",function(){ try{ var ob=new MutationObserver(function(){ if(done) return ob.disconnect(); try{ if(ready()) go(); }catch(e){} }); ob.observe(document.body,{childList:true,attributes:true,attributeFilter:["class"]}); }catch(e){} });
   setTimeout(go,12500);
 })();
 </script>
