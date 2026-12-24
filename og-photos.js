@@ -88,6 +88,16 @@ async function lookup(link) {
   return { u: img, d: host(r.url || link) };
 }
 
+// page de l'organisateur, pour prix-pages.js : mêmes règles de politesse, et rien si le site refuse la réutilisation
+async function lireHtml(link) {
+  if (!(await allowed(link))) throw new Error("robots");
+  const r = await get(link, 9000);
+  if (!r.ok || !/text\/html/i.test(r.headers.get("content-type") || "")) throw new Error("http" + r.status);
+  const html = await readCapped(r, 600000, 10000);
+  if (/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noai/i.test(html.slice(0, 250000))) throw new Error("noai");
+  return html;
+}
+
 async function main() {
   let cache = {};
   try { cache = JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch (e) {}
@@ -145,4 +155,4 @@ async function main() {
   console.log("exemples :\n" + Object.entries(cache).filter(([k, v]) => v && v.u).slice(-10).map(([k, v]) => v.d + " → " + v.u.slice(0, 90)).join("\n"));
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { metaImage, host };
+module.exports = { metaImage, host, lireHtml, SKIP_HOST };
