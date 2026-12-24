@@ -134,6 +134,11 @@ function photoOf(e) {
   if (/pexels|unsplash|pixabay|wikimedia|wikipedia/i.test(u) || /illustration|pexels|unsplash|pixabay/i.test(e.photoCredit || "")) return "";
   return u;
 }
+// adresse envoyée aux amis : la mini-page de la sortie (partage-pages.js), pour que WhatsApp montre son affiche, son titre et sa date.
+// Mêmes sorties que dans share-event.js ; les autres (saisies à la main) gardent l'adresse de leur fiche.
+function shareHref(e, key) {
+  return /^(oa|dt|tm|sg|pq|onoel|pfidee|nice|pbroc)-[\w.-]+$/.test(e.id) ? "/sorties/e/" + e.id + "?v=" + encodeURIComponent(e.city || key) : "/?ev=" + encodeURIComponent(e.id) + "&amp;v=" + encodeURIComponent(e.city || key);
+}
 function cardHtml(e, meta, key) {
   const u = photoOf(e), t = esc(String(e.title).slice(0, 120)), repas = kindOf(e) === "repas";
   const href = "/?ev=" + encodeURIComponent(e.id) + "&amp;v=" + encodeURIComponent(e.city || key);
@@ -141,7 +146,7 @@ function cardHtml(e, meta, key) {
   return "<li class=\"ny-card\"><div class=\"ny-im" + (repas ? " r" : "") + "\" aria-hidden=\"true\"><i>" + (repas ? "🍽️" : "🎆") + "</i>" +
     (u ? "<img src=\"" + esc(u) + "\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.classList.add('ko')\">" : "") + cr + "</div>" +
     "<div class=\"ny-tx\"><b><a class=\"ny-go\" href=\"" + href + "\">" + t + "</a></b><small>" + esc(meta) + "</small>" +
-    "<div class=\"ny-bt\"><span class=\"ny-see\" aria-hidden=\"true\">Voir la soirée</span><button type=\"button\" class=\"ny-sh\" data-u=\"" + href + "\" data-t=\"" + t + "\" aria-label=\"Envoyer à mes amis : " + t + "\">Envoyer</button></div></div></li>\n";
+    "<div class=\"ny-bt\"><span class=\"ny-see\" aria-hidden=\"true\">Voir la soirée</span><button type=\"button\" class=\"ny-sh\" data-u=\"" + shareHref(e, key) + "\" data-t=\"" + t + "\" aria-label=\"Envoyer à mes amis : " + t + "\">Envoyer</button></div></div></li>\n";
 }
 const CARD_CSS = "<style>.ny-list{align-items:stretch}.ny-card{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden}" +
   ".ny-im{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 30% 20%,#3b3f9a,#14122B 70%);display:flex;align-items:center;justify-content:center}.ny-im.r{background:radial-gradient(circle at 30% 20%,#a8752a,#2a1a3a 72%)}.ny-im i{font-style:normal;font-size:54px;line-height:1}" +
@@ -149,7 +154,7 @@ const CARD_CSS = "<style>.ny-list{align-items:stretch}.ny-card{position:relative
   ".ny-tx{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}.ny-go{color:inherit;text-decoration:none}.ny-go::after{content:\"\";position:absolute;inset:0;border-radius:18px}.ny-go:focus-visible{outline:0}.ny-card:focus-within{border-color:#5B5CF0}" +
   ".ny-bt{display:flex;gap:9px;margin-top:auto;padding-top:14px}.ny-see,.ny-sh{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:12px;font:700 15px/1.2 'Inter',system-ui,sans-serif}.ny-see{flex:1;background:var(--ink);color:#fff}" +
   ".ny-sh{position:relative;z-index:1;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.ny-sh.big{min-height:54px;font-size:16px;padding:0 22px;border-radius:15px;margin:10px 0 6px 9px}.ny-sh:focus-visible{outline:3px solid #5B5CF0;outline-offset:2px}@media(max-width:480px){.ny-sh.big{margin-left:0;width:100%}.cta.ny-w{display:flex;justify-content:center}}</style>\n";
-const shareAll = (can, name, n) => "<button type=\"button\" class=\"ny-sh big\" data-u=\"" + esc(can) + "\" data-t=\"" + esc("Les soirées du 31 décembre " + prep(name)) + "\">Envoyer la liste à mes amis</button>\n";
+const shareAll = (can, ou) => "<button type=\"button\" class=\"ny-sh big\" data-u=\"" + esc(can) + "\" data-t=\"" + esc("Les soirées du 31 décembre " + ou) + "\">Envoyer la liste à mes amis</button>\n";
 
 function listHtml(list, n, name, key) {
   let html = "<ul class=\"ny-list\">\n";
@@ -284,7 +289,7 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
       (hasMain(key) ? "<a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a>" : esc(name)) + "</p>\n" +
       "<h1>Nouvel An " + (n.y + 1) + " " + esc(prep(name)) + " : les soirées du 31 décembre</h1>\n" +
       "<p class=\"lead\">" + esc(lead) + "</p>\n" + suite + "<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" + CARD_CSS +
-      "<a class=\"cta ny-w\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + shareAll(can, name, N);
+      "<a class=\"cta ny-w\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + shareAll(can, prep(name));
     if (fete.length && repas.length) {
       body += "<h2>Soirées, concerts, spectacles (" + fete.length + ")</h2>\n" + listHtml(fete, n, name, key) +
         "<h2>Réveillons et dîners (" + repas.length + ")</h2>\n" + listHtml(repas, n, name, key);
@@ -315,11 +320,11 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
     desc: "Où fêter le Nouvel An ? " + nFr(total) + " soirées le 31 décembre " + n.y + " partout en France, ville par ville. Horaires, lieux et prix quand ils sont connus.",
     canonical: idxCan,
     body: "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › Nouvel An</p>\n<h1>Nouvel An " + (n.y + 1) + " : les soirées du 31 décembre, ville par ville</h1>\n" +
-      "<p class=\"lead\">" + nFr(total) + " soirées déjà trouvées pour le " + nightLong + ", partout en France (mise à jour le " + updated + "). Tape ta ville ou ton village.</p>\n" + FINDER +
+      "<p class=\"lead\">" + nFr(total) + " soirées déjà trouvées pour le " + nightLong + ", partout en France (mise à jour le " + updated + "). Tape ta ville ou ton village.</p>\n" + CARD_CSS + FINDER +
       "<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" +
-      "<div id=\"ny-all\"><h2>Le plus de choix</h2>\n<ul class=\"cities\">\n" + byCount.map(li).join("\n") + "\n</ul>\n" +
+      shareAll(idxCan, "partout en France") + "<div id=\"ny-all\"><h2>Le plus de choix</h2>\n<ul class=\"cities\">\n" + byCount.map(li).join("\n") + "\n</ul>\n" +
       "<h2>Toutes les villes, de A à Z</h2>\n<ul class=\"cities\">\n" + byAlpha.map(li).join("\n") + "\n</ul></div>\n" +
-      "<script>window.NY_V=" + JSON.stringify(byAlpha.filter((x) => coords[x.key]).map((x) => [x.name, x.slug, x.it.length, +coords[x.key][0].toFixed(3), +coords[x.key][1].toFixed(3)])).replace(/</g, "\\u003c") + "</script>\n<script defer src=\"/sorties-nouvel-an.js\"></script>\n"
+      "<script>window.NY_V=" + JSON.stringify(byAlpha.filter((x) => coords[x.key]).map((x) => [x.name, x.slug, x.it.length, +coords[x.key][0].toFixed(3), +coords[x.key][1].toFixed(3)])).replace(/</g, "\\u003c") + "</script>\n<script defer src=\"/sorties-nouvel-an.js\"></script>\n<script defer src=\"/sorties-partage.js\"></script>\n"
   }), imgFr));
   urls.unshift({ u: idxCan, p: "0.8" });
   console.log("nouvel-an : pages de villes :", all.length, "· soirées :", total);
