@@ -43,9 +43,20 @@ const grouper = (l, n, nom) => { const m = {}; for (const [k, v] of l) { const c
 async function visites(env, now) {
   // heure entière : la semaine en cours et la précédente comptent exactement 168 heures chacune
   const fin = Math.ceil(now / HEURE) * HEURE, s1 = fin - 7 * JOUR, s2 = fin - 14 * JOUR;
-  const [h1, h2, src, pages] = await Promise.all([rum(env, "datetimeHour", s1, fin), rum(env, "datetimeHour", s2, s1), rum(env, "refererHost", s1, fin), rum(env, "requestPath", s1, fin)]);
+  const total = (l) => l.reduce((a, x) => a + x[1], 0);
+  const lire = () => Promise.all([rum(env, "datetimeHour", s1, fin), rum(env, "datetimeHour", s2, s1), rum(env, "refererHost", s1, fin), rum(env, "requestPath", s1, fin)]);
+  // le 24/12/2026, Cloudflare a répondu une liste vide, sans erreur, pour les heures : on affichait « 0 visite ».
+  // Les trois lectures de la semaine comptent les mêmes visites : si l'une est très en dessous, on relit, puis on le dit au lieu d'afficher un faux zéro.
+  let h1, h2, src, pages;
+  for (let essai = 0; ; essai++) {
+    [h1, h2, src, pages] = await lire();
+    const t = [total(h1), total(src), total(pages)];
+    if (Math.min(...t) >= Math.max(...t) / 2 && (total(h2) > 0 || t[0] < 50)) break;
+    if (essai === 2) throw new Error("Cloudflare a répondu incomplètement. Appuie sur « Actualiser » dans une minute.");
+    await new Promise((r) => setTimeout(r, 700));
+  }
   const jours = {}; for (const [h, v] of h2.concat(h1)) { const j = jourParis(Date.parse(h)); jours[j] = (jours[j] || 0) + v; }
-  const total = (l) => l.reduce((a, x) => a + x[1], 0), liste = [];
+  const liste = [];
   for (let i = 0; i < 7; i++) { const j = jourParis(Date.parse(jourParis(now) + "T12:00:00Z") - i * JOUR); liste.push([j, jours[j] || 0]); }
   return { aujourdhui: liste[0][1], hier: liste[1][1], semaine: total(h1), semaineAvant: total(h2), jours: liste,
     sources: grouper(src, 5, (k) => !k ? "Accès direct" : /(^|\.)google\./.test(k) ? "Google" : k), pages: grouper(pages, 5, (k) => k || "/") };
