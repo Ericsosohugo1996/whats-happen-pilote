@@ -8717,12 +8717,24 @@ function matchesPeriod(ev, period){
   return true;
 }
  
+// Une dizaine de modules demandent cette liste à chaque affichage (11 000 fiches recopiées à chaque fois à Paris) : elle est gardée
+// quelques secondes tant que rien n'a changé (mêmes fiches, mêmes photos et textes, même ville, mêmes filtres, même jour).
+let __visGarde = null;
 function baseVisibleEvents(){
+  const tout = allEvents(), p = state.userPos, g = __visGarde;
+  const cle = [state.city, p ? p.lat + "," + p.lng : "", state.radiusKm, [...state.selectedCategories].join("|"), state.selectedArrondissement || "", parisIsoDate(0),
+    !p && window.__wzNeighbors ? window.__wzNeighbors(state.city).join() : "", !p && window.__wzConcertsAutour ? window.__wzConcertsAutour(state.city).join() : ""].join("#");
+  if (g && g.cle === cle && Date.now() - g.quand < 10000 && g.tout.length === tout.length && tout.every((ev, i) => ev === g.tout[i] && ev.photo === g.photos[i] && ev.description === g.textes[i])) return g.liste.slice();
+  const liste = calcVisibleEvents(tout);
+  __visGarde = { cle, tout: tout.slice(), photos: tout.map(ev => ev.photo), textes: tout.map(ev => ev.description), liste, quand: Date.now() };
+  return liste.slice();
+}
+function calcVisibleEvents(tout){
   const ref = referencePoint();
   const nbTowns = (!state.userPos && window.__wzNeighbors) ? window.__wzNeighbors(state.city) : [];
   // peu de concerts et de soirées ici : ceux des grandes villes proches (data-loader.js)
   const caTowns = (!state.userPos && window.__wzConcertsAutour) ? window.__wzConcertsAutour(state.city) : [];
-  const preFiltered = state.userPos ? allEvents() : allEvents().filter(ev => ev.city === state.city || (nbTowns.length && !ev.isPlace && !ev.isBar && nbTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 45) || (caTowns.length && (ev.category === "Musique" || ev.category === "Soirée") && !ev.isPlace && !ev.isBar && caTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 60));
+  const preFiltered = state.userPos ? tout : tout.filter(ev => ev.city === state.city || (nbTowns.length && !ev.isPlace && !ev.isBar && nbTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 45) || (caTowns.length && (ev.category === "Musique" || ev.category === "Soirée") && !ev.isPlace && !ev.isBar && caTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 60));
   return preFiltered
     .map(ev => ({ ...ev, distance: haversineKm(ref.lat, ref.lng, ev.lat, ev.lng), wzVoisine: caTowns.length > 0 && nbTowns.indexOf(ev.city) < 0 && caTowns.indexOf(ev.city) >= 0 }))
     .filter(ev => state.userPos ? ev.distance <= state.radiusKm : true)
@@ -9897,8 +9909,12 @@ document.addEventListener("DOMContentLoaded", () => {
       // profils qui contiennent encore un email : un bouton pour les ranger (il disparaît quand tout est rangé)
       profilsARanger().then(p => {
         const z = document.getElementById("moderation-profils");
+        if (z && !p.length) z.innerHTML = '<p style="color:#0B7A4B; margin:10px 0 0;">✓ Emails des profils : tout est rangé.</p>';
         if (z && p.length) z.innerHTML = '<button type="button" class="btn-primary" data-ranger-profils="1" style="width:100%; padding:10px; min-height:44px; margin-top:10px;">🔒 Ranger les emails des profils (' + p.length + ")</button>";
-      }).catch(() => {});
+      }).catch(err => {   // dire pourquoi le bouton manque, au lieu de ne rien montrer
+        const z = document.getElementById("moderation-profils");
+        if (z) z.innerHTML = '<p style="color:#c0392b; margin:10px 0 0;">Emails des profils : ' + (err.code === "permission-denied" ? "la base refuse la lecture. Les nouvelles règles Firebase ne sont pas encore publiées." : "erreur de chargement (" + h(err.message) + ").") + "</p>";
+      });
       // contacts rangés à part : relus ici, pour toi seul
       db.collection("communityContacts").get().then(c => c.docs.forEach(d => {
         const z = [...box.querySelectorAll("[data-contact]")].find(n => n.dataset.contact === d.id), v = d.data();
