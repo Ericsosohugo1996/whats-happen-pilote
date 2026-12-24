@@ -40,26 +40,29 @@ async function rum(env, dim, debut, fin) {
   return a[0].l.map((x) => [String(x.dimensions.d || ""), x.sum.visits || 0]);
 }
 const grouper = (l, n, nom) => { const m = {}; for (const [k, v] of l) { const c = nom(k); m[c] = (m[c] || 0) + v; } return Object.entries(m).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n); };
+// minuit à Paris du jour « AAAA-MM-JJ » (heure d'été ou d'hiver)
+const minuit = (j) => { const t = Date.parse(j + "T00:00:00Z"); return [t - 2 * HEURE, t - HEURE].find((x) => jourParis(x) === j && jourParis(x - 1) !== j); };
 async function visites(env, now) {
   // heure entière : la semaine en cours et la précédente comptent exactement 168 heures chacune
   const fin = Math.ceil(now / HEURE) * HEURE, s1 = fin - 7 * JOUR, s2 = fin - 14 * JOUR;
-  const total = (l) => l.reduce((a, x) => a + x[1], 0);
-  const lire = () => Promise.all([rum(env, "datetimeHour", s1, fin), rum(env, "datetimeHour", s2, s1), rum(env, "refererHost", s1, fin), rum(env, "requestPath", s1, fin)]);
-  // le 24/12/2026, Cloudflare a répondu une liste vide, sans erreur, pour les heures : on affichait « 0 visite ».
-  // Les trois lectures de la semaine comptent les mêmes visites : si l'une est très en dessous, on relit, puis on le dit au lieu d'afficher un faux zéro.
-  let h1, h2, src, pages;
+  const total = (l) => l.reduce((a, x) => a + x[1], 0), midi = Date.parse(jourParis(now) + "T12:00:00Z");
+  const jours = [0, 1, 2, 3, 4, 5, 6].map((i) => jourParis(midi - i * JOUR)), debuts = jours.map(minuit);
+  // Une lecture par jour, par provenance. Le détail par heure ne sert plus : le 24/12/2026, à 11 h 02 et 12 h 04, Cloudflare l'a rendu vide sans erreur.
+  // Le début de semaine (la fin du 8e jour) compte dans le total, pas dans la liste des jours.
+  const lire = () => Promise.all([
+    Promise.all(debuts.map((d, i) => rum(env, "refererHost", d, i ? debuts[i - 1] : fin))),
+    s1 < debuts[6] ? rum(env, "refererHost", s1, debuts[6]) : [], rum(env, "refererHost", s2, s1), rum(env, "requestPath", s1, fin)]);
   for (let essai = 0; ; essai++) {
-    [h1, h2, src, pages] = await lire();
-    const t = [total(h1), total(src), total(pages)];
-    if (Math.min(...t) >= Math.max(...t) / 2 && (total(h2) > 0 || t[0] < 50)) break;
-    if (essai === 2) throw new Error("Cloudflare a répondu incomplètement. Appuie sur « Actualiser » dans une minute.");
+    const [parJour, reste, avant, pages] = await lire();
+    const n = parJour.map(total), semaine = total(reste) + n.reduce((a, b) => a + b, 0), a = [semaine, total(pages)];
+    // jamais de faux zéro : le total doit ressembler à celui des pages, et un jour vide au milieu d'une semaine animée est suspect (sauf aujourd'hui, avant 9 h)
+    const matin = now - debuts[0] < 9 * HEURE, vide = semaine >= 100 && (n.some((x, i) => !x && !(i === 0 && matin)) || !total(avant));
+    if (Math.min(...a) >= Math.max(...a) / 2 && !vide)
+      return { aujourdhui: n[0], hier: n[1], semaine, semaineAvant: total(avant), jours: jours.map((j, i) => [j, n[i]]),
+        sources: grouper(parJour.flat().concat(reste), 5, (k) => !k ? "Accès direct" : /(^|\.)google\./.test(k) ? "Google" : k), pages: grouper(pages, 5, (k) => k || "/") };
+    if (essai === 2) throw new Error("Cloudflare a répondu incomplètement (jours : " + n.join(", ") + " ; pages : " + a[1] + " ; avant : " + total(avant) + "). Appuie sur « Actualiser » dans quelques minutes.");
     await new Promise((r) => setTimeout(r, 700));
   }
-  const jours = {}; for (const [h, v] of h2.concat(h1)) { const j = jourParis(Date.parse(h)); jours[j] = (jours[j] || 0) + v; }
-  const liste = [];
-  for (let i = 0; i < 7; i++) { const j = jourParis(Date.parse(jourParis(now) + "T12:00:00Z") - i * JOUR); liste.push([j, jours[j] || 0]); }
-  return { aujourdhui: liste[0][1], hier: liste[1][1], semaine: total(h1), semaineAvant: total(h2), jours: liste,
-    sources: grouper(src, 5, (k) => !k ? "Accès direct" : /(^|\.)google\./.test(k) ? "Google" : k), pages: grouper(pages, 5, (k) => k || "/") };
 }
 
 // ---- 3) les inscrits ----
