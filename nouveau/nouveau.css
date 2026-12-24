@@ -318,3 +318,5 @@ html body.nv:has(#view-discover:not(.hidden)) > #unified-explore-btn{display:non
 #map-mock .nv-cx{position:absolute;right:14px;top:-52px;width:44px;height:44px;border:0;border-radius:50%;background:#0B0D24;color:#fff;font:400 24px/1 system-ui;cursor:pointer}
 
 .nv-rien{margin:4px 0 14px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:12px}.nv-rien[hidden]{display:none}.nv-rien b{font-size:16px;line-height:1.35;flex:1 1 200px}.nv-rien button{min-height:46px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(95deg,#FF6B57,#FF8A5B);color:#0B0D24;font-family:inherit;font-weight:700;font-size:15.5px;line-height:1.2;cursor:pointer}body.nv-vide #empty-state{display:none!important}
+body.nv #detail-price .nv-prix-ou{color:inherit;white-space:nowrap;font-weight:700;text-decoration:underline;text-underline-offset:2px;position:relative}
+body.nv #detail-price .nv-prix-ou::after{content:"";position:absolute;inset:-14px -8px}   /* zone à toucher d'au moins 40 px */
