@@ -456,8 +456,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/activate-adam-beyer-guests-2a08e7a1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/activite-balade-nature-f80efb02</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/activite-enfants-dinette-de-porcelaine-cab9afdb</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/activite-enfants-un-chocolat-chaud-pour-les-vacances-de-noel-9e13226b</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/activite-enfants-un-chocolat-chaud-pour-les-vacances-de-noel-bd1fae71</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/activite-equitherapie-0273102a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/activite-l-ecole-buissoniere-ebaf675b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/activite-manuelle-autour-des-contes-e83685ea</loc></url>
@@ -552,9 +550,11 @@
   <url><loc>https://whazup.fr/sorties/evenement/after-gaite-samedi-dbd20b65</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/after-gaite-vendredi-ae402b93</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/after-karaoke-sing-or-die-70c47358</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/after-levant-x-la-belle-metairie-8bf2e00d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/after-morning-club-w-dag-weissman-camdapo-c282efbf</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/after-morning-club-w-savage-fleur-mapso-a23379ee</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/after-new-year-2027-by-cosmic-company-dokidoc-catsaway-04b68845</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/after-noir-blanc-noel-lorganiq-d42ed812</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/after-nouvel-an-morning-club-w-zak-stevezz-b2b-emm2vn-297e9397</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/after-nouvel-an-x-smile-world-montigny-a57c23bc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/after-nye-2027-a1c3ab70</loc></url>
@@ -644,7 +644,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/ala-ni-7824f475</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ala-ni-b9f04896</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/aladin-45bba880</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/aladin-comedie-saint-martin-paris-3ecb7ffe</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/aladin-8ef96a01</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/aladin-f0a88fa4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/aladin-le-conte-qui-sauva-sheherazade-e3af919d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/aladin-theatre-comedie-de-lille-2b398297</loc></url>
@@ -755,7 +755,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/all-black-xxl-de38c0fd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/all-eyes-on-us-by-lady-style-03ef3f06</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/all-i-want-for-christmas-is-you-9693a07a</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/all-night-long-5-32433f89</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/all-star-game-by-betclic-94150aa2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/all-star-game-lnb-536f3a44</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/all-white-royal-ball-0c33a7d0</loc></url>
@@ -1164,6 +1163,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/apres-midi-jeux-de-societe-en-famille-a-chancenay-f7c1bbc3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/apres-midi-jeux-de-societe-et-switch-a070c460</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/apres-midi-jeux-pour-tous-cbe6a94f</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/apres-midi-jeux-video-971cb2f2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/apres-midi-scrabble-b8fb6647</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/apres-midi-scrabble-e85f399e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/apres-midi-scrabble-et-jeux-divers-9e360493</loc></url>
@@ -1378,6 +1378,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/atelier-cadeau-de-noel-personnalise-en-bois-b57bcf64</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-calcul-mental-21062a35</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-calligraphie-chinoise-mon-trait-authentique-5e8e82c7</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/atelier-cap-sciences-decouverte-du-ciel-dfe2bf4f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-carte-ensemencee-pour-la-nouvelle-annee-94997f1d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-carte-pop-up-ton-animal-totem-2bc8ed3c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-cartes-de-v-ux-a-la-mediatheque-du-carladez-4da584b9</loc></url>
@@ -1402,6 +1403,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/atelier-coloriage-adultes-a-montoire-sur-le-loir-2041cfce</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-coloriage-par-marie-caudry-1f748cb8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-colorimetrie-9ba64cf7</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/atelier-comprendre-les-bases-de-l-electricite-domestique-315f4291</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-comprendre-les-bases-de-l-electricite-domestique-66b12406</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-confiture-c308ca85</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-construction-de-mangeoires-et-nichoirs-136ad789</loc></url>
@@ -1529,7 +1531,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/atelier-danse-mouv-elles-341ab925</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-danse-parents-enfants-par-la-cie-zahrbat-hip-open-dance-2027-e5f70cf2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-danse-pratiquer-l-exposition-42367f2b</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/atelier-dansez-les-uvres-ddaaf059</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-de-bijouterie-realisez-votre-collier-en-argent-50133c88</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-de-construction-de-marionnettes-muppets-8964099a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-de-conversation-8f613a7a</loc></url>
@@ -1893,7 +1894,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/atelier-retraite-4c7b1b8e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-rever-son-jardin-e1a53b43</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-science-les-savanturiers-3b52c609</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/atelier-scolaire-decrypter-les-images-coloniales-badd5257</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-seances-tricotage-papotages-et-autres-rejouissances-e8a20bee</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-senior-360-26c22ea8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/atelier-senior-360-5ac5790c</loc></url>
@@ -1977,6 +1977,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-creatifs-enfants-des-vacances-de-noel-zlow-4c3e77ae</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-creatifs-et-visite-a-la-miellerie-b83d426a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-creatifs-gribouillages-et-petits-chefs-d-uvre-066c6ac0</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/ateliers-cuisine-special-etudiants-70e19c3c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-d-anglais-pour-les-seniors-097028f7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-d-anne-laure-4-a-11-ans-l-argile-9040cdcd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-d-anne-laure-metal-a-repousser-1127d02d</loc></url>
@@ -2055,6 +2056,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-numerologie-strategique-aa30f699</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-office-de-la-culture-desvres-0a9df4b7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-parcelle473-93631089</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/ateliers-parents-enfants-mediation-animale-546b430a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-pour-adulte-autour-de-la-collection-cantini-af051c07</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-premium-de-creation-de-parfum-4e10d25f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ateliers-ratures-et-gribouillis-d75f7fea</loc></url>
@@ -2119,7 +2121,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/au-dela-des-etoiles-5cc53546</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/au-dela-des-nuages-cie-gipsy-raw-hip-open-dance-2027-8ca73abe</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/au-dela-du-selfie-daniel-lengaigne-et-nolwenn-pepin-bf8470a7</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/au-dodo-pere-noel-225481c8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/au-fil-de-vos-envies-cca07d05</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/au-fil-des-archives-visite-thematique-e89a44a5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/au-fil-des-chroniques-des-capitouls-9ab21248</loc></url>
@@ -2282,7 +2283,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/bachata-vibe-nouvel-an-xxl-bachata-09e65ea9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/back-for-celebration-at-infinity-club-31-12-a373f8da</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/back-to-2000-at-oma-by-made-02-01-9494dc38</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/back-to-2000-nouvel-an-des-annees-2000-57c2b5f4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/back-to-2000-party-100-hits-annees-2000-5d1800f4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/back-to-70-s-2000-s-paillettes-nouvel-an-ebeb83b3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/back-to-80-s-a-2026-22-janvier-a-la-maison-m-ba7c2626</loc></url>
@@ -2508,7 +2508,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/banquet-de-la-chasse-86501117</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bao-nouvel-an-e8b0beb8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bar-a-fromage-le-rendez-vous-du-jeudi-soir-32a23742</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/bar-a-huitres-et-vente-a-emporter-ae180ea4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bar-a-mini-pancakes-au-fer-a-cheval-afcdda37</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bar-du-maleyssie-soirees-animations-e2f4d65f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/barbara-d-alcantara-manon-en-1e-partie-ee5a1714</loc></url>
@@ -3043,6 +3042,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/boum-boum-after-week-4c4f9488</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/boum-boum-no-limit-8b4145a6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/boum-de-noel-4-kidz-358f19e6</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/boum-du-boum-special-christmas-edition-6e648e27</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/boum-du-nouvel-an-show-drag-dj-sets-lgbti-night-1ed1c222</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bounce-0d0668d0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bounce-empire-1434284b</loc></url>
@@ -3053,6 +3053,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/bourgoin-cognac-les-secrets-du-vrai-cognac-de-vigneron-5f693fe6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bourgoin-cognac-les-visites-hippomobiles-80e671a4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bourgoin-cognac-visite-guidee-avec-pique-nique-dans-les-vignes-1d602727</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/bournight-4-x-42-marches-7d34c737</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bourse-aux-affiches-513337c7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bourse-aux-disques-et-cd-f9ffa9a4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bourse-aux-livres-a92a841f</loc></url>
@@ -3180,7 +3181,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/brique-comedy-club-22-01-21h00-744a0880</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/brique-comedy-club-23-01-19h30-a78f5615</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/brique-comedy-club-23-01-21h00-fcbd3ce9</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/brique-comedy-club-24-12-19h30-ff2cdcac</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/brique-comedy-club-24-12-21h00-6cf10274</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/brique-comedy-club-25-12-19h30-184fee95</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/brique-comedy-club-25-12-21h00-571a9085</loc></url>
@@ -3670,6 +3670,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/carpet-diem-with-crepite-teppish-people-8276fda6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/carre-vip-showcase-exclusif-de-fave-31-decembre-2026-08c45ea9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/carrefour-juniors-vacances-de-noel-058c47dd</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/carribean-turn-up-dj-gdc-b0512723</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/carrieres-des-lumieres-matisse-frida-khalo-9bbe1b75</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/carrieres-des-lumieres-ocean-immersion-dans-le-monde-sous-marin-96ab5ca7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/carrousel-1900-991cb637</loc></url>
@@ -4142,6 +4143,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/chaux-must-go-on-visite-flash-2f9708b1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/cheb-mami-le-retour-de-la-legende-94d29e8b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/check-in-duplex-flight-019-saint-domingue-7f46b2a7</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/check-mates-c644905c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/cheese-on-vous-offre-la-photo-4ca06610</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/cheeseporn-de-l-an-neuf-nantes-90e2b529</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/chefs-d-uvre-en-resonance-avec-le-centre-pompidou-21effef8</loc></url>
@@ -4737,11 +4739,9 @@
   <url><loc>https://whazup.fr/sorties/evenement/cold-sweat-hiphop-jam-party-2027-55a4748c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/collage-erik-satie-et-francis-poulenc-marc-filograsso-tenor-et-d7a4af49</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/collecte-d-archives-photographiques-46697a9d</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/collecte-de-jouets-au-profit-du-secours-poulaire-1cf49068</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/collecte-de-jouets-de-seconde-main-pour-noel-e4dc5aa6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/collecte-de-photographies-en-lien-avec-l-industrialisation-et-la-1db3249d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/collecte-de-vetements-l-armoire-des-etudiants-2027-4afd5ae7</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/collecte-des-coquilles-230a2b64</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/collectif-fom-jam-5-421c2dcd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/collectif-gonzo-cb0838bc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/collectif-washing-washing-valve-man-uvre-et-alina-tskhovryebova-et-28756ba5</loc></url>
@@ -4765,6 +4765,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/comastatic-d692765d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/combat-naval-fleuri-f03c1aa3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/combattre-sur-tous-les-fronts-les-aviateurs-de-la-france-libre-1940-30d9c863</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/combo-club-lamia-zuko-8d0d0987</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/come-as-you-are-beatrice-dalle-maeva-nicolas-bastien-burger-509e367a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/come-as-you-are-hommage-a-kurt-cobain-24fec86f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/come-visit-the-christmas-village-on-the-plaza-in-front-of-city-hall-aed54b03</loc></url>
@@ -5057,6 +5058,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/concert-doudou-magie-edou-et-le-lac-des-cygnes-89d8e5f9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-du-choeur-de-meudon-cbb6bfc8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-du-conservatoire-maurice-ravel-a-la-croisee-des-arts-d22dd34e</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/concert-du-mois-ona-mae-ff19a343</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-du-mois-sticks-in-the-wheels-7c72036f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-du-nouvel-71777233</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-du-nouvel-an-17h-a39c38e9</loc></url>
@@ -5141,6 +5143,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/concert-en-frac-ligeti-orchestre-national-auvergne-rhone-alpes-7f38297f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-enola-cox-30273fd2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-erwens-l-en-chanteur-rend-hommage-a-jean-ferrat-afaa21a8</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/concert-et-fest-deiz-solidaires-b75ac4ea</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-evaluation-des-classes-de-formation-musicale-fin-de-3e-cycle-b16ea178</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-eveil-les-secrets-de-la-belle-helene-be410bc2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/concert-everlasting-quartet-a2cecfaa</loc></url>
@@ -5614,6 +5617,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/conte-j-etais-une-chevre-de7bafa1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/conte-l-ourse-fa9bb98f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/conte-moi-ta-langue-b95210e4</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/conte-musical-6d7541e7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/conte-musical-il-etait-une-fois-un-petit-prince-cbcb135f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/conte-musical-pierre-et-le-loup-f3148431</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/conte-soiree-pyjama-a4a8e35f</loc></url>
@@ -5785,7 +5789,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/craignez-la-nuit-86882b3e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crash-comedy-club-x-la-commune-15b5ac36</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crazy-christmas-la-nuit-de-noel-en-mode-clubbing-d8379ecd</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/crazy-new-year-2027-81b0937d</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/crazy-new-year-2027-soiree-reveillon-paris-4f5d4142</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crazy-new-year-festival-39e6d3fe</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crazy-party-2000-2010-15-01-6456381d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crazy-party-2020-29-01-c20724fc</loc></url>
@@ -5797,10 +5801,10 @@
   <url><loc>https://whazup.fr/sorties/evenement/crea-conte-une-histoire-et-un-atelier-creatif-91e771f5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crea-fun-e925788d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crea-jeux-des-vacances-c5c25860</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/crea-vacances-dessine-ton-dragon-5c2dd4ba</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/creation-de-cartes-postales-b7f91913</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/creation-de-jeu-video-modelisation-3d-3c0aa159</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/creation-de-porte-cles-c5ea6ff9</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/creation-de-produits-naturels-et-bio-pour-enfants-atelier-faire-soi-2a8321d4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/creation-de-site-web-e8106e37</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/creation-en-maroquinerie-9e8aaea2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/creation-mondiale-27b8d745</loc></url>
@@ -5842,7 +5846,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/cremation-des-sapins-de-noel-fca8af92</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/cremation-des-sapins-et-du-bucher-85585803</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/creneaux-switch-84935fe8</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/creneaux-switch-de-noel-077a95bd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crepe-party-ef1355e4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crescendo-b2a8bc19</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/crescendo-le-double-fond-paris-5c98467a</loc></url>
@@ -6137,6 +6140,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/de-karima-a-karina-avec-rachida-brakni-e1d02262</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/de-l-amour-et-des-slows-27-01-27-5612ee96</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/de-l-apnee-a-l-amour-spectacle-en-rodage-63c82811</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/de-l-autre-cote-2c14dc4b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/de-l-autre-cote-de-la-route-8ef20c93</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/de-l-hopital-medieval-au-musee-d-art-et-d-histoire-de-lille-e2762937</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/de-l-ombre-a-la-lumiere-l-aventure-des-techniques-photographiques-9e193160</loc></url>
@@ -6398,6 +6402,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/derriere-pjpp-claire-laureau-et-nicolas-chaigneau-dad2a2e3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-algorithmes-inspires-de-la-nature-2b666ff0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-alsaciens-mosellans-dans-les-basses-alpes-1940-1945-l-exil-en-ffc2b694</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/des-animaux-pas-si-betes-a1928af7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-cailloux-dans-le-ventre-creation-theatrale-post-moderne-44073f3a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-chips-et-des-lettres-carte-blanche-a-vincent-sorel-71dccdce</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-chips-et-des-lettres-e9a8e1f0</loc></url>
@@ -6411,6 +6416,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/des-femmes-libres-sous-l-ancien-regime-xvie-xviiie-siecle-9d201e3f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-images-a-lire-b132accc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-images-aux-mots-58b9b978</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/des-images-aux-mots-994bc416</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-images-plein-la-tete-deambulation-mentale-afb76437</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-livres-et-des-biberons-6ae94cd5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/des-livres-et-moi-par-la-fee-en-chant-the-3f772ab4</loc></url>
@@ -7184,7 +7190,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/enjoy-paris-la-soiree-du-samedi-le-fief-3-inscrits-83ff316d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/enjoy-paris-la-soiree-du-samedi-le-lizard-1-inscrits-56cfa89d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/enjoy-paris-la-soiree-du-samedi-the-timeout-5bc154f7</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/enjoy-paris-soiree-contre-saint-valentin-0936f28b</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/enjoy-paris-soiree-contre-saint-valentin-1-inscrits-226536cc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ennemies-pour-la-vie-d52451ff</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/enola-cox-1a91ea16</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/enola-cox-c7e14cdf</loc></url>
@@ -7205,6 +7211,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/enregistrement-public-de-l-emission-metaclassique-habiller-bf8e8162</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/enseignements-et-ceremonie-du-refuge-b09230fe</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ensemble-a-noel-63636ea3</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/ensemble-au-carre-55a7f1c8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ensemble-c-est-culte-6f3aeecb</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ensemble-instrumental-de-la-mayenne-ombres-et-lumieres-du-cinema-977e4fa4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ensemble-ouranos-8cc4d0e4</loc></url>
@@ -7478,7 +7485,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/exposition-aimergence-8b7b56a2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-aix-au-dela-du-regard-81655a5b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-aix-au-dela-du-regard-office-de-tourisme-aix-en-provence-376c9b14</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/exposition-alain-thomas-la-symphonie-de-couleurs-91d11e47</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-aline-chambert-116906b2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-alphabet-labyrinthes-anamorphoses-bc975d1f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-ambiance-d-hiver-06273122</loc></url>
@@ -7561,7 +7567,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/exposition-colonies-des-sources-pour-comprendre-eeed2e58</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-concours-en-avant-l-avent-8b8d21cc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-confluences-arctiques-5980ed34</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/exposition-construire-en-terre-qui-l-eut-cru-7ac43cb5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-construire-la-memoire-par-l-image-415d7348</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-costumes-en-scene-2fff5cea</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-cote-mer-cote-foret-regards-sur-les-collections-07169d52</loc></url>
@@ -8085,7 +8090,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/exposition-rock-ecanto-la-distillerie-776b71de</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-ruralite-s-la-collection-photographique-departementale-ed484b90</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-rythmes-chromatiques-929693e2</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/exposition-sacad-1d61f292</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-salon-d-arts-plastiques-5d360a01</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-santons-et-village-de-noel-a-gillorgues-5eea4212</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-satyres-serieux-s-abstenir-d5eb35e2</loc></url>
@@ -8147,7 +8151,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/exposition-tohu-bohu-bohu-tohu-30d51575</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-totems-01a55907</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-tous-en-scene-20-ans-de-collections-e863e1a9</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/exposition-trains-miniatures-102f2b9d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-traverser-le-monde-l-exposition-universelle-de-1867-et-la-f579c4ec</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-traverser-nicolas-clauss-f8dc95f5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/exposition-treilles-et-terrasses-59e14ac3</loc></url>
@@ -8446,6 +8449,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/festival-drolement-bien-lyon-c37acf19</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/festival-drolement-bien-lyon-fc129000</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/festival-du-jeu-2027-f9ab51b6</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/festival-du-livre-de-jeunesse-occitanie-fdae51b5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/festival-du-livre-jeunesse-lecture-projection-le-cercle-des-oiseaux-5d5f021e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/festival-en-chambre-et-vous-pass-deux-concerts-pass-trois-concerts-55bbe320</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/festival-en-chambre-et-vous-trio-pantoum-11b413d5</loc></url>
@@ -8545,6 +8549,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/fete-de-la-lecture-silencieuse-d8f31f0d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/fete-de-la-saint-cochon-659139ba</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/fete-de-la-saint-sylveste-castel-anime-86742a4f</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/fete-de-la-saint-vincent-0e7a2e8d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/fete-de-la-truffe-a-lalbenque-c9db5785</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/fete-de-la-truffe-a-saint-genies-des-mourgues-667008b6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/fete-de-noel-59f5ab95</loc></url>
@@ -8584,6 +8589,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/feuille-d-erable-la-course-de-noel-412c3cee</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/feuille-d-erable-la-course-de-noel-fea4d4c3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/feuille-d-erable-theatre-mariska-635bbbfe</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/fev27-3-5-ans-jardins-d-hiver-9bbcbf53</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/fever-jazz-by-mariana-benenge-23-01-27-2dd21808</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/fevrier-gourmand-au-chateau-de-bourdeilles-a00fbbb2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/fevrier-vide-grenier-a-darwin-dominicales-market-684ac8d4</loc></url>
@@ -9176,6 +9182,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/gilla-band-a596ea04</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/gillielove-offerings-w-friends-c9a1f4cf</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/gilly-club-adrumet-after-christmas-b4233f2d</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/gilly-club-big-monday-pi-r-c98a055b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/gilly-club-new-year-s-eve-matt-diamond-50244072</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/gina-jimenez-722bace9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/giorda-hypn-ose-l-europeen-paris-a8197864</loc></url>
@@ -9700,7 +9707,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/histoires-vraies-des-habitants-du-18e-une-residence-de-francois-beaune-fa9d8ecd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/historiettes-et-cabanette-bebes-lecteurs-2f11ce5e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hit-90-2000-21d93a34</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/hit-machine-new-year-2027-6b5d549f</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/hit-machine-new-year-2027-reveillon-paris-annees-90-2000-6b5d549f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hit-me-baby-turns-one-teenage-dream-xxl-birthday-edition-618f3b15</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hitbusters-soiree-80-s-90-s-0e5589ad</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hitchcock-the-lady-vanishes-aeaf7dea</loc></url>
@@ -9845,6 +9852,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/hvmza-vendredi-15-janvier-chez-pablo-marseille-ac690536</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hybride-6-bcf5df04</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hymne-a-l-amour-76a4b5e0</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/hype-pop-l-arc-paris-closing-week-7ba94af1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hyper-sonic-14-ab9aa87e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hyperactivity-music-presents-lab-01-7dd6a603</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/hyperboles-122ee706</loc></url>
@@ -9866,6 +9874,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/i-will-survive-theatre-de-saint-quentin-en-yvelines-scene-nationale-0615a2ad</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/i-will-survive-theatre-les-quinconques-le-mans-0c43abcf</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ibrahim-mahama-le-temps-des-recoltes-842aca62</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/icare-friends-au-macbar-2369ed91</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/icare-theatre-3abccfa4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ice-cream-1d0bf2f8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/iceberg-cie-quetzal-art-17e880f4</loc></url>
@@ -10548,7 +10557,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/jeune-public-lucie-et-la-promesse-de-noel-1909b75e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jeune-public-poucette-d-apres-le-conte-d-andersen-f874407f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jeune-public-prehistoire-saison-romans-scenes-26-27-00e738d2</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/jeune-public-tambouille-cocotte-638cdab3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jeune-public-zazagrana-l-epopee-fertile-saison-romans-scenes-26-27-debf7352</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jeunes-generations-dix-ans-apres-0ce36b42</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jeux-a-la-carte-f34b5b36</loc></url>
@@ -10646,6 +10654,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/jouer-la-mouette-cie-vol-plane-12fb88b9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jouer-le-jeu-f85942db</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jouons-aux-echecs-bc9e655e</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/jouons-avec-les-livres-54e17f80</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jour-de-blues-a-bamako-6e3dbf33</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jour-de-l-an-2027-au-square-b96713d9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/jour-de-l-an-a-la-baraque-1adf5478</loc></url>
@@ -10867,6 +10876,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/karaoke-dj-set-28-01-b988e2a0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/karaoke-du-labo-de-clairie-4173a02e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/karaoke-du-mardi-d011f7a9</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/karaoke-du-vintage-bar-anime-par-dalia-e89f3531</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/karaoke-night-c2437bd2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/karaoke-night-le-grand-karaoke-de-lumiia-37777e84</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/karaoke-party-06-914e05ee</loc></url>
@@ -11369,7 +11379,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/l-incroyable-aventure-de-charly-4b9f23fd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/l-incroyable-aventure-de-charly-le-theatre-des-chartrons-bordeaux-8d1f259b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/l-incroyable-histoire-l-incroyable-histoire-de-la-femme-pailletee-ce269540</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/l-incroyable-voyage-de-la-lettre-au-pere-noel-a95c8463</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/l-incroyable-voyage-de-maia-0da11456</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/l-incroyable-voyage-de-splotch-3a5805c4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/l-incroyable-voyage-de-splotch-717580a8</loc></url>
@@ -11509,6 +11518,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/la-boue-et-l-or-theatre-du-rond-point-paris-827f1859</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-boule-58b9fc76</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-boum-du-reveillon-2027-f3c06283</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/la-boum-du-reveillon-2027-nouvel-an-paris-80-90-2000-ee50e3b2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-boum-party-80-90-2000-1e4d0fea</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-boum-xxl-du-warehouse-la-soiree-sans-alcool-reservee-aux-13-17-ans-828b7703</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-boutique-de-noel-du-patio-cdf1fe36</loc></url>
@@ -11561,7 +11571,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/la-charge-mentale-maternelle-8496ca9e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-chartreuse-commentee-4a224d59</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-chasse-au-lapin-la-nuit-juste-avant-les-forets-2dea9fa5</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/la-chasse-aux-emotions-carre-rondelet-montpellier-f908d088</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-chasse-aux-lutins-de-noel-a-cassis-fd597e94</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-chaudiere-dragshow-a-marseille-d98a1972</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-chenille-qui-a-toujours-faim-97386fa2</loc></url>
@@ -11583,7 +11592,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/la-classique-noel-edition-022d43bc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-cle-519c459a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-clef-des-songes-194ae554</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/la-clemence-de-titus-e3e39590</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/la-clemence-de-titus-palais-garnier-paris-f7eb3e2a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-clique-du-clic-heros-malgre-lui-56bf6982</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-cloche-revue-music-hall-3bc54955</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-closerie-falbala-c519fa2b</loc></url>
@@ -11629,6 +11638,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/la-couleur-des-souvenirs-db1e8270</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-couleur-des-souvenirs-ec007fae</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-couleur-vient-apres-anne-lise-broyer-25764fc5</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/la-cour-du-bitume-ly-live-molly-passion-staary-6bc9e09a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-course-des-marmottes-de-noel-d5831e14</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-creche-camarguaise-de-la-confrerie-des-gardians-8d70d62d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-creche-de-chateauneuf-a0d53912</loc></url>
@@ -11819,6 +11829,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/la-grande-soiree-80-90-2000-s-madeleine-43aeb7ea</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-grande-soiree-des-dayconnades-de-l-ouest-ba1d5d25</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-grande-sophie-0e954b07</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/la-grande-vague-vivez-le-volley-en-grand-c0e5e178</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-grasse-mat-du-temps-des-cerises-e1aff01c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-great-fuite-of-la-bourgeoisie-b8bbc4cb</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-greve-du-sexe-060c81df</loc></url>
@@ -12038,7 +12049,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/la-nuit-des-jouets-be6f6800</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-nuit-des-jouets-f7169103</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-nuit-des-titans-series-2027-86ec31ce</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/la-nuit-des-tubes-new-year-2027-b75246a0</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/la-nuit-des-tubes-reveillon-du-nouvel-an-paris-2027-de150846</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-nuit-disco-le-reveillon-e2298706</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-nuit-doree-x-thm-010b40a3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-nuit-du-conservatoire-146b6aca</loc></url>
@@ -12180,7 +12191,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/la-releve-e44f6049</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-releve-montreux-comedy-87943793</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-religion-en-gaule-romaine-18b5bc03</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/la-religion-en-gaule-romaine-visite-flash-08b7aee8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-rencontre-avec-thierry-lhermitte-studio-des-champs-elysees-paris-009af6ff</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-rencontre-d-osbern-et-de-guillaume-73ce0b22</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-rencontre-d-osbern-et-de-guillaume-edbe5527</loc></url>
@@ -12325,7 +12335,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/la-vague-cie-les-chiens-andalous-theatre-4d607a28</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-vague-du-mercredi-d-annette-150819d1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-vengeance-des-barbies-8e5056f2</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/la-veritable-histoire-de-la-reine-des-neiges-un-conte-de-noel-au-6ad0b190</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-veritable-histoire-du-pere-noel-297f4501</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-veritable-histoire-du-pere-noel-au-grand-hotel-des-reves-8d4bdb49</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/la-verite-833ef642</loc></url>
@@ -12740,6 +12749,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/le-coin-lecture-4a8350c1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-colis-44f7d8a5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-colis-50fb4386</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/le-colosse-urban-party-88df0df0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-colporteur-de-contes-au-marche-de-noel-08838707</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-comedy-club-c473ac26</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-comedy-club-du-31-decembre-0a8819fa</loc></url>
@@ -12881,7 +12891,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/le-flocon-magique-a2cc9d07</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-flocon-magique-tournee-44334321</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-flocon-magique-tournee-9922ca27</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/le-flocon-magique-tournee-af04ccb7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-flocon-magique-tournee-f122a29b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-fond-vert-kesako-e6ed40c7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-fort-de-mutzig-commentee-ef99e414</loc></url>
@@ -12942,6 +12951,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/le-grand-reveillon-du-nouvel-an-a-la-coquille-a0c5e90b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-grand-reveillon-du-nouvel-an-concert-dj-s-1206690c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-grand-reveillon-soiree-casino-8094ddac</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/le-grand-reveillon-tropical-de-la-murisserie-01377e0f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-grand-sacripant-87e3f0a9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-grand-sapin-de-noel-arrive-place-pey-berland-a8e00945</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-grand-showtime-d0016382</loc></url>
@@ -13224,7 +13234,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/le-noel-de-clara-libre-interpretation-de-casse-noisette-59ebc279</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-noel-de-guignol-et-les-lutins-farceurs-le-theatre-la-maison-de-3139a3f3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-noel-de-la-comedie-2026-f311ecec</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/le-noel-de-patapon-822f777b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-noel-de-petit-lievre-brun-0h43-animation-05b38944</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-noel-des-amis-christmas-party-au-o-warm-f58ab3cd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-noel-des-copains-25-12-c256832f</loc></url>
@@ -13248,7 +13257,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/le-novo-bar-kitchen-reveillon-de-la-saint-sylvestre-08b3f03f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-numerique-une-opportunite-pour-tou-te-s-20754dd2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-p-a-r-d-i-30899ab0</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/le-p-tit-carrousel-c57cf172</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-p-tit-cine-de-margot-32d7ce4d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-p-tit-marche-0e05b7e5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-p-tit-marche-savignois-0d44a27e</loc></url>
@@ -13297,7 +13305,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/le-pere-noel-est-une-ordure-2ec6b2c0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-pere-noel-est-une-ordure-4569d116</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-pere-noel-est-une-ordure-e8c2f0f8</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/le-pere-noel-et-zippy-le-pere-noel-et-zippy-l-extra-terrestre-b0d7216b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-pere-noel-perd-son-costume-lablascene-lablachere-de9057ff</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-pere-pierre-arditi-irene-jacob-le-radiant-caluire-a1b683f5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-pere-theatre-edouard-vii-paris-6e9fefad</loc></url>
@@ -13317,6 +13324,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/le-petit-marche-du-revest-730c744a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-petit-marche-e752a050</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-petit-monde-d-eva-b60dfbc5</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/le-petit-monde-de-winnie-l-ourson-22b61175</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-petit-monde-de-winnie-l-ourson-9b354168</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-petit-monde-de-winnie-l-ourson-la-comedie-de-grenoble-7aee4ce4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/le-petit-montmartre-nimois-2d90a945</loc></url>
@@ -13822,6 +13830,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/les-24-preludes-de-pretor-part-spectacle-pianistique-d-art-total-426b0473</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-3-derniers-travaux-07b7975d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-3-mousquetaires-la-parodie-740c8fc4</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/les-3-p-tits-cochons-en-chanson-49a352d9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-3-petits-cochons-en-chanson-8bbda111</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-30-ans-de-la-santa-maria-abd14db2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-4-accords-balek-b5966150</loc></url>
@@ -13874,6 +13883,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/les-annees-sardou-f1ebaa1b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-apartes-du-crd-caf0f8cd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-aperos-trop-mignon-82e48962</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/les-apprentis-magiciens-2ae48299</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-apprentis-magiciens-44b3364d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-apprentis-magiciens-94af47a0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-apprentis-magiciens-f6ee4e71</loc></url>
@@ -13913,6 +13923,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/les-aventures-de-pinocchio-theatre-des-mathurins-paris-85846ba4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-aventures-de-tom-sawyer-a432abbe</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-aventures-de-tom-sawyer-le-musical-3a97fe41</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/les-aventures-de-touffu-2bd1ccd6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-aventures-de-touffu-3b4ec1f1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-aventures-de-winnie-l-ourson-4ec18de5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-aventures-de-winnie-l-ourson-b115bb47</loc></url>
@@ -13974,7 +13985,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/les-buissonnieres-5-ed73b983</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-bulles-de-noel-60ee856f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-cabarets-utopiques-et-fantasques-du-theatrum-mundi-0b00b7db</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/les-cadeaux-du-c-ur-acte-2-theatre-lyon-7510250c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-cafes-debats-de-l-amuse-gueule-b3a66956</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-cafes-ia-a-l-universite-de-rennes-928d5409</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-caprices-de-marianne-theatre-du-nord-ouest-paris-d7e6f7a3</loc></url>
@@ -14038,6 +14048,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/les-corporations-et-les-vieux-metiers-ref-03-77511508</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-cotes-du-rhone-fetent-noel-c3963e66</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-couleurs-du-son-naissam-jalal-quest-of-the-invisible-ed0443ea</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/les-coulisses-de-l-hybride-immersif-da59e1da</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-coulisses-de-l-opera-comedie-7b31eebf</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-coulisses-de-l-unesco-32c802c9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-coulisses-de-roland-garros-8baaad82</loc></url>
@@ -14259,7 +14270,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/les-grands-ages-7646319b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-grands-ages-987be54c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-grands-amphis-la-fabrique-du-citoyen-les-grecs-et-la-politeia-d-c8af6db2</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/les-grands-classiques-du-gospel-3979c8f0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-grands-enfants-df2b2374</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-grands-enfants-montargis-en-scene-rires-et-theatre-66df6242</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-grands-enfants-tournee-1a389ddb</loc></url>
@@ -14489,6 +14499,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/les-mondes-possibles-8a94e4c4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-monologues-du-machin-comedie-des-volcans-clermont-ferrand-0c820004</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-monologues-du-penis-64042a3f</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/les-monologues-du-vagin-cafe-theatre-les-3-t-toulouse-d022c1e9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-monologues-du-vagin-f7674286</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-mots-magiques-fdaf3072</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/les-moz-arts-de-la-table-83276214</loc></url>
@@ -16092,7 +16103,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-noel-de-toulon-place-de-la-liberte-91894a36</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-noel-de-valras-plage-d1a688bb</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-noel-des-artisans-de-la-vallee-de-munster-9d2a3cc3</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/marche-de-noel-des-artisans-et-commercants-70e6937a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-noel-des-vignerons-d-oleron-69f32f6d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-noel-du-chateau-de-fayolle-e9a015a0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-noel-du-musee-de-l-impression-sur-etoffes-216b9748</loc></url>
@@ -16269,7 +16279,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-saint-martin-de-boulogne-cb1771a3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-saint-michel-5b370f57</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-saint-michel-chef-chef-a94abaf7</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/marche-de-saint-molf-7be1074b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-saint-nicolas-00ae2b4e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-saint-pargoire-94510fc9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-de-saint-paul-de-jarrat-2fcc51cc</loc></url>
@@ -16957,7 +16966,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/marche-quaix-en-chartreuse-6e86801f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-quartier-de-saint-just-ab52f5e8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-quartier-de-st-rambert-01203cec</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/marche-quartier-du-guezy-la-baule-e612fbbc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-quartier-lajarrige-la-baule-6a12369e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-quotidien-8e73085d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/marche-rabelais-388d23c6</loc></url>
@@ -17869,7 +17877,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/mols-art-les-molshemiens-ont-du-talent-c5a99e3c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/molsheim-et-de-son-patrimoine-religieux-commentes-8636d680</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/molsheim-et-sa-chartreuse-commentee-2dad8e78</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/moment-famille-0f2b6386</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/moments-d-enfance-decouverte-sensorielle-avec-le-louvre-e37e1372</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/moments-musicaux-a-vendome-fdec8205</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/momo-ou-la-mysterieuse-histoire-des-voleurs-de-temps-par-natyelli-e188a067</loc></url>
@@ -17979,6 +17986,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/monsieur-chasse-10067378</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/monsieur-chasse-15585e51</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/monsieur-chasse-43b6e481</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/monsieur-cirque-saturday-december-26th-be1d841f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/monsieur-fraize-fb76a056</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/monsieur-ichou-2c7e066f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/monsieur-ichou-consultation-musicale-le-point-virgule-paris-c1b3d7a4</loc></url>
@@ -18526,6 +18534,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/no-men-l-anonyme-1cf5ae6f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/no-money-kids-8c6a5f6d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/no-retourn-jour-de-l-an-soraa-kruella-omnix-elyo-a0ec5592</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/no-skip-x-blackout-2c1d9fe5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noa-hi-fi-avant-derniere-nuit-6h-7ac3f45d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noa-hi-fi-dimanche-face-b-6h-d2eea4b6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noa-hi-fi-lundi-derniere-semaine-6h-935abb7e</loc></url>
@@ -18671,7 +18680,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/noel-latino-26-12-2026-12e02fb5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noel-magique-a-l-hippodrome-de-deauville-la-touques-939ffdf1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noel-magique-atelier-manuel-373ccd37</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/noel-magique-exposition-lumieres-de-noel-d933e876</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noel-magique-piste-de-luge-abb3adaa</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noel-magique-sous-terre-9cce62ba</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noel-magique-village-de-noel-magique-18a81030</loc></url>
@@ -18684,7 +18692,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/noel-s-invite-a-l-office-de-tourisme-de-bourges-490bb0a6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noel-s-invite-a-la-magnanerie-de-bourre-198ac96e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noel-scintillant-a-l-aquarium-de-touraine-792fec03</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/noel-solidaire-2026-un-repas-un-sourire-un-moment-de-partage-9c81b1a4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noel-solidaire-3f875ef7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noelies-le-sentier-des-creches-creche-baroque-et-mur-d-expression-fbf368b1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/noelies-le-sentier-des-creches-creche-terroir-5a0fe3ac</loc></url>
@@ -18749,6 +18756,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/notre-dame-de-paris-a2e32374</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/notre-part-de-ciel-c4599354</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/notte-morricone-858f3721</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/nou-celibataire-au-bunker-bar-186d1c45</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nougaro-coeurs-et-ames-aff55711</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nourrir-l-humanite-c-est-un-metier-theatre-cd432aa3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nourrissage-des-oiseaux-4a2060b7</loc></url>
@@ -18875,6 +18883,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/nouvelle-edition-du-tremplin-des-voix-f945a0a1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nouvelle-experience-vr-lumiere-de-la-liberte-au-chateau-de-versailles-5cd873b1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nouvelle-s-an-scene-s-93b05cab</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/nouvelles-acquisitions-2026-de-l-artotheque-0d653204</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nova-14-01-54097dcf</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nova-closing-the-last-dance-sam-02-janv-b6d05479</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nova-make-some-noise-sam-26-dec-96c39c1b</loc></url>
@@ -19054,6 +19063,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/nye-sylvester-2k27-c5a2937a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nyght-lorsque-les-volcans-dorment-ft-allie-rozetta-vj-9a14bd66</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nymes-080deeb5</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/o-beco-100-baile-funk-27-12-27-f58818d9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/o-de-mon-cheri-x-nonsense-montmartre-18038d17</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/o-guenels-recuperez-votre-betterave-0c34767e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/o-marais-by-isnor-9f5ae703</loc></url>
@@ -19121,7 +19131,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/okali-fceb9b10</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/okidok-8c56b60a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/okidok-slips-inside-aa5dc041</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/old-boy-memories-present-new-year-s-retro-classics-7eb1d901</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/old-boy-memories-new-year-s-retro-classics-x-le-rebond-eb9a1bbf</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/old-school-dj-5-a28b7866</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/old-school-party-02-01-3bf5dbe7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/old-school-party-15-01-f1727ed6</loc></url>
@@ -19483,7 +19493,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/panique-au-ministere-2-58e5094d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/panique-au-ministere-2-9fa45158</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/panique-au-ministere-2-ee59534f</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/panique-au-pole-nord-6f5cb399</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/panique-en-coulisses-29677891</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/paolo-la-quete-du-condor-63-c97b6d66</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/papa-s-incruste-a85cd3d5</loc></url>
@@ -19584,7 +19593,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/paris-j-pop-idol-night-2027-8d371fda</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/paris-match-hors-champ-experience-immersive-4778a1d3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/paris-match-presente-l-annee-en-photos-f841e6fb</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/paris-new-year-2027-la-big-soiree-du-nouvel-an-03e26058</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/paris-new-year-2027-la-big-soiree-du-nouvel-an-a-paris-a8109b20</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/paris-roots-cafe-18-ba42a874</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/paris-roubaix-usa-de-arthur-chiron-d4c36679</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/paris-s-illumine-balade-des-illuminations-29-inscrits-4228848d</loc></url>
@@ -19897,6 +19906,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/peony-pox-en-premiere-partie-marinsdeaudouce-ramonville-78f509fb</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/pepites-f46a78ef</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/pepito-petit-bateau-979bc216</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/pepito-petit-bateau-le-voyage-initiatique-d-un-petit-cargo-lucernaire-06139383</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/percept-nye-2027-chez-grabuge-158d24fb</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/perches-c71d7bfc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/percujam-b50af365</loc></url>
@@ -19921,7 +19931,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/persepolis-de-marjane-satrapi-et-vincent-paronnaud-2007-51554817</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/persia-house-party-dj-s-party-784f06e1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/persia-house-xmas-party-a012790e</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/pertois-moriset-champagne-a-perpignan-les-caves-maillol-3d2dc188</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/pessebre-geant-de-noel-07ea3a7f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/pessebre-vivent-laroque-des-alberes-2bd3431b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/pessebres-6dccad1c</loc></url>
@@ -20647,6 +20656,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/quinzaine-de-l-accessibilite-et-de-l-inclusion-exposition-ce-corps-3de5963e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/quisaitout-et-grobeta-064b1867</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/quitter-son-caillou-elie-blanchard-et-victoria-follonier-42966d12</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/quiz-blind-test-anime-par-dalia-ca251534</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/quiz-de-jr-sport-98d2f4d1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/quiz-kahoot-a-savigny-sur-braye-0867ecda</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/quiz-musical-sur-l-enfance-1602058a</loc></url>
@@ -20806,6 +20816,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/realisez-votre-vitrail-8163c27c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/realite-virtuelle-1cee2703</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/realite-virtuelle-au-paleospace-mission-jurassique-c8242ed7</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/realite-virtuelle-e7e3e923</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rebekka-deubner-strip-fd590ae3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rebellion-the-curious-bards-7d36231f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rebonds-9162bef0</loc></url>
@@ -20927,7 +20938,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/rencontre-avec-la-police-municipale-59ccd10c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rencontre-avec-la-police-municipale-9167e391</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rencontre-avec-la-saxophoniste-geraldine-laurent-cycle-le-jazz-en-49d9d3da</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/rencontre-avec-le-pere-noel-b7828a8b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rencontre-avec-les-jeunes-du-collectif-de-belleville-et-martine-el-4b135a9d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rencontre-avec-louisa-lesage-b6d63823</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rencontre-avec-maour-4e5e7b14</loc></url>
@@ -21272,6 +21282,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-de-veigne-2026-2027-69da961d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-des-oublies-dbad32bd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-des-passages-14653547</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/reveillon-des-petaages-21d47875</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-diner-dansant-avec-karaoke-e6436db9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-do-brasil-nouvel-an-100-brazil-vibes-2027-cedfa1e0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-du-31-decembre-2026-b6584416</loc></url>
@@ -21446,6 +21457,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/ritual-x-la-maroquinerie-273ed513</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rituel-4-le-grand-debat-d-emilie-rousset-et-louise-hemon-c1fc9450</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rituels-447db88f</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/rituels-opera-bastille-paris-f7c1888a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rive-gauche-le-festival-de-la-decoration-a-ciel-ouvert-db32b9d3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rnb-brunch-eat-sing-dance-a-la-guingz-f34eb714</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rnb-christmas-party-samedi-26-decembre-free-pass-c669b9d4</loc></url>
@@ -21486,6 +21498,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/robot-rock-alive-daft-punk-tribute-71bf9e55</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/robot-rock-alive-daft-punk-tribute-f139ddbe</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/robots-toute-ae6020d5</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/robots-toute-f124b115</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/robs-ouverture-de-chantier-simon-restino-fireworks-e455399a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rock-a-babord-concerts-no-spam-gravier-59f69516</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/rock-a-p-tit-billy-45b71c04</loc></url>
@@ -21722,6 +21735,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/salle-de-lecture-et-de-jeux-sur-le-theme-de-la-ferme-6e27f526</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/salle-de-traite-b3301640</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/salle-de-traite-b8a8ca7e</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/salle-des-maitres-le-musical-a8e0b014</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/salle-sensorielle-164988ac</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/salma-quartet-loin-du-desordre-0f466108</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/salon-bien-etre-arts-divinatoires-et-mineraux-yozenco-a-rennes-cesson-7f8cbdea</loc></url>
@@ -21953,6 +21967,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/seance-cine-frisson-0135998c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/seance-d-ecoute-de-l-atelier-podcast-54fe5a8e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/seance-de-cinema-d7d7a46b</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/seance-de-contes-raconte-moi-4c0ffb7c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/seance-de-decouverte-du-running-fade73a8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/seance-de-jeux-encadrees-pour-les-enfants-656f32c7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/seance-de-mobilite-douce-au-jardin-des-sens-bd2170bc</loc></url>
@@ -22408,7 +22423,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/soiree-astronomie-avec-ciel-en-carladez-51341426</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-astronomie-les-origines-de-la-vie-3cf7ac50</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-atelier-ose-prendre-sa-place-1af07282</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/soiree-au-bercail-13-inscrits-f34e1dd3</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/soiree-au-bercail-16-inscrits-4e848a86</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-aveyronnaise-59655377</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-back-to-the-80-s-flash-gordon-94804ff2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-bal-tango-argentin-avec-musiciens-5106dff0</loc></url>
@@ -22501,7 +22516,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/soiree-du-nouvel-an-au-timmo-s-pub-5475f3b1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-du-nouvel-an-bal-masque-4ea0c5c8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-du-nouvel-an-chez-miye-76e09ef8</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/soiree-du-nouvel-an-chez-prince-saint-germain-61-inscrits-b3e6ebbf</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/soiree-du-nouvel-an-chez-prince-saint-germain-73-inscrits-f5aab609</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-du-nouvel-an-electro-to-hardtechno-all-night-long-868f54b5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-du-nouvel-an-eva-les-mureaux-823299c2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-du-nouvel-an-graowl-4c093334</loc></url>
@@ -22517,6 +22532,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/soiree-entre-meufs-tournee-a63a7252</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-fairycore-630ec0f1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-fitness-e1c57671</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/soiree-flash-tattoo-avec-lana-tto-f6d0ab42</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-fluo-a-la-piscine-a45d8abf</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-fluo-sports-defis-et-animations-pour-les-11-17-ans-cc0f6478</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-fluo-sur-la-glace-e6e46740</loc></url>
@@ -22581,6 +22597,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/soiree-noel-5f321193</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-nouvel-an-7eed3b17</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-nouvel-an-au-bar-le-menko-eba4b203</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/soiree-nouvel-an-back-to-2000-100-annees-2000-c3ee19f8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-nouvel-an-chinois-7f21e0f3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-nouvel-an-rockypop-marseille-2cdb1d38</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-nouvone-7-r-b-hip-hop-91a5492a</loc></url>
@@ -22627,7 +22644,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/soiree-saint-sylvestre-ebac67db</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-sans-valentin-soiree-filles-42050fc2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-savoyarde-chez-demi-lune-1-inscrits-36bfd3a0</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/soiree-savoyarde-chez-demi-lune-10-inscrits-d68686e3</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/soiree-savoyarde-chez-demi-lune-11-inscrits-c5b03965</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-sbk-avec-dj-lutcho-813a41b6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-scene-ouverte-19c098fc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soiree-solidaire-noel-ensemble-735a29f6</loc></url>
@@ -22691,6 +22708,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/solstice-trio-cmdl-sessions-3df02508</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/solstice-x-la-loule-672ce0df</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/soluces-pierre-veilletet-7a6afd94</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/solysun-x-chateau-de-ventenac-vol-2-7df391ed</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/sombrelectro-editon-100-live-b0c78164</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/somnelie-56c10be0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/son-et-lumiere-sur-la-cathedrale-d-orleans-361e7482</loc></url>
@@ -23243,6 +23261,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/stade-toulousain-rc-toulon-2a18f78e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-1-de-sculpture-modelage-et-ceramique-6532c3c7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-2-de-sculpture-modelage-et-ceramique-72d93e47</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/stage-7-10-ans-les-folles-vacances-de-fevrier-du-22-au-26-fevrier-27-c704a758</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-adultes-de-gym-feldenkrais-e2ce79c6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-ameliorer-son-solfege-intermediaire-19cc6640</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-arts-plastiques-c781b04f</loc></url>
@@ -23310,6 +23329,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/stage-de-theatre-et-creation-de-spectacle-7f1d0796</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-de-theatre-figuratif-e15dacea</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-de-theatre-hiver-2027-21d96afd</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/stage-de-theatre-livres-en-scene-1ba45166</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-de-trampoline-parents-et-enfants-c236021f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-de-urban-dance-kpop-house-shuflfe-mois-de-la-danse-2027-1e9f6fd5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stage-de-wutao-chant-du-souffle-ee1eb5a6</loc></url>
@@ -23385,6 +23405,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/stages-de-theatre-improvisation-0dacb0d0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stages-les-vacances-d-hiver-2026-f6a5b1eb</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stages-tennis-et-multisports-pour-les-jeunes-5ef0a86f</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/stages-vacances-d-hiver-2027-c4727087</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stages-vacances-de-noel-2026-ce19a398</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stages-vacances-de-noel-ados-la-petite-academie-montpellier-7a9d4fd6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/stages-vacances-de-noel-dans-vos-cpa-du-12eme-3b918237</loc></url>
@@ -23655,7 +23676,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/taller-de-inmersion-en-borges-encuentro-vii-analisis-e-interpretacion-60e9dd44</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/taller-de-inmersion-en-borges-encuentro-viii-analisis-e-35a6e48b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/talons-aiguilles-et-crampons-ebd7574b</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/tambouille-bouillon-de-fete-51742ee1</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/tambouille-cocotte-4576cb51</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/tangente-une-creation-autour-de-la-pause-07924db6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/tango-b-o-2-0-tangonella-e92caf15</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/tango-balkanico-3abcc4e9</loc></url>
@@ -23691,6 +23712,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/tarmo-peltokoski-mao-fujita-8ca8df61</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/tataki-zome-avec-solange-37f0068f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/tatamis-f73803c6</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/tatatoum-56ae5d6f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/tatatoum-theatre-la-comedie-de-lille-9e6862e4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/tatiana-bonjour-lenine-1f1b82da</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/taxi-driver-40e452fd</loc></url>
@@ -24346,7 +24368,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/tilt-lamorezienne-3fee3ac6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/timal-one-club-8942f269</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/timar-c3bb6ddf</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/timar-en-showcase-df99b95f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/timbres-croises-59ac59b9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/timelapse-tv-store-7419d416</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/tinder-surprise-comedie-de-la-roseraie-toulouse-24f9b272</loc></url>
@@ -24664,6 +24685,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/trois-nocturnes-exceptionnelles-a-la-bourse-de-commerce-pinault-4b51ddc2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/trois-peres-de-famille-melissmell-459f674c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/trois-quatre-2-eh-bien-dansons-maintenant-5d1464e4</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/trolleybus-xxl-nouvel-an-2027-1-entree-3-soirees-e1bc2986</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/trompette-et-orgue-du-nouvel-an-5b05551c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/trompettes-renommees-4abdd4fc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/trop-chaud-le-combat-des-ainees-pour-le-climat-92aa8525</loc></url>
@@ -24854,7 +24876,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/un-noel-enchante-place-dalton-08bc11b8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/un-noel-feerique-a-pornic-82f030cb</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/un-noel-ideal-au-chateau-de-meung-sur-loire-0e57e4eb</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/un-noel-magique-ade382da</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/un-ouvrage-de-dame-8de54d17</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/un-parfum-de-violette-votre-cafe-litteraire-special-prix-des-49a8fe0a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/un-parisien-a-grenoble-comedie-de-grenoble-b5dec46b</loc></url>
@@ -24901,6 +24922,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/under-party-90036a30</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/under-pressure-56131f48</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/undercover-15-the-last-dance-c3026739</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/underground-legends-5-eab32347</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/underpressure-10-76e49366</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/une-annee-de-rechauffement-par-la-compagnie-eux-funambule-montmartre-2d4433dc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/une-annee-de-rechauffement-une-comedie-malgre-tout-ec9a5e16</loc></url>
@@ -24923,6 +24945,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/une-femme-un-siecle-jeanne-d-arc-5b66d302</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/une-heure-avec-frida-kahlo-9c337a76</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/une-heure-de-philosophie-theatre-des-3-cles-paris-3596dc4b</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/une-heure-un-site-la-banque-de-france-61449127</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/une-heure-une-uvre-gaspar-willmann-et-son-installation-les-portes-d-54e37af0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/une-histoire-d-amour-2f5832db</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/une-histoire-d-argent-de-l-or-aux-cryptos-90e41429</loc></url>
@@ -25008,6 +25031,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/usages-du-monde-regles-du-savoir-vivre-dans-la-societe-moderne-par-la-fab405e0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/ut-p3b3-vs-lez4rd-esilise-zaza-vs-deviation-abyssale-edcdf855</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/uvre-audiovisuelle-artistique-et-immersive-premices-4169378e</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/v-i-b-very-important-baby-09b96ad8</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/v-i-b-very-important-baby-1039c7a3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/v-ux-2027-de-la-ville-de-nantes-fb19371b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/v-ux-a-la-population-2027-35103101</loc></url>
@@ -25107,7 +25131,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/venise-sous-la-neige-dc98131b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/venise-sous-la-neige-le-theatre-de-jeanne-nantes-6ed1a668</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vente-a-emporter-40213945</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/vente-a-emporter-a-la-table-du-saint-christophe-22f82ba5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vente-aux-encheres-de-chevaux-de-trot-ventes-du-prix-d-amerique-4b4dcb07</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vente-aux-encheres-de-chevaux-vente-mixte-de-fevrier-6f4dc83e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vente-de-jus-de-fruits-4d8bbcb4</loc></url>
@@ -25137,6 +25160,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/vernissage-de-l-exposition-matrici-elles-ece2ad39</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vernissage-de-l-exposition-pintura-de-camila-oliveira-fairclough-af8a762b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vernissage-de-l-exposition-transmission-s-cfc2bb88</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/vernissage-exposition-nouvelles-acquisitions-2026-de-l-artotheque-fc982c54</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vernissage-exposition-signatures-hip-open-dance-2027-0b062208</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vernissage-les-regles-du-jeu-6dc6aa68</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vernissage-reinventer-la-photographie-1-cba9b41d</loc></url>
@@ -25223,7 +25247,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/viens-lire-avec-un-chien-3ebacbde</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/viens-lire-avec-un-chien-4ea714f4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/viens-on-joue-atelier-theatre-avec-sylvain-levey-198a97fe</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/viens-rencontrer-la-mere-noel-et-le-pere-noel-a-l-espace-nautique-296619ee</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/viens-rencontrer-le-pere-noel-c8a0a140</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/viens-voir-la-fontaine-82188a5f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/vigneron-d-un-jour-domaine-specht-ee13fd42</loc></url>
@@ -25390,6 +25413,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/visite-commentee-en-famille-de-l-exposition-rome-du-mythe-au-virtuel-48df6db9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/visite-commentee-exposition-dans-ses-arteres-coule-la-vie-100e7972</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/visite-commentee-exposition-la-coiffure-au-fil-des-siecles-59221511</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/visite-commentee-exposition-nouvelles-acquisitions-2026-de-l-6c7409ac</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/visite-commentee-la-bastide-borely-05877330</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/visite-commentee-le-futur-c-est-quoi-4af89b8c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/visite-commentee-le-village-circulaire-d-alixan-4a8a2850</loc></url>
@@ -26278,6 +26302,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/yoga-nidra-06c91a6e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/yoga-parent-enfant-84245818</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/yoga-prenatal-massage-prenatal-754ac538</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/yoga-sur-chaise-fevrier-9658d01c</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/yoga-sur-chaise-janvier-963bdc98</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/yogi-daidai-ici-la-bas-coree-vietnam-2238e4f3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/yohann-metay-full-fool-foule-4947ee2f</loc></url>
