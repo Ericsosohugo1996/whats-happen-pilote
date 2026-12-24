@@ -36,6 +36,7 @@ function fabriquer() {
   if (!repere.test(html)) throw new Error("Firebase introuvable dans index.html : version d'essai non fabriquée");
   fs.writeFileSync(page, html.replace(repere, (m) => m + '\n<script defer src="/essai.js"></script>'));
   fs.writeFileSync(path.join(SORTIE, "essai.js"), NAVIGATEUR);
+  fs.writeFileSync(path.join(SORTIE, "empreinte.json"), require("../empreinte.js").fabriquer(SORTIE));   // index.html vient de changer
   fs.writeFileSync(path.join(SORTIE, "robots.txt"), "User-agent: *\nDisallow: /\n");
   fs.writeFileSync(path.join(SORTIE, "_headers"), "/*\n  X-Robots-Tag: noindex, nofollow\n");
   fs.writeFileSync(path.join(SORTIE, "_redirects"), "/sorties/* https://whazup.fr/sorties/:splat 302\n/partage/* https://whazup.fr/partage/:splat 302\n");

@@ -1309,7 +1309,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (a === "open") { var id = b.dataset.id; if (barById(id)) { track("surprise_bar"); return screenRoute(id); } if (isRestoId(id)) { track("surprise_resto"); return screenRoute(id); } if (root().querySelector(".wz-s-btns")) track("surprise_go"); garder(); close(); try { openDetail(id); } catch (x) {} }
   }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-  window.__wzIdeaOpen = openIdea; window.__wzSurpriseOpen = openSurprise; surpriseCss(); setTimeout(function () { wxPrefetch(); restosLoad(); }, 4000);
+  window.__wzIdeaOpen = openIdea; window.__wzSurpriseOpen = openSurprise; surpriseCss(); setTimeout(wxPrefetch, 4000);
+  // bonnes adresses (0,2 Mo) : demandées dès que le visiteur touche l'écran, plus pour celui qui regarde seulement l'accueil
+  ["pointerdown", "keydown"].forEach(function (n) { document.addEventListener(n, function () { restosLoad(); }, { capture: true, once: true, passive: true }); });
   // l'ancien parcours « Étape 1/2 » (guided-quest.js) est remplacé : ses accès ouvrent maintenant celui-ci
   try { Object.defineProperty(window, "__questOpen", { configurable: true, get: function () { return openIdea; }, set: function () {} }); } catch (e) {}
 
