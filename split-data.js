@@ -434,8 +434,11 @@ for (const { kind, file } of SOURCES) {
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
     // 13) lien de réservation gardé quand la fiche de la billetterie a été réunie avec une autre (voir billetterie.js)
     console.log("billetterie gardée :", require("./billetterie.js").garderBilletterie(items, ["ticketmaster-events.json", "shotgun-events.json"].map(lire)));
+    // 13 bis) site d'images fermé : ses photos cassées laissent la place à une autre (voir photos-mortes.js) ; refait après l'étape 14, qui peut en reprendre
+    const MORTES = require("./photos-mortes.js"), nMortes = MORTES.oublierPhotosMortes(items);
     // 14) vraie photo de la même sortie, publiée par une autre source (voir photos-reprises.js)
     console.log("photos de la même sortie :", require("./photos-reprises.js").reprendrePhotos(items, ["ticketmaster-events.json", "openagenda-events.json", "shotgun-events.json", "datatourisme-events.json", "paris-events.json"].map(lire)));
+    MORTES.oublierPhotosMortes(items); console.log("photos d'un site fermé oubliées :", nMortes);
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,
@@ -567,6 +570,7 @@ for (const { kind, file } of SOURCES) {
       }
       console.log("événements : image de l'organisateur :", o);
     } catch (e) { /* pas encore d'og-photos.json */ }
+    require("./photos-mortes.js").oublierPhotosMortes(items);   // liste dt-photos.json : mêmes adresses
     // sans affiche ni photo de lieu : photo d'illustration (théâtre pour les spectacles, salle de concert pour la musique, club pour les soirées)
     try {
       const tp = JSON.parse(fs.readFileSync("type-photos.json", "utf8"));

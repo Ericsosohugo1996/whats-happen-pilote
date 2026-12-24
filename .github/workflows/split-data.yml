@@ -15,6 +15,7 @@ on:
       - dernier-jour.js
       - reveillons.js
       - autres-sorties.js
+      - photos-mortes.js
       - .github/workflows/split-data.yml
 
 permissions:
