@@ -2,8 +2,10 @@
 let __eventsStillLoading = true;
 
 const __fetchAllOpenAgendaEventsBase = fetchAllOpenAgendaEvents;
-fetchAllOpenAgendaEvents = async function () {
-  const result = await __fetchAllOpenAgendaEventsBase();
+fetchAllOpenAgendaEvents = async function (villes) {
+  const result = await __fetchAllOpenAgendaEventsBase(villes);
+  // ville sans agenda en direct : la réponse est immédiate, on attend que ses sorties soient arrivées (10 s au plus)
+  for (let i = 0; i < 50 && window.__wzDataLoading; i++) await new Promise(function (r) { setTimeout(r, 200); });
   __eventsStillLoading = false;
   __refreshLoadingDisplay();
   return result;

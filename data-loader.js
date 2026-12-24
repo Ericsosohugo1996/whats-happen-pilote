@@ -267,6 +267,7 @@
   // charge ce qu'il faut pour la ville / la position actuelle ; renvoie une promesse
   function ensure() {
     return getIndex().then(function () {
+      try { if (window.__wzBonusVilles) window.__wzBonusVilles(neededKeys()); } catch (e) { console.error(e); }   // brocantes et agendas en direct de ces villes (app.js)
       if (fallback) return loadEverything();
       var jobs = [];
       neededKeys().forEach(function (k) {
