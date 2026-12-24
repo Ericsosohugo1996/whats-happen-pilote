@@ -9897,8 +9897,12 @@ document.addEventListener("DOMContentLoaded", () => {
       // profils qui contiennent encore un email : un bouton pour les ranger (il disparaît quand tout est rangé)
       profilsARanger().then(p => {
         const z = document.getElementById("moderation-profils");
+        if (z && !p.length) z.innerHTML = '<p style="color:#0B7A4B; margin:10px 0 0;">✓ Emails des profils : tout est rangé.</p>';
         if (z && p.length) z.innerHTML = '<button type="button" class="btn-primary" data-ranger-profils="1" style="width:100%; padding:10px; min-height:44px; margin-top:10px;">🔒 Ranger les emails des profils (' + p.length + ")</button>";
-      }).catch(() => {});
+      }).catch(err => {   // dire pourquoi le bouton manque, au lieu de ne rien montrer
+        const z = document.getElementById("moderation-profils");
+        if (z) z.innerHTML = '<p style="color:#c0392b; margin:10px 0 0;">Emails des profils : ' + (err.code === "permission-denied" ? "la base refuse la lecture. Les nouvelles règles Firebase ne sont pas encore publiées." : "erreur de chargement (" + h(err.message) + ").") + "</p>";
+      });
       // contacts rangés à part : relus ici, pour toi seul
       db.collection("communityContacts").get().then(c => c.docs.forEach(d => {
         const z = [...box.querySelectorAll("[data-contact]")].find(n => n.dataset.contact === d.id), v = d.data();
