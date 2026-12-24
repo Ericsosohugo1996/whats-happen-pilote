@@ -11,7 +11,7 @@ const assert = require("assert"), fs = require("fs"), path = require("path"), { 
   const u = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const bon = { aud: "whazup-46bb4", iss: "https://securetoken.google.com/whazup-46bb4", sub: "u1", iat: s - 10, auth_time: s - 100, exp: s + 1000, email: "admin@exemple.fr", email_verified: true };
   const jeton = async (c, h, cle) => { const t = u({ alg: "RS256", kid: "k1", ...h }) + "." + u({ ...bon, ...c }); return t + "." + Buffer.from(await W.subtle.sign(RSA, cle || k.privateKey, Buffer.from(t))).toString("base64url"); };
-  let cf = null, appels = [];
+  let cf = null, appels = [], vides = 0;
   const J = (x, st) => new Response(JSON.stringify(x), { status: st || 200 });
   const users = [{ localId: "a" }, { localId: "b" }, { email: "secret1@exemple.fr", createdAt: String(now - 3600e3) }, { email: "secret2@exemple.fr", createdAt: String(Date.parse("2026-11-30T23:30:00Z")) }, { email: "secret3@exemple.fr", createdAt: String(Date.parse("2026-10-05T10:00:00Z")) }, { email: "t@whazup-test.fr", createdAt: "1" }, { email: "a+test@exemple.fr", createdAt: "1" }];
   global.fetch = async (url, o) => {
@@ -22,6 +22,7 @@ const assert = require("assert"), fs = require("fs"), path = require("path"), { 
     if (cf) return cf();
     const q = JSON.parse(o.body), f = q.variables.f, d = /d: (\w+)/.exec(q.query)[1], L = (l) => J({ data: { viewer: { accounts: [{ l: l.map(([x, v]) => ({ sum: { visits: v }, dimensions: { d: x } })) }] } } });
     assert.equal(f.requestHost, "whazup.fr"); assert.equal((Date.parse(f.datetime_lt) - Date.parse(f.datetime_geq)) / 864e5, 7);
+    if (d === "datetimeHour" && vides > 0 && f.datetime_lt === "2026-12-23T20:00:00.000Z") { vides--; return L([]); }
     if (d === "datetimeHour") return f.datetime_lt === "2026-12-23T20:00:00.000Z" ? L([["2026-12-22T22:00:00Z", 5], ["2026-12-22T23:00:00Z", 7], ["2026-12-23T18:00:00Z", 30]]) : L([["2026-12-10T12:00:00Z", 21]]);
     return d === "refererHost" ? L([["", 9], ["www.google.com", 20], ["google.fr", 5]]) : L([["/", 12], ["/sorties/x/", 30]]);
   };
@@ -37,6 +38,9 @@ const assert = require("assert"), fs = require("fs"), path = require("path"), { 
   assert.equal(d.visites.aujourdhui, 37, "minuit à l'heure de Paris"); assert.equal(d.visites.hier, 5); assert.equal(d.visites.semaine, 42); assert.equal(d.visites.semaineAvant, 21); assert.equal(d.visites.jours.length, 7);
   assert.deepEqual(d.visites.sources, [["Google", 25], ["Accès direct", 9]]); assert.deepEqual(d.visites.pages[0], ["/sorties/x/", 30]);
   assert.deepEqual([d.inscrits.vrais, d.inscrits.ceMois, d.inscrits.semaine, d.inscrits.anonymes, d.inscrits.essais, d.inscrits.comptes], [3, 2, 1, 2, 2, 7]);
+  // réponse vide de Cloudflare : on relit ; si elle reste vide, on le dit au lieu d'afficher 0
+  vides = 1; assert.equal(JSON.parse((await va(await jeton({})))[1]).visites.semaine, 42, "relu");
+  vides = 3; const z = JSON.parse((await va(await jeton({})))[1]); assert(/incomplètement/.test(z.visites.erreur), "jamais de faux zéro"); assert.equal(z.inscrits.vrais, 3); vides = 0;
   // une panne d'un côté n'empêche pas l'autre
   cf = () => J({ errors: [{ message: "champ inconnu" }] }); const p = JSON.parse((await va(await jeton({})))[1]);
   assert(/champ inconnu/.test(p.visites.erreur)); assert.equal(p.inscrits.vrais, 3);
