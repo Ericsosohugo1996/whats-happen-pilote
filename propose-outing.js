@@ -165,7 +165,7 @@
     tiles.appendChild(btn);
   }
 
-  document.addEventListener("DOMContentLoaded", __ensureProposeButton);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", __ensureProposeButton); else __ensureProposeButton();
   document.addEventListener("click", function (e) {
     if (e.target.closest(".event-card, .surprise-card, #surprise-card, .itin-stop")) {
       setTimeout(__ensureProposeButton, 50);

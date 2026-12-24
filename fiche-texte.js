@@ -37,8 +37,12 @@
   var COUPES = [160, 200, 255, 300, 400, 500];
   function coupeParSource(t) { var n = t.length; return COUPES.some(function (c) { return n <= c && n >= c - 4; }); }
   // signes de mise en forme laissés par la source (**gras**, _italique_, # titre, [lien](adresse), \\*) : retirés à l'affichage ; les paragraphes restent
-  function propre(t) {
+  var nu = function (s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}]+/gu, ""); };
+  function propre(t, titre) {
     t = String(t || "");
+    var seul = nu(t);
+    if (!seul && !/\p{Extended_Pictographic}/u.test(t)) return "";   // « . », « ... », « - » : la source n'a rien écrit
+    if (titre && seul && seul === nu(titre)) return "";   // le titre recopié tel quel, déjà écrit au-dessus
     if (/^\s*Billetterie : [^\n]{1,70}$/.test(t)) return "";   // répète seulement le nom de la salle, déjà écrit au-dessus
     if (/^\s*[ÉE]v[ée]nement import[ée] depuis [^\n]{1,70}$/i.test(t)) return "";   // phrase du robot quand la source n'a pas de texte
     return t.replace(/\r/g, "").replace(/!?\[([^\]\n]*)\]\((?:https?:|mailto:)[^)\s]*\)/g, "$1")
@@ -46,9 +50,9 @@
       .replace(/\*\*+/g, "").replace(/(^|[\s(«"'’])\*([^\s*][^*\n]*)\*(?=$|[\s.,;:!?)»"'’])/gm, "$1$2").replace(/(^|[\s(«"'’])_+([^\s_][^_\n]*)_+(?=$|[\s.,;:!?)»"'’])/gm, "$1$2")
       .replace(/\\([_*#\-.!()[\]+])/g, "$1").replace(/[^\S\n]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n");
   }
-  function terminer(t) {
+  function terminer(t, titre) {
     var raw0 = t;
-    t = propre(t).replace(/[^\S\n]*:[^\S\n]*\.[^\S\n]*/g, " : ").trim();
+    t = propre(t, titre).replace(/[^\S\n]*:[^\S\n]*\.[^\S\n]*/g, " : ").trim();
     if (t.length < 150 || FIN.test(t) || !coupeParSource(String(raw0))) return t;
     // dernière phrase complète, si elle garde l'essentiel du texte
     var m = t.match(/^[\s\S]*[.!?…](?=\s)/);
@@ -109,7 +113,7 @@
     var ev = evCourant();
     var src = ev && COMPLETS[ev.id] ? COMPLETS[ev.id] : ev && typeof ev.description === "string" ? ev.description : brut;
     if (ev && !COMPLETS[ev.id]) texteEntier(ev);
-    var t = terminer(src);
+    var t = terminer(src, ev && ev.title);
     dernier = t;
     if (t !== brut) d.textContent = t;
     d.classList.remove("wz-desc-court");
