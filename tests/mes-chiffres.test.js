@@ -21,12 +21,12 @@ const assert = require("assert"), fs = require("fs"), path = require("path"), { 
     if (/oauth2/.test(url)) { const [a, b, c] = new URLSearchParams(o.body).get("assertion").split("."); assert(await W.subtle.verify(RSA, k.publicKey, Buffer.from(c, "base64url"), Buffer.from(a + "." + b))); return J({ access_token: "z" }); }
     if (/batchGet/.test(url)) return /nextPageToken=p2/.test(url) ? J({ users: users.slice(4) }) : J({ users: users.slice(0, 4), nextPageToken: "p2" });
     if (cf) return cf();
-    const q = JSON.parse(o.body), f = q.variables.f, d = /d: (\w+)/.exec(q.query)[1], L = (l) => J({ data: { viewer: { accounts: [{ l: l.map(([x, v]) => ({ sum: { visits: v }, dimensions: { d: x } })) }] } } });
+    const q = JSON.parse(o.body), f = q.variables.f, L = (l) => l.map(([x, v]) => ({ sum: { visits: v }, dimensions: { d: x } }));
+    assert(/src: rum.*d: refererHost.*pages: rum.*d: requestPath/.test(q.query)); assert.equal((q.query.match(/{/g)).length, (q.query.match(/}/g)).length); assert(!/datetimeHour/.test(q.query));
     // vraies visites datées, filtrées comme le ferait Cloudflare ; « vides » imite ses réponses vides sans erreur
-    assert.equal(f.requestHost, "whazup.fr"); assert(["refererHost", "requestPath"].includes(d), "plus de lecture par heure"); lectures.push([d, f.datetime_geq, f.datetime_lt]);
-    if (d === "refererHost" && f.datetime_geq === vides.jour && vides.n > 0) { vides.n--; return L([]); }
-    const m = {}; for (const [t, src, page, v] of ev) if (t >= Date.parse(f.datetime_geq) && t < Date.parse(f.datetime_lt)) { const c = d === "refererHost" ? src : page; m[c] = (m[c] || 0) + v; }
-    return L(Object.entries(m));
+    assert.equal(f.requestHost, "whazup.fr"); lectures.push([f.datetime_geq, f.datetime_lt]); assert(D(f.datetime_lt) - D(f.datetime_geq) <= 25 * 36e5, "un jour au plus");
+    const vu = !(f.datetime_geq === vides.jour && vides.n-- > 0) && ev.filter((x) => x[0] >= D(f.datetime_geq) && x[0] < D(f.datetime_lt)) || [];
+    return J({ data: { viewer: { accounts: [{ src: L(vu.map((x) => [x[1], x[3]])), pages: L(vu.map((x) => [x[2], x[3]])) }] } } });
   };
   const va = async (t, o) => { const r = await w.fetch(new Request("https://p/", { headers: { Origin: "https://whazup.fr", ...(t ? { Authorization: "Bearer " + t } : {}) }, ...o }), env); return [r.status, r.status === 204 ? "" : await r.text(), r.headers]; };
   // refusés
@@ -41,16 +41,16 @@ const assert = require("assert"), fs = require("fs"), path = require("path"), { 
   assert.deepEqual(d.visites.sources, [["Accès direct", 116], ["Google", 35]]); assert.deepEqual(d.visites.pages[0], ["/", 110]);
   assert.deepEqual([d.inscrits.vrais, d.inscrits.ceMois, d.inscrits.semaine, d.inscrits.anonymes, d.inscrits.essais, d.inscrits.comptes], [3, 2, 1, 2, 2, 7]);
   // les lectures se suivent sans trou ni double compte, sur exactement 7 jours
-  { const l = lectures.filter((x) => x[0] === "refererHost").sort((a, b) => a[1] < b[1] ? -1 : 1); assert.equal(l.length, 9); for (let i = 1; i < 9; i++) assert.equal(l[i][1], l[i - 1][2]); assert.equal((D(l[8][2]) - D(l[0][1])) / 864e5, 14); }
+  { const l = lectures.slice().sort((a, b) => a[0] < b[0] ? -1 : 1); assert.equal(l.length, 15); for (let i = 1; i < 15; i++) assert.equal(l[i][0], l[i - 1][1]); assert.equal((D(l[14][1]) - D(l[0][0])) / 864e5, 14); }
   // réponse vide de Cloudflare : on relit ; si elle reste vide, on le dit au lieu d'afficher 0
-  const relire = async (jour, n) => { vides = { jour, n }; return JSON.parse((await va(await jeton({})))[1]); };
+  const relire = async (jour, n) => { vides = { jour, n }; appels = []; return JSON.parse((await va(await jeton({})))[1]); };
   assert.equal((await relire("2026-12-22T23:00:00.000Z", 1)).visites.aujourdhui, 37, "relu");
-  for (const j of ["2026-12-22T23:00:00.000Z", "2026-12-18T23:00:00.000Z", "2026-12-09T20:00:00.000Z"]) { const z = await relire(j, 3); assert(/incomplètement/.test(z.visites.erreur), "jamais de faux zéro " + j); assert.equal(z.inscrits.vrais, 3); }
+  for (const j of ["2026-12-22T23:00:00.000Z", "2026-12-18T23:00:00.000Z"]) { const z = await relire(j, 2); assert(appels.length <= 45, "50 demandes au plus"); assert(/incomplètement/.test(z.visites.erreur), "jamais de faux zéro " + j); assert.equal(z.inscrits.vrais, 3); }
   const fini = bon.exp; bon.exp = D("2027-04-01T00:00:00Z") / 1000;
   // petit matin : 0 visite aujourd'hui est normal ; passage à l'heure d'été : pas de trou
   Date.now = () => D("2026-12-23T23:03:00Z"); assert.equal((await relire("", 0)).visites.aujourdhui, 0);
   Date.now = () => D("2027-03-30T10:00:00Z"); lectures = []; await relire("", 0);
-  { const l = lectures.filter((x) => x[0] === "refererHost").sort((a, b) => a[1] < b[1] ? -1 : 1); for (let i = 1; i < l.length; i++) assert.equal(l[i][1], l[i - 1][2]); assert(l.some((x) => x[1] === "2027-03-28T22:00:00.000Z") && l.some((x) => x[1] === "2027-03-27T23:00:00.000Z"), "minuit d'été et d'hiver"); }
+  { const l = lectures.slice().sort((a, b) => a[0] < b[0] ? -1 : 1); for (let i = 1; i < l.length; i++) assert.equal(l[i][0], l[i - 1][1]); assert(l.some((x) => x[0] === "2027-03-28T22:00:00.000Z") && l.some((x) => x[0] === "2027-03-27T23:00:00.000Z"), "minuit d'été et d'hiver"); }
   Date.now = () => now; bon.exp = fini;
   // une panne d'un côté n'empêche pas l'autre
   cf = () => J({ errors: [{ message: "champ inconnu" }] }); const p = JSON.parse((await va(await jeton({})))[1]);
