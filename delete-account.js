@@ -125,6 +125,10 @@
       .then(function () { return delSoirees(db, storage, uid, failures); })
       // 4) Profils puis document principal
       .then(function () { return delDoc(db.collection("publicProfiles").doc(uid), failures, "publicProfiles"); })
+      .then(function () {   // absente si le compte n'est jamais repassé depuis sa création : ce n'est pas un échec
+        if (!user.email || !window.__wzEmpreinteEmail) return;
+        return db.collection("emailIndex").doc(window.__wzEmpreinteEmail(user.email)).delete().catch(function (e) { console.error("emailIndex :", e); });
+      })
       .then(function () { return delDoc(db.collection("profilePhotos").doc(uid), failures, "profilePhotos"); })
       .then(function () { return delDoc(me, failures, "users"); })
       .then(function () { return failures; });
