@@ -375,7 +375,7 @@
   // pendant le chargement : zone grise qui scintille (au lieu d'une illustration), puis la photo apparaît en fondu
   try {
     var st = document.createElement("style");
-    st.textContent = "img.wz-ld{background:linear-gradient(100deg,#E6EBF2 30%,#F4F6FA 50%,#E6EBF2 70%) 0 0/300% 100%;animation:wzsh 1.3s linear infinite;color:transparent;font-size:0}" +
+    st.textContent = "img.wz-ld{background:linear-gradient(100deg,#E6EBF2 30%,#F4F6FA 50%,#E6EBF2 70%) 0 0/300% 100%;animation:wzsh 1.3s linear 12;color:transparent;font-size:0}" +
       "@keyframes wzsh{0%{background-position:100% 0}100%{background-position:0 0}}img.wz-in{animation:wzfade .35s ease}@keyframes wzfade{from{opacity:0}to{opacity:1}}";
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
