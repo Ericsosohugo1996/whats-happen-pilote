@@ -92,6 +92,22 @@ function fauxGratuit(ev) {
   return "";
 }
 
+// Shotgun donne le prix du billet le moins cher : 0 € peut être un pass limité ou valable avant minuit, puis l'entrée est payante
+// (Le Sucre, 26/12/2026 : affiché « Gratuit », en réalité 12 puis 16 €). « Gratuit » seulement si l'organisateur l'écrit lui-même.
+const PAS_LA_SORTIE = /\b(boissons?|verres?|shots?|consos?|consommations?|vestiaires?|parking|navettes?|bouteilles?|gouter|cadeaux?|places?|tickets?|billets?|reservations?|inscriptions?)\b[^.!?;:•]{0,20}$/;
+const GRATUIT_CERTAINS = /^[^.!?;•]{0,40}\b(filles?|femmes?|girls?|ladies|women|etudiants?|students?|enfants?|moins de|adherents?|membres?|abonnes?|premier(e?s)?|first|prems?|quantite limitee|limited|sur liste|guest ?list|anniversaires?|sous condition|av(?=[. ]*\d)|de \d{1,2} ?h ?\d* a)\b/;
+function prixBilletZero(titre, texte) {
+  const ev = { price: "Gratuit", title: titre, description: texte }, f = fauxGratuit(ev); if (f) return f;
+  const t = fold(titre + " . " + texte), re = new RegExp(MOT_GRATUIT.source, "g"); let m, certains = false;
+  if (NON_GRATUIT.test(t)) return "";
+  while ((m = re.exec(t))) {
+    if (PAS_LA_SORTIE.test(t.slice(Math.max(0, m.index - 45), m.index)) && !/libre/.test(m[0])) continue;
+    if (GRATUIT_CERTAINS.test(t.slice(m.index + m[0].length)) || /\b(filles?|femmes?|girls?|ladies)\b[^.!?;•]{0,15}$/.test(t.slice(0, m.index))) { certains = true; continue; }
+    return "Gratuit";
+  }
+  return certains ? "Gratuit sous conditions" : "";
+}
+
 const cle = (e, h) => String(e.city) + "|" + fold(e.title).replace(/[^a-z0-9]+/g, " ").trim() + "|" + e.date + (h ? "|" + String(e.time || "").slice(0, 5) : "");
 function indexPrix(listes) {
   const parId = new Map(), parCle = new Map();
@@ -127,4 +143,4 @@ function completerPrix(items, sources) {
 }
 // prix d'une fiche que le tri des doublons va retirer : son titre permet encore de la retrouver chez une autre source
 function chercheurPrix(sources) { const idx = indexPrix(sources); return (ev) => prixAutreSource(ev, idx); }
-module.exports = { chercheurPrix, prixConditions, prixDuTexte, fauxGratuit, completerPrix, sansPrix, sansMontant, INCONNU };
+module.exports = { chercheurPrix, prixConditions, prixDuTexte, fauxGratuit, prixBilletZero, completerPrix, sansPrix, sansMontant, INCONNU };

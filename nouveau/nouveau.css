@@ -193,7 +193,7 @@ body.nv.wz-nocity #view-discover :is(h1,h2,.wz-loc-h){font-family:var(--disp)!im
     #nv-aurora i:nth-child(1){animation:nvA 15s ease-in-out infinite alternate}#nv-aurora i:nth-child(2){animation:nvB 18s ease-in-out infinite alternate}#nv-aurora i:nth-child(3){animation:nvC 13s ease-in-out infinite alternate}
     #view-discover .nv-coral::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:nvS 4s ease-in-out infinite}
   }
-  .nv-track{animation:nvM 50s linear infinite}#nv-marq:is(:hover,:focus-within) .nv-track{animation-play-state:paused}
+  .nv-track{animation:nvM 50s linear infinite}#nv-marq:is(:hover,:focus-within,.nv-pause) .nv-track{animation-play-state:paused}
 }
 @keyframes nvA{to{transform:translate(160px,90px) scale(1.12)}}@keyframes nvB{to{transform:translate(-180px,70px) scale(1.08)}}@keyframes nvC{to{transform:translate(-120px,-40px) scale(1.2)}}
 @keyframes nvS{60%,100%{transform:translateX(120%)}}@keyframes nvM{to{transform:translateX(-50%)}}

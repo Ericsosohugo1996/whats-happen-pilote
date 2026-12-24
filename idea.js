@@ -324,7 +324,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var locSeen = {}, phSeen = {}, tiSeen = {}, apres = [];
     res = res.filter(function (r) {
       var e = r.ev, lk = e.lat && e.lng ? (+e.lat).toFixed(3) + "," + (+e.lng).toFixed(3) : "t:" + String(e.title || "").toLowerCase().slice(0, 30);
-      var pk = e.photo ? String(e.photo).split("?")[0] : "";
+      var pk = e.photo && !e.photoCommune ? String(e.photo).split("?")[0] : "";
       var fm = e.isPlace ? String(e.title || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(FAMOUS_RE) : null;
       if (fm) { if (locSeen["F:" + fm[0]]) return false; locSeen["F:" + fm[0]] = 1; }
       var tk = normT(e.title) + "|" + lk; if (tiSeen[tk]) return false; tiSeen[tk] = 1;

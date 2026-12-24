@@ -4,6 +4,7 @@
 // Conditions Shotgun : uniquement les événements publics, chaque fiche renvoie vers Shotgun pour l'achat des billets.
 // Doc : GET https://api.shotgun.live/events?key=...&from=...&to=...&cursor=...  (100 événements par page, 100 appels/min max)
 const fs = require("fs");
+const { prixBilletZero } = require("./prix.js");
 
 const OUT = "shotgun-events.json";
 const REPORT = "shotgun-report.txt";
@@ -63,7 +64,8 @@ function priceOf(e) {
   if (p && typeof p === "object") p = p.amount != null ? p.amount : p.value;
   p = Number(p);
   if (isFinite(p) && p > 0) { if (p > 500) p = p / 100; return "Dès " + (Number.isInteger(p) ? String(p) : p.toFixed(2).replace(".", ",")) + " €"; }
-  if (isFinite(p) && p === 0) return "Gratuit";
+  // billet le moins cher à 0 € : ce n'est pas forcément une entrée gratuite, on lit le texte complet de l'organisateur
+  if (isFinite(p) && p === 0) return prixBilletZero(str(first(e, ["name", "title", "eventName"])), str(first(e, ["description", "summary", "about"])).replace(/<[^>]*>/g, " ")) || "Billetterie Shotgun";
   return "Billetterie Shotgun";
 }
 function categoryOf(e, title) {

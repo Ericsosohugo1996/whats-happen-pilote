@@ -74,6 +74,8 @@
   var more = el("button", "nv-more", ""); more.type = "button"; more.hidden = true;
   var suiv = el("button", "nv-suiv", ""); suiv.type = "button"; suiv.hidden = true;   // liste du jour courte : vers toutes les sorties à venir
   var marq = el("section", "nv-marq", '<div class="nv-track"></div>'); marq.hidden = true; marq.setAttribute("aria-label", "Sorties en images");
+  // hors de l'écran, le défilé d'images s'arrête : il occupait le téléphone pour rien
+  if (window.IntersectionObserver) new IntersectionObserver(function (l) { marq.classList.toggle("nv-pause", !l[l.length - 1].isIntersecting); }).observe(marq);
   var season = el("section", "nv-season", '<div class="nv-kick">En ce moment</div><h2>Noël et Nouvel An</h2><div class="nv-two"><button type="button" class="nv-sea nv-nl" data-nv="noel" hidden></button><button type="button" class="nv-sea nv-ny" data-nv="nye" hidden></button></div>'); season.hidden = true;
   var town = el("div", "nv-town", '<div class="nv-kick">Sur place</div><h2></h2>');
   var links = $$("#wz-seo-links a").map(function (a) { return { h: a.getAttribute("href"), t: a.textContent }; });
