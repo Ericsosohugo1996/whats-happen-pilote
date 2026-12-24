@@ -118,6 +118,7 @@
     lienComplet(ev, d, null, src);
     // assez long pour dépasser 6 lignes ? on mesure une fois le texte en place
     requestAnimationFrame(function () {
+      var vue = document.getElementById("view-detail"); if (vue && vue.classList.contains("hidden")) return;   // fiche fermée : rien à mesurer
       var lh = parseFloat(getComputedStyle(d).lineHeight) || 22;
       if (d.scrollHeight > lh * (LIGNES + 1.5)) {
         d.classList.add("wz-desc-court"); maj(true);

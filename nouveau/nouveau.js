@@ -236,7 +236,7 @@
   function pictures() {
     var seen = {}, list = [], deja = [], vues = {};
     // sorties déjà montrées plus haut (« À ne pas manquer » et la liste) : gardées seulement s'il n'y a pas assez d'autres images
-    $$(".nv-min[data-ev]", mq).forEach(function (b) { vues[b.dataset.ev] = 1; }); $$("#event-list .event-card").forEach(function (c) { if (c.offsetParent) vues[c.dataset.id] = 1; });
+    $$(".nv-min[data-ev]", mq).forEach(function (b) { vues[b.dataset.ev] = 1; }); $$("#event-list .event-card").slice(0, document.body.classList.contains("nv-short") ? (small.matches ? 6 : 12) : 1e9).forEach(function (c) { vues[c.dataset.id] = 1; });
     $$("#wz-rows .wzr-c").forEach(function (c) {
       var im = $("img.wzr-i", c), src = im && im.getAttribute("src"); if (!src || seen[src] || $(".wz-amb-tag", c) || list.length >= 10) return;
       seen[src] = 1; (vues[c.getAttribute("data-id")] ? deja : list).push('<button type="button" class="nv-mp" data-ev="' + esc(c.getAttribute("data-id")) + '"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + esc(src) + '"><span>' + esc($(".wzr-t", c).textContent) + "</span></button>");

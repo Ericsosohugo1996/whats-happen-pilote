@@ -63,12 +63,13 @@ function renderWeekStrip(events) {
    const weekdayLabels = __weekdayLabels();
   const monthLabels = __monthLabels();
   const days = [];
+  // compté en un seul passage : avant, toute la liste était relue 30 fois à chaque affichage
+  const parJour = {};
+  events.forEach(function (ev) { if (!ev.isPlace) parJour[ev.date] = (parJour[ev.date] || 0) + 1; });
   for (let i = 0; i < WEEK_VIEW_DAYS; i++) {
     const iso = window.__wzIsoDay(i);
     const d = new Date(iso + "T12:00:00"); // jour de la semaine et du mois de cette date (heure de Paris)
-    const count = events.filter(function (ev) {
-      return !ev.isPlace && ev.date === iso;
-    }).length;
+    const count = parJour[iso] || 0;
     days.push({
       iso: iso,
       label: weekdayLabels[d.getDay()],
@@ -80,7 +81,12 @@ function renderWeekStrip(events) {
     state.selectedPeriod && /^\d{4}-\d{2}-\d{2}$/.test(state.selectedPeriod) ? state.selectedPeriod : null;
 
   // la bande est redessinée à chaque affichage : on garde sa position, et un jour qu'on vient de choisir est ramené au milieu
-  const avant = banner.querySelector(".week-strip"), pos = avant ? avant.scrollLeft : 0;
+  // (la position est notée quand on fait glisser : la lire ici obligeait le téléphone à recalculer toute la page)
+  if (!banner.__wzSuivi) {
+    banner.__wzSuivi = true; banner.__wzPos = 0;
+    banner.addEventListener("scroll", function (e) { if (e.target.classList && e.target.classList.contains("week-strip")) banner.__wzPos = e.target.scrollLeft; }, { capture: true, passive: true });
+  }
+  const pos = banner.__wzPos;
 
    banner.innerHTML =
     '<div class="week-strip-hint">' + (typeof t === "function" ? t("← glissez pour voir plus loin →") : "← glissez pour voir plus loin →") + '</div>' +
@@ -106,7 +112,8 @@ function renderWeekStrip(events) {
     "</div>";
 
   const bande = banner.querySelector(".week-strip"), actif = bande.querySelector(".active");
-  bande.scrollLeft = window.__wzJourChoisi && !selected && state.selectedPeriod ? 0 : pos;   // « Demain », « Ce soir »… : retour au début
+  if (window.__wzJourChoisi && !selected && state.selectedPeriod) banner.__wzPos = 0;   // « Demain », « Ce soir »… : retour au début
+  else if (pos) bande.scrollLeft = pos;
   if (actif && (window.__wzJourChoisi !== selected || !bande.clientWidth)) {
     const centrer = function () { bande.scrollLeft = actif.offsetLeft - bande.offsetLeft - (bande.clientWidth - actif.offsetWidth) / 2; };
     centrer(); if (!bande.clientWidth) requestAnimationFrame(centrer);
