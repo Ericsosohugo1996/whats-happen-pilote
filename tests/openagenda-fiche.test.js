@@ -1,0 +1,36 @@
+// Tests de openagenda-fiche.js — aucun accès réseau.
+// Lancer :  node tests/openagenda-fiche.test.js
+"use strict";
+const assert = require("assert");
+const { completer, prixTexteComplet, lienBilletterie } = require("../openagenda-fiche.js");
+let n = 0; const test = (nom, f) => { f(); n++; console.log("ok —", nom); };
+const p = (texte, titre) => prixTexteComplet(titre || "Concert", texte);
+
+test("prix écrit dans le texte complet : « Dès », jamais un prix ferme", () => {
+  assert.strictEqual(p("<p>Un duo rare.</p><p>Tarif : 12&nbsp;&euro;</p>"), "Dès 12 €");
+  assert.strictEqual(p("Un duo rare.\nTarifs : de 10 à 64 €"), "Dès 10 €");
+  assert.strictEqual(p("Tarif plein 15€, tarif réduit 10€"), "Dès 10 €");
+});
+test("gratuité annoncée", () => assert.strictEqual(p("Un duo rare.\n\nEntrée libre."), "Gratuit"));
+test("doute : rien", () => {
+  assert.strictEqual(p("Un repas à 25 € est servi sur place"), "");
+  assert.strictEqual(p("Tarif : 300 €"), ""); assert.strictEqual(p("Tarif : 2 €"), "");
+  assert.strictEqual(p("Tarif : 5 €, 6 €, 7 €, 8 €, 9 €, 10 €, 11 €"), "");
+  assert.strictEqual(p("Tarif : 12 €. " + "Très long texte. ".repeat(200)), ""); assert.strictEqual(p(""), ""); assert.strictEqual(p(null), "");
+});
+test("lien : billetterie connue seulement, dans les trois formes possibles", () => {
+  const u = "https://www.fnacspectacles.com/place-spectacle/x.htm";
+  assert.strictEqual(lienBilletterie([{ type: "phone", value: "0102030405" }, { type: "link", value: u }]), u);
+  assert.strictEqual(lienBilletterie(JSON.stringify([{ type: "link", value: u }])), u); assert.strictEqual(lienBilletterie("0102030405, " + u), u);
+  for (const x of ["https://www.fnacspectacles.com/", "https://mairie.example.fr/inscription", "https://fnacspectacles.com.example.org/x", "javascript:alert(1)", null, "", "{"]) assert.strictEqual(lienBilletterie(x), "", String(x));
+});
+test("un prix déjà connu n'est jamais remplacé", () => {
+  const o = completer({ title: "Concert", price: "8 €", link: "a" }, "Tarif : 12 €", null); assert.deepStrictEqual(o, { title: "Concert", price: "8 €", link: "a" });
+  assert.strictEqual(completer({ title: "Concert", price: "Voir sur place" }, "Tarif : 12 €").price, "Dès 12 €");
+});
+test("les deux robots s'en servent", () => {
+  const { convertir } = require("../openagenda-en-cours.js"); assert.strictEqual(typeof convertir, "function");
+  const fs = require("fs"), path = require("path"), lu = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8").split("FICHE.completer(").length - 1;
+  assert.strictEqual(lu("openagenda-sync.js"), 3); assert.strictEqual(lu("openagenda-en-cours.js"), 1);
+});
+console.log(n + " tests réussis");

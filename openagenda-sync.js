@@ -3,6 +3,7 @@
 // La clé publique est lue dans le secret GitHub OPENAGENDA_KEY (en-tête "key"). Chaque événement garde le lien vers sa billetterie / sa page d'origine.
 const fs = require("fs");
 const { prixConditions } = require("./prix.js"); // « Gratuit pour les -12 ans, 8 € » n'est pas « Gratuit »
+const FICHE = require("./openagenda-fiche.js"); // prix écrit dans le texte complet, lien de la billetterie
 const KEY = process.env.OPENAGENDA_KEY || "";
 const BASE = process.env.OA_BASE || "https://api.openagenda.com/v2";
 const OUT = "openagenda-events.json", REPORT = "openagenda-events-report.txt";
@@ -301,6 +302,7 @@ async function fetchBrocantes(cities, nowIso, seen, prev) {
         description: texteEntier(strip(r.description_fr || "")) || "Brocante / vide-grenier",   // jeu de données ouvert
       };
       if (r.canonicalurl) o.link = r.canonicalurl;
+      FICHE.completer(o, r.longdescription_fr, r.registration);
       const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
       out.push(o);
     }
@@ -439,6 +441,7 @@ async function fetchLocal(cities, nowIso, seen, prev, dejaPris) {
           description: texteEntier(strip(r.description_fr || "")) || "Sortie près de chez vous",   // jeu de données ouvert
         };
         if (r.canonicalurl) o.link = r.canonicalurl;
+        FICHE.completer(o, r.longdescription_fr, r.registration);
         const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
         const l = tousLesJours(o, r, nowIso, voisins);
         if (l.length > 1 || l[0].dateFin) { etalees++; joursAjoutes += l.reduce((n, e) => n + joursDe(e).length, 0) - 1; }
@@ -519,6 +522,7 @@ if (require.main === module) (async () => {
           description: strip(txt(ev.description)).slice(0, 300) || ("Source : " + name),   // API OpenAgenda (agendas de salles, clubs et billetteries comme Shotgun) : texte court + lien « texte complet »
         };
         const lk = linkOf(ev); if (lk) o.link = lk;
+        FICHE.completer(o, txt(ev.longDescription), ev.registration);
         const im = imageOf(ev); if (im) { o.photo = im; o.photoCredit = name + " (OpenAgenda)"; }
         const l = tousLesJours(o, { timings: ev.timings }, nowIso, () => []);
         for (const e of l) out.push(e); kept++;
