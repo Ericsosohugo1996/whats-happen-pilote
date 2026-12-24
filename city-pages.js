@@ -11,6 +11,7 @@ const nouvelAn = require("./nouvel-an-pages.js");
 const sortiePages = require("./sortie-pages.js");
 let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
 const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
+const STABLES = require("./pages-stables.js");   // une page déjà en ligne garde son adresse
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const { lieu } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
@@ -345,6 +346,7 @@ async function main() {
   const today = parisToday(), last = addDays(today, DAYS);
   const [wkA, wkB] = weekendRange(today);
   const avant = require("./pages-finies.js").lire(path.join(OUT, "evenement"));   // pages de la nuit dernière, relues avant d'être effacées
+  const connus = STABLES.lire(OUT);   // adresses déjà en ligne
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "s.css"), CSS + "\n");
@@ -392,17 +394,17 @@ async function main() {
   // 3. liste des entités qui auront des pages
   const ents = [];
   const usedSlugs = new Set(["nouvel-an"]);   // sorties/nouvel-an/ : page d'index du Nouvel An
-  const take = (base, dept) => { let s = slugify(base); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + (dept || "x"); if (usedSlugs.has(s)) return null; usedSlugs.add(s); return s; };
+  const take = (base, dept) => { let s = slugify(base); if (!s) return null; if (usedSlugs.has(s) || STABLES.prisePar(connus.villes, s, dept)) s = s + "-" + (dept || "x"); if (usedSlugs.has(s)) return null; usedSlugs.add(s); return s; };
   for (const key of Object.keys(hubs)) {
-    if (hubs[key].length < MIN_EVENTS) continue;
+    if (hubs[key].length < STABLES.minimum(connus.villes, slugify(cities[key]), key, MIN_EVENTS)) continue;
     const slug = take(cities[key], key); if (!slug) continue;
     ents.push({ kind: "ville", slug, name: cities[key], key, ev: hubs[key], evLong: hubsLong[key] || [], evLoin: hubsLoin[key] || [] });
   }
   for (const o of [...com.values()].sort((a, b) => b.ev.length - a.ev.length)) {
-    if (o.ev.length < MIN_COMMUNE) continue;
+    if (o.ev.length < STABLES.minimum(connus.villes, slugify(o.name), o.dept, MIN_COMMUNE)) continue;
     const key = Object.entries(o.src).sort((a, b) => b[1] - a[1])[0][0];
     const slug = take(o.name, o.dept); if (!slug) continue;
-    ents.push({ kind: "commune", slug, name: o.name, key, ev: sortEv(o.ev) });
+    ents.push({ kind: "commune", slug, name: o.name, dept: o.dept, key, ev: sortEv(o.ev) });
   }
 
   // pages « Nouvel An » : toutes les villes ayant au moins 1 soirée le 31 (même calcul que le bandeau), même sans page principale
@@ -662,6 +664,14 @@ async function main() {
       canonical, body: html, ld, image: img
     }));
   }
+
+  // 4 bis. adresses déjà en ligne qui n'ont plus assez de sorties : page légère ou renvoi, jamais une page introuvable (voir pages-stables.js)
+  try {
+    const n = STABLES.completer({ dossier: OUT, connus, ents, communes, cities, hubs, coords, propres: (nom, dept) => sortEv((com.get(nom + "|" + dept) || { ev: [] }).ev),
+      outils: { shell, esc, km, itemsHtml, nameKey, sortEv, today, SITE, DAYS } });
+    console.log("adresses gardées : pages légères", n.legeres, "· renvois", n.renvois);
+  } catch (e) { console.log("adresses gardées : non faites cette fois (les autres pages continuent) :", e.message); }
+  STABLES.ecrire(OUT, connus.villes, ents);
 
   // 5. page « toutes les villes »
   const byAlpha = (a, b) => a.name.localeCompare(b.name, "fr");
