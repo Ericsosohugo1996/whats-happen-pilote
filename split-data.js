@@ -431,6 +431,8 @@ for (const { kind, file } of SOURCES) {
     console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
     // 13) lien de réservation gardé quand la fiche de la billetterie a été réunie avec une autre (voir billetterie.js)
     console.log("billetterie gardée :", require("./billetterie.js").garderBilletterie(items, ["ticketmaster-events.json", "shotgun-events.json"].map(lire)));
+    // 14) vraie photo de la même sortie, publiée par une autre source (voir photos-reprises.js)
+    console.log("photos de la même sortie :", require("./photos-reprises.js").reprendrePhotos(items, ["ticketmaster-events.json", "openagenda-events.json", "shotgun-events.json", "datatourisme-events.json", "paris-events.json"].map(lire)));
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,
