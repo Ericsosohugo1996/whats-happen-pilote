@@ -618,6 +618,8 @@
         // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là
         if (ev && !ev.description) { var n = 0, t = setInterval(function () { var e2 = state.currentEventId === ev.id && !vd.classList.contains("hidden") ? findEventById(ev.id) : null; if (e2 && e2.description) $("#detail-desc").textContent = e2.description; if (!e2 || e2.description || ++n > 30) clearInterval(t); }, 700); }
         var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : ev && ev.billetterie ? "Prix : voir la billetterie" : "Prix non communiqué";
+        // un marché n'a pas de billet d'entrée : « Prix non communiqué » n'y veut rien dire, on ne l'écrit pas
+        if (pr) pr.style.display = ev && ev.category === "Marché" && pr.textContent === "Prix non communiqué" ? "none" : "";
       } catch (e) {}
       return r;
     };

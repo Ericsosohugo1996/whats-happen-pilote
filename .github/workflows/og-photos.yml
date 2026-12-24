@@ -16,7 +16,7 @@ concurrency:
 jobs:
   organisateurs:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,14 +25,17 @@ jobs:
       - name: Chercher les images de partage des organisateurs
         run: node og-photos.js
 
-      - name: Mettre les photos dans les fichiers par ville
+      - name: Lire le prix écrit sur la page de l'organisateur
+        run: node prix-pages.js || true
+
+      - name: Mettre les photos et les prix dans les fichiers par ville
         run: node split-data.js
 
       - name: Enregistrer
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"
-          git add og-photos.json data
+          git add og-photos.json prix-pages.json data
           if git diff --cached --quiet; then
             echo "Rien de nouveau à enregistrer"
           else
