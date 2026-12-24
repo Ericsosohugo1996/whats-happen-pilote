@@ -143,6 +143,7 @@ const CSS = [
   "li.lien{position:relative}li.lien b a{color:inherit;text-decoration:none}li.lien b a::after{content:\"\";position:absolute;inset:0;border-radius:18px}li.lien:focus-within{border-color:#5B5CF0}li img{display:block;width:calc(100% + 36px);height:auto;aspect-ratio:480/252;object-fit:cover;margin:-16px -18px 14px;border-radius:17px 17px 0 0;background:var(--bg2)}",
   "h1.ev{font-size:clamp(30px,4.6vw,48px);max-width:26ch;overflow-wrap:anywhere}.fiche{display:grid;gap:28px;margin:22px 0 0}.fiche figure{margin:0}.fiche figure img{display:block;width:100%;height:auto;border-radius:22px;background:var(--bg2)}figcaption,.src{color:var(--muted);font-size:14px}figcaption{margin-top:7px}.infos h2{font-size:19px;letter-spacing:-.02em;margin:16px 0 3px}.infos p{margin:0;overflow-wrap:anywhere}.infos .cta{margin-top:22px}.infos .src{margin-top:10px}ul.plain{display:block}ul.plain li{background:none;border:0;padding:0}ul.agenda li{padding:9px 0}ul.agenda small{display:block;margin-top:2px}",
   "@media (min-width:860px){.fiche:has(figure){grid-template-columns:1.35fr 1fr}}",
+  ".wz-sh{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 22px;margin:10px 9px 6px 0;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);font:700 16px/1.3 'Inter',system-ui,sans-serif;cursor:pointer}.cta:has(+.wz-sh){margin-right:9px}.wz-sh:focus-visible{outline:3px solid #5B5CF0;outline-offset:2px}@media (max-width:480px){.wz-sh{width:100%;margin-right:0}}",
   "footer{color:var(--muted);font-size:14.5px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}footer a{color:var(--muted)}",
   "@media (max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:2px 20px;scrollbar-width:none}.chips li{flex:none}.chips::-webkit-scrollbar{display:none}}",
   "@media (hover:hover){.cities a:hover,.chips a:not(.on):hover{border-color:var(--muted)}.cta:hover{filter:brightness(1.04)}}",
@@ -154,6 +155,8 @@ function shell({ title, desc, canonical, body, ld, image }) {
   const accueil = (/href="(\/\?ville=[^"&]+)/.exec(body) || [])[1];
   // pas de « ? » ou de « : » seul en début de ligne dans les titres
   body = body.replace(/<h([12])>[^<]*<\/h\1>/g, (h) => h.replace(/ ([?!:;»])/g, "\u00a0$1"));
+  // scripts chargés seulement sur les pages qui ont le bouton de partage ou la place du formulaire
+  const js = [["wz-sh\"", "sorties-partage"], ["id=\"wz-mail\"", "inscription-ville"]].filter((x) => body.includes(x[0])).map((x) => "<script defer src=\"/" + x[1] + ".js\"></script>\n").join("");
   return "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" +
     "<title>" + esc(title) + "</title>\n<meta name=\"description\" content=\"" + esc(desc) + "\">\n<link rel=\"canonical\" href=\"" + esc(canonical) + "\">\n" +
     "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"" + esc(title) + "\">\n<meta property=\"og:description\" content=\"" + esc(desc) + "\">\n" +
@@ -161,7 +164,7 @@ function shell({ title, desc, canonical, body, ld, image }) {
     "<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"icon\" href=\"/favicon.ico\">\n<link rel=\"stylesheet\" href=\"/" + OUT + "/s.css\">\n" +
     (ld ? "<script type=\"application/ld+json\">" + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : "") +
     "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"ad121ae2ee3c49eab1b791fd877d0009\"}'></script>\n" +
-    "</head>\n<body>\n<header><a href=\"" + (accueil ? accueil + "&amp;page=accueil" : "/") + "\">Wha<span>zup</span></a></header>\n<main>\n" + body +
+    js + "</head>\n<body>\n<header><a href=\"" + (accueil ? accueil + "&amp;page=accueil" : "/") + "\">Wha<span>zup</span></a></header>\n<main>\n" + body +
     "\n<footer>Whazup rassemble les sorties de toute la France. <a href=\"/sorties/\">Toutes les villes</a> · <a href=\"/mentions-legales.html\">Mentions légales</a> · <a href=\"/confidentialite.html\">Confidentialité</a></footer>\n</main>\n</body>\n</html>\n";
 }
 
@@ -460,9 +463,10 @@ async function main() {
       return li.length > 1 ? "<ul class=\"chips\">\n" + li.join("\n") + "\n</ul>\n" : "";
     };
 
+    const partage = sortiePages.partager("Que faire à " + name + " ? Regarde les sorties des prochains jours", esc) + "\n";
     // page principale
     if (E.kind === "ville" && PILOT.has(key)) {   // Lot B : nouvelle page (Paris d'abord)
-      pilotPage(E, tp, pl, chips);
+      pilotPage(E, tp, pl, chips, partage);
       urls.push({ u: SITE + "/" + OUT + "/" + slug + "/", p: "0.7" }); nMain++;
     } else {
     const cat = {};
@@ -472,11 +476,11 @@ async function main() {
     const parJour = {}, shown = ev.filter((e) => !isPlainMarket(e) || (parJour[e.date] = (parJour[e.date] || 0) + 1) <= MAX_MKT_SEL);
     const intro = ev.length + " sorties à " + name + " et autour dans les " + DAYS + " prochains jours" + (top.length ? " : surtout " + joinFr(top) : "") + ". Mise à jour chaque jour.";
     let html = "<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
-      "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + itemsHtml(shown, today, MAX_LISTED);
+      "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + itemsHtml(shown, today, MAX_LISTED);
     const reste = ev.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
-    if (E.kind === "ville") html += nearbyHtml(E);
+    if (E.kind === "ville") html += sortiePages.inscription(key, name, esc) + nearbyHtml(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
@@ -575,7 +579,7 @@ async function main() {
         rest = n - MAX_THEME_LISTED;
       }
       const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>" + esc(h1) + "</h1>\n<p class=\"lead\">" + esc(intro2) + " Mise à jour chaque jour.</p>\n" + chips(T.slug) +
-        "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + listing +
+        "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + listing +
         (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "");
       const can = SITE + "/" + OUT + "/" + slug + "/" + T.slug + "/";
       write(slug + "/" + T.slug, shell({ title, desc, canonical: can, body, ld: ldList(name, ordered, T.label + " à") }));
@@ -584,7 +588,7 @@ async function main() {
     E.themes = tp.length;
   }
 
-  function pilotPage(E, tp, pl, chips) {
+  function pilotPage(E, tp, pl, chips, partage) {
     const { name, slug, key, ev } = E, cityK = nameKey(name);
     const center = (byName.get(cityK) || []).find((c) => c[4]) || (byName.get(cityK) || [])[0];
     const inCity = [], around = [];
@@ -632,7 +636,7 @@ async function main() {
     const crumb = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n";
     const cta = "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">";
     let html = crumb + "<h1>Que faire à " + esc(name) + " cette semaine ?</h1>\n<p class=\"lead\">" + intro + "</p>\n" + chips("") +
-      cta + "Voir les sorties à " + esc(name) + " sur Whazup</a>\n<h2>La sélection jour par jour</h2>\n" + itemsHtml(sel, today, MAX_LISTED);
+      cta + "Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + "<h2>La sélection jour par jour</h2>\n" + itemsHtml(sel, today, MAX_LISTED);
     if (n > sel.length) html += "<p class=\"lead\">… et " + nFr(n - sel.length) + " autres sorties à " + esc(name) + " sur Whazup.</p>\n" + cta + "Tout voir sur Whazup</a>\n";
 
     // autour de la ville
@@ -646,7 +650,7 @@ async function main() {
       html += "<h2>Autour de " + esc(name) + "</h2>\n<p class=\"lead\">" + nFr(around.length) + " sorties dans les communes voisines : " + cl.join(", ") + ".</p>\n" + itemsHtml(aSel, today, MAX_AROUND);
     }
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
-    html += nearbyHtml(E);
+    html += sortiePages.inscription(key, name, esc) + nearbyHtml(E);
 
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     const ld = { "@context": "https://schema.org", "@graph": [
