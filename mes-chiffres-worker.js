@@ -29,37 +29,44 @@ async function estAdmin(jeton, env, now) {
 }
 
 // ---- 2) les visites ----
-async function rum(env, dim, debut, fin) {
+// une période : les visites par provenance (src) et par page (pages), en une seule demande
+async function rum(env, debut, fin) {
   const filtre = { datetime_geq: new Date(debut).toISOString(), datetime_lt: new Date(fin).toISOString(), requestHost: HOTE, bot: 0 };
   if (env.CF_SITE) filtre.siteTag = env.CF_SITE;
-  const query = "query($c: string!, $f: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) { viewer { accounts(filter: { accountTag: $c }) { l: rumPageloadEventsAdaptiveGroups(filter: $f, limit: 5000) { sum { visits } dimensions { d: " + dim + " } } } } }";
+  const query = "query($c: string!, $f: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) { viewer { accounts(filter: { accountTag: $c }) { src: rumPageloadEventsAdaptiveGroups(filter: $f, limit: 5000) { sum { visits } dimensions { d: refererHost } } pages: rumPageloadEventsAdaptiveGroups(filter: $f, limit: 5000) { sum { visits } dimensions { d: requestPath } } } } }";
   const r = await fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: { Authorization: "Bearer " + env.CF_JETON, "Content-Type": "application/json" }, body: JSON.stringify({ query, variables: { c: env.CF_COMPTE, f: filtre } }) });
   const j = await r.json().catch(() => null);
-  if (!r.ok || !j || (j.errors && j.errors.length)) throw new Error("Cloudflare (" + dim + ") : " + String((j && j.errors && j.errors[0] && j.errors[0].message) || r.status).slice(0, 200));
+  if (!r.ok || !j || (j.errors && j.errors.length)) throw new Error("Cloudflare : " + String((j && j.errors && j.errors[0] && j.errors[0].message) || r.status).slice(0, 200));
   const a = j.data && j.data.viewer && j.data.viewer.accounts; if (!a || !a.length) throw new Error("Cloudflare : compte introuvable (CF_COMPTE)");
-  return a[0].l.map((x) => [String(x.dimensions.d || ""), x.sum.visits || 0]);
+  const l = (x) => x.map((y) => [String(y.dimensions.d || ""), y.sum.visits || 0]);
+  return { src: l(a[0].src), pages: l(a[0].pages) };
 }
 const grouper = (l, n, nom) => { const m = {}; for (const [k, v] of l) { const c = nom(k); m[c] = (m[c] || 0) + v; } return Object.entries(m).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n); };
+// minuit à Paris du jour « AAAA-MM-JJ » (heure d'été ou d'hiver)
+const minuit = (j) => { const t = Date.parse(j + "T00:00:00Z"); return [t - 2 * HEURE, t - HEURE].find((x) => jourParis(x) === j && jourParis(x - 1) !== j); };
 async function visites(env, now) {
   // heure entière : la semaine en cours et la précédente comptent exactement 168 heures chacune
   const fin = Math.ceil(now / HEURE) * HEURE, s1 = fin - 7 * JOUR, s2 = fin - 14 * JOUR;
-  const total = (l) => l.reduce((a, x) => a + x[1], 0);
-  const lire = () => Promise.all([rum(env, "datetimeHour", s1, fin), rum(env, "datetimeHour", s2, s1), rum(env, "refererHost", s1, fin), rum(env, "requestPath", s1, fin)]);
-  // le 24/12/2026, Cloudflare a répondu une liste vide, sans erreur, pour les heures : on affichait « 0 visite ».
-  // Les trois lectures de la semaine comptent les mêmes visites : si l'une est très en dessous, on relit, puis on le dit au lieu d'afficher un faux zéro.
-  let h1, h2, src, pages;
+  const total = (l) => l.reduce((a, x) => a + x[1], 0), midi = Date.parse(jourParis(now) + "T12:00:00Z");
+  const jours = [0, 1, 2, 3, 4, 5, 6].map((i) => jourParis(midi - i * JOUR)), debuts = jours.map(minuit);
+  // Cloudflare n'examine qu'un échantillon des visites : sur une semaine entière il arrondit parfois à 100 près, ou ne rend rien (24/12/2026).
+  // On lui demande donc de courtes périodes, une par jour, qu'on additionne.
+  // Le début de semaine (la fin du 8e jour) compte dans le total, pas dans la liste des jours.
+  const lire = () => Promise.all([
+    Promise.all(debuts.map((d, i) => rum(env, d, i ? debuts[i - 1] : fin)).concat(s1 < debuts[6] ? [rum(env, s1, debuts[6])] : [])),
+    Promise.all([0, 1, 2, 3, 4, 5, 6].map((i) => rum(env, s2 + i * JOUR, s2 + (i + 1) * JOUR)))]);
   for (let essai = 0; ; essai++) {
-    [h1, h2, src, pages] = await lire();
-    const t = [total(h1), total(src), total(pages)];
-    if (Math.min(...t) >= Math.max(...t) / 2 && (total(h2) > 0 || t[0] < 50)) break;
-    if (essai === 2) throw new Error("Cloudflare a répondu incomplètement. Appuie sur « Actualiser » dans une minute.");
-    await new Promise((r) => setTimeout(r, 700));
+    const [cette, avant] = await lire(), src = cette.flatMap((x) => x.src), pages = cette.flatMap((x) => x.pages);
+    const n = cette.slice(0, 7).map((x) => total(x.src)), semaine = total(src), semaineAvant = total(avant.flatMap((x) => x.src)), a = [semaine, total(pages)];
+    // jamais de faux zéro : provenances et pages comptent les mêmes visites, et un jour vide au milieu d'une semaine animée est suspect (sauf aujourd'hui, avant 9 h)
+    const matin = now - debuts[0] < 9 * HEURE, vide = semaine >= 100 && (n.some((x, i) => !x && !(i === 0 && matin)) || !semaineAvant);
+    if (Math.min(...a) >= Math.max(...a) / 2 && !vide)
+      return { aujourdhui: n[0], hier: n[1], semaine, semaineAvant, jours: jours.map((j, i) => [j, n[i]]),
+        sources: grouper(src, 5, (k) => !k ? "Accès direct" : /(^|\.)google\./.test(k) ? "Google" : k), pages: grouper(pages, 5, (k) => k || "/") };
+    // deux essais seulement : un programme Cloudflare gratuit a droit à 50 demandes par ouverture
+    if (essai === 1) throw new Error("Cloudflare a répondu incomplètement (jours : " + n.join(", ") + " ; pages : " + a[1] + " ; avant : " + semaineAvant + "). Appuie sur « Actualiser » dans quelques minutes.");
+    await new Promise((r) => setTimeout(r, 1000));
   }
-  const jours = {}; for (const [h, v] of h2.concat(h1)) { const j = jourParis(Date.parse(h)); jours[j] = (jours[j] || 0) + v; }
-  const liste = [];
-  for (let i = 0; i < 7; i++) { const j = jourParis(Date.parse(jourParis(now) + "T12:00:00Z") - i * JOUR); liste.push([j, jours[j] || 0]); }
-  return { aujourdhui: liste[0][1], hier: liste[1][1], semaine: total(h1), semaineAvant: total(h2), jours: liste,
-    sources: grouper(src, 5, (k) => !k ? "Accès direct" : /(^|\.)google\./.test(k) ? "Google" : k), pages: grouper(pages, 5, (k) => k || "/") };
 }
 
 // ---- 3) les inscrits ----
