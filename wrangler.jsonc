@@ -1,0 +1,7 @@
+// Version d'essai du site (whazup.fr n'utilise pas ce fichier). Voir outils/version-essai.js.
+{
+  "name": "whazup-essai",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node outils/version-essai.js version-essai" },
+  "assets": { "directory": "./version-essai", "not_found_handling": "404-page" }
+}
