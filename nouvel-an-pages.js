@@ -204,6 +204,34 @@ function autourHtml(l, n, name) {
   return html + "</ul>\n";
 }
 
+// Après le 31, ou avant : le week-end, les rubriques et l'agenda de la ville. l : { slug, name, weekend, themes, agenda } (city-pages.js), seulement des pages qui existent.
+// Ville sans page « ce week-end » : celle de la ville la plus proche (40 km au plus), avec la distance.
+const VOISINE = 40;
+function autrement(C, { coords, km, liensDe, OUT }) {
+  const lien = (href, t) => "<li><a href=\"/" + OUT + "/" + href + "/\">" + esc(t) + "</a></li>";
+const jour = (iso) => longDate(iso).replace(/ \d{4}$/, ""), mois = (iso) => jour(iso).split(" ").pop();
+  // « du vendredi 25 au dimanche 27 décembre »
+  const span = (w) => (w.du === w.au ? jour(w.du) : "du " + (mois(w.du) === mois(w.au) ? jour(w.du).replace(/ \S+$/, "") : jour(w.du)) + " au " + jour(w.au));
+  const l = liensDe(C.key), li = []; let w = l && l.weekend, ou = C.name, slug = l && l.slug, loin = 0;
+  if (!w && coords[C.key]) {
+    const c = coords[C.key];
+    for (const x of Object.keys(coords).filter((k) => k !== C.key).map((k) => ({ k, d: km(c[0], c[1], coords[k][0], coords[k][1]) })).filter((x) => x.d <= VOISINE).sort((a, b) => a.d - b.d)) {
+      const v = liensDe(x.k); if (v && v.weekend) { w = v.weekend; slug = v.slug; ou = v.name; loin = Math.max(1, Math.round(x.d)); break; }
+    }
+  }
+  if (w) li.push(lien(slug + "/ce-week-end", "Ce week-end" + (loin ? " " + prep(ou) : "") + " (" + w.n + ")"));
+  if (l) {
+    li.push(lien(l.slug, "Toutes les sorties " + prep(C.name)));
+    for (const t of l.themes) li.push(lien(l.slug + "/" + t.slug, t.label));
+    if (l.agenda) li.push(lien("agenda/" + l.slug, "L’agenda de janvier et après"));
+  }
+  if (!li.length) return { haut: "", bas: "" };
+  return {
+    haut: w ? "<p class=\"lead\"><a href=\"/" + OUT + "/" + slug + "/ce-week-end/\">Et ce week-end ? " + w.n + " sorties " + esc(prep(ou)) + (loin ? ", à environ " + loin + " km" : "") + "</a> <small>(" + esc(span(w)) + ")</small></p>\n" : "",
+    bas: "<h2>Avant et après le réveillon " + esc(prep(C.name)) + "</h2>\n<ul class=\"cities\">\n" + li.join("\n") + "\n</ul>\n"
+  };
+}
+
 // statut de l'événement pour Google : « annulé » ou « reporté » seulement si le titre le dit, sinon « prévu »
 function statusOf(e) {
   const t = String((e && e.title) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -239,7 +267,7 @@ const withSize = (html, img) => (img ? html.replace(/(<meta property="og:image" 
 //   cities : { clé: nom } (CITIES de app.js) ; slugOf(clé) : adresse de la ville (ou null) ; hasMain(clé) : la ville a-t-elle une page « Sorties » ;
 //   coords : { clé: [lat, lng] } ; shell, write, SITE, OUT, today : outils de city-pages.js.
 // Rend { urls, pages: { clé: nombre } }.
-function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today, km }) {
+function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today, km, liensDe }) {
   const n = nights(today), urls = [], pages = {};
   const idxCan = SITE + "/" + OUT + "/nouvel-an/";
   if (!season(today)) {
@@ -285,17 +313,18 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
       (nNight ? " ; " + nNight + " commence" + (nNight > 1 ? "nt" : "") + " dans la nuit du 31 au 1er" : "") +
       ". Liste établie à partir des sorties rassemblées par Whazup, mise à jour le " + updated + ".";
     const suite = autour.length ? "<p class=\"lead\"><a href=\"#autour\">+ " + autour.length + " soirée" + (autour.length > 1 ? "s" : "") + " à moins de " + (autour.some((o) => o.d > PROCHE) ? LOIN : PROCHE) + " km</a></p>\n" : "";
+    const apres = liensDe ? autrement(C, { coords, km, liensDe, OUT }) : { haut: "", bas: "" };
     let body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/nouvel-an/\">Nouvel An</a> › " +
       (hasMain(key) ? "<a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a>" : esc(name)) + "</p>\n" +
       "<h1>Nouvel An " + (n.y + 1) + " " + esc(prep(name)) + " : les soirées du 31 décembre</h1>\n" +
       "<p class=\"lead\">" + esc(lead) + "</p>\n" + suite + "<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" + CARD_CSS +
-      "<a class=\"cta ny-w\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + shareAll(can, prep(name));
+      "<a class=\"cta ny-w\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + shareAll(can, prep(name)) + apres.haut;
     if (fete.length && repas.length) {
       body += "<h2>Soirées, concerts, spectacles (" + fete.length + ")</h2>\n" + listHtml(fete, n, name, key) +
         "<h2>Réveillons et dîners (" + repas.length + ")</h2>\n" + listHtml(repas, n, name, key);
     } else body += "<h2>" + (N > 1 ? "Les soirées" : "La soirée") + " du 31 décembre</h2>\n" + listHtml(it, n, name, key);
     if (autour.length) body += autourHtml(autour, n, name);
-    body += "<p class=\"lead\"><small>" + esc(NOTE) + " Horaires et prix tels qu'annoncés ; « voir avec l'organisateur » quand l'heure n'est pas donnée.</small></p>\n" +
+    body += apres.bas + "<p class=\"lead\"><small>" + esc(NOTE) + " Horaires et prix tels qu'annoncés ; « voir avec l'organisateur » quand l'heure n'est pas donnée.</small></p>\n" +
       "<a class=\"cta\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + near +
       "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Le Nouvel An dans toutes les villes</a></p>\n" +
       "<script defer src=\"/sorties-partage.js\"></script>\n";
@@ -331,4 +360,4 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
   return { urls, pages };
 }
 
-module.exports = { build, autourDe, isNY, itemsFor, nights, season, browserFilters, readSeed };
+module.exports = { build, autourDe, autrement, isNY, itemsFor, nights, season, browserFilters, readSeed };
