@@ -8,7 +8,7 @@
   "use strict";
   var CARTE = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min", FB = "https://www.gstatic.com/firebasejs/10.7.1/firebase-";
   var FICHIERS = [FB + "app-compat.js", FB + "auth-compat.js", FB + "firestore-compat.js", CARTE + ".js", FB + "storage-compat.js", FB + "messaging-compat.js", "mes-chiffres.js", "halloween.js", "souvenirs.js", "carnet-note.js", "friends.js", "carnet-profile.js",
-    "soirees.js", "propose-outing.js", "profile-photo.js", "recap.js", "guided-quest.js", "sejour.js", "push-notifications.js", "creer-evenement.js"];
+    "soirees.js", "propose-outing.js", "profile-photo.js", "recap.js", "guided-quest.js", "sejour.js", "push-notifications.js", "creer-evenement.js", "nouveau/agenda-tel.js"];
   var ECRANS = ["__renderSouvenirsScreen", "__renderFriendsScreen", "__renderPassportScreen", "__openAddSouvenirModal", "__wzOpenSoirees", "__wzSoireeStartCreate", "openSejour"];
   var parti = false, fini, pret = new Promise(function (ok) { fini = ok; });
 
