@@ -65,7 +65,9 @@
     if (verP[city]) return verP[city];
     // CONTRÔLE HUMAIN (14 déc. 2026) : une photo trouvée par le robot ne s'affiche que si elle a été contrôlée à l'œil
     // (photos-controlees/<ville>.json : { valide: { id: fichier } }) ; sinon le lieu garde son dessin Whazup.
-    var get = function (u) { return f(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    // __wzListes : ces deux listes servent aussi à photo-du-lieu.js, une seule demande pour les deux (72 Ko de moins à Paris)
+    var L = window.__wzListes = window.__wzListes || {};
+    var get = function (u) { return L[u] || (L[u] = f(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); };
     verP[city] = Promise.all([get("/data/photos-verifiees/" + encodeURIComponent(city) + ".json"), get("/photos-controlees/" + encodeURIComponent(city) + ".json")])
       .then(function (x) {
         var items = (x[0] && x[0].items) || {}, ok = (x[1] && x[1].valide) || {}, out = {};
