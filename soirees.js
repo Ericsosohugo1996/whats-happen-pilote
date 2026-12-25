@@ -169,7 +169,7 @@
     "@media print{body>*:not(#wz-so-qr){display:none!important}#wz-so-qr{position:static!important;display:flex!important;overflow:visible!important}#wz-so-qr .q-b{display:none!important}#wz-so-qr .q-c{width:14cm!important;height:14cm!important}}",
     "#wz-so-v{position:fixed;inset:0;z-index:100001;background:rgba(11,19,40,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}",
     "#wz-so-v img{max-width:100%;max-height:76vh;border-radius:12px}",
-    "#wz-so-v .vb{display:flex;gap:10px;margin-top:14px}",
+    "#wz-so-v .vb{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}",
     "#wz-so-v button{border:0;border-radius:12px;padding:11px 16px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;background:#fff;color:#14213D}",
     "#wz-so-v button.del{background:#E8604C;color:#fff}",
     "#account-modal{z-index:100002!important}",
@@ -422,6 +422,37 @@
     }
   }
 
+  // ---- ranger ses photos d'un événement dans ses souvenirs (Mon carnet) ----
+  // La photo est COPIÉE : supprimer l'événement n'efface pas le souvenir, et supprimer le souvenir ne vide pas l'album.
+  // importKey retient la photo d'origine : la même n'est jamais rangée deux fois.
+  function keepKey(sid, pid) { return "soiree-" + sid + "-" + pid; }
+  async function loadKept(uid, sid) {
+    var k = keepKey(sid, ""), out = {};
+    var snap = await DB().collection("users").doc(uid).collection("souvenirs").where("importKey", ">=", k).where("importKey", "<=", k + "~").get();
+    snap.docs.forEach(function (d) { out[d.data().importKey] = true; });
+    return out;
+  }
+  // La ville seulement si le lieu finit par son nom (« 5 rue X, 69001 Lyon ») ; sinon rien, jamais devinée.
+  function cityOf(place) {
+    try {
+      var norm = function (t) { return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+      var end = norm(String(place || "").split(",").pop()).replace(/^\d{5} /, "").replace(/ \d{1,2}(e|er|eme)?$/, "");
+      return end ? Object.keys(CITIES).filter(function (k) { return norm(CITIES[k].name) === end; })[0] || null : null;
+    } catch (e) { return null; }
+  }
+  // Date du souvenir : celle de l'événement, même si la photo est ajoutée à l'album quelques jours après.
+  function keepDate(s, p) {
+    var t = new Date(s.date + "T" + (/^\d{2}:\d{2}$/.test(s.time || "") ? s.time : "12:00") + ":00").getTime();
+    return t && t < (p.createdAt || Date.now()) ? t : (p.createdAt || Date.now());
+  }
+  async function keepPhoto(s, p) {
+    var save = T().save || window.__saveSouvenir;
+    var resp = await fetch(p.photoUrl);
+    if (!resp.ok) throw new Error("photo http " + resp.status);
+    var ok = await save({ file: await resp.blob(), placeName: s.name, city: cityOf(s.place), category: "Soirée", createdAt: keepDate(s, p), skipWeather: true, importKey: keepKey(s.id, p._id) });
+    if (!ok) throw new Error("souvenir non enregistré");
+  }
+
   // ---- album ----
   async function albumScreen(id, justCreated) {
     var u = realUser(); if (!u) { listScreen(); return; }
@@ -447,6 +478,31 @@
       catch (e) { console.error("Réponses indisponibles :", e); repsOk = false; }
     }
     await loadReps();
+    var kept = null, keeping = false;   // mes photos déjà rangées dans mes souvenirs ; null = pas pu vérifier
+    async function checkKept() { try { kept = await loadKept(u.uid, id); } catch (e) { console.error("Souvenirs indisponibles :", e); kept = null; } }
+    if (photos.some(function (p) { return p.ownerUid === u.uid; })) await checkKept();
+    function toKeep() { return photos.filter(function (p) { return p.ownerUid === u.uid && !(kept && kept[keepKey(id, p._id)]); }); }
+    // Range les photos une par une ; en cas de coupure, un nouvel appui reprend là où ça s'est arrêté.
+    async function keep(btn) {
+      if (keeping) return; keeping = true; btn.disabled = true;
+      var only = btn._photo, ok = 0, ko = 0;
+      if (!kept) await checkKept();
+      if (!kept) { toast("Connexion impossible pour le moment. Réessaie dans un instant."); }
+      else {
+        var todo = toKeep().filter(function (p) { return !only || p._id === only._id; });
+        for (var i = 0; i < todo.length; i++) {
+          btn.textContent = todo.length > 1 ? "Rangement " + (i + 1) + " / " + todo.length + "…" : "Rangement…";
+          try { await keepPhoto(s, todo[i]); kept[keepKey(id, todo[i]._id)] = true; ok++; }
+          catch (e) { console.error(e); ko++; }
+        }
+        if (ko) toast((ok ? ok + " photo" + (ok > 1 ? "s rangées" : " rangée") + ", mais " : "") + ko + " photo" + (ko > 1 ? "s n'ont" : " n'a") + " pas pu être rangée" + (ko > 1 ? "s" : "") + ". Réessaie dans un instant.", 5000);
+        else toast(ok > 1 ? "✓ " + ok + " photos rangées dans tes souvenirs" : "✓ Photo rangée dans tes souvenirs");
+        // le carnet, derrière l'album, montre aussitôt les nouvelles photos
+        if (ok && document.getElementById("souvenirs-screen") && window.__renderSouvenirsScreen) window.__renderSouvenirsScreen();
+      }
+      keeping = false;
+      if (document.getElementById("so-add")) redrawKeepScroll();
+    }
     var isOwner = s.ownerUid === u.uid;
 
     // Bloc « Tu viens ? » : 3 boutons (réponse actuelle mise en évidence), résumé et noms par réponse.
@@ -503,6 +559,8 @@
         (shown.length ? '<div class="so-grid" id="so-grid"></div>' : '<div class="so-empty">' + (tab === "mine" ? "Tu n'as pas encore ajouté de photo." : "Aucune photo pour l'instant.<br>Ajoute les premières !") + '</div>') +
         '<input type="file" id="so-file" accept="image/*" multiple style="display:none">' +
         '<button class="so-btn" id="so-add">📸 Ajouter mes photos</button>' +
+        (mine.length ? (toKeep().length ? '<button class="so-btn alt" id="so-keep" style="margin-top:10px">📖 Garder ' + (toKeep().length > 1 ? "mes " + toKeep().length + " photos" : "ma photo") + ' en souvenir</button>'
+          : '<div class="so-note" style="text-align:center">✓ ' + (mine.length > 1 ? "Tes photos sont" : "Ta photo est") + ' dans tes souvenirs</div>') : "") +
         '<div class="so-note" id="so-msg"></div>' +
         (isOwner ? '<div style="text-align:center"><button class="so-link" id="so-del">Supprimer cet événement</button></div>' : "");
       var rr = frame(s.name, listScreen, html);
@@ -521,6 +579,8 @@
       });
       rr.querySelector("#so-add").onclick = function () { rr.querySelector("#so-file").click(); };
       rr.querySelector("#so-file").onchange = function (ev) { upload(ev.target.files, rr); };
+      var kp = rr.querySelector("#so-keep");
+      if (kp) { kp.disabled = keeping; kp.onclick = function () { keep(kp); }; }
       var del = rr.querySelector("#so-del");
       if (del) del.onclick = removeAlbum;
       rr.querySelectorAll(".so-rsvp-b button").forEach(function (b) { b.onclick = function () { answer(b.getAttribute("data-st")); }; });
@@ -548,14 +608,17 @@
       }
       try { await load(); } catch (e) {}
       draw();
-      if (ok) toast("✓ " + ok + " photo" + (ok > 1 ? "s ajoutées" : " ajoutée"));
+      if (ok) toast("✓ " + ok + " photo" + (ok > 1 ? "s ajoutées" : " ajoutée") + " à l'album");
     }
     function viewer(p) {
       var v = document.createElement("div"); v.id = "wz-so-v";
       var canDel = p.ownerUid === u.uid || isOwner;
-      v.innerHTML = '<img src="' + esc(p.photoUrl) + '" alt=""><div class="so-note" style="color:#fff;opacity:.8">Photo de ' + esc(p.ownerName || "un participant") + '</div><div class="vb"><button id="v-x">Fermer</button>' + (p.ownerUid !== u.uid ? '<button id="v-r">Signaler</button>' : "") + (canDel ? '<button class="del" id="v-d">Supprimer</button>' : "") + '</div>';
+      var canKeep = p.ownerUid === u.uid && !(kept && kept[keepKey(id, p._id)]);
+      v.innerHTML = '<img src="' + esc(p.photoUrl) + '" alt=""><div class="so-note" style="color:#fff;opacity:.8">Photo de ' + esc(p.ownerName || "un participant") + '</div><div class="vb"><button id="v-x">Fermer</button>' + (p.ownerUid !== u.uid ? '<button id="v-r">Signaler</button>' : "") + (canKeep ? '<button id="v-k">📖 Garder en souvenir</button>' : "") + (canDel ? '<button class="del" id="v-d">Supprimer</button>' : "") + '</div>';
       document.body.appendChild(v);
       v.querySelector("#v-x").onclick = function () { v.remove(); };
+      var vk = v.querySelector("#v-k");
+      if (vk) vk.onclick = async function () { vk._photo = p; await keep(vk); if (kept && kept[keepKey(id, p._id)]) vk.remove(); else { vk.disabled = false; vk.textContent = "📖 Garder en souvenir"; } };
       var rp = v.querySelector("#v-r");
       if (rp) rp.onclick = function () {   // signalement : e-mail pré-rempli vers l'éditeur (App Store 1.2 : pouvoir signaler un contenu)
         var sub = "Signalement Whazup : photo d'événement";
