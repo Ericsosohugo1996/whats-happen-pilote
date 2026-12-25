@@ -153,7 +153,7 @@
       t.parentNode.querySelectorAll(".nl-chip").forEach(function (c) { c.classList.toggle("on", c === t); });
       var ov = document.getElementById("wz-nl-ov"); renderList(ov.__list || []); return;
     }
-    if (t.classList.contains("event-card")) { var id = t.getAttribute("data-id"); close(); track("noel_go"); if (typeof openDetail === "function") openDetail(id); }
+    if (t.classList.contains("event-card")) { var id = t.getAttribute("data-id"); track("noel_go"); if (window.__nvFiche && window.__nvFiche.depuisPanneau) return window.__nvFiche.depuisPanneau(document.getElementById("wz-nl-ov"), id); close(); if (typeof openDetail === "function") openDetail(id); }
   }, true);
 
   function paint() {

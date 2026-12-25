@@ -9,16 +9,17 @@
   var $ = function (s) { return document.querySelector(s); };
   var vd = $("#view-detail"), vl = $("#view-discover"), back = $("#btn-back-detail");
   if (!vd || !vl || !back || typeof openDetail !== "function" || typeof showView !== "function") return;
-  var vf = $("#view-favorites"), place = null, revenir = false, pile = [], favoris = null;   // favoris : fiche ouverte depuis « Mes favoris »
+  var vf = $("#view-favorites"), place = null, revenir = false, pile = [], favoris = null, dessous = null;   // favoris : fiche ouverte depuis « Mes favoris » ; dessous : liste plein écran gardée sous la fiche
   var visible = function (v) { return !v.classList.contains("hidden"); };
 
   // ---------- retrouver sa place ----------
   var baseVue = showView;
   showView = function (nom) {   // eslint-disable-line no-global-assign
-    var p = nom === "discover" && revenir ? place : null; revenir = false;
+    var enArriere = nom === "discover" && revenir, p = enArriere ? place : null; revenir = false;
     var r = baseVue.apply(this, arguments);
     if (nom !== "detail") { place = null; pile = []; favoris = null; }
     if (p) remettre(p);
+    if (nom !== "detail" && dessous) quitter(enArriere);
     return r;
   };
   function remettre(p) {
@@ -30,6 +31,19 @@
       if (++n < 3) requestAnimationFrame(caler);
     })();
   }
+  // fiche ouverte depuis une liste plein écran (Nouvel An, Noël, Halloween, Nouveautés) : la liste reste dessous, avec son filtre et sa position
+  function depuisPanneau(ov, id) {
+    var page = document.documentElement.style;
+    dessous = { ov: ov, y: ov.scrollTop, forme: ov.style.display, page: page.overflow };
+    ov.style.display = "none"; page.overflow = "";
+    openDetail(id);
+    if (!visible(vd)) quitter(true);   // sortie introuvable : on reste dans la liste
+  }
+  function quitter(revoir) {
+    var d = dessous; dessous = null;
+    if (!revoir) { d.ov.remove(); return; }
+    d.ov.style.display = d.forme; d.ov.scrollTop = d.y; document.documentElement.style.overflow = d.page;
+  }
   // appelé juste avant de fermer la fiche ; renvoie true si on est revenu à une fiche précédente
   function retour() {
     var f = pile.pop();
@@ -38,7 +52,7 @@
     openDetail(f.id); window.scrollTo(0, f.y); sync(); return true;
   }
   function sync() { if (window.__wzNavSync) window.__wzNavSync(); }
-  window.__nvFiche = { retour: retour, combien: function () { return visible(vd) ? pile.length + (favoris ? 1 : 0) : 0; } };   // pour nav-back.js (bouton retour du téléphone)
+  window.__nvFiche = { retour: retour, depuisPanneau: depuisPanneau, dessous: function () { return dessous && dessous.ov; }, combien: function () { return visible(vd) ? pile.length + (favoris ? 1 : 0) : 0; } };   // pour nav-back.js (bouton retour du téléphone)
   back.addEventListener("click", function (e) { if (retour()) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
   // ---------- date et lieu ----------

@@ -9,8 +9,8 @@
   var VIEWS = ["detail", "publish", "confirm", "favorites", "photos"];
   var MODALS = ["itinerary-modal", "account-modal", "moderation-modal", "newsletter-modal", "landmark-modal", "photo-lightbox"];
   var OVERLAYS = ["souvenirs-screen", "passport-screen", "friends-screen", "recap-overlay", "souvenirs-map-overlay", "explore-overlay", "explore-city-picker-overlay", "newfinds-overlay", "quest-overlay", "landing-mode-overlay", "layover-overlay"];
-  // pages plein écran fermées par leur propre bouton (« ← Retour » ou « ✕ ») : bars, Noël, Nouvel An, photo souvenir. Le retour quittait le site.
-  var PANNEAUX = ["wz-bars", "wz-nl-ov", "wz-ny-ov", "souvenir-modal"];
+  // pages plein écran fermées par leur propre bouton (« ← Retour » ou « ✕ ») : bars, Noël, Nouvel An, Halloween, photo souvenir. Le retour quittait le site.
+  var PANNEAUX = ["wz-bars", "wz-nl-ov", "wz-ny-ov", "wz-hw-ov", "souvenir-modal"];
   var open = [];          // clés des couches ouvertes, dans l'ordre d'ouverture
   var bad = {};           // couches qu'on n'arrive pas à fermer : on ne les suit pas
   var pushed = 0;         // étapes ajoutées à l'historique
@@ -47,10 +47,11 @@
     for (var f = 1, nf = window.__nvFiche ? window.__nvFiche.combien() : 0; f <= nf; f++) now.push("fiche:" + f);   // fiches ouvertes l'une après l'autre (nouveau/fiche.js)
     MODALS.forEach(function (id) { var el = document.getElementById(id); if (el && shown(el)) now.push(id); });
     OVERLAYS.forEach(function (id) { var el = document.getElementById(id); if (el && el.isConnected) now.push(id); });
-    PANNEAUX.forEach(function (id) { var el = document.getElementById(id); if (el) { watch(el); if (shown(el)) now.push(id); } });
+    PANNEAUX.forEach(function (id) { var el = document.getElementById(id); if (el) { watch(el); if (shown(el) || (window.__nvFiche && window.__nvFiche.dessous && window.__nvFiche.dessous() === el)) now.push(id); } });   // une liste gardée sous la fiche compte encore
     if (document.getElementById("wz-sheet")) now.push("wz-sheet");
     if (document.getElementById("wz-sur")) now.push("wz-sur");   // « Surprends-moi » (nouveau/surprise.js) : le retour quittait le site
     [].slice.call(document.querySelectorAll('[role="dialog"]')).forEach(function (el, i) {
+      if (el.id === "wz-tip") return;   // petite bulle qui part toute seule (carnet-promo.js) : elle ne doit pas prendre un « retour »
       if (el.id === "wz-sheet" || MODALS.indexOf(el.id) >= 0 || PANNEAUX.indexOf(el.id) >= 0) return;
       watch(el);
       if (shown(el)) now.push(genericKey(el, i));

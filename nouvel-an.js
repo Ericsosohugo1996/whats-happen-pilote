@@ -169,7 +169,7 @@
       t.parentNode.querySelectorAll(".ny-chip").forEach(function (c) { c.classList.toggle("on", c === t); });
       var ov = document.getElementById("wz-ny-ov"); renderList(ov.__list || []); return;
     }
-    if (t.classList.contains("event-card")) { var id = t.getAttribute("data-id"); close(); track("nouvelan_go"); if (typeof openDetail === "function") openDetail(id); }
+    if (t.classList.contains("event-card")) { var id = t.getAttribute("data-id"); track("nouvelan_go"); if (window.__nvFiche && window.__nvFiche.depuisPanneau) return window.__nvFiche.depuisPanneau(document.getElementById("wz-ny-ov"), id); close(); if (typeof openDetail === "function") openDetail(id); }
   }, true);
 
   // ville sans soirée trouvée : les 2 villes les plus proches qui en ont (liste déjà publiée dans la page /sorties/nouvel-an/, lue seulement dans ce cas)
