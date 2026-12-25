@@ -608,13 +608,14 @@
     // prix inconnu : dire où le demander (page de la sortie, sinon téléphone de l'organisateur), sans jamais en écrire un
     function prixOu(pr, ev) {
       var t = pr.textContent.trim(), u = null, tel = String(ev && ev.phone || "").split(/[\/,;]/)[0].replace(/[^\d+]/g, "");
-      if (!ev || !/^Prix (non communiqué|: voir la billetterie)$/.test(t)) return;
+      if (!ev || !/^(Prix à vérifier avec l’organisateur|Billetterie en ligne)$/.test(t)) return;
+      pr.textContent = "Prix à vérifier avec l’organisateur"; var billets = !!ev.billetterie || t !== pr.textContent;   // Ticketmaster : son lien est la billetterie
       try { u = new URL(ev.billetterie || ev.link); if (!/^https?:$/.test(u.protocol)) u = null; } catch (e) { u = null; }
       if (!u && !/^\+?\d{10,13}$/.test(tel)) return;
       var a = document.createElement("a"); a.className = "nv-prix-ou";
-      if (u) { a.href = u.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = ev.billetterie ? "voir la billetterie" : "voir le site"; }
+      if (u) { a.href = u.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = billets ? "voir la billetterie" : "voir le site"; }
       else { a.href = "tel:" + tel; a.textContent = "appeler"; }
-      pr.textContent = (ev.billetterie && u ? "Prix" : "Prix non communiqué") + "\u00a0: "; pr.appendChild(a);
+      pr.textContent += "\u00a0: "; pr.appendChild(a);
     }
     var base = openDetail;
     var w = function (id) {
@@ -630,10 +631,10 @@
         bar.firstChild.setAttribute("aria-pressed", String(!!ev && setHasEvent(state.favorites, ev)));
         // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là
         if (ev && !ev.description) { var n = 0, t = setInterval(function () { var e2 = state.currentEventId === ev.id && !vd.classList.contains("hidden") ? findEventById(ev.id) : null; if (e2 && e2.description) $("#detail-desc").textContent = e2.description; if (!e2 || e2.description || ++n > 30) clearInterval(t); }, 700); }
-        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : ev && ev.billetterie ? "Prix : voir la billetterie" : "Prix non communiqué";
+        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : "Prix à vérifier avec l’organisateur";   // mots choisis par Eric
         if (pr && !(ev && ev.isPlace)) prixOu(pr, ev);
-        // un marché n'a pas de billet d'entrée : « Prix non communiqué » n'y veut rien dire, on ne l'écrit pas
-        if (pr) pr.style.display = ev && ev.category === "Marché" && /^Prix non communiqué/.test(pr.textContent) ? "none" : "";
+        // un marché n'a pas de billet d'entrée : « Prix à vérifier » n'y veut rien dire, on ne l'écrit pas
+        if (pr) pr.style.display = ev && ev.category === "Marché" && /^Prix à vérifier/.test(pr.textContent) ? "none" : "";
       } catch (e) {}
       return r;
     };

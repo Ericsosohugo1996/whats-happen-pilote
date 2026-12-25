@@ -16,10 +16,11 @@ const CURATED_BARS = [];
   }
   // lien direct vers une fiche : elle peut être l'un de ces bars, on n'attend pas
   if (/[?&]ev=/.test(location.search)) return void document.addEventListener("DOMContentLoaded", charger);
-  // sinon, dès que l'accueil est affiché (12 s au plus)
-  let essais = 0;
+  // sinon, dès que l'accueil est affiché (18 s au plus)
+  let essais = 0, affiche = 0;
   (function voir() {
-    if (!document.documentElement.classList.contains("wz-boot") || ++essais > 60) return void setTimeout(charger, 600);
+    const vu = !document.documentElement.classList.contains("wz-boot"); if (vu) affiche = affiche || Date.now();
+    if ((vu && (window.__wzSortiesLa || Date.now() - affiche > 6000)) || ++essais > 90) return void setTimeout(charger, 900);   // après les sorties de la ville (data-loader.js)
     setTimeout(voir, 200);
   })();
 })();

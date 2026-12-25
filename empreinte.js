@@ -12,8 +12,10 @@ function liste(racine) {
   const vus = new Set(["index.html"]), aLire = ["index.html"];
   while (aLire.length) {
     // les commentaires parlent parfois de fichiers des robots, que le téléphone ne charge pas
-    const texte = fs.readFileSync(path.join(racine, aLire.shift()), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, "");
-    for (const m of texte.matchAll(/["'(]\/?((?:nouveau\/)?[\w-]+\.(?:js|css))(?:\?[\w=.-]*)?["')]/g)) {
+    // min/app.js : on lit son original, app.js (voir alleger.js)
+    const lu = aLire.shift(), orig = lu.replace(/^min\//, "");
+    const texte = fs.readFileSync(path.join(racine, fs.existsSync(path.join(racine, orig)) ? orig : lu), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, "");
+    for (const m of texte.matchAll(/["'(]\/?((?:min\/)?(?:nouveau\/)?[\w-]+\.(?:js|css))(?:\?[\w=.-]*)?["')]/g)) {
       const f = m[1];
       if (vus.has(f) || f === "service-worker.js" || !fs.existsSync(path.join(racine, f))) continue;
       vus.add(f); aLire.push(f);

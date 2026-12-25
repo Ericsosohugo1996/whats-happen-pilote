@@ -241,6 +241,7 @@
             state[sk] = state[sk].concat(soon);
             loaded[id] = true;
             rerender(); // les événements des prochains jours s'affichent tout de suite
+            window.__wzSortiesLa = true;   // plus-tard.js et bar-tri.js attendent ce signal pour charger le reste
             // le reste arrive en arrière-plan puis on redessine
             // on laisse d'abord le site respirer (affichage, photos) : le gros fichier arrive ~4 s plus tard
             // sauf si on arrive par le lien d'une sortie plus lointaine (?ev=…), absente du petit paquet : le reste tout de suite
@@ -286,7 +287,7 @@
   window.__wzEnsureData = ensure;
 
   function ensureThenRender() {
-    ensure().then(function (n) { if (n) rerender(); setLoading(); });
+    ensure().then(function (n) { if (n) rerender(); setLoading(); if (!waitingForCity()) window.__wzSortiesLa = true; });
   }
 
   function install() {
@@ -312,9 +313,10 @@
     });
     ensureThenRender();
   }
-  // tous les scripts de la page sont chargés à l'événement "load"
+  // déc. 2026 : dès que les scripts de la page ont tourné (« DOMContentLoaded »). Avant, on attendait « load », donc aussi toutes les images
+  // de l'accueil : les vraies sorties n'étaient demandées que 2 à 3 s après l'affichage sur un téléphone lent.
   if (document.readyState === "complete") setTimeout(install, 0);
-  else window.addEventListener("load", function () { setTimeout(install, 0); });
+  else document.addEventListener("DOMContentLoaded", function () { setTimeout(install, 0); });
   getIndex().then(partirEnAvance);
 })();
 
