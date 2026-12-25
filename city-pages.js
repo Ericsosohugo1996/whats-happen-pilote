@@ -416,9 +416,6 @@ async function main() {
   const naWrite = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
   const mainSlug = {}; for (const x of ents) if (x.kind === "ville") mainSlug[x.key] = x.slug;
   const naSlugOf = (k) => { if (mainSlug[k]) return mainSlug[k]; let s = slugify(cities[k]); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + k; if (usedSlugs.has(s)) return null; usedSlugs.add(s); return s; };
-  let NA = { urls: [], pages: {} };
-  try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords: readCityCoords(), shell, write: naWrite, SITE, OUT, today, km }); }
-  catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
   const slugByName = new Map(ents.map((x) => [nameKey(x.name), x.slug]));
   // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
   const coords = readCityCoords();
@@ -439,14 +436,9 @@ async function main() {
   try { PAGES = await sortiePages.build({ cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
   catch (e) { console.log("pages de sorties : non faites cette fois (les autres pages continuent) :", e.message); }
 
-  // 4. écriture des pages
-  const urls = [];
-  const write = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
-  let nMain = 0, nTheme = 0;
-  for (const E of ents) {
-    const { name, slug, key, ev } = E;
-    const cta = "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil";
-    // pages ciblées de cette ville
+  // pages ciblées d'une ville : [{ T, sub, from, to }], et ses lieux « à voir »
+  const themesDe = (E) => {
+    const { name, key, ev } = E;
     const tp = [];
     const pl = E.kind === "ville" ? readPlaces(key, name) : [];
     for (const T of THEMES) {
@@ -459,6 +451,29 @@ async function main() {
       if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : MIN_THEME)) continue;
       tp.push({ T, sub, from, to });
     }
+    return { tp, pl };
+  };
+  // pages « Nouvel An » : elles renvoient aussi vers le week-end, les rubriques et l'agenda, seulement si ces pages existent
+  const parVille = {}; for (const x of ents) if (x.kind === "ville") parVille[x.key] = x;
+  const liens = {}, liensDe = (k) => {
+    const E = parVille[k]; if (!E) return null; if (liens[k]) return liens[k];
+    const { tp } = themesDe(E), we = tp.find((t) => t.T.weekend);
+    return liens[k] = { slug: E.slug, name: E.name, weekend: we ? { n: we.sub.length, du: we.from, au: we.to } : null,
+      agenda: (PAGES.agenda || []).includes(SITE + "/" + OUT + "/agenda/" + E.slug + "/"),
+      themes: tp.filter((t) => ["concerts", "spectacles", "expos", "gratuit"].includes(t.T.slug)).map((t) => ({ slug: t.T.slug, label: t.T.label })) };
+  };
+  let NA = { urls: [], pages: {} };
+  try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords, shell, write: naWrite, SITE, OUT, today, km, liensDe }); }
+  catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
+
+  // 4. écriture des pages
+  const urls = [];
+  const write = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
+  let nMain = 0, nTheme = 0;
+  for (const E of ents) {
+    const { name, slug, key, ev } = E;
+    const cta = "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil";
+    const { tp, pl } = themesDe(E);
     if (E.kind === "ville" && NA.pages[key]) tp.unshift({ T: { slug: "nouvel-an", label: "Nouvel An", external: true } });   // page faite par nouvel-an-pages.js
     const chips = (cur) => {
       const li = ["<li><a" + (cur === "" ? " class=\"on\"" : "") + " href=\"/" + OUT + "/" + slug + "/\">Tout</a></li>"].concat(tp.map((t) => "<li><a" + (cur === t.T.slug ? " class=\"on\"" : "") + " href=\"/" + OUT + "/" + slug + "/" + t.T.slug + "/\">" + esc(t.T.label) + "</a></li>"));
