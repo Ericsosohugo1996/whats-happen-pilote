@@ -1,0 +1,75 @@
+// jours-marche.js — jour d'ouverture des marchés dans les pages Google (déc. 2026). Utilisé par city-pages.js.
+// Problème : beaucoup de marchés arrivent avec une période (01/01 → 31/12) et sans leur jour. Le robot leur donne alors la date du jour,
+// et la page affichait « Aujourd'hui vendredi » pour un marché dont le texte dit « tous les mardis ».
+// Règle (demande d'Eric, 25/12/2026) : ne jamais déduire un jour sans preuve suffisante.
+//   - PREUVE : le titre ou la description de l'organisateur dit « tous les mardis », « chaque mardi », « marché du mardi », « le mardi matin »,
+//     « du mardi au samedi »… Le marché n'est alors annoncé qu'aux jours écrits dans ce texte.
+//   - Texte qui se contredit ou qui dépend du mois, de la saison, d'une fermeture, d'un « premier samedi du mois »… : pas de preuve.
+//   - Pas de preuve : le marché reste, avec « jour à vérifier », après les sorties sûres du même jour.
+//   - La source donne un jour et son texte un autre : « jour à vérifier » aussi.
+//   - Marchés de Noël, périodes de moins de deux semaines, jours déjà donnés par la source : inchangés.
+//   - Le 1er janvier, le 1er mai et le 25 décembre : « jour férié : à vérifier ».
+// Les données des robots ne sont pas modifiées. Pour annuler : retirer les lignes « MARCHÉS » de city-pages.js.
+"use strict";
+const REC = require("./recurrence.js");
+const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’`]/g, "'");
+const J = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], N = "(?:" + J.join("|") + ")s?";
+const LISTE = N + "(?:(?: matins?)?(?:,| et| ou| &| et le| et les|, le|, les)? " + N + ")*", MOMENT = "(?: ?:)? (?:matins?|apres-midis?|soirs?|en matinee|de \\d|a partir de|des \\d)";
+const PREUVES = [
+  "(?:tous les|toutes les semaines,? les?|chaque|chaque semaine,? les?) " + LISTE,          // tous les mardis et vendredis, chaque samedi
+  "marches?(?: [a-z'-]+){0,3} (?:du|des|le|les) " + LISTE + "(?! (?:\\d|1er))",             // marché du samedi, marché de producteurs le mercredi
+  "(?:les?|du|:|-|\\.|\\()? ?" + LISTE + MOMENT,                                             // le vendredi matin, les samedis de 8h
+  "du " + N + " au " + N + "(?! \\d)"
+].map((s) => new RegExp("(?:^|[^a-z])(?:" + s + ")(?![a-z])"));
+// rythmes et exceptions qu'on ne sait pas lire à coup sûr
+const DOUTE = new RegExp([
+  "tous les jours", "chaque jour", "tlj", "7 ?j", "quotidien", "sept jours", "toute la semaine",
+  "(?:premiers?|1ers?|deuxiemes?|seconds?|2e(?:me)?s?|troisiemes?|3e(?:me)?s?|quatriemes?|4e(?:me)?s?|derniers?)(?: et [a-z0-9]+)? " + N, "du mois", "par mois", "mensuel", "bimensuel", "sur deux", "sur 2", "quinzaine", N + " (?:im)?pairs?",
+  "ferme(?:e|es|ture)? (?:les? )?" + N, "sauf (?:les? )?" + N, "excepte (?:les? )?" + N, "hors " + N,
+  "supplementaire", "vacances", "moins important", "petit marche le", "(?:commerces|magasins|boutiques) [^.]{0,40}" + N,
+  "(?:de|d'|en|a partir de|jusqu'a|fin|debut|mi-) ?(?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)", "estival", "\\bete\\b", "\\bhiver", "saison"
+].map((s) => "(?:^|[^a-z0-9])" + s + "(?![a-z])").join("|"));
+const NOEL = /noel|christmas|hiver|fetes|avent|lumiere|santons|creche/;
+
+// un marché ordinaire peut parler de l'hiver ou des fêtes dans sa description : on regarde son titre
+const estNoel = (e) => NOEL.test(fold(e.title)) || /(marches?|village|chalets?) (de |d')?noel/.test(fold(e.description));
+
+// jours prouvés par le texte, ou null
+function preuve(e) {
+  const t = fold(e.title) + " . " + fold(e.description).replace(/\s+/g, " ");
+  if (DOUTE.test(t) || !PREUVES.some((r) => r.test(t))) return null;
+  const s = new Set();
+  for (const m of t.matchAll(new RegExp("du (" + J.join("|") + ")s? au (" + J.join("|") + ")(?![a-z])", "g"))) for (let d = J.indexOf(m[1]), n = 0; n < 7; d = (d + 1) % 7, n++) { s.add(d); if (d === J.indexOf(m[2])) break; }
+  // tout jour cité compte, même en passant : au pire le marché reste affiché un jour de trop, jamais caché un jour où le texte le nomme
+  for (const m of t.matchAll(new RegExp("(?:^|[^a-z])(" + J.join("|") + ")(?=s?(?![a-z]))", "g"))) s.add(J.indexOf(m[1]));
+  return s.size && s.size < 7 ? [...s].sort() : null;
+}
+const jours = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
+const estMarche = (e) => e.category === "Marché" || /(^|[^a-z])marches?([^a-z]|$)/.test(fold(e.title));
+
+// « tel quel », « prouvé » (jours lus), « inconnu » (aucune preuve) — pour un marché sur une longue période sans jours donnés par la source
+function etat(e) {
+  if (!e || e.isPlace || !estMarche(e) || REC.jours(e) || (Array.isArray(e.periodes) && e.periodes.length > 1) || estNoel(e)) return "tel quel";
+  const a = e.dateDebut || e.date, b = e.dateFin || e.dateEnd;
+  if (!a || !b || jours(a, b) <= 13) return "tel quel";
+  return preuve(e) ? "prouvé" : e.category === "Marché" ? "inconnu" : "tel quel";
+}
+// 1er janvier, 1er mai, 25 décembre : beaucoup de marchés sont déplacés ou supprimés, et leur texte ne le dit pas toujours
+const FERIE = /-(01-01|05-01|12-25)$/;
+// mention à écrire à côté de la sortie, vide si la date est sûre
+const mention = (e) => (e.__jourInconnu ? "jour à vérifier" : e.category === "Marché" && FERIE.test(e.date || "") && !estNoel(e) && REC.hasRecurrence(e) ? "jour férié : à vérifier" : "");
+// liste d'une ville : marchés prouvés remis à leur prochain vrai jour (retirés s'il n'y en a plus avant la fin), les autres signalés
+function corriger(liste, today) {
+  const out = [];
+  for (const e of liste) {
+    const x = etat(e);
+    if (x === "tel quel") {
+      const v = (y) => { const p = y.category === "Marché" && !estNoel(y) ? preuve(y) : null; return p && !p.includes(REC.dow(y.date)) ? Object.assign({}, y, { __jourInconnu: true }) : y; };   // la source donne un jour, son texte en donne un autre : on ne tranche pas
+      // jours donnés par la source mais date d'un autre jour : prochain vrai jour
+      if (e && estMarche(e) && REC.jours(e) && e.date >= today && !REC.isOpenOn(e, e.date)) { const d = REC.nextOpening(e, e.date); if (d) out.push(v(Object.assign({}, e, { date: d }))); } else out.push(e && e.date ? v(e) : e);
+    } else if (x === "inconnu") out.push(Object.assign({}, e, { __jourInconnu: true }));
+    else { const c = Object.assign({}, e, { jours: preuve(e) }), d = REC.nextOpening(c, e.date > today ? e.date : today); if (d) out.push(Object.assign(c, { date: d })); }
+  }
+  return out;
+}
+module.exports = { preuve, etat, corriger, mention };
