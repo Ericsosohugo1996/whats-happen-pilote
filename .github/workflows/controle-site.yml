@@ -2,7 +2,12 @@ name: Contrôle du site
 
 # Chaque matin, après la mise à jour des données et des pages : ouvre whazup.fr comme un visiteur sur téléphone (voir controle-site.js).
 # Un problème = une issue GitHub (donc un e-mail), fermée toute seule quand tout remarche.
+# Lancé vers 10 h par la fin de « Alerte robots en retard », que le planificateur Cloudflare démarre à l'heure ; l'horaire GitHub ci-dessous,
+# souvent en retard de plusieurs heures, reste en secours.
 on:
+  workflow_run:
+    workflows: ["Alerte robots en retard"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -21,6 +26,8 @@ concurrency:
 
 jobs:
   controle:
+    # seulement après un passage lancé par le planificateur, pas après l'horaire de secours de l'alerte
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -34,5 +41,5 @@ jobs:
       - name: Ouvrir le site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          DRY_RUN: ${{ github.event_name != 'workflow_dispatch' && 'false' || inputs.dry_run }}
         run: node controle-site.js
