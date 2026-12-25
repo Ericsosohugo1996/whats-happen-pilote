@@ -1,7 +1,7 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
- "date": "2026-12-24",
- "genere": "2026-12-24T12:30:41.651Z",
+ "date": "2026-12-25",
+ "genere": "2026-12-25T12:16:07.288Z",
  "ok": false,
  "total": {
   "lieux": 14481,
