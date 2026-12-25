@@ -286,8 +286,16 @@
   }
   window.__wzEnsureData = ensure;
 
+  // un seul dessin pour toutes les demandes arrivées ensemble. Avant, chaque dessin fait pendant un téléchargement en réclamait un autre
+  // à l'arrivée : à Paris, une dizaine de dessins de suite, soit un écran bloqué près de 3 s sur un téléphone lent.
+  var dessinPrevu = false;
+  function rerenderUneFois() {
+    if (dessinPrevu) return;
+    dessinPrevu = true;
+    setTimeout(function () { dessinPrevu = false; rerender(); }, 0);
+  }
   function ensureThenRender() {
-    ensure().then(function (n) { if (n) rerender(); setLoading(); if (!waitingForCity()) window.__wzSortiesLa = true; });
+    ensure().then(function (n) { if (n) rerenderUneFois(); setLoading(); if (!waitingForCity()) window.__wzSortiesLa = true; });
   }
 
   function install() {
