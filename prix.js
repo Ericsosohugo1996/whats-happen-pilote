@@ -81,12 +81,17 @@ function prixDuTexte(ev) {
 }
 
 const HEURE = "(?:\\d{1,2} ?(?:h|:)|minuit|midnight|\\d{1,2} ?(?:am|pm))";
-const GRATUIT_AVANT = new RegExp("\\b(?:gratuite?s?|free(?: pass| entry| entrance)?|offerte?|entree libre)\\b[^.!?;]{0,25}\\b(?:avant|before|until|till|jusqu'a|jusqu'au)\\b ?(?:l')?" + HEURE + "|\\bpayante? (?:a partir de|apres|des)\\b|\\bpuis \\d+ ?(?:€|euros?)");
+const GRATUIT_AVANT = new RegExp("\\b(?:gratuite?s?|free(?: pass| entry| entrance)?|offerte?|entree libre)\\b[^.!?;]{0,25}\\b(?:avant|avt|before|until|till|jusqu'a|jusqu'au)\\b ?(?:l')?" + HEURE + "|\\bpayante? (?:a partir de|apres|des)\\b|\\bpuis \\d+ ?(?:€|euros?)");
 const MONTANT_AVANT = new RegExp("\\d+ ?(?:€|euros?) ?(?:avant|before|apres|after)\\b");
+const REPAS = /\b(menus?|diners?|dejeuners?|brunchs?|repas|buffets?|banquets?)\b/;
 function fauxGratuit(ev) {
   if (!/^gratuit$/i.test(String(ev.price || "").trim())) return "";
   const t = fold(ev.title + " . " + (ev.description || ""));
   if (GRATUIT_AVANT.test(t)) return "Gratuit sous conditions";
+  // « Menu de la St Sylvestre, 80 €/personne » : c'est le repas qu'on vient prendre, il n'est pas gratuit
+  const repas = montants(t).filter((x) => x.v >= 5 && /^\s*(?:\/|par|la|)\s*(?:pers\b|personnes?\b|adultes?\b|convives?\b)/.test(t.slice(x.fin, x.fin + 20)));
+  if (repas.length && REPAS.test(fold(ev.title))) return "Dès " + euros(Math.min(...repas.map((x) => x.v)));
+  if (repas.length && REPAS.test(t)) return "Gratuit sous conditions";
   if (/friperie/.test(t)) return ""; // les montants sont ceux des vêtements
   if (MONTANT_AVANT.test(t) || montantsEntree(t).some((x) => x.v > 0)) return MOT_GRATUIT.test(t) ? "Gratuit sous conditions" : "Prix : voir la description";
   return "";

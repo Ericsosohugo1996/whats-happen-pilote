@@ -362,6 +362,7 @@ for (const { kind, file } of SOURCES) {
     let txt = 0;
     for (const ev of items) {
       const t = cleanTitle(ev.title), d = cleanDescription(ev.description);
+      if (typeof ev.place === "string" && /<[a-z/]/i.test(ev.place)) ev.place = cleanTitle(ev.place);
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }

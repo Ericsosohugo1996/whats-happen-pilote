@@ -871,7 +871,7 @@ overlay.innerHTML =
         return '<button type="button" class="arrival-tonight-card" data-id="' + ev.id + '" style="flex:0 0 150px; border:none; text-align:left; border-radius:14px; overflow:hidden; background:#1A2340; border:0.5px solid rgba(255,255,255,0.08); cursor:pointer; padding:0;">' +
           (photo ? '<div style="height:78px; background-image:url(\'' + photo + '\'); background-size:cover; background-position:center;"></div>' : '<div style="height:78px; background:linear-gradient(135deg,#2F4E5E,#1F2E45);"></div>') +
           '<div style="padding:9px 10px;">' +
-            '<div style="color:#fff; font-size:11.5px; font-weight:700; line-height:1.25;">' + ev.title + '</div>' +
+            '<div style="color:#fff; font-size:11.5px; font-weight:700; line-height:1.25;">' + texteSur(ev.title) + '</div>' +
             '<div style="color:#8891B5; font-size:9.5px; margin-top:3px;">' + (ev.time ? ev.time + " · " : "") + distLabel + '</div>' +
           '</div>' +
         '</button>';
