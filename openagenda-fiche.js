@@ -5,12 +5,9 @@
 //  - lien : seulement une billetterie connue (même liste que « Réserver » dans nouveau/ameliorations.js).
 // Aucune demande de plus à OpenAgenda. Pour annuler : retirer les lignes « openagenda-fiche.js » des deux robots openagenda-*.js.
 "use strict";
-const { prixDuTexte, sansPrix } = require("./prix.js");
+const { prixDuTexte, sansPrix, enVente } = require("./prix.js");
 const BILLETTERIE = /(^|\.)(ticketmaster\.fr|shotgun\.live|fnacspectacles\.com|francebillet\.com|billetweb\.fr|helloasso\.com|weezevent\.com|digitick\.com|eventbrite\.(fr|com)|dice\.fm|seetickets\.com|yurplan\.com|billetreduc\.com)$/;
-// billetteries où l'on achète sa place : un « gratuit » lu dans le texte parle sans doute d'autre chose (les moins de 3 ans, un atelier…)
-const PAYANTE = /(^|\.)(ticketmaster\.fr|fnacspectacles\.com|francebillet\.com|digitick\.com|seetickets\.com|billetreduc\.com)$/;
-const enVente = (u) => { try { const x = new URL(u); return PAYANTE.test(x.hostname) || /^\/(fr\/)?fnac-spectacles\//.test(x.pathname); } catch (e) { return false; } };
-const MAX_TEXTE = 2000, MAX_MONTANTS = 6, MIN_EUROS = 3, MAX_EUROS = 150;
+const MAX_TEXTE = 2000, MAX_MONTANTS = 6, MIN_EUROS = 3, MIN_VENTE = 5 /* billetterie payante : moins de 5 €, ou « gratuit », parle d'autre chose (parking, vestiaire, enfants) */, MAX_EUROS = 150;
 
 const nu = (h) => String(h || "").replace(/<(br|\/p|\/li|\/h\d|\/div|\/td)\b[^>]*>/gi, " . ").replace(/<[^>]+>/g, " ")
   .replace(/&nbsp;/g, " ").replace(/&euro;/g, "€").replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;/g, "'").replace(/[*_#]{1,3}/g, " ").replace(/\n+/g, " . ").replace(/\s+/g, " ").trim();
@@ -43,7 +40,7 @@ function lienBilletterie(reg) {
 // o : la fiche préparée par le robot ; texte et inscription : ce qu'OpenAgenda a envoyé
 function completer(o, texte, inscription) {
   const b = lienBilletterie(inscription);
-  if (sansPrix(o.price)) { const p = prixTexteComplet(o.title, texte); if (p && !(/^gratuit/i.test(p) && (enVente(b) || enVente(o.link)))) { o.price = p; o.priceSource = "texte complet OpenAgenda"; } }
+  if (sansPrix(o.price)) { const p = prixTexteComplet(o.title, texte), v = parseFloat((/\d+(?:,\d+)?/.exec(p) || ["0"])[0].replace(",", ".")); if (p && !(v < MIN_VENTE && (enVente(b) || enVente(o.link)))) { o.price = p; o.priceSource = "texte complet OpenAgenda"; } }
   if (b && b !== o.link) o.billetterie = b;
   return o;
 }
