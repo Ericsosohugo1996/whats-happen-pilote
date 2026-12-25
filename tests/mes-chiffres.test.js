@@ -57,6 +57,6 @@ const assert = require("assert"), fs = require("fs"), path = require("path"), { 
   assert(/champ inconnu/.test(p.visites.erreur)); assert.equal(p.inscrits.vrais, 3);
   // autre site : pas d'autorisation ; autre méthode : refus
   assert.equal((await va("", { headers: { Origin: "https://pirate.fr" }, method: "OPTIONS" }))[2].get("Access-Control-Allow-Origin"), null);
-  assert.equal((await va("", { method: "POST" }))[0], 405);
+  assert.equal((await va("", { method: "PUT" }))[0], 405); assert.equal((await va("", { method: "POST", body: "{}" }))[0], 503, "sans base branchée");
   Date.now = vrai; console.log("mes-chiffres : OK (" + Object.keys(faux).length + " refus vérifiés)");
 })().catch((e) => { console.error(e); process.exit(1); });

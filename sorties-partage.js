@@ -17,4 +17,6 @@
     if (navigator.share && tactile) { navigator.share({ title: "Whazup", text: t, url: u }).catch(function () {}); return; }
     copy(t + "\n" + u).then(function () { done(b, "Lien copié ✓"); }, function () { window.prompt("Copie ce lien :", u); });
   });
+  // combien de visiteurs reviennent, sans savoir qui (retours.js), une fois la page chargée
+  window.addEventListener("load", function () { var s = document.createElement("script"); s.src = "/retours.js"; document.head.appendChild(s); });
 })();

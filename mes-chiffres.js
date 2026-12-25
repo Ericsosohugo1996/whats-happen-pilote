@@ -1,6 +1,6 @@
 // ---- « Mes chiffres » : visites et inscrits, pour l'administrateur seulement (bouton sous « Mes validations ») ----
 // Le site n'a aucune clé : il envoie le jeton de connexion au programme Cloudflare (mes-chiffres-worker.js), qui vérifie et répond.
-// Aucun cookie, aucune mesure en plus. POUR ANNULER : retirer sa ligne dans index.html.
+// Cet écran n'ajoute aucune mesure : les visiteurs qui reviennent sont comptés par retours.js. POUR ANNULER : retirer sa ligne dans index.html.
 (function () {
   "use strict";
   var ADRESSE = "https://whazup-chiffres.ericbrunebarbe.workers.dev/";
@@ -12,6 +12,20 @@
   function tuile(n, t) { return '<div class="mc-t"><b>' + nb(n) + "</b><span>" + t + "</span></div>"; }
   function liste(titre, l) { return l && l.length ? "<h3>" + titre + "</h3><ul>" + l.map(function (x) { return "<li><span>" + esc(x[0]) + "</span><b>" + nb(x[1]) + "</b></li>"; }).join("") + "</ul>" : ""; }
   function panne(t, m) { return '<p class="mc-e">' + t + " : pas disponible. " + esc(m) + "</p>"; }
+
+  // les visiteurs qui reviennent (retours.js) : rien tant que la base n'est pas branchée dans Cloudflare
+  function revenus(r) {
+    if (!r) return "";
+    var h = "<h2>Visiteurs qui reviennent</h2>"; if (r.erreur) return h + panne("Retours", r.erreur);
+    if (!r.debut) return h + "<p>Le compteur est prêt, il attend son premier visiteur.</p>";
+    function pc(x) { return x.part == null ? "pas encore" : "environ " + x.part + " %"; }
+    function quand(n) { return new Date(Date.parse(r.debut + "T12:00:00Z") + n * 864e5).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); }
+    function ligne(t, x) { return "<li><span>" + t + "</span><b>" + pc(x) + "</b></li>"; }
+    h += "<h3>Revenus sous 7 jours</h3><ul>" + ligne("Tous les visiteurs", r.tous.sous7) + ligne("Arrivés par une page Nouvel An", r.nouvelAn.sous7) + ligne("Arrivés ailleurs", r.autres.sous7) + "</ul>" +
+      "<h3>Revenus sous 30 jours</h3><ul>" + ligne("Tous les visiteurs", r.tous.sous30) + ligne("Arrivés par une page Nouvel An", r.nouvelAn.sous30) + ligne("Arrivés ailleurs", r.autres.sous30) + "</ul>";
+    return h + "<p>" + (r.tous.sous7.part == null ? "Premiers résultats à partir du " + quand(14) + " (7 jours) et du " + quand(37) + " (30 jours), s’il y a au moins 50 nouveaux visiteurs. " : "Calculé sur environ " + nb(r.tous.sous7.nouveaux) + " nouveaux visiteurs. ") +
+      "Compté par appareil et par navigateur. Un iPhone peut oublier un visiteur après 7 jours sans passage : le vrai chiffre est sans doute un peu plus haut.</p>";
+  }
 
   function corps(d) {
     var v = d.visites || {}, i = d.inscrits || {}, h = "<h2>Visites</h2>";
@@ -27,7 +41,7 @@
     else h += '<div class="mc-g">' + tuile(i.vrais, i.vrais > 1 ? "personnes inscrites" : "personne inscrite") + tuile(i.ceMois, "ce mois-ci") + "</div>" +
       liste("Nouveaux inscrits par mois", i.mois.map(function (x) { var m = x[0].split("-"); return [MOIS[m[1] - 1] + " " + m[0], x[1]]; })) +
       "<p>Non comptés : " + nb(i.anonymes) + " visiteurs anonymes et " + nb(i.essais) + " comptes d’essai." + (i.partiel ? " Attention : liste trop longue, total incomplet." : "") + "</p>";
-    return h + '<p>Relevé à ' + new Date(d.le).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Les visites sont une estimation de Cloudflare.</p>";
+    return h + revenus(d.retours) + '<p>Relevé à ' + new Date(d.le).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Les visites sont une estimation de Cloudflare.</p>";
   }
 
   var fen, tour = 0;
