@@ -5,10 +5,22 @@
 (function () {
   "use strict";
   var version = 0;
+  // petit paquet de Paris rangé en colonnes par colonnes.js (un quart de moins à télécharger) : on refait la liste ordinaire
+  function lireColonnes(d) {
+    if (!d || Array.isArray(d) || !d.c || !(d.n > 0)) return d;
+    var liste = [];
+    for (var i = 0; i < d.n; i++) liste.push({});
+    Object.keys(d.c).forEach(function (k) {
+      var x = d.c[k], plein = Array.isArray(x), v = plein ? x : x.v;
+      for (var j = 0; j < v.length; j++) liste[plein ? j : x.i[j]][k] = v[j];
+    });
+    return liste;
+  }
   // photo-verifiee.js ajoute des lieux et des photos quand ces fichiers arrivent : la liste gardée n'est alors plus bonne
   var avant = window.fetch;
   if (avant) window.fetch = function (input) {
     var p = avant.apply(this, arguments), u = typeof input === "string" ? input : (input && input.url) || "";
+    if (/\.soon\.json(\?|$)/.test(u)) return p.then(function (r) { var j = r.json.bind(r); r.json = function () { return j().then(lireColonnes); }; return r; });
     if (!/\/(lieux-essentiels|photos-verifiees|photos-controlees)\/|\/type-photos\.json/.test(u)) return p;
     function change() { version++; setTimeout(function () { version++; }, 0); }
     p.then(function (r) { if (!r.ok) return change(); var j = r.json.bind(r); r.json = function () { var q = j(); q.then(change, change); return q; }; }, change);

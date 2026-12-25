@@ -8,6 +8,7 @@ const { nameMatches } = require("./photo-match.js");
 const { pickFor } = require("./type-photos.js");
 const { tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
+const COLONNES = require("./colonnes.js"); // petit paquet de Paris rangé en colonnes
 const REC = require("./recurrence.js"); // lot 2C : prochain jour d'ouverture des marchés, expos, événements de plusieurs jours
 
 // les lieux passent AVANT les événements : on réutilise leurs photos pour les spectacles et concerts sans affiche
@@ -633,7 +634,7 @@ for (const { kind, file } of SOURCES) {
       if (list.length > 400) {
         const lim = new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10);
         const soon = list.filter((e) => !e.date || e.date <= lim).map((e) => { const c = Object.assign({}, e); delete c.description; return c; });
-        const sj = JSON.stringify(soon);
+        const sj = JSON.stringify(soon.length > 1000 ? COLONNES.ecrire(soon) : soon);   // Paris : rangé en colonnes, un quart de moins à télécharger (colonnes.js)
         if (!fs.existsSync(sp) || fs.readFileSync(sp, "utf8") !== sj) fs.writeFileSync(sp, sj);
         index.soon[city] = soon.length;
       } else if (fs.existsSync(sp)) fs.unlinkSync(sp);
