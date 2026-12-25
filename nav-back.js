@@ -47,7 +47,7 @@
     for (var f = 1, nf = window.__nvFiche ? window.__nvFiche.combien() : 0; f <= nf; f++) now.push("fiche:" + f);   // fiches ouvertes l'une après l'autre (nouveau/fiche.js)
     MODALS.forEach(function (id) { var el = document.getElementById(id); if (el && shown(el)) now.push(id); });
     OVERLAYS.forEach(function (id) { var el = document.getElementById(id); if (el && el.isConnected) now.push(id); });
-    PANNEAUX.forEach(function (id) { var el = document.getElementById(id); if (el) { watch(el); if (shown(el) || (window.__nvFiche && window.__nvFiche.dessous() === el)) now.push(id); } });   // une liste gardée sous la fiche compte encore
+    PANNEAUX.forEach(function (id) { var el = document.getElementById(id); if (el) { watch(el); if (shown(el) || (window.__nvFiche && window.__nvFiche.dessous && window.__nvFiche.dessous() === el)) now.push(id); } });   // une liste gardée sous la fiche compte encore
     if (document.getElementById("wz-sheet")) now.push("wz-sheet");
     if (document.getElementById("wz-sur")) now.push("wz-sur");   // « Surprends-moi » (nouveau/surprise.js) : le retour quittait le site
     [].slice.call(document.querySelectorAll('[role="dialog"]')).forEach(function (el, i) {

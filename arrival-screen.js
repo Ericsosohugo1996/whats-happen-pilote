@@ -741,7 +741,7 @@ function __newFindsShow() {
 
   overlay.querySelectorAll(".explore-pick").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (window.__nvFiche) return window.__nvFiche.depuisPanneau(overlay, btn.dataset.id);   // « Retour » ramène à cette liste
+      if (window.__nvFiche && window.__nvFiche.depuisPanneau) return window.__nvFiche.depuisPanneau(overlay, btn.dataset.id);   // « Retour » ramène à cette liste
       overlay.remove();
       openDetail(btn.dataset.id);
     });
