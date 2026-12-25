@@ -8,8 +8,9 @@
 // puis dans dedupe.js (même sortie annoncée par deux robots). Ces deux fichiers sont LUS tels quels, jamais modifiés.
 // Les données des robots (data/events/*.json) sont seulement lues.
 // Pages écrites : sorties/<ville>/nouvel-an/ (une par ville ayant au moins 1 soirée le 31) et sorties/nouvel-an/ (index).
-// Saison : du 15 novembre au 31 décembre. Ensuite les pages des villes disparaissent toutes seules (le dossier sorties/ est
-// refait chaque jour) ; la page d'index reste, avec un court texte d'attente, pour que le lien de l'accueil ne mène pas à une erreur.
+// Saison : du 15 novembre au 31 décembre. Le reste de l'année, chaque ville garde son adresse avec une page d'attente (attente()) :
+// ce que l'on sait du prochain 31 décembre, la liste datée du dernier, puis le week-end, les rubriques et l'agenda de la ville.
+// Mémoire : sorties/nouvel-an.json, { ville: { y, n, l: [[titre, lieu, repas]] } }, écrite chaque jour de la saison, relue avant que sorties/ soit refait.
 // Pour tout retirer : enlever l'appel à nouvel-an-pages.js dans city-pages.js et supprimer ce fichier.
 "use strict";
 const fs = require("fs");
@@ -156,13 +157,16 @@ const CARD_CSS = "<style>.ny-list{align-items:stretch}.ny-card{position:relative
   ".ny-sh{position:relative;z-index:1;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.ny-sh.big{min-height:54px;font-size:16px;padding:0 22px;border-radius:15px;margin:10px 0 6px 9px}.ny-sh:focus-visible{outline:3px solid #5B5CF0;outline-offset:2px}@media(max-width:480px){.ny-sh.big{margin-left:0;width:100%}.cta.ny-w{display:flex;justify-content:center}}</style>\n";
 const shareAll = (can, ou) => "<button type=\"button\" class=\"ny-sh big\" data-u=\"" + esc(can) + "\" data-t=\"" + esc("Les soirées du 31 décembre " + ou) + "\">Envoyer la liste à mes amis</button>\n";
 
+// lieu affiché, avec la commune si ce n'est pas la ville elle-même
+function lieuDe(e, name) {
+  const town = townOf(e), pl = placeOf(e);
+  return town && !sameTown(town, name) && !fold(pl).includes(fold(town)) ? (pl ? pl + " (" + town + ")" : town) : pl;
+}
 function listHtml(list, n, name, key) {
   let html = "<ul class=\"ny-list\">\n";
   for (const e of list) {
     const when = e.date === n.d1 ? "nuit du 31 au 1er, " + e.time.replace(":", "h") : e.time ? e.time.replace(":", "h") : "horaire : voir avec l'organisateur";
-    const town = townOf(e), pl = placeOf(e);
-    const where = town && !sameTown(town, name) && !fold(pl).includes(fold(town)) ? (pl ? pl + " (" + town + ")" : town) : pl;
-    const meta = [when, where, priceOf(e)].filter(Boolean).join(" · ");
+    const meta = [when, lieuDe(e, name), priceOf(e)].filter(Boolean).join(" · ");
     html += cardHtml(e, meta, key);
   }
   return html + "</ul>\n";
@@ -207,7 +211,7 @@ function autourHtml(l, n, name) {
 // Après le 31, ou avant : le week-end, les rubriques et l'agenda de la ville. l : { slug, name, weekend, themes, agenda } (city-pages.js), seulement des pages qui existent.
 // Ville sans page « ce week-end » : celle de la ville la plus proche (40 km au plus), avec la distance.
 const VOISINE = 40;
-function autrement(C, { coords, km, liensDe, OUT }) {
+function autrement(C, { coords, km, liensDe, OUT, attente }) {
   const lien = (href, t) => "<li><a href=\"/" + OUT + "/" + href + "/\">" + esc(t) + "</a></li>";
 const jour = (iso) => longDate(iso).replace(/ \d{4}$/, ""), mois = (iso) => jour(iso).split(" ").pop();
   // « du vendredi 25 au dimanche 27 décembre »
@@ -223,13 +227,44 @@ const jour = (iso) => longDate(iso).replace(/ \d{4}$/, ""), mois = (iso) => jour
   if (l) {
     li.push(lien(l.slug, "Toutes les sorties " + prep(C.name)));
     for (const t of l.themes) li.push(lien(l.slug + "/" + t.slug, t.label));
-    if (l.agenda) li.push(lien("agenda/" + l.slug, "L’agenda de janvier et après"));
+    if (l.agenda) li.push(lien("agenda/" + l.slug, attente ? "L’agenda des prochains mois" : "L’agenda de janvier et après"));
   }
   if (!li.length) return { haut: "", bas: "" };
   return {
     haut: w ? "<p class=\"lead\"><a href=\"/" + OUT + "/" + slug + "/ce-week-end/\">Et ce week-end ? " + w.n + " sorties " + esc(prep(ou)) + (loin ? ", à environ " + loin + " km" : "") + "</a> <small>(" + esc(span(w)) + ")</small></p>\n" : "",
-    bas: "<h2>Avant et après le réveillon " + esc(prep(C.name)) + "</h2>\n<ul class=\"cities\">\n" + li.join("\n") + "\n</ul>\n"
+    bas: "<h2>" + (attente ? "En ce moment " : "Avant et après le réveillon ") + esc(prep(C.name)) + "</h2>\n<ul class=\"cities\">\n" + li.join("\n") + "\n</ul>\n"
   };
+}
+
+// ----- Hors saison : page d'attente de chaque ville, à la même adresse -----
+const MEMOIRE = "nouvel-an.json", MAX_MEMOIRE = 20;
+const MIN_GOOGLE = 5;   // moins de 5 soirées la dernière fois : page gardée pour les visiteurs, mais pas proposée à Google (trop peu de contenu)
+const PAS_GOOGLE = (html) => html.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex,follow\">");
+function lireMemoire(dossier) { try { return JSON.parse(fs.readFileSync(path.join(dossier, MEMOIRE), "utf8")) || {}; } catch (e) { return {}; } }
+function ecrireMemoire(dossier, m) {
+  if (Object.keys(m).length) fs.writeFileSync(path.join(dossier, MEMOIRE), "{\n" + Object.keys(m).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(m[k])).join(",\n") + "\n}\n");
+}
+const souvenir = (C, n) => ({ y: n.y, n: C.it.length, l: C.it.slice(0, MAX_MEMOIRE).map((e) => [String(e.title).slice(0, 120), lieuDe(e, C.name), kindOf(e) === "repas" ? 1 : 0]) });
+
+// C : { key, name, slug } ; m : souvenir de cette ville. Ni prix, ni horaire, ni lien vers les soirées passées : ils ne valent plus.
+function attente(C, m, n, { hasMain, coords, km, liensDe, OUT, canonical }) {
+  const ou = prep(C.name), nuit = longDate(n.d31), saison = n.d31.slice(0, 4) + "-11-15";
+  const A = liensDe ? autrement(C, { coords, km, liensDe, OUT, attente: true }) : { haut: "", bas: "" };
+  const ouverte = n.today < saison;
+  const nb = m.n > 1 ? m.n + " soirées" : "1 soirée";
+  const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/nouvel-an/\">Nouvel An</a> › " +
+    (hasMain(C.key) ? "<a href=\"/" + OUT + "/" + C.slug + "/\">" + esc(C.name) + "</a>" : esc(C.name)) + "</p>\n" +
+    "<h1>Nouvel An " + (n.y + 1) + " " + esc(ou) + " : les soirées du 31 décembre</h1>\n" +
+    "<p class=\"lead\">" + (ouverte ? "Le programme du " + nuit + " sera publié sur cette page à partir de mi-novembre, dès que les organisateurs l’annoncent."
+      : "Aucune soirée annoncée " + esc(ou) + " pour le " + nuit + ", à notre connaissance. Cette page est mise à jour chaque jour.") + "</p>\n" + A.haut +
+    "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(C.key) + "&amp;page=accueil\">Voir les sorties du moment</a>\n" +
+    "<h2>Le 31 décembre " + m.y + ", pour mémoire</h2>\n<p class=\"lead\">" + nb + (m.n > 1 ? " figuraient dans notre liste. Elles sont passées" : " figurait dans notre liste. Elle est passée") + " : rien ne dit qu’on les retrouvera au prochain réveillon.</p>\n" +
+    "<ul class=\"ny-avant\">\n" + m.l.map(([t, l, r]) => "<li><b>" + esc(t) + "</b><small>" + esc([r ? "Réveillon ou dîner" : "", l].filter(Boolean).join(" · ")) + "</small></li>").join("\n") + "\n</ul>\n" +
+    (m.n > m.l.length ? "<p class=\"lead\"><small>Et " + (m.n - m.l.length) + " autre" + (m.n - m.l.length > 1 ? "s" : "") + ".</small></p>\n" : "") +
+    A.bas + "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Le Nouvel An dans toutes les villes</a></p>\n";
+  return { canonical, body, title: "Nouvel An " + (n.y + 1) + " " + ou + " : les soirées du 31 décembre | Whazup",
+    desc: (ouverte ? "Le programme du 31 décembre " + n.y + " " + ou + " sera publié ici à partir de mi-novembre." : "Les soirées du 31 décembre " + n.y + " " + ou + ", dès qu’elles sont annoncées.") +
+      " En attendant : " + (m.n > 1 ? "les soirées" : "la soirée") + " du 31 décembre " + m.y + " et les sorties du moment." };
 }
 
 // statut de l'événement pour Google : « annulé » ou « reporté » seulement si le titre le dit, sinon « prévu »
@@ -267,19 +302,35 @@ const withSize = (html, img) => (img ? html.replace(/(<meta property="og:image" 
 //   cities : { clé: nom } (CITIES de app.js) ; slugOf(clé) : adresse de la ville (ou null) ; hasMain(clé) : la ville a-t-elle une page « Sorties » ;
 //   coords : { clé: [lat, lng] } ; shell, write, SITE, OUT, today : outils de city-pages.js.
 // Rend { urls, pages: { clé: nombre } }.
-function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today, km, liensDe }) {
-  const n = nights(today), urls = [], pages = {};
+function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today, km, liensDe, memoire }) {
+  const n = Object.assign(nights(today), { today }), mem = Object.assign({}, memoire), urls = [], pages = {};
   const idxCan = SITE + "/" + OUT + "/nouvel-an/";
+  // villes sans soirée à montrer, mais dont la page Nouvel An existe déjà : page d'attente
+  const attendre = () => {
+    const l = [];
+    for (const key of Object.keys(mem)) {
+      const slug = !pages[key] && cities[key] && Array.isArray(mem[key].l) && mem[key].l.length ? slugOf(key) : null; if (!slug) continue;
+      const C = { key, name: cities[key], slug }, canonical = SITE + "/" + OUT + "/" + slug + "/nouvel-an/", google = mem[key].n >= MIN_GOOGLE;
+      const html = shell(attente(C, mem[key], n, { hasMain, coords, km, liensDe, OUT, canonical }));
+      write(slug + "/nouvel-an", google ? html : PAS_GOOGLE(html));
+      if (google) urls.push({ u: canonical, p: "0.4" });
+      l.push(C);
+    }
+    return l.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  };
   if (!season(today)) {
-    write("nouvel-an", shell({
+    const l = attendre(), page = shell({
       title: "Nouvel An : les soirées du 31 décembre, ville par ville | Whazup",
       desc: "Les soirées du 31 décembre ville par ville, à partir de mi-novembre.",
       canonical: idxCan,
       body: "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › Nouvel An</p>\n<h1>Nouvel An : les soirées du 31 décembre</h1>\n" +
         "<p class=\"lead\">Les soirées du prochain 31 décembre seront listées ici ville par ville à partir de mi-novembre, dès que les organisateurs les annoncent.</p>\n" +
-        "<a class=\"cta\" href=\"/" + OUT + "/\">Voir les sorties par ville</a>\n"
-    }).replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex\">"));   // page d'attente : pas dans Google
-    console.log("nouvel-an : hors saison, page d'attente seulement");
+        "<a class=\"cta\" href=\"/" + OUT + "/\">Voir les sorties par ville</a>\n" +
+        (l.length ? "<h2>Ville par ville</h2>\n<ul class=\"cities\">\n" + l.map((x) => "<li><a href=\"/" + OUT + "/" + x.slug + "/nouvel-an/\">" + esc(x.name) + "</a></li>").join("\n") + "\n</ul>\n" : "")
+    });
+    write("nouvel-an", l.length ? page : PAS_GOOGLE(page));   // sans aucune ville à montrer : pas dans Google
+    if (l.length) urls.unshift({ u: idxCan, p: "0.5" });
+    console.log("nouvel-an : hors saison, pages d'attente :", l.length, "· proposées à Google :", urls.length);
     return { urls, pages };
   }
   const filters = browserFilters(), seed = readSeed();
@@ -290,6 +341,8 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
     if (slug) { per[key] = { key, name: cities[key], slug, it }; pages[key] = it.length; }
   }
   const all = Object.values(per);
+  for (const C of all) mem[C.key] = souvenir(C, n);
+  ecrireMemoire(OUT, mem);
   const updated = longDate(today).replace(/^\S+ /, "");   // « 17 décembre 2026 »
   const nightLong = longDate(n.d31);                       // « jeudi 31 décembre 2026 »
   for (const C of all) {
@@ -338,6 +391,7 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
     }), img));
     urls.push({ u: can, p: "0.7" });
   }
+  attendre();
   // page d'index
   const byAlpha = all.slice().sort((a, b) => a.name.localeCompare(b.name, "fr"));
   const byCount = byAlpha.slice().sort((a, b) => b.it.length - a.it.length).slice(0, 10);
@@ -360,4 +414,4 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
   return { urls, pages };
 }
 
-module.exports = { build, autourDe, autrement, isNY, itemsFor, nights, season, browserFilters, readSeed };
+module.exports = { build, lireMemoire, ecrireMemoire, autourDe, autrement, isNY, itemsFor, nights, season, browserFilters, readSeed };
