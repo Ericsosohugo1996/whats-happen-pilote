@@ -1,0 +1,71 @@
+// visiteurs qui reviennent : ce que le téléphone garde et envoie (retours.js), ce que le programme additionne (mes-chiffres-worker.js)
+const assert = require("assert"), fs = require("fs"), path = require("path"), vm = require("vm"), { DatabaseSync } = require("node:sqlite");
+const lire = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8"), code = lire("retours.js"), JOUR = 864e5;
+const attendre = () => new Promise((r) => setImmediate(r));
+
+// une visite : le jour voulu, la mémoire du téléphone, la réponse du programme
+async function visite(mem, jour, o = {}) {
+  const envois = [], T = Date.parse(jour + "T" + (o.heure || "12:00:00"));
+  class D extends Date { constructor(...a) { super(...(a.length ? a : [T])); } }
+  const window = {}, bloque = () => { throw new Error("stockage refusé"); };
+  const localStorage = o.prive ? { getItem: bloque, setItem: bloque, removeItem: bloque } : { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+  vm.runInNewContext(code, { window, localStorage, Date: D, navigator: { userAgent: "iPhone Safari", ...o.nav }, location: { hostname: o.hote || "whazup.fr", pathname: o.page || "/" },
+    fetch: (u, x) => { envois.push({ u, ...x }); return o.panne ? Promise.reject(new Error("panne")) : Promise.resolve({ ok: (o.code || 204) < 300 }); } });
+  await attendre(); return envois.map((x) => { x.corps = JSON.parse(x.body); return x; });
+}
+const plus = (j, n) => new Date(Date.parse(j + "T12:00:00Z") + n * JOUR).toISOString().slice(0, 10);
+
+(async () => {
+  const J = "2026-12-30";   // un mercredi
+  // première visite : trois renseignements et rien d'autre, sans cookie ni page d'origine
+  let m = {}, e = await visite(m, J, { page: "/sorties/montpellier/nouvel-an/" });
+  assert.deepEqual(e.map((x) => x.corps), [{ e: "nouveau", p: "nouvel-an", s: "2026-12-28" }]);
+  assert.equal(e[0].credentials, "omit"); assert.equal(e[0].referrerPolicy, "no-referrer"); assert(!e[0].headers);
+  assert.deepEqual(m, { wz_retour: JSON.stringify({ d: J, p: "nouvel-an" }) });
+  assert.equal((await visite(m, J)).length, 0, "même jour : rien");
+  // retour à 1, 7, 8, 30 et 31 jours, compté une seule fois, avec la page de la PREMIÈRE visite
+  for (const [n, s] of [[1, "7"], [7, "7"], [8, "30"], [30, "30"], [31, null], [200, null], [395, null]]) {
+    const k = { ...m }; e = await visite(k, plus(J, n), { page: "/" });
+    assert.deepEqual(e.map((x) => x.corps), s ? [{ e: s, p: "nouvel-an", s: "2026-12-28" }] : [], n + " jours");
+    assert.equal((await visite(k, plus(J, n))).length, 0, "pas deux fois à " + n); if (s) assert.equal((await visite(k, plus(J, n + 1))).length, 0);
+  }
+  { const k = { ...m }; e = await visite(k, plus(J, 396)); assert.equal(e[0].corps.e, "nouveau", "effacé après 13 mois"); assert.equal(JSON.parse(k.wz_retour).d, plus(J, 396)); }
+  // minuit : le jour du téléphone, pas 24 heures
+  { const k = {}; await visite(k, J, { heure: "23:58:00" }); assert.equal((await visite(k, plus(J, 1), { heure: "00:03:00" }))[0].corps.e, "7"); }
+  // sorte de page
+  for (const [p, a] of [["/", "accueil"], ["/index.html", "accueil"], ["/sorties/nouvel-an/", "nouvel-an"], ["/sorties/lyon/", "ville"], ["/sorties/lyon/ce-week-end/", "ville"], ["/sorties/evenement/nouvel-an-x.html", "fiche"]]) assert.equal((await visite({}, J, { page: p }))[0].corps.p, a, p);
+  // refus, réglage du navigateur, robots, version d'essai : rien ne part, rien n'est gardé
+  for (const [mem, o] of [[{ wz_pas_compter: "1", wz_retour: m.wz_retour }, {}], [{ ...m }, { nav: { globalPrivacyControl: true } }], [{ ...m }, { nav: { doNotTrack: "1" } }]]) { assert.equal((await visite(mem, plus(J, 2), o)).length, 0); assert(!("wz_retour" in mem)); }
+  for (const o of [{ nav: { webdriver: true } }, { nav: { userAgent: "Googlebot/2.1" } }, { hote: "whazup-essai.ericbrunebarbe.workers.dev" }, { prive: true }]) { const k = {}; assert.equal((await visite(k, J, o)).length, 0); assert.deepEqual(k, {}); }
+  // programme absent ou en panne : aucune erreur, et le visiteur n'est pas perdu
+  for (const o of [{ panne: true }, { code: 503 }]) {
+    let k = {}; await visite(k, J, o); assert.deepEqual(k, {}); k = { ...m }; await visite(k, plus(J, 3), o); assert.deepEqual(k, m);
+    assert.equal((await visite(k, plus(J, 4)))[0].corps.e, "7", "réessayé");
+  }
+  { const k = { wz_retour: "abîmé" }; assert.equal((await visite(k, J))[0].corps.e, "nouveau"); }
+
+  // ---- le programme Cloudflare, avec une vraie base SQLite ----
+  const base = new DatabaseSync(":memory:"), D1 = { prepare(q) { let a = []; const s = { bind(...x) { a = x; return s; }, async run() { base.prepare(q).run(...a); }, async all() { return { results: base.prepare(q).all(...a) }; } }; return s; } };
+  const w = (await import("data:text/javascript;base64," + Buffer.from(lire("mes-chiffres-worker.js") + "\nexport { retours };").toString("base64")));
+  const vrai = Date.now, env = { RETOURS: D1 }; let now = Date.parse(J + "T12:00:00Z"); Date.now = () => now;
+  const poste = async (x, o = {}) => (await w.default.fetch(new Request("https://p/", { method: "POST", headers: { Origin: o.de || "https://whazup.fr", "CF-Connecting-IP": "203.0.113.9" }, body: typeof x === "string" ? x : JSON.stringify(x) }), o.env || env)).status;
+  const bon = { e: "nouveau", p: "ville", s: "2026-12-28" };
+  assert.equal((await w.retours({}, now)), null, "sans base : rien à afficher"); assert.equal(await poste(bon, { env: {} }), 503);
+  assert.equal(await poste(bon), 204, "la table se crée toute seule"); assert.equal(await poste(bon), 204);
+  assert.equal(await poste(bon, { de: "https://autre.fr" }), 403);
+  for (const x of ["", "x", "null", "a".repeat(300), { ...bon, p: "autre" }, { ...bon, e: "31" }, { ...bon, s: "2026-12-29" }, { ...bon, s: "2026-12-14" }, { ...bon, s: "2027-01-04" }, { ...bon, s: "2026-99-99" }, { ...bon, e: "30", s: "2026-11-16" }]) assert.equal(await poste(x), 400, JSON.stringify(x));
+  assert.deepEqual(base.prepare("SELECT * FROM retours").all().map((x) => ({ ...x })), [{ s: "2026-12-28", p: "ville", e: "nouveau", n: 2 }], "une seule ligne : un total, rien sur les visiteurs");
+  // 143 nouveaux par Nouvel An dont 10 revenus sous 7 jours et 5 ensuite ; 98 + 2 ailleurs dont 20 sous 7 jours
+  const met = (p, e2, n) => base.prepare("INSERT INTO retours VALUES ('2026-12-28', ?, ?, ?) ON CONFLICT (s, p, e) DO UPDATE SET n = n + excluded.n").run(p, e2, n);
+  met("nouvel-an", "nouveau", 143); met("nouvel-an", "7", 10); met("nouvel-an", "30", 5); met("ville", "nouveau", 98); met("ville", "7", 20);
+  const a = async (j) => w.retours(env, Date.parse(j + "T12:00:00Z")); let r = await a("2027-01-10");
+  assert.equal(r.tous.sous7.part, null, "semaine pas finie : aucun chiffre"); assert.equal(r.debut, "2026-12-28");
+  r = await a("2027-01-11"); assert.deepEqual([r.tous.sous7, r.nouvelAn.sous7, r.autres.sous7], [{ nouveaux: 240, part: 12 }, { nouveaux: 140, part: 7 }, { nouveaux: 100, part: 20 }]); assert.equal(r.tous.sous30.part, null);
+  assert.equal((await a("2027-02-02")).tous.sous30.part, null); r = await a("2027-02-03"); assert.equal(r.nouvelAn.sous30.part, 10, "sous 30 jours comprend sous 7 jours");
+  base.exec("DELETE FROM retours"); met("ville", "nouveau", 49); assert.equal((await a("2027-01-20")).tous.sous7.part, null, "trop peu de visiteurs");
+  Date.now = vrai;
+  // les deux portes d'entrée chargent bien le fichier, et la page Confidentialité offre le refus
+  for (const f of ["home-v2.js", "sorties-partage.js"]) assert(lire(f).includes('"/retours.js"'), f);
+  assert(/id="refus"/.test(lire("confidentialite.html")) && lire("confidentialite.html").includes("wz_pas_compter")); assert(/setItem\("wz_pas_compter"/.test(lire("delete-account.js")));
+  console.log("retours : OK");
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -40,6 +40,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
       cf.setAttribute("data-cf-beacon", '{"token": "ad121ae2ee3c49eab1b791fd877d0009"}');
       document.head.appendChild(cf);
+      // combien de visiteurs reviennent, sans savoir qui (retours.js), une fois l'accueil chargé
+      window.addEventListener("load", function () { setTimeout(function () { var s = document.createElement("script"); s.src = "/retours.js"; document.head.appendChild(s); }, 3000); });
     }
   } catch (e) {}
 

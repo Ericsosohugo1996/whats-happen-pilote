@@ -13,7 +13,7 @@ p,li{color:var(--tx)}ul{padding-left:20px}li{margin:8px 0}li::marker{color:var(-
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0;font-size:16px}
 .todo{background:rgba(255,107,87,.14);border:1px dashed var(--acc);border-radius:10px;padding:2px 8px;font-weight:700}
 </style></head><body><main><a class="back" href="/">← Retour à Whazup</a>
-<h1>Politique de confidentialité</h1><p class="sub">Dernière mise à jour : 23 décembre 2026</p>
+<h1>Politique de confidentialité</h1><p class="sub">Dernière mise à jour : 25 décembre 2026</p>
 <p>Whazup collecte le strict nécessaire pour fonctionner. Voici, simplement, ce que nous faisons de tes données.</p>
 
 <h2>Qui est responsable ?</h2>
@@ -28,6 +28,7 @@ p,li{color:var(--tx)}ul{padding-left:20px}li{margin:8px 0}li::marker{color:var(-
 <li><b>Les propositions que tu envoies</b> (événement, lieu ou ville à ajouter) : pour les examiner.</li>
 <li><b>Notifications</b> (si tu les actives) : un identifiant technique de ton appareil et la ville que tu as choisie, pour t'envoyer tes alertes et ton récap « Ton week-end » (chaque jeudi). Tu peux les arrêter à tout moment dans les réglages de ton téléphone ou de ton navigateur.</li>
 <li><b>Mesure d'audience</b> : nous utilisons Cloudflare Web Analytics, sans cookie et sans suivi individuel, pour savoir quelles pages sont consultées et sur quel type d'appareil, afin d'améliorer Whazup. Nous ne l'utilisons pas pour de la publicité.</li>
+<li><b>Visiteurs qui reviennent</b> : pour savoir si Whazup donne envie de revenir, ton navigateur garde la date de ta première visite et le type de page par laquelle tu es arrivé, 13 mois au plus. Il nous envoie seulement « nouveau », puis « revenu sous 7 jours » ou « revenu sous 30 jours », avec ce type de page et la semaine de ta première visite. Aucun numéro, aucun nom. Notre petit programme, hébergé chez Cloudflare, ajoute 1 à un total et n'enregistre ni ton adresse IP ni ton appareil. Tu peux refuser ici, sur chaque appareil que tu utilises :<br><button type="button" id="refus" class="back" style="margin:10px 0 0;cursor:pointer;font-family:inherit" hidden>Ne pas me compter</button> <span id="refus-etat" role="status"></span></li>
   <li><b>Lettre d'information</b> (si tu t'inscris) : ton e-mail et, si tu t'inscris depuis la page d'une ville, le nom de cette ville, traités par notre prestataire d'envoi (Brevo).</li>
 <li><b>Sur ton appareil</b> : ta ville, tes préférences et quelques réglages sont mémorisés dans le stockage local de ton navigateur, pour que le site s'ouvre plus vite. Aucun cookie publicitaire n'est utilisé.</li>
 </ul>
@@ -50,4 +51,17 @@ p,li{color:var(--tx)}ul{padding-left:20px}li{margin:8px 0}li::marker{color:var(-
 
 <h2>Évolutions</h2>
 <p>Cette page peut être mise à jour. La date en haut indique la dernière version.</p>
-</main></body></html>
+</main>
+<script>
+// « Ne pas me compter » : lu par retours.js
+(function () {
+  var b = document.getElementById("refus"), t = document.getElementById("refus-etat");
+  function lu() { return !!localStorage.getItem("wz_pas_compter"); }
+  function montrer(dit) { var non = lu(); b.textContent = non ? "Accepter d'être compté" : "Ne pas me compter"; t.textContent = non ? "C'est noté : cet appareil n'est pas compté." : dit ? "C'est noté : cet appareil peut être compté." : ""; b.hidden = false; }
+  try {
+    montrer();
+    b.onclick = function () { try { if (lu()) localStorage.removeItem("wz_pas_compter"); else { localStorage.setItem("wz_pas_compter", "1"); localStorage.removeItem("wz_retour"); } montrer(true); } catch (e) { t.textContent = "Ton navigateur n'a pas pu garder ce choix."; } };
+  } catch (e) { t.textContent = "Ton navigateur bloque cet enregistrement : tu n'es pas compté."; }
+})();
+</script>
+</body></html>

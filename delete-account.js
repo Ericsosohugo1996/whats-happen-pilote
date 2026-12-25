@@ -155,7 +155,7 @@
       }
       return firebase.auth().currentUser.delete().then(function () {
         setMsg("Ton compte et tes données ont été supprimés.", true);
-        try { localStorage.clear(); } catch (e) {}
+        try { var refus = localStorage.getItem("wz_pas_compter"); localStorage.clear(); if (refus) localStorage.setItem("wz_pas_compter", refus); } catch (e) {}   // « Ne pas me compter » reste respecté
         setTimeout(function () { location.reload(); }, 1800);
       });
     }).catch(function (e) {
