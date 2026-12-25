@@ -59,6 +59,7 @@ body.nv:not(#_#_#_) :is(#wz-sj .lead,#wz-ob .lead,.wz-i-sub){font-size:16.5px!im
 body.nv:not(#_#_#_) :is(.info-card,#wz-sheet .card,#wz-sj .card,#wz-sj .body,#wz-sj .empty,#wz-sj .mrow,.wb-ben,.wb-st,.wb-rep,.so-row,.so-msg,.so-rsvp,.sp-c,#wz-ob .city,#wz-ob .rem,.wz-i-card,#newfinds-result,.explore-result){background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--sh1)!important}
 
 /* recherche sans résultat : la phrase qui dit en quoi les sorties proposées sont différentes */
+.nr-li:not(:empty){margin:0 0 26px}
 .nr-pr{display:block;margin:2px 0 10px;font:700 17px/1.35 "Inter Tight",Inter,system-ui,sans-serif;color:var(--ink)}
 /* ---------- 2. fiche d'une sortie ---------- */
 body.nv:not(#_#_#_) #view-detail{max-width:1160px!important;width:100%;margin:0 auto!important;padding:0 0 130px!important;box-sizing:border-box;position:relative;min-height:0}

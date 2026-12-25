@@ -21,7 +21,7 @@
   var ou = function (a, b) { return function (e, t, h) { return a(e, t, h) || b(e, t, h); }; };
   var TYPES = [
     [/\b(concerts?|musique|musiques|live)\b/, "Concerts", function (e, t) { return /\bconcerts?\b/.test(t) || (e.category === "Musique" || e.category === "Musique classique") && !/^marche\b/.test(t); }],
-    [/\b(stand ?-?up|humour|humoristes?|one ?-?(wo)?man ?-?show|comedy ?club|rire|rigoler|se marrer)\b/, "Humour", drole],
+    [/\b(stand ?-?up|humour|humoristes?|one ?-?(wo)?man ?-?show|comedy ?club|comiques?|rire|rigoler|se marrer)\b/, "Humour", drole],
     [/\b(theatres?|pieces? de theatre)\b/, "Théâtre", function (e, t, h) { return e.category === "Spectacles" && /theatr|comedie|piece de/.test(h + " " + fold(e.place)); }],
     [/\bspectacles?\b/, "Spectacles", cat("Spectacles")],
     [/\b(expos?|expositions?)\b/, "Expos", ou(cat("Expo", "Exposition"), titre(/\bexpo(sition)?s?\b/))],
@@ -36,6 +36,23 @@
     [/\b(entre|avec (mes|des|les)) (amis?|potes?|copains|copines)\b/, "Entre amis", amis],
     [/\b(enfants?|en famille|familles?|bambins?|kids|jeune public|tout[- ]petits?)\b/, "Avec les enfants", enfants]
   ];
+  // budget : « moins de 10 euros », « 15 € max », « pas cher » (15 € au plus, écrit dans la réponse). Un prix inconnu n'est jamais supposé bas.
+  var PAS_CHER = 15;
+  function budget(q, r) {
+    q = q.replace(/\b(pas (trop )?cher(e|s|es)?|petits? (prix|budgets?)|bon marche)\b/g, function () { r.max = PAS_CHER; return " "; });
+    return q.replace(/(?:\b(?:(?:a |pour )?(?:pas plus|moins|maximum|max|jusqu'? ?a|budget|sous)(?: de| d')?|a|pour) )?\b(\d{1,3})(?:[.,]\d{1,2})? ?(?:€|euros?\b)(?: ?(?:max(?:imum)?|ou moins)\b)?/, function (x, n, i, t) {
+      if (/(^|[^s] )plus de $/.test(t.slice(0, i))) return x;   // « plus de 20 euros » : pas un maximum
+      r.max = +n; return " ";
+    });
+  }
+  function prixMini(e) {
+    try { if (eventPriceType(e) === "free") return 0; } catch (x) {}
+    var m = String(e.price || "").match(/\d+(?:[.,]\d+)?(?=\s*(?:€|euros?\b|(?:à|a|-|–|\/|et|ou)\s*\d+(?:[.,]\d+)?\s*(?:€|euros?\b)))/gi);
+    return m ? Math.min.apply(null, m.map(function (x) { return parseFloat(x.replace(",", ".")); })) : null;
+  }
+  // « quand il pleut » : ce qui se passe d'habitude en salle, sauf si le texte parle de plein air
+  var PLUIE = /\b(quand il pleut|s'il pleut|il pleut|en cas de pluie|(les? )?jours? de pluie|(quand |par )?temps de pluie|sous la pluie|pluie|pluvieux|a l'abri|(en )?interieur)\b/;
+  function abrite(e, t, h) { return /^(Expo|Exposition|Spectacles|Musique|Musique classique|Cinéma)$/.test(e.category) && !/plein air|exterieur|parade|deambul|balade|randonn|\bjardins?\b|\bparcs?\b|feu d.artifice|illuminations?|de rue\b/.test(h); }
   var CUMUL = ["Avec les enfants", "En amoureux", "Entre amis"];
   function enfants(e, t, h) { return e.category !== "Soirée" && (e.category === "Famille" || /\benfants?\b|en famille|familial|jeune public|tout.petit|\bbebes?\b/.test(t) || /jeune public|en famille|spectacle familial|pour (les )?(petits|enfants|toute la famille)|des (l'age de )?[1-9] ans|a partir de [1-9] ans/.test(h) && !/interdit aux|adultes? (seulement|uniquement)|deconseille/.test(h) && (e.time || "") < "20:30"); }
   function drole(e, t, h) { return e.kind === "humour" || /stand.?up|\bhumour|humorist|one.?(wo)?.?man|comedy club|fous? rires?|hilarant|desopilant/.test(h) || /\bcomedie\b(?! musicale)/.test(t); }
@@ -155,7 +172,10 @@
   function lire(txt) {
     var v = "", n = !!window.__wzDataLoading; try { v = state.city; } catch (e) {}
     if (memo.q === txt && memo.v === v && memo.n === n && memo.j === today()) return memo.r;
-    var r = { p: null, moment: "", nye: false, heure: null, types: [], gratuit: false, ville: null }, q = corrige(fold(txt).replace(/\s+/g, " ").trim()); r.tape = q;
+    var r = { p: null, moment: "", nye: false, heure: null, types: [], gratuit: false, max: null, abri: false, ville: null }, q = corrige(fold(txt).replace(/\s+/g, " ").trim()); r.tape = q;
+    q = budget(q, r);
+    q = q.replace(PLUIE, function () { r.abri = true; return " "; });
+    if (/\b(musees?|bars?|restos?|restaurants?)\b/.test(q)) q = q.replace(/\bouverte?s?\b/, " ");
     q = quand(q, r);
     q = heure(q, r);
     q = q.replace(/\b(gratuite?s?|gratos|free)\b/g, function () { r.gratuit = true; return " "; });
@@ -163,7 +183,7 @@
     q = ville(q, r);
     r.reste = q.split(/[^a-z0-9]+/).filter(function (w) { return w && !VIDES.test(w); }).join(" ");
     var W = r.reste.split(" "); r.mots = txt.split(/[\s,;:!?]+/).filter(function (w) { return fold(w).split(/[^a-z0-9]+/).some(function (x) { return x && W.indexOf(x) >= 0; }); }).join(" ") || r.reste;   // tels que tapés, avec les accents
-    r.compris = !!(r.p || r.moment || r.heure || r.types.length || r.gratuit);
+    r.compris = !!(r.p || r.moment || r.heure || r.types.length || r.gratuit || r.max != null || r.abri);
     r.vide = !r.compris && !r.reste;     // que des petits mots (« quoi faire ») : tout montrer
     r.entier = fold(txt).trim();
     memo = { q: txt, j: today(), v: v, n: n, r: r };
@@ -176,13 +196,50 @@
     var c = texte(e);
     if (r.entier.length > 3 && c.t.indexOf(r.entier) >= 0 && !r.types.some(function (T) { return CUMUL.indexOf(T[1]) >= 0; })) return true;   // « En famille » : une envie, pas un titre
     if (r.gratuit) { try { if (eventPriceType(e) !== "free") return false; } catch (x) {} }
+    if (r.max != null) { var pm = prixMini(e); if (pm == null || pm > r.max) return false; }
+    if (r.abri && !abrite(e, c.t, c.h)) return false;
     if (r.moment && !e.isPlace) { var h = e.time || ""; if (!h || h === "00:00") return false; if (r.moment === "soir" ? h < "17:00" && h > "04:00" : r.moment === "matin" ? h >= "12:00" || h < "05:00" : h < "12:00" || h >= "18:00") return false; }
     if (r.heure && !e.isPlace && !aLHeure(e, r.heure)) return false;
     if (r.nye && !(e.category === "Soirée" || /nouvel an|jour de l.an|reveillon|sylvestre|new year|\bnye\b|2027|31 dec/.test(c.t))) return false;
     // plusieurs types : « brocante marché » = l'un ou l'autre ; « spectacle enfants » = les deux
     var cumul = r.types.filter(function (T) { return CUMUL.indexOf(T[1]) >= 0; }), aut = r.types.filter(function (T) { return CUMUL.indexOf(T[1]) < 0; });
     if (!cumul.every(function (T) { return T[2](e, c.t, c.h); })) return false;
-    return !aut.length || aut.some(function (T) { return T[2](e, c.t, c.h); });
+    // « pièce de théâtre comique » : du théâtre ET drôle
+    var noms = aut.map(function (T) { return T[1]; }), deux = aut.length === 2 && noms.indexOf("Humour") >= 0 && noms.indexOf("Théâtre") >= 0;
+    return !aut.length || aut[deux ? "every" : "some"](function (T) { return T[2](e, c.t, c.h); });
+  }
+
+  // rien trouvé : ce qui ressemble le plus à la demande. Rend { l, dit } ou null.
+  // L : toutes les sorties du moment demandé ; r : la phrase lue ; quel : « Le même jour » ou « Bientôt »
+  var VOISINS = [
+    [/\b(foot(ball)?|rugby|basket|hand(ball)?|tennis|volley|hockey|course|running|yoga|fitness)\b/, "du sport", function (e) { return e.category === "Sport"; }],
+    [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature)\b/, "des balades", function (e, t) { return /\bbalade|randonn|promenade|marche nordique/.test(t); }],
+    [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature|visites?|guidees?)\b/, "des balades et des visites", function (e, t) { return /balade|randonn|promenade|visite/.test(t); }],
+    [/\b(danse|salsa|bachata|kizomba|tango|swing|rock|zumba|bal|dancing|dj|techno|electro)\b/, "de quoi danser", function (e, t) { return e.category === "Soirée" || /\b(danse|danser|bal|salsa|bachata|tango|swing)\b/.test(t); }],
+    [/\b(jazz|rap|metal|chorale|gospel|opera|classique|piano|chanson|reggae|blues)\b/, "de la musique", function (e) { return /^Musique/.test(e.category); }],
+    [/\b(magie|magicien|cirque|ballet|marionnettes?|conte|theatre)\b/, "des spectacles", function (e) { return e.category === "Spectacles"; }],
+    [/\b(musees?|peinture|photos?|galeries?|art|sculpture)\b/, "des expos", function (e) { return /^Expo/.test(e.category); }],
+    [/\b(noel|sapin|pere noel)\b/, "des sorties en famille", function (e, t, h) { return enfants(e, t, h); }]
+  ];
+  function proches(L, r, quel) {
+    var W = r.reste ? r.reste.split(" ").filter(function (w) { return w.length > 2; }) : [];
+    function essai(o) { var q = Object.assign({}, r, { entier: "", reste: "" }, o); return L.filter(function (e) { return garde(e, q); }); }
+    var l, sujet = r.types.length || r.abri, mots = r.reste ? "Rien pour « " + r.mots + " ». " : "", bas = quel.toLowerCase();
+    // plusieurs mots : les sorties qui en ont le plus (au moins la moitié)
+    if (W.length > 1) {
+      var N = {}, haut = 0; l = essai({});
+      l.forEach(function (e) { var h = " " + texte(e).t + " " + fold(e.place), n = W.filter(function (w) { return h.replace(/[^a-z0-9]+/g, " ").indexOf(" " + w.replace(/s$/, "")) >= 0; }).length; N[e.id] = n; haut = Math.max(haut, n); });
+      if (haut * 2 >= W.length && haut) return { l: l.filter(function (e) { return N[e.id] === haut; }), dit: "Rien avec tous ces mots. " + quel + ", ce qui s’en approche :" };
+    }
+    if (r.reste && sujet && (l = essai({})).length) return { l: l, dit: mots + quel + ", le même genre :" };
+    if ((r.heure || r.moment) && !r.reste && (l = essai({ heure: null, moment: "" })).length) return { l: l, dit: "Rien à cette heure-là. " + quel + ", à un autre moment :" };
+    if (r.max != null && !r.reste && (l = essai({ max: null })).length) return { l: l, dit: "Aucun prix annoncé à " + r.max + " € ou moins. " + quel + ", prix plus élevé ou à vérifier :" };
+    if (r.reste) for (var i = 0; i < VOISINS.length; i++) if (VOISINS[i][0].test(r.reste)) {
+      l = essai({ types: [], heure: null, moment: "" }).filter(function (e) { var c = texte(e); return VOISINS[i][2](e, c.t, c.h); });
+      if (l.length) return { l: l, dit: mots + quel + ", " + VOISINS[i][1] + " :" };
+    }
+    if (sujet && (l = essai({ heure: null, moment: "", max: null, gratuit: false })).length) return { l: l, dit: "Rien d’exact. " + quel + ", le même genre :" };
+    return null;
   }
 
   // phrase courte : « Concerts · demain · gratuit »
@@ -193,10 +250,12 @@
     else if (r.p) d = { today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[r.p] || (/^range/.test(r.p) ? "du " + court(r.p.slice(6, 16)) + " au " + court(r.p.slice(17)) : new Date(r.p + "T12:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).replace(/ 1 /, " 1er "));
     if (d) l.push(d + (r.moment ? (r.p === "tomorrow" ? " " : r.moment === "après-midi" ? ", l’" : ", le ") + r.moment : ""));
     if (r.heure) l.push(r.heure.d);
+    if (r.abri) l.push("plutôt en intérieur");
     if (r.gratuit) l.push("gratuit");
+    if (r.max != null) l.push(r.max + " € ou moins");
     if (r.reste) l.push("« " + r.mots + " »");
     var s = l.join(" · "); return s.charAt(0).toUpperCase() + s.slice(1);
     function court(i) { return +i.slice(8) + " " + MOISF[+i.slice(5, 7) - 1]; }
   }
-  window.WzRecherche = { lire: lire, garde: garde, dire: dire };
+  window.WzRecherche = { lire: lire, garde: garde, dire: dire, proches: proches };
 })();
