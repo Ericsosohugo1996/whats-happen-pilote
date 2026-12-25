@@ -519,13 +519,14 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     };
   } catch (e) {}
 
-  // écran d'arrivée : « Surprends-moi » (questionnaire d'ambiance) devient « Mes envies » pour ne pas le confondre avec celui de l'accueil
+  // l'ancien écran d'arrivée ne doit jamais rester affiché. Connexion lente : data-loader.js peut l'ouvrir plus tard, sans passer par
+  // « goHome » ci-dessous, et il restait alors par-dessus l'accueil ou une fiche. Dès qu'il apparaît, on le retire (avant l'affichage).
   try {
-    var arrMo = new MutationObserver(function () {
-      var o = document.querySelector('#arrival-screen-overlay .arrival-opt[data-key="other"] span:last-child');
-      if (o && o.textContent.trim() !== "Mes envies" && /surprends|surprise/i.test(o.textContent)) o.textContent = "Mes envies";
-    });
-    arrMo.observe(document.body, { childList: true, subtree: true });
+    var sansArrivee = function () {
+      ["arrival-screen-overlay", "arrival-back-floating"].forEach(function (id) { var x = document.getElementById(id); if (x) x.remove(); });
+    };
+    sansArrivee();
+    new MutationObserver(sansArrivee).observe(document.body, { childList: true });
   } catch (e) {}
 
   // plus d'écran d'arrivée intermédiaire : « __arrivalShow » (appelé au démarrage et par les boutons Retour) ramène directement à l'accueil
