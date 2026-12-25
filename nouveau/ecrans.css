@@ -88,6 +88,8 @@ body.nv:not(#_#_#_) #view-detail #btn-interested.active{background:var(--on)!imp
 body.nv:not(#_#_#_) #view-detail #detail-interest-count{font-size:13.5px!important;color:var(--muted)!important;margin:0 0 12px!important}
 body.nv:not(#_#_#_) #view-detail .action-tiles{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin:0 0 14px!important}
 body.nv:not(#_#_#_) #view-detail .action-tile{min-width:0!important;min-height:84px;padding:12px 6px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;color:var(--ink)!important;transition:border-color .15s,transform .15s}
+/* boutons utiles selon la date : nouveau/fiche.js */
+body.nv:not(#_#_#_) #view-detail.nv-avenir :is(#btn-been-there:not(.active),#btn-add-souvenir-detail),body.nv:not(#_#_#_) #view-detail.nv-finie :is(#btn-interested:not(.active),#btn-propose-outing){display:none!important}
 body.nv:not(#_#_#_) #view-detail .action-tile .tile-label{font:600 13.5px/1.2 var(--txt)!important;color:var(--ink)!important;letter-spacing:0}
 body.nv:not(#_#_#_) #view-detail .action-tile.active{background:var(--soft)!important;border-color:var(--softl)!important}
 body.nv:not(#_#_#_) #view-detail .action-tile.active :is(.tile-label,.tile-icon){color:var(--coralk)!important}
@@ -441,6 +443,9 @@ body.nv #nv-fb{display:none}
   body.nv:not(#_#_#_) #nv-fb [aria-pressed=true]{color:var(--coralk);background:var(--soft)}body.nv:not(#_#_#_) #nv-fb [aria-pressed=true] svg{fill:currentColor}
   body.nv:has(#view-detail:not(.hidden)) #wz-nav#wz-nav{display:none!important}
   body.nv:not(#_#_#_) #view-detail .action-tiles :is(#btn-itinerary,#btn-favorite,#btn-share){display:none!important}
+  body.nv:not(#_#_#_) #view-detail.nv-finie #nv-fb .nv-coral{display:none!important}body.nv:not(#_#_#_) #view-detail.nv-finie #nv-fb button{flex:1}
+  body.nv:not(#_#_#_) #view-detail.nv-avenir .action-tiles:not(:has(#btn-been-there.active)){grid-template-columns:1fr!important}
+  body.nv:not(#_#_#_) #view-detail.nv-avenir .action-tiles:not(:has(#btn-been-there.active)) .action-tile{min-height:54px;flex-direction:row}
   body.nv:not(#_#_#_) #view-detail #btn-interested:not(.active){background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
 }
 /* première visite : même écriture que le reste du site */

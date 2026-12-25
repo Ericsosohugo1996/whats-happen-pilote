@@ -71,6 +71,19 @@
     ligne.setAttribute("aria-label", "Voir le trajet vers " + nom);
   }
 
+  // ---------- seulement les boutons utiles ----------
+  // « J'y étais » et « Souvenir » : à partir du début de la sortie ; « Je suis intéressé(e) » et « Proposer » : tant qu'elle n'est pas finie.
+  // Un choix déjà fait reste toujours visible (ecrans.css). Les lieux et les bars ne changent pas.
+  function moment(ev) {
+    if (ev.isPlace || ev.isBar || !/^\d{4}-\d{2}-\d{2}$/.test(ev.date || "")) return "";
+    var auj = window.__wzIsoDay(0), debut = ev.dateDebut && ev.dateDebut < ev.date ? ev.dateDebut : ev.date, fin = ev.dateFin || ev.dateEnd || ev.date, h = heure(ev.time);
+    if (fin < auj) return "finie";
+    if (debut > auj) return "avenir";
+    var n = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
+    return debut === auj && h && h.m > n.getHours() * 60 + n.getMinutes() ? "avenir" : "";
+  }
+  function utiles(ev) { var m = moment(ev); vd.classList.toggle("nv-avenir", m === "avenir"); vd.classList.toggle("nv-finie", m === "finie"); }
+
   // ---------- d'autres sorties le même jour ----------
   var bloc = document.createElement("section"); bloc.id = "nv-aussi"; bloc.hidden = true;
   bloc.innerHTML = '<h2></h2><div class="nv-mqr"></div>';
@@ -109,7 +122,7 @@
       place = { y: window.scrollY, id: b && b.bottom > 0 && b.top < innerHeight ? String(id) : "", haut: b ? b.top : null };
     }
     var r = base.apply(this, arguments);
-    try { var ev = findEventById(id); if (ev) { quand(ev); if (ligne) ou(ev); aussi(ev); } } catch (e) { console.error("fiche :", e); }
+    try { var ev = findEventById(id); if (ev) { utiles(ev); quand(ev); if (ligne) ou(ev); aussi(ev); } } catch (e) { console.error("fiche :", e); }
     return r;
   };
   for (var k in base) w[k] = base[k];
