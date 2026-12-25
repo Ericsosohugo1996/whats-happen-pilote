@@ -6055,6 +6055,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/dunkerque/gratuit/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/dunkerque/a-voir/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -8071,6 +8077,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/vendome/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/vendome/marches/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/vendome/gratuit/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/vendome/ce-week-end/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/orbey/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -8162,24 +8192,6 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/loctudy/ce-week-end/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/vendome/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/vendome/marches/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/vendome/gratuit/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -8371,6 +8383,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/carvin/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/carvin/gratuit/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/saint-astier/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -8411,18 +8435,6 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/carvin/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/carvin/gratuit/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/chatelaillon-plage/</loc>
@@ -8713,6 +8725,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/orvault/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/saint-herblain/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -8851,12 +8869,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/orvault/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/leognan/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -8900,12 +8912,6 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/saint-martin-d-heres/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/penestin/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
