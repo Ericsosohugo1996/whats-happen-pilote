@@ -14,6 +14,7 @@ const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // conc
 const STABLES = require("./pages-stables.js");   // une page déjà en ligne garde son adresse
 const SAISON = require("./pages-saison.js");   // Noël et Halloween : la page garde son adresse toute l'année
 const MARCHES = require("./jours-marche.js");   // MARCHÉS : un marché n'est annoncé qu'à un jour prouvé, sinon « jour à vérifier »
+const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
@@ -263,6 +264,27 @@ function pickSpread(list, max, score, { maxMkt = Infinity, usedTitles = [] } = {
 const joinFr = (a) => a.join(", ").replace(/, ([^,]*)$/, " et $1");
 const cleTri = (e) => e.date + (e.__jourInconnu ? "1" : "0") + (e.time || "99:99");   // MARCHÉS : jour à vérifier = en fin de journée
 const sortEv = (l) => l.sort((a, b) => cleTri(a).localeCompare(cleTri(b)));
+// WEEK-END : en haut de la page « ce week-end », jusqu'à 4 sorties d'ambiances différentes (concert, spectacle, famille, soirée…), au lieu de 5 marchés.
+// Choix de l'email du jeudi : heure connue, à 20 km au plus, un seul événement par lieu. Moins de 3 sorties sûres : rien.
+const heureFr = (h) => +h.slice(0, 2) + " h" + (h.slice(3) === "00" ? "" : " " + h.slice(3));
+function ideesWeekend(sub, centre, today, wkB) {
+  if (!centre) return [];
+  const sam = addDays(wkB, -1);
+  const l = choisir(sub.filter((e) => !MARCHES.mention(e) && !skipReason(e)), { nom: "", lat: centre[0], lng: centre[1] }, [today > sam ? today : sam, wkB]);
+  return l.length >= 3 ? l : [];
+}
+function ideesHtml(l) {
+  return "<h2>Nos idées pour ce week-end</h2>\n<ul>\n" + l.map(({ ambiance, e }) => {
+    const pg = PAGES.get(e.id), j = longDate(e.date);
+    return sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: ambiance, titre: e.title, meta: [j.charAt(0).toUpperCase() + j.slice(1) + ", " + heureFr(e.time), lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : ""].filter(Boolean).join(" · ") });
+  }).join("") + "</ul>\n";
+}
+// au-delà de 2 marchés ordinaires dans une journée, les suivants passent après les autres sorties du même jour
+function marchesApres(l) {
+  const out = []; let j = "", apres = [], n = 0;
+  for (const e of l) { if (e.date !== j) { out.push(...apres); apres = []; n = 0; j = e.date; } if (isPlainMarket(e) && ++n > MAX_MKT_SEL) apres.push(e); else out.push(e); }
+  return out.concat(apres);
+}
 const prep = (s) => (/^[AEIOUYÉÈÊH]/i.test(s) && !/^(Hy|Hu)/i.test(s) ? "à " : "à ") + s; // « à » partout (Le Havre → à Le Havre reste lisible)
 
 function readPlaces(key, name) {
@@ -605,6 +627,13 @@ async function main() {
         listing = (M.length > 1 ? "<ul class=\"chips\" aria-label=\"Aller au mois\">\n" + M.map((x) => "<li><a href=\"#" + id(x) + "\">" + esc(x.titre.split(" ")[0]) + " (" + nFr(x.l.length + x.reste) + ")</a></li>").join("\n") + "\n</ul>\n" : "") +
           M.map((x) => "<h2 id=\"" + id(x) + "\" style=\"scroll-margin-top:96px\">" + esc(T.label + " en " + x.titre.toLowerCase()) + "</h2>\n" + itemsHtml(x.l, today, x.l.length) + (x.reste ? "<p class=\"lead\">… et " + nFr(x.reste) + " autres en " + esc(x.titre.toLowerCase()) + " sur Whazup.</p>\n" : "")).join("");
         rest = 0;
+      } else if (T.weekend) {
+        const com1 = E.kind === "ville" ? null : (byName.get(nameKey(name)) || []).find((c) => c[1] === E.dept);
+        const I = ideesWeekend(sub, E.kind === "ville" ? coords[key] : com1 && [com1[2], com1[3]], today, wkB), pris = new Set(I.map((x) => x.e.id));
+        const suite = marchesApres(sub.filter((e) => !pris.has(e.id)));
+        listing = (I.length ? ideesHtml(I) + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(suite, today, MAX_THEME_LISTED);
+        rest = suite.length - MAX_THEME_LISTED;
+        ordered = I.map((x) => x.e).concat(suite);
       } else {
         listing = itemsHtml(sub, today, MAX_THEME_LISTED);
         rest = n - MAX_THEME_LISTED;
@@ -748,4 +777,4 @@ async function main() {
   require("./partage-pages.js").main(today).catch((e) => console.log("aperçus de partage : échec,", e.message));
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };
+else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey, ideesWeekend, marchesApres };
