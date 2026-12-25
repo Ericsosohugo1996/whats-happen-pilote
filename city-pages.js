@@ -352,8 +352,10 @@ async function main() {
   const [wkA, wkB] = weekendRange(today);
   const avant = require("./pages-finies.js").lire(path.join(OUT, "evenement"));   // pages de la nuit dernière, relues avant d'être effacées
   const connus = STABLES.lire(OUT);   // adresses déjà en ligne
+  const memoireNA = nouvelAn.lireMemoire(OUT);   // soirées du dernier 31 décembre, pour les pages d'attente
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
+  nouvelAn.ecrireMemoire(OUT, memoireNA);
   fs.writeFileSync(path.join(OUT, "s.css"), CSS + "\n");
 
   // 1. lecture de tous les fichiers de villes
@@ -463,7 +465,7 @@ async function main() {
       themes: tp.filter((t) => ["concerts", "spectacles", "expos", "gratuit"].includes(t.T.slug)).map((t) => ({ slug: t.T.slug, label: t.T.label })) };
   };
   let NA = { urls: [], pages: {} };
-  try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords, shell, write: naWrite, SITE, OUT, today, km, liensDe }); }
+  try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords, shell, write: naWrite, SITE, OUT, today, km, liensDe, memoire: memoireNA }); }
   catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4. écriture des pages
