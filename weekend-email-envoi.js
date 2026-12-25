@@ -3,13 +3,13 @@
 //   MODE=apercu : combien d'inscrits, combien de villes, quels emails partiraient
 //   MODE=essai  : un seul email, pour VILLE, vers l'adresse du secret BREVO_EMAIL_ESSAI
 //   MODE=reel   : une campagne Brevo par ville, le jeudi ou le vendredi seulement
-// Réglages : BREVO_API_KEY et BREVO_EMAIL_ESSAI (secrets), BREVO_EXPEDITEUR (adresse validée chez Brevo), BREVO_LISTE (numéro de la liste du formulaire).
+// Réglages : BREVO_API_KEY et BREVO_EMAIL_ESSAI, deux secrets GitHub. Les inscrits sont lus dans la liste Brevo nommée « Email du jeudi ».
 // Le dépôt est public, donc son journal aussi : ne jamais y écrire une adresse email.
 const { fabriquer, villes } = require("./weekend-email.js");
 const { weekendDates } = require("./weekend-push.js");
 
 const API = process.env.BREVO_API || "https://api.brevo.com/v3", CLE = process.env.BREVO_API_KEY || "", MODE = process.env.MODE || "apercu";
-const EXPEDITEUR = process.env.BREVO_EXPEDITEUR || "", LISTE = Number(process.env.BREVO_LISTE || 0), REPONSES = "whazup.contact@gmail.com", PLAFOND = 280;   // offre gratuite : 300 emails par jour, on garde une marge pour les confirmations d'inscription
+const EXPEDITEUR = "bonjour@whazup.fr", INSCRITS = "Email du jeudi", REPONSES = "whazup.contact@gmail.com", PLAFOND = 280;   // offre gratuite : 300 emails par jour, on garde une marge pour les confirmations d'inscription
 const PREFIXE = "Week-end ";   // nom des listes par ville chez Brevo : « Week-end lyon »
 
 async function brevo(methode, chemin, corps) {
@@ -38,6 +38,8 @@ async function essai(ville, maintenant) {
 }
 
 async function tous(maintenant, reel) {
+  const listes = new Map((await toutes("/contacts/lists", "lists", 50)).map((l) => [l.name, l])), LISTE = (listes.get(INSCRITS) || {}).id;
+  if (!LISTE) throw new Error("liste « " + INSCRITS + " » introuvable chez Brevo");
   const V = villes(), samedi = weekendDates(maintenant)[0], parVille = {}; let sansVille = 0;
   for (const c of await membres(LISTE)) {
     if (c.emailBlacklisted || (c.listUnsubscribed || []).includes(LISTE)) continue;
@@ -55,14 +57,13 @@ async function tous(maintenant, reel) {
   if (!total) return;
 
   // pas de double envoi : une campagne par ville et par week-end, reconnue à son nom
-  const deja = new Map(), dossier = (await brevo("GET", "/contacts/lists/" + LISTE)).folderId;
+  const deja = new Map(), dossier = listes.get(INSCRITS).folderId;
   for (const c of await toutes("/emailCampaigns?excludeHtmlContent=true", "campaigns", 50)) if (!deja.has(c.name)) deja.set(c.name, c);
-  const listes = new Map((await toutes("/contacts/lists", "lists", 50)).map((l) => [l.name, l.id]));
   let faits = 0, rates = 0;
   for (const { v, m, ids } of envois) try {
     const nom = "Ton week-end " + v + " " + samedi, avant = deja.get(nom);
     if (avant && avant.status !== "draft") { console.log(v, ": déjà envoyé"); continue; }
-    let l = listes.get(PREFIXE + v);
+    let l = (listes.get(PREFIXE + v) || {}).id;
     if (!l) l = (await brevo("POST", "/contacts/lists", { name: PREFIXE + v, folderId: dossier })).id;
     const la = new Set((await membres(l)).map((c) => c.id)), voulus = new Set(ids);
     for (const p of paquets([...la].filter((i) => !voulus.has(i)))) await brevo("POST", "/contacts/lists/" + l + "/contacts/remove", { ids: p });   // a changé de ville ou s'est désinscrit
@@ -81,9 +82,7 @@ async function main() {
   const maintenant = process.env.JOUR ? new Date(process.env.JOUR + "T12:00:00") : new Date();
   if (!["apercu", "essai", "reel"].includes(MODE)) throw new Error("MODE inconnu");
   if (!CLE) { console.log("Brevo n'est pas branché (BREVO_API_KEY absente) : rien n'a été envoyé."); if (MODE !== "apercu") process.exitCode = 1; return; }
-  if (MODE !== "apercu" && !/^[^@\s]+@whazup\.fr$/.test(EXPEDITEUR)) throw new Error("BREVO_EXPEDITEUR doit être une adresse @whazup.fr");
   if (MODE === "essai") return essai(process.env.VILLE || "lyon", maintenant);
-  if (!LISTE) throw new Error("il manque BREVO_LISTE");
   if (MODE === "reel" && ![4, 5].includes(maintenant.getDay())) throw new Error("l'envoi réel se fait le jeudi ou le vendredi");
   return tous(maintenant, MODE === "reel");
 }

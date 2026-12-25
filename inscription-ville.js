@@ -2,17 +2,17 @@
 // La page contient seulement <div id="wz-mail" data-v="lyon" data-n="Lyon"></div> (sortie-pages.js, city-pages.js) ; ce fichier y met le formulaire.
 // L'adresse part directement chez Brevo, le prestataire d'envoi déjà utilisé par l'accueil : rien n'est gardé par le site.
 //
-// ÉTEINT tant que FORMULAIRE est vide : rien ne s'affiche. Pour l'allumer, il faut d'abord :
-//   1. dans Brevo, un formulaire avec l'email et un champ texte, VILLE_CLE (« lyon »), la double confirmation par email, et sans CAPTCHA (ce formulaire ne peut pas l'afficher) ;
-//   2. l'envoi du jeudi prêt, car le texte promet un email le jeudi ;
-//   3. coller l'adresse du formulaire ci-dessous (https://….sibforms.com/serve/…) et faire un vrai essai.
-// Pour regarder sans rien envoyer : ajouter ?essai=inscription à l'adresse d'une page.
+// FERMÉ tant que OUVERT vaut false : rien ne s'affiche. Pour l'ouvrir, il faut l'accord d'Eric, l'envoi du jeudi branché (weekend-email-envoi.js) et un vrai essai réussi.
+// Le formulaire Brevo « Email du jeudi » a deux champs, EMAIL et VILLE_CLE (« lyon »), la double confirmation, et pas de CAPTCHA (cette page ne peut pas l'afficher).
+//   ?essai=inscription : regarder, sans rien envoyer
+//   ?essai=inscription-reelle : vraie inscription avant l'ouverture, pour l'essai
 (function () {
   "use strict";
-  var FORMULAIRE = "";
+  var OUVERT = false;
+  var FORMULAIRE = "https://ffb7b4de.sibforms.com/serve/MUIFADDLUnxOxx3gJAUfMkB4qXTAm8PDosZdyWgMnAEbpL3A0K7yfjBK8UwnKWuydaz-oMhdNQ5q8WL-BvJIbyMQj6mXUY9eTTXqSHwlg-vnZuDm0YSGW1GlF2qAuaGApENSp15KHh7BoQ6LzUJfUfuyuCc0CjNVSvBfIJ_4hUQvO4wrg9iBw4R4Xw6XIrCu0WacuqRl0hQzLnoRJQ==";
 
-  var box = document.getElementById("wz-mail"), essai = /[?&]essai=inscription(&|$)/.test(location.search);
-  if (!box || (!FORMULAIRE && !essai)) return;
+  var box = document.getElementById("wz-mail"), essai = /[?&]essai=inscription(&|$)/.test(location.search), reel = /[?&]essai=inscription-reelle(&|$)/.test(location.search);
+  if (!box || (!OUVERT && !essai && !reel)) return;
   var cle = box.getAttribute("data-v"), ville = box.getAttribute("data-n");
   if (!cle || !ville) return;
 
