@@ -489,6 +489,7 @@ for (const { kind, file } of SOURCES) {
     }
     console.log("événements reclassés depuis « Festival » :", JSON.stringify(moved));
     console.log("rubriques corrigées :", JSON.stringify(require("./categories.js").corrigerCategories(items))); // matchs, marches à pied, artistes (voir categories.js)
+    console.log("horaires lus dans la description :", require("./horaires-texte.js").completerHoraires(items)); // une seule plage écrite, sans doute possible (voir horaires-texte.js)
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
     console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
