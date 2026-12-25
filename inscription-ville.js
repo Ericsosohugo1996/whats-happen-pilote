@@ -4,20 +4,17 @@
 //
 // ÉTEINT tant que FORMULAIRE est vide : rien ne s'affiche. Pour l'allumer, il faut d'abord :
 //   1. dans Brevo, un formulaire avec l'email et un champ texte, VILLE_CLE (« lyon »), la double confirmation par email, et sans CAPTCHA (ce formulaire ne peut pas l'afficher) ;
-//   2. l'envoi du jeudi prêt, car le texte promet un email chaque jeudi ;
+//   2. l'envoi du jeudi prêt, car le texte promet un email le jeudi ;
 //   3. coller l'adresse du formulaire ci-dessous (https://….sibforms.com/serve/…) et faire un vrai essai.
 // Pour regarder sans rien envoyer : ajouter ?essai=inscription à l'adresse d'une page.
 (function () {
   "use strict";
   var FORMULAIRE = "";
-  // Seulement les villes assez fournies pour tenir la promesse de chaque jeudi : au moins 3 sorties retenues par weekend-email.js
-  // pour les week-ends des 26-27 décembre et des 2-3 janvier. À refaire de temps en temps (node weekend-email.js).
-  var VILLES = " aix annemasse arles avignon bayonne bordeaux brest caen clermont colmar deauville larochelle lemans lille lyon macon marseille metz montpellier mulhouse nantes nice orleans paris pau rennes rouen stnazaire strasbourg toulouse tours valence ";
 
   var box = document.getElementById("wz-mail"), essai = /[?&]essai=inscription(&|$)/.test(location.search);
   if (!box || (!FORMULAIRE && !essai)) return;
   var cle = box.getAttribute("data-v"), ville = box.getAttribute("data-n");
-  if (!cle || !ville || VILLES.indexOf(" " + cle + " ") < 0) return;
+  if (!cle || !ville) return;
 
   var st = document.createElement("style");
   st.textContent = "#wz-mail{margin:44px 0 0;padding:24px 22px;border:1px solid var(--line);border-radius:22px;background:var(--bg2)}#wz-mail h2{margin:0 0 6px;font-size:clamp(23px,3vw,30px)}#wz-mail p{margin:0;max-width:64ch}#wz-mail form{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px}" +
@@ -25,10 +22,10 @@
     "#wz-mail button{flex:0 0 auto;min-height:54px;padding:0 24px;border:0;border-radius:15px;background:var(--ink);color:#fff;font:700 16px/1.3 'Inter',system-ui,sans-serif;cursor:pointer}#wz-mail button:disabled{opacity:.6;cursor:default}#wz-mail small{display:block;color:var(--muted);font-size:14px;line-height:1.5}#wz-mail .etat{font-weight:600}#wz-mail .etat:not(:empty){margin:0 0 10px}#wz-mail .piege{position:absolute;left:-9999px}@media(max-width:480px){#wz-mail button{flex:1 1 100%}}";
   document.head.appendChild(st);
 
-  box.innerHTML = '<h2></h2><p>Chaque jeudi, quelques idées de sorties près de chez toi. C’est gratuit et sans mot de passe.</p>' +
+  box.innerHTML = '<h2></h2><p>Le jeudi, quelques idées de sorties dans ta ville et autour. S’il n’y a rien de bien une semaine, on ne t’écrit pas. C’est gratuit et sans mot de passe.</p>' +
     '<form><input type="email" name="EMAIL" required maxlength="200" autocomplete="email" inputmode="email" placeholder="ton@email.fr" aria-label="Ton adresse email"><input class="piege" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Je m’inscris</button></form>' +
     '<p class="etat" role="status"></p><small>Ton email et ta ville servent seulement à t’envoyer cette lettre, avec notre prestataire Brevo. Tu peux te désinscrire dans chaque email. <a href="/confidentialite.html">Confidentialité</a></small>';
-  box.querySelector("h2").textContent = "Reçois ton week-end à " + ville;
+  box.querySelector("h2").textContent = "Reçois ton week-end " + (/^Le /.test(ville) ? "au " + ville.slice(3) : "à " + ville);
   var f = box.querySelector("form"), b = f.querySelector("button"), etat = box.querySelector(".etat");
 
   f.addEventListener("submit", function (e) {
