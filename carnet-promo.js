@@ -96,6 +96,7 @@
       if (!window.__wzFicheVue) { setTimeout(tip, 3000); return; }   // seulement après avoir regardé une sortie : jamais devant l'accueil d'un nouveau venu
       if (ls("wz-tip-photo") || document.body.classList.contains("wz-nocity")) return;
       if (document.querySelector("#nv-rech:not(.hidden)")) { setTimeout(tip, 3000); return; }   // écran de recherche ouvert (nouveau/ameliorations.js) : plus tard
+      if (["wz-ny-ov", "wz-nl-ov", "wz-hw-ov", "newfinds-overlay"].some(function (i) { var o = document.getElementById(i); return o && o.style.display !== "none"; })) { setTimeout(tip, 3000); return; }   // liste plein écran devant l'accueil : la bulle serait cachée
       var vd = document.getElementById("view-detail"), am = document.getElementById("account-modal");
       if ((vd && !vd.classList.contains("hidden")) || (am && !am.classList.contains("hidden"))) return;
       var cam = document.querySelector("#wz-nav .wz-cam");
