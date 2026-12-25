@@ -119,7 +119,9 @@ let __brandIntroTimer = null;
 function showBrandIntroScreen(){
   const screen = document.getElementById("brand-intro-screen");
   if (!screen) { initChoiceScreen(); return; }
-  startBrandIntroCarousel();
+  // cet écran est presque toujours passé tout de suite, caché derrière le bonhomme : ses grandes photos (176 Ko la première)
+  // retardaient les sorties. On ne les demande que s'il est vraiment resté devant le visiteur.
+  setTimeout(() => { if (screen.isConnected && !screen.classList.contains("hidden") && screen.getClientRects().length && !document.getElementById("wz-veil-mascot")) startBrandIntroCarousel(); }, 1500);
   screen.classList.remove("hidden");
 }
 
@@ -301,9 +303,8 @@ const firebaseConfig = {
   messagingSenderId: "371962234007",
   appId: "1:371962234007:web:037414d1d756c6b66c15d2"
 };
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+// déc. 2026 : Firebase arrive après l'affichage de l'accueil, voir firebase-apres.js ; auth et db s'utilisent comme avant
+const { auth, db } = window.__wzFirebase(firebaseConfig);
 // Pas de Google Analytics : les visites sont comptées sans cookie par Cloudflare (home-v2.js).
 // Résolu une seule fois, dès qu'un utilisateur (même anonyme) est vraiment disponible sur
 // auth.currentUser — sert à éviter qu'un écran lisant Firestore juste après le chargement

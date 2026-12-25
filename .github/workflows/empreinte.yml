@@ -1,6 +1,7 @@
 name: Empreinte du code
 
 # Dès que le code du site change : met à jour empreinte.json, pour que les téléphones ne retéléchargent que les fichiers changés (voir empreinte.js).
+# Fabrique aussi min/, les scripts sans commentaires que l'accueil télécharge (voir alleger.js).
 # Une fois par jour aussi, par sécurité.
 on:
   workflow_dispatch:
@@ -32,14 +33,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          sparse-checkout: nouveau
+          sparse-checkout: |
+            nouveau
+            min
       - name: Calculer et enregistrer
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"
+          npm install --no-save --no-package-lock --silent esbuild@0.28.2
           for essai in 1 2 3 4 5; do
-            node empreinte.js
-            git add empreinte.json
+            node alleger.js && node empreinte.js
+            git add empreinte.json min
             if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
             git commit -q -m "Empreinte du code (automatique)"
             if git push origin HEAD:main; then break; fi

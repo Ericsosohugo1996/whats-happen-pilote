@@ -58,7 +58,7 @@ async function google(o) {
   await etape(pb, "Empreinte du code", async () => {
     const r = await fetch(o.site + "/empreinte.json"); if (!r.ok) return;   // retirée exprès
     const f = (await r.json()).fichiers || {}, vieux = [];
-    for (const n of ["index.html", "app.js", "home-v2.js", "nouveau/nouveau.js"]) if (f[n] && f[n] !== require("crypto").createHash("sha256").update(await lire("/" + (n === "index.html" ? "" : n))).digest("hex").slice(0, 16)) vieux.push(n);
+    for (const n of ["index.html", "min/app.js", "min/home-v2.js", "min/nouveau/nouveau.js"]) if (f[n] && f[n] !== require("crypto").createHash("sha256").update(await lire("/" + (n === "index.html" ? "" : n))).digest("hex").slice(0, 16)) vieux.push(n);
     if (vieux.length) return "pas à jour pour " + vieux.join(", ") + " (relancer « Empreinte du code » sur GitHub)";
   });
   return pb;

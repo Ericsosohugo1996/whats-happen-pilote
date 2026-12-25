@@ -11,12 +11,16 @@ const MAX_FICHIERS = 20000;   // limite gratuite de Cloudflare
 const NAVIGATEUR = `// Version d'essai : rien n'est enregistré dans la base du vrai site.
 (function () {
   function non() { console.warn("Version d'essai : enregistrement ignoré"); return Promise.reject(Object.assign(new Error("Version d'essai : rien n'est enregistré."), { code: "essai/lecture-seule" })); }
-  var f = window.firebase && firebase.firestore, s = window.firebase && firebase.storage;
-  if (f) {
+  // firebase-apres.js appelle ceci dès que Firebase est chargé, avant la moindre écriture
+  window.__wzAvantFirebase = function () {
+    var f = firebase.firestore;
     ["set", "update", "delete"].forEach(function (k) { f.DocumentReference.prototype[k] = non; });
     f.CollectionReference.prototype.add = non; f.WriteBatch.prototype.commit = non; f.Firestore.prototype.runTransaction = non;
-  }
-  if (s) ["put", "putString", "delete"].forEach(function (k) { s.Reference.prototype[k] = non; });
+    var n = 0, t = setInterval(function () {   // les photos arrivent un peu après (plus-tard.js)
+      var s = firebase.storage; if (s && s.Reference) ["put", "putString", "delete"].forEach(function (k) { s.Reference.prototype[k] = non; });
+      if (s || ++n > 2000) clearInterval(t);
+    }, 30);
+  };
   function bandeau() {
     var b = document.createElement("div"); b.textContent = "Version d'essai · rien n'est enregistré"; b.id = "wz-essai";
     b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0);z-index:2147483647;background:#FFD23F;color:#14213D;font:700 11px/1.6 system-ui,sans-serif;padding:1px 12px;border-radius:0 0 10px 10px;pointer-events:none;white-space:nowrap";
@@ -31,10 +35,10 @@ function fabriquer() {
   const fichiers = execSync("git ls-files -z", { cwd: RACINE, maxBuffer: 1 << 28 }).toString().split("\0").filter((f) => f && !EXCLUS.test(f));
   if (fichiers.length + 4 > MAX_FICHIERS) throw new Error(fichiers.length + " fichiers : plus que la limite de " + MAX_FICHIERS);
   for (const f of fichiers) { const d = path.join(SORTIE, f); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(path.join(RACINE, f), d); }
-  // le blocage doit passer après Firebase et avant tous les scripts du site
-  const page = path.join(SORTIE, "index.html"), html = fs.readFileSync(page, "utf8"), repere = /<script defer src="https:\/\/www\.gstatic\.com\/firebasejs\/[^"]+firebase-messaging-compat\.js"><\/script>/;
-  if (!repere.test(html)) throw new Error("Firebase introuvable dans index.html : version d'essai non fabriquée");
-  fs.writeFileSync(page, html.replace(repere, (m) => m + '\n<script defer src="/essai.js"></script>'));
+  // le blocage est posé avant les scripts du site ; firebase-apres.js l'applique dès que Firebase arrive
+  const page = path.join(SORTIE, "index.html"), html = fs.readFileSync(page, "utf8"), repere = /<script defer src="min\/firebase-apres\.js"><\/script>/;
+  if (!repere.test(html)) throw new Error("firebase-apres.js introuvable dans index.html : version d'essai non fabriquée");
+  fs.writeFileSync(page, html.replace(repere, (m) => '<script defer src="/essai.js"></script>\n' + m));
   fs.writeFileSync(path.join(SORTIE, "essai.js"), NAVIGATEUR);
   fs.writeFileSync(path.join(SORTIE, "empreinte.json"), require("../empreinte.js").fabriquer(SORTIE));   // index.html vient de changer
   fs.writeFileSync(path.join(SORTIE, "robots.txt"), "User-agent: *\nDisallow: /\n");

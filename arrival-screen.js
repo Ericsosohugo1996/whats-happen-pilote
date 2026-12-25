@@ -184,6 +184,7 @@ catsWrap.appendChild(btn);
 });
 
 setTimeout(function () {
+if (typeof L === "undefined") return void (window.__wzPlusTard && window.__wzPlusTard().then(function () { if (typeof L !== "undefined" && document.getElementById("explore-leaflet-map")) __exploreShowMap(); }));
 const map = L.map("explore-leaflet-map").setView([ref.lat, ref.lng], 15);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 attribution: "© OpenStreetMap",

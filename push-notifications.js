@@ -10,6 +10,8 @@
 // Pour activer : coller la clé VAPID (Firebase Console → Paramètres du projet → Cloud Messaging
 // → Configuration Web Push → « Générer une paire de clés ») ci-dessous.
 (function(){ try { if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) { var sc = document.createElement("script"); sc.src = "native-ios.js"; document.head.appendChild(sc); } } catch (e) {} })();
+// chargé après l'affichage de l'accueil (plus-tard.js) : la page est alors déjà prête
+function __pushPret(f){ if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); }
 const FCM_VAPID_KEY = "BHZqP1TH4g9DUqHd4hIgzAcriAVmPYEQiusRUrdFed9ATQFHnQ_PAqepoQUQLWwOVduM0j4MtL6r06cKlhwSl1o";
 
 // Ville utilisée pour la notification hebdomadaire « Ton week-end » : la ville suivie si
@@ -30,7 +32,7 @@ function __syncPushCity(){
     if (c) db.collection("users").doc(auth.currentUser.uid).set({ pushCity: c }, { merge: true });
   } catch (e) {}
 }
-document.addEventListener("DOMContentLoaded", function () {
+__pushPret(function () {
   if (typeof setFollowedCity === "function") {
     var __origSetFollowed = setFollowedCity;
     window.setFollowedCity = function (k) { var r = __origSetFollowed.apply(this, arguments); setTimeout(__syncPushCity, 300); return r; };
@@ -63,7 +65,7 @@ async function __registerPushToken(){
 
 // Enregistre/rafraîchit le token au chargement si la permission est déjà accordée (session
 // précédente), après un court délai pour laisser la connexion Firebase (même anonyme) s'établir.
-document.addEventListener("DOMContentLoaded", () => {
+__pushPret(() => {
   if (("Notification" in window) && Notification.permission === "granted") {
     setTimeout(__registerPushToken, 1500);
   }
@@ -85,7 +87,7 @@ if ("Notification" in window) {
 // Si un push arrive alors que l'onglet est déjà ouvert au premier plan, Firebase ne l'affiche
 // pas automatiquement (ça reste au navigateur/OS quand l'onglet est en arrière-plan ou fermé) :
 // on l'affiche nous-mêmes dans ce cas, avec la même fonction que les notifications locales.
-document.addEventListener("DOMContentLoaded", () => {
+__pushPret(() => {
   if (typeof firebase === "undefined" || !firebase.messaging || !firebase.messaging.isSupported || !firebase.messaging.isSupported()) return;
   try {
     firebase.messaging().onMessage(function (payload) {
@@ -159,6 +161,6 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (e) {}
   }
   function start() { paint(); setInterval(paint, 2000); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 2000); });
+  if (document.readyState === "loading") __pushPret(function () { setTimeout(start, 2000); });
   else setTimeout(start, 2000);
 })();
