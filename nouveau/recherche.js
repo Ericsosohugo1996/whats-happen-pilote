@@ -19,7 +19,12 @@
   var cat = function () { var a = [].slice.call(arguments); return function (e) { return a.indexOf(e.category) >= 0; }; };
   var titre = function (re) { return function (e, t) { return re.test(t); }; };
   var ou = function (a, b) { return function (e, t, h) { return a(e, t, h) || b(e, t, h); }; };
+  // « classique » seul est trop large (théâtre, danse, voitures) : seulement avec « concert » ou « musique »
+  var CLASSIQUE = /\b(musique|concerts?|recital) (de (la )?musique )?classiques?\b|symphoni|philharmoni|\b(orchestre (de chambre|national|baroque)|quatuor|requiem|baroque|sonates?|cantates?|opera|orgues?|vivaldi|mozart|beethoven|bach|chopin|schubert|brahms|debussy|ravel|haendel|tchaikov\w*|rachmaninov|verdi|puccini|candlelight)\b/;
   var TYPES = [
+    [/\b(concerts?|musiques?)( de musique)? classiques?\b/, "Musique classique", function (e, t) { return e.category === "Musique classique" || /^(Musique|Spectacles|Festival)$/.test(e.category) && CLASSIQUE.test(t); }],
+    [/\b(thes? dansants?|apres[- ]midis? dansants?|bals?)\b/, "Bals et thés dansants", titre(/\bthes? dansants?\b|\bapres[- ]midis? dansants?\b|\bbals?\b/)],
+    [/\b(randonn?ees?|randos?|balades?)\b/, "Balades et randonnées", titre(/\brandonn|\brandos?\b|\bbalades?\b|marche nordique/)],
     [/\b(concerts?|musique|musiques|live)\b/, "Concerts", function (e, t) { return /\bconcerts?\b/.test(t) || (e.category === "Musique" || e.category === "Musique classique") && !/^marche\b/.test(t); }],
     [/\b(stand ?-?up|humour|humoristes?|one ?-?(wo)?man ?-?show|comedy ?club|comiques?|rire|rigoler|se marrer)\b/, "Humour", drole],
     [/\b(theatres?|pieces? de theatre)\b/, "Théâtre", function (e, t, h) { return e.category === "Spectacles" && /theatr|comedie|piece de/.test(h + " " + fold(e.place)); }],
@@ -67,7 +72,7 @@
     if (e.category === "Famille" || enfants(e, t, h) || /\b(ateliers?|stages?|cours|conferences?|reunions?|messe|visites?|balades?|activites|seniors?)\b/.test(t)) return false;
     return /^(Soirée|Festival|Musique)$/.test(e.category) || drole(e, t, h) || /\bquiz|blind.?test|karaoke|escape game|jeux de societe|murder party|open mic|\bjam\b|scene ouverte|degustation/.test(t);
   }
-  var VIDES = /^(a|au|aux|en|et|ou|le|la|les|l|un|une|des|du|de|d|pour|avec|sans|sur|dans|par|ce|cet|cette|ces|mon|ma|mes|nos|qui|que|quoi|qu|quel|quels|quelle|quelles|faire|fait|voir|aller|sortir|sorties?|idees?|evenements?|activites?|trucs?|choses?|je|j|on|nous|veux|cherche|envie|envies|y|il|t|est|c|s|se|passe|prochaine?s?|pres|chez|moi|ici|autour|ville|quelque|chose|the)$/;
+  var VIDES = /^(a|au|aux|en|et|ou|le|la|les|l|un|une|des|du|de|d|pour|avec|sans|sur|dans|par|ce|cet|cette|ces|mon|ma|mes|nos|qui|que|quoi|qu|quel|quels|quelle|quelles|faire|fait|voir|aller|sortir|sorties?|idees?|evenements?|activites?|trucs?|choses?|je|j|on|nous|veux|cherche|envie|envies|y|il|t|est|c|s|se|passe|prochaine?s?|pres|chez|moi|ici|autour|ville|quelque|chose|seule?s?|the)$/;
   // mots corrigés s'ils sont tapés avec une seule faute (« cnocert », « demian ») et s'ils n'existent dans aucun titre
   var CONNUS = "concert concerts musique spectacle spectacles theatre expo exposition festival brocante marche soiree soirees gratuit gratuite gratuits enfants famille cinema humour demain weekend aujourd samedi dimanche vendredi mercredi jeudi lundi janvier fevrier decembre novembre".split(" ");
   function uneFaute(a, b) {
@@ -99,7 +104,7 @@
     if (pris(/\b(reveillon|soir|veille) de noel\b/)) { r.p = annee(12, 24); r.moment = "soir"; }
     else if (pris(/\bjour de noel\b/)) r.p = annee(12, 25);
     else if (pris(/\b(nouvel an|jour de l'? ?an|reveillon|saint[- ]sylvestre|st[- ]sylvestre)\b/)) { r.p = annee(12, 31); r.nye = true; }
-    else if (pris(/\b(saint|st)[- ]valentin\b/)) r.p = annee(2, 14);
+    else if (pris(/\b(saint|st)[- ]valentin\b/)) { a = annee(2, 14); b = plus(a, -2); r.p = range(b < t ? t : b, a); r.valentin = a; }
     else if (pris(/\baujourd'? ?hui\b|\baujourd\b/)) r.p = "today";
     else if (pris(/\b(ce soir|cette nuit|tonight)\b/)) r.p = "wz-tonight";
     else if (pris(/\bapres[- ]demain\b/)) r.p = plus(t, 2);
@@ -121,6 +126,8 @@
     }
     if (r.p && m && /\d/.test(m[0])) q = q.replace(new RegExp("\\b(" + JOURS.join("|") + ")\\b"), " ");   // « samedi 26 décembre »
     if (r.p === null) q = q0;   // « 32/13 » : pas une date
+    // « thé dansant l'après-midi », sans date : l'après-midi, n'importe quel jour
+    if (!r.p && q === q0 && /\S/.test(q.replace(/\b(l')?apres[- ]midi\b/, "")) && !/apres[- ]midis? dansant/.test(q) && pris(/\b(l'|en |dans l')?apres[- ]midi\b/)) r.moment = "après-midi";
     if (r.p && r.p !== "wz-tonight") { if (pris(/\b(au |le )?soir(ee)?\b/)) r.moment = "soir"; else if (pris(/\b(le )?matin\b/)) r.moment = "matin"; else if (pris(/\b(l')?(apres[- ]midi|aprem)\b/)) r.moment = "après-midi"; }
     return q;
     function leJour(j) { for (var i = 0; i < 62; i++) { var d = plus(t, i); if (+d.slice(8) === j) return d; } return null; }
@@ -201,6 +208,7 @@
     if (r.moment && !e.isPlace) { var h = e.time || ""; if (!h || h === "00:00") return false; if (r.moment === "soir" ? h < "17:00" && h > "04:00" : r.moment === "matin" ? h >= "12:00" || h < "05:00" : h < "12:00" || h >= "18:00") return false; }
     if (r.heure && !e.isPlace && !aLHeure(e, r.heure)) return false;
     if (r.nye && !(e.category === "Soirée" || /nouvel an|jour de l.an|reveillon|sylvestre|new year|\bnye\b|2027|31 dec/.test(c.t))) return false;
+    if (r.valentin && !/valentin/.test(c.t) && !(e.date === r.valentin && amoureux(e, c.t, c.h))) return false;   // le 14 février, pas n'importe quel concert
     // plusieurs types : « brocante marché » = l'un ou l'autre ; « spectacle enfants » = les deux
     var cumul = r.types.filter(function (T) { return CUMUL.indexOf(T[1]) >= 0; }), aut = r.types.filter(function (T) { return CUMUL.indexOf(T[1]) < 0; });
     if (!cumul.every(function (T) { return T[2](e, c.t, c.h); })) return false;
@@ -213,9 +221,9 @@
   // L : toutes les sorties du moment demandé ; r : la phrase lue ; quel : « Le même jour » ou « Bientôt »
   var VOISINS = [
     [/\b(foot(ball)?|rugby|basket|hand(ball)?|tennis|volley|hockey|course|running|yoga|fitness)\b/, "du sport", function (e) { return e.category === "Sport"; }],
-    [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature)\b/, "des balades", function (e, t) { return /\bbalade|randonn|promenade|marche nordique/.test(t); }],
-    [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature|visites?|guidees?)\b/, "des balades et des visites", function (e, t) { return /balade|randonn|promenade|visite/.test(t); }],
-    [/\b(danse|salsa|bachata|kizomba|tango|swing|rock|zumba|bal|dancing|dj|techno|electro)\b/, "de quoi danser", function (e, t) { return e.category === "Soirée" || /\b(danse|danser|bal|salsa|bachata|tango|swing)\b/.test(t); }],
+    [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature)\b/, "des balades", function (e, t) { return /\bbalade|\brando|promenade|marche nordique/.test(t); }],
+    [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature|visites?|guidees?)\b/, "des balades et des visites", function (e, t) { return /balade|\brando|promenade|visite/.test(t); }],
+    [/\b(danse|salsa|bachata|kizomba|tango|swing|rock|zumba|bals?|dansants?|dancing|dj|techno|electro)\b/, "de quoi danser", function (e, t) { return e.category === "Soirée" || /\b(danse|danser|bal|salsa|bachata|tango|swing)\b/.test(t); }],
     [/\b(jazz|rap|metal|chorale|gospel|opera|classique|piano|chanson|reggae|blues)\b/, "de la musique", function (e) { return /^Musique/.test(e.category); }],
     [/\b(magie|magicien|cirque|ballet|marionnettes?|conte|theatre)\b/, "des spectacles", function (e) { return e.category === "Spectacles"; }],
     [/\b(musees?|peinture|photos?|galeries?|art|sculpture)\b/, "des expos", function (e) { return /^Expo/.test(e.category); }],
@@ -239,16 +247,24 @@
       if (l.length) return { l: l, dit: mots + quel + ", " + VOISINS[i][1] + " :" };
     }
     if (sujet && (l = essai({ heure: null, moment: "", max: null, gratuit: false })).length) return { l: l, dit: "Rien d’exact. " + quel + ", le même genre :" };
+    if (r.valentin && (l = essai({ valentin: null, reste: "" }).filter(function (e) { var c = texte(e); return amoureux(e, c.t, c.h); })).length) return { l: l, dit: "Pas encore de sortie annoncée pour la Saint-Valentin. " + quel + ", pour une sortie à deux :" };
+    // « randonnée », « bal » : reconnus comme types, mais aucune sortie de ce genre
+    if (sujet && !r.reste) for (var j = 0; j < VOISINS.length; j++) if (VOISINS[j][0].test(r.tape)) {
+      l = essai({ types: [], heure: null, moment: "" }).filter(function (e) { var c = texte(e); return VOISINS[j][2](e, c.t, c.h); });
+      if (l.length) return { l: l, dit: "Rien d’exact. " + quel + ", " + VOISINS[j][1] + " :" };
+    }
     return null;
   }
 
   // phrase courte : « Concerts · demain · gratuit »
   function dire(r) {
     var l = r.types.map(function (T) { return T[1]; }), d = "";
-    if (r.nye) d = "Nouvel An, 31 décembre";
+    if (r.valentin) d = "Saint-Valentin, jusqu’au 14 février";
+    else if (r.nye) d = "Nouvel An, 31 décembre";
     else if (r.mois) d = "en " + r.mois;
     else if (r.p) d = { today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[r.p] || (/^range/.test(r.p) ? "du " + court(r.p.slice(6, 16)) + " au " + court(r.p.slice(17)) : new Date(r.p + "T12:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).replace(/ 1 /, " 1er "));
     if (d) l.push(d + (r.moment ? (r.p === "tomorrow" ? " " : r.moment === "après-midi" ? ", l’" : ", le ") + r.moment : ""));
+    else if (r.moment) l.push(r.moment === "après-midi" ? "l’après-midi" : "le " + r.moment);
     if (r.heure) l.push(r.heure.d);
     if (r.abri) l.push("plutôt en intérieur");
     if (r.gratuit) l.push("gratuit");
