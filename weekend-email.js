@@ -38,6 +38,7 @@ const heure = (h) => (/^\d\d:\d\d$/.test(h || "") && h !== "00:00" ? +h.slice(0,
 const prixConnu = (e) => {
   const p = String(e.price || "").replace(/\s+/g, " ").replace(/^tarifs?\s*:\s*/i, "").trim();
   if (!/\d|gratuit|libre/i.test(p) || p.length > 45) return "";
+  if (e.priceSource === "texte complet OpenAgenda") return "";   // prix deviné dans un long texte : « Dès 3 € » était celui du parking (Cirque Imagine, 25/12/2026)
   if (/^gratuit$/i.test(p) && /^sg-/.test(e.id)) return /entr[ée]e (est )?(gratuite|libre|offerte)|free entry/i.test(e.description || "") ? "Entrée gratuite, conditions à vérifier" : "";
   return p;
 };

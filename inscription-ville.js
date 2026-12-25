@@ -2,13 +2,13 @@
 // La page contient seulement <div id="wz-mail" data-v="lyon" data-n="Lyon"></div> (sortie-pages.js, city-pages.js) ; ce fichier y met le formulaire.
 // L'adresse part directement chez Brevo, le prestataire d'envoi déjà utilisé par l'accueil : rien n'est gardé par le site.
 //
-// FERMÉ tant que OUVERT vaut false : rien ne s'affiche. Pour l'ouvrir, il faut l'accord d'Eric, l'envoi du jeudi branché (weekend-email-envoi.js) et un vrai essai réussi.
+// Pour refermer l'inscription : OUVERT = false, plus rien ne s'affiche. L'envoi du jeudi est dans weekend-email-envoi.js.
 // Le formulaire Brevo « Email du jeudi » a deux champs, EMAIL et VILLE_CLE (« lyon »), la double confirmation, et pas de CAPTCHA (cette page ne peut pas l'afficher).
 //   ?essai=inscription : regarder, sans rien envoyer
 //   ?essai=inscription-reelle : vraie inscription avant l'ouverture, pour l'essai
 (function () {
   "use strict";
-  var OUVERT = false;
+  var OUVERT = true;
   var FORMULAIRE = "https://ffb7b4de.sibforms.com/serve/MUIFADDLUnxOxx3gJAUfMkB4qXTAm8PDosZdyWgMnAEbpL3A0K7yfjBK8UwnKWuydaz-oMhdNQ5q8WL-BvJIbyMQj6mXUY9eTTXqSHwlg-vnZuDm0YSGW1GlF2qAuaGApENSp15KHh7BoQ6LzUJfUfuyuCc0CjNVSvBfIJ_4hUQvO4wrg9iBw4R4Xw6XIrCu0WacuqRl0hQzLnoRJQ==";
 
   var box = document.getElementById("wz-mail"), essai = /[?&]essai=inscription(&|$)/.test(location.search), reel = /[?&]essai=inscription-reelle(&|$)/.test(location.search);
