@@ -3,18 +3,21 @@
 // L'adresse part directement chez Brevo, le prestataire d'envoi déjà utilisé par l'accueil : rien n'est gardé par le site.
 //
 // ÉTEINT tant que FORMULAIRE est vide : rien ne s'affiche. Pour l'allumer, il faut d'abord :
-//   1. dans Brevo, un formulaire avec l'email et deux champs texte, VILLE (nom affiché) et VILLE_CLE (« lyon »), et la double confirmation par email ;
+//   1. dans Brevo, un formulaire avec l'email et un champ texte, VILLE_CLE (« lyon »), la double confirmation par email, et sans CAPTCHA (ce formulaire ne peut pas l'afficher) ;
 //   2. l'envoi du jeudi prêt, car le texte promet un email chaque jeudi ;
 //   3. coller l'adresse du formulaire ci-dessous (https://….sibforms.com/serve/…) et faire un vrai essai.
 // Pour regarder sans rien envoyer : ajouter ?essai=inscription à l'adresse d'une page.
 (function () {
   "use strict";
   var FORMULAIRE = "";
+  // Seulement les villes assez fournies pour tenir la promesse de chaque jeudi : au moins 3 sorties retenues par weekend-email.js
+  // pour les week-ends des 26-27 décembre et des 2-3 janvier. À refaire de temps en temps (node weekend-email.js).
+  var VILLES = " aix annemasse arles avignon bayonne bordeaux brest caen clermont colmar deauville larochelle lemans lille lyon macon marseille metz montpellier mulhouse nantes nice orleans paris pau rennes rouen stnazaire strasbourg toulouse tours valence ";
 
   var box = document.getElementById("wz-mail"), essai = /[?&]essai=inscription(&|$)/.test(location.search);
   if (!box || (!FORMULAIRE && !essai)) return;
   var cle = box.getAttribute("data-v"), ville = box.getAttribute("data-n");
-  if (!cle || !ville) return;
+  if (!cle || !ville || VILLES.indexOf(" " + cle + " ") < 0) return;
 
   var st = document.createElement("style");
   st.textContent = "#wz-mail{margin:44px 0 0;padding:24px 22px;border:1px solid var(--line);border-radius:22px;background:var(--bg2)}#wz-mail h2{margin:0 0 6px;font-size:clamp(23px,3vw,30px)}#wz-mail p{margin:0;max-width:64ch}#wz-mail form{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px}" +
@@ -31,7 +34,7 @@
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     if (essai) { etat.textContent = "Essai : rien n’a été envoyé."; return; }
-    var d = new FormData(f); d.append("VILLE", ville); d.append("VILLE_CLE", cle); d.append("locale", "fr");
+    var d = new FormData(f); d.append("VILLE_CLE", cle); d.append("locale", "fr");
     b.disabled = true; etat.textContent = "Un instant…";
     var arret = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (arret) arret.abort(); }, 15000);
     // « réussi » seulement si Brevo le confirme : jamais de fausse bonne nouvelle

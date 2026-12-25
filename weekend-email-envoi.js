@@ -9,7 +9,7 @@ const { fabriquer, villes } = require("./weekend-email.js");
 const { weekendDates } = require("./weekend-push.js");
 
 const API = process.env.BREVO_API || "https://api.brevo.com/v3", CLE = process.env.BREVO_API_KEY || "", MODE = process.env.MODE || "apercu";
-const EXPEDITEUR = process.env.BREVO_EXPEDITEUR || "", LISTE = Number(process.env.BREVO_LISTE || 0), PLAFOND = 280;   // offre gratuite : 300 emails par jour, on garde une marge pour les confirmations d'inscription
+const EXPEDITEUR = process.env.BREVO_EXPEDITEUR || "", LISTE = Number(process.env.BREVO_LISTE || 0), REPONSES = "whazup.contact@gmail.com", PLAFOND = 280;   // offre gratuite : 300 emails par jour, on garde une marge pour les confirmations d'inscription
 const PREFIXE = "Week-end ";   // nom des listes par ville chez Brevo : « Week-end lyon »
 
 async function brevo(methode, chemin, corps) {
@@ -27,7 +27,7 @@ async function toutes(chemin, champ, pas) {
 }
 const membres = (id) => toutes("/contacts/lists/" + id + "/contacts", "contacts", 500);
 const paquets = (l) => Array.from({ length: Math.ceil(l.length / 100) }, (_, i) => l.slice(i * 100, i * 100 + 100));
-const campagne = (nom, m) => ({ name: nom, subject: m.objet, previewText: m.apercu, sender: { name: "Whazup", email: EXPEDITEUR }, htmlContent: m.html });
+const campagne = (nom, m) => ({ name: nom, subject: m.objet, previewText: m.apercu, sender: { name: "Whazup", email: EXPEDITEUR }, replyTo: REPONSES, htmlContent: m.html });
 
 async function essai(ville, maintenant) {
   const vers = process.env.BREVO_EMAIL_ESSAI || ""; if (!vers) throw new Error("il manque BREVO_EMAIL_ESSAI");
