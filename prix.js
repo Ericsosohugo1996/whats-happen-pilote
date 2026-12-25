@@ -18,6 +18,10 @@ const PAS_ENTREE_AVANT = /(lots?|gagner|gains?|cadeaux?|bons?( d'achat)?|valeur|
 const PAS_ENTREE_APRES = /^\s*(de|d'|en) (lots?|cadeaux?|gains?|bons?|dotation|remise|reduction|supplement|caution|consommation)|^\s*(le |la |\/ ?|par )?(metre|ml|stand|emplacement|carnet|carte|kg|kilo|verre|bouteille|l'annee|an\b|trimestre|mois|semaine|cours|boisson|repas)|^\s*(d'|de |l')?(adhesion|cotisation)|^\s*(en |de )?(supplement|moins)|^\s*les? \d+ |^\s*:? ?pour les (adherents|membres|abonnes)/;
 const MOT_PRIX = /\b(tarifs?( [a-z]+){0,3}|plein tarif|(?<!\bau )prix( [a-z]+){0,2}|entree( [a-z]+){0,2}|p\.?a\.?f\.?|participation( [a-z]+){0,3}|droit d'entree|(places?|billets?|tickets?) ?(:|a |a partir|des |de (?=\d)))/g;
 
+// parking payant : « entrée du parking… tickets de sortie en vente à 3 € », « 3 € le parking » (« parking gratuit » n'est pas concerné)
+const PARKING = /\b(parkings?|stationnements?|garer|tickets? de sortie)\b(?! ?(?:est |sont )?(?:gratuits?|offerts?|libres?|inclus|compris))/;
+const PARKING_APRES = /^[^.;!?€\d]{0,25}\b(parkings?|stationnements?)\b(?! ?(?:est |sont )?(?:gratuits?|offerts?|libres?|inclus|compris))/;
+
 function montants(t) {
   const out = []; let m; MONTANT.lastIndex = 0;
   while ((m = MONTANT.exec(t))) {
@@ -34,7 +38,8 @@ function montantsEntree(texte) {
   return montants(t).filter((x) => {
     const avant = t.slice(Math.max(0, x.i - 45), x.i), apres = t.slice(x.fin, x.fin + 30);
     if (x.v > 500 || PAS_ENTREE_AVANT.test(avant) || PAS_ENTREE_APRES.test(apres)) return false;
-    return mots.some((i) => i < x.i && x.i - i <= 90) ;
+    const mot = mots.filter((i) => i < x.i && x.i - i <= 90).pop(); // le mot « tarif », « entrée »… le plus proche avant le montant
+    return mot !== undefined && !PARKING.test(t.slice(mot, x.i)) && !PARKING_APRES.test(t.slice(x.fin, x.fin + 45));
   });
 }
 const COND_GRATUIT = /\b(moins de|- ?de|-\s?\d+|jusqu'a|avant|enfants?|adherents?|abonnes?|etudiants?|accompagnateurs?|sous condition|sous reserve d'achat|pour les|premiers?|chomeurs?|demandeurs?|rsa|habitants?|residents?|beneficiaires?|membres?|scolaires?|pass)\b/;
