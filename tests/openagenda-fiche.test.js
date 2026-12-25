@@ -28,6 +28,18 @@ test("un prix déjà connu n'est jamais remplacé", () => {
   const o = completer({ title: "Concert", price: "8 €", link: "a" }, "Tarif : 12 €", null); assert.deepStrictEqual(o, { title: "Concert", price: "8 €", link: "a" });
   assert.strictEqual(completer({ title: "Concert", price: "Voir sur place" }, "Tarif : 12 €").price, "Dès 12 €");
 });
+test("le parking n'est pas le prix d'entrée", () => {
+  assert.strictEqual(p("Entrée du parking par la rue. Parking payant. Tickets de sortie en vente à 3€ au bar"), "");
+  assert.strictEqual(p("Tarif parking : 3 €"), ""); assert.strictEqual(p("Tarifs : 5 € le parking"), "");
+  assert.strictEqual(p("Tarif : 21 €. Entrée du parking : 3 €"), "Dès 21 €");
+  assert.strictEqual(p("Parking payant sur place. Tarif : 12 €"), "Dès 12 €");
+});
+test("« gratuit » dans le texte d'un spectacle vendu en billetterie : pas de prix annoncé", () => {
+  const f = (link, reg) => completer({ title: "Concert", price: "Voir sur place", link }, "Un duo rare. Entrée libre.", reg).price;
+  assert.strictEqual(f("https://www.ticketmaster.fr/fr/x"), "Voir sur place"); assert.strictEqual(f("https://openagenda.com/x", "https://www.fnacspectacles.com/place/x"), "Voir sur place");
+  assert.strictEqual(f("https://openagenda.com/fnac-spectacles/events/les-crinieres-dor"), "Voir sur place");
+  assert.strictEqual(f("https://www.billetweb.fr/x"), "Gratuit");
+});
 test("les deux robots s'en servent", () => {
   const { convertir } = require("../openagenda-en-cours.js"); assert.strictEqual(typeof convertir, "function");
   const fs = require("fs"), path = require("path"), lu = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8").split("FICHE.completer(").length - 1;
