@@ -13,6 +13,7 @@ let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page 
 const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
 const STABLES = require("./pages-stables.js");   // une page déjà en ligne garde son adresse
 const SAISON = require("./pages-saison.js");   // Noël et Halloween : la page garde son adresse toute l'année
+const MARCHES = require("./jours-marche.js");   // MARCHÉS : un marché n'est annoncé qu'à un jour prouvé, sinon « jour à vérifier »
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
@@ -188,7 +189,7 @@ function itemsHtml(ev, today, max) {
   for (const e of ev.slice(0, max)) {
     const dbl = e.date + (e.time || "") + hrefOf(e); if (vus.has(dbl)) continue; vus.add(dbl);   // même sortie venue de deux sources
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\" data-j=\"" + esc(e.date) + "\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
-    const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
+    const meta = [MARCHES.mention(e), e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
     const pg = PAGES.get(e.id);
     const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10), c = sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: e.title, meta });
     html += /^\d{4}-\d\d-\d\d$/.test(fin) && fin > e.date ? c.replace("<li ", "<li data-f=\"" + fin + "\" ") : c;   // dernier jour : lu par jour-exact.js
@@ -260,7 +261,8 @@ function pickSpread(list, max, score, { maxMkt = Infinity, usedTitles = [] } = {
   return sortEv(out);
 }
 const joinFr = (a) => a.join(", ").replace(/, ([^,]*)$/, " et $1");
-const sortEv = (l) => l.sort((a, b) => (a.date + (a.time || "99:99")).localeCompare(b.date + (b.time || "99:99")));
+const cleTri = (e) => e.date + (e.__jourInconnu ? "1" : "0") + (e.time || "99:99");   // MARCHÉS : jour à vérifier = en fin de journée
+const sortEv = (l) => l.sort((a, b) => cleTri(a).localeCompare(cleTri(b)));
 const prep = (s) => (/^[AEIOUYÉÈÊH]/i.test(s) && !/^(Hy|Hu)/i.test(s) ? "à " : "à ") + s; // « à » partout (Le Havre → à Le Havre reste lisible)
 
 function readPlaces(key, name) {
@@ -369,6 +371,7 @@ async function main() {
     try { list = JSON.parse(fs.readFileSync(path.join("data", "events", key + ".json"), "utf8")); } catch (e) { continue; }
     if (!Array.isArray(list)) continue;
     list = list.filter((e) => !(e && /openagenda\.com\/randodate\//i.test(e.link || "")));   // annonces en série masquées, comme sur le site
+    list = MARCHES.corriger(list, today);   // MARCHÉS
     const ev = sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= last));
     hubs[key] = ev;
     const lend = [NOEL_SEASON ? NOEL_END : SAISON.finSuite("noel", today), NA_SEASON ? NA_END : ""].sort().pop();
