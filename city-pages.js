@@ -13,6 +13,7 @@ let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page 
 const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
 const STABLES = require("./pages-stables.js");   // une page déjà en ligne garde son adresse
 const SAISON = require("./pages-saison.js");   // Noël et Halloween : la page garde son adresse toute l'année
+const TITRES = require("./titres-clairs.js");   // TITRES : « Marché » devient « Marché – Kilstett » (commune écrite par la source)
 const MARCHES = require("./jours-marche.js");   // MARCHÉS : un marché n'est annoncé qu'à un jour prouvé, sinon « jour à vérifier »
 const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
@@ -193,7 +194,7 @@ function itemsHtml(ev, today, max) {
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\" data-j=\"" + esc(e.date) + "\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
     const meta = [MARCHES.mention(e), e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
     const pg = PAGES.get(e.id);
-    const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10), c = sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: e.title, meta });
+    const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10), c = sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: TITRES.clair(e), meta });
     html += /^\d{4}-\d\d-\d\d$/.test(fin) && fin > e.date ? c.replace("<li ", "<li data-f=\"" + fin + "\" ") : c;   // dernier jour : lu par jour-exact.js
   }
   if (curDay) html += "</ul>\n";
@@ -277,7 +278,7 @@ function ideesWeekend(sub, centre, today, wkB) {
 function ideesHtml(l) {
   return "<h2>Nos idées pour ce week-end</h2>\n<ul>\n" + l.map(({ ambiance, e }) => {
     const pg = PAGES.get(e.id), j = longDate(e.date);
-    return sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: ambiance, titre: e.title, meta: [j.charAt(0).toUpperCase() + j.slice(1) + ", " + heureFr(e.time), lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : ""].filter(Boolean).join(" · ") });
+    return sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: ambiance, titre: TITRES.clair(e), meta: [j.charAt(0).toUpperCase() + j.slice(1) + ", " + heureFr(e.time), lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : ""].filter(Boolean).join(" · ") });
   }).join("") + "</ul>\n";
 }
 // au-delà de 2 marchés ordinaires dans une journée, les suivants passent après les autres sorties du même jour
