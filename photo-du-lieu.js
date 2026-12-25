@@ -13,7 +13,10 @@
   window.__wzPhotoDuLieu = true;
   var avant = window.fetch, RE = /\/data\/(events|bars)\/([^\/]+?)(\.soon)?\.json$/;
   var plusP = null, lieuxP = {};
-  function lire(u) { return avant.call(window, u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function lire(u) {   // __wzListes : listes partagées avec photo-verifiee.js, demandées une seule fois
+    var L = window.__wzListes = window.__wzListes || {};
+    return L[u] || (L[u] = avant.call(window, u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+  }
   function plus() { return plusP || (plusP = lire("/photos-lieux-plus.json").then(function (d) { return d || {}; })); }
   function cle(t) {
     return R.fold(t).replace(/œ/g, "oe").replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").split(/[^a-z0-9]+/)
