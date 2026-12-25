@@ -16,4 +16,14 @@ function ecrire(liste) {
   Object.keys(c).forEach(function (k) { if (c[k].v.length === liste.length) c[k] = c[k].v; });
   return { n: liste.length, c: c };
 }
-module.exports = { ecrire };
+
+/* Le reste du calendrier d'une très grande ville, sans répéter ce que le petit paquet contient déjà (data/events-suite/paris.json) :
+ o : pour chaque sortie du fichier complet, 1 si elle est dans le petit paquet ; r : les autres sorties ; d : les descriptions du petit paquet.
+ vitesse.js en refait exactement la liste complète. s : la même empreinte des deux côtés ; si elle diffère, le site prend le fichier complet. */
+function suite(liste, dansSoon, empreinte) {
+  var soon = [], reste = [];
+  var o = liste.map(function (e) { var x = dansSoon(e); (x ? soon : reste).push(e); return x ? 1 : 0; }).join("");
+  var d = ecrire(soon.map(function (e) { return "description" in e ? { description: e.description } : {}; })).c.description || [];
+  return { s: empreinte, o: o, r: ecrire(reste), d: d };
+}
+module.exports = { ecrire, suite };

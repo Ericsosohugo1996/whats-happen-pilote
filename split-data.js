@@ -17,7 +17,7 @@ const SOURCES = [
   { kind: "bars", file: "osm-bars.json" },
   { kind: "events", file: "datatourisme-events.json" },
 ];
-const OUT = "data";
+const crypto = require("crypto"), OUT = "data", SUITE = path.join(OUT, "events-suite"), suites = [];
 const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {} };
 
 function safe(key) {
@@ -635,13 +635,22 @@ for (const { kind, file } of SOURCES) {
       const sp = path.join(dir, city + ".soon.json");
       if (list.length > 400) {
         const lim = new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10);
-        const soon = list.filter((e) => !e.date || e.date <= lim).map((e) => { const c = Object.assign({}, e); delete c.description; return c; });
-        const sj = JSON.stringify(soon.length > 1000 ? COLONNES.ecrire(soon) : soon);   // Paris : rangé en colonnes, un quart de moins à télécharger (colonnes.js)
+        const proche = (e) => !e.date || e.date <= lim;
+        const soon = list.filter(proche).map((e) => { const c = Object.assign({}, e); delete c.description; return c; });
+        // Paris : rangé en colonnes, un quart de moins à télécharger ; et le reste du calendrier sans répéter ce paquet (colonnes.js)
+        let paquet = soon;
+        if (soon.length > 1000) {
+          const s = crypto.createHash("sha256").update(json).digest("hex").slice(0, 12), xp = path.join(SUITE, city + ".json"), xj = JSON.stringify(COLONNES.suite(list, proche, s));
+          paquet = Object.assign({ s }, COLONNES.ecrire(soon)); suites.push(city + ".json");
+          fs.mkdirSync(SUITE, { recursive: true }); if (!fs.existsSync(xp) || fs.readFileSync(xp, "utf8") !== xj) fs.writeFileSync(xp, xj);
+        }
+        const sj = JSON.stringify(paquet);
         if (!fs.existsSync(sp) || fs.readFileSync(sp, "utf8") !== sj) fs.writeFileSync(sp, sj);
         index.soon[city] = soon.length;
       } else if (fs.existsSync(sp)) fs.unlinkSync(sp);
     }
   }
+  if (kind === "events" && fs.existsSync(SUITE)) for (const f of fs.readdirSync(SUITE)) if (!suites.includes(f)) fs.unlinkSync(path.join(SUITE, f));
   if (kind === "events") for (const f of fs.readdirSync(dir)) if (f.endsWith(".soon.json") && !index.soon[f.slice(0, -10)]) fs.unlinkSync(path.join(dir, f));
   console.log(kind + " :", items.length, "éléments,", Object.keys(byCity).length, "villes");
 }
