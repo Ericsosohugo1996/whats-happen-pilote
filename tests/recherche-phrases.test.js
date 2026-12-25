@@ -29,8 +29,29 @@ assert.strictEqual(R.lire("porte ouverte").reste, "porte ouverte");
 // remplacements : proches de la demande, et la phrase dit la différence
 const P = (q) => { const x = R.proches(L, R.lire(q), "Bientôt"); return x && [x.l.map((e) => e.id).join(""), x.dit]; };
 assert.deepStrictEqual(P("match de foot"), ["g", "Rien pour « foot ». Bientôt, le même genre :"]);
-assert.deepStrictEqual(P("randonnée"), ["h", "Rien pour « randonnée ». Bientôt, des balades :"]);
+assert.deepStrictEqual(P("randonnée"), ["h", "Rien d’exact. Bientôt, le même genre :"]);
 assert.strictEqual(P("visite guidée du musée romain")[0], "i");
 assert.strictEqual(P("expo moins de 5 euros")[0], "f"); assert.ok(/Aucun prix annoncé à 5 € ou moins/.test(P("expo moins de 5 euros")[1]));
 assert.strictEqual(P("zzz"), null);
+// mots de tous les jours : randonnée = rando = balade, thé dansant, concert classique, « seul », Saint-Valentin
+{
+  const M = [
+    { id: "r", title: "4ème Rando pédestre", category: "Sport", date: "2026-12-27", time: "09:00" },
+    { id: "t", title: "Thé dansant", category: "Divers", date: "2026-12-27", time: "14:30" },
+    { id: "u", title: "Balade ornithologique", category: "Divers", date: "2026-12-27", time: "10:00" },
+    { id: "k", title: "Geryy - Je comprends seul", category: "Musique", date: "2026-12-27", time: "20:00" },
+    { id: "q", title: "Quatuor Debussy", category: "Musique", date: "2026-12-27", time: "18:00" },
+    { id: "v", title: "Dîner de la Saint-Valentin", category: "Divers", date: "2027-02-13", time: "20:00" },
+    { id: "w", title: "Bourse aux jouets", category: "Brocante", date: "2027-02-14", time: "09:00" }];
+  const g = (q) => { const r = R.lire(q); return M.filter((e) => R.garde(e, r)).map((e) => e.id).join(""); };
+  for (const q of ["randonnée", "rando", "balades"]) assert.strictEqual(g(q), "ru", q);
+  assert.strictEqual(g("bal"), "t", "« bal » n'est pas « balade »"); assert.strictEqual(g("après-midi thé dansant"), "t"); assert.strictEqual(R.lire("après-midi thé dansant").reste, "");
+  assert.strictEqual(g("concert classique"), "q"); assert.strictEqual(R.lire("danse classique").reste, "danse classique");
+  assert.strictEqual(R.lire("sortir seul").reste, ""); assert.strictEqual(g("sortir seul"), "rtukqvw");
+  assert.strictEqual(R.lire("saint valentin").p, "range:2027-02-12:2027-02-14"); assert.strictEqual(g("saint valentin"), "v");
+  assert.strictEqual(R.lire("demain après-midi").moment, "après-midi"); assert.strictEqual(g("que faire l'après-midi"), "t");
+  assert.ok(R.dire(R.lire("thé dansant après-midi")).includes("l’après-midi"));
+  assert.ok(/Pas encore de sortie annoncée/.test(R.proches([M[4]], R.lire("saint valentin"), "Un autre jour").dit));
+  assert.strictEqual(R.proches([L[8]], R.lire("randonnée"), "Bientôt").dit, "Rien d’exact. Bientôt, des balades et des visites :");
+}
 console.log("recherche-phrases : tout est bon");
