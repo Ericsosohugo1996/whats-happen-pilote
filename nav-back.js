@@ -16,6 +16,20 @@
   var pushed = 0;         // étapes ajoutées à l'historique
   var ignore = 0;         // retours déclenchés par nous (fermeture au clic)
   var watched = new WeakSet();
+  // fiche ouverte depuis une liste des pages « sorties/ » (visiteur venu de Google) : le retour ramène à cette liste, pas à l'accueil.
+  // Seulement pour la première fiche : dès qu'elle est quittée autrement, le retour redevient celui de l'application.
+  var depuisListe = (function () {
+    try {
+      var n = performance.getEntriesByType("navigation")[0];
+      return /[?&]ev=/.test(location.search) && document.referrer.indexOf(location.origin + "/sorties/") === 0 && history.length > 1 && !!n && n.type === "navigate";
+    } catch (e) { return false; }
+  })(), ficheVue = false;
+  function seuleFiche() { var c = current(); return c.length === 1 && c[0] === "view:detail"; }
+  document.addEventListener("click", function (e) {
+    if (!depuisListe || !e.target.closest || !e.target.closest("#btn-back-detail") || !seuleFiche()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); depuisListe = false;
+    history.go(-pushed - 1);
+  }, true);
   var raf = 0;
 
   function shown(el) {
@@ -57,6 +71,7 @@
     // ordre d'ouverture : on garde les anciennes dans leur ordre, on ajoute les nouvelles à la fin
     open = open.filter(function (k) { return now.indexOf(k) >= 0; });
     now.forEach(function (k) { if (open.indexOf(k) < 0) open.push(k); });
+    if (open.indexOf("view:detail") >= 0) ficheVue = true; else if (ficheVue) depuisListe = false;
     var d = open.length;
     while (pushed < d) { pushed++; try { history.pushState({ wz: pushed }, "", location.href); } catch (e) { pushed--; break; } }
     if (d === 0) rescue();
@@ -110,6 +125,7 @@
     // on ferme la couche du dessus
     var top = open[open.length - 1];
     if (!top) return;
+    if (depuisListe && idx === 0 && top === "view:detail") { depuisListe = false; history.back(); return; }
     var ok = closeLayer(top);
     setTimeout(function () {
       var still = current();

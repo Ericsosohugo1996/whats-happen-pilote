@@ -465,7 +465,8 @@ async function main() {
       themes: tp.filter((t) => ["concerts", "spectacles", "expos", "gratuit"].includes(t.T.slug)).map((t) => ({ slug: t.T.slug, label: t.T.label })) };
   };
   let NA = { urls: [], pages: {} };
-  try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords, shell, write: naWrite, SITE, OUT, today, km, liensDe, memoire: memoireNA }); }
+  try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords, shell, write: naWrite, SITE, OUT, today, km, liensDe, memoire: memoireNA,
+    pageDe: (e) => (PAGES.get(e.id) || {}).href || "", inscription: (k, nom) => (hubs[k] ? sortiePages.inscription(k, nom, esc) : "") }); }
   catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4. écriture des pages
@@ -509,13 +510,14 @@ async function main() {
     urls.push({ u: canonical, p: "0.7" }); nMain++;
     }
 
-    // pages ciblées
+    // pages ciblées ; formulaire de l'email du jeudi : seulement pour les villes du site, qui ont une sélection
+    const mail = E.kind === "ville" && hubs[key] ? sortiePages.inscription(key, name, esc) : "";
     for (const { T, sub, from, to } of tp) {
       if (T.external) continue;
       if (T.places) {
         const can = SITE + "/" + OUT + "/" + slug + "/a-voir/";
         const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>Que visiter à " + esc(name) + " ? Les lieux à ne pas manquer</h1>\n<p class=\"lead\">" + sub.length + " lieux à voir à " + esc(name) + " et autour : monuments, musées, patrimoine et sites remarquables.</p>\n" + chips("a-voir") + placesHtml(sub, MAX_PLACES) + (sub.wikidata ? "<p class=\"lead\">Sélection établie à partir de Wikidata (données libres) et de DATAtourisme.</p>\n" : "") +
-          "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n";
+          "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + mail;
         const ld = { "@context": "https://schema.org", "@type": "ItemList", name: "À voir à " + name, itemListElement: sub.slice(0, MAX_LD).map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "TouristAttraction", name: String(p.title).slice(0, 100), description: clip(p.description, 200), address: String(p.place || "").slice(0, 160) } })) };
         write(slug + "/a-voir", shell({ title: "Que visiter à " + name + " ? " + sub.length + " lieux à ne pas manquer | Whazup", desc: "Que voir à " + name + " : " + sub.slice(0, 3).map((p) => p.title).join(", ") + " et " + (sub.length - 3) + " autres lieux à visiter.", canonical: can, body, ld }));
         urls.push({ u: can, p: "0.6" }); nTheme++;
@@ -599,7 +601,7 @@ async function main() {
       }
       const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>" + esc(h1) + "</h1>\n<p class=\"lead\">" + esc(intro2) + " Mise à jour chaque jour.</p>\n" + chips(T.slug) +
         "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + listing +
-        (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "");
+        (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "") + mail;
       const can = SITE + "/" + OUT + "/" + slug + "/" + T.slug + "/";
       write(slug + "/" + T.slug, shell({ title, desc, canonical: can, body, ld: ldList(name, ordered, T.label + " à") }));
       urls.push({ u: can, p: "0.6" }); nTheme++;
