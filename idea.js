@@ -655,6 +655,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   window.__wzIdee = {
     // appelés par l'écran unique : les 3 questions, une envie (« Bien manger », « Boire un verre »…), une phrase comme « je m'ennuie »
     guide: function (w) { depart(w); guide(); },
+    // écran de recherche : « restaurant », « bar à cocktails », « musée ouvert demain » -> { dit, l } ou null ; pret() est appelé quand les adresses choisies arrivent
+    lieux: function (q, pret) { if (!window.__wzRestos) restosLoad().then(pret); var x = repondre(q); return x.lieux && !x.ville ? x : null; },
+    lieu: function (q, id) { depart(); demander(q); if (id) screenRoute(id); },
     envie: function (k, w) { depart(w); S.mood = k; S.want = mood(k)[3].slice(); restosLoad().then(function () { if (document.getElementById("wz-idea") && S.mood === k && S.ecran === "res") go(); }); go(); },
     phrase: function (q, w) { var s0 = S; S = { when: w || "tonight", want: [], zone: "city", offset: 0, ranked: [] }; var ok = flou(q); if (!ok) S = s0; else document.body.classList.add("wz-idea-open"); return ok; },
     combien: function () { var r = document.getElementById("wz-idea"); return !r ? 0 : (r.querySelector("#wz-i-map") ? 1 : 0) + (S.g ? S.g.pile.length : S.ecran === "res" ? 1 : 0); },
@@ -712,7 +715,10 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         var soir = r.p === "wz-tonight" || r.moment === "soir" || r.heure && r.heure.a >= 1020;
         S.want = [lieu]; S.when = r.p === "tomorrow" ? "tomorrow" : r.p && r.p !== "today" && r.p !== "wz-tonight" ? "weekend" : soir ? "tonight" : "now";
         if (lieu === "musee" && S.when === "tonight") S.when = "tomorrow";
-        var lx = rank(); if (lx.length) return { dit: { resto: "Bonnes tables", bar: "Bars", musee: "Musées et monuments" }[lieu] + (dit ? " · " + dit.charAt(0).toLowerCase() + dit.slice(1) : ""), l: lx, lieux: true, ville: r.ville };
+        var lx = rank(), PREF = /\bcocktail|\bvins?\b|\bbieres?\b|\bbrunch|\bmusee/.exec(r.tape), pf = PREF && PREF[0].replace(/s$/, "");
+        // « bar à cocktails », « musée » : d'abord ceux dont le nom ou le texte le dit
+        if (pf) { var dit1 = function (x) { return normT([x.ev.title, x.ev.kind, x.ev.description].join(" ")).indexOf(pf) >= 0; }; lx = lx.filter(dit1).concat(lx.filter(function (x) { return !dit1(x); })); }
+        if (lx.length) return { dit: { resto: "Bonnes tables", bar: "Bars", musee: "Musées et monuments" }[lieu] + (dit ? " · " + dit.charAt(0).toLowerCase() + dit.slice(1) : ""), l: lx, lieux: true, ville: r.ville };
       }
       var tout = pool().filter(function (e) {
         if (e.isPlace) return !JUNK_PLACE_RE.test(String(e.title || ""));

@@ -59,9 +59,9 @@
       '<h2 tabindex="-1"></h2><div class="nr-e" role="group" aria-label="Choisir une envie">' + ENVIES.map(function (e, i) { return '<button type="button" class="id-m id-' + e[4] + '" data-envie="' + i + '"' + (e[2] === "idee" ? "" : ' aria-pressed="false"') + (i < VISIBLES ? "" : " hidden") + '><i aria-hidden="true">' + e[3] + "</i><b>" + e[0] + "</b></button>"; }).join("") + "</div>" +
       '<div class="nr-2"><button type="button" data-envies aria-expanded="false">Plus d’envies</button><button type="button" class="nr-g" data-guide>Aide-moi à choisir</button></div>' +
       '<div class="nr-m" role="group" aria-label="Choisir un moment">' + MOMENTS.map(function (m) { return '<button type="button" data-moment="' + m[0] + '" aria-pressed="false">' + m[1] + "</button>"; }).join("") + "</div>" +
-      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
+      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nr-l nr-li"></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
     document.body.appendChild(ec);
-    var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l", ec), titre = $("h2", ec);
+    var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l:not(.nr-li)", ec), adresses = $(".nr-li", ec), titre = $("h2", ec);
     var moment = "wz-tonight", duSoir = false, combien = 20, revenir = null, pres = false, parti = false, cherche = false, vu = "", minuteur = 0;   // cherche : ouvert par la recherche de l'accueil
     var ouvert = function () { return !ec.classList.contains("hidden"); };
 
@@ -80,8 +80,11 @@
       var sans = v.replace(/(^|\s)(gratuite?s?|gratos|free)(?=\s|$)/gi, " ").trim(), l, loin;
       if (lu.gratuit && p && sans && (l = trouver(sans, p)).length) return { l: l, p: p, dit: "Le même jour, mais l’entrée gratuite n’est pas annoncée :" };
       if (p && (l = trouver(v, "")).length) return { l: l, p: "", dit: "À d’autres dates :" };
+      if (v && R.proches && (l = R.proches(trouver("", p), lu, p ? "Le même jour" : "Bientôt"))) return { l: l.l, p: p, dit: p === "wz-weekend" || /^range/.test(p) ? l.dit.replace("Le même jour", "Aux mêmes dates") : l.dit };
       if (pres) { pres = false; try { loin = trouver(v, p); } finally { pres = true; } if (loin.length) return { l: loin, p: p, dit: "Un peu plus loin que 2 km :" }; }
       if (lu.gratuit && sans && (l = trouver(sans, "")).length) return { l: l, p: "", dit: "L’entrée gratuite n’est pas annoncée pour celles-ci :" };
+      if (v && p && R.proches && (l = R.proches(trouver("", ""), lu, "Un autre jour"))) return { l: l.l, p: "", dit: l.dit };
+      if (v && p && window.WzSelection && (l = window.WzSelection.choisir(trouver("", p), p, 8)).length > 2) return { l: l, p: p, dit: "Rien avec ces mots. Aux mêmes dates, à ne pas manquer :" };
       if (v) { l = trouver("", ""); if (window.WzSelection) l = window.WzSelection.choisir(l, "", 8); if (l.length) return { l: l, p: "", dit: "Rien avec ces mots. En attendant, les prochaines sorties à ne pas manquer :" }; }
       return null;
     }
@@ -102,9 +105,15 @@
       var dite = v ? R.dire(lu) : "", charge = !!window.__wzDataLoading, h = "";
       if (lu.ville) h = '<button type="button" data-ville="' + esc(lu.ville.cle) + '">Chercher à ' + esc(lu.ville.nom) + "</button>";
       // rien trouvé : plutôt qu'un écran vide, ce qui s'en approche le plus, et on dit en quoi c'est différent
-      var proche = !lu.ville && !L.length && !charge ? approchant(v, p, lu) : null;
-      if (!lu.ville && !L.length && !charge) h = (proche ? '<span class="nr-pr">' + esc(proche.dit) + "</span>" : "") + (v || pres ? '<button type="button" data-vider>Tout voir</button>' : "");
-      dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
+      // « restaurant », « bar à cocktails », « musée ouvert demain » : des adresses, avant les sorties
+      var I = window.__wzIdee, adr = v && !lu.ville && I && I.lieux ? I.lieux(v, function () { if (ouvert() && q.value.trim() === v) dessiner(); }) : null, sans = !L.length && !adr;
+      adresses.innerHTML = adr ? "<h3>" + esc(adr.dit.split(" · ")[0]) + "</h3>" + adr.l.slice(0, 5).map(function (x) {
+        var km = x.ev.distance != null ? (Math.round(x.ev.distance * 10) / 10).toString().replace(".", ",") + " km" : "", k = x.ev.kind && x.ev.kind !== x.ev.category ? x.ev.kind : "";
+        return '<button type="button" class="nr-s" data-lieu="' + esc(x.ev.id) + '"><span><b>' + esc(x.ev.title) + "</b><small>" + esc([k, String(x.ev.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</small></span></button>";
+      }).join("") + "<small>Horaires" + (lu.max != null || lu.gratuit ? " et prix" : "") + " à vérifier avant de partir.</small>" + (adr.l.length > 5 ? '<button type="button" class="nr-b" data-lieu="">Voir les ' + adr.l.length.toLocaleString("fr-FR") + " adresses</button>" : "") : "";
+      var proche = !lu.ville && sans && !charge ? approchant(v, p, lu) : null;
+      if (!lu.ville && sans && !charge) h = (proche ? '<span class="nr-pr">' + esc(proche.dit) + "</span>" : "") + (v || pres ? '<button type="button" data-vider>Tout voir</button>' : "");
+      dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
       if (proche) { L = proche.l; p = proche.p; }
       var haut = window.WzSelection && window.__nvMini ? window.WzSelection.choisir(L, p, 8) : [], pris = {}; haut.forEach(function (e) { pris[e.id] = 1; });
@@ -166,6 +175,8 @@
       var d = b.dataset;
       if (b.classList.contains("nr-x")) return fermer();
       if (d.ev) { revenir = { y: ec.scrollTop, x: cartes.scrollLeft }; cacher(); return openDetail(d.ev); }
+      if (d.lieu && findEventById(d.lieu)) { revenir = { y: ec.scrollTop, x: cartes.scrollLeft }; cacher(); return openDetail(d.lieu); }   // un lieu qui a sa fiche ; « retour » ramène ici
+      if ("lieu" in d) { var ph = q.value.trim(); return passer(function (I) { I.lieu(ph, d.lieu); }); }
       if ("plus" in d) { combien += 30; return dessiner(); }
       if ("liste" in d) return surAccueil();
       if (d.ville) return changerVille(d.ville);
