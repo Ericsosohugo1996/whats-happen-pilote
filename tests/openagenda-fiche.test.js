@@ -30,6 +30,7 @@ test("un prix déjà connu n'est jamais remplacé", () => {
 });
 test("le parking n'est pas le prix d'entrée", () => {
   assert.strictEqual(p("Entrée du parking par la rue. Parking payant. Tickets de sortie en vente à 3€ au bar"), "");
+  assert.strictEqual(p("Tarif réduit pour les enfants. Horaires : 14h et 17h. Parking : Parc relais TCL. Tickets à 3€ sous nos chapiteaux"), "");
   assert.strictEqual(p("Tarif parking : 3 €"), ""); assert.strictEqual(p("Tarifs : 5 € le parking"), "");
   assert.strictEqual(p("Tarif : 21 €. Entrée du parking : 3 €"), "Dès 21 €");
   assert.strictEqual(p("Parking payant sur place. Tarif : 12 €"), "Dès 12 €");
@@ -38,6 +39,10 @@ test("« gratuit » dans le texte d'un spectacle vendu en billetterie : pas de p
   const f = (link, reg) => completer({ title: "Concert", price: "Voir sur place", link }, "Un duo rare. Entrée libre.", reg).price;
   assert.strictEqual(f("https://www.ticketmaster.fr/fr/x"), "Voir sur place"); assert.strictEqual(f("https://openagenda.com/x", "https://www.fnacspectacles.com/place/x"), "Voir sur place");
   assert.strictEqual(f("https://openagenda.com/fnac-spectacles/events/les-crinieres-dor"), "Voir sur place");
+  const g = (texte) => completer({ title: "Cirque", price: "Voir sur place", link: "https://openagenda.com/fnac-spectacles/events/x" }, texte).price;
+  assert.strictEqual(g("Tarif : 3 €"), "Voir sur place"); assert.strictEqual(g("Tarif : 21 €"), "Dès 21 €");
+  const { completerPrix } = require("../prix.js"), e = { id: "z", title: "Les Crinières", date: "2027-01-22", price: "Voir sur place", description: "Accès gratuit.", link: "https://openagenda.com/fnac-spectacles/events/x" };
+  completerPrix([e], []); assert.strictEqual(e.price, "Voir sur place", "split-data.js suit la même règle");
   assert.strictEqual(f("https://www.billetweb.fr/x"), "Gratuit");
 });
 test("les deux robots s'en servent", () => {

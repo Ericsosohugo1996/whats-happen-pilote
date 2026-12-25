@@ -20,7 +20,12 @@ const MOT_PRIX = /\b(tarifs?( [a-z]+){0,3}|plein tarif|(?<!\bau )prix( [a-z]+){0
 
 // parking payant : « entrée du parking… tickets de sortie en vente à 3 € », « 3 € le parking » (« parking gratuit » n'est pas concerné)
 const PARKING = /\b(parkings?|stationnements?|garer|tickets? de sortie)\b(?! ?(?:est |sont )?(?:gratuits?|offerts?|libres?|inclus|compris))/;
+const PARC_AVANT = /\b(parkings?|parcs? relais|stationnements?)\b(?! ?(?:est |sont )?(?:gratuits?|offerts?|libres?|inclus|compris))(?!.*\b(tarifs?|prix|entree|participation|places?|billets?)\b)/;
 const PARKING_APRES = /^[^.;!?€\d]{0,25}\b(parkings?|stationnements?)\b(?! ?(?:est |sont )?(?:gratuits?|offerts?|libres?|inclus|compris))/;
+
+// billetteries où l'on achète sa place : un « gratuit » lu dans le texte parle sans doute d'autre chose (les moins de 3 ans, un atelier…)
+const PAYANTE = /(^|\.)(ticketmaster\.fr|fnacspectacles\.com|francebillet\.com|digitick\.com|seetickets\.com|billetreduc\.com)$/;
+const enVente = (u) => { try { const x = new URL(u); return PAYANTE.test(x.hostname) || /^\/(fr\/)?fnac-spectacles\//.test(x.pathname); } catch (e) { return false; } };
 
 function montants(t) {
   const out = []; let m; MONTANT.lastIndex = 0;
@@ -39,7 +44,7 @@ function montantsEntree(texte) {
     const avant = t.slice(Math.max(0, x.i - 45), x.i), apres = t.slice(x.fin, x.fin + 30);
     if (x.v > 500 || PAS_ENTREE_AVANT.test(avant) || PAS_ENTREE_APRES.test(apres)) return false;
     const mot = mots.filter((i) => i < x.i && x.i - i <= 90).pop(); // le mot « tarif », « entrée »… le plus proche avant le montant
-    return mot !== undefined && !PARKING.test(t.slice(mot, x.i)) && !PARKING_APRES.test(t.slice(x.fin, x.fin + 45));
+    return mot !== undefined && !PARKING.test(t.slice(mot, x.i)) && !PARC_AVANT.test(t.slice(Math.max(0, x.i - 150), x.i)) && !PARKING_APRES.test(t.slice(x.fin, x.fin + 45));
   });
 }
 const COND_GRATUIT = /\b(moins de|- ?de|-\s?\d+|jusqu'a|avant|enfants?|adherents?|abonnes?|etudiants?|accompagnateurs?|sous condition|sous reserve d'achat|pour les|premiers?|chomeurs?|demandeurs?|rsa|habitants?|residents?|beneficiaires?|membres?|scolaires?|pass)\b/;
@@ -147,10 +152,10 @@ function completerPrix(items, sources) {
     if (a) { ev.price = a.price; ev.priceSource = a.source; n.autreSource++; const g = fauxGratuit(ev); if (g) ev.price = g; continue; }
     if (!sansPrix(ev.price)) continue; // « Billetterie en ligne » : le prix est chez la billetterie, le texte n'est qu'un résumé
     const p = prixDuTexte(ev);
-    if (p) { ev.price = p; ev.priceSource = "description"; if (p === "Gratuit") n.texteGratuit++; else n.texte++; }
+    if (p && !(p === "Gratuit" && (enVente(ev.link) || enVente(ev.billetterie)))) { ev.price = p; ev.priceSource = "description"; if (p === "Gratuit") n.texteGratuit++; else n.texte++; }
   }
   return n;
 }
 // prix d'une fiche que le tri des doublons va retirer : son titre permet encore de la retrouver chez une autre source
 function chercheurPrix(sources) { const idx = indexPrix(sources); return (ev) => prixAutreSource(ev, idx); }
-module.exports = { chercheurPrix, prixConditions, prixDuTexte, fauxGratuit, prixBilletZero, completerPrix, sansPrix, sansMontant, INCONNU };
+module.exports = { enVente, chercheurPrix, prixConditions, prixDuTexte, fauxGratuit, prixBilletZero, completerPrix, sansPrix, sansMontant, INCONNU };
