@@ -7,6 +7,9 @@
 "use strict";
 const { prixDuTexte, sansPrix } = require("./prix.js");
 const BILLETTERIE = /(^|\.)(ticketmaster\.fr|shotgun\.live|fnacspectacles\.com|francebillet\.com|billetweb\.fr|helloasso\.com|weezevent\.com|digitick\.com|eventbrite\.(fr|com)|dice\.fm|seetickets\.com|yurplan\.com|billetreduc\.com)$/;
+// billetteries où l'on achète sa place : un « gratuit » lu dans le texte parle sans doute d'autre chose (les moins de 3 ans, un atelier…)
+const PAYANTE = /(^|\.)(ticketmaster\.fr|fnacspectacles\.com|francebillet\.com|digitick\.com|seetickets\.com|billetreduc\.com)$/;
+const enVente = (u) => { try { const x = new URL(u); return PAYANTE.test(x.hostname) || /^\/(fr\/)?fnac-spectacles\//.test(x.pathname); } catch (e) { return false; } };
 const MAX_TEXTE = 2000, MAX_MONTANTS = 6, MIN_EUROS = 3, MAX_EUROS = 150;
 
 const nu = (h) => String(h || "").replace(/<(br|\/p|\/li|\/h\d|\/div|\/td)\b[^>]*>/gi, " . ").replace(/<[^>]+>/g, " ")
@@ -39,8 +42,9 @@ function lienBilletterie(reg) {
 
 // o : la fiche préparée par le robot ; texte et inscription : ce qu'OpenAgenda a envoyé
 function completer(o, texte, inscription) {
-  if (sansPrix(o.price)) { const p = prixTexteComplet(o.title, texte); if (p) { o.price = p; o.priceSource = "texte complet OpenAgenda"; } }
-  const b = lienBilletterie(inscription); if (b && b !== o.link) o.billetterie = b;
+  const b = lienBilletterie(inscription);
+  if (sansPrix(o.price)) { const p = prixTexteComplet(o.title, texte); if (p && !(/^gratuit/i.test(p) && (enVente(b) || enVente(o.link)))) { o.price = p; o.priceSource = "texte complet OpenAgenda"; } }
+  if (b && b !== o.link) o.billetterie = b;
   return o;
 }
 module.exports = { completer, prixTexteComplet, lienBilletterie };
