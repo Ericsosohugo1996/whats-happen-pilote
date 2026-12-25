@@ -1,4 +1,4 @@
-// jours-marche.js — jour d'ouverture des marchés dans les pages Google (déc. 2026). Utilisé par city-pages.js.
+// jours-marche.js — jour d'ouverture des marchés (déc. 2026). La même règle pour les pages Google (city-pages.js) et pour l'appli (market-days.js).
 // Problème : beaucoup de marchés arrivent avec une période (01/01 → 31/12) et sans leur jour. Le robot leur donne alors la date du jour,
 // et la page affichait « Aujourd'hui vendredi » pour un marché dont le texte dit « tous les mardis ».
 // Règle (demande d'Eric, 25/12/2026) : ne jamais déduire un jour sans preuve suffisante.
@@ -9,9 +9,11 @@
 //   - La source donne un jour et son texte un autre : « jour à vérifier » aussi.
 //   - Marchés de Noël, périodes de moins de deux semaines, jours déjà donnés par la source : inchangés.
 //   - Le 1er janvier, le 1er mai et le 25 décembre : « jour férié : à vérifier ».
-// Les données des robots ne sont pas modifiées. Pour annuler : retirer les lignes « MARCHÉS » de city-pages.js.
+// Les données des robots ne sont pas modifiées. Pour annuler dans les pages Google : retirer les lignes « MARCHÉS » de city-pages.js.
+(function () {
 "use strict";
-const REC = require("./recurrence.js");
+const REC = typeof module !== "undefined" && module.exports ? require("./recurrence.js") : window.WzRecurrence;
+if (!REC) return;
 const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’`]/g, "'");
 const J = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], N = "(?:" + J.join("|") + ")s?";
 const LISTE = N + "(?:(?: matins?)?(?:,| et| ou| &| et le| et les|, le|, les)? " + N + ")*", MOMENT = "(?: ?:)? (?:matins?|apres-midis?|soirs?|en matinee|de \\d|a partir de|des \\d)";
@@ -72,4 +74,6 @@ function corriger(liste, today) {
   }
   return out;
 }
-module.exports = { preuve, etat, corriger, mention };
+const api = { preuve, etat, corriger, mention };
+if (typeof module !== "undefined" && module.exports) module.exports = api; else window.WzMarches = api;
+})();
