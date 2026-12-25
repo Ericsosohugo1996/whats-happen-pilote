@@ -8816,7 +8816,7 @@ function eventPhotoHTML(ev, extraImgStyle){
   const photo = ev.photo || CATEGORY_PHOTOS[ev.category] || "";
   const styleAttr = extraImgStyle ? ` style="${extraImgStyle}"` : "";
   return photo
-    ? `<img src="${photo}" alt="${ev.title || ""}" loading="lazy" referrerpolicy="no-referrer" data-scene="${ev.scene || ""}"${styleAttr} onerror="this.outerHTML = window.sceneSVG(this.dataset.scene);">`
+    ? `<img src="${texteSur(photo)}" alt="${texteSur(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-scene="${texteSur(ev.scene)}"${styleAttr} onerror="this.outerHTML = window.sceneSVG(this.dataset.scene);">`
     : sceneSVG(ev.scene);
 }
 // ---- temps de marche estimé (en minutes) à partir d'une distance en km ----
@@ -8869,11 +8869,11 @@ function exploreRowHTML(ev, walkMin, isFirst, badgeHtml){
     '</div>' +
     '<div style="flex:1; min-width:0;">' +
     '<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">' +
-    '<div style="font-family:var(--font-display); font-size:13.5px; font-weight:600; color:#14213D; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + ev.title + '</div>' +
+    '<div style="font-family:var(--font-display); font-size:13.5px; font-weight:600; color:#14213D; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + texteSur(ev.title) + '</div>' +
         (priceLabel ? '<div style="font-size:10px; font-weight:800; color:#fff; background:' + priceBg + '; padding:4px 9px; border-radius:999px; white-space:nowrap; flex-shrink:0;">' + priceLabel + '</div>' : '') +
     '</div>' +
     (badgeHtml ? '<div style="margin-top:3px;">' + badgeHtml + '</div>' : '') +
-    (ev.place ? '<div style="font-size:11px; color:#999; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + ev.place + '</div>' : '') +
+    (ev.place ? '<div style="font-size:11px; color:#999; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + texteSur(ev.place) + '</div>' : '') +
     '<div style="display:flex; align-items:center; gap:8px; margin-top:4px;">' +
     '<span style="font-size:11px; color:#E85D3D; font-weight:600;">🚶 ' + walkMin + ' min</span>' +
     (dateLabel ? '<span style="font-size:11px; color:#888;">· ' + dateLabel + '</span>' : '') +
@@ -9102,6 +9102,11 @@ function renderMap(events){
   if (radiusTagEl) radiusTagEl.classList.toggle("hidden", !state.userPos);
 }
  
+// titre, lieu, rubrique : du texte, jamais du code de page ; « < », « & » et les guillemets s'affichent tels quels
+function texteSur(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"); }
+// « Duo Andaluz - Espace culturel du Vieux Lyon - Lyon » : la salle et la ville sont déjà écrites dessous (nouveau/selection.js)
+function titreAffiche(ev){ try { return window.WzSelection ? WzSelection.titre(ev, true) : ev.title; } catch (e) { return ev.title; } }
+function estComplet(ev){ return !!(window.WzSelection && WzSelection.complet && !ev.isPlace && WzSelection.complet(ev)); }
 function eventCardHTML(ev){
   const distTxt = ev.distance != null ? ev.distance.toFixed(1).replace(".", ",") + (state.userPos ? " km" : " km du centre") : "";
    const dateTimeTxt = ev.isPlace ? (ev.recurring || "Horaires à vérifier") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + heureOuInfo(ev)));
@@ -9115,16 +9120,16 @@ function eventCardHTML(ev){
   const priceCls = priceType === "free" ? "free" : priceType === "inscription" ? "inscr" : "paid";
   const priceLabel = priceType === "free" ? "Gratuit" : priceType === "inscription" ? "Inscription" : "Payant";
   return `
-    <button class="event-card${ev.isPlace ? " event-card--place" : ""}" data-id="${ev.id}" data-cat="${ev.category}">
+    <button class="event-card${ev.isPlace ? " event-card--place" : ""}" data-id="${texteSur(ev.id)}" data-cat="${texteSur(ev.category)}">
       <div class="thumb-wrap">
         <div class="thumb">${thumbHTML}</div>
         <div class="thumb-badge" style="background:${catColor};">${catIcon}</div>
       </div>
       <div class="info">
-      <div class="cat" style="color:${catColor};">${catLabel}</div>
-        <div class="title">${ev.title}</div>
-        ${venueTxt ? `<div class="venue">${venueTxt}</div>` : ""}
-        <div class="meta">${metaTxt}</div>
+      <div class="cat" style="color:${catColor};">${texteSur(catLabel)}</div>
+        <div class="title">${estComplet(ev) ? '<span class="wz-complet">Complet</span> ' : ""}${texteSur(titreAffiche(ev))}</div>
+        ${venueTxt ? `<div class="venue">${texteSur(venueTxt)}</div>` : ""}
+        <div class="meta">${texteSur(metaTxt)}</div>
       </div>
       <div class="dist ${priceCls}">${priceLabel}</div>
     </button>`;
@@ -9170,13 +9175,13 @@ function featuredCardHTML(ev){
   const photo = ev.photo || CATEGORY_PHOTOS[ev.category] || "";
    const dateTimeTxt = ev.isPlace ? (ev.recurring || "Horaires à vérifier") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + heureOuInfo(ev)));
   return `
-    <button class="featured-card" data-id="${ev.id}">
-      <div class="featured-photo" style="${photo ? "background-image:url('" + photo + "');" : "background:linear-gradient(135deg,#14213D,#0B1526);"}">
+    <button class="featured-card" data-id="${texteSur(ev.id)}">
+      <div class="featured-photo" style="${photo ? "background-image:url('" + texteSur(encodeURI(decodeURI(photo)).replace(/'/g, "%27")) + "');" : "background:linear-gradient(135deg,#14213D,#0B1526);"}">
         <span class="featured-badge">⭐ À LA UNE</span>
         <div class="featured-body">
-          <div class="featured-cat">${ev.category}</div>
-          <div class="featured-title">${ev.title}</div>
-          <div class="featured-meta">📍 ${ev.place || ""} · 🕐 ${dateTimeTxt}</div>
+          <div class="featured-cat">${texteSur(ev.category)}</div>
+          <div class="featured-title">${texteSur(ev.title)}</div>
+          <div class="featured-meta">📍 ${texteSur(ev.place)} · 🕐 ${texteSur(dateTimeTxt)}</div>
         </div>
       </div>
     </button>`;
@@ -9567,7 +9572,7 @@ function openDetail(id){
     heroEl.innerHTML = sceneSVG(ev.scene);
   } 
   document.getElementById("detail-cat").textContent = iconFor(ev.category) + " " + ev.category;
-   document.getElementById("detail-title").textContent = ev.title;
+   document.getElementById("detail-title").textContent = titreAffiche(ev);
    if (ev.date) {
     const rl = recurrenceLabel(ev);
     if (rl) {

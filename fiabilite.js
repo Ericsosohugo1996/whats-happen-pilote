@@ -11,7 +11,7 @@
 const REC = require("./recurrence.js");
 const { fuseauVille, parisVersLocal } = require("./fuseaux.js");
 const PAS_UNE_SORTIE = new RegExp([
-  "\\bdons? (de|du) sang\\b", "\\bgroupes? de parole\\b", "\\bjob dating\\b", "^recrutement\\b", "\\bfrance (services|travail)\\b",
+  "\\bdons? (de|du) sang\\b", "\\bgroupes? de parole\\b", "\\bjob dating\\b", "^recrutement\\b", "\\bfrance ?(services|travail)\\b",
   "\\bpermanences? (d |de |du |sur |numerique|juridique|ecrivain|ecoute|mercredi|france)", "^permanences?$", "\\baide aux devoirs\\b", "\\bsoutien scolaire\\b", "\\becrivains? publics?$",
   "\\bassemblee generale\\b", "\\bconseil municipal\\b", "\\breunion publique\\b", "\\bprofil de competences\\b", "\\bimage pro\\b", "\\bdepistage\\b",
   "\\bappel a (candidatures?|projets?|benevoles?)\\b", "^conference en ligne\\b", "\\bwebinaires?\\b", "\\ben visio(conference)?\\b", "\\bexposition virtuelle\\b",
