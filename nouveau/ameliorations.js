@@ -75,6 +75,16 @@
       } finally { __searchQuery = g[0]; s.selectedPeriod = g[1]; s.selectedCategories = g[2]; s.selectedArrondissement = g[3]; }   // eslint-disable-line no-global-assign
       return L.filter(function (e) { return e.date >= window.__wzIsoDay(0) && (!pres || e.distance <= 2); });
     }
+    // dans l'ordre : le même jour mais pas gratuit, les mêmes sorties à d'autres dates, plus loin que 2 km, puis les belles sorties des prochains jours
+    function approchant(v, p, lu) {
+      var sans = v.replace(/(^|\s)(gratuite?s?|gratos|free)(?=\s|$)/gi, " ").trim(), l, loin;
+      if (lu.gratuit && p && sans && (l = trouver(sans, p)).length) return { l: l, p: p, dit: "Le même jour, mais l’entrée gratuite n’est pas annoncée :" };
+      if (p && (l = trouver(v, "")).length) return { l: l, p: "", dit: "À d’autres dates :" };
+      if (pres) { pres = false; try { loin = trouver(v, p); } finally { pres = true; } if (loin.length) return { l: loin, p: p, dit: "Un peu plus loin que 2 km :" }; }
+      if (lu.gratuit && sans && (l = trouver(sans, "")).length) return { l: l, p: "", dit: "L’entrée gratuite n’est pas annoncée pour celles-ci :" };
+      if (v) { l = trouver("", ""); if (window.WzSelection) l = window.WzSelection.choisir(l, "", 8); if (l.length) return { l: l, p: "", dit: "Rien avec ces mots. En attendant, les prochaines sorties à ne pas manquer :" }; }
+      return null;
+    }
     function choisie(e, lu) { return e[2] === "idee" ? false : e[2] ? e[2].every(function (x) { return lu.types.some(function (T) { return T[1] === x; }); }) : lu.gratuit; }
     function sorties(n) { return n.toLocaleString("fr-FR") + " sortie" + (n > 1 ? "s" : ""); }
     function prix(e) { var t = ""; try { t = eventPriceType(e) === "free" ? "Gratuit" : /\d.*€/.test(e.price || "") ? e.price : ""; } catch (x) {} return t; }
@@ -91,9 +101,12 @@
       MOMENTS.forEach(function (m) { $('[data-moment="' + m[0] + '"]', ec).setAttribute("aria-pressed", String(m[0] === p)); });
       var dite = v ? R.dire(lu) : "", charge = !!window.__wzDataLoading, h = "";
       if (lu.ville) h = '<button type="button" data-ville="' + esc(lu.ville.cle) + '">Chercher à ' + esc(lu.ville.nom) + "</button>";
-      else if (!L.length && !charge) { var n = p ? trouver(v, "").length : 0; h = n ? '<button type="button" data-moment="">Voir ' + sorties(n) + " à d’autres dates</button>" : v || pres ? '<button type="button" data-vider>Tout voir</button>' : ""; }
+      // rien trouvé : plutôt qu'un écran vide, ce qui s'en approche le plus, et on dit en quoi c'est différent
+      var proche = !lu.ville && !L.length && !charge ? approchant(v, p, lu) : null;
+      if (!lu.ville && !L.length && !charge) h = (proche ? '<span class="nr-pr">' + esc(proche.dit) + "</span>" : "") + (v || pres ? '<button type="button" data-vider>Tout voir</button>' : "");
       dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
+      if (proche) { L = proche.l; p = proche.p; }
       var haut = window.WzSelection && window.__nvMini ? window.WzSelection.choisir(L, p, 8) : [], pris = {}; haut.forEach(function (e) { pris[e.id] = 1; });
       var html = haut.map(carte).join("");
       if (html !== vu) {
@@ -105,7 +118,7 @@
         var w = {}; try { w = window.__nvQuand(e) || {}; } catch (x) {}
         var km = e.distance != null ? (Math.round(e.distance * 10) / 10).toString().replace(".", ",") + " km" : "";
         return '<button type="button" class="nr-s" data-ev="' + esc(e.id) + '"><span><b>' + esc(window.WzSelection ? window.WzSelection.titre(e) : e.title) + "</b><small>" + esc([w.pill, String(e.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</small></span><em>" + esc(prix(e)) + "</em></button>";
-      }).join("") + (reste.length > combien ? '<button type="button" class="nr-b" data-plus>Voir plus de sorties</button>' : "") + (L.length ? '<button type="button" class="nr-b" data-liste>Voir ces sorties sur la carte</button>' : "");
+      }).join("") + (reste.length > combien ? '<button type="button" class="nr-b" data-plus>Voir plus de sorties</button>' : "") + (L.length && !proche ? '<button type="button" class="nr-b" data-liste>Voir ces sorties sur la carte</button>' : "");
     }
 
     // « Une idée ? » prend la suite (3 questions, adresses) ; son bouton retour ramène ici, comme on l'avait laissé
