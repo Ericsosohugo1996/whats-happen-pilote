@@ -23,3 +23,7 @@ t("mémoire abîmée : ignorée sans erreur", () => assert.deepStrictEqual(Objec
 t("mémoire relue telle quelle ; absente : vide", () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "na-")), m = { zz1: souvenir(3) };
   assert.deepStrictEqual(NA.lireMemoire(d), {}); NA.ecrireMemoire(d, m); assert.deepStrictEqual(NA.lireMemoire(d), m); fs.rmSync(d, { recursive: true }); });
+t("formulaire de l'email du jeudi : la clé de la ville, une seule fois ; rien si la ville n'a pas de sélection", () => {
+  const pages = {}; NA.build({ cities: { zz1: "Aville", zz2: "Bville" }, slugOf: (k) => k, hasMain: () => true, coords: {}, km, memoire: { zz1: souvenir(9), zz2: souvenir(9) },
+    shell: (o) => o.body, write: (rel, h) => { pages[rel] = h; }, SITE: "https://x", OUT: "sorties", today: "2027-06-10", liensDe: () => null, inscription: (k, nom) => (k === "zz1" ? "<mail " + k + " " + nom + ">" : "") });
+  assert.strictEqual(pages["zz1/nouvel-an"].split("<mail zz1 Aville>").length, 2); assert.ok(!pages["zz2/nouvel-an"].includes("<mail")); });

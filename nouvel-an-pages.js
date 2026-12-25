@@ -142,7 +142,7 @@ function shareHref(e, key) {
 }
 function cardHtml(e, meta, key) {
   const u = photoOf(e), t = esc(String(e.title).slice(0, 120)), repas = kindOf(e) === "repas";
-  const href = "/?ev=" + encodeURIComponent(e.id) + "&amp;v=" + encodeURIComponent(e.city || key);
+  const href = e.page || "/?ev=" + encodeURIComponent(e.id) + "&amp;v=" + encodeURIComponent(e.city || key);   // la page de la sortie s'affiche tout de suite, et le retour ramène à la liste ; sinon, sa fiche dans l'application
   const cr = u && e.photoCredit ? "<span class=\"ny-cr\">" + esc(String(e.photoCredit).slice(0, 60)) + "</span>" : "";
   return "<li class=\"ny-card\"><div class=\"ny-im" + (repas ? " r" : "") + "\" aria-hidden=\"true\"><i>" + (repas ? "🍽️" : "🎆") + "</i>" +
     (u ? "<img src=\"" + esc(u) + "\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.classList.add('ko')\">" : "") + cr + "</div>" +
@@ -247,7 +247,7 @@ function ecrireMemoire(dossier, m) {
 const souvenir = (C, n) => ({ y: n.y, n: C.it.length, l: C.it.slice(0, MAX_MEMOIRE).map((e) => [String(e.title).slice(0, 120), lieuDe(e, C.name), kindOf(e) === "repas" ? 1 : 0]) });
 
 // C : { key, name, slug } ; m : souvenir de cette ville. Ni prix, ni horaire, ni lien vers les soirées passées : ils ne valent plus.
-function attente(C, m, n, { hasMain, coords, km, liensDe, OUT, canonical }) {
+function attente(C, m, n, { hasMain, coords, km, liensDe, inscription, OUT, canonical }) {
   const ou = prep(C.name), nuit = longDate(n.d31), saison = n.d31.slice(0, 4) + "-11-15";
   const A = liensDe ? autrement(C, { coords, km, liensDe, OUT, attente: true }) : { haut: "", bas: "" };
   const ouverte = n.today < saison;
@@ -261,7 +261,7 @@ function attente(C, m, n, { hasMain, coords, km, liensDe, OUT, canonical }) {
     "<h2>Le 31 décembre " + m.y + ", pour mémoire</h2>\n<p class=\"lead\">" + nb + (m.n > 1 ? " figuraient dans notre liste. Elles sont passées" : " figurait dans notre liste. Elle est passée") + " : rien ne dit qu’on les retrouvera au prochain réveillon.</p>\n" +
     "<ul class=\"ny-avant\">\n" + m.l.map(([t, l, r]) => "<li><b>" + esc(t) + "</b><small>" + esc([r ? "Réveillon ou dîner" : "", l].filter(Boolean).join(" · ")) + "</small></li>").join("\n") + "\n</ul>\n" +
     (m.n > m.l.length ? "<p class=\"lead\"><small>Et " + (m.n - m.l.length) + " autre" + (m.n - m.l.length > 1 ? "s" : "") + ".</small></p>\n" : "") +
-    A.bas + "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Le Nouvel An dans toutes les villes</a></p>\n";
+    (inscription ? inscription(C.key, C.name) : "") + A.bas + "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Le Nouvel An dans toutes les villes</a></p>\n";
   return { canonical, body, title: "Nouvel An " + (n.y + 1) + " " + ou + " : les soirées du 31 décembre | Whazup",
     desc: (ouverte ? "Le programme du 31 décembre " + n.y + " " + ou + " sera publié ici à partir de mi-novembre." : "Les soirées du 31 décembre " + n.y + " " + ou + ", dès qu’elles sont annoncées.") +
       " En attendant : " + (m.n > 1 ? "les soirées" : "la soirée") + " du 31 décembre " + m.y + " et les sorties du moment." };
@@ -300,9 +300,10 @@ const withSize = (html, img) => (img ? html.replace(/(<meta property="og:image" 
 
 // Point d'entrée, appelé par city-pages.js.
 //   cities : { clé: nom } (CITIES de app.js) ; slugOf(clé) : adresse de la ville (ou null) ; hasMain(clé) : la ville a-t-elle une page « Sorties » ;
+//   pageDe(e) : adresse de la page de la sortie, ou vide ; inscription(clé, nom) : place du formulaire de l'email du jeudi ;
 //   coords : { clé: [lat, lng] } ; shell, write, SITE, OUT, today : outils de city-pages.js.
 // Rend { urls, pages: { clé: nombre } }.
-function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today, km, liensDe, memoire }) {
+function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today, km, liensDe, memoire, pageDe, inscription }) {
   const n = Object.assign(nights(today), { today }), mem = Object.assign({}, memoire), urls = [], pages = {};
   const idxCan = SITE + "/" + OUT + "/nouvel-an/";
   // villes sans soirée à montrer, mais dont la page Nouvel An existe déjà : page d'attente
@@ -311,7 +312,7 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
     for (const key of Object.keys(mem)) {
       const slug = !pages[key] && cities[key] && Array.isArray(mem[key].l) && mem[key].l.length ? slugOf(key) : null; if (!slug) continue;
       const C = { key, name: cities[key], slug }, canonical = SITE + "/" + OUT + "/" + slug + "/nouvel-an/", google = mem[key].n >= MIN_GOOGLE;
-      const html = shell(attente(C, mem[key], n, { hasMain, coords, km, liensDe, OUT, canonical }));
+      const html = shell(attente(C, mem[key], n, { hasMain, coords, km, liensDe, inscription, OUT, canonical }));
       write(slug + "/nouvel-an", google ? html : PAS_GOOGLE(html));
       if (google) urls.push({ u: canonical, p: "0.4" });
       l.push(C);
@@ -342,6 +343,7 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
   }
   const all = Object.values(per);
   for (const C of all) mem[C.key] = souvenir(C, n);
+  if (pageDe) for (const C of all) for (const e of C.it) e.page = pageDe(e);
   ecrireMemoire(OUT, mem);
   const updated = longDate(today).replace(/^\S+ /, "");   // « 17 décembre 2026 »
   const nightLong = longDate(n.d31);                       // « jeudi 31 décembre 2026 »
@@ -372,10 +374,11 @@ function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today
       "<h1>Nouvel An " + (n.y + 1) + " " + esc(prep(name)) + " : les soirées du 31 décembre</h1>\n" +
       "<p class=\"lead\">" + esc(lead) + "</p>\n" + suite + "<p class=\"lead\"><small>" + esc(NOTE) + "</small></p>\n" + CARD_CSS +
       "<a class=\"cta ny-w\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + shareAll(can, prep(name)) + apres.haut;
+    const mail = inscription ? inscription(key, name) : "";   // entre les deux listes, sinon après : sur une longue page, le bas se voit peu
     if (fete.length && repas.length) {
-      body += "<h2>Soirées, concerts, spectacles (" + fete.length + ")</h2>\n" + listHtml(fete, n, name, key) +
+      body += "<h2>Soirées, concerts, spectacles (" + fete.length + ")</h2>\n" + listHtml(fete, n, name, key) + mail +
         "<h2>Réveillons et dîners (" + repas.length + ")</h2>\n" + listHtml(repas, n, name, key);
-    } else body += "<h2>" + (N > 1 ? "Les soirées" : "La soirée") + " du 31 décembre</h2>\n" + listHtml(it, n, name, key);
+    } else body += "<h2>" + (N > 1 ? "Les soirées" : "La soirée") + " du 31 décembre</h2>\n" + listHtml(it, n, name, key) + mail;
     if (autour.length) body += autourHtml(autour, n, name);
     body += apres.bas + "<p class=\"lead\"><small>" + esc(NOTE) + " Horaires et prix tels qu'annoncés ; « voir avec l'organisateur » quand l'heure n'est pas donnée.</small></p>\n" +
       "<a class=\"cta\" href=\"" + cta + "\">Voir sur Whazup</a>\n" + near +
