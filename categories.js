@@ -5,6 +5,7 @@
 //  3) « contemporain », « contexte » : rangés en « Famille » (le mot commence par « conte »)
 //  4) artistes : Ticketmaster donne le genre (concert ou spectacle) ; le même artiste dans une autre ville suit la même rubrique
 //  5) rubriques qui n'existent pas dans l'appli (« Exposition », « Visite »…) : ramenées à la bonne
+//  6) le titre commence par le mot juste : « Marché hebdomadaire » rangé en « Expo », « Théâtre - … » en « Sport »
 // Aucun identifiant ne change. Pour annuler : retirer la ligne « categories.js » de split-data.js.
 "use strict";
 const { reclassify, titrePourTri } = require("./reclass.js");
@@ -39,8 +40,20 @@ function genresTicketmaster(items) {
   }
   return g;
 }
+// le premier mot du titre, écrit par l'organisateur, dit ce que c'est. Les cas mêlés (concert-expo, marché en musique…) ne sont pas touchés.
+function premierMot(ev, c) {
+  const t = fold(ev.title), brut = String(ev.title || "").normalize("NFC");
+  if (/^(expo|musique|sport)$/i.test(c) && /^((petit|grand)s? )?march[ée]s?(?=\s)/i.test(brut) && !/marche_a_pied/.test(titrePourTri(ev.title))
+    && /^((petit|grand)s? )?marches? (hebdo|bio|traditionnel|local|locaux|provencal|couvert|alimentaire|fermier|artisanal|gourmand|nocturne|de |du |des |d'|a |au |aux |le |tous )/.test(t)
+    && !/\bexpo|visite|theatre|conference|concert|musique|\bdj\b|photo|poesie|peinture|de l'art|\bcourses?\b|\btrail\b/.test(t)) return "Marché";
+  if (/^(Expo|Sport|March[ée]|Festival|Musique)$/.test(c) && /^(piece de )?theatre\b(?! (des|du|de la|de l'|municipal|national|royal|antique)\b)/.test(t) && !/concert|musi|opera|chanson|expo|visite|festival|atelier|stage|\bcours\b|conference/.test(t)) return "Spectacles";
+  if (/^(Expo|Sport|March[ée])$/.test(c) && /^spectacles?\b/.test(t) && !/concert|expo|visite|atelier|stage|equestre|\bmatch\b/.test(t)) return "Spectacles";
+  if (/^(Expo|Spectacles|Sport)$/.test(c) && /^concerts?\b/.test(t) && !/expo|visite|atelier|conference|theatr|spectacle|cirque|humour/.test(t)) return "Musique";
+  if (/^(Famille|Spectacles|Musique|Sport)$/.test(c) && /^expo(sition)?s?\b/.test(t) && !/concert|musi|spectacle|vente|atelier/.test(t)) return "Expo";
+  return "";
+}
 function corrigerCategories(items) {
-  const n = { matchs: 0, aPied: 0, contes: 0, artistes: 0, noms: 0 }, genres = genresTicketmaster(items);
+  const n = { matchs: 0, aPied: 0, contes: 0, artistes: 0, noms: 0, premierMot: 0 }, genres = genresTicketmaster(items);
   for (const ev of items) {
     if (ev.isPlace) continue;
     let c = ev.category, quoi = "";
@@ -56,6 +69,7 @@ function corrigerCategories(items) {
     if (!quoi && /^(openagenda|datatourisme|paris-opendata)$/.test(ev.source) && /^(Divers|Spectacles|Musique)$/.test(c)) {
       const g = genres.get(titreBase(ev.title)); if (g && g !== c && !(c === "Musique" && MUSIQUE.test(fold(ev.title)))) { c = g; quoi = "artistes"; }
     }
+    if (!quoi && /^(openagenda|datatourisme|paris-opendata)$/.test(ev.source)) { const p = premierMot(ev, c); if (p) { c = p; quoi = "premierMot"; } }
     if (c !== ev.category) { ev.category = c; ev.scene = SCENE[c] || ev.scene; n[quoi]++; }
   }
   return n;
