@@ -2,17 +2,17 @@
 // La page contient seulement <div id="wz-mail" data-v="lyon" data-n="Lyon"></div> (sortie-pages.js, city-pages.js) ; ce fichier y met le formulaire.
 // L'adresse part directement chez Brevo, le prestataire d'envoi déjà utilisé par l'accueil : rien n'est gardé par le site.
 //
-// ÉTEINT tant que FORMULAIRE est vide : rien ne s'affiche. Pour l'allumer, il faut d'abord :
-//   1. dans Brevo, un formulaire avec l'email et deux champs texte, VILLE (nom affiché) et VILLE_CLE (« lyon »), et la double confirmation par email ;
-//   2. l'envoi du jeudi prêt, car le texte promet un email chaque jeudi ;
-//   3. coller l'adresse du formulaire ci-dessous (https://….sibforms.com/serve/…) et faire un vrai essai.
-// Pour regarder sans rien envoyer : ajouter ?essai=inscription à l'adresse d'une page.
+// FERMÉ tant que OUVERT vaut false : rien ne s'affiche. Pour l'ouvrir, il faut l'accord d'Eric, l'envoi du jeudi branché (weekend-email-envoi.js) et un vrai essai réussi.
+// Le formulaire Brevo « Email du jeudi » a deux champs, EMAIL et VILLE_CLE (« lyon »), la double confirmation, et pas de CAPTCHA (cette page ne peut pas l'afficher).
+//   ?essai=inscription : regarder, sans rien envoyer
+//   ?essai=inscription-reelle : vraie inscription avant l'ouverture, pour l'essai
 (function () {
   "use strict";
-  var FORMULAIRE = "";
+  var OUVERT = false;
+  var FORMULAIRE = "https://ffb7b4de.sibforms.com/serve/MUIFADDLUnxOxx3gJAUfMkB4qXTAm8PDosZdyWgMnAEbpL3A0K7yfjBK8UwnKWuydaz-oMhdNQ5q8WL-BvJIbyMQj6mXUY9eTTXqSHwlg-vnZuDm0YSGW1GlF2qAuaGApENSp15KHh7BoQ6LzUJfUfuyuCc0CjNVSvBfIJ_4hUQvO4wrg9iBw4R4Xw6XIrCu0WacuqRl0hQzLnoRJQ==";
 
-  var box = document.getElementById("wz-mail"), essai = /[?&]essai=inscription(&|$)/.test(location.search);
-  if (!box || (!FORMULAIRE && !essai)) return;
+  var box = document.getElementById("wz-mail"), essai = /[?&]essai=inscription(&|$)/.test(location.search), reel = /[?&]essai=inscription-reelle(&|$)/.test(location.search);
+  if (!box || (!OUVERT && !essai && !reel)) return;
   var cle = box.getAttribute("data-v"), ville = box.getAttribute("data-n");
   if (!cle || !ville) return;
 
@@ -22,16 +22,16 @@
     "#wz-mail button{flex:0 0 auto;min-height:54px;padding:0 24px;border:0;border-radius:15px;background:var(--ink);color:#fff;font:700 16px/1.3 'Inter',system-ui,sans-serif;cursor:pointer}#wz-mail button:disabled{opacity:.6;cursor:default}#wz-mail small{display:block;color:var(--muted);font-size:14px;line-height:1.5}#wz-mail .etat{font-weight:600}#wz-mail .etat:not(:empty){margin:0 0 10px}#wz-mail .piege{position:absolute;left:-9999px}@media(max-width:480px){#wz-mail button{flex:1 1 100%}}";
   document.head.appendChild(st);
 
-  box.innerHTML = '<h2></h2><p>Chaque jeudi, quelques idées de sorties près de chez toi. C’est gratuit et sans mot de passe.</p>' +
+  box.innerHTML = '<h2></h2><p>Le jeudi, quelques idées de sorties dans ta ville et autour. S’il n’y a rien de bien une semaine, on ne t’écrit pas. C’est gratuit et sans mot de passe.</p>' +
     '<form><input type="email" name="EMAIL" required maxlength="200" autocomplete="email" inputmode="email" placeholder="ton@email.fr" aria-label="Ton adresse email"><input class="piege" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Je m’inscris</button></form>' +
     '<p class="etat" role="status"></p><small>Ton email et ta ville servent seulement à t’envoyer cette lettre, avec notre prestataire Brevo. Tu peux te désinscrire dans chaque email. <a href="/confidentialite.html">Confidentialité</a></small>';
-  box.querySelector("h2").textContent = "Reçois ton week-end à " + ville;
+  box.querySelector("h2").textContent = "Reçois ton week-end " + (/^Le /.test(ville) ? "au " + ville.slice(3) : "à " + ville);
   var f = box.querySelector("form"), b = f.querySelector("button"), etat = box.querySelector(".etat");
 
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     if (essai) { etat.textContent = "Essai : rien n’a été envoyé."; return; }
-    var d = new FormData(f); d.append("VILLE", ville); d.append("VILLE_CLE", cle); d.append("locale", "fr");
+    var d = new FormData(f); d.append("VILLE_CLE", cle); d.append("locale", "fr");
     b.disabled = true; etat.textContent = "Un instant…";
     var arret = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (arret) arret.abort(); }, 15000);
     // « réussi » seulement si Brevo le confirme : jamais de fausse bonne nouvelle
