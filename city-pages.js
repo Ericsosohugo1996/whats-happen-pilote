@@ -68,6 +68,7 @@ const THEMES = [
   ...(NOEL_SEASON ? [{ slug: "noel", label: "Noël", one: "marchés de Noël et sorties de Noël", long: NOEL_END, test: estNoel }] : []),
   // Nouvel An : pages fabriquées par nouvel-an-pages.js (mêmes règles que le bandeau de l'accueil), voir plus bas.
   ...(HW_SEASON ? [{ slug: "halloween", label: "Halloween", one: "soirées et sorties Halloween", test: estHalloween }] : []),
+  ...SAISON.hiver(parisToday()),   // Nuits de la lecture, Carnaval, Saint-Valentin : en saison, à partir de MIN_THEME sorties
   { slug: "soirees", label: "Soirées", one: "soirées", test: (e) => e.category === "Soirée" },
   { slug: "concerts", label: "Concerts", one: "concerts", test: (e) => e.category === "Musique" },
   { slug: "expos", label: "Expos", one: "expositions", test: (e) => e.category === "Expo" },
@@ -396,7 +397,7 @@ async function main() {
     list = MARCHES.corriger(list, today);   // MARCHÉS
     const ev = sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= last));
     hubs[key] = ev;
-    const lend = [NOEL_SEASON ? NOEL_END : SAISON.finSuite("noel", today), NA_SEASON ? NA_END : ""].sort().pop();
+    const lend = [NOEL_SEASON ? NOEL_END : SAISON.finSuite("noel", today), NA_SEASON ? NA_END : "", ...SAISON.hiver(today).map((x) => x.long)].sort().pop();
     hubsLong[key] = lend ? sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= lend)) : [];
     noelOuvert[key] = !lend ? [] : list.filter((e) => e && e.title && e.date && e.date < today && estNoel(e)).map((e) => { const d = nextOpening(e, today); return d && d >= today ? Object.assign({}, e, { date: d }) : null; }).filter(Boolean);
     hubsLoin[key] = sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= loin && !e.isPlace));
@@ -586,6 +587,13 @@ async function main() {
           desc = "Où fêter le Nouvel An à " + name + " ? " + n + " réveillons, soirées et sorties de la Saint-Sylvestre. Dates, horaires et lieux.";
           intro2 = n + " réveillons et soirées du Nouvel An à " + name + ".";
         }
+      } else if (T.fete) {
+        const F = SAISON.FETES[T.slug], fin1 = sub[sub.length - 1].date, du = shortDate(sub[0].date).replace(/^1 /, "1er "), au = shortDate(fin1).replace(/^1 /, "1er ");
+        const quand = sub[0].date === fin1 ? "le " + du : "du " + du + " au " + au;
+        h1 = F.nom + " " + today.slice(0, 4) + " à " + name + " : " + F.quoi;
+        title = F.nom + " " + today.slice(0, 4) + " à " + name + " : " + n + " sorties | Whazup";
+        desc = n + " sorties " + F.de + " à " + name + " et autour, " + quand + ". Dates, lieux et horaires quand ils sont connus. Mis à jour chaque jour.";
+        intro2 = n + " sorties " + F.de + " à " + name + " et autour, " + quand + ".";
       } else if (T.slug === "halloween") {
         const yr = NOW_D.getFullYear();
         h1 = "Halloween " + yr + " à " + name + " : soirées et sorties";
@@ -735,6 +743,7 @@ async function main() {
     const debut = SITE + "/" + OUT + "/", fin = NOEL_SEASON ? NOEL_END : SAISON.finSuite("noel", today);
     const n = SAISON.completer({ m: memoireSaison, faites: new Set(urls.map((x) => x.u.slice(debut.length, -1))), ents, cities, coords, today,
       liveDe: (fete, slug, s) => (fete === "noel" ? (fin ? uneFois(sortEv((hubsLong[s.cle] || []).concat(noelOuvert[s.cle] || [])).filter((e) => e.date <= fin && estNoel(e) && !e.isPlace)) : [])
+        : SAISON.FETES[fete].test ? uneFois((hubsLong[s.cle] || []).filter((e) => SAISON.phase(fete, today) === "saison" && SAISON.estDe(fete, e)))
         : HW_SEASON ? (s.dept ? sortEv((com.get(s.nom + "|" + s.dept) || { ev: [] }).ev) : hubs[s.cle] || []).filter(estHalloween) : []),
       autrement: (k, nom) => nouvelAn.autrement({ key: k, name: nom }, { coords, km, liensDe, OUT, attente: true }),
       nouvelAn: (k) => (NA.pages[k] ? { n: NA.pages[k], href: "/" + OUT + "/" + naAdresse(k) + "/nouvel-an/" } : null),

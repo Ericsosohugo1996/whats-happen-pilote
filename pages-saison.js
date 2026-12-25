@@ -6,7 +6,7 @@
 //   - Noël, du 27 décembre au 31 janvier : la page dit que Noël est passé, et montre les sorties de Noël encore ouvertes ;
 //   - ensuite : la page dit que la fête est passée, puis propose le week-end, les rubriques et l'agenda de la ville.
 // L'ancienne liste est datée et sans prix, sans horaire et sans lien : ils ne valent plus rien. Aucune date n'est annoncée pour l'année suivante.
-// Mémoire : sorties/noel.json et sorties/halloween.json, { adresse: { nom, cle, dept, y, n, l: [[titre, lieu]] } }, relue avant que sorties/ soit refait.
+// Mémoire : sorties/<fete>.json, { adresse: { nom, cle, dept, y, n, l: [[titre, lieu]] } }, relue avant que sorties/ soit refait.
 // pages-saison-depart.json : la même chose pour l'automne 2026, relevée dans les pages publiées à l'époque (avant cette mémoire).
 // Pour annuler : retirer les lignes « SAISON » de city-pages.js.
 "use strict";
@@ -14,9 +14,18 @@ const fs = require("fs");
 const path = require("path");
 const DEPART = "pages-saison-depart.json", MAX_L = 12, PROCHES = 6;
 const FETES = {
-  noel: { nom: "Noël", de: "de Noël", debut: "11-01", fin: "12-26", suite: "01-31", quoi: "marchés et animations", des: "novembre" },
-  halloween: { nom: "Halloween", de: "d’Halloween", debut: "10-10", fin: "11-01", suite: "", quoi: "soirées et sorties", des: "mi-octobre" }
+  noel: { nom: "Noël", de: "de Noël", debut: "11-01", fin: "12-26", suite: "01-31", quoi: "marchés et animations", des: "novembre", passe: (y) => "Noël " + y + " est passé." },
+  halloween: { nom: "Halloween", de: "d’Halloween", debut: "10-10", fin: "11-01", suite: "", quoi: "soirées et sorties", des: "mi-octobre", passe: (y) => "Halloween " + y + " est passé." },
+  // janvier à avril : une page seulement dans les villes où au moins 5 vraies sorties sont annoncées (city-pages.js), jamais avant
+  "nuits-de-la-lecture": { nom: "Nuits de la lecture", de: "des Nuits de la lecture", debut: "01-02", fin: "01-31", suite: "", quoi: "lectures, contes et animations", des: "début janvier", passe: (y) => "Les Nuits de la lecture " + y + " sont passées.", test: /nuits? de la lecture/ },
+  "carnaval": { nom: "Carnaval", de: "de carnaval", debut: "01-02", fin: "04-15", suite: "", quoi: "défilés, bals et animations", des: "début janvier", passe: (y) => "Le carnaval " + y + " est passé.", test: /(^|[^a-z])carnaval([^a-z]|$)/ },
+  "saint-valentin": { nom: "Saint-Valentin", de: "de la Saint-Valentin", debut: "01-10", fin: "02-15", suite: "", quoi: "concerts, dîners et spectacles", des: "mi-janvier", passe: (y) => "La Saint-Valentin " + y + " est passée.", test: /(^|[^a-z])(saint|st)[ .-]{1,2}valentin/ }
 };
+// fêtes de l'hiver : reconnues par le titre, sans les appels à exposants, bénévoles et stages de préparation
+const HORS = /(^|[^a-z])(stages?|benevoles?|exposants?|candidatures?|preparation|repetitions?|reunion|annule|reporte|complet)/;
+const plat = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const estDe = (fete, e) => { const t = plat(e.title); return !e.isPlace && FETES[fete].test.test(t) && !HORS.test(t); };
+const hiver = (today) => Object.keys(FETES).filter((f) => FETES[f].test && phase(f, today) === "saison").map((f) => ({ slug: f, label: FETES[f].nom, fete: true, long: today.slice(0, 4) + "-" + FETES[f].fin, test: (e) => estDe(f, e) }));
 const cleTitre = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const prep = (nm) => (/^Le /.test(nm) ? "au " + nm.slice(3) : /^Les /.test(nm) ? "aux " + nm.slice(4) : "à " + nm);
 // lieu court : sans signe en tête, et jamais coupé au milieu d'un mot
@@ -33,7 +42,7 @@ function phase(fete, today) {
 const finSuite = (fete, today) => { const F = FETES[fete]; return phase(fete, today) === "suite" ? (+today.slice(0, 4) + (today.slice(5) > F.fin ? 1 : 0)) + "-" + F.suite : ""; };
 
 function lire(dossier) {
-  const m = { noel: {}, halloween: {} };
+  const m = {}; for (const k of Object.keys(FETES)) m[k] = {};
   try { const d = JSON.parse(fs.readFileSync(path.join(__dirname, DEPART), "utf8")); for (const k of Object.keys(m)) Object.assign(m[k], d[k]); } catch (e) {}
   for (const k of Object.keys(m)) { try { Object.assign(m[k], JSON.parse(fs.readFileSync(path.join(dossier, k + ".json"), "utf8"))); } catch (e) {} }
   return m;
@@ -54,14 +63,14 @@ function completer({ m, faites, ents, cities, coords, today, liveDe, autrement, 
   const { shell, esc, km, itemsHtml, ldList, shortDate, write, SITE, OUT } = outils, urls = [], n = { encore: 0, passees: 0 };
   const pages = new Map(ents.map((E) => [E.slug, E]));
   for (const fete of Object.keys(FETES)) {
-    const F = FETES[fete], ph = phase(fete, today), an = +today.slice(0, 4), noms = Object.entries(m[fete]).filter(([, s]) => s && s.nom && cities[s.cle] && Array.isArray(s.l) && s.l.length);
+    const F = FETES[fete], ph = phase(fete, today), an = +today.slice(0, 4), noms = Object.entries(m[fete] || {}).filter(([, s]) => s && s.nom && cities[s.cle] && Array.isArray(s.l) && s.l.length);
     for (const [slug, s] of noms) {
       if (faites.has(slug + "/" + fete)) continue;
       const ici = prep(s.nom), ville = cities[s.cle], live = liveDe(fete, slug, s), encore = live.length, vus = new Set(live.map((e) => cleTitre(e.title)));
       const passe = ph !== "saison", fin = encore ? live.map((e) => String(e.dateFin || e.dateEnd || e.date).slice(0, 10)).sort().pop() : "";
       const h1 = !passe ? F.nom + " " + an + " " + ici : encore ? F.nom + " " + ici + " : ce qui continue après " + F.nom : F.nom + " " + ici + " : l’édition " + s.y + " est passée";
       const lead = !passe ? (encore ? pl(encore, "sortie", "sorties") + " " + F.de + " " + (encore > 1 ? "restent annoncées " : "reste annoncée ") + ici + "." : "Aucune sortie " + F.de + " annoncée " + ici + " en ce moment, à notre connaissance.") + " Cette page est mise à jour chaque jour."
-        : "<strong>" + F.nom + " " + s.y + " est passé.</strong> " + (encore ? pl(encore, "sortie", "sorties") + " " + F.de + " " + (encore > 1 ? "continuent " : "continue ") + ici + " et autour. Vérifie les jours d’ouverture auprès de l’organisateur."
+        : "<strong>" + F.passe(s.y) + "</strong> " + (encore ? pl(encore, "sortie", "sorties") + " " + F.de + " " + (encore > 1 ? "continuent " : "continue ") + ici + " et autour. Vérifie les jours d’ouverture auprès de l’organisateur."
           : "Voici ce que tu peux faire " + ici + " maintenant. Les prochaines sorties " + F.de + " seront publiées ici à partir de " + F.des + ", dès qu’elles sont annoncées.");
       const A = autrement(s.cle, ville), can = SITE + "/" + OUT + "/" + slug + "/" + fete + "/", E = pages.get(slug), avant = s.y <= an ? s.l.filter((x) => !vus.has(cleTitre(x[0]))) : [];
       const na = passe && today.slice(5) > "12-26" ? nouvelAn(s.cle) : null;   // du 27 au 31 décembre, la suite logique est le réveillon
@@ -75,7 +84,7 @@ function completer({ m, faites, ents, cities, coords, today, liveDe, autrement, 
           avant.map(([t, l]) => "<li><b>" + esc(t) + "</b><small>" + esc(l || "") + "</small></li>").join("\n") + "\n</ul>\n" : "") +
         (proches.length ? "<h2>" + F.nom + " dans d’autres villes</h2>\n<ul class=\"cities\">\n" + proches.map(({ k, x }) => "<li><a href=\"/" + OUT + "/" + k + "/" + fete + "/\">" + esc(x.nom) + "</a></li>").join("\n") + "\n</ul>\n" : "");
       const title = (!passe ? F.nom + " " + an + " " + ici + " : " + F.quoi : encore ? F.nom + " " + ici + " : " + pl(encore, "sortie continue", "sorties continuent") + " après " + F.nom : F.nom + " " + ici + " : " + F.quoi) + " | Whazup";
-      const desc = !passe ? "Les sorties " + F.de + " " + ici + ", mises à jour chaque jour." : F.nom + " " + s.y + " est passé. " + (encore ? pl(encore, "sortie", "sorties") + " " + F.de + " " + (encore > 1 ? "continuent " : "continue ") + ici + (fin ? ", la dernière jusqu’au " + shortDate(fin).replace(/^1 /, "1er ") : "") + "." : "Les sorties du moment " + ici + ", et la liste de " + s.y + " pour mémoire.");
+      const desc = !passe ? "Les sorties " + F.de + " " + ici + ", mises à jour chaque jour." : F.passe(s.y) + " " + (encore ? pl(encore, "sortie", "sorties") + " " + F.de + " " + (encore > 1 ? "continuent " : "continue ") + ici + (fin ? ", la dernière jusqu’au " + shortDate(fin).replace(/^1 /, "1er ") : "") + "." : "Les sorties du moment " + ici + ", et la liste de " + s.y + " pour mémoire.");
       write(slug + "/" + fete, shell({ title, desc, canonical: can, body, ld: encore ? ldList(s.nom, live, F.nom + " à") : undefined }));
       urls.push({ u: can, p: encore >= 5 ? "0.6" : "0.4" }); n[encore ? "encore" : "passees"]++;
     }
@@ -84,7 +93,7 @@ function completer({ m, faites, ents, cities, coords, today, liveDe, autrement, 
 }
 // lien discret, en bas de la page de la ville, vers ses pages de fêtes gardées
 function liensFetes(m, slug, { esc, OUT }) {
-  const l = Object.keys(FETES).filter((f) => m[f][slug]);
+  const l = Object.keys(FETES).filter((f) => m[f] && m[f][slug]);
   return l.length ? "<p class=\"lead\"><small>Les fêtes " + esc(prep(m[l[0]][slug].nom)) + " : " + l.map((f) => "<a href=\"/" + OUT + "/" + slug + "/" + f + "/\">" + FETES[f].nom + "</a>").join(" · ") + "</small></p>\n" : "";
 }
-module.exports = { FETES, phase, finSuite, lire, ecrire, retenir, completer, liensFetes, cleTitre, court };
+module.exports = { FETES, estDe, hiver, phase, finSuite, lire, ecrire, retenir, completer, liensFetes, cleTitre, court };

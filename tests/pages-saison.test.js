@@ -35,3 +35,9 @@ t("mémoire : on ajoute les titres de l'année, on repart de zéro l'année suiv
 t("relevé de l'automne 2026 : chaque ville a une adresse, un nom et au moins un titre", () => {
   const m = S.lire("/inexistant"); assert.ok(Object.keys(m.noel).length >= 110 && Object.keys(m.halloween).length >= 95);
   for (const f of Object.values(m)) for (const [k, s] of Object.entries(f)) assert.ok(/^[a-z0-9-]+$/.test(k) && s.nom && s.cle && s.y === 2026 && s.l.length, k); });
+t("fêtes de l'hiver : en saison seulement, reconnues au titre, sans stages ni faux amis", () => {
+  assert.deepStrictEqual(S.hiver("2026-12-28").map((x) => x.slug), []); assert.deepStrictEqual(S.hiver("2027-01-16").map((x) => x.slug), ["nuits-de-la-lecture", "carnaval", "saint-valentin"]); assert.strictEqual(S.hiver("2027-01-03")[1].long, "2027-04-15");
+  const oui = (f, x) => assert.ok(S.estDe(f, { title: x }), x), non = (f, x) => assert.ok(!S.estDe(f, { title: x }), x);
+  oui("nuits-de-la-lecture", "Nuit de la Lecture à Brives"); oui("carnaval", "Carnaval de Nice"); oui("saint-valentin", "Concert de la St Valentin"); oui("saint-valentin", "Saint Valentin");
+  non("carnaval", "Mon petit Carnavalet"); non("carnaval", "Stages & Ateliers – Préparation au Carnaval"); non("saint-valentin", "Nto + Valentine Groove"); });
+t("Saint-Valentin passée : accord correct, et la page reste", () => { const h = faire("2027-03-02", { fetes: { "saint-valentin": { aville: Object.assign(souvenir("Aville", "zz1"), { y: 2027 }) } } }).pages["aville/saint-valentin"]; assert.ok(h.includes("<strong>La Saint-Valentin 2027 est passée.</strong>"), h); });
