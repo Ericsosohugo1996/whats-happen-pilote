@@ -464,3 +464,6 @@ body.nv .nv-fv b{display:block;font:800 23px/1.2 var(--disp);letter-spacing:-.03
 body.nv:not(#_#_#_) .nv-fv button{min-height:52px;padding:0 28px!important;width:auto!important}
 body.nv #nv-fav-vide .nv-mqr{margin:0 -24px;padding:0 24px 18px;scroll-padding:0 24px}
 body.nv:not(#_#_#_#_) #view-favorites #btn-invite-friend{width:100%!important;margin:30px 0 0!important;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+
+/* recherche sans résultat : la phrase qui dit en quoi les sorties proposées sont différentes */
+.nr-pr{display:block;margin:2px 0 10px;font:700 17px/1.35 "Inter Tight",Inter,system-ui,sans-serif;color:var(--ink)}
