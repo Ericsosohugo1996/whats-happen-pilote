@@ -477,17 +477,27 @@ async function main() {
     // au plus 2 marchés ordinaires par jour dans la liste : ils commencent tôt et cachaient les concerts et spectacles (ils restent tous dans la page Marchés)
     const parJour = {}, shown = ev.filter((e) => !isPlainMarket(e) || (parJour[e.date] = (parJour[e.date] || 0) + 1) <= MAX_MKT_SEL);
     const intro = ev.length + " sorties à " + name + " et autour dans les " + DAYS + " prochains jours" + (top.length ? " : surtout " + joinFr(top) : "") + ". Mise à jour chaque jour.";
-    let html = "<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
+    // fil d'Ariane (comme sur les pages pilotes) : Accueil › Sorties › Ville
+    let html = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n" +
+      "<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
       "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + itemsHtml(shown, today, MAX_LISTED);
     const reste = ev.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
     if (E.kind === "ville") html += sortiePages.inscription(key, name, esc) + nearbyHtml(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
+    const lst = ldList(name, shown, "Sorties à"); delete lst["@context"];
+    const ld = { "@context": "https://schema.org", "@graph": [
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Sorties", item: SITE + "/" + OUT + "/" },
+        { "@type": "ListItem", position: 3, name: name, item: canonical }] },
+      lst
+    ] };
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
       desc: ev.length + " sorties à " + name + " dans les " + DAYS + " prochains jours : concerts, expositions, spectacles, marchés, soirées. Ce soir, demain ou ce week-end.",
-      canonical, body: html, ld: ldList(name, shown, "Sorties à")
+      canonical, body: html, ld
     }));
     urls.push({ u: canonical, p: "0.7" }); nMain++;
     }
