@@ -1,0 +1,39 @@
+name: Email « Ton week-end »
+# Lancement à la main seulement, et « apercu » par défaut : rien ne part tout seul.
+# L'envoi automatique du jeudi s'ajoutera ici (schedule) quand Brevo sera branché, l'essai réussi et l'accord donné.
+run-name: "Email Ton week-end — ${{ inputs.mode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "apercu = compter seulement · essai = un email à l'adresse d'essai · reel = tous les inscrits"
+        type: choice
+        options: [apercu, essai, reel]
+        default: apercu
+      ville:
+        description: "Ville de l'essai (clé, par exemple lyon)"
+        default: "lyon"
+permissions:
+  contents: read
+concurrency:
+  group: weekend-email
+  cancel-in-progress: false
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Email
+        env:
+          TZ: Europe/Paris
+          MODE: ${{ inputs.mode }}
+          VILLE: ${{ inputs.ville }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_EMAIL_ESSAI: ${{ secrets.BREVO_EMAIL_ESSAI }}
+          BREVO_EXPEDITEUR: ${{ vars.BREVO_EXPEDITEUR }}
+          BREVO_LISTE: ${{ vars.BREVO_LISTE }}
+        run: node weekend-email-envoi.js

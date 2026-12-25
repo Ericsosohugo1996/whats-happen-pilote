@@ -1,5 +1,5 @@
 // Whazup — email « Ton week-end à <ville> » du jeudi : choisit jusqu'à 4 vraies sorties et fabrique l'email.
-// CE FICHIER N'ENVOIE RIEN : il écrit seulement des fichiers à relire. L'envoi (Brevo) n'est pas encore branché, voir inscription-ville.js.
+// CE FICHIER N'ENVOIE RIEN : il écrit seulement des fichiers à relire. L'envoi est dans weekend-email-envoi.js.
 //   node weekend-email.js lyon bordeaux            → apercus-email/lyon.html, lyon.txt…
 //   node weekend-email.js --jour=2026-12-24 lyon   → comme si on était ce jour-là
 // Les données des robots (data/events/*.json) sont seulement lues. Prix ou horaire inconnu : on l'écrit, on n'invente rien.
@@ -58,13 +58,14 @@ function choisir(liste, ville, [sam, dim]) {
   const bonnes = liste.filter((e) => (e.date === sam || e.date === dim) && !e.isPlace && lieu(e.place) && !ECARTER.test(e.title) && heure(e.time) &&
     /^[\w.-]{3,120}$/.test(e.id || "") && e.lat && e.lng && km(ville.lat, ville.lng, +e.lat, +e.lng) <= RAYON_KM)
     .sort((a, b) => note(b) - note(a) || (a.date + a.time + a.id).localeCompare(b.date + b.time + b.id));
-  const prises = [], lieux = new Set();
-  for (const A of AMBIANCES) {
-    if (prises.length >= MAX) break;
+  const prises = [], lieux = new Set(); let tour = 0;
+  // 1er tour : une sortie par ambiance. Petites villes : un 2e tour complète jusqu'à MIN, toujours dans un autre lieu.
+  for (const A of AMBIANCES.concat(AMBIANCES)) {
+    if (prises.length >= (tour++ < AMBIANCES.length ? MAX : MIN)) break;
     const e = bonnes.find((x) => A.cat.includes(x.category) && !(A.sauf && A.sauf.test(x.title)) && x.time >= (A.des || "08:00") && x.time <= (A.avant || "23:59") && !lieux.has(cle(lieu(x.place))));
     if (e) { lieux.add(cle(lieu(e.place))); prises.push({ ambiance: A.nom, e }); }
   }
-  return prises;
+  return prises.sort((a, b) => AMBIANCES.findIndex((A) => A.nom === a.ambiance) - AMBIANCES.findIndex((A) => A.nom === b.ambiance));
 }
 
 function email(cleVille, ville, prises, [sam, dim]) {
