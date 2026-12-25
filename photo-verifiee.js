@@ -9,6 +9,9 @@
 //  3. BARS, RESTAURANTS, MARCHÉS, BROCANTES et événements : une photo d'ambiance de la bonne catégorie est permise,
 //     avec la mention bien visible « Photo d'illustration, pas le lieu ». Une photo d'un vrai monument d'ailleurs
 //     (château, église, musée…) n'est jamais utilisée comme ambiance : dessin à la place.
+//  4. ÉVÉNEMENTS qui n'auraient qu'un dessin : la vraie photo de leur COMMUNE quand on l'a (photos-communes/<ville>.json,
+//     Wikimedia Commons, regardées une par une), avec la mention « Photo : <commune> ». Ce n'est ni l'affiche ni la salle :
+//     la fiche garde donc photoGeneric (elle ne passe devant aucune sortie qui a sa propre photo).
 // À placer AVANT data-loader.js, après photo-regles.js et dessins-whazup.js.
 // POUR ANNULER : retirer la ligne <script src="photo-verifiee.js"> dans index.html.
 (function () {
@@ -62,7 +65,9 @@
     if (verP[city]) return verP[city];
     // CONTRÔLE HUMAIN (14 déc. 2026) : une photo trouvée par le robot ne s'affiche que si elle a été contrôlée à l'œil
     // (photos-controlees/<ville>.json : { valide: { id: fichier } }) ; sinon le lieu garde son dessin Whazup.
-    var get = function (u) { return f(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    // __wzListes : ces deux listes servent aussi à photo-du-lieu.js, une seule demande pour les deux (72 Ko de moins à Paris)
+    var L = window.__wzListes = window.__wzListes || {};
+    var get = function (u) { return L[u] || (L[u] = f(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); };
     verP[city] = Promise.all([get("/data/photos-verifiees/" + encodeURIComponent(city) + ".json"), get("/photos-controlees/" + encodeURIComponent(city) + ".json")])
       .then(function (x) {
         var items = (x[0] && x[0].items) || {}, ok = (x[1] && x[1].valide) || {}, out = {};
@@ -97,6 +102,28 @@
     var s = [v.auteur, v.licence].filter(Boolean).join(", ");
     var src = /mapillary/i.test(v.how || "") ? "Mapillary" : /datatourisme/i.test(v.how || "") ? "DATAtourisme" : /^idf:/.test(v.file || "") ? "Région Île-de-France" : "Wikimedia Commons";
     return "Photo : " + (s ? s + " · " : "") + src;
+  }
+
+  // ---- photo de la commune, pour les événements sans photo ----
+  var COM = {}, comP = {}, COM_URL = {};
+  function loadCom(city, f) {
+    if (!city) return Promise.resolve();
+    if (!comP[city]) comP[city] = f("/photos-communes/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; }).then(function (d) { COM[city] = d || {}; });
+    return comP[city];
+  }
+  function cleCommune(place) {
+    return R.fold(String(place || "").split(",").pop()).replace(/^.*\b\d{5}\b/, "").replace(/\bcedex\b.*$/, "").replace(/\d+(er|e|eme)? arr.*$/, "").replace(/œ/g, "oe")
+      .replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(le|la|les|l) /, "");
+  }
+  function setCommune(ev) {
+    var m = ev && !ev.isPlace && COM[ev.city], c = m && m[cleCommune(ev.place)];
+    if (!c || !(km(ev, { lat: c.lat, lng: c.lng }) < 12) || !+ev.lat) return false;   // même nom et tout près : jamais une commune homonyme
+    ev.photo = c.u; ev.photoCredit = "Photo de la commune (" + c.n + "), pas de l'événement · " + [c.a, c.l].filter(Boolean).join(", ") + " · Wikimedia Commons";
+    ev.photoPage = c.p || ""; ev.photoGeneric = true; ev.photoCommune = true;
+    delete ev.photoNeutral; delete ev.photoAmbiance; delete ev.photoVenue; delete ev.photoArtist; delete ev.photoDt; delete ev.photoOrganizer;
+    COM_URL[c.u] = "Photo : " + c.n;
+    return true;
   }
 
   function setDessin(ev) {
@@ -136,14 +163,14 @@
     // 3. bars, restaurants, marchés, brocantes, événements : photo d'ambiance permise, avec la mention
     if (!u || typeof u !== "string") {
       var st = R.isBarOrResto(ev) ? stockFor("Bar") : AMB_CATS[ev.category] ? stockFor(ev.category) : "";
-      if (st) setAmbiance(ev, st, ""); else setDessin(ev);
+      if (st) setAmbiance(ev, st, ""); else if (!setCommune(ev)) setDessin(ev);
       return;
     }
     if (isStock(u)) { setAmbiance(ev, u, ""); return; }
     if (ev.photoGeneric) {
       var pool = POOL && POOL[u];
       if (pool ? R.AMBIANCE_POOLS[pool] : (R.isBarOrResto(ev) || R.isMarketLike(ev))) setAmbiance(ev, u, ev.photoCredit);
-      else setDessin(ev);   // photo d'un vrai monument d'ailleurs : jamais comme ambiance
+      else if (!setCommune(ev)) setDessin(ev);   // photo d'un vrai monument d'ailleurs : jamais comme ambiance
     }
   }
   // même lieu déjà présent sous un autre nom, à moins de 200 m (« jardin botanique privé L'Hardy-Denonain » et
@@ -205,7 +232,7 @@
       var m = path && path.match(DATA_RE);
       if (!m && !(path && BIG_RE.test(path))) return p;
       var city = m ? decodeURIComponent(m[2]) : "";
-      var ready = Promise.all([loadPools(origFetch), loadVer(city, origFetch)]);
+      var ready = Promise.all([loadPools(origFetch), loadVer(city, origFetch), m && m[1] === "events" ? loadCom(city, origFetch) : 0]);
       return p.then(function (r) {
         try {
           var j = r.json.bind(r);
@@ -261,6 +288,12 @@
     if (el.tagName === "IMG") return el.getAttribute("src") || "";
     var m = String(el.style && el.style.backgroundImage || "").match(/url\(["']?([^"')]+)/); return m ? m[1] : "";
   }
+  function commune(s) {
+    if (!s) return "";
+    if (COM_URL[s]) return COM_URL[s];
+    var m = s.match(/[?&]url=([^&]+)/); if (m) { try { return COM_URL[decodeURIComponent(m[1])] || ""; } catch (e) {} }
+    return "";
+  }
   function isAmb(s) {
     if (!s || !AMB.size) return false;
     if (AMB.has(s)) return true;
@@ -274,7 +307,7 @@
     if (!host) return;
     var old = host.querySelector(":scope > .wz-amb-tag");
     if (old) { if (old.textContent === text) return; old.remove(); }
-    if (text === MENTION && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
+    if ((text === MENTION || text.indexOf("Photo : ") === 0) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
     var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = text;
     aPoser.push([host, t]);
   }
@@ -283,6 +316,8 @@
   var aPoser = [];
   function poser() {
     var l = aPoser; aPoser = [];
+    // petite vignette : le nom de la commune n'y tient pas, et il est déjà écrit juste à côté, dans l'adresse
+    l = l.filter(function (x) { return x[1].textContent.indexOf("Photo : ") !== 0 || !x[0].offsetWidth || x[0].offsetWidth >= 120; });
     l.map(function (x) { return getComputedStyle(x[0]).position === "static"; }).forEach(function (fixe, i) {
       if (fixe) l[i][0].style.position = "relative";
       var deja = l[i][0].querySelector(":scope > .wz-amb-tag"); if (deja) deja.remove();   // deux images dans le même cadre : une seule mention
@@ -297,6 +332,7 @@
       var s = srcOf(el);
       if (isDessin(s)) tag(el, "Illustration Whazup");
       else if (isAmb(s)) tag(el, MENTION);
+      else if (commune(s)) tag(el, commune(s));
       else if (el.tagName === "IMG") untag(el);
     });
     poser();

@@ -76,8 +76,10 @@
     }, fire);
     setTimeout(fire, 8000);
   }
-  if (document.readyState === "complete") setTimeout(start, 50);
-  else window.addEventListener("load", function () { setTimeout(start, 50); });
+  // dès que les scripts de la page ont tourné ; avant, on attendait aussi toutes les images de l'accueil
+  var nav = window.performance && performance.timing;
+  if (document.readyState === "complete" || (nav && nav.domContentLoadedEventEnd > 0)) setTimeout(start, 50);
+  else document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 50); });
 })();
 
 /* ---- Nouveautés plus utiles : à venir, dans l'ordre des dates, 2 par lieu maximum ---- */

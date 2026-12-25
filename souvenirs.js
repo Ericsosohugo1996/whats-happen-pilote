@@ -127,6 +127,7 @@
     };
     if (importKey) data.importKey = importKey; // évite d'importer deux fois la même photo
     await col.doc(id).set(data);
+    nbARelire();
     return data;
   }
 
@@ -203,6 +204,7 @@
     const user = auth.currentUser;
     if (!user) return;
     await db.collection("users").doc(user.uid).collection("souvenirs").doc(s.id).delete();
+    nbARelire();
     if (s.photoUrl) {
       try {
         await storage.refFromURL(s.photoUrl).delete();
@@ -958,20 +960,24 @@
     }).join("");
   }
 
+  // Le nombre n'est relu dans la base que si le bouton est visible, pour un nouveau compte, après un ajout ou une
+  // suppression, ou au bout de 5 minutes. (Avant : tout le carnet était relu toutes les 3 secondes, sans arrêt.)
+  let nbVu = { uid: "", t: 0 };
+  function nbARelire() { nbVu.t = 0; }
   async function updateSouvenirsCount() {
     const btn = document.getElementById("btn-open-souvenirs");
     if (!btn) return;
+    const ecrire = function (t) { if (btn.textContent !== t) btn.textContent = t; };
     const user = auth.currentUser;
-    if (!user) {
-      btn.textContent = "📖 Mes souvenirs";
-      return;
-    }
+    if (!user) { nbVu = { uid: "", t: 0 }; ecrire("📖 Mes souvenirs"); return; }
+    if (!btn.offsetParent) return;
+    if (nbVu.uid === user.uid && Date.now() - nbVu.t < 5 * 60 * 1000) return;
+    const vu = nbVu = { uid: user.uid, t: Date.now() };
     try {
-      const col = souvenirsCollection();
-      const snap = await col.get();
-      btn.textContent = snap.size > 0 ? "📖 Mes souvenirs (" + snap.size + ")" : "📖 Mes souvenirs";
+      const snap = await souvenirsCollection().get();
+      if (nbVu === vu) ecrire(snap.size > 0 ? "📖 Mes souvenirs (" + snap.size + ")" : "📖 Mes souvenirs");
     } catch (e) {
-      btn.textContent = "📖 Mes souvenirs";
+      if (nbVu === vu) ecrire("📖 Mes souvenirs");
     }
   }
 
@@ -1140,6 +1146,7 @@
         city: p.city || null, photoUrl: p.photoUrl, category: "", weatherIcon: null, weatherTemp: null,
         createdAt: Date.now(), sharedFrom: p.ownerName || ""
       });
+      nbARelire();
       wzToast("✓ Gardée dans ton carnet.");
       return true;
     } catch (e) { console.error(e); wzToast("Impossible de garder la photo."); return false; }

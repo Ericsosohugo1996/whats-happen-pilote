@@ -1,0 +1,1 @@
+(function(){function c(){typeof CITY_PHOTOS>"u"||fetch("city-photos.json",{cache:"no-cache"}).then(function(n){return n.ok?n.json():null}).catch(function(){return null}).then(function(n){n&&Object.keys(n).forEach(function(t){CITY_PHOTOS[t]&&(CITY_PHOTOS[t]=n[t])})})}c()})();

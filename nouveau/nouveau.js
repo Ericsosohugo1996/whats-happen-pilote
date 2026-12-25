@@ -74,6 +74,8 @@
   var more = el("button", "nv-more", ""); more.type = "button"; more.hidden = true;
   var suiv = el("button", "nv-suiv", ""); suiv.type = "button"; suiv.hidden = true;   // liste du jour courte : vers toutes les sorties à venir
   var marq = el("section", "nv-marq", '<div class="nv-track"></div>'); marq.hidden = true; marq.setAttribute("aria-label", "Sorties en images");
+  // hors de l'écran, le défilé d'images s'arrête : il occupait le téléphone pour rien
+  if (window.IntersectionObserver) new IntersectionObserver(function (l) { marq.classList.toggle("nv-pause", !l[l.length - 1].isIntersecting); }).observe(marq);
   var season = el("section", "nv-season", '<div class="nv-kick">En ce moment</div><h2>Noël et Nouvel An</h2><div class="nv-two"><button type="button" class="nv-sea nv-nl" data-nv="noel" hidden></button><button type="button" class="nv-sea nv-ny" data-nv="nye" hidden></button></div>'); season.hidden = true;
   var town = el("div", "nv-town", '<div class="nv-kick">Sur place</div><h2></h2>');
   var links = $$("#wz-seo-links a").map(function (a) { return { h: a.getAttribute("href"), t: a.textContent }; });
@@ -603,6 +605,18 @@
     var hero = $("#detail-hero");
     function fit(im) { if (im && im.naturalWidth > 1 && im.parentNode === hero) hero.style.setProperty("--hh", "calc(" + Math.min(135, Math.max(56, 100 * im.naturalHeight / im.naturalWidth)).toFixed(1) + "vw + 28px)"); }
     if (hero) hero.addEventListener("load", function (e) { if (e.target.tagName === "IMG") fit(e.target); }, true);
+    // prix inconnu : dire où le demander (page de la sortie, sinon téléphone de l'organisateur), sans jamais en écrire un
+    function prixOu(pr, ev) {
+      var t = pr.textContent.trim(), u = null, tel = String(ev && ev.phone || "").split(/[\/,;]/)[0].replace(/[^\d+]/g, "");
+      if (!ev || !/^(Prix à vérifier avec l’organisateur|Billetterie en ligne)$/.test(t)) return;
+      pr.textContent = "Prix à vérifier avec l’organisateur"; var billets = !!ev.billetterie || t !== pr.textContent;   // Ticketmaster : son lien est la billetterie
+      try { u = new URL(ev.billetterie || ev.link); if (!/^https?:$/.test(u.protocol)) u = null; } catch (e) { u = null; }
+      if (!u && !/^\+?\d{10,13}$/.test(tel)) return;
+      var a = document.createElement("a"); a.className = "nv-prix-ou";
+      if (u) { a.href = u.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = billets ? "voir la billetterie" : "voir le site"; }
+      else { a.href = "tel:" + tel; a.textContent = "appeler"; }
+      pr.textContent += "\u00a0: "; pr.appendChild(a);
+    }
     var base = openDetail;
     var w = function (id) {
       if (hero) hero.style.removeProperty("--hh");
@@ -617,9 +631,14 @@
         bar.firstChild.setAttribute("aria-pressed", String(!!ev && setHasEvent(state.favorites, ev)));
         // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là
         if (ev && !ev.description) { var n = 0, t = setInterval(function () { var e2 = state.currentEventId === ev.id && !vd.classList.contains("hidden") ? findEventById(ev.id) : null; if (e2 && e2.description) $("#detail-desc").textContent = e2.description; if (!e2 || e2.description || ++n > 30) clearInterval(t); }, 700); }
-        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : ev && ev.billetterie ? "Prix : voir la billetterie" : "Prix non communiqué";
-        // un marché n'a pas de billet d'entrée : « Prix non communiqué » n'y veut rien dire, on ne l'écrit pas
-        if (pr) pr.style.display = ev && ev.category === "Marché" && pr.textContent === "Prix non communiqué" ? "none" : "";
+        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : "Prix à vérifier avec l’organisateur";   // mots choisis par Eric
+        if (pr && !(ev && ev.isPlace)) prixOu(pr, ev);
+        // l'organisateur a écrit « complet » dans le titre : on le dit clairement, avant le prix et « J'y vais »
+        var cp = $("#nv-complet"), plein = ev && !ev.isPlace && window.WzSelection && WzSelection.complet(ev);
+        if (plein && !cp) { cp = document.createElement("p"); cp.id = "nv-complet"; cp.textContent = "Complet, selon l’organisateur. Vérifie avant de te déplacer : une place peut se libérer."; title.parentNode.insertBefore(cp, title.nextSibling); }
+        if (cp) cp.hidden = !plein;
+        // un marché n'a pas de billet d'entrée : « Prix à vérifier » n'y veut rien dire, on ne l'écrit pas
+        if (pr) pr.style.display = ev && ev.category === "Marché" && /^Prix à vérifier/.test(pr.textContent) ? "none" : "";
       } catch (e) {}
       return r;
     };

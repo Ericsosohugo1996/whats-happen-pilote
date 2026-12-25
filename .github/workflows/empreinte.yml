@@ -1,0 +1,59 @@
+name: Empreinte du code
+
+# Dès que le code du site change : met à jour empreinte.json, pour que les téléphones ne retéléchargent que les fichiers changés (voir empreinte.js).
+# Fabrique aussi min/, les scripts sans commentaires que l'accueil télécharge (voir alleger.js).
+# Une fois par jour aussi, par sécurité.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "*.js"
+      - "*.css"
+      - index.html
+      - logo.svg
+      - "nouveau/**"
+      - .github/workflows/empreinte.yml
+  schedule:
+    - cron: "40 4 * * *"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: empreinte
+  cancel-in-progress: true
+
+jobs:
+  empreinte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            nouveau
+            min
+      - name: Calculer et enregistrer
+        run: |
+          git config user.name "whazup-bot"
+          git config user.email "bot@whazup.fr"
+          npm install --no-save --no-package-lock --silent esbuild@0.28.2
+          for essai in 1 2 3 4 5; do
+            node alleger.js && node empreinte.js
+            git add empreinte.json min
+            if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+            git commit -q -m "Empreinte du code (automatique)"
+            if git push origin HEAD:main; then break; fi
+            # un autre robot a publié entre-temps : on repart de la dernière version
+            if [ "$essai" = 5 ]; then echo "Échec après 5 essais"; exit 1; fi
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+          done
+      - name: Relancer la publication du site
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages/builds || true

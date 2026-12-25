@@ -241,6 +241,7 @@
             state[sk] = state[sk].concat(soon);
             loaded[id] = true;
             rerender(); // les événements des prochains jours s'affichent tout de suite
+            window.__wzSortiesLa = true;   // plus-tard.js et bar-tri.js attendent ce signal pour charger le reste
             // le reste arrive en arrière-plan puis on redessine
             // on laisse d'abord le site respirer (affichage, photos) : le gros fichier arrive ~4 s plus tard
             // sauf si on arrive par le lien d'une sortie plus lointaine (?ev=…), absente du petit paquet : le reste tout de suite
@@ -285,8 +286,16 @@
   }
   window.__wzEnsureData = ensure;
 
+  // un seul dessin pour toutes les demandes arrivées ensemble. Avant, chaque dessin fait pendant un téléchargement en réclamait un autre
+  // à l'arrivée : à Paris, une dizaine de dessins de suite, soit un écran bloqué près de 3 s sur un téléphone lent.
+  var dessinPrevu = false;
+  function rerenderUneFois() {
+    if (dessinPrevu) return;
+    dessinPrevu = true;
+    setTimeout(function () { dessinPrevu = false; rerender(); }, 0);
+  }
   function ensureThenRender() {
-    ensure().then(function (n) { if (n) rerender(); setLoading(); });
+    ensure().then(function (n) { if (n) rerenderUneFois(); setLoading(); if (!waitingForCity()) window.__wzSortiesLa = true; });
   }
 
   function install() {
@@ -312,9 +321,10 @@
     });
     ensureThenRender();
   }
-  // tous les scripts de la page sont chargés à l'événement "load"
+  // déc. 2026 : dès que les scripts de la page ont tourné (« DOMContentLoaded »). Avant, on attendait « load », donc aussi toutes les images
+  // de l'accueil : les vraies sorties n'étaient demandées que 2 à 3 s après l'affichage sur un téléphone lent.
   if (document.readyState === "complete") setTimeout(install, 0);
-  else window.addEventListener("load", function () { setTimeout(install, 0); });
+  else document.addEventListener("DOMContentLoaded", function () { setTimeout(install, 0); });
   getIndex().then(partirEnAvance);
 })();
 
@@ -375,7 +385,7 @@
   // pendant le chargement : zone grise qui scintille (au lieu d'une illustration), puis la photo apparaît en fondu
   try {
     var st = document.createElement("style");
-    st.textContent = "img.wz-ld{background:linear-gradient(100deg,#E6EBF2 30%,#F4F6FA 50%,#E6EBF2 70%) 0 0/300% 100%;animation:wzsh 1.3s linear infinite;color:transparent;font-size:0}" +
+    st.textContent = "img.wz-ld{background:linear-gradient(100deg,#E6EBF2 30%,#F4F6FA 50%,#E6EBF2 70%) 0 0/300% 100%;animation:wzsh 1.3s linear 12;color:transparent;font-size:0}" +
       "@keyframes wzsh{0%{background-position:100% 0}100%{background-position:0 0}}img.wz-in{animation:wzfade .35s ease}@keyframes wzfade{from{opacity:0}to{opacity:1}}";
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}

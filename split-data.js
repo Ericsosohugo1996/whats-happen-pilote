@@ -8,6 +8,7 @@ const { nameMatches } = require("./photo-match.js");
 const { pickFor } = require("./type-photos.js");
 const { tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
+const COLONNES = require("./colonnes.js"); // petit paquet de Paris rangé en colonnes
 const REC = require("./recurrence.js"); // lot 2C : prochain jour d'ouverture des marchés, expos, événements de plusieurs jours
 
 // les lieux passent AVANT les événements : on réutilise leurs photos pour les spectacles et concerts sans affiche
@@ -362,6 +363,7 @@ for (const { kind, file } of SOURCES) {
     let txt = 0;
     for (const ev of items) {
       const t = cleanTitle(ev.title), d = cleanDescription(ev.description);
+      if (typeof ev.place === "string" && /<[a-z/]/i.test(ev.place)) ev.place = cleanTitle(ev.place);
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
@@ -434,8 +436,11 @@ for (const { kind, file } of SOURCES) {
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
     // 13) lien de réservation gardé quand la fiche de la billetterie a été réunie avec une autre (voir billetterie.js)
     console.log("billetterie gardée :", require("./billetterie.js").garderBilletterie(items, ["ticketmaster-events.json", "shotgun-events.json"].map(lire)));
+    // 13 bis) site d'images fermé : ses photos cassées laissent la place à une autre (voir photos-mortes.js) ; refait après l'étape 14, qui peut en reprendre
+    const MORTES = require("./photos-mortes.js"), nMortes = MORTES.oublierPhotosMortes(items);
     // 14) vraie photo de la même sortie, publiée par une autre source (voir photos-reprises.js)
     console.log("photos de la même sortie :", require("./photos-reprises.js").reprendrePhotos(items, ["ticketmaster-events.json", "openagenda-events.json", "shotgun-events.json", "datatourisme-events.json", "paris-events.json"].map(lire)));
+    MORTES.oublierPhotosMortes(items); console.log("photos d'un site fermé oubliées :", nMortes);
     console.log("qualité : textes nettoyés", txt, "| annulés retirés", cancelled, "| « complet » (gardés)", complet,
       "| dates > " + maxDate + " retirées", tooFar, "| coordonnées à plus de 50 km retirées", farAway.length, "| doublons exacts retirés", dups, "| doublons très sûrs retirés", dd.removed.length,
       "| Noël : cartes jour par jour réunies", rec.merged, "(" + rec.groups + " marchés, + " + rec.absorbed + " fiches d'autres sources)", "| Noël sans date de fin réunis avec la fiche DATAtourisme datée", rec.endFromDt,
@@ -486,6 +491,7 @@ for (const { kind, file } of SOURCES) {
     }
     console.log("événements reclassés depuis « Festival » :", JSON.stringify(moved));
     console.log("rubriques corrigées :", JSON.stringify(require("./categories.js").corrigerCategories(items))); // matchs, marches à pied, artistes (voir categories.js)
+    console.log("horaires lus dans la description :", require("./horaires-texte.js").completerHoraires(items)); // une seule plage écrite, sans doute possible (voir horaires-texte.js)
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
     console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
@@ -567,6 +573,7 @@ for (const { kind, file } of SOURCES) {
       }
       console.log("événements : image de l'organisateur :", o);
     } catch (e) { /* pas encore d'og-photos.json */ }
+    require("./photos-mortes.js").oublierPhotosMortes(items);   // liste dt-photos.json : mêmes adresses
     // sans affiche ni photo de lieu : photo d'illustration (théâtre pour les spectacles, salle de concert pour la musique, club pour les soirées)
     try {
       const tp = JSON.parse(fs.readFileSync("type-photos.json", "utf8"));
@@ -629,7 +636,7 @@ for (const { kind, file } of SOURCES) {
       if (list.length > 400) {
         const lim = new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10);
         const soon = list.filter((e) => !e.date || e.date <= lim).map((e) => { const c = Object.assign({}, e); delete c.description; return c; });
-        const sj = JSON.stringify(soon);
+        const sj = JSON.stringify(soon.length > 1000 ? COLONNES.ecrire(soon) : soon);   // Paris : rangé en colonnes, un quart de moins à télécharger (colonnes.js)
         if (!fs.existsSync(sp) || fs.readFileSync(sp, "utf8") !== sj) fs.writeFileSync(sp, sj);
         index.soon[city] = soon.length;
       } else if (fs.existsSync(sp)) fs.unlinkSync(sp);

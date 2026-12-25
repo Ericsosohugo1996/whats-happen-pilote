@@ -78,7 +78,7 @@ function __ensureItineraryUI() {
               '<div class="itin-stop" data-ev-id="' + ev.id + '" style="background:#fff; border-radius:12px; padding:12px; border:0.5px solid rgba(0,0,0,0.08); cursor:pointer;">' +
                 '<div style="font-size:11px; font-weight:600; color:#6C5CE7;">' + (ev.time || "") + '</div>' +
                 '<div style="font-size:10px; color:#E8604C; font-weight:600; margin-top:4px; text-transform:uppercase;">' + ev.category + '</div>' +
-                '<div style="font-size:13.5px; font-weight:500; margin-top:2px;">' + ev.title + '</div>' +
+                '<div style="font-size:13.5px; font-weight:500; margin-top:2px;">' + texteSur(ev.title) + '</div>' +
                 '<div style="font-size:11px; color:#999; margin-top:3px;">' + (Math.round(ev.distance * 10) / 10) + ' km</div>' +
               '</div>' +
             '</div>';

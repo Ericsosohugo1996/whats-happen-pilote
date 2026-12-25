@@ -2,7 +2,9 @@
 // bouton « Appeler » et crédit de la photo. Données fournies par DATAtourisme (licence ouverte).
 (function () {
   // ville par défaut = Paris (au lieu d'Aix-en-Provence) tant que la personne n'a pas choisi la sienne
-  try { if (typeof state !== "undefined" && state && state.city === "aix" && !state.userPos) state.city = (window.__wzVilleRetour && window.__wzVilleRetour()) || "paris"; } catch (e) {}
+  // lien « ?ville=lyon » : cette ville dès le premier dessin (avant, Paris était dessiné d'abord, avec ses photos, pour rien)
+  function villeDuLien() { var v = (new URLSearchParams(location.search).get("ville") || "").trim(); return Object.prototype.hasOwnProperty.call(CITIES, v) ? v : ""; }
+  try { if (typeof state !== "undefined" && state && state.city === "aix" && !state.userPos) state.city = (window.__wzVilleRetour && window.__wzVilleRetour()) || villeDuLien() || "paris"; } catch (e) {}
   // fond blanc (au lieu du dégradé crème), cartes d'info bien détachées
   try {
     var st = document.createElement("style");
@@ -52,7 +54,7 @@
     // nouvelle page d'accueil « nuit festive » : fichiers séparés (les supprimer sur GitHub = retour à l'ancien look)
     if (!document.getElementById("wz-home-v2-js")) {
       var sc6 = document.createElement("script");
-      sc6.id = "wz-home-v2-js"; sc6.src = "home-v2.js";
+      sc6.id = "wz-home-v2-js"; sc6.src = "min/home-v2.js";
       document.head.appendChild(sc6);
     }
   } catch (e) {}

@@ -1,0 +1,7 @@
+Polices servies par whazup.fr, réduites aux caractères et aux épaisseurs utilisés par le site.
+Toutes sont sous licence SIL Open Font License 1.1 : https://openfontlicense.org
+
+Inter : Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Inter Tight : Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
+Fraunces : Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+Plus Jakarta Sans : Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)

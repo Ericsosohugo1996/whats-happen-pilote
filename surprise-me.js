@@ -176,7 +176,7 @@ function __ensureSurpriseUI() {
               : "") +
             '<div style="padding:14px;">' +
               '<span style="font-size:10.5px; font-weight:600; color:#E8604C; text-transform:uppercase;">' + ev.category + '</span>' +
-              '<div style="font-weight:600; font-size:14.5px; margin:4px 0;">' + ev.title + '</div>' +
+              '<div style="font-weight:600; font-size:14.5px; margin:4px 0;">' + texteSur(ev.title) + '</div>' +
               '<div style="font-size:12px; color:#777; margin-bottom:8px;">' + formatDate(ev.date) + " · " + (ev.time || window.WZ_HEURE_INCONNUE) + " · " + (Math.round(ev.distance * 10) / 10) + ' km</div>' +
               '<div style="font-size:11.5px; color:#E8604C; background:rgba(232,96,76,0.08); border-radius:8px; padding:6px 8px;">' + outcome.reason + '</div>' +
             '</div>' +

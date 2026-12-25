@@ -135,6 +135,7 @@ const CSS = [
   ".cta{display:inline-flex;align-items:center;min-height:54px;background:linear-gradient(95deg,#FF6B57,#FF8A5B);color:#0B0D24;text-decoration:none;font-weight:700;font-size:16px;line-height:1.3;padding:10px 24px;border-radius:15px;margin:10px 0 6px;box-shadow:0 14px 28px -14px rgba(255,107,87,.8)}",
   ".day{font:700 20px/1.3 var(--disp);letter-spacing:-.02em;margin:34px 0 12px}",
   "ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}",
+  "[hidden]{display:none!important}",
   "li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;overflow-wrap:anywhere}",
   "li b{display:block;font:700 17.5px/1.3 var(--disp);letter-spacing:-.015em;margin:0 0 5px}li small{color:var(--muted);font-size:14.5px;line-height:1.5}",
   ".tag{display:inline-block;font-size:12.5px;line-height:1.3;font-weight:600;color:var(--coralk);background:var(--soft);border-radius:9px;padding:5px 10px;margin:0 0 10px}",
@@ -156,7 +157,7 @@ function shell({ title, desc, canonical, body, ld, image }) {
   // pas de « ? » ou de « : » seul en début de ligne dans les titres
   body = body.replace(/<h([12])>[^<]*<\/h\1>/g, (h) => h.replace(/ ([?!:;»])/g, "\u00a0$1"));
   // scripts chargés seulement sur les pages qui ont le bouton de partage ou la place du formulaire
-  const js = [["wz-sh\"", "sorties-partage"], ["id=\"wz-mail\"", "inscription-ville"]].filter((x) => body.includes(x[0])).map((x) => "<script defer src=\"/" + x[1] + ".js\"></script>\n").join("");
+  const js = [["wz-sh\"", "sorties-partage"], ["id=\"wz-mail\"", "inscription-ville"], ["class=\"day\"", "jour-exact"]].filter((x) => body.includes(x[0])).map((x) => "<script defer src=\"/" + x[1] + ".js\"></script>\n").join("");
   return "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" +
     "<title>" + esc(title) + "</title>\n<meta name=\"description\" content=\"" + esc(desc) + "\">\n<link rel=\"canonical\" href=\"" + esc(canonical) + "\">\n" +
     "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"" + esc(title) + "\">\n<meta property=\"og:description\" content=\"" + esc(desc) + "\">\n" +
@@ -184,10 +185,11 @@ function itemsHtml(ev, today, max) {
   let html = "", curDay = ""; const vus = new Set();
   for (const e of ev.slice(0, max)) {
     const dbl = e.date + (e.time || "") + hrefOf(e); if (vus.has(dbl)) continue; vus.add(dbl);   // même sortie venue de deux sources
-    if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
+    if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\" data-j=\"" + esc(e.date) + "\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
     const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
     const pg = PAGES.get(e.id);
-    html += sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: e.title, meta });
+    const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10), c = sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: e.title, meta });
+    html += /^\d{4}-\d\d-\d\d$/.test(fin) && fin > e.date ? c.replace("<li ", "<li data-f=\"" + fin + "\" ") : c;   // dernier jour : lu par jour-exact.js
   }
   if (curDay) html += "</ul>\n";
   return html;

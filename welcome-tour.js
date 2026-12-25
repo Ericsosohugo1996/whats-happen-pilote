@@ -1,5 +1,6 @@
-// Whazup — mini-visite de bienvenue (3 écrans), montrée une seule fois aux nouveaux visiteurs, après le choix de la ville.
-// Pour la revoir : https://whazup.fr/?tour=1   —   pour la retirer : supprimer ce fichier sur GitHub (et sa ligne dans index.html).
+// Whazup — mini-visite de bienvenue (3 écrans). Déc. 2026 (choix d'Eric) : elle ne s'ouvre plus toute seule devant les sorties ;
+// un petit bouton, sous les sorties du haut de l'accueil, la propose aux nouveaux visiteurs. Il disparaît une fois la visite vue ou refusée (✕).
+// Pour l'ouvrir tout de suite : https://whazup.fr/?tour=1   —   pour la retirer : supprimer ce fichier sur GitHub (et sa ligne dans index.html).
 (function () {
   "use strict";
   var KEY = "wz_tour_v1";
@@ -172,10 +173,25 @@
     var d = document.getElementById("view-discover"); if (!d || d.classList.contains("hidden")) return true;
     return false;
   }
+  // ---- le petit bouton : dans la page, il ne couvre rien ----
+  function proposer() {
+    var apres = document.getElementById("nv-mq"); if (!apres || document.getElementById("wz-tour-go")) return !!apres;
+    var st = document.createElement("style");
+    st.textContent = "#wz-tour-go{display:flex;align-items:center;justify-content:center;margin:10px 0 0}#wz-tour-go button{font:600 15px/1.2 var(--txt);color:var(--ink);background:none;border:0;min-height:44px;cursor:pointer}" +
+      "#wz-tour-go .o{padding:0 6px 0 14px}#wz-tour-go .o b{color:var(--coralk,#C8381F);text-decoration:underline;text-underline-offset:3px}#wz-tour-go .n{width:44px;color:var(--muted)}#wz-tour-go button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-radius:10px}";
+    document.head.appendChild(st);
+    var d = document.createElement("div"); d.id = "wz-tour-go";
+    d.innerHTML = '<button type="button" class="o">Première visite ? <b>Whazup en 3 images</b></button><button type="button" class="n" aria-label="Ne plus proposer la visite">✕</button>';
+    d.querySelector(".o").onclick = function () { d.remove(); if (!box) show(); };
+    d.querySelector(".n").onclick = function () { d.remove(); done(); };
+    apres.parentNode.insertBefore(d, apres.nextSibling);
+    return true;
+  }
   var tries = 0, calm = 0, t0 = Date.now();
   var iv = setInterval(function () {
+    if (!force) { if (++tries > 100 || window.__wzSansVisite || proposer()) clearInterval(iv); return; }
     if (Date.now() - t0 < 4500) return; // on laisse l'appli finir de démarrer (l'écran de choix de ville apparaît après ~2 s)
-    if (++tries > 400 || window.__wzSansVisite && !force) return clearInterval(iv);   // nouveau/ameliorations.js : pas de visite devant les sorties
+    if (++tries > 400) return clearInterval(iv); 
     if (busy()) { calm = 0; return; }
     if (++calm < 4) return; // l'accueil doit être stable ~3 s avant d'afficher la visite
     clearInterval(iv); show();

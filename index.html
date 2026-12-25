@@ -34,11 +34,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Whazup">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<!-- L'accueil n'écrit qu'en Inter et Inter Tight : ces polices sont chez nous (polices/), réduites aux caractères et aux épaisseurs utiles
+     (53 Ko au lieu de 93), sans attendre ni appeler Google à l'ouverture. Les fichiers « -ext » (ł, ő…) ne partent que si un texte en a besoin.
+     Fraunces, Plus Jakarta Sans et Caveat servent à d'autres écrans : voir polices() plus bas. Le bonhomme du début reçoit seulement ses lettres. -->
+<link rel="preload" as="font" type="font/woff2" href="/polices/inter.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/polices/inter-tight.woff2" crossorigin>
+<style id="wz-polices">
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/polices/inter-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/polices/inter.woff2) format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+0178,U+02C6,U+02DA,U+02DC,U+0300-0302,U+0308,U+0327,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700 800;font-display:swap;src:url(/polices/inter-tight-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700 800;font-display:swap;src:url(/polices/inter-tight.woff2) format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+0178,U+02C6,U+02DA,U+02DC,U+0300-0302,U+0308,U+0327,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:600;font-display:swap;src:url(/polices/bonhomme-fraunces.woff2) format("woff2");unicode-range:U+0020,U+002C,U+002E,U+0053,U+0057,U+0061,U+0065,U+0068-006A,U+006C,U+0070,U+0072-0073,U+0075-0076,U+0079-007A,U+00E9,U+2019}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;font-display:swap;src:url(/polices/bonhomme-jakarta.woff2) format("woff2");unicode-range:U+0020,U+002C,U+002E,U+0053,U+0057,U+0061,U+0065,U+0068-006A,U+006C,U+0070,U+0072-0073,U+0075-0076,U+0079-007A,U+00E9,U+2019}
+</style>
 <!-- demandées plus tard par home-v2.js et event-links.js : sans ces deux lignes, l'accueil restait caché le temps de les recevoir -->
-<link rel="preload" as="style" href="home-v2.css"><link rel="preload" as="style" href="light-theme.css">
+<link rel="preload" as="style" href="home-v2.css"><link rel="preload" as="style" href="warm-theme.css"><link rel="preload" as="script" href="min/home-v2.js"><link rel="preload" as="style" href="light-theme.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="nouveau/nouveau.css">
 <style id="wz-seo-links-css">#wz-seo-links,html body.wz-v2 #view-discover > #wz-seo-links{order:89}#wz-seo-links{text-align:center;font-size:12px;line-height:1.7;color:#9BA5C2;padding:18px 16px 4px}#wz-seo-links a{color:#9BA5C2;text-decoration:none}</style>
@@ -63,7 +72,10 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     return !!document.getElementById("wz-chips")&&!!(document.getElementById("nv-hero")||document.getElementById("wz-searchbar"));
   }
   window.__wzHomeReady=ready;
-  function go(){ if(done) return; done=true; d.classList.remove("wz-boot"); }
+  function go(){ if(done) return; done=true; d.classList.remove("wz-boot"); plusTard(0); }
+  /* les polices des autres écrans passent après les sorties de la ville (8 s au plus) */
+  function plusTard(n){ if(window.__wzSortiesLa||n>=16) return polices(); setTimeout(function(){ plusTard(n+1); },500); }
+  function polices(){ var l=document.createElement("link"); l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"; document.head.appendChild(l); }
   /* Le délai de secours (5,5 s) se compte maintenant À PARTIR de la disparition du bonhomme de départ : sur une connexion lente, il durait plus longtemps que le voile, et on voyait l'accueil se réorganiser juste après. Plafond absolu : 12 s. */
   var seen=false, goneAt=0;
   (function loop(){ if(done) return; try{
@@ -76,13 +88,6 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
 })();
 </script>
 
-<script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
- <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
- <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body class="nv">
 <noscript>
@@ -117,20 +122,20 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
         <div class="splash-confetti-burst" id="splashConfettiBurst"></div>
  </div>
 <!-- juste après l'écran d'ouverture : le bonhomme en 3D démarre tout de suite, sans attendre la fin de la page -->
-<script src="nouveau/ouverture-3d.js"></script>
+<script src="min/nouveau/ouverture-3d.js"></script>
 
         <div id="brand-intro-screen" class="brand-intro-screen hidden">
     <div class="brand-intro-photo" id="brand-intro-photo"></div>
     <div class="brand-intro-overlay"></div>
     <button type="button" id="brand-intro-lang-toggle" aria-label="Choisir la langue" style="position:absolute; top:max(16px, env(safe-area-inset-top)); right:16px; z-index:3; width:42px; height:42px; border-radius:50%; border:none; background:linear-gradient(135deg, #6C5CE7, #8B6CF2); color:#fff; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px -2px rgba(139,108,242,0.65);">🌐</button>
     <div class="flags-row" id="brand-intro-flags-row" style="position:absolute; top:calc(max(16px, env(safe-area-inset-top)) + 48px); right:16px; z-index:3; width:170px; flex-wrap:wrap; justify-content:flex-end; background:rgba(14,21,38,0.94); border:1px solid rgba(255,255,255,0.14); padding:10px; border-radius:16px; box-shadow:0 10px 26px -8px rgba(0,0,0,0.55); display:none;">
-      <button class="flag-btn" id="flag-fr-intro" data-lang="fr"><img src="https://flagcdn.com/w40/fr.png" alt="Français"></button>
-      <button class="flag-btn" id="flag-en-intro" data-lang="en"><img src="https://flagcdn.com/w40/gb.png" alt="English"></button>
-      <button class="flag-btn" id="flag-es-intro" data-lang="es"><img src="https://flagcdn.com/w40/es.png" alt="Español"></button>
-      <button class="flag-btn" id="flag-de-intro" data-lang="de"><img src="https://flagcdn.com/w40/de.png" alt="Deutsch"></button>
-      <button class="flag-btn" id="flag-it-intro" data-lang="it"><img src="https://flagcdn.com/w40/it.png" alt="Italiano"></button>
-      <button class="flag-btn" id="flag-ja-intro" data-lang="ja"><img src="https://flagcdn.com/w40/jp.png" alt="日本語"></button>
-      <button class="flag-btn" id="flag-zh-intro" data-lang="zh"><img src="https://flagcdn.com/w40/cn.png" alt="中文"></button>
+      <button class="flag-btn" id="flag-fr-intro" data-lang="fr"><img loading="lazy" src="https://flagcdn.com/w40/fr.png" alt="Français"></button>
+      <button class="flag-btn" id="flag-en-intro" data-lang="en"><img loading="lazy" src="https://flagcdn.com/w40/gb.png" alt="English"></button>
+      <button class="flag-btn" id="flag-es-intro" data-lang="es"><img loading="lazy" src="https://flagcdn.com/w40/es.png" alt="Español"></button>
+      <button class="flag-btn" id="flag-de-intro" data-lang="de"><img loading="lazy" src="https://flagcdn.com/w40/de.png" alt="Deutsch"></button>
+      <button class="flag-btn" id="flag-it-intro" data-lang="it"><img loading="lazy" src="https://flagcdn.com/w40/it.png" alt="Italiano"></button>
+      <button class="flag-btn" id="flag-ja-intro" data-lang="ja"><img loading="lazy" src="https://flagcdn.com/w40/jp.png" alt="日本語"></button>
+      <button class="flag-btn" id="flag-zh-intro" data-lang="zh"><img loading="lazy" src="https://flagcdn.com/w40/cn.png" alt="中文"></button>
     </div>
     <div class="brand-intro-content">
       <div class="brand-intro-top">
@@ -235,13 +240,13 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
 </div> 
 <span id="loyalty-badge" class="loyalty-badge" style="display:none;"></span>
 <div class="flags-row" style="margin-right:6px; display:none;">
-  <button class="flag-btn active" id="flag-fr" data-lang="fr"><img src="https://flagcdn.com/w40/fr.png" alt="Français"></button>
-  <button class="flag-btn" id="flag-en" data-lang="en"><img src="https://flagcdn.com/w40/gb.png" alt="English"></button>
-  <button class="flag-btn" id="flag-es" data-lang="es"><img src="https://flagcdn.com/w40/es.png" alt="Español"></button>
-    <button class="flag-btn" id="flag-de" data-lang="de"><img src="https://flagcdn.com/w40/de.png" alt="Deutsch"></button>
-  <button class="flag-btn" id="flag-it" data-lang="it"><img src="https://flagcdn.com/w40/it.png" alt="Italiano"></button>
-  <button class="flag-btn" id="flag-ja" data-lang="ja"><img src="https://flagcdn.com/w40/jp.png" alt="日本語"></button>
-  <button class="flag-btn" id="flag-zh" data-lang="zh"><img src="https://flagcdn.com/w40/cn.png" alt="中文"></button>
+  <button class="flag-btn active" id="flag-fr" data-lang="fr"><img loading="lazy" src="https://flagcdn.com/w40/fr.png" alt="Français"></button>
+  <button class="flag-btn" id="flag-en" data-lang="en"><img loading="lazy" src="https://flagcdn.com/w40/gb.png" alt="English"></button>
+  <button class="flag-btn" id="flag-es" data-lang="es"><img loading="lazy" src="https://flagcdn.com/w40/es.png" alt="Español"></button>
+    <button class="flag-btn" id="flag-de" data-lang="de"><img loading="lazy" src="https://flagcdn.com/w40/de.png" alt="Deutsch"></button>
+  <button class="flag-btn" id="flag-it" data-lang="it"><img loading="lazy" src="https://flagcdn.com/w40/it.png" alt="Italiano"></button>
+  <button class="flag-btn" id="flag-ja" data-lang="ja"><img loading="lazy" src="https://flagcdn.com/w40/jp.png" alt="日本語"></button>
+  <button class="flag-btn" id="flag-zh" data-lang="zh"><img loading="lazy" src="https://flagcdn.com/w40/cn.png" alt="中文"></button>
 </div> 
      <button class="btn-ghost" id="btn-friends-header" aria-label="Mes amis" style="margin-right:6px;">👥</button>
     <button class="btn-ghost" id="btn-account" aria-label="Mon compte" style="margin-right:6px;">👤</button>
@@ -607,99 +612,87 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
       </div>
     </div>
   </div>
-<script src="lang-fr.js"></script>
-    <script src="geocode-throttle.js"></script>      
-   <script defer src="photo-regles.js"></script>
-   <script defer src="dessins-whazup.js"></script>
-   <script defer src="nouveau/vitesse.js"></script>
-   <script defer src="photo-verifiee.js"></script>
-   <script defer src="photo-du-lieu.js"></script>
-   <script defer src="data-loader.js"></script>    
-<script defer src="recurrence.js"></script>
-<script defer src="prix-coherent.js"></script>
-<script defer src="app.js"></script>
- <script defer src="city-photos-loader.js"></script>
- <script defer src="event-links.js"></script>      
-<script defer src="intro-globe.js"></script>       
- <script defer src="weather.js"></script>
- <script defer src="notifications.js"></script>
- <script defer src="time-filter.js"></script>
- <script defer src="surprise-me.js"></script>
- <script defer src="bars-publish.js"></script>
- <script defer src="bars-inscription.js"></script>
- <script defer src="mes-chiffres.js"></script>
- <script defer src="halloween.js"></script>
- <script defer src="ongoing-events.js"></script>
- <script defer src="shotgun-link.js"></script>
- <script defer src="itinerary-me.js"></script>
- <script defer src="share-event.js"></script>
- <script defer src="propose-city.js"></script>
- <script defer src="propose-place.js"></script>
- <script defer src="week-view.js"></script>
- <script defer src="free-search.js"></script>
- <script defer src="loading-mascot.js"></script>
- <script defer src="bar-places.js"></script>
- <script defer src="museum-places.js"></script>
-<script defer src="museum-places-restaure.js"></script>
- <script defer src="arrival-screen.js"></script>
- <script defer src="unified-explore.js"></script>
- <script defer src="layover-mode.js"></script>
- <script defer src="bonhomme-banner.js"></script>
- <script defer src="change-city-button.js"></script>
-<script defer src="souvenirs.js"></script>
-<script defer src="carnet-note.js"></script>
-<script defer src="friends.js"></script>
-<script defer src="carnet-profile.js"></script>
-<script defer src="soirees.js"></script>
-<script defer src="connexion-creation.js"></script>
-<script defer src="show-password.js"></script>
-<script defer src="propose-outing.js"></script>
-<script defer src="profile-photo.js"></script>       
-<script defer src="recap.js"></script>
- <script defer src="guided-quest.js"></script>
- <script defer src="push-notifications.js"></script>
- <script defer src="perf-boost.js"></script> 
- <script defer src="home-polish.js"></script> 
- <script defer src="sejour.js"></script> 
-<script defer src="onboarding.js"></script>
-<script defer src="fast-open.js"></script>
-<script defer src="home-rows.js"></script>
-<script defer src="search-pill.js"></script>
-<script defer src="home-clean.js"></script>
-<script defer src="legal-links.js"></script>
- <script defer src="delete-account.js"></script> 
-    <script defer src="report-content.js"></script>   
-    <script defer src="signaler-photo.js"></script>
-    <script defer src="fiche-texte.js"></script>
-<script defer src="warm-theme.js"></script>
-<script defer src="install-banner.js"></script>
-<script defer src="warm-motion.js"></script>
-<script defer src="home-count.js"></script>
-<script defer src="route-modes.js"></script>
-<script defer src="welcome-tour.js"></script>
-<script defer src="local-areas.js"></script>
-<script defer src="nav-back.js"></script>
-<script defer src="date-picker.js"></script>
-<script defer src="multi-day-dates.js"></script>
- <script defer src="divers-rescue.js"></script> 
- <script defer src="market-days.js"></script>
-<script defer src="nouveau/vitesse-doublons.js"></script>
-<script defer src="dedupe.js"></script>       
+<script src="min/lang-fr.js"></script>
+    <script src="min/geocode-throttle.js"></script>      
+   <script defer src="min/photo-regles.js"></script>
+   <script defer src="min/dessins-whazup.js"></script>
+   <script defer src="min/nouveau/vitesse.js"></script>
+   <script defer src="min/photo-verifiee.js"></script>
+   <script defer src="min/photo-du-lieu.js"></script>
+   <script defer src="min/data-loader.js"></script>    
+<script defer src="min/recurrence.js"></script>
+<script defer src="min/prix-coherent.js"></script>
+<script defer src="min/firebase-apres.js"></script>
+<script defer src="min/app.js"></script>
+ <script defer src="min/city-photos-loader.js"></script>
+ <script defer src="min/event-links.js"></script>      
+<script defer src="min/intro-globe.js"></script>       
+ <script defer src="min/weather.js"></script>
+ <script defer src="min/notifications.js"></script>
+ <script defer src="min/time-filter.js"></script>
+ <script defer src="min/surprise-me.js"></script>
+ <script defer src="min/bars-publish.js"></script>
+ <script defer src="min/bars-inscription.js"></script>
+ <script defer src="min/ongoing-events.js"></script>
+ <script defer src="min/shotgun-link.js"></script>
+ <script defer src="min/itinerary-me.js"></script>
+ <script defer src="min/share-event.js"></script>
+ <script defer src="min/propose-city.js"></script>
+ <script defer src="min/propose-place.js"></script>
+ <script defer src="min/week-view.js"></script>
+ <script defer src="min/free-search.js"></script>
+ <script defer src="min/loading-mascot.js"></script>
+ <script defer src="min/bar-tri.js"></script>
+ <script defer src="min/museum-places.js"></script>
+<script defer src="min/museum-places-restaure.js"></script>
+ <script defer src="min/arrival-screen.js"></script>
+ <script defer src="min/unified-explore.js"></script>
+ <script defer src="min/layover-mode.js"></script>
+ <script defer src="min/bonhomme-banner.js"></script>
+ <script defer src="min/change-city-button.js"></script>
+<script defer src="min/connexion-creation.js"></script>
+<script defer src="min/plus-tard.js"></script>
+<script defer src="min/show-password.js"></script>
+ <script defer src="min/perf-boost.js"></script> 
+ <script defer src="min/home-polish.js"></script> 
+<script defer src="min/onboarding.js"></script>
+<script defer src="min/fast-open.js"></script>
+<script defer src="min/home-rows.js"></script>
+<script defer src="min/search-pill.js"></script>
+<script defer src="min/home-clean.js"></script>
+<script defer src="min/legal-links.js"></script>
+ <script defer src="min/delete-account.js"></script> 
+    <script defer src="min/report-content.js"></script>   
+    <script defer src="min/signaler-photo.js"></script>
+    <script defer src="min/fiche-texte.js"></script>
+<script defer src="min/warm-theme.js"></script>
+<script defer src="min/install-banner.js"></script>
+<script defer src="min/warm-motion.js"></script>
+<script defer src="min/home-count.js"></script>
+<script defer src="min/route-modes.js"></script>
+<script defer src="min/welcome-tour.js"></script>
+<script defer src="min/local-areas.js"></script>
+<script defer src="min/nav-back.js"></script>
+<script defer src="min/date-picker.js"></script>
+<script defer src="min/multi-day-dates.js"></script>
+ <script defer src="min/divers-rescue.js"></script> 
+ <script defer src="min/market-days.js"></script>
+<script defer src="min/nouveau/vitesse-doublons.js"></script>
+<script defer src="min/dedupe.js"></script>       
 <link rel="stylesheet" href="soft-theme.css">
 <link rel="stylesheet" href="insta-home.css">
 <link rel="stylesheet" href="nouveau/ecrans.css"> 
- <script defer src="bonnes-adresses-home.js"></script>
-<script defer src="creer-evenement.js"></script>  
-<script defer src="decouvrir.js"></script>
-<script defer src="noel.js"></script>
-<script defer src="nouvel-an.js"></script>
-<script defer src="nouveau/recherche.js"></script>
-<script defer src="nouveau/selection.js"></script>
-<script defer src="nouveau/nouveau.js"></script>
-<script defer src="nouveau/carte.js"></script>
-<script defer src="nouveau/fiche.js"></script>
-<script defer src="nouveau/favoris.js"></script>
-<script defer src="nouveau/surprise.js"></script>
-<script defer src="nouveau/ameliorations.js"></script>
+ <script defer src="min/bonnes-adresses-home.js"></script>
+<script defer src="min/decouvrir.js"></script>
+<script defer src="min/noel.js"></script>
+<script defer src="min/nouvel-an.js"></script>
+<script defer src="min/nouveau/recherche.js"></script>
+<script defer src="min/nouveau/selection.js"></script>
+<script defer src="min/nouveau/nouveau.js"></script>
+<script defer src="min/nouveau/carte.js"></script>
+<script defer src="min/nouveau/fiche.js"></script>
+<script defer src="min/nouveau/favoris.js"></script>
+<script defer src="min/nouveau/surprise.js"></script>
+<script defer src="min/nouveau/ameliorations.js"></script>
 </body>
 </html>

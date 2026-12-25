@@ -36,10 +36,10 @@ function tidyPlace(s) {
     return letters(t).length >= 4 ? tidyText(t) + (run.endsWith(" ") ? " " : "") : run;
   });
 }
-// titre d'événement : « &amp; » -> « & », espaces doubles et espaces en bord supprimés
+// titre d'événement : balises HTML retirées, « &amp; » -> « & », espaces doubles et espaces en bord supprimés
 function cleanTitle(s) {
   if (typeof s !== "string") return s;
-  return s.replace(/&amp;/gi, "&").replace(/[ \t\u00a0]{2,}/g, " ").trim();
+  return s.replace(/<\/?[a-z][^>]*>/gi, " ").replace(/&amp;/gi, "&").replace(/[ \t\u00a0]{2,}/g, " ").trim();
 }
 // description : balises HTML retirées (<p>, <br>…), entités courantes décodées, espaces doubles supprimés.
 // &lt; et &gt; restent tels quels exprès : on ne recrée jamais de balise.

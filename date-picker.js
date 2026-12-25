@@ -197,7 +197,8 @@
           });
           row.appendChild(c);
         }
-        c.querySelector(".wz-chip-l").textContent = (lab || "Date");
+        // réécrire le même texte réveille tous les robots de la page : seulement s'il change
+        var cl = c.querySelector(".wz-chip-l"), txt = lab || "Date"; if (cl.textContent !== txt) cl.textContent = txt;
         c.classList.toggle("on", !!lab);
         var xx = c.querySelector(".wz-cal-x"); if (xx) xx.hidden = !lab;
       }

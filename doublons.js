@@ -36,6 +36,8 @@ const propres = (f, autre) => [...f.tous].filter((w) => !f.lieu.has(w) && !autre
 
 function memeSortie(a, b) {
   const ha = HEURE(a.e), hb = HEURE(b.e), unRobot = a.e.source === b.e.source, sansHeure = !ha || !hb;
+  // même robot, même titre au mot près, même endroit, aucune des deux n'a d'heure : « Marché de Gannat » publié deux fois
+  if (unRobot && !ha && !hb && a.bruts === b.bruts && a.bruts.length > 6 && km(+a.e.lat, +a.e.lng, +b.e.lat, +b.e.lng) <= 0.1) return true;
   if (sansHeure ? unRobot : ha !== hb || ha === "00:00") return false;
   if (FORMULE.test(a.bruts) !== FORMULE.test(b.bruts) || a.var !== b.var) return false;
   const chiffreEnPlus = a.nums !== b.nums;
@@ -62,7 +64,9 @@ function memeSortie(a, b) {
 }
 function score(e) {
   const p = String(e.price || "");
-  return (e.photo && !e.photoGeneric ? 4 : 0) + (e.link || e.ticket ? 2 : 0) + (/\d ?(€|eur)|gratuit/i.test(p) ? 1 : 0) + (/ticketmaster|shotgun/.test(e.source) ? 1 : 0) + Math.min(String(e.description || "").length, 400) / 400;
+  // « Le Touquet, Le Touquet » : seulement la ville ; la fiche qui nomme la salle est préférée
+  const l = String(e.place || "").split(",").map(mots), vague = l.length > 1 && l[0] === l[l.length - 1];
+  return (vague ? -5 : 0) + (e.photo && !e.photoGeneric ? 4 : 0) + (e.link || e.ticket ? 2 : 0) + (/\d ?(€|eur)|gratuit/i.test(p) ? 1 : 0) + (/ticketmaster|shotgun/.test(e.source) ? 1 : 0) + Math.min(String(e.description || "").length, 400) / 400;
 }
 const couvre = (k, p) => joursDe(p).every((d) => REC.isOpenOn(k, d));
 function retirerDoublons(items, o) {

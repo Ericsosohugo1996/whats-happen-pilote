@@ -18,7 +18,32 @@
   var J = "(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)", M = "(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)";
   var DATE = new RegExp("\\s*(?:=>|->|→|[-–—|·,(])\\s*(?:le\\s+)?(?:" + J + "\\s+)?(?:\\d{1,2}[/.]\\d{1,2}(?:[/.]\\d{2,4})?|\\d{1,2}(?:er)?\\s+" + M + "(?:\\s+20\\d\\d)?)\\s*\\)?\\s*$", "i");
   var DATE2 = /\s+\d{1,2}[/.]\d{1,2}(?:[/.]\d{2,4})?(?:\s*[-–]\s*\d{1,2} ?h ?(?:\d\d)?)?\s*$/i;
-  function titre(e) {
+  // complet = tout le monde le lit ainsi (« COMPLET - Réveillon », « … : complet », « sold out ») ; « le calendrier complet des matchs » ne l'est pas
+  var COMPLET = /^[^a-z0-9]*(complet|sold ?out)\b\s*([-–—:!|\])]|$)|[-–—:|(\[!]\s*(complet|sold ?out)[\s!.)\]]*$/;
+  function complet(e) { return COMPLET.test(fold(e.title).trim()) || /\sCOMPLET[\s!]*$/.test(String(e.title || "")) && !/^[^a-zà-ÿ]*$/.test(e.title); }
+  var GENRE = /^(marches?|foire|concerts?|rando|randonnees?|visites?|exposition|expo|spectacles?|theatre|brocante|vide|loto|bals?|soiree|reveillon|nouvel an|ateliers?|stage|fete|festival|messe|cine|conference|animations?|noel|illuminations|balade|patinoire|repas|diner|crossing|match|journee)\b/;
+  // « L'Espace Gerson » et « Espace Gerson » : la même salle ; « Des vampires… au Forum des images » : un morceau du titre, on n'y touche pas
+  var PLUS = /^(l|le|la|les|au|a|de|du|theatre|salle|grande|petite|paris)$/;
+  function memeSalle(s, salle, v) {
+    if (s.length < 5 || salle.length < 5) return false;
+    var a = s.split(" "), b = salle.split(" "), hors = function (x, y) { return x.every(function (w) { return y.indexOf(w) >= 0 || w === v || PLUS.test(w); }); };
+    return hors(a, b) && (hors(b, a) || a.length > 1);
+  }
+  // tout = vrai : retire aussi la ville écrite en dernier et « , salle » (liste et fiche, où la salle et la ville sont affichées dessous).
+  // « Marché de Noël – Bozouls » reste entier : sans la ville, le titre ne dirait plus rien.
+  function titre(e, tout) {
+    var c = court(e); if (!tout || e.isPlace || e.category === "Sport") return c;   // sport : « Nantes - Lyon » nomme l’adversaire
+    var a = complet(e) ? c.replace(/^[^a-zà-ÿ0-9]*(complet|sold ?out)\s*[-–—:!|\])]*\s*/i, "").replace(/\s*[-–—:|(\[]?\s*(complet|sold ?out)[\s!.)\]]*$/i, "").trim() : c;
+    var n = function (x) { return fold(x).replace(/[^a-z0-9]+/g, " ").trim(); }, v = "", b = a, salle = n(String(e.place || "").split(",")[0]);
+    try { v = n((CITIES[e.city] || {}).name); } catch (x) {}
+    for (var i = 0; i < 3; i++) {
+      var k = b.lastIndexOf(", "), l = Math.max(b.lastIndexOf(" - "), b.lastIndexOf(" – "), b.lastIndexOf(" | ")), p = Math.max(k, l); if (p < 4) break;
+      var s = n(b.slice(p + (p === k ? 2 : 3))); if (!s || !(s === v || memeSalle(s, salle, v))) break;
+      b = b.slice(0, p).trim();
+    }
+    return b !== a && (b.length < 5 || GENRE.test(n(b)) && n(b).split(" ").length < 5) ? a : b || c;
+  }
+  function court(e) {
     var t = String(e.title || "").trim(), a = t, i, s, p = fold(e.place).split(",")[0].replace(/[^a-z0-9]+/g, " ").trim();
     // une date n'est retirée que si c'est bien celle de la sortie (« ouvert 24/7 » reste entier)
     var jm = +String(e.date || "").slice(8), ok = function (m) { return +(/\d+/.exec(m) || [0])[0] === jm ? "" : m; };
@@ -78,5 +103,5 @@
     }
     return out.map(function (o) { return o.e; });
   }
-  window.WzSelection = { choisir: choisir, titre: titre, note: note };
+  window.WzSelection = { choisir: choisir, titre: titre, complet: complet, note: note };
 })();

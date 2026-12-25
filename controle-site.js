@@ -1,7 +1,7 @@
 // Whazup — contrôle du vrai site, chaque matin après la mise à jour des données (.github/workflows/controle-site.yml). Déc. 2026.
 // alerte-robots.js surveille les robots, gardien-nombre.js le nombre de sorties ; celui-ci ouvre whazup.fr comme un visiteur sur téléphone :
 //  1) l'accueil s'affiche, sans erreur ; 2) une ville montre ses sorties ; 3) une fiche s'ouvre avec « Réserver » ;
-//  4) les pages lues par Google répondent (ville, sortie, plan du site).
+//  4) les pages lues par Google répondent (ville, sortie, plan du site) ; 5) l'empreinte du code est à jour.
 // Lecture seule : aucun compte, aucune écriture (les envois vers la base sont bloqués), visite non comptée par Cloudflare.
 // Un problème doit se produire deux fois de suite pour alerter. Une issue GitHub (donc un e-mail), une seule à la fois, fermée toute seule ensuite.
 // Essai sans rien ouvrir :  DRY_RUN=true node controle-site.js      (il faut playwright-core et Chrome)
@@ -53,6 +53,13 @@ async function google(o) {
     const u = [...(await lire("/sorties/sitemap.xml")).matchAll(/<loc>https:\/\/whazup\.fr([^<]+)<\/loc>/g)].map((m) => m[1]);
     if (u.length < MIN_PAGES) return "seulement " + u.length + " adresses dans le plan du site";
     for (const i of [0, 0.25, 0.5, 0.75]) if (!/<h1/.test(await lire(u[Math.floor(i * u.length)]))) return "page vide : " + u[Math.floor(i * u.length)];
+  });
+  // empreinte.json en retard : les téléphones garderaient l'ancien code jusqu'à 3 jours (voir empreinte.js)
+  await etape(pb, "Empreinte du code", async () => {
+    const r = await fetch(o.site + "/empreinte.json"); if (!r.ok) return;   // retirée exprès
+    const f = (await r.json()).fichiers || {}, vieux = [];
+    for (const n of ["index.html", "min/app.js", "min/home-v2.js", "min/nouveau/nouveau.js"]) if (f[n] && f[n] !== require("crypto").createHash("sha256").update(await lire("/" + (n === "index.html" ? "" : n))).digest("hex").slice(0, 16)) vieux.push(n);
+    if (vieux.length) return "pas à jour pour " + vieux.join(", ") + " (relancer « Empreinte du code » sur GitHub)";
   });
   return pb;
 }
