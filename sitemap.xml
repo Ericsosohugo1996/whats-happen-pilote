@@ -4585,6 +4585,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/perpignan/marches/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/perpignan/a-voir/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -7369,12 +7375,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/romans-sur-isere/expos/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/romans-sur-isere/ce-week-end/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -8983,13 +8983,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/meze/</loc>
+    <loc>https://whazup.fr/sorties/balaruc-les-bains/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/balaruc-les-bains/</loc>
+    <loc>https://whazup.fr/sorties/meze/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
