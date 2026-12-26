@@ -9,13 +9,13 @@ function eventShareUrl(ev) {
   } catch (e) { return "https://whazup.fr"; }
 }
 
-function buildShareText(ev, sansLien) {
+function buildShareText(ev) {
   const dateLabel = typeof formatDate === "function" ? formatDate(ev.date) : ev.date;
   let text = ev.title + "\n" + dateLabel;
   if (ev.time) text += " · " + ev.time;
   else if (window.wzHeureInconnue && window.wzHeureInconnue(ev)) text += " · " + window.WZ_HEURE_INCONNUE;
   if (ev.place) text += "\n" + ev.place;
-  if (!sansLien) text += "\n\nVoir la sortie sur Whazup : " + eventShareUrl(ev);
+  text += "\n\nVoir la sortie sur Whazup : " + eventShareUrl(ev);
   return text;
 }
 
@@ -43,9 +43,10 @@ async function shareCurrentEvent() {
   if (!ev) return;
   const text = buildShareText(ev);
   if (navigator.share) {
-    // le lien est donné à part : le téléphone peut alors montrer l'affiche de la sortie, au lieu d'un simple texte
+    // le lien est dans le texte, pas à part : sur l'iPhone d'Eric, WhatsApp montre alors l'affiche (essai du 26/12/2026 à 21 h 23) ;
+    // avec le lien donné à part (champ « url »), le message de 12 h 15 est arrivé sans affiche
     try {
-      await navigator.share({ title: ev.title, text: buildShareText(ev, true), url: eventShareUrl(ev) });
+      await navigator.share({ title: ev.title, text });
     } catch (e) {}
     return;
   }
