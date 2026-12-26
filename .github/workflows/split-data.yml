@@ -17,6 +17,7 @@ on:
       - autres-sorties.js
       - photos-mortes.js
       - photos-pretes.js
+      - premier-paquet.js
       - .github/workflows/split-data.yml
 
 permissions:

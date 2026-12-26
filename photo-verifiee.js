@@ -239,7 +239,7 @@
   // ---- 1) données téléchargées : corrigées dès leur arrivée (avec les photos vérifiées de la même ville) ----
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if (origFetch) {
-    var DATA_RE = /\/data\/(events|places|bars)\/([^\/]+?)(\.soon)?\.json$/, BIG_RE = /\/(datatourisme-events|datatourisme-places|osm-bars|osm-places)\.json$/;
+    var DATA_RE = /\/data\/(events|places|bars)(?:-vite)?\/([^\/]+?)(\.soon)?\.json$/, BIG_RE = /\/(datatourisme-events|datatourisme-places|osm-bars|osm-places)\.json$/;
     window.fetch = function (input, init) {
       var url = typeof input === "string" ? input : (input && input.url) || "";
       var path = "";

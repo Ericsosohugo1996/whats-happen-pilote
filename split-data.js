@@ -9,6 +9,7 @@ const { nameMatches } = require("./photo-match.js");
 const { pickFor } = require("./type-photos.js");
 const { tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
+const PREMIER = require("./premier-paquet.js"); // Paris : les meilleures sorties, demandées en premier
 const COLONNES = require("./colonnes.js"); // petit paquet de Paris rangé en colonnes
 const REC = require("./recurrence.js"); // lot 2C : prochain jour d'ouverture des marchés, expos, événements de plusieurs jours
 
@@ -19,7 +20,7 @@ const SOURCES = [
   { kind: "events", file: "datatourisme-events.json" },
 ];
 const crypto = require("crypto"), OUT = "data", SUITE = path.join(OUT, "events-suite"), suites = [];
-const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {} };
+const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {}, vite: {} };
 
 function safe(key) {
   return String(key || "autre").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
@@ -639,12 +640,15 @@ for (const { kind, file } of SOURCES) {
       if (list.length > 400) {
         const lim = new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10);
         const proche = (e) => !e.date || e.date <= lim;
-        const soon = list.filter(proche).map((e) => { const c = Object.assign({}, e); delete c.description; const r = extraitResa(e); if (r) c.resa = r; return c; });   // date limite de réservation : la fiche la dit même sans la description
+        const leger = (e) => { const c = Object.assign({}, e); delete c.description; const r = extraitResa(e); if (r) c.resa = r; return c; };
+        const soon = list.filter(proche).map(leger);   // date limite de réservation : la fiche la dit même sans la description
         // Paris : rangé en colonnes, un quart de moins à télécharger ; et le reste du calendrier sans répéter ce paquet (colonnes.js)
         let paquet = soon;
         if (soon.length > 1000) {
           const s = crypto.createHash("sha256").update(json).digest("hex").slice(0, 12), xp = path.join(SUITE, city + ".json"), xj = JSON.stringify(COLONNES.suite(list, proche, s));
           paquet = Object.assign({ s }, COLONNES.ecrire(soon)); suites.push(city + ".json");
+          // et quelques centaines de sorties, les meilleures, à montrer avant même ce paquet (premier-paquet.js)
+          try { const n = PREMIER.ecrire(__dirname, city, list, REC.parisToday, leger); if (n) index.vite[city] = n; } catch (e) { console.log("premier paquet de", city, ": rien,", e.message); }
           fs.mkdirSync(SUITE, { recursive: true }); if (!fs.existsSync(xp) || fs.readFileSync(xp, "utf8") !== xj) fs.writeFileSync(xp, xj);
         }
         const sj = JSON.stringify(paquet);
@@ -661,7 +665,7 @@ for (const { kind, file } of SOURCES) {
 const idxPath = path.join(OUT, "index.json");
 try {
   const old = JSON.parse(fs.readFileSync(idxPath, "utf8"));
-  const same = JSON.stringify([old.events, old.places, old.bars, old.soon, old.concerts]) === JSON.stringify([index.events, index.places, index.bars, index.soon, index.concerts]);
+  const same = JSON.stringify([old.events, old.places, old.bars, old.soon, old.concerts, old.vite]) === JSON.stringify([index.events, index.places, index.bars, index.soon, index.concerts, index.vite]);
   if (same) index.generatedAt = old.generatedAt;
 } catch (e) {}
 fs.mkdirSync(OUT, { recursive: true });

@@ -11,7 +11,7 @@
   var R = window.WzPhotoRegles;
   if (!R || !window.fetch || window.__wzPhotoDuLieu) return;
   window.__wzPhotoDuLieu = true;
-  var avant = window.fetch, RE = /\/data\/(events|bars)\/([^\/]+?)(\.soon)?\.json$/;
+  var avant = window.fetch, RE = /\/data\/(events|bars)(?:-vite)?\/([^\/]+?)(\.soon)?\.json$/;
   var plusP = null, lieuxP = {};
   function lire(u) {   // __wzListes : listes partagées avec photo-verifiee.js, demandées une seule fois
     var L = window.__wzListes = window.__wzListes || {};
