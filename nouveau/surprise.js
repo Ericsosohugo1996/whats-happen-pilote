@@ -401,8 +401,9 @@
   function classic(mode) { shut(true); api().classic(mode); }
 
   // ---------- envoyer l'enveloppe fermée ----------
+  // le lien est dans le texte, pas à part : sinon WhatsApp sur iPhone envoie le message sans l’affiche
   function send(url, txt) {
-    if (navigator.share) return navigator.share({ title: "Une surprise pour toi", text: txt, url: url }).catch(function () {});
+    if (navigator.share) return navigator.share({ title: "Une surprise pour toi", text: txt + "\n\n" + url }).catch(function () {});
     if (navigator.clipboard) navigator.clipboard.writeText(txt + " " + url).then(function () { var b = $("#page").hidden ? $(".lien") : $("#page .go"); if (b) b.textContent = "Lien copié"; }).catch(function () {});
   }
   function click(e) {
