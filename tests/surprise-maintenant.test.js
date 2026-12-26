@@ -47,6 +47,13 @@ test("complet, annulé ou reporté : jamais", () => {
   for (const o of [{ title: "COMPLET - Concert" }, { title: "Concert ANNULÉ" }, { title: "Reporté : concert" }, { description: "COMPLET Réveillon de la Saint-Sylvestre" }, { description: "ANNULÉ. Le concert n'aura pas lieu" }]) assert.ok(!midi.faisable(ev(o)), JSON.stringify(o));
   assert.ok(midi.faisable(ev({ description: "Après deux concerts sold out, le groupe revient au complet" })));
 });
+test("sortie annoncée sans heure : montrée « heure à vérifier », jamais dans une enveloppe", () => {
+  const c = vm.createContext({ window: { __wzIsoDay: jour }, Date });
+  vm.runInContext(code + "\n" + morceau("  var A_VERIFIER_RE", "\n") + "\n" + morceau("  function sansHeureOk(", "  function heureAVerifier()") + "\nthis.f = sansHeureOk;", c);
+  const ok = (o) => c.f(ev(Object.assign({ title: "Les Stentors enchantent Noël", date: jour(1), time: "" }, o)), JOUR, jour(1));
+  for (const t of ["", null, "00:00"]) assert.ok(ok({ time: t }));
+  for (const o of [{ time: "20:30" }, { date: jour(2) }, { distance: 26 }, { category: "Marché" }, { isPlace: true }, { title: "ANNULÉ - Concert" }, { title: "Atelier couture" }]) assert.ok(!ok(o), JSON.stringify(o));
+});
 test("un autre jour : jamais « Maintenant »", () => assert.ok(!midi.faisable(expo({ date: jour(1) }))));
 test("sortie de nuit qui ferme après minuit : ouverte et proposée", () => assert.strictEqual(a("23:00").etat(ev({ title: "Marché de nuit", category: "Marché", time: "18:00", horaires: { debut: "18:00", fin: "01:00" } })), "ouvert"));
 test("photo d'illustration : reconnue, le dessin Whazup la remplace", () => {

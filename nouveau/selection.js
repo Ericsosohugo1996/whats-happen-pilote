@@ -57,6 +57,13 @@
   }
 
   var jours = function (a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); };
+  // Note de qualité d'une fiche, de 0 à 5, jamais affichée : prix, heure, lieu, vraie photo, texte d'au moins 80 caractères.
+  // Elle départage les sorties d'« À ne pas manquer ».
+  function qualite(e) {
+    var c = String(e.photoCredit || ""), l = String(e.place || "").trim(), p = String(e.price || "");
+    return (/\d|gratuit|libre/i.test(p) && !/voir la description|voir sur place/i.test(p) ? 1 : 0) + (e.time && e.time !== "00:00" ? 1 : 0) + (l.length > 3 && !/^\d{5}\b/.test(l) ? 1 : 0) +
+      (/^https?:|^photos-/.test(e.photo || "") && !(e.photoGeneric || e.photoVenue || e.photoNeutral || /llustration|pixabay|pexel|unsplash|shutterstock|istock|getty/i.test(c + e.photo)) ? 1 : 0) + (String(e.description || "").trim().length >= 80 ? 1 : 0);
+  }
   function note(e, lointain) {
     var t = fold(e.title), l = fold(e.place), c = String(e.photoCredit || ""), n = CAT[e.category] || 0;
     if (JAMAIS.test(t) || !/^https?:|^photos-/.test(e.photo || "") || e.photoGeneric || /llustration|pixabay|pexel|unsplash/i.test(c)) return null;
@@ -71,6 +78,7 @@
     if (PETIT.test(t) || window.__nvLoin && /\b(tombolas?|lotos?)\b/.test(t)) n -= 45;
     if (VISITE.test(t)) n -= 16;
     if (FETES.test(t)) n += 10;
+    n += (qualite(e) - 3) * 4;
     if (t.length > 75) n -= 6;
     if (String(e.description || "").length > 120) n += 3;
     if (lointain) n -= Math.min(30, jours(lointain, e.date)) * 1.2;   // « toutes les dates » : d'abord bientôt
@@ -103,5 +111,5 @@
     }
     return out.map(function (o) { return o.e; });
   }
-  window.WzSelection = { choisir: choisir, titre: titre, complet: complet, note: note };
+  window.WzSelection = { choisir: choisir, titre: titre, complet: complet, note: note, qualite: qualite };
 })();

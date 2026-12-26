@@ -61,12 +61,14 @@ const commune = (e) => { const m = String(e.place || "").match(/\b\d{5}[\s,]+([^
 const loin = (e, ville) => km(ville.lat, ville.lng, +e.lat, +e.lng);
 
 // `prises` : sorties déjà retenues dans la ville, à compléter avec celles des environs (de `min` à `max` km)
-function choisir(liste, ville, [sam, dim], min = 0, max = RAYON_KM, prises = []) {
+// `jours` : samedi et dimanche pour l'email, ou les prochains jours (pages de villes)
+function choisir(liste, ville, jours, min = 0, max = RAYON_KM, prises = []) {
+  const dim = jours[jours.length - 1];
   const note = (e) => (image(e) ? 4 : 0) + (prixConnu(e) ? 3 : 0) + (heure(e.time) ? 2 : 0) + (/^https:/.test(e.link || "") ? 1 : 0) + (String(e.description || "").length > 120 ? 1 : 0) - ((e.dateFin || e.dateEnd || e.date) > dim ? 1 : 0)   // à l'affiche seulement ce week-end : un peu mieux
     - (min ? loin(e, ville) / 10 : 0);   // autour : le plus près d'abord
   // commence ce week-end, ou déjà commencée et ouverte ce week-end ; seulement si la source donne ses jours : une date de fin seule ne suffit pas
   const ouvert = (e, j) => e.date === j || (e.date < j && (e.jours || e.periodes) && isOpenOn(e, j));
-  const bonnes = liste.map((e) => { const j = [sam, dim].find((j) => ouvert(e, j)); return !j ? null : j === e.date ? e : Object.assign({}, e, { date: j }); }).filter((e) => e && !e.isPlace && lieu(e.place) && !ECARTER.test(e.title + " " + lieu(e.place)) && heure(e.time) &&
+  const bonnes = liste.map((e) => { const j = jours.find((j) => ouvert(e, j)); return !j ? null : j === e.date ? e : Object.assign({}, e, { date: j }); }).filter((e) => e && !e.isPlace && lieu(e.place) && !ECARTER.test(e.title + " " + lieu(e.place)) && heure(e.time) &&
     /^[\w.-]{3,120}$/.test(e.id || "") && e.lat && e.lng && loin(e, ville) >= min && loin(e, ville) <= max && (!min || commune(e)))
     .sort((a, b) => note(b) - note(a) || (a.date + a.time + a.id).localeCompare(b.date + b.time + b.id));
   prises = prises.slice(); const lieux = new Set(prises.map((p) => cle(lieu(p.e.place)))), deja = new Set(prises.map((p) => p.ambiance)); let tour = 0;
