@@ -2,6 +2,7 @@
 //   data/events/<ville>.json, data/places/<ville>.json, data/bars/<ville>.json
 // plus data/index.json (liste des villes disponibles et date de génération).
 // Lancé automatiquement par le robot GitHub (.github/workflows/split-data.yml) après chaque mise à jour des gros fichiers.
+const { extraitResa } = require("./jours-marche.js");
 const fs = require("fs");
 const path = require("path");
 const { nameMatches } = require("./photo-match.js");
@@ -636,7 +637,7 @@ for (const { kind, file } of SOURCES) {
       if (list.length > 400) {
         const lim = new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10);
         const proche = (e) => !e.date || e.date <= lim;
-        const soon = list.filter(proche).map((e) => { const c = Object.assign({}, e); delete c.description; return c; });
+        const soon = list.filter(proche).map((e) => { const c = Object.assign({}, e); delete c.description; const r = extraitResa(e); if (r) c.resa = r; return c; });   // date limite de réservation : la fiche la dit même sans la description
         // Paris : rangé en colonnes, un quart de moins à télécharger ; et le reste du calendrier sans répéter ce paquet (colonnes.js)
         let paquet = soon;
         if (soon.length > 1000) {
