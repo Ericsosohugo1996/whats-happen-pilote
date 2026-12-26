@@ -152,7 +152,7 @@
   }
   // une ligne pour le jour, l'heure et la distance, une autre pour le lieu
   // au-delà de 2 km, l'ordre de grandeur du trajet, seulement si la position est connue (4,8 min par km à vol d'oiseau, arrondi aux 5 min du dessus)
-  function velo(ev) { return moi() && ev.distance > 2 && ev.distance <= 10 ? ", environ " + Math.ceil(ev.distance * 4.8 / 5) * 5 + "\u00a0min à vélo" : ""; }
+  function velo(ev) { return moi() && ev.distance > 2 && ev.distance <= 10 ? ", environ\u00a0" + Math.ceil(ev.distance * 4.8 / 5) * 5 + "\u00a0min\u00a0à\u00a0vélo" : ""; }
   function quand(ev) { return [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v") + velo(ev)].filter(Boolean).join(" · "); }
 
   // ---------- la suite : une surprise choisie, puis passée, peut rejoindre le carnet ----------
