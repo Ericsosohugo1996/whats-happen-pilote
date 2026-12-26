@@ -234,9 +234,16 @@
     }
     var job;
     if (hasSoon) {
-      job = prendre("/data/events/" + key + ".soon.json")
+      // Paris : d'abord quelques centaines de sorties, les meilleures (premier-paquet.js), remplacées par le petit paquet dès qu'il est là
+      var premieres = null, tete = index.vite && index.vite[key] && !lointain && !avance["/data/events/" + key + ".soon.json"] ? lire("/data/events-vite/" + key + ".json").catch(function () { return null; }).then(function (l) {
+        if (!Array.isArray(l) || !l.length) return;
+        premieres = new Set(l); state[sk] = state[sk].concat(l); window.__wzPremieres = key;
+        rerender();
+      }) : Promise.resolve();
+      job = tete.then(function () { return prendre("/data/events/" + key + ".soon.json"); })
         .catch(function () { return null; })
         .then(function (soon) {
+          if (premieres) { state[sk] = state[sk].filter(function (e) { return !premieres.has(e); }); window.__wzPremieres = ""; }
           if (Array.isArray(soon) && soon.length) {
             state[sk] = state[sk].concat(soon);
             loaded[id] = true;
