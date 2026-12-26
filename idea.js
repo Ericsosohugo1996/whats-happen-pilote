@@ -192,8 +192,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (/\bvisites? (libres?|en autonomie|autonomes?)\b/.test(t)) return true;
     return !SEANCE_DEBUT_RE.test(t) && !SEANCE_RE.test(t) && (/^expo/.test(t) || !/\bvisites?\b/.test(t));
   }
-  // temps pour y aller, estimé d'après la distance à vol d'oiseau : à pied, ou au-delà d'environ 1 km en transport ou en voiture (10 min + 3 min par km)
-  function trajet(km) { return Math.min(walkMin(km), Math.round(10 + km * 3)); }
+  // temps pour y aller, estimé d'après la distance à vol d'oiseau : à pied, ou au-delà d'environ 1 km à vélo, en transport ou en voiture (10 min + 3 min par km, et jamais moins que le vélo : 4,8 min par km)
+  function trajet(km) { return Math.min(walkMin(km), Math.round(Math.max(10 + km * 3, km * 4.8))); }
   // Où en est une sortie d'aujourd'hui ? Quatre cas, jamais confondus :
   // « ouvert » (expo, marché dont on connaît la fermeture), « bientot » (l'heure de début est devant nous), « commence » (l'heure de début est passée), « inconnu ».
   function etat(ev) {

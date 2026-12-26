@@ -66,6 +66,10 @@ const ecran = fs.readFileSync(path.join(__dirname, "..", "nouveau", "surprise.js
 const bout = (a, b) => { const i = ecran.indexOf(a), j = ecran.indexOf(b, i); assert.ok(i >= 0 && j > i, "repère introuvable dans surprise.js : " + a); return ecran.slice(i, j); };
 const { far, titre } = new Function(bout("  function far(km)", "\n") + "\n" + bout("  function titre(ev)", "  function free(ev)") + "; return { far: far, titre: titre };")();
 test("distance : jamais « 1000 m »", () => { const d = (k) => far(k).replace(/\u00a0/g, " "); assert.strictEqual(d(.94), "À 900 m"); for (const k of [.95, .97, .9999, 1]) assert.strictEqual(d(k), "À 1 km"); assert.strictEqual(d(1.24), "À 1,2 km"); assert.strictEqual(d(null), ""); });
+test("trajet à vélo : écrit au-delà de 2 km, seulement avec la position", () => {
+  const v = (km, pos) => new Function("moi", bout("  function velo(ev)", "\n") + "; return velo;")(() => pos)({ distance: km }).replace(/\u00a0/g, " ");
+  assert.strictEqual(v(4.3, true), ", environ 25 min à vélo"); assert.strictEqual(v(1.8, true), ""); assert.strictEqual(v(4.3, false), "");
+});
 test("titre : le nom du lieu répété à la fin est retiré, et rien d'autre", () => {
   const t = (title, place) => titre({ title, place });
   assert.strictEqual(t("Le Bourgeois Gentilhomme - Comédie Tour Eiffel, Paris", "Comédie Tour Eiffel, 14 rue Desaix, 75015, Paris"), "Le Bourgeois Gentilhomme");
