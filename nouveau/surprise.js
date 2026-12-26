@@ -150,7 +150,9 @@
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
   // une ligne pour le jour, l'heure et la distance, une autre pour le lieu
-  function quand(ev) { return [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v")].filter(Boolean).join(" · "); }
+  // au-delà de 2 km, l'ordre de grandeur du trajet, seulement si la position est connue (4,8 min par km à vol d'oiseau, arrondi aux 5 min du dessus)
+  function velo(ev) { return moi() && ev.distance > 2 && ev.distance <= 10 ? ", environ\u00a0" + Math.ceil(ev.distance * 4.8 / 5) * 5 + "\u00a0min\u00a0à\u00a0vélo" : ""; }
+  function quand(ev) { return [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v") + velo(ev)].filter(Boolean).join(" · "); }
 
   // ---------- la suite : une surprise choisie, puis passée, peut rejoindre le carnet ----------
   var SUIVI = "wz-surprise-suivi";
@@ -229,15 +231,17 @@
     return i("corps", noel ? "body-noel" : "body") + i("o g", "eye") + i("o d", "eye") + i("p pg", "pupil") + i("p pd", "pupil") + i("clin", "wink") + i("b", "mouth") + (noel ? i("h", "hat") + i("pom", "pom") : "");
   }
   // iPhone récent : Safari laisse voir la page derrière l'heure et la barre du bas. Tant que l'écran est ouvert, elle est cachée et le fond est de la même couleur.
+  var teinte = "";
   function fond(oui) {
     var h = document.documentElement, st = document.getElementById("wz-sur-fond");
     h.style.overflow = oui ? "hidden" : "";
-    if (oui && !st) { st = document.createElement("style"); st.id = "wz-sur-fond"; var x = ":not(#_#_#_#_#_#_)"; st.textContent = "html" + x + ",html" + x + " body{background:#05071A!important}html" + x + " body>*:not(#wz-sur){opacity:0!important;transition:none!important}"; document.head.appendChild(st); }
+    if (oui && !st) { st = document.createElement("style"); st.id = "wz-sur-fond"; var x = ":not(#_#_#_#_#_#_)"; st.textContent = "html" + x + ",html" + x + " body{background:#05071A!important}html" + x + " body>*:not(#wz-sur){opacity:0!important;visibility:hidden!important;transition:none!important}"; document.head.appendChild(st); }   // « visibility » aussi : Safari peut prendre la couleur des bandes sur l'en-tête blanc, même transparent
+    var t = document.querySelector('meta[name="theme-color"]'); if (t) { if (oui && !teinte) { teinte = t.content; t.content = "#05071A"; } if (!oui && teinte) { t.content = teinte; teinte = ""; } }
     if (!oui && st) st.remove();
   }
   function build() {
     shut(true); focusBack = document.activeElement;
-    host = document.createElement("div"); host.id = "wz-sur"; document.body.appendChild(host); R = host.attachShadow({ mode: "open" });
+    host = document.createElement("div"); host.id = "wz-sur"; host.style.cssText = "position:fixed;inset:0;z-index:2147483100;background:#05071A"; document.body.appendChild(host); R = host.attachShadow({ mode: "open" });
     var flakes = ""; if (noel) for (var i = 0; i < 24; i++) { var r = 2 + i * 7 % 4; flakes += '<i style="left:' + i * 37 % 100 + "%;width:" + r + "px;height:" + r + "px;opacity:" + (.25 + i % 5 * .12) + ";animation-duration:" + (9 + i * 5 % 9) + "s;animation-delay:-" + i * 3 % 15 + 's"></i>'; }
     R.innerHTML = "<style>" + CSS + '</style><div id="fond" tabindex="-1" role="dialog" aria-modal="true" aria-label="Surprends-moi"><div id="scene"><div id="neige" aria-hidden="true">' + flakes + '</div>' +
       '<div id="haut"><button type="button" id="menu" data-a="menu">Autres idées</button><button type="button" id="coeur" data-a="coeur" aria-pressed="false" aria-label="Garder dans mes favoris" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.2 12.8a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1Z"/></svg></button><button type="button" id="x" data-a="x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p id="dit" role="status"></p>' +
