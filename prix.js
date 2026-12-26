@@ -128,6 +128,7 @@ function indexPrix(listes) {
   const parId = new Map(), parCle = new Map();
   for (const l of listes) for (const e of l || []) {
     if (!e || sansMontant(e.price) || !/\d ?(€|eur)|gratuit|libre/i.test(e.price)) continue; // « Billet: 24 » sans euro : pas repris
+    if (GRATUIT_PAR_DEFAUT.test(e.link || "") && /^gratuit/i.test(String(e.price).trim())) continue; // sinon la fiche corrigée reprendrait ici son propre faux « Gratuit »
     parId.set(String(e.id), e);
     const k = cle(e, true); if (!parCle.has(k)) parCle.set(k, e); else if (parCle.get(k) && parCle.get(k).price !== e.price) parCle.set(k, null); // deux prix différents : on ne choisit pas
   }
