@@ -45,7 +45,7 @@
   var pend = null; // { c: lieu attendu, t: début, n: dernier compte vu, s: depuis quand il ne bouge plus }
   function paint() {
     var host = document.getElementById("view-discover");
-    if (!host || document.body.classList.contains("wz-nocity")) return;
+    if (!host || document.body.classList.contains("wz-nocity") || window.__wzPremieres) return;   // Paris : le vrai total, pas celui des premières sorties (premier-paquet.js)
     var slogan = document.getElementById("wz-slogan");
     var box = document.getElementById("wz-count");
     if (!box) {
