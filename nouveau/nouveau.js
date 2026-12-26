@@ -631,7 +631,7 @@
         // sortie sans photo : la même image Whazup que dans la liste
         if (ev && !ev.isPlace && hi && /^data:image\/svg/.test(hi.getAttribute("src") || "")) { hero.classList.add("nv-dess-f"); hero.insertAdjacentHTML("beforeend", dessin(ev.category)); }
         var y = ev && window.__wzPourquoi ? window.__wzPourquoi(ev) : "";
-        title.textContent = title.textContent.replace(/ ([!?:;»])/g, "\u00a0$1"); pq.textContent = y; pq.hidden = !y;
+        title.textContent = title.textContent.replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); pq.textContent = y; pq.hidden = !y;
         bar.firstChild.setAttribute("aria-pressed", String(!!ev && setHasEvent(state.favorites, ev)));
         // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là
         if (ev && !ev.description) { var n = 0, t = setInterval(function () { var e2 = state.currentEventId === ev.id && !vd.classList.contains("hidden") ? findEventById(ev.id) : null; if (e2 && e2.description) $("#detail-desc").textContent = e2.description; if (!e2 || e2.description || ++n > 30) clearInterval(t); }, 700); }
