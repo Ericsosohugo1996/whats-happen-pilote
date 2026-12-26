@@ -152,7 +152,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function prixTexte(ev) {
     var p = String(ev.price || "");
     var low = p.toLowerCase();
-    if (low.indexOf("payant") !== 0 && (low.indexOf("gratuit") !== -1 || low.indexOf("libre") !== -1)) return null; // garder « Gratuit »
+    if (/^(free|libre)$/.test(eventPriceType(ev))) return null; // garder « Gratuit » ou « Prix libre »
     var re = /(\d+(?:[.,]\d+)?)\s*(?:€|euros?)/gi, m, min = null;
     while ((m = re.exec(p))) {
       var v = parseFloat(m[1].replace(",", "."));
@@ -160,7 +160,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     }
     if (min !== null) return "dès " + String(min).replace(".", ",") + " €";
     if (low.indexOf("inscription") !== -1) return null;
-    if (!p || low.indexOf("voir sur place") !== -1) return "Voir sur place";
+    if (!p || /voir sur place|\blibre/.test(low)) return "Voir sur place";
     return null;
   }
 

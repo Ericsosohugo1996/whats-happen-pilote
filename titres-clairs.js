@@ -22,4 +22,7 @@ function commune(e) {
   return c && !/\d/.test(c) && connue(c) ? c : "";
 }
 const clair = (e) => { const c = commune(e), t = String((e && e.title) || ""); return c ? t.trim() + " – " + c : t; };
-module.exports = { clair, commune };
+// sortie complète : l'organisateur l'écrit dans le titre. Même règle que dans l'appli (nouveau/selection.js), comparée par tests/prix-justes.test.js.
+const COMPLET = /^[^a-z0-9]*(complet|sold ?out)\b\s*([-–—:!|\])]|$)|[-–—:|(\[!]\s*(complet|sold ?out)[\s!.)\]]*$/;
+const complet = (e) => { const t = String((e && e.title) || ""), f = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); return COMPLET.test(f) || /\sCOMPLET[\s!]*$/.test(t) && !/^[^a-zà-ÿ]*$/.test(t); };
+module.exports = { clair, commune, complet };

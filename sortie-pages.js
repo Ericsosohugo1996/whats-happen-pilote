@@ -83,7 +83,7 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
     const app = "/?ev=" + encodeURIComponent(e.id) + "&v=" + encodeURIComponent(e.city || p.key) + "&d=" + e.date;
     const url = SITE + "/" + OUT + "/" + DIR + "/" + p.slug, vUrl = vs ? "/" + OUT + "/" + vs + "/" : "";
     // autres sorties de la ville : d'abord la même catégorie, puis les dates les plus proches
-    const autres = parVille.get(p.key).filter((q) => q !== p).map((q) => ({ q, s: (q.e.category === e.category ? 0 : 20) + (q.photo ? 0 : 5) + Math.abs(Date.parse(q.e.date) - Date.parse(e.date)) / 864e5 }))
+    const autres = parVille.get(p.key).filter((q) => q !== p && !TITRES.complet(q.e)).map((q) => ({ q, s: (q.e.category === e.category ? 0 : 20) + (q.photo ? 0 : 5) + Math.abs(Date.parse(q.e.date) - Date.parse(e.date)) / 864e5 }))
       .sort((a, b) => a.s - b.s || a.q.slug.localeCompare(b.q.slug)).slice(0, MAX_AUTRES).map((x) => x.q);
     const site = isUrl(e.link) ? new URL(e.link).hostname.replace(/^www\./, "") : "";
 
@@ -92,6 +92,7 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
       (p.photo ? "<figure><img src=\"" + esc(p.photo) + "\" width=\"1200\" height=\"630\" alt=\"" + esc(plat(TITRES.clair(e))) + "\" fetchpriority=\"high\">" + (p.credit ? "<figcaption>" + (/^(photo|image|©)/i.test(p.credit) ? "" : "Photo : ") + esc(p.credit) + "</figcaption>" : "") + "</figure>\n" : "") +
       "<div class=\"infos\"><span class=\"tag\">" + esc(e.category || "Sortie") + "</span>\n<h2>Quand ?</h2>\n<ul class=\"plain\">" + quand + (h || dates.some((d) => hm(d[1])) || recur ? "" : "<li>Horaire : voir avec l’organisateur</li>") + (inconnus ? "<li>" + esc(inconnus) + "</li>" : "") + (limite ? "<li>" + esc(limite) + " : appelle l’organisateur avant d’y aller</li>" : "") + "</ul>\n" +
       "<h2>Où ?</h2>\n<p><b>" + esc(venue) + "</b>" + (adresse ? "<br>" + esc(adresse) : "") + (e.lat && e.lng ? "<br><a rel=\"noopener\" href=\"https://www.openstreetmap.org/?mlat=" + Number(e.lat) + "&amp;mlon=" + Number(e.lng) + "#map=17/" + Number(e.lat) + "/" + Number(e.lng) + "\">Voir sur la carte</a>" : "") + "</p>\n" +
+      (l.every((y) => TITRES.complet(y.e)) ? "<p><b>Complet, selon l’organisateur.</b> Vérifie avant de te déplacer : une place peut se libérer.</p>\n" : "") +
       (prix || e.category !== "Marché" ? "<h2>Tarif</h2>\n<p>" + (prix ? esc(prix) : "Non précisé : à vérifier auprès de l’organisateur.") + "</p>\n" : "") +   // un marché n'a pas de billet d'entrée : comme dans l'appli
       "<a class=\"cta\" href=\"" + esc(app) + "\">J’y vais : trajet et infos sur Whazup</a>" + partager("On y va ? " + plat(TITRES.clair(e)) + ", " + court + (!long && meme && h ? " à " + h : ""), esc) + (site ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.link) + "\">" + (/^(ticketmaster|shotgun)$/.test(e.source) ? "Billetterie" : "Page de l’événement") + " (" + esc(site) + ")</a></p>" : "") + (isUrl(e.billetterie) ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.billetterie) + "\">Billetterie (" + esc(new URL(e.billetterie).hostname.replace(/^www\./, "")) + ")</a></p>" : "") + "</div>\n</div>\n" +
       (p.desc ? "<h2>À propos</h2>\n<p class=\"lead\">" + esc(p.desc) + "</p>\n" : "") +
@@ -110,7 +111,7 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
       if (v.lat && v.lng) o.location.geo = { "@type": "GeoCoordinates", latitude: Number(v.lat), longitude: Number(v.lng) };
       const end = long ? finDe(v) : endDateOf(v); if (end) o.endDate = end;
       if (p.desc) o.description = clip(p.desc, 300); if (p.photo) o.image = [p.photo];
-      const of = offerOf(v); if (of) o.offers = of;
+      const of = offerOf(v); if (of) o.offers = TITRES.complet(v) ? { ...of, availability: "https://schema.org/SoldOut" } : of;
       graph.push(o);
     }
     const quoi = plat(TITRES.clair(e)), ou = TITRES.commune(e) || nameKey(quoi).includes(nameKey(ville)) ? "" : " – " + ville;

@@ -171,7 +171,7 @@ function shell({ title, desc, canonical, body, ld, image }) {
     "<title>" + esc(title) + "</title>\n<meta name=\"description\" content=\"" + esc(desc) + "\">\n<link rel=\"canonical\" href=\"" + esc(canonical) + "\">\n" +
     "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"" + esc(title) + "\">\n<meta property=\"og:description\" content=\"" + esc(desc) + "\">\n" +
     "<meta property=\"og:url\" content=\"" + esc(canonical) + "\">\n<meta property=\"og:image\" content=\"" + (/^https:/.test(image || "") ? esc(image) : SITE + "/" + (image || "partage/whazup.jpg")) + "\">\n" +
-    "<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"icon\" href=\"/favicon.ico\">\n<link rel=\"stylesheet\" href=\"/" + OUT + "/s.css\">\n" +
+    "<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"icon\" href=\"/favicon.ico\"><link rel=\"apple-touch-icon\" href=\"/logo-192.png\">\n<link rel=\"stylesheet\" href=\"/" + OUT + "/s.css\">\n" +
     (ld ? "<script type=\"application/ld+json\">" + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : "") +
     "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"ad121ae2ee3c49eab1b791fd877d0009\"}'></script>\n" +
     js + "</head>\n<body>\n<header><a href=\"" + (accueil ? accueil + "&amp;page=accueil" : "/") + "\">Wha<span>zup</span></a></header>\n<main>\n" + body +
@@ -183,12 +183,26 @@ const km = (a, b, c, d) => { const t = (x) => x * Math.PI / 180, dl = t(c - a), 
 // page de la sortie si elle existe, sinon sa fiche dans l'application
 const hrefOf = (e) => (PAGES.get(e.id) || {}).href || "/?ev=" + encodeURIComponent(e.id || "") + (e.city ? "&v=" + encodeURIComponent(e.city) : "") + "&d=" + e.date;
 // prix court et jamais coupé au milieu d'un montant : « Tarif : 49,00 € - 69,00 € » → « 49 € - 69 € »
-function prixCourt(p) {
-  const t = String(p).replace(/^\s*tarifs?\s*:\s*/i, "").replace(/(\d)[.,]00(?=\s*(€|euro|-|à|$))/gi, "$1").replace(/\s+/g, " ").trim();
-  if (/^tarifs?( plein| r[ée]duit)?\s*(…|\.{3})?$/i.test(t)) return "";
-  if (t.length <= 24) return t;
-  const c = t.slice(0, 24), m = c.match(/^.*(€|euros?)/i); if (!m && !/\d|gratuit|libre/i.test(c)) return "";   // « Tarif… » ne dit rien
-  return m ? m[0] : c.replace(/\s+\S*$/, "").replace(/[\s,;:(–-]+$/, "") + "…";
+// « Payant · Tarif plein : 14 € / Tarif réduit : 12 € » → « Tarif plein : 14 € » ; un nombre sans monnaie (« 8 ») n'est pas un prix : rien n'est écrit
+const EURO = "(?:€|euros?(?![a-zà-ÿ])|eur(?![a-zà-ÿ])|chf(?![a-zà-ÿ]))";
+const prixCourt = (p) => montantCourt(p) || (/^\s*payant/i.test(p) ? "Payant" : "");   // montant illisible mais entrée payante : on le dit
+function montantCourt(p) {
+  const net = String(p).replace(/\s+/g, " ").replace(/^payant\s*·\s*/i, "").replace(/^[\s\-–•:]+/, "").replace(/^tarifs?\s*:\s*/i, "")
+    .replace(/^(de )?\d{1,2} ?h ?(\d\d)? ?([-–à] ?\d{1,2} ?h ?(\d\d)?)?[\s.,:;·-]+/i, "").replace(/(\d)[.,]00(?=\s*(€|euro|-|à|$))/gi, "$1").trim();
+  let t = net.replace(/(euros?|€)\.$/i, "$1");
+  if (/^\s*payant/i.test(p) && /^gratuit/i.test(t) && !new RegExp(EURO, "i").test(t)) t = "";   // la source dit « payant » : jamais « Gratuit » tout court
+  if (!t || /^payant\.?$/i.test(t)) return "";
+  if (/\d/.test(t) && new RegExp(EURO, "i").test(t)) {
+    if (t.length <= 24) return t;
+    let fin = 0; for (const m of t.matchAll(new RegExp("\\d\\s*" + EURO, "gi"))) if (m.index + m[0].length <= 25) fin = m.index + m[0].length;
+    if (fin) return t.slice(0, fin);   // coupé juste après un montant
+    const premier = t.match(new RegExp("^[^\\d€]{0,32}\\d+(?:[.,]\\d+)?\\s*" + EURO, "i")) || t.match(/^[^\d]{0,20}chf \d+/i);   // « Tarif plein en ligne : 14 € … »
+    return premier && !/\bentre \d/i.test(premier[0]) ? premier[0] : "";
+  }
+  if (/\d/.test(t) && !/^(entr[ée]e |acc[èe]s )?(gratuit|libre)/i.test(t)) { const m = t.match(/^(sur (inscription|r[ée]servation)|(prix|tarif|participation) libre)/i); return m ? m[0] : ""; }
+  if (/^tarifs?( plein| r[ée]duit)?\s*(…|\.{3})?$|voir la description/i.test(t)) return "";
+  if (t.length <= 24 || t.length <= 36 && /gratuit|libre|inscription|r[ée]servation|chapeau|payant/i.test(t)) return t;
+  const m = t.match(/^((entr[ée]e |acc[èe]s |prix |tarif |participation )?(gratuite?|libre)|sur (inscription|r[ée]servation))(?=[ ,.;:(–-])(?! (pour|aux|jusqu|avant|sous|les|le|des|de|[àa]) )/i); return m ? m[0] : "";
 }
 function itemsHtml(ev, today, max) {
   let html = "", curDay = ""; const vus = new Set();
@@ -796,4 +810,4 @@ async function main() {
   require("./partage-pages.js").main(today).catch((e) => console.log("aperçus de partage : échec,", e.message));
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey, ideesWeekend, marchesApres };
+else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey, ideesWeekend, marchesApres, prixCourt };
