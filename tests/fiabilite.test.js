@@ -21,6 +21,10 @@ test("pas de conversion : métropole, Ticketmaster, fiche déjà à l'heure du l
 });
 test("pas une sortie : retiré", () => { for (const title of ["Don du sang", "Le Grand Noël à Caen | Don du sang", "Permanence juridique avec l'association", "Conférence en ligne - Astronomie", "Test Fma Jb", "Groupe de parole", "Navettes - New Year 2027", "Abonnement 3 Spectacles", "Parking - PULSE"]) assert.strictEqual(passe({ title }).length, 0, title); });
 test("vraies sorties proches : gardées", () => { for (const title of ["Permanence « oiseaux hivernants » au lac Kir", "Gustave Parking - De Mieux en Mieux", "Inrocks Superb Club — Montevideo vs. Paul Parking", "SPACE CASTLE 2 (navettes toute la nuit)", "Le Don Juan", "Bons baisers du sang", "Déjouer les arnaques en ligne", "Rsko - Nouvelle Date !", "Contest", "Test Match France - Irlande"]) assert.strictEqual(passe({ title }).length, 1, title); });
+test("classes, collectes, démarches, sorties annulées : retiré ; les voisins restent", () => {
+  for (const title of ["L'hôtel de ville (scolaires)", "Chasse au trésor pour les scolaires", "Collecte de sang à Saint-Dizier", "Mercredi du maire", "Aide numérique", "Réunion de lancement du Budget participatif 2027", "[ANNULÉ] Concert de Vianney", "Loto - annulé"]) assert.strictEqual(passe({ title }).length, 0, title);
+  for (const title of ["Stage en Anglais pendant les vacances scolaires", "Cérémonie des vœux du Maire", "Réunion d'urgence", "Conseils aux spectateurs", "[Reporté] Le Lac des Cygnes", "Au secours, le Père Noël a besoin d’aide !", "Exposition des travaux des écoles", "Grande collecte photographique", "L'année annulée"]) assert.strictEqual(passe({ title }).length, 1, title);
+});
 test("« Package » : retiré seulement si le concert est là", () => {
   assert.strictEqual(passe({ title: "Package Vip Adela" }).length, 1); assert.strictEqual(passe({ title: "Package Vip Adela" }, { title: "Adela", time: "19:30" }).length, 1);
   assert.strictEqual(passe({ title: "Package Vip Adela" }, { title: "Adela", date: "2026-12-27" }).length, 2);

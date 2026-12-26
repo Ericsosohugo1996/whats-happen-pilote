@@ -16,3 +16,9 @@ t("jours donnés par la source, mais mauvaise date : remise au bon jour", () => 
 t("jour férié : à vérifier", () => { const [e] = M.corriger([m("Marché du vendredi", "", { date: "2027-01-01" })], "2027-01-01"); assert.deepStrictEqual([e.date, M.mention(e)], ["2027-01-01", "jour férié : à vérifier"]); });
 t("marché de Noël, brocante d'un jour et autres sorties : inchangés", () => { const l = [m("Marché de Noël", "Animations le samedi matin"), m("Brocante", "", { dateDebut: undefined, dateFin: undefined }), m("Concert", "Tous les mardis", { category: "Musique" })]; assert.deepStrictEqual(M.corriger(l, "2026-12-26"), l); assert.ok(l.every((e) => !M.mention(e))); });
 t("les données d'origine ne sont pas modifiées", () => { const e = m("Marché", "Tous les mardis matins"), a = JSON.stringify(e); M.corriger([e], "2026-12-26"); assert.strictEqual(JSON.stringify(e), a); });
+
+t("jours d'ouverture inconnus : dit seulement quand personne ne les donne", () => {
+  const x = (description, plus) => M.joursInconnus(Object.assign({ title: "Exposition Monet", description, category: "Expo", date: "2026-12-26", dateDebut: "2026-11-01", dateFin: "2027-02-01" }, plus));
+  assert.ok(/à vérifier/.test(x("Quarante tableaux."))); assert.ok(/voir le texte/.test(x("Fermé le mardi.")));
+  assert.strictEqual(x("Ouvert tous les jours."), ""); assert.strictEqual(x("", { jours: [3, 6] }), ""); assert.strictEqual(x("", { dateDebut: "2026-12-26", dateFin: "2026-12-28" }), ""); assert.strictEqual(x("", { dateFin: undefined }), "");
+});

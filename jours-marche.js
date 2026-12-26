@@ -74,6 +74,16 @@ function corriger(liste, today) {
   }
   return out;
 }
-const api = { preuve, etat, corriger, mention };
+// sortie d'une semaine ou plus (expo, stage, marché…) dont la source ne donne pas les jours d'ouverture : ce qu'il faut dire, ou "" si on les connaît.
+// « prochaine ouverture : aujourd'hui » serait une invention.
+function joursInconnus(e) {
+  if (!e || e.isPlace || REC.jours(e) && !e.__jourInconnu && !e.__wzDayUnknown || (Array.isArray(e.periodes) && e.periodes.length > 1)) return "";
+  const a = e.dateDebut || e.date, b = e.dateFin || e.dateEnd;
+  if (!a || !b || jours(a, b) < 7) return "";
+  const t = fold(e.title) + " " + fold(e.description);
+  if (/tous les jours|chaque jour|\btlj\b|7 ?j(ours)? ?(sur|\/) ?7|7 jours|quotidien/.test(t)) return "";
+  return new RegExp("(^|[^a-z])(" + J.join("|") + ")s?(?![a-z])").test(t) ? "Jours d’ouverture : voir le texte de l’organisateur" : "Jours d’ouverture à vérifier avec l’organisateur";
+}
+const api = { preuve, etat, corriger, mention, joursInconnus };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else window.WzMarches = api;
 })();
