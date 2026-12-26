@@ -7422,7 +7422,7 @@ async function geocodeTownName(townName){
   if (!townName) return null;
   if (townName in __townGeocodeCache) return __townGeocodeCache[townName];
   try {
-    const res = await fetch("https://api-adresse.data.gouv.fr/search/?q=" + encodeURIComponent(townName) + "&type=municipality&limit=1");
+    const res = await fetch("https://data.geopf.fr/geocodage/search/?q=" + encodeURIComponent(townName) + "&type=municipality&limit=1");
     const data = await res.json();
     const feature = data.features && data.features[0];
     const coords = feature ? { lat: feature.geometry.coordinates[1], lng: feature.geometry.coordinates[0] } : null;

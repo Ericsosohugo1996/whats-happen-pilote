@@ -1,4 +1,4 @@
-/* Whazup — limite les demandes de géolocalisation (api-adresse.data.gouv.fr).
+/* Whazup — limite les demandes de géolocalisation (data.geopf.fr, service officiel ; remplace api-adresse.data.gouv.fr, dont l’arrêt est annoncé depuis le 31/01/2026).
    1) une même requête n'est envoyée qu'une seule fois (réponse partagée) ;
    2) au plus 4 requêtes en même temps, les autres patientent.
    Ne modifie aucune donnée. Retour arrière : retirer la ligne <script> de index.html. */
@@ -25,7 +25,7 @@
 
   window.fetch = function (input, init) {
     var url = typeof input === "string" ? input : (input && input.url) || "";
-    if (url.indexOf("api-adresse.data.gouv.fr/search") === -1 || (init && init.method && init.method !== "GET")) {
+    if (url.indexOf("data.geopf.fr/geocodage/search") === -1 || (init && init.method && init.method !== "GET")) {
       return origFetch(input, init);
     }
     var p = cache.get(url);
