@@ -3,7 +3,7 @@
 // - Fenêtre Itinéraire : onglets 🚶 À pied · 🚲 Vélo (tracé réel sur la carte pour pied et vélo)
 //   + bouton 🚇 Transports en commun : ouvre l'appli de cartes du téléphone (lien Google Maps,
 //   départ = position de l'utilisateur, sans clé d'API, rien n'est stocké). Masqué si le lieu
-//   n'a pas de coordonnées fiables.
+//   n'a ni coordonnées fiables ni rue connue.
 // - Durées : UN SEUL calcul (minutesPour) pour la fiche et la fenêtre « Comment y aller ».
 //   Avec la position connue, la distance réelle par les rues (même serveur, même tracé) ;
 //   sinon, la distance à vol d'oiseau × 1,3. Les tracés restent en mémoire le temps de la visite.
@@ -54,6 +54,7 @@
 
   function ligne(e) {
     var d = distanceToEvent(e);
+    if (!fiable(e)) return state.userPos ? "📍 À environ " + fmtKm(d) + " de toi" : "📍 Distance exacte inconnue";
     var who = state.userPos ? "de toi" : "du centre-ville";
     var s = "📍 À " + fmtKm(d) + " " + who;
     if (d <= 3) s += " · 🚶 " + fmtMin(dureePour(e, "foot")) + " · 🚲 " + fmtMin(dureePour(e, "bike"));
@@ -103,6 +104,10 @@
     if (!adresse) t += ", " + v;
     return t.slice(0, 200);
   }
+  // Transports en commun : Plans et Google Maps cherchent eux-mêmes l'adresse écrite. Une rue connue suffit donc,
+  // même si la position de la salle manque (« La Nouvelle Seine, 3 quai de Montebello », 26 déc. 2026 : bouton caché à tort).
+  var RUE = /(^|[\s,(])(rue|avenue|av\.?|bd|boulevard|quai|place|chemin|route|cours|impasse|all[ée]es?|esplanade|square|promenade|passage|faubourg)\s+(d[eu]s? |de la |de l['’]|la |le |les )?[\p{L}\d]/iu;
+  function transports(e) { return fiable(e) || !!e && RUE.test(String(e.place || "")) && !!destination(e); }
   function coords(e) { return (+e.lat).toFixed(6) + "," + (+e.lng).toFixed(6); }
   // Point de départ (15 déc. 2026) : la position de l'utilisateur, SEULEMENT si Whazup la connaît déjà (géolocalisation
   // acceptée). Sinon, rien : Plans et Google Maps gardent leur comportement habituel.
@@ -239,7 +244,9 @@
   function draw(m) {
     var my = ++token;
     showLoc();
-    if (loin()) { lineFallback(m, ""); status("C’est à " + fmtKm(distanceToEvent(ev)) + (from ? " de toi" : " du centre-ville") + ", à vol d’oiseau." + (fiable(ev) ? " Regarde plutôt les transports en commun." : "")); return; }
+    if (loin()) { lineFallback(m, ""); status("C’est à " + fmtKm(distanceToEvent(ev)) + (from ? " de toi" : " du centre-ville") + ", à vol d’oiseau." + (transports(ev) ? " Regarde plutôt les transports en commun." : "")); return; }
+    // position de la salle inconnue : le repère est au centre-ville, on le dit au lieu de tracer un trajet faux
+    if (!fiable(ev)) { lineFallback(m, ""); status("Position exacte inconnue : le repère montre le centre-ville." + (transports(ev) ? " Touche « Transports en commun » pour partir vers la vraie adresse." : "")); return; }
     if (!from) { lineFallback(m, "Active ta position pour voir le trajet exact."); return; }
     status("Calcul de l'itinéraire…");
     var e0 = ev;
@@ -267,7 +274,7 @@
   // liens « Transports en commun » (refaits quand la position arrive : le départ s'y ajoute)
   function liens() {
     var e = ev, tr = el("wz-rt-transit"); if (!e || !tr) return;
-    var ok = fiable(e); tr.hidden = !ok;
+    var ok = transports(e); tr.hidden = !ok;
     // iPhone : Plans (Apple) ; Android : appli Google Maps (ou son site) ; ordinateur : site Google Maps
     tr.href = !ok ? "#" : IOS ? lienPlans(e) : ANDROID ? lienAndroid(lienGoogle(e)) : lienGoogle(e);
   }
