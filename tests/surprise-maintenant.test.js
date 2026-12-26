@@ -47,6 +47,13 @@ test("complet, annulé ou reporté : jamais", () => {
   for (const o of [{ title: "COMPLET - Concert" }, { title: "Concert ANNULÉ" }, { title: "Reporté : concert" }, { description: "COMPLET Réveillon de la Saint-Sylvestre" }, { description: "ANNULÉ. Le concert n'aura pas lieu" }]) assert.ok(!midi.faisable(ev(o)), JSON.stringify(o));
   assert.ok(midi.faisable(ev({ description: "Après deux concerts sold out, le groupe revient au complet" })));
 });
+test("sortie annoncée sans heure : montrée « heure à vérifier », jamais dans une enveloppe", () => {
+  const c = vm.createContext({ window: { __wzIsoDay: jour }, Date });
+  vm.runInContext(code + "\n" + morceau("  var A_VERIFIER_RE", "\n") + "\n" + morceau("  function sansHeureOk(", "  function heureAVerifier()") + "\nthis.f = sansHeureOk;", c);
+  const ok = (o) => c.f(ev(Object.assign({ title: "Les Stentors enchantent Noël", date: jour(1), time: "" }, o)), JOUR, jour(1));
+  for (const t of ["", null, "00:00"]) assert.ok(ok({ time: t }));
+  for (const o of [{ time: "20:30" }, { date: jour(2) }, { distance: 26 }, { category: "Marché" }, { isPlace: true }, { title: "ANNULÉ - Concert" }, { title: "Atelier couture" }]) assert.ok(!ok(o), JSON.stringify(o));
+});
 test("un autre jour : jamais « Maintenant »", () => assert.ok(!midi.faisable(expo({ date: jour(1) }))));
 test("sortie de nuit qui ferme après minuit : ouverte et proposée", () => assert.strictEqual(a("23:00").etat(ev({ title: "Marché de nuit", category: "Marché", time: "18:00", horaires: { debut: "18:00", fin: "01:00" } })), "ouvert"));
 test("photo d'illustration : reconnue, le dessin Whazup la remplace", () => {
@@ -67,7 +74,7 @@ const bout = (a, b) => { const i = ecran.indexOf(a), j = ecran.indexOf(b, i); as
 const { far, titre } = new Function(bout("  function far(km)", "\n") + "\n" + bout("  function titre(ev)", "  function free(ev)") + "; return { far: far, titre: titre };")();
 test("distance : jamais « 1000 m »", () => { const d = (k) => far(k).replace(/\u00a0/g, " "); assert.strictEqual(d(.94), "À 900 m"); for (const k of [.95, .97, .9999, 1]) assert.strictEqual(d(k), "À 1 km"); assert.strictEqual(d(1.24), "À 1,2 km"); assert.strictEqual(d(null), ""); });
 test("trajet à vélo : écrit au-delà de 2 km, seulement avec la position", () => {
-  const v = (km, pos) => new Function("moi", bout("  function velo(ev)", "\n") + "; return velo;")(() => pos)({ distance: km }).replace(/\u00a0/g, " ");
+  const v = (km, pos) => new Function("moi", "tropJuste", bout("  function velo(ev)", "\n") + "; return velo;")(() => pos, () => false)({ distance: km }).replace(/\u00a0/g, " ");
   assert.strictEqual(v(4.3, true), ", environ 25 min à vélo"); assert.strictEqual(v(1.8, true), ""); assert.strictEqual(v(4.3, false), "");
 });
 test("titre : le nom du lieu répété à la fin est retiré, et rien d'autre", () => {
@@ -102,6 +109,14 @@ test("heures d'OpenStreetMap : lues exactement, ou pas du tout", () => {
   assert.deepStrictEqual(h("Mo-Fr 12:00-14:00,18:00-23:00; PH off", 2), [[720, 840], [1080, 1380]]);
   assert.deepStrictEqual(h("Mo-Su 08:00-00:00; Su off", 0), []);
   for (const t of ["May-Sep Mo-Su 17:00-23:00", "Mo-Su 17:00-sunset", "sur réservation", ""]) assert.strictEqual(h(t, 2), null, t);
+});
+
+test("trop juste à pied : dit seulement pour une heure fixe, aujourd'hui, qu'on raterait en marchant", () => {
+  const f = (n) => new Function("api", "D", "openFrom", "mins", "nowM", bout("  function tropJuste(ev)", "\n") + "; return tropJuste;")(() => ({ aPied: (km) => Math.max(2, Math.round(km * 1.3 / 0.08)) }), jour, (e) => e.category === "Expo", (t) => +t.slice(0, 2) * 60 + +t.slice(3), () => n);
+  const s = { date: JOUR, time: "23:30", distance: 1.9, category: "Soirée" };
+  assert.strictEqual(f(1393)(s), true); assert.strictEqual(f(1370)(s), false); assert.strictEqual(f(1411)(s), false);
+  assert.strictEqual(f(1393)(Object.assign({}, s, { category: "Expo" })), false); assert.strictEqual(f(1393)(Object.assign({}, s, { date: jour(1) })), false);
+  assert.ok(a("12:15").maintenant(ev({ time: "12:40", distance: 1.9 }), 760, 735).score > a("12:15").maintenant(ev({ time: "13:30", distance: 1.9 }), 810, 735).score);
 });
 
 // ---- « Un programme » ----

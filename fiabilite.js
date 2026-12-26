@@ -26,6 +26,18 @@ const ARTICLE = /^que faire a \w+ quand on (aime|est)\b|^ou faire du (foot|footb
 // une salle, pas une sortie : « du 15/06/2020 au 15/06/2030 » (même jour, neuf ans ou plus). Attrape aussi une année de fin mal tapée (2202).
 const unLieu = (e) => { const a = String(e.dateDebut || ""), b = String(e.dateFin || e.dateEnd || ""); return e.category !== "Marché" && a.length === 10 && b.length === 10 && a.slice(5) === b.slice(5) && b.slice(0, 4) - a.slice(0, 4) >= 9; };
 const ANNULE = /^\s*[[(*!-]*\s*annul[ée]e?s?\s*[\])*!:–-]|[[(–-]\s*annul[ée]e?s?\s*[\])!]*\s*$/i;   // « [ANNULÉ] … », « … - annulé » : l'organisateur le dit lui-même
+// réservé aux groupes constitués (scolaires, autocars) : un visiteur seul ne peut pas y aller. « Rando de groupe », « visite en groupe » restent.
+const POUR_GROUPES = /\(groupes?\)|\b(visites?|ateliers?)\b.*\bpour les groupes\b|\bvisite de groupe\b/i;
+// lieux : « Musée Fenaille (groupes) » est la fiche des visites de groupe d'un vrai musée. On retire la mention ; la fiche seulement si le musée a déjà la sienne,
+// si c'est une visite guidée réservée aux groupes, ou un gîte.
+function lieuxGroupes(items, fq) {
+  const nom = (e) => fq(String(e.title).replace(/\s*\(groupes?\)\s*/i, " ")), deja = new Set(items.filter((e) => !/\(groupes?\)/i.test(e.title)).map((e) => e.city + "|" + nom(e)));
+  return items.filter((e) => {
+    if (!/\(groupes?\)/i.test(e.title)) return true;
+    if (/^visite/i.test(e.title) || /^g[iî]te\b/i.test(e.title) || deja.has(e.city + "|" + nom(e))) return false;
+    e.title = String(e.title).replace(/\s*\(groupes?\)\s*/i, " ").trim(); deja.add(e.city + "|" + nom(e)); return true;
+  });
+}
 const OPTION = /^(parking|navettes?|abonnements?)\b(?! \w+ parking)|\bpass saison\b/;
 const PACKAGE = /^(packages?|pack)( vip| meet ?greet| meet greet)?\b\s*/;
 const BILLET_DATE = /\bbillets? (date|open)\b|\b(parcs?|jours?) dates?$/;
@@ -54,6 +66,7 @@ function fiabiliser(items, o) {
     const t = T.get(e);
     if (PAS_UNE_SORTIE.test(t) || /[([]\s*(séances?\s+|seances?\s+)?scolaires?\s*[)\]]/i.test(e.title) || ANNULE.test(e.title)) { n.pasSortie++; return false; }
     if (ARTICLE.test(t) || unLieu(e)) { n.articles = (n.articles || 0) + 1; return false; }
+    if (POUR_GROUPES.test(e.title)) { n.groupes = (n.groupes || 0) + 1; return false; }
     if (OPTION.test(t)) { n.options++; return false; }
     if (PACKAGE.test(t)) {
       const base = t.replace(PACKAGE, "").trim();
@@ -113,4 +126,4 @@ function estAnnulee(ev, fq) {
   const phrase = fq(String(ev.description || "").trim().split(/[.!?\n]/)[0]);
   return phrase.length <= 100 && ANNULEE.test(phrase) && !AUTRE_CAS.test(phrase);
 }
-module.exports = { fiabiliser, estAnnulee };
+module.exports = { lieuxGroupes, fiabiliser, estAnnulee };
