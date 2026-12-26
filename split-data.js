@@ -665,3 +665,5 @@ try {
 } catch (e) {}
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(idxPath, JSON.stringify(index));
+// un seul petit fichier de photos par ville, au lieu de cinq listes à attendre avant d'afficher les sorties (voir photos-pretes.js)
+try { console.log("photos prêtes :", JSON.stringify(require("./photos-pretes.js").fabriquer(__dirname))); } catch (e) { console.log("photos prêtes : rien de changé,", e.message); }

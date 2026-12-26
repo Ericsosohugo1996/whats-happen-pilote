@@ -16,6 +16,7 @@ on:
       - reveillons.js
       - autres-sorties.js
       - photos-mortes.js
+      - photos-pretes.js
       - .github/workflows/split-data.yml
 
 permissions:

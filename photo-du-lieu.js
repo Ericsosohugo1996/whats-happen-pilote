@@ -17,7 +17,13 @@
     var L = window.__wzListes = window.__wzListes || {};
     return L[u] || (L[u] = avant.call(window, u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
   }
-  function plus() { return plusP || (plusP = lire("/photos-lieux-plus.json").then(function (d) { return d || {}; })); }
+  function prete(v) { return window.__wzPhotosPretes ? window.__wzPhotosPretes(v) : Promise.resolve(null); }   // le petit fichier de la ville (photos-pretes.js), ou null
+  function plus(v) {
+    return prete(v).then(function (d) {
+      if (d) { var b = {}, s = {}; b[v] = d.b; s[v] = d.s; return { bars: b, salles: s }; }
+      return plusP || (plusP = lire("/photos-lieux-plus.json").then(function (x) { return x || {}; }));
+    });
+  }
   function cle(t) {
     return R.fold(t).replace(/œ/g, "oe").replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").split(/[^a-z0-9]+/)
       .filter(function (w) { return w && !/^(le|la|les|l|de|du|des|d|et|a|au|aux|en)$/.test(w); }).join(" ");
@@ -28,8 +34,10 @@
   }
   // lieux dont la photo a été contrôlée à l'œil, rangés par nom
   function lieux(v) {
-    if (!lieuxP[v]) lieuxP[v] = Promise.all([lire("/data/photos-verifiees/" + encodeURIComponent(v) + ".json"), lire("/photos-controlees/" + encodeURIComponent(v) + ".json")])
-      .then(function (x) {
+    if (!lieuxP[v]) lieuxP[v] = prete(v).then(function (d) {
+      if (d) { var ids = {}; Object.keys(d.v).forEach(function (id) { ids[id] = d.v[id].file; }); return [{ items: d.v }, { valide: ids }]; }
+      return Promise.all([lire("/data/photos-verifiees/" + encodeURIComponent(v) + ".json"), lire("/photos-controlees/" + encodeURIComponent(v) + ".json")]);
+    }).then(function (x) {
         var it = (x[0] && x[0].items) || {}, ok = (x[1] && x[1].valide) || {}, m = {};
         Object.keys(ok).forEach(function (id) {
           var p = it[id]; if (!p || !p.u || p.file !== ok[id] || !isFinite(p.lat)) return;
@@ -74,7 +82,7 @@
     try { var U = new URL(url, location.href); if (U.origin === location.origin) c = U.pathname; } catch (e) {}
     var p = avant.apply(window, arguments), t = c.match(RE);
     if (!t) return p;
-    var v = decodeURIComponent(t[2]), pret = Promise.all([plus(), t[1] === "events" ? lieux(v) : {}]);
+    var v = decodeURIComponent(t[2]), pret = Promise.all([plus(v), t[1] === "events" ? lieux(v) : {}]);
     return p.then(function (r) {
       try {
         var j = r.json.bind(r);
