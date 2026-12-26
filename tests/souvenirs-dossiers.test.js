@@ -21,3 +21,10 @@ const j = (id, nom, h, o) => Object.assign({ id, placeName: nom, photoUrl: "u", 
 t("même nom et même jour : un dossier, sans tenir compte des majuscules ni des espaces", () => assert.strictEqual(JSON.parse(vue([j("a", "Ouverture de Jogui", 9), j("b", "ouverture de  jogui ", 23), j("c", "Ouverture de Jogui", 12)]))[0][1], "abc"));
 t("même nom, autre jour : pas réunis", () => assert.strictEqual(vue([j("a", "Chez Paul", 9), j("b", "Chez Paul", 33)]), '["a","b"]'));
 t("photos sans nom, mots sans photo, anciennes photos importées : jamais réunis tout seuls", () => assert.strictEqual(vue([j("a", "", 9), j("b", "", 9), j("c", "X", 9, { photoUrl: "" }), j("d", "X", 9, { photoUrl: "" }), j("e", "Photo importée", 9), j("f", "Photo importée", 9)]), '["a","b","c","d","e","f"]'));
+// ---- la photo en haut du carnet ----
+const c1 = src.indexOf("  function photoDuHaut("), c2 = src.indexOf("  function openChoixPhoto(");
+assert.ok(c1 > 0 && c2 > c1, "photo du haut introuvable");
+vm.runInContext(src.slice(c1, c2) + "\nthis.h = photoDuHaut; function cityLabel() { return 'Autre'; }", ctx);
+const h = (v) => { const r = ctx.h([{ id: "a" }, { id: "b", photoUrl: "B", placeName: "Bal" }, { id: "c", photoUrl: "C" }], v); return r && r.photoUrl + (r.choisie ? "*" : ""); };
+t("photo du haut : la dernière par défaut, la choisie sinon, la dernière si la choisie a été supprimée", () => assert.deepStrictEqual([h(null), h({ souvenir: "c", url: "" }), h({ souvenir: "", url: "T" }), h({ souvenir: "zz", url: "" })], ["B", "C*", "T*", "B"]));
+t("aucune photo : rien", () => assert.strictEqual(ctx.h([], null), null));
