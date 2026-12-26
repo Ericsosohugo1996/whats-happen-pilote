@@ -1,0 +1,67 @@
+// Tests automatiques des règles de « Surprends-moi, maintenant » et « Plus tard » (idea.js), sur les vraies fonctions du fichier, sans navigateur.
+// Lancer :  node tests/surprise-maintenant.test.js
+"use strict";
+const assert = require("assert"), fs = require("fs"), path = require("path"), vm = require("vm");
+const src = fs.readFileSync(path.join(__dirname, "..", "idea.js"), "utf8");
+const morceau = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, "repère introuvable dans idea.js : " + a); return src.slice(i, j); };
+const code = [
+  morceau("  function today() {", "  function esc(s) {"), morceau("  function walkMin(km)", "\n"), morceau("  function normT(s)", "\n"),
+  morceau("  var SEANCE_DEBUT_RE", "  function timing(ev) {"), morceau("  var JOB_RE", "  // ---- mémoire"),
+  morceau("  function vraiePhoto(ev)", "\n"), morceau("  function prochaine(ev, w)", "  function envList(")
+].join("\n");
+// samedi 26 décembre 2026, 12 h 15
+const JOUR = "2026-12-26", jour = (n) => new Date(Date.parse(JOUR + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+function a(heure) {
+  const [h, m] = heure.split(":").map(Number);
+  class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 26, h, m); } }
+  const ctx = vm.createContext({ window: { __wzIsoDay: jour }, Date: D });
+  vm.runInContext(code + "\nthis.t = { etat, maintenant, ouverte, surpriseOk, vraiePhoto, prochaine, faisable: function (ev) { return surpriseOk(ev) && !!maintenant(ev, mins(ev.time), nowMin()); } };", ctx);
+  return ctx.t;
+}
+const ev = (o) => Object.assign({ title: "Concert", category: "Musique", date: JOUR, time: "13:15", distance: 0.5 }, o);
+const expo = (o) => ev(Object.assign({ title: "Exposition Matisse", category: "Expo", time: "10:00", horaires: { debut: "10:00", fin: "18:00" } }, o));
+const tests = [], test = (n, f) => tests.push([n, f]), midi = a("12:15");
+
+test("exposition déjà ouverte, fermeture connue : proposée", () => { assert.strictEqual(midi.etat(expo()), "ouvert"); assert.ok(midi.faisable(expo())); });
+test("exposition sans heure de fermeture : horaires inconnus, jamais « Maintenant »", () => { const e = expo({ horaires: { debut: "10:00" } }); assert.strictEqual(midi.etat(e), "inconnu"); assert.ok(!midi.faisable(e)); });
+test("exposition fermée ce jour-là d'après la fiche : jamais", () => assert.ok(!midi.faisable(expo({ jours: [2, 3] }))));
+test("exposition qui ferme trop tôt une fois le trajet compté : jamais", () => {
+  assert.ok(a("17:00").faisable(expo({ distance: 0.5 })));
+  assert.ok(!a("17:10").faisable(expo({ distance: 0.5 })));
+  assert.ok(!a("17:00").faisable(expo({ distance: 5 })));
+  assert.strictEqual(a("18:30").etat(expo()), "ferme");
+});
+test("visite guidée rangée en « Expo » : une heure de début, jamais proposée une fois commencée", () => {
+  for (const t of ["Visite guidée de l'exposition Matisse", "La Fabuleuse visite de Reims !", "Maxi-visite guidée de l'exposition", "Conférence - Hokusaï", "Exposition Matisse : visite commentée", "Vernissage de l'exposition"]) {
+    const e = expo({ title: t }); assert.strictEqual(midi.etat(e), "commence", t); assert.ok(!midi.faisable(e), t);
+  }
+  assert.strictEqual(midi.etat(expo({ title: "Visite libre de la chapelle" })), "ouvert");
+});
+test("concert déjà commencé, même avec une heure de fin : jamais", () => { const e = ev({ time: "11:45", horaires: { debut: "11:45", fin: "20:00" } }); assert.strictEqual(midi.etat(e), "commence"); assert.ok(!midi.faisable(e)); });
+test("commence bientôt : dans les deux heures, et seulement si on a le temps d'arriver", () => {
+  assert.ok(midi.faisable(ev({ time: "14:15" }))); assert.ok(!midi.faisable(ev({ time: "14:20" })));
+  assert.ok(midi.faisable(ev({ time: "12:30", distance: 0.5 }))); assert.ok(!midi.faisable(ev({ time: "12:30", distance: 4 }))); assert.ok(!midi.faisable(ev({ time: "12:20", distance: 0 })));
+});
+test("sans horaire : jamais « Maintenant »", () => { for (const t of ["", null, "00:00"]) { assert.strictEqual(midi.etat(ev({ time: t })), "inconnu"); assert.ok(!midi.faisable(ev({ time: t }))); } });
+test("complet, annulé ou reporté : jamais", () => {
+  for (const o of [{ title: "COMPLET - Concert" }, { title: "Concert ANNULÉ" }, { title: "Reporté : concert" }, { description: "COMPLET Réveillon de la Saint-Sylvestre" }, { description: "ANNULÉ. Le concert n'aura pas lieu" }]) assert.ok(!midi.faisable(ev(o)), JSON.stringify(o));
+  assert.ok(midi.faisable(ev({ description: "Après deux concerts sold out, le groupe revient au complet" })));
+});
+test("un autre jour : jamais « Maintenant »", () => assert.ok(!midi.faisable(expo({ date: jour(1) }))));
+test("sortie de nuit qui ferme après minuit : ouverte et proposée", () => assert.strictEqual(a("23:00").etat(ev({ title: "Marché de nuit", category: "Marché", time: "18:00", horaires: { debut: "18:00", fin: "01:00" } })), "ouvert"));
+test("photo d'illustration : reconnue, le dessin Whazup la remplace", () => {
+  assert.ok(midi.vraiePhoto({ photo: "https://x.fr/a.jpg" }));
+  for (const o of [{ photo: "" }, { photo: "https://x.fr/a.jpg", photoGeneric: true }, { photo: "https://x.fr/a.jpg", photoVenue: true }, { photo: "https://images.pexels.com/a.jpg" }, { photo: "https://x.fr/a.jpg", photoCredit: "Shutterstock" }]) assert.ok(!midi.vraiePhoto(o));
+});
+test("exposition en cours : reproposée demain seulement si ses jours d'ouverture sont connus", () => {
+  const e = expo({ dateFin: jour(8), jours: [0, 6] });
+  assert.strictEqual(midi.prochaine(e, "tomorrow").date, jour(1)); assert.strictEqual(e.date, JOUR);
+  assert.strictEqual(midi.prochaine(expo({ dateFin: jour(8) }), "tomorrow").date, JOUR);
+  assert.strictEqual(midi.prochaine(expo({ dateFin: jour(8), jours: [6] }), "tomorrow").date, JOUR);
+  assert.strictEqual(midi.prochaine(expo({ dateFin: JOUR, jours: [0, 6] }), "tomorrow").date, JOUR);
+});
+
+let ko = 0;
+for (const [n, f] of tests) { try { f(); console.log("ok  " + n); } catch (e) { ko++; console.log("KO  " + n + "\n    " + e.message); } }
+console.log(ko ? ko + " échec(s) sur " + tests.length : tests.length + " tests réussis");
+process.exit(ko ? 1 : 0);

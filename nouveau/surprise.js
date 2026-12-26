@@ -1,14 +1,15 @@
 // ---- « Surprends-moi » : une enveloppe à ouvrir (déc. 2026) ----
-// Un toucher ouvre l'enveloppe : une vraie sortie, avec une vraie photo, apparaît en grand. 3 enveloppes par jour et par ville.
+// Un toucher ouvre l'enveloppe : une vraie sortie, avec sa vraie photo, apparaît en grand (ou le dessin Whazup s'il n'y a pas de vraie photo). 3 enveloppes par jour et par ville.
 // Le choix des sorties reste celui de idea.js (window.__wzSurpriseApi) ; ici, seulement l'écran. Rien à proposer : l'ancien écran s'ouvre.
 // Sur le téléphone du visiteur : « wz-surprise-jour » garde les enveloppes ouvertes aujourd'hui (rien n'est envoyé).
+// « Maintenant » (d'office) : faisable tout de suite, tout près ; la position n'est demandée qu'ici, elle reste sur le téléphone et n'est pas gardée. « Plus tard » : la suite, jusqu'au week-end.
 // POUR ANNULER : retirer la ligne <script src="nouveau/surprise.js"> dans index.html, l'ancien écran revient.
 (function () {
   "use strict";
   var MAX = 3, KEY = "wz-surprise-jour", IMG = "/nouveau/bonhomme/";
   var noel = new Date() < new Date(2027, 0, 1);   // même bonnet, même date de fin que le bonhomme d'ouverture
   var calme = false; try { calme = matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) {}
-  var host = null, R = null, G = null, run = 0, focusBack = null;   // G : la partie en cours
+  var host = null, R = null, G = null, run = 0, focusBack = null, pose = null, avant = null, refus = false;   // pose : position prise pour cet écran seulement ; refus : ne pas redemander aujourd'hui dans cette page. G : la partie en cours
   function api() { return window.__wzSurpriseApi; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(q) { return R.querySelector(q); }
@@ -16,8 +17,13 @@
   function mins(t) { var m = /^(\d{1,2})\s*[:h]\s*(\d{2})?/.exec(String(t || "")); return m && +m[1] < 24 ? +m[1] * 60 + +(m[2] || 0) : null; }
   function hh(t) { var m = mins(t); return m == null ? "" : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : ""); }
 
+  // une commune cherchée à la main occupe la place de la position (local-areas.js) : ce n'est pas là qu'est la personne
+  function commune() { var L = window.__wzLocal, u = state.userPos; return L && u && L.lat === u.lat && L.lng === u.lng ? L : null; }
+  function moi() { return !!state.userPos && !commune(); }
+  function nomVille() { var L = commune(), c = CITIES[state.city]; return L ? L.label : c ? c.name : ""; }
+
   // ---------- les enveloppes ouvertes aujourd'hui, ville par ville ----------
-  function place() { return state.userPos ? "autour" : String(state.city || ""); }
+  function place() { var u = pose ? avant : state.userPos, L = window.__wzLocal; return u ? L && L.lat === u.lat && L.lng === u.lng ? "c:" + L.label : "autour" : String(state.city || ""); }
   function opened() { try { var j = JSON.parse(localStorage.getItem(KEY) || "null"); return j && j.d === D(0) && Array.isArray(j.v[place()]) ? j.v[place()] : []; } catch (e) { return []; } }
   function markOpened(id) {
     if (G.ids.indexOf(id) === -1) G.ids.push(id);
@@ -45,22 +51,28 @@
     });
   }
   function good(im) { var w = im && im.naturalWidth, h = im && im.naturalHeight; return !!w && w >= 440 && h >= 260 && w / h < 2.9; }
-  // la prochaine belle sortie : 4 photos demandées à la fois ; l'ordre de la liste compte, sauf si une photo se fait attendre
+  // la prochaine belle sortie : 4 photos demandées à la fois ; l'ordre de la liste compte, sauf si une photo se fait attendre.
+  // Sans vraie photo, ou si elle ne charge pas : le dessin Whazup. « Maintenant » : à son rang (le plus près d'abord) ; « Plus tard » : une photo qui a échoué passe à la fin.
   function find() {
-    var lot = G.list.splice(0, 4), g = G; if (!lot.length) return Promise.resolve(null);
+    var lot = G.list.splice(0, 4), g = G, now = g.mode === "now"; if (!lot.length) return Promise.resolve(g.ratees.shift() || null);
     return new Promise(function (ok) {
-      var ims = [], n = 0, fini = false, tard = false;
+      var ims = [], n = 0, fini = false, tard = 0;
+      function bon(i) { return ims[i] !== undefined && (good(ims[i]) || lot[i].sansPhoto || now); }
       function look() {
-        if (fini) return; var hit = -1, i;
-        for (i = 0; i < lot.length; i++) { if (ims[i] === undefined) { if (!tard) break; continue; } if (good(ims[i])) { hit = i; break; } }
+        if (fini) return; var hit = -1, i, trou = false;
+        for (i = 0; i < lot.length; i++) {
+          if (ims[i] === undefined) { if (!tard) break; trou = true; continue; }
+          if (bon(i) && (good(ims[i]) || !trou || tard > 1)) { hit = i; break; }   // un dessin ne passe pas devant une photo encore en route
+        }
         if (hit >= 0) {
-          fini = true; lot[hit].src = ims[hit].src; lot[hit].ratio = ims[hit].naturalWidth / ims[hit].naturalHeight;
-          g.list = lot.filter(function (x, k) { return k !== hit && (ims[k] === undefined || good(ims[k])); }).concat(g.list); ok(lot[hit]);
-        } else if (n === lot.length) { fini = true; ok(null); }
+          fini = true; var im = good(ims[hit]) ? ims[hit] : null; lot[hit].src = im ? im.src : ""; lot[hit].ratio = im ? im.naturalWidth / im.naturalHeight : 0;
+          g.list = lot.filter(function (x, k) { return k !== hit && (ims[k] === undefined || bon(k)); }).concat(g.list); reste(function (k) { return k !== hit; }); ok(lot[hit]);
+        } else if (n === lot.length) { fini = true; reste(function () { return true; }); ok(null); }
       }
-      lot.forEach(function (x, i) { photo(x.ev).then(function (im) { ims[i] = im; n++; look(); }); });
-      setTimeout(function () { tard = true; look(); }, 900);
-    }).then(function (x) { return x || find(); });
+      function reste(q) { lot.forEach(function (x, k) { if (q(k) && ims[k] !== undefined && !bon(k)) { x.src = ""; g.ratees.push(x); } }); }
+      lot.forEach(function (x, i) { (x.sansPhoto ? Promise.resolve(null) : photo(x.ev)).then(function (im) { ims[i] = im; n++; look(); }); });
+      setTimeout(function () { tard = 1; look(); }, 900); setTimeout(function () { tard = 2; look(); }, 2500);
+    }).then(function (x) { return x || (g === G ? find() : null); });
   }
   function prepare() { if (!G.next) G.next = find(); return G.next; }
 
@@ -70,15 +82,18 @@
     if (ev.date === D(1)) return mins(ev.time) >= 17 * 60 ? "Demain soir" : "Demain";
     var s = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long" }); return s.charAt(0).toUpperCase() + s.slice(1);
   }
-  function openFrom(ev) { return ev.category === "Expo" || ev.category === "Marché" || ev.category === "Brocante"; }
-  function when(ev) { return dayWord(ev) + (openFrom(ev) ? ", dès " : ", ") + hh(ev.time); }
+  function openFrom(ev) { return api() && api().ouverte ? api().ouverte(ev) : ev.category === "Expo" || ev.category === "Marché" || ev.category === "Brocante"; }   // une visite guidée rangée en « Expo » a une heure de début
+  function nowM() { var n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
+  // ouvert en ce moment : l'heure de fermeture (idea.js ne dit « ouvert » que si elle est connue)
+  function ouvert(ev) { return api() && api().etat && !ev.isPlace && api().etat(ev) === "ouvert" ? hh(ev.horaires.fin) : ""; }
+  function when(ev) { return ouvert(ev) ? "Ouvert jusqu’à " + ouvert(ev) : dayWord(ev) + (openFrom(ev) ? ", dès " : ", ") + hh(ev.time); }
   function far(km) { return km == null || isNaN(km) ? "" : km < 1 ? "À " + Math.max(100, Math.round(km * 10) * 100) + "\u00a0m" : "À " + (km < 10 ? String(Math.round(km * 10) / 10).replace(".", ",") : Math.round(km)) + "\u00a0km"; }
-  // sans position, la distance part du centre de la ville : on le dit (et on se tait si l'adresse n'est connue qu'à peu près)
-  function dist(ev) { var f = far(ev.distance); return !f || state.userPos ? f : ev.distance < .3 ? "" : f + " du centre"; }
+  // sans position, la distance part du centre de la ville : on le dit, et qu'elle est approximative (en dessous de 300 m, l'adresse n'est peut-être connue qu'à peu près)
+  function dist(ev) { var f = far(ev.distance); return !f || moi() ? f : ev.distance < .3 ? "Vers le centre" : f.replace("À ", "À environ ") + " du centre"; }
   function lieu(p) { var a = String(p || "").split(",").map(function (s) { return s.replace(/\b\d{5}\b/, "").trim(); }).filter(function (s) { return s && s !== "France"; }), z = a[a.length - 1]; return a.length < 2 || a[0].indexOf(z) !== -1 ? a[0] || "" : a[0] + ", " + z; }
   function free(ev) { return /^gratuit\s*$/i.test(String(ev.price || "")); }
   var MOT = { "Musique": "En musique", "Soirée": "Pour vibrer", "Spectacles": "Sur scène", "Théâtre": "Sur scène", "Festival": "En fête", "Marché": "À flâner", "Expo": "À regarder", "Sport": "Pour vibrer", "Famille": "Petits et grands", "Brocante": "À chiner" };
-  function clues(x) { return [when(x.ev), dist(x.ev), free(x.ev) ? "Gratuit" : MOT[x.ev.category] || ""].filter(Boolean); }
+  function clues(x) { return [when(x.ev), dist(x.ev).replace("À environ ", ""), free(x.ev) ? "Gratuit" : MOT[x.ev.category] || ""].filter(Boolean); }
   function dateWord(iso) {
     if (iso === D(0)) return "aujourd’hui"; if (iso === D(1)) return "demain";
     return new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
@@ -96,17 +111,35 @@
     return out;
   }
   function why(x) {
-    var ev = x.ev, l = left(ev), end = ev.dateFin || ev.dateEnd;
+    var ev = x.ev, marche = ev.category === "Marché", l = marche ? null : left(ev), end = marche ? "" : ev.dateFin || ev.dateEnd;   // un marché revient : jamais « dernière date »
+    if (G && G.mode === "now" && ouvert(ev)) return "Ouvert jusqu’à " + ouvert(ev);
     if (l && l[0] === ev.date) {
       if (l.length === 1) return "Dernière date annoncée : " + dateWord(l[0]);
       if (l.length <= 3) return "Plus que " + l.length + " dates : " + l.slice(0, -1).map(dateWord).join(", ") + " et " + dateWord(l[l.length - 1]);
     }
     if (end && end > ev.date && (new Date(end) - new Date(D(0))) / 864e5 <= 10) return "Bientôt fini : " + (end === D(1) ? "jusqu’à demain" : "jusqu’au " + dateWord(end));
-    if (ev.date === D(0) && !openFrom(ev)) { var n = new Date(), d = mins(ev.time) - n.getHours() * 60 - n.getMinutes(); if (d > 0 && d <= 90) return "Ça commence dans " + (d < 60 ? d + " minutes" : "1 h" + (d > 60 ? " " + String(d - 60).padStart(2, "0") : "")); }
-    if (state.userPos && ev.distance < 1) return "Tout près : " + far(ev.distance).replace("À ", "à ");
+    if (ev.date === D(0) && !openFrom(ev)) { var n = new Date(), d = mins(ev.time) - n.getHours() * 60 - n.getMinutes(); if (d > 0 && d < 120) return "Ça commence dans " + (d < 60 ? d + " minutes" : "1 h" + (d > 60 ? " " + String(d - 60).padStart(2, "0") : "")); }
+    if (ouvert(ev)) return "Ouvert jusqu’à " + ouvert(ev);
+    if (moi() && ev.distance < 1) return "Tout près : " + far(ev.distance).replace("À ", "à ");
     return "";
   }
-  function where(ev) { return [hh(ev.time) && (openFrom(ev) ? "Dès " : "") + hh(ev.time), lieu(ev.place), free(ev) ? "Gratuit" : "", G.ami || !state.userPos ? "" : far(ev.distance).replace("À ", "")].filter(Boolean).join(" · "); }
+  // sur la surprise ouverte, toujours une raison : la plus forte si on la connaît, sinon ce que disent le prix, la distance ou le genre, et le jour
+  function raison(x) {
+    var w = why(x); if (w) return w;
+    var ev = x.ev, j = dayWord(ev), k = j.charAt(0).toLowerCase() + j.slice(1), km = G.ami ? null : ev.distance;
+    if (free(ev)) return "Gratuit, et c’est " + k;
+    if (km != null && moi() && km <= 3) return far(km) + " de toi, " + k;
+    if (km != null && !moi() && km >= .3 && km <= 1.5) return "Près du centre, " + k;   // en dessous de 300 m, l'adresse n'est peut-être connue qu'à peu près
+    return MOT[ev.category] ? MOT[ev.category] + ", " + k : j + (openFrom(ev) ? ", dès " : ", à ") + hh(ev.time);
+  }
+  // le prix connu, comme sur la fiche ; sinon la phrase choisie par Eric. Un marché n'a pas de billet d'entrée : rien
+  function prix(ev) {
+    var f = window.wzPrixFiche ? window.wzPrixFiche(ev) : null, t = String((f ? f.texte : ev.price) || "").replace(/\s+/g, " ").trim();
+    if (!t || /^(voir sur place|billetterie\b.*|prix à vérifier.*|[\d.,]+)$/i.test(t)) return ev.category === "Marché" ? "" : "Prix à vérifier avec l’organisateur";
+    if (t.length > 48 || /^prix : voir/i.test(t)) return "Prix : voir la fiche";
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function where(ev) { return [hh(ev.time) && (openFrom(ev) ? "Dès " : "") + hh(ev.time), lieu(ev.place), G.ami ? "" : dist(ev).replace("À ", "").replace(/^[ev]/, function (c) { return c.toLowerCase(); })].filter(Boolean).join(" · "); }
 
   // ---------- écran ----------
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}' +
@@ -119,6 +152,8 @@
     '#haut{position:absolute;z-index:5;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between}#haut button{height:44px;border-radius:22px;background:rgba(11,13,36,.55);font-size:14px;font-weight:600;padding:0 16px}#haut #x{margin-left:auto;width:44px;padding:0;display:grid;place-items:center}' +
     '#ferme{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(66px,9cqh) 24px max(4cqh,env(safe-area-inset-bottom))}' +
     '#compte{display:flex;gap:8px;align-items:center;font-size:14px;color:#D9DBF3;margin-bottom:1.8cqh}#compte i{width:22px;height:15px;border-radius:3px;background:#FFF6EA}#compte i.vu{opacity:.25}#ferme h1{max-width:11em}' +
+    '#quand{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgba(255,255,255,.12);margin-bottom:2cqh}#quand button{height:44px;padding:0 20px;border-radius:22px;background:none;font-size:15px;font-weight:600}#quand [aria-pressed=true]{background:#fff;color:#0B0D24}#jours{display:flex;gap:8px;margin:-.6cqh 0 2cqh}#jours button{height:44px;padding:0 14px;border-radius:22px;background:none;border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:600}#jours [aria-pressed=true]{border-color:#fff;background:rgba(255,255,255,.2)}#note{font-size:13px;line-height:1.4;color:#C3C6E8;max-width:30em}#note:empty{display:none}#jours:not([hidden])~#zone{padding-top:13cqh}#jours:not([hidden])~#zone #env{width:min(60cqw,260px,27cqh)}' +
+    '#des em{position:absolute;z-index:1;left:22px;top:calc(max(12px,env(safe-area-inset-top)) + 58px);padding:5px 11px;border-radius:14px;background:rgba(11,13,36,.55);font:600 13px/1.3 Inter,system-ui,sans-serif}#vue .nv-des{position:absolute;inset:0;background:radial-gradient(circle at 84% 14%,rgba(255,255,255,.3),transparent 42%),linear-gradient(140deg,var(--a),var(--b));color:#fff;overflow:hidden}#vue .nv-des>svg{position:absolute;display:block}#vue .nv-des>svg:first-child{width:92cqw;height:92cqw;left:-14cqw;top:3cqh;opacity:.26;transform:rotate(-10deg)}#vue .nv-des>.nv-bon{width:34cqw;height:36.5cqw;right:14cqw;top:15cqh;transform:rotate(7deg);filter:drop-shadow(0 12px 16px rgba(11,13,36,.35))}#page .bas .go{min-height:56px}' +
     '#zone{flex:1;width:100%;display:grid;place-items:center;padding-top:14cqh}' +
     '#env{position:relative;width:min(76cqw,320px,38cqh);aspect-ratio:1.42;padding:0;background:none;touch-action:manipulation;perspective:900px;-webkit-touch-callout:none}#env>*{position:absolute;display:block;pointer-events:none}' +
     '#ombre{left:4%;right:4%;bottom:-13%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}#dos{inset:0;border-radius:12px;background:#E9D3B8}' +
@@ -129,20 +164,20 @@
     '#bon{left:50%;bottom:58%;width:44%;aspect-ratio:632/897;margin-left:-22%;transform-origin:50% 100%;animation:flotte 3s ease-in-out infinite}#bon img{position:absolute;display:block;max-width:none}#bon .corps{width:100%}#bon .o{width:22%;top:26%}#bon .g{left:23%}#bon .d{left:55%}#bon .p{width:12.5%;top:29.5%}#bon .pg{left:29%}#bon .pd{left:58.5%}#bon .clin{width:26%;left:53%;top:30%;opacity:0}#bon .b{width:33%;left:33.5%;top:47%}#bon .h{width:118%;left:-3%;top:-30%}#bon .pom{width:30%;left:86%;top:-2%}' +
     '.clind #bon .d,.clind #bon .pd{opacity:0}.clind #bon .clin{opacity:1}@keyframes flotte{50%{transform:translateY(-7px) rotate(2deg)}}' +
     '.arrive #env{animation:arrive .42s cubic-bezier(.2,1.3,.4,1)}@keyframes arrive{from{transform:translateY(70cqh) rotate(-14deg)}}.attend #env{animation:secoue .3s linear infinite}@keyframes secoue{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}' +
-    '.ouvre #cachet{transition:.14s;transform:scale(1.7);opacity:0}.ouvre #rabat{transition:transform .2s .04s ease-in,z-index 0s .15s;transform:rotateX(178deg);z-index:0}.ouvre #lettre{transition:transform .3s .2s cubic-bezier(.2,.9,.3,1);transform:translateY(-52%) scale(1.04)}.ouvre #bon{transition:opacity .15s .3s;opacity:0}.ouvre :is(#indices,#consigne,#ferme h1,#compte){opacity:0;transition:opacity .15s}' +
+    '.ouvre #cachet{transition:.14s;transform:scale(1.7);opacity:0}.ouvre #rabat{transition:transform .2s .04s ease-in,z-index 0s .15s;transform:rotateX(178deg);z-index:0}.ouvre #lettre{transition:transform .3s .2s cubic-bezier(.2,.9,.3,1);transform:translateY(-52%) scale(1.04)}.ouvre #bon{transition:opacity .15s .3s;opacity:0}.ouvre :is(#indices,#consigne,#note,#jours,#quand,#ferme h1,#compte){opacity:0;transition:opacity .15s}' +
     '#carte{position:absolute;inset:0;background:#0B0D24;display:flex;flex-direction:column;justify-content:flex-end;overflow-y:auto}.neuf #carte{animation:grandit .3s cubic-bezier(.3,.8,.2,1)}@keyframes grandit{from{clip-path:inset(34% 16% 42% 16% round 16px)}to{clip-path:inset(0 0 0 0 round 0)}}' +
     '#vue{position:absolute;left:0;top:0;width:100%;height:66%;overflow:hidden;background:linear-gradient(140deg,#4B4CE0,#FF6B57)}#vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#vue #flou{display:none}.neuf #photo{animation:zoom 7s ease-out both}@keyframes zoom{from{transform:scale(1.14)}}' +
     '.affiche #vue #flou{display:block;filter:blur(18px) brightness(.5);transform:scale(1.15)}.affiche #vue #photo{object-fit:contain;height:74%;top:9%;animation:none}' +
     '#carte::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,13,36,.35),transparent 22%,transparent 34%,rgba(11,13,36,.86) 56%,#0B0D24 66%)}.affiche #carte::before{background:linear-gradient(180deg,rgba(11,13,36,.35),transparent 14%,transparent 48%,rgba(11,13,36,.9) 60%,#0B0D24 66%)}' +
     '#txt{position:relative;z-index:2;padding:0 22px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px}.neuf #txt>*{animation:monte .28s .08s both}@keyframes monte{from{opacity:0;transform:translateY(18px)}}' +
-    '#nom{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}#pourquoi{justify-self:start;background:#fff;color:#0B0D24;font-weight:700;font-size:15px;line-height:1.3;padding:9px 14px;border-radius:18px}#ou{color:#E3E5F6}#credit{font-size:12px;line-height:1.4;color:#A9ADD0}' +
+    '#nom{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}#pourquoi{justify-self:start;background:#fff;color:#0B0D24;font-weight:700;font-size:15px;line-height:1.3;padding:9px 14px;border-radius:18px}#ou,#prix{color:#E3E5F6}#prix{margin-top:-6px;font-weight:700}#credit{font-size:12px;line-height:1.4;color:#A9ADD0}' +
     '.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:4px}.go,.alt{min-height:56px;border-radius:18px;padding:0 12px}.go{background:linear-gradient(100deg,#FF6B57,#FF8D5C);color:#0B0D24}.alt{background:rgba(255,255,255,.15)}.lien{min-height:46px;background:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}' +
     '#conf i{position:absolute;z-index:3;left:50%;top:38%;border-radius:2px;pointer-events:none}' +
     '#page{position:absolute;inset:0;background:#FFF6EA;color:#0B0D24;padding:max(72px,9cqh) 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;overflow-y:auto;animation:monte .25s both}#page .t{display:grid;gap:8px}#page .t p{color:#5B5048}' +
     '#page .l{display:grid;gap:12px;margin-bottom:auto}#page .l button{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px;width:100%;background:#fff;border-radius:22px;padding:12px;text-align:left;font-weight:400;box-shadow:0 14px 26px -18px rgba(70,40,10,.55)}#page .l button.nu{grid-template-columns:1fr;padding:16px}#page .l img{width:76px;height:86px;border-radius:14px;object-fit:cover;display:block}' +
     '#page b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 18px/1.22 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}#page small{display:block;font-size:14px;line-height:1.4;color:#575C7C}#page .h{color:#C02F18;font-weight:700}#page .bas{display:grid;gap:6px}#page .note{font-size:13px;color:#6A5B4A;text-align:center}#page button:focus-visible{outline-color:#4B4CE0}' +
     '.clair #haut button{background:#fff;color:#0B0D24}' +
-    '@media(max-height:680px){#env{width:33cqh}#indices li{padding:6px 11px;font-size:14px}}' +
+    '@media(max-height:680px){#env{width:30cqh}#jours:not([hidden])~#zone #env{width:23cqh}#ferme{padding-top:62px;padding-bottom:10px}#ferme h1{font-size:25px}#quand{margin-bottom:1.2cqh}#quand button,#jours button{height:40px}#indices li{padding:6px 11px;font-size:14px}}' +
     '@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#neige{display:none}}';
   function bon() {
     function i(c, f) { return '<img class="' + c + '" src="' + IMG + f + '.webp" alt="">'; }
@@ -154,18 +189,20 @@
     var flakes = ""; if (noel) for (var i = 0; i < 24; i++) { var r = 2 + i * 7 % 4; flakes += '<i style="left:' + i * 37 % 100 + "%;width:" + r + "px;height:" + r + "px;opacity:" + (.25 + i % 5 * .12) + ";animation-duration:" + (9 + i * 5 % 9) + "s;animation-delay:-" + i * 3 % 15 + 's"></i>'; }
     R.innerHTML = "<style>" + CSS + '</style><div id="fond" tabindex="-1" role="dialog" aria-modal="true" aria-label="Surprends-moi"><div id="scene"><div id="neige" aria-hidden="true">' + flakes + '</div>' +
       '<div id="haut"><button type="button" id="menu" data-a="menu">Autres idées</button><button type="button" id="x" data-a="x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>' +
-      '<section id="ferme"><div id="compte"></div><h1 id="titre"></h1><div id="zone"><button id="env" type="button" data-a="ouvre" aria-label="Ouvrir l’enveloppe"><span id="ombre"></span><span id="bon">' + bon() + '</span><span id="dos"></span><span id="lettre"></span>' +
+      '<section id="ferme"><div id="quand" role="group" aria-label="Quand ?"><button type="button" data-a="now">Maintenant</button><button type="button" data-a="later">Plus tard</button></div><div id="jours" role="group" aria-label="Plus tard, mais quand ?" hidden></div><div id="compte"></div><h1 id="titre"></h1><div id="zone"><button id="env" type="button" data-a="ouvre" aria-label="Ouvrir l’enveloppe"><span id="ombre"></span><span id="bon">' + bon() + '</span><span id="dos"></span><span id="lettre"></span>' +
       '<svg id="face" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6V94Q0 100 6 100H136Q142 100 142 94V6L71 62Z" fill="#FFF6EA"/><path d="M2 98 60 50Q71 42 82 50L140 98Q139 100 136 100H6Q3 100 2 98Z" fill="#FBE7CF"/></svg>' +
       '<svg id="rabat" viewBox="0 0 142 62" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0H136Q142 0 142 6L78 58Q71 64 64 58L0 6Q0 0 6 0Z" fill="#FFF0DC"/></svg>' +
       '<span id="cachet"><svg viewBox="-86 -82 172 184" aria-hidden="true"><path d="M0-78C-50-78-82-42-82-2-82 38-35 70 0 98 35 70 82 38 82-2 82-42 50-78 0-78Z" fill="#fff"/><circle cx="-26" cy="-14" r="11" fill="#C8381F"/><path d="M14-14Q26-26 38-14M-28 16C-16 34 16 34 28 16" fill="none" stroke="#C8381F" stroke-width="9" stroke-linecap="round"/></svg></span></button></div>' +
-      '<ul id="indices"></ul><p id="consigne" aria-live="polite"></p></section>' +
-      '<section id="carte" hidden><div id="vue"><img id="flou" alt="" referrerpolicy="no-referrer"><img id="photo" alt="" referrerpolicy="no-referrer"></div><div id="conf" aria-hidden="true"></div><div id="txt"><p id="pourquoi"></p><h1 id="nom"></h1><p id="ou"></p><div class="duo"><button type="button" class="go" data-a="go"></button><button type="button" class="alt" data-a="autre"></button></div><button type="button" class="lien" data-a="envoi">L’envoyer fermée à un ami</button><p id="credit"></p></div></section>' +
+      '<ul id="indices"></ul><p id="consigne" aria-live="polite"></p><p id="note"></p></section>' +
+      '<section id="carte" hidden><div id="vue"><img id="flou" alt="" referrerpolicy="no-referrer"><img id="photo" alt="" referrerpolicy="no-referrer"><div id="des"></div></div><div id="conf" aria-hidden="true"></div><div id="txt"><p id="pourquoi"></p><h1 id="nom"></h1><p id="ou"></p><p id="prix"></p><div class="duo"><button type="button" class="go" data-a="go"></button><button type="button" class="alt" data-a="autre"></button></div><button type="button" class="lien" data-a="envoi">L’envoyer fermée à un ami</button><p id="credit"></p></div></section>' +
       '<section id="page" hidden></section></div></div>';
     R.addEventListener("click", click);
     document.documentElement.style.overflow = "hidden";
   }
   function shut(quiet) {
-    run++; if (host) host.remove(); host = R = null; document.documentElement.style.overflow = "";
+    run++; if (host) host.remove(); host = R = null;
+    if (pose) { if (state.userPos === pose) state.userPos = avant; pose = avant = null; }   // l'accueil et la fiche restent comme avant
+    document.documentElement.style.overflow = "";
     if (!quiet && focusBack && focusBack.isConnected) try { focusBack.focus({ preventScroll: true }); } catch (e) {}
   }
   // au clavier, le bouton suivant est choisi (et entouré) ; au doigt, rien n'est entouré
@@ -175,22 +212,77 @@
   function only(id) { ["ferme", "carte", "page"].forEach(function (k) { $("#" + k).hidden = k !== id; }); $("#scene").className = id === "page" ? "clair" : ""; $("#menu").hidden = !!G.ami; }
 
   // ---------- 1. l'enveloppe fermée ----------
-  function envelope() {
-    var me = ++run, n = G.ids.length; only("ferme"); G.busy = false; G.x = null;
-    $("#titre").textContent = G.ami ? "On t’emmène quelque part" : n ? "Et celle-ci ?" : "Voyons voir…";
-    $("#compte").innerHTML = $("#indices").innerHTML = ""; $("#consigne").textContent = "";
+  function voyons(t) {   // l'enveloppe arrive, encore fermée
+    only("ferme"); G.busy = false; G.x = null; $("#titre").textContent = t; $("#quand").hidden = !!G.ami;
+    [].forEach.call(R.querySelectorAll("#quand button"), function (b) { b.setAttribute("aria-pressed", String((b.dataset.a === "now") === (G.mode === "now"))); });
+    $("#jours").hidden = G.ami || G.mode === "now" || !G.jours.length; $("#jours").innerHTML = $("#jours").hidden ? "" : G.jours.map(function (j) { return '<button type="button" data-a="' + j + '" aria-pressed="' + (G.mode === j) + '">' + JOURS[j] + "</button>"; }).join("");
+    $("#compte").innerHTML = $("#indices").innerHTML = ""; $("#consigne").textContent = $("#note").textContent = "";
     void $("#scene").offsetWidth; $("#scene").className = "arrive";
     aim("#env");
+  }
+  function envelope() {
+    var me = ++run, n = G.ids.length; voyons(G.ami ? "On t’emmène quelque part" : n ? "Et celle-ci ?" : "Voyons voir…");
     prepare().then(function (x) {
       if (me !== run) return;
-      if (!x) return n ? done() : classic("idea");
-      G.x = x; var tot = Math.min(MAX, n + 1 + G.list.length);
-      if (!n && !G.ami) $("#titre").textContent = x.ev.date === D(0) ? (mins(x.ev.time) >= 17 * 60 ? "J’ai trouvé ta soirée" : "J’ai trouvé ta sortie") : "J’ai trouvé ta prochaine sortie";
+      if (!x) return G.mode === "now" ? plusTard(true) : n ? done() : rien();
+      G.x = x; var tot = MAX;
+      if (!G.ami && n + 1 + G.list.length + G.ratees.length < MAX) tot = Math.min(MAX, n + 1 + G.list.length + G.ratees.length + (G.mode === "later" ? 0 : api().list(G.ids.concat(x.ev.id), "later").length));
+      if (!n && !G.ami) $("#titre").textContent = G.bascule ? "Rien tout de suite, mais plus tard…" : x.ev.date === D(0) ? (mins(x.ev.time) >= 17 * 60 ? "J’ai trouvé ta soirée" : "J’ai trouvé ta sortie") : "J’ai trouvé ta prochaine sortie";
       if (G.ami) $("#compte").textContent = "Une surprise de la part d’un ami";
       else { var h = ""; for (var i = 0; i < tot; i++) h += '<i class="' + (i < n ? "vu" : "") + '"></i>'; $("#compte").innerHTML = h + "<span>" + (tot - n > 1 ? (n ? "Encore " : "") + (tot - n) + " surprises aujourd’hui" : "Ta dernière surprise du jour") + "</span>"; }
       $("#indices").innerHTML = clues(x).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
       $("#consigne").textContent = "Touche pour ouvrir"; $("#lettre").style.backgroundImage = x.src ? "url(" + JSON.stringify(x.src) + ")" : "";
+      var note = G.bascule ? ["Aucune sortie sûre dans les deux heures à moins de 10 km."] : [];
+      if (!G.ami && !moi() && nomVille()) note.push((G.loin ? "Tu es loin de " + nomVille() + " : les distances partent du centre." : "Sans ta position, les distances sont approximatives, depuis le centre de " + nomVille() + "."));
+      $("#note").textContent = note.join(" ");
       if (G.busy) unseal();
+    });
+  }
+  // ---------- « Maintenant » ou « Plus tard » (ce soir, demain, ce week-end) ----------
+  var JOURS = { tonight: "Ce soir", tomorrow: "Demain", weekend: "Ce week-end" };
+  function choisir(mode) { G.mode = mode; G.next = null; G.ratees = []; G.list = G.ids.length < MAX ? api().list(G.ids, mode) : []; }
+  function maintenant(auto) { G.bascule = false; choisir("now"); if (G.list.length) envelope(); else if (auto) plusTard(true); else rien(); }
+  // auto : rien n'est faisable tout de suite, l'enveloppe le dit et propose la suite. Un moment sans aucune sortie n'est pas proposé.
+  function plusTard(auto, jour) {
+    if (G.ids.length >= MAX) return done(); G.bascule = !!auto && !G.ids.length;
+    if (!G.jours.length) G.jours = Object.keys(JOURS).filter(function (j) { var h = new Date().getHours(); return !(j === "tonight" && (h >= 22 || h < 5)) && api().list(G.ids, j).length; });
+    choisir(jour || "later"); if (G.list.length) envelope(); else if (G.ids.length) done(); else rien();
+  }
+  // rien de prévu : on le dit clairement, et on montre un lieu ou une table à proximité, sans promettre qu'ils sont ouverts
+  function rien() {
+    var me = ++run, suite = G.mode === "now" && api().list(G.ids, "later").length; voyons("Voyons voir…");
+    function dire(p) {
+      if (me !== run) return; only("page"); G.vide = G.mode;
+      var l = (p.cours || []).map(function (x) { return row(x.ev, (x.fin === D(1) ? "Jusqu’à demain" : "Jusqu’au " + dateWord(x.fin)) + " · " + dist({ distance: x.km }).toLowerCase(), "Horaires à vérifier avant d’y aller", x.photo); }).join("") + p.lieux.map(function (x) { return row(x.ev, dist({ distance: x.km }) + " · lieu à voir", "Horaires à vérifier avant d’y aller", x.photo); }).join("") +
+        (p.table ? '<button type="button" class="nu" data-a="ancien" data-id="dinner"><span><b>' + (p.table === "diner" ? "Dîner" : "Déjeuner") + " surprise</b><small>Une adresse à moins de 15 min à pied. Horaires à vérifier.</small></span></button>" : "");
+      page(suite ? "Rien tout de suite près d’ici" : "Pas de sortie annoncée près d’ici", (suite ? "Aucune sortie sûre dans les deux heures, à moins de 10 km." : "Aucune sortie datée d’ici la fin du week-end, à moins de 25 km.") + (l ? " En attendant, tu peux découvrir :" : ""), l,
+        suite ? '<button type="button" class="go" data-a="later">Une surprise pour plus tard</button>' : '<button type="button" class="go" data-a="liste">Voir toutes les sorties</button>');
+      [].forEach.call(R.querySelectorAll("#page img"), function (im) { im.onerror = function () { im.parentNode.className = "nu"; im.remove(); }; });
+      aim("#page .bas .go");
+    }
+    api().pres().then(dire, function () { dire({ lieux: [] }); });
+  }
+  // ---------- la position : demandée seulement ici, au toucher ----------
+  function position(ok) {
+    if (moi() || refus || !navigator.geolocation) return ok(null);
+    var fini = false; function end(p) { if (fini) return; fini = true; clearTimeout(t); ok(p); }
+    var t = setTimeout(function () { end(null); }, 20000);   // la question du téléphone attend une réponse ; ensuite, 8 s au plus
+    // l'enveloppe et l'explication d'abord, la question du téléphone juste après
+    setTimeout(function () { try { navigator.geolocation.getCurrentPosition(function (p) { end({ lat: p.coords.latitude, lng: p.coords.longitude }); }, function () { refus = true; end(null); }, { timeout: 8000, maximumAge: 300000 }); } catch (e) { end(null); } }, 700);
+  }
+  function sorties(ok) {   // les sorties de la ville sont peut-être encore en route (10 s au plus)
+    var t0 = Date.now(); (function voir() { if (!window.__wzDataLoading && Date.now() - t0 > 60 || Date.now() - t0 > 10000) ok(); else setTimeout(voir, 200); })();
+  }
+  function demarrer() {
+    var me = ++run, sansVille = document.body.classList.contains("wz-nocity"), c = commune() || CITIES[state.city]; voyons("Voyons voir…");
+    if (!moi() && !refus && navigator.geolocation) $("#note").textContent = "Ta position sert à trouver une idée à deux pas. Whazup ne la garde pas, et tu peux refuser.";
+    position(function (p) {
+      if (me !== run) return;
+      if (sansVille && !state.userPos) {
+        if (!p) { shut(); var q = document.getElementById("city-search-input"); if (typeof showShareToast === "function") showShareToast("Choisis ta ville, et je te trouve une surprise."); if (q) q.scrollIntoView({ block: "center" }); return; }
+        state.userPos = p; state.city = nearestCityKey(); state.radiusKm = 20; __hasPickedCity = true; renderDiscover();   // comme « Me localiser »
+      } else if (p && !moi() && c) { if (haversineKm(p.lat, p.lng, c.lat, c.lng) <= 30) { avant = state.userPos; state.userPos = pose = p; } else G.loin = true; }   // plus loin : la personne regarde une autre ville, on la garde
+      sorties(function () { if (me !== run) return; G.ids = opened(); G.pret = true; if (G.ids.length >= MAX) return done(); if (G.mode === "now") maintenant(true); else plusTard(); });
     });
   }
   function unseal() {
@@ -202,11 +294,12 @@
   }
   // ---------- 2. la sortie, en grand ----------
   function show(x, fresh) {
-    run++; G.x = x; only("carte"); var ev = x.ev, w = why(x);
+    run++; G.x = x; only("carte"); var ev = x.ev, w = raison(x), p = prix(ev);
     $("#scene").className = (fresh ? "neuf " : "") + (x.ratio && (x.ratio < 1.18 || ev.source === "shotgun") ? "affiche" : "");
-    ["#photo", "#flou"].forEach(function (q) { var im = $(q); im.hidden = !x.src; if (x.src) im.src = x.src; });
-    $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").textContent = String(ev.title || "").replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#ou").textContent = (ev.date === D(0) ? "" : dayWord(ev) + " · ") + where(ev);
-    $("#credit").textContent = ev.photoCredit ? "Photo : " + String(ev.photoCredit).replace(/^(photo|image)\s*:\s*/i, "") : "";
+    ["#photo", "#flou"].forEach(function (q) { var im = $(q); im.hidden = !x.src; if (x.src) im.src = x.src; else im.removeAttribute("src"); });
+    $("#des").innerHTML = !x.src && window.__nvDessin ? "<em>Illustration</em>" + window.__nvDessin(ev.category) : "";   // un dessin, jamais une photo d'illustration
+    $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").textContent = String(ev.title || "").replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#ou").textContent = (ev.date === D(0) ? "" : dayWord(ev) + " · ") + where(ev); $("#prix").hidden = !p; $("#prix").textContent = p;
+    $("#credit").textContent = !x.src ? "Illustration Whazup, ce n’est pas une photo du lieu" : ev.photoCredit ? "Photo : " + String(ev.photoCredit).replace(/^(photo|image)\s*:\s*/i, "") : "";
     $(".go").textContent = G.ami ? "Voir la sortie" : "J’y vais"; $(".alt").textContent = G.ami ? "Je viens !" : G.ids.length < MAX ? "Une autre" : "Mes surprises"; $(".lien").hidden = !!G.ami;
     $("#carte").scrollTop = 0; $("#conf").innerHTML = "";
     if (fresh && !calme) confetti();
@@ -240,7 +333,7 @@
   // ---------- 4. toutes les enveloppes sont ouvertes ----------
   function done() {
     run++; only("page");
-    var l = G.ids.map(function (id) { var ev = G.seen[id] ? G.seen[id].ev : api().find(id); return ev && ev.date >= D(0) ? row(ev, when(ev), lieu(ev.place), G.seen[id] ? G.seen[id].src : ev.photo).replace('data-a="fiche"', 'data-a="revoir"') : ""; }).join("");
+    var l = G.ids.map(function (id) { var ev = G.seen[id] ? G.seen[id].ev : api().find(id); return ev && ev.date >= D(0) ? row(ev, when(ev), lieu(ev.place), G.seen[id] ? G.seen[id].src : api().vraie(ev) ? ev.photo : "").replace('data-a="fiche"', 'data-a="revoir"') : ""; }).join("");
     page("Tes surprises du jour", "Les prochaines enveloppes arrivent demain.", l, '<button type="button" class="go" data-a="liste">Voir toutes les sorties</button><button type="button" class="lien" data-a="menu">Autres idées</button>');
   }
   function menu() {
@@ -248,7 +341,7 @@
     function b(a, t, s) { return '<button type="button" class="nu" data-a="ancien" data-id="' + a + '"><span><b>' + t + "</b><small>" + s + "</small></span></button>"; }
     page("Autres idées", "Tu préfères choisir toi-même ?", b("plan", "Un programme", "Plusieurs sorties qui s’enchaînent à pied") + (d ? b("dinner", (d === "diner" ? "Dîner" : "Déjeuner") + " surprise", "Une adresse cachée à moins de 15 min à pied") : "") + b("refine", "Affiner ma surprise", "Choisir le moment et le genre de sortie") + '<button type="button" class="nu" data-a="cafes"><span><b>Cafés et tables sympas</b><small>Où déjeuner, goûter ou dîner</small></span></button>', '<button type="button" class="go" data-a="retour">Revenir à ma surprise</button>');
   }
-  function back() { if (G.x && G.seen[G.x.ev.id]) return show(G.x); if (G.ids.length >= MAX) return done(); envelope(); }
+  function back() { if (G.x && G.seen[G.x.ev.id]) return show(G.x); if (G.ids.length >= MAX) return done(); if (G.prev === "page" && G.vide === G.mode) return rien(); envelope(); }
   function detail(id) { shut(true); api().open(id); }
   function classic(mode) { shut(true); api().classic(mode); }
 
@@ -261,6 +354,9 @@
     var b = e.target.closest("[data-a]"); if (!b) return; var a = b.dataset.a, id = b.dataset.id;
     if (a === "x") return shut();
     if (a === "ouvre") return unseal();
+    if (a === "now" || a === "later" || JOURS[a]) { if (G.opening || (a === G.mode && $("#page").hidden)) return;
+      if (!G.pret) { G.mode = a; voyons($("#titre").textContent); return; }   // touché pendant la recherche : ce moment-là sera proposé dès que c'est prêt
+      api().track("surprise_when", { when: a }); return a === "now" ? maintenant() : plusTard(false, JOURS[a] && a); }
     if (a === "go") return go();
     if (a === "autre") {
       if (G.ami) return send(eventShareUrl(G.x.ev), "Je viens ! " + G.x.ev.title);
@@ -269,7 +365,7 @@
     }
     if (a === "envoi") { api().track("surprise_share"); return send("https://whazup.fr/sorties/e/surprise?ev=" + encodeURIComponent(G.x.ev.id) + (G.x.ev.city ? "&v=" + encodeURIComponent(G.x.ev.city) : ""), "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
     if (a === "fiche") return detail(id);
-    if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return photo(ev).then(function (im) { if (!R) return; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
+    if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
     if (a === "menu") return menu();
     if (a === "retour") return back();
     if (a === "ancien") return classic(id);
@@ -289,10 +385,8 @@
   // ---------- ouvertures ----------
   window.__wzEnveloppe = function () {
     if (!api() || !document.body.attachShadow) return false;
-    G = { ids: opened(), seen: {}, list: [], next: null }; if (G.ids.length < MAX) G.list = api().list(G.ids);
-    if (!G.list.length && !G.ids.length) return false;
-    build(); api().track("surprise_open", { when: G.list[0] ? G.list[0].when : "fin" });
-    if (!G.list.length) done(); else envelope();
+    G = { ids: [], seen: {}, list: [], ratees: [], jours: [], next: null, mode: "now" };
+    build(); api().track("surprise_open", { when: "now" }); demarrer();
     return true;
   };
   // lien reçu d'un ami : ?ev=…&v=…&surprise=1 → l'enveloppe fermée au lieu de la fiche (une seule fois)
@@ -304,7 +398,7 @@
         var w = function (id) {
           if (!wait || String(id) !== wait) return o.apply(this, arguments);
           wait = ""; var ev = api() && api().find(id); if (!ev) return o.apply(this, arguments);
-          G = { ami: true, ids: [], seen: {}, list: [], next: photo(ev).then(function (im) { return { ev: ev, src: good(im) ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0 }; }) };
+          G = { ami: true, ids: [], seen: {}, list: [], ratees: [], jours: [], next: (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { return { ev: ev, src: good(im) ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0 }; }) };
           build(); envelope();
         };
         w.__wzSur = w.__wzAfter = true; window.openDetail = w;
