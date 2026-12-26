@@ -14,4 +14,15 @@ const prix = (description, agenda, title) => { const x = [{ title: title || "Dî
 assert.equal(prix("Diner dansant tout compris et ouvert à tous !", "test-loiret-tourinsoft"), "Voir sur place"); assert.equal(prix("Entrée libre et gratuite.", "test-loiret-tourinsoft", "Vendredi de l'orgue"), "Gratuit");
 assert.equal(prix("Diner dansant ouvert à tous !", "autre-agenda"), "Gratuit", "les autres agendas ne changent pas");
 for (const f of ["nouveau/fiche.js", "sortie-pages.js", "nouvel-an-pages.js"]) assert(fs.readFileSync(path.join(__dirname, "..", f), "utf8").includes("limiteResa"), f);
+// le même réveillon publié par deux sources : une seule fiche ; deux salles, deux prix ou deux soirées d'un même robot : on garde tout
+{
+  const { memeSortie } = require("../doublons.js");
+  const f = (title, place, o) => Object.assign({ title, place, date: "2026-12-31", time: "20:00", lat: 43.6, lng: 1.4, source: "OpenAgenda", city: "toulouse" }, o);
+  const orion = f("Reveillon de l'An", "Salle Orion, Chemin de Cantegril, 31700 Mondonville");
+  assert.ok(memeSortie(orion, f("Réveillon de la Saint-Sylvestre", "Rue Cantegril Salle Orion, Mondonville", { source: "DATAtourisme" })));
+  assert.ok(!memeSortie(f("Réveillon du nouvel an", "Marseille Comedy Club 59 rue de Rome, Marseille 6e Arrondissement"), f("Nouvel an au Garage", "15 Rue Trois Frères Barthélémy Garage Comédy Club, Marseille 6e Arrondissement", { source: "DATAtourisme" })));
+  assert.ok(!memeSortie(f("Réveillon 2026", "Domaine du Lac, 150 route de Dijon", { price: "225 €" }), f("Réveillon de la Saint-Sylvestre", "Domaine du Lac, 150 route de Dijon", { price: "151 €", source: "DATAtourisme" })));
+  assert.ok(!memeSortie(f("Nouvel An 2027", "Solum, Paris", { source: "Shotgun" }), f("Biggest Hip Hop New Year Eve", "Solum, Paris", { source: "Shotgun" })));
+  assert.ok(!memeSortie(f("Réveillon de la Saint-Sylvestre", "5 esplanade Barrière, La Baule"), f("Réveillon des Kids", "5 esplanade Barrière, La Baule", { source: "DATAtourisme" })));
+}
 console.log("réveillons : OK");
