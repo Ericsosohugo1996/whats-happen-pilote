@@ -36,8 +36,9 @@ function fabriquer() {
   if (fichiers.length + 4 > MAX_FICHIERS) throw new Error(fichiers.length + " fichiers : plus que la limite de " + MAX_FICHIERS);
   for (const f of fichiers) { const d = path.join(SORTIE, f); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(path.join(RACINE, f), d); }
   // le blocage est posé avant les scripts du site ; firebase-apres.js l'applique dès que Firebase arrive
-  const page = path.join(SORTIE, "index.html"), html = fs.readFileSync(page, "utf8"), repere = /<script defer src="min\/firebase-apres\.js"><\/script>/;
-  if (!repere.test(html)) throw new Error("firebase-apres.js introuvable dans index.html : version d'essai non fabriquée");
+  const page = path.join(SORTIE, "index.html"), html = fs.readFileSync(page, "utf8"), lot = Object.entries(require("../lots.js")).find(([, l]) => l.includes("firebase-apres.js"));   // le paquet qui contient firebase-apres.js
+  const repere = lot && new RegExp('<script defer src="min/' + lot[0].replace(".", "\\.") + '"></script>');
+  if (!repere || !repere.test(html)) throw new Error("paquet de firebase-apres.js introuvable dans index.html : version d'essai non fabriquée");
   fs.writeFileSync(page, html.replace(repere, (m) => '<script defer src="/essai.js"></script>\n' + m));
   fs.writeFileSync(path.join(SORTIE, "essai.js"), NAVIGATEUR);
   fs.writeFileSync(path.join(SORTIE, "empreinte.json"), require("../empreinte.js").fabriquer(SORTIE));   // index.html vient de changer

@@ -3,6 +3,9 @@
 //  - index.html demande « min/app.js » : on le fabrique à partir de « app.js » ;
 //  - relancé par .github/workflows/empreinte.yml dès que le code change ; à la main : npm i --no-save esbuild@0.28.2, puis node alleger.js
 //  - les noms visibles par les autres scripts ne changent pas (seuls les noms à l'intérieur des fonctions sont raccourcis).
+//  - paquets (lots.js, 26/12/2026) : les scripts de l'accueil sont mis bout à bout, dans le même ordre, en quelques fichiers « min/lot-N.js ».
+//    Un nouveau script de l'accueil s'ajoute dans lots.js, à sa place. Un fichier dont les noms sont utilisés par un voisin d'avant ouvre un nouveau paquet (vérifié par tests/lots.test.js).
+//    Pour annuler les paquets : remettre une ligne par script dans index.html et supprimer lots.js.
 // Pour tout annuler : remettre « app.js » au lieu de « min/app.js » (et pareil pour les autres) dans index.html et event-links.js.
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -24,10 +27,12 @@ function trier(code, jour) {
   return { code: code.slice(0, a + DEBUT.length) + garde.join("\n") + "\n];\nwindow.__wzVillesPasse = " + JSON.stringify(villes.join(" ")) + ".split(\" \");" + code.slice(b + 3), passe };
 }
 
-// les fichiers demandés sous min/ par l'accueil
+const lots = (racine) => { const f = path.resolve(racine, "lots.js"); return fs.existsSync(f) ? require(f) : {}; };
+// les fichiers demandés sous min/ par l'accueil, et ceux des paquets
 function liste(racine) {
   const l = new Set();
   for (const page of ["index.html", "event-links.js", "plus-tard.js"]) for (const m of fs.readFileSync(path.join(racine, page), "utf8").matchAll(/["']min\/((?:nouveau\/)?[\w-]+\.js)["']/g)) l.add(m[1]);
+  for (const [lot, membres] of Object.entries(lots(racine))) { l.delete(lot); membres.forEach((f) => l.add(f)); }
   l.delete(PASSE); return [...l].sort();   // app-passe.js n'a pas d'original : il est tiré de app.js
 }
 function alleger(code, esbuild) { return esbuild.transformSync(code, { minify: true, charset: "utf8", legalComments: "none", target: "es2020" }).code; }
@@ -37,6 +42,8 @@ function fabriquer(racine, esbuild, maintenant) {
   const t = trier(fs.readFileSync(path.join(racine, "app.js"), "utf8"), lundi(maintenant || Date.now()));
   const neufs = l.map((f) => [f, alleger(f === "app.js" ? t.code : fs.readFileSync(path.join(racine, f), "utf8"), esbuild)]);   // tout d'abord : une erreur n'écrit rien
   l.push(PASSE); neufs.push([PASSE, alleger("SEED_EVENTS.push(\n" + t.passe.join(",\n") + "\n);", esbuild)]);
+  const parNom = new Map(neufs);
+  for (const [lot, membres] of Object.entries(lots(racine))) { l.push(lot); neufs.push([lot, membres.map((f) => parNom.get(f)).join(";\n")]); }
   for (const [f, code] of neufs) {
     const s = path.join(min, f); fs.mkdirSync(path.dirname(s), { recursive: true });
     if (!fs.existsSync(s) || fs.readFileSync(s, "utf8") !== code) { fs.writeFileSync(s, code); change++; }
@@ -48,4 +55,4 @@ if (require.main === module) {
   const r = fabriquer(path.resolve(process.argv[2] || __dirname), require("esbuild"));
   console.log("min/ : " + r.fichiers + " fichiers, " + r.change + " mis à jour");
 }
-module.exports = { fabriquer, liste, trier, lundi, VERSION };
+module.exports = { fabriquer, liste, lots, trier, lundi, VERSION };
