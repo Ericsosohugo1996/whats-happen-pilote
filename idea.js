@@ -1283,14 +1283,14 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     });
     var txt = "Ma " + word + " avec Whazup, ça te dit ?\n" + lines.join("\n");
     var url = "https://whazup.fr";
-    if (navigator.share) { navigator.share({ title: "Ma " + word + " avec Whazup", text: txt, url: url }).catch(function () {}); }
+    if (navigator.share) { navigator.share({ title: "Ma " + word + " avec Whazup", text: txt + "\n\n" + url }).catch(function () {}); }
     else if (navigator.clipboard) { navigator.clipboard.writeText(txt + "\n" + url).then(function () { try { showShareToast("Programme copié"); } catch (e) {} }); }
   }
   function shareEv(id) {
     var ev = findEv(id); if (!ev) return;
     var url = typeof eventShareUrl === "function" ? eventShareUrl(ev) : "https://whazup.fr";
     var txt = ev.title + " : ça te dit ?";
-    if (navigator.share) { navigator.share({ title: ev.title, text: txt, url: url }).catch(function () {}); }
+    if (navigator.share) { navigator.share({ title: ev.title, text: txt + "\n\n" + url }).catch(function () {}); }
     else if (navigator.clipboard) { navigator.clipboard.writeText(txt + " " + url).then(function () { try { showShareToast("Lien copié"); } catch (e) {} }); }
   }
 
@@ -1464,7 +1464,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       } catch (x) { prompt("Copie ce lien et envoie-le à un ami :", url); }
     }
     track("invite_click");
-    if (navigator.share) { navigator.share({ title: "Whazup", text: "Découvre les sorties près de chez toi !", url: url }).catch(function (er) { if (!er || er.name !== "AbortError") copy(); }); return; }
+    if (navigator.share) { navigator.share({ title: "Whazup", text: "Découvre les sorties près de chez toi !" + "\n\n" + url }).catch(function (er) { if (!er || er.name !== "AbortError") copy(); }); return; }
     copy();
   }, true);
 })();
