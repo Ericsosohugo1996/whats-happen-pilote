@@ -477,6 +477,7 @@
       (s.text ? '<div style="font-family:\'Fraunces\', Georgia, serif; font-style:italic; font-size:14.5px; color:#333; margin-top:14px; line-height:1.5;">' + esc(s.text) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#999;">' + (s.placeName ? '📍 ' + esc(s.placeName) + ' · ' : '') + dateStr + (s.weatherIcon ? ' · ' + s.weatherIcon + ' ' + s.weatherTemp + '°C' : '') + '</div>' +
       '</div>' +
+      (s.photoUrl && !evenementDe(s) ? '<button id="souvenir-detail-nom" style="width:100%;margin-top:14px;padding:13px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;">📁 ' + (s.placeName ? "Changer le nom" : "Donner un nom, ranger dans un dossier") + '</button>' : '') +
       '<div style="display:flex;justify-content:space-around;margin-top:20px;">' +
       '<button class="souvenir-share-opt" data-net="whatsapp" style="background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:#fff;"><span style="width:46px;height:46px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:20px;">💬</span><span style="font-size:10px;">WhatsApp</span></button>' +
       '<button class="souvenir-share-opt" data-net="instagram" style="background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:#fff;"><span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);display:flex;align-items:center;justify-content:center;font-size:20px;">📷</span><span style="font-size:10px;">Instagram</span></button>' +
@@ -506,6 +507,8 @@
     }
 
     document.getElementById("souvenir-detail-share").addEventListener("click", doShare);
+    const nomBtn = document.getElementById("souvenir-detail-nom");
+    if (nomBtn) nomBtn.addEventListener("click", function () { openNom(s, function () { overlay.remove(); renderSouvenirsScreen(); }); });
     const amisBtn = document.getElementById("souvenir-detail-shareamis");
     if (amisBtn) amisBtn.addEventListener("click", async function () {
       amisBtn.disabled = true;
@@ -640,6 +643,89 @@
       (noel ? img("pom", 408, 254, 100, 99) + img("hat", 120, 125, 353, 265) : "") + "</span></div><em>J’y étais !</em></div>";
   }
 
+  // ---- un dossier par événement ----
+  // Les photos gardées depuis l'album d'un événement (soirees.js) portent « soiree-<événement>-<photo> » : elles se
+  // rangent sous une seule carte. Les autres photos se rangent ensemble si elles ont le même nom et le même jour.
+  function jourDe(t) { return new Date(t).toLocaleDateString("fr-FR"); }
+  function evenementDe(s) { const m = /^soiree-(.+)-[^-]+$/.exec(s.importKey || ""); return m ? m[1] : ""; }
+  function dossierDe(s) {
+    const nom = String(s.placeName || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (evenementDe(s)) return evenementDe(s);
+    return s.photoUrl && nom && nom !== "photo importée" ? jourDe(s.createdAt) + " " + nom : "";
+  }
+  // Renvoie les cartes dans l'ordre de la liste : un souvenir seul, ou { dossier, photos } à partir de deux photos.
+  function parDossier(list) {
+    const vus = {}, out = [];
+    list.forEach(function (s) {
+      const k = dossierDe(s);
+      if (!k) { out.push(s); return; }
+      if (!vus[k]) { vus[k] = { dossier: k, photos: [], createdAt: s.createdAt }; out.push(vus[k]); }
+      vus[k].photos.push(s);
+    });
+    return out.map(function (x) { return x.dossier && x.photos.length === 1 ? x.photos[0] : x; });
+  }
+  function openDossier(key, list) {
+    const old = document.getElementById("souvenir-dossier");
+    const photos = list.filter(function (s) { return dossierDe(s) === key; });
+    if (!photos.length) { if (old) old.remove(); return; }
+    const box = document.createElement("div"), s0 = photos[0], y = old ? old.scrollTop : 0;
+    box.id = "souvenir-dossier"; box.dataset.k = key;
+    box.style.cssText = "position:fixed;inset:0;z-index:9999;overflow-y:auto;background:#F6F7FB;";
+    box.innerHTML = '<div class="cn-top"><button type="button" class="cd-retour">← Retour</button><div></div></div><h2>' + esc(s0.placeName || "Souvenir") + "</h2><p>" +
+      new Date(s0.createdAt).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+      (s0.city && s0.city !== "autre" ? " · " + esc(cityLabel(s0.city)) : "") + " · " + plural(photos.length, "photo") + '</p><div class="cd-g"></div>';
+    const g = box.querySelector(".cd-g");
+    photos.forEach(function (s, i) {
+      const b = document.createElement("button"), im = document.createElement("img");
+      b.type = "button"; b.setAttribute("aria-label", "Ouvrir la photo " + (i + 1) + " sur " + photos.length);
+      im.setAttribute("data-prive", ""); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = s.photoUrl;
+      im.addEventListener("error", function () { b.style.background = gradientFor(s.id); im.remove(); });
+      b.appendChild(im); b.addEventListener("click", function () { openSouvenirDetail(s); }); g.appendChild(b);
+    });
+    box.querySelector(".cd-retour").addEventListener("click", function () { box.remove(); });
+    if (old) old.replaceWith(box); else document.body.appendChild(box);
+    box.scrollTop = y;
+  }
+
+  // ---- donner un nom à une photo ; les autres photos sans nom du même jour peuvent la suivre dans le dossier ----
+  function sansNomDuJour(s, list) {
+    return (list || []).filter(function (x) { return x.id !== s.id && x.photoUrl && !x.placeName && !evenementDe(x) && jourDe(x.createdAt) === jourDe(s.createdAt); });
+  }
+  function openNom(s, fini) {
+    const old = document.getElementById("souvenir-nom"); if (old) old.remove();
+    const autres = sansNomDuJour(s, window.__souvenirsList), n = autres.length;
+    const jour = new Date(s.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+    const box = document.createElement("div");
+    box.id = "souvenir-nom";
+    box.innerHTML = '<form><button type="button" class="sn-x" aria-label="Fermer">✕</button><h3>Quel nom lui donner ?</h3><input type="text" maxlength="80" aria-label="Nom" placeholder="Ex. Anniversaire de Léa">' +
+      (n ? '<label><input type="checkbox" checked><span>Ranger aussi ' + (n > 1 ? "les " + n + " autres photos" : "l’autre photo") + " sans nom du " + jour + '</span></label><div class="sn-v">' +
+        autres.slice(0, 5).map(function (x) { return '<img data-prive alt="" src="' + esc(x.photoUrl) + '">'; }).join("") + "</div>" : "") +
+      '<p>Les photos du même jour qui portent le même nom vont dans un seul dossier.</p><button type="submit" class="sn-ok">Enregistrer</button></form>';
+    document.body.appendChild(box);
+    const champ = box.querySelector("input[type=text]"), ok = box.querySelector(".sn-ok"), coche = box.querySelector("input[type=checkbox]");
+    champ.value = s.placeName || ""; champ.focus();
+    box.querySelector(".sn-x").addEventListener("click", function () { box.remove(); });
+    box.querySelector("form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const nom = champ.value.replace(/\s+/g, " ").trim(), col = souvenirsCollection();
+      if (!nom) { champ.focus(); return; }
+      if (!col || ok.disabled) return;
+      ok.disabled = true; ok.textContent = "Enregistrement…";
+      const tous = [s].concat(coche && coche.checked ? autres : []);
+      try {
+        const lot = db.batch(); // tout ou rien
+        tous.forEach(function (x) { lot.update(col.doc(x.id), nom === x.placeName ? { placeName: nom } : { placeName: nom, placeId: "" }); });
+        await lot.commit();
+        box.remove(); fini();
+        wzToast(tous.length > 1 ? "✓ " + tous.length + " photos rangées dans « " + nom + " »" : "✓ Nom enregistré");
+      } catch (err) {
+        console.error("Nom non enregistré :", err);
+        ok.disabled = false; ok.textContent = "Enregistrer";
+        wzToast("Impossible d’enregistrer le nom. Réessaie dans un instant.");
+      }
+    });
+  }
+
   let souvenirsCurrentCity = ""; // "" = toutes les villes
 
   // Haut du carnet : le dernier souvenir en grand, le prénom et les chiffres (jamais de chiffre inventé pendant le chargement).
@@ -707,6 +793,9 @@
     window.__souvenirsList = list;
     listEl.removeAttribute("aria-busy");
     renderHero(heroEl, list);
+    // dossier ouvert par-dessus (une photo vient d'y être supprimée) : il se met à jour aussi
+    const ouvert = document.getElementById("souvenir-dossier");
+    if (ouvert && list) openDossier(ouvert.dataset.k, list);
 
     // Sans vrai compte (juste connecté anonymement), le carnet est lié à cet appareil/navigateur
     // seul : il peut sembler "vide" ailleurs. On le signale clairement, avec une action directe.
@@ -791,6 +880,11 @@
     });
 
     function carte(s) {
+      if (s.dossier) {
+        const p = s.photos[0], jour = new Date(p.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+        return '<button type="button" class="cn-c cn-dos" data-id="' + esc(p.id) + '" data-dossier="' + esc(s.dossier) + '"><span class="cn-p"><img data-prive src="' + esc(p.photoUrl) + '" alt="" loading="lazy" decoding="async"><span class="cn-m">' + plural(s.photos.length, "photo") + "</span></span><b>" +
+          esc(p.placeName || "Souvenir") + "</b><small>" + jour + (!souvenirsCurrentCity && cityKeys.length > 1 && p.city ? " · " + esc(cityLabel(p.city)) : "") + "</small></button>";
+      }
       const date = new Date(s.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
       const nom = esc(s.placeName || (s.text && !s.photoUrl ? "Petit mot" : "Souvenir")), sous = date + (!souvenirsCurrentCity && cityKeys.length > 1 && s.city ? " · " + esc(cityLabel(s.city)) : "");
       const meteo = s.weatherIcon && s.weatherTemp != null ? '<span class="cn-m">' + esc(s.weatherIcon) + " " + esc(s.weatherTemp) + "°</span>" : "";
@@ -806,11 +900,11 @@
         tab.setAttribute("aria-pressed", on);
       });
 
-      const groups = groupByMonth(items);
+      const groups = groupByMonth(parDossier(items));
       const seule = souvenirsCurrentCity || (cityKeys.length === 1 ? cityKeys[0] : ""); // une seule ville à l'écran
       let html = "";
       Object.keys(groups).forEach(function (monthKey) {
-        html += '<div class="cn-mois"><h3>' + monthKey + "</h3><span>" + plural(groups[monthKey].length, "souvenir") + '</span></div><div class="cn-g">' + groups[monthKey].map(carte).join("") + "</div>";
+        html += '<div class="cn-mois"><h3>' + monthKey + "</h3><span>" + plural(groups[monthKey].reduce(function (n, x) { return n + (x.dossier ? x.photos.length : 1); }, 0), "souvenir") + '</span></div><div class="cn-g">' + groups[monthKey].map(carte).join("") + "</div>";
       });
       html += '<div class="cn-plus">' +
         (items.some(function (s) { return s.lat && s.lng; }) ? '<button type="button" id="souvenirs-map-btn">🗺️ Voir sur la carte</button>' : "") +
@@ -819,6 +913,7 @@
       listEl.innerHTML = html;
       listEl.querySelectorAll(".cn-c").forEach(function (card) {
         card.addEventListener("click", function () {
+          if (card.dataset.dossier) { openDossier(card.dataset.dossier, items); return; }
           const s = items.find(function (x) { return x.id === card.dataset.id; });
           if (s) openSouvenirDetail(s);
         });

@@ -348,6 +348,21 @@ body.nv:not(#_#_#_) .cn-p{position:relative;display:block;width:100%;aspect-rati
 body.nv:not(#_#_#_) .cn-m{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.92);color:#0B0D24!important;font:600 12px/1.4 var(--txt)}
 body.nv:not(#_#_#_) .cn-c b{display:block;max-width:100%;margin:10px 3px 0;font:700 15px/1.25 var(--txt);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 body.nv:not(#_#_#_) .cn-c small{display:block;margin:3px 3px 0;font:500 13px/1.3 var(--txt);color:var(--muted)}
+/* dossier d'un événement : deux feuilles dépassent sous la carte ; ouvert, toutes ses photos en grille */
+body.nv:not(#_#_#_) .cn-dos{position:relative;margin-bottom:9px;box-shadow:0 5px 0 -1px var(--card),0 5px 0 0 var(--line),0 10px 0 -3px var(--card),0 10px 0 -2px var(--line)}
+body.nv:not(#_#_#_) #souvenir-dossier{padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px));background:var(--bg)!important;color:var(--ink)}
+body.nv:not(#_#_#_) .cd-retour{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 15px var(--txt);cursor:pointer}
+body.nv:not(#_#_#_) #souvenir-dossier h2{margin:4px 0 6px;font:800 28px/1.1 var(--disp)!important;color:var(--ink);overflow-wrap:anywhere}body.nv:not(#_#_#_) #souvenir-dossier p{margin:0 0 16px;font:500 15px/1.4 var(--txt);color:var(--muted)}
+.cd-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cd-g button{padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--soft);cursor:pointer}.cd-g img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:700px){body.nv:not(#_#_#_) #souvenir-dossier{padding-inline:max(24px,calc(50% - 430px))}.cd-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* donner un nom à une photo (souvenirs.js) */
+#souvenir-nom{position:fixed;inset:0;z-index:10002;display:grid;place-items:center;padding:20px;overflow-y:auto;background:rgba(0,0,0,.6)}
+#souvenir-nom form{position:relative;box-sizing:border-box;width:100%;max-width:400px;padding:22px 20px;border-radius:22px;background:var(--card);color:var(--ink);font:500 15px/1.4 var(--txt)}#souvenir-nom h3{margin:0 44px 14px 0;font:800 22px/1.15 var(--disp);color:var(--ink)}
+#souvenir-nom .sn-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+#souvenir-nom input[type=text]{box-sizing:border-box;width:100%;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 16px var(--txt)}
+#souvenir-nom label{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:14px;font-weight:600}#souvenir-nom label input{flex:none;width:24px;height:24px;accent-color:#E8604C}
+.sn-v{display:flex;gap:6px;margin-top:8px}.sn-v img{width:56px;height:56px;border-radius:10px;object-fit:cover}#souvenir-nom p{margin:14px 0;font-size:13.5px;color:var(--muted)}
+#souvenir-nom .sn-ok{width:100%;min-height:52px;border:0;border-radius:16px;background:var(--grad);color:#0B0D24;font:700 16px var(--txt);cursor:pointer}#souvenir-nom .sn-ok[disabled]{opacity:.6}
 body.nv:not(#_#_#_) .cn-c.mot{background:var(--soft);border-color:var(--softl)}
 body.nv:not(#_#_#_) .cn-c q{flex:1;quotes:none;margin:8px 6px 4px;font:700 17px/1.32 var(--disp);letter-spacing:-.015em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;overflow-wrap:anywhere}
 body.nv:not(#_#_#_) .cn-sq{aspect-ratio:4/5;border-radius:14px;background:color-mix(in srgb,var(--ink) 7%,transparent);animation:cnSq 1.1s ease-in-out infinite alternate}@keyframes cnSq{to{opacity:.45}}
