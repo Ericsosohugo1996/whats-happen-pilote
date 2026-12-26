@@ -15,12 +15,16 @@ const PAS_UNE_SORTIE = new RegExp([
   "\\bpermanences? (d |de |du |sur |numerique|juridique|ecrivain|ecoute|mercredi|france)", "^permanences?$", "\\baide aux devoirs\\b", "\\bsoutien scolaire\\b", "\\becrivains? publics?$",
   "\\bassemblee generale\\b", "\\bconseil municipal\\b", "\\breunion publique\\b", "\\bprofil de competences\\b", "\\bimage pro\\b", "\\bdepistage\\b",
   "\\bappel a (candidatures?|projets?|benevoles?)\\b", "^conference en ligne\\b", "\\bwebinaires?\\b", "\\ben visio(conference)?\\b", "\\bexposition virtuelle\\b",
-  "\\bouverture des inscriptions\\b", "^inscriptions? au\\b", "^tests? (fma|expo|exposition|event|evenement)", "\\bservices en ligne\\b", "\\bdemarches en ligne\\b", "\\bannonce en ligne\\b", "\\badministratif en ligne\\b", "\\binterruption du service\\b",
+  "\\bouverture des inscriptions\\b", "^inscriptions? au\\b", "^tests? (fma|vit|expo|exposition|event|evenement)", "\\bservices en ligne\\b", "\\bdemarches en ligne\\b", "\\bannonce en ligne\\b", "\\badministratif en ligne\\b", "\\binterruption du service\\b",
   // relevé du 26/12/2026 : ce que l'organisateur réserve aux classes, ou qui relève d'une démarche
   "\\b(visites?|ateliers?|seances?|representations?) scolaires?\\b", "\\bpour les scolaires\\b", "\\bcollectes? de sang\\b", "\\bmercredi du maire\\b", "^permanan?ces? (litiges|acces|le 4 infos|mutuale|secours)", "\\bpermanence mediatheque\\b", "^permanance ",
   "^accueil (ecoute|informations)\\b", "\\baide (numerique|informatique)\\b", "^groupes? de soutien\\b", "^reunions? (generale|preparatoire|de lancement|futurs peres)\\b", "\\bbudget participatif\\b", "^inscriptions? pour (le|la|un) voyage\\b", "^visio ",
   "^appel a (films?|participation|lecteurs?|collecte)\\b", "\\bs informer sur les modes d accueil\\b", "^formations? (aux premiers secours|secourisme)\\b", "^(fermeture de|collecte de sapins)\\b", "\\bpoints paris emploi\\b", "^forum (de l )?emploi\\b",
 ].join("|"));
+// relevé du 26/12/2026 : articles, guides et calendriers, affichés chaque jour comme s'il y avait une sortie ce jour-là ; centres de loisirs
+const ARTICLE = /^que faire a \w+ quand on (aime|est)\b|^ou faire du (foot|football|sport)\b|\ble calendrier (complet|des matchs|20\d\d)\b|\ble calendrier \d{4} \d{4} des matchs\b|^calendrier (des messes|vacances)\b|\btout le programme$|^toutes les expositions\b|^ces creches\b|\ble programme des activites du week end$|^guide des festivals\b/;
+// une salle, pas une sortie : « du 15/06/2020 au 15/06/2030 » (même jour, neuf ans ou plus). Attrape aussi une année de fin mal tapée (2202).
+const unLieu = (e) => { const a = String(e.dateDebut || ""), b = String(e.dateFin || e.dateEnd || ""); return e.category !== "Marché" && a.length === 10 && b.length === 10 && a.slice(5) === b.slice(5) && b.slice(0, 4) - a.slice(0, 4) >= 9; };
 const ANNULE = /^\s*[[(*!-]*\s*annul[ée]e?s?\s*[\])*!:–-]|[[(–-]\s*annul[ée]e?s?\s*[\])!]*\s*$/i;   // « [ANNULÉ] … », « … - annulé » : l'organisateur le dit lui-même
 const OPTION = /^(parking|navettes?|abonnements?)\b(?! \w+ parking)|\bpass saison\b/;
 const PACKAGE = /^(packages?|pack)( vip| meet ?greet| meet greet)?\b\s*/;
@@ -49,6 +53,7 @@ function fiabiliser(items, o) {
   items = items.filter((e) => {
     const t = T.get(e);
     if (PAS_UNE_SORTIE.test(t) || /[([]\s*(séances?\s+|seances?\s+)?scolaires?\s*[)\]]/i.test(e.title) || ANNULE.test(e.title)) { n.pasSortie++; return false; }
+    if (ARTICLE.test(t) || unLieu(e)) { n.articles = (n.articles || 0) + 1; return false; }
     if (OPTION.test(t)) { n.options++; return false; }
     if (PACKAGE.test(t)) {
       const base = t.replace(PACKAGE, "").trim();

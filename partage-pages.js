@@ -49,9 +49,11 @@ function quand(e) {
 }
 function lieu(p) { const a = String(p || "").split(",").map((s) => s.replace(/\b\d{5}\b/, "").trim()).filter((s) => s && s !== "France"), z = a[a.length - 1]; return a.length < 2 || a[0].includes(z) ? a[0] || "" : a[0] + ", " + z; }
 
+// l'iPhone montre une icône carrée (108 px au moins, note TN3156 d'Apple) dans la fenêtre de partage ; sans elle : une boussole grise
+const ICONES = "<link rel=\"icon\" href=\"/logo.svg\"><link rel=\"apple-touch-icon\" href=\"/logo-192.png\">\n";
 function page(o) {
   return "<!doctype html>\n<html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" +
-    "<title>" + esc(o.titre) + " | Whazup</title>\n<meta name=\"robots\" content=\"noindex\">\n<meta name=\"description\" content=\"" + esc(o.desc) + "\">\n" +
+    "<title>" + esc(o.titre) + " | Whazup</title>\n" + ICONES + "<meta name=\"robots\" content=\"noindex\">\n<meta name=\"description\" content=\"" + esc(o.desc) + "\">\n" +
     "<meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"Whazup\"><meta property=\"og:locale\" content=\"fr_FR\">\n" +
     "<meta property=\"og:url\" content=\"" + esc(o.url) + "\">\n<meta property=\"og:title\" content=\"" + esc(o.titre) + "\">\n<meta property=\"og:description\" content=\"" + esc(o.desc) + "\">\n" +
     "<meta property=\"og:image\" content=\"" + esc(o.img) + "\">" + (/wsrv\.nl|\/partage\//.test(o.img) ? "<meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\">" : "") + "\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n" +
