@@ -227,12 +227,13 @@
       if (!x) return G.mode === "now" ? plusTard(true) : n ? done() : rien();
       G.x = x; var tot = MAX;
       if (!G.ami && n + 1 + G.list.length + G.ratees.length < MAX) tot = Math.min(MAX, n + 1 + G.list.length + G.ratees.length + (G.mode === "later" ? 0 : api().list(G.ids.concat(x.ev.id), "later").length));
+      if (n && G.bascule) $("#titre").textContent = "Et pour plus tard ?";
       if (!n && !G.ami) $("#titre").textContent = G.bascule ? "Rien tout de suite, mais plus tard…" : x.ev.date === D(0) ? (mins(x.ev.time) >= 17 * 60 ? "J’ai trouvé ta soirée" : "J’ai trouvé ta sortie") : "J’ai trouvé ta prochaine sortie";
       if (G.ami) $("#compte").textContent = "Une surprise de la part d’un ami";
       else { var h = ""; for (var i = 0; i < tot; i++) h += '<i class="' + (i < n ? "vu" : "") + '"></i>'; $("#compte").innerHTML = h + "<span>" + (tot - n > 1 ? (n ? "Encore " : "") + (tot - n) + " surprises aujourd’hui" : "Ta dernière surprise du jour") + "</span>"; }
       $("#indices").innerHTML = clues(x).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
       $("#consigne").textContent = "Touche pour ouvrir"; $("#lettre").style.backgroundImage = x.src ? "url(" + JSON.stringify(x.src) + ")" : "";
-      var note = G.bascule ? ["Aucune sortie sûre dans les deux heures à moins de 10 km."] : [];
+      var note = G.bascule ? ["Aucune " + (n ? "autre " : "") + "sortie sûre dans les deux heures à moins de 10 km."] : [];
       if (!G.ami && !moi() && nomVille()) note.push((G.loin ? "Tu es loin de " + nomVille() + " : les distances partent du centre." : "Sans ta position, les distances sont approximatives, depuis le centre de " + nomVille() + "."));
       $("#note").textContent = note.join(" ");
       if (G.busy) unseal();
@@ -244,7 +245,7 @@
   function maintenant(auto) { G.bascule = false; choisir("now"); if (G.list.length) envelope(); else if (auto) plusTard(true); else rien(); }
   // auto : rien n'est faisable tout de suite, l'enveloppe le dit et propose la suite. Un moment sans aucune sortie n'est pas proposé.
   function plusTard(auto, jour) {
-    if (G.ids.length >= MAX) return done(); G.bascule = !!auto && !G.ids.length;
+    if (G.ids.length >= MAX) return done(); G.bascule = !!auto;
     if (!G.jours.length) G.jours = Object.keys(JOURS).filter(function (j) { var h = new Date().getHours(); return !(j === "tonight" && (h >= 22 || h < 5)) && api().list(G.ids, j).length; });
     choisir(jour || "later"); if (G.list.length) envelope(); else if (G.ids.length) done(); else rien();
   }
@@ -314,20 +315,8 @@
     }
     setTimeout(function () { if (me === run) box.innerHTML = ""; }, 2700);
   }
-  // ---------- 3. « J'y vais » : la suite de la soirée, s'il y en a une tout près ; sinon, la fiche ----------
-  function go() {
-    var x = G.x, st = []; api().track("surprise_go");
-    if (G.ami) return detail(x.ev.id);
-    try { st = api().stops(x); } catch (e) {}
-    var n = new Date(); st = st.filter(function (s) { return !(s.meal && x.ev.date === D(0) && mins(s.ev.time) < n.getHours() * 60 + n.getMinutes()); });   // un repas dont l'heure est passée
-    if (st.length < 2) return detail(x.ev.id);
-    run++; only("page"); var soir = mins(x.ev.time) >= 17 * 60;
-    page(soir ? "Ta soirée est prête" : "Ta journée est prête", "Touche une étape pour voir tous les détails.", st.map(function (s, i) {
-      var h = s.drink ? "Pour finir, un verre" : (s.meal ? "Pour manger, dès " : "") + hh(s.ev.time), sub = String(s.ev.place || "").split(",")[0];
-      if (s.drink || s.meal) sub += (sub ? " · " : "") + "vérifie les horaires";
-      return row(s.ev, h + (i ? " · à environ " + s.walk + " min à pied" : ""), sub, s.ev.id === x.ev.id ? x.src : "");
-    }).join(""), '<button type="button" class="go" data-a="envoi">L’envoyer fermée à un ami</button><button type="button" class="lien" data-a="retour">Revenir à ma surprise</button>');
-  }
+  // ---------- 3. « J'y vais » : la fiche complète (« Un programme » reste dans « Autres idées ») ----------
+  function go() { api().track("surprise_go"); detail(G.x.ev.id); }
   function row(ev, h, sub, src) { return '<button type="button" class="' + (src ? "" : "nu") + '" data-a="fiche" data-id="' + esc(ev.id) + '">' + (src ? '<img src="' + esc(src) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(h) + "</small><b>" + esc(ev.title) + "</b><small>" + esc(sub) + "</small></span></button>"; }
   function page(t, p, list, bas) { $("#page").innerHTML = '<div class="t"><h1>' + t + "</h1><p>" + p + '</p></div><div class="l">' + list + '</div><div class="bas">' + bas + "</div>"; $("#page").scrollTop = 0; }
   // ---------- 4. toutes les enveloppes sont ouvertes ----------
