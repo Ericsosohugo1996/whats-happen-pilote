@@ -70,6 +70,7 @@ test("titre : le nom du lieu répété à la fin est retiré, et rien d'autre", 
   const t = (title, place) => titre({ title, place });
   assert.strictEqual(t("Le Bourgeois Gentilhomme - Comédie Tour Eiffel, Paris", "Comédie Tour Eiffel, 14 rue Desaix, 75015, Paris"), "Le Bourgeois Gentilhomme");
   assert.strictEqual(t("Melha Bedia | Comédie des Volcans", "Comédie des Volcans 15 boulevard Louis-Chartoire, Clermont-Ferrand"), "Melha Bedia");
+  assert.strictEqual(t("Monsieur Fernandez - Dans L'Avis Des Autres - Théâtre Le Boui-Boui de Lyon", "Le Boui-Boui, 7 Rue Mourguet, 69005, Lyon"), "Monsieur Fernandez - Dans L'Avis Des Autres");
   for (const [x, y] of [["Noël au château de Chambord", "Château de Chambord, Chambord"], ["Marché - Place du Marché", "Place du Marché, Roanne"], ["Exposition - Les presque riens", "Galerie PJ, Metz"], ["Concert", ""]]) assert.strictEqual(t(x, y), x);
 });
 
