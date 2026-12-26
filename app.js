@@ -9886,6 +9886,7 @@ document.addEventListener("DOMContentLoaded", () => {
           '<div style="font-weight:700; font-size:14px;">' + (bar ? (resto ? "🍸 " : "🏛️ ") : "") + h(ev.title) + "</div>" +
           '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? (resto ? "Inscription d'un bar · " : "Inscription d'un lieu · ") + h(ev.place) : h(ev.category) + " · " + h(ev.city) + " · " + h(ev.date) + " " + h(ev.time || "")) + "</div>" +
           '<div style="font-size:13px; margin-bottom:8px; white-space:pre-line;">' + h(ev.description) + "</div>" +
+          (ev.whazupeur ? '<div style="font-size:12.5px; line-height:1.5; margin-bottom:8px; padding:8px 10px; border-radius:10px; background:#FFF0ED; color:#14213D;"><b>Whazupeur : ' + h(ev.whazupeur.pseudo) + "</b><br>" + h(ev.place) + " (" + h(ev.whazupeur.dep) + ")" + (ev.whazupeur.adresseTrouvee ? "" : "<br>⚠️ Adresse non trouvée : placée au centre de la commune") + "<br>Prix : " + h(ev.price === "Voir sur place" ? "non connu" : ev.price) + " · Heure : " + h(ev.time || "non connue") + "<br>" + (ev.photo ? (ev.whazupeur.maPhoto ? "Photo : prise par la personne, dit-elle" : "Photo : avec l’accord de l’auteur, dit-elle") : "Sans photo") + "</div>" : "") +
           '<div style="font-size:11px; color:#999; margin-bottom:8px;">Par : ' + h(ev.authorEmail || "utilisateur anonyme") + "</div>" +
           '<div style="display:flex; gap:8px;">' +
           '<button type="button" class="btn-primary" data-approve="' + h(doc.id) + '" style="flex:1; padding:8px;">✅ Valider</button>' +
