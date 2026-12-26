@@ -28,3 +28,14 @@ vm.runInContext(src.slice(c1, c2) + "\nthis.h = photoDuHaut; function cityLabel(
 const h = (v) => { const r = ctx.h([{ id: "a" }, { id: "b", photoUrl: "B", placeName: "Bal" }, { id: "c", photoUrl: "C" }], v); return r && r.photoUrl + (r.choisie ? "*" : ""); };
 t("photo du haut : la dernière par défaut, la choisie sinon, la dernière si la choisie a été supprimée", () => assert.deepStrictEqual([h(null), h({ souvenir: "c", url: "" }), h({ souvenir: "", url: "T" }), h({ souvenir: "zz", url: "" })], ["B", "C*", "T*", "B"]));
 t("aucune photo : rien", () => assert.strictEqual(ctx.h([], null), null));
+// ---- la ville des dossiers ----
+const v1 = src.indexOf("  function sansAccent("), v2 = src.indexOf("  function plural(");
+assert.ok(v1 > 0 && v2 > v1, "ville introuvable");
+const cv = { CITIES: { paris: { name: "Paris" }, st: { name: "Saint-Tropez" } } }; vm.createContext(cv);
+vm.runInContext(src.slice(a, b) + src.slice(v1, v2) + "\nthis.f = { cleVille, villeDe, groupeVille, avecVille };", cv);
+t("ville du site reconnue sans accent ni majuscule, autre commune gardée telle quelle", () => assert.deepStrictEqual([cv.f.cleVille("saint tropez"), cv.f.cleVille("Gambais"), cv.f.cleVille(""), cv.f.villeDe({ ville: "Gambais" }), cv.f.villeDe({ city: "paris" }), cv.f.villeDe({ city: "autre" })], ["st", null, null, "Gambais", "Paris", ""]));
+t("photo ajoutée plus tard : ville de son dossier, sans toucher aux autres", () => {
+  const l = cv.f.avecVille([s("a", "soiree-x-1"), Object.assign(s("b", "soiree-x-2"), { ville: "Gambais" }), s("c", "soiree-y-1"), s("d")]);
+  assert.deepStrictEqual(l.map(cv.f.villeDe), ["Gambais", "Gambais", "", ""]);
+  assert.deepStrictEqual(l.map(cv.f.groupeVille), ["v:Gambais", "v:Gambais", "autre", "autre"]);
+});
