@@ -8,17 +8,35 @@
 const fs = require("fs"), path = require("path");
 const VERSION = "0.28.2";
 
+// Sorties saisies à la main (SEED_EVENTS de app.js) déjà passées : 280 sur 311 le 26/12/2026, un quart du plus gros fichier de l'accueil.
+// Rien n'est perdu ni modifié dans app.js : elles partent dans min/app-passe.js, chargé après l'affichage (plus-tard.js), pour les favoris et les anciens liens.
+// Tri fait chaque lundi seulement : sinon le téléphone retéléchargerait app.js après chaque sortie passée.
+const PASSE = "app-passe.js", DEBUT = "const SEED_EVENTS = [";
+function lundi(t) { const d = new Date(t); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); }
+function trier(code, jour) {
+  const a = code.indexOf(DEBUT), b = code.indexOf("\n];", a); if (a < 0 || b < 0) return { code, passe: [] };
+  const passe = [], garde = code.slice(a + DEBUT.length, b).split(/\n(?=  \{\n)/).filter((x) => {
+    const d = /^ {4}date: "(\d{4}-\d\d-\d\d)",?$/m.exec(x); if (!/^  \{\n/.test(x) || !d || d[1] >= jour || /^ {4}date(Fin|End|Debut):/m.test(x)) return true;
+    const fin = x.lastIndexOf("\n  }"); if (fin < 0) return true;
+    passe.push(x.slice(0, fin + 4)); return false;
+  });
+  const villes = [...new Set(passe.map((x) => (/^ {4}city: "([\w-]+)"/m.exec(x) || [])[1]).filter(Boolean))].sort();   // la liste des villes, elle, reste entière dès le départ (curatedCityKeys)
+  return { code: code.slice(0, a + DEBUT.length) + garde.join("\n") + "\n];\nwindow.__wzVillesPasse = " + JSON.stringify(villes.join(" ")) + ".split(\" \");" + code.slice(b + 3), passe };
+}
+
 // les fichiers demandés sous min/ par l'accueil
 function liste(racine) {
   const l = new Set();
-  for (const page of ["index.html", "event-links.js"]) for (const m of fs.readFileSync(path.join(racine, page), "utf8").matchAll(/["']min\/((?:nouveau\/)?[\w-]+\.js)["']/g)) l.add(m[1]);
-  return [...l].sort();
+  for (const page of ["index.html", "event-links.js", "plus-tard.js"]) for (const m of fs.readFileSync(path.join(racine, page), "utf8").matchAll(/["']min\/((?:nouveau\/)?[\w-]+\.js)["']/g)) l.add(m[1]);
+  l.delete(PASSE); return [...l].sort();   // app-passe.js n'a pas d'original : il est tiré de app.js
 }
 function alleger(code, esbuild) { return esbuild.transformSync(code, { minify: true, charset: "utf8", legalComments: "none", target: "es2020" }).code; }
 
-function fabriquer(racine, esbuild) {
+function fabriquer(racine, esbuild, maintenant) {
   const l = liste(racine), min = path.join(racine, "min"); let change = 0;
-  const neufs = l.map((f) => [f, alleger(fs.readFileSync(path.join(racine, f), "utf8"), esbuild)]);   // tout d'abord : une erreur n'écrit rien
+  const t = trier(fs.readFileSync(path.join(racine, "app.js"), "utf8"), lundi(maintenant || Date.now()));
+  const neufs = l.map((f) => [f, alleger(f === "app.js" ? t.code : fs.readFileSync(path.join(racine, f), "utf8"), esbuild)]);   // tout d'abord : une erreur n'écrit rien
+  l.push(PASSE); neufs.push([PASSE, alleger("SEED_EVENTS.push(\n" + t.passe.join(",\n") + "\n);", esbuild)]);
   for (const [f, code] of neufs) {
     const s = path.join(min, f); fs.mkdirSync(path.dirname(s), { recursive: true });
     if (!fs.existsSync(s) || fs.readFileSync(s, "utf8") !== code) { fs.writeFileSync(s, code); change++; }
@@ -30,4 +48,4 @@ if (require.main === module) {
   const r = fabriquer(path.resolve(process.argv[2] || __dirname), require("esbuild"));
   console.log("min/ : " + r.fichiers + " fichiers, " + r.change + " mis à jour");
 }
-module.exports = { fabriquer, liste, VERSION };
+module.exports = { fabriquer, liste, trier, lundi, VERSION };
