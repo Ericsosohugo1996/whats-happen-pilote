@@ -104,6 +104,34 @@ test("heures d'OpenStreetMap : lues exactement, ou pas du tout", () => {
   for (const t of ["May-Sep Mo-Su 17:00-23:00", "Mo-Su 17:00-sunset", "sur réservation", ""]) assert.strictEqual(h(t, 2), null, t);
 });
 
+// ---- « Un programme » ----
+function prog(heure) {
+  const [h, m] = heure.split(":").map(Number);
+  class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 26, h, m); } }
+  const ctx = vm.createContext({ window: { __wzIsoDay: jour }, Date: D, haversineKm: (a, b, c, d) => Math.hypot(a - c, b - d) });
+  vm.runInContext(code + "\n" + morceau("  var PLAN_MAX_STOPS", "\n") + morceau("  function durOf(ev)", "\n") + morceau("  function creneau(ev, jour)", "  function programmes(") + "\nthis.t = function (l, n, d) { return enchaine(l.map(function (e) { return { ev: e, score: 0, k: creneau(e, e.date) }; }).filter(function (x) { return x.k; }), n, d).map(function (st) { return st.map(function (x) { return x.c.ev.id + '@' + x.deb; }); }); }; this.c = creneau;", ctx);
+  return ctx;
+}
+const pg = (id, o) => ev(Object.assign({ id, title: id, lat: 0, lng: 0 }, o)), dit = (x) => JSON.parse(JSON.stringify(x));
+const musee = pg("expo", { title: "Exposition Matisse", category: "Expo", time: "10:00", horaires: { debut: "10:00", fin: "18:00" }, lng: 0.2 });
+test("programme : une expo ouverte puis un spectacle, dans l'ordre et avec le temps de marcher", () => {
+  const l = [musee, pg("piece", { category: "Spectacles", time: "16:00", distance: 1 })];
+  assert.deepStrictEqual(dit(prog("14:30").t(l, 870, 300)), [["expo@" + (870 + 10), "piece@960"]]);
+  assert.deepStrictEqual(dit(prog("14:30").t(l, 870, 180)), []);   // 3 heures : la pièce finirait trop tard
+});
+test("programme : rien de commencé, rien sans heure de fermeture, rien de trop loin l'un de l'autre", () => {
+  const p = prog("14:30"), s = pg("piece", { category: "Spectacles", time: "16:00" });
+  assert.deepStrictEqual(dit(p.t([pg("tot", { time: "14:00" }), s], 870, 600)), []);
+  assert.deepStrictEqual(dit(p.t([Object.assign({}, musee, { horaires: null }), s], 870, 600)), []);
+  assert.deepStrictEqual(dit(p.t([Object.assign({}, musee, { lng: 2.5 }), s], 870, 600)), []);
+  assert.strictEqual(p.c(pg("x", { time: "10:00", horaires: { debut: "10:00", fin: "18:00" } }), JOUR), null);   // une séance de huit heures : on ne sait pas quand elle commence
+});
+test("programme : une expo qui ferme trop tôt ou un jour de fermeture ne compte pas", () => {
+  const s = pg("concert", { time: "15:00", category: "Musique" }), p = prog("14:30");
+  assert.deepStrictEqual(dit(p.t([s, Object.assign({}, musee, { horaires: { debut: "10:00", fin: "17:30" } })], 870, 600)), []);
+  assert.strictEqual(p.c(Object.assign({}, musee, { jours: [1, 2] }), JOUR), null);
+});
+
 let ko = 0;
 for (const [n, f] of tests) { try { f(); console.log("ok  " + n); } catch (e) { ko++; console.log("KO  " + n + "\n    " + e.message); } }
 console.log(ko ? ko + " échec(s) sur " + tests.length : tests.length + " tests réussis");
