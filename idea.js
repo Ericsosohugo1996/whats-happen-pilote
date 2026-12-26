@@ -186,14 +186,15 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   var SEANCE_DEBUT_RE = /^(les? |la |nos |une? |l )?(petites? |grandes? |mini |cine )?(visites?|balades?|promenades?|ateliers?|spectacles?|concerts?|conferences?|rencontres?|projections?|cine|lectures?|enquetes?|jeux? d enquete|escape|nuits? de la lecture|vernissages?|sieste|performances?|table ronde|debat)\b/;
   var SEANCE_RE = /\b(visites? (guidees?|commentees?|flash|insolites?|gourmandes?|express|theatralisees?|contees?|ateliers?|sensorielles?|en famille|privees?|nocturnes?|en lsf)|conferences?|ateliers?|vernissages?|concert|projection|rencontre avec|lecture (performee|musicale)|escape game)\b/;
   function ouverte(ev) {
+    if (ev.duSoir) return true;   // un bar choisi par barDuSoir : ses heures sont connues
     if (ev.category === "Marché" || ev.category === "Brocante") return !SEANCE_DEBUT_RE.test(normT(ev.title));
     if (ev.category !== "Expo") return false;
     var t = normT(ev.title);
     if (/\bvisites? (libres?|en autonomie|autonomes?)\b/.test(t)) return true;
     return !SEANCE_DEBUT_RE.test(t) && !SEANCE_RE.test(t) && (/^expo/.test(t) || !/\bvisites?\b/.test(t));
   }
-  // temps pour y aller, estimé d'après la distance à vol d'oiseau : à pied, ou au-delà d'environ 1 km en transport ou en voiture (10 min + 3 min par km)
-  function trajet(km) { return Math.min(walkMin(km), Math.round(10 + km * 3)); }
+  // temps pour y aller, estimé d'après la distance à vol d'oiseau : à pied, ou au-delà d'environ 1 km à vélo, en transport ou en voiture (10 min + 3 min par km, et jamais moins que le vélo : 4,8 min par km)
+  function trajet(km) { return Math.min(walkMin(km), Math.round(Math.max(10 + km * 3, km * 4.8))); }
   // Où en est une sortie d'aujourd'hui ? Quatre cas, jamais confondus :
   // « ouvert » (expo, marché dont on connaît la fermeture), « bientot » (l'heure de début est devant nous), « commence » (l'heure de début est passée), « inconnu ».
   function etat(ev) {
@@ -1193,6 +1194,66 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     return d ? Object.assign({}, ev, { date: d }) : ev;
   }
   var A_VERIFIER_RE = /jour (exact )?à (vérifier|confirmer)/i;   // marché dont le jour n'est pas sûr
+  // Le soir, quand il y a moins de trois sorties faisables tout de suite : un bar de caractère à moins de 2 km, dont les heures sont écrites dans OpenStreetMap
+  // (data/bars-plus/<ville>.json, déjà utilisé par surprise-me.js). Un seul par jour, toujours après les vraies sorties.
+  var barsVille = {}, barsSoir = {}, JOUR_OSM = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  var BAR_CHAINE_RE = /v and b|levrette|o'?sullivan|au bureau|caf[ée] leffe|delirium|hippopotamus|columbus|ninkasi|frog and rosbif|pmu|tabac|laser|bowling|h[ôo]tel|cin[ée]ma|casino|golf|camping|restaurant|pizz|kebab/i;
+  // jours fériés, veilles de fête et 26 décembre : les heures habituelles ne valent plus, on ne propose rien
+  function jourSpecial(iso) {
+    if (/-(01-01|05-01|05-08|07-14|08-15|11-01|11-11|12-24|12-25|12-26|12-31)$/.test(iso)) return true;
+    var y = +iso.slice(0, 4), a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;   // date de Pâques
+    var ecart = Math.round((Date.parse(iso + "T00:00:00Z") - Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1)) / 864e5);
+    return ecart === 1 || ecart === 39 || ecart === 50;
+  }
+  // les heures d'un jour (0 = dimanche), lues dans le texte d'OpenStreetMap : [[ouverture, fermeture], …] en minutes. Au moindre mot inconnu : null, donc « horaires inconnus ».
+  function heuresOsm(txt, jour) {
+    var res = null, ok = true, J = "(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)", H = "\\d{1,2}:\\d\\d-\\d{1,2}:\\d\\d";
+    var re = new RegExp("^\\s*,?\\s*(?:(" + J + "(?:-" + J + ")?(?:\\s*,\\s*" + J + "(?:-" + J + ")?)*)\\s*:?\\s+)?(off|closed|" + H + "(?:\\s*,\\s*" + H + ")*)");
+    if (/^\s*24\/7\s*$/.test(txt || "")) return [[0, 1440]];
+    String(txt || "").split(";").forEach(function (regle) {
+      var suite = false; if (!regle.trim()) return;
+      while (regle.trim()) {
+        var m = re.exec(regle); if (!m) { ok = false; return; }
+        regle = regle.slice(m[0].length);
+        var vise = !m[1] || m[1].split(",").some(function (p) { var b = p.trim().split("-"), d = JOUR_OSM.indexOf(b[0]), f = JOUR_OSM.indexOf(b[1] || b[0]); return d >= 0 && f >= 0 && (d <= f ? jour >= d && jour <= f : jour >= d || jour <= f); });
+        if (vise) {
+          if (!suite || !res) res = [];
+          if (/^\d/.test(m[2])) m[2].split(",").forEach(function (p) { var t = p.trim().split("-").map(mins), d = t[0], f = t[1]; if (d == null || f == null) { ok = false; return; } res.push([d, f <= d ? f + 1440 : f]); });
+        }
+        suite = true;
+      }
+    });
+    return ok ? res : null;
+  }
+  function barsLoad() {
+    var k = state.city, h = new Date().getHours(); if (h < 17 || !k || barsVille[k]) return Promise.resolve();
+    return fetch("data/bars-plus/" + encodeURIComponent(k) + ".json").then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { barsVille[k] = Array.isArray(l) ? l : []; }).catch(function () {});
+  }
+  function barDuSoir(skip) {
+    var n = nowMin(), t = today(), ref = referencePoint(), jour = new Date(t + "T12:00:00").getDay();
+    if (n < 1020 || n > 1410 || !ref || jourSpecial(t) || skip.some(function (id) { return barsSoir[id] || /^osm-/.test(id); })) return null;
+    var l = (barsVille[state.city] || []).map(function (b) {
+      if (!b || !b.title || !b.lat || !b.lng || BAR_CHAINE_RE.test(b.title)) return null;
+      var tags = (b.tags || []).filter(function (x) { return /^(Cocktails|Vins|Musique live|Jeux|Karaoké|Spiritueux)$/.test(x); });
+      if (b.kind === "Biergarten" || b.kind === "Bar" && !tags.length) return null;   // rien ne le distingue
+      var km = haversineKm(ref.lat, ref.lng, b.lat, b.lng), la = n + trajet(km); if (km > 2) return null;
+      var o = (heuresOsm(b.hours, jour) || []).filter(function (p) { return p[0] <= n && p[1] >= la + 60; })[0]; if (!o) return null;
+      return { b: b, km: km, o: o, tags: tags, score: km * 60 - tags.length * 25 - (b.photo ? 30 : 0) - Math.min(b.score || 0, 60) / 3 };
+    }).filter(Boolean).sort(function (a, b) { return a.score - b.score; })[0];
+    if (!l) return null;
+    function hm(m) { m = m % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+    var b = l.b, ville = (CITIES[state.city] || {}).name || "", ev = findEv(b.id), c = {}, k;
+    if (!ev) {
+      ev = { id: b.id, isPlace: true, scene: "village", city: state.city, category: "Bar", title: b.title, date: null, time: "", place: b.address ? b.address + ", " + ville : ville, lat: b.lat, lng: b.lng, price: "Voir sur place", thumb: "", source: "openstreetmap",
+        description: [b.kind].concat(l.tags).join(" · "), photo: b.photo || "", photoCredit: b.photo ? b.photoCredit || "Wikimedia Commons" : "" };
+      if (Array.isArray(state.dataTourismePlaces)) state.dataTourismePlaces.push(ev);   // pour que sa fiche s'ouvre
+    }
+    for (k in ev) c[k] = ev[k];
+    c.isPlace = false; c.duSoir = true; c.date = t; c.time = hm(l.o[0]); c.horaires = { debut: hm(l.o[0]), fin: hm(l.o[1]) }; c.distance = l.km; c.atouts = [b.kind].concat(l.tags).filter(function (x, i, a) { return x !== "Bar" && a.indexOf(x) === i; }).slice(0, 2).join(", ");
+    barsSoir[b.id] = c;
+    return { ev: c, label: "", when: "now", sansPhoto: !vraiePhoto(c), score: 1e6 };
+  }
   function envList(skip, mode) {
     restosLoad(); wxPrefetch();
     var h = new Date().getHours(), now = mode === "now", order = now ? ["env"] : mode && mode !== "later" ? [mode] : (h >= 22 || h < 5) ? ["tomorrow", "weekend"] : h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["today", "tomorrow", "weekend"];
@@ -1219,6 +1280,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var res = [], used = {};
     skip.forEach(function (id) { var e = findEv(id); if (e) used[e.category] = 1; });
     while (out.length && res.length < 24) { var i = 0; while (i < out.length && used[out[i].ev.category]) i++; if (i >= out.length || out[i].score > out[0].score + 150) { used = {}; i = 0; } used[out[i].ev.category] = 1; res.push(out.splice(i, 1)[0]); }
+    if (now && res.length + skip.length < 3) { var bar = barDuSoir(skip); if (bar) res.push(bar); }
     return res;
   }
   // ni maintenant ni plus tard : une expo ou un marché en cours dont on ne connaît pas les heures, un lieu à voir, une table à l'heure des repas.
@@ -1243,7 +1305,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   window.__wzSurpriseApi = {
     list: envList, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
-    find: function (id) { var ev = findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
+    barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
     stops: function (x) { S.when = x.when || "now"; S.planSkip = []; surpriseRank(); return planStops(x); },
     open: function (id) { if (barById(id) || isRestoId(id)) { document.body.classList.add("wz-idea-open"); S.fromDinner = false; return screenRoute(id); } openDetail(id); },
     classic: function (mode) {
