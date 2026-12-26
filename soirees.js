@@ -453,6 +453,8 @@
     if (!ok) throw new Error("souvenir non enregistré");
   }
 
+  var keeping = {};   // événements dont les photos sont en train d'être rangées (même si l'album est refermé puis rouvert)
+
   // ---- album ----
   async function albumScreen(id, justCreated) {
     var u = realUser(); if (!u) { listScreen(); return; }
@@ -478,15 +480,17 @@
       catch (e) { console.error("Réponses indisponibles :", e); repsOk = false; }
     }
     await loadReps();
-    var kept = null, keeping = false;   // mes photos déjà rangées dans mes souvenirs ; null = pas pu vérifier
+    var addBtn = null;
+    var kept = null;   // mes photos déjà rangées dans mes souvenirs ; null = pas pu vérifier
     async function checkKept() { try { kept = await loadKept(u.uid, id); } catch (e) { console.error("Souvenirs indisponibles :", e); kept = null; } }
     if (photos.some(function (p) { return p.ownerUid === u.uid; })) await checkKept();
     function toKeep() { return photos.filter(function (p) { return p.ownerUid === u.uid && !(kept && kept[keepKey(id, p._id)]); }); }
     // Range les photos une par une ; en cas de coupure, un nouvel appui reprend là où ça s'est arrêté.
     async function keep(btn) {
-      if (keeping) return; keeping = true; btn.disabled = true;
+      if (keeping[id]) { toast("Tes photos sont déjà en train d'être rangées."); return; }
+      keeping[id] = true; btn.disabled = true;
       var only = btn._photo, ok = 0, ko = 0;
-      if (!kept) await checkKept();
+      await checkKept();   // toujours relu : l'album a pu être ouvert avant un autre rangement
       if (!kept) { toast("Connexion impossible pour le moment. Réessaie dans un instant."); }
       else {
         var todo = toKeep().filter(function (p) { return !only || p._id === only._id; });
@@ -496,12 +500,13 @@
           catch (e) { console.error(e); ko++; }
         }
         if (ko) toast((ok ? ok + " photo" + (ok > 1 ? "s rangées" : " rangée") + ", mais " : "") + ko + " photo" + (ko > 1 ? "s n'ont" : " n'a") + " pas pu être rangée" + (ko > 1 ? "s" : "") + ". Réessaie dans un instant.", 5000);
+        else if (!ok) toast("✓ Tes photos sont déjà dans tes souvenirs");
         else toast(ok > 1 ? "✓ " + ok + " photos rangées dans tes souvenirs" : "✓ Photo rangée dans tes souvenirs");
         // le carnet, derrière l'album, montre aussitôt les nouvelles photos
         if (ok && document.getElementById("souvenirs-screen") && window.__renderSouvenirsScreen) window.__renderSouvenirsScreen();
       }
-      keeping = false;
-      if (document.getElementById("so-add")) redrawKeepScroll();
+      delete keeping[id];
+      if (addBtn && addBtn.isConnected) redrawKeepScroll();   // seulement si cet album est encore à l'écran
     }
     var isOwner = s.ownerUid === u.uid;
 
@@ -577,10 +582,11 @@
         im.loading = "lazy"; im.alt = ""; im.src = p.photoUrl; b.appendChild(im);
         b.onclick = function () { viewer(p); }; grid.appendChild(b);
       });
-      rr.querySelector("#so-add").onclick = function () { rr.querySelector("#so-file").click(); };
+      addBtn = rr.querySelector("#so-add");
+      addBtn.onclick = function () { rr.querySelector("#so-file").click(); };
       rr.querySelector("#so-file").onchange = function (ev) { upload(ev.target.files, rr); };
       var kp = rr.querySelector("#so-keep");
-      if (kp) { kp.disabled = keeping; kp.onclick = function () { keep(kp); }; }
+      if (kp) { kp.onclick = function () { keep(kp); }; }
       var del = rr.querySelector("#so-del");
       if (del) del.onclick = removeAlbum;
       rr.querySelectorAll(".so-rsvp-b button").forEach(function (b) { b.onclick = function () { answer(b.getAttribute("data-st")); }; });
