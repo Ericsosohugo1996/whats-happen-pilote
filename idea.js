@@ -1301,7 +1301,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     return { ev: c, label: "", when: "now", sansPhoto: !vraiePhoto(c), score: 1e6 };
   }
   // ---- goûts : les genres que la personne garde (favoris, « J'y vais », souvenirs) passent un peu devant dans les enveloppes ----
-  // Rien n'est demandé, rien n'est envoyé et rien de plus n'est enregistré : on relit ce qui est déjà sur l'appareil. En dessous de deux signes, on ne conclut rien.
+  // Seulement avec l'accord de la personne (« wz-gouts » = « oui », demandé une fois par nouveau/surprise.js, modifiable dans « Autres idées »). Sans ce oui, les souvenirs ne sont jamais lus ici.
+  // Rien n'est envoyé : on relit ce qui est déjà sur l'appareil. En dessous de deux signes, on ne conclut rien.
   // Le coup de pouce ne fait passer ni une sortie à plus de 2 km devant une proche (« Maintenant »), ni un genre avant les deux autres : trois enveloppes restent trois genres.
   var GENRES = ["Musique", "Soirée", "Spectacles", "Théâtre", "Festival", "Expo", "Sport", "Famille", "Marché", "Brocante"];
   function goutsDe(favoris, suivis, souvenirs) {
@@ -1314,11 +1315,15 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     Object.keys(n).forEach(function (g) { if (n[g] < 2) delete n[g]; });
     return n;
   }
-  function gouts() {
+  function goutsAccord() { try { return localStorage.getItem("wz-gouts") || ""; } catch (e) { return ""; } }   // « oui », « non », « vu » (question vue, sans réponse) ou rien
+  function gouts() { return goutsAccord() === "oui" ? goutsLus(true) : {}; }
+  // les genres dont on peut parler dans la question, d'après les cœurs et les « J'y vais » seulement
+  function goutsPressentis() { var n = goutsLus(false); return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }); }
+  function goutsLus(souvenirs) {
     var f = [], s = [];
     try { if (state.favorites.size) f = allEvents().filter(function (e) { return setHasEvent(state.favorites, e); }); } catch (e) {}
     try { s = JSON.parse(localStorage.getItem("wz-surprise-suivi") || "[]"); if (!Array.isArray(s)) s = []; } catch (e) { s = []; }
-    return goutsDe(f, s, window.__souvenirsList);
+    return goutsDe(f, s, souvenirs ? window.__souvenirsList : []);
   }
   function goutBonus(n) { return n ? Math.min(60 * n, 180) : 0; }
   function envList(skip, mode) {
@@ -1473,7 +1478,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     });
   }
   window.__wzSurpriseApi = {
-    list: envList, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
+    list: envList, gouts: { accord: goutsAccord, pressentis: goutsPressentis }, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
     aPied: walkMin, programmes: programmes, agenda: function (st) { fichierIcs(planIcs(st)); }, restos: restosLoad, barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
     stops: function (x) { S.when = x.when || "now"; S.planSkip = []; surpriseRank(); return planStops(x); },
     open: function (id) { if (barById(id) || isRestoId(id)) { document.body.classList.add("wz-idea-open"); S.fromDinner = false; return screenRoute(id); } openDetail(id); },

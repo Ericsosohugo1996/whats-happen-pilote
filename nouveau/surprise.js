@@ -135,13 +135,14 @@
     if (moi() && ev.distance < 1) return "Tout près : " + far(ev.distance).replace("À ", "à ");
     return "";
   }
+  function accordGouts() { return api() && api().gouts ? api().gouts.accord() : ""; }
   // au moins deux sorties de ce genre gardées par la personne (idea.js, « goûts »)
   var AIME = { "Musique": "la musique", "Soirée": "sortir", "Spectacles": "les spectacles", "Théâtre": "le théâtre", "Festival": "les festivals", "Expo": "les expos", "Sport": "le sport", "Famille": "les sorties en famille", "Marché": "les marchés", "Brocante": "les brocantes" };
   // sur la surprise ouverte, toujours une raison : la plus forte si on la connaît, sinon ce que disent le prix, la distance ou le genre, et le jour
   function raison(x) {
     var w = why(x); if (w) return w;
     var ev = x.ev, j = dayWord(ev), k = j.charAt(0).toLowerCase() + j.slice(1), km = G.ami ? null : ev.distance;
-    if (x.gout && !G.ami && AIME[ev.category]) return "Tu aimes " + AIME[ev.category] + ", et c’est " + k;
+    if (x.gout && !G.ami && accordGouts() === "oui" && AIME[ev.category]) return "Tu aimes " + AIME[ev.category] + ", et c’est " + k;
     if (free(ev)) return "Gratuit, et c’est " + k;
     if (km != null && moi() && km <= 3) return far(km) + " de toi, " + k;
     if (km != null && !moi() && km >= .3 && km <= 1.5) return "Près du centre, " + k;   // en dessous de 300 m, l'adresse n'est peut-être connue qu'à peu près
@@ -409,10 +410,28 @@
     var im = $(".hier img"); if (im) im.onerror = function () { im.remove(); };
     aim(".go");
   }
+  // les goûts : une seule question, une seule fois, quand la personne a déjà gardé au moins deux sorties d'un même genre. Sans « oui », rien ne change.
+  // Fermer ou passer vaut « non » : elle n'est jamais reposée, et le choix se change dans « Autres idées ».
+  var GARDE = { "Musique": "plusieurs concerts", "Soirée": "plusieurs soirées", "Spectacles": "plusieurs spectacles", "Théâtre": "plusieurs pièces", "Festival": "plusieurs festivals", "Expo": "plusieurs expos", "Sport": "plusieurs sorties sportives", "Famille": "plusieurs sorties en famille", "Marché": "plusieurs marchés", "Brocante": "plusieurs brocantes" };
+  function noterGouts(v) { try { localStorage.setItem("wz-gouts", v); } catch (e) {} }
+  function questionGouts(g) {
+    noterGouts("vu"); run++; only("page"); $("#menu").hidden = true;
+    page("Je m’adapte à tes goûts ?", "Tu as gardé " + GARDE[g] + ". Si tu veux, je t’en propose plus souvent.", '<p style="font-size:15px;color:#5B5048">Je regarderai tes favoris, tes «&nbsp;J’y vais&nbsp;» et tes souvenirs, sur ton appareil seulement. Rien de plus n’est envoyé. Tu peux changer d’avis dans «&nbsp;Autres idées&nbsp;».</p>',
+      '<button type="button" class="go" data-a="goutoui">Oui, avec plaisir</button><button type="button" class="lien" data-a="goutnon">Non merci</button>');
+    aim(".go");
+  }
+  function ouvrir() {
+    var g = api().gouts && !accordGouts() ? api().gouts.pressentis().filter(function (x) { return GARDE[x]; })[0] : "";
+    if (g) questionGouts(g); else demarrer();
+  }
+  function menuGouts() {
+    var a = accordGouts(); if (!a && !(api().gouts && api().gouts.pressentis().length)) return "";
+    return '<button type="button" class="nu" data-a="gouts" aria-pressed="' + (a === "oui") + '"><span><b>Mes goûts : ' + (a === "oui" ? "pris en compte" : "pas pris en compte") + "</b><small>" + (a === "oui" ? "Touche pour que tes surprises n’en tiennent plus compte" : "Touche pour que tes surprises suivent ce que tu gardes") + "</small></span></button>";
+  }
   function menu() {
     run++; G.prev = $("#carte").hidden ? ($("#page").hidden ? "ferme" : "page") : "carte"; only("page"); var d = api().dinner();
     function b(a, t, s) { return '<button type="button" class="nu" data-a="ancien" data-id="' + a + '"><span><b>' + t + "</b><small>" + s + "</small></span></button>"; }
-    page("Autres idées", "Tu préfères choisir toi-même ?", b("plan", "Un programme", "Plusieurs sorties qui s’enchaînent à pied").replace('data-a="ancien"', 'data-a="prog"') + (d ? b("dinner", (d === "diner" ? "Dîner" : "Déjeuner") + " surprise", "Une adresse cachée à moins de 15 min à pied") : "") + b("refine", "Affiner ma surprise", "Choisir le moment et le genre de sortie") + '<button type="button" class="nu" data-a="cafes"><span><b>Cafés et tables sympas</b><small>Où déjeuner, goûter ou dîner</small></span></button>', '<button type="button" class="go" data-a="retour">Revenir à ma surprise</button>');
+    page("Autres idées", "Tu préfères choisir toi-même ?", b("plan", "Un programme", "Plusieurs sorties qui s’enchaînent à pied").replace('data-a="ancien"', 'data-a="prog"') + (d ? b("dinner", (d === "diner" ? "Dîner" : "Déjeuner") + " surprise", "Une adresse cachée à moins de 15 min à pied") : "") + b("refine", "Affiner ma surprise", "Choisir le moment et le genre de sortie") + '<button type="button" class="nu" data-a="cafes"><span><b>Cafés et tables sympas</b><small>Où déjeuner, goûter ou dîner</small></span></button>' + menuGouts(), '<button type="button" class="go" data-a="retour">Revenir à ma surprise</button>');
   }
   // ---------- « Un programme » : proposé tout de suite, un seul réglage, la durée ----------
   // idea.js ne garde que des sorties qu'on a le temps de rejoindre et de faire ; s'il n'y en a pas assez, l'écran le dit et regarde demain
@@ -489,6 +508,8 @@
     if (a === "garder") { var gid = G.passee; api().track("surprise_souvenir"); mesure("s-reponse"); shut(true); return garder(gid); }
     if (a === "pasla") { mesure("s-reponse"); retirer(G.passee); return demarrer(); }
     if (a === "suite") return demarrer();
+    if (a === "goutoui" || a === "goutnon") { noterGouts(a === "goutoui" ? "oui" : "non"); return demarrer(); }
+    if (a === "gouts") { var avantMenu = G.prev; noterGouts(accordGouts() === "oui" ? "non" : "oui"); if (G.pret && G.mode) choisir(G.mode); menu(); G.prev = avantMenu; return aim('[data-a="gouts"]'); }   // les surprises déjà préparées sont refaites
     if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
     if (a === "menu") return menu();
     if (a === "retour") { if (!G.pret) return demarrer(); return back(); }
@@ -517,7 +538,7 @@
     G = { ids: [], seen: {}, list: [], ratees: [], jours: [], next: null, mode: "now" };
     build(); api().track("surprise_open", { when: "now" }); mesure("s-ouverte");
     var p = passees().filter(function (s) { return !s.vu; })[0];
-    if (p && window.__openAddSouvenirModal) question(p); else demarrer();
+    if (p && window.__openAddSouvenirModal) question(p); else ouvrir();
     return true;
   };
   // « Un programme », demandé depuis l'ancien écran (idea.js)
