@@ -48,7 +48,7 @@ function memeReveillon(a, b, d, memeSalle, pa, pb) {
   if (x.length && y.length && !memeNumero) return false;   // « Comedy Club, 59 rue de Rome » n'est pas « Garage Comedy Club, 15 rue… »
   if (pxa && pxb && Math.abs(pxa - pxb) > 0.1 * Math.max(pxa, pxb)) return false;   // deux prix différents : deux formules, on garde les deux
   // un même robot qui publie deux titres différents parle le plus souvent de deux soirées
-  if (a.e.source === b.e.source && (pa.length || pb.length) && (/shotgun/i.test(a.e.source) || !pxa || pxa !== pxb)) return false;
+  if (a.e.source === b.e.source && (/shotgun/i.test(a.e.source) || ((pa.length || pb.length) && (!pxa || pxa !== pxb)))) return false;
   return (memeSalle && d <= 1) || (memeNumero && !!voie(a.e) && voie(a.e) === voie(b.e) && d <= 0.3);
 }
 function memeSortie(a, b) {
