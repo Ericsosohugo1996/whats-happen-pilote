@@ -416,7 +416,7 @@
   function noterGouts(v) { try { localStorage.setItem("wz-gouts", v); } catch (e) {} }
   function questionGouts(g) {
     noterGouts("vu"); run++; only("page"); $("#menu").hidden = true;
-    page("Je m’adapte à tes goûts ?", "Tu as gardé " + GARDE[g] + ". Si tu veux, je t’en propose plus souvent.", '<p style="font-size:15px;color:#5B5048">Je regarderai tes favoris, tes « J’y vais » et tes souvenirs, sur ton appareil seulement. Rien de plus n’est envoyé. Tu peux changer d’avis dans « Autres idées ».</p>',
+    page("Je m’adapte à tes goûts ?", "Tu as gardé " + GARDE[g] + ". Si tu veux, je t’en propose plus souvent.", '<p style="font-size:15px;color:#5B5048">Je regarderai tes favoris, tes «&nbsp;J’y vais&nbsp;» et tes souvenirs, sur ton appareil seulement. Rien de plus n’est envoyé. Tu peux changer d’avis dans «&nbsp;Autres idées&nbsp;».</p>',
       '<button type="button" class="go" data-a="goutoui">Oui, avec plaisir</button><button type="button" class="lien" data-a="goutnon">Non merci</button>');
     aim(".go");
   }
