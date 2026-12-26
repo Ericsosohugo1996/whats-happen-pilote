@@ -236,6 +236,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     }
     var m = mins(ev.time);
     if (S.when === "env") return maintenant(ev, m, n);
+    if (S.when === "prog") return creneau(ev, S.jour) ? { label: "", score: 0 } : null;
     if (S.when === "now") {
       if (ev.date !== t || m == null) return null;
       if (m < n - 30 || m > n + 180) return null;
@@ -340,7 +341,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function rank(liste) {
     var res = [], ctx = { mem: memLoad(), visited: visitedSet(), wx: wxLoad() };
     (liste || pool()).forEach(function (ev) {
-      if (!wantOk(ev) || !surpriseOk(ev) && !(S.when === "env" && ouverte(ev) && mins(ev.time) < 600 && surpriseOk(Object.assign({}, ev, { time: "" })))) return;   // une expo ouverte depuis 9 h compte pour « maintenant »
+      if (!wantOk(ev) || !surpriseOk(ev) && !((S.when === "env" || S.when === "prog") && ouverte(ev) && mins(ev.time) < 600 && surpriseOk(Object.assign({}, ev, { time: "" })))) return;   // une expo ouverte depuis 9 h compte pour « maintenant »
       if (SKIP_RE.test(String(ev.title || ""))) return; // annonces qui ne sont pas des sorties précises, et sujets sensibles : jamais proposés dans « Surprends-moi »
       var tm = timing(ev); if (!tm) return;
             // une expo « ouvre » plutôt qu'elle ne « commence » : on le dit honnêtement
@@ -375,7 +376,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
 
   // ---- « Voir ma soirée / journée complète » : on enchaîne, à pied, ce qui suit la première idée ----
   var PLAN_MAX_STOPS = 4, PLAN_MAX_KM = 2.0, PLAN_LAST_START = 23 * 60 + 30;
-  function durOf(ev) { var c = ev.category; return c === "Expo" ? 60 : (c === "Musique" || c === "Spectacles" || c === "Soirée" || c === "Festival") ? 120 : 90; }
+  function durOf(ev) { if (ev.dureeProg) return ev.dureeProg; var c = ev.category; return c === "Expo" ? 60 : (c === "Musique" || c === "Spectacles" || c === "Soirée" || c === "Festival") ? 120 : 90; }
   function walkMin(km) { return Math.max(2, Math.round(km * 1.3 / 0.08)); }
   // une « soirée » avant 18 h s'appelle plutôt un événement de l'après-midi
   function catLabel(ev) {
@@ -1074,8 +1075,11 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function downloadPlanIcs() {
     var x = S.ranked[S.offset]; if (!x) return;
     var st = planFrom(x, planPool()); if (st.length < 2) return;
+    fichierIcs(planIcs(st));
+  }
+  function fichierIcs(txt) {
     try {
-      var blob = new Blob([planIcs(st)], { type: "text/calendar;charset=utf-8" }), a = document.createElement("a");
+      var blob = new Blob([txt], { type: "text/calendar;charset=utf-8" }), a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = "ma-sortie-whazup.ics"; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     } catch (e) {}
@@ -1283,6 +1287,70 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (now && res.length + skip.length < 3) { var bar = barDuSoir(skip); if (bar) res.push(bar); }
     return res;
   }
+  // ---- « Un programme » (nouveau/surprise.js) : deux à quatre sorties qui s'enchaînent, à 2 km au plus l'une de l'autre, dans la durée choisie ----
+  // Mêmes règles que « Maintenant » : une heure de début encore devant nous, ou un lieu dont l'heure de fermeture est connue. Rien d'autre n'est proposé.
+  // a, b : début et fin (ou ouverture et fermeture) ; dur : temps sur place ; estime : la fin n'est pas annoncée, la durée est la nôtre.
+  function creneau(ev, jour) {
+    var a = mins(ev.time), b = ev.horaires ? mins(ev.horaires.fin) : null, o = ouverte(ev), d = new Date(jour + "T12:00:00").getDay();
+    if (ev.isPlace || ev.date !== jour || !a || ev.category === "Resto") return null;
+    if (b != null && b < a) b += 1440;
+    if (!o) return b != null && b - a > 240 ? null : b != null && b - a >= 30 ? { a: a, b: b, dur: b - a, ouv: false, estime: false } : { a: a, b: a + durOf(ev), dur: durOf(ev), ouv: false, estime: true };
+    if (b == null || b === a || ev.jours && ev.jours.length && ev.jours.indexOf(d) === -1 || ev.periodes && !ev.periodes.some(function (p) { return jour >= p[0] && jour <= p[1]; })) return null;
+    return { a: a, b: b, dur: ev.category === "Expo" ? 60 : 45, ouv: true, estime: true };
+  }
+  // l = les sorties possibles ; n = l'heure qu'il est (null pour un autre jour) ; duree en minutes. Renvoie des programmes du meilleur au moins bon.
+  function enchaine(l, n, duree) {
+    var tous = [], max = duree > 300 ? 4 : 3, departs = l.filter(function (c) { return c.ev.distance <= 10; }).sort(function (x, y) { return prem(x) - prem(y); }).slice(0, 40);
+    l.forEach(function (c) { c.t = normT(c.ev.title); c.v = null; });
+    // ce qui est à portée de marche d'une sortie, calculé une seule fois
+    function voisins(p) {
+      return p.v || (p.v = l.map(function (c) { return c === p || c.ev.category === p.ev.category || c.t === p.t ? null : { c: c, km: haversineKm(p.ev.lat, p.ev.lng, c.ev.lat, c.ev.lng) }; }).filter(function (x) { return x && x.km <= PLAN_MAX_KM; }));
+    }
+    function prem(c) { return c.score + (c.ev.distance > 2 ? 200 : 0); }
+    function suite(st) {
+      var p = st[st.length - 1], possibles = [];
+      if (st.length > 1) tous.push(st);
+      if (st.length >= max) return;
+      voisins(p.c).forEach(function (v) {
+        var c = v.c, km = v.km, w = walkMin(km), la = p.deb + p.c.k.dur + w, deb = c.k.ouv ? Math.ceil(Math.max(la, c.k.a) / 5) * 5 : c.k.a;
+        if (!c.k.ouv && c.k.a < la + 5 || c.k.ouv && deb + c.k.dur > c.k.b || deb > PLAN_LAST_START || deb + c.k.dur - st[0].deb > duree) return;
+        if (st.some(function (x) { return x.c === c || x.c.t === c.t; }) || st.filter(function (x) { return x.c.ev.category === c.ev.category; }).length > 1) return;
+        // dans une expo ou un marché on peut rester plus longtemps, une heure au plus : le reste est une pause
+        var libre = deb - la, pause = Math.max(0, libre - (p.c.k.ouv ? Math.min(60, p.c.k.b - p.deb - p.c.k.dur) : 0));
+        if (pause > (duree > 300 ? 120 : 60)) return;
+        possibles.push({ c: c, deb: deb, walk: w, km: km, pause: pause, reste: libre - pause });
+      });
+      possibles.sort(function (x, y) { return x.pause + x.km * 15 + x.c.score * .3 - y.pause - y.km * 15 - y.c.score * .3; }).slice(0, 6).forEach(function (x) { suite(st.concat(x)); });
+    }
+    departs.forEach(function (c) {
+      var la = n == null ? 600 : n + trajet(c.ev.distance);
+      (c.k.ouv ? n == null ? [Math.max(600, c.k.a), 840, 1020] : [Math.max(la, c.k.a)] : [c.k.a]).forEach(function (deb) {
+        if (!c.k.ouv && n != null && deb < Math.max(la, n + 10) || c.k.ouv && (deb < c.k.a || deb + c.k.dur > c.k.b) || n != null && deb > n + 120 || deb < 600) return;
+        suite([{ c: c, deb: c.k.ouv ? Math.ceil(deb / 5) * 5 : deb, walk: 0, km: 0, pause: 0, reste: 0 }]);
+      });
+    });
+    function note(st) { var t = 0; st.forEach(function (x) { t += 120 - x.pause - x.km * 20 - x.c.score * .3; }); return t - (st[0].c.ev.distance > 2 ? 100 : 0) - (n == null ? 0 : (st[0].deb - n) * .5); }
+    tous.forEach(function (st) { st.note = note(st); });
+    var out = [];
+    tous.sort(function (x, y) { return y.note - x.note; }).some(function (st) {
+      if (!out.some(function (o) { return o.filter(function (x) { return st.some(function (y) { return y.c.ev.id === x.c.ev.id; }); }).length > 1 || o[0].c.ev.id === st[0].c.ev.id; })) out.push(st);
+      return out.length >= 8;
+    });
+    return out;
+  }
+  function programmes(duree, demain) {
+    var s0 = S, j = demain ? plus(1) : today(), l;
+    S = { when: "prog", jour: j, want: ["any"], zone: "city", planSkip: [] };
+    try {
+      l = rank(pool().map(function (ev) { return demain ? prochaine(ev, "tomorrow") : ev; })).filter(function (x) { var t = String(x.ev.title || ""); return !SLOW_RE.test(t) && !PRATIQUE_RE.test(t) && !A_VERIFIER_RE.test(t) && x.ev.distance <= 12; });
+      l = l.filter(function (x) { return (x.k = creneau(x.ev, j)); });   // les marchés sans date sont aussi dans la liste : pas ici
+      return enchaine(l, demain ? null : nowMin(), duree).map(function (st) {
+        // une vraie pause à l'heure d'un repas : une adresse choisie à la main, sur le chemin (horaires à vérifier)
+        var r = withGapMeal(st.map(function (x) { return { ev: Object.assign({}, x.c.ev, { time: hh2(Math.floor(x.deb / 60) % 24) + ":" + hh2(x.deb % 60), dureeProg: x.c.k.dur + x.reste }), walk: x.walk, pause: x.pause, deb: x.deb, fin: x.deb + x.c.k.dur, k: x.c.k, id: x.c.ev.id }; }));
+        return { jour: j, etapes: r };
+      });
+    } finally { S = s0; }
+  }
   // ni maintenant ni plus tard : une expo ou un marché en cours dont on ne connaît pas les heures, un lieu à voir, une table à l'heure des repas.
   // On ne sait pas s'ils sont ouverts : l'écran le dit.
   function toutPres() {
@@ -1305,7 +1373,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   window.__wzSurpriseApi = {
     list: envList, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
-    barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
+    programmes: programmes, agenda: function (st) { fichierIcs(planIcs(st)); }, restos: restosLoad, barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
     stops: function (x) { S.when = x.when || "now"; S.planSkip = []; surpriseRank(); return planStops(x); },
     open: function (id) { if (barById(id) || isRestoId(id)) { document.body.classList.add("wz-idea-open"); S.fromDinner = false; return screenRoute(id); } openDetail(id); },
     classic: function (mode) {
@@ -1410,6 +1478,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (a === "tab") {
       S.swapNone = null;
       if (v === "idea") return screenSurprise();
+      if (window.__wzProgramme && window.__wzProgramme()) return close();
       track("surprise_plan"); S.planSkip = []; var tx = S.ranked[S.offset];
       if (!tx || planFrom(tx, planPool()).length < 2) { S.planMsg = true; return screenSurprise(); }
       return screenPlan();
