@@ -153,12 +153,14 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var p = String(ev.price || "");
     var low = p.toLowerCase();
     if (/^(free|libre)$/.test(eventPriceType(ev))) return null; // garder « Gratuit » ou « Prix libre »
-    var re = /(\d+(?:[.,]\d+)?)\s*(?:€|euros?)/gi, m, min = null;
-    while ((m = re.exec(p))) {
-      var v = parseFloat(m[1].replace(",", "."));
-      if (!isNaN(v) && (min === null || v < min)) min = v;
+    // « De 10 à 12 € », « 6/13/18 € », « 8 - 26 € » : le montant le plus bas compte aussi, même sans « € » juste après ; « Catégorie 1 – 45 € » : 1 n'est pas un prix
+    var re = /\d+(?:[.,]\d+)?(?=(?:\s*(?:à|a|-|–|\/|et|ou)\s*\d+(?:[.,]\d+)?)*\s*(?:€|euros?))/gi;
+    var l = (p.replace(/\bcat(?:[ée]gorie|\.)?\s*\d+/gi, " ").match(re) || []).map(function (x) { return parseFloat(x.replace(",", ".")); });
+    var ecrit = function (v) { return String(v).replace(".", ","); };
+    if (l.length) {
+      var min = Math.min.apply(null, l), max = Math.max.apply(null, l);
+      return min === 0 && max > 0 ? "de 0 à " + ecrit(max) + " €" : "dès " + ecrit(min) + " €"; // « dès 0 € » ferait croire à une sortie gratuite
     }
-    if (min !== null) return "dès " + String(min).replace(".", ",") + " €";
     if (low.indexOf("inscription") !== -1) return null;
     if (!p || /voir sur place|\blibre/.test(low)) return "Voir sur place";
     return null;
