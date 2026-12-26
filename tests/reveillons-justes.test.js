@@ -16,6 +16,8 @@ assert.equal(prix("Diner dansant tout compris et ouvert à tous !", "test-loiret
   const r = { id: "oa-1", city: "orleans", time: "20:00", title: "Dîner dansant", description: "Tout compris", price: "Gratuit", link: "https://openagenda.com/test-loiret-tourinsoft/events/x", date: "2026-12-31", source: "openagenda" }, y = [Object.assign({}, r)];
   completerPrix(y, [[r]]); assert.equal(y[0].price, "Voir sur place");
 }
+assert.equal(prix("Repas du réveillon avec DJ. Menu 75€/pers.", "autre-agenda", "Soirée avec DJ"), "Prix : voir la description", "menu payant : rien ne dit que la soirée est gratuite");
+assert.equal(prix("Entrée libre après minuit. Menu 75€/pers.", "autre-agenda", "Soirée avec DJ"), "Gratuit sous conditions");
 assert.equal(prix("Diner dansant ouvert à tous !", "autre-agenda"), "Gratuit", "les autres agendas ne changent pas");
 for (const f of ["nouveau/fiche.js", "sortie-pages.js", "nouvel-an-pages.js"]) assert(fs.readFileSync(path.join(__dirname, "..", f), "utf8").includes("limiteResa"), f);
 // le même réveillon publié par deux sources : une seule fiche ; deux salles, deux prix ou deux soirées d'un même robot : on garde tout

@@ -101,7 +101,7 @@ function fauxGratuit(ev) {
   // « Menu de la St Sylvestre, 80 €/personne » : c'est le repas qu'on vient prendre, il n'est pas gratuit
   const repas = montants(t).filter((x) => x.v >= 5 && /^\s*(?:\/|par|la|)\s*(?:pers\b|personnes?\b|adultes?\b|convives?\b)/.test(t.slice(x.fin, x.fin + 20)));
   if (repas.length && REPAS.test(fold(ev.title))) return "Dès " + euros(Math.min(...repas.map((x) => x.v)));
-  if (repas.length && REPAS.test(t)) return "Gratuit sous conditions";
+  if (repas.length && REPAS.test(t)) return MOT_GRATUIT.test(t) ? "Gratuit sous conditions" : "Prix : voir la description";   // « Repas avec DJ, menu 75 €/pers. » : rien ne dit que c'est gratuit
   if (/friperie/.test(t)) return ""; // les montants sont ceux des vêtements
   if (MONTANT_AVANT.test(t) || montantsEntree(t).some((x) => x.v > 0)) return MOT_GRATUIT.test(t) ? "Gratuit sous conditions" : "Prix : voir la description";
   return "";
