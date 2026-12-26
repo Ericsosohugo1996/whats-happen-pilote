@@ -1211,7 +1211,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         // ce qui dure des semaines (expo, marché…) passe après ce qui n'a lieu que maintenant
         var end = ev.dateFin || ev.dateEnd, long = !end || end <= ev.date ? 0 : (new Date(end) - new Date(ev.date)) / 864e5;
         got[k] = 1; out.push({ ev: ev, label: x.label, when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie,
-          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : now ? 60 : 200) + (now && ev.distance > 2 ? 400 : 0) });
+          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : now ? 60 : 200) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) });
       });
     });
     out.sort(function (a, b) { return a.score - b.score; });
