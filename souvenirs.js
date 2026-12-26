@@ -728,17 +728,84 @@
 
   let souvenirsCurrentCity = ""; // "" = toutes les villes
 
-  // Haut du carnet : le dernier souvenir en grand, le prénom et les chiffres (jamais de chiffre inventé pendant le chargement).
-  function renderHero(box, list) {
+  // ---- la photo en haut du carnet, choisie par la personne ----
+  // Rangée dans sa fiche privée users/<uid>, champ carnetPhoto : { souvenir: id } ou { url } (photo du téléphone) ; vide = la dernière photo.
+  let couverture = { uid: "", v: null };
+  async function lireCouverture() {
+    const u = auth.currentUser;
+    if (!u) return null;
+    if (couverture.uid !== u.uid) {
+      const d = await db.collection("users").doc(u.uid).get();
+      couverture = { uid: u.uid, v: (d.exists && d.data().carnetPhoto) || null };
+    }
+    return couverture.v;
+  }
+  async function ecrireCouverture(v) {
+    const u = auth.currentUser, avant = await lireCouverture();
+    // les deux champs à chaque fois : « merge » garderait sinon l'ancien à côté du nouveau
+    if (v) v = { souvenir: v.souvenir || "", url: v.url || "" };
+    await db.collection("users").doc(u.uid).set({ carnetPhoto: v }, { merge: true });
+    couverture = { uid: u.uid, v: v };
+    // l'ancienne photo prise dans le téléphone ne servait qu'ici ; un souvenir, lui, n'est jamais touché
+    if (avant && avant.url && (!v || v.url !== avant.url)) storage.refFromURL(avant.url).delete().catch(function (e) { console.warn("Ancienne photo du carnet non effacée :", e); });
+  }
+  function photoDuHaut(list, v) {
+    const photos = (list || []).filter(function (s) { return s.photoUrl; });
+    if (v && v.url) return { photoUrl: v.url, choisie: true };
+    const s = v && v.souvenir && photos.find(function (x) { return x.id === v.souvenir; });
+    return s ? { photoUrl: s.photoUrl, nom: s.placeName, choisie: true } : photos[0] ? { photoUrl: photos[0].photoUrl, nom: photos[0].placeName || cityLabel(photos[0].city) } : null;
+  }
+  function openChoixPhoto(list, fini) {
+    const old = document.getElementById("carnet-choix"); if (old) old.remove();
+    const box = document.createElement("div"), v = couverture.v;
+    box.id = "carnet-choix";
+    box.innerHTML = '<div class="cn-top"><button type="button" class="cd-retour">← Retour</button><div></div></div><h2>La photo de ton carnet</h2><p>Touche celle que tu veux voir en haut.</p>' +
+      '<div class="cc-b"><button type="button" class="cc-tel">📷 Une photo de mon téléphone</button>' + (v ? '<button type="button" class="cc-auto">↺ Toujours ma dernière photo</button>' : "") +
+      '</div><input type="file" accept="image/*" hidden><div class="cd-g"></div>';
+    const g = box.querySelector(".cd-g"), fichier = box.querySelector("input");
+    let occupe = false;
+    async function garder(btn, faire) {
+      if (occupe) return; occupe = true; box.classList.add("occupe"); btn.classList.add("on");
+      try { await ecrireCouverture(await faire()); box.remove(); fini(); wzToast("✓ C’est la photo de ton carnet"); }
+      catch (e) { console.error("Photo du carnet :", e); occupe = false; box.classList.remove("occupe"); btn.classList.remove("on"); wzToast("Impossible de changer la photo. Réessaie dans un instant."); }
+    }
+    list.filter(function (s) { return s.photoUrl; }).forEach(function (s, i) {
+      const b = document.createElement("button"), im = document.createElement("img");
+      b.type = "button"; b.setAttribute("aria-label", "Choisir la photo " + (i + 1) + (s.placeName ? ", " + s.placeName : ""));
+      if (v && v.souvenir === s.id) b.className = "on";
+      im.setAttribute("data-prive", ""); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = s.photoUrl;
+      im.addEventListener("error", function () { b.remove(); });
+      b.appendChild(im); b.addEventListener("click", function () { garder(b, async function () { return { souvenir: s.id }; }); }); g.appendChild(b);
+    });
+    const tel = box.querySelector(".cc-tel"), auto = box.querySelector(".cc-auto");
+    tel.addEventListener("click", function () { if (!occupe) fichier.click(); });
+    fichier.addEventListener("change", function () {
+      const f = fichier.files[0]; fichier.value = "";
+      if (f) garder(tel, async function () {
+        const ref = storage.ref().child("souvenirs/" + auth.currentUser.uid + "/couverture-" + uid4() + ".jpg");
+        await ref.put(await compressImage(f), { contentType: "image/jpeg" });
+        return { url: await ref.getDownloadURL() };
+      });
+    });
+    if (auto) auto.addEventListener("click", function () { garder(auto, async function () { return null; }); });
+    box.querySelector(".cd-retour").addEventListener("click", function () { box.remove(); });
+    document.body.appendChild(box);
+  }
+
+  // Haut du carnet : la photo choisie, sinon le dernier souvenir, en grand, le prénom et les chiffres (jamais de chiffre inventé pendant le chargement).
+  function renderHero(box, list, choix) {
     const nom = window.__wzCarnetNom ? window.__wzCarnetNom() : "";
     const de = /^[aeiouàâäéèêëîïôöùûü]/i.test(nom) ? "d’" : "de ";
-    const photo = (list || []).find(function (s) { return s.photoUrl; });
+    const photo = photoDuHaut(list, choix);
     const villes = new Set((list || []).map(function (s) { return s.city; }).filter(function (c) { return c && c !== "autre"; })).size;
     box.className = photo ? "cn-hero photo" : "cn-hero";
     box.innerHTML = (photo ? '<img data-prive src="' + esc(photo.photoUrl) + '" alt="">' : "") +
-      '<div class="cn-h-t"><small>' + (photo ? "Dernière photo · " + esc(photo.placeName || cityLabel(photo.city)) : "Si j’avais su, j’y serais allé. J’y étais !") + "</small><h2>" +
+      '<div class="cn-h-t"><small>' + (photo && !photo.choisie ? "Dernière photo · " + esc(photo.nom) : photo && photo.nom ? esc(photo.nom) : "Si j’avais su, j’y serais allé. J’y étais !") + "</small><h2>" +
       (nom ? "Le carnet " + de + esc(nom) : "Mon carnet") + "</h2>" +
-      (list && list.length ? "<p><b>" + list.length + "</b> souvenir" + (list.length > 1 ? "s" : "") + (villes ? " <i></i> <b>" + villes + "</b> ville" + (villes > 1 ? "s" : "") : "") + "</p>" : "") + "</div>";
+      (list && list.length ? "<p><b>" + list.length + "</b> souvenir" + (list.length > 1 ? "s" : "") + (villes ? " <i></i> <b>" + villes + "</b> ville" + (villes > 1 ? "s" : "") : "") + "</p>" : "") + "</div>" +
+      (list && list.length ? '<button type="button" class="cn-h-p">🖼️ ' + (photo ? "Changer la photo" : "Mettre une photo") + "</button>" : "");
+    const chg = box.querySelector(".cn-h-p");
+    if (chg) chg.addEventListener("click", function () { openChoixPhoto(list, function () { renderHero(box, list, couverture.v); }); });
     const im = box.querySelector("img");
     if (im) im.addEventListener("error", function () { im.remove(); box.className = "cn-hero"; });
   }
@@ -792,7 +859,7 @@
     if (!screen.isConnected) return; // carnet refermé ou rouvert entre-temps
     window.__souvenirsList = list;
     listEl.removeAttribute("aria-busy");
-    renderHero(heroEl, list);
+    lireCouverture().catch(function (e) { console.warn("Photo du carnet illisible :", e); return null; }).then(function (v) { if (screen.isConnected) renderHero(heroEl, list, v); });
     // dossier ouvert par-dessus (une photo vient d'y être supprimée) : il se met à jour aussi
     const ouvert = document.getElementById("souvenir-dossier");
     if (ouvert && list) openDossier(ouvert.dataset.k, list);

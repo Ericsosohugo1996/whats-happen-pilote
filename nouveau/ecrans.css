@@ -350,11 +350,16 @@ body.nv:not(#_#_#_) .cn-c b{display:block;max-width:100%;margin:10px 3px 0;font:
 body.nv:not(#_#_#_) .cn-c small{display:block;margin:3px 3px 0;font:500 13px/1.3 var(--txt);color:var(--muted)}
 /* dossier d'un événement : deux feuilles dépassent sous la carte ; ouvert, toutes ses photos en grille */
 body.nv:not(#_#_#_) .cn-dos{position:relative;margin-bottom:9px;box-shadow:0 5px 0 -1px var(--card),0 5px 0 0 var(--line),0 10px 0 -3px var(--card),0 10px 0 -2px var(--line)}
-body.nv:not(#_#_#_) #souvenir-dossier{padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px));background:var(--bg)!important;color:var(--ink)}
+body.nv:not(#_#_#_) :is(#souvenir-dossier,#carnet-choix){padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px));background:var(--bg)!important;color:var(--ink)}
 body.nv:not(#_#_#_) .cd-retour{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 15px var(--txt);cursor:pointer}
-body.nv:not(#_#_#_) #souvenir-dossier h2{margin:4px 0 6px;font:800 28px/1.1 var(--disp)!important;color:var(--ink);overflow-wrap:anywhere}body.nv:not(#_#_#_) #souvenir-dossier p{margin:0 0 16px;font:500 15px/1.4 var(--txt);color:var(--muted)}
+body.nv:not(#_#_#_) :is(#souvenir-dossier,#carnet-choix) h2{margin:4px 0 6px;font:800 28px/1.1 var(--disp)!important;color:var(--ink);overflow-wrap:anywhere}body.nv:not(#_#_#_) :is(#souvenir-dossier,#carnet-choix) p{margin:0 0 16px;font:500 15px/1.4 var(--txt);color:var(--muted)}
 .cd-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cd-g button{padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--soft);cursor:pointer}.cd-g img{width:100%;height:100%;object-fit:cover;display:block}
-@media (min-width:700px){body.nv:not(#_#_#_) #souvenir-dossier{padding-inline:max(24px,calc(50% - 430px))}.cd-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:700px){body.nv:not(#_#_#_) :is(#souvenir-dossier,#carnet-choix){padding-inline:max(24px,calc(50% - 430px))}.cd-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* choisir la photo en haut du carnet (souvenirs.js) */
+body.nv:not(#_#_#_) .cn-h-p{position:absolute;top:12px;right:12px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:rgba(7,9,28,.62);color:#fff;font:700 13.5px var(--txt);cursor:pointer}
+body.nv:not(#_#_#_) #carnet-choix{position:fixed;inset:0;z-index:9999;overflow-y:auto}#carnet-choix.occupe{pointer-events:none}#carnet-choix.occupe button:not(.on){opacity:.45}
+.cc-b{display:grid;gap:10px;margin-bottom:16px}body.nv:not(#_#_#_) .cc-b button{min-height:52px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:700 15px var(--txt);cursor:pointer}
+.cd-g button.on{outline:4px solid #E8604C;outline-offset:-4px}.cd-g button.on img{opacity:.8}
 /* donner un nom à une photo (souvenirs.js) */
 #souvenir-nom{position:fixed;inset:0;z-index:10002;display:grid;place-items:center;padding:20px;overflow-y:auto;background:rgba(0,0,0,.6)}
 #souvenir-nom form{position:relative;box-sizing:border-box;width:100%;max-width:400px;padding:22px 20px;border-radius:22px;background:var(--card);color:var(--ink);font:500 15px/1.4 var(--txt)}#souvenir-nom h3{margin:0 44px 14px 0;font:800 22px/1.15 var(--disp);color:var(--ink)}
