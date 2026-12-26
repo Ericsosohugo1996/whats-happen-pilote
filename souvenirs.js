@@ -84,7 +84,7 @@
   }
   window.__compressImage = compressImage;
 
-  async function saveSouvenir({ file, text, placeName, placeId, lat, lng, category, city, createdAt, skipWeather, importKey, maxSide }) {
+  async function saveSouvenir({ file, text, placeName, placeId, lat, lng, category, city, createdAt, skipWeather, importKey, sharedFrom, maxSide }) {
     const user = auth.currentUser;
     if (!user) {
       alert("Connecte-toi pour enregistrer un souvenir.");
@@ -125,6 +125,7 @@
       weatherTemp: weatherTemp,
       createdAt: createdAt || Date.now(),
     };
+    if (sharedFrom) data.sharedFrom = sharedFrom; // prénom de l'invité qui a pris la photo
     if (importKey) data.importKey = importKey; // évite d'importer deux fois la même photo
     await col.doc(id).set(data);
     nbARelire();
@@ -476,9 +477,10 @@
       (s.photoUrl ? '<img data-prive src="' + esc(s.photoUrl) + '" style="width:100%;border-radius:10px;max-height:280px;object-fit:cover;display:block;" />' : '') +
       (s.text ? '<div style="font-family:\'Fraunces\', Georgia, serif; font-style:italic; font-size:14.5px; color:#333; margin-top:14px; line-height:1.5;">' + esc(s.text) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#999;">' + (s.placeName ? '📍 ' + esc(s.placeName) + ' · ' : '') + dateStr + (s.weatherIcon ? ' · ' + s.weatherIcon + ' ' + s.weatherTemp + '°C' : '') + '</div>' +
+      (photoDunInvite(s) ? '<div style="margin-top:6px;font-size:12.5px;color:#666;">📷 Photo de ' + esc(s.sharedFrom) + ', visible par toi seul</div>' : '') +
       '</div>' +
       (s.photoUrl && !evenementDe(s) ? '<button id="souvenir-detail-nom" style="width:100%;margin-top:14px;padding:13px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;">📁 ' + (s.placeName ? "Changer le nom" : "Donner un nom, ranger dans un dossier") + '</button>' : '') +
-      '<div style="display:flex;justify-content:space-around;margin-top:20px;">' +
+      '<div class="sd-part" style="display:flex;justify-content:space-around;margin-top:20px;">' +
       '<button class="souvenir-share-opt" data-net="whatsapp" style="background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:#fff;"><span style="width:46px;height:46px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:20px;">💬</span><span style="font-size:10px;">WhatsApp</span></button>' +
       '<button class="souvenir-share-opt" data-net="instagram" style="background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:#fff;"><span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);display:flex;align-items:center;justify-content:center;font-size:20px;">📷</span><span style="font-size:10px;">Instagram</span></button>' +
       '<button class="souvenir-share-opt" data-net="facebook" style="background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:#fff;"><span style="width:46px;height:46px;border-radius:50%;background:#1877F2;display:flex;align-items:center;justify-content:center;font-size:20px;">f</span><span style="font-size:10px;">Facebook</span></button>' +
@@ -507,6 +509,8 @@
     }
 
     document.getElementById("souvenir-detail-share").addEventListener("click", doShare);
+    // photo prise par un autre invité : elle reste dans ce carnet, on ne propose pas de la partager
+    if (photoDunInvite(s)) overlay.querySelectorAll("#souvenir-detail-share,#souvenir-detail-shareamis,#souvenir-detail-sendphoto,.sd-part").forEach(function (el) { el.remove(); });
     const nomBtn = document.getElementById("souvenir-detail-nom");
     if (nomBtn) nomBtn.addEventListener("click", function () { openNom(s, function () { overlay.remove(); renderSouvenirsScreen(); }); });
     const amisBtn = document.getElementById("souvenir-detail-shareamis");
@@ -648,6 +652,7 @@
   // rangent sous une seule carte. Les autres photos se rangent ensemble si elles ont le même nom et le même jour.
   function jourDe(t) { return new Date(t).toLocaleDateString("fr-FR"); }
   function evenementDe(s) { const m = /^soiree-(.+)-[^-]+$/.exec(s.importKey || ""); return m ? m[1] : ""; }
+  function photoDunInvite(s) { return !!(s.sharedFrom && evenementDe(s)); }
   function dossierDe(s) {
     const nom = String(s.placeName || "").replace(/\s+/g, " ").trim().toLowerCase();
     if (evenementDe(s)) return evenementDe(s);
