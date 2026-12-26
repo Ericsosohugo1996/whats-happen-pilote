@@ -192,7 +192,8 @@
     s.querySelector("#wz-fs-back").onclick = function () { pickEvent(f, range, ev.id); };
     s.querySelector("#wz-fs-share").onclick = function () {
       var text = msg(f, ev) + "\n\n" + link(ev);
-      if (navigator.share) navigator.share({ title: ev.title, text: msg(f, ev), url: link(ev) }).catch(function () {});
+      if (navigator.share) navigator.share({ title: ev.title, text: text })   // lien dans le texte : voir share-event.js
+        .catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast("✓ Message copié, colle-le dans ta conversation."); });
     };
     s.querySelector("#wz-fs-send").onclick = async function () {
