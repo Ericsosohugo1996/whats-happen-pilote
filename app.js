@@ -9321,6 +9321,7 @@ function __nearMeShow(){
 function curatedCityKeys(){
   const keys = new Set();
   SEED_EVENTS.forEach(ev => keys.add(ev.city));
+  (window.__wzVillesPasse || []).forEach(k => keys.add(k));   // villes des sorties déjà passées, chargées plus tard (alleger.js)
   if (typeof OPENAGENDA_SOURCES !== "undefined") OPENAGENDA_SOURCES.forEach(s => keys.add(s.cityKey));
   if (typeof PLACE_EVENTS !== "undefined") PLACE_EVENTS.forEach(ev => keys.add(ev.city));
   return keys;

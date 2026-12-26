@@ -7,9 +7,11 @@
 (function () {
   "use strict";
   var CARTE = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min", FB = "https://www.gstatic.com/firebasejs/10.7.1/firebase-";
-  var FICHIERS = [FB + "app-compat.js", FB + "auth-compat.js", FB + "firestore-compat.js", CARTE + ".js", FB + "storage-compat.js", FB + "messaging-compat.js", "mes-chiffres.js", "halloween.js", "souvenirs.js", "carnet-note.js", "friends.js", "carnet-profile.js",
-    "soirees.js", "propose-outing.js", "profile-photo.js", "recap.js", "guided-quest.js", "sejour.js", "push-notifications.js", "creer-evenement.js", "nouveau/agenda-tel.js"];
-  var ECRANS = ["__renderSouvenirsScreen", "__renderFriendsScreen", "__renderPassportScreen", "__openAddSouvenirModal", "__wzOpenSoirees", "__wzSoireeStartCreate", "openSejour"];
+  // retirés du départ de l'accueil (26 déc. 2026) : fenêtres et liens qu'on n'ouvre qu'en touchant quelque chose. « app-passe.js » : sorties saisies à la main déjà passées (voir alleger.js)
+  var LEGERS = ["min/app-passe.js", "min/bars-publish.js", "min/propose-city.js", "min/propose-place.js", "min/layover-mode.js", "min/connexion-creation.js", "min/show-password.js", "min/onboarding.js", "min/legal-links.js", "min/report-content.js", "min/signaler-photo.js", "min/delete-account.js", "min/route-modes.js", "min/nouveau/surprise.js"];
+  var FICHIERS = LEGERS.concat([FB + "app-compat.js", FB + "auth-compat.js", FB + "firestore-compat.js", CARTE + ".js", FB + "storage-compat.js", FB + "messaging-compat.js", "mes-chiffres.js", "halloween.js", "souvenirs.js", "carnet-note.js", "friends.js", "carnet-profile.js",
+    "soirees.js", "propose-outing.js", "profile-photo.js", "recap.js", "guided-quest.js", "sejour.js", "push-notifications.js", "creer-evenement.js", "nouveau/agenda-tel.js"]);
+  var ECRANS = ["__renderSouvenirsScreen", "__renderFriendsScreen", "__renderPassportScreen", "__openAddSouvenirModal", "__wzOpenSoirees", "__wzSoireeStartCreate", "openSejour", "__layoverOpen"];
   var parti = false, fini, pret = new Promise(function (ok) { fini = ok; });
 
   function charger() {
