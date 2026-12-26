@@ -97,7 +97,7 @@
     var t = String(ev.title || "").trim(), m = /^(.{4,})\s+[-–—|@]\s+([^–—|@]{4,})$/.exec(t);
     function n(x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, " ").replace(/^ (la|le|l) /, " ").trim(); }
     var salle = n(String(ev.place || "").split(",")[0]), fin = m ? n(m[2]) : "";
-    return m && salle.length > 3 && !/^march[ée]s?$/i.test(m[1]) && (fin.indexOf(salle) === 0 || fin.length > 5 && salle.indexOf(fin) === 0) ? m[1] : t;
+    return m && salle.length > 3 && !/^march[ée]s?$/i.test(m[1]) && (fin.indexOf(salle) === 0 || salle.length > 5 && fin.indexOf(salle) > 0 || fin.length > 5 && salle.indexOf(fin) === 0) ? m[1] : t;
   }
   function free(ev) { return /^gratuit\s*$/i.test(String(ev.price || "")); }
   var MOT = { "Musique": "En musique", "Soirée": "Pour vibrer", "Spectacles": "Sur scène", "Théâtre": "Sur scène", "Festival": "En fête", "Marché": "À flâner", "Expo": "À regarder", "Sport": "Pour vibrer", "Famille": "Petits et grands", "Brocante": "À chiner" };
