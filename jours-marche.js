@@ -84,6 +84,17 @@ function joursInconnus(e) {
   if (/tous les jours|chaque jour|\btlj\b|7 ?j(ours)? ?(sur|\/) ?7|7 jours|quotidien/.test(t)) return "";
   return new RegExp("(^|[^a-z])(" + J.join("|") + ")s?(?![a-z])").test(t) ? "Jours d’ouverture : voir le texte de l’organisateur" : "Jours d’ouverture à vérifier avec l’organisateur";
 }
-const api = { preuve, etat, corriger, mention, joursInconnus };
+// date limite de réservation écrite par l'organisateur et déjà passée (« réservation avant le 10 décembre ») : la sortie reste, mais on prévient. Sinon "".
+const MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"], MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const LIMITE = new RegExp("(?:reserv|inscri)[^.!?]{0,60}?(avant|jusqu'au|au plus tard)(?: le)? (?:(?:" + J.join("|") + ") )?(\\d{1,2})(?:er)? (" + MOIS.join("|") + ")(?![a-z])(?: (20\\d\\d))?");
+const extraitResa = (e) => (LIMITE.exec(fold(e.description).replace(/\s+/g, " ")) || [""])[0];   // gardé dans le petit paquet, qui part sans les descriptions (split-data.js)
+function limiteResa(e, today) {
+  if (!e || e.isPlace || !e.date || e.date < today || e.dateDebut && e.dateDebut < e.date) return "";   // déjà commencée (marché de Noël, exposition) : la limite parle d'autre chose
+  const m = LIMITE.exec(fold(e.title + " . " + (e.description || e.resa || "")).replace(/\s+/g, " ")); if (!m || /exposant|commercant|createur|benevole|concours|early|tarif reduit/.test(m[0])) return "";
+  const mois = MOIS.indexOf(m[3]) + 1, an = m[4] || String(+e.date.slice(0, 4) - (mois > +e.date.slice(5, 7) ? 1 : 0)), d = an + "-" + String(mois).padStart(2, "0") + "-" + m[2].padStart(2, "0");
+  if (!(m[1] === "avant" ? d <= today : d < today) || (Date.parse(e.date) - Date.parse(d)) / 864e5 > 90) return "";
+  return "Réservation demandée " + (m[1] === "jusqu'au" ? "jusqu’au" : m[1] === "avant" ? "avant le" : "au plus tard le") + " " + (+m[2] === 1 ? "1er" : +m[2]) + " " + MOIS_FR[mois - 1];
+}
+const api = { preuve, etat, corriger, mention, joursInconnus, limiteResa, extraitResa };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else window.WzMarches = api;
 })();

@@ -90,6 +90,13 @@
     } catch (e) { comLoading = false; comEchec = true; comFin(); }
   }
   document.addEventListener("focusin", function (e) { var t = e.target; if (t && (t.id === "city-search-input" || t.id === "sh-q")) loadCom(); }, true);
+  // téléphone : le clavier cache la moitié basse de l'écran, donc les communes proposées sous le champ. On remonte le champ sous le bandeau, une fois par saisie.
+  function remonter(t) {
+    if (!t || t.id !== "city-search-input" || !window.matchMedia || !matchMedia("(pointer: coarse)").matches) return;
+    var y = t.getBoundingClientRect().top; if (y > 150 || y < 60) window.scrollBy(0, y - 76);
+  }
+  document.addEventListener("focusin", function (e) { var t = e.target; setTimeout(function () { if (document.activeElement === t) remonter(t); }, 350); }, true);   // une fois le clavier ouvert
+  document.addEventListener("input", function (e) { if (String(e.target.value || "").length === 1) remonter(e.target); }, true);
   function makeBox(idp) {
     var box = document.createElement("div"); box.id = "wz-local" + idp; box.className = "wz-local-box";
     box.innerHTML = "<details><summary>🏘️ Île-de-France : choisis ton département</summary><div class='wz-l-row'></div></details>";

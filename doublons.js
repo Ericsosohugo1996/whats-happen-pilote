@@ -34,6 +34,23 @@ function fiche(e, i) {
 // mots propres à la sortie : ni la salle, ni la ville, ni un mot passe-partout
 const propres = (f, autre) => [...f.tous].filter((w) => !f.lieu.has(w) && !autre.lieu.has(w) && !GENERIQUES.has(w) && w.length > 1);
 
+// 31 décembre : une salle n'a qu'un réveillon qui commence à cette minute. Le titre passe-partout (« Réveillon de la Saint-Sylvestre »)
+// est donc la même soirée que l'autre titre de réveillon de la même salle, ou de la même adresse au numéro près.
+const REVEILLON = /\b(reveillons?|sylvestre|nouvel an|jour de l an|new years?|nye)\b/, A_PART = /\b(kids|enfants?|ados|famil\w+|services?|etage|salon)\b/;
+// « 45-47 rue La Boétie » : 45 et 47 ; un numéro collé à un nom de voie, jamais un code postal
+const numeros = (e) => { const m = /\b((?:\d{1,4} )+)(?:bis |ter )?(?:rue|r|avenue|av|place|boulevard|bd|chemin|route|quai|allee|impasse|esplanade|cours) /.exec(mots(e.place)); return m ? m[1].trim().split(" ") : []; };
+const voie = (e) => ((/\b\d{1,4} (?:bis |ter )?((?:rue|avenue|place|boulevard|chemin|route|quai|allee|impasse|esplanade|cours) \w+(?: \w+)?)/.exec(mots(e.place)) || [])[1] || "");
+const montant = (e) => { const m = /(\d+(?:[.,]\d+)?) ?(?:€|eur)/i.exec(String(e.price || "")); return m ? +m[1].replace(",", ".") : 0; };
+function memeReveillon(a, b, d, memeSalle, pa, pb) {
+  if (String(a.e.date).slice(5) !== "12-31" || a.e.date !== b.e.date || HEURE(a.e) !== HEURE(b.e) || HEURE(a.e) < "17:00") return false;
+  if (!REVEILLON.test(a.bruts) || !REVEILLON.test(b.bruts) || A_PART.test(a.bruts) !== A_PART.test(b.bruts) || (pa.length && pb.length)) return false;
+  const x = numeros(a.e), y = numeros(b.e), pxa = montant(a.e), pxb = montant(b.e), memeNumero = x.some((v) => y.includes(v));
+  if (x.length && y.length && !memeNumero) return false;   // « Comedy Club, 59 rue de Rome » n'est pas « Garage Comedy Club, 15 rue… »
+  if (pxa && pxb && Math.abs(pxa - pxb) > 0.1 * Math.max(pxa, pxb)) return false;   // deux prix différents : deux formules, on garde les deux
+  // un même robot qui publie deux titres différents parle le plus souvent de deux soirées
+  if (a.e.source === b.e.source && (/shotgun/i.test(a.e.source) || ((pa.length || pb.length) && (!pxa || pxa !== pxb)))) return false;
+  return (memeSalle && d <= 1) || (memeNumero && !!voie(a.e) && voie(a.e) === voie(b.e) && d <= 0.3);
+}
 function memeSortie(a, b) {
   const ha = HEURE(a.e), hb = HEURE(b.e), unRobot = a.e.source === b.e.source, sansHeure = !ha || !hb;
   // même robot, même titre au mot près, même endroit, aucune des deux n'a d'heure : « Marché de Gannat » publié deux fois
@@ -51,6 +68,7 @@ function memeSortie(a, b) {
   if (saSalle(a, b) && saSalle(b, a)) return false;
   if (unRobot && !memeSalle && d > 0.05) return false;
   const pa = propres(a, b), pb = propres(b, a);
+  if (memeReveillon(a, b, d, memeSalle, pa, pb)) return true;
   if (!pa.length || !pb.length) return false;
   const [court, long, fc, fl] = pa.length <= pb.length ? [pa, pb, a, b] : [pb, pa, b, a];
   if (!court.every((w) => fl.tous.has(w))) return false;
