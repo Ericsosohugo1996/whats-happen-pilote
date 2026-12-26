@@ -232,7 +232,8 @@
 
     const cityKey = prefill.lat && prefill.lng ? nearestCityForCoords(prefill.lat, prefill.lng) : (state.userPos ? nearestCityKey() : state.city);
     const cityName = (cityKey && typeof CITIES !== "undefined" && CITIES[cityKey]) ? CITIES[cityKey].name : "";
-    const nowStr = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) + " · " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const quand = prefill.createdAt ? new Date(prefill.createdAt) : new Date(); // sortie passée (« Surprends-moi ») : sa vraie date
+    const nowStr = quand.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) + " · " + quand.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
     const overlay = document.createElement("div");
     overlay.id = "souvenir-modal";
@@ -250,9 +251,10 @@
       '<div style="font-size:12px;">Ajouter une photo</div>' +
       '</div>' +
       '</div>' +
+      (prefill.deuxPhotos ? '<input type="file" id="souvenir-photo2-input" accept="image/*" style="display:none;" /><button type="button" id="souvenir-photo2" hidden style="width:100%;min-height:44px;margin:-4px 0 14px;border:1px solid #ddd;border-radius:12px;background:#fff;color:#14213D;font-size:13px;font-weight:700;">📷 Ajouter une 2e photo (facultatif)</button>' : '') +
       '<div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#f7f7f9;border-radius:12px;margin-bottom:14px;">' +
       '<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#333;">📍 <span id="souvenir-place-label" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span><input id="souvenir-place-input" type="text" maxlength="80" placeholder="Nom du lieu (ex. Chez Paul)" style="display:none;flex:1;min-width:0;border:1px solid #ddd;border-radius:10px;padding:7px 9px;font-size:13px;font-family:inherit;box-sizing:border-box;" /><button id="souvenir-place-edit" type="button" style="border:none;background:none;color:#E85D3D;font-size:12px;font-weight:700;cursor:pointer;padding:2px 4px;">Changer</button></div>' +
-      (cityName ? '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;">📍 ' + cityName + '</div>' : '') +
+      (prefill.ville || cityName ? '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;">📍 ' + esc(prefill.ville || cityName) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;">📅 <span id="souvenir-date-label">' + nowStr + '</span></div>' +
       '</div>' +
       '<textarea id="souvenir-text-input" placeholder="Écris ta pensée du moment..." style="width:100%;min-height:80px;border:1px solid #ddd;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;margin-bottom:12px;box-sizing:border-box;"></textarea>' +
@@ -270,6 +272,7 @@
       '<button id="souvenir-save-btn" style="flex:2;padding:12px;border-radius:999px;border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;font-size:13px;font-weight:700;">Enregistrer</button>' +
       '</div></div>';
     document.body.appendChild(overlay);
+    if (prefill.category) document.getElementById("souvenir-category-input").value = prefill.category;
 
     // lieu : affiché, avec un bouton "Changer" pour en écrire un autre (ou l'effacer)
     let chosenPlace = prefill.placeName || "";
@@ -312,7 +315,7 @@
         photoDate = selectedFile.lastModified; // photo plus ancienne : on garde sa vraie date
       }
       const dl = document.getElementById("souvenir-date-label");
-      if (dl) {
+      if (dl && !prefill.createdAt) {
         const dd = new Date(photoDate || Date.now());
         dl.textContent = dd.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) + " · " + dd.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
       }
@@ -333,6 +336,16 @@
       }
     });
 
+    // deuxième photo, facultative (« Surprends-moi ») : un second souvenir du même nom et du même jour, donc rangé dans le même dossier
+    let file2 = null, premier = null;
+    const btn2 = document.getElementById("souvenir-photo2"), input2 = document.getElementById("souvenir-photo2-input");
+    if (btn2) {
+      photoInput.addEventListener("change", function () { btn2.hidden = !selectedFile; });
+      photoPreview.addEventListener("click", function () { setTimeout(function () { btn2.hidden = !selectedFile; }, 0); }, true); // première photo retirée
+      btn2.addEventListener("click", function () { if (file2) { file2 = null; input2.value = ""; btn2.textContent = "📷 Ajouter une 2e photo (facultatif)"; } else input2.click(); });
+      input2.addEventListener("change", function () { file2 = input2.files[0] || null; if (file2) btn2.textContent = "✓ 2e photo ajoutée · Retirer"; });
+    }
+
     document.getElementById("souvenir-modal-close").addEventListener("click", function () {
       overlay.remove();
     });
@@ -348,7 +361,7 @@
       const text = document.getElementById("souvenir-text-input").value;
       const category = document.getElementById("souvenir-category-input").value;
       try {
-        const saved = await saveSouvenir({
+        const saved = premier || await saveSouvenir({   // « premier » : déjà enregistré, seule la 2e photo avait échoué
           file: selectedFile,
           text: text,
           placeName: chosenPlace,
@@ -356,12 +369,18 @@
           lat: prefill.lat,
           lng: prefill.lng,
           category: category,
-          createdAt: photoDate || undefined,
-          skipWeather: !!photoDate,
+          createdAt: prefill.createdAt || photoDate || undefined,
+          skipWeather: !!(prefill.createdAt || photoDate),
+          importKey: prefill.importKey,
+          ville: prefill.ville,
         });
+        if (!saved) { btn.textContent = "Enregistrer"; btn.disabled = false; return; } // pas connecté : rien de ce qui est écrit n'est perdu
+        premier = saved;
+        if (prefill.onSaved) prefill.onSaved(saved); // même si la 2e photo échoue : pas de second souvenir plus tard
+        const seconde = file2 && selectedFile ? await saveSouvenir({ file: file2, placeName: chosenPlace, placeId: placeEdited ? "" : prefill.placeId, lat: prefill.lat, lng: prefill.lng, category: category, createdAt: saved.createdAt - 1, skipWeather: true, importKey: prefill.importKey + "-2", ville: prefill.ville }) : null;
 
         const vis = overlay.querySelector('input[name="souvenir-visib"]:checked');
-        if (saved && saved.photoUrl && vis && vis.value === "amis" && window.__wzSharePhoto) { await window.__wzSharePhoto(saved); }
+        if (saved && saved.photoUrl && vis && vis.value === "amis" && window.__wzSharePhoto) { await window.__wzSharePhoto(saved); if (seconde) await window.__wzSharePhoto(seconde); }
         overlay.remove();
         if (window.__renderSouvenirsScreen) window.__renderSouvenirsScreen();
       } catch (err) {
@@ -478,6 +497,7 @@
       (s.photoUrl ? '<img data-prive src="' + esc(s.photoUrl) + '" style="width:100%;border-radius:10px;max-height:280px;object-fit:cover;display:block;" />' : '') +
       (s.text ? '<div style="font-family:\'Fraunces\', Georgia, serif; font-style:italic; font-size:14.5px; color:#333; margin-top:14px; line-height:1.5;">' + esc(s.text) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#999;">' + (s.placeName ? '📍 ' + esc(s.placeName) + ' · ' : '') + (villeDe(s) ? esc(villeDe(s)) + ' · ' : '') + dateStr + (s.weatherIcon ? ' · ' + s.weatherIcon + ' ' + s.weatherTemp + '°C' : '') + '</div>' +
+      (trouveeParSurprise(s) ? '<div style="margin-top:6px;font-size:12.5px;color:#666;">✉️ Trouvée avec Surprends-moi</div>' : '') +
       (photoDunInvite(s) ? '<div style="margin-top:6px;font-size:12.5px;color:#666;">📷 Photo de ' + esc(s.sharedFrom) + ', visible par toi seul</div>' : '') +
       '</div>' +
       (s.photoUrl ? '<button id="souvenir-detail-nom" style="width:100%;margin-top:14px;padding:13px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;">' + (evenementDe(s) ? (villeDe(s) ? "📍 Changer la ville" : "📍 Ajouter la ville") : s.placeName ? "✏️ Changer le nom ou la ville" : "📁 Donner un nom, ranger dans un dossier") + '</button>' : '') +
@@ -664,6 +684,7 @@
   // rangent sous une seule carte. Les autres photos se rangent ensemble si elles ont le même nom et le même jour.
   function jourDe(t) { return new Date(t).toLocaleDateString("fr-FR"); }
   function evenementDe(s) { const m = /^soiree-(.+)-[^-]+$/.exec(s.importKey || ""); return m ? m[1] : ""; }
+  function trouveeParSurprise(s) { return /^surprise-/.test(s.importKey || ""); } // gardée depuis « Surprends-moi » (nouveau/surprise.js)
   function photoDunInvite(s) { return !!(s.sharedFrom && evenementDe(s)); }
   function dossierDe(s) {
     const nom = String(s.placeName || "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -919,6 +940,17 @@
       });
     }
 
+    // une surprise choisie avec « Surprends-moi », passée et pas encore gardée : une seule à la fois
+    const suivi = window.__wzSurpriseSuivi, passee = list && suivi && suivi.passees()[0];
+    if (passee) {
+      const b = document.createElement("div");
+      b.className = "cn-info cn-surp";
+      b.innerHTML = "<span>✉️ Ta surprise, " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
+      screen.insertBefore(b, tabsEl);
+      b.querySelector("[data-oui]").addEventListener("click", function () { suivi.garder(passee.id); });
+      b.querySelector("[data-non]").addEventListener("click", function () { suivi.retirer(passee.id); b.remove(); });
+    }
+
     // Ancien album de photos locales (IndexedDB) pour la ville demandée : on propose
     // de l'importer dans "Mon carnet" pour n'avoir plus qu'un seul système.
     if (preferredCityKey) {
@@ -992,7 +1024,7 @@
           esc(p.placeName || "Souvenir") + "</b><small>" + jour + (villeDe(p) ? " · " + esc(villeDe(p)) : "") + "</small></button>";
       }
       const date = new Date(s.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-      const nom = esc(s.placeName || (s.text && !s.photoUrl ? "Petit mot" : "Souvenir")), sous = date + (villeDe(s) ? " · " + esc(villeDe(s)) : "");
+      const nom = esc(s.placeName || (s.text && !s.photoUrl ? "Petit mot" : "Souvenir")), sous = date + (villeDe(s) ? " · " + esc(villeDe(s)) : "") + (trouveeParSurprise(s) ? ' · <span title="Trouvée avec Surprends-moi">✉️</span>' : "");
       const meteo = s.weatherIcon && s.weatherTemp != null ? '<span class="cn-m">' + esc(s.weatherIcon) + " " + esc(s.weatherTemp) + "°</span>" : "";
       if (!s.photoUrl) return '<button type="button" class="cn-c mot" data-id="' + esc(s.id) + '"><q>' + esc(s.text || "J’y étais !") + "</q><b>" + nom + "</b><small>" + sous + "</small></button>";
       return '<button type="button" class="cn-c" data-id="' + esc(s.id) + '"><span class="cn-p"><img data-prive src="' + esc(s.photoUrl) + '" alt="" loading="lazy" decoding="async">' + meteo + "</span><b>" + nom + "</b><small>" + sous + (s.text ? " · ✏️" : "") + "</small></button>";
