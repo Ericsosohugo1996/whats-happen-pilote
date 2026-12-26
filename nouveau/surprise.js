@@ -12,6 +12,7 @@
   var calme = false; try { calme = matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) {}
   var host = null, R = null, G = null, run = 0, focusBack = null, pose = null, avant = null, refus = false;   // pose : position prise pour cet écran seulement ; refus : ne pas redemander aujourd'hui dans cette page. G : la partie en cours
   function api() { return window.__wzSurpriseApi; }
+  function mesure(g) { if (window.__wzGeste) window.__wzGeste(g); else (window.__wzGestes = window.__wzGestes || []).push(g); }   // un simple total, sans la sortie ni la personne (retours.js)
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(q) { return R.querySelector(q); }
   function D(n) { return window.__wzIsoDay(n); }
@@ -101,9 +102,9 @@
   }
   function free(ev) { return /^gratuit\s*$/i.test(String(ev.price || "")); }
   var MOT = { "Musique": "En musique", "Soirée": "Pour vibrer", "Spectacles": "Sur scène", "Théâtre": "Sur scène", "Festival": "En fête", "Marché": "À flâner", "Expo": "À regarder", "Sport": "Pour vibrer", "Famille": "Petits et grands", "Brocante": "À chiner" };
-  function clues(x) { return [when(x.ev), dist(x.ev).replace("À environ ", ""), free(x.ev) ? "Gratuit" : MOT[x.ev.category] || ""].filter(Boolean); }
+  function clues(x) { return [when(x.ev), dist(x.ev).replace("À environ ", ""), free(x.ev) ? "Gratuit" : x.ev.atouts || MOT[x.ev.category] || ""].filter(Boolean); }
   // le titre de l'enveloppe donne le ton, sans rien dévoiler
-  var TON = { "Musique": "On monte le son ?", "Soirée": "On sort ?", "Spectacles": "Le rideau va se lever", "Théâtre": "Le rideau va se lever", "Festival": "Ça sent la fête", "Marché": "On va flâner ?", "Expo": "Ouvre grand les yeux", "Sport": "Ça va vibrer", "Famille": "Petits et grands, suivez-moi", "Brocante": "On va chiner ?" };
+  var TON = { "Musique": "On monte le son ?", "Soirée": "On sort ?", "Spectacles": "Le rideau va se lever", "Théâtre": "Le rideau va se lever", "Festival": "Ça sent la fête", "Marché": "On va flâner ?", "Expo": "Ouvre grand les yeux", "Sport": "Ça va vibrer", "Famille": "Petits et grands, suivez-moi", "Brocante": "On va chiner ?", "Bar": "On va boire un verre ?" };
   function dateWord(iso) {
     if (iso === D(0)) return "aujourd’hui"; if (iso === D(1)) return "demain";
     return new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
@@ -145,14 +146,14 @@
   // le prix connu, comme sur la fiche ; sinon la phrase choisie par Eric. Un marché n'a pas de billet d'entrée : rien
   function prix(ev) {
     var f = window.wzPrixFiche ? window.wzPrixFiche(ev) : null, t = String((f ? f.texte : ev.price) || "").replace(/\s+/g, " ").trim();
-    if (!t || /^(voir sur place|billetterie\b.*|prix à vérifier.*|[\d.,]+)$/i.test(t)) return ev.category === "Marché" ? "" : "Prix à vérifier avec l’organisateur";
+    if (!t || /^(voir sur place|billetterie\b.*|prix à vérifier.*|[\d.,]+)$/i.test(t)) return ev.category === "Marché" ? "" : ev.duSoir ? "Prix à voir sur place" : "Prix à vérifier avec l’organisateur";
     if (t.length > 48 || /^prix : voir/i.test(t)) return "Prix : voir la fiche";
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
   // une ligne pour le jour, l'heure et la distance, une autre pour le lieu
   // au-delà de 2 km, l'ordre de grandeur du trajet, seulement si la position est connue (4,8 min par km à vol d'oiseau, arrondi aux 5 min du dessus)
   function velo(ev) { return moi() && ev.distance > 2 && ev.distance <= 10 ? ", environ\u00a0" + Math.ceil(ev.distance * 4.8 / 5) * 5 + "\u00a0min\u00a0à\u00a0vélo" : ""; }
-  function quand(ev) { return [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v") + velo(ev)].filter(Boolean).join(" · "); }
+  function quand(ev) { return ev.duSoir ? dist(ev) + velo(ev) : [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v") + velo(ev)].filter(Boolean).join(" · "); }
 
   // ---------- la suite : une surprise choisie, puis passée, peut rejoindre le carnet ----------
   var SUIVI = "wz-surprise-suivi";
@@ -181,7 +182,7 @@
     window.__openAddSouvenirModal({
       placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), deuxPhotos: true,
       category: /Musique|Soirée|Festival/.test(s.genre) ? "Soirée" : /Expo|Spectacles|Théâtre/.test(s.genre) ? "Culture" : "Autre",
-      onSaved: function () { retirer(s.id); }
+      onSaved: function () { retirer(s.id); mesure("s-souvenir"); }
     });
     return true;
   }
@@ -223,6 +224,8 @@
     '#page .l{display:grid;gap:12px;margin-bottom:auto}#page .l button{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px;width:100%;background:#fff;border-radius:22px;padding:12px;text-align:left;font-weight:400;box-shadow:0 14px 26px -18px rgba(70,40,10,.55)}#page .l button.nu{grid-template-columns:1fr;padding:16px}#page .l img{width:76px;height:86px;border-radius:14px;object-fit:cover;display:block}' +
     '#page .hier{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 26px -18px rgba(70,40,10,.55)}#page .hier img{width:100%;height:min(34cqh,260px);border-radius:0}#page .hier span{display:block;padding:14px 16px 16px}' +
     '#page b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 18px/1.22 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}#page small{display:block;font-size:14px;line-height:1.4;color:#575C7C}#page .h{color:#C02F18;font-weight:700}#page .bas{display:grid;gap:6px}#page .note{font-size:13px;color:#6A5B4A;text-align:center}#page button:focus-visible{outline-color:#4B4CE0}' +
+    '#page .dur{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:24px;background:#F1E2CB}#page .l .dur button{display:block;width:auto;min-height:44px;padding:0 6px;border-radius:20px;background:none;box-shadow:none;text-align:center;font-size:15px;font-weight:600;color:#0B0D24}#page .l .dur [aria-pressed=true]{background:#0B0D24;color:#fff}' +
+    '#page .prog{list-style:none;margin:0;padding:0}#page .prog .hop{margin:0 0 0 30px;padding:9px 0 9px 16px;border-left:2px dashed #D9B68F;font-size:14px;color:#5B5048}#page .im{position:relative;display:block;width:76px;height:86px;border-radius:14px;overflow:hidden}#page .im .nv-des{position:absolute;inset:0;background:linear-gradient(140deg,var(--a),var(--b));color:#fff}#page .im .nv-des svg{position:absolute;display:block}#page .im .nv-des>svg:first-child{width:70%;height:70%;left:15%;top:15%}#page .im .nv-bon{display:none}#page .im img{position:absolute;inset:0}#page .l button.repas{background:none;box-shadow:none;border:2px dashed #D9B68F;padding:12px 16px}#page .duo2{display:grid;grid-template-columns:1fr 1fr}#page .l .note{text-align:left}' +
     '.clair #haut button{background:#fff;color:#0B0D24}' +
     '@media(max-height:680px){#ferme{padding-top:62px;padding-bottom:10px}#ferme h1{font-size:25px}#quand{margin-bottom:1.2cqh}#quand button,#jours button{height:40px}#indices li{padding:6px 11px;font-size:14px}}' +
     '@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#neige{display:none}}';
@@ -327,7 +330,9 @@
     setTimeout(function () { try { navigator.geolocation.getCurrentPosition(function (p) { end({ lat: p.coords.latitude, lng: p.coords.longitude }); }, function () { refus = true; end(null); }, { timeout: 8000, maximumAge: 300000 }); } catch (e) { end(null); } }, 700);
   }
   function sorties(ok) {   // les sorties de la ville sont peut-être encore en route (10 s au plus)
-    var t0 = Date.now(); (function voir() { if (!window.__wzDataLoading && Date.now() - t0 > 60 || Date.now() - t0 > 10000) ok(); else setTimeout(voir, 200); })();
+    var t0 = Date.now(), fin = ok, bars = api() && api().barsLoad ? api().barsLoad() : null;
+    ok = function () { if (!bars) return fin(); var fait = false, une = function () { if (!fait) { fait = true; fin(); } }; bars.then(une); setTimeout(une, 1500); };   // les bars du soir (idea.js) : 1,5 s au plus
+    (function voir() { if (!window.__wzDataLoading && Date.now() - t0 > 60 || Date.now() - t0 > 10000) ok(); else setTimeout(voir, 200); })();
   }
   function demarrer() {
     var me = ++run, sansVille = document.body.classList.contains("wz-nocity"), c = commune() || CITIES[state.city]; voyons("Voyons voir…");
@@ -346,7 +351,7 @@
     if (G.opening) return; G.opening = true; var me = run;
     try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
     $("#scene").className = "clind ouvre";
-    setTimeout(function () { G.opening = false; if (me !== run) return; if (!G.ami) { markOpened(G.x.ev.id); api().mark(G.x.ev, "shown"); G.seen[G.x.ev.id] = G.x; G.next = null; if (G.ids.length < MAX) prepare(); } show(G.x, true); }, calme ? 0 : 520);
+    setTimeout(function () { G.opening = false; if (me !== run) return; if (!G.ami) { markOpened(G.x.ev.id); mesure("s-revelee"); api().mark(G.x.ev, "shown"); G.seen[G.x.ev.id] = G.x; G.next = null; if (G.ids.length < MAX) prepare(); } show(G.x, true); }, calme ? 0 : 520);
   }
   // ---------- 2. la sortie, en grand ----------
   function show(x, fresh) {
@@ -354,16 +359,16 @@
     $("#scene").className = (fresh ? "neuf " : "") + (x.ratio && (x.ratio < 1.18 || ev.source === "shotgun") ? "affiche" : "");
     ["#photo", "#flou"].forEach(function (q) { var im = $(q); im.hidden = !x.src; if (x.src) im.src = x.src; else im.removeAttribute("src"); });
     $("#des").innerHTML = !x.src && window.__nvDessin ? "<em>Illustration</em>" + window.__nvDessin(ev.category) : "";   // un dessin, jamais une photo d'illustration
-    $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").className = titre(ev).length > 60 ? "long" : ""; $("#nom").textContent = titre(ev).replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#qd").textContent = quand(ev); $("#ou").textContent = lieu(ev.place); $("#prix").hidden = !p; $("#prix").textContent = p;
-    $("#credit").textContent = !x.src ? "Illustration Whazup, ce n’est pas une photo du lieu" : ev.photoCredit ? "Photo : " + String(ev.photoCredit).replace(/^(photo|image)\s*:\s*/i, "") : "";
-    $(".go").textContent = G.ami ? "Voir la sortie" : "J’y vais"; $(".alt").textContent = G.ami ? "Je viens !" : G.ids.length < MAX ? "Une autre" : "Mes surprises"; $(".lien").hidden = !!G.ami;
+    $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").className = titre(ev).length > 60 ? "long" : ""; $("#nom").textContent = titre(ev).replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#qd").textContent = quand(ev); $("#ou").textContent = lieu(ev.place) + (ev.atouts ? " · " + ev.atouts : ""); $("#prix").hidden = !p; $("#prix").textContent = p;
+    $("#credit").textContent = !x.src ? (ev.duSoir ? "Horaires d’après OpenStreetMap, à confirmer avant de partir. " : "") + "Illustration Whazup, ce n’est pas une photo du lieu" : ev.duSoir ? "Horaires d’après OpenStreetMap, à confirmer avant de partir. Photo : " + ev.photoCredit : ev.photoCredit ? "Photo : " + String(ev.photoCredit).replace(/^(photo|image)\s*:\s*/i, "") : "";
+    $(".go").textContent = G.ami ? "Voir la sortie" : "J’y vais"; $(".alt").textContent = G.ami ? "Je viens !" : G.ids.length < MAX ? "Une autre" : "Mes surprises"; $(".lien").hidden = !!G.ami || !!ev.duSoir; if (ev.duSoir) $("#coeur").hidden = true;   // un bar n'a pas de page à partager
     $("#carte").scrollTop = 0; $("#conf").innerHTML = "";
     if (fresh && !calme) confetti();
     aim(".go");
   }
   function coeur() { var on = false; try { on = setHasEvent(state.favorites, G.x.ev); } catch (e) {} $("#coeur").setAttribute("aria-pressed", String(on)); return on; }
   function favori() {
-    window.__nvFav(G.x.ev.id, true); var on = coeur(), me = run; if (on) { G.coeur = true; api().track("surprise_fav"); }
+    window.__nvFav(G.x.ev.id, true); var on = coeur(), me = run; if (on) { G.coeur = true; mesure("s-coeur"); api().track("surprise_fav"); }
     $("#dit").textContent = on ? "Gardée dans tes favoris" : "Retirée de tes favoris"; setTimeout(function () { if (me === run && R) $("#dit").textContent = ""; }, 2200);
   }
   function confetti() {
@@ -376,7 +381,7 @@
     setTimeout(function () { if (me === run) box.innerHTML = ""; }, 2700);
   }
   // ---------- 3. « J'y vais » : la fiche complète (« Un programme » reste dans « Autres idées ») ----------
-  function go() { api().track("surprise_go"); if (!G.ami) choisie(G.x); detail(G.x.ev.id); }
+  function go() { api().track("surprise_go"); if (!G.ami) { choisie(G.x); mesure("s-jyvais"); } detail(G.x.ev.id); }
   function row(ev, h, sub, src) { return '<button type="button" class="' + (src ? "" : "nu") + '" data-a="fiche" data-id="' + esc(ev.id) + '">' + (src ? '<img src="' + esc(src) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(h) + "</small><b>" + esc(ev.title) + "</b><small>" + esc(sub) + "</small></span></button>"; }
   function page(t, p, list, bas) { $("#page").innerHTML = '<div class="t"><h1>' + t + "</h1><p>" + p + '</p></div><div class="l">' + list + '</div><div class="bas">' + bas + "</div>"; $("#page").scrollTop = 0; }
   // ---------- 4. toutes les enveloppes sont ouvertes ----------
@@ -397,7 +402,52 @@
   function menu() {
     run++; G.prev = $("#carte").hidden ? ($("#page").hidden ? "ferme" : "page") : "carte"; only("page"); var d = api().dinner();
     function b(a, t, s) { return '<button type="button" class="nu" data-a="ancien" data-id="' + a + '"><span><b>' + t + "</b><small>" + s + "</small></span></button>"; }
-    page("Autres idées", "Tu préfères choisir toi-même ?", b("plan", "Un programme", "Plusieurs sorties qui s’enchaînent à pied") + (d ? b("dinner", (d === "diner" ? "Dîner" : "Déjeuner") + " surprise", "Une adresse cachée à moins de 15 min à pied") : "") + b("refine", "Affiner ma surprise", "Choisir le moment et le genre de sortie") + '<button type="button" class="nu" data-a="cafes"><span><b>Cafés et tables sympas</b><small>Où déjeuner, goûter ou dîner</small></span></button>', '<button type="button" class="go" data-a="retour">Revenir à ma surprise</button>');
+    page("Autres idées", "Tu préfères choisir toi-même ?", b("plan", "Un programme", "Plusieurs sorties qui s’enchaînent à pied").replace('data-a="ancien"', 'data-a="prog"') + (d ? b("dinner", (d === "diner" ? "Dîner" : "Déjeuner") + " surprise", "Une adresse cachée à moins de 15 min à pied") : "") + b("refine", "Affiner ma surprise", "Choisir le moment et le genre de sortie") + '<button type="button" class="nu" data-a="cafes"><span><b>Cafés et tables sympas</b><small>Où déjeuner, goûter ou dîner</small></span></button>', '<button type="button" class="go" data-a="retour">Revenir à ma surprise</button>');
+  }
+  // ---------- « Un programme » : proposé tout de suite, un seul réglage, la durée ----------
+  // idea.js ne garde que des sorties qu'on a le temps de rejoindre et de faire ; s'il n'y en a pas assez, l'écran le dit et regarde demain
+  var DUREES = [[180, "3 heures"], [300, "5 heures"], [600, "Une journée"]], P = null;
+  function hm(m) { return m % 1440 === 0 ? "minuit" : Math.floor(m / 60) % 24 + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : ""); }
+  function duree(m) { return m < 60 ? m + " min" : hm(m); }
+  function programme() {
+    var me = ++run; only("page");
+    page("Un programme", "Je cherche des sorties qui s’enchaînent…", "", "");
+    var fait = false; function une() { if (fait || me !== run) return; fait = true; P = { l: [], i: 0, d: 0 }; composer(0); }
+    sorties(function () { api().restos().then(une, une); setTimeout(une, 2500); });
+  }
+  // d = 0 : on commence par 5 heures, puis 3 heures, puis la journée ; aujourd'hui d'abord, demain ensuite
+  function composer(d) {
+    var a = [false, true], essais = d ? [d] : [300, 600], tard = new Date().getHours() >= 17, i, k, l;
+    for (i = 0; i < 2; i++) for (k = 0; k < essais.length; k++) {
+      if (!i && tard && essais[k] === 600) continue;   // après 17 h, une journée commence demain
+      l = api().programmes(essais[k], a[i]); if (l.length) { P = { l: l, i: 0, d: essais[k], demain: a[i], voulu: d }; return programmeVu(); }
+    }
+    P = { l: [], i: 0, d: d || 600, voulu: d }; programmeVu();
+  }
+  function programmeVu() {
+    run++; only("page");
+    var q = P.l[P.i], tard = new Date().getHours() >= 17, choix = '<div class="dur" role="group" aria-label="Combien de temps as-tu ?">' + DUREES.map(function (x) { return '<button type="button" data-a="duree" data-id="' + x[0] + '" aria-pressed="' + (P.d === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>";
+    var pasAuj = P.demain && !(tard && P.d === 600);
+    if (!q) {
+      page("Pas assez de sorties", "Je n’ai pas trouvé deux sorties proches qui s’enchaînent en " + (P.d === 600 ? "une journée" : P.d / 60 + " heures") + ", ni aujourd’hui ni demain. Je préfère te le dire plutôt que de te faire courir.", choix, '<button type="button" class="go" data-a="retour">' + (G.x ? "Revenir à ma surprise" : "Une surprise à la place") + '</button><button type="button" class="lien" data-a="liste">Voir toutes les sorties</button>');
+      return aim("#page .bas .go");
+    }
+    var st = q.etapes, vraies = st.filter(function (s) { return !s.meal; }), der = vraies[vraies.length - 1], est = vraies.some(function (s) { return s.k.estime; });
+    var h = st.map(function (s, i) {
+      var ev = s.ev, hop = "";
+      if (i) { hop = '<li class="hop">' + s.walk + " min à pied" + (s.pause >= 15 && !s.meal && !st[i - 1].meal ? ", puis " + duree(Math.round(s.pause / 5) * 5) + " de pause" : "") + "</li>"; }
+      if (s.meal) return hop + '<li><button type="button" class="nu repas" data-a="fiche" data-id="' + esc(ev.id) + '"><span><small class="h">Vers ' + hh(ev.time) + " · une pause " + (s.meal === "gouter" ? "goûter" : s.meal === "diner" ? "dîner" : "déjeuner") + "</small><b>" + esc(ev.title) + "</b><small>" + esc(ev.kind || "") + " · horaires à vérifier</small></span></button></li>";
+      var src = api().vraie(ev) ? ev.photo : "", p = prix(ev), ou = lieu(ev.place);
+      return hop + '<li><button type="button" class="etape" data-a="fiche" data-id="' + esc(ev.id) + '"><i class="im">' + (window.__nvDessin ? window.__nvDessin(ev.category) : "") + (src ? '<img src="' + esc(src) + '" alt="" referrerpolicy="no-referrer">' : "") + '</i><span><small class="h">' + (s.k.ouv ? "Vers " + hm(s.deb) + " · ouvert jusqu’à " + hm(s.k.b) : hm(s.deb) + (s.k.estime ? "" : " à " + hm(s.fin))).replace(/(\d) h/g, "$1\u00a0h").replace(/h (\d)/g, "h\u00a0$1") + "</small><b>" + esc(titre(ev)) + "</b><small>" + esc(ou.indexOf(titre(ev)) === 0 ? ou.slice(titre(ev).length).trim() || ou : ou) + (i || !dist(ev) ? "" : " · " + esc(dist(ev).replace(/^À/, "à").replace(/^V/, "v"))) + "</small>" + (p ? "<small>" + esc(p) + "</small>" : "") + "</span></button></li>";
+    }).join("");
+    page("Ton programme", (pasAuj ? "Pas assez de sorties qui s’enchaînent " + (P.voulu ? "en " + (P.d === 600 ? "une journée" : P.d / 60 + " heures") + " " : "") + "aujourd’hui. Voici pour demain" : P.demain ? "Demain" : "Aujourd’hui") + ", de " + hm(vraies[0].deb) + " à " + (der.k.estime ? "environ " : "") + hm(der.fin) + ".",
+      choix + '<ol class="prog">' + h + "</ol>" + '<p class="note">' + (est ? "Quand l’heure de fin n’est pas annoncée, la durée est estimée. " : "") + "Temps à pied estimés. Pense à réserver si besoin." + (moi() || !nomVille() ? "" : " Sans ta position, le départ est le centre de " + esc(nomVille()) + ".") + "</p>",
+      (P.l.length > 1 ? '<button type="button" class="go" data-a="pautre">Un autre programme</button>' : "") + '<div class="duo2"><button type="button" class="lien" data-a="penvoi">Envoyer à un ami</button><button type="button" class="lien" data-a="pagenda">Ajouter au calendrier</button></div>');
+    [].forEach.call(R.querySelectorAll("#page .im img"), function (im) { im.onerror = function () { im.remove(); }; });
+    aim('#page [data-a="duree"][aria-pressed=true]');
+  }
+  function programmeTexte() {
+    return "Ça te dit, ce programme ? " + (P.demain ? "Demain" : "Aujourd’hui") + " :\n" + P.l[P.i].etapes.map(function (s) { return hh(s.ev.time) + " · " + (s.meal ? s.ev.title : titre(s.ev)) + (s.meal ? "" : " (" + lieu(s.ev.place) + ")"); }).join("\n");
   }
   function back() { if (G.x && G.seen[G.x.ev.id]) return show(G.x); if (G.ids.length >= MAX) return done(); if (G.prev === "page" && G.vide === G.mode) return rien(); envelope(); }
   function detail(id) { shut(true); api().open(id); }
@@ -405,8 +455,8 @@
 
   // ---------- envoyer l'enveloppe fermée ----------
   // le lien est dans le texte, pas à part : sinon WhatsApp sur iPhone envoie le message sans l’affiche
-  function send(url, txt) {
-    if (navigator.share) return navigator.share({ title: "Une surprise pour toi", text: txt + "\n\n" + url }).catch(function () {});
+  function send(url, txt, nom) {
+    if (navigator.share) return navigator.share({ title: nom || "Une surprise pour toi", text: txt + "\n\n" + url }).catch(function () {});
     if (navigator.clipboard) navigator.clipboard.writeText(txt + " " + url).then(function () { var b = $("#page").hidden ? $(".lien") : $("#page .go"); if (b) b.textContent = "Lien copié"; }).catch(function () {});
   }
   function click(e) {
@@ -423,15 +473,20 @@
       if (G.ids.length >= MAX) return done();
       api().track("surprise_next"); api().mark(G.x.ev, "skip"); return envelope();
     }
-    if (a === "envoi") { api().track("surprise_share"); return send("https://whazup.fr/sorties/e/surprise?ev=" + encodeURIComponent(G.x.ev.id) + (G.x.ev.city ? "&v=" + encodeURIComponent(G.x.ev.city) : ""), "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
-    if (a === "fiche") return detail(id);
+    if (a === "envoi") { api().track("surprise_share"); mesure("s-partage"); return send("https://whazup.fr/sorties/e/surprise?ev=" + encodeURIComponent(G.x.ev.id) + (G.x.ev.city ? "&v=" + encodeURIComponent(G.x.ev.city) : ""), "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
+    if (a === "fiche") { mesure("s-fiche"); return detail(id); }
     if (a === "coeur") return favori();
-    if (a === "garder") { var gid = G.passee; api().track("surprise_souvenir"); shut(true); return garder(gid); }
-    if (a === "pasla") { retirer(G.passee); return demarrer(); }
+    if (a === "garder") { var gid = G.passee; api().track("surprise_souvenir"); mesure("s-reponse"); shut(true); return garder(gid); }
+    if (a === "pasla") { mesure("s-reponse"); retirer(G.passee); return demarrer(); }
     if (a === "suite") return demarrer();
     if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
     if (a === "menu") return menu();
-    if (a === "retour") return back();
+    if (a === "retour") { if (!G.pret) return demarrer(); return back(); }
+    if (a === "prog") { api().track("surprise_plan"); return programme(); }
+    if (a === "duree") { api().track("surprise_plan_duree"); return composer(+id); }
+    if (a === "pautre") { api().track("surprise_plan_next"); P.i = (P.i + 1) % P.l.length; return programmeVu(); }
+    if (a === "penvoi") return send("https://whazup.fr", programmeTexte(), "Un programme");
+    if (a === "pagenda") return api().agenda(P.l[P.i].etapes.filter(function (s) { return !s.meal; }));
     if (a === "ancien") return classic(id);
     if (a === "cafes") { location.href = "adresses.html"; return; }
     if (a === "liste") { shut(true); var t = document.querySelector('[data-nv="explore"]'); if (t) t.click(); }
@@ -450,10 +505,16 @@
   window.__wzEnveloppe = function () {
     if (!api() || !document.body.attachShadow) return false;
     G = { ids: [], seen: {}, list: [], ratees: [], jours: [], next: null, mode: "now" };
-    build(); api().track("surprise_open", { when: "now" });
+    build(); api().track("surprise_open", { when: "now" }); mesure("s-ouverte");
     var p = passees().filter(function (s) { return !s.vu; })[0];
     if (p && window.__openAddSouvenirModal) question(p); else demarrer();
     return true;
+  };
+  // « Un programme », demandé depuis l'ancien écran (idea.js)
+  window.__wzProgramme = function () {
+    if (!api() || !api().programmes || !document.body.attachShadow) return false;
+    G = { ids: opened(), seen: {}, list: [], ratees: [], jours: [], next: null, mode: "now" };
+    build(); programme(); return true;
   };
   // lien reçu d'un ami : ?ev=…&v=…&surprise=1 → l'enveloppe fermée au lieu de la fiche (une seule fois)
   try {
