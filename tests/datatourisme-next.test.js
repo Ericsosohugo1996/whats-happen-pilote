@@ -12,7 +12,7 @@ function load(nowIso, fetchImpl, fakeStream) {
   let src = fs.readFileSync(FILE, "utf8").replace("export default {", "const __worker = {");
   // lot 2B : l'import du CSV (téléchargement de 58 Mo) est remplacé par une liste fournie par le test
   if (fakeStream) src = src.replace("async function streamAndFilter(", "async function __vraiStreamAndFilter(") + "\nasync function streamAndFilter(t) { return __fakeStream(t); }";
-  src += "\nmodule.exports = { nearestCity, streamAndFilter, sortiesDeSecours, daysFrom, recurrenceFromApi, parsePeriods, applyPeriods, nextOpening, parisIso, priceFromApi, runHeures, runSync, runRattrapage, __worker };";
+  src += "\nmodule.exports = { nearestCity, streamAndFilter, sortiesDeSecours, daysFrom, recurrenceFromApi, parsePeriods, applyPeriods, nextOpening, parisIso, priceFromApi, pickTexte, runHeures, runSync, runRattrapage, __worker };";
   const Real = Date, fixed = new Real(nowIso).getTime();
   class FakeDate extends Real { constructor(...a) { if (a.length) super(...a); else super(fixed); } static now() { return fixed; } }
   const ctx = { module: { exports: {} }, Date: FakeDate, Intl, console, Response, TextEncoder, TextDecoder, btoa, atob, URL, setTimeout, Promise, JSON, Math, fetch: fetchImpl || (() => { throw new Error("pas de réseau"); }), __fakeStream: fakeStream };
@@ -284,6 +284,39 @@ test("panne DataTourisme — quelques retraits normaux ou des sorties terminées
   const veille = Array.from({ length: 20000 }, (_, i) => ({ id: "dt-" + i, date: "2026-12-10" }));
   assert.strictEqual(W.sortiesDeSecours(veille, veille.slice(25), "2026-12-04").length, 0);
   assert.strictEqual(W.sortiesDeSecours(veille, [], "2026-12-11").length, 0, "toutes terminées");
+});
+
+// textes officiels (hasDescription) : l'export CSV en laisse environ 4 sur 10 vides
+const VIDE = "Événement importé depuis DataTourisme (licence ouverte, ADN Tourisme).", TEXTE = "Une visite pour découvrir une cinquantaine de plantes sauvages et cultivées.";
+const sortie = { id: "dt-vieux-pays-0001", city: "paris", title: "Marché du Vieux Pays", date: "2026-12-04", time: "", place: "Paris", price: "Voir sur place", description: VIDE };
+test("texte officiel : français seulement, texte long d'abord, sans balises, coupé à la fin d'une phrase", () => {
+  const t = (...d) => load(NOW).pickTexte({ hasDescription: d });
+  assert.strictEqual(t({ shortDescription: { "@fr": ["Un texte court mais assez long pour présenter la sortie."] }, description: { "@fr": ["<p>" + TEXTE + "</p>"], "@en": ["English text, long enough to be kept by mistake."] } }), TEXTE);
+  assert.strictEqual(t({ shortDescription: { fr: TEXTE } }), TEXTE);
+  assert.strictEqual(t({ description: { "@en": ["English text, long enough to be kept by mistake."] } }), "", "jamais un texte anglais");
+  assert.strictEqual(t({ description: { "@fr": ["Réservation."] } }), ""); assert.strictEqual(load(NOW).pickTexte({}), "");
+  const long = t({ description: { "@fr": [Array(30).fill(TEXTE).join(" ")] } }); assert.ok(long.length <= 603 && / …$/.test(long) && /\. …$/.test(long), long.slice(-30));
+});
+test("texte officiel : remplit une fiche vide, ne remplace jamais un texte", async () => {
+  const plus = { hasDescription: [{ description: { "@fr": [TEXTE] } }] };
+  const x = await runHeuresWith([{ ...sortie }], plus); assert.ok(x.ev, JSON.stringify(x.res)); assert.strictEqual(x.ev.description, TEXTE); assert.strictEqual(x.res.heures.textes, 1);
+  assert.strictEqual((await runHeuresWith([{ ...sortie, description: "Texte de l'organisateur." }], plus)).ev.description, "Texte de l'organisateur.");
+  assert.strictEqual((await runHeuresWith([{ ...sortie }], {})).ev.description, VIDE);
+});
+test("texte officiel : si l'API refuse ce champ, tout le reste est quand même ajouté", async () => {
+  let published = null, demandes = 0;
+  const W = load(NOW, async (url, opts) => {
+    if (String(url).startsWith("https://api.datatourisme.fr/")) {
+      if (url.includes("hasDescription")) { demandes++; return new Response("champ inconnu", { status: 400 }); }
+      return new Response(JSON.stringify({ meta: { total_pages: 1 }, objects: [{ uuid: "vieux-pays-0001", takesPlaceAt: TAKES_PLACE_AT, offers: [{ priceSpecification: [{ minPrice: 4, maxPrice: 8 }] }] }] }));
+    }
+    if (opts && opts.method === "PUT") { published = JSON.parse(Buffer.from(JSON.parse(opts.body).content, "base64").toString("utf8")); return new Response("{}"); }
+    if (opts && opts.method === "GET") return new Response(JSON.stringify({ sha: "x" }));
+    return new Response(JSON.stringify([sortie]));
+  });
+  const r = await W.runHeures({ DATATOURISME_API_KEY: "x", GITHUB_TOKEN: "x" });
+  assert.strictEqual(r.heures.sansTexte, true); assert.ok(!r.heures.sansPrix); assert.strictEqual(demandes, 1);
+  assert.strictEqual(published[0].time, "09:00"); assert.strictEqual(published[0].price, "Dès 4 €"); assert.strictEqual(published[0].description, VIDE);
 });
 
 (async () => {

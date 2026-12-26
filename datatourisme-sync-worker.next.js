@@ -516,7 +516,7 @@ async function streamAndFilter(todayIso) {
       thumb: "",
       source: "datatourisme",
       createdAt: Date.now(),
-      description: description || "Événement importé depuis DataTourisme (licence ouverte, ADN Tourisme).",
+      description: description || SANS_TEXTE,
     };
     if (!applyPeriods(ev, periods, todayIso)) return;
     if (proche.km > RADIUS_KM && ev.date > addDays(todayIso, JOURS_ZONE_LARGE)) return; // zone élargie : 30 prochains jours
@@ -700,6 +700,26 @@ function normTitle(s) {
 }
 
 
+// texte de présentation officiel (hasDescription). L'export CSV laisse vide environ 4 textes sur 10, alors que la base officielle les a :
+// on les prend dans les mêmes pages de l'API que les heures, donc sans requête en plus. En français seulement, jamais réécrit, coupé à la fin d'une phrase.
+// Seulement pour les 21 prochains jours et sans jamais remplacer un texte déjà là, pour que le fichier ne grossisse pas trop.
+const SANS_TEXTE = "Événement importé depuis DataTourisme (licence ouverte, ADN Tourisme).";
+const TEXTE_MAX = 600, TEXTE_JOURS = 21, TEXTE_TOTAL = 2500000; // caractères ajoutés au plus par nuit
+function pickTexte(o) {
+  const liste = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
+  const fr = (x) => liste(x).map((v) => (typeof v === "string" ? v : v && typeof v === "object" ? liste(v["@fr"] || v.fr).filter((t) => typeof t === "string").join(" ") : "")).join(" ");
+  const noms = [["description", "dc:description"], ["shortDescription"]]; // le texte long d'abord
+  for (const n of noms) for (const d of liste(o && o.hasDescription)) {
+    if (!d || typeof d !== "object") continue;
+    const t = n.map((k) => fr(d[k])).join(" ").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+    if (t.length < 40) continue; // trop court pour présenter une sortie
+    if (t.length <= TEXTE_MAX) return t;
+    const c = t.slice(0, TEXTE_MAX), p = Math.max(c.lastIndexOf(". "), c.lastIndexOf("! "), c.lastIndexOf("? "));
+    return (p >= TEXTE_MAX * 0.6 ? c.slice(0, p + 1) : c.slice(0, c.lastIndexOf(" "))) + " …";
+  }
+  return "";
+}
+
 // photo officielle (avec crédit) et lien de billetterie / site de l'organisateur
 function pickPhoto(o) {
   const reps = (o && o.hasMainRepresentation) || [];
@@ -737,7 +757,7 @@ function pickLink(o) {
 
 async function runHeures(env, onlyCity) {
   const todayIso = parisIso(0);
-  const stats = { requests: 0, pagesOk: 0, pagesFailed: 0, eventsWithTime: 0, photos: 0, liens: 0, jours: 0, horaires: 0, datesCorrigees: 0, prix: 0, stoppedEarly: false };
+  const stats = { requests: 0, pagesOk: 0, pagesFailed: 0, eventsWithTime: 0, photos: 0, liens: 0, jours: 0, horaires: 0, datesCorrigees: 0, prix: 0, textes: 0, stoppedEarly: false };
   if (!env.DATATOURISME_API_KEY) throw new Error("secret DATATOURISME_API_KEY absent");
 
   // 1) lot 2B : repart du brouillon de 02:30 (même jour) s'il existe ; sinon relit le fichier publié sur GitHub
@@ -834,6 +854,8 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
     return null;
   }
 
+  const texteLimite = addDays(todayIso, TEXTE_JOURS);
+  let texteTotal = 0;
   // applique les heures d'une page tout de suite (on ne garde rien en mémoire)
   function apply(objs, cityKey) {
     for (const o of objs || []) {
@@ -878,6 +900,10 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
         const prix = priceFromApi(o) || "Voir sur place";
         if (prix !== (ev.price || "Voir sur place")) { ev.price = prix; stats.prix++; }
       }
+      if (ev.description === SANS_TEXTE && ev.date <= texteLimite && texteTotal < TEXTE_TOTAL) {
+        const tx = pickTexte(o);
+        if (tx) { ev.description = tx; texteTotal += tx.length; stats.textes++; }
+      }
       if (!ev.photo) {
         const ph = pickPhoto(o);
         if (ph) { ev.photo = ph.url; if (ph.credit) ev.photoCredit = ph.credit; stats.photos++; }
@@ -893,8 +919,14 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
   async function doCity(key) {
     const c = CITIES_COORDS[key];
     const adresse = () => API_BASE + "?page_size=100&geo_distance=" + c.lat + "," + c.lng + "," + RAYON_LARGE_KM + "km" +
-      "&fields=uuid,id,label,takesPlaceAt,hasMainRepresentation,hasContact" + (stats.sansPrix ? "" : ",offers") + "&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + addDays(todayIso, -1); // aussi ce qui finit aujourd'hui
+      "&fields=uuid,id,label,takesPlaceAt,hasMainRepresentation,hasContact" + (stats.sansTexte ? "" : ",hasDescription") + (stats.sansPrix ? "" : ",offers") + "&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + addDays(todayIso, -1); // aussi ce qui finit aujourd'hui
     let url = adresse(), first = await getPage(url);
+    const refus = () => !first && /^HTTP 4(?!29|01|03)/.test(stats.lastError || "") && !stats.stoppedEarly;
+    if (refus() && !stats.sansTexte) {
+      // l'API ne veut pas des textes : on continue sans eux, pour ne rien perdre du reste
+      stats.sansTexte = true;
+      url = adresse(); first = await getPage(url);
+    }
     if (!first && url.includes(",offers") && /^HTTP 4(?!29|01|03)/.test(stats.lastError || "") && !stats.stoppedEarly) {
       // l'API ne veut pas du champ « offers » : on continue sans les prix, pour ne pas perdre les heures et les photos
       stats.sansPrix = true;
@@ -926,7 +958,7 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
     await commitEventsFile(env, JSON.stringify(events)); // le seul commit de la nuit (lot 2B)
     await env.DT_KV.delete(BROUILLON);
     stats.committed = true;
-  } else if (stats.eventsWithTime > 0 || stats.photos > 0 || stats.liens > 0 || stats.jours > 0 || stats.horaires > 0 || stats.datesCorrigees > 0 || stats.prix > 0) {
+  } else if (stats.eventsWithTime > 0 || stats.photos > 0 || stats.liens > 0 || stats.jours > 0 || stats.horaires > 0 || stats.datesCorrigees > 0 || stats.prix > 0 || stats.textes > 0) {
     await commitEventsFile(env, JSON.stringify(events));
     stats.committed = true;
   } else {
@@ -956,7 +988,7 @@ async function runSync(env, opts) {
       for (const e of veille) {
         if (!e) continue;
         if (e.time) old.set(e.id + "|" + e.date, e.time);
-        if (e.photo || e.link || e.phone || e.jours || e.horaires || (e.price && e.price !== "Voir sur place")) oldById.set(e.id, e);
+        if ((e.description && e.description !== SANS_TEXTE) || e.photo || e.link || e.phone || e.jours || e.horaires || (e.price && e.price !== "Voir sur place")) oldById.set(e.id, e);
       }
       for (const e of matches) {
         const p = oldById.get(e.id);
@@ -972,6 +1004,7 @@ async function runSync(env, opts) {
           if (p.photo && !e.photo) { e.photo = p.photo; if (p.photoCredit) e.photoCredit = p.photoCredit; }
           if (p.link && !e.link) { e.link = p.link; if (p.ticket) e.ticket = true; }
           if (p.phone && !e.phone) e.phone = p.phone;
+          if (e.description === SANS_TEXTE && p.description && p.description !== SANS_TEXTE && e.date <= addDays(todayIso, TEXTE_JOURS)) e.description = p.description; // texte de l'API trouvé la veille
           if (p.price) e.price = p.price; // prix de l'API trouvé la veille
         }
       }
