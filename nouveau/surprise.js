@@ -101,6 +101,8 @@
   function free(ev) { return /^gratuit\s*$/i.test(String(ev.price || "")); }
   var MOT = { "Musique": "En musique", "Soirée": "Pour vibrer", "Spectacles": "Sur scène", "Théâtre": "Sur scène", "Festival": "En fête", "Marché": "À flâner", "Expo": "À regarder", "Sport": "Pour vibrer", "Famille": "Petits et grands", "Brocante": "À chiner" };
   function clues(x) { return [when(x.ev), dist(x.ev).replace("À environ ", ""), free(x.ev) ? "Gratuit" : MOT[x.ev.category] || ""].filter(Boolean); }
+  // le titre de l'enveloppe donne le ton, sans rien dévoiler
+  var TON = { "Musique": "On monte le son ?", "Soirée": "On sort ?", "Spectacles": "Le rideau va se lever", "Théâtre": "Le rideau va se lever", "Festival": "Ça sent la fête", "Marché": "On va flâner ?", "Expo": "Ouvre grand les yeux", "Sport": "Ça va vibrer", "Famille": "Petits et grands, suivez-moi", "Brocante": "On va chiner ?" };
   function dateWord(iso) {
     if (iso === D(0)) return "aujourd’hui"; if (iso === D(1)) return "demain";
     return new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
@@ -146,7 +148,8 @@
     if (t.length > 48 || /^prix : voir/i.test(t)) return "Prix : voir la fiche";
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
-  function where(ev) { return [hh(ev.time) && (openFrom(ev) ? "Dès " : "") + hh(ev.time), lieu(ev.place), G.ami ? "" : dist(ev).replace("À ", "").replace(/^[ev]/, function (c) { return c.toLowerCase(); })].filter(Boolean).join(" · "); }
+  // une ligne pour le jour, l'heure et la distance, une autre pour le lieu
+  function quand(ev) { return [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v")].filter(Boolean).join(" · "); }
 
   // ---------- écran ----------
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}' +
@@ -156,7 +159,7 @@
     '#scene{position:relative;width:100%;height:100%;overflow:hidden;container-type:size;background:radial-gradient(90% 60% at 50% 46%,#2B2F86,#14173F 60%,#0B0D24);user-select:none;-webkit-user-select:none}' +
     '@media(min-width:600px){#scene{width:430px;height:min(900px,calc(100% - 32px));border-radius:38px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px #000}}' +
     '#neige i{position:absolute;border-radius:50%;background:#fff;animation:tombe linear infinite}@keyframes tombe{from{transform:translateY(-5cqh)}to{transform:translate(4cqw,106cqh)}}' +
-    '#haut{position:absolute;z-index:5;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between}#haut button{height:44px;border-radius:22px;background:rgba(11,13,36,.55);font-size:14px;font-weight:600;padding:0 16px}#haut #x{margin-left:auto;width:44px;padding:0;display:grid;place-items:center}' +
+    '#haut{position:absolute;z-index:5;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between}#haut button{height:44px;border-radius:22px;background:rgba(11,13,36,.55);font-size:14px;font-weight:600;padding:0 16px}#haut :is(#x,#coeur){margin-left:auto;width:44px;padding:0;display:grid;place-items:center}#haut #coeur:not([hidden])+#x{margin-left:10px}#coeur[aria-pressed=true] svg{fill:#FF6B57;stroke:#FF6B57}#dit{position:absolute;z-index:5;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 52px);padding:8px 14px;border-radius:18px;background:#fff;color:#0B0D24;font-weight:600;font-size:14px}#dit:empty{display:none}' +
     '#ferme{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(66px,9cqh) 24px max(4cqh,env(safe-area-inset-bottom))}' +
     '#compte{display:flex;gap:8px;align-items:center;font-size:14px;color:#D9DBF3;margin-bottom:1.8cqh}#compte i{width:22px;height:15px;border-radius:3px;background:#FFF6EA}#compte i.vu{opacity:.25}#ferme h1{max-width:11em}' +
     '#quand{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgba(255,255,255,.12);margin-bottom:2cqh}#quand button{height:44px;padding:0 20px;border-radius:22px;background:none;font-size:15px;font-weight:600}#quand [aria-pressed=true]{background:#fff;color:#0B0D24}#jours{display:flex;gap:8px;margin:-.6cqh 0 2cqh}#jours button{height:44px;padding:0 14px;border-radius:22px;background:none;border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:600}#jours [aria-pressed=true]{border-color:#fff;background:rgba(255,255,255,.2)}#note{font-size:13px;line-height:1.4;color:#C3C6E8;max-width:30em}#note:empty{display:none}' +
@@ -177,7 +180,7 @@
     '.affiche #vue #flou{display:block;filter:blur(18px) brightness(.5);transform:scale(1.15)}.affiche #vue #photo{object-fit:contain;height:74%;top:9%;animation:none}' +
     '#carte::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,13,36,.35),transparent 22%,transparent 34%,rgba(11,13,36,.86) 56%,#0B0D24 66%)}.affiche #carte::before{background:linear-gradient(180deg,rgba(11,13,36,.35),transparent 14%,transparent 48%,rgba(11,13,36,.9) 60%,#0B0D24 66%)}' +
     '#txt{position:relative;z-index:2;padding:0 22px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px}.neuf #txt>*{animation:monte .28s .08s both}@keyframes monte{from{opacity:0;transform:translateY(18px)}}' +
-    '#nom{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}#nom.long{font-size:clamp(22px,6.6cqw,29px)}#pourquoi{justify-self:start;background:#fff;color:#0B0D24;font-weight:700;font-size:15px;line-height:1.3;padding:9px 14px;border-radius:18px}#ou,#prix{color:#E3E5F6}#prix{margin-top:-6px;font-weight:700}#credit{font-size:12px;line-height:1.4;color:#A9ADD0}' +
+    '#nom{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}#nom.long{font-size:clamp(22px,6.6cqw,29px)}#pourquoi{justify-self:start;background:#fff;color:#0B0D24;font-weight:700;font-size:15px;line-height:1.3;padding:9px 14px;border-radius:18px}#ou{color:#C9CCE6;margin-top:-7px}#qd,#prix{font-weight:700}#prix{margin-top:-5px}#credit{font-size:12px;line-height:1.4;color:#A9ADD0}' +
     '.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:4px}.go,.alt{min-height:56px;border-radius:18px;padding:0 12px}.go{background:linear-gradient(100deg,#FF6B57,#FF8D5C);color:#0B0D24}.alt{background:rgba(255,255,255,.15)}.lien{min-height:46px;background:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}' +
     '#conf i{position:absolute;z-index:3;left:50%;top:38%;border-radius:2px;pointer-events:none}' +
     '#page{position:absolute;inset:0;background:#FFF6EA;color:#0B0D24;padding:max(72px,9cqh) 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;overflow-y:auto;animation:monte .25s both}#page .t{display:grid;gap:8px}#page .t p{color:#5B5048}' +
@@ -202,19 +205,19 @@
     host = document.createElement("div"); host.id = "wz-sur"; document.body.appendChild(host); R = host.attachShadow({ mode: "open" });
     var flakes = ""; if (noel) for (var i = 0; i < 24; i++) { var r = 2 + i * 7 % 4; flakes += '<i style="left:' + i * 37 % 100 + "%;width:" + r + "px;height:" + r + "px;opacity:" + (.25 + i % 5 * .12) + ";animation-duration:" + (9 + i * 5 % 9) + "s;animation-delay:-" + i * 3 % 15 + 's"></i>'; }
     R.innerHTML = "<style>" + CSS + '</style><div id="fond" tabindex="-1" role="dialog" aria-modal="true" aria-label="Surprends-moi"><div id="scene"><div id="neige" aria-hidden="true">' + flakes + '</div>' +
-      '<div id="haut"><button type="button" id="menu" data-a="menu">Autres idées</button><button type="button" id="x" data-a="x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>' +
+      '<div id="haut"><button type="button" id="menu" data-a="menu">Autres idées</button><button type="button" id="coeur" data-a="coeur" aria-pressed="false" aria-label="Garder dans mes favoris" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.2 12.8a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1Z"/></svg></button><button type="button" id="x" data-a="x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p id="dit" role="status"></p>' +
       '<section id="ferme"><div id="quand" role="group" aria-label="Quand ?"><button type="button" data-a="now">Maintenant</button><button type="button" data-a="later">Plus tard</button></div><div id="jours" role="group" aria-label="Plus tard, mais quand ?" hidden></div><div id="compte"></div><h1 id="titre"></h1><div id="zone"><button id="env" type="button" data-a="ouvre" aria-label="Ouvrir l’enveloppe"><span id="ombre"></span><span id="bon">' + bon() + '</span><span id="dos"></span><span id="lettre"></span>' +
       '<svg id="face" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6V94Q0 100 6 100H136Q142 100 142 94V6L71 62Z" fill="#FFF6EA"/><path d="M2 98 60 50Q71 42 82 50L140 98Q139 100 136 100H6Q3 100 2 98Z" fill="#FBE7CF"/></svg>' +
       '<svg id="rabat" viewBox="0 0 142 62" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0H136Q142 0 142 6L78 58Q71 64 64 58L0 6Q0 0 6 0Z" fill="#FFF0DC"/></svg>' +
       '<span id="cachet"><svg viewBox="-86 -82 172 184" aria-hidden="true"><path d="M0-78C-50-78-82-42-82-2-82 38-35 70 0 98 35 70 82 38 82-2 82-42 50-78 0-78Z" fill="#fff"/><circle cx="-26" cy="-14" r="11" fill="#C8381F"/><path d="M14-14Q26-26 38-14M-28 16C-16 34 16 34 28 16" fill="none" stroke="#C8381F" stroke-width="9" stroke-linecap="round"/></svg></span></button></div>' +
       '<ul id="indices"></ul><p id="consigne" aria-live="polite"></p><p id="note"></p></section>' +
-      '<section id="carte" hidden><div id="vue"><img id="flou" alt="" referrerpolicy="no-referrer"><img id="photo" alt="" referrerpolicy="no-referrer"><div id="des"></div></div><div id="conf" aria-hidden="true"></div><div id="txt"><p id="pourquoi"></p><h1 id="nom"></h1><p id="ou"></p><p id="prix"></p><div class="duo"><button type="button" class="go" data-a="go"></button><button type="button" class="alt" data-a="autre"></button></div><button type="button" class="lien" data-a="envoi">L’envoyer fermée à un ami</button><p id="credit"></p></div></section>' +
+      '<section id="carte" hidden><div id="vue"><img id="flou" alt="" referrerpolicy="no-referrer"><img id="photo" alt="" referrerpolicy="no-referrer"><div id="des"></div></div><div id="conf" aria-hidden="true"></div><div id="txt"><p id="pourquoi"></p><h1 id="nom"></h1><p id="qd"></p><p id="ou"></p><p id="prix"></p><div class="duo"><button type="button" class="go" data-a="go"></button><button type="button" class="alt" data-a="autre"></button></div><button type="button" class="lien" data-a="envoi">L’envoyer fermée à un ami</button><p id="credit"></p></div></section>' +
       '<section id="page" hidden></section></div></div>';
     R.addEventListener("click", click);
     fond(true);
   }
   function shut(quiet) {
-    run++; if (host) host.remove(); host = R = null;
+    run++; if (host) host.remove(); host = R = null; if (G && G.coeur) { G.coeur = false; try { var u = auth.currentUser; if ((!u || u.isAnonymous) && window.__wzFavNudge) window.__wzFavNudge(); } catch (e) {} }   // la proposition de compte attend que cet écran soit fermé
     if (pose) { if (state.userPos === pose) state.userPos = avant; pose = avant = null; }   // l'accueil et la fiche restent comme avant
     fond(false);
     if (!quiet && focusBack && focusBack.isConnected) try { focusBack.focus({ preventScroll: true }); } catch (e) {}
@@ -223,7 +226,7 @@
   var clavier = false;
   document.addEventListener("pointerdown", function () { clavier = false; }, true);
   function aim(q) { try { $(clavier ? q : "#fond").focus({ preventScroll: true }); } catch (e) {} }
-  function only(id) { ["ferme", "carte", "page"].forEach(function (k) { $("#" + k).hidden = k !== id; }); $("#scene").className = id === "page" ? "clair" : ""; $("#menu").hidden = !!G.ami; }
+  function only(id) { ["ferme", "carte", "page"].forEach(function (k) { $("#" + k).hidden = k !== id; }); $("#scene").className = id === "page" ? "clair" : ""; $("#menu").hidden = !!G.ami; $("#coeur").hidden = id !== "carte" || !window.__nvFav; $("#dit").textContent = ""; }
 
   // ---------- 1. l'enveloppe fermée ----------
   function voyons(t) {   // l'enveloppe arrive, encore fermée
@@ -241,8 +244,7 @@
       if (!x) return G.mode === "now" ? plusTard(true) : n ? done() : rien();
       G.x = x; var tot = MAX;
       if (!G.ami && n + 1 + G.list.length + G.ratees.length < MAX) tot = Math.min(MAX, n + 1 + G.list.length + G.ratees.length + (G.mode === "later" ? 0 : api().list(G.ids.concat(x.ev.id), "later").length));
-      if (n && G.bascule) $("#titre").textContent = "Et pour plus tard ?";
-      if (!n && !G.ami) $("#titre").textContent = G.bascule ? "Rien tout de suite, mais plus tard…" : x.ev.date === D(0) ? (mins(x.ev.time) >= 17 * 60 ? "J’ai trouvé ta soirée" : "J’ai trouvé ta sortie") : "J’ai trouvé ta prochaine sortie";
+      if (!G.ami) $("#titre").textContent = G.bascule ? (n ? "Et pour plus tard ?" : "Rien tout de suite, mais plus tard…") : TON[x.ev.category] || (n ? "Et celle-ci ?" : "J’ai une idée pour toi");
       if (G.ami) $("#compte").textContent = "Une surprise de la part d’un ami";
       else { var h = ""; for (var i = 0; i < tot; i++) h += '<i class="' + (i < n ? "vu" : "") + '"></i>'; $("#compte").innerHTML = h + "<span>" + (tot - n > 1 ? (n ? "Encore " : "") + (tot - n) + " surprises aujourd’hui" : "Ta dernière surprise du jour") + "</span>"; }
       $("#indices").innerHTML = clues(x).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
@@ -309,16 +311,21 @@
   }
   // ---------- 2. la sortie, en grand ----------
   function show(x, fresh) {
-    run++; G.x = x; only("carte"); var ev = x.ev, w = raison(x), p = prix(ev);
+    run++; G.x = x; only("carte"); var ev = x.ev, w = raison(x), p = prix(ev); coeur();
     $("#scene").className = (fresh ? "neuf " : "") + (x.ratio && (x.ratio < 1.18 || ev.source === "shotgun") ? "affiche" : "");
     ["#photo", "#flou"].forEach(function (q) { var im = $(q); im.hidden = !x.src; if (x.src) im.src = x.src; else im.removeAttribute("src"); });
     $("#des").innerHTML = !x.src && window.__nvDessin ? "<em>Illustration</em>" + window.__nvDessin(ev.category) : "";   // un dessin, jamais une photo d'illustration
-    $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").className = titre(ev).length > 60 ? "long" : ""; $("#nom").textContent = titre(ev).replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#ou").textContent = (ev.date === D(0) ? "" : dayWord(ev) + " · ") + where(ev); $("#prix").hidden = !p; $("#prix").textContent = p;
+    $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").className = titre(ev).length > 60 ? "long" : ""; $("#nom").textContent = titre(ev).replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#qd").textContent = quand(ev); $("#ou").textContent = lieu(ev.place); $("#prix").hidden = !p; $("#prix").textContent = p;
     $("#credit").textContent = !x.src ? "Illustration Whazup, ce n’est pas une photo du lieu" : ev.photoCredit ? "Photo : " + String(ev.photoCredit).replace(/^(photo|image)\s*:\s*/i, "") : "";
     $(".go").textContent = G.ami ? "Voir la sortie" : "J’y vais"; $(".alt").textContent = G.ami ? "Je viens !" : G.ids.length < MAX ? "Une autre" : "Mes surprises"; $(".lien").hidden = !!G.ami;
     $("#carte").scrollTop = 0; $("#conf").innerHTML = "";
     if (fresh && !calme) confetti();
     aim(".go");
+  }
+  function coeur() { var on = false; try { on = setHasEvent(state.favorites, G.x.ev); } catch (e) {} $("#coeur").setAttribute("aria-pressed", String(on)); return on; }
+  function favori() {
+    window.__nvFav(G.x.ev.id, true); var on = coeur(), me = run; if (on) { G.coeur = true; api().track("surprise_fav"); }
+    $("#dit").textContent = on ? "Gardée dans tes favoris" : "Retirée de tes favoris"; setTimeout(function () { if (me === run && R) $("#dit").textContent = ""; }, 2200);
   }
   function confetti() {
     var c = ["#FFD23F", "#3AB0FF", "#FF6B57", "#fff", "#4ADE80"], box = $("#conf"), me = run;
@@ -368,6 +375,7 @@
     }
     if (a === "envoi") { api().track("surprise_share"); return send("https://whazup.fr/sorties/e/surprise?ev=" + encodeURIComponent(G.x.ev.id) + (G.x.ev.city ? "&v=" + encodeURIComponent(G.x.ev.city) : ""), "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
     if (a === "fiche") return detail(id);
+    if (a === "coeur") return favori();
     if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
     if (a === "menu") return menu();
     if (a === "retour") return back();
