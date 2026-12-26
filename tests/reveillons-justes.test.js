@@ -12,6 +12,10 @@ const x = extraitResa(e("Animation par un DJ. réservation et paiement avant le 
 // un agenda qui écrit « Gratuit » partout : seulement si le texte le dit
 const prix = (description, agenda, title) => { const x = [{ title: title || "Dîner dansant", description, price: "Gratuit", link: "https://openagenda.com/" + agenda + "/events/x", date: "2026-12-31" }]; completerPrix(x, []); return x[0].price; };
 assert.equal(prix("Diner dansant tout compris et ouvert à tous !", "test-loiret-tourinsoft"), "Voir sur place"); assert.equal(prix("Entrée libre et gratuite.", "test-loiret-tourinsoft", "Vendredi de l'orgue"), "Gratuit");
+{ // le fichier du robot, relu comme source de prix, ne remet pas le faux « Gratuit » (vu en ligne le 26/12/2026)
+  const r = { id: "oa-1", city: "orleans", time: "20:00", title: "Dîner dansant", description: "Tout compris", price: "Gratuit", link: "https://openagenda.com/test-loiret-tourinsoft/events/x", date: "2026-12-31", source: "openagenda" }, y = [Object.assign({}, r)];
+  completerPrix(y, [[r]]); assert.equal(y[0].price, "Voir sur place");
+}
 assert.equal(prix("Diner dansant ouvert à tous !", "autre-agenda"), "Gratuit", "les autres agendas ne changent pas");
 for (const f of ["nouveau/fiche.js", "sortie-pages.js", "nouvel-an-pages.js"]) assert(fs.readFileSync(path.join(__dirname, "..", f), "utf8").includes("limiteResa"), f);
 // le même réveillon publié par deux sources : une seule fiche ; deux salles, deux prix ou deux soirées d'un même robot : on garde tout
