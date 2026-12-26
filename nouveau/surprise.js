@@ -135,10 +135,13 @@
     if (moi() && ev.distance < 1) return "Tout près : " + far(ev.distance).replace("À ", "à ");
     return "";
   }
+  // au moins deux sorties de ce genre gardées par la personne (idea.js, « goûts »)
+  var AIME = { "Musique": "la musique", "Soirée": "sortir", "Spectacles": "les spectacles", "Théâtre": "le théâtre", "Festival": "les festivals", "Expo": "les expos", "Sport": "le sport", "Famille": "les sorties en famille", "Marché": "les marchés", "Brocante": "les brocantes" };
   // sur la surprise ouverte, toujours une raison : la plus forte si on la connaît, sinon ce que disent le prix, la distance ou le genre, et le jour
   function raison(x) {
     var w = why(x); if (w) return w;
     var ev = x.ev, j = dayWord(ev), k = j.charAt(0).toLowerCase() + j.slice(1), km = G.ami ? null : ev.distance;
+    if (x.gout && !G.ami && AIME[ev.category]) return "Tu aimes " + AIME[ev.category] + ", et c’est " + k;
     if (free(ev)) return "Gratuit, et c’est " + k;
     if (km != null && moi() && km <= 3) return far(km) + " de toi, " + k;
     if (km != null && !moi() && km >= .3 && km <= 1.5) return "Près du centre, " + k;   // en dessous de 300 m, l'adresse n'est peut-être connue qu'à peu près
