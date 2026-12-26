@@ -211,7 +211,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (e !== "ouvert" && e !== "bientot") return null;
     if (e === "bientot" && (m > n + 120 || !ouverte(ev) && m < Math.max(la, n + 10))) return null;
     if (ouverte(ev)) { f = mins(ev.horaires.fin); if (f < m) f += 1440; if (Math.max(la, m) > f - 45) return null; }
-    return { label: "", score: Math.max(0, m - n) + (ouverte(ev) ? 30 : 0) };
+    return { label: "", score: Math.max(0, m - n) + (ouverte(ev) ? 30 : 0) + (!ouverte(ev) && ev.distance <= 2 && n + walkMin(ev.distance) > m ? 90 : 0) };   // trop juste à pied : après ce qu'on peut rejoindre en marchant
   }
   function timing(ev) {
     if (ev.isPlace && ev.category === "Marché" && ev.recurring) return marche(ev);
@@ -1433,7 +1433,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   window.__wzSurpriseApi = {
     list: envList, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
-    programmes: programmes, agenda: function (st) { fichierIcs(planIcs(st)); }, restos: restosLoad, barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
+    aPied: walkMin, programmes: programmes, agenda: function (st) { fichierIcs(planIcs(st)); }, restos: restosLoad, barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
     stops: function (x) { S.when = x.when || "now"; S.planSkip = []; surpriseRank(); return planStops(x); },
     open: function (id) { if (barById(id) || isRestoId(id)) { document.body.classList.add("wz-idea-open"); S.fromDinner = false; return screenRoute(id); } openDetail(id); },
     classic: function (mode) {

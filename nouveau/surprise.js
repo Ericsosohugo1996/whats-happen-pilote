@@ -95,7 +95,8 @@
   function lieu(p) { var a = String(p || "").split(",").map(function (s) { return s.replace(/\b\d{5}\b/, "").trim(); }).filter(function (s) { return s && s !== "France"; }), z = a[a.length - 1]; return a.length < 2 || a[0].indexOf(z) !== -1 ? a[0] || "" : a[0] + ", " + z; }
   // le titre, sans le nom du lieu répété à la fin (« Le Bourgeois Gentilhomme - Comédie Tour Eiffel, Paris ») : le lieu est écrit juste en dessous
   function titre(ev) {
-    var t = String(ev.title || "").trim(), m = /^(.{4,})\s+[-–—|@]\s+([^–—|@]{4,})$/.exec(t);
+    var t = String(ev.title || "").trim(); try { if (window.WzSelection) t = window.WzSelection.titre(ev, true) || t; } catch (e) {}   // comme sur la fiche : sans la date répétée
+    var m = /^(.{4,})\s+[-–—|@]\s+([^–—|@]{4,})$/.exec(t);
     function n(x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, " ").replace(/^ (la|le|l) /, " ").trim(); }
     var salle = n(String(ev.place || "").split(",")[0]), fin = m ? n(m[2]) : "";
     return m && salle.length > 3 && !/^march[ée]s?$/i.test(m[1]) && (fin.indexOf(salle) === 0 || salle.length > 5 && fin.indexOf(salle) > 0 || fin.length > 5 && salle.indexOf(fin) === 0) ? m[1] : t;
@@ -129,7 +130,7 @@
       if (l.length <= 3) return "Plus que " + l.length + " dates : " + l.slice(0, -1).map(dateWord).join(", ") + " et " + dateWord(l[l.length - 1]);
     }
     if (end && end > ev.date && (new Date(end) - new Date(D(0))) / 864e5 <= 10) return "Bientôt fini : " + (end === D(1) ? "jusqu’à demain" : "jusqu’au " + dateWord(end));
-    if (ev.date === D(0) && !openFrom(ev)) { var n = new Date(), d = mins(ev.time) - n.getHours() * 60 - n.getMinutes(); if (d > 0 && d < 120) return "Ça commence dans " + (d < 60 ? d + " minutes" : "1 h" + (d > 60 ? " " + String(d - 60).padStart(2, "0") : "")); }
+    if (ev.date === D(0) && !openFrom(ev)) { var n = new Date(), d = mins(ev.time) - n.getHours() * 60 - n.getMinutes(); if (d > 0 && d < 120) return "Ça commence dans " + (d < 60 ? d + " minutes" : "1 h" + (d > 60 ? " " + String(d - 60).padStart(2, "0") : "")) + (moi() && tropJuste(ev) ? " : trop juste à pied" : ""); }
     if (ouvert(ev)) return "Ouvert jusqu’à " + ouvert(ev);
     if (moi() && ev.distance < 1) return "Tout près : " + far(ev.distance).replace("À ", "à ");
     return "";
@@ -152,7 +153,10 @@
   }
   // une ligne pour le jour, l'heure et la distance, une autre pour le lieu
   // au-delà de 2 km, l'ordre de grandeur du trajet, seulement si la position est connue (4,8 min par km à vol d'oiseau, arrondi aux 5 min du dessus)
-  function velo(ev) { return moi() && ev.distance > 2 && ev.distance <= 10 ? ", environ\u00a0" + Math.ceil(ev.distance * 4.8 / 5) * 5 + "\u00a0min\u00a0à\u00a0vélo" : ""; }
+  // à 2 km ou moins, seulement si on arriverait après le début en marchant
+  function velo(ev) { return moi() && (ev.distance > 2 || tropJuste(ev)) && ev.distance <= 10 ? ", environ\u00a0" + Math.ceil(ev.distance * 4.8 / 5) * 5 + "\u00a0min\u00a0à\u00a0vélo" : ""; }
+  // une sortie à heure fixe, aujourd'hui, où l'on n'arrive pas à temps à pied (idea.js : à vélo ou en transport, si)
+  function tropJuste(ev) { return !!(api() && api().aPied) && !ev.isPlace && ev.date === D(0) && !openFrom(ev) && mins(ev.time) > nowM() && ev.distance <= 2 && nowM() + api().aPied(ev.distance) > mins(ev.time); }
   function quand(ev) { return ev.duSoir ? dist(ev) + velo(ev) : [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v") + velo(ev)].filter(Boolean).join(" · "); }
 
   // ---------- la suite : une surprise choisie, puis passée, peut rejoindre le carnet ----------
