@@ -24,6 +24,7 @@ const MIN_EVENTS = 15;          // page principale d'une ville : minimum de sort
 const MIN_COMMUNE = 12;         // page principale d'une commune (hors grandes villes)
 const MIN_NA = 3;              // page « Nouvel An » : minimum de sorties (3 au lieu de 5, car c'est la recherche la plus demandée)
 const MIN_THEME = 5;            // page ciblée : minimum de sorties
+const MIN_THEME_GARDE = 3;      // page ciblée déjà proposée à Google : elle garde son adresse tant qu'il reste 3 sorties
 const MIN_PLACES = 5;           // page « à voir » : minimum de lieux
 const MAX_PLACES = 24;
 const MIN_WEEKEND = 8;          // page « ce week-end » : minimum de sorties
@@ -380,6 +381,9 @@ async function main() {
   const [wkA, wkB] = weekendRange(today);
   const avant = require("./pages-finies.js").lire(path.join(OUT, "evenement"));   // pages de la nuit dernière, relues avant d'être effacées
   const connus = STABLES.lire(OUT);   // adresses déjà en ligne
+  // pages ciblées que Google peut lire aujourd'hui (pas un simple renvoi) : relevées avant que sorties/ soit refait
+  const lisibles = new Set(connus.sous.filter((r) => { try { return !/name="robots" content="noindex/.test(fs.readFileSync(path.join(OUT, r, "index.html"), "utf8").slice(0, 3000)); } catch (e) { return false; } }));
+  const enLigne = (ville, page) => !/^(noel|halloween|carnaval|saint-valentin|nuits-de-la-lecture)$/.test(page) && lisibles.has(ville + "/" + page);   // les fêtes ont leur propre règle (pages-saison.js)
   const memoireNA = nouvelAn.lireMemoire(OUT);   // soirées du dernier 31 décembre, pour les pages d'attente
   const memoireSaison = SAISON.lire(OUT);   // SAISON : titres des dernières pages Noël et Halloween
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -484,7 +488,7 @@ async function main() {
       else if (T.long) { if (E.kind !== "ville") continue; sub = uneFois(E.evLong.filter((e) => e.date <= T.long && T.test(e))); to = T.long; }   // un marché qui dure 20 jours n'apparaît qu'une fois (à sa première date)
       else if (E.kind === "ville" && LOIN_THEMES.has(T.slug)) { sub = regrouper(E.evLoin.filter(T.test), { titleKey, nameKey, venueOf, ville: name }); to = loin; }
       else sub = ev.filter(T.test);
-      if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : MIN_THEME)) continue;
+      if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : enLigne(E.slug, T.slug) ? MIN_THEME_GARDE : MIN_THEME)) continue;
       tp.push({ T, sub, from, to });
     }
     return { tp, pl };

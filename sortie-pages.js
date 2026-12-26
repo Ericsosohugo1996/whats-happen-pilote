@@ -8,7 +8,7 @@
 // POUR ANNULER : dans city-pages.js, remplacer l'appel à build() par « new Map() », et retirer sorties/sitemap.xml de robots.txt.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const TITRES = require("./titres-clairs.js");   // TITRES : « Marché » devient « Marché – Kilstett »
-const REC = require("./recurrence.js");
+const REC = require("./recurrence.js"), MARCHES = require("./jours-marche.js");
 const { image, lecteur } = require("./partage-pages.js");
 const FINIES = require("./pages-finies.js"), { agenda } = require("./agenda-pages.js");
 
@@ -77,6 +77,7 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
     const lignes = long ? [...new Set(l.map((y) => ligne(y.e)))] : [];
     const quand = long ? lignes.slice(0, MAX_DATES).map((t) => "<li>" + esc(t) + "</li>").join("")
       : dates.slice(0, MAX_DATES).map((d) => "<li>" + esc(maj(longDate(d[0]))) + (hm(d[1]) ? " · " + hm(d[1]) : "") + "</li>").join("") + (dates.length > MAX_DATES ? "<li>et " + (dates.length - MAX_DATES) + " autres dates</li>" : "");
+    const inconnus = l.length === 1 ? MARCHES.joursInconnus(e) : "";
     const venue = venueOf(e), adresse = plat(String(e.place).split(",").map((x) => x.trim()).filter((x) => x && x !== venue && !venue.startsWith(x + " ") && !(/^\d/.test(venue) && venue.endsWith(" " + x))).join(", "));
     const prix = /\d|gratuit|libre/i.test(e.price || "") ? plat(e.price) : "";
     const app = "/?ev=" + encodeURIComponent(e.id) + "&v=" + encodeURIComponent(e.city || p.key) + "&d=" + e.date;
@@ -89,9 +90,9 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
     const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a>" + (vs ? " › <a href=\"" + vUrl + "\">" + esc(ville) + "</a>" : " › " + esc(ville)) + "</p>\n" +
       "<h1 class=\"ev\">" + esc(plat(TITRES.clair(e))) + "</h1>\n<div class=\"fiche\">\n" +
       (p.photo ? "<figure><img src=\"" + esc(p.photo) + "\" width=\"1200\" height=\"630\" alt=\"" + esc(plat(TITRES.clair(e))) + "\" fetchpriority=\"high\">" + (p.credit ? "<figcaption>" + (/^(photo|image|©)/i.test(p.credit) ? "" : "Photo : ") + esc(p.credit) + "</figcaption>" : "") + "</figure>\n" : "") +
-      "<div class=\"infos\"><span class=\"tag\">" + esc(e.category || "Sortie") + "</span>\n<h2>Quand ?</h2>\n<ul class=\"plain\">" + quand + (h || dates.some((d) => hm(d[1])) || recur ? "" : "<li>Horaire : voir avec l’organisateur</li>") + "</ul>\n" +
+      "<div class=\"infos\"><span class=\"tag\">" + esc(e.category || "Sortie") + "</span>\n<h2>Quand ?</h2>\n<ul class=\"plain\">" + quand + (h || dates.some((d) => hm(d[1])) || recur ? "" : "<li>Horaire : voir avec l’organisateur</li>") + (inconnus ? "<li>" + esc(inconnus) + "</li>" : "") + "</ul>\n" +
       "<h2>Où ?</h2>\n<p><b>" + esc(venue) + "</b>" + (adresse ? "<br>" + esc(adresse) : "") + (e.lat && e.lng ? "<br><a rel=\"noopener\" href=\"https://www.openstreetmap.org/?mlat=" + Number(e.lat) + "&amp;mlon=" + Number(e.lng) + "#map=17/" + Number(e.lat) + "/" + Number(e.lng) + "\">Voir sur la carte</a>" : "") + "</p>\n" +
-      "<h2>Tarif</h2>\n<p>" + (prix ? esc(prix) : "Non précisé : à vérifier auprès de l’organisateur.") + "</p>\n" +
+      (prix || e.category !== "Marché" ? "<h2>Tarif</h2>\n<p>" + (prix ? esc(prix) : "Non précisé : à vérifier auprès de l’organisateur.") + "</p>\n" : "") +   // un marché n'a pas de billet d'entrée : comme dans l'appli
       "<a class=\"cta\" href=\"" + esc(app) + "\">J’y vais : trajet et infos sur Whazup</a>" + partager("On y va ? " + plat(TITRES.clair(e)) + ", " + court + (!long && meme && h ? " à " + h : ""), esc) + (site ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.link) + "\">" + (/^(ticketmaster|shotgun)$/.test(e.source) ? "Billetterie" : "Page de l’événement") + " (" + esc(site) + ")</a></p>" : "") + (isUrl(e.billetterie) ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.billetterie) + "\">Billetterie (" + esc(new URL(e.billetterie).hostname.replace(/^www\./, "")) + ")</a></p>" : "") + "</div>\n</div>\n" +
       (p.desc ? "<h2>À propos</h2>\n<p class=\"lead\">" + esc(p.desc) + "</p>\n" : "") +
       (autres.length ? "<h2>D’autres sorties à " + esc(ville) + "</h2>\n<ul>\n" + autres.map((q) => carte({ esc, href: "/" + OUT + "/" + DIR + "/" + q.slug, photo: q.photo, tag: q.e.category || "Sortie", titre: plat(TITRES.clair(q.e)), meta: maj(finDe(q.e) > q.e.date ? "jusqu’au " + longDate(finDe(q.e)) : longDate(q.e.date)) + " · " + venueOf(q.e).slice(0, 60) })).join("") + "</ul>\n" : "") + inscription(p.key, ville, esc) +

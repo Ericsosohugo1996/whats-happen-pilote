@@ -1,7 +1,7 @@
 // Fiabilité des sorties, appliquée par split-data.js à toutes les sources, juste avant la publication.
 // Les fichiers des robots ne sont pas modifiés et aucun identifiant ne change.
 //  1) outre-mer : date et heure du lieu (voir fuseaux.js)
-//  2) ce qui n'est pas une sortie est retiré : don du sang, permanences, groupes de parole, recrutement, visio, fiches d'essai
+//  2) ce qui n'est pas une sortie est retiré : don du sang, permanences, groupes de parole, recrutement, visio, visites pour les classes, sorties annulées, fiches d'essai
 //  3) options de billetterie retirées : parking, navettes, abonnements ; « Package… » seulement si le concert est déjà là
 //  4) billets datés d'un parc (une fiche par jour) : une seule carte, avec toutes ses dates
 //  5) ateliers, stages et cours : dans « Autres sorties » (ou « Famille » pour les enfants), plus dans Spectacles / Musique / Soirée
@@ -16,7 +16,12 @@ const PAS_UNE_SORTIE = new RegExp([
   "\\bassemblee generale\\b", "\\bconseil municipal\\b", "\\breunion publique\\b", "\\bprofil de competences\\b", "\\bimage pro\\b", "\\bdepistage\\b",
   "\\bappel a (candidatures?|projets?|benevoles?)\\b", "^conference en ligne\\b", "\\bwebinaires?\\b", "\\ben visio(conference)?\\b", "\\bexposition virtuelle\\b",
   "\\bouverture des inscriptions\\b", "^inscriptions? au\\b", "^tests? (fma|expo|exposition|event|evenement)", "\\bservices en ligne\\b", "\\bdemarches en ligne\\b", "\\bannonce en ligne\\b", "\\badministratif en ligne\\b", "\\binterruption du service\\b",
+  // relevé du 26/12/2026 : ce que l'organisateur réserve aux classes, ou qui relève d'une démarche
+  "\\b(visites?|ateliers?|seances?|representations?) scolaires?\\b", "\\bpour les scolaires\\b", "\\bcollectes? de sang\\b", "\\bmercredi du maire\\b", "^permanan?ces? (litiges|acces|le 4 infos|mutuale|secours)", "\\bpermanence mediatheque\\b", "^permanance ",
+  "^accueil (ecoute|informations)\\b", "\\baide (numerique|informatique)\\b", "^groupes? de soutien\\b", "^reunions? (generale|preparatoire|de lancement|futurs peres)\\b", "\\bbudget participatif\\b", "^inscriptions? pour (le|la|un) voyage\\b", "^visio ",
+  "^appel a (films?|participation|lecteurs?|collecte)\\b", "\\bs informer sur les modes d accueil\\b", "^formations? (aux premiers secours|secourisme)\\b", "^(fermeture de|collecte de sapins)\\b", "\\bpoints paris emploi\\b", "^forum (de l )?emploi\\b",
 ].join("|"));
+const ANNULE = /^\s*[[(*!-]*\s*annul[ée]e?s?\s*[\])*!:–-]|[[(–-]\s*annul[ée]e?s?\s*[\])!]*\s*$/i;   // « [ANNULÉ] … », « … - annulé » : l'organisateur le dit lui-même
 const OPTION = /^(parking|navettes?|abonnements?)\b(?! \w+ parking)|\bpass saison\b/;
 const PACKAGE = /^(packages?|pack)( vip| meet ?greet| meet greet)?\b\s*/;
 const BILLET_DATE = /\bbillets? (date|open)\b|\b(parcs?|jours?) dates?$/;
@@ -43,7 +48,7 @@ function fiabiliser(items, o) {
   for (const e of items) { const k = e.city + "|" + e.date; if (!jour.has(k)) jour.set(k, []); jour.get(k).push(e); }
   items = items.filter((e) => {
     const t = T.get(e);
-    if (PAS_UNE_SORTIE.test(t)) { n.pasSortie++; return false; }
+    if (PAS_UNE_SORTIE.test(t) || /[([]\s*(séances?\s+|seances?\s+)?scolaires?\s*[)\]]/i.test(e.title) || ANNULE.test(e.title)) { n.pasSortie++; return false; }
     if (OPTION.test(t)) { n.options++; return false; }
     if (PACKAGE.test(t)) {
       const base = t.replace(PACKAGE, "").trim();
