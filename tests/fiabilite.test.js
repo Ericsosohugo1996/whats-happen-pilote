@@ -47,4 +47,11 @@ test("atelier pour enfants : Famille ; date de fin d'outre-mer jamais avant le d
   assert.strictEqual(passe({ title: "Atelier musical parent/enfant", category: "Musique" })[0].category, "Famille");
   const e = passe({ source: "shotgun", city: "stdenisreunion", time: "22:30", dateFin: "2026-12-26" })[0]; assert(e.dateFin >= e.date);
 });
+test("soirée qui passe minuit : pas de deuxième fiche le lendemain", () => {
+  const a = { id: "oa-1-2026-12-31", title: "Réveillon", date: "2026-12-31", time: "20:00" }, b = { id: "oa-1-2026-12-31-hx", title: "Réveillon", date: "2027-01-01", time: "" };
+  ids.length = 0; assert.deepStrictEqual(passe(a, b).map((e) => e.id), ["oa-1-2026-12-31"]); assert.deepStrictEqual(ids, ["oa-1-2026-12-31<oa-1-2026-12-31-hx"]);
+  assert.strictEqual(passe(b).length, 0, "le 1er janvier, sans la fiche de la veille"); assert.strictEqual(passe({ ...b, title: "Marché" }).length, 1);
+  // vraies sorties de deux jours : gardées (l'après-midi, avec une heure, ou sur plusieurs jours)
+  assert.strictEqual(passe({ ...a, time: "14:00" }, b).length, 2); assert.strictEqual(passe(a, { ...b, time: "10:00" }).length, 2); assert.strictEqual(passe(a, { ...b, dateFin: "2027-01-03" }).length, 2);
+});
 console.log(n + " tests réussis");

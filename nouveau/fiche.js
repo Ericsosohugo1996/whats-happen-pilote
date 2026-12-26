@@ -57,6 +57,11 @@
 
   // ---------- date et lieu ----------
   var heure = function (t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return !m || t === "00:00" ? null : { m: +m[1] * 60 + +m[2], t: +m[1] + " h" + (m[2] === "00" ? "" : " " + m[2]) }; };
+  // « réservation avant le 10 décembre », et on est le 26 : on le dit, avec le conseil d'appeler
+  function limite(ev) {
+    var l = window.WzMarches && WzMarches.limiteResa && window.__wzIsoDay ? WzMarches.limiteResa(ev, window.__wzIsoDay(0)) : "", b = $("#detail-time");
+    if (l && b) b.textContent += (b.textContent ? ". " : "") + l + " : appelle l’organisateur avant d’y aller";
+  }
   function quand(ev) {
     var D = window.__wzIsoDay, h = heure(ev.time), a = $("#detail-date"), b = $("#detail-time");
     var inc = ev.date && window.WzMarches && WzMarches.joursInconnus ? WzMarches.joursInconnus(ev) : "";
@@ -138,7 +143,7 @@
       place = { y: window.scrollY, id: b && b.bottom > 0 && b.top < innerHeight ? String(id) : "", haut: b ? b.top : null };
     }
     var r = base.apply(this, arguments);
-    try { var ev = findEventById(id); if (ev) { utiles(ev); quand(ev); if (ligne) ou(ev); aussi(ev); } } catch (e) { console.error("fiche :", e); }
+    try { var ev = findEventById(id); if (ev) { utiles(ev); quand(ev); limite(ev); if (ligne) ou(ev); aussi(ev); } } catch (e) { console.error("fiche :", e); }
     return r;
   };
   for (var k in base) w[k] = base[k];

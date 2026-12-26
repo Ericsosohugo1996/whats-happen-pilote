@@ -36,7 +36,9 @@ function season(today) {
 function nights(today) { const y = +today.slice(0, 4); return { d31: y + "-12-31", d1: (y + 1) + "-01-01", y }; }
 
 // mêmes règles que nouvel-an.js : réveillon sur plusieurs jours qui a lieu le 31, « Réveillon » annoncé vers 16 h 30
-const REC = require("./recurrence.js");
+const REC = require("./recurrence.js"), { limiteResa } = require("./jours-marche.js");
+let auj = "";   // jour des pages, pour les réservations closes
+const fermee = (e) => (/\bcomplet\b/i.test(e.title) || limiteResa(e, auj) ? 1 : 0);   // complet ou date limite passée : après les autres
 const VUS = /^dt-43581c57-c89a-312d-bc07-21d2dc208a72$/;   // affiche regardée : « Carte à emporter » (Les 7, Tulle)
 const EMPORTER = /a emporter/;   // un menu à emporter n'est pas une soirée
 const PAS_SUR_PLACE = /\bmarches?\b|retransmission|marionnette/, TOT = /concert|\bbains?\b|baignade|atelier|\bcours\b|enfants?|dejeuner|\bmidi\b/;
@@ -101,7 +103,7 @@ function itemsFor(key, n, filters, seed) {
     if (seen.has(k)) return false; seen.add(k); return true;
   }).map((e) => (e.date < n.d31 ? Object.assign({}, e, { date: n.d31, time: "" }) : e)).sort((a, b) => {
     const real = (e) => (e.photo && !e.photoGeneric ? 0 : 1);
-    return (a.date + (a.time || "18:00")).localeCompare(b.date + (b.time || "18:00")) || (real(a) - real(b)) || String(a.title).localeCompare(String(b.title), "fr");
+    return fermee(a) - fermee(b) || (a.date + (a.time || "18:00")).localeCompare(b.date + (b.time || "18:00")) || (real(a) - real(b)) || String(a.title).localeCompare(String(b.title), "fr");
   });
 }
 
@@ -146,7 +148,7 @@ function cardHtml(e, meta, key) {
   const cr = u && e.photoCredit ? "<span class=\"ny-cr\">" + esc(String(e.photoCredit).slice(0, 60)) + "</span>" : "";
   return "<li class=\"ny-card\"><div class=\"ny-im" + (repas ? " r" : "") + "\" aria-hidden=\"true\"><i>" + (repas ? "🍽️" : "🎆") + "</i>" +
     (u ? "<img src=\"" + esc(u) + "\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" onerror=\"this.parentNode.classList.add('ko')\">" : "") + cr + "</div>" +
-    "<div class=\"ny-tx\"><b><a class=\"ny-go\" href=\"" + href + "\">" + t + "</a></b><small>" + esc(meta) + "</small>" +
+    "<div class=\"ny-tx\"><b><a class=\"ny-go\" href=\"" + href + "\">" + t + "</a></b><small>" + esc(meta) + "</small>" + (limiteResa(e, auj) ? "<small><b>" + esc(limiteResa(e, auj)) + "</b> : appelle avant d’y aller</small>" : "") +
     "<div class=\"ny-bt\"><span class=\"ny-see\" aria-hidden=\"true\">Voir la soirée</span><button type=\"button\" class=\"ny-sh\" data-u=\"" + shareHref(e, key) + "\" data-t=\"" + t + "\" aria-label=\"Envoyer à mes amis : " + t + "\">Envoyer</button></div></div></li>\n";
 }
 const CARD_CSS = "<style>.ny-list{align-items:stretch}.ny-card{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden}" +
@@ -185,7 +187,7 @@ function autourDe(C, all, coords, km) {
       l.push({ e, x, ville: townOf(e) || ((sur && km(v[0], v[1], la, ln) > 4 ? "vers " : "") + x.name), d: sur ? km(c[0], c[1], la, ln) : km(c[0], c[1], v[0], v[1]) });
     }
   }
-  l.sort((a, b) => a.d - b.d || String(a.e.title).localeCompare(String(b.e.title), "fr"));
+  l.sort((a, b) => fermee(a.e) - fermee(b.e) || a.d - b.d || String(a.e.title).localeCompare(String(b.e.title), "fr"));
   const prendre = (max) => {
     const pris = new Set(vus), par = {}, out = [];
     for (const o of l) {
@@ -304,6 +306,7 @@ const withSize = (html, img) => (img ? html.replace(/(<meta property="og:image" 
 //   coords : { clé: [lat, lng] } ; shell, write, SITE, OUT, today : outils de city-pages.js.
 // Rend { urls, pages: { clé: nombre } }.
 function build({ cities, slugOf, hasMain, coords, shell, write, SITE, OUT, today, km, liensDe, memoire, pageDe, inscription }) {
+  auj = today;
   const n = Object.assign(nights(today), { today }), mem = Object.assign({}, memoire), urls = [], pages = {};
   const idxCan = SITE + "/" + OUT + "/nouvel-an/";
   // villes sans soirée à montrer, mais dont la page Nouvel An existe déjà : page d'attente
