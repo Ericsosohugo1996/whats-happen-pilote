@@ -12,6 +12,7 @@
   var calme = false; try { calme = matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) {}
   var host = null, R = null, G = null, run = 0, focusBack = null, pose = null, avant = null, refus = false;   // pose : position prise pour cet écran seulement ; refus : ne pas redemander aujourd'hui dans cette page. G : la partie en cours
   function api() { return window.__wzSurpriseApi; }
+  function mesure(g) { if (window.__wzGeste) window.__wzGeste(g); else (window.__wzGestes = window.__wzGestes || []).push(g); }   // un simple total, sans la sortie ni la personne (retours.js)
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(q) { return R.querySelector(q); }
   function D(n) { return window.__wzIsoDay(n); }
@@ -179,7 +180,7 @@
     window.__openAddSouvenirModal({
       placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), deuxPhotos: true,
       category: /Musique|Soirée|Festival/.test(s.genre) ? "Soirée" : /Expo|Spectacles|Théâtre/.test(s.genre) ? "Culture" : "Autre",
-      onSaved: function () { retirer(s.id); }
+      onSaved: function () { retirer(s.id); mesure("s-souvenir"); }
     });
     return true;
   }
@@ -342,7 +343,7 @@
     if (G.opening) return; G.opening = true; var me = run;
     try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
     $("#scene").className = "clind ouvre";
-    setTimeout(function () { G.opening = false; if (me !== run) return; if (!G.ami) { markOpened(G.x.ev.id); api().mark(G.x.ev, "shown"); G.seen[G.x.ev.id] = G.x; G.next = null; if (G.ids.length < MAX) prepare(); } show(G.x, true); }, calme ? 0 : 520);
+    setTimeout(function () { G.opening = false; if (me !== run) return; if (!G.ami) { markOpened(G.x.ev.id); mesure("s-revelee"); api().mark(G.x.ev, "shown"); G.seen[G.x.ev.id] = G.x; G.next = null; if (G.ids.length < MAX) prepare(); } show(G.x, true); }, calme ? 0 : 520);
   }
   // ---------- 2. la sortie, en grand ----------
   function show(x, fresh) {
@@ -359,7 +360,7 @@
   }
   function coeur() { var on = false; try { on = setHasEvent(state.favorites, G.x.ev); } catch (e) {} $("#coeur").setAttribute("aria-pressed", String(on)); return on; }
   function favori() {
-    window.__nvFav(G.x.ev.id, true); var on = coeur(), me = run; if (on) { G.coeur = true; api().track("surprise_fav"); }
+    window.__nvFav(G.x.ev.id, true); var on = coeur(), me = run; if (on) { G.coeur = true; mesure("s-coeur"); api().track("surprise_fav"); }
     $("#dit").textContent = on ? "Gardée dans tes favoris" : "Retirée de tes favoris"; setTimeout(function () { if (me === run && R) $("#dit").textContent = ""; }, 2200);
   }
   function confetti() {
@@ -372,7 +373,7 @@
     setTimeout(function () { if (me === run) box.innerHTML = ""; }, 2700);
   }
   // ---------- 3. « J'y vais » : la fiche complète (« Un programme » reste dans « Autres idées ») ----------
-  function go() { api().track("surprise_go"); if (!G.ami) choisie(G.x); detail(G.x.ev.id); }
+  function go() { api().track("surprise_go"); if (!G.ami) { choisie(G.x); mesure("s-jyvais"); } detail(G.x.ev.id); }
   function row(ev, h, sub, src) { return '<button type="button" class="' + (src ? "" : "nu") + '" data-a="fiche" data-id="' + esc(ev.id) + '">' + (src ? '<img src="' + esc(src) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(h) + "</small><b>" + esc(ev.title) + "</b><small>" + esc(sub) + "</small></span></button>"; }
   function page(t, p, list, bas) { $("#page").innerHTML = '<div class="t"><h1>' + t + "</h1><p>" + p + '</p></div><div class="l">' + list + '</div><div class="bas">' + bas + "</div>"; $("#page").scrollTop = 0; }
   // ---------- 4. toutes les enveloppes sont ouvertes ----------
@@ -419,11 +420,11 @@
       if (G.ids.length >= MAX) return done();
       api().track("surprise_next"); api().mark(G.x.ev, "skip"); return envelope();
     }
-    if (a === "envoi") { api().track("surprise_share"); return send("https://whazup.fr/sorties/e/surprise?ev=" + encodeURIComponent(G.x.ev.id) + (G.x.ev.city ? "&v=" + encodeURIComponent(G.x.ev.city) : ""), "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
-    if (a === "fiche") return detail(id);
+    if (a === "envoi") { api().track("surprise_share"); mesure("s-partage"); return send("https://whazup.fr/sorties/e/surprise?ev=" + encodeURIComponent(G.x.ev.id) + (G.x.ev.city ? "&v=" + encodeURIComponent(G.x.ev.city) : ""), "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
+    if (a === "fiche") { mesure("s-fiche"); return detail(id); }
     if (a === "coeur") return favori();
-    if (a === "garder") { var gid = G.passee; api().track("surprise_souvenir"); shut(true); return garder(gid); }
-    if (a === "pasla") { retirer(G.passee); return demarrer(); }
+    if (a === "garder") { var gid = G.passee; api().track("surprise_souvenir"); mesure("s-reponse"); shut(true); return garder(gid); }
+    if (a === "pasla") { mesure("s-reponse"); retirer(G.passee); return demarrer(); }
     if (a === "suite") return demarrer();
     if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
     if (a === "menu") return menu();
@@ -446,7 +447,7 @@
   window.__wzEnveloppe = function () {
     if (!api() || !document.body.attachShadow) return false;
     G = { ids: [], seen: {}, list: [], ratees: [], jours: [], next: null, mode: "now" };
-    build(); api().track("surprise_open", { when: "now" });
+    build(); api().track("surprise_open", { when: "now" }); mesure("s-ouverte");
     var p = passees().filter(function (s) { return !s.vu; })[0];
     if (p && window.__openAddSouvenirModal) question(p); else demarrer();
     return true;
