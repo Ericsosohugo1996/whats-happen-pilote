@@ -1322,22 +1322,39 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   try { Object.defineProperty(window, "__questOpen", { configurable: true, get: function () { return openIdea; }, set: function () {} }); } catch (e) {}
 
   // ---- ♥ sans compte : un nouveau visiteur garde ses favoris tout de suite ; le compte lui est proposé après le 3e ----
-  function favNudge() {
+  // Au tout premier cœur, une seule fois : l'email du jeudi pour la ville affichée. Seulement si sa page a bien le formulaire (inscription-ville.js) ;
+  // l'adresse se donne là-bas, avec la double confirmation. Jamais en même temps que la proposition de compte.
+  function mailNudge(ailleurs) {
+    try { if (!state.favorites.size || localStorage.getItem("wz-mail-nudge")) return ailleurs(); } catch (e) { return ailleurs(); }
+    var v = state.city, nom = v && CITIES[v] && CITIES[v].name, p = state.userPos; if (!nom) return ailleurs();
+    if (p && !(Math.hypot((p.lat - CITIES[v].lat) * 111, (p.lng - CITIES[v].lng) * 77) < 30)) return ailleurs();   // localisé loin d'une ville du site
+    var u = "/sorties/" + nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + "/";
+    fetch(u).then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) {
+      if (h.indexOf('id="wz-mail" data-v="' + v + '"') < 0 || document.getElementById("wz-fav-nudge")) return ailleurs();
+      try { localStorage.setItem("wz-mail-nudge", "1"); } catch (e) { return; }
+      panneau("❤️ C’est gardé. Veux-tu aussi des idées de sorties " + (/^Le /.test(nom) ? "au " + nom.slice(3) : "à " + nom) + " le jeudi, par email ? C’est gratuit.", "Oui, par email", "Non merci", function () { location.href = u + "#wz-mail"; }, "mail_nudge");
+    }).catch(ailleurs);
+  }
+  function favNudge() { clearTimeout(favNudge.t); favNudge.t = setTimeout(function () { mailNudge(compteNudge); }, 2600); }   // après le petit message « Ajouté à tes favoris », qui couvrait les boutons
+  function compteNudge() {
     try {
       if (state.favorites.size < 3 || localStorage.getItem("wz-fav-nudge")) return;
       localStorage.setItem("wz-fav-nudge", "1");
     } catch (e) { return; }
+    panneau("❤️ Tes favoris sont gardés sur cet appareil. Crée un compte (10 secondes) pour ne pas les perdre si tu changes de téléphone.", "Créer mon compte", "Plus tard", function () { var m = document.getElementById("account-modal"); if (m) m.classList.remove("hidden"); }, "fav_nudge");
+  }
+  function panneau(phrase, oui, non, faire, nom) {
     var old = document.getElementById("wz-fav-nudge"); if (old) old.remove();
     var d = document.createElement("div"); d.id = "wz-fav-nudge"; d.setAttribute("role", "status");
     d.style.cssText = "position:fixed;left:16px;right:16px;bottom:96px;z-index:100000;background:#14213D;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,sans-serif;max-width:520px;margin:0 auto";
-    d.innerHTML = '<div>❤️ Tes favoris sont gardés sur cet appareil. Crée un compte (10 secondes) pour ne pas les perdre si tu changes de téléphone.</div><div style="display:flex;gap:10px;margin-top:12px"><button type="button" data-n="go" style="flex:1;padding:11px;border:0;border-radius:12px;background:#E8655A;color:#fff;font:800 14px inherit;cursor:pointer">Créer mon compte</button><button type="button" data-n="x" style="flex:1;padding:11px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:700 14px inherit;cursor:pointer">Plus tard</button></div>';
+    d.innerHTML = '<div>' + esc(phrase) + '</div><div style="display:flex;gap:10px;margin-top:12px"><button type="button" data-n="go" style="flex:1;padding:11px;border:0;border-radius:12px;background:#E8655A;color:#fff;font:800 14px inherit;cursor:pointer">' + esc(oui) + '</button><button type="button" data-n="x" style="flex:1;padding:11px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:700 14px inherit;cursor:pointer">' + esc(non) + '</button></div>';
     d.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-n]"); if (!b) return;
-      if (b.dataset.n === "go") { try { var m = document.getElementById("account-modal"); if (m) m.classList.remove("hidden"); } catch (x) {} track("fav_nudge_go"); }
+      if (b.dataset.n === "go") { track(nom + "_go"); try { faire(); } catch (x) {} }
       d.remove();
     });
     document.body.appendChild(d);
-    track("fav_nudge_show");
+    track(nom + "_show");
     setTimeout(function () { if (d.parentNode) d.remove(); }, 20000);
   }
   window.__wzFavNudge = favNudge;   // aussi pour les cœurs des cartes (nouveau.js)

@@ -59,6 +59,8 @@
   var heure = function (t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return !m || t === "00:00" ? null : { m: +m[1] * 60 + +m[2], t: +m[1] + " h" + (m[2] === "00" ? "" : " " + m[2]) }; };
   function quand(ev) {
     var D = window.__wzIsoDay, h = heure(ev.time), a = $("#detail-date"), b = $("#detail-time");
+    var inc = ev.date && window.WzMarches && WzMarches.joursInconnus ? WzMarches.joursInconnus(ev) : "";
+    if (inc && recurrenceLabel(ev)) { b.textContent = inc + (h ? ". Horaire annoncé : " + h.t : ""); return; }   // pas de « prochaine ouverture : aujourd'hui » sans preuve
     if (ev.isPlace || !ev.date || recurrenceLabel(ev)) return;
     var mot = ev.date === D(0) ? (h && h.m >= 1020 ? "Ce soir" : "Aujourd’hui") : ev.date === D(1) ? (h && h.m >= 1020 ? "Demain soir" : "Demain") : "";
     var j = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });

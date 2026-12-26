@@ -16,11 +16,31 @@
     });
     return liste;
   }
+  // le calendrier complet de Paris, refait avec le petit paquet déjà reçu et sa suite (colonnes.js) : rien n'est téléchargé deux fois
+  var paquets = {};
+  function completer(p, t) {
+    var proches = lireColonnes(p), reste = t.r.n ? lireColonnes(t.r) : [], a = 0, b = 0, d = t.d, plein = Array.isArray(d);
+    for (var j = 0, v = plein ? d : d.v; j < v.length; j++) proches[plein ? j : d.i[j]].description = v[j];
+    var liste = t.o.split("").map(function (x) { return x === "1" ? proches[a++] : reste[b++]; });
+    if (a !== p.n || a !== proches.length || b !== reste.length || b !== t.r.n) throw new Error("suite incomplète");
+    return liste;
+  }
   // photo-verifiee.js ajoute des lieux et des photos quand ces fichiers arrivent : la liste gardée n'est alors plus bonne
   var avant = window.fetch;
+  function ville(u) { return (/\/data\/events\/([^\/.]+)(?:\.soon)?\.json$/.exec(u) || [])[1] || ""; }
+  function complet(v, args) {
+    var p = paquets[v]; delete paquets[v];
+    return avant.call(window, "/data/events-suite/" + v + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (t) {
+      if (t.s !== p.s) throw 0;   // l'un des deux fichiers est plus récent que l'autre
+      var liste = completer(p, t), r = new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } });
+      r.json = function () { return Promise.resolve(liste); }; return r;
+    }).catch(function () { return avant.apply(window, args); });   // au moindre doute : le fichier complet, comme avant
+  }
   if (avant) window.fetch = function (input) {
-    var p = avant.apply(this, arguments), u = typeof input === "string" ? input : (input && input.url) || "";
-    if (/\.soon\.json(\?|$)/.test(u)) return p.then(function (r) { var j = r.json.bind(r); r.json = function () { return j().then(lireColonnes); }; return r; });
+    var u = typeof input === "string" ? input : (input && input.url) || "";
+    if (paquets[ville(u)] && !/\.soon\.json$/.test(u)) return complet(ville(u), arguments);
+    var p = avant.apply(this, arguments);
+    if (/\.soon\.json(\?|$)/.test(u)) return p.then(function (r) { var j = r.json.bind(r); r.json = function () { return j().then(function (d) { if (d && d.s && r.ok) paquets[ville(u)] = d; return lireColonnes(d); }); }; return r; });
     if (!/\/(lieux-essentiels|photos-verifiees|photos-controlees)\/|\/type-photos\.json/.test(u)) return p;
     function change() { version++; setTimeout(function () { version++; }, 0); }
     p.then(function (r) { if (!r.ok) return change(); var j = r.json.bind(r); r.json = function () { var q = j(); q.then(change, change); return q; }; }, change);

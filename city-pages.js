@@ -12,14 +12,20 @@ const sortiePages = require("./sortie-pages.js");
 let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
 const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
 const STABLES = require("./pages-stables.js");   // une page déjà en ligne garde son adresse
+const SAISON = require("./pages-saison.js");   // Noël et Halloween : la page garde son adresse toute l'année
+const TITRES = require("./titres-clairs.js");   // TITRES : « Marché » devient « Marché – Kilstett » (commune écrite par la source)
+const MARCHES = require("./jours-marche.js");   // MARCHÉS : un marché n'est annoncé qu'à un jour prouvé, sinon « jour à vérifier »
+const villesEmail = require("./villes-email.js");   // EMAIL : prévenir à l'inscription là où l'email part rarement
+const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
-const { lieu } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
+const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
 const SITE = "https://whazup.fr";
 const MIN_EVENTS = 15;          // page principale d'une ville : minimum de sorties
 const MIN_COMMUNE = 12;         // page principale d'une commune (hors grandes villes)
 const MIN_NA = 3;              // page « Nouvel An » : minimum de sorties (3 au lieu de 5, car c'est la recherche la plus demandée)
 const MIN_THEME = 5;            // page ciblée : minimum de sorties
+const MIN_THEME_GARDE = 3;      // page ciblée déjà proposée à Google : elle garde son adresse tant qu'il reste 3 sorties
 const MIN_PLACES = 5;           // page « à voir » : minimum de lieux
 const MAX_PLACES = 24;
 const MIN_WEEKEND = 8;          // page « ce week-end » : minimum de sorties
@@ -50,20 +56,22 @@ const MAX_AROUND = 12;          // bloc « Autour de … » : nombre de sorties 
 const AROUND_KM = 15;           // « communes voisines » : distance maximale au centre de la ville
 const NEAR_MIN = 5, NEAR_MAX = 8, NEAR_KM = 150;   // bloc « Villes proches » : 5 à 8 villes ayant une page (au-delà de 5, seulement à moins de 150 km)
 
-// Halloween : page de saison, générée seulement du 10 octobre au 1er novembre (le dossier est reconstruit chaque nuit, elle disparaît ensuite toute seule)
-const NOW_D = new Date(), HW_SEASON = (NOW_D.getMonth() === 9 && NOW_D.getDate() >= 10) || (NOW_D.getMonth() === 10 && NOW_D.getDate() <= 1);
-// Noël : page de saison, de début novembre au 26 décembre ; Nouvel An : du 15 novembre au 1er janvier (elles disparaissent toutes seules ensuite).
+// Halloween : page de saison, du 10 octobre au 1er novembre. Le reste de l'année, l'adresse reste avec une page qui dit que c'est passé (pages-saison.js)
+const NOW_D = new Date(), HW_SEASON = SAISON.phase("halloween", parisToday()) === "saison";
+// Noël : page de saison, de début novembre au 26 décembre ; Nouvel An : du 15 novembre au 1er janvier. Ensuite, page gardée à la même adresse (pages-saison.js, nouvel-an-pages.js).
 // Ces pages regardent plus loin que les 14 jours habituels, car les marchés de Noël sont annoncés bien à l'avance.
-const NOEL_SEASON = NOW_D.getMonth() === 10 || (NOW_D.getMonth() === 11 && NOW_D.getDate() <= 26);
+const NOEL_SEASON = SAISON.phase("noel", parisToday()) === "saison";
 const NA_SEASON = (NOW_D.getMonth() === 10 && NOW_D.getDate() >= 15) || NOW_D.getMonth() === 11 || (NOW_D.getMonth() === 0 && NOW_D.getDate() <= 1);
 const NOEL_END = NOW_D.getFullYear() + "-12-31", NA_END = (NOW_D.getFullYear() + (NOW_D.getMonth() === 0 ? 0 : 1)) + "-01-02";
 const NOEL_RE = /\bno[eë]l\b|march[ée]s? (de )?(no[eë]l|d.hiver)|village (de )?no[eë]l|f[ée]eries? (de )?no[eë]l|illuminations?|\bpatinoire|p[èe]re no[eë]l/i;
 const NOEL_EXC_RE = /recherche d.(artisans|exposants|cr[ée]ateurs)|appel (à|a) (candidatures?|exposants)|inscriptions? (des )?exposants|r[ée]servation (des )?emplacements|candidatures? exposants|compl(et|ète)|\\bstage\\b|^agenda /i;
 const NA_RE = /r[ée]veillon|nouvel.?an|saint.?sylvestre|\bnye\b|31 d[ée]cembre|countdown|new year/i;
+const estNoel = (e) => NOEL_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")), estHalloween = (e) => /hallowe.?en/i.test(String(e.title || ""));
 const THEMES = [
-  ...(NOEL_SEASON ? [{ slug: "noel", label: "Noël", one: "marchés de Noël et sorties de Noël", long: NOEL_END, test: (e) => NOEL_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) }] : []),
+  ...(NOEL_SEASON ? [{ slug: "noel", label: "Noël", one: "marchés de Noël et sorties de Noël", long: NOEL_END, test: estNoel }] : []),
   // Nouvel An : pages fabriquées par nouvel-an-pages.js (mêmes règles que le bandeau de l'accueil), voir plus bas.
-  ...(HW_SEASON ? [{ slug: "halloween", label: "Halloween", one: "soirées et sorties Halloween", test: (e) => /hallowe.?en/i.test(String(e.title || "")) }] : []),
+  ...(HW_SEASON ? [{ slug: "halloween", label: "Halloween", one: "soirées et sorties Halloween", test: estHalloween }] : []),
+  ...SAISON.hiver(parisToday()),   // Nuits de la lecture, Carnaval, Saint-Valentin : en saison, à partir de MIN_THEME sorties
   { slug: "soirees", label: "Soirées", one: "soirées", test: (e) => e.category === "Soirée" },
   { slug: "concerts", label: "Concerts", one: "concerts", test: (e) => e.category === "Musique" },
   { slug: "expos", label: "Expos", one: "expositions", test: (e) => e.category === "Expo" },
@@ -144,6 +152,7 @@ const CSS = [
   "li.lien{position:relative}li.lien b a{color:inherit;text-decoration:none}li.lien b a::after{content:\"\";position:absolute;inset:0;border-radius:18px}li.lien:focus-within{border-color:#5B5CF0}li img{display:block;width:calc(100% + 36px);height:auto;aspect-ratio:480/252;object-fit:cover;margin:-16px -18px 14px;border-radius:17px 17px 0 0;background:var(--bg2)}",
   "h1.ev{font-size:clamp(30px,4.6vw,48px);max-width:26ch;overflow-wrap:anywhere}.fiche{display:grid;gap:28px;margin:22px 0 0}.fiche figure{margin:0}.fiche figure img{display:block;width:100%;height:auto;border-radius:22px;background:var(--bg2)}figcaption,.src{color:var(--muted);font-size:14px}figcaption{margin-top:7px}.infos h2{font-size:19px;letter-spacing:-.02em;margin:16px 0 3px}.infos p{margin:0;overflow-wrap:anywhere}.infos .cta{margin-top:22px}.infos .src{margin-top:10px}ul.plain{display:block}ul.plain li{background:none;border:0;padding:0}ul.agenda li{padding:9px 0}ul.agenda small{display:block;margin-top:2px}",
   "@media (min-width:860px){.fiche:has(figure){grid-template-columns:1.35fr 1fr}}",
+  "#wz-mail{scroll-margin-top:84px}.email-peu{margin:10px 4px 0;color:var(--muted);font-size:15px;line-height:1.5}" +
   ".wz-sh{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 22px;margin:10px 9px 6px 0;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);font:700 16px/1.3 'Inter',system-ui,sans-serif;cursor:pointer}.cta:has(+.wz-sh){margin-right:9px}.wz-sh:focus-visible{outline:3px solid #5B5CF0;outline-offset:2px}@media (max-width:480px){.wz-sh{width:100%;margin-right:0}}",
   "footer{color:var(--muted);font-size:14.5px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}footer a{color:var(--muted)}",
   "@media (max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:2px 20px;scrollbar-width:none}.chips li{flex:none}.chips::-webkit-scrollbar{display:none}}",
@@ -186,9 +195,9 @@ function itemsHtml(ev, today, max) {
   for (const e of ev.slice(0, max)) {
     const dbl = e.date + (e.time || "") + hrefOf(e); if (vus.has(dbl)) continue; vus.add(dbl);   // même sortie venue de deux sources
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\" data-j=\"" + esc(e.date) + "\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
-    const meta = [e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
+    const meta = [MARCHES.mention(e), e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
     const pg = PAGES.get(e.id);
-    const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10), c = sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: e.title, meta });
+    const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10), c = sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: TITRES.clair(e), meta });
     html += /^\d{4}-\d\d-\d\d$/.test(fin) && fin > e.date ? c.replace("<li ", "<li data-f=\"" + fin + "\" ") : c;   // dernier jour : lu par jour-exact.js
   }
   if (curDay) html += "</ul>\n";
@@ -258,7 +267,29 @@ function pickSpread(list, max, score, { maxMkt = Infinity, usedTitles = [] } = {
   return sortEv(out);
 }
 const joinFr = (a) => a.join(", ").replace(/, ([^,]*)$/, " et $1");
-const sortEv = (l) => l.sort((a, b) => (a.date + (a.time || "99:99")).localeCompare(b.date + (b.time || "99:99")));
+const cleTri = (e) => e.date + (e.__jourInconnu ? "1" : "0") + (e.time || "99:99");   // MARCHÉS : jour à vérifier = en fin de journée
+const sortEv = (l) => l.sort((a, b) => cleTri(a).localeCompare(cleTri(b)));
+// WEEK-END : en haut de la page « ce week-end », jusqu'à 4 sorties d'ambiances différentes (concert, spectacle, famille, soirée…), au lieu de 5 marchés.
+// Choix de l'email du jeudi : heure connue, à 20 km au plus, un seul événement par lieu. Moins de 3 sorties sûres : rien.
+const heureFr = (h) => +h.slice(0, 2) + " h" + (h.slice(3) === "00" ? "" : " " + h.slice(3));
+function ideesWeekend(sub, centre, today, wkB) {
+  if (!centre) return [];
+  const sam = addDays(wkB, -1);
+  const l = choisir(sub.filter((e) => !MARCHES.mention(e) && !skipReason(e)), { nom: "", lat: centre[0], lng: centre[1] }, [today > sam ? today : sam, wkB]);
+  return l.length >= 3 ? l : [];
+}
+function ideesHtml(l) {
+  return "<h2>Nos idées pour ce week-end</h2>\n<ul>\n" + l.map(({ ambiance, e }) => {
+    const pg = PAGES.get(e.id), j = longDate(e.date);
+    return sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: ambiance, titre: TITRES.clair(e), meta: [j.charAt(0).toUpperCase() + j.slice(1) + ", " + heureFr(e.time), lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : ""].filter(Boolean).join(" · ") });
+  }).join("") + "</ul>\n";
+}
+// au-delà de 2 marchés ordinaires dans une journée, les suivants passent après les autres sorties du même jour
+function marchesApres(l) {
+  const out = []; let j = "", apres = [], n = 0;
+  for (const e of l) { if (e.date !== j) { out.push(...apres); apres = []; n = 0; j = e.date; } if (isPlainMarket(e) && ++n > MAX_MKT_SEL) apres.push(e); else out.push(e); }
+  return out.concat(apres);
+}
 const prep = (s) => (/^[AEIOUYÉÈÊH]/i.test(s) && !/^(Hy|Hu)/i.test(s) ? "à " : "à ") + s; // « à » partout (Le Havre → à Le Havre reste lisible)
 
 function readPlaces(key, name) {
@@ -352,23 +383,30 @@ async function main() {
   const [wkA, wkB] = weekendRange(today);
   const avant = require("./pages-finies.js").lire(path.join(OUT, "evenement"));   // pages de la nuit dernière, relues avant d'être effacées
   const connus = STABLES.lire(OUT);   // adresses déjà en ligne
+  // pages ciblées que Google peut lire aujourd'hui (pas un simple renvoi) : relevées avant que sorties/ soit refait
+  const lisibles = new Set(connus.sous.filter((r) => { try { return !/name="robots" content="noindex/.test(fs.readFileSync(path.join(OUT, r, "index.html"), "utf8").slice(0, 3000)); } catch (e) { return false; } }));
+  const enLigne = (ville, page) => !/^(noel|halloween|carnaval|saint-valentin|nuits-de-la-lecture)$/.test(page) && lisibles.has(ville + "/" + page);   // les fêtes ont leur propre règle (pages-saison.js)
   const memoireNA = nouvelAn.lireMemoire(OUT);   // soirées du dernier 31 décembre, pour les pages d'attente
+  const memoireSaison = SAISON.lire(OUT);   // SAISON : titres des dernières pages Noël et Halloween
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   nouvelAn.ecrireMemoire(OUT, memoireNA);
   fs.writeFileSync(path.join(OUT, "s.css"), CSS + "\n");
 
   // 1. lecture de tous les fichiers de villes
+  const noelOuvert = {};   // SAISON : sorties de Noël déjà commencées et encore ouvertes, à leur prochain jour d'ouverture
   const hubs = {}, hubsLong = {}, hubsLoin = {}, loin = addDays(today, JOURS_LOIN); const all = new Map(); // all : événements dédoublonnés, avec la ville source
   for (const key of Object.keys(cities)) {
     let list = [];
     try { list = JSON.parse(fs.readFileSync(path.join("data", "events", key + ".json"), "utf8")); } catch (e) { continue; }
     if (!Array.isArray(list)) continue;
     list = list.filter((e) => !(e && /openagenda\.com\/randodate\//i.test(e.link || "")));   // annonces en série masquées, comme sur le site
+    list = MARCHES.corriger(list, today);   // MARCHÉS
     const ev = sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= last));
     hubs[key] = ev;
-    const lend = [NOEL_SEASON ? NOEL_END : "", NA_SEASON ? NA_END : ""].sort().pop();
+    const lend = [NOEL_SEASON ? NOEL_END : SAISON.finSuite("noel", today), NA_SEASON ? NA_END : "", ...SAISON.hiver(today).map((x) => x.long)].sort().pop();
     hubsLong[key] = lend ? sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= lend)) : [];
+    noelOuvert[key] = !lend ? [] : list.filter((e) => e && e.title && e.date && e.date < today && estNoel(e)).map((e) => { const d = nextOpening(e, today); return d && d >= today ? Object.assign({}, e, { date: d }) : null; }).filter(Boolean);
     hubsLoin[key] = sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= loin && !e.isPlace));
     for (const e of ev) { const id = e.id || (e.title + "|" + e.date + "|" + e.place); if (!all.has(id)) all.set(id, { e, src: key }); }
   }
@@ -417,7 +455,10 @@ async function main() {
   // pages « Nouvel An » : toutes les villes ayant au moins 1 soirée le 31 (même calcul que le bandeau), même sans page principale
   const naWrite = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
   const mainSlug = {}; for (const x of ents) if (x.kind === "ville") mainSlug[x.key] = x.slug;
-  const naSlugOf = (k) => { if (mainSlug[k]) return mainSlug[k]; let s = slugify(cities[k]); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + k; if (usedSlugs.has(s)) return null; usedSlugs.add(s); return s; };
+  // EMAIL : formulaire du jeudi et, dans les villes peu fournies, une phrase et la ville proche mieux servie
+  try { console.log("email du jeudi : villes prévenues à l'inscription", await villesEmail.preparer(today)); } catch (e) { console.log("email du jeudi : villes peu fournies non calculées :", e.message); }
+  const inscrire = (k, nom) => sortiePages.inscription(k, nom, esc) + villesEmail.mot(k, nom, esc, (x) => (mainSlug[x] ? "/" + OUT + "/" + mainSlug[x] + "/#wz-mail" : ""));
+  const naAdresses = {}, naAdresse = (k) => naAdresses[k] || mainSlug[k], naSlugOf = (k) => { if (mainSlug[k]) return mainSlug[k]; let s = slugify(cities[k]); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + k; if (usedSlugs.has(s)) return null; usedSlugs.add(s); return (naAdresses[k] = s); };
   const slugByName = new Map(ents.map((x) => [nameKey(x.name), x.slug]));
   // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
   const coords = readCityCoords();
@@ -431,13 +472,15 @@ async function main() {
     if (near.length < NEAR_MIN) return agendaHtml(E);
     return agendaHtml(E) + "<h2>Villes proches</h2>\n<ul class=\"cities\">\n" + near.map(({ x }) => "<li><a href=\"/" + OUT + "/" + x.slug + "/\">" + esc(x.name) + "</a></li>").join("\n") + "\n</ul>\n";
   };
+  const fetesHtml = (E) => SAISON.liensFetes(memoireSaison, E.slug, { esc, OUT });   // SAISON
   let wdCache = {};
   const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
 
   // une vraie page par sortie, pour toutes les villes ; en cas de souci, les listes ouvrent les fiches de l'application
-  try { PAGES = await sortiePages.build({ cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
+  try { PAGES = await sortiePages.build({ inscrire, cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
   catch (e) { console.log("pages de sorties : non faites cette fois (les autres pages continuent) :", e.message); }
 
+  const uneFois = (l) => { const vus = new Set(); return l.filter((e) => { const k = nameKey(e.title) + "|" + nameKey(String(e.place || "").split(",")[0]); if (vus.has(k)) return false; vus.add(k); return true; }); };
   // pages ciblées d'une ville : [{ T, sub, from, to }], et ses lieux « à voir »
   const themesDe = (E) => {
     const { name, key, ev } = E;
@@ -447,10 +490,10 @@ async function main() {
       if (T.places) { if (pl.length >= MIN_PLACES) tp.push({ T, sub: pl, from: today, to: last }); continue; }
       let sub, from = today, to = last;
       if (T.weekend) { sub = ev.filter((e) => e.date >= wkA && e.date <= wkB); from = wkA; to = wkB; }
-      else if (T.long) { if (E.kind !== "ville") continue; const seenT = new Set(); sub = E.evLong.filter((e) => e.date <= T.long && T.test(e)).filter((e) => { const k = nameKey(e.title) + "|" + nameKey(String(e.place || "").split(",")[0]); if (seenT.has(k)) return false; seenT.add(k); return true; }); to = T.long; }   // un marché qui dure 20 jours n'apparaît qu'une fois (à sa première date)
+      else if (T.long) { if (E.kind !== "ville") continue; sub = uneFois(E.evLong.filter((e) => e.date <= T.long && T.test(e))); to = T.long; }   // un marché qui dure 20 jours n'apparaît qu'une fois (à sa première date)
       else if (E.kind === "ville" && LOIN_THEMES.has(T.slug)) { sub = regrouper(E.evLoin.filter(T.test), { titleKey, nameKey, venueOf, ville: name }); to = loin; }
       else sub = ev.filter(T.test);
-      if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : MIN_THEME)) continue;
+      if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : enLigne(E.slug, T.slug) ? MIN_THEME_GARDE : MIN_THEME)) continue;
       tp.push({ T, sub, from, to });
     }
     return { tp, pl };
@@ -466,7 +509,7 @@ async function main() {
   };
   let NA = { urls: [], pages: {} };
   try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords, shell, write: naWrite, SITE, OUT, today, km, liensDe, memoire: memoireNA,
-    pageDe: (e) => (PAGES.get(e.id) || {}).href || "", inscription: (k, nom) => (hubs[k] ? sortiePages.inscription(k, nom, esc) : "") }); }
+    pageDe: (e) => (PAGES.get(e.id) || {}).href || "", inscription: (k, nom) => (hubs[k] ? inscrire(k, nom) : "") }); }
   catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4. écriture des pages
@@ -500,7 +543,7 @@ async function main() {
     const reste = ev.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
-    if (E.kind === "ville") html += sortiePages.inscription(key, name, esc) + nearbyHtml(E);
+    if (E.kind === "ville") html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
@@ -511,7 +554,7 @@ async function main() {
     }
 
     // pages ciblées ; formulaire de l'email du jeudi : seulement pour les villes du site, qui ont une sélection
-    const mail = E.kind === "ville" && hubs[key] ? sortiePages.inscription(key, name, esc) : "";
+    const mail = E.kind === "ville" && hubs[key] ? inscrire(key, name) : "";
     for (const { T, sub, from, to } of tp) {
       if (T.external) continue;
       if (T.places) {
@@ -554,6 +597,13 @@ async function main() {
           desc = "Où fêter le Nouvel An à " + name + " ? " + n + " réveillons, soirées et sorties de la Saint-Sylvestre. Dates, horaires et lieux.";
           intro2 = n + " réveillons et soirées du Nouvel An à " + name + ".";
         }
+      } else if (T.fete) {
+        const F = SAISON.FETES[T.slug], fin1 = sub[sub.length - 1].date, du = shortDate(sub[0].date).replace(/^1 /, "1er "), au = shortDate(fin1).replace(/^1 /, "1er ");
+        const quand = sub[0].date === fin1 ? "le " + du : "du " + du + " au " + au;
+        h1 = F.nom + " " + today.slice(0, 4) + " à " + name + " : " + F.quoi;
+        title = F.nom + " " + today.slice(0, 4) + " à " + name + " : " + n + " sorties | Whazup";
+        desc = n + " sorties " + F.de + " à " + name + " et autour, " + quand + ". Dates, lieux et horaires quand ils sont connus. Mis à jour chaque jour.";
+        intro2 = n + " sorties " + F.de + " à " + name + " et autour, " + quand + ".";
       } else if (T.slug === "halloween") {
         const yr = NOW_D.getFullYear();
         h1 = "Halloween " + yr + " à " + name + " : soirées et sorties";
@@ -595,6 +645,13 @@ async function main() {
         listing = (M.length > 1 ? "<ul class=\"chips\" aria-label=\"Aller au mois\">\n" + M.map((x) => "<li><a href=\"#" + id(x) + "\">" + esc(x.titre.split(" ")[0]) + " (" + nFr(x.l.length + x.reste) + ")</a></li>").join("\n") + "\n</ul>\n" : "") +
           M.map((x) => "<h2 id=\"" + id(x) + "\" style=\"scroll-margin-top:96px\">" + esc(T.label + " en " + x.titre.toLowerCase()) + "</h2>\n" + itemsHtml(x.l, today, x.l.length) + (x.reste ? "<p class=\"lead\">… et " + nFr(x.reste) + " autres en " + esc(x.titre.toLowerCase()) + " sur Whazup.</p>\n" : "")).join("");
         rest = 0;
+      } else if (T.weekend) {
+        const com1 = E.kind === "ville" ? null : (byName.get(nameKey(name)) || []).find((c) => c[1] === E.dept);
+        const I = ideesWeekend(sub, E.kind === "ville" ? coords[key] : com1 && [com1[2], com1[3]], today, wkB), pris = new Set(I.map((x) => x.e.id));
+        const suite = marchesApres(sub.filter((e) => !pris.has(e.id)));
+        listing = (I.length ? ideesHtml(I) + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(suite, today, MAX_THEME_LISTED);
+        rest = suite.length - MAX_THEME_LISTED;
+        ordered = I.map((x) => x.e).concat(suite);
       } else {
         listing = itemsHtml(sub, today, MAX_THEME_LISTED);
         rest = n - MAX_THEME_LISTED;
@@ -603,6 +660,7 @@ async function main() {
         "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + listing +
         (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "") + mail;
       const can = SITE + "/" + OUT + "/" + slug + "/" + T.slug + "/";
+      if (SAISON.FETES[T.slug]) SAISON.retenir(memoireSaison, T.slug, { slug, name, key, dept: E.dept }, ordered, today, lieu);   // SAISON
       write(slug + "/" + T.slug, shell({ title, desc, canonical: can, body, ld: ldList(name, ordered, T.label + " à") }));
       urls.push({ u: can, p: "0.6" }); nTheme++;
     }
@@ -671,7 +729,7 @@ async function main() {
       html += "<h2>Autour de " + esc(name) + "</h2>\n<p class=\"lead\">" + nFr(around.length) + " sorties dans les communes voisines : " + cl.join(", ") + ".</p>\n" + itemsHtml(aSel, today, MAX_AROUND);
     }
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
-    html += sortiePages.inscription(key, name, esc) + nearbyHtml(E);
+    html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
 
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     const ld = { "@context": "https://schema.org", "@graph": [
@@ -689,6 +747,22 @@ async function main() {
       canonical, body: html, ld, image: img
     }));
   }
+
+  // SAISON : Noël et Halloween gardent leur adresse (fête passée, ou trop peu de sorties), voir pages-saison.js
+  try {
+    const debut = SITE + "/" + OUT + "/", fin = NOEL_SEASON ? NOEL_END : SAISON.finSuite("noel", today);
+    const n = SAISON.completer({ m: memoireSaison, faites: new Set(urls.map((x) => x.u.slice(debut.length, -1))), ents, cities, coords, today,
+      liveDe: (fete, slug, s) => (fete === "noel" ? (fin ? uneFois(sortEv((hubsLong[s.cle] || []).concat(noelOuvert[s.cle] || [])).filter((e) => e.date <= fin && estNoel(e) && !e.isPlace)) : [])
+        : SAISON.FETES[fete].test ? uneFois((hubsLong[s.cle] || []).filter((e) => SAISON.phase(fete, today) === "saison" && SAISON.estDe(fete, e)))
+        : HW_SEASON ? (s.dept ? sortEv((com.get(s.nom + "|" + s.dept) || { ev: [] }).ev) : hubs[s.cle] || []).filter(estHalloween) : []),
+      autrement: (k, nom) => nouvelAn.autrement({ key: k, name: nom }, { coords, km, liensDe, OUT, attente: true }),
+      nouvelAn: (k) => (NA.pages[k] ? { n: NA.pages[k], href: "/" + OUT + "/" + naAdresse(k) + "/nouvel-an/" } : null),
+      inscription: (k, nom) => (hubs[k] ? inscrire(k, nom) : ""),
+      outils: { shell, esc, km, itemsHtml, ldList, shortDate, write, SITE, OUT } });
+    urls.push(...n.urls);
+    console.log("fêtes gardées : avec des sorties", n.encore, "· passées", n.passees);
+  } catch (e) { console.log("fêtes gardées : non faites cette fois (les autres pages continuent) :", e.message); }
+  SAISON.ecrire(OUT, memoireSaison);
 
   // 4 bis. adresses déjà en ligne qui n'ont plus assez de sorties : page légère ou renvoi, jamais une page introuvable (voir pages-stables.js)
   try {
@@ -722,4 +796,4 @@ async function main() {
   require("./partage-pages.js").main(today).catch((e) => console.log("aperçus de partage : échec,", e.message));
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey };
+else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey, ideesWeekend, marchesApres };

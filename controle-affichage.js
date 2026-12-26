@@ -7,7 +7,7 @@
 process.env.TZ = "Europe/Paris";
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const R = require("./recurrence.js");
-const FICHIERS = ["recurrence.js", "soiree-order.js", "multi-day-dates.js", "market-days.js"];
+const FICHIERS = ["recurrence.js", "soiree-order.js", "multi-day-dates.js", "jours-marche.js", "market-days.js"];
 
 function site(dossier, sorties, quand) {
   const D = Date, t0 = D.parse(quand);
