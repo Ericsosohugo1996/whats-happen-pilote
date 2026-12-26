@@ -8808,7 +8808,13 @@ function eventPriceType(ev){
   const p = (ev.price || "").toLowerCase().trim();
   // « Payant · les concerts ne sont pas gratuits… » est payant, même si le mot « gratuit » apparaît dans le texte
   if (p.startsWith("payant")) return "paid";
-  if (p.includes("gratuit") || p.includes("libre")) return "free";
+  if (/^gratuit|^entr[ée]e? libre|^acc[èe]s libre|^libre\.?$/.test(p)) return "free";
+  // « Placement libre, 45 € » n'est pas gratuit ; « Prix libre, conseillé entre 8 et 15 € » : chacun donne ce qu'il veut ; « Tarif libre à partir de 12 € » : payant
+  const montant = /[1-9]\d*(?:[.,]\d+)?\s*(?:€|euros?\b|eur\b)/.test(p);
+  const prixLibre = /\b(prix|tarif|montant|participation|contribution) (est )?libre|\blibre (participation|et conscient)|\bchapeau\b/.test(p);
+  if (montant) return prixLibre && !/[àa] partir de|\bmini/.test(p) ? "libre" : "paid";
+  if (prixLibre) return "libre";
+  if (p.includes("gratuit") || /\b(entr[ée]?e?|acc[èe]s) libre\b/.test(p)) return "free";
   if (p.includes("inscription")) return "inscription";
   return "paid";
 }
@@ -8855,6 +8861,7 @@ function exploreRowHTML(ev, walkMin, isFirst, badgeHtml){
   if (ev.price) {
     const priceType = eventPriceType(ev);
     if (priceType === "free") { priceLabel = "Gratuit"; priceBg = "#28C76F"; }
+    else if (priceType === "libre") { priceLabel = "Prix libre"; priceBg = "#28C76F"; }
     else if (priceType === "inscription") { priceLabel = "Inscription"; priceBg = "linear-gradient(135deg,#A57CF7,#8B6CF2)"; }
     else { priceLabel = "Payant"; priceBg = "linear-gradient(135deg,#F2C879,#E85D3D)"; }
   }
@@ -9118,8 +9125,8 @@ function eventCardHTML(ev){
   const catLabel = ev.isPlace ? (ev.category === "Bar" || ev.category === "À voir" ? (ev.category === "Bar" ? "BAR" : "À VOIR") : ev.category.toUpperCase()) : ev.category;
   const venueTxt = !ev.place ? "" : window.WzRecurrence && window.WzRecurrence.lieu ? window.WzRecurrence.lieu(ev.place) : ev.place.split(",")[0];
    const priceType = eventPriceType(ev);
-  const priceCls = priceType === "free" ? "free" : priceType === "inscription" ? "inscr" : "paid";
-  const priceLabel = priceType === "free" ? "Gratuit" : priceType === "inscription" ? "Inscription" : "Payant";
+  const priceCls = priceType === "free" || priceType === "libre" ? "free" : priceType === "inscription" ? "inscr" : "paid";
+  const priceLabel = priceType === "free" ? "Gratuit" : priceType === "libre" ? "Prix libre" : priceType === "inscription" ? "Inscription" : "Payant";
   return `
     <button class="event-card${ev.isPlace ? " event-card--place" : ""}" data-id="${texteSur(ev.id)}" data-cat="${texteSur(ev.category)}">
       <div class="thumb-wrap">
@@ -9597,7 +9604,7 @@ document.getElementById("detail-distance").textContent = window.__wzDistLine ? w
   const prixFiche = typeof window.wzPrixFiche === "function" ? window.wzPrixFiche(ev) : null;
   detailPriceEl.textContent = prixFiche ? prixFiche.texte : ev.price;
   const detailPriceType = prixFiche ? prixFiche.type : eventPriceType(ev);
-  detailPriceEl.className = "price-badge " + (detailPriceType === "free" ? "free" : detailPriceType === "inscription" ? "inscr" : "paid");  
+  detailPriceEl.className = "price-badge " + (detailPriceType === "free" || detailPriceType === "libre" ? "free" : detailPriceType === "inscription" ? "inscr" : "paid");  
   document.getElementById("detail-desc").textContent = ev.description;
  
    const favBtn = document.getElementById("btn-favorite");

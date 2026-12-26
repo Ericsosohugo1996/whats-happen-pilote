@@ -57,8 +57,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   const WEATHER_INDOOR_CATS = ["À voir", "Théâtre", "Expo", "Musique", "Bar"];
 
   function eventIsFree(ev) {
-    const p = (ev.price || "").toLowerCase();
-    return p.includes("gratuit") || p.includes("libre");
+    return eventPriceType(ev) === "free"; // même règle que les cartes (app.js)
   }
 
    const QUEST_TEMPS = [
