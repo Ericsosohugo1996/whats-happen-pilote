@@ -28,7 +28,7 @@ function texte(e) {
   return t;
 }
 
-async function build({ cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }) {
+async function build({ inscrire, cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }) {
   const longDate = (d) => longue(d).replace(/ 1 /, " 1er ");
   const lire = lecteur(), last = addDays(today, JOURS), byId = new Map();
   for (const key of Object.keys(cities)) {
@@ -94,7 +94,7 @@ async function build({ cities, coords, citySlug, today, addDays, longDate: longu
       "<h2>Tarif</h2>\n<p>" + (prix ? esc(prix) : "Non précisé : à vérifier auprès de l’organisateur.") + "</p>\n" +
       "<a class=\"cta\" href=\"" + esc(app) + "\">J’y vais : trajet et infos sur Whazup</a>" + partager("On y va ? " + plat(TITRES.clair(e)) + ", " + court + (!long && meme && h ? " à " + h : ""), esc) + (site ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.link) + "\">" + (/^(ticketmaster|shotgun)$/.test(e.source) ? "Billetterie" : "Page de l’événement") + " (" + esc(site) + ")</a></p>" : "") + (isUrl(e.billetterie) ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.billetterie) + "\">Billetterie (" + esc(new URL(e.billetterie).hostname.replace(/^www\./, "")) + ")</a></p>" : "") + "</div>\n</div>\n" +
       (p.desc ? "<h2>À propos</h2>\n<p class=\"lead\">" + esc(p.desc) + "</p>\n" : "") +
-      (autres.length ? "<h2>D’autres sorties à " + esc(ville) + "</h2>\n<ul>\n" + autres.map((q) => carte({ esc, href: "/" + OUT + "/" + DIR + "/" + q.slug, photo: q.photo, tag: q.e.category || "Sortie", titre: plat(TITRES.clair(q.e)), meta: maj(finDe(q.e) > q.e.date ? "jusqu’au " + longDate(finDe(q.e)) : longDate(q.e.date)) + " · " + venueOf(q.e).slice(0, 60) })).join("") + "</ul>\n" : "") + inscription(p.key, ville, esc) +
+      (autres.length ? "<h2>D’autres sorties à " + esc(ville) + "</h2>\n<ul>\n" + autres.map((q) => carte({ esc, href: "/" + OUT + "/" + DIR + "/" + q.slug, photo: q.photo, tag: q.e.category || "Sortie", titre: plat(TITRES.clair(q.e)), meta: maj(finDe(q.e) > q.e.date ? "jusqu’au " + longDate(finDe(q.e)) : longDate(q.e.date)) + " · " + venueOf(q.e).slice(0, 60) })).join("") + "</ul>\n" : "") + (inscrire ? inscrire(p.key, ville) : inscription(p.key, ville, esc)) +
       (vs ? "<a class=\"cta\" href=\"" + vUrl + "\">Toutes les sorties à " + esc(ville) + "</a>\n" : "") +
       "<p class=\"src\">Un événement peut être modifié ou annulé : vérifie auprès de l’organisateur avant de te déplacer.</p>\n" + FINIES.marque({ fin, v: p.key, ids: l.map((y) => y.e.id).slice(0, 12) });
 

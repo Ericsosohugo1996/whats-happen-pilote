@@ -15,6 +15,7 @@ const STABLES = require("./pages-stables.js");   // une page déjà en ligne gar
 const SAISON = require("./pages-saison.js");   // Noël et Halloween : la page garde son adresse toute l'année
 const TITRES = require("./titres-clairs.js");   // TITRES : « Marché » devient « Marché – Kilstett » (commune écrite par la source)
 const MARCHES = require("./jours-marche.js");   // MARCHÉS : un marché n'est annoncé qu'à un jour prouvé, sinon « jour à vérifier »
+const villesEmail = require("./villes-email.js");   // EMAIL : prévenir à l'inscription là où l'email part rarement
 const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
@@ -150,6 +151,7 @@ const CSS = [
   "li.lien{position:relative}li.lien b a{color:inherit;text-decoration:none}li.lien b a::after{content:\"\";position:absolute;inset:0;border-radius:18px}li.lien:focus-within{border-color:#5B5CF0}li img{display:block;width:calc(100% + 36px);height:auto;aspect-ratio:480/252;object-fit:cover;margin:-16px -18px 14px;border-radius:17px 17px 0 0;background:var(--bg2)}",
   "h1.ev{font-size:clamp(30px,4.6vw,48px);max-width:26ch;overflow-wrap:anywhere}.fiche{display:grid;gap:28px;margin:22px 0 0}.fiche figure{margin:0}.fiche figure img{display:block;width:100%;height:auto;border-radius:22px;background:var(--bg2)}figcaption,.src{color:var(--muted);font-size:14px}figcaption{margin-top:7px}.infos h2{font-size:19px;letter-spacing:-.02em;margin:16px 0 3px}.infos p{margin:0;overflow-wrap:anywhere}.infos .cta{margin-top:22px}.infos .src{margin-top:10px}ul.plain{display:block}ul.plain li{background:none;border:0;padding:0}ul.agenda li{padding:9px 0}ul.agenda small{display:block;margin-top:2px}",
   "@media (min-width:860px){.fiche:has(figure){grid-template-columns:1.35fr 1fr}}",
+  "#wz-mail{scroll-margin-top:84px}.email-peu{margin:10px 4px 0;color:var(--muted);font-size:15px;line-height:1.5}" +
   ".wz-sh{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 22px;margin:10px 9px 6px 0;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);font:700 16px/1.3 'Inter',system-ui,sans-serif;cursor:pointer}.cta:has(+.wz-sh){margin-right:9px}.wz-sh:focus-visible{outline:3px solid #5B5CF0;outline-offset:2px}@media (max-width:480px){.wz-sh{width:100%;margin-right:0}}",
   "footer{color:var(--muted);font-size:14.5px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}footer a{color:var(--muted)}",
   "@media (max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:2px 20px;scrollbar-width:none}.chips li{flex:none}.chips::-webkit-scrollbar{display:none}}",
@@ -449,6 +451,9 @@ async function main() {
   // pages « Nouvel An » : toutes les villes ayant au moins 1 soirée le 31 (même calcul que le bandeau), même sans page principale
   const naWrite = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
   const mainSlug = {}; for (const x of ents) if (x.kind === "ville") mainSlug[x.key] = x.slug;
+  // EMAIL : formulaire du jeudi et, dans les villes peu fournies, une phrase et la ville proche mieux servie
+  try { console.log("email du jeudi : villes prévenues à l'inscription", await villesEmail.preparer(today)); } catch (e) { console.log("email du jeudi : villes peu fournies non calculées :", e.message); }
+  const inscrire = (k, nom) => sortiePages.inscription(k, nom, esc) + villesEmail.mot(k, nom, esc, (x) => (mainSlug[x] ? "/" + OUT + "/" + mainSlug[x] + "/#wz-mail" : ""));
   const naAdresses = {}, naAdresse = (k) => naAdresses[k] || mainSlug[k], naSlugOf = (k) => { if (mainSlug[k]) return mainSlug[k]; let s = slugify(cities[k]); if (!s) return null; if (usedSlugs.has(s)) s = s + "-" + k; if (usedSlugs.has(s)) return null; usedSlugs.add(s); return (naAdresses[k] = s); };
   const slugByName = new Map(ents.map((x) => [nameKey(x.name), x.slug]));
   // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
@@ -468,7 +473,7 @@ async function main() {
   const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
 
   // une vraie page par sortie, pour toutes les villes ; en cas de souci, les listes ouvrent les fiches de l'application
-  try { PAGES = await sortiePages.build({ cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
+  try { PAGES = await sortiePages.build({ inscrire, cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
   catch (e) { console.log("pages de sorties : non faites cette fois (les autres pages continuent) :", e.message); }
 
   const uneFois = (l) => { const vus = new Set(); return l.filter((e) => { const k = nameKey(e.title) + "|" + nameKey(String(e.place || "").split(",")[0]); if (vus.has(k)) return false; vus.add(k); return true; }); };
@@ -500,7 +505,7 @@ async function main() {
   };
   let NA = { urls: [], pages: {} };
   try { NA = nouvelAn.build({ cities, slugOf: naSlugOf, hasMain: (k) => !!mainSlug[k], coords, shell, write: naWrite, SITE, OUT, today, km, liensDe, memoire: memoireNA,
-    pageDe: (e) => (PAGES.get(e.id) || {}).href || "", inscription: (k, nom) => (hubs[k] ? sortiePages.inscription(k, nom, esc) : "") }); }
+    pageDe: (e) => (PAGES.get(e.id) || {}).href || "", inscription: (k, nom) => (hubs[k] ? inscrire(k, nom) : "") }); }
   catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4. écriture des pages
@@ -534,7 +539,7 @@ async function main() {
     const reste = ev.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
-    if (E.kind === "ville") html += sortiePages.inscription(key, name, esc) + nearbyHtml(E) + fetesHtml(E);
+    if (E.kind === "ville") html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
@@ -545,7 +550,7 @@ async function main() {
     }
 
     // pages ciblées ; formulaire de l'email du jeudi : seulement pour les villes du site, qui ont une sélection
-    const mail = E.kind === "ville" && hubs[key] ? sortiePages.inscription(key, name, esc) : "";
+    const mail = E.kind === "ville" && hubs[key] ? inscrire(key, name) : "";
     for (const { T, sub, from, to } of tp) {
       if (T.external) continue;
       if (T.places) {
@@ -720,7 +725,7 @@ async function main() {
       html += "<h2>Autour de " + esc(name) + "</h2>\n<p class=\"lead\">" + nFr(around.length) + " sorties dans les communes voisines : " + cl.join(", ") + ".</p>\n" + itemsHtml(aSel, today, MAX_AROUND);
     }
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
-    html += sortiePages.inscription(key, name, esc) + nearbyHtml(E) + fetesHtml(E);
+    html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
 
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     const ld = { "@context": "https://schema.org", "@graph": [
@@ -748,7 +753,7 @@ async function main() {
         : HW_SEASON ? (s.dept ? sortEv((com.get(s.nom + "|" + s.dept) || { ev: [] }).ev) : hubs[s.cle] || []).filter(estHalloween) : []),
       autrement: (k, nom) => nouvelAn.autrement({ key: k, name: nom }, { coords, km, liensDe, OUT, attente: true }),
       nouvelAn: (k) => (NA.pages[k] ? { n: NA.pages[k], href: "/" + OUT + "/" + naAdresse(k) + "/nouvel-an/" } : null),
-      inscription: (k, nom) => (hubs[k] ? sortiePages.inscription(k, nom, esc) : ""),
+      inscription: (k, nom) => (hubs[k] ? inscrire(k, nom) : ""),
       outils: { shell, esc, km, itemsHtml, ldList, shortDate, write, SITE, OUT } });
     urls.push(...n.urls);
     console.log("fêtes gardées : avec des sorties", n.encore, "· passées", n.passees);
