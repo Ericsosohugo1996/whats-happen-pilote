@@ -9,13 +9,13 @@ function eventShareUrl(ev) {
   } catch (e) { return "https://whazup.fr"; }
 }
 
-function buildShareText(ev) {
+function buildShareText(ev, sansLien) {
   const dateLabel = typeof formatDate === "function" ? formatDate(ev.date) : ev.date;
   let text = ev.title + "\n" + dateLabel;
   if (ev.time) text += " · " + ev.time;
   else if (window.wzHeureInconnue && window.wzHeureInconnue(ev)) text += " · " + window.WZ_HEURE_INCONNUE;
   if (ev.place) text += "\n" + ev.place;
-  text += "\n\nVoir la sortie sur Whazup : " + eventShareUrl(ev);
+  if (!sansLien) text += "\n\nVoir la sortie sur Whazup : " + eventShareUrl(ev);
   return text;
 }
 
@@ -43,8 +43,9 @@ async function shareCurrentEvent() {
   if (!ev) return;
   const text = buildShareText(ev);
   if (navigator.share) {
+    // le lien est donné à part : le téléphone peut alors montrer l'affiche de la sortie, au lieu d'un simple texte
     try {
-      await navigator.share({ title: ev.title, text: text });
+      await navigator.share({ title: ev.title, text: buildShareText(ev, true), url: eventShareUrl(ev) });
     } catch (e) {}
     return;
   }
