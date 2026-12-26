@@ -212,8 +212,8 @@
     // plusieurs types : « brocante marché » = l'un ou l'autre ; « spectacle enfants » = les deux
     var cumul = r.types.filter(function (T) { return CUMUL.indexOf(T[1]) >= 0; }), aut = r.types.filter(function (T) { return CUMUL.indexOf(T[1]) < 0; });
     if (!cumul.every(function (T) { return T[2](e, c.t, c.h); })) return false;
-    // « pièce de théâtre comique » : du théâtre ET drôle
-    var noms = aut.map(function (T) { return T[1]; }), deux = aut.length === 2 && noms.indexOf("Humour") >= 0 && noms.indexOf("Théâtre") >= 0;
+    // « pièce de théâtre comique », « spectacle humour » : du théâtre ou un spectacle, ET drôle
+    var noms = aut.map(function (T) { return T[1]; }), deux = aut.length === 2 && noms.indexOf("Humour") >= 0 && (noms.indexOf("Théâtre") >= 0 || noms.indexOf("Spectacles") >= 0);
     return !aut.length || aut[deux ? "every" : "some"](function (T) { return T[2](e, c.t, c.h); });
   }
 

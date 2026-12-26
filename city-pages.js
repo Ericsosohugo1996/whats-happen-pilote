@@ -292,10 +292,22 @@ function ideesWeekend(sub, centre, today, wkB) {
   const l = choisir(sub.filter((e) => !MARCHES.mention(e) && !skipReason(e)), { nom: "", lat: centre[0], lng: centre[1] }, [today > sam ? today : sam, wkB]);
   return l.length >= 3 ? l : [];
 }
-function ideesHtml(l) {
-  return "<h2>Nos idées pour ce week-end</h2>\n<ul>\n" + l.map(({ ambiance, e }) => {
+// VILLES : en haut de la page principale, jusqu'à 4 belles sorties à venir d'ambiances différentes, au lieu du marché de gros ou de ce qui est déjà fini.
+// Ce soir (18 h ou plus tard), puis les six jours suivants : la page est faite le matin, une sortie de midi serait vite passée.
+const heureDite = (e) => e.time && e.time !== "00:00";
+function ideesSemaine(ev, centre, today) {
+  if (!centre) return [];
+  const bons = ev.filter((e) => !MARCHES.mention(e) && !skipReason(e) && !isPlainMarket(e) && !(e.date === today && (e.time || "") < "18:00"));
+  const jours = [0, 1, 2, 3, 4, 5, 6].map((n) => addDays(today, n)), ville = { nom: "", lat: centre[0], lng: centre[1] };
+  let l = choisir(bons, ville, jours);
+  // petites villes : les offices de tourisme n'écrivent souvent pas l'heure. Une sortie d'un seul jour compte alors aussi, avec « heure à vérifier » écrit dessous.
+  if (l.length < 3) l = choisir(bons.map((e) => (e.date > today && !heureDite(e) && !(String(e.dateFin || e.dateEnd || "") > e.date) ? Object.assign({}, e, { time: "12:00", __sansHeure: true }) : e)), ville, jours);
+  return l.length >= 3 ? l.sort((a, b) => (a.e.date + a.e.time).localeCompare(b.e.date + b.e.time)) : [];
+}
+function ideesHtml(l, titre) {
+  return "<h2>" + (titre || "Nos idées pour ce week-end") + "</h2>\n<ul>\n" + l.map(({ ambiance, e }) => {
     const pg = PAGES.get(e.id), j = longDate(e.date);
-    return sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: ambiance, titre: TITRES.clair(e), meta: [j.charAt(0).toUpperCase() + j.slice(1) + ", " + heureFr(e.time), lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : ""].filter(Boolean).join(" · ") });
+    return sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: ambiance, titre: TITRES.clair(e), meta: [j.charAt(0).toUpperCase() + j.slice(1) + ", " + (e.__sansHeure ? "heure à vérifier" : heureFr(e.time)), lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : ""].filter(Boolean).join(" · ") });
   }).join("") + "</ul>\n";
 }
 // au-delà de 2 marchés ordinaires dans une journée, les suivants passent après les autres sorties du même jour
@@ -550,11 +562,14 @@ async function main() {
     for (const e of ev) cat[e.category || "Divers"] = (cat[e.category || "Divers"] || 0) + 1;
     const top = Object.entries(cat).sort((a, b) => b[1] - a[1]).filter((x) => x[0] !== "Divers").slice(0, 3).map((x) => x[0].toLowerCase());
     // au plus 2 marchés ordinaires par jour dans la liste : ils commencent tôt et cachaient les concerts et spectacles (ils restent tous dans la page Marchés)
-    const parJour = {}, shown = ev.filter((e) => !isPlainMarket(e) || (parJour[e.date] = (parJour[e.date] || 0) + 1) <= MAX_MKT_SEL);
+    const com0 = E.kind === "ville" ? null : (byName.get(nameKey(name)) || []).find((c) => c[1] === E.dept);
+    const I = ideesSemaine(ev, E.kind === "ville" ? coords[key] : com0 && [com0[2], com0[3]], today), pris = new Set(I.map((x) => x.e.id));
+    const parJour = {}, shown = ev.filter((e) => !pris.has(e.id)).filter((e) => !isPlainMarket(e) || (parJour[e.date] = (parJour[e.date] || 0) + 1) <= MAX_MKT_SEL);
+    if (!I.length) shown.sort((a, b) => a.date.localeCompare(b.date) || isPlainMarket(a) - isPlainMarket(b));   // pas de sélection : au moins, pas un marché en premier
     const intro = ev.length + " sorties à " + name + " et autour dans les " + DAYS + " prochains jours" + (top.length ? " : surtout " + joinFr(top) : "") + ". Mise à jour chaque jour.";
     let html = "<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
-      "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + itemsHtml(shown, today, MAX_LISTED);
-    const reste = ev.length - Math.min(shown.length, MAX_LISTED);
+      "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(shown, today, MAX_LISTED);
+    const reste = ev.length - I.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
     if (E.kind === "ville") html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
@@ -562,7 +577,7 @@ async function main() {
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
       desc: ev.length + " sorties à " + name + " dans les " + DAYS + " prochains jours : concerts, expositions, spectacles, marchés, soirées. Ce soir, demain ou ce week-end.",
-      canonical, body: html, ld: ldList(name, shown, "Sorties à")
+      canonical, body: html, ld: ldList(name, I.map((x) => x.e).concat(shown), "Sorties à")
     }));
     urls.push({ u: canonical, p: "0.7" }); nMain++;
     }
@@ -702,7 +717,8 @@ async function main() {
     const keep = (e) => { const r = skipReason(e); if (r) skipped[r]++; return !r; };
     const pool = inCity.filter(keep);
     const notDivers = pool.filter((e) => e.category && e.category !== "Divers");
-    const sel = pickSpread(notDivers.length >= MAX_LISTED ? notDivers : pool, MAX_LISTED, score, { maxMkt: MAX_MKT_SEL });
+    const I = ideesSemaine(pool, coords[key], today), pris = new Set(I.map((x) => x.e.id));
+    const sel = pickSpread((notDivers.length >= MAX_LISTED ? notDivers : pool).filter((e) => !pris.has(e.id)), MAX_LISTED, score, { maxMkt: MAX_MKT_SEL });
     const n = inCity.length;
 
     // introduction écrite à partir des données
@@ -729,8 +745,8 @@ async function main() {
     const crumb = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n";
     const cta = "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">";
     let html = crumb + "<h1>Que faire à " + esc(name) + " cette semaine ?</h1>\n<p class=\"lead\">" + intro + "</p>\n" + chips("") +
-      cta + "Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + "<h2>La sélection jour par jour</h2>\n" + itemsHtml(sel, today, MAX_LISTED);
-    if (n > sel.length) html += "<p class=\"lead\">… et " + nFr(n - sel.length) + " autres sorties à " + esc(name) + " sur Whazup.</p>\n" + cta + "Tout voir sur Whazup</a>\n";
+      cta + "Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") : "") + "<h2>La sélection jour par jour</h2>\n" + itemsHtml(sel, today, MAX_LISTED);
+    if (n > sel.length + I.length) html += "<p class=\"lead\">… et " + nFr(n - sel.length - I.length) + " autres sorties à " + esc(name) + " sur Whazup.</p>\n" + cta + "Tout voir sur Whazup</a>\n";
 
     // autour de la ville
     if (around.length) {
@@ -751,7 +767,7 @@ async function main() {
         { "@type": "ListItem", position: 1, name: "Accueil", item: SITE + "/" },
         { "@type": "ListItem", position: 2, name: "Sorties", item: SITE + "/" + OUT + "/" },
         { "@type": "ListItem", position: 3, name: name, item: canonical }] },
-      { "@type": "ItemList", name: "Que faire à " + name + " cette semaine", itemListElement: ldLinks(sel) }
+      { "@type": "ItemList", name: "Que faire à " + name + " cette semaine", itemListElement: ldLinks(I.map((x) => x.e).concat(sel)) }
     ] };
     console.log("page pilote", slug, ":", n, "sorties dans la ville,", around.length, "autour · retirées des listes :", JSON.stringify(skipped), "· Divers en renfort :", notDivers.length < MAX_LISTED ? "oui" : "non");
     const img = fs.existsSync(key + ".jpg") ? key + ".jpg" : "";
@@ -810,4 +826,4 @@ async function main() {
   require("./partage-pages.js").main(today).catch((e) => console.log("aperçus de partage : échec,", e.message));
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey, ideesWeekend, marchesApres, prixCourt };
+else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey, ideesWeekend, ideesSemaine, marchesApres, prixCourt };

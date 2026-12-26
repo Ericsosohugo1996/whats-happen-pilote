@@ -7,6 +7,8 @@
 //  5) rubriques qui n'existent pas dans l'appli (« Exposition », « Visite »…) : ramenées à la bonne
 //  6) le titre commence par le mot juste : « Marché hebdomadaire » rangé en « Expo », « Théâtre - … » en « Sport »
 //  7) ateliers, stages, cours et escape games rangés en « Expo » : « Famille » si le titre s'adresse aux enfants, sinon « Autres sorties »
+//  8) rangés en « Marché » sans être un marché : « Trail du soleil couchant », « Nuits de Champagne // Patrick Fiori », « Brunch du Nouvel An »,
+//     « Babel - Le Bon Marché, Paris ». Déplacés seulement si le titre (ou, pour une scène, le texte) dit ce que c'est.
 // Aucun identifiant ne change. Pour annuler : retirer la ligne « categories.js » de split-data.js.
 "use strict";
 const { reclassify, titrePourTri } = require("./reclass.js");
@@ -57,8 +59,26 @@ function premierMot(ev, c) {
 const PARTICIPER = /^(les |l'|le |la |un |grand |petit |mini |nouveaux? )*(ateliers?|workshops?|stages?|cours (?!mirabeau|d'honneur|saint)|initiations?|masterclass|escape.?games?)\b(?!.*(\bexpo|vernissage|\bvisites?\b|\bcours (mirabeau|d'honneur|des? |saint)))|^(visite )?escape.?game\b/;
 const PETITS = /\benfants?\b|petite enfance|\bparents?\b|\bfamill?(e|es|ial|iaux|iale|iales)\b|\bbebes?\b|tout.petits?|jeune public|\bados?\b|\bjuniors?\b|\bkids\b|\b\d+ ?(-|a|\/) ?\d+ ans\b|\bdes \d ans\b/;
 function participer(ev, c) { const t = fold(ev.title).replace(/^[^a-z0-9]+/, ""); return c === "Expo" && PARTICIPER.test(t) ? (PETITS.test(t) ? "Famille" : "Divers") : ""; }
+// Le titre parle-t-il d'un marché ? Un nom de magasin ou une expression (« la loi du marché ») ne compte pas.
+const VRAI_MARCHE = /\bmarches?\b|\bmercatu\b|\bfoires?\b|\bhalles?\b|\bnoels?\b|\bproducteurs?\b|\bpuces\b|\betals?\b|\bartisan|\bventes?\b|\bbraderie|\bbrocant|\bvide|\btruffes?\b|\bchalets?\b|\bcircuits courts\b|\bmarket\b/;
+const PAS_MARCHE = [
+  [/\b(trails?|foulees|ekiden|cross|corridas?|canitrail|course|courir|color run|nordic walkin|pedestres?|raquettes|randonnees?|championnat de france de (?!fondue))\b/, "Sport"],
+  [/\bopera pour enfants\b|\brencontre parents\b/, "Famille"],
+  [/\bshowcase\b|^nuits de champagne\b|^concerts?\b|\bcontrebrassens\b/, "Musique"],
+  [/\btheatre\b|\brevue\b|\bspectacles?\b|\bcirque\b|\bsaison culturelle\b|\brire\b|^danse\b|\bun putain de conte\b/, "Spectacles"],
+  [/^visites? guidees?\b|\bcrypte\b|\ben haut de la tour\b/, "Expo"],
+  [/\bbrunchs?\b|\bdegustations?\b|\b(balades?|sortie nature|flanerie|promenade|excursion|escapade)\b|\bcours (de|d) (cuisine|degustation)|^bureautique\b|\bateliers?\b|\bfood tour\b|^salon (direction emploi|de l automobile|destinations)|\bjeu de piste\b|\burban game\b|^en cuisine\b|\brencontre avec\b|\bpelerinage\b|^election miss\b|\bcoaching\b/, "Divers"],
+];
+const SCENE_TXT = /\b(piece de theatre|mise en scene|metteuse? en scene|comediens?|comediennes?|seule? en scene|one (wo)?man show)\b/;
+function pasUnMarche(ev) {
+  const t = mots(String(ev.title).replace(/le bon march[ée](?![a-zà-ÿ])/i, " ").replace(/\b(loi du|coulisses du) march[ée](?! de no)/i, " ").replace(/march[ée] de l['’]art\b(?!isan)/i, " "));
+  if (VRAI_MARCHE.test(t)) return "";
+  for (const [re, c] of PAS_MARCHE) if (re.test(t)) return c;
+  const d = mots(ev.description);
+  return SCENE_TXT.test(d) || /\bbon marche\b/.test(mots(ev.title)) && /\bchoregraph/.test(d) ? "Spectacles" : /\bbon marche\b/.test(mots(ev.title)) && /\bexpos(ition|e|ent)\b/.test(d) ? "Expo" : "";
+}
 function corrigerCategories(items) {
-  const n = { matchs: 0, aPied: 0, contes: 0, artistes: 0, noms: 0, premierMot: 0, participer: 0 }, genres = genresTicketmaster(items);
+  const n = { matchs: 0, aPied: 0, contes: 0, artistes: 0, noms: 0, premierMot: 0, participer: 0, pasMarche: 0 }, genres = genresTicketmaster(items);
   for (const ev of items) {
     if (ev.isPlace) continue;
     let c = ev.category, quoi = "";
@@ -76,8 +96,9 @@ function corrigerCategories(items) {
     }
     if (!quoi && /^(openagenda|datatourisme|paris-opendata)$/.test(ev.source)) { const p = premierMot(ev, c); if (p) { c = p; quoi = "premierMot"; } }
     if (!quoi && !/^(ticketmaster|shotgun)$/.test(ev.source)) { const p = participer(ev, c); if (p) { c = p; quoi = "participer"; } }
+    if (!quoi && c === "Marché" && /^(openagenda|datatourisme|paris-opendata)$/.test(ev.source)) { const p = pasUnMarche(ev); if (p) { c = p; quoi = "pasMarche"; } }
     if (c !== ev.category) { ev.category = c; ev.scene = SCENE[c] || ev.scene; n[quoi]++; }
   }
   return n;
 }
-module.exports = { corrigerCategories, estMatch, titreBase };
+module.exports = { pasUnMarche, corrigerCategories, estMatch, titreBase };
