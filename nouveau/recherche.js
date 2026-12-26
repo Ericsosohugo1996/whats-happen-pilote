@@ -52,7 +52,7 @@
   }
   function prixMini(e) {
     try { if (/^(free|libre)$/.test(eventPriceType(e))) return 0; } catch (x) {}
-    var m = String(e.price || "").match(/\d+(?:[.,]\d+)?(?=\s*(?:€|euros?\b|(?:à|a|-|–|\/|et|ou)\s*\d+(?:[.,]\d+)?\s*(?:€|euros?\b)))/gi);
+    var m = String(e.price || "").replace(/\bcat(?:[ée]gorie|\.)?\s*\d+/gi, " ").match(/\d+(?:[.,]\d+)?(?=(?:\s*(?:à|a|-|–|\/|et|ou)\s*\d+(?:[.,]\d+)?)*\s*(?:€|euros?\b))/gi);
     return m ? Math.min.apply(null, m.map(function (x) { return parseFloat(x.replace(",", ".")); })) : null;
   }
   // « quand il pleut » : ce qui se passe d'habitude en salle, sauf si le texte parle de plein air

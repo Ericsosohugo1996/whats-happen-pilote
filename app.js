@@ -7453,8 +7453,9 @@ async function fetchBrocantesForCity(cityKey){
         date: e.date,
         time: "08:00",
         place: e.ville + ", " + cityName,
-        lat: geocoded ? geocoded.lat : CITIES[cityKey].lat + (Math.random() - 0.5) * 0.01,
-        lng: geocoded ? geocoded.lng : CITIES[cityKey].lng + (Math.random() - 0.5) * 0.01,
+        // commune introuvable : le centre-ville exact, jamais un point tiré au hasard (la fiche dit alors « Distance exacte inconnue »)
+        lat: geocoded ? geocoded.lat : CITIES[cityKey].lat,
+        lng: geocoded ? geocoded.lng : CITIES[cityKey].lng,
         price: "Voir sur place",
         thumb: "",
         description: "Brocante / vide-greniers importé depuis vide-greniers.org. Voir la fiche complète : " + e.url,
