@@ -7,7 +7,7 @@ let sauve = [], rendu = {}, http = true;
 const ctx = { T: () => ({ save: async (o) => { sauve.push(o); return rendu; } }), window: {}, Date, CITIES: { lyon: { name: "Lyon" }, paris: { name: "Paris" }, saintetienne: { name: "Saint-Étienne" } },
   fetch: async () => ({ ok: http, status: 404, blob: async () => "COPIE" }) };
 vm.createContext(ctx);
-vm.runInContext(src.slice(a, b) + "\nthis.f = { keepKey, cityOf, keepDate, keepPhoto };", ctx);
+vm.runInContext(src.slice(a, b) + "\nthis.f = { keepKey, cityOf, communeOf, keepDate, keepPhoto };", ctx);
 const { cityOf, keepDate, keepPhoto } = ctx.f;
 (async () => {
   const t = async (n, f) => { try { await f(); console.log("ok  ", n); } catch (e) { console.log("KO  ", n, "\n", e.message); process.exitCode = 1; } };
@@ -18,8 +18,9 @@ const { cityOf, keepDate, keepPhoto } = ctx.f;
   await t("photo ajoutée avant l'événement : date d'ajout, jamais dans le futur", () => assert.strictEqual(keepDate(s, { createdAt: soir - 1000 }), soir - 1000));
   await t("la photo est copiée, avec sa marque d'origine", async () => {
     await keepPhoto(s, { _id: "p1", photoUrl: "u", ownerUid: "moi", createdAt: soir + 1 }, "moi");
-    assert.deepStrictEqual({ ...sauve[0] }, { file: "COPIE", placeName: "Fête", city: "lyon", category: "Soirée", createdAt: soir, skipWeather: true, importKey: "soiree-abc-p1", sharedFrom: "" });
+    assert.deepStrictEqual({ ...sauve[0] }, { file: "COPIE", placeName: "Fête", city: "lyon", category: "Soirée", createdAt: soir, skipWeather: true, importKey: "soiree-abc-p1", sharedFrom: "", ville: "" });
   });
+  await t("commune hors des villes du site : seulement après un code postal, jamais devinée", () => assert.deepStrictEqual(["2 rue du Parc, 78950 Gambais", "Gambais", "Week end à Gambais", "", undefined, "75011 Paris 11e"].map(ctx.f.communeOf), ["Gambais", "", "", "", "", ""]));
   await t("photo d'un autre invité : son prénom est gardé", async () => {
     await keepPhoto(s, { _id: "p3", photoUrl: "u", ownerUid: "lea", ownerName: "Léa", createdAt: soir + 1 }, "moi");
     assert.strictEqual(sauve.pop().sharedFrom, "Léa");
