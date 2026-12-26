@@ -141,11 +141,15 @@ function prixAutreSource(ev, idx) {
   return (ev.time && idx.parCle.get(cle(ev, true))) || null;
 }
 
+// Agendas qui écrivent « Gratuit » partout, même pour un réveillon à 139 € ou une pièce de théâtre (vérifié le 26/12/2026 chez jds.fr et tourismeloiret.com) :
+// leur « Gratuit » ne compte que si le texte de l'organisateur le dit aussi.
+const GRATUIT_PAR_DEFAUT = /openagenda\.com\/test-loiret-tourinsoft\//;
 // passage complet dans split-data.js (après le tri des doublons)
 function completerPrix(items, sources) {
   const n = { autreSource: 0, texte: 0, texteGratuit: 0, fauxGratuit: 0 }, idx = indexPrix(sources);
   for (const ev of items) {
     if (ev.isPlace) continue;
+    if (GRATUIT_PAR_DEFAUT.test(ev.link || "") && /^gratuit$/i.test(String(ev.price || "").trim())) { ev.price = prixBilletZero(ev.title, ev.description || "") || INCONNU; n.fauxGratuit++; if (!sansPrix(ev.price)) continue; }
     const f = fauxGratuit(ev); if (f) { ev.price = f; n.fauxGratuit++; continue; }
     if (!sansMontant(ev.price)) continue;
     const a = prixAutreSource(ev, idx);

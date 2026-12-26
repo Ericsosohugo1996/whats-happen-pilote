@@ -32,7 +32,7 @@ const FETE = /\b(bals?|baleti|soirees?|party|concerts?|spectacles?|restitution|r
 const proche = (a, b) => Math.abs(a.lat - b.lat) < 0.01 && Math.abs(a.lng - b.lng) < 0.015; // environ 1 km
 
 function fiabiliser(items, o) {
-  const fq = o.fq, garderId = o.rememberOldId, n = { heures: 0, pasSortie: 0, options: 0, billets: 0, cours: 0, minuit: 0 };
+  const fq = o.fq, garderId = o.rememberOldId, n = { heures: 0, pasSortie: 0, options: 0, billets: 0, cours: 0, minuit: 0, nuits: 0 };
   for (const e of items) {
     const tz = fuseauVille(e.city);
     if (tz && !e.heureLocale && /^(shotgun|openagenda)$/.test(String(e.source)) && e.date && /^\d{2}:\d{2}$/.test(String(e.time || ""))) {
@@ -55,6 +55,18 @@ function fiabiliser(items, o) {
       const vrai = base.length > 3 && jour.get(e.city + "|" + e.date).find((x) => x !== e && !PACKAGE.test(T.get(x)) && (T.get(x).startsWith(base) || base.startsWith(T.get(x))));
       if (vrai) { garderId(vrai, e); n.options++; return false; }
     }
+    return true;
+  });
+  // soirée qui passe minuit : OpenAgenda la coupe en deux, et la fin de nuit devenait une deuxième sortie le lendemain, sans heure
+  // (« Réveillon de la Saint-Sylvestre » annoncé le 1er janvier). Même numéro, veille au soir : une seule fiche, celle de la veille.
+  const NUIT = /^(oa-\d+)-(\d{4}-\d\d-\d\d)-hx$/, veille = new Map();
+  for (const e of items) if (e.date && String(e.time || "") >= "17:00") veille.set(String(e.id).slice(0, String(e.id).search(/-\d{4}-/)) + "|" + e.date, e);
+  items = items.filter((e) => {
+    const m = NUIT.exec(String(e.id)); if (!m || e.time || (e.dateFin && e.dateFin > e.date)) return true;
+    const hier = REC.addDays(e.date, -1), base = veille.get(m[1] + "|" + hier);
+    if (base) { garderId(base, e); n.nuits++; return false; }
+    // la fiche de la veille est déjà partie (le lendemain matin) : seulement les réveillons
+    if (m[2] === hier && !items.some((x) => x !== e && String(x.id).startsWith(m[1] + "-")) && /-01-01$/.test(e.date) && /reveillon|sylvestre|31 decembre|nouvel an|new year/.test(T.get(e))) { n.nuits++; return false; }
     return true;
   });
   // billets datés : même parc (même début de titre, même endroit)
