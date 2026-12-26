@@ -55,8 +55,9 @@
     "<p class=\"nv-sub\">Toutes les sorties près de chez toi.</p>" +
     '<label class="nv-field">' + ic("look", 22) + '<span class="nv-sr">Rechercher une sortie</span><input id="nv-q" class="nv-qin" type="search" placeholder="Un lieu, un artiste, un titre…" autocomplete="off" enterkeyhint="search"><kbd></kbd></label><div class="nv-sug" hidden></div>' +
     '<div class="nv-seg" role="group" aria-label="Choisir un moment">' + SEG.map(function (s) { return '<button type="button" data-when="' + s[0] + '" aria-pressed="false"><span>' + s[1] + "</span><em></em></button>"; }).join("") + "</div>" +
+    '<div class="nv-row nv-sur"><button type="button" class="nv-big nv-coral" data-nv="surprise" data-mag>' + ic("star") + 'Surprends-moi</button></div>' +   // déc. 2026 : visible dès l'arrivée, avant « À ne pas manquer »
     '<div id="nv-mq"><div class="nv-mqh"><b>À ne pas manquer</b><button type="button" data-nv="explore">Tout voir</button></div><div class="nv-mqr"><i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i></div></div>' +
-    '<div class="nv-row"><button type="button" class="nv-big nv-coral" data-nv="surprise" data-mag>' + ic("star") + 'Surprends-moi</button><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("plus") + "Crée ton événement</button></div>" +
+    '<div class="nv-row"><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("plus") + "Crée ton événement</button></div>" +
     '<button type="button" class="nv-mine" data-nv="mine" hidden></button>');
 
   function qa(key, icon, col, t, s, tag) { return "<" + (tag || "button") + (tag === "a" ? ' href="adresses.html"' : ' type="button"') + ' class="nv-qa" data-nv="' + key + '"><span class="nv-qi" style="--c:' + col + '">' + ic(icon, 22) + "</span><b>" + t + "</b><small>" + s + "</small></" + (tag || "button") + ">"; }
@@ -268,14 +269,15 @@
     });
   }
   function repaintHearts() { $$(".nv-heart").forEach(function (h) { h.setAttribute("aria-pressed", String(isFav(h.parentNode.dataset.id))); }); }
-  function toggleFav(id) {
+  function toggleFav(id, muet) {   // muet : l'écran « Surprends-moi » dit lui-même que c'est gardé
     // sans compte : gardé sur l'appareil, exactement comme le cœur de la fiche (idea.js) ; la même proposition de compte vient ensuite
     var ids = eventIdsOf(findEventById(id)); if (!ids.length) ids = [id];
     var had = ids.some(function (i) { return state.favorites.has(i); });
     if (had) ids.forEach(function (i) { state.favorites.delete(i); }); else state.favorites.add(id);
-    saveFavorites(); repaintHearts(); sync(); toast(had ? "Retiré de tes favoris" : "Ajouté à tes favoris ♥");
+    saveFavorites(); repaintHearts(); sync(); if (muet) return; toast(had ? "Retiré de tes favoris" : "Ajouté à tes favoris ♥");
     try { var u = auth.currentUser; if (!had && (!u || u.isAnonymous) && window.__wzFavNudge) window.__wzFavNudge(); } catch (e) {}
   }
+  window.__nvFav = toggleFav;
   // capture : avant l'ouverture de la fiche par la carte
   function heartEvent(e) {
     var h = e.target.closest && e.target.closest(".nv-heart"); if (!h) return;
@@ -311,6 +313,7 @@
     var d = DES[{ Spectacles: "Théâtre", Culture: "Soirée", "Musées": "À voir" }[cat] || cat] || DES[""];
     return '<span class="nv-des" style="--a:' + d[0] + ";--b:" + d[1] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d[2] + "</svg>" + BON + "</span>";
   }
+  window.__nvDessin = dessin;   // « Surprends-moi » : le même dessin quand il n'y a pas de vraie photo
   var evs = { n: -1, m: {} }, evsT = 0;
   function evOf(id) {
     // allEvents() refait tout le tri à chaque appel (cher à Paris : 8 000 sorties) : une seule lecture par redessin, pas une par carte
