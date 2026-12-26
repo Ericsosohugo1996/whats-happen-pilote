@@ -54,6 +54,14 @@ test("sortie annoncée sans heure : montrée « heure à vérifier », jamais da
   for (const t of ["", null, "00:00"]) assert.ok(ok({ time: t }));
   for (const o of [{ time: "20:30" }, { date: jour(2) }, { distance: 26 }, { category: "Marché" }, { isPlace: true }, { title: "ANNULÉ - Concert" }, { title: "Atelier couture" }]) assert.ok(!ok(o), JSON.stringify(o));
 });
+test("petite commune : au-delà de 25 km, le plus proche est montré, jamais au-delà de 60 km ni une sortie qu'on raterait", () => {
+  const L = [["a", 30, {}], ["b", 28, { time: "" }], ["c", 70, {}], ["d", 27, { category: "Marché" }], ["e", 35, { date: JOUR, time: "12:30" }], ["f", 31, {}], ["g", 40, { category: "Famille" }], ["h", 32, { isPlace: true, category: "À voir", date: null }]]
+    .map(([id, km, o]) => ev(Object.assign({ id, title: "Sortie " + id, date: jour(3), time: "20:00", lat: 45, lng: km }, o)));
+  class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 26, 12, 15); } }
+  const c = vm.createContext({ window: { __wzIsoDay: jour }, Date: D, allEvents: () => L, referencePoint: () => ({ lat: 45, lng: 0 }), haversineKm: (a1, b1, a2, b2) => Math.abs(b2 - b1) });
+  vm.runInContext(code + "\n" + morceau("  var A_VERIFIER_RE", "\n") + "\n" + morceau("  function plusLoin()", "  // ni maintenant ni plus tard") + "\nthis.p = plusLoin;", c);
+  const r = c.p(); assert.strictEqual(r.ev.map((x) => x.ev.id).join(), "a,g,f"); assert.strictEqual(r.lieux.map((x) => x.ev.id).join(), "h");
+});
 test("un autre jour : jamais « Maintenant »", () => assert.ok(!midi.faisable(expo({ date: jour(1) }))));
 test("sortie de nuit qui ferme après minuit : ouverte et proposée", () => assert.strictEqual(a("23:00").etat(ev({ title: "Marché de nuit", category: "Marché", time: "18:00", horaires: { debut: "18:00", fin: "01:00" } })), "ouvert"));
 test("photo d'illustration : reconnue, le dessin Whazup la remplace", () => {
