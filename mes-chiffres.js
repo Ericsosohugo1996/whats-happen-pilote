@@ -1,6 +1,6 @@
 // ---- « Mes chiffres » : visites et inscrits, pour l'administrateur seulement (bouton sous « Mes validations ») ----
 // Le site n'a aucune clé : il envoie le jeton de connexion au programme Cloudflare (mes-chiffres-worker.js), qui vérifie et répond.
-// Cet écran n'ajoute aucune mesure : les visiteurs qui reviennent sont comptés par retours.js. POUR ANNULER : retirer sa ligne dans index.html.
+// Cet écran n'ajoute aucune mesure : les visiteurs qui reviennent, les partages et les clics vers les billetteries sont comptés par retours.js. POUR ANNULER : retirer sa ligne dans index.html.
 (function () {
   "use strict";
   var ADRESSE = "https://whazup-chiffres.ericbrunebarbe.workers.dev/";
@@ -27,6 +27,15 @@
       "Compté par appareil et par navigateur. Un iPhone peut oublier un visiteur après 7 jours sans passage : le vrai chiffre est sans doute un peu plus haut.</p>";
   }
 
+  // partages et clics vers les billetteries (retours.js) : rien tant que le nouveau programme n'est pas collé dans Cloudflare
+  var SORTES = { accueil: "Dans l’appli", ville: "Pages de villes", fiche: "Pages de sorties", "nouvel-an": "Pages Nouvel An" };
+  function gestes(g) {
+    if (!g) return "";
+    var h = "<h2>Partages et billetteries</h2>"; if (g.erreur) return h + panne("Partages et billetteries", g.erreur);
+    function bloc(t, x) { return "<h3>" + t + "</h3><ul><li><span>Cette semaine</span><b>" + nb(x.cette) + "</b></li><li><span>La semaine d’avant</span><b>" + nb(x.avant) + "</b></li></ul>" + (x.pages.length ? "<p>Sur 4 semaines : " + x.pages.map(function (p) { return SORTES[p[0]] + " " + nb(p[1]); }).join(", ") + ".</p>" : ""); }
+    return h + bloc("Boutons « partager » touchés", g.partage) + bloc("Clics vers une billetterie", g.billet) + "<p>Un partage ouvert n’est pas toujours envoyé, et un clic n’est pas un achat. Les semaines vont du lundi au dimanche.</p>";
+  }
+
   function corps(d) {
     var v = d.visites || {}, i = d.inscrits || {}, h = "<h2>Visites</h2>";
     if (v.erreur) h += panne("Visites", v.erreur);
@@ -41,7 +50,7 @@
     else h += '<div class="mc-g">' + tuile(i.vrais, i.vrais > 1 ? "personnes inscrites" : "personne inscrite") + tuile(i.ceMois, "ce mois-ci") + "</div>" +
       liste("Nouveaux inscrits par mois", i.mois.map(function (x) { var m = x[0].split("-"); return [MOIS[m[1] - 1] + " " + m[0], x[1]]; })) +
       "<p>Non comptés : " + nb(i.anonymes) + " visiteurs anonymes et " + nb(i.essais) + " comptes d’essai." + (i.partiel ? " Attention : liste trop longue, total incomplet." : "") + "</p>";
-    return h + revenus(d.retours) + '<p>Relevé à ' + new Date(d.le).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Les visites sont une estimation de Cloudflare.</p>";
+    return h + revenus(d.retours) + gestes(d.gestes) + '<p>Relevé à ' + new Date(d.le).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Les visites sont une estimation de Cloudflare.</p>";
   }
 
   var fen, tour = 0;

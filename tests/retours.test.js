@@ -9,8 +9,8 @@ async function visite(mem, jour, o = {}) {
   class D extends Date { constructor(...a) { super(...(a.length ? a : [T])); } }
   const window = {}, bloque = () => { throw new Error("stockage refusé"); };
   const localStorage = o.prive ? { getItem: bloque, setItem: bloque, removeItem: bloque } : { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
-  vm.runInNewContext(code, { window, localStorage, Date: D, navigator: { userAgent: "iPhone Safari", ...o.nav }, location: { hostname: o.hote || "whazup.fr", pathname: o.page || "/" },
-    fetch: (u, x) => { envois.push({ u, ...x }); return o.panne ? Promise.reject(new Error("panne")) : Promise.resolve({ ok: (o.code || 204) < 300 }); } });
+  vm.runInNewContext(code, { window, document: { addEventListener: (t, f) => { if (o.ecoute) o.ecoute(f); } }, localStorage, Date: D, navigator: { userAgent: "iPhone Safari", ...o.nav }, location: { hostname: o.hote || "whazup.fr", pathname: o.page || "/", href: "https://whazup.fr" + (o.page || "/") },
+    fetch: (u, x) => { if (globalThis.__envois && /"g"/.test(x.body)) globalThis.__envois.push(x.body); envois.push({ u, ...x }); return o.panne ? Promise.reject(new Error("panne")) : Promise.resolve({ ok: (o.code || 204) < 300 }); } });
   await attendre(); return envois.map((x) => { x.corps = JSON.parse(x.body); return x; });
 }
 const plus = (j, n) => new Date(Date.parse(j + "T12:00:00Z") + n * JOUR).toISOString().slice(0, 10);
@@ -46,7 +46,7 @@ const plus = (j, n) => new Date(Date.parse(j + "T12:00:00Z") + n * JOUR).toISOSt
 
   // ---- le programme Cloudflare, avec une vraie base SQLite ----
   const base = new DatabaseSync(":memory:"), D1 = { prepare(q) { let a = []; const s = { bind(...x) { a = x; return s; }, async run() { base.prepare(q).run(...a); }, async all() { return { results: base.prepare(q).all(...a) }; } }; return s; } };
-  const w = (await import("data:text/javascript;base64," + Buffer.from(lire("mes-chiffres-worker.js") + "\nexport { retours };").toString("base64")));
+  const w = (await import("data:text/javascript;base64," + Buffer.from(lire("mes-chiffres-worker.js") + "\nexport { retours, gestes };").toString("base64")));
   const vrai = Date.now, env = { RETOURS: D1 }; let now = Date.parse(J + "T12:00:00Z"); Date.now = () => now;
   const poste = async (x, o = {}) => (await w.default.fetch(new Request("https://p/", { method: "POST", headers: { Origin: o.de || "https://whazup.fr", "CF-Connecting-IP": "203.0.113.9" }, body: typeof x === "string" ? x : JSON.stringify(x) }), o.env || env)).status;
   const bon = { e: "nouveau", p: "ville", s: "2026-12-28" };
@@ -63,7 +63,20 @@ const plus = (j, n) => new Date(Date.parse(j + "T12:00:00Z") + n * JOUR).toISOSt
   r = await a("2027-01-11"); assert.deepEqual([r.tous.sous7, r.nouvelAn.sous7, r.autres.sous7], [{ nouveaux: 240, part: 12 }, { nouveaux: 140, part: 7 }, { nouveaux: 100, part: 20 }]); assert.equal(r.tous.sous30.part, null);
   assert.equal((await a("2027-02-02")).tous.sous30.part, null); r = await a("2027-02-03"); assert.equal(r.nouvelAn.sous30.part, 10, "sous 30 jours comprend sous 7 jours");
   base.exec("DELETE FROM retours"); met("ville", "nouveau", 49); assert.equal((await a("2027-01-20")).tous.sous7.part, null, "trop peu de visiteurs");
+  // les gestes : un total à part, mêmes contrôles, et rien qui se mélange avec les retours
+  now = Date.parse(J + "T12:00:00Z"); const avantG = base.prepare("SELECT COUNT(*) c FROM retours").get().c, geste = { g: "partage", p: "ville", s: "2026-12-28" };
+  assert.equal(await poste(geste), 204); assert.equal(await poste(geste), 204); assert.equal(await poste({ ...geste, g: "billet", p: "fiche" }), 204); assert.equal(await poste(geste, { env: {} }), 503); assert.equal(await poste(geste, { de: "https://autre.fr" }), 403);
+  for (const x of [{ ...geste, g: "achat" }, { ...geste, p: "autre" }, { ...geste, s: "2026-12-14" }, { ...geste, s: "2026-12-29" }]) assert.equal(await poste(x), 400);
+  assert.equal(base.prepare("SELECT COUNT(*) c FROM retours").get().c, avantG); assert.deepEqual(await w.gestes({ RETOURS: D1 }, now), { partage: { cette: 2, avant: 0, pages: [["ville", 2]] }, billet: { cette: 1, avant: 0, pages: [["fiche", 1]] } });
+  assert.equal((await w.gestes({ RETOURS: D1 }, now + 7 * JOUR)).partage.avant, 2); assert.equal(await w.gestes({}, now), null);
   Date.now = vrai;
+  // le clic : trois renseignements, une fois par page ; un lien ordinaire ou un refus : rien
+  const cliquer = async (cible, mem = { ...m }, fois = 1, o = {}) => { let f; const e2 = await visite(mem, J, { page: "/sorties/lyon/", ecoute: (x) => { f = x; }, ...o }); for (let i = 0; f && i < fois; i++) f({ target: { closest: () => cible } }); return e2; };
+  const lien = (t, h) => ({ tagName: "A", textContent: t, hostname: h, href: "https://" + h + "/x" }), corpsDe = async (...a) => { const env2 = []; globalThis.__envois = env2; await cliquer(...a); return env2.map((x) => JSON.parse(x)); };
+  assert.deepEqual(await corpsDe({ tagName: "BUTTON" }, undefined, 3), [{ g: "partage", p: "ville", s: "2026-12-28" }]);
+  assert.deepEqual(await corpsDe(lien("Billetterie (shotgun.live)", "shotgun.live")), [{ g: "billet", p: "ville", s: "2026-12-28" }]); assert.equal((await corpsDe(lien("🎟️ Réserver ma place", "x.fr"))).length, 1);
+  for (const c of [lien("Page de l’événement", "x.fr"), lien("Billetterie", "whazup.fr"), null]) assert.equal((await corpsDe(c)).length, 0);
+  assert.equal((await corpsDe({ tagName: "BUTTON" }, { wz_pas_compter: "1" })).length, 0); assert.equal((await corpsDe({ tagName: "BUTTON" }, { ...m }, 1, { nav: { globalPrivacyControl: true } })).length, 0);
   // les deux portes d'entrée chargent bien le fichier, et la page Confidentialité offre le refus
   for (const f of ["home-v2.js", "sorties-partage.js"]) assert(lire(f).includes('"/retours.js"'), f);
   assert(/id="refus"/.test(lire("confidentialite.html")) && lire("confidentialite.html").includes("wz_pas_compter")); assert(/setItem\("wz_pas_compter"/.test(lire("delete-account.js")));
