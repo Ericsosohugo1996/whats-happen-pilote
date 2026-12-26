@@ -1411,6 +1411,25 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         .filter(function (x) { var k = normT(x.ev.title), l = x.fin ? "longue" : k; return !vus[k] && !vus[l] && (vus[k] = vus[l] = 1); }).slice(0, 3);
     } finally { S = s0; }
   }
+  // Petite commune sans rien à 25 km : les sorties des deux prochaines semaines et les lieux à voir les plus proches, à 60 km au plus, distance écrite.
+  // Une sortie de chaque genre d'abord ; l'heure manquante est dite. Jamais un écran vide.
+  function plusLoin() {
+    var ref = referencePoint(), t = today(), fin = plus(14), vus = {}, genres = {}, ev = [], lieux = [], n = nowMin();
+    allEvents().forEach(function (e) {
+      var nom = String(e.title || ""); if (!e.lat || !e.lng || SKIP_RE.test(nom) || A_VERIFIER_RE.test(nom)) return;
+      var km = haversineKm(ref.lat, ref.lng, e.lat, e.lng), m = mins(e.time); if (km > 60) return;
+      if (e.isPlace) { if (e.category === "À voir" && !/ : /.test(nom) && surpriseOk(e)) lieux.push({ ev: e, km: km, photo: vraiePhoto(e) && !e.photoCommune ? e.photo : "" }); return; }
+      if (!e.date || e.date < t || e.date > fin || /^(Resto|Bar|Marché|Brocante|Divers)$/.test(e.category) || SLOW_RE.test(nom) || PRATIQUE_RE.test(nom) || !surpriseOk(m === 0 ? Object.assign({}, e, { time: "" }) : e)) return;
+      if (e.date === t && m && m < n + 60 + trajet(km)) return;   // le temps d'y aller
+      var f = e.dateFin || e.dateEnd; ev.push({ ev: e, km: km, heure: m ? e.time : "", fin: f > e.date ? f : "", photo: vraiePhoto(e) ? e.photo : "" });
+    });
+    function note(x) { return x.km + (x.heure ? 0 : 12) + (x.fin ? 10 : 0) + (x.photo ? 0 : 5) + (new Date(x.ev.date) - new Date(t)) / 864e5; }
+    ev.sort(function (a, b) { return note(a) - note(b); });
+    ev = ev.filter(function (x) { var k = normT(x.ev.title); return !vus[k] && (vus[k] = 1); });
+    var un = ev.filter(function (x) { return !genres[x.ev.category] && (genres[x.ev.category] = 1); });
+    lieux.sort(function (a, b) { return a.km + (a.photo ? 0 : 5) - b.km - (b.photo ? 0 : 5); });
+    return { ev: un.concat(ev.filter(function (x) { return un.indexOf(x) < 0; })).slice(0, 3), lieux: lieux.slice(0, 2) };
+  }
   // ni maintenant ni plus tard : une expo ou un marché en cours dont on ne connaît pas les heures, un lieu à voir, une table à l'heure des repas.
   // On ne sait pas s'ils sont ouverts : l'écran le dit.
   function toutPres() {
@@ -1428,7 +1447,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       function rang(x) { return x.km > 1.2 ? 9 : (isMuseum(x.ev) ? 0 : 2) + (x.photo ? 0 : 1); }
       lieux.sort(function (a, b) { return rang(a) - rang(b) || a.km - b.km; });
       lieux = lieux.filter(function (x) { var k = normT(x.ev.title).split(" ").slice(0, 3).join(" "); return !vus[k] && (vus[k] = 1); });
-      return { annonces: sansHeure, cours: cours.slice(0, 1), lieux: lieux.slice(0, sansHeure.length ? 1 : 2), table: slot && dinnerList(slot, 15).length ? slot : "" };
+      var loin = sansHeure.length ? null : plusLoin();
+      return { loin: loin && loin.ev.length ? loin.ev : [], annonces: sansHeure, cours: cours.slice(0, 1), lieux: loin && !lieux.length ? loin.lieux : lieux.slice(0, sansHeure.length ? 1 : 2), table: slot && dinnerList(slot, 15).length ? slot : "" };
     });
   }
   window.__wzSurpriseApi = {
