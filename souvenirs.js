@@ -375,8 +375,7 @@
           ville: prefill.ville,
         });
         if (!saved) { btn.textContent = "Enregistrer"; btn.disabled = false; return; } // pas connecté : rien de ce qui est écrit n'est perdu
-        premier = saved;
-        if (prefill.onSaved) prefill.onSaved(saved); // même si la 2e photo échoue : pas de second souvenir plus tard
+        if (saved !== premier) { premier = saved; if (prefill.onSaved) prefill.onSaved(saved); } // même si la 2e photo échoue : pas de second souvenir plus tard
         const seconde = file2 && selectedFile ? await saveSouvenir({ file: file2, placeName: chosenPlace, placeId: placeEdited ? "" : prefill.placeId, lat: prefill.lat, lng: prefill.lng, category: category, createdAt: saved.createdAt - 1, skipWeather: true, importKey: prefill.importKey + "-2", ville: prefill.ville }) : null;
 
         const vis = overlay.querySelector('input[name="souvenir-visib"]:checked');

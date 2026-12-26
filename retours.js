@@ -20,13 +20,20 @@
   // Deux gestes comptés, sans rien garder sur le téléphone : bouton pour partager une sortie, lien vers une billetterie. On envoie le geste, la sorte de page et la semaine.
   // Un partage ouvert n'est pas forcément envoyé, et un clic n'est pas un achat. Un même geste répété sur la même page compte une fois.
   var faits = {};
+  function envoyer(g) {
+    if (localStorage.getItem(REFUS) || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+    var n = new Date();
+    fetch(ADRESSE, { method: "POST", body: JSON.stringify({ g: g, p: arrivee(location.pathname), s: lundi(n.getFullYear() + "-" + deux(n.getMonth() + 1) + "-" + deux(n.getDate())) }), credentials: "omit", referrerPolicy: "no-referrer", keepalive: true }).catch(function () {});
+  }
+  // « Surprends-moi » (nouveau/surprise.js) : ouvertures, enveloppes, « J'y vais »… comptés de la même façon. Jamais le nom de la sortie ni la position.
+  window.__wzGeste = function (g) { try { if (/^s-[a-z]{4,10}$/.test(g)) envoyer(g); } catch (e) {} };
+  (window.__wzGestes || []).splice(0, 20).forEach(window.__wzGeste);   // touchés avant l'arrivée de ce fichier
   document.addEventListener("click", function (e) {
     try {
       var c = e.target.closest && e.target.closest(".ny-sh,.wz-sh,#btn-share,a[href^=http]"); if (!c) return;
       var g = c.tagName !== "A" ? "partage" : c.hostname !== location.hostname && /billet|r[ée]serv/i.test(c.textContent) ? "billet" : "", ou = g + location.href + (g === "billet" ? c.href : "");
-      if (!g || faits[ou] || localStorage.getItem(REFUS) || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
-      faits[ou] = 1; var n = new Date();
-      fetch(ADRESSE, { method: "POST", body: JSON.stringify({ g: g, p: arrivee(location.pathname), s: lundi(n.getFullYear() + "-" + deux(n.getMonth() + 1) + "-" + deux(n.getDate())) }), credentials: "omit", referrerPolicy: "no-referrer", keepalive: true }).catch(function () {});
+      if (!g || faits[ou]) return;
+      faits[ou] = 1; envoyer(g);
     } catch (x) {}
   }, true);
 

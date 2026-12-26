@@ -7,7 +7,7 @@ const attendre = () => new Promise((r) => setImmediate(r));
 async function visite(mem, jour, o = {}) {
   const envois = [], T = Date.parse(jour + "T" + (o.heure || "12:00:00"));
   class D extends Date { constructor(...a) { super(...(a.length ? a : [T])); } }
-  const window = {}, bloque = () => { throw new Error("stockage refusé"); };
+  const window = { ...o.fen }, bloque = () => { throw new Error("stockage refusé"); };
   const localStorage = o.prive ? { getItem: bloque, setItem: bloque, removeItem: bloque } : { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
   vm.runInNewContext(code, { window, document: { addEventListener: (t, f) => { if (o.ecoute) o.ecoute(f); } }, localStorage, Date: D, navigator: { userAgent: "iPhone Safari", ...o.nav }, location: { hostname: o.hote || "whazup.fr", pathname: o.page || "/", href: "https://whazup.fr" + (o.page || "/") },
     fetch: (u, x) => { if (globalThis.__envois && /"g"/.test(x.body)) globalThis.__envois.push(x.body); envois.push({ u, ...x }); return o.panne ? Promise.reject(new Error("panne")) : Promise.resolve({ ok: (o.code || 204) < 300 }); } });
@@ -67,7 +67,9 @@ const plus = (j, n) => new Date(Date.parse(j + "T12:00:00Z") + n * JOUR).toISOSt
   now = Date.parse(J + "T12:00:00Z"); const avantG = base.prepare("SELECT COUNT(*) c FROM retours").get().c, geste = { g: "partage", p: "ville", s: "2026-12-28" };
   assert.equal(await poste(geste), 204); assert.equal(await poste(geste), 204); assert.equal(await poste({ ...geste, g: "billet", p: "fiche" }), 204); assert.equal(await poste(geste, { env: {} }), 503); assert.equal(await poste(geste, { de: "https://autre.fr" }), 403);
   for (const x of [{ ...geste, g: "achat" }, { ...geste, p: "autre" }, { ...geste, s: "2026-12-14" }, { ...geste, s: "2026-12-29" }]) assert.equal(await poste(x), 400);
-  assert.equal(base.prepare("SELECT COUNT(*) c FROM retours").get().c, avantG); assert.deepEqual(await w.gestes({ RETOURS: D1 }, now), { partage: { cette: 2, avant: 0, pages: [["ville", 2]] }, billet: { cette: 1, avant: 0, pages: [["fiche", 1]] } });
+  assert.equal(base.prepare("SELECT COUNT(*) c FROM retours").get().c, avantG); assert.deepEqual(await w.gestes({ RETOURS: D1 }, now), { partage: { cette: 2, avant: 0, pages: [["ville", 2]] }, billet: { cette: 1, avant: 0, pages: [["fiche", 1]] }, surprise: null });
+  assert.equal(await poste({ ...geste, g: "s-revelee", p: "accueil" }), 204); assert.equal(await poste({ ...geste, g: "s-inconnu" }), 400);
+  assert.deepEqual((await w.gestes({ RETOURS: D1 }, now)).surprise.filter((x) => x[1]), [["s-revelee", 1, 0]]);
   assert.equal((await w.gestes({ RETOURS: D1 }, now + 7 * JOUR)).partage.avant, 2); assert.equal(await w.gestes({}, now), null);
   Date.now = vrai;
   // le clic : trois renseignements, une fois par page ; un lien ordinaire ou un refus : rien
@@ -76,6 +78,13 @@ const plus = (j, n) => new Date(Date.parse(j + "T12:00:00Z") + n * JOUR).toISOSt
   assert.deepEqual(await corpsDe({ tagName: "BUTTON" }, undefined, 3), [{ g: "partage", p: "ville", s: "2026-12-28" }]);
   assert.deepEqual(await corpsDe(lien("Billetterie (shotgun.live)", "shotgun.live")), [{ g: "billet", p: "ville", s: "2026-12-28" }]); assert.equal((await corpsDe(lien("🎟️ Réserver ma place", "x.fr"))).length, 1);
   for (const c of [lien("Page de l’événement", "x.fr"), lien("Billetterie", "whazup.fr"), null]) assert.equal((await corpsDe(c)).length, 0);
+  // « Surprends-moi » : mêmes trois renseignements ; un refus, un mot inconnu ou la version d'essai : rien. Les gestes faits avant l'arrivée du fichier partent aussi
+  { const surp = async (mem, o = {}) => { const env2 = []; globalThis.__envois = env2; await visite(mem, J, { fen: { __wzGestes: ["s-ouverte", "autre", { x: 1 }] }, ...o }); return env2.map((x) => JSON.parse(x)); };
+    assert.deepEqual(await surp({ ...m }), [{ g: "s-ouverte", p: "accueil", s: "2026-12-28" }]);
+    assert.equal((await surp({ wz_pas_compter: "1" })).length, 0); assert.equal((await surp({ ...m }, { nav: { doNotTrack: "1" } })).length, 0); assert.equal((await surp({ ...m }, { hote: "whazup-essai.ericbrunebarbe.workers.dev" })).length, 0); }
+  // tout ce que l'écran envoie est accepté par le programme et nommé dans « Mes chiffres »
+  { const dits = [...new Set(lire("nouveau/surprise.js").match(/mesure\("s-[a-z]+"\)/g))].map((x) => x.slice(8, -2)).sort(); assert.equal(dits.length, 8);
+    for (const g of dits) { assert(lire("mes-chiffres-worker.js").includes('"' + g + '"'), g); assert(lire("mes-chiffres.js").includes('"' + g + '":'), g); } }
   assert.equal((await corpsDe({ tagName: "BUTTON" }, { wz_pas_compter: "1" })).length, 0); assert.equal((await corpsDe({ tagName: "BUTTON" }, { ...m }, 1, { nav: { globalPrivacyControl: true } })).length, 0);
   // les deux portes d'entrée chargent bien le fichier, et la page Confidentialité offre le refus
   for (const f of ["home-v2.js", "sorties-partage.js"]) assert(lire(f).includes('"/retours.js"'), f);
