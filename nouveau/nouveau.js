@@ -268,14 +268,15 @@
     });
   }
   function repaintHearts() { $$(".nv-heart").forEach(function (h) { h.setAttribute("aria-pressed", String(isFav(h.parentNode.dataset.id))); }); }
-  function toggleFav(id) {
+  function toggleFav(id, muet) {   // muet : l'écran « Surprends-moi » dit lui-même que c'est gardé
     // sans compte : gardé sur l'appareil, exactement comme le cœur de la fiche (idea.js) ; la même proposition de compte vient ensuite
     var ids = eventIdsOf(findEventById(id)); if (!ids.length) ids = [id];
     var had = ids.some(function (i) { return state.favorites.has(i); });
     if (had) ids.forEach(function (i) { state.favorites.delete(i); }); else state.favorites.add(id);
-    saveFavorites(); repaintHearts(); sync(); toast(had ? "Retiré de tes favoris" : "Ajouté à tes favoris ♥");
+    saveFavorites(); repaintHearts(); sync(); if (muet) return; toast(had ? "Retiré de tes favoris" : "Ajouté à tes favoris ♥");
     try { var u = auth.currentUser; if (!had && (!u || u.isAnonymous) && window.__wzFavNudge) window.__wzFavNudge(); } catch (e) {}
   }
+  window.__nvFav = toggleFav;
   // capture : avant l'ouverture de la fiche par la carte
   function heartEvent(e) {
     var h = e.target.closest && e.target.closest(".nv-heart"); if (!h) return;
