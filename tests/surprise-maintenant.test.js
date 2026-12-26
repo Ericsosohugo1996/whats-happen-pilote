@@ -78,6 +78,32 @@ test("titre : le nom du lieu répété à la fin est retiré, et rien d'autre", 
   for (const [x, y] of [["Noël au château de Chambord", "Château de Chambord, Chambord"], ["Marché - Place du Marché", "Place du Marché, Roanne"], ["Exposition - Les presque riens", "Galerie PJ, Metz"], ["Concert", ""]]) assert.strictEqual(t(x, y), x);
 });
 
+// le bar du soir (idea.js)
+const soir = (o) => {
+  const deg = 1 / 111.2, bar = Object.assign({ id: "osm-node-1", title: "Le Zinc", kind: "Pub", tags: [], hours: "Mo-Su 17:00-01:00", lat: 45 + .5 * deg, lng: 4, score: 20 }, o.bar);
+  const f = new Function("CITIES", "state", "referencePoint", "haversineKm", "findEv", "vraiePhoto", "today", "nowMin", "mins",
+    morceau("  function walkMin(km)", "\n") + "\n" + morceau("  function trajet(km)", "\n") + "\n" + morceau("  var barsVille = {}", "  function envList(") + "; barsVille.x = [state.bar]; return { choix: barDuSoir, heures: heuresOsm, special: jourSpecial };");
+  return f({ x: { name: "Ville" } }, { city: "x", bar }, () => ({ lat: 45, lng: 4 }), (a, b, c, d) => Math.hypot(c - a, d - b) * 111.2, () => null, () => false, () => o.jour || "2027-01-12", () => o.n || 1200,
+    (t) => { const m = /^(\d+):(\d+)$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; });
+};
+test("bar du soir : ouvert, heures connues, encore une heure sur place", () => {
+  const x = soir({}).choix([]); assert.strictEqual(x.ev.horaires.fin, "01:00"); assert.strictEqual(x.ev.date, "2027-01-12");
+  for (const bar of [{ hours: "" }, { hours: "Mo-Su 17:00+" }, { hours: "Mo-Su 17:00-20:45" }, { hours: "We-Su 17:00-01:00" }, { hours: "Mo-Su 21:00-02:00" }, { lat: 45.05 }, { kind: "Bar" }, { title: "Au Bureau" }]) assert.strictEqual(soir({ bar }).choix([]), null, JSON.stringify(bar));
+});
+test("bar du soir : jamais l'après-midi, ni un jour férié ou une veille de fête, ni deux fois le même jour", () => {
+  assert.strictEqual(soir({ n: 900 }).choix([]), null);
+  for (const jour of ["2026-12-31", "2027-01-01", "2026-12-24", "2027-03-29", "2027-05-06"]) assert.strictEqual(soir({ jour }).choix([]), null, jour);
+  assert.strictEqual(soir({}).choix(["osm-node-9"]), null);
+});
+test("heures d'OpenStreetMap : lues exactement, ou pas du tout", () => {
+  const h = soir({}).heures;
+  assert.deepStrictEqual(h("Mo-Th,Su 16:00-02:00; Fr-Sa 14:00-02:00", 0), [[960, 1560]]);
+  assert.deepStrictEqual(h("Mo-We 16:00-24:00, Th 16:00-01:00", 4), [[960, 1500]]);
+  assert.deepStrictEqual(h("Mo-Fr 12:00-14:00,18:00-23:00; PH off", 2), [[720, 840], [1080, 1380]]);
+  assert.deepStrictEqual(h("Mo-Su 08:00-00:00; Su off", 0), []);
+  for (const t of ["May-Sep Mo-Su 17:00-23:00", "Mo-Su 17:00-sunset", "sur réservation", ""]) assert.strictEqual(h(t, 2), null, t);
+});
+
 let ko = 0;
 for (const [n, f] of tests) { try { f(); console.log("ok  " + n); } catch (e) { ko++; console.log("KO  " + n + "\n    " + e.message); } }
 console.log(ko ? ko + " échec(s) sur " + tests.length : tests.length + " tests réussis");
