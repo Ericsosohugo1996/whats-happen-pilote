@@ -422,7 +422,8 @@
     }
   }
 
-  // ---- ranger ses photos d'un événement dans ses souvenirs (Mon carnet) ----
+  // ---- ranger les photos d'un événement dans ses souvenirs (Mon carnet) : les siennes et celles des autres invités ----
+  // Photo d'un autre : son prénom reste écrit dessus (sharedFrom) et le carnet ne propose pas de la partager (souvenirs.js).
   // La photo est COPIÉE : supprimer l'événement n'efface pas le souvenir, et supprimer le souvenir ne vide pas l'album.
   // importKey retient la photo d'origine : la même n'est jamais rangée deux fois.
   function keepKey(sid, pid) { return "soiree-" + sid + "-" + pid; }
@@ -445,11 +446,11 @@
     var t = new Date(s.date + "T" + (/^\d{2}:\d{2}$/.test(s.time || "") ? s.time : "12:00") + ":00").getTime();
     return t && t < (p.createdAt || Date.now()) ? t : (p.createdAt || Date.now());
   }
-  async function keepPhoto(s, p) {
+  async function keepPhoto(s, p, uid) {
     var save = T().save || window.__saveSouvenir;
     var resp = await fetch(p.photoUrl);
     if (!resp.ok) throw new Error("photo http " + resp.status);
-    var ok = await save({ file: await resp.blob(), placeName: s.name, city: cityOf(s.place), category: "Soirée", createdAt: keepDate(s, p), skipWeather: true, importKey: keepKey(s.id, p._id) });
+    var ok = await save({ file: await resp.blob(), placeName: s.name, city: cityOf(s.place), category: "Soirée", createdAt: keepDate(s, p), skipWeather: true, importKey: keepKey(s.id, p._id), sharedFrom: p.ownerUid === uid ? "" : (p.ownerName || "un participant") });
     if (!ok) throw new Error("souvenir non enregistré");
   }
 
@@ -481,10 +482,11 @@
     }
     await loadReps();
     var addBtn = null;
-    var kept = null;   // mes photos déjà rangées dans mes souvenirs ; null = pas pu vérifier
+    var kept = null;   // photos de l'album déjà rangées dans mes souvenirs ; null = pas pu vérifier
     async function checkKept() { try { kept = await loadKept(u.uid, id); } catch (e) { console.error("Souvenirs indisponibles :", e); kept = null; } }
-    if (photos.some(function (p) { return p.ownerUid === u.uid; })) await checkKept();
-    function toKeep() { return photos.filter(function (p) { return p.ownerUid === u.uid && !(kept && kept[keepKey(id, p._id)]); }); }
+    if (photos.length) await checkKept();
+    // l'onglet choisit : « Toutes » = toutes les photos, « Les miennes » = seulement les miennes
+    function toKeep() { return photos.filter(function (p) { return (tab !== "mine" || p.ownerUid === u.uid) && !(kept && kept[keepKey(id, p._id)]); }); }
     // Range les photos une par une ; en cas de coupure, un nouvel appui reprend là où ça s'est arrêté.
     async function keep(btn) {
       if (keeping[id]) { toast("Tes photos sont déjà en train d'être rangées."); return; }
@@ -493,10 +495,10 @@
       await checkKept();   // toujours relu : l'album a pu être ouvert avant un autre rangement
       if (!kept) { toast("Connexion impossible pour le moment. Réessaie dans un instant."); }
       else {
-        var todo = toKeep().filter(function (p) { return !only || p._id === only._id; });
+        var todo = only ? [only].filter(function (p) { return !kept[keepKey(id, p._id)]; }) : toKeep();
         for (var i = 0; i < todo.length; i++) {
           btn.textContent = todo.length > 1 ? "Rangement " + (i + 1) + " / " + todo.length + "…" : "Rangement…";
-          try { await keepPhoto(s, todo[i]); kept[keepKey(id, todo[i]._id)] = true; ok++; }
+          try { await keepPhoto(s, todo[i], u.uid); kept[keepKey(id, todo[i]._id)] = true; ok++; }
           catch (e) { console.error(e); ko++; }
         }
         if (ko) toast((ok ? ok + " photo" + (ok > 1 ? "s rangées" : " rangée") + ", mais " : "") + ko + " photo" + (ko > 1 ? "s n'ont" : " n'a") + " pas pu être rangée" + (ko > 1 ? "s" : "") + ". Réessaie dans un instant.", 5000);
@@ -548,6 +550,11 @@
       var r1 = document.getElementById("wz-so"); if (r1) r1.scrollTop = y;
     }
 
+    function keepHtml(nShown, nMine) {
+      var n = toKeep().length, miennes = tab === "mine" || nMine === photos.length;
+      if (!n) return '<div class="so-note" style="text-align:center">✓ ' + (nShown > 1 ? (miennes ? "Tes photos sont" : "Toutes les photos sont") : (miennes ? "Ta photo est" : "La photo est")) + ' dans tes souvenirs</div>';
+      return '<button class="so-btn alt" id="so-keep" style="margin-top:10px">📖 Garder ' + (n > 1 ? (miennes ? "mes " : "les ") + n + " photos" : (miennes ? "ma photo" : "la photo")) + ' en souvenir</button>';
+    }
     function draw() {
       var mine = photos.filter(function (p) { return p.ownerUid === u.uid; });
       var shown = tab === "mine" ? mine : photos;
@@ -564,8 +571,8 @@
         (shown.length ? '<div class="so-grid" id="so-grid"></div>' : '<div class="so-empty">' + (tab === "mine" ? "Tu n'as pas encore ajouté de photo." : "Aucune photo pour l'instant.<br>Ajoute les premières !") + '</div>') +
         '<input type="file" id="so-file" accept="image/*" multiple style="display:none">' +
         '<button class="so-btn" id="so-add">📸 Ajouter mes photos</button>' +
-        (mine.length ? (toKeep().length ? '<button class="so-btn alt" id="so-keep" style="margin-top:10px">📖 Garder ' + (toKeep().length > 1 ? "mes " + toKeep().length + " photos" : "ma photo") + ' en souvenir</button>'
-          : '<div class="so-note" style="text-align:center">✓ ' + (mine.length > 1 ? "Tes photos sont" : "Ta photo est") + ' dans tes souvenirs</div>') : "") +
+        (shown.length ? keepHtml(shown.length, mine.length) : "") +
+        '<div class="so-note" style="text-align:center">Chaque invité peut garder les photos de l\'album dans son carnet, même si elles sont retirées ensuite.</div>' +
         '<div class="so-note" id="so-msg"></div>' +
         (isOwner ? '<div style="text-align:center"><button class="so-link" id="so-del">Supprimer cet événement</button></div>' : "");
       var rr = frame(s.name, listScreen, html);
@@ -619,7 +626,7 @@
     function viewer(p) {
       var v = document.createElement("div"); v.id = "wz-so-v";
       var canDel = p.ownerUid === u.uid || isOwner;
-      var canKeep = p.ownerUid === u.uid && !(kept && kept[keepKey(id, p._id)]);
+      var canKeep = !(kept && kept[keepKey(id, p._id)]);
       v.innerHTML = '<img src="' + esc(p.photoUrl) + '" alt=""><div class="so-note" style="color:#fff;opacity:.8">Photo de ' + esc(p.ownerName || "un participant") + '</div><div class="vb"><button id="v-x">Fermer</button>' + (p.ownerUid !== u.uid ? '<button id="v-r">Signaler</button>' : "") + (canKeep ? '<button id="v-k">📖 Garder en souvenir</button>' : "") + (canDel ? '<button class="del" id="v-d">Supprimer</button>' : "") + '</div>';
       document.body.appendChild(v);
       v.querySelector("#v-x").onclick = function () { v.remove(); };

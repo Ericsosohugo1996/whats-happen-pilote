@@ -17,8 +17,12 @@ const { cityOf, keepDate, keepPhoto } = ctx.f;
   await t("photo ajoutée plus tard : date de l'événement", () => assert.strictEqual(keepDate(s, { createdAt: soir + 5 * 864e5 }), soir));
   await t("photo ajoutée avant l'événement : date d'ajout, jamais dans le futur", () => assert.strictEqual(keepDate(s, { createdAt: soir - 1000 }), soir - 1000));
   await t("la photo est copiée, avec sa marque d'origine", async () => {
-    await keepPhoto(s, { _id: "p1", photoUrl: "u", createdAt: soir + 1 });
-    assert.deepStrictEqual({ ...sauve[0] }, { file: "COPIE", placeName: "Fête", city: "lyon", category: "Soirée", createdAt: soir, skipWeather: true, importKey: "soiree-abc-p1" });
+    await keepPhoto(s, { _id: "p1", photoUrl: "u", ownerUid: "moi", createdAt: soir + 1 }, "moi");
+    assert.deepStrictEqual({ ...sauve[0] }, { file: "COPIE", placeName: "Fête", city: "lyon", category: "Soirée", createdAt: soir, skipWeather: true, importKey: "soiree-abc-p1", sharedFrom: "" });
+  });
+  await t("photo d'un autre invité : son prénom est gardé", async () => {
+    await keepPhoto(s, { _id: "p3", photoUrl: "u", ownerUid: "lea", ownerName: "Léa", createdAt: soir + 1 }, "moi");
+    assert.strictEqual(sauve.pop().sharedFrom, "Léa");
   });
   await t("photo illisible ou souvenir refusé : erreur, jamais un faux succès", async () => {
     http = false; await assert.rejects(keepPhoto(s, { _id: "p2" })); assert.strictEqual(sauve.length, 1);
