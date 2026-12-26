@@ -36,6 +36,16 @@
     return h + bloc("Boutons « partager » touchés", g.partage) + bloc("Clics vers une billetterie", g.billet) + "<p>Un partage ouvert n’est pas toujours envoyé, et un clic n’est pas un achat. Les semaines vont du lundi au dimanche.</p>";
   }
 
+  // « Surprends-moi » : rien tant qu'aucun geste n'est arrivé
+  var SURPRISE = { "s-ouverte": "Ouvertures de Surprends-moi", "s-revelee": "Enveloppes ouvertes", "s-jyvais": "« J’y vais » touchés", "s-fiche": "Autres fiches ouvertes", "s-partage": "Envois à un ami", "s-coeur": "Sorties gardées avec le cœur", "s-reponse": "Réponses à « Alors, cette surprise ? »", "s-souvenir": "Souvenirs gardés" };
+  function surprise(g) {
+    if (!g || !g.surprise) return ""; function v(n) { return (g.surprise.filter(function (x) { return x[0] === n; })[0] || [0, 0, 0]); }
+    return "<h2>Surprends-moi</h2>" + [["Cette semaine", 1], ["La semaine d’avant", 2]].map(function (s) {
+      var o = v("s-revelee")[s[1]], j = v("s-jyvais")[s[1]];
+      return "<h3>" + s[0] + "</h3><ul>" + g.surprise.map(function (x) { return "<li><span>" + (SURPRISE[x[0]] || esc(x[0])) + "</span><b>" + nb(x[s[1]]) + "</b></li>"; }).join("") + "</ul>" + (o >= 30 ? "<p>Environ " + Math.round(j / o * 100) + " « J’y vais » pour 100 enveloppes ouvertes.</p>" : "");
+    }).join("") + "<p>Ce sont des gestes, pas des personnes. « J’y vais » ne prouve pas que la personne y est allée.</p>";
+  }
+
   function corps(d) {
     var v = d.visites || {}, i = d.inscrits || {}, h = "<h2>Visites</h2>";
     if (v.erreur) h += panne("Visites", v.erreur);
@@ -50,7 +60,7 @@
     else h += '<div class="mc-g">' + tuile(i.vrais, i.vrais > 1 ? "personnes inscrites" : "personne inscrite") + tuile(i.ceMois, "ce mois-ci") + "</div>" +
       liste("Nouveaux inscrits par mois", i.mois.map(function (x) { var m = x[0].split("-"); return [MOIS[m[1] - 1] + " " + m[0], x[1]]; })) +
       "<p>Non comptés : " + nb(i.anonymes) + " visiteurs anonymes et " + nb(i.essais) + " comptes d’essai." + (i.partiel ? " Attention : liste trop longue, total incomplet." : "") + "</p>";
-    return h + revenus(d.retours) + gestes(d.gestes) + '<p>Relevé à ' + new Date(d.le).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Les visites sont une estimation de Cloudflare.</p>";
+    return h + surprise(d.gestes) + revenus(d.retours) + gestes(d.gestes) + '<p>Relevé à ' + new Date(d.le).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Les visites sont une estimation de Cloudflare.</p>";
   }
 
   var fen, tour = 0;
