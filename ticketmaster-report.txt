@@ -1,7 +1,7 @@
 Villes lues dans app.js : 139
-Périodes coupées en deux (plus de 1 000 résultats) : 152 — recherches incomplètes : 0 []
-Appels : 1229 — erreurs : 0 — événements distincts : 20200
-Spectacles réunis : 9392 séances en 1219 fiches — total des fiches : 5962
-Résultat : {"annule":30,"horsCategorie":5998,"ok":14135} — salles mal placées corrigées (ticketmaster-salles.json) : 174
-Par catégorie : {"Spectacles":4581,"Sport":47,"Musique":1268,"Soirée":66}
-Villes couvertes : 122 — top : [["paris",2098],["lyon",247],["nantes",237],["bordeaux",217],["lille",214],["toulouse",189],["marseille",151],["rouen",103]]
+Périodes coupées en deux (plus de 1 000 résultats) : 160 — recherches incomplètes : 0 []
+Appels : 1253 — erreurs : 0 — événements distincts : 20251
+Spectacles réunis : 9398 séances en 1220 fiches — total des fiches : 5987
+Résultat : {"annule":30,"horsCategorie":6019,"ok":14165} — salles mal placées corrigées (ticketmaster-salles.json) : 175
+Par catégorie : {"Spectacles":4593,"Sport":48,"Musique":1279,"Soirée":67}
+Villes couvertes : 122 — top : [["paris",2095],["lyon",249],["nantes",243],["bordeaux",216],["lille",216],["toulouse",193],["marseille",153],["rouen",104]]
