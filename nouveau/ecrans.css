@@ -357,6 +357,8 @@ body.nv:not(#_#_#_) :is(#souvenir-dossier,#carnet-choix) h2{margin:4px 0 6px;fon
 @media (min-width:700px){body.nv:not(#_#_#_) :is(#souvenir-dossier,#carnet-choix){padding-inline:max(24px,calc(50% - 430px))}.cd-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* choisir la photo en haut du carnet (souvenirs.js) */
 body.nv:not(#_#_#_) .cn-h-p{position:absolute;top:12px;right:12px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:rgba(7,9,28,.62);color:#fff;font:700 13.5px var(--txt);cursor:pointer}
+/* carnet sans photo en haut : le texte passe sous le bouton, jamais derrière */
+body.nv:not(#_#_#_) #wz-prof.cn-hero:not(.photo):has(.cn-h-p){padding-top:68px}
 body.nv:not(#_#_#_) #carnet-choix{position:fixed;inset:0;z-index:9999;overflow-y:auto}#carnet-choix.occupe{pointer-events:none}#carnet-choix.occupe button:not(.on){opacity:.45}
 .cc-b{display:grid;gap:10px;margin-bottom:16px}body.nv:not(#_#_#_) .cc-b button{min-height:52px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:700 15px var(--txt);cursor:pointer}
 .cd-g button.on{outline:4px solid #E8604C;outline-offset:-4px}.cd-g button.on img{opacity:.8}
