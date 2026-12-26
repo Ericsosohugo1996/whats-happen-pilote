@@ -29,3 +29,7 @@ test("stockage refusé : une mémoire provisoire ; stockage normal : rien ne cha
   refus.localStorage.removeItem("a"); assert.strictEqual(refus.localStorage.getItem("a"), null);
   const vrai = { setItem() {}, removeItem() {}, length: 0 }, w = { localStorage: vrai, sessionStorage: vrai }; vm.runInNewContext(code, { window: w }); assert.strictEqual(w.localStorage, vrai);
 });
+test("version d'essai : le blocage des enregistrements passe avant le paquet de firebase-apres.js", () => {
+  const lot = Object.entries(LOTS).find(([, l]) => l.includes("firebase-apres.js")); assert.ok(lot && html.includes('src="min/' + lot[0] + '"'));
+  assert.match(lire("outils/version-essai.js"), /require\("\.\.\/lots\.js"\)/);
+});
