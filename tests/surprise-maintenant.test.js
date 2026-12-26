@@ -61,6 +61,18 @@ test("exposition en cours : reproposée demain seulement si ses jours d'ouvertur
   assert.strictEqual(midi.prochaine(expo({ dateFin: JOUR, jours: [0, 6] }), "tomorrow").date, JOUR);
 });
 
+// ce que l'écran écrit (nouveau/surprise.js)
+const ecran = fs.readFileSync(path.join(__dirname, "..", "nouveau", "surprise.js"), "utf8");
+const bout = (a, b) => { const i = ecran.indexOf(a), j = ecran.indexOf(b, i); assert.ok(i >= 0 && j > i, "repère introuvable dans surprise.js : " + a); return ecran.slice(i, j); };
+const { far, titre } = new Function(bout("  function far(km)", "\n") + "\n" + bout("  function titre(ev)", "  function free(ev)") + "; return { far: far, titre: titre };")();
+test("distance : jamais « 1000 m »", () => { const d = (k) => far(k).replace(/\u00a0/g, " "); assert.strictEqual(d(.94), "À 900 m"); for (const k of [.95, .97, .9999, 1]) assert.strictEqual(d(k), "À 1 km"); assert.strictEqual(d(1.24), "À 1,2 km"); assert.strictEqual(d(null), ""); });
+test("titre : le nom du lieu répété à la fin est retiré, et rien d'autre", () => {
+  const t = (title, place) => titre({ title, place });
+  assert.strictEqual(t("Le Bourgeois Gentilhomme - Comédie Tour Eiffel, Paris", "Comédie Tour Eiffel, 14 rue Desaix, 75015, Paris"), "Le Bourgeois Gentilhomme");
+  assert.strictEqual(t("Melha Bedia | Comédie des Volcans", "Comédie des Volcans 15 boulevard Louis-Chartoire, Clermont-Ferrand"), "Melha Bedia");
+  for (const [x, y] of [["Noël au château de Chambord", "Château de Chambord, Chambord"], ["Marché - Place du Marché", "Place du Marché, Roanne"], ["Exposition - Les presque riens", "Galerie PJ, Metz"], ["Concert", ""]]) assert.strictEqual(t(x, y), x);
+});
+
 let ko = 0;
 for (const [n, f] of tests) { try { f(); console.log("ok  " + n); } catch (e) { ko++; console.log("KO  " + n + "\n    " + e.message); } }
 console.log(ko ? ko + " échec(s) sur " + tests.length : tests.length + " tests réussis");

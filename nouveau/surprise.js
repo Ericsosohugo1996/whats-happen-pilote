@@ -89,10 +89,17 @@
   // ouvert en ce moment : l'heure de fermeture (idea.js ne dit « ouvert » que si elle est connue)
   function ouvert(ev) { return api() && api().etat && !ev.isPlace && api().etat(ev) === "ouvert" ? hh(ev.horaires.fin) : ""; }
   function when(ev) { return ouvert(ev) ? "Ouvert jusqu’à " + ouvert(ev) : dayWord(ev) + (openFrom(ev) ? ", dès " : ", ") + hh(ev.time); }
-  function far(km) { return km == null || isNaN(km) ? "" : km < 1 ? "À " + Math.max(100, Math.round(km * 10) * 100) + "\u00a0m" : "À " + (km < 10 ? String(Math.round(km * 10) / 10).replace(".", ",") : Math.round(km)) + "\u00a0km"; }
+  function far(km) { return km == null || isNaN(km) ? "" : km < .95 ? "À " + Math.max(100, Math.round(km * 10) * 100) + "\u00a0m" : "À " + (km < 10 ? String(Math.round(km * 10) / 10).replace(".", ",") : Math.round(km)) + "\u00a0km"; }
   // sans position, la distance part du centre de la ville : on le dit, et qu'elle est approximative (en dessous de 300 m, l'adresse n'est peut-être connue qu'à peu près)
   function dist(ev) { var f = far(ev.distance); return !f || moi() ? f : ev.distance < .3 ? "Vers le centre" : f.replace("À ", "À environ ") + " du centre"; }
   function lieu(p) { var a = String(p || "").split(",").map(function (s) { return s.replace(/\b\d{5}\b/, "").trim(); }).filter(function (s) { return s && s !== "France"; }), z = a[a.length - 1]; return a.length < 2 || a[0].indexOf(z) !== -1 ? a[0] || "" : a[0] + ", " + z; }
+  // le titre, sans le nom du lieu répété à la fin (« Le Bourgeois Gentilhomme - Comédie Tour Eiffel, Paris ») : le lieu est écrit juste en dessous
+  function titre(ev) {
+    var t = String(ev.title || "").trim(), m = /^(.{4,})\s+[-–—|@]\s+([^–—|@]{4,})$/.exec(t);
+    function n(x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, " ").replace(/^ (la|le|l) /, " ").trim(); }
+    var salle = n(String(ev.place || "").split(",")[0]), fin = m ? n(m[2]) : "";
+    return m && salle.length > 3 && !/^march[ée]s?$/i.test(m[1]) && (fin.indexOf(salle) === 0 || fin.length > 5 && salle.indexOf(fin) === 0) ? m[1] : t;
+  }
   function free(ev) { return /^gratuit\s*$/i.test(String(ev.price || "")); }
   var MOT = { "Musique": "En musique", "Soirée": "Pour vibrer", "Spectacles": "Sur scène", "Théâtre": "Sur scène", "Festival": "En fête", "Marché": "À flâner", "Expo": "À regarder", "Sport": "Pour vibrer", "Famille": "Petits et grands", "Brocante": "À chiner" };
   function clues(x) { return [when(x.ev), dist(x.ev).replace("À environ ", ""), free(x.ev) ? "Gratuit" : MOT[x.ev.category] || ""].filter(Boolean); }
@@ -190,10 +197,10 @@
     '#haut{position:absolute;z-index:5;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between}#haut button{height:44px;border-radius:22px;background:rgba(11,13,36,.55);font-size:14px;font-weight:600;padding:0 16px}#haut :is(#x,#coeur){margin-left:auto;width:44px;padding:0;display:grid;place-items:center}#haut #coeur:not([hidden])+#x{margin-left:10px}#coeur[aria-pressed=true] svg{fill:#FF6B57;stroke:#FF6B57}#dit{position:absolute;z-index:5;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 52px);padding:8px 14px;border-radius:18px;background:#fff;color:#0B0D24;font-weight:600;font-size:14px}#dit:empty{display:none}' +
     '#ferme{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(66px,9cqh) 24px max(4cqh,env(safe-area-inset-bottom))}' +
     '#compte{display:flex;gap:8px;align-items:center;font-size:14px;color:#D9DBF3;margin-bottom:1.8cqh}#compte i{width:22px;height:15px;border-radius:3px;background:#FFF6EA}#compte i.vu{opacity:.25}#ferme h1{max-width:11em}' +
-    '#quand{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgba(255,255,255,.12);margin-bottom:2cqh}#quand button{height:44px;padding:0 20px;border-radius:22px;background:none;font-size:15px;font-weight:600}#quand [aria-pressed=true]{background:#fff;color:#0B0D24}#jours{display:flex;gap:8px;margin:-.6cqh 0 2cqh}#jours button{height:44px;padding:0 14px;border-radius:22px;background:none;border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:600}#jours [aria-pressed=true]{border-color:#fff;background:rgba(255,255,255,.2)}#note{font-size:13px;line-height:1.4;color:#C3C6E8;max-width:30em}#note:empty{display:none}#jours:not([hidden])~#zone{padding-top:13cqh}#jours:not([hidden])~#zone #env{width:min(60cqw,260px,27cqh)}' +
+    '#quand{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgba(255,255,255,.12);margin-bottom:2cqh}#quand button{height:44px;padding:0 20px;border-radius:22px;background:none;font-size:15px;font-weight:600}#quand [aria-pressed=true]{background:#fff;color:#0B0D24}#jours{display:flex;gap:8px;margin:-.6cqh 0 2cqh}#jours button{height:44px;padding:0 14px;border-radius:22px;background:none;border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:600}#jours [aria-pressed=true]{border-color:#fff;background:rgba(255,255,255,.2)}#note{font-size:13px;line-height:1.4;color:#C3C6E8;max-width:30em}#note:empty{display:none}' +
     '#des em{position:absolute;z-index:1;left:22px;top:calc(max(12px,env(safe-area-inset-top)) + 58px);padding:5px 11px;border-radius:14px;background:rgba(11,13,36,.55);font:600 13px/1.3 Inter,system-ui,sans-serif}#vue .nv-des{position:absolute;inset:0;background:radial-gradient(circle at 84% 14%,rgba(255,255,255,.3),transparent 42%),linear-gradient(140deg,var(--a),var(--b));color:#fff;overflow:hidden}#vue .nv-des>svg{position:absolute;display:block}#vue .nv-des>svg:first-child{width:92cqw;height:92cqw;left:-14cqw;top:3cqh;opacity:.26;transform:rotate(-10deg)}#vue .nv-des>.nv-bon{width:34cqw;height:36.5cqw;right:14cqw;top:15cqh;transform:rotate(7deg);filter:drop-shadow(0 12px 16px rgba(11,13,36,.35))}#page .bas .go{min-height:56px}' +
-    '#zone{flex:1;width:100%;display:grid;place-items:center;padding-top:14cqh}' +
-    '#env{position:relative;width:min(76cqw,320px,38cqh);aspect-ratio:1.42;padding:0;background:none;touch-action:manipulation;perspective:900px;-webkit-touch-callout:none}#env>*{position:absolute;display:block;pointer-events:none}' +
+    '#zone{flex:1;width:100%;min-height:0;display:grid;align-items:end;justify-items:center;container-type:size}' +   // la zone sous le titre : l'enveloppe ET le bonnet (0,54 fois sa largeur au-dessus d'elle) y tiennent toujours
+    '#env{position:relative;--l:min(86cqw,320px,72cqh);width:var(--l);margin-bottom:calc((100cqh - var(--l)*1.3)/2 + var(--l)*.06);aspect-ratio:1.42;padding:0;background:none;touch-action:manipulation;perspective:900px;-webkit-touch-callout:none}#env>*{position:absolute;display:block;pointer-events:none}' +
     '#ombre{left:4%;right:4%;bottom:-13%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}#dos{inset:0;border-radius:12px;background:#E9D3B8}' +
     '#lettre{left:5%;right:5%;top:6%;bottom:6%;border-radius:8px;background:#fff center/cover;border:5px solid #fff;z-index:1}' +
     '#face{inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 -2px 3px rgba(90,50,20,.18))}#rabat{left:0;top:0;width:100%;height:62%;z-index:3;transform-origin:50% 0;filter:drop-shadow(0 3px 3px rgba(90,50,20,.3))}' +
@@ -208,7 +215,7 @@
     '.affiche #vue #flou{display:block;filter:blur(18px) brightness(.5);transform:scale(1.15)}.affiche #vue #photo{object-fit:contain;height:74%;top:9%;animation:none}' +
     '#carte::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,13,36,.35),transparent 22%,transparent 34%,rgba(11,13,36,.86) 56%,#0B0D24 66%)}.affiche #carte::before{background:linear-gradient(180deg,rgba(11,13,36,.35),transparent 14%,transparent 48%,rgba(11,13,36,.9) 60%,#0B0D24 66%)}' +
     '#txt{position:relative;z-index:2;padding:0 22px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px}.neuf #txt>*{animation:monte .28s .08s both}@keyframes monte{from{opacity:0;transform:translateY(18px)}}' +
-    '#nom{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}#pourquoi{justify-self:start;background:#fff;color:#0B0D24;font-weight:700;font-size:15px;line-height:1.3;padding:9px 14px;border-radius:18px}#ou{color:#C9CCE6;margin-top:-7px}#qd,#prix{font-weight:700}#prix{margin-top:-5px}#credit{font-size:12px;line-height:1.4;color:#A9ADD0}' +
+    '#nom{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}#nom.long{font-size:clamp(22px,6.6cqw,29px)}#pourquoi{justify-self:start;background:#fff;color:#0B0D24;font-weight:700;font-size:15px;line-height:1.3;padding:9px 14px;border-radius:18px}#ou{color:#C9CCE6;margin-top:-7px}#qd,#prix{font-weight:700}#prix{margin-top:-5px}#credit{font-size:12px;line-height:1.4;color:#A9ADD0}' +
     '.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:4px}.go,.alt{min-height:56px;border-radius:18px;padding:0 12px}.go{background:linear-gradient(100deg,#FF6B57,#FF8D5C);color:#0B0D24}.alt{background:rgba(255,255,255,.15)}.lien{min-height:46px;background:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}' +
     '#conf i{position:absolute;z-index:3;left:50%;top:38%;border-radius:2px;pointer-events:none}' +
     '#page{position:absolute;inset:0;background:#FFF6EA;color:#0B0D24;padding:max(72px,9cqh) 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;overflow-y:auto;animation:monte .25s both}#page .t{display:grid;gap:8px}#page .t p{color:#5B5048}' +
@@ -216,11 +223,18 @@
     '#page .hier{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 26px -18px rgba(70,40,10,.55)}#page .hier img{width:100%;height:min(34cqh,260px);border-radius:0}#page .hier span{display:block;padding:14px 16px 16px}' +
     '#page b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 18px/1.22 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}#page small{display:block;font-size:14px;line-height:1.4;color:#575C7C}#page .h{color:#C02F18;font-weight:700}#page .bas{display:grid;gap:6px}#page .note{font-size:13px;color:#6A5B4A;text-align:center}#page button:focus-visible{outline-color:#4B4CE0}' +
     '.clair #haut button{background:#fff;color:#0B0D24}' +
-    '@media(max-height:680px){#env{width:30cqh}#jours:not([hidden])~#zone #env{width:23cqh}#ferme{padding-top:62px;padding-bottom:10px}#ferme h1{font-size:25px}#quand{margin-bottom:1.2cqh}#quand button,#jours button{height:40px}#indices li{padding:6px 11px;font-size:14px}}' +
+    '@media(max-height:680px){#ferme{padding-top:62px;padding-bottom:10px}#ferme h1{font-size:25px}#quand{margin-bottom:1.2cqh}#quand button,#jours button{height:40px}#indices li{padding:6px 11px;font-size:14px}}' +
     '@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#neige{display:none}}';
   function bon() {
     function i(c, f) { return '<img class="' + c + '" src="' + IMG + f + '.webp" alt="">'; }
     return i("corps", noel ? "body-noel" : "body") + i("o g", "eye") + i("o d", "eye") + i("p pg", "pupil") + i("p pd", "pupil") + i("clin", "wink") + i("b", "mouth") + (noel ? i("h", "hat") + i("pom", "pom") : "");
+  }
+  // iPhone récent : Safari laisse voir la page derrière l'heure et la barre du bas. Tant que l'écran est ouvert, elle est cachée et le fond est de la même couleur.
+  function fond(oui) {
+    var h = document.documentElement, st = document.getElementById("wz-sur-fond");
+    h.style.overflow = oui ? "hidden" : "";
+    if (oui && !st) { st = document.createElement("style"); st.id = "wz-sur-fond"; var x = ":not(#_#_#_#_#_#_)"; st.textContent = "html" + x + ",html" + x + " body{background:#05071A!important}html" + x + " body>*:not(#wz-sur){opacity:0!important;transition:none!important}"; document.head.appendChild(st); }
+    if (!oui && st) st.remove();
   }
   function build() {
     shut(true); focusBack = document.activeElement;
@@ -236,12 +250,12 @@
       '<section id="carte" hidden><div id="vue"><img id="flou" alt="" referrerpolicy="no-referrer"><img id="photo" alt="" referrerpolicy="no-referrer"><div id="des"></div></div><div id="conf" aria-hidden="true"></div><div id="txt"><p id="pourquoi"></p><h1 id="nom"></h1><p id="qd"></p><p id="ou"></p><p id="prix"></p><div class="duo"><button type="button" class="go" data-a="go"></button><button type="button" class="alt" data-a="autre"></button></div><button type="button" class="lien" data-a="envoi">L’envoyer fermée à un ami</button><p id="credit"></p></div></section>' +
       '<section id="page" hidden></section></div></div>';
     R.addEventListener("click", click);
-    document.documentElement.style.overflow = "hidden";
+    fond(true);
   }
   function shut(quiet) {
     run++; if (host) host.remove(); host = R = null; if (G && G.coeur) { G.coeur = false; try { var u = auth.currentUser; if ((!u || u.isAnonymous) && window.__wzFavNudge) window.__wzFavNudge(); } catch (e) {} }   // la proposition de compte attend que cet écran soit fermé
     if (pose) { if (state.userPos === pose) state.userPos = avant; pose = avant = null; }   // l'accueil et la fiche restent comme avant
-    document.documentElement.style.overflow = "";
+    fond(false);
     if (!quiet && focusBack && focusBack.isConnected) try { focusBack.focus({ preventScroll: true }); } catch (e) {}
   }
   // au clavier, le bouton suivant est choisi (et entouré) ; au doigt, rien n'est entouré
@@ -337,7 +351,7 @@
     $("#scene").className = (fresh ? "neuf " : "") + (x.ratio && (x.ratio < 1.18 || ev.source === "shotgun") ? "affiche" : "");
     ["#photo", "#flou"].forEach(function (q) { var im = $(q); im.hidden = !x.src; if (x.src) im.src = x.src; else im.removeAttribute("src"); });
     $("#des").innerHTML = !x.src && window.__nvDessin ? "<em>Illustration</em>" + window.__nvDessin(ev.category) : "";   // un dessin, jamais une photo d'illustration
-    $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").textContent = String(ev.title || "").replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#qd").textContent = quand(ev); $("#ou").textContent = lieu(ev.place); $("#prix").hidden = !p; $("#prix").textContent = p;
+    $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").className = titre(ev).length > 60 ? "long" : ""; $("#nom").textContent = titre(ev).replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#qd").textContent = quand(ev); $("#ou").textContent = lieu(ev.place); $("#prix").hidden = !p; $("#prix").textContent = p;
     $("#credit").textContent = !x.src ? "Illustration Whazup, ce n’est pas une photo du lieu" : ev.photoCredit ? "Photo : " + String(ev.photoCredit).replace(/^(photo|image)\s*:\s*/i, "") : "";
     $(".go").textContent = G.ami ? "Voir la sortie" : "J’y vais"; $(".alt").textContent = G.ami ? "Je viens !" : G.ids.length < MAX ? "Une autre" : "Mes surprises"; $(".lien").hidden = !!G.ami;
     $("#carte").scrollTop = 0; $("#conf").innerHTML = "";
