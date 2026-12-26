@@ -23,3 +23,8 @@ test("sans partage du téléphone : le texte copié contient toujours le lien", 
   const m = monde(soiree, false); await m.ctx.shareCurrentEvent();
   assert.ok(m.copie[0].includes("https://whazup.fr/sorties/e/sg-1?v=lyon"));
 });
+test("page de partage : icône carrée pour la fenêtre de l'iPhone, avant la redirection", () => {
+  const src = fs.readFileSync("partage-pages.js", "utf8");
+  assert.match(src, /ICONES = .*apple-touch-icon.*logo-192\.png/); assert.match(src, /<\/title>\\n" \+ ICONES \+/); assert.ok(fs.existsSync("logo-192.png"));
+  assert.match(fs.readFileSync("city-pages.js", "utf8"), /apple-touch-icon.{0,20}logo-192\.png/);
+});

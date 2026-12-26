@@ -15,7 +15,7 @@ const PAS_UNE_SORTIE = new RegExp([
   "\\bpermanences? (d |de |du |sur |numerique|juridique|ecrivain|ecoute|mercredi|france)", "^permanences?$", "\\baide aux devoirs\\b", "\\bsoutien scolaire\\b", "\\becrivains? publics?$",
   "\\bassemblee generale\\b", "\\bconseil municipal\\b", "\\breunion publique\\b", "\\bprofil de competences\\b", "\\bimage pro\\b", "\\bdepistage\\b",
   "\\bappel a (candidatures?|projets?|benevoles?)\\b", "^conference en ligne\\b", "\\bwebinaires?\\b", "\\ben visio(conference)?\\b", "\\bexposition virtuelle\\b",
-  "\\bouverture des inscriptions\\b", "^inscriptions? au\\b", "^tests? (fma|expo|exposition|event|evenement)", "\\bservices en ligne\\b", "\\bdemarches en ligne\\b", "\\bannonce en ligne\\b", "\\badministratif en ligne\\b", "\\binterruption du service\\b",
+  "\\bouverture des inscriptions\\b", "^inscriptions? au\\b", "^tests? (fma|vit|expo|exposition|event|evenement)", "\\bservices en ligne\\b", "\\bdemarches en ligne\\b", "\\bannonce en ligne\\b", "\\badministratif en ligne\\b", "\\binterruption du service\\b",
   // relevé du 26/12/2026 : ce que l'organisateur réserve aux classes, ou qui relève d'une démarche
   "\\b(visites?|ateliers?|seances?|representations?) scolaires?\\b", "\\bpour les scolaires\\b", "\\bcollectes? de sang\\b", "\\bmercredi du maire\\b", "^permanan?ces? (litiges|acces|le 4 infos|mutuale|secours)", "\\bpermanence mediatheque\\b", "^permanance ",
   "^accueil (ecoute|informations)\\b", "\\baide (numerique|informatique)\\b", "^groupes? de soutien\\b", "^reunions? (generale|preparatoire|de lancement|futurs peres)\\b", "\\bbudget participatif\\b", "^inscriptions? pour (le|la|un) voyage\\b", "^visio ",
