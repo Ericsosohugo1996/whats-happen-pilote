@@ -38,9 +38,10 @@
   function cityOk(k) { try { return !!(CITIES && CITIES[k]); } catch (e) { return false; } }
 
   function applyCity(key) {
+    // ville déjà en place (data-loader.js) : le moment choisi entre-temps, « Ce soir », est gardé. Avant, il était effacé une fois sur deux et la liste changeait sous les yeux.
+    if (state.city !== key) state.selectedPeriod = null;
     state.city = key;
     state.userPos = null;
-    state.selectedPeriod = null;
     state.selectedCategories = new Set();
     state.selectedArrondissement = null;
     state.radiusKm = 20;

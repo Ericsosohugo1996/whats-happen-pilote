@@ -571,6 +571,7 @@
   var opened = false;
   function openOnTonight() {
     var s = S(); if (opened || !s || noCity() || !ready()) return;
+    if (window.__wzCityPending && window.__wzCityPending()) return;   // visiteur qui revient : fast-open.js remet sa ville et efface le moment choisi ; avant, « Ce soir » sautait une fois sur deux
     if (s.selectedPeriod || query() || (s.selectedCategories && s.selectedCategories.size)) { opened = true; return; }
     var k = chipN("wz-tonight") >= 6 ? "wz-tonight" : window.__wzDataLoading ? "" : ["today", "tomorrow", "wz-weekend"].filter(function (x) { return chipN(x) >= 6; })[0] ||   // soir calme : le moment le mieux rempli
       ["wz-tonight", "wz-weekend"].filter(function (x) { return chipN(x) >= 3; })[0] || "-";
