@@ -8,9 +8,9 @@
 
   var VIEWS = ["detail", "publish", "confirm", "favorites", "photos"];
   var MODALS = ["itinerary-modal", "account-modal", "moderation-modal", "newsletter-modal", "landmark-modal", "photo-lightbox"];
-  var OVERLAYS = ["souvenirs-screen", "passport-screen", "friends-screen", "recap-overlay", "souvenirs-map-overlay", "explore-overlay", "explore-city-picker-overlay", "newfinds-overlay", "quest-overlay", "landing-mode-overlay", "layover-overlay"];
+  var OVERLAYS = ["souvenirs-screen", "passport-screen", "friends-screen", "souvenir-dossier", "recap-overlay", "souvenirs-map-overlay", "explore-overlay", "explore-city-picker-overlay", "newfinds-overlay", "quest-overlay", "landing-mode-overlay", "layover-overlay"];
   // pages plein écran fermées par leur propre bouton (« ← Retour » ou « ✕ ») : bars, Noël, Nouvel An, Halloween, photo souvenir. Le retour quittait le site.
-  var PANNEAUX = ["wz-bars", "wz-nl-ov", "wz-ny-ov", "wz-hw-ov", "souvenir-modal"];
+  var PANNEAUX = ["wz-bars", "wz-nl-ov", "wz-ny-ov", "wz-hw-ov", "souvenir-modal", "souvenir-detail-modal", "souvenir-nom"];
   var open = [];          // clés des couches ouvertes, dans l'ordre d'ouverture
   var bad = {};           // couches qu'on n'arrive pas à fermer : on ne les suit pas
   var pushed = 0;         // étapes ajoutées à l'historique
