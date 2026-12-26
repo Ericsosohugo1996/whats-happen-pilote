@@ -12,5 +12,5 @@ assert.strictEqual(S[1].title, "Marché B · jour à vérifier", "l'ancien calcu
 assert.strictEqual(S[2].title, "Marché C · jour à vérifier", "la source et le texte se contredisent");
 assert.strictEqual(S[3].title, "Marché de Noël"); assert.strictEqual(S[4].title, "Concert");
 vm.runInContext("allEvents()", w); assert.strictEqual(S[1].title, "Marché B · jour à vérifier", "mention écrite une seule fois");
-const html = lire("index.html"); assert.ok(html.indexOf("min/recurrence.js") < html.indexOf("min/jours-marche.js") && html.indexOf("min/jours-marche.js") < html.indexOf("min/market-days.js"), "ordre de chargement");
+const ordre = Object.values(require("../lots.js")).flat(), rang = (f) => ordre.indexOf(f); assert.ok(rang("recurrence.js") >= 0 && rang("recurrence.js") < rang("jours-marche.js") && rang("jours-marche.js") < rang("market-days.js"), "ordre de chargement");
 console.log("marches-appli : tout est bon");
