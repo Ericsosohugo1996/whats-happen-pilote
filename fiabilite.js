@@ -105,4 +105,12 @@ function fiabiliser(items, o) {
   for (const e of items) if (/^(Spectacles|Musique|Soirée)$/.test(e.category) && COURS.test(T.get(e)) && !FETE.test(T.get(e))) { e.category = ENFANTS.test(T.get(e)) ? "Famille" : "Divers"; e.scene = "festif"; n.cours++; }
   return { items, n };
 }
-module.exports = { fiabiliser };
+// sortie annulée : le titre le dit (« Visite - Annulée », « Cancelada »), ou la toute première phrase de la description (« La conférence est annulée. »).
+// Une première phrase avec un chiffre (« Le café du 19 décembre est annulé »), un « peut être », un « sauf »… parle d'autre chose : la sortie reste.
+const ANNULEE = /\b(annulee?s?|annulation|cancelad[ao]s?|cancell?ed)\b/, AUTRE_CAS = /\d|\b(peut|peuvent|pourra|pourrait|si|sauf|cas|pas|non|sans|jamais|reservations?|frais|billets?|assurance|conditions?|gratuite?)\b/;
+function estAnnulee(ev, fq) {
+  if (ANNULEE.test(fq(ev.title))) return true;
+  const phrase = fq(String(ev.description || "").trim().split(/[.!?\n]/)[0]);
+  return phrase.length <= 100 && ANNULEE.test(phrase) && !AUTRE_CAS.test(phrase);
+}
+module.exports = { fiabiliser, estAnnulee };

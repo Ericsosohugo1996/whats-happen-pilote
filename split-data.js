@@ -373,9 +373,10 @@ for (const { kind, file } of SOURCES) {
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
     // 1) annulés (titre, sans tenir compte des majuscules ni des accents) : « annulé », « annulée », « annulés », « annulation ».
     //    Les « reporté » restent affichés (souvent l'événement a bien lieu à sa nouvelle date) ; « complet » : seulement compté.
-    const CANCEL = /\b(annule|annulee|annules|annulation)\b/;
+    //    Aussi quand la première phrase de la description le dit : « La conférence est annulée. » (voir estAnnulee, fiabilite.js).
+    const { estAnnulee } = require("./fiabilite.js");
     const nCancel = items.length;
-    items = items.filter((ev) => !CANCEL.test(fq(ev.title)));
+    items = items.filter((ev) => !estAnnulee(ev, fq));
     const cancelled = nCancel - items.length;
     const complet = items.filter((ev) => /\bcomplets?\b/.test(fq(ev.title))).length;
     // 4) dates à plus de 18 mois d'aujourd'hui (date de Paris) : erreurs de saisie (ex. 2062)
