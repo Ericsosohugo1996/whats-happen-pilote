@@ -9,6 +9,12 @@
 <meta property="og:description" content="Jeudi 31 décembre · 17 h · 2 Rue Waldeck Rousseau, Lyon">
 <meta property="og:image" content="https://whazup.fr/photos-local/77e4253a.webp">
 <meta name="twitter:card" content="summary_large_image">
-</head><body style="font:18px/1.5 system-ui,sans-serif;padding:32px;color:#0B0D24"><p>Essai du partage : Nouvel An 2026-2027</p>
-<button id="b" style="font:600 18px system-ui;padding:16px 28px;border:0;border-radius:14px;background:#FF6B57;color:#fff">Partager</button>
-<script>document.getElementById("b").onclick=function(){navigator.share({title:"Nouvel An 2026-2027",text:"Nouvel An 2026-2027\njeudi 31 décembre · 17:00\n2 Rue Waldeck Rousseau, 69006 Lyon",url:location.origin+"/apercu/partage/?i=1"}).catch(function(){})}</script></body></html>
+</head><body style="font:18px/1.5 system-ui,sans-serif;padding:32px;color:#0B0D24"><p>Essai du partage dans WhatsApp</p>
+<style>button{display:block;width:100%;margin:0 0 14px;font:600 18px system-ui;padding:16px;border:0;border-radius:14px;background:#0B0D24;color:#fff}</style>
+<button data-k="1">Partage 1</button><button data-k="2">Partage 2</button>
+<script>
+// 1 : tout dans un seul texte (avant le 26/12). 2 : texte et lien à part (depuis le 26/12).
+var T="Nouvel An 2026-2027\njeudi 31 décembre · 17:00\n2 Rue Waldeck Rousseau, 69006 Lyon",U="https://whazup.fr/sorties/e/sg-629323?v=lyon&essai=";
+document.addEventListener("click",function(e){var k=e.target.getAttribute("data-k");if(!k)return;
+navigator.share(k==="1"?{title:"Nouvel An 2026-2027",text:"Partage 1\n"+T+"\n\nVoir la sortie sur Whazup : "+U+1}:{title:"Nouvel An 2026-2027",text:"Partage 2\n"+T,url:U+2}).catch(function(){})});
+</script></body></html>
