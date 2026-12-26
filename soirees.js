@@ -441,6 +441,8 @@
       return end ? Object.keys(CITIES).filter(function (k) { return norm(CITIES[k].name) === end; })[0] || null : null;
     } catch (e) { return null; }
   }
+  // Commune hors des villes du site : seulement si un code postal la précède (« 78950 Gambais »).
+  function communeOf(place) { var m = /\b\d{5}\s+([^,\d]{2,60})$/.exec(String(place || "").trim()); return m ? m[1].trim() : ""; }
   // Date du souvenir : celle de l'événement, même si la photo est ajoutée à l'album quelques jours après.
   function keepDate(s, p) {
     var t = new Date(s.date + "T" + (/^\d{2}:\d{2}$/.test(s.time || "") ? s.time : "12:00") + ":00").getTime();
@@ -450,7 +452,7 @@
     var save = T().save || window.__saveSouvenir;
     var resp = await fetch(p.photoUrl);
     if (!resp.ok) throw new Error("photo http " + resp.status);
-    var ok = await save({ file: await resp.blob(), placeName: s.name, city: cityOf(s.place), category: "Soirée", createdAt: keepDate(s, p), skipWeather: true, importKey: keepKey(s.id, p._id), sharedFrom: p.ownerUid === uid ? "" : (p.ownerName || "un participant") });
+    var ok = await save({ file: await resp.blob(), placeName: s.name, city: cityOf(s.place), ville: cityOf(s.place) ? "" : communeOf(s.place), category: "Soirée", createdAt: keepDate(s, p), skipWeather: true, importKey: keepKey(s.id, p._id), sharedFrom: p.ownerUid === uid ? "" : (p.ownerName || "un participant") });
     if (!ok) throw new Error("souvenir non enregistré");
   }
 
