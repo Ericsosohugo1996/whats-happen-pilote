@@ -320,3 +320,18 @@ html body.nv:has(#view-discover:not(.hidden)) > #unified-explore-btn{display:non
 .nv-rien{margin:4px 0 14px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:12px}.nv-rien[hidden]{display:none}.nv-rien b{font-size:16px;line-height:1.35;flex:1 1 200px}.nv-rien button{min-height:46px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(95deg,#FF6B57,#FF8A5B);color:#0B0D24;font-family:inherit;font-weight:700;font-size:15.5px;line-height:1.2;cursor:pointer}body.nv-vide #empty-state{display:none!important}
 body.nv #detail-price .nv-prix-ou{color:inherit;white-space:nowrap;font-weight:700;text-decoration:underline;text-underline-offset:2px;position:relative}
 body.nv #detail-price .nv-prix-ou::after{content:"";position:absolute;inset:-14px -8px}   /* zone à toucher d'au moins 40 px */
+
+/* ---------- bas de l'accueil plus court sur téléphone (déc. 2026) : invitations resserrées, rien de retiré du haut. Pour annuler : supprimer ce bloc ---------- */
+@media (max-width:700px){
+  html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover > #wz-carnet-promo.wz-cp-pitch{margin-top:34px!important;padding:20px 18px!important}
+  html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover #wz-carnet-promo.wz-cp-pitch .wz-cp-steps{display:none!important}
+  html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover #wz-carnet-promo.wz-cp-pitch h2{font-size:23px!important;line-height:1.15!important}
+  html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover #wz-carnet-promo.wz-cp-pitch p{margin:8px 0 16px!important;font-size:15.5px!important}
+  body.nv:not(.wz-nocity) :is(#nv-season,#nv-town,#nv-villes){padding-top:34px}
+  body.nv:not(.wz-nocity) #nv-villes .nv-cities{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none}
+  body.nv:not(.wz-nocity) #nv-villes .nv-cities a:first-child{grid-column:span 2}
+  html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover > #nv-news{margin-top:34px!important;padding:22px 18px;gap:16px}
+  html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover > #nv-news h2{font-size:23px!important;line-height:1.15!important}
+  body.nv:not(.wz-nocity) #nv-news p{margin-top:8px;font-size:15.5px}
+  body.nv:not(.wz-nocity) #nv-foot{margin-top:34px!important}
+}
