@@ -62,8 +62,6 @@ html body.wz-v2.nv.nv #view-discover #nv-hero h1{margin:22px auto 0;max-width:92
 html body.wz-v2.nv.nv #view-discover .nv-field input{flex:1;min-width:0;height:100%;border:0!important;background:none!important;box-shadow:none!important;outline:0!important;font:400 18px var(--txt);color:var(--ink)!important;padding:0;margin:0}
 .nv-field input::placeholder{color:var(--muted);opacity:1}
 .nv-field kbd{font:500 12px var(--txt);padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg2)}
-/* tablette ou téléphone : pas de clavier, « Ctrl K » n’y sert à rien */
-@media (hover:none) and (pointer:coarse){.nv-field kbd{display:none}}
 .nv-seg{display:inline-flex;gap:4px;margin:18px auto 0;padding:4px;border-radius:15px;background:var(--bg2);border:1px solid var(--line)}
 #view-discover .nv-chips button,#view-discover .nv-mine{color:var(--ink)}#view-discover .nv-seg button{height:42px;padding:0 14px;border:0;border-radius:11px;background:none;font-size:15px;font-weight:500;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 .nv-seg em{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums}
@@ -337,4 +335,27 @@ body.nv #detail-price .nv-prix-ou::after{content:"";position:absolute;inset:-14p
   html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover > #nv-news h2{font-size:23px!important;line-height:1.15!important}
   body.nv:not(.wz-nocity) #nv-news p{margin-top:8px;font-size:15.5px}
   body.nv:not(.wz-nocity) #nv-foot{margin-top:34px!important}
+}
+
+/* Accueil plus court (téléphone) : les deux premières sorties restent de grandes affiches, les suivantes tiennent en une ligne avec leur photo.
+   La bande d'images répétait les sorties de la liste : elle ne s'affiche plus sur téléphone.
+   Pour annuler : retirer ce bloc. */
+@media (max-width:700px){
+body.nv:not(#_#_#_#_#_) #nv-marq{display:none!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff{contain-intrinsic-size:auto 118px!important;height:auto!important;min-height:116px!important;justify-content:center!important;border-radius:20px!important;background:var(--card)!important;box-shadow:0 1px 2px rgba(11,13,36,.06),0 6px 18px rgba(11,13,36,.07)!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .thumb-wrap{inset:10px auto 10px 10px!important;width:92px!important;height:calc(100% - 20px)!important;border-radius:14px!important;overflow:hidden!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .thumb::after,body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .cat{display:none!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff.nv-full .thumb>img{height:100%!important;object-fit:cover!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .info{padding:34px 14px 12px 116px!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .title{color:var(--ink)!important;font-size:17px!important;line-height:1.2!important;letter-spacing:-.015em!important;-webkit-line-clamp:2!important;text-shadow:none!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff :is(.nv-l,.nv-m){color:var(--muted)!important;text-shadow:none!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-k,body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .info>div[style]:not(.cat){color:var(--muted)!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-top{left:116px;right:58px;top:10px;height:20px;gap:8px}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-top>*{height:20px!important;border:0!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--coralk)!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-top>.dist{color:var(--muted)!important;overflow:hidden;text-overflow:ellipsis}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-top>.dist.free{color:#0A7A49!important}
+:root[data-nv=dark] body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-top>.dist.free{color:#7FE0AE!important}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-heart{right:4px;top:2px;background:none;color:var(--ink);box-shadow:none}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-des>svg:first-child{width:52px!important;height:52px!important;left:50%;top:50%;margin:-26px 0 0 -26px;opacity:.95;transform:none}
+body.nv:not(#_#_#_#_#_) #event-list .nv-aff~.nv-aff~.nv-aff .nv-des>.nv-bon{display:none!important}
 }
