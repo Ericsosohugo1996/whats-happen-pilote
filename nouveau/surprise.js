@@ -3,6 +3,7 @@
 // Le choix des sorties reste celui de idea.js (window.__wzSurpriseApi) ; ici, seulement l'écran. Rien à proposer : l'ancien écran s'ouvre.
 // Sur le téléphone du visiteur : « wz-surprise-jour » garde les enveloppes ouvertes aujourd'hui (rien n'est envoyé).
 // « Maintenant » (d'office) : faisable tout de suite, tout près ; la position n'est demandée qu'ici, elle reste sur le téléphone et n'est pas gardée. « Plus tard » : la suite, jusqu'au week-end.
+// « wz-surprise-suivi » : les surprises choisies avec « J'y vais », pour proposer le lendemain de les garder dans le carnet (14 jours, 5 au plus, rien n'est envoyé).
 // POUR ANNULER : retirer la ligne <script src="nouveau/surprise.js"> dans index.html, l'ancien écran revient.
 (function () {
   "use strict";
@@ -144,6 +145,39 @@
   // une ligne pour le jour, l'heure et la distance, une autre pour le lieu
   function quand(ev) { return [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v")].filter(Boolean).join(" · "); }
 
+  // ---------- la suite : une surprise choisie, puis passée, peut rejoindre le carnet ----------
+  var SUIVI = "wz-surprise-suivi";
+  function suivi() { try { var l = JSON.parse(localStorage.getItem(SUIVI) || "[]"), min = D(-14); return Array.isArray(l) ? l.filter(function (s) { return s && s.id && s.titre && s.date >= min; }) : []; } catch (e) { return []; } }
+  function ecrire(l) { try { if (l.length) localStorage.setItem(SUIVI, JSON.stringify(l.slice(-5))); else localStorage.removeItem(SUIVI); } catch (e) {} }
+  function choisie(x) {
+    var ev = x.ev; if (!ev.date) return;
+    ecrire(suivi().filter(function (s) { return s.id !== ev.id; }).concat([{ id: ev.id, titre: String(ev.title || ""), date: ev.date, heure: ev.time || "", lieu: ev.place || "", lat: ev.lat || null, lng: ev.lng || null, genre: ev.category || "", photo: /^https?:/.test(x.src || "") ? x.src : "" }]));
+  }
+  function retirer(id) { ecrire(suivi().filter(function (s) { return s.id !== id; })); }
+  // passée : à partir du lendemain matin (5 h : une soirée finit tard) ; la plus récente d'abord
+  function passees() { var hier = D(new Date().getHours() < 5 ? -2 : -1); return suivi().filter(function (s) { return s.date <= hier; }).reverse(); }
+  // la commune écrite dans l'adresse, si ce n'est pas la ville du site la plus proche (Muret n'est pas Toulouse)
+  function communeDe(s) {
+    var v = lieu(s.lieu).split(",").pop().replace(/\d+\s*(er|e|ème)?\s*arrondissement/i, "").trim(), near = null, best = 1e9;
+    if (String(s.lieu || "").indexOf(",") === -1 || !v || v.length > 45 || /\d/.test(v) || !s.lat) return "";
+    Object.keys(CITIES).forEach(function (k) { var c = CITIES[k], d = haversineKm(s.lat, s.lng, c.lat, c.lng); if (d < best) { best = d; near = c; } });
+    function n(t) { return t.toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); }
+    return best < 4 || n(v).indexOf(n(near.name)) !== -1 || n(near.name).indexOf(n(v)) !== -1 ? "" : v;
+  }
+  function jourPasse(s) { return s.date === D(0) ? "aujourd’hui" : s.date === D(-1) ? "hier" : new Date(s.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); }
+  // la fenêtre habituelle « Ajouter un souvenir » (souvenirs.js), déjà remplie ; la photo reste facultative
+  function garder(id) {
+    var s = suivi().filter(function (y) { return y.id === id; })[0]; if (!s || !window.__openAddSouvenirModal) return false;
+    var m = mins(s.heure), d = new Date(s.date + "T00:00:00"); d.setMinutes(m == null ? 720 : m);
+    window.__openAddSouvenirModal({
+      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), deuxPhotos: true,
+      category: /Musique|Soirée|Festival/.test(s.genre) ? "Soirée" : /Expo|Spectacles|Théâtre/.test(s.genre) ? "Culture" : "Autre",
+      onSaved: function () { retirer(s.id); }
+    });
+    return true;
+  }
+  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, jour: jourPasse };   // pour le carnet (souvenirs.js)
+
   // ---------- écran ----------
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}' +
     '#fond{outline:0;position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;background:#05071A;color:#fff;font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}' +
@@ -178,6 +212,7 @@
     '#conf i{position:absolute;z-index:3;left:50%;top:38%;border-radius:2px;pointer-events:none}' +
     '#page{position:absolute;inset:0;background:#FFF6EA;color:#0B0D24;padding:max(72px,9cqh) 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;overflow-y:auto;animation:monte .25s both}#page .t{display:grid;gap:8px}#page .t p{color:#5B5048}' +
     '#page .l{display:grid;gap:12px;margin-bottom:auto}#page .l button{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px;width:100%;background:#fff;border-radius:22px;padding:12px;text-align:left;font-weight:400;box-shadow:0 14px 26px -18px rgba(70,40,10,.55)}#page .l button.nu{grid-template-columns:1fr;padding:16px}#page .l img{width:76px;height:86px;border-radius:14px;object-fit:cover;display:block}' +
+    '#page .hier{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 26px -18px rgba(70,40,10,.55)}#page .hier img{width:100%;height:min(34cqh,260px);border-radius:0}#page .hier span{display:block;padding:14px 16px 16px}' +
     '#page b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 18px/1.22 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}#page small{display:block;font-size:14px;line-height:1.4;color:#575C7C}#page .h{color:#C02F18;font-weight:700}#page .bas{display:grid;gap:6px}#page .note{font-size:13px;color:#6A5B4A;text-align:center}#page button:focus-visible{outline-color:#4B4CE0}' +
     '.clair #haut button{background:#fff;color:#0B0D24}' +
     '@media(max-height:680px){#env{width:30cqh}#jours:not([hidden])~#zone #env{width:23cqh}#ferme{padding-top:62px;padding-bottom:10px}#ferme h1{font-size:25px}#quand{margin-bottom:1.2cqh}#quand button,#jours button{height:40px}#indices li{padding:6px 11px;font-size:14px}}' +
@@ -323,7 +358,7 @@
     setTimeout(function () { if (me === run) box.innerHTML = ""; }, 2700);
   }
   // ---------- 3. « J'y vais » : la fiche complète (« Un programme » reste dans « Autres idées ») ----------
-  function go() { api().track("surprise_go"); detail(G.x.ev.id); }
+  function go() { api().track("surprise_go"); if (!G.ami) choisie(G.x); detail(G.x.ev.id); }
   function row(ev, h, sub, src) { return '<button type="button" class="' + (src ? "" : "nu") + '" data-a="fiche" data-id="' + esc(ev.id) + '">' + (src ? '<img src="' + esc(src) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(h) + "</small><b>" + esc(ev.title) + "</b><small>" + esc(sub) + "</small></span></button>"; }
   function page(t, p, list, bas) { $("#page").innerHTML = '<div class="t"><h1>' + t + "</h1><p>" + p + '</p></div><div class="l">' + list + '</div><div class="bas">' + bas + "</div>"; $("#page").scrollTop = 0; }
   // ---------- 4. toutes les enveloppes sont ouvertes ----------
@@ -331,6 +366,15 @@
     run++; only("page");
     var l = G.ids.map(function (id) { var ev = G.seen[id] ? G.seen[id].ev : api().find(id); return ev && ev.date >= D(0) ? row(ev, when(ev), lieu(ev.place), G.seen[id] ? G.seen[id].src : api().vraie(ev) ? ev.photo : "").replace('data-a="fiche"', 'data-a="revoir"') : ""; }).join("");
     page("Tes surprises du jour", "Les prochaines enveloppes arrivent demain.", l, '<button type="button" class="go" data-a="liste">Voir toutes les sorties</button><button type="button" class="lien" data-a="menu">Autres idées</button>');
+  }
+  // une surprise d'un jour passé : une seule question, une seule fois ici (elle reste ensuite dans le carnet)
+  function question(s) {
+    ecrire(suivi().map(function (y) { if (y.id === s.id) y.vu = 1; return y; }));
+    run++; only("page"); $("#menu").hidden = true; G.passee = s.id;
+    page("Alors, cette surprise ?", "Tu l’avais choisie. Réponds si tu veux, ou passe.", '<div class="hier">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(jourPasse(s).replace(/^./, function (c) { return c.toUpperCase(); })) + "</small><b>" + esc(s.titre) + "</b><small>" + esc(lieu(s.lieu)) + "</small></span></div>",
+      '<button type="button" class="go" data-a="garder">J’y étais, je garde un souvenir</button><button type="button" class="lien" data-a="pasla">Je n’y étais pas</button><button type="button" class="lien" data-a="suite">Passer, montre-moi une surprise</button>');
+    var im = $(".hier img"); if (im) im.onerror = function () { im.remove(); };
+    aim(".go");
   }
   function menu() {
     run++; G.prev = $("#carte").hidden ? ($("#page").hidden ? "ferme" : "page") : "carte"; only("page"); var d = api().dinner();
@@ -355,6 +399,7 @@
       api().track("surprise_when", { when: a }); return a === "now" ? maintenant() : plusTard(false, JOURS[a] && a); }
     if (a === "go") return go();
     if (a === "autre") {
+      if (G.ami) choisie(G.x);
       if (G.ami) return send(eventShareUrl(G.x.ev), "Je viens ! " + G.x.ev.title);
       if (G.ids.length >= MAX) return done();
       api().track("surprise_next"); api().mark(G.x.ev, "skip"); return envelope();
@@ -362,6 +407,9 @@
     if (a === "envoi") { api().track("surprise_share"); return send("https://whazup.fr/sorties/e/surprise?ev=" + encodeURIComponent(G.x.ev.id) + (G.x.ev.city ? "&v=" + encodeURIComponent(G.x.ev.city) : ""), "Je t’emmène quelque part. Ouvre l’enveloppe :"); }
     if (a === "fiche") return detail(id);
     if (a === "coeur") return favori();
+    if (a === "garder") { var gid = G.passee; api().track("surprise_souvenir"); shut(true); return garder(gid); }
+    if (a === "pasla") { retirer(G.passee); return demarrer(); }
+    if (a === "suite") return demarrer();
     if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
     if (a === "menu") return menu();
     if (a === "retour") return back();
@@ -383,7 +431,9 @@
   window.__wzEnveloppe = function () {
     if (!api() || !document.body.attachShadow) return false;
     G = { ids: [], seen: {}, list: [], ratees: [], jours: [], next: null, mode: "now" };
-    build(); api().track("surprise_open", { when: "now" }); demarrer();
+    build(); api().track("surprise_open", { when: "now" });
+    var p = passees().filter(function (s) { return !s.vu; })[0];
+    if (p && window.__openAddSouvenirModal) question(p); else demarrer();
     return true;
   };
   // lien reçu d'un ami : ?ev=…&v=…&surprise=1 → l'enveloppe fermée au lieu de la fiche (une seule fois)
