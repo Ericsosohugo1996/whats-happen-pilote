@@ -3,7 +3,7 @@
 // - il vérifie le jeton de connexion Firebase (signature, projet, date) puis l'adresse de l'administrateur ; sinon il refuse ;
 // - il ne fait que LIRE et ne renvoie que des NOMBRES : aucune adresse e-mail, aucun identifiant de compte.
 // Il additionne aussi les signaux anonymes de retours.js (visiteurs nouveaux ou revenus). Ce sont les seules écritures, dans une base Cloudflare à part :
-// une ligne par semaine et par sorte de page, avec un total. Ni adresse IP, ni appareil, ni ligne par visiteur.
+// et les partages et clics vers les billetteries : une ligne par semaine et par sorte de page, avec un total. Ni adresse IP, ni appareil, ni ligne par visiteur.
 // Réglages dans Cloudflare (jamais dans ce fichier) : ADMIN_EMAIL, CF_COMPTE, CF_JETON (secret), FIREBASE_CLE (secret), CF_SITE (facultatif), RETOURS (base D1 ; sans elle, les retours ne sont pas comptés et le reste marche).
 const PROJET = "whazup-46bb4", HOTE = "whazup.fr";
 const ORIGINES = ["https://whazup.fr", "https://www.whazup.fr"];
@@ -105,6 +105,7 @@ const TABLE = "CREATE TABLE IF NOT EXISTS retours (s TEXT, p TEXT, e TEXT, n INT
 async function compter(req, env, now) {
   if (!env.RETOURS) return 503;
   let x; try { const t = await req.text(); x = t.length < 200 && JSON.parse(t); } catch (e) {}
+  if (x && x.g) return compterGeste(x, env, now);
   if (!x || !ARRIVEES.includes(x.p) || !SIGNAUX.includes(x.e) || !/^\d{4}-\d\d-\d\d$/.test(x.s)) return 400;
   // s = le lundi de la première visite : cette semaine ou la précédente pour un nouveau, six semaines au plus pour un retour
   const t = Date.parse(x.s + "T00:00:00Z"), age = (now - t) / JOUR;
@@ -113,6 +114,24 @@ async function compter(req, env, now) {
   try { await ajouter(); }
   catch (e) { try { await env.RETOURS.prepare(TABLE).run(); await ajouter(); } catch (f) { return 503; } }   // tout premier signal : la table n'existe pas encore
   return 204;
+}
+// les gestes : partages et clics vers une billetterie, un total par semaine et par sorte de page
+const GESTES = ["partage", "billet"], TABLE_G = "CREATE TABLE IF NOT EXISTS gestes (s TEXT, p TEXT, g TEXT, n INTEGER, PRIMARY KEY (s, p, g))";
+async function compterGeste(x, env, now) {
+  if (!ARRIVEES.includes(x.p) || !GESTES.includes(x.g) || !/^\d{4}-\d\d-\d\d$/.test(x.s)) return 400;
+  const t = Date.parse(x.s + "T00:00:00Z"), age = (now - t) / JOUR; if (new Date(t).getUTCDay() !== 1 || age < -1 || age > 9) return 400;
+  const ajouter = () => env.RETOURS.prepare("INSERT INTO gestes (s, p, g, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (s, p, g) DO UPDATE SET n = n + 1").bind(x.s, x.p, x.g).run();
+  try { await ajouter(); } catch (e) { try { await env.RETOURS.prepare(TABLE_G).run(); await ajouter(); } catch (f) { return 503; } }
+  return 204;
+}
+async function gestes(env, now) {
+  if (!env.RETOURS) return null;
+  await env.RETOURS.prepare(TABLE_G).run();
+  const l = (await env.RETOURS.prepare("SELECT s, p, g, n FROM gestes ORDER BY s DESC LIMIT 200").all()).results || [];
+  const j = Date.parse(jourParis(now) + "T00:00:00Z"), lundi = (k) => new Date(j - ((new Date(j).getUTCDay() + 6) % 7 + 7 * k) * JOUR).toISOString().slice(0, 10), S = [0, 1, 2, 3].map(lundi);
+  const de = (g) => { const m = l.filter((x) => x.g === g && S.includes(x.s)), t = (f) => m.filter(f).reduce((a, x) => a + x.n, 0);
+    return { cette: t((x) => x.s === S[0]), avant: t((x) => x.s === S[1]), pages: ARRIVEES.map((p) => [p, t((x) => x.p === p)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]) }; };
+  return { partage: de("partage"), billet: de("billet") };
 }
 // Seulement les semaines dont tous les visiteurs ont eu le temps de revenir (12 dernières). Nombres arrondis à la dizaine, pourcentages à l'unité.
 async function retours(env, now) {
@@ -142,8 +161,8 @@ export default {
     try { if (!(await estAdmin((req.headers.get("Authorization") || "").replace(/^Bearer /, ""), env, now))) return rep(403, { erreur: "Réservé à l'administrateur." }); }
     catch (e) { return rep(503, { erreur: "Vérification impossible pour le moment." }); }
     // l'un peut échouer sans empêcher l'autre ; le message d'erreur n'est vu que par l'administrateur
-    const [v, i, r] = await Promise.allSettled([visites(env, now), inscrits(env, now), retours(env, now)]);
+    const [v, i, r, g] = await Promise.allSettled([visites(env, now), inscrits(env, now), retours(env, now), gestes(env, now)]);
     const val = (x) => x.status === "fulfilled" ? x.value : { erreur: String((x.reason && x.reason.message) || x.reason) };
-    return rep(200, { le: now, visites: val(v), inscrits: val(i), retours: val(r) });
+    return rep(200, { le: now, visites: val(v), inscrits: val(i), retours: val(r), gestes: val(g) });
   }
 };
