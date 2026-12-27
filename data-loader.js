@@ -9,7 +9,7 @@
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if (!origFetch || typeof Response === "undefined") return;
   var BIG = { "/datatourisme-events.json": "events", "/datatourisme-places.json": "places", "/osm-bars.json": "bars" };
-  var STATE_KEY = { events: "dataTourismeEvents", places: "dataTourismePlaces", bars: "osmBars" };
+  var STATE_KEY = { events: "dataTourismeEvents", places: "dataTourismePlaces", bars: "osmBars", loin: "dataTourismeEvents" };
   var index = null, indexPromise = null, fallback = false, fallbackDone = false;
   var loaded = {}, inflight = {}, pending = 0;
   window.__wzDataLoading = true;
@@ -189,6 +189,33 @@
     return keys.filter(Boolean);
   }
 
+  // ---- sorties loin de nos villes (Royan, Montluçon, Chamonix… : tourisme-loin.js, data/events-loin/) ----
+  // Demandées seulement autour d'une commune ou de « autour de moi », si le visiteur est dans la zone du fichier ; et pour un lien
+  // partagé vers une sortie, dont la fiche peut être là. Jamais pour une ville : son affichage ne change pas.
+  // Pour tout annuler : remplacer le contenu par « return []; ».
+  var lienVille = "", lienId = ""; try { var qe = new URLSearchParams(location.search); lienId = qe.get("ev") || ""; lienVille = lienId ? qe.get("v") || "" : ""; } catch (e) {}
+  function loinKeys() {
+    try {
+      var L = (index && index.loin) || {}, p = state.userPos;
+      if (!p) return lienVille && L[lienVille] && state.city === lienVille ? [lienVille] : [];
+      var r = Math.min(state.radiusKm || 20, 50);
+      return Object.keys(L).filter(function (k) {   // L[k] = [nombre, lat mini, lng mini, lat maxi, lng maxi] : distance au bord de la zone
+        var z = L[k], la = Math.min(Math.max(p.lat, z[1]), z[3]), lo = Math.min(Math.max(p.lng, z[2]), z[4]);
+        return haversineKm(p.lat, p.lng, la, lo) <= r;
+      });
+    } catch (e) { return []; }
+  }
+  // elles appartiennent à leur commune : dans la liste d'une ville, on ne garde que celle du lien partagé
+  function duLien(e) { return !!lienId && (e.id === lienId || (Array.isArray(e.anciensIds) && e.anciensIds.indexOf(lienId) >= 0)); }
+  function oterLoin() {   // retour à une ville après une commune : elles sortent de la liste (relues sans attente si on y revient)
+    try {
+      if (state.userPos || !state.dataTourismeEvents.some(function (e) { return e.loin && !duLien(e); })) return;
+      state.dataTourismeEvents = state.dataTourismeEvents.filter(function (e) { return !e.loin || duLien(e); });
+      Object.keys(loaded).forEach(function (id) { if (id.indexOf("loin/") === 0) loaded[id] = "lien"; });
+    } catch (e) { console.error(e); }
+  }
+  var recu = {};   // fichiers complets déjà arrivés
+
   // ---- lien vers une sortie (?ev=…&v=…) : sa ville part tout de suite ----
   // Avant : ses sorties n'étaient demandées qu'une fois toute la page chargée. (Pas pour l'accueil : mesuré sur téléphone
   // lent, cela retardait son affichage.) Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
@@ -221,10 +248,16 @@
     pending++; setLoading();
     function addFull(soonItems) {
       // chargement complet en arrière-plan : il remplace le petit paquet, sans rien perdre
-      return prendre("/data/" + kind + "/" + key + ".json")
+      return prendre("/data/" + (kind === "loin" ? "events-loin" : kind) + "/" + key + ".json")
         .then(function (arr) {
-          if (kind === "events") (window.__wzComplet = window.__wzComplet || {})[key] = 1;   // toutes les sorties de la ville sont là (lu par share-event.js)
+          recu[id] = 1;
+          var toutLa = recu["events/" + key] && (key !== lienVille || !(index.loin && index.loin[key]) || recu["loin/" + key]);   // lien partagé : attendre aussi le fichier « loin »
+          if (toutLa) (window.__wzComplet = window.__wzComplet || {})[key] = 1;   // toutes les sorties de la ville sont là (lu par share-event.js)
           if (!Array.isArray(arr) || !arr.length) return;
+          if (kind === "loin") {
+            if (!state.userPos) arr = arr.filter(duLien);
+            state[sk] = state[sk].filter(function (e) { return !(e.loin && e.city === key); });
+          }
           if (soonItems && soonItems.length) {
             var set = new Set(soonItems);
             state[sk] = state[sk].filter(function (e) { return !set.has(e); });
@@ -264,7 +297,7 @@
           }
         });
     } else {
-      job = addFull(null).then(function () { loaded[id] = true; });
+      job = addFull(null).then(function () { loaded[id] = kind === "loin" && !state.userPos ? "lien" : true; });   // « lien » : lu, mais une seule sortie gardée
     }
     inflight[id] = job
       .catch(function (e) { console.error("Chargement de " + id + " impossible", e); })
@@ -288,6 +321,10 @@
           ["events", "places", "bars"].forEach(function (kind) { jobs.push(loadKey(kind, k)); });
         }
       });
+      loinKeys().forEach(function (k) {
+        var id = "loin/" + k; if (loaded[id] === "lien" && state.userPos) loaded[id] = false;
+        if (!loaded[id]) jobs.push(loadKey("loin", k));
+      });
       return Promise.all(jobs).then(function () { return jobs.length; });
     });
   }
@@ -310,6 +347,7 @@
     if (typeof renderDiscover === "function") {
       var origRender = renderDiscover;
       renderDiscover = function () {
+        oterLoin();
         var r = origRender.apply(this, arguments);
         try { ensureThenRender(); } catch (e) {}
         return r;
