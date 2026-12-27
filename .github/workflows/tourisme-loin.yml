@@ -10,17 +10,18 @@ permissions:
   pages: write
 
 concurrency:
-  group: split-data
+  group: tourisme-loin
   cancel-in-progress: false
 
 jobs:
-  tourisme:
+  # Lecture des sources (environ 20 minutes) : hors du groupe « split-data », pour ne pas bloquer les autres robots
+  lire:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main  # lot 2B : toujours la dernière version de main (évite les conflits sur data/)
+          ref: main
 
       - name: Récupérer les sorties officielles à plus de 30 km de nos villes
         env:
@@ -31,12 +32,39 @@ jobs:
         if: ${{ !cancelled() }}
         run: node agendas-ouverts.js
 
-      - name: Découper les données par ville
+      - name: Garder les deux fichiers pour l'étape suivante
         if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: sorties
+          path: |
+            tourisme-loin.json
+            agendas-ouverts.json
+          retention-days: 3
+
+  # Rangement et enregistrement (environ une minute), un seul robot à la fois
+  ranger:
+    needs: lire
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: split-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # lot 2B : toujours la dernière version de main (évite les conflits sur data/)
+
+      - name: Reprendre les deux fichiers
+        uses: actions/download-artifact@v4
+        with:
+          name: sorties
+
+      - name: Découper les données par ville
         run: node split-data.js
 
       - name: Enregistrer les fichiers
-        if: ${{ !cancelled() }}
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"

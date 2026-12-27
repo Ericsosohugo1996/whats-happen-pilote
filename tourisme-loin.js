@@ -12,6 +12,7 @@ const URL_FMA = "https://www.data.gouv.fr/api/1/datasets/r/2c6023f2-ffce-4c1a-97
 const MIN_KM = 30;       // en dessous, le robot Cloudflare s'en occupe (RAYON_LARGE_KM)
 const JOURS = 60;        // comme OpenAgenda
 const MAX_DEMANDES = 700;   // demandes à l'API officielle (1 000 par heure au plus, tous robots réunis)
+const MAX_MINUTES = 40;      // l'API met 2 à 3 secondes par page ; cette lecture se fait à part, sans bloquer les autres robots
 const MIN_LIGNES = 100000;   // le fichier normal en a plus de 150 000 : en dessous, il est incomplet
 const PART_MIN = 0.6;        // moins de 60 % de la veille : panne d'un fournisseur, on garde le fichier de la veille
 
@@ -110,23 +111,33 @@ function completer(e, o, R, auj) {
   if (!e.link && c.link) { e.link = c.link; if (c.ticket) e.ticket = true; }
 }
 
+// la fiche d'un objet de l'API : nos identifiants viennent de la fin de l'adresse « uri » (comme dans dt-photos.js), pas du champ « uuid »
+function ficheDe(o, par) {
+  for (const v of [o.uri, o.uuid, o.id, o["@id"]]) { const e = par.get(String(v || "").split("/").pop().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60)); if (e) return e; }
+  return null;
+}
+
 // lit toutes les sorties à venir de l'API (100 par page, environ 450 demandes sur les 1 000 permises par heure). Sans clé ou en cas de panne : rien ne change.
 async function parApi(fiches, R, auj, cle, aller = fetch, attendre = (ms) => new Promise((r) => setTimeout(r, ms))) {
   const n = { demandes: 0, completees: 0, echecs: 0 }, par = new Map(fiches.map((e) => [e.id.slice(3), e])); if (!cle) return n;
-  const debut = Date.now(), base = R.API_BASE + "?page_size=100&fields=uuid,id,label,takesPlaceAt,hasMainRepresentation,hasContact,offers&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + R.addDays(auj, -1);
-  for (let p = 1, total = 1; p <= total && n.demandes < MAX_DEMANDES && n.echecs < 6 && Date.now() - debut < 18 * 60000;) {
+  const debut = Date.now(), base = R.API_BASE + "?page_size=100&fields=uri,uuid,id,label,takesPlaceAt,hasMainRepresentation,hasContact,offers&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + R.addDays(auj, -1);
+  for (let p = 1, total = 1; p <= total && n.demandes < MAX_DEMANDES && n.echecs < 6 && Date.now() - debut < MAX_MINUTES * 60000;) {
     n.demandes++;
     let j = null; try { const r = await aller(base + (p > 1 ? "&page=" + p : ""), { headers: { "X-API-Key": cle, Accept: "application/json" } }); if (r.ok) j = await r.json(); else n.erreur = "HTTP " + r.status; } catch (e) { n.erreur = e.message; }
     if (!j) { n.echecs++; await attendre(5000); continue; }
-    total = (j.meta && j.meta.total_pages) || 1; p++;
+    total = (j.meta && j.meta.total_pages) || 1; n.pages = p + " sur " + total; p++;
     for (const o of j.objects || []) {
-      const e = o && (par.get(String(o.uuid || "")) || par.get(String(o.id || o["@id"] || "").split("/").pop()));
+      if (o && !n.exemple) n.exemple = { uri: o.uri, uuid: o.uuid, id: o.id };   // rien que des identifiants, pour le journal
+      const e = o && ficheDe(o, par);
       if (e) { completer(e, o, R, auj); n.completees++; }
     }
     await attendre(120);
   }
   return n;
 }
+
+// l'API répond (plus de 10 pages) mais rien ne correspond : les identifiants ont changé, il faut le savoir
+function muette(n) { return n.demandes - n.echecs > 10 && !n.completees; }
 
 // pourquoi ne pas publier ce résultat (chaîne vide : tout va bien)
 function refus(r, avant) {
@@ -146,9 +157,11 @@ async function main() {
   if (non) { console.error("Rien n'est changé :", non); process.exitCode = 1; return; }
   const R = reglesDuRobot(), avant = new Map(prec.map((e) => [e.id, e]));
   for (const e of r.fiches) reprendre(e, avant.get(e.id), R, auj);
-  console.log("API officielle :", JSON.stringify(await parApi(r.fiches, R, auj, process.env.DATATOURISME_API_KEY)));
+  const api = await parApi(r.fiches, R, auj, process.env.DATATOURISME_API_KEY), avec = (f) => r.fiches.filter(f).length;
+  console.log("API officielle :", JSON.stringify(api), "| avec une heure :", avec((e) => e.time), "| un prix :", avec((e) => e.price !== "Voir sur place"), "| une photo :", avec((e) => e.photo));
   fs.writeFileSync(OUT, "[" + r.fiches.map((e) => JSON.stringify(e)).join(",\n") + "]\n");
   console.log("lignes lues :", r.lignes, "| sorties à plus de", MIN_KM, "km de nos villes, dans les", JOURS, "jours :", r.fiches.length, "| communes :", new Set(r.fiches.map((e) => e.place.split(", ").pop())).size);
+  if (muette(api)) { console.error("::error::L'API officielle répond, mais aucune fiche n'est reconnue : voir « exemple » ci-dessus."); process.exitCode = 1; }   // les sorties sont écrites quand même ; le passage est marqué en échec
 }
-module.exports = { reglesDuRobot, lienDe, fiche, extraire, reprendre, completer, parApi, refus, MIN_KM, JOURS };
+module.exports = { reglesDuRobot, lienDe, fiche, extraire, reprendre, completer, parApi, muette, refus, MIN_KM, JOURS };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
