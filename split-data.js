@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { nameMatches } = require("./photo-match.js");
 const { pickFor } = require("./type-photos.js");
-const { tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
+const { retoucher, tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
 const PREMIER = require("./premier-paquet.js"); // Paris : les meilleures sorties, demandées en premier
 const COLONNES = require("./colonnes.js"); // petit paquet de Paris rangé en colonnes
@@ -518,7 +518,7 @@ for (const { kind, file } of SOURCES) {
   if (kind === "events" || kind === "places") {
     let n = 0;
     for (const ev of items) {
-      const t = tidyText(ev.title), pl = tidyPlace(ev.place);
+      const t = retoucher(tidyText(ev.title)), pl = tidyPlace(ev.place);
       if (t !== ev.title || pl !== ev.place) n++;
       ev.title = t; ev.place = pl;
     }
