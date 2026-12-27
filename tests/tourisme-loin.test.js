@@ -29,6 +29,11 @@ const f = (o, veille) => T.fiche(ligne(o), R, AUJ, veille || new Map());
     assert.strictEqual((await T.parApi([e], R, AUJ, "", () => { throw new Error("demande sans clé"); })).demandes, 0);
     const p = await T.parApi([e], R, AUJ, "cle", async () => ({ ok: false, status: 500 }), async () => {}); assert.strictEqual(p.echecs, 6); assert.strictEqual(e.time, "10:00");
     const neuf = f({ per: "2026-12-01<->2027-03-01" }); T.reprendre(neuf, e, R, AUJ); assert.strictEqual(neuf.time, "10:00"); assert.strictEqual(neuf.date, "2027-01-02"); assert.strictEqual(neuf.photo, e.photo); });
+  await t("API : la fiche est reconnue par la fin de l'adresse « uri » ; une API qui répond sans rien reconnaître est signalée", async () => {
+    const e = f({}), o = { uri: "https://data.datatourisme.fr/13/aaa-1", uuid: "autre", id: 42, takesPlaceAt: [{ startDate: "2027-01-03", endDate: "2027-01-03", startTime: "20:30" }] }; let url = "";
+    const n = await T.parApi([e], R, AUJ, "cle", async (u) => { url = u; return { ok: true, json: async () => ({ objects: [o], meta: { total_pages: 1 } }) }; }, async () => {});
+    assert.ok(/fields=uri,/.test(url)); assert.strictEqual(n.completees, 1); assert.strictEqual(e.time, "20:30"); assert.deepStrictEqual(n.exemple, { uri: o.uri, uuid: "autre", id: 42 });
+    assert.ok(T.muette({ demandes: 414, echecs: 0, completees: 0 })); assert.ok(!T.muette({ demandes: 414, echecs: 0, completees: 5 })); assert.ok(!T.muette({ demandes: 6, echecs: 6, completees: 0 })); assert.ok(!T.muette({ demandes: 0, echecs: 0, completees: 0 })); });
   await t("appli : jamais dans la liste d'une ville, sauf celle d'un lien partagé ; relues en revenant autour d'une commune", () => {
     const src = fs.readFileSync(path.join(__dirname, "../data-loader.js"), "utf8"), a = src.indexOf('  var lienVille = ""'), bloc = src.slice(a, src.indexOf("  var recu = {}", a));
     const jouer = (search, userPos) => { const c = { location: { search }, URLSearchParams, console, loaded: { "loin/x": true, "events/x": true }, state: { userPos, dataTourismeEvents: [{ id: "v" }, { id: "l", loin: 1 }, { id: "m", loin: 1 }] } }; vm.createContext(c);
