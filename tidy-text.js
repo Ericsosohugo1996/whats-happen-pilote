@@ -18,7 +18,7 @@ function fixWord(w, first) {
   if (!first && SMALL.has(lower)) return lower;
   return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
-const ordinal = (w) => w.replace(/^(\d+)(ÈME|EME|ÈRE|ERE|ER|NDE|ND)$/i, (m, n, f) => n + f.toLowerCase());   // « 2ÈME » -> « 2ème »
+const ordinal = (w) => w.replace(/^(\d+)(ÈMES?|EMES?|ÈRE|ERE|ER|NDE|ND)$/i, (m, n, f) => n + f.toLowerCase());   // « 2ÈME » -> « 2ème »
 // fautes laissées par une mise en majuscule automatique, chez nous ou chez l'organisateur : « CŒUr », « 2ÈME », « C'Est », « New Year'S », « Xixe siècle »
 const APRES = "Est|Es|Était|Étaient|Ai|As|Aime|Il|Ils|Elle|Elles|On|Un|Une|Y|En|Être|Avoir";
 const LET = "A-Za-zÀ-ÿŒœ";
@@ -26,7 +26,7 @@ function retoucher(s) {
   if (mostlyUpper(s)) return s;   // tout en majuscules : tidyText s'en charge
   return s
     .replace(new RegExp("[" + LET + "]*Œ[A-ZÀ-Þ][a-zà-ÿ]+", "g"), (w) => w.charAt(0) + w.slice(1).toLowerCase())
-    .replace(new RegExp("(?<![" + LET + "\\d])\\d+(?:ÈME|EME|ÈRE|ERE|ER|NDE|ND)(?![" + LET + "\\d])", "g"), ordinal)
+    .replace(new RegExp("(?<![" + LET + "\\d])\\d+(?:ÈMES?|EMES?|ÈRE|ERE|ER|NDE|ND)(?![" + LET + "\\d])", "g"), ordinal)
     .replace(new RegExp("(?<=[a-zà-ÿ]['’])S(?![" + LET + "'’.])", "g"), "s")
     .replace(new RegExp("(?<![" + LET + "])([CcNnJjSsMmTt]|[Qq]u|[Ll]orsqu|[Pp]uisqu)(['’])(" + APRES + ")(?![" + LET + "'’])", "g"), (m, a, b, c) => a + b + c.toLowerCase())
     .replace(/(?<![A-Za-zÀ-ÿ])([DdLl]['’])(Une?|Être|Avoir|En|Y|On)(?![A-Za-zÀ-ÿ'’])/g, (m, a, b) => a + b.toLowerCase())   // pas « l'Est » (le point cardinal) ni « d'Aime » (la ville)
