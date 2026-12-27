@@ -101,6 +101,12 @@ function dayLabel(iso, today) {
   if (iso === addDays(today, 1)) return "Demain · " + base;
   return base.charAt(0).toUpperCase() + base.slice(1);
 }
+// « du 26 au 27 décembre », « du 31 décembre au 3 janvier », « dimanche 27 décembre » (le dimanche, le week-end n'a plus qu'un jour)
+function duAu(a, b) {
+  const court = (x) => shortDate(x).replace(/^1 /, "1er ");
+  if (a === b) return ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"][new Date(a + "T12:00:00Z").getUTCDay()] + " " + court(a);
+  return "du " + (a.slice(0, 7) === b.slice(0, 7) ? court(a).split(" ")[0] : court(a)) + " au " + court(b);
+}
 function shortDate(iso) { const d = new Date(iso + "T12:00:00Z"); return d.getUTCDate() + " " + MONTHS_FR[d.getUTCMonth()]; }
 function weekendRange(today) {
   const dow = new Date(today + "T12:00:00Z").getUTCDay(); // 0 dim … 6 sam
@@ -614,9 +620,9 @@ async function main() {
       let h1, title, desc, intro2;
       if (T.weekend) {
         h1 = "Sorties à " + name + " ce week-end";
-        title = "Que faire à " + name + " ce week-end (" + shortDate(from) + " au " + shortDate(to) + ") | Whazup";
-        desc = n + " sorties à " + name + " ce week-end, du " + shortDate(from) + " au " + shortDate(to) + " : concerts, expos, spectacles, marchés, sorties gratuites.";
-        intro2 = n + " sorties à " + name + " du " + shortDate(from) + " au " + shortDate(to) + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+        title = "Que faire à " + name + " ce week-end, " + duAu(from, to) + " | Whazup";
+        desc = n + " sorties à " + name + " ce week-end, " + duAu(from, to) + " : concerts, expos, spectacles, marchés, sorties gratuites.";
+        intro2 = n + " sorties à " + name + " " + duAu(from, to) + (places.length ? ", notamment " + joinFr(places) : "") + ".";
       } else if (T.slug === "soirees") {
         h1 = "Soirées à " + name + " : clubs, DJ, bars";
         title = "Soirées à " + name + " ce soir et ce week-end : " + n + " soirées | Whazup";
@@ -626,7 +632,7 @@ async function main() {
         const yr = NOW_D.getFullYear(), isN = T.slug === "noel";
         const mk = isN ? sub.filter((e) => /march[ée]s? (de )?(no[eë]l|d.hiver)|village (de )?no[eë]l|chalets?/i.test(String(e.title || ""))).length : 0;
         const first = sub[0] && sub[0].date, lastD = sub[sub.length - 1] && sub[sub.length - 1].date;
-        const span = first && lastD ? "du " + shortDate(first) + " au " + shortDate(lastD) : "";
+        const span = first && lastD ? duAu(first, lastD) : "";
         if (isN) {
           h1 = (mk >= 5 ? "Marchés de Noël " : "Noël ") + yr + " à " + name + " : " + (mk >= 5 ? "marchés, concerts et animations" : "sorties et animations");
           title = (mk >= 5 ? "Marchés de Noël " : "Noël ") + yr + " à " + name + " : " + n + " sorties et animations | Whazup";
@@ -838,4 +844,4 @@ async function main() {
   require("./partage-pages.js").main(today).catch((e) => console.log("aperçus de partage : échec,", e.message));
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey, ideesWeekend, ideesSemaine, marchesApres, prixCourt };
+else module.exports = { offerOf, statusOf, FAMOUS_EXTRA, extraFamous, locate, findCommune, skipReason, titleKey, isPlainMarket, nameKey, ideesWeekend, ideesSemaine, marchesApres, prixCourt, duAu };
