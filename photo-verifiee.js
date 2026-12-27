@@ -135,7 +135,7 @@
     return comP[city];
   }
   function cleCommune(place) {
-    return R.fold(String(place || "").split(",").pop()).replace(/^.*\b\d{5}\b/, "").replace(/\bcedex\b.*$/, "").replace(/\d+(er|e|eme)? arr.*$/, "").replace(/œ/g, "oe")
+    return R.fold(String(place || "").replace(/,\s*France\s*$/i, "").split(",").pop()).replace(/^.*\b\d{5}\b/, "").replace(/\bcedex\b.*$/, "").replace(/\d+(er|e|eme)? arr.*$/, "").replace(/œ/g, "oe")
       .replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(le|la|les|l) /, "");
   }
   function setCommune(ev) {
@@ -152,6 +152,14 @@
     ev.photo = dessin(ev); ev.photoCredit = CREDIT_DESSIN;
     ev.photoGeneric = true; ev.photoNeutral = true; delete ev.photoAmbiance;
     delete ev.photoVenue; delete ev.photoArtist; delete ev.photoDt; delete ev.photoOrganizer;
+  }
+  // marché, brocante, festival, exposition… sans photo : la vraie photo de SA commune plutôt que la halle d'une autre ville (27/12/2026).
+  // Un concert, une soirée, un match ou un bar gardent l'image de leur ambiance. Dans la ville de la page elle-même aussi :
+  // sinon tous ses marchés montreraient la même photo.
+  function communeDabord(ev) {
+    if (/^(Musique|Soirée|Sport|Bar)$/.test(ev.category) || ev.isPlace || R.isBarOrResto(ev)) return false;
+    if (cleCommune(ev.place).replace(/ /g, "").replace(/^sainte?(?=.)/, "st") === String(ev.city || "").replace(/^sainte?(?=.)/, "st")) return false;
+    return setCommune(ev);
   }
   function setAmbiance(ev, u, credit) {
     var c = String(credit || "").replace(/^Illustration\s*·\s*/i, "");
@@ -183,6 +191,7 @@
       return;
     }
     // 3. bars, restaurants, marchés, brocantes, événements : photo d'ambiance permise, avec la mention
+    if ((!u || typeof u !== "string" || ev.photoGeneric || isStock(u)) && communeDabord(ev)) return;
     if (!u || typeof u !== "string") {
       var st = R.isBarOrResto(ev) ? stockFor("Bar") : AMB_CATS[ev.category] ? stockFor(ev.category) : "";
       if (st) setAmbiance(ev, st, ""); else if (!setCommune(ev)) setDessin(ev);
