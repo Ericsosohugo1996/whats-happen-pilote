@@ -38,7 +38,7 @@ const de = (nom) => (/^[aeiouyàâéèêëîïôœh]/i.test(nom) ? "d’" : "de 
 const sansGoogle = (html, plus) => html.replace("<meta name=\"theme-color\"", "<meta name=\"robots\" content=\"noindex,follow\">\n" + (plus || "") + "<meta name=\"theme-color\"");
 
 // pages légères et renvois ; rend le nombre de chaque
-function completer({ dossier, connus, ents, communes, cities, hubs, coords, propres, outils }) {
+function completer({ dossier, connus, ents, communes, cities, hubs, coords, lointaines, propres, outils }) {
   const { shell, esc, km, itemsHtml, nameKey, sortEv, today, SITE, DAYS } = outils;
   const faites = new Set(ents.map((E) => E.slug)), n = { legeres: 0, renvois: 0 };
   const existe = (rel) => fs.existsSync(path.join(dossier, rel, "index.html"));
@@ -52,7 +52,7 @@ function completer({ dossier, connus, ents, communes, cities, hubs, coords, prop
     const ici = ville ? hubs[dept] || [] : propres(name, dept), vus = new Set(ici.map((e) => e.id));
     // les environs : 20 km, ou 50 km si l'on n'y trouve rien
     let autour = [], rayon = 0;
-    if (!ville) for (rayon of RAYONS_KM) { autour = sortEv((hubs[proche] || []).filter((e) => !vus.has(e.id) && e.lat && e.lng && km(c[0], c[1], e.lat, e.lng) <= rayon)); if (autour.length || ici.length) break; }
+    if (!ville) for (rayon of RAYONS_KM) { autour = sortEv((hubs[proche] || []).concat(lointaines || []).filter((e) => !vus.has(e.id) && e.lat && e.lng && km(c[0], c[1], e.lat, e.lng) <= rayon)); if (autour.length || ici.length) break; }
     const cta = "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(proche) + "&amp;page=accueil\">Voir les sorties autour " + esc(de(name)) + " sur Whazup</a>\n";
     const lead = ici.length ? ici.length + " sortie" + (ici.length > 1 ? "s" : "") + " à " + name + " dans les " + DAYS + " prochains jours." : "Aucune sortie annoncée à " + name + " dans les " + DAYS + " prochains jours, à notre connaissance.";
     const body = "<p class=\"crumb\"><a href=\"/sorties/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Sorties à " + esc(name) + " et autour</h1>\n<p class=\"lead\">" + esc(lead) + " Mise à jour chaque jour.</p>\n" + cta +

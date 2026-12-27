@@ -454,6 +454,18 @@ async function main() {
     for (const e of ev) { const id = e.id || (e.title + "|" + e.date + "|" + e.place); if (!all.has(id)) all.set(id, { e, src: key }); }
   }
 
+  // 1 bis. sorties loin de nos villes (Royan, Montluçon, Chamonix… : data/events-loin/, voir tourisme-loin.js) : elles servent SEULEMENT aux pages de communes.
+  // Une activité annoncée toute l'année sans jour précis (dentelle, bistrot mémoire) n'est pas comptée ; un marché, si.
+  // Pour annuler : remplacer « lointaines » par [] dans la boucle des communes.
+  const lointaines = [];
+  for (const key of Object.keys(cities)) {
+    let l = []; try { l = JSON.parse(fs.readFileSync(path.join("data", "events-loin", key + ".json"), "utf8")); } catch (e) { continue; }
+    if (!Array.isArray(l)) continue;
+    const duree = (e) => (Date.parse(e.dateFin || e.dateEnd || e.date) - Date.parse(e.dateDebut || e.date)) / 864e5;
+    for (const e of MARCHES.corriger(l.filter((e) => e && e.title && !/openagenda\.com\/randodate\//i.test(e.link || "")), today))
+      if (e.date >= today && e.date <= last && e.id && !all.has(e.id) && (e.category === "Marché" || !(duree(e) >= 300))) lointaines.push({ e, src: key });
+  }
+
   // 2. communes (hors villes déjà couvertes) : adresse de l'événement validée par la liste officielle des communes
   const hubNames = new Set(Object.values(cities).map(nameKey));
   let communes = {};
@@ -461,7 +473,7 @@ async function main() {
   const byName = new Map();
   for (const c of communes) { const k = nameKey(c[0]); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(c); }
   const com = new Map();
-  for (const { e, src } of all.values()) {
+  for (const { e, src } of [...all.values(), ...lointaines]) {
     const segs = String(e.place || "").split(",").map((s) => s.trim()).filter(Boolean);
     let hit = null;
     for (const s of segs.slice().reverse().slice(0, 2)) {
@@ -492,7 +504,7 @@ async function main() {
     if (o.ev.length < STABLES.minimum(connus.villes, slugify(o.name), o.dept, MIN_COMMUNE)) continue;
     const key = Object.entries(o.src).sort((a, b) => b[1] - a[1])[0][0];
     const slug = take(o.name, o.dept); if (!slug) continue;
-    ents.push({ kind: "commune", slug, name: o.name, dept: o.dept, key, ev: sortEv(o.ev) });
+    ents.push({ kind: "commune", slug, name: o.name, dept: o.dept, key, loin: o.ev.filter((e) => e.loin).length * 2 > o.ev.length, ev: sortEv(o.ev) });
   }
 
   // pages « Nouvel An » : toutes les villes ayant au moins 1 soirée le 31 (même calcul que le bandeau), même sans page principale
@@ -562,7 +574,7 @@ async function main() {
   let nMain = 0, nTheme = 0;
   for (const E of ents) {
     const { name, slug, key, ev } = E;
-    const cta = "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil";
+    const cta = E.loin ? "/" : "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil", ici = E.loin ? "Voir ce qui se passe autour de moi sur Whazup" : "Voir les sorties à " + name + " sur Whazup";   // commune lointaine : l'appli ouvrirait une ville à 60 km
     const com = E.kind === "ville" ? null : (byName.get(nameKey(name)) || []).find((c) => c[1] === E.dept);
     const photo = E.photo = com ? PHOTOS.commune(key, nameKey(name), com[2], com[3]) : E.kind === "ville" ? PHOTOS.ville(key) : null;
     const { tp, pl } = themesDe(E);
@@ -587,9 +599,9 @@ async function main() {
     if (!I.length) shown.sort((a, b) => a.date.localeCompare(b.date) || isPlainMarket(a) - isPlainMarket(b));   // pas de sélection : au moins, pas un marché en premier
     const intro = ev.length + " sorties à " + name + " et autour dans les " + DAYS + " prochains jours" + (top.length ? " : surtout " + joinFr(top) : "") + ". Mise à jour chaque jour.";
     let html = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
-      "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(shown, today, MAX_LISTED);
+      "<a class=\"cta\" href=\"" + cta + "\">" + esc(ici) + "</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(shown, today, MAX_LISTED);
     const reste = ev.length - I.length - Math.min(shown.length, MAX_LISTED);
-    if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
+    if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">" + (E.loin ? "Chercher autour de moi" : "Tout voir") + " sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
     if (E.kind === "ville") html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
@@ -608,7 +620,7 @@ async function main() {
       if (T.places) {
         const can = SITE + "/" + OUT + "/" + slug + "/a-voir/";
         const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>Que visiter à " + esc(name) + " ? Les lieux à ne pas manquer</h1>\n<p class=\"lead\">" + sub.length + " lieux à voir à " + esc(name) + " et autour : monuments, musées, patrimoine et sites remarquables.</p>\n" + chips("a-voir") + placesHtml(sub, MAX_PLACES) + (sub.wikidata ? "<p class=\"lead\">Sélection établie à partir de Wikidata (données libres) et de DATAtourisme.</p>\n" : "") +
-          "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + mail;
+          "<a class=\"cta\" href=\"" + cta + "\">" + esc(ici) + "</a>\n" + mail;
         const ld = { "@context": "https://schema.org", "@type": "ItemList", name: "À voir à " + name, itemListElement: sub.slice(0, MAX_LD).map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "TouristAttraction", name: String(p.title).slice(0, 100), description: clip(p.description, 200), address: String(p.place || "").slice(0, 160) } })) };
         write(slug + "/a-voir", shell({ title: "Que visiter à " + name + " ? " + sub.length + " lieux à ne pas manquer | Whazup", desc: "Que voir à " + name + " : " + sub.slice(0, 3).map((p) => p.title).join(", ") + " et " + (sub.length - 3) + " autres lieux à visiter.", canonical: can, photo, body, ld: ldFil(ld, name, slug, "À voir", can) }));
         urls.push({ u: can, p: "0.6" }); nTheme++;
@@ -705,7 +717,7 @@ async function main() {
         rest = n - MAX_THEME_LISTED;
       }
       const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>" + esc(h1) + "</h1>\n<p class=\"lead\">" + esc(intro2) + " Mise à jour chaque jour.</p>\n" + chips(T.slug) +
-        "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + listing +
+        "<a class=\"cta\" href=\"" + cta + "\">" + esc(ici) + "</a>" + partage + listing +
         (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "") + mail;
       const can = SITE + "/" + OUT + "/" + slug + "/" + T.slug + "/";
       if (SAISON.FETES[T.slug]) SAISON.retenir(memoireSaison, T.slug, { slug, name, key, dept: E.dept }, ordered, today, lieu);   // SAISON
@@ -814,7 +826,7 @@ async function main() {
 
   // 4 bis. adresses déjà en ligne qui n'ont plus assez de sorties : page légère ou renvoi, jamais une page introuvable (voir pages-stables.js)
   try {
-    const n = STABLES.completer({ dossier: OUT, connus, ents, communes, cities, hubs, coords, propres: (nom, dept) => sortEv((com.get(nom + "|" + dept) || { ev: [] }).ev),
+    const n = STABLES.completer({ dossier: OUT, connus, ents, communes, cities, hubs, coords, lointaines: lointaines.map((x) => x.e), propres: (nom, dept) => sortEv((com.get(nom + "|" + dept) || { ev: [] }).ev),
       outils: { shell, esc, km, itemsHtml, nameKey, sortEv, today, SITE, DAYS } });
     console.log("adresses gardées : pages légères", n.legeres, "· renvois", n.renvois);
   } catch (e) { console.log("adresses gardées : non faites cette fois (les autres pages continuent) :", e.message); }
