@@ -207,7 +207,7 @@
   function texte(e) { var c = textes.get(e), n = (e.description || "").length; if (!c || c.n !== n) { c = { n: n, t: fold(e.title) }; c.h = c.t + " " + fold(e.description); textes.set(e, c); } return c; }
   function garde(e, r) {
     var c = texte(e);
-    if (r.entier.length > 3 && c.t.indexOf(r.entier) >= 0 && !r.types.some(function (T) { return CUMUL.indexOf(T[1]) >= 0; })) return true;   // « En famille » : une envie, pas un titre
+    if (r.entier.length > 3 && (" " + c.t.replace(/[^a-z0-9]+/g, " ")).indexOf(" " + r.entier.replace(/[^a-z0-9]+/g, " ").trim()) >= 0 && !r.types.some(function (T) { return CUMUL.indexOf(T[1]) >= 0; })) return true;   // « En famille » : une envie, pas un titre
     if (r.gratuit) { try { if (eventPriceType(e) !== "free") return false; } catch (x) {} }
     if (r.max != null) { var pm = prixMini(e); if (pm == null || pm > r.max) return false; }
     if (r.abri && !abrite(e, c.t, c.h)) return false;
