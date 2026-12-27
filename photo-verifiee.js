@@ -106,13 +106,27 @@
   function garde(m, t, f) { t = String(t || ""); var v = m.get(t); if (v === undefined) { if (m.size > 30000) m.clear(); v = f(t); m.set(t, v); } return v; }
   function pli(t) { return garde(PLIS, t, R.fold); }
   function mots(t) { return garde(MOTS, t, function (x) { return R.words(x, ""); }); }
+  // Appelée à chaque remise à neuf de la liste (11 500 sorties et lieux à Paris) : on cherche seulement les quelques noms et numéros
+  // des lieux essentiels, au lieu de ranger toute la liste ; les comparaisons de lieux sont gardées tant que les lieux sont les mêmes.
+  var VOULUS = {};
   function addEss(list) {
     var add = [];
     Object.keys(ESS).forEach(function (c) {
       var arr = ESS[c]; if (!arr || !arr.length) return;
+      var v = VOULUS[c];
+      if (!v || v.arr !== arr || v.n !== arr.length) v = VOULUS[c] = { arr: arr, n: arr.length, ids: new Set(arr.map(function (p) { return p.id; })), noms: new Set(arr.map(function (p) { return pli(p.title); })), near: [], meme: new Map() };
       var ids = new Set(), noms = new Set(), near = [];
-      for (var i = 0; i < list.length; i++) { var e = list[i]; if (!e) continue; ids.add(e.id); if (e.city === c) { noms.add(pli(e.title)); if (e.isPlace) near.push(e); } }
-      arr.forEach(function (p) { if (!ids.has(p.id) && !noms.has(pli(p.title)) && !memeLieu(p, near)) add.push(p); });
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i]; if (!e) continue;
+        if (v.ids.has(e.id)) ids.add(e.id);
+        if (e.city === c) { var t = pli(e.title); if (v.noms.has(t)) noms.add(t); if (e.isPlace) near.push(e); }
+      }
+      if (near.length !== v.near.length || near.some(function (e, i) { return e !== v.near[i]; })) { v.near = near; v.meme = new Map(); }
+      arr.forEach(function (p) {
+        if (ids.has(p.id) || noms.has(pli(p.title))) return;
+        var m = v.meme.get(p); if (m === undefined) { m = !!memeLieu(p, near); v.meme.set(p, m); }
+        if (!m) add.push(p);
+      });
     });
     return add.length ? list.concat(add) : list;
   }
