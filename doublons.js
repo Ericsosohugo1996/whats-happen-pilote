@@ -41,6 +41,8 @@ const REVEILLON = /\b(reveillons?|sylvestre|nouvel an|jour de l an|new years?|ny
 // « 45-47 rue La Boétie » : 45 et 47 ; un numéro collé à un nom de voie, jamais un code postal
 const numeros = (e) => { const m = /\b((?:\d{1,4} )+)(?:bis |ter )?(?:rue|r|avenue|av|place|boulevard|bd|chemin|route|quai|allee|impasse|esplanade|cours) /.exec(mots(e.place)); return m ? m[1].trim().split(" ") : []; };
 const voie = (e) => ((/\b\d{1,4} (?:bis |ter )?((?:rue|avenue|place|boulevard|chemin|route|quai|allee|impasse|esplanade|cours) \w+(?: \w+)?)/.exec(mots(e.place)) || [])[1] || "");
+// « TMP, 40 rue principale » / « Theatre Musical, 40 rue Principale » : même numéro, même rue, à moins de 300 m
+const memeAdresse = (a, b, d) => { const x = numeros(a), y = numeros(b), v = voie(a).split(" ").slice(0, 2).join(" "); return d <= 0.3 && v.length > 8 && v === voie(b).split(" ").slice(0, 2).join(" ") && !/ (de|du|des|la|le|les|l|d)$/.test(v) && x.some((n) => y.includes(n)); };
 const montant = (e) => { const m = /(\d+(?:[.,]\d+)?) ?(?:€|eur)/i.exec(String(e.price || "")); return m ? +m[1].replace(",", ".") : 0; };
 function memeReveillon(a, b, d, memeSalle, pa, pb) {
   if (String(a.e.date).slice(5) !== "12-31" || a.e.date !== b.e.date || HEURE(a.e) !== HEURE(b.e) || HEURE(a.e) < "17:00") return false;
@@ -64,7 +66,7 @@ function memeSortie(a, b) {
   if (chiffreEnPlus && (unRobot || sansHeure || (a.nums && b.nums && !memesChiffres))) return false;
   const d = km(+a.e.lat, +a.e.lng, +b.e.lat, +b.e.lng);
   let commun = 0; for (const w of a.nom) if (b.nom.has(w)) commun++;
-  const petit = Math.min(a.nom.size, b.nom.size), memeSalle = petit > 0 && commun / petit >= 0.6 && commun >= Math.min(2, petit);
+  const petit = Math.min(a.nom.size, b.nom.size), memeSalle = petit > 0 && commun / petit >= 0.6 && commun >= Math.min(2, petit) || memeAdresse(a.e, b.e, d);
   if (!(d <= 0.4 || (d <= 2 && memeSalle))) return false;
   // chaque titre nomme sa propre salle : « … Crèche Convention » / « … Crèche Versailles » sont deux sorties
   const saSalle = (x, y) => [...x.tous].some((w) => w.length > 2 && !GENERIQUES.has(w) && x.lieu.has(w) && !y.lieu.has(w) && !y.tous.has(w));
@@ -96,10 +98,18 @@ function retirerDoublons(items, o) {
   const jours = new Map(), retires = new Set(), paires = [], n = { memeVille: 0, villesVoisines: 0, datesDifferentes: 0 };
   items.forEach((e, i) => { if (e.isPlace || !e.date || !HEURE(e) || !isFinite(+e.lat) || !+e.lat) return; const k = e.date + "|" + HEURE(e); if (!jours.has(k)) jours.set(k, []); jours.get(k).push(fiche(e, i)); });
   // fiches sans heure : comparées à toutes celles du même jour, une fois le premier tri fait
-  const sansH = new Map(), groupes = [...jours.values()];
+  const suite = new Map(), sansH = new Map(), groupes = [...jours.values()];
   items.forEach((e, i) => { if (e.isPlace || !e.date || HEURE(e) || !isFinite(+e.lat) || !+e.lat) return; if (!sansH.has(e.date)) sansH.set(e.date, []); sansH.get(e.date).push(fiche(e, i)); });
   for (const [k, l] of jours) { const s = sansH.get(k.slice(0, 10)); if (s) s.push(...l); }
   groupes.push(...sansH.values());
+  // fiche de plusieurs jours (« Alice in Wonderland », les 23 et 24 à 15 h) et fiche d'un seul de ces jours, à la même heure :
+  // la première est aussi comparée aux fiches de ses autres jours (« couvre » garantit qu'aucune date n'est perdue)
+  for (const [k, l] of [...jours]) for (const f of l) {
+    if (HEURE(f.e) !== k.slice(11)) continue;
+    const js = joursDe(f.e); if (js.length < 2 || js.length > 120) continue;
+    for (const d of js) { const k2 = d + "|" + k.slice(11); if (d === f.e.date || !jours.has(k2)) continue; if (!suite.has(k2)) suite.set(k2, jours.get(k2).filter((g) => HEURE(g.e))); suite.get(k2).push(f); }
+  }
+  groupes.push(...suite.values());
   for (const tous of groupes) {
     const l = tous.filter((f) => !retires.has(f.e));
     if (l.length < 2) continue;
