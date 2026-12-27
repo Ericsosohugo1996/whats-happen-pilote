@@ -8,7 +8,7 @@ function a(heure) {
   const jour = (n) => new Date(Date.parse("2026-12-27T12:00:00Z") + n * 864e5).toISOString().slice(0, 10), garde = {};
   class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 27, heure, 0); } }
   const ctx = vm.createContext({ Date: D, D: jour, CITIES: { toulouse: { name: "Toulouse", lat: 43.6045, lng: 1.444 } }, haversineKm: (a, b, c, d) => Math.hypot(a - c, (b - d) * 0.72) * 111,
-    localStorage: { getItem: (k) => garde[k] || null, setItem: (k, v) => { garde[k] = v; }, removeItem: (k) => { delete garde[k]; } }, window: { WzSelection: { titre: (e) => e.title.replace(/ - 26 Décembre$/, "") } }, mins: (t) => { const m = /^(\d+):(\d+)/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, nowM: () => heure * 60, hh: (t) => t ? t.replace(":", " h ") : "", dayWord: (e) => e.date === jour(0) ? "Aujourd’hui" : "Demain" });
+    localStorage: { getItem: (k) => garde[k] || null, setItem: (k, v) => { garde[k] = v; }, removeItem: (k) => { delete garde[k]; } }, window: { WzSelection: { titre: (e) => e.title.replace(/ - 26 Décembre$/, "") } }, mins: (t) => { const m = /^(\d+):(\d+)/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, nowM: () => heure * 60, api: () => ({ find: (id) => id === "ouvert" ? { fin: "18 h" } : null }), ouvert: (e) => e.fin || "", openFrom: (e) => e.category === "Expo", hh: (t) => t ? t.replace(":", " h ") : "", dayWord: (e) => e.date === jour(0) ? "Aujourd’hui" : "Demain" });
   vm.runInContext(morceau("  function lieu(p)", "\n") + "\n" + morceau("  function titre(ev)", "  function free(ev)") + "\n" + morceau("  var SUIVI = ", "  window.__wzSurpriseSuivi") + "\nthis.t = { choisie, passees, retirer, communeDe, suivi, prochaines, commencee, quand: jourProchain };", ctx);
   return ctx.t;
 }
@@ -30,6 +30,8 @@ assert.strictEqual(soir.prochaines().map(soir.commencee).join(), "true,false", "
 assert.strictEqual(a(19).commencee({ date: "2026-12-27", heure: "20:00" }), false);
 const apres = a(2); apres.choisie(choix("soir", "2026-12-26")); assert.strictEqual(apres.prochaines().filter(apres.commencee).length, 1, "à 2 h du matin, la soirée est encore en cours");
 assert.strictEqual(soir.quand({ date: "2026-12-27", heure: "" }), "Aujourd’hui", "aucune heure inventée");
+assert.strictEqual(soir.quand({ id: "x", date: "2026-12-27", heure: "09:30", genre: "Expo" }), "Aujourd’hui, dès 9 h 30".replace("9 h", "09 h"), "une heure d'ouverture n'est pas un début");
+assert.strictEqual(soir.quand({ id: "ouvert", date: "2026-12-27", heure: "09:30", genre: "Expo" }), "Ouvert jusqu’à 18 h", "ouverte en ce moment : l'heure de fermeture connue");
 assert.strictEqual(soir.quand({ date: "2027-01-09", heure: "20:00" }), "Samedi 9 janvier, 20 h 00", "date entière au-delà d'une semaine");
 assert.strictEqual(t.communeDe(muret), "Muret");
 assert.strictEqual(t.communeDe({ lieu: "Salle, Toulouse", lat: 43.6, lng: 1.43 }), "");
