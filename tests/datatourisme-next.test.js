@@ -303,6 +303,32 @@ test("texte officiel : remplit une fiche vide, ne remplace jamais un texte", asy
   assert.strictEqual((await runHeuresWith([{ ...sortie, description: "Texte de l'organisateur." }], plus)).ev.description, "Texte de l'organisateur.");
   assert.strictEqual((await runHeuresWith([{ ...sortie }], {})).ev.description, VIDE);
 });
+test("deux sorties du même nom : chacune retrouve ses heures par « uri » ; une troisième, inconnue, ne donne rien à personne", async () => {
+  const fiche = (n) => ({ id: "dt-" + n, city: "paris", title: "Marché hebdomadaire", date: "2026-12-04", time: "", lat: 48.86, lng: 2.34 });
+  const seule = { ...fiche("cccc-3"), title: "Marché aux fleurs" };
+  const objet = (uuid, uri, titre) => ({ uuid, uri: "https://data.datatourisme.fr/13/" + uri, label: { "@fr": titre }, takesPlaceAt: TAKES_PLACE_AT });
+  const passer = async (refuseUri) => {
+    let published = [fiche("aaaa-1"), fiche("bbbb-2"), seule]; const W = load("2026-12-04T02:45:00Z", async (url, opts) => {
+      if (String(url).startsWith("https://api.datatourisme.fr/")) {
+        if (refuseUri && url.includes("uri,")) return new Response("champ inconnu", { status: 400 });
+        const l = [objet("interne-9", "aaaa-1", "Marché hebdomadaire"), objet("interne-8", "zzzz-7", "Marché aux fleurs")];
+        return new Response(JSON.stringify({ meta: { total_pages: 1 }, objects: refuseUri ? l.map(({ uri, ...o }) => o) : l }));
+      }
+      if (opts && opts.method === "PUT") { published = JSON.parse(Buffer.from(JSON.parse(opts.body).content, "base64").toString("utf8")); return new Response("{}"); }
+      if (opts && opts.method === "GET") return new Response(JSON.stringify({ sha: "x" }));
+      return new Response(JSON.stringify([fiche("aaaa-1"), fiche("bbbb-2"), seule]));
+    });
+    const r = await W.runHeures({ DATATOURISME_API_KEY: "x", GITHUB_TOKEN: "x" });
+    return { h: plain(r.heures), t: published.map((e) => e.time) };
+  };
+  const a = await passer(false);
+  assert.deepStrictEqual(a.t, ["09:00", "", ""]); assert.deepStrictEqual(a.h.reconnues, { uri: 1, uuid: 0, titre: 0 });
+  // « uri » refusé : comme avant, par le titre seulement quand il est unique
+  const b = await passer(true);
+  assert.strictEqual(b.h.sansUri, true); assert.ok(!b.h.sansTexte && !b.h.sansPrix);
+  assert.deepStrictEqual(b.t, ["", "", "09:00"]); assert.deepStrictEqual(b.h.reconnues, { uri: 0, uuid: 0, titre: 1 });
+});
+
 test("texte officiel : si l'API refuse ce champ, tout le reste est quand même ajouté", async () => {
   let published = null, demandes = 0;
   const W = load(NOW, async (url, opts) => {
@@ -315,7 +341,7 @@ test("texte officiel : si l'API refuse ce champ, tout le reste est quand même a
     return new Response(JSON.stringify([sortie]));
   });
   const r = await W.runHeures({ DATATOURISME_API_KEY: "x", GITHUB_TOKEN: "x" });
-  assert.strictEqual(r.heures.sansTexte, true); assert.ok(!r.heures.sansPrix); assert.strictEqual(demandes, 1);
+  assert.strictEqual(r.heures.sansTexte, true); assert.ok(!r.heures.sansPrix); assert.ok(!r.heures.sansUri); assert.strictEqual(demandes, 2, "une demande normale, une sans « uri », puis plus aucune avec le texte");
   assert.strictEqual(published[0].time, "09:00"); assert.strictEqual(published[0].price, "Dès 4 €"); assert.strictEqual(published[0].description, VIDE);
 });
 

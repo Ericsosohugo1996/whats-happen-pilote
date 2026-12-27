@@ -824,6 +824,7 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
   }
   for (const k of doublons) parTitre.delete(k);
   stats.parUuid = 0; stats.parTitre = 0;
+  stats.reconnues = { uri: 0, uuid: 0, titre: 0 };   // comment chaque réponse de l'API a retrouvé sa fiche
   const cities = Object.keys(villes).filter((k) => !onlyCity || k === onlyCity);
 
   const hdr = { headers: { "X-API-Key": env.DATATOURISME_API_KEY, Accept: "application/json" } };
@@ -858,15 +859,21 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
   let texteTotal = 0;
   // applique les heures d'une page tout de suite (on ne garde rien en mémoire)
   function apply(objs, cityKey) {
+    // nos fiches portent la fin du champ « uri » (l'export officiel ne donne que lui). Avant, elles n'étaient retrouvées que par leur titre,
+    // donc jamais quand deux sorties d'une ville portent le même : 3 % d'entre elles avaient une heure, contre 77 % des autres (déc. 2026).
+    const parUri = (o) => { const u = String((o && o.uri) || ""); return u ? index.get(idFromUri(u).slice(3)) : undefined; };
+    const uriSure = (objs || []).some(parUri);
     for (const o of objs || []) {
-      if (!o || !o.uuid) continue;
-      let ev = index.get(o.uuid);
-      let via = "parUuid";
+      if (!o || !(o.uuid || o.uri)) continue;
+      let ev = parUri(o);
+      let via = "parUuid", par = ev ? "uri" : "uuid";
+      if (!ev) ev = index.get(o.uuid);
       if (!ev) {
         const idSeg = String(o.id || o["@id"] || "").split("/").pop();
         ev = idSeg && index.get(idSeg);
       }
-      if (!ev) {
+      if (!ev && !(uriSure && o.uri)) {   // l'uri marche et n'est pas chez nous : c'est une autre sortie du même nom, on ne lui prend rien
+        par = "titre";
         const lab = labelText(o.label);
         ev = lab && parTitre.get(cityKey + "|" + normTitle(lab));
         via = "parTitre";
@@ -875,6 +882,7 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
         stats.echantillon = { api: JSON.stringify(o).slice(0, 500), evenement: events.find((e) => e.city === cityKey) };
       }
       if (!ev) continue;
+      stats.reconnues[par]++;
       // jours d'ouverture, horaires et périodes de l'API : la date devient le prochain jour d'ouverture réel
       if (Array.isArray(o.takesPlaceAt)) {
         const rec = recurrenceFromApi(o.takesPlaceAt, todayIso);
@@ -919,18 +927,13 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
   async function doCity(key) {
     const c = CITIES_COORDS[key];
     const adresse = () => API_BASE + "?page_size=100&geo_distance=" + c.lat + "," + c.lng + "," + RAYON_LARGE_KM + "km" +
-      "&fields=uuid,id,label,takesPlaceAt,hasMainRepresentation,hasContact" + (stats.sansTexte ? "" : ",hasDescription") + (stats.sansPrix ? "" : ",offers") + "&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + addDays(todayIso, -1); // aussi ce qui finit aujourd'hui
+      "&fields=uuid," + (stats.sansUri ? "" : "uri,") + "id,label,takesPlaceAt,hasMainRepresentation,hasContact" + (stats.sansTexte ? "" : ",hasDescription") + (stats.sansPrix ? "" : ",offers") + "&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + addDays(todayIso, -1); // aussi ce qui finit aujourd'hui
     let url = adresse(), first = await getPage(url);
     const refus = () => !first && /^HTTP 4(?!29|01|03)/.test(stats.lastError || "") && !stats.stoppedEarly;
-    if (refus() && !stats.sansTexte) {
-      // l'API ne veut pas des textes : on continue sans eux, pour ne rien perdre du reste
-      stats.sansTexte = true;
-      url = adresse(); first = await getPage(url);
-    }
-    if (!first && url.includes(",offers") && /^HTTP 4(?!29|01|03)/.test(stats.lastError || "") && !stats.stoppedEarly) {
-      // l'API ne veut pas du champ « offers » : on continue sans les prix, pour ne pas perdre les heures et les photos
-      stats.sansPrix = true;
-      url = adresse(); first = await getPage(url);
+    // l'API ne veut pas d'un champ : on cherche lequel, un par un, et on continue sans lui seulement, pour ne rien perdre du reste
+    const essayer = async (sans) => { sans.forEach((k) => { stats[k] = true; }); url = adresse(); first = await getPage(url); if (refus()) sans.forEach((k) => { stats[k] = false; }); };
+    for (const sans of [["sansUri"], ["sansTexte"], ["sansPrix"], ["sansUri", "sansTexte", "sansPrix"]]) {
+      if (refus() && !sans.some((k) => stats[k])) await essayer(sans);
     }
     if (!first) { stats.pagesFailed++; return; }
     stats.pagesOk++;
