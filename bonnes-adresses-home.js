@@ -20,6 +20,10 @@
       if (a.previousElementSibling !== sc || a.parentNode !== host) host.insertBefore(a, sc.nextSibling);
     } catch (e) {}
   }
+  // la page s'ouvre sur la ville regardée ici, d'où qu'on y aille (accueil, « Une idée ? », « Surprends-moi »)
+  window.addEventListener("pagehide", function () {
+    try { var c = CITIES[state.city]; if (c && c.name) sessionStorage.setItem("wz-adr-ville", JSON.stringify({ n: c.name, la: c.lat, lo: c.lng })); else sessionStorage.removeItem("wz-adr-ville"); } catch (e) {}
+  });
   function start() { paint(); setInterval(paint, 2000); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 1600); });
   else setTimeout(start, 1600);
