@@ -596,7 +596,22 @@
   function later() { if (!t) t = setTimeout(function () { t = 0; run(); }, 60); }
   function run() { try { document.body.classList.remove("wz-lc"); openOnTonight(); hearts(); posters(); sync(); } catch (e) { console.error("Nouveau design", e); } }
   var lists = [$("#event-list"), $("#event-list-featured"), $("#home-category-quickbar"), $("#wz-chips")].filter(Boolean);
-  var mo = new MutationObserver(later); lists.forEach(function (l) { mo.observe(l, { childList: true }); });
+  // Liste refaite (nouvelles sorties arrivées) : les cartes déjà vues ne rejouent pas leur apparition et sont habillées avant d'être dessinées.
+  // Avant, tout l'écran pâlissait puis revenait, parfois pendant que le visiteur défilait.
+  var vues = {}, bouge = false;
+  function refaite() {
+    try {
+      var c = $$("#event-list .event-card");
+      c.forEach(function (x) { if (vues[x.dataset.id]) x.classList.add("nv-deja"); vues[x.dataset.id] = 1; });
+      posters();
+      if (bouge) proches(c);
+    } catch (e) {}
+    later();
+  }
+  // dès que le visiteur défile, les photos des premières cartes partent sans attendre d'arriver à l'écran
+  function proches(c) { c.slice(0, small.matches ? 6 : 12).forEach(function (x) { var i = $(".thumb img", x); if (i && i.loading === "lazy") i.loading = "eager"; }); }
+  window.addEventListener("scroll", function () { if (bouge || window.scrollY < 20) return; bouge = true; proches($$("#event-list .event-card")); }, { passive: true });
+  var mo = new MutationObserver(refaite); lists.forEach(function (l) { mo.observe(l, { childList: true }); });
   setInterval(function () { if (document.hidden) return; if (!host.classList.contains("hidden")) run(); else try { posters(); } catch (e) {} }, 1000);
   // rangée des dates : le fondu de droite disparaît quand on est au bout ; le choix en cours reste visible
   var seg = $(".nv-seg", hero);
