@@ -41,7 +41,7 @@
     if (paquets[ville(u)] && !/\.soon\.json$/.test(u)) return complet(ville(u), arguments);
     var p = avant.apply(this, arguments);
     if (/\.soon\.json(\?|$)/.test(u)) return p.then(function (r) { var j = r.json.bind(r); r.json = function () { return j().then(function (d) { if (d && d.s && r.ok) paquets[ville(u)] = d; return lireColonnes(d); }); }; return r; });
-    if (!/\/(lieux-essentiels|photos-verifiees|photos-controlees)\/|\/type-photos\.json/.test(u)) return p;
+    if (!/\/(lieux-essentiels|photos-verifiees|photos-controlees|photos-pretes)\/|\/type-photos\.json/.test(u)) return p;
     function change() { version++; setTimeout(function () { version++; }, 0); }
     p.then(function (r) { if (!r.ok) return change(); var j = r.json.bind(r); r.json = function () { var q = j(); q.then(change, change); return q; }; }, change);
     return p;

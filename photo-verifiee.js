@@ -47,11 +47,25 @@
   function isOwnDrawing(u) { return /^\/?noel-marche-\d\.jpg$/i.test(String(u || "")); }
 
   // ---- photos d'illustration des robots : à quel groupe appartiennent-elles ? (type-photos.json) ----
+  // ---- déc. 2026 : tout ce qui sert à une ville, en un seul petit fichier (photos-pretes.js) ; absent : null, et on lit les cinq listes comme avant ----
+  var pretP = {};
+  function prete(city, f) {
+    if (!city) return Promise.resolve(null);
+    return pretP[city] || (pretP[city] = f("/data/photos-pretes/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; }).then(function (d) { return d && d.v && d.g ? d : null; }));
+  }
+  window.__wzPhotosPretes = function (city) { return origFetch ? prete(city, origFetch) : Promise.resolve(null); };   // photo-du-lieu.js
+  function groupes(city, f) {   // les groupes des photos d'illustration de cette ville
+    return prete(city, f).then(function (d) {
+      if (!d) return loadPools(f);
+      POOL = POOL || {}; Object.keys(d.g).forEach(function (k) { d.g[k].forEach(function (u) { POOL[u] = k; }); });
+    });
+  }
   var POOL = null, poolP = null;
   function loadPools(f) {
     if (poolP) return poolP;
     poolP = f("/type-photos.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
-      POOL = {};
+      POOL = POOL || {};
       Object.keys(d || {}).forEach(function (k) { if (Array.isArray(d[k])) d[k].forEach(function (x) { if (x && x.u) POOL[x.u] = k; }); });
       return POOL;
     });
@@ -68,12 +82,14 @@
     // __wzListes : ces deux listes servent aussi à photo-du-lieu.js, une seule demande pour les deux (72 Ko de moins à Paris)
     var L = window.__wzListes = window.__wzListes || {};
     var get = function (u) { return L[u] || (L[u] = f(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); };
-    verP[city] = Promise.all([get("/data/photos-verifiees/" + encodeURIComponent(city) + ".json"), get("/photos-controlees/" + encodeURIComponent(city) + ".json")])
-      .then(function (x) {
+    verP[city] = prete(city, f).then(function (d) {
+      if (d) { VER[city] = d.v; return; }
+      return Promise.all([get("/data/photos-verifiees/" + encodeURIComponent(city) + ".json"), get("/photos-controlees/" + encodeURIComponent(city) + ".json")]).then(function (x) {
         var items = (x[0] && x[0].items) || {}, ok = (x[1] && x[1].valide) || {}, out = {};
         Object.keys(items).forEach(function (id) { var v = items[id]; if (v && v.u && v.file && ok[id] === v.file) out[id] = v; });
         VER[city] = out;
       });
+    });
     return verP[city];
   }
   // ---- lieux essentiels (plages, places, ports, parcs, sites naturels…) collectés par le même robot ----
@@ -108,7 +124,7 @@
   var COM = {}, comP = {}, COM_URL = {};
   function loadCom(city, f) {
     if (!city) return Promise.resolve();
-    if (!comP[city]) comP[city] = f("/photos-communes/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : {}; })
+    if (!comP[city]) comP[city] = prete(city, f).then(function (d) { return d ? d.c : f("/photos-communes/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : {}; }); })
       .catch(function () { return {}; }).then(function (d) { COM[city] = d || {}; });
     return comP[city];
   }
@@ -223,7 +239,7 @@
   // ---- 1) données téléchargées : corrigées dès leur arrivée (avec les photos vérifiées de la même ville) ----
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if (origFetch) {
-    var DATA_RE = /\/data\/(events|places|bars)\/([^\/]+?)(\.soon)?\.json$/, BIG_RE = /\/(datatourisme-events|datatourisme-places|osm-bars|osm-places)\.json$/;
+    var DATA_RE = /\/data\/(events|places|bars)(?:-vite)?\/([^\/]+?)(\.soon)?\.json$/, BIG_RE = /\/(datatourisme-events|datatourisme-places|osm-bars|osm-places)\.json$/;
     window.fetch = function (input, init) {
       var url = typeof input === "string" ? input : (input && input.url) || "";
       var path = "";
@@ -232,7 +248,7 @@
       var m = path && path.match(DATA_RE);
       if (!m && !(path && BIG_RE.test(path))) return p;
       var city = m ? decodeURIComponent(m[2]) : "";
-      var ready = Promise.all([loadPools(origFetch), loadVer(city, origFetch), m && m[1] === "events" ? loadCom(city, origFetch) : 0]);
+      var ready = Promise.all([city ? groupes(city, origFetch) : loadPools(origFetch), loadVer(city, origFetch), m && m[1] === "events" ? loadCom(city, origFetch) : 0]);
       return p.then(function (r) {
         try {
           var j = r.json.bind(r);
@@ -250,7 +266,7 @@
     try {
       var c = typeof state !== "undefined" && state.city;
       if (c && !verP[c] && origFetch) loadVer(c, origFetch).then(function () { checkList(list); if (Object.keys(VER[c] || {}).length) rerender(); });
-      if (c && !essP[c] && origFetch) Promise.all([loadEss(c, origFetch), loadVer(c, origFetch), loadPools(origFetch)]).then(function () { checkList(ESS[c] || []); if ((ESS[c] || []).length) rerender(); });
+      if (c && !essP[c] && origFetch) Promise.all([loadEss(c, origFetch), loadVer(c, origFetch), groupes(c, origFetch)]).then(function () { checkList(ESS[c] || []); if ((ESS[c] || []).length) rerender(); });
     } catch (e) {}
   }
   function wrapAll() {
@@ -274,7 +290,7 @@
         typeof MARKET_EVENTS !== "undefined" && MARKET_EVENTS].forEach(function (a) { if (a) checkList(a); });
     } catch (e) {}
   }
-  function install() { if (origFetch) loadPools(origFetch); arrays(); wrapAll(); }
+  function install() { arrays(); wrapAll(); }
   if (document.readyState === "complete") setTimeout(install, 0);
   else window.addEventListener("load", function () { setTimeout(install, 0); setTimeout(wrapAll, 1500); setTimeout(wrapAll, 5000); });
 

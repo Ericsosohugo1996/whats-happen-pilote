@@ -184,7 +184,7 @@
       var on = k === "cal" ? !std : k === p;
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
       if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(p) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
-      else if (k) setText($("em", b), chipN(k) ? chipN(k).toLocaleString("fr-FR") : "");
+      else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres ? chipN(k).toLocaleString("fr-FR") : "");
     });
     var qi = $("#nv-q"); if (document.activeElement !== qi && qi.value !== q) qi.value = q;
 
@@ -207,7 +207,8 @@
     var key = p ? p : "cal", nb;   // sans date choisie : le vrai total (la case « Date » ne compte qu'une partie)
     if (p && $('#wz-chips [data-key="' + key + '"]')) nb = chipN(key);
     else { var ck = p + "|" + s.city + "|" + act + "|" + q + "|" + document.querySelectorAll("#event-list .event-card").length + "|" + arrivees(); if (cnt.k !== ck) cnt = { k: ck, n: countPeriod(p) }; nb = cnt.n; }
-    setText($(".nv-meta span", xhead), nb ? nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
+    setText($(".nv-meta span", xhead), nb && !window.__wzPremieres ?   // Paris : jamais « 12 sorties » pendant que les 79 arrivent (premier-paquet.js)
+       nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
     $(".nv-meta button", xhead).hidden = !(p || act.length || q);
     // ville avec peu de concerts : on dit clairement que ceux de la grande ville proche sont ajoutés (data-loader.js)
     var au = $(".nv-autour", xhead), vo = []; try { vo = !S().userPos && nb && (!act.length || act.every(function (c) { return /^(Musique|Soirées?)$/.test(c); })) ? window.__wzConcertsAutour(S().city) : []; } catch (e) {}
@@ -403,7 +404,7 @@
   // la sélection (selection.js) lit toutes les sorties de la date choisie, pas seulement les cartes affichées ; refaite toutes les 10 min au plus
   var sel = { k: "", l: null };
   function best(p) {
-    if (!window.WzSelection || window.__wzDataLoading && !sel.l) return null;
+    if (!window.WzSelection || window.__wzDataLoading && !sel.l && !window.__wzSortiesLa && !window.__wzPremieres) return null;
     var s = S(), k = [p, s.city, !!s.userPos, Array.from(s.selectedCategories || []), s.selectedArrondissement, query(), allEvents().length, Object.keys(bad).length, Math.floor(Date.now() / 6e5)].join("|");
     if (k !== sel.k) {
       var l = []; try { l = WzSelection.choisir(baseVisibleEvents().filter(function (e) { return !bad[e.id] && matchesPeriod(e, p || null); }), p, 8); } catch (e) { return null; }
