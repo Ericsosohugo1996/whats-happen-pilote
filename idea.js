@@ -1250,6 +1250,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // de vraies sorties datées, avec une vraie photo, qu'on a encore le temps de rejoindre ; du plus proche moment au week-end
   // une photo de cette sortie, et pas une image d'illustration
   function vraiePhoto(ev) { return !!ev.photo && !(ev.photoGeneric || ev.photoVenue || ev.photoNeutral || /^data:|pexels\.com/i.test(ev.photo) || /illustration|pixabay|pexel|unsplash|freepik|shutterstock|istock|adobe ?stock|getty/i.test(String(ev.photoCredit || ""))); }
+  // une vraie photo de l'endroit, pas de la sortie (photo-du-lieu.js) : montrée dans « Surprends-moi », toujours avec la mention « Photo du lieu »
+  function photoDuLieu(ev) { return !!ev.photoVenue && /^Photo du lieu/.test(String(ev.photoCredit || "")) && vraiePhoto({ photo: ev.photo, photoGeneric: ev.photoGeneric, photoNeutral: ev.photoNeutral, photoCredit: ev.photoCredit }); }
   // mode « now » : faisable tout de suite, à 10 km au plus et d'abord à 2 km ; « later » : de plus tard aujourd'hui à la fin du week-end, à 25 km au plus ;
   // « tonight », « tomorrow », « weekend » : ce moment-là seulement.
   // Une sortie sans vraie photo est gardée (sansPhoto) : l'écran montre alors le dessin Whazup, jamais une image d'illustration.
@@ -1375,14 +1377,14 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       S.when = w; S.want = S.sw === "any" ? ["any"] : [S.sw];
       S.ranked = rank(pool().map(function (ev) { return prochaine(ev, w); }));
       S.ranked.forEach(function (x) {
-        var ev = x.ev, t = String(ev.title || ""), k = normT(t), m = mins(ev.time), open = ouverte(ev), vraie = vraiePhoto(ev);
+        var ev = x.ev, t = String(ev.title || ""), k = normT(t), m = mins(ev.time), open = ouverte(ev), vraie = vraiePhoto(ev), endroit = !vraie && photoDuLieu(ev);
         if (ev.isPlace || !ev.date || m == null || got[k] || skip.indexOf(ev.id) !== -1 || ev.category === "Resto") return;
         if (SLOW_RE.test(t) || PRATIQUE_RE.test(t) || A_VERIFIER_RE.test(t) || ev.distance > (now ? 10 : 25)) return;
         if (!now && ev.date === today() && (open || m < n + 60)) return;   // bientôt ou déjà ouvert : c'est « Maintenant »
         // ce qui dure des semaines (expo, marché…) passe après ce qui n'a lieu que maintenant
         var end = ev.dateFin || ev.dateEnd, long = !end || end <= ev.date ? 0 : (new Date(end) - new Date(ev.date)) / 864e5;
-        got[k] = 1; out.push({ ev: ev, label: x.label, gout: !!aime[ev.category], when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie,
-          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : now ? 60 : 200) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) - goutBonus(aime[ev.category]) });
+        got[k] = 1; out.push({ ev: ev, label: x.label, gout: !!aime[ev.category], when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie && !endroit,
+          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : (now ? 60 : 200) / (endroit ? 2 : 1)) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) - goutBonus(aime[ev.category]) });
       });
     });
     out.sort(function (a, b) { return a.score - b.score; });
@@ -1459,8 +1461,10 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   // Une sortie annoncée d'ici dimanche dont l'organisateur n'a pas donné l'heure : jamais dans une enveloppe, mais on ne dit pas non plus qu'il n'y a rien.
   // Mêmes tris que les enveloppes, à 25 km au plus, chaque titre une seule fois ; d'abord ce qui n'a lieu qu'un jour, la plus proche dans le temps, puis dans l'espace.
+  // À partir de 18 h, une sortie d'aujourd'hui seulement est sans doute finie, sauf si son genre est du soir.
   function sansHeureOk(ev, t, fin) {
-    var m = mins(ev.time), n = String(ev.title || "");
+    var m = mins(ev.time), n = String(ev.title || ""), bout = ev.dateFin || ev.dateEnd;
+    if (ev.date === t && nowMin() >= 1080 && !(bout > t) && (!/^(Musique|Soirée|Spectacles|Théâtre|Festival)$/.test(ev.category) || /go[uû]ter|visite|jeune public|matin|apr[eè]s-midi/i.test(n))) return false;
     return !ev.isPlace && ev.date >= t && ev.date <= fin && (m == null || m === 0) && !/^(Resto|Bar|Marché|Brocante)$/.test(ev.category) && ev.distance <= 25 &&
       surpriseOk(m === 0 ? Object.assign({}, ev, { time: "" }) : ev) && !SKIP_RE.test(n) && !SLOW_RE.test(n) && !PRATIQUE_RE.test(n) && !A_VERIFIER_RE.test(n);
   }
@@ -1516,7 +1520,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     });
   }
   window.__wzSurpriseApi = {
-    list: envList, gouts: { accord: goutsAccord, pressentis: goutsPressentis }, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
+    list: envList, gouts: { accord: goutsAccord, pressentis: goutsPressentis }, ouverte: ouverte, etat: etat, vraie: vraiePhoto, montrable: function (ev) { return vraiePhoto(ev) || photoDuLieu(ev); }, duLieu: photoDuLieu, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
     aPied: walkMin, programmes: programmes, agenda: function (st) { fichierIcs(planIcs(st)); }, restos: restosLoad, barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
     stops: function (x) { S.when = x.when || "now"; S.planSkip = []; surpriseRank(); return planStops(x); },
     open: function (id) { if (barById(id) || isRestoId(id)) { document.body.classList.add("wz-idea-open"); S.fromDinner = false; return screenRoute(id); } openDetail(id); },
