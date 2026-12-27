@@ -35,6 +35,14 @@ baseVisibleEvents = function () {
     }
     return d[a.length][b.length] <= max;
   }
+  // un mot court est cherché en entier (« lac » n'est pas dans « place », « spa » n'est pas dans « spatial ») ;
+  // pendant la frappe (« fest »), à défaut, comme début de mot
+  const texte = function (ev) { return " " + fold(ev.title + " " + (ev.category || "") + " " + (ev.description || "") + " " + (ev.place || "")).replace(/[^a-z0-9]+/g, " ") + " "; };
+  qw.filter(function (w) { return w.length <= 4; }).forEach(function (w) {
+    const T = events.map(texte), tient = function (re) { return events.filter(function (ev, i) { return re.test(T[i]); }); };
+    const l = tient(new RegExp(" " + w + "(s|x|e|es)? "));
+    events = l.length ? l : tient(new RegExp(" " + w));
+  });
   return events.filter(function (ev) {
     const hay = fold(ev.title) + " " + fold(ev.category) + " " + fold(ev.description) + " " + fold(ev.place);
     if (hay.includes(q) || hay.includes(entier)) return true;
