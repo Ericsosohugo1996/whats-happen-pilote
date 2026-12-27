@@ -120,6 +120,7 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
       const v = y.e, o = { "@type": "Event", name: plat(TITRES.clair(v)), url, startDate: (long ? debut : v.date) + (!long && hm(v.time) ? "T" + v.time : ""), eventStatus: statusOf(v), eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: venue, address: { "@type": "PostalAddress", streetAddress: adresse || venue, addressCountry: "FR" } } };
       const pc = String(v.place).match(/\b\d{5}\b/); if (pc) o.location.address.postalCode = pc[0];
+      const lo = commune(v.place, ville, v.source); if (lo) o.location.address.addressLocality = lo;
       if (v.lat && v.lng) o.location.geo = { "@type": "GeoCoordinates", latitude: Number(v.lat), longitude: Number(v.lng) };
       const end = long ? finDe(v) : endDateOf(v); if (end) o.endDate = end;
       if (p.desc) o.description = clip(p.desc, 300); if (p.photo) o.image = [p.photo];
@@ -159,4 +160,12 @@ function carte({ esc, href, photo, tag, titre, meta }) {
 // « Envoyer à mes amis » (sorties-partage.js ; l'adresse envoyée est celle de la page) et place du formulaire « Reçois ton week-end » (inscription-ville.js, vide tant qu'il est éteint)
 const partager = (t, esc) => "<button type=\"button\" class=\"wz-sh\" data-t=\"" + esc(t) + "\">Envoyer à mes amis</button>";
 const inscription = (cle, nom, esc) => "<div id=\"wz-mail\" data-v=\"" + esc(cle) + "\" data-n=\"" + esc(nom) + "\"></div>\n";
-module.exports = { build, carte, texte, partager, inscription };
+// commune écrite dans l'adresse (« 75003 Paris », « …, Lyon ») ; rien si elle n'y est pas : la ville de la page peut être à 30 km
+function commune(place, ville, source) {
+  const t = String(place || ""), m = /\b\d{5},?\s+([A-ZÀ-ÖØ-ÞŒ][A-Za-zÀ-ÿŒœ'’ -]{1,44}?)\s*(?:cedex\b.*)?(?:,|\(|$)/i.exec(t);
+  if (m && !/\d/.test(m[1])) return m[1].trim();
+  const fin = t.split(",").map((x) => x.trim()).pop();
+  if (source === "datatourisme" && t.includes(",") && /^[A-ZÀ-ÖØ-ÞŒ][^\d:]{1,44}$/.test(fin)) return fin;   // DATAtourisme : « adresse, Commune »
+  return ville && fin.toLowerCase() === String(ville).toLowerCase() ? ville : "";
+}
+module.exports = { commune, build, carte, texte, partager, inscription };

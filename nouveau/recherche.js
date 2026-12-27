@@ -24,6 +24,10 @@
   var DANSE = /\b(dans(e|er|ez|ante?s?|ons)|dance\w*|dj|djs|clubs?|clubbing|techno|house|electro|disco|bals?|salsa|bachata|kizomba|dancefloor|reggaeton)\b/;
   var ASSIS = /\b(repas|diners?|menu|gospel|theatre|quine|loto|jeux de societe|quiz|conference|cine\w*|projection)\b/;
   var TYPES = [
+    // le même jeu change de nom selon la région : « quine » dans le Sud-Ouest, « rifle » en Catalogne
+    [/\b(super |grands? )?(lotos?|quines?|bingos?|rifles?)\b/, "Lotos et quines", titre(/\b(lotos?|quines?|bingos?|rifles)\b/)],
+    [/\b(soirees? )?((entre|pour|de|des) )?(celibataires?|celibs?|speed[ -]?dating)\b/, "Célibataires", function (e, t, h) { return e.category !== "Spectacles" && !/divorce/.test(t) && (/celibataire|speed.?dating/.test(t) || /speed.?dating|(soirees?|rencontres?|reservee?s?) (entre |pour |aux |de )?(les )?celibataires/.test(h)); }],
+    [/\b(ados?|adolescente?s?)\b/, "Ados", function (e, t, h) { return /\b(ados?|adolescent\w*)\b/.test(h); }],
     [/\b(concerts?|musiques?)( de musique)? classiques?\b/, "Musique classique", function (e, t) { return e.category === "Musique classique" || /^(Musique|Spectacles|Festival)$/.test(e.category) && CLASSIQUE.test(t); }],
     [/\b(thes? dansants?|apres[- ]midis? dansants?|bals?)\b/, "Bals et thés dansants", function (e, t) { return !/^(Expo|Exposition)$/.test(e.category) && /\bthes? dansants?\b|\bapres[- ]midis? dansants?\b|\bbals?\b/.test(t); }],
     [/\b(courses? (a pied|nature|pedestres?)|trails?|running|jogging|footing|marathons?|semi[- ]marathons?)\b/, "Courses à pied et trails", function (e, t) { return /\btrails?\b|\bcourses? (a pied|nature|pedestres?)\b/.test(t) && !/^(Expo|Exposition)$/.test(e.category) || e.category === "Sport" && /\b(corrida|foulees?|(semi[- ]?)?marathons?|\d+ ?km|cross|ekiden|running|courir|coureurs?)\b/.test(t); }],
@@ -92,7 +96,7 @@
   // « quand il pleut » : ce qui se passe d'habitude en salle, sauf si le texte parle de plein air
   var PLUIE = /\b(quand il pleut|s'il pleut|il pleut|en cas de pluie|(les? )?jours? de pluie|(quand |par )?temps de pluie|sous la pluie|pluie|pluvieux|a l'abri|(en )?interieur)\b/;
   function abrite(e, t, h) { return /^(Expo|Exposition|Spectacles|Musique|Musique classique|Cinéma)$/.test(e.category) && !/plein air|exterieur|parade|deambul|balade|randonn|\bjardins?\b|\bparcs?\b|feu d.artifice|illuminations?|de rue\b/.test(h); }
-  var CUMUL = ["Avec les enfants", "En amoureux", "Entre amis"];
+  var CUMUL = ["Ados", "Avec les enfants", "En amoureux", "Entre amis"];
   function enfants(e, t, h) { return e.category !== "Soirée" && (e.category === "Famille" || /\benfants?\b|en famille|familial|jeune public|tout.petit|\bbebes?\b/.test(t) || /jeune public|en famille|spectacle familial|pour (les )?(petits|enfants|toute la famille)|des (l'age de )?[1-9] ans|a partir de [1-9] ans/.test(h) && !/interdit aux|adultes? (seulement|uniquement)|deconseille/.test(h) && (e.time || "") < "20:30"); }
   function drole(e, t, h) { return !/^(Expo|Exposition)$/.test(e.category) && drole0(e, t, h); }
   function drole0(e, t, h) { return e.kind === "humour" || /stand.?up|\bhumour|humorist|one.?(wo)?.?man|comedy club|fous? rires?|hilarant|desopilant/.test(h) || /\bcomedie\b(?![- ](musicale|francaise))/.test(t); }
@@ -111,7 +115,7 @@
   // mots corrigés s'ils sont tapés avec une seule faute (« cnocert », « demian ») et s'ils n'existent dans aucun titre
   var CONNUS = "concert concerts musique spectacle spectacles theatre expo exposition festival brocante marche soiree soirees gratuit gratuite gratuits enfants famille cinema humour demain weekend aujourd samedi dimanche vendredi mercredi jeudi lundi janvier fevrier decembre novembre".split(" ");
   // des mots de sortie bien écrits : « karting » n'est pas « Karine », « piscine » n'est pas « Pucine »
-  var SURS = /^(piscines?|patinoires?|kartings?|bowlings?|poteries?|loteries?|lotos?|yoga|pilates|zumba|salsa|bachata|kizomba|tango|guinguettes?|brunchs?|coutures?|tricot|zoos?|aquariums?|fermes?|jardins?|parcs?|plages?|chateaux?|musees?|galeries?|orgues?|piano|opera|ballets?|cirques?|magie|magiciens?|contes?|lectures?|poesie|peintures?|photos?|sculptures?|quiz|karaoke|laser|escalade|velos?|natation|football|rugby|basket|tennis|escape|games?|vins?|bieres?|fromages?|cuisines?|chocolats?|croisieres?|bateaux?|trains?|jazz|rock|rap|techno|electro|reggae|metal|gospel|chorales?)$/;
+  var SURS = /^(piscines?|patinoires?|kartings?|bowlings?|poteries?|loteries?|lotos?|quines?|bingos?|yoga|pilates|zumba|salsa|bachata|kizomba|tango|guinguettes?|brunchs?|coutures?|tricot|zoos?|aquariums?|fermes?|jardins?|parcs?|plages?|chateaux?|musees?|galeries?|orgues?|piano|opera|ballets?|cirques?|magie|magiciens?|contes?|lectures?|poesie|peintures?|photos?|sculptures?|quiz|karaoke|laser|escalade|velos?|natation|football|rugby|basket|tennis|escape|games?|vins?|bieres?|fromages?|cuisines?|chocolats?|croisieres?|bateaux?|trains?|jazz|rock|rap|techno|electro|reggae|metal|gospel|chorales?)$/;
   function sur(w) { return SURS.test(w); }
   function uneFaute(a, b) {
     if (a === b || Math.abs(a.length - b.length) > 1) return false;
@@ -260,6 +264,8 @@
   // rien trouvé : ce qui ressemble le plus à la demande. Rend { l, dit } ou null.
   // L : toutes les sorties du moment demandé ; r : la phrase lue ; quel : « Le même jour » ou « Bientôt »
   var VOISINS = [
+    [/\b(celibataires?|celibs?|speed[ -]?dating)\b/, "des soirées", function (e) { return e.category === "Soirée"; }],
+    [/\b(ados?|adolescente?s?)\b/, "des sorties en famille", function (e, t, h) { return enfants(e, t, h); }],
     [/\b(foot(ball)?|rugby|basket|hand(ball)?|tennis|volley|hockey|course|running|yoga|fitness)\b/, "du sport", function (e) { return e.category === "Sport"; }],
     [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature)\b/, "des balades", function (e, t) { return /\bbalade|\brando|promenade|marche nordique/.test(t); }],
     [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature|visites?|guidees?)\b/, "des balades et des visites", function (e, t) { return /balade|\brando|promenade|visite/.test(t); }],
