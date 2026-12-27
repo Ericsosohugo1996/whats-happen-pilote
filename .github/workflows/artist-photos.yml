@@ -23,6 +23,10 @@ jobs:
       - name: Chercher les photos des artistes (Wikipédia)
         run: node artist-photos.js
 
+      - name: Demander l'auteur et la licence des photos (Wikimedia Commons)
+        run: node credits-wikimedia.js
+        continue-on-error: true
+
       - name: Mettre les photos dans les fichiers par ville
         run: node split-data.js
 
@@ -30,7 +34,7 @@ jobs:
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"
-          git add artist-photos.json data
+          git add artist-photos.json photos-credits.json data
           if git diff --cached --quiet; then
             echo "Rien de nouveau à enregistrer"
           else
