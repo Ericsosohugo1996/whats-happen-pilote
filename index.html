@@ -69,6 +69,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     var b=document.body; if(!b||!b.classList.contains("wz-v2")) return false;
     if(document.getElementById("splash-screen")) return false;   /* le bonhomme de départ dure ~3,4 s : on attend qu'il ait disparu */
     var l=document.getElementById("wz-home-v2-css"); if(!l||!l.sheet) return false;
+    if(b.classList.contains("wz-nocity")&&/[?&]ville=[^&]/.test(location.search)&&!window.__wzVilleVue) return false;   /* lien vers une ville : jamais « Que fais-tu aujourd'hui ? » entrevu avant elle (deeplink.js) */
     if(b.classList.contains("wz-nocity")) return !!document.getElementById("wz-locate-top")&&!!document.getElementById("wz-pop-cities");   /* choix de ville : complet */
     if(window.__wzCityPending&&window.__wzCityPending()) return false;   /* visiteur qui revient : sa ville n'est pas encore remise */
     return !!document.getElementById("wz-chips")&&!!(document.getElementById("nv-hero")||document.getElementById("wz-searchbar"));
