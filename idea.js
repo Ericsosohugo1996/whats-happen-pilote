@@ -692,6 +692,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     guide: function (w) { depart(w); guide(); },
     // écran de recherche : « restaurant », « bar à cocktails », « musée ouvert demain » -> { dit, l } ou null ; pret() est appelé quand les adresses choisies arrivent
     lieux: function (q, pret) { if (!window.__wzRestos) restosLoad().then(pret); if (!barsVille[state.city] && /\b(bars?|boire|verres?|cocktails?|apero)\b/i.test(normT(q))) barsLire().then(pret); var x = repondre(q); return x.lieux && !x.ville ? x : null; },
+    // « Adresses à découvrir » pour la dernière phrase lue par lieux() : du HTML, ou null (rien, ou pas encore arrivé : pret() est alors appelé)
+    adresses: adressesPres,
+    adressesEnRoute: function () { return !!genre && (window.WzAdresses ? window.WzAdresses.enRoute() : !!enChemin); },
     lieu: function (q, id) { depart(); demander(q); if (id) screenRoute(id); },
     envie: function (k, w) { depart(w); S.mood = k; S.want = mood(k)[3].slice(); restosLoad().then(function () { if (document.getElementById("wz-idea") && S.mood === k && S.ecran === "res") go(); }); go(); },
     phrase: function (q, w) { var s0 = S; S = { when: w || "tonight", want: [], zone: "city", offset: 0, ranked: [] }; var ok = flou(q); if (!ok) S = s0; else document.body.classList.add("wz-idea-open"); return ok; },
@@ -735,18 +738,68 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   var LIEUX = [["resto", /\b(restos?|restaurants?|manger|diner|dejeuner|brunch(er)?|gouter|bistrots?)\b/g], ["bar", /\b(bars?|boire|verres?|cocktails?|apero)\b/g], ["musee", /\bmusees?\b/g]];
   // « restaurant italien », « brunch en terrasse » : les adresses dont le nom, le genre ou le texte le dit. Aucune : on le dit, et on montre les autres tables.
-  var CUISINE = { italien: "ital|pizz|trattoria|osteria", pizza: "pizz", pizzeria: "pizz", japonais: "japon|sushi|ramen|izakaya", sushi: "sushi|japon", chinois: "chin|cantonais", indien: "indien|inde\\b", thai: "thai", libanais: "liban", vietnamien: "vietnam", coreen: "coree", mexicain: "mexic", espagnol: "espagn|tapas|basque", tapas: "tapas", crepe: "creperie|crepier|galettes?", creperie: "creperie|crepier|galettes?", burger: "burger", vegetarien: "veget|vegan", vegan: "vegan|veget", poisson: "poisson|mer\\b|huitre", viande: "viande|grill|boucher", gastronomique: "gastronom|etoile", terrasse: "terrasse|jardin|patio|cour\\b", vue: "vue\\b|panoram", amoureux: "romanti|intim|bougie", romantique: "romanti|intim|bougie", insolite: "insolite|cache|secret|ancien", cache: "cache|secret|derriere", the: "thes?\\b", chocolat: "chocolat", patisserie: "patiss|gateau" };
+  var CUISINE = { italien: "ital|pizz|trattoria|osteria", pizza: "pizz", pizzeria: "pizz", japonais: "japon|sushi|ramen|izakaya", sushi: "sushi|japon", chinois: "chin|cantonais", indien: "indien|inde\\b", thai: "thai", libanais: "liban", vietnamien: "vietnam", coreen: "coree", mexicain: "mexic", espagnol: "espagn|tapas|basque", tapas: "tapas", crepe: "creperie|crepier|galettes?", creperie: "creperie|crepier|galettes?", burger: "burger", vegetarien: "veget|vegan", vegan: "vegan|veget", poisson: "poisson|mer\\b|huitre", viande: "viande|grill|boucher", gastronomique: "gastronom|etoile", terrasse: "terrasse|jardin|patio|cour\\b", vue: "vue\\b|panoram", amoureux: "romanti|intim|bougie", romantique: "romanti|intim|bougie", insolite: "insolite|cache|secret|ancien", cache: "cache|secret|derriere", the: "thes?\\b", chocolat: "chocolat", patisserie: "patiss|gateau",
+    traditionnel: "tradition|regional|terroir|bistrot|brasserie|bouchon|bouillon|alsac|savoy|basque|corse|provenc|breton|catalan|auvergn", terroir: "terroir|regional|tradition", francais: "franc", bouillon: "bouillon", brasserie: "brasserie", ramen: "ramen", asiatique: "asiat|japon|chin|thai|vietnam|coree|cambodg|laot|taiwan|indones", africain: "afric|senegal|ethiop|ivoir|congol|malgach", ethiopien: "ethiop", senegalais: "senegal",
+    marocain: "maroc", tunisien: "tunis", algerien: "alger", oriental: "oriental|liban|syri|maroc|tunis|alger", couscous: "couscous|maroc|tunis|alger|maghreb", grec: "grec", grecque: "grec", turc: "turc|turque", turque: "turc|turque", syrien: "syri", iranien: "iran", afghan: "afghan", portugais: "portug", bresilien: "bresil", argentin: "argentin", peruvien: "peruv", georgien: "georg", armenien: "armen", russe: "russe",
+    antillais: "antill|creole", creole: "creole|antill|reunion", corse: "corse", alsacien: "alsac", basque: "basque", tibetain: "tibet", nepalais: "nepal", mediterraneen: "mediterr", fondue: "fondue", bouchon: "bouchon", cave: "cave a manger|bar a vins", rooftop: "rooftop", guinguette: "guinguette", peniche: "peniche" };
+  // le genre de table cherché : adresses-locales.js, chargé seulement à ce moment-là, y ajoute des adresses d'OpenStreetMap (jamais mélangées aux nôtres)
+  var genre = null, enChemin = null;
+  function adressesPres(deja, pret, max) {
+    if (!genre) return null;
+    if (window.WzAdresses) return window.WzAdresses.chercher(genre, deja, pret, max);
+    enChemin = enChemin || new Promise(function (ok) { var s = document.createElement("script"); s.src = "adresses-locales.js"; s.onload = ok; s.onerror = function () { enChemin = null; s.remove(); }; document.head.appendChild(s); });
+    enChemin.then(pret); return null;
+  }
   function tablesPour(reste, txt) {
     var W = reste.split(" ").map(function (w) { var k = w.replace(/e?s$/, ""); return CUISINE[w] || CUISINE[k] || (/ne$/.test(k) ? CUISINE[k.slice(0, -2)] : "") || CUISINE[k.replace(/e$/, "")]; });
     if (!W.every(Boolean)) return null;   // « manger dans le noir », « dîner croisière » : une sortie, pas un genre de table
     W = W.map(function (x) { return new RegExp("\\b(" + x + ")"); });
+    genre = W;
     reste = String(txt).split(/\s+/).filter(function (w) { return w && reste.split(" ").indexOf(normT(w)) >= 0; }).join(" ") || reste;   // avec ses accents
     var g = S.when; S.when = "weekend"; S.want = ["resto"];
     var l = rank(), ok = l.filter(function (x) { var t = normT([x.ev.title, x.ev.kind, x.ev.description].join(" ")); return W.every(function (w) { return w.test(t); }); });
     S.when = g; S.want = ["any"];
-    return l.length ? { dit: ok.length ? "Tables : « " + reste + " »" : "Pas d’adresse « " + reste + " » dans notre sélection, voici les autres tables", l: ok.length ? ok : l } : null;
+    return l.length ? { dit: ok.length ? "Tables : « " + reste + " »" : "Pas d’adresse « " + reste + " » dans notre sélection, voici les autres tables", l: ok.length ? ok : l, aucune: !ok.length } : null;
+  }
+  // « visiter un château », « balade nature », « point de vue » : des lieux à voir près de la ville, sous les vraies sorties. Les logements qui portent ces noms (« gîte du château ») sont écartés.
+  var A_VOIR = [
+    ["chateau", /\b(chateaux?|donjons?|citadelles?|forteresses?)\b/g, /\b(chateaux?|donjon|citadelle|forteresse)\b/, "Châteaux et forteresses"],
+    ["vue", /\b(points? de vue|panoramas?|belvederes?|belles? vues?|point vue)\b/g, /\b(points? de vue|panorama|belvedere|table d.orientation)\b/, "Points de vue"],
+    ["lac", /\b(lacs?|etangs?|bord de l.eau|au bord de l eau|plans? d.eau|bord eau)\b/g, /\b(lac|etang|plage|cascade|gorges|plan d.eau)\b/, "Au bord de l’eau"],
+    ["plage", /\bplages?\b/g, /\bplage\b/, "Plages"],
+    ["cascade", /\bcascades?\b/g, /\bcascade\b/, "Cascades"],
+    ["phare", /\bphares?\b/g, /\bphare\b/, "Phares"],
+    ["grotte", /\bgrottes?\b/g, /\b(grotte|gouffre)\b/, "Grottes"],
+    ["foret", /\b(forets?|bois)\b/g, /\bforet\b/, "Forêts"],
+    ["jardin", /\b(jardins?|parcs?)\b/g, /\b(jardins?|parcs?|arboretum)\b/, "Parcs et jardins"],
+    ["eglise", /\b(eglises?|cathedrales?|abbayes?|basiliques?)\b/g, /\b(eglise|cathedrale|abbaye|basilique|collegiale)\b/, "Églises et abbayes"],
+    ["balade", /\b(randonn?ees?|randos?|balades?|balader|promenades?|promener|marcher|nature|plein air|prendre l air)\b/g, /\b(foret|parc|lac|etang|gorges|cascade|sentiers?|points? de vue|belvedere|plage|jardins?|arboretum|remparts|voie verte)\b/, "Où se promener"]
+  ];
+  var LOGEMENT_RE = /\b(gites?|chambres?|meubles?|appart\w*|studios?|hotels?|hotes?|camping|villa|residence|auberge|hebergements?|locations?|couchages?|personnes|pers|cabanes?|seminaires?|restaurant|bistro\w*|grill|spa|brunch|reveillon|golf|cottages?|roulottes?|lodges?|accueil de groupes?|piscine)\b/;
+  var PAS_VISITE_RE = /\b(gites?|chambres?|meuble|appartement|hebergements?|couchages?|sejournez|sejour chez|nuitees?|hotel \d?|hotellerie|location de (vacances|salles?)|vos (mariages|receptions|seminaires)|mariages?|habitables?|confortables?|domaine viticole|vins?|vignobles?|parc (des expositions|d.attractions?|a theme)|bibliotheque|theatre)\b/;
+  // le nom doit COMMENCER par le genre de lieu (« Château de Belcastel », pas « MJC d'Onet-le-Château » ni « 405 du Parc »), ou le lieu être classé ainsi par OpenStreetMap
+  var DEBUT = "^((le|la|les|l|ancienne?s?|site|ruines|vestiges|domaine|musee|grand|grande|petit|petite|visitez?|du|des|de|d|et) )*";
+  function lieuVu(g, e, ti) {
+    if (LOGEMENT_RE.test(ti) || PAS_VISITE_RE.test(ti + " " + normT(e.description))) return false;
+    if (e.essentiel) return g[2].test(normT(e.essentiel)) && !/\b(reservoirs?|bassins? de|retention|parking|dog|canin|jeux)\b/.test(ti);
+    return new RegExp(DEBUT + "(" + g[2].source.replace(/^\\b|\\b$/g, "") + ")\\b").test(ti);
+  }
+  function aVoir(r) {
+    var t = normT(r.tape), soir = r.p === "wz-tonight" || r.moment === "soir" || r.nye || r.heure && r.heure.a >= 1020;
+    if (soir || r.social || r.ville || r.types.some(function (T) { return T[1] !== "Balades et randonnées"; }) || /\b(attractions?|expositions?)\b/.test(t)) return null;
+    var g = A_VOIR.filter(function (x) { return t.search(x[1]) >= 0; })[0]; if (!g) return null;
+    // d'autres mots restent (« marché du château », « jardin des plantes ») : une recherche précise, pas un genre de lieu
+    var reste = r.reste; A_VOIR.forEach(function (x) { reste = reste.replace(x[1], " "); });
+    if (reste.replace(/\b(visiter|visite|voir|beaux?|belles?|jolie?s?|grande?s?|decouvrir|vue|point|bord|eau|air|plein|prendre|proches?|foret|famille)\b/g, " ").trim()) return null;
+    var vu = {}, l = pool().filter(function (e) {
+      if (!e.isPlace || e.isBar || !(e.distance <= 25)) return false;
+      var ti = normT(e.title); if (!lieuVu(g, e, ti) || JUNK_PLACE_RE.test(String(e.title || "")) || isClosed(e.title)) return false;
+      if (vu[ti]) return false; vu[ti] = 1; return true;
+    }).map(function (e) { return { ev: e, label: "À visiter · vérifie les horaires", score: e.distance * 6 - (e.photo && !e.photoGeneric ? 30 : 0) - (e.source === "openstreetmap" ? 0 : 20) }; }).sort(function (a, b) { return a.score - b.score; });
+    return l.length ? { dit: g[3], l: l } : null;
   }
   function repondre(txt) {
+    genre = null;
     var R = window.WzRecherche, r = Object.assign({}, R.lire(txt)), lieu = null, pres = /\b(pres de|a cote de|autour de) (moi|chez moi)\b|\ba pied\b|\btout pres\b/.test(r.tape);
     r.reste = r.reste.replace(/\b(pied|tout|cote|euros?|heures?|bonjour|salut|stp|svp|merci|bon|bonne|bien|sympa|peux|trouve[rz]?|propose[rz]?|voudrais|aimerais|connais|as|tu|ai|me|te|quand|comment|possible|sais|pas|plus|envie|idees?|ennuie|endroits?|coins?|lieux?|adresses?|chouettes?|cool|agreables?)\b/g, " ").replace(/\s+/g, " ").trim();
     if (AVEC_RE.test(normT(r.tape))) r.reste = sansQui(r.reste);
@@ -761,8 +814,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       // « café », « salon de thé » : des adresses pour le goûter ; « café philo » reste une sortie
       if (!lieu && !r.types.length && (/^cafes?$/.test(r.reste) || /\bsalons? de the\b/.test(normT(r.tape)))) { lieu = "resto"; r.reste = ""; r.gouter = true; }
       // un genre de table : « restaurant italien », « crêperie », « resto romantique »
-      var plat = lieu === "resto" ? r.reste : !lieu && /^(creperie|pizzeria|sushi)s?$/.test(r.reste) ? r.reste : r.types.length && /\b(restos?|restaurants?)\b/.test(normT(r.tape)) ? normT(r.tape).replace(/\b(restos?|restaurants?|un|une|en|de|ce|soir|demain|week|end)\b/g, " ").replace(/\s+/g, " ").trim() : "";
-      if (plat && !r.ville) { var tb = tablesPour(plat, txt); if (tb) return { dit: tb.dit, l: tb.l, lieux: true, ville: r.ville }; }
+      var plat = lieu === "resto" ? r.reste : !lieu && /^(creperie|pizzeria|sushi|couscous|ramen|bouillon|bouchon)s?$/.test(r.reste) ? r.reste : r.types.length && /\b(restos?|restaurants?)\b/.test(normT(r.tape)) ? normT(r.tape).replace(/\b(restos?|restaurants?|un|une|en|de|ce|soir|demain|week|end)\b/g, " ").replace(/\s+/g, " ").trim() : "";
+      if (plat && !r.ville) { var tb = tablesPour(plat, txt); if (tb) return { dit: tb.dit, l: tb.l, lieux: true, aucune: tb.aucune, ville: r.ville }; }
       if (lieu === "bar" && /^(vins?|bieres?|jeux|karaoke)$/.test(r.reste)) r.reste = "";   // « bar à vin »
       if (lieu && !r.reste) {
         var soir = r.p === "wz-tonight" || r.moment === "soir" || r.heure && r.heure.a >= 1020;
@@ -779,6 +832,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         if (pf) { var dit1 = function (x) { return normT([x.ev.title, x.ev.kind, x.ev.description].join(" ")).indexOf(pf) >= 0; }; lx = lx.filter(dit1).concat(lx.filter(function (x) { return !dit1(x); })); }
         if (lx.length) return { dit: sansEnvie ? "Pas d’adresse « " + (r.gouter ? "café" : envie === "gouter" ? "goûter" : envie) + " » dans notre sélection, voici les autres tables" : { resto: "Bonnes tables", bar: "Bars", musee: "Musées et monuments" }[lieu] + (dit ? " · " + dit.charAt(0).toLowerCase() + dit.slice(1) : ""), l: lx, lieux: true, ville: r.ville };
       }
+      var lv = lieu ? null : aVoir(r); if (lv) return { dit: lv.dit, l: lv.l, lieux: true, visite: true, ville: r.ville };
       var tout = pool().filter(function (e) {
         if (e.isPlace) return !JUNK_PLACE_RE.test(String(e.title || ""));
         if (!e.date || (e.dateFin || e.dateEnd || e.date) < t || isClosed(e.title) || SKIP_RE.test(String(e.title || ""))) return false;
@@ -813,13 +867,16 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var r = root(), lst = S.ranked.slice(S.offset, S.offset + 3), n = S.ranked.length, reste = n - S.offset - 3, rep = S.rep || {}; S.ecran = "res";
     var h = head() + '<button type="button" class="id-b" data-i="again">← Toutes les envies</button>' + champ();
     var v = rep.ville ? '<button type="button" class="wz-i-alt" data-i="qville" data-v="' + esc(rep.ville.cle) + '">' + (rep.ailleurs ? "Oui, chercher " : "Chercher ") + esc(aVille(rep.ville.nom)) + "</button>" : "";
+    var ad = !v && !rep.attend && !S.offset ? adressesPres(rep.aucune ? [] : S.ranked, function () { var z = document.getElementById("wz-idea"); if (S.rep === rep && z && !S.offset && !z.querySelector("#wz-i-map") && z.scrollTop < 40) screenReponse(); }) : null;
+    // aucune de nos tables ne fait cette cuisine : ces adresses-là répondent, plutôt que « les autres tables »
+    if (ad && (rep.aucune || !lst.length)) { r.innerHTML = h + ad; r.scrollTop = 0; return; }
     if (!lst.length) {
       if (rep.ailleurs) v = v.replace("wz-i-alt", "wz-i-go");
       h += "<h1>" + (rep.ailleurs ? "Tu cherches " + esc(aVille(rep.ville.nom)) + " ?" : rep.attend ? "Je cherche…" : "Je n’ai pas trouvé") + '</h1><div class="wz-i-sub">' + (rep.attend ? "Les sorties arrivent, encore un instant." : rep.ailleurs ? "Le site passera sur cette ville. Tu pourras revenir quand tu veux." : v ? "Je regarde seulement dans ta ville." : "Dis-moi un type de sortie, un jour, une heure. Par exemple :") + '</div><div class="wz-i-col">' + v +
         (rep.attend || v ? "" : ["Concert ce soir", "Expo demain après-midi", "Gratuit ce week-end"].map(function (x) { return '<button type="button" class="wz-i-alt" data-i="qex">' + x + "</button>"; }).join("")) + "</div>";
       r.innerHTML = h; r.scrollTop = 0; return;
     }
-    h += "<h1>" + esc(rep.titre || (n > 1 ? "J’ai trouvé " + n + (rep.lieux ? " idées" : " sorties") : "J’ai trouvé ça")) + "</h1>" + (rep.dit ? '<div class="wz-i-sub">' + esc(rep.dit) + "</div>" : "") + (v ? '<div class="id-a">' + v + "</div>" : "") + blocs(lst, reste);
+    h += "<h1>" + esc(rep.titre || (n > 1 ? "J’ai trouvé " + n + (rep.lieux ? " idées" : " sorties") : "J’ai trouvé ça")) + "</h1>" + (rep.dit ? '<div class="wz-i-sub">' + esc(rep.dit) + "</div>" : "") + (v ? '<div class="id-a">' + v + "</div>" : "") + blocs(lst, reste) + (ad || "");
     r.innerHTML = h; r.scrollTop = 0; formes(r);
   }
   function aVille(n) { return /^Le /.test(n) ? "au " + n.slice(3) : /^Les /.test(n) ? "aux " + n.slice(4) : "à " + n; }
@@ -919,7 +976,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // ---- itinéraire à pied, affiché dans le site (carte Leaflet + tracé) ----
   var rmap = null;
   function killMap() { if (rmap) { try { rmap.remove(); } catch (e) {} rmap = null; } }
-  function findEv(id) { var bb = barById(id); if (bb) return barEv(bb); if (isRestoId(id)) { var rr = (window.__wzRestos || []).filter(function (x) { return x.id === id; })[0]; return rr ? restoEv(rr) : null; } try { return allEvents().filter(function (e) { return String(e.id) === String(id); })[0]; } catch (e) { return null; } }
+  function findEv(id) { var ad = window.WzAdresses && window.WzAdresses.fiche(id); if (ad) return ad; var bb = barById(id); if (bb) return barEv(bb); if (isRestoId(id)) { var rr = (window.__wzRestos || []).filter(function (x) { return x.id === id; })[0]; return rr ? restoEv(rr) : null; } try { return allEvents().filter(function (e) { return String(e.id) === String(id); })[0]; } catch (e) { return null; } }
   function screenRoute(id) {
     var ev = findEv(id), r = root();
     if (!ev || !ev.lat || !ev.lng) return screenResult();
@@ -1300,10 +1357,36 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     barsSoir[b.id] = c;
     return { ev: c, label: "", when: "now", sansPhoto: !vraiePhoto(c), score: 1e6 };
   }
+  // ---- goûts : les genres que la personne garde (favoris, « J'y vais », souvenirs) passent un peu devant dans les enveloppes ----
+  // Seulement avec l'accord de la personne (« wz-gouts » = « oui », demandé une fois par nouveau/surprise.js, modifiable dans « Autres idées »). Sans ce oui, les souvenirs ne sont jamais lus ici.
+  // Rien n'est envoyé : on relit ce qui est déjà sur l'appareil. En dessous de deux signes, on ne conclut rien.
+  // Le coup de pouce ne fait passer ni une sortie à plus de 2 km devant une proche (« Maintenant »), ni un genre avant les deux autres : trois enveloppes restent trois genres.
+  var GENRES = ["Musique", "Soirée", "Spectacles", "Théâtre", "Festival", "Expo", "Sport", "Famille", "Marché", "Brocante"];
+  function goutsDe(favoris, suivis, souvenirs) {
+    var n = {}, vus = {};
+    function un(titre, genre, v) { var k = normT(titre); if (GENRES.indexOf(genre) === -1 || (k && vus[k])) return; if (k) vus[k] = 1; n[genre] = (n[genre] || 0) + v; }
+    (favoris || []).forEach(function (e) { if (!e.isPlace) un(e.title, e.category, 1); });
+    (suivis || []).forEach(function (s) { un(s.titre, s.genre, 1); });
+    // un souvenir ne dit que « Soirée » ou « Culture » : il compte pour moitié
+    (souvenirs || []).forEach(function (s) { var k = normT(s && s.placeName); if (!s || (k && vus[k])) return; if (k) vus[k] = 1; (s.category === "Soirée" ? ["Musique", "Soirée", "Festival"] : s.category === "Culture" ? ["Expo", "Spectacles", "Théâtre"] : []).forEach(function (g) { n[g] = (n[g] || 0) + .5; }); });
+    Object.keys(n).forEach(function (g) { if (n[g] < 2) delete n[g]; });
+    return n;
+  }
+  function goutsAccord() { try { return localStorage.getItem("wz-gouts") || ""; } catch (e) { return ""; } }   // « oui », « non », « vu » (question vue, sans réponse) ou rien
+  function gouts() { return goutsAccord() === "oui" ? goutsLus(true) : {}; }
+  // les genres dont on peut parler dans la question, d'après les cœurs et les « J'y vais » seulement
+  function goutsPressentis() { var n = goutsLus(false); return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }); }
+  function goutsLus(souvenirs) {
+    var f = [], s = [];
+    try { if (state.favorites.size) f = allEvents().filter(function (e) { return setHasEvent(state.favorites, e); }); } catch (e) {}
+    try { s = JSON.parse(localStorage.getItem("wz-surprise-suivi") || "[]"); if (!Array.isArray(s)) s = []; } catch (e) { s = []; }
+    return goutsDe(f, s, souvenirs ? window.__souvenirsList : []);
+  }
+  function goutBonus(n) { return n ? Math.min(60 * n, 180) : 0; }
   function envList(skip, mode) {
     restosLoad(); wxPrefetch();
     var h = new Date().getHours(), now = mode === "now", order = now ? ["env"] : mode && mode !== "later" ? [mode] : (h >= 22 || h < 5) ? ["tomorrow", "weekend"] : h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["today", "tomorrow", "weekend"];
-    var out = [], got = {}, n = nowMin();
+    var out = [], got = {}, n = nowMin(), aime = gouts();
     S = { when: order[0], want: [], sw: loadWant(), zone: "city", offset: 0, ranked: [], refine: false };
     if (["resto", "bar", "musee"].indexOf(S.sw) !== -1) S.sw = "any";   // des lieux, pas des sorties datées
     order.forEach(function (w, wi) {
@@ -1317,15 +1400,15 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         if (!now && ev.date === today() && (open || m < n + 60)) return;   // bientôt ou déjà ouvert : c'est « Maintenant »
         // ce qui dure des semaines (expo, marché…) passe après ce qui n'a lieu que maintenant
         var end = ev.dateFin || ev.dateEnd, long = !end || end <= ev.date ? 0 : (new Date(end) - new Date(ev.date)) / 864e5;
-        got[k] = 1; out.push({ ev: ev, label: x.label, when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie,
-          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : now ? 60 : 200) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) });
+        got[k] = 1; out.push({ ev: ev, label: x.label, gout: !!aime[ev.category], when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie,
+          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : now ? 60 : 200) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) - goutBonus(aime[ev.category]) });
       });
     });
     out.sort(function (a, b) { return a.score - b.score; });
-    // trois enveloppes, trois genres différents quand c'est possible
+    // trois enveloppes, trois genres différents quand c'est possible ; « Plus tard », on y tient davantage pour les trois premières, si l'autre genre reste à moins de 5 km
     var res = [], used = {};
     skip.forEach(function (id) { var e = findEv(id); if (e) used[e.category] = 1; });
-    while (out.length && res.length < 24) { var i = 0; while (i < out.length && used[out[i].ev.category]) i++; if (i >= out.length || out[i].score > out[0].score + 150) { used = {}; i = 0; } used[out[i].ev.category] = 1; res.push(out.splice(i, 1)[0]); }
+    while (out.length && res.length < 24) { var i = 0; while (i < out.length && used[out[i].ev.category]) i++; if (i >= out.length || out[i].score > out[0].score + (!now && res.length + skip.length < 3 && out[i].ev.distance <= Math.max(5, out[0].ev.distance) ? 450 : 150)) { used = {}; i = 0; } used[out[i].ev.category] = 1; res.push(out.splice(i, 1)[0]); }
     if (now && res.length + skip.length < 3) { var bar = barDuSoir(skip); if (bar) res.push(bar); }
     return res;
   }
@@ -1452,7 +1535,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     });
   }
   window.__wzSurpriseApi = {
-    list: envList, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
+    list: envList, gouts: { accord: goutsAccord, pressentis: goutsPressentis }, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
     aPied: walkMin, programmes: programmes, agenda: function (st) { fichierIcs(planIcs(st)); }, restos: restosLoad, barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
     stops: function (x) { S.when = x.when || "now"; S.planSkip = []; surpriseRank(); return planStops(x); },
     open: function (id) { if (barById(id) || isRestoId(id)) { document.body.classList.add("wz-idea-open"); S.fromDinner = false; return screenRoute(id); } openDetail(id); },
@@ -1509,8 +1592,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var h = new Date().getHours(), order = h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["now", "tonight", "tomorrow", "weekend"], i = 0;
     suite = null; surpriseCss(); restosLoad(); wxPrefetch();
     S = { when: order[0], want: ["any"], zone: "city", offset: 0, ranked: [] };
-    // on part du premier moment où il y a vraiment le choix
-    if (!window.__wzDataLoading) { try { while (i < order.length - 1 && idees(order[i], ["any"]).length < 3) i++; if (idees(order[i], ["any"]).length) S.when = order[i]; } catch (e) {} }
+    // on part du premier moment où il y a vraiment le choix (l'écran « envies + recherche » a ses propres boutons de moment)
+    if (!window.__nvEcran && !window.__wzDataLoading) { try { while (i < order.length - 1 && idees(order[i], ["any"]).length < 3) i++; if (idees(order[i], ["any"]).length) S.when = order[i]; } catch (e) {} }
     S.want = [];
     try { showView("discover"); } catch (e) {}
     if (window.__nvEcran) return screenAsk();

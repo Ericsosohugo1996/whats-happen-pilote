@@ -177,14 +177,15 @@
 
     if (window.__wzCountPaint) try { window.__wzCountPaint(); } catch (e) {}
     var wc = $("#wz-count"), vis = wc && wc.style.display !== "none";
-    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "") : "Les sorties " + esc(where()));
+    // petit écran : « autour de Lyon » (déjà écrit en haut) s'efface (nouveau.css), sinon le chiffre passait sur deux lignes et toute la page descendait
+    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "").replace(/ autour de .*$/, "<i>$&</i>") : "Les sorties " + esc(where()));
 
     $$(".nv-seg button", hero).forEach(function (b) {
       var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === p && x[0] !== "cal"; });
       var on = k === "cal" ? !std : k === p;
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
       if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(p) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
-      else if (k) setText($("em", b), chipN(k) ? chipN(k).toLocaleString("fr-FR") : "");
+      else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres ? chipN(k).toLocaleString("fr-FR") : "");
     });
     var qi = $("#nv-q"); if (document.activeElement !== qi && qi.value !== q) qi.value = q;
 
@@ -207,7 +208,8 @@
     var key = p ? p : "cal", nb;   // sans date choisie : le vrai total (la case « Date » ne compte qu'une partie)
     if (p && $('#wz-chips [data-key="' + key + '"]')) nb = chipN(key);
     else { var ck = p + "|" + s.city + "|" + act + "|" + q + "|" + document.querySelectorAll("#event-list .event-card").length + "|" + arrivees(); if (cnt.k !== ck) cnt = { k: ck, n: countPeriod(p) }; nb = cnt.n; }
-    setText($(".nv-meta span", xhead), nb ? nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
+    setText($(".nv-meta span", xhead), nb && !window.__wzPremieres ?   // Paris : jamais « 12 sorties » pendant que les 79 arrivent (premier-paquet.js)
+       nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
     $(".nv-meta button", xhead).hidden = !(p || act.length || q);
     // ville avec peu de concerts : on dit clairement que ceux de la grande ville proche sont ajoutés (data-loader.js)
     var au = $(".nv-autour", xhead), vo = []; try { vo = !S().userPos && nb && (!act.length || act.every(function (c) { return /^(Musique|Soirées?)$/.test(c); })) ? window.__wzConcertsAutour(S().city) : []; } catch (e) {}
@@ -403,7 +405,7 @@
   // la sélection (selection.js) lit toutes les sorties de la date choisie, pas seulement les cartes affichées ; refaite toutes les 10 min au plus
   var sel = { k: "", l: null };
   function best(p) {
-    if (!window.WzSelection || window.__wzDataLoading && !sel.l) return null;
+    if (!window.WzSelection || window.__wzDataLoading && !sel.l && !window.__wzSortiesLa && !window.__wzPremieres) return null;
     var s = S(), k = [p, s.city, !!s.userPos, Array.from(s.selectedCategories || []), s.selectedArrondissement, query(), allEvents().length, Object.keys(bad).length, Math.floor(Date.now() / 6e5)].join("|");
     if (k !== sel.k) {
       var l = []; try { l = WzSelection.choisir(baseVisibleEvents().filter(function (e) { return !bad[e.id] && matchesPeriod(e, p || null); }), p, 8); } catch (e) { return null; }
@@ -484,14 +486,21 @@
   };
   // la barre du haut est la même sur tous les écrans : ces boutons ramènent d'abord à l'accueil
   ["top", "explore", "city"].forEach(function (k) { var f = A[k]; A[k] = function (t) { if (host.classList.contains("hidden")) { showView("discover"); if (k === "top") return; } f(t); }; });
+  // le bouton touché change tout de suite ; la liste (jusqu'à 0,8 s de calcul à Paris sur un téléphone lent) suit, une fois l'écran repeint
+  function repond(b, on) { [].forEach.call(b.parentNode.children, function (x) { if (x.hasAttribute("aria-pressed")) x.setAttribute("aria-pressed", String(x === on)); }); }
+  function apresEcran(f) { var fait = 0, go = function () { if (!fait) { fait = 1; f(); setTimeout(sync, 60); } }; requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200); }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-nv],[data-when],[data-cat],[data-ev],#nv-more"); if (!t || !(host.contains(t) || head.contains(t))) return;
     if (t === more) { document.body.classList.remove("nv-short"); more.hidden = true; return; }
-    if (t.hasAttribute("data-when")) { if (t.closest("#nv-hero")) setPeriod(t.getAttribute("data-when")); }
+    if (t.hasAttribute("data-when")) {
+      if (t.closest("#nv-hero")) { var w = t.getAttribute("data-when"); if (w === "cal") setPeriod(w); else { repond(t, t); return apresEcran(function () { setPeriod(w); }); } }
+    }
     else if (t.hasAttribute("data-ev")) openDetail(t.getAttribute("data-ev"));
     else if (t.hasAttribute("data-cat") && t.closest(".nv-chips")) {
       var c = t.getAttribute("data-cat");
-      if (c === "all") { S().selectedCategories = new Set(); redraw(); } else { var b = cats()[+c]; if (b) b.click(); }
+      var b = cats()[+c]; repond(t, c === "all" || t.getAttribute("aria-pressed") === "true" ? t.parentNode.querySelector('[data-cat="all"]') : t);
+      t.parentNode.__h = "";   // redessinée ensuite d'après le vrai choix
+      return apresEcran(function () { if (c === "all") { S().selectedCategories = new Set(); redraw(); } else if (b) b.click(); });
     } else { var a = A[t.getAttribute("data-nv")]; if (a) a(t); }
     setTimeout(sync, 60);
   });

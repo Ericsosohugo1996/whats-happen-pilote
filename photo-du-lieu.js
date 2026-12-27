@@ -11,13 +11,19 @@
   var R = window.WzPhotoRegles;
   if (!R || !window.fetch || window.__wzPhotoDuLieu) return;
   window.__wzPhotoDuLieu = true;
-  var avant = window.fetch, RE = /\/data\/(events|bars)\/([^\/]+?)(\.soon)?\.json$/;
+  var avant = window.fetch, RE = /\/data\/(events|bars)(?:-vite)?\/([^\/]+?)(\.soon)?\.json$/;
   var plusP = null, lieuxP = {};
   function lire(u) {   // __wzListes : listes partagées avec photo-verifiee.js, demandées une seule fois
     var L = window.__wzListes = window.__wzListes || {};
     return L[u] || (L[u] = avant.call(window, u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
   }
-  function plus() { return plusP || (plusP = lire("/photos-lieux-plus.json").then(function (d) { return d || {}; })); }
+  function prete(v) { return window.__wzPhotosPretes ? window.__wzPhotosPretes(v) : Promise.resolve(null); }   // le petit fichier de la ville (photos-pretes.js), ou null
+  function plus(v) {
+    return prete(v).then(function (d) {
+      if (d) { var b = {}, s = {}; b[v] = d.b; s[v] = d.s; return { bars: b, salles: s }; }
+      return plusP || (plusP = lire("/photos-lieux-plus.json").then(function (x) { return x || {}; }));
+    });
+  }
   function cle(t) {
     return R.fold(t).replace(/œ/g, "oe").replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").split(/[^a-z0-9]+/)
       .filter(function (w) { return w && !/^(le|la|les|l|de|du|des|d|et|a|au|aux|en)$/.test(w); }).join(" ");
@@ -28,8 +34,10 @@
   }
   // lieux dont la photo a été contrôlée à l'œil, rangés par nom
   function lieux(v) {
-    if (!lieuxP[v]) lieuxP[v] = Promise.all([lire("/data/photos-verifiees/" + encodeURIComponent(v) + ".json"), lire("/photos-controlees/" + encodeURIComponent(v) + ".json")])
-      .then(function (x) {
+    if (!lieuxP[v]) lieuxP[v] = prete(v).then(function (d) {
+      if (d) { var ids = {}; Object.keys(d.v).forEach(function (id) { ids[id] = d.v[id].file; }); return [{ items: d.v }, { valide: ids }]; }
+      return Promise.all([lire("/data/photos-verifiees/" + encodeURIComponent(v) + ".json"), lire("/photos-controlees/" + encodeURIComponent(v) + ".json")]);
+    }).then(function (x) {
         var it = (x[0] && x[0].items) || {}, ok = (x[1] && x[1].valide) || {}, m = {};
         Object.keys(ok).forEach(function (id) {
           var p = it[id]; if (!p || !p.u || p.file !== ok[id] || !isFinite(p.lat)) return;
@@ -45,9 +53,24 @@
   }
   function poser(ev, u, c, page) {
     ev.photo = u; ev.photoCredit = c; ev.photoPage = page || ""; ev.photoVenue = true; ev.__wzPh = 1;
-    delete ev.photoGeneric; delete ev.photoAmbiance; delete ev.photoNeutral;
+    delete ev.photoGeneric; delete ev.photoAmbiance; delete ev.photoNeutral; delete ev.photoCommune;
   }
   function illustre(ev) { return !ev.photo || ev.photoGeneric || ev.photoAmbiance || ev.photoNeutral; }
+  // « 2 rue Antoine Martin Musée Crozatier, Le Puy » : l'adresse passe avant le nom du lieu. On cherche le nom complet
+  // d'un lieu contrôlé dans l'adresse (déc. 2026). Refusés : « rue du Château X » (c'est la rue, pas le château), et une
+  // place ou un quai, sauf pour ce qui se passe dehors (le Musée de Valence n'est pas la place des Ormeaux).
+  var VOIE = /^(place|rue|quai|cours|square|esplanade|avenue|boulevard|pont|allee|allees|promenade|parvis|port|quartier)\b/;
+  var AVANT = /\b(rue|avenue|boulevard|chemin|route|impasse|allee|allees|parking|place|quai|square|montee|passage|cote|pres|face|devant|derriere)$/;
+  function nomDansAdresse(ev, m) {
+    var dehors = /^(Marché|Brocante|Festival)$/.test(ev.category), bouts = String(ev.place || "").split(",").map(cle), best = null;
+    Object.keys(m).forEach(function (k) {
+      if (k.indexOf(" ") < 0 || (VOIE.test(k) && !dehors)) return;
+      var ici = bouts.some(function (b) { var i = (" " + b + " ").indexOf(" " + k + " "); return i >= 0 && !AVANT.test(b.slice(0, i).trim()); });
+      if (!ici || (best && best.k.length >= k.length)) return;
+      m[k].forEach(function (p) { var x = metres(ev, p); if (x < 400 && (!best || best.k !== k || x < best.x)) best = { x: x, p: p, k: k }; });
+    });
+    return best;
+  }
   function appliquer(liste, genre, v, d, m) {
     var bars = (d.bars && d.bars[v]) || {}, salles = (d.salles && d.salles[v]) || [];
     liste.forEach(function (ev) {
@@ -60,6 +83,7 @@
       if (ev.isPlace || !isFinite(ev.lat) || !ev.lat) return;
       var k = cle(String(ev.place || "").split(",")[0]), best = null;
       (m[k] || []).forEach(function (p) { var x = metres(ev, p); if (x < 400 && (!best || x < best.x)) best = { x: x, p: p }; });
+      if (!best) best = nomDansAdresse(ev, m);
       if (best) { poser(ev, best.p.u, credit(best.p), best.p.page); return; }
       for (var i = 0; i < salles.length; i++) {
         var s = salles[i];
@@ -74,7 +98,7 @@
     try { var U = new URL(url, location.href); if (U.origin === location.origin) c = U.pathname; } catch (e) {}
     var p = avant.apply(window, arguments), t = c.match(RE);
     if (!t) return p;
-    var v = decodeURIComponent(t[2]), pret = Promise.all([plus(), t[1] === "events" ? lieux(v) : {}]);
+    var v = decodeURIComponent(t[2]), pret = Promise.all([plus(v), t[1] === "events" ? lieux(v) : {}]);
     return p.then(function (r) {
       try {
         var j = r.json.bind(r);

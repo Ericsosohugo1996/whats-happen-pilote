@@ -1,0 +1,968 @@
+{
+ "aix": {
+  "n": "Aix-en-Provence",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Fontaine_de_la_Rotonde_-_Aix-en-Provence.JPG/960px-Fontaine_de_la_Rotonde_-_Aix-en-Provence.JPG",
+  "a": "Rainbow0413",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Fontaine_de_la_Rotonde_-_Aix-en-Provence.JPG"
+ },
+ "st": {
+  "n": "Saint-Tropez",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Bell_tower_of_the_church_Our_Lady_of_the_Assumption_in_Saint-Tropez%2C_France_%2852723273607%29.jpg/960px-Bell_tower_of_the_church_Our_Lady_of_the_Assumption_in_Saint-Tropez%2C_France_%2852723273607%29.jpg",
+  "a": "dronepicr",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Bell_tower_of_the_church_Our_Lady_of_the_Assumption_in_Saint-Tropez,_France_(52723273607).jpg"
+ },
+ "ram": {
+  "n": "Ramatuelle",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ramatuelle_Panorama.jpg/960px-Ramatuelle_Panorama.jpg",
+  "a": "En-bateau",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Ramatuelle_Panorama.jpg"
+ },
+ "ste": {
+  "n": "Sainte-Maxime",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Digue_et_plage_de_Sainte-Maxime.jpg/960px-Digue_et_plage_de_Sainte-Maxime.jpg",
+  "a": "André ALLIOT",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Digue_et_plage_de_Sainte-Maxime.jpg"
+ },
+ "lcv": {
+  "n": "La Croix-Valmer",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/MairieLaCroixValmer_17_06_2010.JPG/960px-MairieLaCroixValmer_17_06_2010.JPG",
+  "a": "Efbé",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:MairieLaCroixValmer_17_06_2010.JPG"
+ },
+ "sens": {
+  "n": "Sens",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Cath%C3%A9drale_Saint-%C3%89tienne%2C_Sens-6998.jpg/960px-Cath%C3%A9drale_Saint-%C3%89tienne%2C_Sens-6998.jpg",
+  "a": "Raimond Spekking",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Saint-%C3%89tienne,_Sens-6998.jpg"
+ },
+ "drag": {
+  "n": "Draguignan",
+  "u": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Couvent_et_Chapelle_des_Minimes_-_Draguignan_%282%29.jpg",
+  "a": "Edouard-rainaut",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Couvent_et_Chapelle_des_Minimes_-_Draguignan_(2).jpg"
+ },
+ "moug": {
+  "n": "Mougins",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mougins_01_%28cropped%29.jpg/960px-Mougins_01_%28cropped%29.jpg",
+  "a": "Olivier Cleynen",
+  "l": "CC BY 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Mougins_01_(cropped).jpg"
+ },
+ "mart": {
+  "n": "Martigues",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Martigues_-_Miroir_aux_Oiseaux.jpg/960px-Martigues_-_Miroir_aux_Oiseaux.jpg",
+  "a": "Benjamin Smith",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Martigues_-_Miroir_aux_Oiseaux.jpg"
+ },
+ "nantes": {
+  "n": "Nantes",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Marit%C3%A9.jpg/960px-Marit%C3%A9.jpg",
+  "a": "Jibi44",
+  "l": "CC BY 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:Marit%C3%A9.jpg"
+ },
+ "rennes": {
+  "n": "Rennes",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Vue_sud-ouest_de_la_place_du_parlement_de_Bretagne%2C_Rennes%2C_France.jpg/960px-Vue_sud-ouest_de_la_place_du_parlement_de_Bretagne%2C_Rennes%2C_France.jpg",
+  "a": "Édouard Hue",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vue_sud-ouest_de_la_place_du_parlement_de_Bretagne,_Rennes,_France.jpg"
+ },
+ "brest": {
+  "n": "Brest",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Chateau_de_Brest_et_Tour_Tanguy.jpg/960px-Chateau_de_Brest_et_Tour_Tanguy.jpg",
+  "a": "Julien Carnot",
+  "l": "CC BY-SA 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:Chateau_de_Brest_et_Tour_Tanguy.jpg"
+ },
+ "bordeaux": {
+  "n": "Bordeaux",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/138_-_Place_de_la_Bourse_et_le_miroir_d%27eau_-_Bordeaux.jpg/960px-138_-_Place_de_la_Bourse_et_le_miroir_d%27eau_-_Bordeaux.jpg",
+  "a": "Patrick Despoix",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:138_-_Place_de_la_Bourse_et_le_miroir_d'eau_-_Bordeaux.jpg"
+ },
+ "toulouse": {
+  "n": "Toulouse",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Toulouse_Capitole_Night_Wikimedia_Commons.jpg/960px-Toulouse_Capitole_Night_Wikimedia_Commons.jpg",
+  "a": "Benh LIEU SONG",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Toulouse_Capitole_Night_Wikimedia_Commons.jpg"
+ },
+ "marseille": {
+  "n": "Marseille",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Notre-Dame_de_la_Garde_aerial_view_2020_%28cropped%29.jpeg/960px-Notre-Dame_de_la_Garde_aerial_view_2020_%28cropped%29.jpeg",
+  "a": "Earth777",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_la_Garde_aerial_view_2020_(cropped).jpeg"
+ },
+ "montgeron": {
+  "n": "Montgeron",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/H%C3%B4tel_de_Ville_de_Montgeron.jpg/960px-H%C3%B4tel_de_Ville_de_Montgeron.jpg",
+  "a": "Ville de Montgeron",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_Ville_de_Montgeron.jpg"
+ },
+ "lille": {
+  "n": "Lille",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Lille_Grand_Place.JPG/960px-Lille_Grand_Place.JPG",
+  "a": "Molde20",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Lille_Grand_Place.JPG"
+ },
+ "dijon": {
+  "n": "Dijon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Palais_des_ducs_et_des_%C3%A9tats_de_Bourgogne_Dijon.jpg/960px-Palais_des_ducs_et_des_%C3%A9tats_de_Bourgogne_Dijon.jpg",
+  "a": "cdelaitre",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Palais_des_ducs_et_des_%C3%A9tats_de_Bourgogne_Dijon.jpg"
+ },
+ "chambery": {
+  "n": "Chambéry",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Ch%C3%A2teau_des_Ducs_de_Savoie_-_Chamb%C3%A9ry.JPG/960px-Ch%C3%A2teau_des_Ducs_de_Savoie_-_Chamb%C3%A9ry.JPG",
+  "a": "Florian Pépellin",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_des_Ducs_de_Savoie_-_Chamb%C3%A9ry.JPG"
+ },
+ "rouen": {
+  "n": "Rouen",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Gros-Horloge%2C_Rouen%2C_West_View_140215_2.jpg/960px-Gros-Horloge%2C_Rouen%2C_West_View_140215_2.jpg",
+  "a": "DXR",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Gros-Horloge,_Rouen,_West_View_140215_2.jpg"
+ },
+ "reims": {
+  "n": "Reims",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Cath%C3%A9drale_Notre-Dame_de_Reims_%28fa%C3%A7ade%29.jpg/960px-Cath%C3%A9drale_Notre-Dame_de_Reims_%28fa%C3%A7ade%29.jpg",
+  "a": "Lumaca",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_Reims_(fa%C3%A7ade).jpg"
+ },
+ "montpellier": {
+  "n": "Montpellier",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Montpellier_Place_de_la_Com%C3%A9die.jpg/960px-Montpellier_Place_de_la_Com%C3%A9die.jpg",
+  "a": "Wolfgang Staudt",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Montpellier_Place_de_la_Com%C3%A9die.jpg"
+ },
+ "angers": {
+  "n": "Angers",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ch%C3%A2teau_d%27Angers%2C_South_view_20170611_1.jpg/960px-Ch%C3%A2teau_d%27Angers%2C_South_view_20170611_1.jpg",
+  "a": "DXR",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d'Angers,_South_view_20170611_1.jpg"
+ },
+ "avignon": {
+  "n": "Avignon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Palais_des_Papes%2CAvignon.JPG/960px-Palais_des_Papes%2CAvignon.JPG",
+  "a": "Prem Kaji KAFLE",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Palais_des_Papes,Avignon.JPG"
+ },
+ "strasbourg": {
+  "n": "Strasbourg",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Strasbourg_Cathedral_Exterior_-_Diliff.jpg/960px-Strasbourg_Cathedral_Exterior_-_Diliff.jpg",
+  "a": "Diliff",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Strasbourg_Cathedral_Exterior_-_Diliff.jpg"
+ },
+ "metz": {
+  "n": "Metz",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Metz_centre_ville.jpg/960px-Metz_centre_ville.jpg",
+  "a": "Philippe Gisselbrecht/ Ville de Metz",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Metz_centre_ville.jpg"
+ },
+ "caen": {
+  "n": "Caen",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG/960px-Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG",
+  "a": "Benoit-caen",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_sud_du_ch%C3%A2teau_de_Caen.JPG"
+ },
+ "bourgenbresse": {
+  "n": "Bourg-en-Bresse",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/H%C3%B4tel_Ville_Bourg_Bresse_2.jpg/960px-H%C3%B4tel_Ville_Bourg_Bresse_2.jpg",
+  "a": "Chabe01",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Ville_Bourg_Bresse_2.jpg"
+ },
+ "laon": {
+  "n": "Laon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/La_cath%C3%A9drale_de_Laon_DSC_0707.jpg/960px-La_cath%C3%A9drale_de_Laon_DSC_0707.jpg",
+  "a": "Pline",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:La_cath%C3%A9drale_de_Laon_DSC_0707.jpg"
+ },
+ "moulins": {
+  "n": "Moulins",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Cath%C3%A9drale_Notre_Dame_et_%C3%A9glise_du_Sacr%C3%A9_Coeur_de_Moulins_2006-07-24.jpg/960px-Cath%C3%A9drale_Notre_Dame_et_%C3%A9glise_du_Sacr%C3%A9_Coeur_de_Moulins_2006-07-24.jpg",
+  "a": "jean-louis Zimmermann",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre_Dame_et_%C3%A9glise_du_Sacr%C3%A9_Coeur_de_Moulins_2006-07-24.jpg"
+ },
+ "digne": {
+  "n": "Digne-les-Bains",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Digne_les_bains_-_vue_est.jpg/960px-Digne_les_bains_-_vue_est.jpg",
+  "a": "Jean-Christophe BENOIST",
+  "l": "CC BY 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Digne_les_bains_-_vue_est.jpg"
+ },
+ "gap": {
+  "n": "Gap",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Vue_sur_le_centre-ville_de_Gap_depuis_Puymaure.jpg/960px-Vue_sur_le_centre-ville_de_Gap_depuis_Puymaure.jpg",
+  "a": "Le corrigateur",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vue_sur_le_centre-ville_de_Gap_depuis_Puymaure.jpg"
+ },
+ "nice": {
+  "n": "Nice",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Port_Of_Nice%2C_C%C3%B4te_d%27Azur.jpg/960px-Port_Of_Nice%2C_C%C3%B4te_d%27Azur.jpg",
+  "a": "Moody Dreiza ( Moody751 at English Wikipedia )",
+  "l": "CC BY 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:Port_Of_Nice,_C%C3%B4te_d'Azur.jpg"
+ },
+ "privas": {
+  "n": "Privas",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Privas2.jpg/960px-Privas2.jpg",
+  "a": "Anotine",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Privas2.jpg"
+ },
+ "charleville": {
+  "n": "Charleville-Mézières",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Charleville_place_ducale.jpg/960px-Charleville_place_ducale.jpg",
+  "a": "Ad Meskens",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Charleville_place_ducale.jpg"
+ },
+ "foix": {
+  "n": "Foix",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Foix_-_Ch%C3%A2teau_et_ville.jpg/960px-Foix_-_Ch%C3%A2teau_et_ville.jpg",
+  "a": "BastienM",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Foix_-_Ch%C3%A2teau_et_ville.jpg"
+ },
+ "troyes": {
+  "n": "Troyes",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Troyes_centre_ville1.JPG/960px-Troyes_centre_ville1.JPG",
+  "a": "KBWEi at German Wikipedia ( Original text: KBWEi 21:50, 14. Okt. 2007 (CEST) )",
+  "l": "Public domain",
+  "p": "https://commons.wikimedia.org/wiki/File:Troyes_centre_ville1.JPG"
+ },
+ "carcassonne": {
+  "n": "Carcassonne",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/1_carcassonne_aerial_2016.jpg/960px-1_carcassonne_aerial_2016.jpg",
+  "a": "Chensiyuan",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:1_carcassonne_aerial_2016.jpg"
+ },
+ "rodez": {
+  "n": "Rodez",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Rodez_view.jpg/960px-Rodez_view.jpg",
+  "a": "kallerna",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Rodez_view.jpg"
+ },
+ "aurillac": {
+  "n": "Aurillac",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Aurillac_QuartierStGeraud.jpg/960px-Aurillac_QuartierStGeraud.jpg",
+  "a": "B.navez",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Aurillac_QuartierStGeraud.jpg"
+ },
+ "angouleme": {
+  "n": "Angoulême",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Angouleme.jpg/960px-Angouleme.jpg",
+  "a": "Jack ma",
+  "l": "Public domain",
+  "p": "https://commons.wikimedia.org/wiki/File:Angouleme.jpg"
+ },
+ "larochelle": {
+  "n": "La Rochelle",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/La_Rochelle_Vieux-Port.JPG/960px-La_Rochelle_Vieux-Port.JPG",
+  "a": "Remi Jouan",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:La_Rochelle_Vieux-Port.JPG"
+ },
+ "bourges": {
+  "n": "Bourges",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Bourges.JPG/960px-Bourges.JPG",
+  "a": "KoS",
+  "l": "Public domain",
+  "p": "https://commons.wikimedia.org/wiki/File:Bourges.JPG"
+ },
+ "tulle": {
+  "n": "Tulle",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Tulle_Pr%C3%A9fecture.jpg/960px-Tulle_Pr%C3%A9fecture.jpg",
+  "a": "F. Lavie",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Tulle_Pr%C3%A9fecture.jpg"
+ },
+ "ajaccio": {
+  "n": "Ajaccio",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Aiacciu_View_1.jpg/960px-Aiacciu_View_1.jpg",
+  "a": "Julian Nyča",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Aiacciu_View_1.jpg"
+ },
+ "stbrieuc": {
+  "n": "Saint-Brieuc",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Saint-Brieuc-mairie.JPG/960px-Saint-Brieuc-mairie.JPG",
+  "a": "Presko",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Saint-Brieuc-mairie.JPG"
+ },
+ "gueret": {
+  "n": "Guéret",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Gu%C3%A9ret_jardin_Villard_%285%29.jpg/960px-Gu%C3%A9ret_jardin_Villard_%285%29.jpg",
+  "a": "Père Igor",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Gu%C3%A9ret_jardin_Villard_(5).jpg"
+ },
+ "perigueux": {
+  "n": "Périgueux",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/P%C3%A9rigueux_%28Fr%29%2C_cath%C3%A9drale_St.Front%2C_ext%C3%A9rieur.jpg/960px-P%C3%A9rigueux_%28Fr%29%2C_cath%C3%A9drale_St.Front%2C_ext%C3%A9rieur.jpg",
+  "a": "Havang(nl)",
+  "l": "CC0",
+  "p": "https://commons.wikimedia.org/wiki/File:P%C3%A9rigueux_(Fr),_cath%C3%A9drale_St.Front,_ext%C3%A9rieur.jpg"
+ },
+ "besancon": {
+  "n": "Besançon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Besan%C3%A7on%2C_la_vieille_ville_vue_depuis_les_Glacis.jpg/960px-Besan%C3%A7on%2C_la_vieille_ville_vue_depuis_les_Glacis.jpg",
+  "a": "Wikipedro",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on,_la_vieille_ville_vue_depuis_les_Glacis.jpg"
+ },
+ "valence": {
+  "n": "Valence",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Kiosque_2004-09-18_009.jpg/960px-Kiosque_2004-09-18_009.jpg",
+  "a": "Jacques FORÊT : Sequajectrof",
+  "l": "CC BY-SA 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:Kiosque_2004-09-18_009.jpg"
+ },
+ "evreux": {
+  "n": "Évreux",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Evreux_-_2016-06-15_-_IMG_1262.jpg/960px-Evreux_-_2016-06-15_-_IMG_1262.jpg",
+  "a": "Poudou99",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Evreux_-_2016-06-15_-_IMG_1262.jpg"
+ },
+ "chartres": {
+  "n": "Chartres",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/France_Eure_et_Loir_Chartres_Cathedrale_nuit_02.jpg/960px-France_Eure_et_Loir_Chartres_Cathedrale_nuit_02.jpg",
+  "a": "Calips",
+  "l": "CC BY 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:France_Eure_et_Loir_Chartres_Cathedrale_nuit_02.jpg"
+ },
+ "quimper": {
+  "n": "Quimper",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Odet_in_Quimper.jpg/960px-Odet_in_Quimper.jpg",
+  "a": "Renegade at Dutch Wikipedia",
+  "l": "Public domain",
+  "p": "https://commons.wikimedia.org/wiki/File:Odet_in_Quimper.jpg"
+ },
+ "auch": {
+  "n": "Auch",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Tour_d%27Armagnac_et_cath%C3%A9drale_Sainte-Marie%2C_Auch.jpg/960px-Tour_d%27Armagnac_et_cath%C3%A9drale_Sainte-Marie%2C_Auch.jpg",
+  "a": "Duch",
+  "l": "CC BY 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Tour_d'Armagnac_et_cath%C3%A9drale_Sainte-Marie,_Auch.jpg"
+ },
+ "chateauroux": {
+  "n": "Châteauroux",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Ch%C3%A2teau_Raoul_2.JPG/960px-Ch%C3%A2teau_Raoul_2.JPG",
+  "a": "Nouill",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Raoul_2.JPG"
+ },
+ "tours": {
+  "n": "Tours",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Morning_in_September_in_Tours_18.jpg/960px-Morning_in_September_in_Tours_18.jpg",
+  "a": "Szilas",
+  "l": "CC BY 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Morning_in_September_in_Tours_18.jpg"
+ },
+ "grenoble": {
+  "n": "Grenoble",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Grenoble_01.JPG/960px-Grenoble_01.JPG",
+  "a": "Brücke-Osteuropa",
+  "l": "Public domain",
+  "p": "https://commons.wikimedia.org/wiki/File:Grenoble_01.JPG"
+ },
+ "lons": {
+  "n": "Lons-le-Saunier",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Lons-le-Saunier_-_Place_de_la_libert%C3%A9_5.jpg/960px-Lons-le-Saunier_-_Place_de_la_libert%C3%A9_5.jpg",
+  "a": "photography taken by Christophe.Finot",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Lons-le-Saunier_-_Place_de_la_libert%C3%A9_5.jpg"
+ },
+ "montdemarsan": {
+  "n": "Mont-de-Marsan",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Confluent_Mont_de_Marsan.JPG/960px-Confluent_Mont_de_Marsan.JPG",
+  "a": "Jibi44",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Confluent_Mont_de_Marsan.JPG"
+ },
+ "blois": {
+  "n": "Blois",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/00_2407_Cath%C3%A9drale_Saint-Louis_de_Blois.jpg/960px-00_2407_Cath%C3%A9drale_Saint-Louis_de_Blois.jpg",
+  "a": "W. Bulach",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:00_2407_Cath%C3%A9drale_Saint-Louis_de_Blois.jpg"
+ },
+ "stetienne": {
+  "n": "Saint-Étienne",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Saint-etienne_hotel_de_ville.JPG/960px-Saint-etienne_hotel_de_ville.JPG",
+  "a": "Velvet",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Saint-etienne_hotel_de_ville.JPG"
+ },
+ "lepuy": {
+  "n": "Le Puy-en-Velay",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/00_0590_Le_Puy-en-Velay_-_D%C3%A9partement_Haute-Loire.jpg/960px-00_0590_Le_Puy-en-Velay_-_D%C3%A9partement_Haute-Loire.jpg",
+  "a": "W. Bulach",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:00_0590_Le_Puy-en-Velay_-_D%C3%A9partement_Haute-Loire.jpg"
+ },
+ "orleans": {
+  "n": "Orléans",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Orl%C3%A9ans%2C_l%27automne_est_l%C3%A0_!.jpg/960px-Orl%C3%A9ans%2C_l%27automne_est_l%C3%A0_!.jpg",
+  "a": "Anthony Bourgouin",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Orl%C3%A9ans,_l'automne_est_l%C3%A0_!.jpg"
+ },
+ "cahors": {
+  "n": "Cahors",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Cahors_pont_Valentre_vgen.jpg/960px-Cahors_pont_Valentre_vgen.jpg",
+  "a": "The original uploader was Accrochoc at French Wikipedia .",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Cahors_pont_Valentre_vgen.jpg"
+ },
+ "agen": {
+  "n": "Agen",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Agen_-_Th%C3%A9%C3%A2tre_Ducourneau_-_1.jpg/960px-Agen_-_Th%C3%A9%C3%A2tre_Ducourneau_-_1.jpg",
+  "a": "Benjamin Smith",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Agen_-_Th%C3%A9%C3%A2tre_Ducourneau_-_1.jpg"
+ },
+ "mende": {
+  "n": "Mende",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Mende-cathedrale-1.JPG/960px-Mende-cathedrale-1.JPG",
+  "a": "civodule",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Mende-cathedrale-1.JPG"
+ },
+ "stlo": {
+  "n": "Saint-Lô",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Vue-Est-depuis-Notre-Dame-Saint-Lo.JPG/960px-Vue-Est-depuis-Notre-Dame-Saint-Lo.JPG",
+  "a": "N. Lenoir",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vue-Est-depuis-Notre-Dame-Saint-Lo.JPG"
+ },
+ "chalons": {
+  "n": "Châlons-en-Champagne",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/H%C3%B4tel_de_ville_de_Ch%C3%A2lons-en-Champagne_%28Marne%29.JPG/960px-H%C3%B4tel_de_ville_de_Ch%C3%A2lons-en-Champagne_%28Marne%29.JPG",
+  "a": "TitTornade",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_ville_de_Ch%C3%A2lons-en-Champagne_(Marne).JPG"
+ },
+ "chaumont": {
+  "n": "Chaumont",
+  "u": "https://upload.wikimedia.org/wikipedia/commons/2/23/Chaumont_%28Haute-Marne%29_vieille_ville.jpg",
+  "a": "Chaumont52",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Chaumont_(Haute-Marne)_vieille_ville.jpg"
+ },
+ "laval": {
+  "n": "Laval",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Ch%C3%A2teau_Vieux_Laval_2.JPG/960px-Ch%C3%A2teau_Vieux_Laval_2.JPG",
+  "a": "Celeste (permission given to User:Oie blanche )",
+  "l": "CC BY 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Vieux_Laval_2.JPG"
+ },
+ "nancy": {
+  "n": "Nancy",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Nancy%2C_Place_Stanislas%2C_E.H%C3%A9r%C3%A9%2C_1752-60.jpg/960px-Nancy%2C_Place_Stanislas%2C_E.H%C3%A9r%C3%A9%2C_1752-60.jpg",
+  "a": "Parsifall",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Nancy,_Place_Stanislas,_E.H%C3%A9r%C3%A9,_1752-60.jpg"
+ },
+ "barleduc": {
+  "n": "Bar-le-Duc",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Bar-le-Duc_Place_Saint-Pierre.jpg/960px-Bar-le-Duc_Place_Saint-Pierre.jpg",
+  "a": "TCY",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Bar-le-Duc_Place_Saint-Pierre.jpg"
+ },
+ "vannes": {
+  "n": "Vannes",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Port_de_Vannes_quai_Eric_Tabarly.jpg/960px-Port_de_Vannes_quai_Eric_Tabarly.jpg",
+  "a": "Myrabella",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Port_de_Vannes_quai_Eric_Tabarly.jpg"
+ },
+ "nevers": {
+  "n": "Nevers",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Nevers-Loirebr%C3%A9ck--w.jpg/960px-Nevers-Loirebr%C3%A9ck--w.jpg",
+  "a": "Original: Jochen Jahnke at German Wikipedia Modifications: Cornischong at Luxemb",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Nevers-Loirebr%C3%A9ck--w.jpg"
+ },
+ "beauvais": {
+  "n": "Beauvais",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Beauvais_Cathedral_Exterior_1%2C_Picardy%2C_France_-_Diliff.jpg/960px-Beauvais_Cathedral_Exterior_1%2C_Picardy%2C_France_-_Diliff.jpg",
+  "a": "Diliff",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Beauvais_Cathedral_Exterior_1,_Picardy,_France_-_Diliff.jpg"
+ },
+ "alencon": {
+  "n": "Alençon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/H%C3%B4tel_de_Ville_Alen%C3%A7on.jpg/960px-H%C3%B4tel_de_Ville_Alen%C3%A7on.jpg",
+  "a": "Paolo Carnassale",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_Ville_Alen%C3%A7on.jpg"
+ },
+ "arras": {
+  "n": "Arras",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Beffroi_d%27Arras_%2802%29.jpg/960px-Beffroi_d%27Arras_%2802%29.jpg",
+  "a": "JackyM59",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Beffroi_d'Arras_(02).jpg"
+ },
+ "clermont": {
+  "n": "Clermont-Ferrand",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Grande_roue_-_Clermont-Ferrand.jpg/960px-Grande_roue_-_Clermont-Ferrand.jpg",
+  "a": "bebatut",
+  "l": "CC BY-SA 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Grande_roue_-_Clermont-Ferrand.jpg"
+ },
+ "pau": {
+  "n": "Pau",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Ch%C3%A2teau_de_Pau_depuis_jardin.JPG/960px-Ch%C3%A2teau_de_Pau_depuis_jardin.JPG",
+  "a": "Flo641",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Pau_depuis_jardin.JPG"
+ },
+ "tarbes": {
+  "n": "Tarbes",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Mairie_de_Tarbes_%28Hautes-Pyr%C3%A9n%C3%A9es%2C_France%29.jpg/960px-Mairie_de_Tarbes_%28Hautes-Pyr%C3%A9n%C3%A9es%2C_France%29.jpg",
+  "a": "Florent Pécassou",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Mairie_de_Tarbes_(Hautes-Pyr%C3%A9n%C3%A9es,_France).jpg"
+ },
+ "perpignan": {
+  "n": "Perpignan",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Perpignan_Castillet_1.jpg/960px-Perpignan_Castillet_1.jpg",
+  "a": "Palauenc05",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Perpignan_Castillet_1.jpg"
+ },
+ "colmar": {
+  "n": "Colmar",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg/960px-View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg",
+  "a": "--sinava-- from Berlin",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:View_of_%C3%89glise_Saint-Martin_(43833049001).jpg"
+ },
+ "lyon": {
+  "n": "Lyon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/01._Panorama_de_Lyon_pris_depuis_le_toit_de_la_Basilique_de_Fourvi%C3%A8re.jpg/960px-01._Panorama_de_Lyon_pris_depuis_le_toit_de_la_Basilique_de_Fourvi%C3%A8re.jpg",
+  "a": "Otourly",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:01._Panorama_de_Lyon_pris_depuis_le_toit_de_la_Basilique_de_Fourvi%C3%A8re.jpg"
+ },
+ "vesoul": {
+  "n": "Vesoul",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Vieux-Vesoul.jpg/960px-Vieux-Vesoul.jpg",
+  "a": "Bhuoc9",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vieux-Vesoul.jpg"
+ },
+ "macon": {
+  "n": "Mâcon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Vue_de_M%C3%A2con.jpg/960px-Vue_de_M%C3%A2con.jpg",
+  "a": "Luciani71",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vue_de_M%C3%A2con.jpg"
+ },
+ "lemans": {
+  "n": "Le Mans",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Vue_Cath%C3%A9drale_Jardins_Pierre_de_Ronsard.JPG/960px-Vue_Cath%C3%A9drale_Jardins_Pierre_de_Ronsard.JPG",
+  "a": "Le Mans",
+  "l": "CC BY 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vue_Cath%C3%A9drale_Jardins_Pierre_de_Ronsard.JPG"
+ },
+ "annecy": {
+  "n": "Annecy",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Annecy-palais2.jpg/960px-Annecy-palais2.jpg",
+  "a": "Yves LC",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Annecy-palais2.jpg"
+ },
+ "melun": {
+  "n": "Melun",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Melun_-_H%C3%B4tel_de_ville_-_20051111.jpg/960px-Melun_-_H%C3%B4tel_de_ville_-_20051111.jpg",
+  "a": "Tej",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Melun_-_H%C3%B4tel_de_ville_-_20051111.jpg"
+ },
+ "versailles": {
+  "n": "Versailles",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Vue_a%C3%A9rienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_073.jpg/960px-Vue_a%C3%A9rienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_073.jpg",
+  "a": "ToucanWings",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_073.jpg"
+ },
+ "niort": {
+  "n": "Niort",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Panorama_Niort.jpg/960px-Panorama_Niort.jpg",
+  "a": "dynamosquito from France",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Panorama_Niort.jpg"
+ },
+ "amiens": {
+  "n": "Amiens",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/0_Amiens_-_Cath%C3%A9drale_Notre-Dame_%281%29.JPG/960px-0_Amiens_-_Cath%C3%A9drale_Notre-Dame_%281%29.JPG",
+  "a": "Jean-Pol GRANDMONT",
+  "l": "CC BY 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:0_Amiens_-_Cath%C3%A9drale_Notre-Dame_(1).JPG"
+ },
+ "albi": {
+  "n": "Albi",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/%28Albi%29_La_chauss%C3%A9e_des_moulins_%C3%A0_Albi.jpg/960px-%28Albi%29_La_chauss%C3%A9e_des_moulins_%C3%A0_Albi.jpg",
+  "a": "Didier Descouens",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:(Albi)_La_chauss%C3%A9e_des_moulins_%C3%A0_Albi.jpg"
+ },
+ "montauban": {
+  "n": "Montauban",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Montauban_-_La_Place_Nationale.jpg/960px-Montauban_-_La_Place_Nationale.jpg",
+  "a": "Didier Descouens",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Montauban_-_La_Place_Nationale.jpg"
+ },
+ "toulon": {
+  "n": "Toulon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/PlaceLiberteToulon.jpg/960px-PlaceLiberteToulon.jpg",
+  "a": "Rafi88",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:PlaceLiberteToulon.jpg"
+ },
+ "laroche": {
+  "n": "La Roche-sur-Yon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Place_Napol%C3%A9on_Eglise_Saint-Louis.JPG/960px-Place_Napol%C3%A9on_Eglise_Saint-Louis.JPG",
+  "a": "Ludo33",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Place_Napol%C3%A9on_Eglise_Saint-Louis.JPG"
+ },
+ "poitiers": {
+  "n": "Poitiers",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/H%C3%B4tel_de_ville_%E2%80%93_Poitiers_%282%29.JPG/960px-H%C3%B4tel_de_ville_%E2%80%93_Poitiers_%282%29.JPG",
+  "a": "Jules78120",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_ville_%E2%80%93_Poitiers_(2).JPG"
+ },
+ "limoges": {
+  "n": "Limoges",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Centre-ville_et_champ_de_Juillet.JPG/960px-Centre-ville_et_champ_de_Juillet.JPG",
+  "a": "Babsy",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Centre-ville_et_champ_de_Juillet.JPG"
+ },
+ "epinal": {
+  "n": "Épinal",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Epinal_Centre_Nuit.jpg/960px-Epinal_Centre_Nuit.jpg",
+  "a": "ArKaNuM",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Epinal_Centre_Nuit.jpg"
+ },
+ "auxerre": {
+  "n": "Auxerre",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Auxerre_Stadtpanorama_vom_Pont_Paul_Bert_5.jpg/960px-Auxerre_Stadtpanorama_vom_Pont_Paul_Bert_5.jpg",
+  "a": "Zairon",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Auxerre_Stadtpanorama_vom_Pont_Paul_Bert_5.jpg"
+ },
+ "belfort": {
+  "n": "Belfort",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Vue_panoramique_de_Belfort_croped.jpg/960px-Vue_panoramique_de_Belfort_croped.jpg",
+  "a": "P-90",
+  "l": "CC0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vue_panoramique_de_Belfort_croped.jpg"
+ },
+ "evry": {
+  "n": "Évry-Courcouronnes",
+  "u": "https://upload.wikimedia.org/wikipedia/commons/2/2e/EvryEgliseStPierreStPaul.JPG",
+  "a": "Cyrilb1881",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:EvryEgliseStPierreStPaul.JPG"
+ },
+ "nanterre": {
+  "n": "Nanterre",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Nanterre_-_Rue_de_l%27%C3%89glise.JPG/960px-Nanterre_-_Rue_de_l%27%C3%89glise.JPG",
+  "a": "Benjamin Smith",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Nanterre_-_Rue_de_l'%C3%89glise.JPG"
+ },
+ "bobigny": {
+  "n": "Bobigny",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Bobigny_-_L_Illustration_01.jpg/960px-Bobigny_-_L_Illustration_01.jpg",
+  "a": "Clicsouris",
+  "l": "CC BY-SA 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:Bobigny_-_L_Illustration_01.jpg"
+ },
+ "creteil": {
+  "n": "Créteil",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Vue_a%C3%A9rienne_du_lac_de_Cr%C3%A9teil.jpg/960px-Vue_a%C3%A9rienne_du_lac_de_Cr%C3%A9teil.jpg",
+  "a": "Suaudeau",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_du_lac_de_Cr%C3%A9teil.jpg"
+ },
+ "cergy": {
+  "n": "Cergy",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Eglise_cergy4.JPG/960px-Eglise_cergy4.JPG",
+  "a": "Chatsam",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Eglise_cergy4.JPG"
+ },
+ "saintmalo": {
+  "n": "Saint-Malo",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Aerial_image_of_Saint-Malo_%28view_from_the_south%29.jpg/960px-Aerial_image_of_Saint-Malo_%28view_from_the_south%29.jpg",
+  "a": "Carsten Steger",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Saint-Malo_(view_from_the_south).jpg"
+ },
+ "lorient": {
+  "n": "Lorient",
+  "u": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Lorient.jpg",
+  "a": "The original uploader was Jackmame at French Wikipedia .",
+  "l": "CC BY-SA 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:Lorient.jpg"
+ },
+ "stnazaire": {
+  "n": "Saint-Nazaire",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Pont-Mindin.jpg/960px-Pont-Mindin.jpg",
+  "a": "Pouick44",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Pont-Mindin.jpg"
+ },
+ "cherbourg": {
+  "n": "Cherbourg-en-Cotentin",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Cherbourg_panoramique_haut_sca.jpg/960px-Cherbourg_panoramique_haut_sca.jpg",
+  "a": "Julien.scavini",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Cherbourg_panoramique_haut_sca.jpg"
+ },
+ "dieppe": {
+  "n": "Dieppe",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/2022-07-09_12-19-07_-_Dieppe_-_Vue_g%C3%A9n%C3%A9rale.jpg/960px-2022-07-09_12-19-07_-_Dieppe_-_Vue_g%C3%A9n%C3%A9rale.jpg",
+  "a": "Baidax",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:2022-07-09_12-19-07_-_Dieppe_-_Vue_g%C3%A9n%C3%A9rale.jpg"
+ },
+ "deauville": {
+  "n": "Deauville",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Deauville_2008_PD_32.JPG/960px-Deauville_2008_PD_32.JPG",
+  "a": "Kamel15",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Deauville_2008_PD_32.JPG"
+ },
+ "calais": {
+  "n": "Calais",
+  "u": "https://upload.wikimedia.org/wikipedia/commons/5/55/Burghers_of_calais.jpeg",
+  "a": "~",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Burghers_of_calais.jpeg"
+ },
+ "compiegne": {
+  "n": "Compiègne",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Place_de_l%27h%C3%B4tel_de_ville_de_Compi%C3%A8gne.jpg/960px-Place_de_l%27h%C3%B4tel_de_ville_de_Compi%C3%A8gne.jpg",
+  "a": "Baidax",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Place_de_l'h%C3%B4tel_de_ville_de_Compi%C3%A8gne.jpg"
+ },
+ "mulhouse": {
+  "n": "Mulhouse",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Mulhouse%2C_Alsace%2C_Rue_du_Sauvage_%2832701038458%29.jpg/960px-Mulhouse%2C_Alsace%2C_Rue_du_Sauvage_%2832701038458%29.jpg",
+  "a": "Jorge Franganillo from Barcelona, Spain",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Mulhouse,_Alsace,_Rue_du_Sauvage_(32701038458).jpg"
+ },
+ "verdun": {
+  "n": "Verdun",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Verdun_4juni2006_033.jpg/960px-Verdun_4juni2006_033.jpg",
+  "a": "M.Minderhoud",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Verdun_4juni2006_033.jpg"
+ },
+ "epernay": {
+  "n": "Épernay",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/View_of_%C3%89pernay_from_Mont_Bernon.jpg/960px-View_of_%C3%89pernay_from_Mont_Bernon.jpg",
+  "a": "Sand~commonswiki (based on copyrigh",
+  "l": "Public domain",
+  "p": "https://commons.wikimedia.org/wiki/File:View_of_%C3%89pernay_from_Mont_Bernon.jpg"
+ },
+ "chalonsursaone": {
+  "n": "Chalon-sur-Saône",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Chalon-sur-Sa%C3%B4ne_-_Quai_Gambetta_-_2.jpg/960px-Chalon-sur-Sa%C3%B4ne_-_Quai_Gambetta_-_2.jpg",
+  "a": "Benjamin Smith",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Chalon-sur-Sa%C3%B4ne_-_Quai_Gambetta_-_2.jpg"
+ },
+ "beaune": {
+  "n": "Beaune",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Hostel_Dieu_Beaune.jpg/960px-Hostel_Dieu_Beaune.jpg",
+  "a": "Stefan Bauer, http://www.ferras.at",
+  "l": "CC BY-SA 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:Hostel_Dieu_Beaune.jpg"
+ },
+ "roanne": {
+  "n": "Roanne",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Roanne_Vue_du_Ciel.jpg/960px-Roanne_Vue_du_Ciel.jpg",
+  "a": "BAY",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Roanne_Vue_du_Ciel.jpg"
+ },
+ "vichy": {
+  "n": "Vichy",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Zone_urbaine_%28VICHY%2CFR03%29.jpg/960px-Zone_urbaine_%28VICHY%2CFR03%29.jpg",
+  "a": "jean-louis Zimmermann",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Zone_urbaine_(VICHY,FR03).jpg"
+ },
+ "annemasse": {
+  "n": "Annemasse",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/1_-_Annemasse_vu_du_ciel.jpg/960px-1_-_Annemasse_vu_du_ciel.jpg",
+  "a": "Annemasse",
+  "l": "Public domain",
+  "p": "https://commons.wikimedia.org/wiki/File:1_-_Annemasse_vu_du_ciel.jpg"
+ },
+ "cannes": {
+  "n": "Cannes",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Hamnen_Cannes_Mipim_20140312_%2813120667594%29.jpg/960px-Hamnen_Cannes_Mipim_20140312_%2813120667594%29.jpg",
+  "a": "Jenny Andersson / News Oresund",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Hamnen_Cannes_Mipim_20140312_(13120667594).jpg"
+ },
+ "antibes": {
+  "n": "Antibes",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Antibes_vieille_ville_mai_2014.JPG/960px-Antibes_vieille_ville_mai_2014.JPG",
+  "a": "Abxbay",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Antibes_vieille_ville_mai_2014.JPG"
+ },
+ "hyeres": {
+  "n": "Hyères",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Hyeres_aeroport_porquerolles.JPG/960px-Hyeres_aeroport_porquerolles.JPG",
+  "a": "Denis Biette",
+  "l": "CC BY-SA 2.5",
+  "p": "https://commons.wikimedia.org/wiki/File:Hyeres_aeroport_porquerolles.JPG"
+ },
+ "arles": {
+  "n": "Arles",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/2360.Blick_vom_Ufer_der_Rhone_auf_Arles-Provence.JPG/960px-2360.Blick_vom_Ufer_der_Rhone_auf_Arles-Provence.JPG",
+  "a": "Steffen Heilfort",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:2360.Blick_vom_Ufer_der_Rhone_auf_Arles-Provence.JPG"
+ },
+ "bayonne": {
+  "n": "Bayonne",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Bayonne-Centre_historique-20130811.jpg/960px-Bayonne-Centre_historique-20130811.jpg",
+  "a": "Daniel VILLAFRUELA",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Bayonne-Centre_historique-20130811.jpg"
+ },
+ "arcachon": {
+  "n": "Arcachon",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Moulleau.JPG/960px-Moulleau.JPG",
+  "a": "User Mtu33260 on fr.wikipedia",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Moulleau.JPG"
+ },
+ "beziers": {
+  "n": "Béziers",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/CathedraleEtVieuxPontBeziers.jpg/960px-CathedraleEtVieuxPontBeziers.jpg",
+  "a": "Sanchezn",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:CathedraleEtVieuxPontBeziers.jpg"
+ },
+ "sete": {
+  "n": "Sète",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/La_Grace_%28ship%2C_2010%29%2C_S%C3%A8te%2C_H%C3%A9rault_01.jpg/960px-La_Grace_%28ship%2C_2010%29%2C_S%C3%A8te%2C_H%C3%A9rault_01.jpg",
+  "a": "Christian Ferrer",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:La_Grace_(ship,_2010),_S%C3%A8te,_H%C3%A9rault_01.jpg"
+ },
+ "paris": {
+  "n": "Paris",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/960px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+  "a": "Yann Caradec from Paris, France",
+  "l": "CC BY-SA 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg"
+ },
+ "bastia": {
+  "n": "Bastia",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Port_of_Bastia%2C_Corsica%2C_France_%2852723300062%29.jpg/960px-Port_of_Bastia%2C_Corsica%2C_France_%2852723300062%29.jpg",
+  "a": "dronepicr",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Port_of_Bastia,_Corsica,_France_(52723300062).jpg"
+ },
+ "basseterre": {
+  "n": "Basse-Terre",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Monts_Cara%C3%AFbes_depuis_le_Fort_Louis_Delgr%C3%A8s_%C3%A0_Basse-Terre.jpg/960px-Monts_Cara%C3%AFbes_depuis_le_Fort_Louis_Delgr%C3%A8s_%C3%A0_Basse-Terre.jpg",
+  "a": "Daniel Jolivet",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Monts_Cara%C3%AFbes_depuis_le_Fort_Louis_Delgr%C3%A8s_%C3%A0_Basse-Terre.jpg"
+ },
+ "fortdefrance": {
+  "n": "Fort-de-France",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Fort-de-france-harbor.jpg/960px-Fort-de-france-harbor.jpg",
+  "a": "Scott S Bateman",
+  "l": "CC BY-SA 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Fort-de-france-harbor.jpg"
+ },
+ "cayenne": {
+  "n": "Cayenne",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Cayenne_av_G%C3%A9n%C3%A9ral-de-Gaulle.jpg/960px-Cayenne_av_G%C3%A9n%C3%A9ral-de-Gaulle.jpg",
+  "a": "Cayambe",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Cayenne_av_G%C3%A9n%C3%A9ral-de-Gaulle.jpg"
+ },
+ "stdenisreunion": {
+  "n": "Saint-Denis (La Réunion)",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/SaintDenisReunion002.jpg/960px-SaintDenisReunion002.jpg",
+  "a": "B.navez",
+  "l": "CC BY-SA 3.0",
+  "p": "https://commons.wikimedia.org/wiki/File:SaintDenisReunion002.jpg"
+ },
+ "mamoudzou": {
+  "n": "Mamoudzou",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Mamoudzou_%2810029936275%29.jpg/960px-Mamoudzou_%2810029936275%29.jpg",
+  "a": "David Stanley from Nanaimo, Canada",
+  "l": "CC BY 2.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Mamoudzou_(10029936275).jpg"
+ },
+ "dunkerque": {
+  "n": "Dunkerque",
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Dunkerque_IMG_1198.jpg/960px-Dunkerque_IMG_1198.jpg",
+  "a": "Roehrensee",
+  "l": "CC BY 4.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Dunkerque_IMG_1198.jpg"
+ },
+ "boulognesurmer": {
+  "n": "Boulogne-sur-Mer",
+  "u": "https://upload.wikimedia.org/wikipedia/commons/5/56/Boulogne_vue_generale_phare_beffroi_mer.jpg",
+  "a": "Matthieu Debailleul",
+  "l": "CC BY-SA 1.0",
+  "p": "https://commons.wikimedia.org/wiki/File:Boulogne_vue_generale_phare_beffroi_mer.jpg"
+ }
+}
