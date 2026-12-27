@@ -176,6 +176,13 @@
   function retirer(id) { ecrire(suivi().filter(function (s) { return s.id !== id; })); }
   // passée : à partir du lendemain matin (5 h : une soirée finit tard) ; la plus récente d'abord
   function passees() { var hier = D(new Date().getHours() < 5 ? -2 : -1); return suivi().filter(function (s) { return s.date <= hier; }).reverse(); }
+  // pas encore passées : la plus proche d'abord ; « commencée » : du début de la sortie jusqu'à 5 h du matin (heure inconnue : toute la journée)
+  function prochaines() { var hier = D(new Date().getHours() < 5 ? -2 : -1); return suivi().filter(function (s) { return s.date > hier; }).sort(function (a, b) { return (a.date + (a.heure || "")) < (b.date + (b.heure || "")) ? -1 : 1; }); }
+  function commencee(s) { return s.date < D(0) || s.date === D(0) && (mins(s.heure) == null || nowM() >= mins(s.heure)); }
+  function jourProchain(s) {
+    var h = hh(s.heure), j = s.date < D(0) ? "Hier" : s.date < D(7) ? dayWord({ date: s.date, time: s.heure }) : new Date(s.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, function (c) { return c.toUpperCase(); });
+    return j + (h ? ", " + h : "");
+  }
   // la commune écrite dans l'adresse, si ce n'est pas la ville du site la plus proche (Muret n'est pas Toulouse)
   function communeDe(s) {
     var v = lieu(s.lieu).split(",").pop().replace(/\d+\s*(er|e|ème)?\s*arrondissement/i, "").trim(), near = null, best = 1e9;
@@ -190,13 +197,13 @@
     var s = suivi().filter(function (y) { return y.id === id; })[0]; if (!s || !window.__openAddSouvenirModal) return false;
     var m = mins(s.heure), d = new Date(s.date + "T00:00:00"); d.setMinutes(m == null ? 720 : m);
     window.__openAddSouvenirModal({
-      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), deuxPhotos: true,
+      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: s.date === D(0) ? undefined : d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), deuxPhotos: true,
       category: /Musique|Soirée|Festival/.test(s.genre) ? "Soirée" : /Expo|Spectacles|Théâtre/.test(s.genre) ? "Culture" : "Autre",
       onSaved: function () { retirer(s.id); mesure("s-souvenir"); }
     });
     return true;
   }
-  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, jour: jourPasse };   // pour le carnet (souvenirs.js)
+  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, jour: jourPasse, prochaines: prochaines, commencee: commencee, quand: jourProchain };   // pour le carnet (souvenirs.js)
 
   // ---------- écran ----------
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}' +
