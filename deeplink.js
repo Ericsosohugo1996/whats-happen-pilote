@@ -46,7 +46,7 @@
     var h = document.getElementById("wz-deeplink-hide"); if (h) h.remove();
   }
 
-  function unhide() { var h = document.getElementById("wz-deeplink-hide"); if (h) h.remove(); }
+  function unhide() { window.__wzVilleVue = 1; var h = document.getElementById("wz-deeplink-hide"); if (h) h.remove(); }
 
   var tries = 0;
   function start() {
@@ -62,6 +62,7 @@
     var go = function () {
       var open = (page === "accueil" || page === "decouvre") ? __arrivalShow : __newFindsShow;
       try { open(); } catch (e) {}
+      window.__wzVilleVue = 1;   // index.html peut lever le voile
     };
     var ens = (typeof window.__wzEnsureData === "function") ? window.__wzEnsureData() : Promise.resolve();
     var done = false;

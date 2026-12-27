@@ -207,6 +207,7 @@
     var b = document.body;
     if (!b || !b.classList.contains("wz-v2")) return false;
     if (b.classList.contains("wz-nocity")) {
+      if (/[?&]ville=[^&]/.test(location.search) && !window.__wzVilleVue) return false;   // lien vers une ville : elle arrive (deeplink.js), jamais l'écran de choix entrevu avant
       if (geoOk) return false;   // position déjà autorisée : l'appli va trouver la ville toute seule, on attend l'accueil
       return !!document.getElementById("wz-locate-top");
     }
