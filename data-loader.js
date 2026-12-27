@@ -457,14 +457,33 @@
       "@keyframes wzsh{0%{background-position:100% 0}100%{background-position:0 0}}img.wz-in{animation:wzfade .35s ease}@keyframes wzfade{from{opacity:0}to{opacity:1}}";
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
-  function done(img) { img.classList.remove("wz-ld"); img.classList.add("wz-in"); }
+  // La liste est refaite à chaque arrivée de sorties (jusqu'à 8 fois à l'ouverture de Paris) : une photo déjà chargée repartait du gris, même
+  // pendant que le visiteur défilait. L'image déjà affichée est maintenant remise à sa place, sans rechargement ni fondu.
+  // Pour annuler : retirer reprendre(), « pretes » et leurs deux appels.
+  var pretes = new Map();
+  function done(img) {
+    var z = img._wz; img.classList.remove("wz-ld"); if (!z || !z.vue) img.classList.add("wz-in");   // le fondu, une seule fois par image
+    if (!z || !z.k) return; z.vue = true;
+    // la même photo peut servir à plusieurs endroits (sélection, liste, bandeau) : jusqu'à 4 images gardées par photo, 80 photos au plus
+    var l = (pretes.get(z.k) || []).filter(function (x) { return x !== img; }); l.push(img); if (l.length > 4) l.shift();
+    pretes.delete(z.k); pretes.set(z.k, l); if (pretes.size > 80) pretes.delete(pretes.keys().next().value);
+  }
+  function reprendre(img, k) {
+    var v = (pretes.get(k) || []).filter(function (x) { return !x.isConnected && x.complete && x.naturalWidth; })[0], i, a; if (!v || !img.parentNode) return false;
+    // seulement les attributs qui changent : réécrire « referrerpolicy », même identique, fait relire la photo
+    for (i = v.attributes.length - 1; i >= 0; i--) { a = v.attributes[i].name; if (a !== "src" && !img.hasAttribute(a)) v.removeAttribute(a); }
+    for (i = 0; i < img.attributes.length; i++) { a = img.attributes[i]; if (a.name !== "src" && a.name !== "loading" && v.getAttribute(a.name) !== a.value) v.setAttribute(a.name, a.value); }
+    img.parentNode.replaceChild(v, img);
+    return true;
+  }
   function prep(img) {
     try {
       if (!img || img.tagName !== "IMG" || img._wz || img.hasAttribute("data-prive")) return;   // data-prive : photo personnelle (carnet), jamais envoyée au service d'images
       var u = img.getAttribute("src");
       if (!u || !eligible(u)) return;
+      var cle = width(img) + "|" + u; if (reprendre(img, cle)) return;
       var c = candidates(img, u), h = hash(u);
-      img._wz = { o: u, c: c, i: 0, h: h, L: !!(local && local[h]) };
+      img._wz = { o: u, k: cle, c: c, i: 0, h: h, L: !!(local && local[h]) };
       if (!(img.complete && img.naturalWidth)) img.classList.add("wz-ld");
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
