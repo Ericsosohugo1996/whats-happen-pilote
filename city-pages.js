@@ -160,6 +160,13 @@ const CSS = [
   "@media (prefers-reduced-motion:no-preference){.cta,.cities a,.chips a{transition:transform .15s,border-color .15s}.cta:active,.cities a:active,.chips a:active{transform:scale(.97)}}"
 ].join("\n");
 
+// fil d'Ariane pour Google : Accueil › Sorties › Ville (› Rubrique), le même que celui affiché en haut de la page
+function ldFil(ld, name, slug, rubrique, can) {
+  const l = [["Accueil", SITE + "/"], ["Sorties", SITE + "/" + OUT + "/"], [name, SITE + "/" + OUT + "/" + slug + "/"]].concat(rubrique ? [[rubrique, can]] : []);
+  const { "@context": _ctx, ...liste } = ld;
+  return { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", itemListElement: l.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: x[1] })) }, liste] };
+}
+
 function shell({ title, desc, canonical, body, ld, image }) {
   // le logo ramène à l'appli dans la même ville que la page (avant : toujours la dernière ville visitée)
   const accueil = (/href="(\/\?ville=[^"&]+)/.exec(body) || [])[1];
@@ -567,7 +574,7 @@ async function main() {
     const parJour = {}, shown = ev.filter((e) => !pris.has(e.id)).filter((e) => !isPlainMarket(e) || (parJour[e.date] = (parJour[e.date] || 0) + 1) <= MAX_MKT_SEL);
     if (!I.length) shown.sort((a, b) => a.date.localeCompare(b.date) || isPlainMarket(a) - isPlainMarket(b));   // pas de sélection : au moins, pas un marché en premier
     const intro = ev.length + " sorties à " + name + " et autour dans les " + DAYS + " prochains jours" + (top.length ? " : surtout " + joinFr(top) : "") + ". Mise à jour chaque jour.";
-    let html = "<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
+    let html = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
       "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(shown, today, MAX_LISTED);
     const reste = ev.length - I.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
@@ -577,7 +584,7 @@ async function main() {
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
       desc: ev.length + " sorties à " + name + " dans les " + DAYS + " prochains jours : concerts, expositions, spectacles, marchés, soirées. Ce soir, demain ou ce week-end.",
-      canonical, body: html, ld: ldList(name, I.map((x) => x.e).concat(shown), "Sorties à")
+      canonical, body: html, ld: ldFil(ldList(name, I.map((x) => x.e).concat(shown), "Sorties à"), name, slug)
     }));
     urls.push({ u: canonical, p: "0.7" }); nMain++;
     }
@@ -591,7 +598,7 @@ async function main() {
         const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>Que visiter à " + esc(name) + " ? Les lieux à ne pas manquer</h1>\n<p class=\"lead\">" + sub.length + " lieux à voir à " + esc(name) + " et autour : monuments, musées, patrimoine et sites remarquables.</p>\n" + chips("a-voir") + placesHtml(sub, MAX_PLACES) + (sub.wikidata ? "<p class=\"lead\">Sélection établie à partir de Wikidata (données libres) et de DATAtourisme.</p>\n" : "") +
           "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + mail;
         const ld = { "@context": "https://schema.org", "@type": "ItemList", name: "À voir à " + name, itemListElement: sub.slice(0, MAX_LD).map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "TouristAttraction", name: String(p.title).slice(0, 100), description: clip(p.description, 200), address: String(p.place || "").slice(0, 160) } })) };
-        write(slug + "/a-voir", shell({ title: "Que visiter à " + name + " ? " + sub.length + " lieux à ne pas manquer | Whazup", desc: "Que voir à " + name + " : " + sub.slice(0, 3).map((p) => p.title).join(", ") + " et " + (sub.length - 3) + " autres lieux à visiter.", canonical: can, body, ld }));
+        write(slug + "/a-voir", shell({ title: "Que visiter à " + name + " ? " + sub.length + " lieux à ne pas manquer | Whazup", desc: "Que voir à " + name + " : " + sub.slice(0, 3).map((p) => p.title).join(", ") + " et " + (sub.length - 3) + " autres lieux à visiter.", canonical: can, body, ld: ldFil(ld, name, slug, "À voir", can) }));
         urls.push({ u: can, p: "0.6" }); nTheme++;
         continue;
       }
@@ -690,7 +697,7 @@ async function main() {
         (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "") + mail;
       const can = SITE + "/" + OUT + "/" + slug + "/" + T.slug + "/";
       if (SAISON.FETES[T.slug]) SAISON.retenir(memoireSaison, T.slug, { slug, name, key, dept: E.dept }, ordered, today, lieu);   // SAISON
-      write(slug + "/" + T.slug, shell({ title, desc, canonical: can, body, ld: ldList(name, ordered, T.label + " à") }));
+      write(slug + "/" + T.slug, shell({ title, desc, canonical: can, body, ld: ldFil(ldList(name, ordered, T.label + " à"), name, slug, T.label, can) }));
       urls.push({ u: can, p: "0.6" }); nTheme++;
     }
     E.themes = tp.length;
