@@ -72,10 +72,6 @@ test("texte qui cite un autre jour : on le dit, sans changer la date ; dans le d
   assert.strictEqual(j({ dateFin: "2027-02-01", description: "Samedi 26 décembre 2026" }), "");
   const e = passe({ date: "2027-01-09", time: "14:00", description: "Atelier couture. Samedi 12 décembre de 14h à 17h." })[0];
   assert.strictEqual(e.date, "2027-01-09"); assert.ok(e.description.startsWith("Date à vérifier : le texte de l'organisateur parle du samedi 12 décembre 2026.")); assert.ok(!dateDouteuse(e), "dit une seule fois");
-<<<<<<< HEAD
-  assert.ok(/Date à vérifier : \//.test(require("fs").readFileSync(require("path").join(__dirname, "../idea.js"), "utf8")), "Surprends-moi ne la propose pas");
-=======
   assert.ok(/\^\(Date à vérifier : \|/.test(require("fs").readFileSync(require("path").join(__dirname, "../idea.js"), "utf8")), "Surprends-moi ne la propose pas");
->>>>>>> origin/claude/jours-ouverture
 });
 console.log(n + " tests réussis");
