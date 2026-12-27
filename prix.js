@@ -101,7 +101,7 @@ function fauxGratuit(ev) {
   // « Menu de la St Sylvestre, 80 €/personne » : c'est le repas qu'on vient prendre, il n'est pas gratuit
   const repas = montants(t).filter((x) => x.v >= 5 && /^\s*(?:\/|par|la|)\s*(?:pers\b|personnes?\b|adultes?\b|convives?\b)/.test(t.slice(x.fin, x.fin + 20)));
   if (repas.length && REPAS.test(fold(ev.title))) return "Dès " + euros(Math.min(...repas.map((x) => x.v)));
-  if (repas.length && REPAS.test(t)) return "Gratuit sous conditions";
+  if (repas.length && REPAS.test(t)) return MOT_GRATUIT.test(t) ? "Gratuit sous conditions" : "Prix : voir la description";   // « Repas avec DJ, menu 75 €/pers. » : rien ne dit que c'est gratuit
   if (/friperie/.test(t)) return ""; // les montants sont ceux des vêtements
   if (MONTANT_AVANT.test(t) || montantsEntree(t).some((x) => x.v > 0)) return MOT_GRATUIT.test(t) ? "Gratuit sous conditions" : "Prix : voir la description";
   return "";
@@ -128,6 +128,7 @@ function indexPrix(listes) {
   const parId = new Map(), parCle = new Map();
   for (const l of listes) for (const e of l || []) {
     if (!e || sansMontant(e.price) || !/\d ?(€|eur)|gratuit|libre/i.test(e.price)) continue; // « Billet: 24 » sans euro : pas repris
+    if (GRATUIT_PAR_DEFAUT.test(e.link || "") && /^gratuit/i.test(String(e.price).trim())) continue; // sinon la fiche corrigée reprendrait ici son propre faux « Gratuit »
     parId.set(String(e.id), e);
     const k = cle(e, true); if (!parCle.has(k)) parCle.set(k, e); else if (parCle.get(k) && parCle.get(k).price !== e.price) parCle.set(k, null); // deux prix différents : on ne choisit pas
   }

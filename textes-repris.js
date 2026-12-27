@@ -1,10 +1,11 @@
 // textes-repris.js — reprendre la description de la même sortie, publiée par une autre source (déc. 2026). Utilisé par split-data.js.
 // Beaucoup de fiches de billetterie n'ont pour texte que « Billetterie : nom de la salle », alors qu'une autre source décrit la même sortie.
 // Même titre ET même lieu (400 m) exigés. Autre jour : seulement si le titre est précis et si le texte ne cite ni date ni heure
-// (il annoncerait la mauvaise). Le texte n'est jamais réécrit ; « texteSource » dit d'où il vient.
+// (il annoncerait la mauvaise). Le texte n'est jamais réécrit (seuls les signes techniques « <p> » sont ôtés) ; « texteSource » dit d'où il vient.
 // Appelé APRÈS les prix : un texte repris ne sert pas à deviner un prix.
 // Pour annuler : retirer la ligne « textes-repris.js » de split-data.js.
 "use strict";
+const { cleanDescription } = require("./tidy-text.js");   // le texte brut d'une source peut contenir des « <p> »
 const plie = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, " ").trim();
 const VIDE = /^(source :|evenement importe|billetterie :|sortie pres de chez|brocante vide grenier)/i;
 const sansTexte = (e) => { const d = String(e.description || "").trim(); return d.length < 40 || VIDE.test(d.normalize("NFD").replace(/[\u0300-\u036f]/g, "")); };
@@ -26,7 +27,7 @@ function reprendreTextes(items, sources) {
     const l = (parTitre.get(t) || []).filter((e) => metres(e, ev) <= 400);
     const a = l.find((e) => e.date === ev.date) || (precis && l.find((e) => !DATE.test(e.description.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())));
     if (!a) continue;
-    ev.description = a.description; ev.texteSource = a.source; n++;
+    ev.description = cleanDescription(a.description); ev.texteSource = a.source; n++;
   }
   return n;
 }

@@ -1,7 +1,7 @@
 // Tests de controle-site.js (alerte) et pages-finies.js — aucun accès réseau.  Lancer :  node tests/controle-site.test.js
 "use strict";
 const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path");
-const { prevenir, TITRE } = require("../controle-site.js"), F = require("../pages-finies.js");
+const { prevenir, donnees, TITRE } = require("../controle-site.js"), F = require("../pages-finies.js");
 (async () => {
   const essai = async (pb, ouvertes) => { const vus = []; await prevenir(pb, async (m, p) => { vus.push(m + " " + p.split("?")[0]); return m === "GET" ? ouvertes : {}; }); return vus.slice(1); };
   const une = [{ number: 7, title: TITRE }], autre = [{ number: 3, title: "autre alerte" }];
@@ -9,6 +9,17 @@ const { prevenir, TITRE } = require("../controle-site.js"), F = require("../page
   assert.deepStrictEqual(await essai(["x"], une), ["PATCH /issues/7"]);
   assert.deepStrictEqual(await essai([], une), ["POST /issues/7/comments", "PATCH /issues/7"]);
   assert.deepStrictEqual(await essai([], autre), []);
+
+  // prix et horaires : une baisse brutale ou un billet « Gratuit » alerte, une journée normale non
+  const sorties = (prix, heures) => Array.from({ length: 100 }, (_, i) => ({ title: "S" + i, date: "2026-12-26", price: i < prix ? "Dès 10 €" : "Voir sur place", time: i < heures ? "20:00" : "00:00", link: "https://www.ticketmaster.fr/x" }));
+  assert.strictEqual(donnees(sorties(45, 84), "2026-12-25"), "");
+  assert.ok(/20 % des sorties ont un prix/.test(donnees(sorties(20, 84), "2026-12-25")));
+  assert.ok(/50 % des sorties ont une heure/.test(donnees(sorties(45, 50), "2026-12-25")));
+  assert.ok(/1 billet.*« Gratuit », par exemple « Bal »/.test(donnees([...sorties(45, 84), { title: "Bal", date: "2026-12-26", price: "Gratuit", time: "20:00", link: "https://www.ticketmaster.fr/bal" }], "2026-12-25")));
+  assert.ok(/aucune sortie/.test(donnees(sorties(45, 84), "2027-03-01")), "sorties trop lointaines ou passées : non comptées");
+  // lancé à l'heure par la fin de l'alerte des robots : les deux noms doivent rester les mêmes
+  const wf = (f) => fs.readFileSync(path.join(__dirname, "../.github/workflows", f), "utf8");
+  assert.strictEqual(/workflow_run:\s+workflows: \["([^"]+)"\]/.exec(wf("controle-site.yml"))[1], /^name: (.+?)\r?$/m.exec(wf("alerte-robots.yml"))[1]);
 
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "finies-"));
   const page = (slug, titre, o) => fs.writeFileSync(path.join(d, slug + ".html"), "<h1 class=\"ev\">" + titre + "</h1>\n<h2>Où ?</h2>\n<p><b>Salle &amp; Cie</b></p>\n" + (o ? F.marque(o) : ""));

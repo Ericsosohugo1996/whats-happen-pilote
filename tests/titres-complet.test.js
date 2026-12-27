@@ -16,7 +16,7 @@ for (const x of ["COMPLET - Réveillon dansant", "[COMPLET] Visite guidée", "CO
 for (const x of ["Paris Saint-Germain Handball : le calendrier complet des matchs", "Dictionnaire (presque) complet de la photographie", "Un artiste complet", "Complètement fou", "LE JEU COMPLET"]) assert(!complet({ title: x }), x);
 const { fauxGratuit } = require("../prix.js"), g = (title, description) => fauxGratuit({ price: "Gratuit", title, description });
 assert.strictEqual(g("Menu de la St Sylvestre", "Le menu : 80€/personne"), "Dès 80 €"); assert.strictEqual(g("Dîners du 24 et du 31/12/2026", "Dîners à 64€/ pers. Acompte de 20€ demandé"), "Dès 64 €");
-assert.strictEqual(g("Soirée réveillon avec DJ", "Menu 75€/pers"), "Gratuit sous conditions"); assert.strictEqual(g("Kiss My Erasmus", "Entrée gratuite avt 00:30 à la découverte du monde"), "Gratuit sous conditions");
+assert.strictEqual(g("Soirée réveillon avec DJ", "Menu 75€/pers"), "Prix : voir la description"); assert.strictEqual(g("Kiss My Erasmus", "Entrée gratuite avt 00:30 à la découverte du monde"), "Gratuit sous conditions");
 assert.strictEqual(g("Concert", "Entrée libre. Planche à 12 € à partager"), "");
 const { cleanTitle } = require("../tidy-text.js"); assert.strictEqual(cleanTitle("Tom <b>&amp;</b> Jerry"), "Tom & Jerry"); assert.strictEqual(cleanTitle("I <3 Lyon"), "I <3 Lyon");
 console.log("titres, complet, repas : OK");

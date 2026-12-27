@@ -21,3 +21,4 @@ test("autre lieu, texte mal exporté, ou vrai texte déjà là : rien", () => {
   const d = "Une vraie description, assez longue pour être utile."; assert.strictEqual(essai({ description: d }).description, d);
 });
 console.log(n + " tests réussis");
+test("signes techniques ôtés du texte repris", () => { assert.strictEqual(essai({}, { description: "<p>" + T + "</p>" }).description, T); });

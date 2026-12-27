@@ -9,6 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const nouvelAn = require("./nouvel-an-pages.js");
 const sortiePages = require("./sortie-pages.js");
+const photoPartage = require("./photo-partage.js");
 let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
 const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
 const STABLES = require("./pages-stables.js");   // une page déjà en ligne garde son adresse
@@ -160,7 +161,16 @@ const CSS = [
   "@media (prefers-reduced-motion:no-preference){.cta,.cities a,.chips a{transition:transform .15s,border-color .15s}.cta:active,.cities a:active,.chips a:active{transform:scale(.97)}}"
 ].join("\n");
 
-function shell({ title, desc, canonical, body, ld, image }) {
+// fil d'Ariane pour Google : Accueil › Sorties › Ville (› Rubrique), le même que celui affiché en haut de la page
+function ldFil(ld, name, slug, rubrique, can) {
+  const l = [["Accueil", SITE + "/"], ["Sorties", SITE + "/" + OUT + "/"], [name, SITE + "/" + OUT + "/" + slug + "/"]].concat(rubrique ? [[rubrique, can]] : []);
+  const { "@context": _ctx, ...liste } = ld;
+  return { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", itemListElement: l.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: x[1] })) }, liste] };
+}
+
+// photo : voir photo-partage.js ; elle sert au partage, et son auteur est nommé en bas de la page
+function shell({ title, desc, canonical, body, ld, image, photo }) {
+  if (photo) image = photo.image;
   // le logo ramène à l'appli dans la même ville que la page (avant : toujours la dernière ville visitée)
   const accueil = (/href="(\/\?ville=[^"&]+)/.exec(body) || [])[1];
   // pas de « ? » ou de « : » seul en début de ligne dans les titres
@@ -171,11 +181,12 @@ function shell({ title, desc, canonical, body, ld, image }) {
     "<title>" + esc(title) + "</title>\n<meta name=\"description\" content=\"" + esc(desc) + "\">\n<link rel=\"canonical\" href=\"" + esc(canonical) + "\">\n" +
     "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"" + esc(title) + "\">\n<meta property=\"og:description\" content=\"" + esc(desc) + "\">\n" +
     "<meta property=\"og:url\" content=\"" + esc(canonical) + "\">\n<meta property=\"og:image\" content=\"" + (/^https:/.test(image || "") ? esc(image) : SITE + "/" + (image || "partage/whazup.jpg")) + "\">\n" +
+    (photo ? "<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n" : "") +
     "<meta name=\"theme-color\" content=\"#ffffff\">\n<link rel=\"icon\" href=\"/favicon.ico\"><link rel=\"apple-touch-icon\" href=\"/logo-192.png\">\n<link rel=\"stylesheet\" href=\"/" + OUT + "/s.css\">\n" +
     (ld ? "<script type=\"application/ld+json\">" + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" : "") +
     "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"ad121ae2ee3c49eab1b791fd877d0009\"}'></script>\n" +
     js + "</head>\n<body>\n<header><a href=\"" + (accueil ? accueil + "&amp;page=accueil" : "/") + "\">Wha<span>zup</span></a></header>\n<main>\n" + body +
-    "\n<footer>Whazup rassemble les sorties de toute la France. <a href=\"/sorties/\">Toutes les villes</a> · <a href=\"/mentions-legales.html\">Mentions légales</a> · <a href=\"/confidentialite.html\">Confidentialité</a></footer>\n</main>\n</body>\n</html>\n";
+    "\n<footer>Whazup rassemble les sorties de toute la France. <a href=\"/sorties/\">Toutes les villes</a> · <a href=\"/mentions-legales.html\">Mentions légales</a> · <a href=\"/confidentialite.html\">Confidentialité</a>" + (photo ? "<br>" + photoPartage.credit(photo, esc) : "") + "</footer>\n</main>\n</body>\n</html>\n";
 }
 
 const km = (a, b, c, d) => { const t = (x) => x * Math.PI / 180, dl = t(c - a), dn = t(d - b); const x = Math.sin(dl / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dn / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(x)); };
@@ -539,12 +550,15 @@ async function main() {
   catch (e) { console.log("nouvel-an : pages non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4. écriture des pages
+  const PHOTOS = photoPartage.lecteur(__dirname);
   const urls = [];
   const write = (rel, html) => { const dir = path.join(OUT, rel); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); };
   let nMain = 0, nTheme = 0;
   for (const E of ents) {
     const { name, slug, key, ev } = E;
     const cta = "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil";
+    const com = E.kind === "ville" ? null : (byName.get(nameKey(name)) || []).find((c) => c[1] === E.dept);
+    const photo = E.photo = com ? PHOTOS.commune(key, nameKey(name), com[2], com[3]) : E.kind === "ville" ? PHOTOS.ville(key) : null;
     const { tp, pl } = themesDe(E);
     if (E.kind === "ville" && NA.pages[key]) tp.unshift({ T: { slug: "nouvel-an", label: "Nouvel An", external: true } });   // page faite par nouvel-an-pages.js
     const chips = (cur) => {
@@ -562,12 +576,11 @@ async function main() {
     for (const e of ev) cat[e.category || "Divers"] = (cat[e.category || "Divers"] || 0) + 1;
     const top = Object.entries(cat).sort((a, b) => b[1] - a[1]).filter((x) => x[0] !== "Divers").slice(0, 3).map((x) => x[0].toLowerCase());
     // au plus 2 marchés ordinaires par jour dans la liste : ils commencent tôt et cachaient les concerts et spectacles (ils restent tous dans la page Marchés)
-    const com0 = E.kind === "ville" ? null : (byName.get(nameKey(name)) || []).find((c) => c[1] === E.dept);
-    const I = ideesSemaine(ev, E.kind === "ville" ? coords[key] : com0 && [com0[2], com0[3]], today), pris = new Set(I.map((x) => x.e.id));
+    const I = ideesSemaine(ev, E.kind === "ville" ? coords[key] : com && [com[2], com[3]], today), pris = new Set(I.map((x) => x.e.id));
     const parJour = {}, shown = ev.filter((e) => !pris.has(e.id)).filter((e) => !isPlainMarket(e) || (parJour[e.date] = (parJour[e.date] || 0) + 1) <= MAX_MKT_SEL);
     if (!I.length) shown.sort((a, b) => a.date.localeCompare(b.date) || isPlainMarket(a) - isPlainMarket(b));   // pas de sélection : au moins, pas un marché en premier
     const intro = ev.length + " sorties à " + name + " et autour dans les " + DAYS + " prochains jours" + (top.length ? " : surtout " + joinFr(top) : "") + ". Mise à jour chaque jour.";
-    let html = "<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
+    let html = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
       "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(shown, today, MAX_LISTED);
     const reste = ev.length - I.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">Tout voir sur Whazup</a>\n";
@@ -577,7 +590,7 @@ async function main() {
     write(slug, shell({
       title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
       desc: ev.length + " sorties à " + name + " dans les " + DAYS + " prochains jours : concerts, expositions, spectacles, marchés, soirées. Ce soir, demain ou ce week-end.",
-      canonical, body: html, ld: ldList(name, I.map((x) => x.e).concat(shown), "Sorties à")
+      canonical, photo, body: html, ld: ldFil(ldList(name, I.map((x) => x.e).concat(shown), "Sorties à"), name, slug)
     }));
     urls.push({ u: canonical, p: "0.7" }); nMain++;
     }
@@ -591,7 +604,7 @@ async function main() {
         const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>Que visiter à " + esc(name) + " ? Les lieux à ne pas manquer</h1>\n<p class=\"lead\">" + sub.length + " lieux à voir à " + esc(name) + " et autour : monuments, musées, patrimoine et sites remarquables.</p>\n" + chips("a-voir") + placesHtml(sub, MAX_PLACES) + (sub.wikidata ? "<p class=\"lead\">Sélection établie à partir de Wikidata (données libres) et de DATAtourisme.</p>\n" : "") +
           "<a class=\"cta\" href=\"" + cta + "\">Voir les sorties à " + esc(name) + " sur Whazup</a>\n" + mail;
         const ld = { "@context": "https://schema.org", "@type": "ItemList", name: "À voir à " + name, itemListElement: sub.slice(0, MAX_LD).map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "TouristAttraction", name: String(p.title).slice(0, 100), description: clip(p.description, 200), address: String(p.place || "").slice(0, 160) } })) };
-        write(slug + "/a-voir", shell({ title: "Que visiter à " + name + " ? " + sub.length + " lieux à ne pas manquer | Whazup", desc: "Que voir à " + name + " : " + sub.slice(0, 3).map((p) => p.title).join(", ") + " et " + (sub.length - 3) + " autres lieux à visiter.", canonical: can, body, ld }));
+        write(slug + "/a-voir", shell({ title: "Que visiter à " + name + " ? " + sub.length + " lieux à ne pas manquer | Whazup", desc: "Que voir à " + name + " : " + sub.slice(0, 3).map((p) => p.title).join(", ") + " et " + (sub.length - 3) + " autres lieux à visiter.", canonical: can, photo, body, ld: ldFil(ld, name, slug, "À voir", can) }));
         urls.push({ u: can, p: "0.6" }); nTheme++;
         continue;
       }
@@ -690,7 +703,7 @@ async function main() {
         (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "") + mail;
       const can = SITE + "/" + OUT + "/" + slug + "/" + T.slug + "/";
       if (SAISON.FETES[T.slug]) SAISON.retenir(memoireSaison, T.slug, { slug, name, key, dept: E.dept }, ordered, today, lieu);   // SAISON
-      write(slug + "/" + T.slug, shell({ title, desc, canonical: can, body, ld: ldList(name, ordered, T.label + " à") }));
+      write(slug + "/" + T.slug, shell({ title, desc, canonical: can, photo, body, ld: ldFil(ldList(name, ordered, T.label + " à"), name, slug, T.label, can) }));
       urls.push({ u: can, p: "0.6" }); nTheme++;
     }
     E.themes = tp.length;
@@ -770,11 +783,10 @@ async function main() {
       { "@type": "ItemList", name: "Que faire à " + name + " cette semaine", itemListElement: ldLinks(I.map((x) => x.e).concat(sel)) }
     ] };
     console.log("page pilote", slug, ":", n, "sorties dans la ville,", around.length, "autour · retirées des listes :", JSON.stringify(skipped), "· Divers en renfort :", notDivers.length < MAX_LISTED ? "oui" : "non");
-    const img = fs.existsSync(key + ".jpg") ? key + ".jpg" : "";
     write(slug, shell({
       title: "Que faire à " + name + " cette semaine ? Concerts, expos, spectacles | Whazup",
       desc: "Que faire à " + name + " cette semaine ? " + nFr(n) + " sorties dans les " + DAYS + " prochains jours" + (top.length ? " : " + joinFr(top.map((x) => x.slice(4))) : "") + ". Ce soir, ce week-end et autour de " + name + ".",
-      canonical, body: html, ld, image: img
+      canonical, body: html, ld, photo: E.photo
     }));
   }
 

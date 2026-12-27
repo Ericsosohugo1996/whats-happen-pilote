@@ -160,10 +160,8 @@
   var direct = /[?&](ev|ville)=[^&]/.test(location.search);   // lien direct vers une sortie ou une ville : on n'attend pas la fin
   // retour depuis « Cafés & tables sympas » ou les mentions légales : le bonhomme a déjà été vu, l'accueil revient dès qu'il est prêt
   try { var nav = performance.getEntriesByType("navigation")[0]; if ((nav && nav.type === "back_forward") || (document.referrer.indexOf(location.origin + "/") === 0 && /\/(adresses|mentions-legales|confidentialite)\.html/.test(document.referrer))) direct = true; } catch (e) {}
-  var debut = !manual && window.__wzDirect && document.getElementById("wz-debut");   // haut de l'accueil déjà affiché (index.html) : il tient lieu de bonhomme
-  if (debut) direct = true;
   if (!manual) {
-    veil = debut || document.createElement("div"); if (debut) { veil.id = "wz-veil-mascot"; } else { veil.id = "wz-veil-mascot"; veil.className = "m3"; veil.setAttribute("aria-hidden", "true"); veil.style.cssText = "z-index:199;transition:opacity .35s"; document.body.appendChild(veil); }
+    veil = document.createElement("div"); veil.id = "wz-veil-mascot"; veil.className = "m3"; veil.setAttribute("aria-hidden", "true"); veil.style.cssText = "z-index:199;transition:opacity .35s"; document.body.appendChild(veil);
     nw.classList.remove("m3"); nw.style.background = "transparent";
     // un toucher (ou une touche du clavier) passe l'animation : l'accueil s'affiche dès qu'il est prêt.
     // Le geste s'arrête ici : il ne déclenche rien derrière le bonhomme.
@@ -199,7 +197,6 @@
     nw.style.background = BG; nw.classList.remove("m3"); if (!nw.isConnected) return; var s = document.createElement("script"); s.src = "ouverture.js"; document.body.appendChild(s);
   }
   window.__m3Start = function () { [].slice.call(nw.children).forEach(function (c) { if (c !== burst) c.remove(); }); done = false; start(); };
-  if (debut) { done = true; return; }
   Promise.all(names.map(function (n) { var i = new Image(); i.src = file(n); return i.decode ? i.decode() : new Promise(function (r, x) { i.onload = r; i.onerror = x; }); })).then(start, flat);
   if (!manual) setTimeout(flat, 4500);
 })();

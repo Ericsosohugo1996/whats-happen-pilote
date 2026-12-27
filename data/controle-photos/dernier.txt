@@ -1,6 +1,6 @@
-Contrôle des photos des lieux touristiques — 2026-12-25
+Contrôle des photos des lieux touristiques — 2026-12-27
 
-TOTAL : 14481 lieux · vraie photo 8578 (59 %, dont 7843 vérifiées par le robot) · dessin 5903 · sans visuel 0
+TOTAL : 14471 lieux · vraie photo 8567 (59 %, dont 7833 vérifiées par le robot) · dessin 5904 · sans visuel 0
 Alertes (même photo pour plus de 3 lieux différents) : 1
 
   ! 4 lieux : plage des Graniers (lcv), Plage des Graniers (ram), plage des Graniers (st), plage des Graniers (ste)
@@ -64,12 +64,12 @@ Par ville (vraie photo / dessin / sans visuel) :
   Ramatuelle : 31 / 76 / 0  (sur 107, 29 % avec vraie photo)
   Dijon : 81 / 24 / 0  (sur 105, 77 % avec vraie photo)
   Draguignan : 33 / 72 / 0  (sur 105, 31 % avec vraie photo)
-  Rodez : 85 / 18 / 0  (sur 103, 83 % avec vraie photo)
   Toulon : 38 / 65 / 0  (sur 103, 37 % avec vraie photo)
   Deauville : 53 / 46 / 0  (sur 99, 54 % avec vraie photo)
   Tulle : 70 / 29 / 0  (sur 99, 71 % avec vraie photo)
   Lons-le-Saunier : 45 / 51 / 0  (sur 96, 47 % avec vraie photo)
   Hyères : 27 / 68 / 0  (sur 95, 28 % avec vraie photo)
+  Rodez : 75 / 18 / 0  (sur 93, 81 % avec vraie photo)
   Agen : 64 / 28 / 0  (sur 92, 70 % avec vraie photo)
   Chambéry : 46 / 45 / 0  (sur 91, 51 % avec vraie photo)
   Annecy : 53 / 37 / 0  (sur 90, 59 % avec vraie photo)
@@ -78,7 +78,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Besançon : 62 / 25 / 0  (sur 87, 71 % avec vraie photo)
   Perpignan : 56 / 31 / 0  (sur 87, 64 % avec vraie photo)
   Saint-Étienne : 44 / 43 / 0  (sur 87, 51 % avec vraie photo)
-  Tarbes : 59 / 28 / 0  (sur 87, 68 % avec vraie photo)
+  Tarbes : 58 / 28 / 0  (sur 86, 67 % avec vraie photo)
   Mont-de-Marsan : 69 / 16 / 0  (sur 85, 81 % avec vraie photo)
   Bar-le-Duc : 55 / 29 / 0  (sur 84, 65 % avec vraie photo)
   Cergy : 52 / 32 / 0  (sur 84, 62 % avec vraie photo)
@@ -86,7 +86,7 @@ Par ville (vraie photo / dessin / sans visuel) :
   Carcassonne : 60 / 21 / 0  (sur 81, 74 % avec vraie photo)
   Poitiers : 54 / 25 / 0  (sur 79, 68 % avec vraie photo)
   Pau : 56 / 22 / 0  (sur 78, 72 % avec vraie photo)
-  Saint-Tropez : 35 / 42 / 0  (sur 77, 45 % avec vraie photo)
+  Saint-Tropez : 35 / 43 / 0  (sur 78, 45 % avec vraie photo)
   Le Puy-en-Velay : 38 / 37 / 0  (sur 75, 51 % avec vraie photo)
   Bastia : 43 / 30 / 0  (sur 73, 59 % avec vraie photo)
   Nîmes : 30 / 42 / 0  (sur 72, 42 % avec vraie photo)

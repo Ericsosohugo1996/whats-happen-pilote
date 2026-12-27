@@ -1,14 +1,14 @@
 {
  "_format": "v1 — villes.<clé>.{nom, lieux, vraiePhoto, vraiePhotoVerifiee, vraiePhotoOrigine, dessin, sansVisuel, parGroupe.<groupe>.{lieux, vraiePhoto, dessin}} ; total.{mêmes champs} ; alertes[] = même photo pour plus de 3 lieux différents {photo, nbLieux, nbSites, lieux[{ville,id,titre,source}]} ; photosCassees[] = photos vérifiées qui ne répondent plus {u, ville, id, titre} ; ok = aucune alerte et aucune photo cassée",
- "date": "2026-12-25",
- "genere": "2026-12-25T12:16:07.288Z",
+ "date": "2026-12-27",
+ "genere": "2026-12-27T11:50:43.961Z",
  "ok": false,
  "total": {
-  "lieux": 14481,
-  "vraiePhoto": 8578,
-  "vraiePhotoVerifiee": 7843,
-  "vraiePhotoOrigine": 735,
-  "dessin": 5903,
+  "lieux": 14471,
+  "vraiePhoto": 8567,
+  "vraiePhotoVerifiee": 7833,
+  "vraiePhotoOrigine": 734,
+  "dessin": 5904,
   "sansVisuel": 0
  },
  "nbAlertes": 1,
@@ -3168,17 +3168,17 @@
   },
   "rodez": {
    "nom": "Rodez",
-   "lieux": 103,
+   "lieux": 93,
    "aControler": 9,
-   "vraiePhoto": 85,
-   "vraiePhotoVerifiee": 78,
-   "vraiePhotoOrigine": 7,
+   "vraiePhoto": 75,
+   "vraiePhotoVerifiee": 69,
+   "vraiePhotoOrigine": 6,
    "dessin": 18,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 92,
-     "vraiePhoto": 76,
+     "lieux": 82,
+     "vraiePhoto": 66,
      "dessin": 16
     },
     "Nature, parcs et points de vue": {
@@ -3313,18 +3313,18 @@
   },
   "st": {
    "nom": "Saint-Tropez",
-   "lieux": 77,
+   "lieux": 78,
    "aControler": 1,
    "vraiePhoto": 35,
    "vraiePhotoVerifiee": 35,
    "vraiePhotoOrigine": 0,
-   "dessin": 42,
+   "dessin": 43,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 63,
+     "lieux": 64,
      "vraiePhoto": 26,
-     "dessin": 37
+     "dessin": 38
     },
     "Plages et baignade": {
      "lieux": 8,
@@ -3539,17 +3539,17 @@
   },
   "tarbes": {
    "nom": "Tarbes",
-   "lieux": 87,
+   "lieux": 86,
    "aControler": 8,
-   "vraiePhoto": 59,
-   "vraiePhotoVerifiee": 59,
+   "vraiePhoto": 58,
+   "vraiePhotoVerifiee": 58,
    "vraiePhotoOrigine": 0,
    "dessin": 28,
    "sansVisuel": 0,
    "parGroupe": {
     "Monuments et musées": {
-     "lieux": 78,
-     "vraiePhoto": 54,
+     "lieux": 77,
+     "vraiePhoto": 53,
      "dessin": 24
     },
     "Nature, parcs et points de vue": {

@@ -8,11 +8,7 @@
 <meta name="google" content="notranslate">
 <title>Whazup — Les sorties près de chez toi, partout en France</title>
 <!-- images du bonhomme d'ouverture, demandées tôt pour être prêtes à temps (nouveau/ouverture-3d.js) -->
-<!-- lien vers une ville, ou visiteur qui revient dans la sienne : le haut de l'accueil s'affiche tout de suite, sans le bonhomme (il accueille la première visite).
-     POUR ANNULER : mettre « return false; » au début de cette fonction. -->
-<script>window.__wzDirect=(function(){try{var q=location.search;if(/[?&]intro=1/.test(q)||/[?&]ev=/.test(q))return false;if(/[?&]ville=[^&]/.test(q))return true;
-var o=JSON.parse(localStorage.getItem("wz_last_open_v1")||"null");return !q&&!location.hash&&!!localStorage.getItem("wz_ouverture_vue")&&!!(o&&o.city)}catch(e){return false}})()</script>
-<script>if(!window.__wzDirect)(function(){var n=new Date()<new Date(2027,0,1);window.__m3img=[n?"body-noel":"body","eye","pupil","wink","mouth"].concat(n?["hat","pom"]:[]).map(function(f){var i=new Image();i.fetchPriority="high";i.src="/nouveau/bonhomme/"+f+".webp";return i})})()</script>
+<script>(function(){var n=new Date()<new Date(2027,0,1);window.__m3img=[n?"body-noel":"body","eye","pupil","wink","mouth"].concat(n?["hat","pom"]:[]).map(function(f){var i=new Image();i.fetchPriority="high";i.src="/nouveau/bonhomme/"+f+".webp";return i})})()</script>
 <meta name="description" content="Concerts, expos, spectacles, marchés, soirées… Trouve ce qui se passe ce soir, demain ou ce week-end près de toi. Si j’avais su, j’y serais allé.">
 <link rel="canonical" href="https://whazup.fr/">
 <!-- Open Graph / réseaux sociaux (aperçu affiché quand le lien whazup.fr est partagé) -->
@@ -107,15 +103,6 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   </main>
 </noscript>
 <!-- déc. 2026 : même fond bleu nuit que l'écran d'ouverture (ouverture.js), pour ne plus voir d'abord l'ancien dégradé bleu clair -->
-<div id="wz-debut" class="wz-debut" hidden aria-hidden="true"><style>
-.wz-debut{position:fixed;inset:0;z-index:199;overflow:hidden;background:var(--bg,#fff);transition:opacity .2s;font-family:var(--txt)}.wz-debut[hidden]{display:none}
-.wz-debut i{position:absolute;width:900px;height:900px}.wz-debut i:nth-of-type(1){left:-6%;top:-330px;background:radial-gradient(closest-side,var(--h1),transparent)}.wz-debut i:nth-of-type(2){right:-8%;top:-380px;background:radial-gradient(closest-side,var(--h2),transparent)}.wz-debut i:nth-of-type(3){left:32%;top:-60px;width:700px;height:700px;background:radial-gradient(closest-side,var(--h3),transparent)}
-.wz-debut div{position:relative;text-align:center;padding:calc(129px + env(safe-area-inset-top,0px)) 16px 0}.wz-debut p{margin:0}
-.wz-debut .wd-h{margin:22px auto 0;max-width:920px;font:800 clamp(42px,7vw,88px)/1 var(--disp);letter-spacing:-.022em;color:var(--ink)}.wz-debut .wd-h span{background:linear-gradient(95deg,var(--coral) 5%,var(--pink) 50%,var(--indigo) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wz-debut .wd-s{margin:20px auto 0;font-size:19px;line-height:1.5;color:var(--muted)}
-@media (max-width:700px){.wz-debut div{padding-top:calc(89px + env(safe-area-inset-top,0px))}.wz-debut .wd-h{margin-top:18px;font-size:clamp(38px,12.2vw,54px)}.wz-debut .wd-s{margin-top:14px;font-size:16.5px}}
-</style><i></i><i></i><i></i><div><p class="nv-pill"><b>En direct</b><span>Chargement des sorties…</span></p><p class="wd-h">Si j’avais su,<br><span>j’y serais allé.</span></p><p class="wd-s">Toutes les sorties près de chez toi.</p></div></div>
-<script>if(window.__wzDirect){document.getElementById("wz-debut").hidden=false;document.documentElement.style.background="#fff"}</script>
 <div id="splash-screen" class="splash-screen" style="background:radial-gradient(120% 90% at 50% 38%,#14264d 0%,#050e22 100%)">
     <svg class="splash-logo" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
       <defs>
