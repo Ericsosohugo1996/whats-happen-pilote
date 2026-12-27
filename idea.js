@@ -1348,10 +1348,10 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       });
     });
     out.sort(function (a, b) { return a.score - b.score; });
-    // trois enveloppes, trois genres différents quand c'est possible
+    // trois enveloppes, trois genres différents quand c'est possible ; « Plus tard », on y tient davantage pour les trois premières, si l'autre genre reste à moins de 5 km
     var res = [], used = {};
     skip.forEach(function (id) { var e = findEv(id); if (e) used[e.category] = 1; });
-    while (out.length && res.length < 24) { var i = 0; while (i < out.length && used[out[i].ev.category]) i++; if (i >= out.length || out[i].score > out[0].score + 150) { used = {}; i = 0; } used[out[i].ev.category] = 1; res.push(out.splice(i, 1)[0]); }
+    while (out.length && res.length < 24) { var i = 0; while (i < out.length && used[out[i].ev.category]) i++; if (i >= out.length || out[i].score > out[0].score + (!now && res.length + skip.length < 3 && out[i].ev.distance <= Math.max(5, out[0].ev.distance) ? 450 : 150)) { used = {}; i = 0; } used[out[i].ev.category] = 1; res.push(out.splice(i, 1)[0]); }
     if (now && res.length + skip.length < 3) { var bar = barDuSoir(skip); if (bar) res.push(bar); }
     return res;
   }
