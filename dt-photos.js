@@ -38,6 +38,12 @@ function findRights(rep) {
   })(rep, "");
   return holder.replace(/\s+/g, " ").trim().slice(0, 60);
 }
+// Droits de chaque photo : mêmes règles que le robot Cloudflare (droitsPhoto, datatourisme-sync-worker.next.js). Une photo déjà connue mais
+// lue avant cette règle (sans « v ») est relue ; elle reste en place en attendant. Refusée = null : split-data.js ne la montre plus.
+const { droitsPhoto, parisIso } = require("./tourisme-loin.js").reglesDuRobot();
+const droitsDe = (rep) => { for (const r of [].concat(rep || [])) { const d = droitsPhoto(r, parisIso(0)); if (d !== "ok") return d; } return "ok"; };
+const aRelire = (x) => !!x && x.v !== 1;
+
 // notre identifiant vient de la fin de l'adresse (« uri ») de l'événement, pas du champ « uuid »
 function uuidOf(o) {
   const id = o.uri || o["@id"] || "";
@@ -65,7 +71,7 @@ async function main() {
   console.log("événements DATAtourisme à illustrer :", need.size);
   if (cache._v === 1 && cache._fix !== 2) { for (const k of Object.keys(cache)) if (!k.startsWith("_")) delete cache[k]; cache._next = ""; cache._fix = 2; }
   let url = cache._next || (BASE + "/v1/entertainmentAndEvent?page_size=100&lang=fr&fields=uri,hasMainRepresentation,hasBeenCreatedBy,lastUpdate");
-  let req = 0, seen = 0, found = 0, pages = 0, fails = 0;
+  let req = 0, seen = 0, found = 0, pages = 0, fails = 0; const droits = {};
   while (url && req < MAX_REQ && !TIME_UP()) {
     let j;
     try { j = await api(url); } catch (e) { console.log("échec :", e.message); req++; if (++fails > 5) break; await sleep(3000); continue; }
@@ -75,12 +81,13 @@ async function main() {
     if (!cache._sample && withImg) cache._sample = JSON.stringify(withImg).slice(0, 4000); // pour que je puisse vérifier la forme des données
     for (const o of objs) {
       seen++;
-      const u = uuidOf(o); if (!u || !need.has(u) || u in cache) continue;
+      const u = uuidOf(o); if (!u || !(aRelire(cache[u]) || (need.has(u) && !(u in cache)))) continue;
       const rep = o.hasMainRepresentation || o["hasMainRepresentation"] || o.hasRepresentation;
-      const img = findImage(rep);
+      const img = findImage(rep), droit = droitsDe(rep);
+      if (img) droits[droit] = (droits[droit] || 0) + 1;
       const creator = firstText(o.hasBeenCreatedBy || o.createdBy || o["hasBeenCreatedBy"]);
       const upd = String(firstText(o.lastUpdate || o["lastUpdate"] || "")).slice(0, 10);
-      if (img && /^https:\/\//i.test(img)) { cache[u] = { u: img, a: findRights(rep), s: creator.slice(0, 60), d: upd }; found++; }
+      if (img && droit === "ok" && /^https:\/\//i.test(img)) { cache[u] = { v: 1, u: img, a: findRights(rep), s: creator.slice(0, 60), d: upd }; found++; }
       else cache[u] = null;
     }
     const nx = j.meta && j.meta.next;
@@ -90,6 +97,8 @@ async function main() {
   }
   cache._next = url || "";
   fs.writeFileSync(CACHE, JSON.stringify(cache));
+  console.log("droits des photos lues :", JSON.stringify(droits), "| à relire :", Object.values(cache).filter((x) => x && x.u && x.v !== 1).length);
   console.log("terminé :", pages, "pages,", seen, "événements vus,", found, "photos trouvées.", url ? "Il reste des pages : relance le robot." : "Toutes les pages ont été vues.");
 }
-main().catch((e) => { console.error(e.message); process.exit(1); });
+module.exports = { findRights, droitsDe, aRelire };
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

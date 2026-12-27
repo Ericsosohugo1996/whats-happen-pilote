@@ -720,10 +720,32 @@ function pickTexte(o) {
   return "";
 }
 
-// photo officielle (avec crédit) et lien de billetterie / site de l'organisateur
-function pickPhoto(o) {
+// Droits d'une photo officielle (règles du support DATAtourisme : crédit près de la photo, jamais après la fin des droits). La Licence Ouverte
+// couvre les textes et les dates ; chaque photo garde sa propre licence. Rend « ok », ou la raison du refus :
+// « fin » (droits terminés), « nc-nd » (usage commercial ou recadrage interdit), « reserve » (tous droits réservés).
+function droitsPhoto(rep, jour) {
+  for (const a of [].concat((rep && rep.hasAnnotation) || [])) {
+    if (!a) continue;
+    const fin = String([].concat(a.rightsEndDate || "")[0] || "").slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fin) && fin < jour) return "fin";
+    const l = JSON.stringify([a.isCoveredBy || "", a.credits || ""]);
+    if (/(^|[^a-z])(by|cc)[ -](sa[ -])?n[cd]([^a-z]|$)|\/by-n[cd]|non[ -]?commercial|pas d.utilisation commerciale|pas de modification/i.test(l)) return "nc-nd";
+    if (/(tous )?droits? r[ée]serv[ée]s?|all rights reserved|reproduction interdite/i.test(l)) return "reserve";
+  }
+  return "ok";
+}
+// photo déjà sur la fiche, que ses droits interdisent
+function photoInterdite(o, adresse, jour) {
+  return !!adresse && [].concat((o && o.hasMainRepresentation) || []).some((rep) => droitsPhoto(rep, jour) !== "ok" && JSON.stringify(rep).includes(adresse.replace(/^https?:/i, "")));
+}
+
+// photo officielle (avec crédit) et lien de billetterie / site de l'organisateur. droits : compte ce qui est gardé et refusé
+function pickPhoto(o, jour, droits) {
   const reps = (o && o.hasMainRepresentation) || [];
   for (const rep of reps) {
+    const d = droitsPhoto(rep, jour || parisIso(0));
+    if (droits) droits[d] = (droits[d] || 0) + 1;
+    if (d !== "ok") continue;
     const res = (rep && rep.hasRelatedResource) || [];
     for (const r of res) {
       const loc = r && r.locator && r.locator[0];
@@ -732,8 +754,8 @@ function pickPhoto(o) {
       if (!/^https:\/\/[^\s"'<>]+$/i.test(url)) continue;
       if (!/\.(jpe?g|png|webp|gif)(\?|$)/i.test(url)) continue;
       let credit = "";
-      const ann = rep.hasAnnotation && rep.hasAnnotation[0];
-      if (ann && ann.credits && ann.credits[0]) credit = String(ann.credits[0]).replace(/[©<>&"]/g, "").trim().slice(0, 60);
+      const ann = [].concat(rep.hasAnnotation || []).find((a) => a && a.credits && a.credits[0]);
+      if (ann) credit = String(ann.credits[0]).replace(/[©<>&"]/g, "").trim().slice(0, 60);
       return { url, credit };
     }
   }
@@ -824,6 +846,7 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
   }
   for (const k of doublons) parTitre.delete(k);
   stats.parUuid = 0; stats.parTitre = 0;
+  stats.photosRetirees = 0; stats.droits = {};   // photos officielles : gardées (« ok ») ou refusées, par raison
   stats.reconnues = { uri: 0, uuid: 0, titre: 0 };   // comment chaque réponse de l'API a retrouvé sa fiche
   const cities = Object.keys(villes).filter((k) => !onlyCity || k === onlyCity);
 
@@ -912,8 +935,9 @@ async function enrichir(env, onlyCity, todayIso, stats, events, depuisBrouillon)
         const tx = pickTexte(o);
         if (tx) { ev.description = tx; texteTotal += tx.length; stats.textes++; }
       }
+      if (photoInterdite(o, ev.photo, parisIso(0))) { delete ev.photo; delete ev.photoCredit; stats.photosRetirees++; }
       if (!ev.photo) {
-        const ph = pickPhoto(o);
+        const ph = pickPhoto(o, parisIso(0), stats.droits);
         if (ph) { ev.photo = ph.url; if (ph.credit) ev.photoCredit = ph.credit; stats.photos++; }
       }
       if (!ev.link) {

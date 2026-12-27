@@ -18,7 +18,7 @@ const PART_MIN = 0.6;        // moins de 60 % de la veille : panne d'un fourniss
 
 function reglesDuRobot() {
   const src = fs.readFileSync(path.join(__dirname, "datatourisme-sync-worker.next.js"), "utf8").replace("export default {", "const __robot = {");
-  return new Function(src + "\nreturn { parseCsvRecord, parsePeriods, applyPeriods, sceneFor, categoryFor, idFromUri, addDays, parisIso, haversineKm, CITIES_COORDS, TICKET_RE, API_BASE, recurrenceFromApi, nextOpening, pickTime, priceFromApi, pickPhoto, pickLink, RAYON_LARGE_KM, MAX_DESCRIPTION_LEN };")();
+  return new Function(src + "\nreturn { parseCsvRecord, parsePeriods, applyPeriods, sceneFor, categoryFor, idFromUri, addDays, parisIso, haversineKm, CITIES_COORDS, TICKET_RE, API_BASE, recurrenceFromApi, nextOpening, pickTime, priceFromApi, pickPhoto, droitsPhoto, photoInterdite, pickLink, RAYON_LARGE_KM, MAX_DESCRIPTION_LEN };")();
 }
 
 // « nom#https://site<>https://facebook… | … » : la billetterie d'abord, puis le site, puis un réseau social
@@ -106,6 +106,7 @@ function completer(e, o, R, auj) {
     if (!e.time) e.time = R.pickTime(o.takesPlaceAt, e.date, auj) || "";
   }
   e.price = R.priceFromApi(o) || "Voir sur place";
+  if (R.photoInterdite(o, e.photo, R.parisIso(0))) { delete e.photo; delete e.photoCredit; }   // reprise de la veille, mais ses droits l'interdisent
   const ph = R.pickPhoto(o); if (ph) { e.photo = ph.url; if (ph.credit) e.photoCredit = ph.credit; else delete e.photoCredit; }
   const c = R.pickLink(o); if (c.phone) e.phone = c.phone;
   if (!e.link && c.link) { e.link = c.link; if (c.ticket) e.ticket = true; }
