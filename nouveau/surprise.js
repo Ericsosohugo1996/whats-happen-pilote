@@ -379,9 +379,9 @@
     run++; G.x = x; only("carte"); var ev = x.ev, w = raison(x), p = prix(ev); coeur();
     $("#scene").className = (fresh ? "neuf " : "") + (x.ratio && (x.ratio < 1.18 || ev.source === "shotgun") ? "affiche" : "");
     ["#photo", "#flou"].forEach(function (q) { var im = $(q); im.hidden = !x.src; if (x.src) im.src = x.src; else im.removeAttribute("src"); });
-    $("#des").innerHTML = !x.src && window.__nvDessin ? "<em>Illustration</em>" + window.__nvDessin(ev.category) : "";   // un dessin, jamais une photo d'illustration
+    $("#des").innerHTML = x.src ? api().duLieu(ev) ? "<em>Photo du lieu</em>" : "" : window.__nvDessin ? "<em>Illustration</em>" + window.__nvDessin(ev.category) : "";   // un dessin, jamais une photo d'illustration ; la photo de l'endroit se dit aussi
     $("#pourquoi").hidden = !w; $("#pourquoi").textContent = w; $("#nom").className = titre(ev).length > 60 ? "long" : ""; $("#nom").textContent = titre(ev).replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); $("#qd").textContent = quand(ev); $("#ou").textContent = lieu(ev.place) + (ev.atouts ? " · " + ev.atouts : ""); $("#prix").hidden = !p; $("#prix").textContent = p;
-    $("#credit").textContent = !x.src ? (ev.duSoir ? "Horaires d’après OpenStreetMap, à confirmer avant de partir. " : "") + "Illustration Whazup, ce n’est pas une photo du lieu" : ev.duSoir ? "Horaires d’après OpenStreetMap, à confirmer avant de partir. Photo : " + ev.photoCredit : ev.photoCredit ? "Photo : " + String(ev.photoCredit).replace(/^(photo|image)\s*:\s*/i, "") : "";
+    $("#credit").textContent = !x.src ? (ev.duSoir ? "Horaires d’après OpenStreetMap, à confirmer avant de partir. " : "") + "Illustration Whazup, ce n’est pas une photo du lieu" : ev.duSoir ? "Horaires d’après OpenStreetMap, à confirmer avant de partir. Photo : " + ev.photoCredit : api().duLieu(ev) ? ev.photoCredit : ev.photoCredit ? "Photo : " + String(ev.photoCredit).replace(/^(photo|image)\s*:\s*/i, "") : "";
     $(".go").textContent = G.ami ? "Voir la sortie" : "J’y vais"; $(".alt").textContent = G.ami ? "Je viens !" : G.ids.length < MAX ? "Une autre" : "Mes surprises"; $(".lien").hidden = !!G.ami || !!ev.duSoir; if (ev.duSoir) $("#coeur").hidden = true;   // un bar n'a pas de page à partager
     $("#carte").scrollTop = 0; $("#conf").innerHTML = "";
     if (fresh && !calme) confetti();
@@ -520,7 +520,7 @@
     if (a === "suite") return demarrer();
     if (a === "goutoui" || a === "goutnon") { noterGouts(a === "goutoui" ? "oui" : "non"); return demarrer(); }
     if (a === "gouts") { var avantMenu = G.prev; noterGouts(accordGouts() === "oui" ? "non" : "oui"); if (G.pret && G.mode) choisir(G.mode); menu(); G.prev = avantMenu; return aim('[data-a="gouts"]'); }   // les surprises déjà préparées sont refaites
-    if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
+    if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().montrable(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
     if (a === "menu") return menu();
     if (a === "retour") { if (!G.pret) return demarrer(); return back(); }
     if (a === "prog") { api().track("surprise_plan"); return programme(); }
@@ -566,7 +566,7 @@
         var w = function (id) {
           if (!wait || String(id) !== wait) return o.apply(this, arguments);
           wait = ""; var ev = api() && api().find(id); if (!ev) return o.apply(this, arguments);
-          G = { ami: true, ids: [], seen: {}, list: [], ratees: [], jours: [], next: (api().vraie(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { return { ev: ev, src: good(im) ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0 }; }) };
+          G = { ami: true, ids: [], seen: {}, list: [], ratees: [], jours: [], next: (api().montrable(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { return { ev: ev, src: good(im) ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0 }; }) };
           build(); envelope();
         };
         w.__wzSur = w.__wzAfter = true; window.openDetail = w;
