@@ -1300,10 +1300,36 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     barsSoir[b.id] = c;
     return { ev: c, label: "", when: "now", sansPhoto: !vraiePhoto(c), score: 1e6 };
   }
+  // ---- goûts : les genres que la personne garde (favoris, « J'y vais », souvenirs) passent un peu devant dans les enveloppes ----
+  // Seulement avec l'accord de la personne (« wz-gouts » = « oui », demandé une fois par nouveau/surprise.js, modifiable dans « Autres idées »). Sans ce oui, les souvenirs ne sont jamais lus ici.
+  // Rien n'est envoyé : on relit ce qui est déjà sur l'appareil. En dessous de deux signes, on ne conclut rien.
+  // Le coup de pouce ne fait passer ni une sortie à plus de 2 km devant une proche (« Maintenant »), ni un genre avant les deux autres : trois enveloppes restent trois genres.
+  var GENRES = ["Musique", "Soirée", "Spectacles", "Théâtre", "Festival", "Expo", "Sport", "Famille", "Marché", "Brocante"];
+  function goutsDe(favoris, suivis, souvenirs) {
+    var n = {}, vus = {};
+    function un(titre, genre, v) { var k = normT(titre); if (GENRES.indexOf(genre) === -1 || (k && vus[k])) return; if (k) vus[k] = 1; n[genre] = (n[genre] || 0) + v; }
+    (favoris || []).forEach(function (e) { if (!e.isPlace) un(e.title, e.category, 1); });
+    (suivis || []).forEach(function (s) { un(s.titre, s.genre, 1); });
+    // un souvenir ne dit que « Soirée » ou « Culture » : il compte pour moitié
+    (souvenirs || []).forEach(function (s) { var k = normT(s && s.placeName); if (!s || (k && vus[k])) return; if (k) vus[k] = 1; (s.category === "Soirée" ? ["Musique", "Soirée", "Festival"] : s.category === "Culture" ? ["Expo", "Spectacles", "Théâtre"] : []).forEach(function (g) { n[g] = (n[g] || 0) + .5; }); });
+    Object.keys(n).forEach(function (g) { if (n[g] < 2) delete n[g]; });
+    return n;
+  }
+  function goutsAccord() { try { return localStorage.getItem("wz-gouts") || ""; } catch (e) { return ""; } }   // « oui », « non », « vu » (question vue, sans réponse) ou rien
+  function gouts() { return goutsAccord() === "oui" ? goutsLus(true) : {}; }
+  // les genres dont on peut parler dans la question, d'après les cœurs et les « J'y vais » seulement
+  function goutsPressentis() { var n = goutsLus(false); return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }); }
+  function goutsLus(souvenirs) {
+    var f = [], s = [];
+    try { if (state.favorites.size) f = allEvents().filter(function (e) { return setHasEvent(state.favorites, e); }); } catch (e) {}
+    try { s = JSON.parse(localStorage.getItem("wz-surprise-suivi") || "[]"); if (!Array.isArray(s)) s = []; } catch (e) { s = []; }
+    return goutsDe(f, s, souvenirs ? window.__souvenirsList : []);
+  }
+  function goutBonus(n) { return n ? Math.min(60 * n, 180) : 0; }
   function envList(skip, mode) {
     restosLoad(); wxPrefetch();
     var h = new Date().getHours(), now = mode === "now", order = now ? ["env"] : mode && mode !== "later" ? [mode] : (h >= 22 || h < 5) ? ["tomorrow", "weekend"] : h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["today", "tomorrow", "weekend"];
-    var out = [], got = {}, n = nowMin();
+    var out = [], got = {}, n = nowMin(), aime = gouts();
     S = { when: order[0], want: [], sw: loadWant(), zone: "city", offset: 0, ranked: [], refine: false };
     if (["resto", "bar", "musee"].indexOf(S.sw) !== -1) S.sw = "any";   // des lieux, pas des sorties datées
     order.forEach(function (w, wi) {
@@ -1317,8 +1343,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         if (!now && ev.date === today() && (open || m < n + 60)) return;   // bientôt ou déjà ouvert : c'est « Maintenant »
         // ce qui dure des semaines (expo, marché…) passe après ce qui n'a lieu que maintenant
         var end = ev.dateFin || ev.dateEnd, long = !end || end <= ev.date ? 0 : (new Date(end) - new Date(ev.date)) / 864e5;
-        got[k] = 1; out.push({ ev: ev, label: x.label, when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie,
-          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : now ? 60 : 200) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) });
+        got[k] = 1; out.push({ ev: ev, label: x.label, gout: !!aime[ev.category], when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie,
+          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : now ? 60 : 200) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) - goutBonus(aime[ev.category]) });
       });
     });
     out.sort(function (a, b) { return a.score - b.score; });
@@ -1452,7 +1478,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     });
   }
   window.__wzSurpriseApi = {
-    list: envList, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
+    list: envList, gouts: { accord: goutsAccord, pressentis: goutsPressentis }, ouverte: ouverte, etat: etat, vraie: vraiePhoto, pres: toutPres, track: track, mark: memMark, dinner: dinnerSlot,
     aPied: walkMin, programmes: programmes, agenda: function (st) { fichierIcs(planIcs(st)); }, restos: restosLoad, barsLoad: barsLoad, find: function (id) { var ev = barsSoir[id] || findEv(id); if (!ev || ev.distance != null) return ev; var o = {}, k; for (k in ev) o[k] = ev[k]; try { var ref = referencePoint(); if (ref && ev.lat) o.distance = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); } catch (e) {} return o; },
     stops: function (x) { S.when = x.when || "now"; S.planSkip = []; surpriseRank(); return planStops(x); },
     open: function (id) { if (barById(id) || isRestoId(id)) { document.body.classList.add("wz-idea-open"); S.fromDinner = false; return screenRoute(id); } openDetail(id); },
