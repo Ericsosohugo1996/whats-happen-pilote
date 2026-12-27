@@ -27,3 +27,7 @@ Photos réelles trouvées sur Wikimedia Commons pour remplacer les illustrations
 | photo-palais-synodal.jpg | Palais synodal, Sens | Chabe01 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Palais_Synodal_Sens_5.jpg |
 | photo-basilique-saint-savinien.jpg | Basilique Saint-Savinien, Sens | Thomon | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Basilique_Saint-Savinien_de_Sens.jpg |
 | photo-vestiges-gallo-romains.jpg | Rempart gallo-romain de la Poterne, Sens | Benjamin Smith | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sens_-_Rempart_de_la_Poterne.jpg |
+
+## Adresses à découvrir (`data/adresses/`)
+
+Données © les contributeurs d'OpenStreetMap, licence ODbL 1.0 (https://www.openstreetmap.org/copyright), lues dans la copie mensuelle publiée par Opendatasoft (« Restauration - France - données OSM »). La sélection de `data/adresses/` est une base dérivée, mise à disposition sous la même licence ODbL. Numéros de rue manquants : Base Adresse Nationale (Licence Ouverte 2.0).

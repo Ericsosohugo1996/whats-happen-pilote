@@ -59,9 +59,9 @@
       '<h2 tabindex="-1"></h2><div class="nr-e" role="group" aria-label="Choisir une envie">' + ENVIES.map(function (e, i) { return '<button type="button" class="id-m id-' + e[4] + '" data-envie="' + i + '"' + (e[2] === "idee" ? "" : ' aria-pressed="false"') + (i < VISIBLES ? "" : " hidden") + '><i aria-hidden="true">' + e[3] + "</i><b>" + e[0] + "</b></button>"; }).join("") + "</div>" +
       '<div class="nr-2"><button type="button" data-envies aria-expanded="false">Plus d’envies</button><button type="button" class="nr-g" data-guide>Aide-moi à choisir</button></div>' +
       '<div class="nr-m" role="group" aria-label="Choisir un moment">' + MOMENTS.map(function (m) { return '<button type="button" data-moment="' + m[0] + '" aria-pressed="false">' + m[1] + "</button>"; }).join("") + "</div>" +
-      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nr-l nr-li"></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
+      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nr-l nr-li"></div><div class="nv-mqr"></div><div class="nr-ad"></div><div class="nr-l"></div></div>';
     document.body.appendChild(ec);
-    var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l:not(.nr-li)", ec), adresses = $(".nr-li", ec), titre = $("h2", ec);
+    var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l:not(.nr-li)", ec), adresses = $(".nr-li", ec), decouvrir = $(".nr-ad", ec), titre = $("h2", ec);
     var moment = "wz-tonight", duSoir = false, combien = 20, revenir = null, pres = false, parti = false, cherche = false, vu = "", minuteur = 0;   // cherche : ouvert par la recherche de l'accueil
     var ouvert = function () { return !ec.classList.contains("hidden"); };
 
@@ -97,6 +97,7 @@
     }
     // l'écran et le bouton touché répondent tout de suite ; la recherche dans les sorties (jusqu'à 0,9 s à Paris sur un téléphone lent) suit
     var attend = 0;
+    var lasse = "";   // lasse : la phrase dont on n'attend plus les adresses
     function dessiner() {
       var n = ++attend, go = function () { if (n === attend) { attend++; calculer(); } };
       marquer(); requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200);
@@ -115,14 +116,21 @@
       if (lu.ville) h = '<button type="button" data-ville="' + esc(lu.ville.cle) + '">Chercher à ' + esc(lu.ville.nom) + "</button>";
       // rien trouvé : plutôt qu'un écran vide, ce qui s'en approche le plus, et on dit en quoi c'est différent
       // « restaurant », « bar à cocktails », « musée ouvert demain » : des adresses, avant les sorties
-      var I = window.__wzIdee, adr = v && !lu.ville && I && I.lieux ? I.lieux(v, function () { if (ouvert() && q.value.trim() === v) dessiner(); }) : null, sans = !L.length && !adr;
+      var I = window.__wzIdee, adr = v && !lu.ville && I && I.lieux ? I.lieux(v, function () { if (ouvert() && q.value.trim() === v) dessiner(); }) : null;
+      // les adresses d'OpenStreetMap, à part et après nos résultats ; aucune de nos tables ne fait cette cuisine : elles remplacent « les autres tables »
+      var osm = v && !lu.ville && I && I.adresses ? I.adresses(!adr || adr.aucune ? [] : adr.l, function () { if (ouvert() && q.value.trim() === v) dessiner(); }, pres ? 2 : 0) : null, sans = !L.length && !adr && !osm;
+      // pas de « Rien trouvé » pendant que les adresses arrivent ; au bout de 4 secondes, on le dit
+      var enRoute = sans && !charge && lasse !== v && I && I.adressesEnRoute && I.adressesEnRoute();
+      if (enRoute) { charge = true; setTimeout(function () { if (ouvert() && q.value.trim() === v && !decouvrir.__h) { lasse = v; dessiner(); } }, 4000); }
+      if (decouvrir.__h !== osm) { decouvrir.__h = osm; decouvrir.innerHTML = osm || ""; }   // inchangé : une fiche ouverte le reste
+      if (osm && adr && adr.aucune) adr = null;
       adresses.innerHTML = adr ? "<h3>" + esc(adr.dit.split(" · ")[0]) + "</h3>" + adr.l.slice(0, 5).map(function (x) {
         var km = x.ev.distance != null ? (Math.round(x.ev.distance * 10) / 10).toString().replace(".", ",") + " km" : "", k = x.ev.kind && x.ev.kind !== x.ev.category ? x.ev.kind : "";
         return '<button type="button" class="nr-s" data-lieu="' + esc(x.ev.id) + '"><span><b>' + esc(String(x.ev.title).replace(/^./, function (c) { return c.toUpperCase(); })) + "</b><small>" + esc([k, String(x.ev.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</small></span></button>";
       }).join("") + "<small>" + (adr.visite ? "Ouverture à la visite, horaires" : "Horaires") + (lu.max != null || lu.gratuit ? " et prix" : "") + " à vérifier avant de partir.</small>" + (adr.l.length > 5 ? '<button type="button" class="nr-b" data-lieu="">Voir les ' + adr.l.length.toLocaleString("fr-FR") + " adresses</button>" : "") : "";
       var proche = !lu.ville && sans && !charge ? approchant(v, p, lu) : null;
       if (!lu.ville && sans && !charge) h = (proche ? '<span class="nr-pr">' + esc(proche.dit) + "</span>" : "") + (v || pres ? '<button type="button" data-vider>Tout voir</button>' : "");
-      dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
+      dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : osm ? "Des adresses à découvrir" : enRoute ? "Je cherche des adresses…" : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
       if (proche) { L = proche.l; p = proche.p; }
       var haut = window.WzSelection && window.__nvMini ? window.WzSelection.choisir(L, p, 8) : [], pris = {}; haut.forEach(function (e) { pris[e.id] = 1; });

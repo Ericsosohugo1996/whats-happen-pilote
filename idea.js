@@ -692,6 +692,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     guide: function (w) { depart(w); guide(); },
     // écran de recherche : « restaurant », « bar à cocktails », « musée ouvert demain » -> { dit, l } ou null ; pret() est appelé quand les adresses choisies arrivent
     lieux: function (q, pret) { if (!window.__wzRestos) restosLoad().then(pret); if (!barsVille[state.city] && /\b(bars?|boire|verres?|cocktails?|apero)\b/i.test(normT(q))) barsLire().then(pret); var x = repondre(q); return x.lieux && !x.ville ? x : null; },
+    // « Adresses à découvrir » pour la dernière phrase lue par lieux() : du HTML, ou null (rien, ou pas encore arrivé : pret() est alors appelé)
+    adresses: adressesPres,
+    adressesEnRoute: function () { return !!genre && (window.WzAdresses ? window.WzAdresses.enRoute() : !!enChemin); },
     lieu: function (q, id) { depart(); demander(q); if (id) screenRoute(id); },
     envie: function (k, w) { depart(w); S.mood = k; S.want = mood(k)[3].slice(); restosLoad().then(function () { if (document.getElementById("wz-idea") && S.mood === k && S.ecran === "res") go(); }); go(); },
     phrase: function (q, w) { var s0 = S; S = { when: w || "tonight", want: [], zone: "city", offset: 0, ranked: [] }; var ok = flou(q); if (!ok) S = s0; else document.body.classList.add("wz-idea-open"); return ok; },
@@ -735,16 +738,28 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   var LIEUX = [["resto", /\b(restos?|restaurants?|manger|diner|dejeuner|brunch(er)?|gouter|bistrots?)\b/g], ["bar", /\b(bars?|boire|verres?|cocktails?|apero)\b/g], ["musee", /\bmusees?\b/g]];
   // « restaurant italien », « brunch en terrasse » : les adresses dont le nom, le genre ou le texte le dit. Aucune : on le dit, et on montre les autres tables.
-  var CUISINE = { italien: "ital|pizz|trattoria|osteria", pizza: "pizz", pizzeria: "pizz", japonais: "japon|sushi|ramen|izakaya", sushi: "sushi|japon", chinois: "chin|cantonais", indien: "indien|inde\\b", thai: "thai", libanais: "liban", vietnamien: "vietnam", coreen: "coree", mexicain: "mexic", espagnol: "espagn|tapas|basque", tapas: "tapas", crepe: "creperie|crepier|galettes?", creperie: "creperie|crepier|galettes?", burger: "burger", vegetarien: "veget|vegan", vegan: "vegan|veget", poisson: "poisson|mer\\b|huitre", viande: "viande|grill|boucher", gastronomique: "gastronom|etoile", terrasse: "terrasse|jardin|patio|cour\\b", vue: "vue\\b|panoram", amoureux: "romanti|intim|bougie", romantique: "romanti|intim|bougie", insolite: "insolite|cache|secret|ancien", cache: "cache|secret|derriere", the: "thes?\\b", chocolat: "chocolat", patisserie: "patiss|gateau" };
+  var CUISINE = { italien: "ital|pizz|trattoria|osteria", pizza: "pizz", pizzeria: "pizz", japonais: "japon|sushi|ramen|izakaya", sushi: "sushi|japon", chinois: "chin|cantonais", indien: "indien|inde\\b", thai: "thai", libanais: "liban", vietnamien: "vietnam", coreen: "coree", mexicain: "mexic", espagnol: "espagn|tapas|basque", tapas: "tapas", crepe: "creperie|crepier|galettes?", creperie: "creperie|crepier|galettes?", burger: "burger", vegetarien: "veget|vegan", vegan: "vegan|veget", poisson: "poisson|mer\\b|huitre", viande: "viande|grill|boucher", gastronomique: "gastronom|etoile", terrasse: "terrasse|jardin|patio|cour\\b", vue: "vue\\b|panoram", amoureux: "romanti|intim|bougie", romantique: "romanti|intim|bougie", insolite: "insolite|cache|secret|ancien", cache: "cache|secret|derriere", the: "thes?\\b", chocolat: "chocolat", patisserie: "patiss|gateau",
+    traditionnel: "tradition|regional|terroir|bistrot|brasserie|bouchon|bouillon|alsac|savoy|basque|corse|provenc|breton|catalan|auvergn", terroir: "terroir|regional|tradition", francais: "franc", bouillon: "bouillon", brasserie: "brasserie", ramen: "ramen", asiatique: "asiat|japon|chin|thai|vietnam|coree|cambodg|laot|taiwan|indones", africain: "afric|senegal|ethiop|ivoir|congol|malgach", ethiopien: "ethiop", senegalais: "senegal",
+    marocain: "maroc", tunisien: "tunis", algerien: "alger", oriental: "oriental|liban|syri|maroc|tunis|alger", couscous: "couscous|maroc|tunis|alger|maghreb", grec: "grec", grecque: "grec", turc: "turc|turque", turque: "turc|turque", syrien: "syri", iranien: "iran", afghan: "afghan", portugais: "portug", bresilien: "bresil", argentin: "argentin", peruvien: "peruv", georgien: "georg", armenien: "armen", russe: "russe",
+    antillais: "antill|creole", creole: "creole|antill|reunion", corse: "corse", alsacien: "alsac", basque: "basque", tibetain: "tibet", nepalais: "nepal", mediterraneen: "mediterr", fondue: "fondue", bouchon: "bouchon", cave: "cave a manger|bar a vins", rooftop: "rooftop", guinguette: "guinguette", peniche: "peniche" };
+  // le genre de table cherché : adresses-locales.js, chargé seulement à ce moment-là, y ajoute des adresses d'OpenStreetMap (jamais mélangées aux nôtres)
+  var genre = null, enChemin = null;
+  function adressesPres(deja, pret, max) {
+    if (!genre) return null;
+    if (window.WzAdresses) return window.WzAdresses.chercher(genre, deja, pret, max);
+    enChemin = enChemin || new Promise(function (ok) { var s = document.createElement("script"); s.src = "adresses-locales.js"; s.onload = ok; s.onerror = function () { enChemin = null; s.remove(); }; document.head.appendChild(s); });
+    enChemin.then(pret); return null;
+  }
   function tablesPour(reste, txt) {
     var W = reste.split(" ").map(function (w) { var k = w.replace(/e?s$/, ""); return CUISINE[w] || CUISINE[k] || (/ne$/.test(k) ? CUISINE[k.slice(0, -2)] : "") || CUISINE[k.replace(/e$/, "")]; });
     if (!W.every(Boolean)) return null;   // « manger dans le noir », « dîner croisière » : une sortie, pas un genre de table
     W = W.map(function (x) { return new RegExp("\\b(" + x + ")"); });
+    genre = W;
     reste = String(txt).split(/\s+/).filter(function (w) { return w && reste.split(" ").indexOf(normT(w)) >= 0; }).join(" ") || reste;   // avec ses accents
     var g = S.when; S.when = "weekend"; S.want = ["resto"];
     var l = rank(), ok = l.filter(function (x) { var t = normT([x.ev.title, x.ev.kind, x.ev.description].join(" ")); return W.every(function (w) { return w.test(t); }); });
     S.when = g; S.want = ["any"];
-    return l.length ? { dit: ok.length ? "Tables : « " + reste + " »" : "Pas d’adresse « " + reste + " » dans notre sélection, voici les autres tables", l: ok.length ? ok : l } : null;
+    return l.length ? { dit: ok.length ? "Tables : « " + reste + " »" : "Pas d’adresse « " + reste + " » dans notre sélection, voici les autres tables", l: ok.length ? ok : l, aucune: !ok.length } : null;
   }
   // « visiter un château », « balade nature », « point de vue » : des lieux à voir près de la ville, sous les vraies sorties. Les logements qui portent ces noms (« gîte du château ») sont écartés.
   var A_VOIR = [
@@ -784,6 +799,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     return l.length ? { dit: g[3], l: l } : null;
   }
   function repondre(txt) {
+    genre = null;
     var R = window.WzRecherche, r = Object.assign({}, R.lire(txt)), lieu = null, pres = /\b(pres de|a cote de|autour de) (moi|chez moi)\b|\ba pied\b|\btout pres\b/.test(r.tape);
     r.reste = r.reste.replace(/\b(pied|tout|cote|euros?|heures?|bonjour|salut|stp|svp|merci|bon|bonne|bien|sympa|peux|trouve[rz]?|propose[rz]?|voudrais|aimerais|connais|as|tu|ai|me|te|quand|comment|possible|sais|pas|plus|envie|idees?|ennuie|endroits?|coins?|lieux?|adresses?|chouettes?|cool|agreables?)\b/g, " ").replace(/\s+/g, " ").trim();
     if (AVEC_RE.test(normT(r.tape))) r.reste = sansQui(r.reste);
@@ -798,8 +814,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       // « café », « salon de thé » : des adresses pour le goûter ; « café philo » reste une sortie
       if (!lieu && !r.types.length && (/^cafes?$/.test(r.reste) || /\bsalons? de the\b/.test(normT(r.tape)))) { lieu = "resto"; r.reste = ""; r.gouter = true; }
       // un genre de table : « restaurant italien », « crêperie », « resto romantique »
-      var plat = lieu === "resto" ? r.reste : !lieu && /^(creperie|pizzeria|sushi)s?$/.test(r.reste) ? r.reste : r.types.length && /\b(restos?|restaurants?)\b/.test(normT(r.tape)) ? normT(r.tape).replace(/\b(restos?|restaurants?|un|une|en|de|ce|soir|demain|week|end)\b/g, " ").replace(/\s+/g, " ").trim() : "";
-      if (plat && !r.ville) { var tb = tablesPour(plat, txt); if (tb) return { dit: tb.dit, l: tb.l, lieux: true, ville: r.ville }; }
+      var plat = lieu === "resto" ? r.reste : !lieu && /^(creperie|pizzeria|sushi|couscous|ramen|bouillon|bouchon)s?$/.test(r.reste) ? r.reste : r.types.length && /\b(restos?|restaurants?)\b/.test(normT(r.tape)) ? normT(r.tape).replace(/\b(restos?|restaurants?|un|une|en|de|ce|soir|demain|week|end)\b/g, " ").replace(/\s+/g, " ").trim() : "";
+      if (plat && !r.ville) { var tb = tablesPour(plat, txt); if (tb) return { dit: tb.dit, l: tb.l, lieux: true, aucune: tb.aucune, ville: r.ville }; }
       if (lieu === "bar" && /^(vins?|bieres?|jeux|karaoke)$/.test(r.reste)) r.reste = "";   // « bar à vin »
       if (lieu && !r.reste) {
         var soir = r.p === "wz-tonight" || r.moment === "soir" || r.heure && r.heure.a >= 1020;
@@ -851,13 +867,16 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var r = root(), lst = S.ranked.slice(S.offset, S.offset + 3), n = S.ranked.length, reste = n - S.offset - 3, rep = S.rep || {}; S.ecran = "res";
     var h = head() + '<button type="button" class="id-b" data-i="again">← Toutes les envies</button>' + champ();
     var v = rep.ville ? '<button type="button" class="wz-i-alt" data-i="qville" data-v="' + esc(rep.ville.cle) + '">' + (rep.ailleurs ? "Oui, chercher " : "Chercher ") + esc(aVille(rep.ville.nom)) + "</button>" : "";
+    var ad = !v && !rep.attend && !S.offset ? adressesPres(rep.aucune ? [] : S.ranked, function () { var z = document.getElementById("wz-idea"); if (S.rep === rep && z && !S.offset && !z.querySelector("#wz-i-map") && z.scrollTop < 40) screenReponse(); }) : null;
+    // aucune de nos tables ne fait cette cuisine : ces adresses-là répondent, plutôt que « les autres tables »
+    if (ad && (rep.aucune || !lst.length)) { r.innerHTML = h + ad; r.scrollTop = 0; return; }
     if (!lst.length) {
       if (rep.ailleurs) v = v.replace("wz-i-alt", "wz-i-go");
       h += "<h1>" + (rep.ailleurs ? "Tu cherches " + esc(aVille(rep.ville.nom)) + " ?" : rep.attend ? "Je cherche…" : "Je n’ai pas trouvé") + '</h1><div class="wz-i-sub">' + (rep.attend ? "Les sorties arrivent, encore un instant." : rep.ailleurs ? "Le site passera sur cette ville. Tu pourras revenir quand tu veux." : v ? "Je regarde seulement dans ta ville." : "Dis-moi un type de sortie, un jour, une heure. Par exemple :") + '</div><div class="wz-i-col">' + v +
         (rep.attend || v ? "" : ["Concert ce soir", "Expo demain après-midi", "Gratuit ce week-end"].map(function (x) { return '<button type="button" class="wz-i-alt" data-i="qex">' + x + "</button>"; }).join("")) + "</div>";
       r.innerHTML = h; r.scrollTop = 0; return;
     }
-    h += "<h1>" + esc(rep.titre || (n > 1 ? "J’ai trouvé " + n + (rep.lieux ? " idées" : " sorties") : "J’ai trouvé ça")) + "</h1>" + (rep.dit ? '<div class="wz-i-sub">' + esc(rep.dit) + "</div>" : "") + (v ? '<div class="id-a">' + v + "</div>" : "") + blocs(lst, reste);
+    h += "<h1>" + esc(rep.titre || (n > 1 ? "J’ai trouvé " + n + (rep.lieux ? " idées" : " sorties") : "J’ai trouvé ça")) + "</h1>" + (rep.dit ? '<div class="wz-i-sub">' + esc(rep.dit) + "</div>" : "") + (v ? '<div class="id-a">' + v + "</div>" : "") + blocs(lst, reste) + (ad || "");
     r.innerHTML = h; r.scrollTop = 0; formes(r);
   }
   function aVille(n) { return /^Le /.test(n) ? "au " + n.slice(3) : /^Les /.test(n) ? "aux " + n.slice(4) : "à " + n; }
@@ -957,7 +976,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // ---- itinéraire à pied, affiché dans le site (carte Leaflet + tracé) ----
   var rmap = null;
   function killMap() { if (rmap) { try { rmap.remove(); } catch (e) {} rmap = null; } }
-  function findEv(id) { var bb = barById(id); if (bb) return barEv(bb); if (isRestoId(id)) { var rr = (window.__wzRestos || []).filter(function (x) { return x.id === id; })[0]; return rr ? restoEv(rr) : null; } try { return allEvents().filter(function (e) { return String(e.id) === String(id); })[0]; } catch (e) { return null; } }
+  function findEv(id) { var ad = window.WzAdresses && window.WzAdresses.fiche(id); if (ad) return ad; var bb = barById(id); if (bb) return barEv(bb); if (isRestoId(id)) { var rr = (window.__wzRestos || []).filter(function (x) { return x.id === id; })[0]; return rr ? restoEv(rr) : null; } try { return allEvents().filter(function (e) { return String(e.id) === String(id); })[0]; } catch (e) { return null; } }
   function screenRoute(id) {
     var ev = findEv(id), r = root();
     if (!ev || !ev.lat || !ev.lng) return screenResult();
