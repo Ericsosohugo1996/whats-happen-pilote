@@ -436,7 +436,7 @@
   scan(document.documentElement);
   var localReady = Promise.resolve();
   try {
-    localReady = fetch("photos-local/index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    localReady = fetch("photos-local/index.json", { priority: "low" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.h) return; var m = {}; for (var i = 0; i < j.h.length; i++) m[j.h[i]] = 1; local = m;
     }).catch(function () {});
   } catch (e) {}

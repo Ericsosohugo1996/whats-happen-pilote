@@ -177,7 +177,8 @@
 
     if (window.__wzCountPaint) try { window.__wzCountPaint(); } catch (e) {}
     var wc = $("#wz-count"), vis = wc && wc.style.display !== "none";
-    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "") : "Les sorties " + esc(where()));
+    // petit écran : « autour de Lyon » (déjà écrit en haut) s'efface (nouveau.css), sinon le chiffre passait sur deux lignes et toute la page descendait
+    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "").replace(/ autour de .*$/, "<i>$&</i>") : "Les sorties " + esc(where()));
 
     $$(".nv-seg button", hero).forEach(function (b) {
       var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === p && x[0] !== "cal"; });
