@@ -16,6 +16,10 @@ const L = [
   { id: "n", title: "Stage de dessin", category: "Famille", date: "2026-12-28", place: "Médiathèque", description: "Pour les 6-10 ans" },
   { id: "o", title: "Fabrice", category: "Spectacles", date: "2026-12-28", place: "Zénith", description: "Tournée des 5 ans, 20 ans de carrière. Tarif réduit de 3 à 12 ans." },
   { id: "p", title: "Lire avec les tout-petits", category: "Famille", date: "2026-12-28", place: "Médiathèque", description: "Pour les enfants de moins de 3 ans" },
+  { id: "q", title: "3 ans Deepsea Grooves", category: "Soirée", date: "2026-12-28", place: "Club" },
+  { id: "r", title: "Paris Match Hors Champ", category: "Sport", date: "2026-12-28", place: "Galerie" },
+  { id: "s", title: "Toulouse FC / OGC Nice", category: "Sport", date: "2026-12-28", place: "Stadium" },
+  { id: "t", title: "Loto du Foot", category: "Sport", date: "2026-12-28", place: "Salle" },
   { id: "i", title: "Rugby : Lyon - Pau", category: "Sport", date: "2026-12-28", place: "Stade" }];
 const src = lis("free-search.js"), ctx = { window: { __wzIsoDay: () => "2026-12-27" }, state: { city: "lyon" }, CITIES: {}, baseVisibleEvents: () => L, allEvents: () => L, eventPriceType: () => "", Set, WeakMap, Date, console };
 vm.createContext(ctx); vm.runInContext(lis("nouveau/recherche.js"), ctx);
@@ -27,7 +31,7 @@ assert.strictEqual(ctx.va("bansky"), "g", "une vraie faute est toujours comprise
 assert.strictEqual(ctx.va("vitrail"), "j"); assert.strictEqual(ctx.va("trail atelier"), "", "« trail » n'est pas dans « vitrail »"); assert.strictEqual(ctx.va("itrail"), "j", "à l'intérieur d'un mot, seulement si rien d'autre");
 assert.strictEqual(ctx.va("bal"), "f"); assert.strictEqual(ctx.va("humour"), "");
 assert.strictEqual(ctx.va("karting"), "", "« karting » n'est pas « Karine »"); assert.strictEqual(ctx.va("humour"), "", "la Comédie-Française n'est pas de l'humour");
-assert.strictEqual(ctx.va("match"), "i"); assert.strictEqual(ctx.va("sport"), "cdi");
+assert.strictEqual(ctx.va("match"), "si"); assert.strictEqual(ctx.va("match de foot"), "s"); assert.strictEqual(ctx.va("foot"), "s"); assert.strictEqual(ctx.va("sport"), "cdrsti");
 assert.strictEqual(ctx.va("3 ans"), "mp", "un tarif n'est pas un âge conseillé"); assert.strictEqual(ctx.va("enfant de 8 ans"), "mn"); assert.strictEqual(ctx.va("2 ans"), "p"); assert.strictEqual(ctx.va("atelier pour 12 ans"), "");
 // des sorties existent à une autre date : on ne dit pas « Rien trouvé »
 const am = lis("nouveau/ameliorations.js"); assert.ok(/ailleurs: true, dit: "À d’autres dates :"/.test(am) && /proche && proche\.ailleurs \? "Rien " \+/.test(am));

@@ -283,7 +283,11 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function surpriseOk(ev) {
     if (ev.isPlace) return !JUNK_PLACE_RE.test(String(ev.title || ""));
     if (ev.category === "Divers" && JOB_RE.test(String(ev.title || "") + " " + String(ev.place || ""))) return false;
+<<<<<<< HEAD
     if (BENEV_RE.test(String(ev.title || "")) || isClosed(ev.title) || CLOSED_DESC_RE.test(String(ev.description || "")) || /^Date à vérifier : /.test(String(ev.description || ""))) return false;   // date en doute : voir dateDouteuse, fiabilite.js
+=======
+    if (BENEV_RE.test(String(ev.title || "")) || isClosed(ev.title) || CLOSED_DESC_RE.test(String(ev.description || "")) || /^(Date à vérifier : |Jours d'ouverture à vérifier)/.test(String(ev.description || ""))) return false;   // en doute : voir fiabilite.js et jours-ouverture.js
+>>>>>>> origin/claude/jours-ouverture
     if (STAGE_RE.test(String(ev.title || ""))) return false;
     if (DATING_RE.test(String(ev.title || ""))) return false;
     var m = mins(ev.time);
