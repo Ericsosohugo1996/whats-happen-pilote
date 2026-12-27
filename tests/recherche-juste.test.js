@@ -20,4 +20,6 @@ for (const q of ["trail", "course à pied", "running", "marathon"]) assert.stric
 assert.strictEqual(ctx.va("bansky"), "g", "une vraie faute est toujours comprise"); assert.strictEqual(ctx.va("rugbi"), "i");
 assert.strictEqual(ctx.va("vitrail"), "j"); assert.strictEqual(ctx.va("trail atelier"), "", "« trail » n'est pas dans « vitrail »"); assert.strictEqual(ctx.va("itrail"), "j", "à l'intérieur d'un mot, seulement si rien d'autre");
 assert.strictEqual(ctx.va("bal"), "f"); assert.strictEqual(ctx.va("humour"), "");
+// des sorties existent à une autre date : on ne dit pas « Rien trouvé »
+const am = lis("nouveau/ameliorations.js"); assert.ok(/ailleurs: true, dit: "À d’autres dates :"/.test(am) && /proche && proche\.ailleurs \? "Rien " \+/.test(am));
 console.log("recherche-juste : tout est bon");

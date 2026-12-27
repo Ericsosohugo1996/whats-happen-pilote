@@ -79,7 +79,7 @@
     function approchant(v, p, lu) {
       var sans = v.replace(/(^|\s)(gratuite?s?|gratos|free)(?=\s|$)/gi, " ").trim(), l, loin;
       if (lu.gratuit && p && sans && (l = trouver(sans, p)).length) return { l: l, p: p, dit: "Le même jour, mais l’entrée gratuite n’est pas annoncée :" };
-      if (p && (l = trouver(v, "")).length) return { l: l, p: "", dit: "À d’autres dates :" };
+      if (p && (l = trouver(v, "")).length) return { l: l, p: "", ailleurs: true, dit: "À d’autres dates :" };
       if (v && R.proches && (l = R.proches(trouver("", p), lu, p ? "Le même jour" : "Bientôt"))) return { l: l.l, p: p, dit: p === "wz-weekend" || /^range/.test(p) ? l.dit.replace("Le même jour", "Aux mêmes dates") : l.dit };
       if (pres) { pres = false; try { loin = trouver(v, p); } finally { pres = true; } if (loin.length) return { l: loin, p: p, dit: "Un peu plus loin que 2 km :" }; }
       if (lu.gratuit && sans && (l = trouver(sans, "")).length) return { l: l, p: "", dit: "L’entrée gratuite n’est pas annoncée pour celles-ci :" };
@@ -130,7 +130,7 @@
       }).join("") + "<small>" + (adr.visite ? "Ouverture à la visite, horaires" : "Horaires") + (lu.max != null || lu.gratuit ? " et prix" : "") + " à vérifier avant de partir.</small>" + (adr.l.length > 5 ? '<button type="button" class="nr-b" data-lieu="">Voir les ' + adr.l.length.toLocaleString("fr-FR") + " adresses</button>" : "") : "";
       var proche = !lu.ville && sans && !charge ? approchant(v, p, lu) : null;
       if (!lu.ville && sans && !charge) h = (proche ? '<span class="nr-pr">' + esc(proche.dit) + "</span>" : "") + (v || pres ? '<button type="button" data-vider>Tout voir</button>' : "");
-      dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : osm ? "Des adresses à découvrir" : enRoute ? "Je cherche des adresses…" : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
+      dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : osm ? "Des adresses à découvrir" : enRoute ? "Je cherche des adresses…" : charge ? "Chargement des sorties…" : proche && proche.ailleurs ? "Rien " + ({ today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[p] || "à cette date") + ", " + sorties(proche.l.length) + " à d’autres dates" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
       if (proche) { L = proche.l; p = proche.p; }
       // « conférence » : celles dont le titre le dit d'abord, puis celles dont seul le texte en parle
