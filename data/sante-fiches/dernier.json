@@ -2,7 +2,7 @@
  "jour": "2026-12-27",
  "toutes": {
   "sorties": 17100,
-  "heure": 77.1,
+  "heure": 77.4,
   "prix": 35.3,
   "photo": 62.9,
   "texte": 71.5,
@@ -12,7 +12,7 @@
  "sources": {
   "datatourisme": {
    "sorties": 9404,
-   "heure": 64.5,
+   "heure": 64.9,
    "prix": 28.1,
    "photo": 38.7,
    "texte": 62.9,
