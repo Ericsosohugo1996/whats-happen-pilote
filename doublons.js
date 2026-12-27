@@ -19,7 +19,8 @@ const GENERIQUES = set("marche marches noel exposition expo concert concerts spe
 const FORMULE = /\b(packages?|packs?|vip|meet greet|abonnements?|pass|parking|navette|croisiere|boat)\b/;
 const VARIANTE = /\b(avant premiere|vernissage|finissage|rencontre|dedicace|visite|ateliers?|stages?|initiation|masterclass|conference|before|after|afterparty|brunch|diner|dejeuner|menu|audiodescription|version|vf|vo|vost|lsf|scolaires?|bord de scene|repetition)\b/g;
 const SAISON = /\bsaison 20\d\d\s?[/-]\s?(20)?\d\d\b/i;
-const HEURE = (e) => String(e.time || "").slice(0, 5);
+// Ticketmaster écrit « 00:00 » quand il ne connaît pas l'heure (« Laurent Voulzy ») ; ailleurs, minuit est une vraie heure
+const HEURE = (e) => { const h = String(e.time || "").slice(0, 5); return h === "00:00" && e.source === "ticketmaster" ? "" : h; };
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 
 function sansDates(titre) {
@@ -29,7 +30,7 @@ const nomLieu = (e) => mots(String(e.place || "").split(",")[0]).split(" ").filt
 function fiche(e, i) {
   const t = mots(sansDates(e.title)), lieu = new Set(mots(String(e.place || "")).split(" ").concat(mots(e.city).split(" ")));
   const tous = t.split(" ").filter((w) => w && !VIDES.has(w));
-  return { e, i, t, tous: new Set(tous), lieu, nom: new Set(nomLieu(e)), nums: tous.filter((w) => /\d/.test(w) && !lieu.has(w)).sort().join(" "), var: (t.match(VARIANTE) || []).sort().join(" "), bruts: mots(e.title) };
+  return { e, i, t, tous: new Set(tous), lieu, nom: new Set(nomLieu(e)), nums: tous.filter((w) => /\d/.test(w) && !lieu.has(w)).sort().join(" "), var: (t.match(VARIANTE) || []).filter((w) => !(/^ateliers?$/.test(w) && /\bl ateliers?\b/.test(t) && lieu.has(w))).sort().join(" "), bruts: mots(e.title) };
 }
 // mots propres à la sortie : ni la salle, ni la ville, ni un mot passe-partout
 const propres = (f, autre) => [...f.tous].filter((w) => !f.lieu.has(w) && !autre.lieu.has(w) && !GENERIQUES.has(w) && w.length > 1);
@@ -57,8 +58,10 @@ function memeSortie(a, b) {
   if (unRobot && !ha && !hb && a.bruts === b.bruts && a.bruts.length > 6 && km(+a.e.lat, +a.e.lng, +b.e.lat, +b.e.lng) <= 0.1) return true;
   if (sansHeure ? unRobot : ha !== hb || ha === "00:00") return false;
   if (FORMULE.test(a.bruts) !== FORMULE.test(b.bruts) || a.var !== b.var) return false;
-  const chiffreEnPlus = a.nums !== b.nums;
-  if (chiffreEnPlus && (unRobot || sansHeure || (a.nums && b.nums))) return false;
+  const chiffreEnPlus = a.nums !== b.nums, x = a.nums.split(" "), y = b.nums.split(" ");
+  // « 500 Voix pour Johnny » / « 500 Voix Pour Johnny - 10 Ans Après » : tous les chiffres d'un titre sont dans l'autre, qui commence pareil
+  const memesChiffres = a.nums && b.nums && (x.every((n) => y.includes(n)) ? (b.t + " ").startsWith(a.t + " ") : y.every((n) => x.includes(n)) && (a.t + " ").startsWith(b.t + " "));
+  if (chiffreEnPlus && (unRobot || sansHeure || (a.nums && b.nums && !memesChiffres))) return false;
   const d = km(+a.e.lat, +a.e.lng, +b.e.lat, +b.e.lng);
   let commun = 0; for (const w of a.nom) if (b.nom.has(w)) commun++;
   const petit = Math.min(a.nom.size, b.nom.size), memeSalle = petit > 0 && commun / petit >= 0.6 && commun >= Math.min(2, petit);
@@ -72,6 +75,8 @@ function memeSortie(a, b) {
   if (!pa.length || !pb.length) return false;
   const [court, long, fc, fl] = pa.length <= pb.length ? [pa, pb, a, b] : [pb, pa, b, a];
   if (!court.every((w) => fl.tous.has(w))) return false;
+  // deux robots, même minute, même porte (100 m) : un seul nom rare suffit, « Sellig » / « SELLIG "Episode 7" », « Synchronicité » / « Mathieu Chesneau dans Synchronicité »
+  if (!unRobot && !sansHeure && d <= 0.1 && court.length === 1 && long.length <= 4 && court[0].length >= 6 && !/^\d/.test(court[0])) return true;
   if (sansHeure || chiffreEnPlus) return court.length >= 2 && (memeSalle || d <= 0.1) && (chiffreEnPlus || court.length / long.length >= 0.5 || fl.t.startsWith(fc.t));
   // deux robots, même salle, même minute : deux mots propres suffisent ; un seul robot : le titre court entier (trois mots propres) dans le long
   if (memeSalle && (unRobot ? court.length >= 3 && (" " + fl.t + " ").includes(" " + fc.t + " ") : court.length >= 2)) return true;
@@ -113,7 +118,7 @@ function retirerDoublons(items, o) {
         // sortie de plusieurs jours : on ne retire une fiche que si l'autre montre tous ses jours (aucune date perdue)
         if (!couvre(k, p)) { if (!couvre(p, k)) { n.datesDifferentes++; continue; } [k, p] = [p, k]; }
         if (k.city !== p.city) { n.villesVoisines++; if (/\b75\d{3}\b/.test(k.place + " " + p.place) && (k.city === "paris" || p.city === "paris")) k.city = "paris"; } else n.memeVille++;
-        if (!k.time && p.time) k.time = p.time;
+        if (!HEURE(k) && HEURE(p)) k.time = p.time;
         if (!k.link && p.link) k.link = p.link;
         if (!k.photo && p.photo) { k.photo = p.photo; if (p.photoCredit) k.photoCredit = p.photoCredit; }
         // la fiche gardée n'a pas de prix, l'autre annonce un montant : on le garde, avec sa source (« Gratuit » n'est jamais repris ici)
