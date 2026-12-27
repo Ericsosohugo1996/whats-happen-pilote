@@ -39,6 +39,8 @@
     // « danser » : pas un repas de réveillon ni un concert de gospel rangés en « Soirée »
     [/\b(clubbing|danser|en boite|boites? de nuit|discotheques?)\b/, "Soirées", function (e, t, h) { return e.category === "Soirée" && (DANSE.test(h) || !ASSIS.test(h)) || /\bbals?\b|\bthes? dansants?\b|\bsoirees? dansantes?\b/.test(t); }],
     [/\bsoirees?\b/, "Soirées", cat("Soirée")],
+    [/\bmatch(e?s)? (de |du )?(foot(ball)?|futsal)\b/, "Matchs de foot", function (e, t) { return foot(e, t) && match(e, t); }],
+    [/\b(foot(ball)?|futsal)\b/, "Foot", foot],
     [/\bmatch(e?s)?\b/, "Matchs", match],
     [/\bsports?\b/, "Sport", cat("Sport")],
     [/\b(cine|cinema|films?)\b/, "Cinéma", titre(/\bcine|\bfilms?\b|projection/)],
@@ -49,8 +51,13 @@
   ];
   // « match » : une rencontre, pas une randonnée ni un atelier rangés en « Sport » ; « Nantes / Toulouse », « Lyon - Pau » sont des matchs
   function match(e, t) {
-    if (/\b(trails?|randos?|randonn\w*|marches?|foulees?|courses?|croisieres?|ateliers?|stages?|camp|cours|debat|conferences?|gala|corrida|ekiden|marathons?|cross|visites?)\b/.test(t)) return false;
+    if (/\b(lotos?|motricite|gym|paris sport(ives?)?|ou encourager|trails?|randos?|randonn\w*|marches?|foulees?|courses?|croisieres?|ateliers?|stages?|camp|cours|debat|conferences?|gala|corrida|ekiden|marathons?|cross|visites?|initiation|expo\w*)\b|\bparis match\b|\bsport (proximite|dimanches?|nature|familles?|seniors?)\b/.test(t)) return false;
     return e.category === "Sport" && /\bmatch(e?s)?\b|\b(vs|contre|championnats?|coupe|tournoi|rugby|foot(ball)?|futsal|basket|hand(ball)?|hbc|hockey|volley)\b|\S ?\/ \S/.test(t) || /\bmatch(e?s)?\b/.test(t) && e.category !== "Expo";
+  }
+  // « Toulouse FC / OGC Nice » est du foot même si le titre ne le dit pas
+  function foot(e, t) {
+    if (/\blotos?\b/.test(t)) return false;
+    return /\bfoot(ball)?\b|\bfutsal\b/.test(t) || match(e, t) && /\b(fc|afc|ogc|losc|psg|sco|asse|olympique (de )?(marseille|lyonnais))\b/.test(t) && !/\b(basket\w*|hand\w*|hbc|rugby|volley\w*|hockey)\b/.test(t);
   }
   // « 3 ans », « enfant de 8 ans » : l'âge écrit par l'organisateur (« dès 3 ans », « 6-10 ans »), jamais supposé. Un tarif (« gratuit jusqu'à 12 ans ») n'est pas un âge conseillé.
   var AGES = /(?:\b(?:de )?(\d{1,2})(?: ans)? ?(?:a|-|–|\/|et) ?(\d{1,2})|(?:\ba partir de(?: l'age de)?|@des(?: l'age de)?|\+) ?(\d{1,2})|(?:\b(?:mois|naissance) a|\b(?:enfants|petits)(?: ages)? (?:de moins de|jusqu'?a)) (\d{1,2})) ?ans\b/g;
@@ -233,7 +240,7 @@
   function texte(e) { var c = textes.get(e), n = (e.description || "").length; if (!c || c.n !== n) { c = { n: n, t: fold(e.title) }; c.h = c.t + " " + fold(e.description); textes.set(e, c); } return c; }
   function garde(e, r) {
     var c = texte(e);
-    if (r.entier.length > 3 && (" " + c.t.replace(/[^a-z0-9]+/g, " ")).indexOf(" " + r.entier.replace(/[^a-z0-9]+/g, " ").trim()) >= 0 && !r.types.some(function (T) { return CUMUL.indexOf(T[1]) >= 0; })) return true;   // « En famille » : une envie, pas un titre
+    if (r.entier.length > 3 && !r.age && (" " + c.t.replace(/[^a-z0-9]+/g, " ")).indexOf(" " + r.entier.replace(/[^a-z0-9]+/g, " ").trim()) >= 0 && !r.types.some(function (T) { return CUMUL.indexOf(T[1]) >= 0 || /^(Matchs|Foot)/.test(T[1]); })) return true;   // « En famille » : une envie, pas un titre
     if (r.gratuit) { try { if (eventPriceType(e) !== "free") return false; } catch (x) {} }
     if (r.max != null) { var pm = prixMini(e); if (pm == null || pm > r.max) return false; }
     if (r.abri && !abrite(e, c.t, c.h)) return false;
