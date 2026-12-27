@@ -31,7 +31,7 @@ const lots = (racine) => { const f = path.resolve(racine, "lots.js"); return fs.
 // les fichiers demandés sous min/ par l'accueil, et ceux des paquets
 function liste(racine) {
   const l = new Set();
-  for (const page of ["index.html", "event-links.js", "plus-tard.js"]) for (const m of fs.readFileSync(path.join(racine, page), "utf8").matchAll(/["']min\/((?:nouveau\/)?[\w-]+\.js)["']/g)) l.add(m[1]);
+  for (const page of ["index.html", "event-links.js", "plus-tard.js", "home-v2.js", "bar-tri.js"]) for (const m of fs.readFileSync(path.join(racine, page), "utf8").matchAll(/["']min\/((?:nouveau\/)?[\w-]+\.js)["']/g)) l.add(m[1]);
   for (const [lot, membres] of Object.entries(lots(racine))) { l.delete(lot); membres.forEach((f) => l.add(f)); }
   l.delete(PASSE); return [...l].sort();   // app-passe.js n'a pas d'original : il est tiré de app.js
 }
