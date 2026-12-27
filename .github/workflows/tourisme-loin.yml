@@ -27,14 +27,21 @@ jobs:
           DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
         run: node tourisme-loin.js
 
+      - name: Récupérer les courses à pied et l'agenda de Clermont-Ferrand (données ouvertes)
+        if: ${{ !cancelled() }}
+        run: node agendas-ouverts.js
+
       - name: Découper les données par ville
+        if: ${{ !cancelled() }}
         run: node split-data.js
 
       - name: Enregistrer les fichiers
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"
-          git add tourisme-loin.json data
+          for f in tourisme-loin.json agendas-ouverts.json; do [ -f "$f" ] && git add "$f"; done
+          git add data
           if git diff --cached --quiet; then
             echo "Rien de nouveau à enregistrer"
           else
