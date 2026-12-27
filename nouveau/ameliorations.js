@@ -133,7 +133,11 @@
       dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : osm ? "Des adresses à découvrir" : enRoute ? "Je cherche des adresses…" : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
       if (proche) { L = proche.l; p = proche.p; }
-      var haut = window.WzSelection && window.__nvMini ? window.WzSelection.choisir(L, p, 8) : [], pris = {}; haut.forEach(function (e) { pris[e.id] = 1; });
+      // « conférence » : celles dont le titre le dit d'abord, puis celles dont seul le texte en parle
+      var W = !proche && lu.reste ? lu.reste.split(" ") : [], dansTitre = function (e) { var t = " " + String(e.title || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " "); return W.every(function (w) { return t.indexOf(" " + w) >= 0; }); };
+      var choix = function (l) { return window.WzSelection.choisir(l, p, 8); }, T = W.length ? L.filter(dansTitre) : [];
+      if (T.length) L = T.concat(L.filter(function (e) { return T.indexOf(e) < 0; }));
+      var haut = window.WzSelection && window.__nvMini ? (T.length ? choix(T).concat(choix(L.slice(T.length))).slice(0, 8) : choix(L)) : [], pris = {}; haut.forEach(function (e) { pris[e.id] = 1; });
       var html = haut.map(carte).join("");
       if (html !== vu) {
         vu = html; cartes.innerHTML = html; cartes.scrollLeft = 0;
