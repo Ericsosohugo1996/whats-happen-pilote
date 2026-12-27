@@ -20,7 +20,7 @@
   try {
     if (!document.getElementById("wz-light-css")) {
       var lk = document.createElement("link");
-      lk.id = "wz-light-css"; lk.rel = "stylesheet"; lk.href = "light-theme.css";
+      lk.id = "wz-light-css"; lk.rel = "stylesheet"; lk.href = "min/light-theme.css";
       document.head.appendChild(lk);
     }
   } catch (e) {}

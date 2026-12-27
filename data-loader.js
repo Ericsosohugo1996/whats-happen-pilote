@@ -216,9 +216,9 @@
   }
   var recu = {};   // fichiers complets déjà arrivés
 
-  // ---- lien vers une sortie (?ev=…&v=…) : sa ville part tout de suite ----
-  // Avant : ses sorties n'étaient demandées qu'une fois toute la page chargée. (Pas pour l'accueil : mesuré sur téléphone
-  // lent, cela retardait son affichage.) Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
+  // ---- lien vers une sortie (?ev=…&v=…) ou ouverture sur une ville (?ville=…, dernière ville choisie) : ses sorties partent tout de suite ----
+  // Avant : elles n'étaient demandées qu'une fois toute la page chargée. Mesuré le 27/12/2026, téléphone lent simulé, 5 à 6 passages :
+  // Paris affiche sa première photo 1 s plus tôt (6,0 -> 5,0 s), Lyon ne change pas. Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
   // le fichier complet part directement : le petit paquet des prochains jours ne la contient pas.
   // Pour tout annuler : retirer ce bloc, « lointain » et prendre() dans loadKey().
   var avance = {}, lointain = "";
@@ -227,13 +227,17 @@
     // le petit paquet couvre 10 jours (split-data.js), 11 par prudence : on ne le saute que si la sortie est sûrement après
     if (/^\d{4}-\d{2}-\d{2}$/.test(jour) && Date.parse(jour) > Date.now() + 11 * 864e5) lointain = ql.get("v") || "";
   } catch (e) {}
+  // les photos des deux premières cartes sont demandées dès que les cartes existent, sans attendre le calcul de la page
+  function premieresPhotos() {
+    [].slice.call(document.querySelectorAll("#event-list .event-card img"), 0, 2).forEach(function (i) { i.fetchPriority = "high"; i.loading = "eager"; });
+  }
   function lire(path) { return origFetch(path).then(function (r) { return r.ok ? r.json() : null; }); }
   function prendre(path) {   // la réponse déjà en route si elle existe (une seule fois), sinon une demande normale
     var p = avance[path]; delete avance[path];
     return p ? p.then(function (d) { return d || lire(path); }, function () { return lire(path); }) : lire(path);
   }
   function partirEnAvance() {
-    var v = ""; try { v = ql.get("ev") ? ql.get("v") || "" : ""; } catch (e) {}
+    var v = ""; try { v = ql.get("ev") ? ql.get("v") || "" : backCity; } catch (e) {}
     if (!v || v !== backCity || !index || !index.events[v]) return;
     var path = "/data/events/" + v + (index.soon && index.soon[v] && lointain !== v ? ".soon" : "") + ".json";
     avance[path] = lire(path); avance[path].catch(function () {});
@@ -281,6 +285,7 @@
             state[sk] = state[sk].concat(soon);
             loaded[id] = true;
             rerender(); // les événements des prochains jours s'affichent tout de suite
+            premieresPhotos();
             window.__wzSortiesLa = true;   // plus-tard.js et bar-tri.js attendent ce signal pour charger le reste
             // le reste arrive en arrière-plan puis on redessine
             // on laisse d'abord le site respirer (affichage, photos) : le gros fichier arrive ~4 s plus tard

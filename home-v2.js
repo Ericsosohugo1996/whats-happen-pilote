@@ -49,7 +49,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   try {
     if (!document.getElementById("wz-home-v2-css")) {
       var lk = document.createElement("link");
-      lk.id = "wz-home-v2-css"; lk.rel = "stylesheet"; lk.href = "home-v2.css";
+      lk.id = "wz-home-v2-css"; lk.rel = "stylesheet"; lk.href = "min/home-v2.css";
       document.head.appendChild(lk);
     }
     document.body.classList.add("wz-v2");
