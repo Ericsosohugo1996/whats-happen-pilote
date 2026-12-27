@@ -59,7 +59,7 @@
       '<h2 tabindex="-1"></h2><div class="nr-e" role="group" aria-label="Choisir une envie">' + ENVIES.map(function (e, i) { return '<button type="button" class="id-m id-' + e[4] + '" data-envie="' + i + '"' + (e[2] === "idee" ? "" : ' aria-pressed="false"') + (i < VISIBLES ? "" : " hidden") + '><i aria-hidden="true">' + e[3] + "</i><b>" + e[0] + "</b></button>"; }).join("") + "</div>" +
       '<div class="nr-2"><button type="button" data-envies aria-expanded="false">Plus d’envies</button><button type="button" class="nr-g" data-guide>Aide-moi à choisir</button></div>' +
       '<div class="nr-m" role="group" aria-label="Choisir un moment">' + MOMENTS.map(function (m) { return '<button type="button" data-moment="' + m[0] + '" aria-pressed="false">' + m[1] + "</button>"; }).join("") + "</div>" +
-      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nr-l nr-li"></div><div class="nv-mqr"></div><div class="nr-ad"></div><div class="nr-l"></div></div>';
+      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nr-l nr-li"></div><div class="nr-ad"></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
     document.body.appendChild(ec);
     var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l:not(.nr-li)", ec), adresses = $(".nr-li", ec), decouvrir = $(".nr-ad", ec), titre = $("h2", ec);
     var moment = "wz-tonight", duSoir = false, combien = 20, revenir = null, pres = false, parti = false, cherche = false, vu = "", minuteur = 0;   // cherche : ouvert par la recherche de l'accueil
@@ -117,7 +117,7 @@
       // rien trouvé : plutôt qu'un écran vide, ce qui s'en approche le plus, et on dit en quoi c'est différent
       // « restaurant », « bar à cocktails », « musée ouvert demain » : des adresses, avant les sorties
       var I = window.__wzIdee, adr = v && !lu.ville && I && I.lieux ? I.lieux(v, function () { if (ouvert() && q.value.trim() === v) dessiner(); }) : null;
-      // les adresses d'OpenStreetMap, à part et après nos résultats ; aucune de nos tables ne fait cette cuisine : elles remplacent « les autres tables »
+      // les adresses d'OpenStreetMap, à part et après nos résultats ; aucune de nos tables ne fait cette cuisine : elles remplacent « les autres tables ». Avant les sorties : « pizza » veut d'abord une pizzeria, pas un karaoké dont le texte dit « pizza »
       var osm = v && !lu.ville && I && I.adresses ? I.adresses(!adr || adr.aucune ? [] : adr.l, function () { if (ouvert() && q.value.trim() === v) dessiner(); }, pres ? 2 : 0) : null, sans = !L.length && !adr && !osm;
       // pas de « Rien trouvé » pendant que les adresses arrivent ; au bout de 4 secondes, on le dit
       var enRoute = sans && !charge && lasse !== v && I && I.adressesEnRoute && I.adressesEnRoute();
@@ -130,7 +130,7 @@
       }).join("") + "<small>" + (adr.visite ? "Ouverture à la visite, horaires" : "Horaires") + (lu.max != null || lu.gratuit ? " et prix" : "") + " à vérifier avant de partir.</small>" + (adr.l.length > 5 ? '<button type="button" class="nr-b" data-lieu="">Voir les ' + adr.l.length.toLocaleString("fr-FR") + " adresses</button>" : "") : "";
       var proche = !lu.ville && sans && !charge ? approchant(v, p, lu) : null;
       if (!lu.ville && sans && !charge) h = (proche ? '<span class="nr-pr">' + esc(proche.dit) + "</span>" : "") + (v || pres ? '<button type="button" data-vider>Tout voir</button>' : "");
-      dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : osm ? "Des adresses à découvrir" : enRoute ? "Je cherche des adresses…" : charge ? "Chargement des sorties…" : proche && proche.ailleurs ? "Rien " + ({ today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[p] || "à cette date") + ", " + sorties(proche.l.length) + " à d’autres dates" : "Rien trouvé" + (dite ? " · " + dite : "");
+      dit.textContent = osm ? "Des adresses à découvrir" + (L.length ? " et " + sorties(L.length) : "") : L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : osm ? "Des adresses à découvrir" : enRoute ? "Je cherche des adresses…" : charge ? "Chargement des sorties…" : proche && proche.ailleurs ? "Rien " + ({ today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[p] || "à cette date") + ", " + sorties(proche.l.length) + " à d’autres dates" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
       if (proche) { L = proche.l; p = proche.p; }
       // « randonnée » : des adresses, et les sorties organisées à d'autres dates (elles restaient cachées)
