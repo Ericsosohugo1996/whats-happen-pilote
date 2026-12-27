@@ -75,10 +75,10 @@
       } finally { __searchQuery = g[0]; s.selectedPeriod = g[1]; s.selectedCategories = g[2]; s.selectedArrondissement = g[3]; }   // eslint-disable-line no-global-assign
       return L.filter(function (e) { return e.date >= window.__wzIsoDay(0) && (!pres || e.distance <= 2); });
     }
-    // dans l'ordre : le même jour mais pas gratuit, les mêmes sorties à d'autres dates, plus loin que 2 km, puis les belles sorties des prochains jours
+    // dans l'ordre : le même jour mais pas gratuit (si le visiteur a dit le jour : « ce soir » choisi d'office n'en est pas un), les mêmes sorties à d'autres dates, plus loin que 2 km, puis les belles sorties des prochains jours
     function approchant(v, p, lu) {
       var sans = v.replace(/(^|\s)(gratuite?s?|gratos|free)(?=\s|$)/gi, " ").trim(), l, loin;
-      if (lu.gratuit && p && sans && (l = trouver(sans, p)).length) return { l: l, p: p, dit: "Le même jour, mais l’entrée gratuite n’est pas annoncée :" };
+      if (lu.gratuit && lu.p && p && sans && (l = trouver(sans, p)).length) return { l: l, p: p, dit: "Le même jour, mais l’entrée gratuite n’est pas annoncée :" };
       if (p && (l = trouver(v, "")).length) return { l: l, p: "", ailleurs: true, dit: "À d’autres dates :" };
       if (v && R.proches && (l = R.proches(trouver("", p), lu, p ? "Le même jour" : "Bientôt"))) return { l: l.l, p: p, dit: p === "wz-weekend" || /^range/.test(p) ? l.dit.replace("Le même jour", "Aux mêmes dates") : l.dit };
       if (pres) { pres = false; try { loin = trouver(v, p); } finally { pres = true; } if (loin.length) return { l: loin, p: p, dit: "Un peu plus loin que 2 km :" }; }
@@ -133,6 +133,11 @@
       dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : osm ? "Des adresses à découvrir" : enRoute ? "Je cherche des adresses…" : charge ? "Chargement des sorties…" : proche && proche.ailleurs ? "Rien " + ({ today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[p] || "à cette date") + ", " + sorties(proche.l.length) + " à d’autres dates" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
       if (proche) { L = proche.l; p = proche.p; }
+      // « randonnée » : des adresses, et les sorties organisées à d'autres dates (elles restaient cachées)
+      if (!L.length && adr && !adr.aucune && !charge && lu.types.length && p && !lu.ville) {
+        var plusTard = trouver(v, "");
+        if (plusTard.length) { L = plusTard; p = ""; dit.textContent += " · " + sorties(L.length) + " à d’autres dates"; }
+      }
       // « conférence » : celles dont le titre le dit d'abord, puis celles dont seul le texte en parle
       var W = !proche && lu.reste ? lu.reste.split(" ") : [], dansTitre = function (e) { var t = " " + String(e.title || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " "); return W.every(function (w) { return t.indexOf(" " + w) >= 0; }); };
       var choix = function (l) { return window.WzSelection.choisir(l, p, 8); }, T = W.length ? L.filter(dansTitre) : [];
