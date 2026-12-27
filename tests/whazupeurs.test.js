@@ -9,12 +9,13 @@ function monde(hote) {
   w.window = w; w.allEvents = () => [...w.state.communityEvents]; vm.runInNewContext(lire("whazupeurs.js"), w); w.ajoutes = ajoutes; return w;
 }
 const O = monde().__wzpOutils, plain = (x) => JSON.parse(JSON.stringify(x));
+const PILOTE = { nom: "Épernay", dep: "51", lat: 49.04, lng: 3.96, pop: 22000, p: "epernay" };
 const COMMUNE = { nom: "Bras-sur-Meuse", dep: "55", lat: 49.21, lng: 5.38, pop: 700, p: "bras sur meuse" };
 const bon = (o) => Object.assign({ titre: "Fête de la soupe", genre: "Famille", commune: COMMUNE, lieu: "Salle des fêtes", date: "2027-01-09", heure: "14:30", prix: "gratuit", montant: "", texte: "", photo: null, droit: "", gens: false, pseudo: "Mirabelle", contact: "a@example.com", majeur: true, regles: true, email: "", type: "evenement", role: "habitant", citer: false }, o);
-const champ = (o) => { const r = O.verifier(bon(o), "2026-12-27"); return r && r[0]; };
+const champ = (o) => { const r = O.verifier(bon(Object.assign({ commune: PILOTE }, o)), "2026-12-27"); return r && r[0]; };
 test("formulaire : ce qui passe, ce qui est refusé", () => {
   assert.strictEqual(champ({}), null); assert.strictEqual(champ({ heure: "", prix: "inconnu" }), null); assert.strictEqual(champ({ contact: "", email: "a@example.com" }), null);
-  for (const [o, c] of [[{ titre: "a" }, "titre"], [{ commune: null }, "commune"], [{ lieu: "" }, "lieu"], [{ date: "" }, "date"], [{ date: "2026-12-26" }, "date"], [{ date: "2028-01-09" }, "date"], [{ prix: "" }, "prix"], [{ prix: "payant", montant: "beaucoup" }, "montant"], [{ prix: "payant", montant: "0" }, "montant"], [{ contact: "" }, "contact"], [{ majeur: false }, "majeur"], [{ regles: false }, "regles"],
+  for (const [o, c] of [[{ titre: "a" }, "titre"], [{ commune: null }, "commune"], [{ commune: COMMUNE }, "commune"], [{ lieu: "" }, "lieu"], [{ date: "" }, "date"], [{ date: "2026-12-26" }, "date"], [{ date: "2028-01-09" }, "date"], [{ prix: "" }, "prix"], [{ prix: "payant", montant: "beaucoup" }, "montant"], [{ prix: "payant", montant: "0" }, "montant"], [{ contact: "" }, "contact"], [{ majeur: false }, "majeur"], [{ regles: false }, "regles"],
     [{ photo: {} }, "droit"], [{ photo: {}, droit: "moi" }, "gens"], [{ pseudo: "" }, "pseudo"], [{ pseudo: "a@b.fr" }, "pseudo"], [{ pseudo: "06 12 34 56 78" }, "pseudo"], [{ pseudo: "monsite.fr" }, "pseudo"]]) assert.strictEqual(champ(o), c, JSON.stringify(o));
   assert.strictEqual(champ({ photo: {}, droit: "accord", gens: true }), null);
   assert.strictEqual(champ({ type: "lieu", date: "", heure: "" }), null);   // un lieu n'a pas de date
