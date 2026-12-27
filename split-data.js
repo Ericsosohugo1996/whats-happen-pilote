@@ -402,6 +402,8 @@ for (const { kind, file } of SOURCES) {
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
+    // jours de fermeture lus comme des jours d'ouverture (musées, médiathèques) : voir jours-ouverture.js
+    console.log("jours d'ouverture :", JSON.stringify(require("./jours-ouverture.js").corriger(items)));
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
@@ -471,6 +473,7 @@ for (const { kind, file } of SOURCES) {
     { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
     // 12 bis) description de la même sortie, publiée par une autre source ; après les prix, exprès (voir textes-repris.js)
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
+    console.log("jours à vérifier, dits dans le texte :", require("./jours-ouverture.js").noter(items));
     // 13) lien de réservation gardé quand la fiche de la billetterie a été réunie avec une autre (voir billetterie.js)
     console.log("billetterie gardée :", require("./billetterie.js").garderBilletterie(items, ["ticketmaster-events.json", "shotgun-events.json"].map(lire)));
     // 13 bis) site d'images fermé : ses photos cassées laissent la place à une autre (voir photos-mortes.js) ; refait après l'étape 14, qui peut en reprendre
