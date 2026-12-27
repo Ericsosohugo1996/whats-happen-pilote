@@ -165,7 +165,9 @@
 
   // ---------- la suite : une surprise choisie, puis passée, peut rejoindre le carnet ----------
   var SUIVI = "wz-surprise-suivi";
-  function suivi() { try { var l = JSON.parse(localStorage.getItem(SUIVI) || "[]"), min = D(-14); return Array.isArray(l) ? l.filter(function (s) { return s && s.id && s.titre && s.date >= min; }) : []; } catch (e) { return []; } }
+  function suivi() { try { var l = JSON.parse(localStorage.getItem(SUIVI) || "[]"), min = D(-14); return Array.isArray(l) ? l.filter(function (s) { return s && s.id && s.titre && s.date >= min; }).map(nomme) : []; } catch (e) { return []; } }
+  // le même titre que sur la fiche (sans la date répétée), aussi pour les choix déjà gardés : la question, le carnet et le souvenir prérempli
+  function nomme(s) { s.titre = titre({ title: s.titre, place: s.lieu, date: s.date, category: s.genre }) || s.titre; return s; }
   function ecrire(l) { try { if (l.length) localStorage.setItem(SUIVI, JSON.stringify(l.slice(-5))); else localStorage.removeItem(SUIVI); } catch (e) {} }
   function choisie(x) {
     var ev = x.ev; if (!ev.date) return;
