@@ -17,11 +17,11 @@
     "nom trop vague": 19,
     "trop de cuisines à la fois": 2,
     "vente à emporter seulement": 58,
-    "signalé par un visiteur": 1
+    "signalé par un visiteur": 2
    },
    "doublons": 53,
    "nomDonneCuisine": 132,
-   "eligibles": 7067,
+   "eligibles": 7066,
    "listeDoublons": [
     "LA TERRASSE DU RESTAURANT PINOT GRIGIO = Pinot Grigio",
     "Naruto Ramen = Naruto Ramen",
@@ -110,8 +110,8 @@
     "brunch": 5,
     "the": 4
    },
-   "horaires": 236,
-   "sites": 208,
+   "horaires": 234,
+   "sites": 206,
    "numero": 278
   },
   "Lyon": {
