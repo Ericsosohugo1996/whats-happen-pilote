@@ -65,7 +65,7 @@
     '<div class="nv-qg">' + qa("cafe", "cup", "#C8381F", "Cafés &amp; tables sympas", "Où déjeuner, goûter ou dîner.", "a") +
     '<div class="nv-qa nv-thu" hidden><span class="nv-qi" style="--c:#4B4CE0">' + ic("bell", 22) + "</span><b>Ton week-end, chaque jeudi</b><small></small><span class=\"nv-thu-a\"><button type=\"button\" data-nv=\"thu\">Activer</button><button type=\"button\" data-nv=\"thu-no\">Plus tard</button></span></div>" +
     qa("create", "send", "#C2257A", "Invite tes amis", "Soirée, sortie, rendez-vous, en 1 minute.") +
-    qa("suggest", "pen", "#0B7A46", "Suggérer un événement", "Un bon plan manque ? Ajoute-le.") + "</div>" +
+    qa("suggest", "pen", "#0B7A46", "Les Whazupeurs", "Fais découvrir ta commune : propose une sortie.") + "</div>" +
     '<div class="nv-links"><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="news">Nouveautés</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="photo">Photo souvenir</button><button type="button" data-nv="trip">Prépare ton séjour</button><button type="button" data-nv="about">À propos de la ville</button></div>');
 
   var xhead = el("section", "nv-xhead",
@@ -86,7 +86,7 @@
   var foot = el("footer", "nv-foot",
     '<div><span class="nv-logo"><img src="logo.svg" width="28" height="28" alt="" loading="lazy"><span>Whazup</span></span><p>Les sorties autour de toi.</p></div>' +
     '<div><b>Explorer</b><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="city">Changer de ville</button><button type="button" data-nv="back">Retour aux choix</button></div>' +
-    '<div><b>Participer</b><button type="button" data-nv="create">Créer un événement</button><button type="button" data-nv="suggest">Suggérer un événement</button><button type="button" data-nv="friends">Mes amis</button></div>' +
+    '<div><b>Participer</b><button type="button" data-nv="create">Créer un événement</button><button type="button" data-nv="suggest">Les Whazupeurs</button><button type="button" data-nv="friends">Mes amis</button></div>' +
     '<div><b>Whazup</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>');
   var aurora = el("div", "nv-aurora", "<i></i><i></i><i></i>"); aurora.setAttribute("aria-hidden", "true");
   [aurora, hero, quick, xhead, more, suiv, marq, season, town, villes, news, foot].forEach(function (e) { host.appendChild(e); });
@@ -464,7 +464,7 @@
     favs: function () { showView("favorites"); },
     friends: function () { press("#btn-friends-header"); },
     account: function () { press("#btn-account"); },
-    suggest: function () { showView("publish"); },
+    suggest: function () { if (window.__wzWhazupeurs) window.__wzWhazupeurs(); else showView("publish"); },
     surprise: function (b) { var r = b.getBoundingClientRect(); if (!window.__wzEnveloppe) confetti(r.left + r.width / 2, r.top + r.height / 2); press("#sc-surprise"); },
     near: function () { if (typeof __nearMeShow === "function") __nearMeShow(); },
     news: function () { press("#sc-new"); },

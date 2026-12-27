@@ -91,6 +91,17 @@
     }).catch(function (e) { failures.push("soirées (lecture) : " + (e && e.code || e)); });
   }
 
+  // Fiches proposées pour le site (Whazupeurs, événements, lieux) : la base réserve leur effacement à l'administrateur.
+  // Une demande lui est envoyée ; il efface tout depuis la modération. Si elle ne part pas, le compte est conservé.
+  function demanderRetrait(db, uid, failures) {
+    var c = db.collection("communityEvents");
+    return c.where("authorId", "==", uid).get().then(function (snap) {
+      if (snap.empty) return;
+      var t = Date.now(), id = "community-whazupeur-demande-" + t;
+      return c.doc(id).set({ id: id, status: "pending", authorId: uid, createdAt: t, demande: { quoi: "compte", pour: "", texte: "" } });
+    }).catch(function (e) { failures.push("propositions : " + (e && e.code || e)); });
+  }
+
   function deleteEverything(user) {
     var db = firebase.firestore();
     var storage = firebase.storage();
@@ -123,6 +134,7 @@
       .then(function () { return delQuery(db.collection("pendingFriendInvites").where("fromUid", "==", uid), failures, "pendingFriendInvites"); })
       .then(function () { return delQuery(db.collection("outingProposals").where("fromUid", "==", uid), failures, "outingProposals"); })
       .then(function () { return delSoirees(db, storage, uid, failures); })
+      .then(function () { return demanderRetrait(db, uid, failures); })
       // 4) Profils puis document principal
       .then(function () { return delDoc(db.collection("publicProfiles").doc(uid), failures, "publicProfiles"); })
       .then(function () {   // absente si le compte n'est jamais repassé depuis sa création : ce n'est pas un échec
@@ -188,7 +200,7 @@
     panel.className = "hidden";
     panel.innerHTML =
       "<b>Supprimer définitivement ton compte ?</b>" +
-      "Tes favoris, souvenirs (photos comprises), photos de soirées partagées, amis, demandes et propositions seront effacés. Cette action est irréversible." +
+      "Tes favoris, souvenirs (photos comprises), photos de soirées partagées, amis, demandes et propositions seront effacés. Cette action est irréversible. Si tu as proposé des sorties ou des lieux pour le site, Whazup les retire ensuite." +
       '<input type="password" id="wz-del-pass" placeholder="Ton mot de passe" autocomplete="current-password" style="display:none">' +
       '<div id="wz-del-msg" role="status"></div>' +
       '<button type="button" id="wz-del-go">Oui, tout supprimer</button>' +

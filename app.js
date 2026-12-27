@@ -9868,12 +9868,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderModerationList(){
     moderationListEl.innerHTML = "<p style='font-size:13px;color:#666;'>Chargement…</p>";
     db.collection("communityEvents").where("status", "==", "pending").get().then(snap => {
-      if (snap.empty){
-        moderationListEl.innerHTML = "<p style='font-size:13px;color:#666;'>Rien à valider pour le moment.</p>";
-        return;
-      }
-      const docs = snap.docs.sort((a, b) => (b.data().createdAt || 0) - (a.data().createdAt || 0));
-      moderationListEl.innerHTML = "";
+      // les propositions des Whazupeurs ont leur propre écran (whazupeurs-moderation.js)
+      const docs = snap.docs.filter(d => !d.id.startsWith("community-whazupeur-")).sort((a, b) => (b.data().createdAt || 0) - (a.data().createdAt || 0)), wzp = snap.size - docs.length;
+      moderationListEl.innerHTML = '<button type="button" class="btn-outline btn-block" data-wzp="moderation" style="margin-bottom:12px;">Les Whazupeurs' + (wzp ? " (" + wzp + ")" : "") + "</button>" + (docs.length ? "" : "<p style='font-size:13px;color:#666;'>Rien d’autre à valider pour le moment.</p>");
       docs.forEach(doc => {
         const ev = doc.data();
         const card = document.createElement("div");
@@ -9906,7 +9903,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return db.collection("communityEvents").where("status", "==", "approved").get().then(snap => {
       state.communityEvents = snap.docs.map(d => d.data());   // le site se met à jour tout de suite, sans recharger
       renderDiscover();
-      const today = parisIsoDate(0), l = snap.docs.map(d => ({ id: d.id, ev: d.data() })).sort((a, b) => (b.ev.createdAt || 0) - (a.ev.createdAt || 0));
+      const today = parisIsoDate(0), l = snap.docs.filter(d => !d.id.startsWith("community-whazupeur-")).map(d => ({ id: d.id, ev: d.data() })).sort((a, b) => (b.ev.createdAt || 0) - (a.ev.createdAt || 0));
       const lieu = (x) => x.id.startsWith("community-lieu-"), passe = (x) => !lieu(x) && !(x.ev.repeatDay >= 0) && !/🔁 Chaque /.test(x.ev.description || "") && x.ev.date && x.ev.date < today;
       const bouton = (x, quoi, texte) => '<button type="button" class="btn-outline" data-' + quoi + '="' + h(x.id) + '" style="flex:1; padding:8px; min-height:44px;">' + texte + "</button>";
       const ligne = (x, etat, boutons) => {
@@ -9938,7 +9935,7 @@ document.addEventListener("DOMContentLoaded", () => {
       })).catch(() => {});
       // ce qui a été rejeté ou retiré : repliés, avec « Remettre » (un refus de lecture ne gêne pas le reste)
       return db.collection("communityEvents").where("status", "==", "rejected").get().then(r => {
-        const z = document.getElementById("moderation-refuses"), k = r.docs.map(d => ({ id: d.id, ev: d.data() })).sort((a, b) => (b.ev.createdAt || 0) - (a.ev.createdAt || 0));
+        const z = document.getElementById("moderation-refuses"), k = r.docs.filter(d => !d.id.startsWith("community-whazupeur-")).map(d => ({ id: d.id, ev: d.data() })).sort((a, b) => (b.ev.createdAt || 0) - (a.ev.createdAt || 0));
         if (z && k.length) z.innerHTML = '<details style="margin-top:10px;"><summary style="cursor:pointer; padding:12px 0; font-weight:700;">Rejetés ou retirés (' + k.length + ")</summary>" + k.map(x => ligne(x, "Pas sur le site", passe(x) ? "" : bouton(x, "remettre", "Mettre sur le site"))).join("") + "</details>";
       }).catch(() => {});
     }).catch(err => { box.innerHTML = '<p style="color:#c0392b;">Mes validations : erreur de chargement (' + h(err.message) + ")</p>"; });
