@@ -20,7 +20,7 @@ const SOURCES = [
   { kind: "events", file: "datatourisme-events.json" },
 ];
 const crypto = require("crypto"), OUT = "data", SUITE = path.join(OUT, "events-suite"), suites = [];
-const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {}, vite: {} };
+const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {}, vite: {}, loin: {} };
 
 function safe(key) {
   return String(key || "autre").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
@@ -151,6 +151,7 @@ try {
 // qui pointe vers une fiche retirée. Aucun identifiant n'est modifié.
 function rememberOldId(keep, gone) {
   if (!keep || !gone || gone.id == null || gone.id === keep.id) return;
+  if (keep.loin && !gone.loin) delete keep.loin;   // la fiche retirée était dans la liste de la ville : celle qui la remplace y va aussi
   const list = Array.isArray(keep.anciensIds) ? keep.anciensIds.slice() : [];
   for (const x of [String(gone.id)].concat(Array.isArray(gone.anciensIds) ? gone.anciensIds : [])) if (x !== String(keep.id) && list.indexOf(x) < 0) list.push(x);
   if (list.length) keep.anciensIds = list;
@@ -244,6 +245,23 @@ function dedupeSure(items, fq) {
     fs.writeFileSync(process.env.WZ_DEDUP_LOG, JSON.stringify(removed.map((r) => ({ kept: slim(r.kept), gone: slim(r.gone) }))));
   } catch (e) {}
   return { items: items.map((e, i) => restes.get(i) || e).filter((_, i) => !drop.has(i)), removed };
+}
+
+// sorties loin de nos villes : un fichier par ville la plus proche, data/events-loin/<ville>.json, demandé seulement par la recherche
+// d'une commune ou « autour de moi » (data-loader.js). index.loin : [nombre, latitude mini, longitude mini, latitude maxi, longitude maxi].
+// Rend les sorties des villes, sans celles-là.
+function rangerLoin(items) {
+  const loin = items.filter((e) => e.loin && isFinite(+e.lat) && isFinite(+e.lng)), dir = path.join(OUT, "events-loin"), par = {};
+  for (const e of loin) (par[safe(e.city)] = par[safe(e.city)] || []).push(e);
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (!par[f.slice(0, -5)]) fs.unlinkSync(path.join(dir, f));
+  if (loin.length) fs.mkdirSync(dir, { recursive: true });
+  for (const [ville, l] of Object.entries(par)) {
+    const cible = path.join(dir, ville + ".json"), json = JSON.stringify(l), a = l.map((e) => +e.lat), o = l.map((e) => +e.lng);
+    if (!fs.existsSync(cible) || fs.readFileSync(cible, "utf8") !== json) fs.writeFileSync(cible, json);
+    index.loin[ville] = [l.length, Math.min(...a), Math.min(...o), Math.max(...a), Math.max(...o)].map((x) => Math.round(x * 100) / 100);
+  }
+  console.log("sorties loin de nos villes :", loin.length, "dans", Object.keys(par).length, "fichiers");
+  return items.filter((e) => !e.loin);
 }
 
 for (const { kind, file } of SOURCES) {
@@ -356,6 +374,16 @@ for (const { kind, file } of SOURCES) {
       console.log("événements OpenAgenda ajoutés :", added3);
     } catch (e) { console.log("openagenda-events.json illisible :", e.message); }
   }
+  // sorties officielles à plus de 30 km de nos villes (tourisme-loin.js), en dernier : une sortie déjà là reste comme elle est.
+  // Elles suivent les mêmes contrôles que les autres, puis sont rangées à part (data/events-loin/), voir la fin du fichier.
+  if (kind === "events" && fs.existsSync("tourisme-loin.json")) {
+    try {
+      const extraL = JSON.parse(fs.readFileSync("tourisme-loin.json", "utf8"));
+      const foldL = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      require("./dernier-jour.js").completer(extraL);
+      console.log("sorties loin de nos villes ajoutées :", ajouterSource(items, extraL, (e) => e.city + "|" + foldL(e.title) + "|" + e.date));
+    } catch (e) { console.log("tourisme-loin.json illisible :", e.message); }
+  }
   // ---- qualité des données (lot 1) : texte nettoyé, puis on écarte annulés, dates absurdes,
   // coordonnées fausses et doublons exacts. Aucun identifiant n'est modifié.
   if (kind === "events") {
@@ -395,6 +423,7 @@ for (const { kind, file } of SOURCES) {
     const farAway = [], noCenter = new Set();
     items = items.filter((ev) => {
       const c = centers[safe(ev.city)];
+      if (ev.loin) return true;   // loin de nos villes, c'est voulu
       if (!c) { noCenter.add(safe(ev.city)); return true; }
       if (!metro(c) || !isFinite(ev.lat) || !isFinite(ev.lng)) return true;
       const d = km(c[0], c[1], +ev.lat, +ev.lng);
@@ -622,6 +651,7 @@ for (const { kind, file } of SOURCES) {
     } catch (e) {}
   }
   const byCity = {};
+  if (kind === "events") items = rangerLoin(items);
   for (const ev of items) (byCity[safe(ev.city)] = byCity[safe(ev.city)] || []).push(ev);
   const dir = path.join(OUT, kind);
   fs.mkdirSync(dir, { recursive: true });
@@ -665,7 +695,7 @@ for (const { kind, file } of SOURCES) {
 const idxPath = path.join(OUT, "index.json");
 try {
   const old = JSON.parse(fs.readFileSync(idxPath, "utf8"));
-  const same = JSON.stringify([old.events, old.places, old.bars, old.soon, old.concerts, old.vite]) === JSON.stringify([index.events, index.places, index.bars, index.soon, index.concerts, index.vite]);
+  const same = JSON.stringify([old.events, old.places, old.bars, old.soon, old.concerts, old.vite, old.loin]) === JSON.stringify([index.events, index.places, index.bars, index.soon, index.concerts, index.vite, index.loin]);
   if (same) index.generatedAt = old.generatedAt;
 } catch (e) {}
 fs.mkdirSync(OUT, { recursive: true });

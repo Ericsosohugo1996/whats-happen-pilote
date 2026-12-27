@@ -53,6 +53,9 @@ html body.wz-v2.nv.nv:not(.wz-nocity) #view-discover > *{max-width:none!importan
 #nv-hero{text-align:center;padding:64px 0 8px}
 .nv-pill{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:0 16px 0 8px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);font-size:14px;font-weight:500;color:var(--muted)}
 .nv-pill > b{height:22px;padding:0 10px;border-radius:11px;background:linear-gradient(90deg,#C8381F,#C2257A);color:#fff;font-size:12px;display:flex;align-items:center;white-space:nowrap}
+.nv-count{white-space:nowrap}.nv-count i{font-style:normal}@media (max-width:480px){.nv-count i{display:none}}
+/* rangée de photos de rubriques, remplacée par celle du nouvel accueil : ses 9 photos se téléchargeaient avant d'être cachées */
+body.nv .home-quickbar-section .quick-cat-circle img{display:none}
 .nv-count b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 html body.wz-v2.nv.nv #view-discover #nv-hero h1{margin:22px auto 0;max-width:920px;font:800 clamp(42px,7vw,88px)/1 var(--disp)!important;letter-spacing:-.045em;color:var(--ink)!important;text-align:center}
 #nv-hero h1 span{background:linear-gradient(95deg,var(--coral) 5%,var(--pink) 50%,var(--indigo) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -277,7 +280,7 @@ body.nv:not(#_#_#_#_#_) .nv-min.nv-full .title{font-size:16px!important}
 body.nv:not(#_#_#_#_#_) .nv-sk{background:var(--bg2)!important;box-shadow:none!important;cursor:default}
 @media (min-width:701px){#nv-mq{margin-top:40px}body.nv:not(#_#_#_#_#_) .event-card.nv-aff{height:370px!important}}
 @media (max-width:700px){
-  #nv-mq{margin:18px -16px 0}.nv-mqh{padding:0 16px;margin-bottom:10px}.nv-mqh b{font-size:20px}.nv-mqr{padding:0 16px 16px;scroll-padding:0 16px}
+  #nv-mq{margin:18px -16px 0}.nv-mqh{padding:0 16px;margin-bottom:10px}.nv-mqh b{font-size:clamp(16px,4.7vw,20px);white-space:nowrap}.nv-mqr{padding:0 16px 16px;scroll-padding:0 16px}
   body.nv:not(#_#_#_#_#_) .nv-min{flex-basis:204px!important;width:204px!important;height:252px!important}
   .nv-seg{display:flex!important;overflow-x:auto;scrollbar-width:none;scroll-padding:0 40px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
   .nv-seg.nv-end{-webkit-mask-image:none;mask-image:none}
