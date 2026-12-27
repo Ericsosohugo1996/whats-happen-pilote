@@ -57,7 +57,7 @@ baseVisibleEvents = function () {
     const words = ev.__sw || (ev.__sw = (fold(ev.title) + " " + fold(ev.place)).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }));
     return qw.every(function (w) {
       if (dedans(hay, w)) return true;
-      if (w.length < 4 || exacts[w]) return false;
+      if (w.length < 4 || exacts[w] || window.WzRecherche && window.WzRecherche.sur && window.WzRecherche.sur(w)) return false;
       return words.some(function (x) { return x[0] === w[0] && close(w, x); });
     });
   });
