@@ -101,12 +101,18 @@
       .catch(function () { return null; }).then(function (d) { ESS[city] = Array.isArray(d) ? d.filter(function (p) { return p && p.id && p.title; }) : []; });
     return essP[city];
   }
+  // noms simplifiés gardés en mémoire : addEss repasse sur toutes les sorties à chaque lecture de la liste (plusieurs fois par geste)
+  var PLIS = new Map(), MOTS = new Map();
+  function garde(m, t, f) { t = String(t || ""); var v = m.get(t); if (v === undefined) { if (m.size > 30000) m.clear(); v = f(t); m.set(t, v); } return v; }
+  function pli(t) { return garde(PLIS, t, R.fold); }
+  function mots(t) { return garde(MOTS, t, function (x) { return R.words(x, ""); }); }
   function addEss(list) {
     var add = [];
     Object.keys(ESS).forEach(function (c) {
       var arr = ESS[c]; if (!arr || !arr.length) return;
-      var have = {}, near = []; list.forEach(function (e) { if (e && e.city === c) { have[R.fold(e.title)] = 1; if (e.isPlace) near.push(e); } if (e && e.id) have["#" + e.id] = 1; });
-      arr.forEach(function (p) { if (!have["#" + p.id] && !have[R.fold(p.title)] && !memeLieu(p, near)) add.push(p); });
+      var ids = new Set(), noms = new Set(), near = [];
+      for (var i = 0; i < list.length; i++) { var e = list[i]; if (!e) continue; ids.add(e.id); if (e.city === c) { noms.add(pli(e.title)); if (e.isPlace) near.push(e); } }
+      arr.forEach(function (p) { if (!ids.has(p.id) && !noms.has(pli(p.title)) && !memeLieu(p, near)) add.push(p); });
     });
     return add.length ? list.concat(add) : list;
   }
@@ -192,10 +198,11 @@
   // même lieu déjà présent sous un autre nom, à moins de 200 m (« jardin botanique privé L'Hardy-Denonain » et
   // « Jardin remarquable L'Hardy-Denonain ») : au moins 2 mots distinctifs en commun → une seule fiche (14 déc. 2026)
   function memeLieu(p, near) {
-    var wp = R.words(p.title, ""); if (wp.length < 2) return false;
+    var wp = mots(p.title); if (wp.length < 2) return false;
     return near.some(function (e) {
+      if (Math.abs(e.lat - p.lat) > 0.002 && isFinite(+e.lng) && isFinite(+p.lng)) return false;   // déjà plus de 220 m du nord au sud : inutile de calculer la distance
       if (!isFinite(+e.lat) || !isFinite(+p.lat) || km(p, e) > 0.2) return false;
-      var we = R.words(e.title, ""); return wp.filter(function (x) { return we.indexOf(x) >= 0; }).length >= 2;
+      var we = mots(e.title); return wp.filter(function (x) { return we.indexOf(x) >= 0; }).length >= 2;
     });
   }
   function stockFor(cat) { try { return (typeof CATEGORY_PHOTOS !== "undefined" && CATEGORY_PHOTOS[cat]) || ""; } catch (e) { return ""; } }

@@ -1573,8 +1573,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var h = new Date().getHours(), order = h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["now", "tonight", "tomorrow", "weekend"], i = 0;
     suite = null; surpriseCss(); restosLoad(); wxPrefetch();
     S = { when: order[0], want: ["any"], zone: "city", offset: 0, ranked: [] };
-    // on part du premier moment où il y a vraiment le choix
-    if (!window.__wzDataLoading) { try { while (i < order.length - 1 && idees(order[i], ["any"]).length < 3) i++; if (idees(order[i], ["any"]).length) S.when = order[i]; } catch (e) {} }
+    // on part du premier moment où il y a vraiment le choix (l'écran « envies + recherche » a ses propres boutons de moment)
+    if (!window.__nvEcran && !window.__wzDataLoading) { try { while (i < order.length - 1 && idees(order[i], ["any"]).length < 3) i++; if (idees(order[i], ["any"]).length) S.when = order[i]; } catch (e) {} }
     S.want = [];
     try { showView("discover"); } catch (e) {}
     if (window.__nvEcran) return screenAsk();

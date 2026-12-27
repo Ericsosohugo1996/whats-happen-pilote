@@ -485,14 +485,21 @@
   };
   // la barre du haut est la même sur tous les écrans : ces boutons ramènent d'abord à l'accueil
   ["top", "explore", "city"].forEach(function (k) { var f = A[k]; A[k] = function (t) { if (host.classList.contains("hidden")) { showView("discover"); if (k === "top") return; } f(t); }; });
+  // le bouton touché change tout de suite ; la liste (jusqu'à 0,8 s de calcul à Paris sur un téléphone lent) suit, une fois l'écran repeint
+  function repond(b, on) { [].forEach.call(b.parentNode.children, function (x) { if (x.hasAttribute("aria-pressed")) x.setAttribute("aria-pressed", String(x === on)); }); }
+  function apresEcran(f) { var fait = 0, go = function () { if (!fait) { fait = 1; f(); setTimeout(sync, 60); } }; requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200); }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-nv],[data-when],[data-cat],[data-ev],#nv-more"); if (!t || !(host.contains(t) || head.contains(t))) return;
     if (t === more) { document.body.classList.remove("nv-short"); more.hidden = true; return; }
-    if (t.hasAttribute("data-when")) { if (t.closest("#nv-hero")) setPeriod(t.getAttribute("data-when")); }
+    if (t.hasAttribute("data-when")) {
+      if (t.closest("#nv-hero")) { var w = t.getAttribute("data-when"); if (w === "cal") setPeriod(w); else { repond(t, t); return apresEcran(function () { setPeriod(w); }); } }
+    }
     else if (t.hasAttribute("data-ev")) openDetail(t.getAttribute("data-ev"));
     else if (t.hasAttribute("data-cat") && t.closest(".nv-chips")) {
       var c = t.getAttribute("data-cat");
-      if (c === "all") { S().selectedCategories = new Set(); redraw(); } else { var b = cats()[+c]; if (b) b.click(); }
+      var b = cats()[+c]; repond(t, c === "all" || t.getAttribute("aria-pressed") === "true" ? t.parentNode.querySelector('[data-cat="all"]') : t);
+      t.parentNode.__h = "";   // redessinée ensuite d'après le vrai choix
+      return apresEcran(function () { if (c === "all") { S().selectedCategories = new Set(); redraw(); } else if (b) b.click(); });
     } else { var a = A[t.getAttribute("data-nv")]; if (a) a(t); }
     setTimeout(sync, 60);
   });
