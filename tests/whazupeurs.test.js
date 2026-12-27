@@ -1,4 +1,4 @@
-// Les Whazupeurs : contrôle du formulaire, fiche envoyée, textes du public neutralisés, points et classement. Sans réseau ni navigateur.
+// Les Whazupeurs : contrôle du formulaire, fiche envoyée, textes du public neutralisés, objectif commun, décisions de modération. Sans réseau ni navigateur.
 // Lancer :  node tests/whazupeurs.test.js
 "use strict";
 const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path"), vm = require("vm");
@@ -10,29 +10,73 @@ function monde(hote) {
 }
 const O = monde().__wzpOutils, plain = (x) => JSON.parse(JSON.stringify(x));
 const COMMUNE = { nom: "Bras-sur-Meuse", dep: "55", lat: 49.21, lng: 5.38, pop: 700, p: "bras sur meuse" };
-const bon = (o) => Object.assign({ titre: "Fête de la soupe", genre: "Famille", commune: COMMUNE, lieu: "Salle des fêtes", date: "2027-01-09", heure: "14:30", prix: "gratuit", montant: "", texte: "", photo: null, droit: "", gens: false, pseudo: "Mirabelle", contact: "a@example.com", majeur: true, email: "" }, o);
+const bon = (o) => Object.assign({ titre: "Fête de la soupe", genre: "Famille", commune: COMMUNE, lieu: "Salle des fêtes", date: "2027-01-09", heure: "14:30", prix: "gratuit", montant: "", texte: "", photo: null, droit: "", gens: false, pseudo: "Mirabelle", contact: "a@example.com", majeur: true, regles: true, email: "", type: "evenement", role: "habitant", citer: false }, o);
 const champ = (o) => { const r = O.verifier(bon(o), "2026-12-27"); return r && r[0]; };
 test("formulaire : ce qui passe, ce qui est refusé", () => {
   assert.strictEqual(champ({}), null); assert.strictEqual(champ({ heure: "", prix: "inconnu" }), null); assert.strictEqual(champ({ contact: "", email: "a@example.com" }), null);
-  for (const [o, c] of [[{ titre: "a" }, "titre"], [{ commune: null }, "commune"], [{ lieu: "" }, "lieu"], [{ date: "" }, "date"], [{ date: "2026-12-26" }, "date"], [{ date: "2028-01-09" }, "date"], [{ prix: "" }, "prix"], [{ prix: "payant", montant: "beaucoup" }, "montant"], [{ prix: "payant", montant: "0" }, "montant"], [{ contact: "" }, "contact"], [{ majeur: false }, "majeur"],
+  for (const [o, c] of [[{ titre: "a" }, "titre"], [{ commune: null }, "commune"], [{ lieu: "" }, "lieu"], [{ date: "" }, "date"], [{ date: "2026-12-26" }, "date"], [{ date: "2028-01-09" }, "date"], [{ prix: "" }, "prix"], [{ prix: "payant", montant: "beaucoup" }, "montant"], [{ prix: "payant", montant: "0" }, "montant"], [{ contact: "" }, "contact"], [{ majeur: false }, "majeur"], [{ regles: false }, "regles"],
     [{ photo: {} }, "droit"], [{ photo: {}, droit: "moi" }, "gens"], [{ pseudo: "" }, "pseudo"], [{ pseudo: "a@b.fr" }, "pseudo"], [{ pseudo: "06 12 34 56 78" }, "pseudo"], [{ pseudo: "monsite.fr" }, "pseudo"]]) assert.strictEqual(champ(o), c, JSON.stringify(o));
   assert.strictEqual(champ({ photo: {}, droit: "accord", gens: true }), null);
+  assert.strictEqual(champ({ type: "lieu", date: "", heure: "" }), null);   // un lieu n'a pas de date
 });
 test("prix : jamais inventé", () => { assert.deepStrictEqual([bon(), bon({ prix: "payant", montant: "7.5" }), bon({ prix: "payant" }), bon({ prix: "inconnu" })].map(O.prixTexte), ["Gratuit", "7,5 €", "Payant", "Voir sur place"]); });
 test("fiche envoyée : en attente, au nom de la personne, ville la plus proche, acceptée par les règles actuelles", () => {
-  const f = O.fiche("community-whazupeur-1", bon(), { lat: 49.21, lng: 5.38, trouvee: false }, "", { uid: "u1" });
+  const f = O.fiche("community-whazupeur-1", bon(), { lat: 49.21, lng: 5.38, trouvee: false }, { uid: "u1" });
   assert.deepStrictEqual([f.status, f.authorId, f.city, f.isPlace, f.photo, f.price, f.place], ["pending", "u1", "verdun", false, null, "Gratuit", "Salle des fêtes, Bras-sur-Meuse"]);
-  assert.deepStrictEqual(plain(f.whazupeur), { pseudo: "Mirabelle", commune: "Bras-sur-Meuse", dep: "55", compte: false, maPhoto: false, adresseTrouvee: false });
+  assert.deepStrictEqual(plain(f.whazupeur), { pseudo: "Mirabelle", commune: "Bras-sur-Meuse", dep: "55", role: "habitant", compte: false, citer: false, maPhoto: false, adresseTrouvee: false });
+  assert.ok(!("photoAttente" in f));
+  const l = O.fiche("community-whazupeur-2", bon({ type: "lieu", date: "", photo: { url: "data:image/jpeg;base64,AAAA" }, droit: "moi" }), { lat: 1, lng: 1, trouvee: true }, { uid: "u1" });
+  assert.deepStrictEqual([l.isPlace, l.category, l.date, l.photo, l.photoAttente], [true, "À voir", null, null, "data:image/jpeg;base64,AAAA"]);   // la photo attend dans la fiche privée
 });
 const F = (o, w) => Object.assign({ id: "community-whazupeur-" + Math.random(), status: "approved", authorId: "u1", createdAt: +new Date(2027, 0, 5), title: "x", price: "Gratuit", time: "10:00", photo: "https://a/b.jpg", date: "2027-01-09" }, o, { whazupeur: Object.assign({ pseudo: "Mirabelle", commune: "Verdun", dep: "55", compte: true, maPhoto: true, adresseTrouvee: true }, w) });
-test("points : 10, + 5 si tout est complet, + 5 pour sa propre photo", () => {
-  assert.deepStrictEqual([F(), F({ time: "" }), F({ price: "Payant" }), F({ price: "Voir sur place", photo: null }), F({}, { maPhoto: false })].map(O.points), [20, 15, 15, 10, 15]);
+test("objectif commun : validées seulement, une commune, pseudo cité seulement avec accord", () => {
+  const l = [F({}, { citer: true }), F({ isPlace: true }, { citer: true }), F({ authorId: "u2" }, { pseudo: "B" }), F({ authorId: "u3", status: "pending" }, { citer: true }), F({ authorId: "u4" }, { commune: "Metz", citer: true }), { id: "community-1", status: "approved" }];
+  assert.deepStrictEqual(plain(O.objectif(l, "Verdun")), { lieux: 1, evenements: 2, merci: ["Mirabelle"], autres: 1 });
 });
-test("classement : validées, ce mois-ci, avec un compte, 10 au plus par personne ; égalité = même rang", () => {
-  const l = [...Array(14)].map(() => F()).concat(F({ authorId: "u2" }, { pseudo: "B", commune: "Metz", dep: "57" }), F({ authorId: "u3" }, { pseudo: "C", commune: "Metz", dep: "57" }), F({ authorId: "u4", status: "pending" }), F({ authorId: "u5" }, { compte: false }), F({ authorId: "u6", createdAt: +new Date(2026, 11, 31) }), { id: "community-1", status: "approved" });
-  const c = plain(O.classement(l, new Date(2027, 0, 20)));
-  assert.deepStrictEqual(c.personnes.map((p) => [p.rang, p.nom, p.n, p.pts]), [[1, "Mirabelle", 10, 200], [2, "B", 1, 20], [2, "C", 1, 20]]);
-  assert.deepStrictEqual(c.communes.map((x) => [x.rang, x.nom, x.gens, x.n, x.pts]), [[1, "Verdun", 1, 10, 200], [2, "Metz", 2, 2, 40]]);
+test("états d'une proposition", () => {
+  assert.deepStrictEqual([{ status: "pending" }, { status: "pending", suivi: { etat: "attente" } }, { status: "approved" }, { status: "rejected", suivi: { etat: "attente" } }].map(O.etat), ["recue", "attente", "validee", "refusee"]);
+});
+// modération, avec une fausse base
+const EFF = { efface: true }, JPG = "data:image/jpeg;base64,AAAA";
+function moderation(fiches, o) {
+  const w = monde(), base = { communityEvents: {}, communityContacts: {} }, photos = {}; fiches.forEach((f) => { base.communityEvents[f.id] = f; if (f.photo) photos[f.id] = 1; });
+  const doc = (c, id) => ({ c, id }), snap = (l) => ({ docs: l.map(([id, v]) => ({ id, data: () => v })) });
+  w.db = { collection: (c) => ({ doc: (id) => doc(c, id), where: (k, s, v) => ({ get: async () => snap(Object.entries(base[c]).filter(([, f]) => f[k] === v)) }), get: async () => snap(Object.entries(base[c])) }),
+    batch: () => { const l = []; return { update: (r, v) => l.push(() => { for (const k in v) if (v[k] === EFF) delete base[r.c][r.id][k]; else base[r.c][r.id][k] = v[k]; }), delete: (r) => l.push(() => { delete base[r.c][r.id]; }), commit: async () => l.forEach((f) => f()),
+      set: (r, v) => l.push(() => { const x = base[r.c][r.id] = { ...base[r.c][r.id] }; for (const k in v) x[k] = v[k].plus ? [...(x[k] || []), v[k].plus] : v[k]; }) }; } };
+  const FS = () => {}; FS.FieldValue = { delete: () => EFF, arrayUnion: (x) => ({ plus: x }) };
+  w.firebase = { firestore: FS, storage: () => ({ ref: () => ({ child: (n) => { const id = n.slice(16, -4); return { put: async () => { photos[id] = 1; }, getDownloadURL: async () => "https://photos/" + id, delete: async () => { if (o && o.photoResiste) throw { code: "storage/unauthorized" }; delete photos[id]; } }; } }) }) };
+  w.Image = function () { setTimeout(() => this.onload(), 0); }; w.document.createElement = () => ({ getContext: () => ({ drawImage() {} }), toBlob: (f) => f({}) });
+  vm.runInNewContext(lire("whazupeurs-moderation.js"), w); return { base, photos, M: w.__wzpModerationOutils };
+}
+const P = (id, o, w) => F({ id: "community-whazupeur-" + id, status: "pending", photo: null, authorEmail: "a@example.com", ...o }, w);
+test("valider : fiche publique sans email, message ni photo en attente ; source et historique à part", async () => {
+  const { base, photos, M } = moderation([P("1", { photoAttente: JPG, suivi: { etat: "attente" } })]); await M.recharger(); await M.valider("community-whazupeur-1", "affiche", { time: "18:00" }, true);
+  const f = base.communityEvents["community-whazupeur-1"], c = base.communityContacts["community-whazupeur-1"];
+  assert.deepStrictEqual([f.status, f.photo, f.time, "authorEmail" in f, "photoAttente" in f, "suivi" in f], ["approved", "https://photos/community-whazupeur-1", "18:00", false, false, false]);
+  assert.deepStrictEqual([c.authorEmail, c.source, c.historique.length, c.historique[0].etat], ["a@example.com", "affiche", 1, "validee"]); assert.ok(photos["community-whazupeur-1"]);
+});
+test("valider sans avoir coché la photo : elle n'est pas publiée, elle est effacée", async () => {
+  const { base, photos, M } = moderation([P("1", { photoAttente: JPG })]); await M.recharger(); await M.valider("community-whazupeur-1", "affiche", {}, false);
+  assert.strictEqual(base.communityEvents["community-whazupeur-1"].photo, null); assert.ok(!("photoAttente" in base.communityEvents["community-whazupeur-1"])); assert.deepStrictEqual(photos, {});
+});
+test("attendre puis refuser : motif lu par l'auteur, historique complet, photo effacée", async () => {
+  const { base, M } = moderation([P("1", { photoAttente: JPG })]), id = "community-whazupeur-1"; await M.recharger(); await M.attendre(id, "La date", "Quelle heure ?");
+  assert.deepStrictEqual([base.communityEvents[id].status, base.communityEvents[id].suivi.message, "photoAttente" in base.communityEvents[id]], ["pending", "Quelle heure ?", true]);
+  await M.recharger(); await M.refuser(id, "Publicité", "Non merci"); assert.deepStrictEqual([base.communityEvents[id].status, base.communityEvents[id].suivi.motif, "photoAttente" in base.communityEvents[id]], ["rejected", "Publicité", false]);
+  assert.deepStrictEqual(base.communityContacts[id].historique.map((l) => l.etat), ["attente", "refusee"]);
+});
+test("retirer du site : la photo publique est effacée ; si elle résiste, on le sait", async () => {
+  const f = () => P("1", { status: "approved", photo: "https://photos/x" }), a = moderation([f()]); await a.M.recharger(); await a.M.refuser("community-whazupeur-1", "Annulée", "Annulée"); assert.deepStrictEqual(a.photos, {}); assert.strictEqual(a.base.communityContacts["community-whazupeur-1"].historique[0].etat, "retiree");
+  const b = moderation([f()], { photoResiste: 1 }); await b.M.recharger(); await assert.rejects(b.M.refuser("community-whazupeur-1", "Annulée", "Annulée")); await assert.rejects(b.M.effacer(["community-whazupeur-1"]));
+});
+test("réponse et retrait : seulement de l'auteur ; compte supprimé : toutes ses fiches", async () => {
+  const D = (n, u, quoi) => ({ id: "community-whazupeur-demande-" + n, status: "pending", authorId: u, demande: { quoi, pour: quoi === "compte" ? "" : "community-whazupeur-1", texte: "x" } }), { base, M } = moderation([P("1"), P("2", { authorId: "u2" }), D(1, "u1", "reponse"), D(2, "pirate", "retrait"), D(3, "u1", "compte")]);
+  await M.recharger(); assert.deepStrictEqual(plain(M.reponses("community-whazupeur-1").map((f) => f.id)), ["community-whazupeur-demande-1"]);
+  await M.effacer(M.duCompte("u1")); assert.deepStrictEqual(Object.keys(base.communityEvents), ["community-whazupeur-2", "community-whazupeur-demande-2"]);
+});
+test("photo en attente : seulement une vraie image jpeg", () => {
+  const { M } = moderation([]); assert.deepStrictEqual([JPG, "https://a/b.jpg", "data:image/svg+xml,<svg>", 'data:image/jpeg;base64,AA" onerror="x', null].map(M.photoSure), [JPG, "", "", "", ""]);
 });
 test("aucun code dans les textes du public ; les autres fiches ne changent pas", () => {
   const w = monde(), e = F({ title: "<img src=x onerror=alert(1)>", photo: "javascript:alert(1)" }, { pseudo: "<b>x</b>" }), autre = { id: "community-1", title: "<3 la musique" }; w.state.communityEvents = [e, autre];
@@ -50,5 +94,6 @@ test("les exemples ne se chargent que sur la version d'essai", () => {
 test("branchements : tuile de l'accueil, chargement, modération", () => {
   assert.match(lire("nouveau/nouveau.js"), /suggest: function \(\) \{ if \(window\.__wzWhazupeurs\)/);
   const p = lire("plus-tard.js"); assert.ok(p.includes('"min/whazupeurs.js"') && p.includes('"__wzWhazupeurs"') && p.indexOf("whazupeurs.js") < p.indexOf('FB + "app-compat.js"'));
-  assert.match(lire("app.js"), /ev\.whazupeur \?/);
+  assert.match(lire("app.js"), /data-wzp="moderation"/); assert.strictEqual(lire("app.js").split('startsWith("community-whazupeur-")').length, 4);   // à vérifier, validées, refusées
+  assert.match(lire("delete-account.js"), /quoi: "compte"/);
 });
