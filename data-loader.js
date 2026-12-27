@@ -216,9 +216,10 @@
   }
   var recu = {};   // fichiers complets déjà arrivés
 
-  // ---- lien vers une sortie (?ev=…&v=…) ou ouverture sur une ville (?ville=…, dernière ville choisie) : ses sorties partent tout de suite ----
-  // Avant : elles n'étaient demandées qu'une fois toute la page chargée. Mesuré le 27/12/2026, téléphone lent simulé, 5 à 6 passages :
-  // Paris affiche sa première photo 1 s plus tôt (6,0 -> 5,0 s), Lyon ne change pas. Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
+  // ---- lien vers une sortie (?ev=…&v=…) : sa ville part tout de suite ----
+  // Avant : ses sorties n'étaient demandées qu'une fois toute la page chargée. Pas pour l'accueil d'une ville : réessayé le 27/12/2026,
+  // sur whazup.fr et téléphone lent, les sorties passent devant app.js et Paris s'affiche 1,5 s plus TARD (0,4 s avec le premier paquet). Ne pas refaire.
+  // Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
   // le fichier complet part directement : le petit paquet des prochains jours ne la contient pas.
   // Pour tout annuler : retirer ce bloc, « lointain » et prendre() dans loadKey().
   var avance = {}, lointain = "";
@@ -237,7 +238,7 @@
     return p ? p.then(function (d) { return d || lire(path); }, function () { return lire(path); }) : lire(path);
   }
   function partirEnAvance() {
-    var v = ""; try { v = ql.get("ev") ? ql.get("v") || "" : backCity; } catch (e) {}
+    var v = ""; try { v = ql.get("ev") ? ql.get("v") || "" : ""; } catch (e) {}
     if (!v || v !== backCity || !index || !index.events[v]) return;
     var path = "/data/events/" + v + (index.soon && index.soon[v] && lointain !== v ? ".soon" : "") + ".json";
     avance[path] = lire(path); avance[path].catch(function () {});
