@@ -69,6 +69,7 @@
   }, true);
   window.WzAdresses = {
     chercher: chercher,
+    enRoute: function () { var v = ville(); return !!enRoute[v] && !lues[v]; },
     // pour l'écran « Itinéraire à pied » d'idea.js
     fiche: function (id) { var x = fiches[id]; return x ? { id: x.id, isPlace: true, city: state.city, category: "Resto", kind: x.g[0], title: x.n, date: null, time: "", place: x.a, lat: x.lat, lng: x.lng, price: "", photo: "", description: "", distance: x.km, credit: "Adresse : © les contributeurs d’OpenStreetMap" } : null; }
   };

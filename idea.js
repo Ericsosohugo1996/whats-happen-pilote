@@ -694,6 +694,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     lieux: function (q, pret) { if (!window.__wzRestos) restosLoad().then(pret); if (!barsVille[state.city] && /\b(bars?|boire|verres?|cocktails?|apero)\b/i.test(normT(q))) barsLire().then(pret); var x = repondre(q); return x.lieux && !x.ville ? x : null; },
     // « Adresses à découvrir » pour la dernière phrase lue par lieux() : du HTML, ou null (rien, ou pas encore arrivé : pret() est alors appelé)
     adresses: adressesPres,
+    adressesEnRoute: function () { return !!genre && (window.WzAdresses ? window.WzAdresses.enRoute() : !!enChemin); },
     lieu: function (q, id) { depart(); demander(q); if (id) screenRoute(id); },
     envie: function (k, w) { depart(w); S.mood = k; S.want = mood(k)[3].slice(); restosLoad().then(function () { if (document.getElementById("wz-idea") && S.mood === k && S.ecran === "res") go(); }); go(); },
     phrase: function (q, w) { var s0 = S; S = { when: w || "tonight", want: [], zone: "city", offset: 0, ranked: [] }; var ok = flou(q); if (!ok) S = s0; else document.body.classList.add("wz-idea-open"); return ok; },
