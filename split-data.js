@@ -384,6 +384,11 @@ for (const { kind, file } of SOURCES) {
       console.log("sorties loin de nos villes ajoutées :", ajouterSource(items, extraL, (e) => e.city + "|" + foldL(e.title) + "|" + e.date));
     } catch (e) { console.log("tourisme-loin.json illisible :", e.message); }
   }
+  // courses à pied de Localrun.fr et agenda de Clermont-Ferrand, en données ouvertes (agendas-ouverts.js) : ajoutés s'ils manquent
+  if (kind === "events" && fs.existsSync("agendas-ouverts.json")) {
+    try { console.log("agendas ouverts :", JSON.stringify(require("./agendas-ouverts.js").ajouter(items, Object.values(JSON.parse(fs.readFileSync("agendas-ouverts.json", "utf8"))).flat(), CENTERS, REC.parisToday(0)))); }
+    catch (e) { console.log("agendas-ouverts.json illisible :", e.message); }
+  }
   // ---- qualité des données (lot 1) : texte nettoyé, puis on écarte annulés, dates absurdes,
   // coordonnées fausses et doublons exacts. Aucun identifiant n'est modifié.
   if (kind === "events") {

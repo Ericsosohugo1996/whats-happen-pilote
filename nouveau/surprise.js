@@ -180,8 +180,9 @@
   function prochaines() { var hier = D(new Date().getHours() < 5 ? -2 : -1); return suivi().filter(function (s) { return s.date > hier; }).sort(function (a, b) { return (a.date + (a.heure || "")) < (b.date + (b.heure || "")) ? -1 : 1; }); }
   function commencee(s) { return s.date < D(0) || s.date === D(0) && (mins(s.heure) == null || nowM() >= mins(s.heure)); }
   function jourProchain(s) {
+    var ev = s.date === D(0) && api() && api().find ? api().find(s.id) : null; if (ev && ouvert(ev)) return "Ouvert jusqu’à " + ouvert(ev);
     var h = hh(s.heure), j = s.date < D(0) ? "Hier" : s.date < D(7) ? dayWord({ date: s.date, time: s.heure }) : new Date(s.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, function (c) { return c.toUpperCase(); });
-    return j + (h ? ", " + h : "");
+    return j + (h ? (openFrom({ title: s.titre, category: s.genre }) ? ", dès " : ", ") + h : "");   // une expo ouvre à 9 h 30, elle ne commence pas à 9 h 30
   }
   // la commune écrite dans l'adresse, si ce n'est pas la ville du site la plus proche (Muret n'est pas Toulouse)
   function communeDe(s) {
@@ -203,7 +204,7 @@
     });
     return true;
   }
-  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, jour: jourPasse, prochaines: prochaines, commencee: commencee, quand: jourProchain };   // pour le carnet (souvenirs.js)
+  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, jour: jourPasse, prochaines: prochaines, commencee: commencee, quand: jourProchain, ou: function (s) { return lieu(s.lieu); } };   // pour le carnet (souvenirs.js)
 
   // ---------- écran ----------
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}' +

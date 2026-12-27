@@ -739,7 +739,7 @@
     box.className = "cn-info cn-surp cn-next";
     box.innerHTML = "<h3>" + (l.length > 1 ? "Tes prochaines sorties" : suivi.commencee(l[0]) ? "Ta sortie du jour" : "Ta prochaine sortie") + "</h3>" + l.map(function (s) {
       const fiche = typeof findEventById === "function" && findEventById(s.id), en = suivi.commencee(s);
-      return '<section data-id="' + esc(s.id) + '"><span>✉️ ' + esc(suivi.quand(s)) + "<b>" + esc(s.titre) + "</b></span><div>" +
+      return '<section data-id="' + esc(s.id) + '"><span>✉️ ' + esc(suivi.quand(s)) + "<b>" + esc(s.titre) + "</b>" + (s.lieu ? "<small>" + esc(suivi.ou(s)) + "</small>" : "") + "</span><div>" +
         (en ? '<button type="button" data-photo>📸 Garder ce moment</button>' : "") + (fiche ? '<button type="button" data-fiche' + (en ? ' class="clair"' : "") + ">Revoir la sortie</button>" : "") +
         '<button type="button" class="clair" data-plus>Je n’y vais plus</button></div></section>';
     }).join("");
