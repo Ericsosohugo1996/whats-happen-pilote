@@ -376,7 +376,7 @@
 // ---- photos fiables : copie hébergée chez nous → image réduite → image d'origine → nouvel essai → illustration (dernier recours) ----
 (function () {
   var PROXY = "https://wsrv.nl/?url=";
-  var SKIP = /wsrv\.nl|whazup\.fr|github|pexels\.com|google|gstatic|firebase|openstreetmap|tile|^data:|^blob:/i;
+  var SKIP = /wsrv\.nl|whazup\.fr|github|pexels\.com|google|gstatic|firebase|openstreetmap|flagcdn|tile|^data:|^blob:/i;
   var local = null; // liste des photos hébergées chez nous (photos-local/index.json)
   function hash(s) { var x = 0x811c9dc5; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return ("00000000" + x.toString(16)).slice(-8); }
   function eligible(u) { return /^https?:\/\//i.test(u) && !SKIP.test(u); }
