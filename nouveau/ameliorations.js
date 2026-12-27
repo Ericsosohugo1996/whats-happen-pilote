@@ -95,13 +95,22 @@
       var b = billet(e);
       return '<div class="nv-cd">' + window.__nvMini(e, i) + (b && b.res ? '<a class="nv-res" href="' + esc(b.u) + '" target="_blank" rel="noopener">Réserver</a>' : '<button type="button" class="nr-v" data-ev="' + esc(e.id) + '">Voir la sortie</button>') + "</div>";
     }
+    // l'écran et le bouton touché répondent tout de suite ; la recherche dans les sorties (jusqu'à 0,9 s à Paris sur un téléphone lent) suit
+    var attend = 0;
     function dessiner() {
-      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment, L = trouver(v, p);
+      var n = ++attend, go = function () { if (n === attend) { attend++; calculer(); } };
+      marquer(); requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200);
+    }
+    function marquer() {
+      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment;
       var nom = (MOMENTS.filter(function (m) { return m[0] === p && m[0]; })[0] || [])[1], ou = (window.__nvOu ? window.__nvOu() : "").replace(/ \(.*\)$/, "");
       titre.textContent = cherche ? "Tu cherches quoi" + (ou ? " " + ou : "") + "\u00a0?" : (nom ? nom + (ou ? " " + ou : "") + ", tu as envie de quoi" : "Tu as envie de quoi" + (ou ? " " + ou : "")) + "\u00a0?";
       ENVIES.forEach(function (e, i) { if (e[2] === "idee") return; var b = $('[data-envie="' + i + '"]', ec), x = choisie(e, lu); b.setAttribute("aria-pressed", String(x)); if (x) b.hidden = false; });
       $(".nr-p", ec).setAttribute("aria-pressed", String(pres));
       MOMENTS.forEach(function (m) { $('[data-moment="' + m[0] + '"]', ec).setAttribute("aria-pressed", String(m[0] === p)); });
+    }
+    function calculer() {
+      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment, L = trouver(v, p);
       var dite = v ? R.dire(lu) : "", charge = !!window.__wzDataLoading, h = "";
       if (lu.ville) h = '<button type="button" data-ville="' + esc(lu.ville.cle) + '">Chercher à ' + esc(lu.ville.nom) + "</button>";
       // rien trouvé : plutôt qu'un écran vide, ce qui s'en approche le plus, et on dit en quoi c'est différent
@@ -146,6 +155,7 @@
       champ.blur(); q.value = champ.value.trim(); var p = state.selectedPeriod || "";
       moment = MOMENTS.some(function (m) { return m[0] === p; }) ? p : ""; duSoir = false; combien = 20;
       if (cherche) moment = "";   // un artiste cherché ne doit pas être caché parce qu'il ne joue pas aujourd'hui
+      adresses.innerHTML = lignes.innerHTML = cartes.innerHTML = aide.innerHTML = vu = ""; dit.textContent = "…";   // jamais les réponses de la fois d'avant
       montrer(); ec.scrollTop = 0; dessiner();
       // la recherche et l'ordinateur : on écrit tout de suite ; « Une idée ? » au téléphone : pas de clavier par-dessus les envies
       if (cherche || matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus(); else titre.focus({ preventScroll: true });
