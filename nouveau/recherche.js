@@ -21,6 +21,8 @@
   var ou = function (a, b) { return function (e, t, h) { return a(e, t, h) || b(e, t, h); }; };
   // « classique » seul est trop large (théâtre, danse, voitures) : seulement avec « concert » ou « musique »
   var CLASSIQUE = /\b(musique|concerts?|recital) (de (la )?musique )?classiques?\b|symphoni|philharmoni|\b(orchestre (de chambre|national|baroque)|quatuor|requiem|baroque|sonates?|cantates?|opera|orgues?|vivaldi|mozart|beethoven|bach|chopin|schubert|brahms|debussy|ravel|haendel|tchaikov\w*|rachmaninov|verdi|puccini|candlelight)\b/;
+  var DANSE = /\b(dans(e|er|ez|ante?s?|ons)|dance\w*|dj|djs|clubs?|clubbing|techno|house|electro|disco|bals?|salsa|bachata|kizomba|dancefloor|reggaeton)\b/;
+  var ASSIS = /\b(repas|diners?|menu|gospel|theatre|quine|loto|jeux de societe|quiz|conference|cine\w*|projection)\b/;
   var TYPES = [
     [/\b(concerts?|musiques?)( de musique)? classiques?\b/, "Musique classique", function (e, t) { return e.category === "Musique classique" || /^(Musique|Spectacles|Festival)$/.test(e.category) && CLASSIQUE.test(t); }],
     [/\b(thes? dansants?|apres[- ]midis? dansants?|bals?)\b/, "Bals et thés dansants", titre(/\bthes? dansants?\b|\bapres[- ]midis? dansants?\b|\bbals?\b/)],
@@ -33,7 +35,9 @@
     [/\b(brocantes?|vides?[ -]greniers?|puces)\b/, "Brocantes", ou(cat("Brocante"), titre(/brocante|vides?[ -]greniers?|\bpuces\b/))],
     [/\bmarches?\b/, "Marchés", ou(cat("Marché", "Marché de Noël"), titre(/\bmarches?\b/))],
     [/\bfestivals?\b/, "Festivals", ou(cat("Festival"), titre(/\bfestivals?\b/))],
-    [/\b(soirees?|clubbing|danser|en boite|boite de nuit|discotheques?)\b/, "Soirées", cat("Soirée")],
+    // « danser » : pas un repas de réveillon ni un concert de gospel rangés en « Soirée »
+    [/\b(clubbing|danser|en boite|boites? de nuit|discotheques?)\b/, "Soirées", function (e, t, h) { return e.category === "Soirée" && (DANSE.test(h) || !ASSIS.test(h)) || /\bbals?\b|\bthes? dansants?\b|\bsoirees? dansantes?\b/.test(t); }],
+    [/\bsoirees?\b/, "Soirées", cat("Soirée")],
     [/\b(sports?|matchs?)\b/, "Sport", cat("Sport")],
     [/\b(cine|cinema|films?)\b/, "Cinéma", titre(/\bcine|\bfilms?\b|projection/)],
     // les envies : elles s'ajoutent aux autres critères (« rire entre amis » = les deux)
