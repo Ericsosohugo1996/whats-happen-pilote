@@ -746,6 +746,43 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     S.when = g; S.want = ["any"];
     return l.length ? { dit: ok.length ? "Tables : « " + reste + " »" : "Pas d’adresse « " + reste + " » dans notre sélection, voici les autres tables", l: ok.length ? ok : l } : null;
   }
+  // « visiter un château », « balade nature », « point de vue » : des lieux à voir près de la ville, sous les vraies sorties. Les logements qui portent ces noms (« gîte du château ») sont écartés.
+  var A_VOIR = [
+    ["chateau", /\b(chateaux?|donjons?|citadelles?|forteresses?)\b/g, /\b(chateaux?|donjon|citadelle|forteresse)\b/, "Châteaux et forteresses"],
+    ["vue", /\b(points? de vue|panoramas?|belvederes?|belles? vues?|point vue)\b/g, /\b(points? de vue|panorama|belvedere|table d.orientation)\b/, "Points de vue"],
+    ["lac", /\b(lacs?|etangs?|bord de l.eau|au bord de l eau|plans? d.eau|bord eau)\b/g, /\b(lac|etang|plage|cascade|gorges|plan d.eau)\b/, "Au bord de l’eau"],
+    ["plage", /\bplages?\b/g, /\bplage\b/, "Plages"],
+    ["cascade", /\bcascades?\b/g, /\bcascade\b/, "Cascades"],
+    ["phare", /\bphares?\b/g, /\bphare\b/, "Phares"],
+    ["grotte", /\bgrottes?\b/g, /\b(grotte|gouffre)\b/, "Grottes"],
+    ["foret", /\b(forets?|bois)\b/g, /\bforet\b/, "Forêts"],
+    ["jardin", /\b(jardins?|parcs?)\b/g, /\b(jardins?|parcs?|arboretum)\b/, "Parcs et jardins"],
+    ["eglise", /\b(eglises?|cathedrales?|abbayes?|basiliques?)\b/g, /\b(eglise|cathedrale|abbaye|basilique|collegiale)\b/, "Églises et abbayes"],
+    ["balade", /\b(randonn?ees?|randos?|balades?|balader|promenades?|promener|marcher|nature|plein air|prendre l air)\b/g, /\b(foret|parc|lac|etang|gorges|cascade|sentiers?|points? de vue|belvedere|plage|jardins?|arboretum|remparts|voie verte)\b/, "Où se promener"]
+  ];
+  var LOGEMENT_RE = /\b(gites?|chambres?|meubles?|appart\w*|studios?|hotels?|hotes?|camping|villa|residence|auberge|hebergements?|locations?|couchages?|personnes|pers|cabanes?|seminaires?|restaurant|bistro\w*|grill|spa|brunch|reveillon|golf|cottages?|roulottes?|lodges?|accueil de groupes?|piscine)\b/;
+  var PAS_VISITE_RE = /\b(gites?|chambres?|meuble|appartement|hebergements?|couchages?|sejournez|sejour chez|nuitees?|hotel \d?|hotellerie|location de (vacances|salles?)|vos (mariages|receptions|seminaires)|mariages?|habitables?|confortables?|domaine viticole|vins?|vignobles?|parc (des expositions|d.attractions?|a theme)|bibliotheque|theatre)\b/;
+  // le nom doit COMMENCER par le genre de lieu (« Château de Belcastel », pas « MJC d'Onet-le-Château » ni « 405 du Parc »), ou le lieu être classé ainsi par OpenStreetMap
+  var DEBUT = "^((le|la|les|l|ancienne?s?|site|ruines|vestiges|domaine|musee|grand|grande|petit|petite|visitez?|du|des|de|d|et) )*";
+  function lieuVu(g, e, ti) {
+    if (LOGEMENT_RE.test(ti) || PAS_VISITE_RE.test(ti + " " + normT(e.description))) return false;
+    if (e.essentiel) return g[2].test(normT(e.essentiel)) && !/\b(reservoirs?|bassins? de|retention|parking|dog|canin|jeux)\b/.test(ti);
+    return new RegExp(DEBUT + "(" + g[2].source.replace(/^\\b|\\b$/g, "") + ")\\b").test(ti);
+  }
+  function aVoir(r) {
+    var t = normT(r.tape), soir = r.p === "wz-tonight" || r.moment === "soir" || r.nye || r.heure && r.heure.a >= 1020;
+    if (soir || r.social || r.ville || r.types.some(function (T) { return T[1] !== "Balades et randonnées"; }) || /\b(attractions?|expositions?)\b/.test(t)) return null;
+    var g = A_VOIR.filter(function (x) { return t.search(x[1]) >= 0; })[0]; if (!g) return null;
+    // d'autres mots restent (« marché du château », « jardin des plantes ») : une recherche précise, pas un genre de lieu
+    var reste = r.reste; A_VOIR.forEach(function (x) { reste = reste.replace(x[1], " "); });
+    if (reste.replace(/\b(visiter|visite|voir|beaux?|belles?|jolie?s?|grande?s?|decouvrir|vue|point|bord|eau|air|plein|prendre|proches?|foret|famille)\b/g, " ").trim()) return null;
+    var vu = {}, l = pool().filter(function (e) {
+      if (!e.isPlace || e.isBar || !(e.distance <= 25)) return false;
+      var ti = normT(e.title); if (!lieuVu(g, e, ti) || JUNK_PLACE_RE.test(String(e.title || "")) || isClosed(e.title)) return false;
+      if (vu[ti]) return false; vu[ti] = 1; return true;
+    }).map(function (e) { return { ev: e, label: "À visiter · vérifie les horaires", score: e.distance * 6 - (e.photo && !e.photoGeneric ? 30 : 0) - (e.source === "openstreetmap" ? 0 : 20) }; }).sort(function (a, b) { return a.score - b.score; });
+    return l.length ? { dit: g[3], l: l } : null;
+  }
   function repondre(txt) {
     var R = window.WzRecherche, r = Object.assign({}, R.lire(txt)), lieu = null, pres = /\b(pres de|a cote de|autour de) (moi|chez moi)\b|\ba pied\b|\btout pres\b/.test(r.tape);
     r.reste = r.reste.replace(/\b(pied|tout|cote|euros?|heures?|bonjour|salut|stp|svp|merci|bon|bonne|bien|sympa|peux|trouve[rz]?|propose[rz]?|voudrais|aimerais|connais|as|tu|ai|me|te|quand|comment|possible|sais|pas|plus|envie|idees?|ennuie|endroits?|coins?|lieux?|adresses?|chouettes?|cool|agreables?)\b/g, " ").replace(/\s+/g, " ").trim();
@@ -779,6 +816,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         if (pf) { var dit1 = function (x) { return normT([x.ev.title, x.ev.kind, x.ev.description].join(" ")).indexOf(pf) >= 0; }; lx = lx.filter(dit1).concat(lx.filter(function (x) { return !dit1(x); })); }
         if (lx.length) return { dit: sansEnvie ? "Pas d’adresse « " + (r.gouter ? "café" : envie === "gouter" ? "goûter" : envie) + " » dans notre sélection, voici les autres tables" : { resto: "Bonnes tables", bar: "Bars", musee: "Musées et monuments" }[lieu] + (dit ? " · " + dit.charAt(0).toLowerCase() + dit.slice(1) : ""), l: lx, lieux: true, ville: r.ville };
       }
+      var lv = lieu ? null : aVoir(r); if (lv) return { dit: lv.dit, l: lv.l, lieux: true, visite: true, ville: r.ville };
       var tout = pool().filter(function (e) {
         if (e.isPlace) return !JUNK_PLACE_RE.test(String(e.title || ""));
         if (!e.date || (e.dateFin || e.dateEnd || e.date) < t || isClosed(e.title) || SKIP_RE.test(String(e.title || ""))) return false;
