@@ -12,7 +12,7 @@
   "use strict";
   if (window.__wzWhazupeurs && window.__wzWhazupeurs.pret) return;
   var PRE = "community-whazupeur-", RAYON = 30, OBJECTIF = { lieux: 15, evenements: 5 };
-  var PILOTE = "";   // nom exact de la commune pilote : le formulaire n'accepte alors qu'elle. Vide = toutes les communes.
+  var PILOTE = "Épernay";   // choisie par Eric le 27/12/2026, nom exact : le formulaire n'accepte alors qu'elle. Vide = toutes les communes.
   var GENRES = ["Marché", "Brocante", "Festival", "Musique", "Spectacles", "Expo", "Sport", "Famille", "Soirée", "Divers"];
   var ESSAI = /^whazup-essai\.|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var ROLES = [["habitant", "Habitant"], ["association", "Association"], ["mairie", "Mairie ou office"], ["organisateur", "Organisateur"]];
