@@ -2,7 +2,8 @@
 // photos-villes.json et photos-communes/<ville>.json : { n: nom, u: image, a: auteur, l: licence, p: page Commons }. Sans auteur, licence et page : pas de photo.
 const fs = require("fs"), path = require("path");
 // photos vues et refusées le 27/12/2026 (bâtiment récent peut-être protégé, drapeaux, façade méconnaissable) : la ville garde l'image Whazup tant que sa photo n'a pas changé
-const REFUS = /1986_EVRY_II|Cergy_Grand_Centre|Ch%C3%A2teauroux_-_Town_hall|Aix-en-Provence_with_the_flags|Sainte-maxime-eglise-001/;
+// (Évry, deuxième photo : en hauteur, recadrage pas encore vu)
+const REFUS = /1986_EVRY_II|EvryEgliseStPierreStPaul\.JPG|Cergy_Grand_Centre|Ch%C3%A2teauroux_-_Town_hall|Aix-en-Provence_with_the_flags|Sainte-maxime-eglise-001/;
 const lire = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return {}; } };
 
 function lecteur(dossier) {
