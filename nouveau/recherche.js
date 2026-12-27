@@ -25,7 +25,8 @@
   var ASSIS = /\b(repas|diners?|menu|gospel|theatre|quine|loto|jeux de societe|quiz|conference|cine\w*|projection)\b/;
   var TYPES = [
     [/\b(concerts?|musiques?)( de musique)? classiques?\b/, "Musique classique", function (e, t) { return e.category === "Musique classique" || /^(Musique|Spectacles|Festival)$/.test(e.category) && CLASSIQUE.test(t); }],
-    [/\b(thes? dansants?|apres[- ]midis? dansants?|bals?)\b/, "Bals et thés dansants", titre(/\bthes? dansants?\b|\bapres[- ]midis? dansants?\b|\bbals?\b/)],
+    [/\b(thes? dansants?|apres[- ]midis? dansants?|bals?)\b/, "Bals et thés dansants", function (e, t) { return !/^(Expo|Exposition)$/.test(e.category) && /\bthes? dansants?\b|\bapres[- ]midis? dansants?\b|\bbals?\b/.test(t); }],
+    [/\b(courses? (a pied|nature|pedestres?)|trails?|running|jogging|footing|marathons?|semi[- ]marathons?)\b/, "Courses à pied et trails", function (e, t) { return /\btrails?\b|\bcourses? (a pied|nature|pedestres?)\b/.test(t) && !/^(Expo|Exposition)$/.test(e.category) || e.category === "Sport" && /\b(corrida|foulees?|(semi[- ]?)?marathons?|\d+ ?km|cross|ekiden|running|courir|coureurs?)\b/.test(t); }],
     [/\b(randonn?ees?|randos?|balades?)\b/, "Balades et randonnées", titre(/\brandonn|\brandos?\b|\bbalades?\b|marche nordique/)],
     [/\b(concerts?|musique|musiques|live)\b/, "Concerts", function (e, t) { return /\bconcerts?\b/.test(t) || (e.category === "Musique" || e.category === "Musique classique") && !/^marche\b/.test(t); }],
     [/\b(stand ?-?up|humour|humoristes?|one ?-?(wo)?man ?-?show|comedy ?club|comiques?|rire|rigoler|se marrer)\b/, "Humour", drole],
@@ -64,7 +65,8 @@
   function abrite(e, t, h) { return /^(Expo|Exposition|Spectacles|Musique|Musique classique|Cinéma)$/.test(e.category) && !/plein air|exterieur|parade|deambul|balade|randonn|\bjardins?\b|\bparcs?\b|feu d.artifice|illuminations?|de rue\b/.test(h); }
   var CUMUL = ["Avec les enfants", "En amoureux", "Entre amis"];
   function enfants(e, t, h) { return e.category !== "Soirée" && (e.category === "Famille" || /\benfants?\b|en famille|familial|jeune public|tout.petit|\bbebes?\b/.test(t) || /jeune public|en famille|spectacle familial|pour (les )?(petits|enfants|toute la famille)|des (l'age de )?[1-9] ans|a partir de [1-9] ans/.test(h) && !/interdit aux|adultes? (seulement|uniquement)|deconseille/.test(h) && (e.time || "") < "20:30"); }
-  function drole(e, t, h) { return e.kind === "humour" || /stand.?up|\bhumour|humorist|one.?(wo)?.?man|comedy club|fous? rires?|hilarant|desopilant/.test(h) || /\bcomedie\b(?! musicale)/.test(t); }
+  function drole(e, t, h) { return !/^(Expo|Exposition)$/.test(e.category) && drole0(e, t, h); }
+  function drole0(e, t, h) { return e.kind === "humour" || /stand.?up|\bhumour|humorist|one.?(wo)?.?man|comedy club|fous? rires?|hilarant|desopilant/.test(h) || /\bcomedie\b(?! musicale)/.test(t); }
   function amoureux(e, t, h) {
     if (/^(Famille|Sport|Marché|Brocante|Soirée)$/.test(e.category) || enfants(e, t, h) || /stand.?up|\bhumour|humorist|one.?(wo)?.?man|comedy club/.test(h) || /\bvisites?\b|celibat|divorce|rupture|\brater\b|connasse|emmerd|\b(ateliers?|stages?|cours|conferences?|reunions?)\b/.test(t)) return false;
     if (/\bcomedies?\b(?! musicale)|sketch|galeres|humour/.test(h.replace(/billetterie : .*/, "")) || /boui.?boui|comedy|cafe.?theatre|espace gerson|\bcomplexe du rire/.test(fold(e.place))) return false;   // café-théâtre : plutôt « Rire »
