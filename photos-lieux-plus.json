@@ -576,6 +576,15 @@
     "c": "Velvet, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Tourcoing_le_grand_mix.jpg",
     "m": "grand mix"
+   },
+   {
+    "lat": 50.64599,
+    "lng": 3.05875,
+    "r": 60,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Lille_maison_de_gaulle_rue_princesse.jpg/960px-Lille_maison_de_gaulle_rue_princesse.jpg",
+    "c": "Velvet, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Lille_maison_de_gaulle_rue_princesse.jpg",
+    "m": "9 rue princesse"
    }
   ],
   "marseille": [
@@ -1183,6 +1192,33 @@
     "c": "ignis, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Vincennes_Paris_FRA_002.jpg",
     "m": "chateau vincennes"
+   },
+   {
+    "lat": 48.84836,
+    "lng": 2.3472,
+    "r": 60,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Saint-Ephrem.jpg/960px-Saint-Ephrem.jpg",
+    "c": "Tangopaso, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Saint-Ephrem.jpg",
+    "m": "eglise saint ephrem"
+   },
+   {
+    "lat": 48.88088,
+    "lng": 2.32862,
+    "r": 60,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Th%C3%A9%C3%A2tre_de_l%27%C5%92uvre%2C_Paris.jpg/960px-Th%C3%A9%C3%A2tre_de_l%27%C5%92uvre%2C_Paris.jpg",
+    "c": "Borgil, CC BY 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_de_l'%C5%92uvre,_Paris.jpg",
+    "m": "theatre oeuvre"
+   },
+   {
+    "lat": 48.85557,
+    "lng": 2.33373,
+    "r": 120,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbey_of_Saint-Germain-des-Pr%C3%A9s%2C_Paris_May_2014.jpg/960px-Abbey_of_Saint-Germain-des-Pr%C3%A9s%2C_Paris_May_2014.jpg",
+    "c": "David McSpadden from Daly City, United States, CC BY 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Abbey_of_Saint-Germain-des-Pr%C3%A9s,_Paris_May_2014.jpg",
+    "m": "eglise saint germain pres"
    }
   ],
   "sete": [
@@ -1915,6 +1951,24 @@
     "c": "OldLion, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Virage_du_raccordement.jpg",
     "m": "circuit bugatti"
+   },
+   {
+    "lat": 48.00835,
+    "lng": 0.19686,
+    "r": 60,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Maison_Pilier_Rouge_-_Le_Mans_%28FR72%29_-_2026-07-31_-_1.jpg/960px-Maison_Pilier_Rouge_-_Le_Mans_%28FR72%29_-_2026-07-31_-_1.jpg",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Maison_Pilier_Rouge_-_Le_Mans_(FR72)_-_2026-07-31_-_1.jpg",
+    "m": "pilier rouge"
+   },
+   {
+    "lat": 47.957,
+    "lng": 0.20885,
+    "r": 120,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Le_Mans_-_Musee_24h_-_Citroen_SM_1.jpg/960px-Le_Mans_-_Musee_24h_-_Citroen_SM_1.jpg",
+    "c": "Selbymay, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Le_Mans_-_Musee_24h_-_Citroen_SM_1.jpg",
+    "m": "luigi chinetti m24"
    }
   ],
   "mulhouse": [
@@ -2928,6 +2982,24 @@
     "c": "Anne-LaureM, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Op%C3%A9ra_national_de_Bordeaux.jpg",
     "m": "opera national bordeaux"
+   },
+   {
+    "lat": 44.84536,
+    "lng": -0.57596,
+    "r": 120,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Esplanade_des_Quinconces.jpg/960px-Esplanade_des_Quinconces.jpg",
+    "c": "Nguyenhuuthanh, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Esplanade_des_Quinconces.jpg",
+    "m": "place quinconces"
+   },
+   {
+    "lat": 44.83051,
+    "lng": -0.55935,
+    "r": 60,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Bordeaux_-_Rue_Peyronnet_-_Th%C3%A9%C3%A2tre_des_Beaux-Arts.jpg/960px-Bordeaux_-_Rue_Peyronnet_-_Th%C3%A9%C3%A2tre_des_Beaux-Arts.jpg",
+    "c": "Romainbehar, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Bordeaux_-_Rue_Peyronnet_-_Th%C3%A9%C3%A2tre_des_Beaux-Arts.jpg",
+    "m": "theatre beaux arts"
    }
   ],
   "lyon": [
@@ -3309,7 +3381,7 @@
     "lng": 6.81116,
     "r": 137,
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Stade_Sochaux_Bonale_2.jpg/960px-Stade_Sochaux_Bonale_2.jpg",
-    "c": "Arnaud 25 (based on copyright claim, Public domain · Wikimedia Commons",
+    "c": "Arnaud 25, Public domain · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Stade_Sochaux_Bonale_2.jpg",
     "m": "stade auguste bonal"
    },
@@ -3892,6 +3964,15 @@
     "c": "Antimuonium, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_arch%C3%A9ologique_d'Izernore,_Izernore,_2024.jpg",
     "m": "musee archeologique izernore"
+   },
+   {
+    "lat": 46.15249,
+    "lng": 5.60825,
+    "r": 60,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Mus%C3%A9e_de_la_r%C3%A9sistance_et_de_la_d%C3%A9portation_de_l%27Ain%2C_Nantua%2C_2024.jpg/960px-Mus%C3%A9e_de_la_r%C3%A9sistance_et_de_la_d%C3%A9portation_de_l%27Ain%2C_Nantua%2C_2024.jpg",
+    "c": "Antimuonium, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_de_la_r%C3%A9sistance_et_de_la_d%C3%A9portation_de_l'Ain,_Nantua,_2024.jpg",
+    "m": "musee resistance deportation ain"
    }
   ],
   "dijon": [
@@ -3930,6 +4011,15 @@
     "c": "Twibo2, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_des_feuillants.jpg",
     "m": "theatre feuillants"
+   },
+   {
+    "lat": 47.3221,
+    "lng": 5.0405,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/L%27office_de_tourisme_%C3%A0_Dijon%2C_rue_des_Forges.jpg/960px-L%27office_de_tourisme_%C3%A0_Dijon%2C_rue_des_Forges.jpg",
+    "c": "Benoît Prieur, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:L'office_de_tourisme_%C3%A0_Dijon,_rue_des_Forges.jpg",
+    "m": "11 rue forges"
    }
   ],
   "laval": [
@@ -4012,6 +4102,15 @@
     "c": "Petit Angevin, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_tatin.jpg",
     "m": "musee robert tatin"
+   },
+   {
+    "lat": 48.25456,
+    "lng": -0.49763,
+    "r": 60,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Musee_de_Jublains_151715mod.jpg/960px-Musee_de_Jublains_151715mod.jpg",
+    "c": "JYB Devot, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Musee_de_Jublains_151715mod.jpg",
+    "m": "musee archeologique jublains"
    }
   ],
   "macon": [
@@ -4402,6 +4501,15 @@
     "c": "Fraizzz, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Boulognesurmer_theatremonsigny.jpg",
     "m": "theatre monsigny"
+   },
+   {
+    "lat": 50.72565,
+    "lng": 1.6168,
+    "r": 120,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Bernet_-_View_East_on_Le_Ch%C3%A2teau_Comtal.jpg/960px-Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Bernet_-_View_East_on_Le_Ch%C3%A2teau_Comtal.jpg",
+    "c": "Txllxt TxllxT, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Bernet_-_View_East_on_Le_Ch%C3%A2teau_Comtal.jpg",
+    "m": "rue bernet"
    }
   ],
   "colmar": [
@@ -4708,6 +4816,15 @@
     "c": "Sotos, CC BY 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Grand_H%C3%B4tel_Gallia_%26_Londres_de_Lourdes_(Hautes-Pyr%C3%A9n%C3%A9es)_03.jpg",
     "m": "grand hotel gallia londres"
+   },
+   {
+    "lat": 43.00735,
+    "lng": -0.09493,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Argel%C3%A8s-Gazost_Voie_Verte_Gare_02.jpg/960px-Argel%C3%A8s-Gazost_Voie_Verte_Gare_02.jpg",
+    "c": "Basotxerri, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Argel%C3%A8s-Gazost_Voie_Verte_Gare_02.jpg",
+    "m": "espace gare"
    }
   ],
   "alencon": [
@@ -5814,6 +5931,15 @@
     "c": "Paul Hermans, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Huis_Nostradamus_Salon-de-Provence_23-05-2018_11-32-33.jpg",
     "m": "maison nostradamus"
+   },
+   {
+    "lat": 43.40515,
+    "lng": 5.05589,
+    "r": 120,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Martigues-Quai_Brescon.jpg/960px-Martigues-Quai_Brescon.jpg",
+    "c": "CTHOE, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Martigues-Quai_Brescon.jpg",
+    "m": "quai brescon"
    }
   ],
   "orleans": [
@@ -5928,6 +6054,15 @@
     "c": "William Scot, CC BY-SA 2.5 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Tour_de_la_Cha%C3%AEne_0003.jpg",
     "m": "tour chaine"
+   },
+   {
+    "lat": 46.16492,
+    "lng": -1.15135,
+    "r": 60,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/La_Rochelle_Mus%C3%A9e_histoire_naturelle_001.jpg/960px-La_Rochelle_Mus%C3%A9e_histoire_naturelle_001.jpg",
+    "c": "Tux-Man, Public domain · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:La_Rochelle_Mus%C3%A9e_histoire_naturelle_001.jpg",
+    "m": "museum histoire naturelle"
    }
   ],
   "vesoul": [
@@ -6124,7 +6259,7 @@
     "lng": -3.3638,
     "r": 222,
     "u": "https://upload.wikimedia.org/wikipedia/commons/3/31/La_citadelle_de_Port-Louis.jpg",
-    "c": "Jackmame (based on copyright claims, CC BY-SA 3.0 · Wikimedia Commons",
+    "c": "Jackmame, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:La_citadelle_de_Port-Louis.jpg",
     "m": "citadelle port louis"
    }
@@ -6538,6 +6673,17 @@
     "c": "Guillaume La Sala, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Orci%C3%A8res_Merlette_1850_-_271213_-_Guillaume_La_Sala_(cropped).jpg",
     "m": "orcieres merlette"
+   }
+  ],
+  "lons": [
+   {
+    "lat": 46.67393,
+    "lng": 5.5522,
+    "r": 80,
+    "u": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Tour_de_l%27horloge_%C3%A0_Lons-le-Saunier.jpg",
+    "c": "Christophe Gesché from Soignies, Belgium, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Tour_de_l'horloge_%C3%A0_Lons-le-Saunier.jpg",
+    "m": "place liberte"
    }
   ]
  }
