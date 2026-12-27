@@ -7,7 +7,7 @@ const morceau = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); ass
 const code = [
   morceau("  function today() {", "  function esc(s) {"), morceau("  function walkMin(km)", "\n"), morceau("  function normT(s)", "\n"),
   morceau("  var SEANCE_DEBUT_RE", "  function timing(ev) {"), morceau("  var JOB_RE", "  // ---- mémoire"),
-  morceau("  function vraiePhoto(ev)", "\n"), morceau("  function prochaine(ev, w)", "  function envList(")
+  morceau("  function vraiePhoto(ev)", "\n"), morceau("  function photoDuLieu(ev)", "\n"), morceau("  function prochaine(ev, w)", "  function envList(")
 ].join("\n");
 // samedi 26 décembre 2026, 12 h 15
 const JOUR = "2026-12-26", jour = (n) => new Date(Date.parse(JOUR + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
@@ -15,7 +15,7 @@ function a(heure) {
   const [h, m] = heure.split(":").map(Number);
   class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 26, h, m); } }
   const ctx = vm.createContext({ window: { __wzIsoDay: jour }, Date: D });
-  vm.runInContext(code + "\nthis.t = { etat, maintenant, ouverte, surpriseOk, vraiePhoto, prochaine, faisable: function (ev) { return surpriseOk(ev) && !!maintenant(ev, mins(ev.time), nowMin()); } };", ctx);
+  vm.runInContext(code + "\nthis.t = { etat, maintenant, ouverte, surpriseOk, vraiePhoto, photoDuLieu, prochaine, faisable: function (ev) { return surpriseOk(ev) && !!maintenant(ev, mins(ev.time), nowMin()); } };", ctx);
   return ctx.t;
 }
 const ev = (o) => Object.assign({ title: "Concert", category: "Musique", date: JOUR, time: "13:15", distance: 0.5 }, o);
@@ -54,6 +54,16 @@ test("sortie annoncée sans heure : montrée « heure à vérifier », jamais da
   for (const t of ["", null, "00:00"]) assert.ok(ok({ time: t }));
   for (const o of [{ time: "20:30" }, { date: jour(2) }, { distance: 26 }, { category: "Marché" }, { isPlace: true }, { title: "ANNULÉ - Concert" }, { title: "Atelier couture" }]) assert.ok(!ok(o), JSON.stringify(o));
 });
+test("sortie du jour sans heure : à partir de 18 h, seulement un genre du soir", () => {
+  const vue = (h, o) => {
+    class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 26, h, 0); } }
+    const c = vm.createContext({ window: { __wzIsoDay: jour }, Date: D });
+    vm.runInContext(code + "\n" + morceau("  var A_VERIFIER_RE", "\n") + "\n" + morceau("  function sansHeureOk(", "  function heureAVerifier()") + "\nthis.f = sansHeureOk;", c);
+    return c.f(ev(Object.assign({ title: "Les Stentors enchantent Noël", category: "Musique", date: JOUR, time: "" }, o)), JOUR, jour(1));
+  };
+  assert.ok(vue(20, {}) && vue(14, { category: "Famille" }) && vue(20, { category: "Famille", date: jour(1) }) && vue(20, { category: "Expo", title: "Exposition", dateFin: jour(8) }));
+  for (const o of [{ category: "Famille" }, { category: "Spectacles", title: "Ciné-goûter jeune public" }, { title: "Visite et concert" }]) assert.ok(!vue(20, o), JSON.stringify(o));
+});
 test("petite commune : au-delà de 25 km, le plus proche est montré, jamais au-delà de 60 km ni une sortie qu'on raterait", () => {
   const L = [["a", 30, {}], ["b", 28, { time: "" }], ["c", 70, {}], ["d", 27, { category: "Marché" }], ["e", 35, { date: JOUR, time: "12:30" }], ["f", 31, {}], ["g", 40, { category: "Famille" }], ["h", 32, { isPlace: true, category: "À voir", date: null }]]
     .map(([id, km, o]) => ev(Object.assign({ id, title: "Sortie " + id, date: jour(3), time: "20:00", lat: 45, lng: km }, o)));
@@ -67,6 +77,11 @@ test("sortie de nuit qui ferme après minuit : ouverte et proposée", () => asse
 test("photo d'illustration : reconnue, le dessin Whazup la remplace", () => {
   assert.ok(midi.vraiePhoto({ photo: "https://x.fr/a.jpg" }));
   for (const o of [{ photo: "" }, { photo: "https://x.fr/a.jpg", photoGeneric: true }, { photo: "https://x.fr/a.jpg", photoVenue: true }, { photo: "https://images.pexels.com/a.jpg" }, { photo: "https://x.fr/a.jpg", photoCredit: "Shutterstock" }]) assert.ok(!midi.vraiePhoto(o));
+});
+test("photo du lieu : montrée seulement quand sa mention l'accompagne, jamais prise pour une photo de la sortie", () => {
+  const p = { photo: "https://x.fr/a.jpg", photoVenue: true, photoCredit: "Photo du lieu : Ana, CC BY-SA · Wikimedia Commons" };
+  assert.ok(midi.photoDuLieu(p) && !midi.vraiePhoto(p));
+  for (const o of [{ photoVenue: false }, { photoCredit: "" }, { photoGeneric: true }, { photo: "" }]) assert.ok(!midi.photoDuLieu(Object.assign({}, p, o)));
 });
 test("exposition en cours : reproposée demain seulement si ses jours d'ouverture sont connus", () => {
   const e = expo({ dateFin: jour(8), jours: [0, 6] });

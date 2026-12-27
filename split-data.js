@@ -497,6 +497,7 @@ for (const { kind, file } of SOURCES) {
       if (c && c.u && !ev.photo && nameMatches(ev.title, c.w)) { ev.photo = c.u; ev.photoCredit = "Wikimedia Commons"; n++; }
     }
     console.log("photos ajoutées aux lieux :", n);
+    { const b = require("./credits-wikimedia.js").completer(items); console.log("lieux : auteur et licence écrits :", b.credites, "| photos sans droit vérifié retirées :", b.retirees); }
     // lieux toujours sans photo : photo d'illustration de leur type (théâtre, musée…), si type-photos.json existe
     let typePhotos = null;
     try { typePhotos = JSON.parse(fs.readFileSync("type-photos.json", "utf8")); } catch (e) {}
@@ -560,6 +561,9 @@ for (const { kind, file } of SOURCES) {
       }
       console.log("événements : photo du lieu ajoutée :", v);
     } catch (e) { console.log("photos des lieux (événements) :", e.message); }
+    // photos des robots relues et refusées (autre lieu, tableau, autre artiste…)
+    let refusees = { salles: {}, artistes: {} };
+    try { refusees = Object.assign(refusees, JSON.parse(fs.readFileSync("photos-refusees-salles.json", "utf8"))); } catch (e) { console.log("photos-refusees-salles.json :", e.message); }
     // photo réelle du lieu trouvée sur Wikipédia (venue-photos.json, robot « Photos des salles »)
     try {
       const { venueKey } = require("./venue-photos.js");
@@ -568,7 +572,7 @@ for (const { kind, file } of SOURCES) {
       for (const ev of items) {
         if (ev.photo && !ev.photoGeneric) continue;
         if (!["Spectacles", "Musique", "Soirée", "Sport", "Famille", "Expo", "Festival"].includes(ev.category)) continue;
-        const r = vp[venueKey(ev.place, ev.city)];
+        const k = venueKey(ev.place, ev.city), r = refusees.salles[k] ? null : vp[k];
         if (r && r.u) { ev.photo = r.u; ev.photoCredit = r.c; ev.photoVenue = true; delete ev.photoGeneric; w++; }
       }
       console.log("événements : photo du lieu (Wikipédia) :", w);
@@ -581,12 +585,14 @@ for (const { kind, file } of SOURCES) {
       for (const ev of items) {
         if (ev.category !== "Musique" && ev.category !== "Soirée") continue;
         if (ev.photo && !ev.photoGeneric && !ev.photoVenue) continue; // vraie affiche : on la garde
-        const k = artistKey(ev.title); if (!k) continue;
+        const k = artistKey(ev.title); if (!k || refusees.artistes[k]) continue;
         const r = ap[k];
         if (r && r.u) { ev.photo = r.u; ev.photoCredit = r.c; ev.photoArtist = true; delete ev.photoGeneric; delete ev.photoVenue; a++; }
       }
       console.log("événements : photo de l'artiste (Wikipédia) :", a);
     } catch (e) { /* pas encore d'artist-photos.json */ }
+    // auteur et licence des photos de Wikipédia ; sans droit vérifié, la photo n'est plus montrée
+    { const b = require("./credits-wikimedia.js").completer(items); console.log("événements : auteur et licence écrits :", b.credites, "| photos sans droit vérifié retirées :", b.retirees); }
     // photo officielle DATAtourisme (robot « Photos DATAtourisme », API officielle, Licence Ouverte) : on crédite l'auteur et la source
     try {
       const dp = JSON.parse(fs.readFileSync("dt-photos.json", "utf8"));

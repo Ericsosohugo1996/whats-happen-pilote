@@ -43,6 +43,9 @@ baseVisibleEvents = function () {
     const l = tient(new RegExp(" " + w + "(s|x|e|es)? "));
     events = l.length ? l : tient(new RegExp(" " + w));
   });
+  // un mot qui existe tel quel n'est pas une faute de frappe : « trail » ne cherche pas « trait » ; et la première lettre est presque toujours juste : « foire » n'est pas « Loire »
+  const exacts = {};
+  qw.forEach(function (w) { const re = new RegExp("(^|[^a-z0-9])" + w); exacts[w] = events.some(function (ev) { return re.test(fold(ev.title) + " " + fold(ev.place)); }); });
   return events.filter(function (ev) {
     const hay = fold(ev.title) + " " + fold(ev.category) + " " + fold(ev.description) + " " + fold(ev.place);
     if (hay.includes(q) || hay.includes(entier)) return true;
@@ -50,8 +53,8 @@ baseVisibleEvents = function () {
     const words = ev.__sw || (ev.__sw = (fold(ev.title) + " " + fold(ev.place)).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }));
     return qw.every(function (w) {
       if (hay.includes(w)) return true;
-      if (w.length < 4) return false;
-      return words.some(function (x) { return close(w, x); });
+      if (w.length < 4 || exacts[w]) return false;
+      return words.some(function (x) { return x[0] === w[0] && close(w, x); });
     });
   });
 };
