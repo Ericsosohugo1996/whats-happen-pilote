@@ -52,6 +52,22 @@ test("sorties différentes gardées", () => {
   non({ title: "Adela" }, { title: "Package VIP Adela" }); non({ title: "Exposition Signatures" }, { title: "Vernissage exposition Signatures" });
   non({ title: "One More Time @ O'Sullivans Bastille", place: "O'Sullivans Bastille" }, { title: "One More Time @ O'Sullivans Rebel Bar", place: "O'Sullivans Rebel Bar" });
 });
+test("deux robots, même minute, même porte : sous-titre, nom rare, salle « de l'Atelier », minuit de Ticketmaster", () => {
+  const oui = (a, b) => assert.strictEqual(memeSortie(S(a), S(b)), true, a.title + " / " + b.title), non = (a, b) => assert.strictEqual(memeSortie(S(a), S(b)), false, a.title + " / " + b.title);
+  const T = "ticketmaster", atelier = "Théâtre de l'Atelier, 1 Place Charles Dullin, Paris";
+  oui({ title: "500 Voix pour Johnny", source: T }, { title: "500 Voix Pour Johnny - 10 Ans Après - Paris & Tournée" });
+  oui({ title: "Sellig", source: T }, { title: 'SELLIG "Episode 7"' });
+  oui({ title: "Spectacle - Synchronicite", source: "datatourisme" }, { title: "Mathieu Chesneau dans Synchronicité" });
+  oui({ title: "Va Aimer ! - Eva Rami", source: T, place: atelier }, { title: "Va Aimer ! - De et Avec Eva Rami - Théâtre de l'Atelier, Paris", place: atelier });
+  oui({ title: "Laurent Voulzy", source: T, time: "00:00" }, { title: "Laurent Voulzy en Concert - Tournée", time: "20:30" });
+  const g = retirerDoublons([S({ title: "Laurent Voulzy", source: T, time: "00:00", price: "45 €", photo: "https://x.fr/a.jpg" }), S({ title: "Laurent Voulzy en Concert - Tournée", time: "20:30" })], { rememberOldId() {} }).items;
+  assert.strictEqual(g.length, 1); assert.strictEqual(g[0].time, "20:30");
+  // un seul robot, une autre heure, un autre numéro, un vrai atelier, minuit chez Shotgun : on garde tout
+  non({ title: "Sellig" }, { title: 'SELLIG "Episode 7"' }); non({ title: "Sellig", source: T, time: "18:00" }, { title: 'SELLIG "Episode 7"' });
+  non({ title: "Sellig - Episode 6", source: T }, { title: 'Sellig "Episode 7"' });
+  non({ title: "Va Aimer ! - Eva Rami", source: T }, { title: "Atelier Va Aimer ! - Eva Rami" });
+  non({ title: "Laurent Voulzy", source: "shotgun", time: "00:00" }, { title: "Laurent Voulzy en Concert", time: "20:30" });
+});
 test("deux robots : heure absente, chiffre ou mot en plus", () => {
   const oui = (a, b) => assert.strictEqual(memeSortie(S(a), S(b)), true, a.title + " / " + b.title), non = (a, b) => assert.strictEqual(memeSortie(S(a), S(b)), false, a.title + " / " + b.title);
   const T = "ticketmaster", stade = "Matmut Stadium de Gerland, 350 Av Jean Jaurès, Lyon", cirque = "Cirque d'Hiver Bouglione, 110 rue Amelot, Paris";
