@@ -267,7 +267,6 @@ body.nv:not(#_#_#_#_#_) .nv-des > .nv-bon{width:96px!important;height:103px!impo
 .nv-mqr::-webkit-scrollbar,.nv-seg::-webkit-scrollbar{display:none}
 body.nv:not(#_#_#_#_#_) .nv-min{flex:0 0 232px!important;width:232px!important;height:290px!important;border-radius:22px!important;scroll-snap-align:start}
 body.nv:not(#_#_#_#_#_) .nv-min[hidden]{display:none!important}
-body.nv:not(#_#_#_#_#_) .event-card.nv-deja{animation:none!important}
 body.nv:not(#_#_#_#_#_) .nv-min .info{padding:0 14px 13px!important}
 body.nv:not(#_#_#_#_#_) .nv-min .nv-top{right:12px}
 body.nv:not(#_#_#_#_#_) .nv-min .title{font-size:18px!important;letter-spacing:-.02em!important}
@@ -276,6 +275,7 @@ body.nv:not(#_#_#_#_#_) .nv-min .cat{font-size:12px!important}
 body.nv:not(#_#_#_#_#_) .nv-min.nv-full .thumb > img{height:58%!important}
 body.nv:not(#_#_#_#_#_) .nv-min.nv-full .thumb::after{background:linear-gradient(180deg,rgba(11,13,36,0) 42%,rgba(11,13,36,.95) 60%,#0B0D24 100%)}
 body.nv:not(#_#_#_#_#_) .nv-min.nv-full .title{font-size:16px!important}
+body.nv:not(#_#_#_#_#_) .event-card.nv-deja{animation:none!important}
 body.nv:not(#_#_#_#_#_) .nv-sk{background:var(--bg2)!important;box-shadow:none!important;cursor:default}
 @media (min-width:701px){#nv-mq{margin-top:40px}body.nv:not(#_#_#_#_#_) .event-card.nv-aff{height:370px!important}}
 @media (max-width:700px){
