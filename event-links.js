@@ -46,11 +46,6 @@
       sc4.id = "wz-geo-fallback-js"; sc4.src = "geo-fallback.js";
       document.head.appendChild(sc4);
     }
-    if (!document.getElementById("wz-deeplink-js")) {
-      var sc5 = document.createElement("script");
-      sc5.id = "wz-deeplink-js"; sc5.src = "deeplink.js";
-      document.head.appendChild(sc5);
-    }
     // nouvelle page d'accueil « nuit festive » : fichiers séparés (les supprimer sur GitHub = retour à l'ancien look)
     if (!document.getElementById("wz-home-v2-js")) {
       var sc6 = document.createElement("script");
