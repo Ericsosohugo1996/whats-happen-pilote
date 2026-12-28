@@ -14,7 +14,7 @@ const re = (k) => { assert.ok(CUISINE[k], k); return [new RegExp("\\b(" + CUISIN
   assert.deepStrictEqual(urls, ["data/adresses/lyon.json"], "une seule lecture"); assert.ok(appels);
   const h = W.chercher(re("italien"), [], pret);
   assert.deepStrictEqual(noms(h), ["Da &lt;b&gt;Vinci", "Loin &amp; Co"], "les plus proches d'abord, sans simple pizzeria, 10 km au plus");
-  for (const t of ["Adresses à découvrir autour de vous", "ne sont pas vérifiés par Whazup", "Vérifie les horaires avant de te déplacer.", "Horaires non renseignés.", "https://www.openstreetmap.org/copyright", "ODbL", "le centre de Lyon", "Adresse fermée", "Doublon", "https://exemple.fr"]) assert.ok(h.includes(t), t);
+  for (const t of ["Adresses à découvrir autour de toi", "ne sont pas vérifiés par Whazup", "Vérifie les horaires avant de te déplacer.", "Horaires non renseignés.", "https://www.openstreetmap.org/copyright", "ODbL", "le centre de Lyon", "Adresse fermée", "Doublon", "https://exemple.fr"]) assert.ok(h.includes(t), t);
   assert.ok(!/recommand|meilleur|étoile|note |avis/i.test(h.replace(/href="[^"]*"/g, "")), "aucune qualité inventée"); assert.ok(!/<img/.test(h), "aucune photo");
   assert.deepStrictEqual(noms(W.chercher(re("italien"), [], pret, 2)), ["Da &lt;b&gt;Vinci"], "à moins de 2 km"); assert.deepStrictEqual(noms(W.chercher(re("italien"), [{ ev: { title: "LOIN & co" } }], pret)), ["Da &lt;b&gt;Vinci"], "déjà dans nos résultats");
   assert.deepStrictEqual(noms(W.chercher(re("sushi"), [], pret)), ["Koto"]); assert.strictEqual(W.chercher(re("coreen"), [], pret), null, "rien : pas de bloc");

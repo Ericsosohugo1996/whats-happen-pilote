@@ -1,4 +1,4 @@
-// adresses-osm.js — « Adresses à découvrir autour de vous » : les restaurants indépendants repérés dans OpenStreetMap, pour 40 grandes villes (déc. 2026).
+// adresses-osm.js — « Adresses à découvrir autour de toi » : les restaurants indépendants repérés dans OpenStreetMap, pour 40 grandes villes (déc. 2026).
 // Lancé une fois par mois par .github/workflows/adresses-osm.yml. À la main : node adresses-osm.js [copie-deja-telechargee.jsonl]
 // Écrit data/adresses/<ville>.json (lu par adresses-locales.js, seulement quand quelqu'un cherche une cuisine) et data/adresses/_bilan.json.
 // Source : la copie mensuelle d'OpenStreetMap publiée par Opendatasoft, faite pour être téléchargée en entier (un seul téléchargement pour toute la France,
