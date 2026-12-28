@@ -353,6 +353,9 @@
   function tag(el, text) {
     var host = el.tagName === "IMG" ? el.parentElement : el;
     if (!host) return;
+    if (isDessin(srcOf(el)) && host.id === "detail-hero" && document.getElementById("wz-ev-credit")) {   // le crédit de la fiche dit déjà « Illustration Whazup » : une seule mention
+      var double = host.querySelector(":scope > .wz-amb-tag"); if (double) double.remove(); return;
+    }
     var old = host.querySelector(":scope > .wz-amb-tag");
     if (old) { if (old.textContent === text) return; old.remove(); }
     if ((text === MENTION || text.indexOf("Photo : ") === 0) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit

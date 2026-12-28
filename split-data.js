@@ -493,6 +493,7 @@ for (const { kind, file } of SOURCES) {
   // photos des lieux (trouvées par enrich-photos.js) : on les ajoute aux lieux qui n'en ont pas
   if (kind === "places") {
     { const avant = items.length; items = require("./fiabilite.js").lieuxGroupes(items, (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()); console.log("lieux réservés aux groupes retirés :", avant - items.length); }
+    { const avant = items.length; items = require("./fiabilite.js").sansHebergements(items, (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()); console.log("hébergements et salles à louer retirés des lieux :", avant - items.length); }
     let cache = {};
     try { cache = JSON.parse(fs.readFileSync("photos-cache.json", "utf8")); } catch (e) {}
     let n = 0;
