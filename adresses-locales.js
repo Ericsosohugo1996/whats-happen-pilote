@@ -1,4 +1,4 @@
-// adresses-locales.js — « Adresses à découvrir autour de vous » : sous les résultats de la recherche, des restaurants repérés dans OpenStreetMap (déc. 2026).
+// adresses-locales.js — « Adresses à découvrir autour de toi » : sous les résultats de la recherche, des restaurants repérés dans OpenStreetMap (déc. 2026).
 // Chargé par idea.js seulement quand quelqu'un cherche une cuisine (« restaurant italien ») ; la ville est alors lue dans data/adresses/<ville>.json, une seule fois.
 // Les plus proches d'abord, 10 km au plus. Ni note, ni avis, ni classement, ni photo : on ne connaît que la fiche. Ces adresses n'entrent ni dans l'accueil ni dans « Surprends-moi ».
 // « Signaler une erreur » ouvre un e-mail prêt à envoyer ; rien n'est corrigé tout seul : voir adresses-corrections.json et adresses-osm.js.
@@ -57,7 +57,7 @@
     }).sort(function (a, b) { return a.km - b.km; });
     if (!l.length) return null;
     css(); var cle = v + W.join(), n = montre[cle] || PAS;
-    return '<section class="wz-ad" data-cle="' + esc(cle) + '"><h3>Adresses à découvrir autour de vous</h3><p>Une sélection d’établissements repérés grâce aux données OpenStreetMap. Les informations et les horaires ne sont pas vérifiés par Whazup. Pensez à les confirmer avant de vous déplacer.</p>' +
+    return '<section class="wz-ad" data-cle="' + esc(cle) + '"><h3>Adresses à découvrir autour de toi</h3><p>Une sélection d’établissements repérés grâce aux données OpenStreetMap. Les informations et les horaires ne sont pas vérifiés par Whazup. Pense à les confirmer avant de te déplacer.</p>' +
       l.map(function (x, i) { fiches[x.id] = x; return i < n ? carte(x) : carte(x).replace("<details", "<details hidden"); }).join("") +
       (l.length > n ? '<button type="button" class="wz-ad-p">Voir plus d’adresses</button>' : "") +
       '<p class="wz-ad-c">Distances à vol d’oiseau depuis ' + (ici ? "ta position" : "le centre de " + esc(c.name)) + '. Données : © les contributeurs d’<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (licence ODbL). « Vers » : numéro le plus proche, d’après la Base Adresse Nationale.</p></section>';
