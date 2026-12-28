@@ -479,13 +479,25 @@
   }
   // défilement rapide : les photos de la liste partent environ trois écrans avant d'arriver sous les yeux (le téléphone, seul, les demande trop tard).
   // Seulement après le premier défilement : dès l'ouverture, elles retardaient la première photo de Paris de 0,5 s
-  var avance = null;
-  try { if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) avance = new IntersectionObserver(function (l) {
-    l.forEach(function (x) { if (x.isIntersecting) { avance.unobserve(x.target); x.target.loading = "eager"; } });
-  }, { rootMargin: "0px 0px 2400px 0px" }); } catch (e) {}
-  var defile = false;
-  function anticiper(img) { if (img.loading === "lazy") avance.observe(img); }
-  if (avance) window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list img").forEach(anticiper); }, { once: true, passive: true });
+  // La carte aussi est dessinée d'avance, au-dessus comme au-dessous : perf-boost.js la laisse vide tant qu'elle est loin (content-visibility),
+  // et l'iPhone montrait des cartes sans titre ni heure en remontant très vite (vidéo d'Eric, 28/12)
+  var avance = null, econome = !!(navigator.connection && navigator.connection.saveData), defile = false;
+  // deux cartes par image affichée, la plus proche d'abord : toutes d'un coup, le premier défilement marquait un à-coup
+  var file = [], enCours = false;
+  function dessiner() {
+    var m = window.innerHeight / 2;
+    if (file.length > 2) file = file.filter(function (c) { return c.isConnected; }).map(function (c) { return { c: c, d: Math.abs(c.getBoundingClientRect().top - m) }; }).sort(function (a, b) { return a.d - b.d; }).map(function (x) { return x.c; });
+    file.splice(0, 2).forEach(function (c) {
+      c.style.contentVisibility = "visible";
+      if (!econome) c.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; });
+    });
+    enCours = file.length > 0; if (enCours) requestAnimationFrame(dessiner);
+  }
+  try { if (window.IntersectionObserver) avance = new IntersectionObserver(function (l) {
+    l.forEach(function (x) { if (x.isIntersecting) { avance.unobserve(x.target); file.push(x.target); } });
+    if (file.length && !enCours) { enCours = true; requestAnimationFrame(dessiner); }
+  }, { rootMargin: "2400px 0px" }); } catch (e) {}
+  if (avance) window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list .event-card").forEach(function (c) { avance.observe(c); }); }, { once: true, passive: true });
   function prep(img) {
     try {
       if (!img || img.tagName !== "IMG" || img._wz || img.hasAttribute("data-prive")) return;   // data-prive : photo personnelle (carnet), jamais envoyée au service d'images
@@ -497,7 +509,7 @@
       if (!(img.complete && img.naturalWidth)) img.classList.add("wz-ld");
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
-      if (defile && img.closest("#event-list")) anticiper(img);
+      var carte = defile && avance && img.closest("#event-list .event-card"); if (carte && !carte.style.contentVisibility) avance.observe(carte);
     } catch (e) {}
   }
   function scan(node) {

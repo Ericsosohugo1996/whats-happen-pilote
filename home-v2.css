@@ -628,6 +628,7 @@ html body.wz-v2.wz-nocity #wz-carnet-promo, html body.wz-v2.wz-nocity #wz-tip, h
 #wz-carnet-promo .wz-cp-row { display: flex; gap: 10px; overflow-x: auto; margin: 10px -16px 8px; padding: 0 16px; scrollbar-width: none; }
 #wz-carnet-promo .wz-cp-row::-webkit-scrollbar { display: none; }
 #wz-carnet-promo .wz-cp-ph, #wz-carnet-promo .wz-cp-addtile { flex: none; width: 112px; height: 140px; border-radius: 18px; border: 0; background-size: cover; background-position: center; position: relative; cursor: pointer; }
+#wz-carnet-promo .wz-cp-ph { background-color: #1A1E45; }   /* en attendant la photo : le même bleu nuit que les cartes */
 #wz-carnet-promo .wz-cp-ph::after { content: ""; position: absolute; inset: auto 0 0 0; height: 60px; border-radius: 0 0 18px 18px; background: linear-gradient(to top, rgba(10,16,36,.85), transparent); }
 #wz-carnet-promo .wz-cp-ph i { position: absolute; left: 9px; right: 9px; bottom: 8px; z-index: 1; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #wz-carnet-promo .wz-cp-addtile { border: 2px dashed rgba(255,255,255,.25); background: transparent; color: #F2C879; font: 800 12.5px inherit; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
