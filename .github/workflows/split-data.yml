@@ -21,6 +21,7 @@ on:
       - photos-refusees-salles.json
       - photos-pretes.js
       - premier-paquet.js
+      - premieres-cartes.js
       - .github/workflows/split-data.yml
 
 permissions:

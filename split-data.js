@@ -10,6 +10,7 @@ const { pickFor } = require("./type-photos.js");
 const { retoucher, tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
 const PREMIER = require("./premier-paquet.js"); // Paris : les meilleures sorties, demandées en premier
+const CARTES = require("./premieres-cartes.js"); // Paris : les cartes « À ne pas manquer ce soir », choisies à l'avance
 const COLONNES = require("./colonnes.js"); // petit paquet de Paris rangé en colonnes
 const REC = require("./recurrence.js"); // lot 2C : prochain jour d'ouverture des marchés, expos, événements de plusieurs jours
 
@@ -492,6 +493,7 @@ for (const { kind, file } of SOURCES) {
   // photos des lieux (trouvées par enrich-photos.js) : on les ajoute aux lieux qui n'en ont pas
   if (kind === "places") {
     { const avant = items.length; items = require("./fiabilite.js").lieuxGroupes(items, (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()); console.log("lieux réservés aux groupes retirés :", avant - items.length); }
+    { const avant = items.length; items = require("./fiabilite.js").sansHebergements(items, (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()); console.log("hébergements et salles à louer retirés des lieux :", avant - items.length); }
     let cache = {};
     try { cache = JSON.parse(fs.readFileSync("photos-cache.json", "utf8")); } catch (e) {}
     let n = 0;
@@ -693,6 +695,7 @@ for (const { kind, file } of SOURCES) {
           paquet = Object.assign({ s }, COLONNES.ecrire(soon)); suites.push(city + ".json");
           // et quelques centaines de sorties, les meilleures, à montrer avant même ce paquet (premier-paquet.js)
           try { const n = PREMIER.ecrire(__dirname, city, list, REC.parisToday, leger); if (n) index.vite[city] = n; } catch (e) { console.log("premier paquet de", city, ": rien,", e.message); }
+          try { CARTES.ecrire(__dirname, city, list, REC.parisToday); } catch (e) { console.log("premières cartes de", city, ": rien de changé,", e.message); }
           fs.mkdirSync(SUITE, { recursive: true }); if (!fs.existsSync(xp) || fs.readFileSync(xp, "utf8") !== xj) fs.writeFileSync(xp, xj);
         }
         const sj = JSON.stringify(paquet);

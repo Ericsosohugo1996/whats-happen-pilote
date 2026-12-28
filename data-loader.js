@@ -228,6 +228,23 @@
     // le petit paquet couvre 10 jours (split-data.js), 11 par prudence : on ne le saute que si la sortie est sûrement après
     if (/^\d{4}-\d{2}-\d{2}$/.test(jour) && Date.parse(jour) > Date.now() + 11 * 864e5) lointain = ql.get("v") || "";
   } catch (e) {}
+  // ---- Paris : les cartes « À ne pas manquer ce soir », choisies à l'avance par le robot (premieres-cartes.js, 6 Ko) ----
+  // Demandées tout de suite avec leurs deux premières photos ; nouveau/nouveau.js les montre jusqu'à l'arrivée du calendrier complet.
+  // Pour annuler : retirer ce bloc.
+  try {
+    if (backCity === "paris" && !new URLSearchParams(location.search).get("ev") && !window.__wzTete) origFetch("/data/premieres/paris.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var jour = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });   // AAAA-MM-JJ : app.js, et son calcul du jour, ne sont pas encore là
+      var creneaux = d && d.j && d.j[jour]; if (!creneaux || !creneaux.length) return;
+      var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, now = h(20), ici = creneaux[0];
+      creneaux.forEach(function (c) { if (c[0] <= h(0)) ici = c; });
+      // une sortie commencée depuis plus de 20 minutes n'est jamais montrée, même règle que nouveau/selection.js
+      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && !(e.time < now && !(e.horaires && e.horaires.fin > now)); });
+      if (l.length < 2) return;
+      window.__wzTete = { ville: "paris", jour: jour, l: l, quand: Date.now() };
+      l.slice(0, 2).forEach(function (e) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.href = e.photo; document.head.appendChild(p); });
+      if (window.__nvTete) window.__nvTete();
+    }).catch(function () {});
+  } catch (e) {}
   // les photos des deux premières cartes sont demandées dès que les cartes existent, sans attendre le calcul de la page
   function premieresPhotos() {
     [].slice.call(document.querySelectorAll("#event-list .event-card img"), 0, 2).forEach(function (i) { i.fetchPriority = "high"; i.loading = "eager"; });
@@ -296,7 +313,7 @@
             var later = function (f) { setTimeout(f, absente ? 0 : 4000); };
             later(function () {
               addFull(soon).catch(function (e) { console.error("Chargement complet de " + id + " impossible", e); })
-                .then(function () { rerender(); });
+                .then(function () { window.__wzCalendrier = key; rerender(); });
             });
           } else {
             return addFull(null).then(function () { loaded[id] = true; });
@@ -440,14 +457,33 @@
       "@keyframes wzsh{0%{background-position:100% 0}100%{background-position:0 0}}img.wz-in{animation:wzfade .35s ease}@keyframes wzfade{from{opacity:0}to{opacity:1}}";
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
-  function done(img) { img.classList.remove("wz-ld"); img.classList.add("wz-in"); }
+  // La liste est refaite à chaque arrivée de sorties (jusqu'à 8 fois à l'ouverture de Paris) : une photo déjà chargée repartait du gris, même
+  // pendant que le visiteur défilait. L'image déjà affichée est maintenant remise à sa place, sans rechargement ni fondu.
+  // Pour annuler : retirer reprendre(), « pretes » et leurs deux appels.
+  var pretes = new Map();
+  function done(img) {
+    var z = img._wz; img.classList.remove("wz-ld"); if (!z || !z.vue) img.classList.add("wz-in");   // le fondu, une seule fois par image
+    if (!z || !z.k) return; z.vue = true;
+    // la même photo peut servir à plusieurs endroits (sélection, liste, bandeau) : jusqu'à 4 images gardées par photo, 80 photos au plus
+    var l = (pretes.get(z.k) || []).filter(function (x) { return x !== img; }); l.push(img); if (l.length > 4) l.shift();
+    pretes.delete(z.k); pretes.set(z.k, l); if (pretes.size > 80) pretes.delete(pretes.keys().next().value);
+  }
+  function reprendre(img, k) {
+    var v = (pretes.get(k) || []).filter(function (x) { return !x.isConnected && x.complete && x.naturalWidth; })[0], i, a; if (!v || !img.parentNode) return false;
+    // seulement les attributs qui changent : réécrire « referrerpolicy », même identique, fait relire la photo
+    for (i = v.attributes.length - 1; i >= 0; i--) { a = v.attributes[i].name; if (a !== "src" && !img.hasAttribute(a)) v.removeAttribute(a); }
+    for (i = 0; i < img.attributes.length; i++) { a = img.attributes[i]; if (a.name !== "src" && a.name !== "loading" && v.getAttribute(a.name) !== a.value) v.setAttribute(a.name, a.value); }
+    img.parentNode.replaceChild(v, img);
+    return true;
+  }
   function prep(img) {
     try {
       if (!img || img.tagName !== "IMG" || img._wz || img.hasAttribute("data-prive")) return;   // data-prive : photo personnelle (carnet), jamais envoyée au service d'images
       var u = img.getAttribute("src");
       if (!u || !eligible(u)) return;
+      var cle = width(img) + "|" + u; if (reprendre(img, cle)) return;
       var c = candidates(img, u), h = hash(u);
-      img._wz = { o: u, c: c, i: 0, h: h, L: !!(local && local[h]) };
+      img._wz = { o: u, k: cle, c: c, i: 0, h: h, L: !!(local && local[h]) };
       if (!(img.complete && img.naturalWidth)) img.classList.add("wz-ld");
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
