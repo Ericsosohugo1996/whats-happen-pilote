@@ -477,11 +477,15 @@
     img.parentNode.replaceChild(v, img);
     return true;
   }
-  // défilement rapide : les photos de la liste partent environ trois écrans avant d'arriver sous les yeux (le téléphone, seul, les demande trop tard)
+  // défilement rapide : les photos de la liste partent environ trois écrans avant d'arriver sous les yeux (le téléphone, seul, les demande trop tard).
+  // Seulement après le premier défilement : dès l'ouverture, elles retardaient la première photo de Paris de 0,5 s
   var avance = null;
   try { if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) avance = new IntersectionObserver(function (l) {
     l.forEach(function (x) { if (x.isIntersecting) { avance.unobserve(x.target); x.target.loading = "eager"; } });
   }, { rootMargin: "0px 0px 2400px 0px" }); } catch (e) {}
+  var defile = false;
+  function anticiper(img) { if (img.loading === "lazy") avance.observe(img); }
+  if (avance) window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list img").forEach(anticiper); }, { once: true, passive: true });
   function prep(img) {
     try {
       if (!img || img.tagName !== "IMG" || img._wz || img.hasAttribute("data-prive")) return;   // data-prive : photo personnelle (carnet), jamais envoyée au service d'images
@@ -493,7 +497,7 @@
       if (!(img.complete && img.naturalWidth)) img.classList.add("wz-ld");
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
-      if (avance && img.loading === "lazy" && img.closest("#event-list")) avance.observe(img);
+      if (defile && img.closest("#event-list")) anticiper(img);
     } catch (e) {}
   }
   function scan(node) {
