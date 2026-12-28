@@ -171,8 +171,8 @@
     var s = S(); if (!s || !ready()) return;
     var p = s.selectedPeriod || "", n = place(), q = query();
     setText($(".nv-city", head), noCity() ? "Choisir ma ville" : n || "Ville");
-    var f = s.favorites ? s.favorites.size : 0, bd = $(".nv-badge", head);
-    bd.hidden = !f; setText(bd, String(f));
+    var f = window.__nvFavN ? window.__nvFavN() : s.favorites ? s.favorites.size : 0, bd = $(".nv-badge", head);
+    bd.hidden = !f; setText(bd, String(f)); if (typeof majCompteurs === "function") majCompteurs();   // le même nombre dans « Mon compte » (favoris.js)
     if (noCity()) return;
 
     if (window.__wzCountPaint) try { window.__wzCountPaint(); } catch (e) {}
@@ -279,7 +279,7 @@
     saveFavorites(); repaintHearts(); sync(); if (muet) return; toast(had ? "Retiré de tes favoris" : "Ajouté à tes favoris ♥");
     try { var u = auth.currentUser; if (!had && (!u || u.isAnonymous) && window.__wzFavNudge) window.__wzFavNudge(); } catch (e) {}
   }
-  window.__nvFav = toggleFav;
+  window.__nvFav = toggleFav; window.__nvSync = sync;
   // capture : avant l'ouverture de la fiche par la carte
   function heartEvent(e) {
     var h = e.target.closest && e.target.closest(".nv-heart"); if (!h) return;

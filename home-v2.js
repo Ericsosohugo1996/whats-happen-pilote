@@ -261,7 +261,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
           b.querySelector(".wz-chip-n").textContent = countFor(base, k);
         });
       }
-      // titre : « Paris » au lieu de « Votre position actuelle (Paris) »
+      // titre : « Paris » au lieu de « Ta position actuelle (Paris) »
       try {
         var lv = document.getElementById("locate-value"), ll = document.getElementById("locate-label");
         if (lv && state.userPos && typeof CITIES !== "undefined" && typeof nearestCityKey === "function") {

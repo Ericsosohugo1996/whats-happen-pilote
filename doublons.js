@@ -54,8 +54,11 @@ function memeReveillon(a, b, d, memeSalle, pa, pb) {
   if (a.e.source === b.e.source && (/shotgun/i.test(a.e.source) || ((pa.length || pb.length) && (!pxa || pxa !== pxb)))) return false;
   return (memeSalle && d <= 1) || (memeNumero && !!voie(a.e) && voie(a.e) === voie(b.e) && d <= 0.3);
 }
+// OpenAgenda relaie deux billetteries (Fnac Spectacles et See Tickets) qui vendent la même soirée : comme deux robots différents
+const billetterie = (e) => ((/openagenda\.com\/(fnac-spectacles|seeticket)\//.exec(String(e.link || "")) || [])[1] || "");
 function memeSortie(a, b) {
-  const ha = HEURE(a.e), hb = HEURE(b.e), unRobot = a.e.source === b.e.source, sansHeure = !ha || !hb;
+  const ba = billetterie(a.e), bb = billetterie(b.e), deuxBilletteries = !!ba && !!bb && ba !== bb;
+  const ha = HEURE(a.e), hb = HEURE(b.e), unRobot = a.e.source === b.e.source && !deuxBilletteries, sansHeure = !ha || !hb;
   // même robot, même titre au mot près, même endroit, aucune des deux n'a d'heure : « Marché de Gannat » publié deux fois
   if (unRobot && !ha && !hb && a.bruts === b.bruts && a.bruts.length > 6 && km(+a.e.lat, +a.e.lng, +b.e.lat, +b.e.lng) <= 0.1) return true;
   if (sansHeure ? unRobot : ha !== hb || ha === "00:00") return false;
@@ -82,6 +85,8 @@ function memeSortie(a, b) {
   if (sansHeure || chiffreEnPlus) return court.length >= 2 && (memeSalle || d <= 0.1) && (chiffreEnPlus || court.length / long.length >= 0.5 || fl.t.startsWith(fc.t));
   // deux robots, même salle, même minute : deux mots propres suffisent ; un seul robot : le titre court entier (trois mots propres) dans le long
   if (memeSalle && (unRobot ? court.length >= 3 && (" " + fl.t + " ").includes(" " + fc.t + " ") : court.length >= 2)) return true;
+  // « Le Secret » / « Léo Brière - Le Secret » : la description de la fiche au titre court nomme l'artiste de l'autre titre
+  if (deuxBilletteries && memeSalle && !chiffreEnPlus && long.length > court.length) { const texte = set(mots(fc.e.description)); if (long.every((w) => fc.tous.has(w) || (w.length > 2 && texte.has(w)))) return true; }
   // un seul mot distinctif : il doit ouvrir les deux titres (« Forever » / « Forever - Tribute To… »)
   if (court.length === 1 && long.length > 1) return court[0].length >= 4 && fl.t.startsWith(fc.t.split(" ").filter((w) => !GENERIQUES.has(w)).join(" ")) && (memeSalle || d <= 0.1);
   // « Un Noël à Pornic » n'est pas « Patinoire / Un Noël à Pornic » : le titre court doit couvrir au moins le tiers du long, ou l'ouvrir
@@ -128,6 +133,9 @@ function retirerDoublons(items, o) {
         // sortie de plusieurs jours : on ne retire une fiche que si l'autre montre tous ses jours (aucune date perdue)
         if (!couvre(k, p)) { if (!couvre(p, k)) { n.datesDifferentes++; continue; } [k, p] = [p, k]; }
         if (k.city !== p.city) { n.villesVoisines++; if (/\b75\d{3}\b/.test(k.place + " " + p.place) && (k.city === "paris" || p.city === "paris")) k.city = "paris"; } else n.memeVille++;
+        // « Le Secret » / « Léo Brière - Le Secret - Tournée » : le titre qui nomme l'artiste est gardé
+        const entier = String(p.title || "").replace(/\s*[-–,]\s*tourn[ée]e\s*$/i, ""), kt = mots(k.title), pt = mots(entier);
+        if (billetterie(k) && billetterie(p) && billetterie(k) !== billetterie(p) && kt && pt.length > kt.length && pt.endsWith(" " + kt) && /\s[-–]\s/.test(entier)) k.title = entier;
         if (!HEURE(k) && HEURE(p)) k.time = p.time;
         if (!k.link && p.link) k.link = p.link;
         if (!k.photo && p.photo) { k.photo = p.photo; if (p.photoCredit) k.photoCredit = p.photoCredit; }

@@ -44,7 +44,7 @@ function __refreshLoadingDisplay() {
       wrap.innerHTML = MASCOT_FOUND_SVG + '<span>✨ Événements trouvés !</span>';
       setTimeout(function () {
         emptyEl.textContent =
-          "Aucun événement ne correspond à ces filtres pour le moment. Essayez d'élargir le rayon ou les catégories.";
+          "Aucun événement ne correspond à ces filtres pour le moment. Essaie d'élargir le rayon ou les catégories.";
       }, 900);
     }
   }
