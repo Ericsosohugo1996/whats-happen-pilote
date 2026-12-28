@@ -450,10 +450,11 @@
       attempt(0);
     } catch (e) {}
   }
-  // pendant le chargement : zone grise qui scintille (au lieu d'une illustration), puis la photo apparaît en fondu
+  // pendant le chargement : le bleu nuit des cartes, avec un léger reflet, puis la photo apparaît en fondu
+  // (avant, un gris presque blanc : en défilant vite, les cartes semblaient vides ; vidéo d'Eric, 28/12)
   try {
     var st = document.createElement("style");
-    st.textContent = "img.wz-ld{background:linear-gradient(100deg,#E6EBF2 30%,#F4F6FA 50%,#E6EBF2 70%) 0 0/300% 100%;animation:wzsh 1.3s linear 12;color:transparent;font-size:0}" +
+    st.textContent = "img.wz-ld{background:linear-gradient(100deg,#1A1E45 30%,#262B5C 50%,#1A1E45 70%) 0 0/300% 100%;animation:wzsh 1.3s linear 12;color:transparent;font-size:0}" +
       "@keyframes wzsh{0%{background-position:100% 0}100%{background-position:0 0}}img.wz-in{animation:wzfade .35s ease}@keyframes wzfade{from{opacity:0}to{opacity:1}}";
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
@@ -476,6 +477,15 @@
     img.parentNode.replaceChild(v, img);
     return true;
   }
+  // défilement rapide : les photos de la liste partent environ trois écrans avant d'arriver sous les yeux (le téléphone, seul, les demande trop tard).
+  // Seulement après le premier défilement : dès l'ouverture, elles retardaient la première photo de Paris de 0,5 s
+  var avance = null;
+  try { if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) avance = new IntersectionObserver(function (l) {
+    l.forEach(function (x) { if (x.isIntersecting) { avance.unobserve(x.target); x.target.loading = "eager"; } });
+  }, { rootMargin: "0px 0px 2400px 0px" }); } catch (e) {}
+  var defile = false;
+  function anticiper(img) { if (img.loading === "lazy") avance.observe(img); }
+  if (avance) window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list img").forEach(anticiper); }, { once: true, passive: true });
   function prep(img) {
     try {
       if (!img || img.tagName !== "IMG" || img._wz || img.hasAttribute("data-prive")) return;   // data-prive : photo personnelle (carnet), jamais envoyée au service d'images
@@ -487,6 +497,7 @@
       if (!(img.complete && img.naturalWidth)) img.classList.add("wz-ld");
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
+      if (defile && img.closest("#event-list")) anticiper(img);
     } catch (e) {}
   }
   function scan(node) {
