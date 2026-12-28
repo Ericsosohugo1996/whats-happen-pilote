@@ -161,6 +161,7 @@
       .catch(function () { return {}; }).then(function (d) { COM[city] = d || {}; });
     return comP[city];
   }
+  window.__wzMentionPhoto = function (u, texte) { COM_URL[u] = texte; };   // photo-du-lieu.js : « Quartier : place du Forum »
   function cleCommune(place) {
     return R.fold(String(place || "").replace(/,\s*France\s*$/i, "").split(",").pop()).replace(/^.*\b\d{5}\b/, "").replace(/\bcedex\b.*$/, "").replace(/\d+(er|e|eme)? arr.*$/, "").replace(/œ/g, "oe")
       .replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(le|la|les|l) /, "");
@@ -343,7 +344,8 @@
   var css = document.createElement("style");
   css.textContent = ".wz-amb-tag{position:absolute;right:8px;top:8px;z-index:4;max-width:calc(100% - 16px);box-sizing:border-box;" +
     "background:rgba(20,33,61,.86);color:#fff;font:700 11px/1.25 system-ui,-apple-system,'Segoe UI',sans-serif;padding:4px 9px;" +
-    "border-radius:999px;pointer-events:none;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+    "border-radius:999px;pointer-events:none;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    "html body .wz-amb-tag.wz-mini:not(#_#_#_#_#_#_){left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:2px 0!important;border-radius:0!important;text-align:center!important;font-size:9px!important;letter-spacing:0!important;white-space:nowrap!important;text-overflow:clip!important;color:#fff!important;opacity:1!important}";
   (document.head || document.documentElement).appendChild(css);
   function srcOf(el) {
     if (el.tagName === "IMG") return el.getAttribute("src") || "";
@@ -370,9 +372,9 @@
       var double = host.querySelector(":scope > .wz-amb-tag"); if (double) double.remove(); return;
     }
     var old = host.querySelector(":scope > .wz-amb-tag");
-    if (old) { if (old.textContent === text) return; old.remove(); }
-    if ((text === MENTION || text.indexOf("Photo : ") === 0) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
-    var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = text;
+    if (old) { if (old.title === text && !old.__wzCache) return; if (old.title !== text) old.remove(); }
+    if ((text === MENTION || /^(Photo|Quartier) : /.test(text)) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
+    var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = t.title = text;
     aPoser.push([host, t]);
   }
   // les mentions sont posées toutes ensemble : d'abord on lit les styles, ensuite on écrit
@@ -382,8 +384,11 @@
     var l = aPoser; aPoser = [];
     // petite vignette : le nom de la commune n'y tient pas, et il est déjà écrit juste à côté, dans l'adresse
     l = l.filter(function (x) { return x[1].textContent.indexOf("Photo : ") !== 0 || !x[0].offsetWidth || x[0].offsetWidth >= 120; });
-    l.map(function (x) { return getComputedStyle(x[0]).position === "static"; }).forEach(function (fixe, i) {
-      if (fixe) l[i][0].style.position = "relative";
+    // et les autres mentions y devenaient « P… » : on y écrit « Illustration », en bas de l'image (28/12/2026). Image encore cachée : mesurée à nouveau au passage suivant.
+    l.map(function (x) { var w = x[0].offsetWidth; return { fixe: getComputedStyle(x[0]).position === "static", mini: w > 0 && w < 120, cache: !w }; }).forEach(function (m, i) {
+      if (m.fixe) l[i][0].style.position = "relative";
+      if (m.mini) { l[i][1].className += " wz-mini"; l[i][1].textContent = "Illustration"; }
+      l[i][1].__wzCache = m.cache;
       var deja = l[i][0].querySelector(":scope > .wz-amb-tag"); if (deja) deja.remove();   // deux images dans le même cadre : une seule mention
       l[i][0].appendChild(l[i][1]);
     });
