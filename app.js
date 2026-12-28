@@ -441,14 +441,17 @@ function renderAccountState(user){
 
 // ---- "Mon profil" : quelques compteurs agrégés à partir de données déjà en base (aucune
 // nouvelle donnée à saisir ni à maintenir), affichés dans la fenêtre "Mon compte". ----
-async function renderProfileStats(){
-  const villesEl = document.getElementById("account-stat-villes");
-  const lieuxEl = document.getElementById("account-stat-lieux");
-  const souvenirsEl = document.getElementById("account-stat-souvenirs");
-  const favorisEl = document.getElementById("account-stat-favoris");
-  if (!villesEl) return;
+// favoris et lieux visités : réécrits à chaque changement (ceux du compte arrivent après l'ouverture de la fenêtre, qui restait à « 0 favoris »)
+function majCompteurs(){
+  const lieuxEl = document.getElementById("account-stat-lieux"), favorisEl = document.getElementById("account-stat-favoris");
   if (lieuxEl) lieuxEl.textContent = state.visitedEvents.size;
   if (favorisEl) favorisEl.textContent = state.favorites.size;
+}
+async function renderProfileStats(){
+  const villesEl = document.getElementById("account-stat-villes");
+  const souvenirsEl = document.getElementById("account-stat-souvenirs");
+  if (!villesEl) return;
+  majCompteurs();
   if (typeof window.__loadSouvenirs === "function") {
     try {
       const list = await window.__loadSouvenirs();
@@ -8620,6 +8623,7 @@ function loadVisitedEvents(){
 }
 function saveVisitedEvents(){
   localStorage.setItem("wh_been_there", JSON.stringify([...state.visitedEvents]));
+  majCompteurs();
   syncToCloud();
 }
  
@@ -9476,6 +9480,7 @@ function loadFavorites(){
 }
 function saveFavorites(){
   localStorage.setItem("wh_favorites", JSON.stringify([...state.favorites]));
+  majCompteurs();
   syncToCloud();
 }
 function loadLocalEvents(){
