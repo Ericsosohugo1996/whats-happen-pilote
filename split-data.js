@@ -405,6 +405,8 @@ for (const { kind, file } of SOURCES) {
     }
     // jours de fermeture lus comme des jours d'ouverture (musées, médiathèques) : voir jours-ouverture.js
     console.log("jours d'ouverture :", JSON.stringify(require("./jours-ouverture.js").corriger(items)));
+    // « ouvert le mercredi et le samedi de 14h à 17h », écrit seulement dans le texte : plus annoncé tous les jours (voir jours-texte.js)
+    console.log("jours lus dans le texte :", JSON.stringify(require("./jours-texte.js").completer(items)));
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
