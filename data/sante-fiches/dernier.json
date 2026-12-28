@@ -1,7 +1,7 @@
 {
  "jour": "2026-12-28",
  "toutes": {
-  "sorties": 17139,
+  "sorties": 17138,
   "heure": 82,
   "prix": 37.6,
   "photo": 63.5,
@@ -12,7 +12,7 @@
  "sources": {
   "datatourisme": {
    "sorties": 9320,
-   "heure": 73,
+   "heure": 72.9,
    "prix": 31.9,
    "photo": 39.3,
    "texte": 93.2,
@@ -47,7 +47,7 @@
    "completes": 26.8
   },
   "paris-opendata": {
-   "sorties": 1128,
+   "sorties": 1127,
    "heure": 61.6,
    "prix": 83.4,
    "photo": 100,
@@ -66,7 +66,7 @@
   "drag": 66,
   "moug": 38,
   "mart": 95,
-  "paris": 3375,
+  "paris": 3374,
   "nantes": 326,
   "rennes": 198,
   "brest": 171,
