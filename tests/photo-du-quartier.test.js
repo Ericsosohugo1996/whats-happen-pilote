@@ -21,6 +21,7 @@ const P = { a: photo("place du Forum") }, dessin = async (e, v) => assert.ok((aw
   await t("sans position : dessin", () => dessin({ lat: null }, P));
   await t("théâtre, musée ou château voisin : dessin (on croirait que c'est là)", () => dessin({}, { a: photo("Théâtre municipal"), b: photo("Musée Untel"), c: photo("Château"), d: photo("jardin du musée Untel") }));
   await t("photo sans auteur, sans licence ou venue d'ailleurs : dessin", () => dessin({}, { a: photo("place A", { auteur: "" }), b: photo("place B", { licence: "" }), c: photo("place C", { u: "https://ailleurs.fr/c.jpg" }) }));
+  await t("intérieur d'une cathédrale : dessin, ce n'est pas le quartier", () => dessin({}, { a: photo("Cathédrale", { u: W + "Cath%C3%A9drale_-_Int%C3%A9rieur.jpg" }) }));
   await t("photo refusée à l'œil : dessin", () => dessin({}, { "ess-wd-Q14629222": photo("place A") }));
   await t("photo de la commune, d'ambiance ou affiche : gardée", async () => { for (const x of [{ photoCommune: true }, { photoAmbiance: true }, { photoGeneric: undefined }]) assert.strictEqual((await voir({ photo: "https://x/p.jpg", photoNeutral: undefined, ...x }, P))[0].photo, "https://x/p.jpg"); });
   await t("monument sans photo : dessin", () => dessin({ isPlace: true }, P));

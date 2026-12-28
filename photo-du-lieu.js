@@ -77,13 +77,13 @@
   // Seulement des endroits où l'on passe à pied, sur Wikimedia Commons (auteur et licence connus). Un des trois plus proches, toujours le même pour un même événement.
   var DEHORS = /^(place|placette|square|jardin|parc|pont|port|vieux port|quai|fontaine|cathedrale|basilique|esplanade|promenade|plage|phare|tour|porte|remparts|cours|beffroi)\b/, PAS_DEHORS = /\b(musee|cimetiere|centre commercial|parking|gare)\b/;
   // photos justes mais laides, vides ou trop étirées pour illustrer un quartier (parking, rond-point, travaux…), regardées le 28/12/2026
-  var LAIDES = " Q14629222 Q97782675 Q125765588 Q116143981 Q3390418 Q105106677 Q114853219 Q139741852 Q3390335 Q110958473 Q22976829 Q65155752 Q105732097 Q108428270 Q66232791 Q105962256 Q108433053 Q125546226 Q3390499 Q116143991 Q61455064 Q105106671 Q105106669 Q65096269 Q58030906 Q57840803 Q141534863 Q97066194 Q75205256 Q39075635 ";
+  var LAIDES = " Q14629222 Q97782675 Q125765588 Q116143981 Q3390418 Q105106677 Q114853219 Q139741852 Q3390335 Q110958473 Q22976829 Q65155752 Q105732097 Q108428270 Q66232791 Q105962256 Q108433053 Q125546226 Q3390499 Q116143991 Q61455064 Q105106671 Q105106669 Q65096269 Q58030906 Q57840803 Q141534863 Q97066194 Q75205256 Q39075635 Q57415551 Q1810430 Q105734008 ";
   function quartier(ev, m) {
     var l = [];
     Object.keys(m).forEach(function (k) {
       m[k].forEach(function (p) {
         var t = R.fold(p.titre);
-        if (!DEHORS.test(t) || PAS_DEHORS.test(t) || !/^https:\/\/(thumb|upload)\.wikimedia\.org\//.test(p.u) || !p.auteur || !p.licence || LAIDES.indexOf(" " + p.id + " ") >= 0) return;
+        if (!DEHORS.test(t) || PAS_DEHORS.test(t) || !/^https:\/\/(thumb|upload)\.wikimedia\.org\//.test(p.u) || !p.auteur || !p.licence || /int(%C3%A9|e)rieur|interior|[_-]nef[_-]|crypt/i.test(p.u) || LAIDES.indexOf(" " + p.id + " ") >= 0) return;
         var x = metres(ev, p); if (x <= 500) l.push({ x: x, p: p });
       });
     });
