@@ -11,9 +11,9 @@ const c = { state: { favorites: new Set(), visitedEvents: new Set(), loyalty: { 
 vm.createContext(c);
 vm.runInContext(["majCompteurs", "renderProfileStats", "syncToCloud", "loadFromCloud", "saveVisitedEvents", "saveFavorites"].map(fn).join("\n"), c);
 (async () => {
-  await c.renderProfileStats(); assert.strictEqual(els["account-stat-favoris"].textContent, 0);
+  await c.renderProfileStats(); assert.strictEqual(els["account-stat-favoris"].textContent, "0");
   c.loadFromCloud({ uid: "u" }); await new Promise(r => setTimeout(r, 20));
-  assert.strictEqual(els["account-stat-favoris"].textContent, 2, "favoris du compte arrivés"); assert.strictEqual(els["account-stat-lieux"].textContent, 1);
-  c.state.favorites.delete("a"); c.saveFavorites(); assert.strictEqual(els["account-stat-favoris"].textContent, 1, "favori retiré");
+  assert.strictEqual(els["account-stat-favoris"].textContent, "2", "favoris du compte arrivés"); assert.strictEqual(els["account-stat-lieux"].textContent, "1");
+  c.state.favorites.delete("a"); c.saveFavorites(); assert.strictEqual(els["account-stat-favoris"].textContent, "1", "favori retiré");
   console.log("compte-compteurs : OK");
 })().catch(e => { console.error(e); process.exit(1); });

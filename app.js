@@ -444,8 +444,9 @@ function renderAccountState(user){
 // favoris et lieux visités : réécrits à chaque changement (ceux du compte arrivent après l'ouverture de la fenêtre, qui restait à « 0 favoris »)
 function majCompteurs(){
   const lieuxEl = document.getElementById("account-stat-lieux"), favorisEl = document.getElementById("account-stat-favoris");
-  if (lieuxEl) lieuxEl.textContent = state.visitedEvents.size;
-  if (favorisEl) favorisEl.textContent = state.favorites.size;
+  const ecrire = (el, n) => { if (el && el.textContent !== String(n)) el.textContent = String(n); };
+  ecrire(lieuxEl, state.visitedEvents.size);
+  ecrire(favorisEl, window.__nvFavN ? window.__nvFavN() : state.favorites.size);   // __nvFavN : sans les sorties passées ou retirées (nouveau/favoris.js)
 }
 async function renderProfileStats(){
   const villesEl = document.getElementById("account-stat-villes");
