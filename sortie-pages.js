@@ -30,7 +30,7 @@ function texte(e) {
 }
 
 async function build({ inscrire, cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }) {
-  const longDate = (d) => longue(d).replace(/ 1 /, " 1er ");
+  const longDate = (d) => longue(d).replace(/ 1 /, " 1er ") + (d >= addDays(today, 300) && !/\b20\d\d$/.test(longue(d)) ? " " + String(d).slice(0, 4) : "");   // loin : l'année est dite (voir recurrence.js)
   const lire = lecteur(), last = addDays(today, JOURS), byId = new Map();
   for (const key of Object.keys(cities)) {
     let l; try { l = await lire(key); } catch (e) { continue; }
