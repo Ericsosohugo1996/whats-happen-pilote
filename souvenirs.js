@@ -84,7 +84,7 @@
   }
   window.__compressImage = compressImage;
 
-  async function saveSouvenir({ file, text, placeName, placeId, lat, lng, category, city, createdAt, skipWeather, importKey, sharedFrom, ville, maxSide }) {
+  async function saveSouvenir({ file, text, placeName, placeId, lat, lng, category, city, createdAt, skipWeather, importKey, sharedFrom, ville, lieu, maxSide }) {
     const user = auth.currentUser;
     if (!user) {
       alert("Connecte-toi pour enregistrer un souvenir.");
@@ -126,6 +126,7 @@
       createdAt: createdAt || Date.now(),
     };
     if (ville) data.ville = ville; // commune hors des villes du site
+    if (lieu) data.lieu = lieu; // la salle ou le musée d'une sortie choisie avec « Surprends-moi » (placeName est le nom de la sortie)
     if (sharedFrom) data.sharedFrom = sharedFrom; // prénom de l'invité qui a pris la photo
     if (importKey) data.importKey = importKey; // évite d'importer deux fois la même photo
     await col.doc(id).set(data);
@@ -191,7 +192,8 @@
     const col = souvenirsCollection();
     if (!col) return null;
     try {
-      const snap = await col.orderBy("createdAt", "desc").get();
+      // réseau trop faible : après 15 s, « Réessayer » plutôt que des cases grises sans fin
+      const snap = await Promise.race([col.orderBy("createdAt", "desc").get(), new Promise(function (_, non) { setTimeout(function () { non(new Error("souvenirs : pas de réponse après 15 s")); }, 15000); })]);
       try { console.info("[carnet] uid=" + auth.currentUser.uid + " anonyme=" + auth.currentUser.isAnonymous + " souvenirs=" + snap.size); } catch (e) {}
       // sans réseau, Firebase rend une liste vide « de mémoire » au lieu d'une erreur : ce n'est pas un carnet vide
       if (snap.empty && snap.metadata && snap.metadata.fromCache) return null;
@@ -258,7 +260,7 @@
       (prefill.deuxPhotos ? '<input type="file" id="souvenir-photo2-input" accept="image/*" style="display:none;" /><button type="button" id="souvenir-photo2" hidden style="width:100%;min-height:44px;margin:-4px 0 14px;border:1px solid #ddd;border-radius:12px;background:#fff;color:#14213D;font-size:13px;font-weight:700;">📷 Ajouter une 2e photo (facultatif)</button>' : '') +
       '<div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#f7f7f9;border-radius:12px;margin-bottom:14px;">' +
       '<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#333;">📍 <span id="souvenir-place-label" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span><input id="souvenir-place-input" type="text" maxlength="80" placeholder="Nom du lieu (ex. Chez Paul)" style="display:none;flex:1;min-width:0;border:1px solid #ddd;border-radius:10px;padding:7px 9px;font-size:13px;font-family:inherit;box-sizing:border-box;" /><button id="souvenir-place-edit" type="button" style="border:none;background:none;color:#E85D3D;font-size:12px;font-weight:700;cursor:pointer;padding:2px 4px;">Changer</button></div>' +
-      (prefill.ville || cityName ? '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;padding-left:24px;">' + esc(prefill.ville || cityName) + '</div>' : '') +
+      (prefill.ville || cityName ? '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;padding-left:24px;">' + esc((prefill.lieu ? prefill.lieu + ", " : "") + (prefill.ville || cityName)) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;">📅 <span id="souvenir-date-label">' + nowStr + '</span></div>' +
       '</div>' +
       '<textarea id="souvenir-text-input" placeholder="Écris ta pensée du moment..." style="width:100%;min-height:80px;border:1px solid #ddd;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;margin-bottom:12px;box-sizing:border-box;"></textarea>' +
@@ -381,10 +383,11 @@
           skipWeather: !!(prefill.createdAt || photoDate),
           importKey: prefill.importKey,
           ville: prefill.ville,
+          lieu: prefill.lieu,
         });
         if (!saved) { btn.textContent = "Enregistrer"; btn.disabled = false; return; } // pas connecté : rien de ce qui est écrit n'est perdu
         if (saved !== premier) { premier = saved; if (prefill.onSaved) prefill.onSaved(saved); } // même si la 2e photo échoue : pas de second souvenir plus tard
-        const seconde = file2 && selectedFile ? await saveSouvenir({ file: file2, placeName: chosenPlace, placeId: placeEdited ? "" : prefill.placeId, lat: prefill.lat, lng: prefill.lng, category: category, createdAt: saved.createdAt - 1, skipWeather: true, importKey: prefill.importKey + "-2", ville: prefill.ville }) : null;
+        const seconde = file2 && selectedFile ? await saveSouvenir({ file: file2, placeName: chosenPlace, placeId: placeEdited ? "" : prefill.placeId, lat: prefill.lat, lng: prefill.lng, category: category, createdAt: saved.createdAt - 1, skipWeather: true, importKey: prefill.importKey + "-2", ville: prefill.ville, lieu: prefill.lieu }) : null;
 
         const vis = overlay.querySelector('input[name="souvenir-visib"]:checked');
         if (saved && saved.photoUrl && vis && vis.value === "amis" && window.__wzSharePhoto) { await window.__wzSharePhoto(saved); if (seconde) await window.__wzSharePhoto(seconde); }
@@ -504,7 +507,7 @@
       '<div style="background:#fff;border-radius:16px;padding:14px 14px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,0.5);">' +
       (s.photoUrl ? '<img data-prive src="' + esc(s.photoUrl) + '" style="width:100%;border-radius:10px;max-height:280px;object-fit:cover;display:block;" />' : '') +
       (s.text ? '<div style="font-family:\'Fraunces\', Georgia, serif; font-style:italic; font-size:14.5px; color:#333; margin-top:14px; line-height:1.5;">' + esc(s.text) + '</div>' : '') +
-      '<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#999;">' + (s.placeName ? '📍 ' + esc(s.placeName) + ' · ' : '') + (villeDe(s) ? esc(villeDe(s)) + ' · ' : '') + dateStr + (s.weatherIcon ? ' · ' + s.weatherIcon + ' ' + s.weatherTemp + '°C' : '') + '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#999;">' + (s.placeName ? '📍 ' + esc(s.placeName) + ' · ' : '') + (s.lieu ? esc(s.lieu) + ' · ' : '') + (villeDe(s) ? esc(villeDe(s)) + ' · ' : '') + dateStr + (s.weatherIcon ? ' · ' + s.weatherIcon + ' ' + s.weatherTemp + '°C' : '') + '</div>' +
       (trouveeParSurprise(s) ? '<div style="margin-top:6px;font-size:12.5px;color:#666;">✉️ Trouvée avec Surprends-moi</div>' : '') +
       (photoDunInvite(s) ? '<div style="margin-top:6px;font-size:12.5px;color:#666;">📷 Photo de ' + esc(s.sharedFrom) + ', visible par toi seul</div>' : '') +
       '</div>' +
@@ -973,6 +976,10 @@
     screen.querySelector("#cn-photo").addEventListener("click", addPhoto);
     screen.querySelector("#wz-note-btn").addEventListener("click", addNote);
 
+    // les sorties choisies sont sur le téléphone : montrées tout de suite, sans attendre les souvenirs
+    const suivi = window.__wzSurpriseSuivi, prochaine = suivi && suivi.prochaines && carteProchaines(screen, suivi);
+    if (prochaine) screen.insertBefore(prochaine, tabsEl);
+
     const lus = await loadSouvenirs(), list = lus && avecVille(lus);
     if (!screen.isConnected) return; // carnet refermé ou rouvert entre-temps
     window.__souvenirsList = list;
@@ -999,18 +1006,16 @@
     }
 
     // une surprise choisie avec « Surprends-moi », passée et pas encore gardée : une seule à la fois
-    const suivi = window.__wzSurpriseSuivi, passee = list && suivi && suivi.passees()[0];
+    const passee = list && suivi && suivi.passees()[0];
     if (passee) {
       const b = document.createElement("div");
       b.className = "cn-info cn-surp";
       b.innerHTML = "<span>✉️ Ta surprise, " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
-      screen.insertBefore(b, tabsEl);
+      screen.insertBefore(b, prochaine && prochaine.isConnected ? prochaine : tabsEl);
       b.querySelector("[data-oui]").addEventListener("click", function () { suivi.garder(passee.id); });
       b.querySelector("[data-non]").addEventListener("click", function () { b.replaceWith(retiree(suivi, suivi.retirer(passee.id))); });
     }
 
-    const prochaine = suivi && suivi.prochaines && carteProchaines(screen, suivi);
-    if (prochaine) screen.insertBefore(prochaine, tabsEl);
     const garde = vientDeGarder; vientDeGarder = false;
     if (garde && list && list.length && !passee && !prochaine) {   // la boucle : une sortie gardée, on cherche la suivante
       const b = document.createElement("div");
