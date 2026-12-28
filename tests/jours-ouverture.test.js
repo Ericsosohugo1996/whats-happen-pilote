@@ -15,12 +15,17 @@ test("dimanche et lundi, samedi et dimanche : selon le lieu ; dans le doute aucu
   const e = ev({ jours: [0, 6], place: "Galerie du Sophora, Charroux" }); corriger([e]); assert.ok(!e.jours); noter([e]); assert.strictEqual(e.description, NOTE + ".");
 });
 test("ce qui ne change pas", () => {
-  for (const o of [{ time: "14:00" }, { horaires: { debut: "10:00" } }, { source: "openagenda" }, { category: "Marché" }, { jours: [3, 6] }, { jours: [0, 6], dateDebut: "2027-02-06", dateFin: "2027-02-07" },
+  for (const o of [{ time: "14:00", title: "Visite guidée du musée" }, { time: "14:00", jours: [0, 6], place: "Mairie" }, { category: "Musique", title: "Les Professeurs en scène", time: "19:00", place: "Conservatoire" }, { category: "Festival", title: "L'heure du thé", time: "15:00", horaires: { debut: "15:00", fin: "16:30" } }, { source: "openagenda" }, { category: "Marché" }, { jours: [3, 6] }, { jours: [0, 6], dateDebut: "2027-02-06", dateFin: "2027-02-07" },
     { title: "Marché du lundi", place: "Combronde" }, { category: "Festival", title: "Don du sang", place: "rue du Stade" }, { category: "Festival", title: "Atelier taoïste", jours: [2], place: "Plage" },
     { category: "Festival", title: "L'Heure du conte", jours: [2], place: "Bibliothèque" }, { jours: [0], description: "Ouvert tous les dimanches après-midi.", place: "Mairie" },
     { jours: [0], place: "Mairie", periodes: [["2027-01-03", "2027-01-03"], ["2027-01-10", "2027-01-10"], ["2027-01-17", "2027-01-17"]] }]) assert.strictEqual(cas(ev(o)), "", JSON.stringify(o));
 });
 test("grande exposition rangée ailleurs : corrigée aussi", () => assert.strictEqual(cas(ev({ category: "Festival", title: "Bruxelles 1900", place: "Petit Palais, Paris" })), "ferme"));
+test("exposition avec une heure : corrigée aussi, l'heure est gardée", () => {
+  const e = ev({ title: "Papillons", place: "Musée des Confluences, Lyon", time: "10:30", horaires: { debut: "10:30", fin: "18:30" } }); corriger([e]); assert.deepStrictEqual(e.jours, [0, 2, 3, 4, 5, 6]); assert.strictEqual(e.horaires.fin, "18:30");
+  assert.strictEqual(cas(ev({ category: "Festival", title: "Georges Kars", place: "Musée d'art, Paris", time: "11:00", horaires: { debut: "11:00", fin: "18:00" } })), "ferme");
+  assert.strictEqual(cas(ev({ title: "Exposition des artistes des ateliers", jours: [0, 1] })), "ferme");
+});
 test("branché : robot, Surprends-moi", () => {
   const s = fs.readFileSync(path.join(__dirname, "../split-data.js"), "utf8"); assert.ok(s.indexOf('jours-ouverture.js").corriger') < s.indexOf("recurrenceStep(items, fq, todayParis)") && s.indexOf("reprendreTextes(") < s.indexOf('jours-ouverture.js").noter'));
   assert.ok(fs.readFileSync(path.join(__dirname, "../idea.js"), "utf8").includes("Jours d'ouverture à vérifier)/.test"));

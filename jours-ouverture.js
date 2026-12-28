@@ -7,7 +7,8 @@
 //  - dimanche seul, samedi + dimanche : fermés dans un lieu public (médiathèque, mairie, archives…) ; ailleurs on ne sait pas,
 //    on ne retient aucun jour ;
 //  - dans tous les cas, le texte dit que les jours sont à vérifier, et Surprends-moi ne propose pas la fiche ;
-//  - les fiches avec une heure, les sorties courtes, les marchés, les ateliers et la plupart des visites ne changent pas.
+//  - une exposition qui a une heure n'est corrigée que pour ces jours-là (Mucem « mardi, 10 h à 19 h », Confluences « lundi ») ;
+//  - les sorties courtes, les marchés, les ateliers et la plupart des visites ne changent pas.
 // Pour annuler : retirer la ligne « jours-ouverture » de split-data.js.
 "use strict";
 const NOTE = "Jours d'ouverture à vérifier auprès du lieu";
@@ -24,7 +25,7 @@ const jourDe = (t) => (Date.parse(String(t).slice(0, 10) + "T00:00:00Z") / 864e5
 
 // "ferme" (les jours donnés sont des jours de fermeture), "inconnu" (on ne sait pas), ou "" (rien à changer)
 function cas(e) {
-  if (!e || e.source !== "datatourisme" || !Array.isArray(e.jours) || e.time || e.horaires || e.category === "Marché" || e.category === "Brocante") return "";
+  if (!e || e.source !== "datatourisme" || !Array.isArray(e.jours) || e.category === "Marché" || e.category === "Brocante") return "";
   const k = [...new Set(e.jours)].sort((a, b) => a - b).join(","), titre = net(e.title), texte = net(e.description);
   if (!FERMES.has(k) && !PEUT_ETRE.has(k)) return "";
   const duree = jourDe(e.dateFin) - jourDe(e.dateDebut || e.date);
@@ -32,7 +33,13 @@ function cas(e) {
   if ((e.periodes || []).length > 2 && e.periodes.every((p) => p[0] === p[1])) return "";   // des dates précises, une par une
   const musee = FERMES.has(k) && duree >= 28 && MUSEE.test(net(e.place) + " " + texte);
   const expo = e.category === "Expo" || musee || EXPO.test(titre + " " + texte);
-  if (ACTIVITE.test(titre.replace(/expositions?|expos?/g, " "))) return "";
+  // « Exposition des artistes des ateliers » : une exposition, pas un atelier
+  if (ACTIVITE.test(titre.replace(/expositions?|expos?/g, " ")) && !(FERMES.has(k) && /^exposition\b/.test(titre))) return "";
+  // avec une heure, « lundi à 14 h » peut être une vraie séance : seulement une exposition, ou un musée ouvert quatre heures de suite ou plus
+  if (e.time || e.horaires) {
+    const h = e.horaires || {}, large = h.fin && parseInt(h.fin, 10) - parseInt(h.debut, 10) >= 4;
+    if (!FERMES.has(k) || VISITE.test(titre) || !(e.category === "Expo" || /\bexpo(sition)?s?\b/.test(titre) || (large && duree >= 28 && MUSEE.test(net(e.place))))) return "";
+  }
   // le texte donne lui-même ce jour comme un jour d'ouverture : on le croit
   if (e.jours.some((d) => new RegExp("\\b(tous|chaque|ouvert[es]*|visible)\\b[^.;!]{0,40}\\b" + NOMS[d]).test(texte)) && !/ferme/.test(texte)) return "";
   if (k === "0,1" || k === "0,1,2") return "ferme";                           // expositions, et visites de chais ou de distilleries
