@@ -49,7 +49,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   try {
     if (!document.getElementById("wz-home-v2-css")) {
       var lk = document.createElement("link");
-      lk.id = "wz-home-v2-css"; lk.rel = "stylesheet"; lk.href = "home-v2.css";
+      lk.id = "wz-home-v2-css"; lk.rel = "stylesheet"; lk.href = "min/home-v2.css";
       document.head.appendChild(lk);
     }
     document.body.classList.add("wz-v2");
@@ -648,5 +648,5 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
 (function(){try{var s=document.createElement("script");s.src="soiree-order.js?v=1";document.body.appendChild(s);}catch(e){}})();
 (function(){try{var s=document.createElement("script");s.src="city-picker.js?v=1";document.body.appendChild(s);}catch(e){}})();
 (function(){try{var s=document.createElement("script");s.src="finish.js?v=1";document.body.appendChild(s);}catch(e){}})();
-(function(){try{var s=document.createElement("script");s.src="idea.js?v=28";document.body.appendChild(s);}catch(e){}})();
+(function(){try{var s=document.createElement("script");s.src="min/idea.js";document.body.appendChild(s);}catch(e){}})();
 (function(){try{var s=document.createElement("script");s.src="carnet-promo.js?v=1";document.body.appendChild(s);}catch(e){}})();

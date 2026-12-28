@@ -16,8 +16,12 @@ on:
       - reveillons.js
       - autres-sorties.js
       - photos-mortes.js
+      - credits-wikimedia.js
+      - photos-credits.json
+      - photos-refusees-salles.json
       - photos-pretes.js
       - premier-paquet.js
+      - premieres-cartes.js
       - .github/workflows/split-data.yml
 
 permissions:

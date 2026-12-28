@@ -732,6 +732,14 @@
     if (window.__wzSurpriseOpen) return window.__wzSurpriseOpen();
     const b = document.querySelector('[data-nv="surprise"]'); if (b) b.click();
   }
+  // une sortie retirée d'un toucher peut l'être par erreur : elle se remet tout de suite
+  function retiree(suivi, s) {
+    const b = document.createElement("div");
+    b.className = "cn-info"; b.setAttribute("role", "status");
+    b.innerHTML = "<span>Sortie retirée&nbsp;: " + esc(s.titre) + '</span><button type="button">Annuler</button>';
+    b.querySelector("button").addEventListener("click", function () { suivi.remettre(s); renderSouvenirsScreen(); });
+    return b;
+  }
   // les sorties choisies avec « J'y vais », pas encore passées : le carnet commence avant la sortie
   function carteProchaines(screen, suivi) {
     const l = suivi.prochaines(); if (!l.length) return null;
@@ -748,7 +756,7 @@
       const id = sec.dataset.id;
       if ("photo" in b.dataset) suivi.garder(id);
       else if ("fiche" in b.dataset) { screen.remove(); openDetail(id); }
-      else { suivi.retirer(id); const n = carteProchaines(screen, suivi); if (n) box.replaceWith(n); else box.remove(); }
+      else { const note = retiree(suivi, suivi.retirer(id)), n = carteProchaines(screen, suivi); if (n) box.replaceWith(note, n); else box.replaceWith(note); }
     });
     return box;
   }
@@ -998,7 +1006,7 @@
       b.innerHTML = "<span>✉️ Ta surprise, " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
       screen.insertBefore(b, tabsEl);
       b.querySelector("[data-oui]").addEventListener("click", function () { suivi.garder(passee.id); });
-      b.querySelector("[data-non]").addEventListener("click", function () { suivi.retirer(passee.id); b.remove(); });
+      b.querySelector("[data-non]").addEventListener("click", function () { b.replaceWith(retiree(suivi, suivi.retirer(passee.id))); });
     }
 
     const prochaine = suivi && suivi.prochaines && carteProchaines(screen, suivi);

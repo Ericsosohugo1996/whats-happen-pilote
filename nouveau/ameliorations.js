@@ -59,9 +59,9 @@
       '<h2 tabindex="-1"></h2><div class="nr-e" role="group" aria-label="Choisir une envie">' + ENVIES.map(function (e, i) { return '<button type="button" class="id-m id-' + e[4] + '" data-envie="' + i + '"' + (e[2] === "idee" ? "" : ' aria-pressed="false"') + (i < VISIBLES ? "" : " hidden") + '><i aria-hidden="true">' + e[3] + "</i><b>" + e[0] + "</b></button>"; }).join("") + "</div>" +
       '<div class="nr-2"><button type="button" data-envies aria-expanded="false">Plus d’envies</button><button type="button" class="nr-g" data-guide>Aide-moi à choisir</button></div>' +
       '<div class="nr-m" role="group" aria-label="Choisir un moment">' + MOMENTS.map(function (m) { return '<button type="button" data-moment="' + m[0] + '" aria-pressed="false">' + m[1] + "</button>"; }).join("") + "</div>" +
-      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nr-l nr-li"></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
+      '<div class="nr-d"><span aria-live="polite"></span><button type="button" class="nr-p" data-pres aria-pressed="false">À moins de 2 km</button><i></i></div><div class="nr-l nr-li"></div><div class="nr-ad"></div><div class="nv-mqr"></div><div class="nr-l"></div></div>';
     document.body.appendChild(ec);
-    var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l:not(.nr-li)", ec), adresses = $(".nr-li", ec), titre = $("h2", ec);
+    var q = $("#nv-rq", ec), dit = $(".nr-d span", ec), aide = $(".nr-d i", ec), cartes = $(".nv-mqr", ec), lignes = $(".nr-l:not(.nr-li)", ec), adresses = $(".nr-li", ec), decouvrir = $(".nr-ad", ec), titre = $("h2", ec);
     var moment = "wz-tonight", duSoir = false, combien = 20, revenir = null, pres = false, parti = false, cherche = false, vu = "", minuteur = 0;   // cherche : ouvert par la recherche de l'accueil
     var ouvert = function () { return !ec.classList.contains("hidden"); };
 
@@ -75,11 +75,11 @@
       } finally { __searchQuery = g[0]; s.selectedPeriod = g[1]; s.selectedCategories = g[2]; s.selectedArrondissement = g[3]; }   // eslint-disable-line no-global-assign
       return L.filter(function (e) { return e.date >= window.__wzIsoDay(0) && (!pres || e.distance <= 2); });
     }
-    // dans l'ordre : le même jour mais pas gratuit, les mêmes sorties à d'autres dates, plus loin que 2 km, puis les belles sorties des prochains jours
+    // dans l'ordre : le même jour mais pas gratuit (si le visiteur a dit le jour : « ce soir » choisi d'office n'en est pas un), les mêmes sorties à d'autres dates, plus loin que 2 km, puis les belles sorties des prochains jours
     function approchant(v, p, lu) {
       var sans = v.replace(/(^|\s)(gratuite?s?|gratos|free)(?=\s|$)/gi, " ").trim(), l, loin;
-      if (lu.gratuit && p && sans && (l = trouver(sans, p)).length) return { l: l, p: p, dit: "Le même jour, mais l’entrée gratuite n’est pas annoncée :" };
-      if (p && (l = trouver(v, "")).length) return { l: l, p: "", dit: "À d’autres dates :" };
+      if (lu.gratuit && lu.p && p && sans && (l = trouver(sans, p)).length) return { l: l, p: p, dit: "Le même jour, mais l’entrée gratuite n’est pas annoncée :" };
+      if (p && (l = trouver(v, "")).length) return { l: l, p: "", ailleurs: true, dit: "À d’autres dates :" };
       if (v && R.proches && (l = R.proches(trouver("", p), lu, p ? "Le même jour" : "Bientôt"))) return { l: l.l, p: p, dit: p === "wz-weekend" || /^range/.test(p) ? l.dit.replace("Le même jour", "Aux mêmes dates") : l.dit };
       if (pres) { pres = false; try { loin = trouver(v, p); } finally { pres = true; } if (loin.length) return { l: loin, p: p, dit: "Un peu plus loin que 2 km :" }; }
       if (lu.gratuit && sans && (l = trouver(sans, "")).length) return { l: l, p: "", dit: "L’entrée gratuite n’est pas annoncée pour celles-ci :" };
@@ -95,28 +95,54 @@
       var b = billet(e);
       return '<div class="nv-cd">' + window.__nvMini(e, i) + (b && b.res ? '<a class="nv-res" href="' + esc(b.u) + '" target="_blank" rel="noopener">Réserver</a>' : '<button type="button" class="nr-v" data-ev="' + esc(e.id) + '">Voir la sortie</button>') + "</div>";
     }
+    // l'écran et le bouton touché répondent tout de suite ; la recherche dans les sorties (jusqu'à 0,9 s à Paris sur un téléphone lent) suit
+    var attend = 0;
+    var lasse = "";   // lasse : la phrase dont on n'attend plus les adresses
     function dessiner() {
-      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment, L = trouver(v, p);
+      var n = ++attend, go = function () { if (n === attend) { attend++; calculer(); } };
+      marquer(); requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200);
+    }
+    function marquer() {
+      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment;
       var nom = (MOMENTS.filter(function (m) { return m[0] === p && m[0]; })[0] || [])[1], ou = (window.__nvOu ? window.__nvOu() : "").replace(/ \(.*\)$/, "");
       titre.textContent = cherche ? "Tu cherches quoi" + (ou ? " " + ou : "") + "\u00a0?" : (nom ? nom + (ou ? " " + ou : "") + ", tu as envie de quoi" : "Tu as envie de quoi" + (ou ? " " + ou : "")) + "\u00a0?";
       ENVIES.forEach(function (e, i) { if (e[2] === "idee") return; var b = $('[data-envie="' + i + '"]', ec), x = choisie(e, lu); b.setAttribute("aria-pressed", String(x)); if (x) b.hidden = false; });
       $(".nr-p", ec).setAttribute("aria-pressed", String(pres));
       MOMENTS.forEach(function (m) { $('[data-moment="' + m[0] + '"]', ec).setAttribute("aria-pressed", String(m[0] === p)); });
+    }
+    function calculer() {
+      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment, L = trouver(v, p);
       var dite = v ? R.dire(lu) : "", charge = !!window.__wzDataLoading, h = "";
       if (lu.ville) h = '<button type="button" data-ville="' + esc(lu.ville.cle) + '">Chercher à ' + esc(lu.ville.nom) + "</button>";
       // rien trouvé : plutôt qu'un écran vide, ce qui s'en approche le plus, et on dit en quoi c'est différent
       // « restaurant », « bar à cocktails », « musée ouvert demain » : des adresses, avant les sorties
-      var I = window.__wzIdee, adr = v && !lu.ville && I && I.lieux ? I.lieux(v, function () { if (ouvert() && q.value.trim() === v) dessiner(); }) : null, sans = !L.length && !adr;
+      var I = window.__wzIdee, adr = v && !lu.ville && I && I.lieux ? I.lieux(v, function () { if (ouvert() && q.value.trim() === v) dessiner(); }) : null;
+      // les adresses d'OpenStreetMap, à part et après nos résultats ; aucune de nos tables ne fait cette cuisine : elles remplacent « les autres tables ». Avant les sorties : « pizza » veut d'abord une pizzeria, pas un karaoké dont le texte dit « pizza »
+      var osm = v && !lu.ville && I && I.adresses ? I.adresses(!adr || adr.aucune ? [] : adr.l, function () { if (ouvert() && q.value.trim() === v) dessiner(); }, pres ? 2 : 0) : null, sans = !L.length && !adr && !osm;
+      // pas de « Rien trouvé » pendant que les adresses arrivent ; au bout de 4 secondes, on le dit
+      var enRoute = sans && !charge && lasse !== v && I && I.adressesEnRoute && I.adressesEnRoute();
+      if (enRoute) { charge = true; setTimeout(function () { if (ouvert() && q.value.trim() === v && !decouvrir.__h) { lasse = v; dessiner(); } }, 4000); }
+      if (decouvrir.__h !== osm) { decouvrir.__h = osm; decouvrir.innerHTML = osm || ""; }   // inchangé : une fiche ouverte le reste
+      if (osm && adr && adr.aucune) adr = null;
       adresses.innerHTML = adr ? "<h3>" + esc(adr.dit.split(" · ")[0]) + "</h3>" + adr.l.slice(0, 5).map(function (x) {
         var km = x.ev.distance != null ? (Math.round(x.ev.distance * 10) / 10).toString().replace(".", ",") + " km" : "", k = x.ev.kind && x.ev.kind !== x.ev.category ? x.ev.kind : "";
         return '<button type="button" class="nr-s" data-lieu="' + esc(x.ev.id) + '"><span><b>' + esc(String(x.ev.title).replace(/^./, function (c) { return c.toUpperCase(); })) + "</b><small>" + esc([k, String(x.ev.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</small></span></button>";
       }).join("") + "<small>" + (adr.visite ? "Ouverture à la visite, horaires" : "Horaires") + (lu.max != null || lu.gratuit ? " et prix" : "") + " à vérifier avant de partir.</small>" + (adr.l.length > 5 ? '<button type="button" class="nr-b" data-lieu="">Voir les ' + adr.l.length.toLocaleString("fr-FR") + " adresses</button>" : "") : "";
       var proche = !lu.ville && sans && !charge ? approchant(v, p, lu) : null;
       if (!lu.ville && sans && !charge) h = (proche ? '<span class="nr-pr">' + esc(proche.dit) + "</span>" : "") + (v || pres ? '<button type="button" data-vider>Tout voir</button>' : "");
-      dit.textContent = L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : charge ? "Chargement des sorties…" : "Rien trouvé" + (dite ? " · " + dite : "");
+      dit.textContent = osm ? "Des adresses à découvrir" + (L.length ? " et " + sorties(L.length) : "") : L.length ? sorties(L.length) + (dite ? " · " + dite : "") : adr ? adr.l.length.toLocaleString("fr-FR") + " adresse" + (adr.l.length > 1 ? "s" : "") : osm ? "Des adresses à découvrir" : enRoute ? "Je cherche des adresses…" : charge ? "Chargement des sorties…" : proche && proche.ailleurs ? "Rien " + ({ today: "aujourd’hui", "wz-tonight": "ce soir", tomorrow: "demain", "wz-weekend": "ce week-end" }[p] || "à cette date") + ", " + sorties(proche.l.length) + " à d’autres dates" : "Rien trouvé" + (dite ? " · " + dite : "");
       aide.innerHTML = h;
       if (proche) { L = proche.l; p = proche.p; }
-      var haut = window.WzSelection && window.__nvMini ? window.WzSelection.choisir(L, p, 8) : [], pris = {}; haut.forEach(function (e) { pris[e.id] = 1; });
+      // « randonnée » : des adresses, et les sorties organisées à d'autres dates (elles restaient cachées)
+      if (!L.length && adr && !adr.aucune && !charge && lu.types.length && p && !lu.ville) {
+        var plusTard = trouver(v, "");
+        if (plusTard.length) { L = plusTard; p = ""; dit.textContent += " · " + sorties(L.length) + " à d’autres dates"; }
+      }
+      // « conférence » : celles dont le titre le dit d'abord, puis celles dont seul le texte en parle
+      var W = !proche && lu.reste ? lu.reste.split(" ") : [], dansTitre = function (e) { var t = " " + String(e.title || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " "); return W.every(function (w) { return t.indexOf(" " + w) >= 0; }); };
+      var choix = function (l) { return window.WzSelection.choisir(l, p, 8); }, T = W.length ? L.filter(dansTitre) : [];
+      if (T.length) L = T.concat(L.filter(function (e) { return T.indexOf(e) < 0; }));
+      var haut = window.WzSelection && window.__nvMini ? (T.length ? choix(T).concat(choix(L.slice(T.length))).slice(0, 8) : choix(L)) : [], pris = {}; haut.forEach(function (e) { pris[e.id] = 1; });
       var html = haut.map(carte).join("");
       if (html !== vu) {
         vu = html; cartes.innerHTML = html; cartes.scrollLeft = 0;
@@ -142,6 +168,7 @@
       champ.blur(); q.value = champ.value.trim(); var p = state.selectedPeriod || "";
       moment = MOMENTS.some(function (m) { return m[0] === p; }) ? p : ""; duSoir = false; combien = 20;
       if (cherche) moment = "";   // un artiste cherché ne doit pas être caché parce qu'il ne joue pas aujourd'hui
+      adresses.innerHTML = lignes.innerHTML = cartes.innerHTML = aide.innerHTML = vu = ""; dit.textContent = "…";   // jamais les réponses de la fois d'avant
       montrer(); ec.scrollTop = 0; dessiner();
       // la recherche et l'ordinateur : on écrit tout de suite ; « Une idée ? » au téléphone : pas de clavier par-dessus les envies
       if (cherche || matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus(); else titre.focus({ preventScroll: true });
@@ -176,6 +203,7 @@
       if (b.classList.contains("nr-x")) return fermer();
       if (d.ev) { revenir = { y: ec.scrollTop, x: cartes.scrollLeft }; cacher(); return openDetail(d.ev); }
       if (d.lieu && findEventById(d.lieu)) { revenir = { y: ec.scrollTop, x: cartes.scrollLeft }; cacher(); return openDetail(d.lieu); }   // un lieu qui a sa fiche ; « retour » ramène ici
+      if (d.lieu && window.__wzIdee && window.__wzIdee.plan && window.__wzIdee.plan(d.lieu)) return;   // le plan par-dessus : on reste dans la recherche
       if ("lieu" in d) { var ph = q.value.trim(); return passer(function (I) { I.lieu(ph, d.lieu); }); }
       if ("plus" in d) { combien += 30; return dessiner(); }
       if ("liste" in d) return surAccueil();

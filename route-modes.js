@@ -118,13 +118,16 @@
     return la.toFixed(6) + "," + ln.toFixed(6);
   }
   function lienGoogle(e) {   // site / appli Google Maps (Android, ordinateur, iPhone)
-    var d = destination(e), o = depart();
+    var d = e.exact ? null : destination(e), o = depart();
     return "https://www.google.com/maps/dir/?api=1" + (o ? "&origin=" + o : "") + "&destination=" + encodeURIComponent(d || coords(e)) + "&travelmode=transit";
   }
   // Plans (Apple), présent sur tous les iPhone : dirflg=r = transports en commun ; sll = près du lieu.
+  // Une adresse à découvrir (exact : position sûre, mais nom peu connu ou numéro de rue approché) : ses coordonnées, pas son nom,
+  // que Plans pourrait confondre. Forme d'adresse officielle d'Apple depuis iOS 18.4, l'ancienne avant.
   function lienPlans(e) {
-    var d = destination(e);
-    var o = depart();
+    var d = e.exact ? null : destination(e);
+    var o = depart(), v = /(?:OS |Version\/)(\d+)[_.](\d+)/.exec(UA);
+    if (e.exact && v && (+v[1] > 18 || +v[1] === 18 && +v[2] >= 4)) return "https://maps.apple.com/directions?" + (o ? "source=" + o + "&" : "") + "destination=" + coords(e) + "&mode=transit";
     return "https://maps.apple.com/?" + (o ? "saddr=" + o + "&" : "") + "daddr=" + encodeURIComponent(d || coords(e)) + "&sll=" + coords(e) + "&dirflg=r";
   }
   // Android (navigateur ou appli Whazup) : on demande directement l'appli Google Maps ;
@@ -171,6 +174,7 @@
       "#wz-rt-tc-aide[hidden]{display:none}" +
       "#wz-rt-tc-aide{margin:-2px 0 10px;font-size:12.5px;line-height:1.35;color:#4A5568}";
     css.textContent += "#wz-rt-loc{display:block;width:100%;margin:0 0 10px;padding:12px;border-radius:14px;border:0;background:#E8655A;color:#fff;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;cursor:pointer}#wz-rt-loc[disabled]{opacity:.6}#wz-rt-loc[hidden]{display:none}";
+    css.textContent += "html body #itinerary-modal.wz-rt-lieu:not(.hidden){z-index:100001!important}#wz-rt-note[hidden]{display:none}";
     css.textContent += "#itinerary-gmaps-btn{display:none!important}body.wz-mapfull #wz-top{display:none!important}";
     css.textContent += "#wz-rt-full{position:absolute;top:10px;right:10px;z-index:1000;width:40px;height:40px;border-radius:12px;border:0;background:#fff;color:#14213D;font-size:20px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer}#itinerary-map{position:relative}#itinerary-map.wz-full{position:fixed!important;top:0;left:0;right:0;bottom:0;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;z-index:2147483000}#itinerary-map.wz-full #wz-rt-full{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:auto;padding:0 14px;font-weight:700;font-size:14px;line-height:40px;font-family:inherit}";
     document.head.appendChild(css);
@@ -215,6 +219,12 @@
     setTimeout(function () { if (__itineraryMap) __itineraryMap.invalidateSize(); }, 80);
   }
 
+  function repere() {
+    var map = ensureItineraryMap(); if (!map) return;
+    __itineraryMarkers.clearLayers(); L.marker([ev.lat, ev.lng]).addTo(__itineraryMarkers); map.setView([ev.lat, ev.lng], 16);
+    setTimeout(function () { if (__itineraryMap) __itineraryMap.invalidateSize(); }, 80);
+  }
+
   function showLoc() { var b = el("wz-rt-loc"); if (b) b.hidden = !!from; }
   function locate() {
     var b = el("wz-rt-loc");
@@ -234,9 +244,11 @@
   }
 
   // À pied jusqu'à 6 km, à vélo jusqu'à 25 km (mêmes limites que la fiche). Au-delà, seulement les transports : plus de « 21 h 47 à pied ».
-  function loin() { return distanceToEvent(ev) > 25; }
+  // Sans position, la distance d'une adresse à découvrir n'est pas estimée depuis le centre-ville : on demande la position.
+  function ecart() { return ev.exact && !from ? 0 : distanceToEvent(ev); }
+  function loin() { return ecart() > 25; }
   function choisir() {
-    var d = distanceToEvent(ev), f = document.querySelector('#wz-rt-tabs [data-m="foot"]'), b = document.querySelector('#wz-rt-tabs [data-m="bike"]');
+    var d = ecart(), f = document.querySelector('#wz-rt-tabs [data-m="foot"]'), b = document.querySelector('#wz-rt-tabs [data-m="bike"]');
     if (f) f.hidden = d > 15; if (b) b.hidden = loin();
     cur = d > 6 ? "bike" : "foot";
   }
@@ -247,6 +259,7 @@
     if (loin()) { lineFallback(m, ""); status("C’est à " + fmtKm(distanceToEvent(ev)) + (from ? " de toi" : " du centre-ville") + ", à vol d’oiseau." + (transports(ev) ? " Regarde plutôt les transports en commun." : "")); return; }
     // position de la salle inconnue : le repère est au centre-ville, on le dit au lieu de tracer un trajet faux
     if (!fiable(ev)) { lineFallback(m, ""); status("Position exacte inconnue : le repère montre le centre-ville." + (transports(ev) ? " Touche « Transports en commun » pour partir vers la vraie adresse." : "")); return; }
+    if (!from && ev.exact) { repere(); status("Active ta position pour voir le trajet " + (m === "bike" ? "à vélo." : "à pied.")); return; }
     if (!from) { lineFallback(m, "Active ta position pour voir le trajet exact."); return; }
     status("Calcul de l'itinéraire…");
     var e0 = ev;
@@ -278,10 +291,25 @@
     // iPhone : Plans (Apple) ; Android : appli Google Maps (ou son site) ; ordinateur : site Google Maps
     tr.href = !ok ? "#" : IOS ? lienPlans(e) : ANDROID ? lienAndroid(lienGoogle(e)) : lienGoogle(e);
   }
-  window.__wzOpenRoute = function () {
-    var e = allEvents().find(function (x) { return x.id === state.currentEventId; });
+  // une adresse (« Pizza » dans la recherche, « Cafés & tables sympas ») : son nom en titre, la fenêtre au-dessus de la recherche, un rappel pour les horaires
+  function habiller(lieu) {
+    var modal = el("itinerary-modal"), h = modal.querySelector("h3"), n = el("wz-rt-note"); if (h) h.textContent = lieu ? "🧭 " + lieu.title : "🧭 Comment y aller";
+    modal.classList.toggle("wz-rt-lieu", !!lieu);
+    if (!n) { n = document.createElement("div"); n.id = "wz-rt-note"; n.style.cssText = "margin:8px 0 0;font-size:12.5px;line-height:1.4;text-align:center;opacity:.75"; el("itinerary-status").insertAdjacentElement("afterend", n); }
+    n.hidden = !lieu; n.textContent = lieu ? lieu.note || "" : "";
+  }
+  document.addEventListener("keydown", function (e) {
+    var m = el("itinerary-modal"); if (e.key !== "Escape" || !m || m.classList.contains("hidden") || !m.classList.contains("wz-rt-lieu")) return;
+    if (el("itinerary-map").classList.contains("wz-full")) return;   // la carte agrandie se réduit d'abord
+    m.classList.add("hidden"); e.stopPropagation();
+  }, true);
+
+  // sans argument : la fiche ouverte. Avec un lieu ({ title, lat, lng, exact, note }) : ce lieu
+  window.__wzOpenRoute = function (lieu) {
+    lieu = lieu && lieu.lat ? lieu : null;
+    var e = lieu || allEvents().find(function (x) { return x.id === state.currentEventId; });
     if (!e || !e.lat || !e.lng) return;
-    ev = e; buildUI();
+    ev = e; buildUI(); habiller(lieu);
     var tr = el("wz-rt-transit");
     if (tr) {
       liens();

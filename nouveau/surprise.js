@@ -173,7 +173,8 @@
     var ev = x.ev; if (!ev.date) return;
     ecrire(suivi().filter(function (s) { return s.id !== ev.id; }).concat([{ id: ev.id, titre: String(ev.title || ""), date: ev.date, heure: ev.time || "", lieu: ev.place || "", lat: ev.lat || null, lng: ev.lng || null, genre: ev.category || "", photo: /^https?:/.test(x.src || "") ? x.src : "" }]));
   }
-  function retirer(id) { ecrire(suivi().filter(function (s) { return s.id !== id; })); }
+  function retirer(id) { var l = suivi(); ecrire(l.filter(function (s) { return s.id !== id; })); return l.filter(function (s) { return s.id === id; })[0]; }
+  function remettre(s) { if (s) ecrire([s].concat(suivi().filter(function (y) { return y.id !== s.id; }))); }   // « Annuler », dans le carnet
   // passée : à partir du lendemain matin (5 h : une soirée finit tard) ; la plus récente d'abord
   function passees() { var hier = D(new Date().getHours() < 5 ? -2 : -1); return suivi().filter(function (s) { return s.date <= hier; }).reverse(); }
   // pas encore passées : la plus proche d'abord ; « commencée » : du début de la sortie jusqu'à 5 h du matin (heure inconnue : toute la journée)
@@ -204,7 +205,7 @@
     });
     return true;
   }
-  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, jour: jourPasse, prochaines: prochaines, commencee: commencee, quand: jourProchain, ou: function (s) { return lieu(s.lieu); } };   // pour le carnet (souvenirs.js)
+  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, remettre: remettre, jour: jourPasse, prochaines: prochaines, commencee: commencee, quand: jourProchain, ou: function (s) { return lieu(s.lieu); } };   // pour le carnet (souvenirs.js)
 
   // ---------- écran ----------
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}' +
@@ -225,7 +226,7 @@
     '#lettre{left:5%;right:5%;top:6%;bottom:6%;border-radius:8px;background:#fff center/cover;border:5px solid #fff;z-index:1}' +
     '#face{inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 -2px 3px rgba(90,50,20,.18))}#rabat{left:0;top:0;width:100%;height:62%;z-index:3;transform-origin:50% 0;filter:drop-shadow(0 3px 3px rgba(90,50,20,.3))}' +
     '#cachet{left:50%;top:58%;width:23%;aspect-ratio:1;margin:-11.5% 0 0 -11.5%;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 28%,#FF9786,#FF6B57 45%,#D63F2D);box-shadow:0 4px 9px rgba(120,30,15,.45),inset 0 0 0 4px rgba(150,30,15,.18);display:grid!important;place-items:center}#cachet svg{width:52%}' +
-    '#indices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:2cqh 0 2.2cqh;padding:0;list-style:none;min-height:40px}#indices li{padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.14);font-weight:600;font-size:15px;animation:monte .25s both}#consigne{font-weight:600;min-height:1.5em}' +
+    '#indices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:2cqh 0 2.2cqh;padding:0;list-style:none;min-height:40px}#indices li{padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.14);font-weight:600;font-size:15px;animation:monte .25s both}#consigne{font-weight:600;min-height:1.5em;padding:10px 24px;margin:-10px 0}#indices,#consigne{cursor:pointer}' +
     '#bon{left:50%;bottom:58%;width:44%;aspect-ratio:632/897;margin-left:-22%;transform-origin:50% 100%;animation:flotte 3s ease-in-out infinite}#bon img{position:absolute;display:block;max-width:none}#bon .corps{width:100%}#bon .o{width:22%;top:26%}#bon .g{left:23%}#bon .d{left:55%}#bon .p{width:12.5%;top:29.5%}#bon .pg{left:29%}#bon .pd{left:58.5%}#bon .clin{width:26%;left:53%;top:30%;opacity:0}#bon .b{width:33%;left:33.5%;top:47%}#bon .h{width:118%;left:-3%;top:-30%}#bon .pom{width:30%;left:86%;top:-2%}' +
     '.clind #bon .d,.clind #bon .pd{opacity:0}.clind #bon .clin{opacity:1}@keyframes flotte{50%{transform:translateY(-7px) rotate(2deg)}}' +
     '.arrive #env{animation:arrive .42s cubic-bezier(.2,1.3,.4,1)}@keyframes arrive{from{transform:translateY(70cqh) rotate(-14deg)}}.attend #env{animation:secoue .3s linear infinite}@keyframes secoue{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}' +
@@ -270,7 +271,7 @@
       '<svg id="face" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6V94Q0 100 6 100H136Q142 100 142 94V6L71 62Z" fill="#FFF6EA"/><path d="M2 98 60 50Q71 42 82 50L140 98Q139 100 136 100H6Q3 100 2 98Z" fill="#FBE7CF"/></svg>' +
       '<svg id="rabat" viewBox="0 0 142 62" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0H136Q142 0 142 6L78 58Q71 64 64 58L0 6Q0 0 6 0Z" fill="#FFF0DC"/></svg>' +
       '<span id="cachet"><svg viewBox="-86 -82 172 184" aria-hidden="true"><path d="M0-78C-50-78-82-42-82-2-82 38-35 70 0 98 35 70 82 38 82-2 82-42 50-78 0-78Z" fill="#fff"/><circle cx="-26" cy="-14" r="11" fill="#C8381F"/><path d="M14-14Q26-26 38-14M-28 16C-16 34 16 34 28 16" fill="none" stroke="#C8381F" stroke-width="9" stroke-linecap="round"/></svg></span></button></div>' +
-      '<ul id="indices"></ul><p id="consigne" aria-live="polite"></p><p id="note"></p></section>' +
+      '<ul id="indices" data-a="ouvre"></ul><p id="consigne" data-a="ouvre" aria-live="polite"></p><p id="note"></p></section>' +
       '<section id="carte" hidden><div id="vue"><img id="flou" alt="" referrerpolicy="no-referrer"><img id="photo" alt="" referrerpolicy="no-referrer"><div id="des"></div></div><div id="conf" aria-hidden="true"></div><div id="txt"><p id="pourquoi"></p><h1 id="nom"></h1><p id="qd"></p><p id="ou"></p><p id="prix"></p><div class="duo"><button type="button" class="go" data-a="go"></button><button type="button" class="alt" data-a="autre"></button></div><button type="button" class="lien" data-a="envoi">L’envoyer fermée à un ami</button><p id="credit"></p></div></section>' +
       '<section id="page" hidden></section></div></div>';
     R.addEventListener("click", click);

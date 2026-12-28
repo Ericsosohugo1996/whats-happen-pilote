@@ -43,15 +43,22 @@ baseVisibleEvents = function () {
     const l = tient(new RegExp(" " + w + "(s|x|e|es)? "));
     events = l.length ? l : tient(new RegExp(" " + w));
   });
-  return events.filter(function (ev) {
-    const hay = fold(ev.title) + " " + fold(ev.category) + " " + fold(ev.description) + " " + fold(ev.place);
-    if (hay.includes(q) || hay.includes(entier)) return true;
+  // un mot qui existe tel quel n'est pas une faute de frappe : « trail » ne cherche pas « trait » ; et la première lettre est presque toujours juste : « foire » n'est pas « Loire »
+  const exacts = {};
+  qw.forEach(function (w) { const re = new RegExp("(^|[^a-z0-9])" + w); exacts[w] = events.some(function (ev) { return re.test(fold(ev.title) + " " + fold(ev.place)); }); });
+  // un mot est cherché au début des mots (« trail » n'est pas dans « vitrail ») ; à l'intérieur seulement si aucune sortie ne le contient ainsi
+  const H = events.map(function (ev) { return fold(ev.title) + " " + fold(ev.category) + " " + fold(ev.description) + " " + fold(ev.place); });
+  const debuts = {}, dedans = function (hay, w) { return debuts[w] ? debuts[w].test(hay) : hay.includes(w); };
+  qw.concat(q, entier).forEach(function (w) { const re = new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9 ]/g, "\\$&")); if (w && H.some(function (h) { return re.test(h); })) debuts[w] = re; });
+  return events.filter(function (ev, i) {
+    const hay = H[i];
+    if (dedans(hay, q) || dedans(hay, entier)) return true;
     if (!qw.length) return false;
     const words = ev.__sw || (ev.__sw = (fold(ev.title) + " " + fold(ev.place)).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }));
     return qw.every(function (w) {
-      if (hay.includes(w)) return true;
-      if (w.length < 4) return false;
-      return words.some(function (x) { return close(w, x); });
+      if (dedans(hay, w)) return true;
+      if (w.length < 4 || exacts[w] || window.WzRecherche && window.WzRecherche.sur && window.WzRecherche.sur(w)) return false;
+      return words.some(function (x) { return x[0] === w[0] && close(w, x); });
     });
   });
 };

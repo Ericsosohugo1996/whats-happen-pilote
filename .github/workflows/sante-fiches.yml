@@ -1,0 +1,54 @@
+name: Santé des fiches
+
+# Chaque matin, après « Données par ville » et avant « Contrôle du site » : mesure la qualité de toutes les sorties (voir sante-fiches.js).
+# Résultat : data/sante-fiches/dernier.json et historique.json. Ne corrige et ne masque rien ; une chute nette est signalée par « Contrôle du site ».
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Pages par ville"]
+    types: [completed]
+  schedule:
+    - cron: "50 7 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sante-fiches
+  cancel-in-progress: false
+
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /sante-fiches.js
+            /app.js
+            /data/events/
+            /data/textes/
+            /data/sante-fiches/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Mesurer
+        run: node sante-fiches.js
+
+      - name: Enregistrer
+        run: |
+          git config user.name "whazup-bot"
+          git config user.email "bot@whazup.fr"
+          git add data/sante-fiches
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau à enregistrer"
+          else
+            git commit -m "Santé des fiches (automatique)"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 5)); done
+            exit 1
+          fi

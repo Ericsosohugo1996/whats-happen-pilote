@@ -23,8 +23,8 @@
     if (mo) { try { mo.observe(head, { childList: true }); } catch (e) {} }
   }
   function start() {
-    warm = link("wz-warm-css", "warm-theme.css");
-    wide = link("wz-wide-css", "desktop-wide.css", "(min-width:1000px)");
+    warm = link("wz-warm-css", "min/warm-theme.css");
+    wide = link("wz-wide-css", "min/desktop-wide.css", "(min-width:1000px)");
     arrange();
     try { mo = new MutationObserver(arrange); mo.observe(document.head, { childList: true }); setTimeout(function () { if (mo) mo.disconnect(); }, 8000); } catch (e) {}
   }
@@ -207,6 +207,7 @@
     var b = document.body;
     if (!b || !b.classList.contains("wz-v2")) return false;
     if (b.classList.contains("wz-nocity")) {
+      if (/[?&]ville=[^&]/.test(location.search) && !window.__wzVilleVue) return false;   // lien vers une ville : elle arrive (deeplink.js), jamais l'écran de choix entrevu avant
       if (geoOk) return false;   // position déjà autorisée : l'appli va trouver la ville toute seule, on attend l'accueil
       return !!document.getElementById("wz-locate-top");
     }

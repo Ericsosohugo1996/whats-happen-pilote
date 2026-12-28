@@ -9619,11 +9619,12 @@ document.getElementById("detail-distance").textContent = window.__wzDistLine ? w
 }
  
 function iconFor(cat){
-  return { Musique:"🎷", Marché:"🛍️", Brocante:"🧺", Festival:"🎪", Sport:"🏁", Soirée:"🎧", Expo:"🖼️", "À voir":"🏛️", "Bons plans":"🏷️" }[cat] || "📌"; 
+  return { Musique:"🎷", Marché:"🛍️", Brocante:"🧺", Festival:"🎪", Sport:"🏁", Soirée:"🎧", Expo:"🖼️", "À voir":"🏛️", "Bons plans":"🏷️", Bar:"🍸" }[cat] || "📌"; 
 }
  
 // ---- view switching ----
 function showView(name){
+  if (!document.getElementById("view-" + name)) return; // bouton sans écran à lui (« Photo souvenir ») : ne jamais tout cacher
   ["discover","detail","publish","confirm","favorites","photos"].forEach(v => {
     document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
   });
@@ -10209,7 +10210,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
  
   document.getElementById("btn-publish-header").onclick = () => showView("publish");
-  document.querySelectorAll(".nav-item").forEach(b => {
+  document.querySelectorAll(".nav-item[data-view]").forEach(b => {
     b.onclick = () => showView(b.dataset.view);
   });
   document.getElementById("btn-back-publish").onclick = () => showView("discover");

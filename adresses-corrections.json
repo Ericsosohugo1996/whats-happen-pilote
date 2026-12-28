@@ -1,0 +1,13 @@
+{
+ "_note": "Corrections humaines des « Adresses à découvrir », appliquées par adresses-osm.js à chaque passage. Rien n'est jamais corrigé automatiquement : un signalement arrive par e-mail, quelqu'un vérifie, puis l'ajoute ici. Clé : l'identifiant écrit dans l'e-mail (n123456). « retirer »: true (fermée, doublon, hors sujet), ou « nom », « adresse », « cuisine » (mots d'OpenStreetMap, ex. [\"italian\"]). Toujours une « raison » avec la date. Le mieux est de corriger aussi OpenStreetMap, avec sa propre vérification : tout le monde en profite.",
+ "adresses": {
+  "n1264875612": {
+   "retirer": true,
+   "raison": "« Lily Wang », Paris 7e : fiche « oriental », mot ambigu, alors que le nom est chinois ; rangée à tort avec les tables libanaises et marocaines (relecture du 27/12/2026)."
+  },
+  "n6388855934": {
+   "retirer": true,
+   "raison": "« Eataly Paris Marais » : enseigne internationale, un seul magasin en France, donc invisible pour la règle des chaînes ; elle arrivait en tête de « restaurant italien » à Paris (vu le 28/12/2026)."
+  }
+ }
+}
