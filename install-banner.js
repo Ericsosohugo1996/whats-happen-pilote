@@ -49,7 +49,7 @@
       ? '<p class="wi-d">Ajoute Whazup à ton écran d’accueil : il s’ouvre en plein écran, plus vite, comme une vraie appli.</p>' +
         '<div class="wi-a"><button class="wi-go" type="button">Installer</button><button class="wi-later" type="button">Plus tard</button></div>'
       : isIOS
-        ? '<p class="wi-d">Sur iPhone, 2 gestes : touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut, en bas de Safari), puis <b>« Sur l’écran d’accueil »</b>.</p>' +
+        ? '<p class="wi-d">Sur iPhone : touche <b>Partager</b> (le carré avec une flèche vers le haut), puis <b>« Sur l’écran d’accueil »</b>. Tu ne vois pas ce bouton ? Ouvre le menu juste à côté de l’adresse (<b>☰</b> ou <b>•••</b>).</p>' +
           '<div class="wi-a"><button class="wi-go wi-ok" type="button">J’ai compris</button><button class="wi-later" type="button">Plus tard</button></div>'
         : '<p class="wi-d">Sur Android : ouvre le menu <b>⋮</b> de Chrome, puis <b>« Installer l’application »</b> (ou « Ajouter à l’écran d’accueil »).</p>' +
           '<div class="wi-a"><button class="wi-go wi-ok" type="button">J’ai compris</button><button class="wi-later" type="button">Plus tard</button></div>';
