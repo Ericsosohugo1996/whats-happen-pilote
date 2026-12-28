@@ -203,6 +203,7 @@
       if (b.classList.contains("nr-x")) return fermer();
       if (d.ev) { revenir = { y: ec.scrollTop, x: cartes.scrollLeft }; cacher(); return openDetail(d.ev); }
       if (d.lieu && findEventById(d.lieu)) { revenir = { y: ec.scrollTop, x: cartes.scrollLeft }; cacher(); return openDetail(d.lieu); }   // un lieu qui a sa fiche ; « retour » ramène ici
+      if (d.lieu && window.__wzIdee && window.__wzIdee.plan && window.__wzIdee.plan(d.lieu)) return;   // le plan par-dessus : on reste dans la recherche
       if ("lieu" in d) { var ph = q.value.trim(); return passer(function (I) { I.lieu(ph, d.lieu); }); }
       if ("plus" in d) { combien += 30; return dessiner(); }
       if ("liste" in d) return surAccueil();
