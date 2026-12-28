@@ -19,7 +19,7 @@ assert.ok(fs.readFileSync(path.join(R, ".github/workflows/empreinte.yml"), "utf8
 {
   const app = fs.readFileSync(path.join(R, "app.js"), "utf8"), fr = '<script src="min/lang-fr.js"></script>', c = A.sansTraductions(app, fr), corps = (x) => x.split("\n").length;
   assert.strictEqual(A.sansTraductions(app, ""), app);
-  assert.ok(c.includes("\nconst TRANSLATIONS = {};\n") && c.includes("\nconst CITY_INFO_EN = {};\n") && corps(c) < corps(app) - 600);
+  assert.ok(/^const TRANSLATIONS = \{\};\s*$/m.test(c) && /^const CITY_INFO_EN = \{\};\s*$/m.test(c) && corps(c) < corps(app) - 600);
   new (require("vm").Script)(c);
   for (const n of ["CITY_INFO", "SEED_EVENTS", "CITIES"]) { const p = (x) => { const a = x.indexOf("\nconst " + n + " ="); assert.ok(a > 0, n); return x.slice(a, a + 3000); }; assert.strictEqual(p(c), p(app), n); }
 }
