@@ -351,7 +351,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
           <div style="text-align:center; width:52px;"><div style="width:38px;height:38px;border-radius:50%;background:#FCEAE7;color:#E8604C;display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 4px;">👥</div><div style="font-size:8.5px;font-weight:700;color:#6B7280;">Habitants</div></div>
           <div style="text-align:center; width:52px;"><div style="width:38px;height:38px;border-radius:50%;background:#FCEAE7;color:#E8604C;display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 4px;">🏺</div><div style="font-size:8.5px;font-weight:700;color:#6B7280;">Patrimoine</div></div>
         </div>
-        <button type="button" id="propose-place-btn" style="width:100%; padding:12px; border-radius:12px; border:1px dashed #ccc; background:transparent; color:#333; font-size:13px; font-weight:600; cursor:pointer;">🏪 Vous gérez un bar, un lieu ou une association ? Proposez-le</button>
+        <button type="button" id="propose-place-btn" style="width:100%; padding:12px; border-radius:12px; border:1px dashed #ccc; background:transparent; color:#333; font-size:13px; font-weight:600; cursor:pointer;">🏪 Tu gères un bar, un lieu ou une association ? Propose-le</button>
         <div id="propose-place-form" style="display:none; margin-top:10px;">
           <label class="field">
             <span>Nom du lieu</span>
@@ -376,16 +376,16 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
           </label>
           <label class="field">
             <span>Description courte</span>
-            <textarea id="propose-place-description" rows="3" placeholder="Quelques mots pour présenter votre établissement"></textarea>
+            <textarea id="propose-place-description" rows="3" placeholder="Quelques mots pour présenter ton établissement"></textarea>
           </label>
           <label class="field">
-            <span>Votre email de contact</span>
+            <span>Ton email de contact</span>
             <input type="email" id="propose-place-email" placeholder="ton@email.com">
           </label>
           <p id="propose-place-error" style="display:none; color:#c0392b; font-size:12px; margin:0 0 8px;"></p>
           <button type="button" class="btn-primary btn-block" id="propose-place-submit">Envoyer ma proposition</button>
         </div>
-        <div id="propose-place-confirm" style="display:none; margin-top:10px; background:rgba(46,204,113,0.15); border-radius:12px; padding:12px 14px; font-size:12.5px; color:#1c5f3a;">✓ Merci ! Votre proposition a bien été reçue, elle sera étudiée sous quelques jours.</div>
+        <div id="propose-place-confirm" style="display:none; margin-top:10px; background:rgba(46,204,113,0.15); border-radius:12px; padding:12px 14px; font-size:12.5px; color:#1c5f3a;">✓ Merci ! Ta proposition a bien été reçue, elle sera étudiée sous quelques jours.</div>
       </div>
     </div>
   </div>
@@ -526,7 +526,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   <main id="view-publish" class="view hidden">
     <button class="back-btn" id="btn-back-publish" data-i18n="← Retour">← Retour</button>
     <h1 class="form-title" data-i18n="Nouvel événement">Nouvel événement</h1>
-    <p class="form-sub" data-i18n="Votre événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).">Votre événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).</p>
+    <p class="form-sub" data-i18n="Ton événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).">Ton événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).</p>
     <form id="publish-form" class="publish-form">
       <label class="field">
         <span data-i18n="Titre">Titre</span>
@@ -585,7 +585,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   <span class="confetti confetti-4"></span>
   <div class="confirm-icon">✓</div>
  <h1 data-i18n="Événement envoyé !">Événement envoyé !</h1>
-  <p data-i18n="Il sera visible par tous après validation (généralement sous 24h). Merci pour votre contribution !">Il sera visible par tous après validation (généralement sous 24h). Merci pour votre contribution !</p>
+  <p data-i18n="Il sera visible par tous après validation (généralement sous 24h). Merci pour ta contribution !">Il sera visible par tous après validation (généralement sous 24h). Merci pour ta contribution !</p>
   <button class="btn-primary" id="btn-confirm-back" data-i18n="Retour à l'accueil">Retour à l'accueil</button>
 </div>
   </main>
@@ -600,7 +600,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     <h1 class="form-title favorites-title" data-i18n="❤️ Mes favoris">❤️ Mes favoris</h1>
     <button type="button" id="btn-invite-friend" data-i18n="📤 Inviter un ami (il reçoit 10 pts de bienvenue)" style="display:block; width: calc(100% - 32px); box-sizing: border-box; margin: 14px 16px; padding: 14px 20px; background: linear-gradient(135deg, #6C5CE7, #4834b0); color: #ffffff; border: none; border-radius: 14px; font-weight: 700; font-size: 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); cursor: pointer;">📤 Inviter un ami (il reçoit 10 pts de bienvenue)</button>
     <section id="favorites-list" class="event-list"></section>
-    <p id="favorites-empty" class="empty-state hidden" data-i18n="Vous n'avez pas encore de favoris. Ouvrez un événement et appuyez sur le cœur pour l'ajouter ici.">Vous n'avez pas encore de favoris. Ouvrez un événement et appuyez sur le cœur pour l'ajouter ici.</p>
+    <p id="favorites-empty" class="empty-state hidden" data-i18n="Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.">Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.</p>
   </main>
   <!-- ===================== VUE : MES PHOTOS (souvenirs par ville) ===================== -->
   <main id="view-photos" class="view hidden">

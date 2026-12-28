@@ -1265,7 +1265,7 @@
         navigator.share({ title: "Whazup", text: text }).catch(function () {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(text).then(function () {
-          if (typeof showShareToast === "function") showShareToast("✓ Lien copié ! Collez-le dans votre message.");
+          if (typeof showShareToast === "function") showShareToast("✓ Lien copié ! Colle-le dans ton message.");
         }).catch(function () {});
       }
     });

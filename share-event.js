@@ -52,7 +52,7 @@ async function shareCurrentEvent() {
   }
   try {
     await navigator.clipboard.writeText(text);
-    showShareToast("✓ Lien copié ! Collez-le dans votre message.");
+    showShareToast("✓ Lien copié ! Colle-le dans ton message.");
   } catch (e) {
     showShareToast("Impossible de copier automatiquement.");
   }
