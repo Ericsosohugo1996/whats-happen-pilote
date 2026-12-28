@@ -7,7 +7,7 @@ async function page(ua, ville) {
   const el = {}, get = (id) => el[id] || (el[id] = { innerHTML: "", textContent: "", addEventListener() {} });
   vm.runInNewContext(js, { document: { getElementById: get, addEventListener() {} }, navigator: { userAgent: ua, maxTouchPoints: 0, geolocation: {} }, sessionStorage: { getItem: () => ville ? JSON.stringify(ville) : null }, fetch: (u) => Promise.resolve({ ok: true, json: () => u.includes("paris") ? P.map((x) => ({ ...x })) : [] }), history: {}, location: {}, Promise });
   await new Promise((r) => setTimeout(r, 5));
-  return { noms: [...el.list.innerHTML.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]), liens: [...el.list.innerHTML.matchAll(/class="go" href="(.*?)"/g)].map((m) => m[1]), villes: [...el.cities.innerHTML.matchAll(/class="chip( on)?" data-c="(.*?)"/g)].map((m) => m[2] + (m[1] ? "*" : "")) };
+  return { noms: [...el.list.innerHTML.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]), liens: [...el.list.innerHTML.matchAll(/class="go" data-id="\d+" href="(.*?)"/g)].map((m) => m[1]), villes: [...el.cities.innerHTML.matchAll(/class="chip( on)?" data-c="(.*?)"/g)].map((m) => m[2] + (m[1] ? "*" : "")) };
 }
 (async () => {
   let r = await page(IP("18_6"), { n: "Paris", la: 48.85, lo: 2.35 });

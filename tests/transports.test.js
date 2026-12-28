@@ -15,4 +15,10 @@ for (const p of ["", "Paris, Paris", "Divers lieux, Paris", "Multi-lieux, Paris"
 assert(transports(ici("Salle X, Paris", 48.87)));   // position sûre : comme avant
 assert.strictEqual(ligne(seine), "📍 Distance exacte inconnue");
 w.state.userPos = { lat: 48.84, lng: 2.3 }; assert.strictEqual(ligne(seine), "📍 À environ 4,3 km de toi");
+// une adresse à découvrir : ses coordonnées (nom peu connu, numéro « Vers 20 Rue… »), dans la forme que comprend l'iPhone
+const am = { title: "Amagat", isPlace: true, exact: true, city: "paris", place: "Vers 20 Rue X, Paris", lat: 48.85796, lng: 2.396532 };
+assert.strictEqual(lienPlans(am), "https://maps.apple.com/?saddr=48.840000,2.300000&daddr=48.857960%2C2.396532&sll=48.857960,2.396532&dirflg=r");
+w.navigator = { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) Version/26.0" }; w.state.userPos = null; vm.runInContext(src, w);
+assert.strictEqual(w.window.__t.lienPlans(am), "https://maps.apple.com/directions?destination=48.857960,2.396532&mode=transit");
+assert(w.window.__t.lienPlans(seine).includes("daddr=La%20Nouvelle"), "les sorties : comme avant");
 console.log("transports : OK");
