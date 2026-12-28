@@ -108,8 +108,21 @@
   function mots(t) { return garde(MOTS, t, function (x) { return R.words(x, ""); }); }
   // Appelée à chaque remise à neuf de la liste (11 500 sorties et lieux à Paris) : on cherche seulement les quelques noms et numéros
   // des lieux essentiels, au lieu de ranger toute la liste ; les comparaisons de lieux sont gardées tant que les lieux sont les mêmes.
-  var VOULUS = {};
+  var VOULUS = {}, DERNIER = null;
+  // Ouvrir une fiche relit la liste entière plusieurs fois : tant que ce sont les mêmes sorties et les mêmes lieux essentiels,
+  // les ajouts sont les mêmes (Paris, téléphone lent : les trois quarts de l'attente au toucher, 28/12)
+  function pareil(d, list, cles) {
+    if (!d || d.list.length !== list.length || d.cles.length !== cles.length) return false;
+    for (var k = 0; k < cles.length; k++) if (d.arrs[k] !== ESS[cles[k]] || d.nb[k] !== (ESS[cles[k]] || []).length || d.cles[k] !== cles[k]) return false;
+    for (var i = 0; i < list.length; i++) if (d.list[i] !== list[i]) return false;
+    return true;
+  }
   function addEss(list) {
+    var cles = Object.keys(ESS);
+    if (!pareil(DERNIER, list, cles)) DERNIER = { list: list.slice(), cles: cles, arrs: cles.map(function (c) { return ESS[c]; }), nb: cles.map(function (c) { return (ESS[c] || []).length; }), add: aAjouter(list) };
+    return DERNIER.add.length ? list.concat(DERNIER.add) : list;
+  }
+  function aAjouter(list) {
     var add = [];
     Object.keys(ESS).forEach(function (c) {
       var arr = ESS[c]; if (!arr || !arr.length) return;
@@ -128,7 +141,7 @@
         if (!m) add.push(p);
       });
     });
-    return add.length ? list.concat(add) : list;
+    return add;
   }
   function verified(ev) {
     var m = ev && VER[ev.city]; if (!m) return null;
