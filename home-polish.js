@@ -11,7 +11,7 @@
   "use strict";
   if (typeof renderDiscover !== "function" || typeof visibleEvents !== "function" || typeof renderArrondissementFilter !== "function") return;
   var FIRST = 30, STEP = 40;
-  var page = FIRST, sig = "", full = [], shown = 0;
+  var page = FIRST, sig = "", full = [], shown = 0, montrees = [];   // montrees : la partie déjà affichée
 
   function signature() {
     try {
@@ -32,7 +32,7 @@
     // les vraies sorties toujours avant les lieux ouverts toute l'année : pour « Demain » ou une date choisie, les expos et marchés
     // de plusieurs jours arrivaient après des centaines de musées et de bars, donc personne ne les voyait (22/12/2026)
     try { all = window.__wzSortiesAvant(all); } catch (e) {}
-    full = all; shown = all.length;
+    full = montrees = all; shown = all.length;
     var s = signature();
     if (s !== sig) { sig = s; page = FIRST; }
     // recherche d'ambiance : elle filtre les cartes déjà affichées, on ne coupe donc rien
@@ -44,7 +44,7 @@
       if (ev.featured) keep.push(ev);
       else if (n < page) { keep.push(ev); n++; }
     }
-    shown = keep.length;
+    montrees = keep; shown = keep.length;
     return keep;
   };
 
@@ -69,7 +69,9 @@
         more.addEventListener("click", function () { page += STEP; renderDiscover(); });
         list.parentNode.insertBefore(more, list.nextSibling);
       }
-      more.textContent = "Voir " + Math.min(STEP, rest) + " événements de plus · " + rest + " restants";
+      // la liste finit par les lieux ouverts toute l'année : « 3217 restants » comptait 3 087 musées et bars avec les 130 sorties de ce soir
+      var sorties = full.filter(function (e) { return e.date && !e.isPlace; }).length - montrees.filter(function (e) { return e.date && !e.isPlace; }).length;
+      more.textContent = sorties > 0 ? "Voir plus de sorties (" + sorties.toLocaleString("fr-FR") + ")" : "Voir plus de lieux ouverts toute l’année";
       more.hidden = false;
     } else if (more) more.hidden = true;
 

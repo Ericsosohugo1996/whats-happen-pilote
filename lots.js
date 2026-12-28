@@ -26,6 +26,6 @@ module.exports = {
   ],
   "lot-6.js": [
     "decouvrir.js", "noel.js", "nouvel-an.js", "nouveau/recherche.js", "nouveau/selection.js", "nouveau/nouveau.js", "nouveau/carte.js",
-    "nouveau/fiche.js", "nouveau/favoris.js", "nouveau/ameliorations.js",
+    "nouveau/fiche.js", "nouveau/favoris.js", "nouveau/ameliorations.js", "deeplink.js",
   ],
 };

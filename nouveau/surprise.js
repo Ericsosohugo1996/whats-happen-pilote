@@ -193,13 +193,15 @@
     function n(t) { return t.toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); }
     return best < 4 || n(v).indexOf(n(near.name)) !== -1 || n(near.name).indexOf(n(v)) !== -1 ? "" : v;
   }
+  // le nom de la salle ou du musée ; une simple adresse n'en est pas un, et on ne répète pas le titre
+  function salleDe(s) { var v = lieu(s.lieu).split(",")[0].trim(); return !v || /^\d/.test(v) || /^(rue|avenue|av\.?|boulevard|bd|place|quai|chemin|route|allée|impasse)\s/i.test(v) || v.length > 80 || String(s.lieu).indexOf(",") === -1 || s.titre.toLowerCase().indexOf(v.toLowerCase()) !== -1 ? "" : v; }
   function jourPasse(s) { return s.date === D(0) ? "aujourd’hui" : s.date === D(-1) ? "hier" : new Date(s.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); }
   // la fenêtre habituelle « Ajouter un souvenir » (souvenirs.js), déjà remplie ; la photo reste facultative
   function garder(id) {
     var s = suivi().filter(function (y) { return y.id === id; })[0]; if (!s || !window.__openAddSouvenirModal) return false;
     var m = mins(s.heure), d = new Date(s.date + "T00:00:00"); d.setMinutes(m == null ? 720 : m);
     window.__openAddSouvenirModal({
-      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: s.date === D(0) ? undefined : d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), deuxPhotos: true,
+      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: s.date === D(0) ? undefined : d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), lieu: salleDe(s), deuxPhotos: true,
       category: /Musique|Soirée|Festival/.test(s.genre) ? "Soirée" : /Expo|Spectacles|Théâtre/.test(s.genre) ? "Culture" : "Autre",
       onSaved: function () { retirer(s.id); mesure("s-souvenir"); }
     });

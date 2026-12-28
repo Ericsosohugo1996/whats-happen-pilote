@@ -9,7 +9,7 @@ function a(heure) {
   class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 27, heure, 0); } }
   const ctx = vm.createContext({ Date: D, D: jour, CITIES: { toulouse: { name: "Toulouse", lat: 43.6045, lng: 1.444 } }, haversineKm: (a, b, c, d) => Math.hypot(a - c, (b - d) * 0.72) * 111,
     localStorage: { getItem: (k) => garde[k] || null, setItem: (k, v) => { garde[k] = v; }, removeItem: (k) => { delete garde[k]; } }, window: { WzSelection: { titre: (e) => e.title.replace(/ - 26 Décembre$/, "") } }, mins: (t) => { const m = /^(\d+):(\d+)/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, nowM: () => heure * 60, api: () => ({ find: (id) => id === "ouvert" ? { fin: "18 h" } : null }), ouvert: (e) => e.fin || "", openFrom: (e) => e.category === "Expo", hh: (t) => t ? t.replace(":", " h ") : "", dayWord: (e) => e.date === jour(0) ? "Aujourd’hui" : "Demain" });
-  vm.runInContext(morceau("  function lieu(p)", "\n") + "\n" + morceau("  function titre(ev)", "  function free(ev)") + "\n" + morceau("  var SUIVI = ", "  window.__wzSurpriseSuivi") + "\n" + morceau("  function noterVu(", "  function question(") + "\nthis.t = { noterVu, aDemander, choisie, passees, retirer, remettre, communeDe, suivi, prochaines, commencee, quand: jourProchain };", ctx);
+  vm.runInContext(morceau("  function lieu(p)", "\n") + "\n" + morceau("  function titre(ev)", "  function free(ev)") + "\n" + morceau("  var SUIVI = ", "  window.__wzSurpriseSuivi") + "\n" + morceau("  function noterVu(", "  function question(") + "\nthis.t = { noterVu, aDemander, choisie, passees, retirer, remettre, salleDe, communeDe, suivi, prochaines, commencee, quand: jourProchain };", ctx);
   return ctx.t;
 }
 const choix = (id, date) => ({ ev: { id, title: "Concert " + id, date, time: "20:00", place: "Salle, Toulouse" }, src: "" });
@@ -38,6 +38,10 @@ assert.strictEqual(soir.quand({ id: "x", date: "2026-12-27", heure: "09:30", gen
 assert.strictEqual(soir.quand({ id: "ouvert", date: "2026-12-27", heure: "09:30", genre: "Expo" }), "Ouvert jusqu’à 18 h", "ouverte en ce moment : l'heure de fermeture connue");
 assert.strictEqual(soir.quand({ date: "2027-01-09", heure: "20:00" }), "Samedi 9 janvier, 20 h 00", "date entière au-delà d'une semaine");
 assert.strictEqual(t.communeDe(muret), "Muret");
+const salle = (lieu, titre) => t.salleDe({ lieu, titre: titre || "Visite matinale" });
+assert.strictEqual(salle("Bourse de commerce - Pinault Collection, 2, rue de Viarmes, 75001 Paris"), "Bourse de commerce - Pinault Collection");
+for (const l of ["13 Rue de la Pleau, Toulouse", "Rue de la Paix, Paris", "Paris", ""]) assert.strictEqual(salle(l), "", "une adresse n'est pas un nom de salle : " + l);
+assert.strictEqual(salle("Le Bikini, Toulouse", "Soirée au Bikini : le Bikini fête Noël"), "", "le nom de la salle n'est pas répété");
 assert.strictEqual(t.communeDe({ lieu: "Salle, Toulouse", lat: 43.6, lng: 1.43 }), "");
 assert.strictEqual(t.communeDe({ lieu: "Salle sans commune", lat: 43.46, lng: 1.32 }), "", "commune jamais devinée");
 console.log("Surprends-moi et le carnet : tests réussis");

@@ -225,7 +225,7 @@
     if (sig !== sync.sig) { sync.sig = sig; document.body.classList.add("nv-short"); }
     var all = $$("#event-list .event-card").length, lim = small.matches ? 6 : 12;
     more.hidden = !(document.body.classList.contains("nv-short") && all > lim);
-    setText(more, "Voir plus de sorties" + (nb > lim ? " (" + nb.toLocaleString("fr-FR") + ")" : ""));
+    setText(more, "Voir plus de sorties" + (nb > lim ? " (" + (nb - lim).toLocaleString("fr-FR") + ")" : ""));   // celles qui restent, comme le bouton suivant (home-polish.js)
 
     // temps forts : textes et nombres repris des bandeaux du site
     [["#wz-nl", ".nv-nl"], ["#wz-ny", ".nv-ny"]].forEach(function (x) {
