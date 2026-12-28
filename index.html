@@ -117,6 +117,8 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
 </noscript>
 <!-- déc. 2026 : même fond bleu nuit que l'écran d'ouverture (ouverture.js), pour ne plus voir d'abord l'ancien dégradé bleu clair -->
 <div id="splash-screen" class="splash-screen" style="background:radial-gradient(120% 90% at 50% 38%,#14264d 0%,#050e22 100%)">
+    <!-- image transparente : Safari garde un écran blanc tant que la page n'a ni image de plus de 32 x 32 points ni 200 caractères (WebKit, LocalFrameView) ; un fond de couleur ne compte pas -->
+    <img alt="" aria-hidden="true" width="64" height="64" style="position:absolute;left:0;top:0;pointer-events:none" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAQMAAACQp+OdAAAAA1BMVEULFziGru4zAAAAAXRSTlMAQObYZgAAAA9JREFUeNpjYBgFo4B8AAACQAAB4E0dRAAAAABJRU5ErkJggg==">
     <svg class="splash-logo" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bgSober" x1="0%" y1="0%" x2="100%" y2="100%">
