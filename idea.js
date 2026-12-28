@@ -695,6 +695,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     // « Adresses à découvrir » pour la dernière phrase lue par lieux() : du HTML, ou null (rien, ou pas encore arrivé : pret() est alors appelé)
     adresses: adressesPres,
     adressesEnRoute: function () { return !!genre && (window.WzAdresses ? window.WzAdresses.enRoute() : !!enChemin); },
+    // une adresse touchée dans la recherche : la même fenêtre « Comment y aller » que pour une sortie, par-dessus la recherche
+    plan: function (id) { var e = findEv(id); if (!e || !e.isPlace || !e.lat) return false; ouvrirPlan(e); return true; },
     lieu: function (q, id) { depart(); demander(q); if (id) screenRoute(id); },
     envie: function (k, w) { depart(w); S.mood = k; S.want = mood(k)[3].slice(); restosLoad().then(function () { if (document.getElementById("wz-idea") && S.mood === k && S.ecran === "res") go(); }); go(); },
     phrase: function (q, w) { var s0 = S; S = { when: w || "tonight", want: [], zone: "city", offset: 0, ranked: [] }; var ok = flou(q); if (!ok) S = s0; else document.body.classList.add("wz-idea-open"); return ok; },
@@ -977,6 +979,15 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   var rmap = null;
   function killMap() { if (rmap) { try { rmap.remove(); } catch (e) {} rmap = null; } }
   function findEv(id) { var ad = window.WzAdresses && window.WzAdresses.fiche(id); if (ad) return ad; var bb = barById(id); if (bb) return barEv(bb); if (isRestoId(id)) { var rr = (window.__wzRestos || []).filter(function (x) { return x.id === id; })[0]; return rr ? restoEv(rr) : null; } try { return allEvents().filter(function (e) { return String(e.id) === String(id); })[0]; } catch (e) { return null; } }
+  // plan, à pied, à vélo, transports (route-modes.js), pour un lieu ; à défaut, l'ancien écran à pied
+  function ouvrirPlan(ev) {
+    var f = function () {
+      if (!window.__wzOpenRoute) return document.getElementById("wz-idea") ? screenRoute(ev.id) : window.open("https://www.openstreetmap.org/?mlat=" + ev.lat + "&mlon=" + ev.lng + "#map=17/" + ev.lat + "/" + ev.lng, "_blank");
+      window.__wzOpenRoute(Object.assign({}, ev, { lat: +ev.lat, lng: +ev.lng, exact: !ev.approx && !ev.noGeo && !ev.geoApprox, note: (/^Adresse/.test(ev.credit || "") ? ev.credit + " · " : "") + "Vérifie les horaires avant de te déplacer." }));
+    };
+    if (window.__wzOpenRoute && typeof L !== "undefined" || !window.__wzPlusTard) return f();
+    window.__wzPlusTard().then(f);
+  }
   function screenRoute(id) {
     var ev = findEv(id), r = root();
     if (!ev || !ev.lat || !ev.lng) return screenResult();
@@ -1610,7 +1621,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var b = e.target.closest("#wz-idea [data-i]"); if (!b) return;
     var a = b.dataset.i, v = b.dataset.v;
     if (a === "close") { killMap(); return close(); }
-    if (a === "route") { e.preventDefault(); S.fromDinner = false; return screenRoute(b.dataset.id); }
+    if (a === "route") { e.preventDefault(); S.fromDinner = false; var lx = findEv(b.dataset.id); return lx && lx.isPlace && lx.lat ? ouvrirPlan(lx) : screenRoute(b.dataset.id); }
     if (a === "back") { var yr = S.yr || 0; S.yr = 0; killMap(); if (S.fromDinner) return screenDinner(); screenResult(); if (yr) root().scrollTop = yr; return; }
     if (a === "dinner") { track("surprise_dinner"); S.dMax = 15; S.dOff = 0; S.dSlot = dinnerSlot(); S.fromDinner = false; return restosLoad().then(screenDinner); }
     if (a === "dnext") { track("surprise_dinner_next"); S.dOff = (S.dOff || 0) + 1; return screenDinner(); }

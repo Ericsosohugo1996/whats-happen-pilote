@@ -123,8 +123,18 @@ html{overflow-x:clip}
     var s=(x.e||[]).map(function(k){return LAB[k]}).filter(Boolean).join(" · ");
     var u=IOS?plans(x):"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.la+","+x.lo);
     var rp="mailto:whazup.contact@gmail.com?subject="+encodeURIComponent("Adresse à vérifier : "+x.t+" ("+x.c+")")+"&body="+encodeURIComponent("Bonjour,\n\nAdresse : "+x.t+" ("+x.c+")\nProblème : fermée / adresse incorrecte / autre :\n\nMerci !");
-    return '<article class="card"><div class="tag">ADRESSE CACHÉE</div><h2>'+esc(x.t)+'</h2><div class="k">'+esc(x.k)+'</div><p class="d">'+esc(x.d)+'</p><div class="meta"><span>📍 '+esc(x.c)+(x._d!=null?" · "+(x._d<1?Math.round(x._d*1000)+" m":x._d.toFixed(1)+" km"):"")+'</span><span class="slots">'+esc(s)+'</span><a class="go" href="'+u+'" target="_blank" rel="noopener">Y aller</a></div><a class="rep" href="'+rp+'">Signaler : fermé ou erreur</a></article>';
+    return '<article class="card"><div class="tag">ADRESSE CACHÉE</div><h2>'+esc(x.t)+'</h2><div class="k">'+esc(x.k)+'</div><p class="d">'+esc(x.d)+'</p><div class="meta"><span>📍 '+esc(x.c)+(x._d!=null?" · "+(x._d<1?Math.round(x._d*1000)+" m":x._d.toFixed(1)+" km"):"")+'</span><span class="slots">'+esc(s)+'</span><a class="go" data-id="'+ALL.indexOf(x)+'" href="'+u+'" target="_blank" rel="noopener">Y aller</a></div><a class="rep" href="'+rp+'">Signaler : fermé ou erreur</a></article>';
   }
+  // « Y aller » : le même plan que pour une sortie (à pied, à vélo, transports), chargé au premier toucher ; s'il n'arrive pas, le lien vers Plans ou Google Maps
+  var plan;
+  function chargerPlan(){return plan||(plan=new Promise(function(ok,non){var s=document.createElement("script");s.src="tables-plan.js";s.onload=function(){window.wzPlanPret.then(ok,non)};s.onerror=non;document.head.appendChild(s)}),plan.catch(function(){plan=null}),plan)}
+  document.addEventListener("click",function(e){
+    var g=e.target.closest(".go");if(!g||e.metaKey||e.ctrlKey||!window.Promise)return;
+    var x=ALL[g.dataset.id];if(!x)return;
+    e.preventDefault();g.textContent="Un instant…";
+    var temps=new Promise(function(ok,non){setTimeout(non,8000)});
+    Promise.race([chargerPlan(),temps]).then(function(){g.textContent="Y aller";window.wzOuvrirPlan(x)},function(){g.textContent="Y aller";location.href=g.href});
+  });
   document.addEventListener("click",function(e){
     var b=e.target.closest(".chip");if(!b)return;
     if(b.dataset.s){slot=b.dataset.s}
