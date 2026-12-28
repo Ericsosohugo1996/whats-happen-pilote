@@ -228,6 +228,23 @@
     // le petit paquet couvre 10 jours (split-data.js), 11 par prudence : on ne le saute que si la sortie est sûrement après
     if (/^\d{4}-\d{2}-\d{2}$/.test(jour) && Date.parse(jour) > Date.now() + 11 * 864e5) lointain = ql.get("v") || "";
   } catch (e) {}
+  // ---- Paris : les cartes « À ne pas manquer ce soir », choisies à l'avance par le robot (premieres-cartes.js, 6 Ko) ----
+  // Demandées tout de suite avec leurs deux premières photos ; nouveau/nouveau.js les montre jusqu'à l'arrivée du calendrier complet.
+  // Pour annuler : retirer ce bloc.
+  try {
+    if (backCity === "paris" && !new URLSearchParams(location.search).get("ev") && !window.__wzTete) origFetch("/data/premieres/paris.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var jour = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });   // AAAA-MM-JJ : app.js, et son calcul du jour, ne sont pas encore là
+      var creneaux = d && d.j && d.j[jour]; if (!creneaux || !creneaux.length) return;
+      var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, now = h(20), ici = creneaux[0];
+      creneaux.forEach(function (c) { if (c[0] <= h(0)) ici = c; });
+      // une sortie commencée depuis plus de 20 minutes n'est jamais montrée, même règle que nouveau/selection.js
+      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && !(e.time < now && !(e.horaires && e.horaires.fin > now)); });
+      if (l.length < 2) return;
+      window.__wzTete = { ville: "paris", jour: jour, l: l, quand: Date.now() };
+      l.slice(0, 2).forEach(function (e) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.href = e.photo; document.head.appendChild(p); });
+      if (window.__nvTete) window.__nvTete();
+    }).catch(function () {});
+  } catch (e) {}
   // les photos des deux premières cartes sont demandées dès que les cartes existent, sans attendre le calcul de la page
   function premieresPhotos() {
     [].slice.call(document.querySelectorAll("#event-list .event-card img"), 0, 2).forEach(function (i) { i.fetchPriority = "high"; i.loading = "eager"; });
@@ -296,7 +313,7 @@
             var later = function (f) { setTimeout(f, absente ? 0 : 4000); };
             later(function () {
               addFull(soon).catch(function (e) { console.error("Chargement complet de " + id + " impossible", e); })
-                .then(function () { rerender(); });
+                .then(function () { window.__wzCalendrier = key; rerender(); });
             });
           } else {
             return addFull(null).then(function () { loaded[id] = true; });
