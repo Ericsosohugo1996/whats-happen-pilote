@@ -148,6 +148,7 @@
       .catch(function () { return {}; }).then(function (d) { COM[city] = d || {}; });
     return comP[city];
   }
+  window.__wzMentionPhoto = function (u, texte) { COM_URL[u] = texte; };   // photo-du-lieu.js : « Quartier : place du Forum »
   function cleCommune(place) {
     return R.fold(String(place || "").replace(/,\s*France\s*$/i, "").split(",").pop()).replace(/^.*\b\d{5}\b/, "").replace(/\bcedex\b.*$/, "").replace(/\d+(er|e|eme)? arr.*$/, "").replace(/œ/g, "oe")
       .replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(le|la|les|l) /, "");
@@ -358,7 +359,7 @@
     }
     var old = host.querySelector(":scope > .wz-amb-tag");
     if (old) { if (old.textContent === text) return; old.remove(); }
-    if ((text === MENTION || text.indexOf("Photo : ") === 0) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
+    if ((text === MENTION || /^(Photo|Quartier) : /.test(text)) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
     var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = text;
     aPoser.push([host, t]);
   }

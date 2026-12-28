@@ -3,7 +3,8 @@
 //  1. BARS : photo officielle (offices de tourisme, DATAtourisme) regardée une par une, voir photos-lieux-plus.json ;
 //  2. ÉVÉNEMENTS qui n'ont qu'une illustration : si l'événement a lieu dans un endroit dont la vraie photo a déjà été
 //     contrôlée à l'œil (photos-controlees/), même nom et à moins de 400 m, on montre cet endroit ;
-//  3. SALLES : photo de la salle regardée une par une, voir « salles » dans photos-lieux-plus.json.
+//  3. SALLES : photo de la salle regardée une par une, voir « salles » dans photos-lieux-plus.json ;
+//  4. QUARTIER : à la place d'un dessin, une place, un jardin ou un pont contrôlé à l'œil à moins de 500 m, annoncé « Quartier : … » (28 déc. 2026).
 // Une vraie affiche d'événement n'est jamais remplacée. La source est toujours indiquée.
 // À placer juste après photo-verifiee.js. POUR ANNULER : retirer la ligne <script src="photo-du-lieu.js"> dans index.html.
 (function () {
@@ -71,6 +72,28 @@
     });
     return best;
   }
+  // Ni l'événement ni sa salle : la fiche le dit, l'image porte « Quartier : <nom> », et la photo compte toujours comme une illustration.
+  // Seulement des endroits où l'on passe à pied, sur Wikimedia Commons (auteur et licence connus). Un des trois plus proches, toujours le même pour un même événement.
+  var DEHORS = /^(place|placette|square|jardin|parc|pont|port|vieux port|quai|fontaine|cathedrale|basilique|esplanade|promenade|plage|phare|tour|porte|remparts|cours|beffroi)\b/, PAS_DEHORS = /\b(musee|cimetiere|centre commercial|parking|gare)\b/;
+  function quartier(ev, m) {
+    var l = [];
+    Object.keys(m).forEach(function (k) {
+      m[k].forEach(function (p) {
+        var t = R.fold(p.titre);
+        if (!DEHORS.test(t) || PAS_DEHORS.test(t) || !/^https:\/\/(thumb|upload)\.wikimedia\.org\//.test(p.u) || !p.auteur || !p.licence) return;
+        var x = metres(ev, p); if (x <= 500) l.push({ x: x, p: p });
+      });
+    });
+    if (!l.length) return false;
+    l = l.sort(function (a, b) { return a.x - b.x; }).slice(0, 3);
+    var n = 0; String(ev.title || ev.id).split("").forEach(function (c) { n = (n * 31 + c.charCodeAt(0)) >>> 0; });
+    var p = l[n % l.length].p;
+    ev.photo = p.u + (p.u.indexOf("?") < 0 ? "?" : "&") + "wz=quartier";   // adresse à part : la fiche de la place elle-même garde sa photo sans cette mention
+    ev.photoCredit = "Photo du quartier (" + p.titre + "), pas de l'événement · " + p.auteur + ", " + p.licence + " · Wikimedia Commons";
+    ev.photoPage = p.page || ""; ev.photoGeneric = true; ev.photoQuartier = true; delete ev.photoNeutral;
+    if (window.__wzMentionPhoto) window.__wzMentionPhoto(ev.photo, "Quartier : " + p.titre);
+    return true;
+  }
   function appliquer(liste, genre, v, d, m) {
     var bars = (d.bars && d.bars[v]) || {}, salles = (d.salles && d.salles[v]) || [];
     liste.forEach(function (ev) {
@@ -91,6 +114,7 @@
         if (s.m && cle(ev.place).indexOf(s.m) < 0) continue;     // plusieurs lieux à la même adresse : le nom doit y être
         poser(ev, s.u, "Photo du lieu : " + s.c, s.p); return;
       }
+      if (ev.photoNeutral) quartier(ev, m);
     });
   }
   window.fetch = function (input) {
