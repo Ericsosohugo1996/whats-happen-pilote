@@ -9,7 +9,7 @@ function a(heure) {
   class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 27, heure, 0); } }
   const ctx = vm.createContext({ Date: D, D: jour, CITIES: { toulouse: { name: "Toulouse", lat: 43.6045, lng: 1.444 } }, haversineKm: (a, b, c, d) => Math.hypot(a - c, (b - d) * 0.72) * 111,
     localStorage: { getItem: (k) => garde[k] || null, setItem: (k, v) => { garde[k] = v; }, removeItem: (k) => { delete garde[k]; } }, window: { WzSelection: { titre: (e) => e.title.replace(/ - 26 Décembre$/, "") } }, mins: (t) => { const m = /^(\d+):(\d+)/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, nowM: () => heure * 60, api: () => ({ find: (id) => id === "ouvert" ? { fin: "18 h" } : null }), ouvert: (e) => e.fin || "", openFrom: (e) => e.category === "Expo", hh: (t) => t ? t.replace(":", " h ") : "", dayWord: (e) => e.date === jour(0) ? "Aujourd’hui" : "Demain" });
-  vm.runInContext(morceau("  function lieu(p)", "\n") + "\n" + morceau("  function titre(ev)", "  function free(ev)") + "\n" + morceau("  var SUIVI = ", "  window.__wzSurpriseSuivi") + "\nthis.t = { choisie, passees, retirer, communeDe, suivi, prochaines, commencee, quand: jourProchain };", ctx);
+  vm.runInContext(morceau("  function lieu(p)", "\n") + "\n" + morceau("  function titre(ev)", "  function free(ev)") + "\n" + morceau("  var SUIVI = ", "  window.__wzSurpriseSuivi") + "\n" + morceau("  function noterVu(", "  function question(") + "\nthis.t = { noterVu, aDemander, choisie, passees, retirer, communeDe, suivi, prochaines, commencee, quand: jourProchain };", ctx);
   return ctx.t;
 }
 const choix = (id, date) => ({ ev: { id, title: "Concert " + id, date, time: "20:00", place: "Salle, Toulouse" }, src: "" });
@@ -18,6 +18,9 @@ const muret = { lieu: "Théâtre des Préambules, Muret", lat: 43.4617, lng: 1.3
 const t = a(10);
 t.choisie(choix("hier", "2026-12-26")); t.choisie(choix("jour", "2026-12-27")); t.choisie(choix("vieux", "2026-12-01"));
 assert.strictEqual(t.passees().map((s) => s.id).join(), "hier", "seulement les sorties passées, à partir du lendemain, 14 jours au plus");
+const vue = () => (t.aDemander() || {}).id;
+assert.strictEqual(vue(), "hier"); t.noterVu("hier", 1); assert.strictEqual(vue(), "hier", "fermée sans réponse : la question revient une fois");
+t.noterVu("hier", 2); assert.strictEqual(vue(), undefined, "vue deux fois ou passée : plus jamais"); assert.strictEqual(t.passees().length, 1, "mais elle attend dans le carnet");
 t.retirer("hier"); assert.strictEqual(t.passees().length, 0, "une réponse suffit : la question ne revient pas");
 for (let i = 0; i < 8; i++) t.choisie(choix("n" + i, "2026-12-27")); assert.strictEqual(t.suivi().length, 5, "cinq sorties gardées au plus");
 const titres = a(10); titres.choisie({ ev: { id: "x", title: "La Fièvre du Samedi - 26 Décembre", date: "2026-12-26", time: "23:30", place: "Podium, Paris" }, src: "" });

@@ -411,9 +411,11 @@
     var l = G.ids.map(function (id) { var ev = G.seen[id] ? G.seen[id].ev : api().find(id); return ev && ev.date >= D(0) ? row(ev, when(ev), lieu(ev.place), G.seen[id] ? G.seen[id].src : api().vraie(ev) ? ev.photo : "").replace('data-a="fiche"', 'data-a="revoir"') : ""; }).join("");
     page("Tes surprises du jour", "Les prochaines enveloppes arrivent demain.", l, '<button type="button" class="go" data-a="liste">Voir toutes les sorties</button><button type="button" class="lien" data-a="menu">Autres idées</button>');
   }
-  // une surprise d'un jour passé : une seule question, une seule fois ici (elle reste ensuite dans le carnet)
+  // une surprise d'un jour passé : une seule question ; « Passer » suffit, sinon (fenêtre fermée sans répondre) elle revient une dernière fois. Elle reste ensuite dans le carnet.
+  function noterVu(id, n) { ecrire(suivi().map(function (y) { if (y.id === id) y.vu = n; return y; })); }
+  function aDemander() { return passees().filter(function (s) { return !(s.vu >= 2); })[0]; }
   function question(s) {
-    ecrire(suivi().map(function (y) { if (y.id === s.id) y.vu = 1; return y; }));
+    noterVu(s.id, (s.vu || 0) + 1);
     run++; only("page"); $("#menu").hidden = true; G.passee = s.id;
     page("Alors, cette surprise ?", "Tu l’avais choisie. Réponds si tu veux, ou passe.", '<div class="hier">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(jourPasse(s).replace(/^./, function (c) { return c.toUpperCase(); })) + "</small><b>" + esc(s.titre) + "</b><small>" + esc(lieu(s.lieu)) + "</small></span></div>",
       '<button type="button" class="go" data-a="garder">J’y étais, je garde un souvenir</button><button type="button" class="lien" data-a="pasla">Je n’y étais pas</button><button type="button" class="lien" data-a="suite">Passer, montre-moi une surprise</button>');
@@ -517,7 +519,7 @@
     if (a === "coeur") return favori();
     if (a === "garder") { var gid = G.passee; api().track("surprise_souvenir"); mesure("s-reponse"); shut(true); return garder(gid); }
     if (a === "pasla") { mesure("s-reponse"); retirer(G.passee); return demarrer(); }
-    if (a === "suite") return demarrer();
+    if (a === "suite") { noterVu(G.passee, 2); return demarrer(); }
     if (a === "goutoui" || a === "goutnon") { noterGouts(a === "goutoui" ? "oui" : "non"); return demarrer(); }
     if (a === "gouts") { var avantMenu = G.prev; noterGouts(accordGouts() === "oui" ? "non" : "oui"); if (G.pret && G.mode) choisir(G.mode); menu(); G.prev = avantMenu; return aim('[data-a="gouts"]'); }   // les surprises déjà préparées sont refaites
     if (a === "revoir") { if (G.seen[id]) return show(G.seen[id]); var ev = api().find(id); if (!ev) return; return (api().montrable(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { if (!R) return; if (!good(im)) im = null; G.seen[id] = { ev: ev, src: im ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0, when: ev.date === D(0) ? "now" : "tomorrow" }; show(G.seen[id]); }); }
@@ -547,7 +549,7 @@
     if (!api() || !document.body.attachShadow) return false;
     G = { ids: [], seen: {}, list: [], ratees: [], jours: [], next: null, mode: "now" };
     build(); api().track("surprise_open", { when: "now" }); mesure("s-ouverte");
-    var p = passees().filter(function (s) { return !s.vu; })[0];
+    var p = aDemander();
     if (p && window.__openAddSouvenirModal) question(p); else ouvrir();
     return true;
   };
