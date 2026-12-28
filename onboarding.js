@@ -304,7 +304,7 @@
       var m = document.getElementById("account-modal"); if (m) m.classList.add("hidden");
       window.openOnboarding();
     };
-    hero.parentNode.insertBefore(a, hero.nextSibling);
+    (document.getElementById("wz-dc-open") || hero).after(a);   // toujours sous « Découvrir Whazup » (decouvrir.js), quel que soit le premier arrivé
   }
   try {
     var pend = false;
