@@ -76,8 +76,23 @@
   // Ni l'événement ni sa salle : la fiche le dit, l'image porte « Quartier : <nom> », et la photo compte toujours comme une illustration.
   // Seulement des endroits où l'on passe à pied, sur Wikimedia Commons (auteur et licence connus). Un des trois plus proches, toujours le même pour un même événement.
   var DEHORS = /^(place|placette|square|jardin|parc|pont|port|vieux port|quai|fontaine|cathedrale|basilique|esplanade|promenade|plage|phare|tour|porte|remparts|cours|beffroi)\b/, PAS_DEHORS = /\b(musee|cimetiere|centre commercial|parking|gare)\b/;
-  // photos justes mais laides, vides ou trop étirées pour illustrer un quartier (parking, rond-point, travaux…), regardées le 28/12/2026
-  var LAIDES = " Q14629222 Q97782675 Q125765588 Q116143981 Q3390418 Q105106677 Q114853219 Q139741852 Q3390335 Q110958473 Q22976829 Q65155752 Q105732097 Q108428270 Q66232791 Q105962256 Q108433053 Q125546226 Q3390499 Q116143991 Q61455064 Q105106671 Q105106669 Q65096269 Q58030906 Q57840803 Q141534863 Q97066194 Q75205256 Q39075635 Q57415551 Q1810430 Q105734008 ";
+  // photos justes mais laides, vides ou trop étirées pour illustrer un quartier (parking, rond-point, travaux…), ou pas encore regardées (28/12/2026)
+  var LAIDES = " Q107751641 Q19407182 Q105734780 Q14629222 Q97782675 Q125765588 Q116143981 Q3390418 Q105106677 Q114853219 Q139741852 Q3390335 Q110958473 Q22976829 Q65155752 Q105732097 Q108428270 Q66232791 Q105962256 Q108433053 Q125546226 Q3390499 Q116143991 Q61455064 Q105106671 Q105106669 Q65096269 Q58030906 Q57840803 Q141534863 Q97066194 Q75205256 Q39075635 Q57415551 Q1810430 Q105734008 Q21795323 Q3396554 Q3390246 Q22934157 Q17355461 Q18221741 Q109660329 Q14629239 Q3390323 Q20127530 ";
+  // position douteuse : « divers lieux », aucune adresse (« Béziers, Béziers »), ou un point que 3 rues ou plus de la ville se partagent (centre par défaut).
+  // On ne sait pas dans quel quartier c'est : le dessin reste.
+  function rue(p) {
+    var x = R.fold(p).match(/\b(rue|avenue|boulevard|bd|place|quai|allees?|cours|chemin|impasse|promenade|square|route|esplanade|passage)\s+(.*)$/);
+    return x ? x[2].replace(/[^a-z ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 3; }).slice(0, 2).join(" ") : "";
+  }
+  function pointsPartages(liste) {
+    var g = {};
+    liste.forEach(function (e) { var r = e && !e.isPlace && rue(e.place); if (r) { var k = e.lat + "," + e.lng; (g[k] = g[k] || {})[r] = 1; } });
+    return function (e) { return Object.keys(g[e.lat + "," + e.lng] || {}).length >= 3; };
+  }
+  function vague(p) {
+    var b = String(p || "").replace(/,\s*France\s*$/i, "").split(",").map(function (x) { return cle(x.replace(/\b\d{5}\b/, "")); }).filter(Boolean);
+    return !b.length || /\b(divers|differents|plusieurs) (lieux|sites|endroits)\b/.test(R.fold(p)) || b.every(function (x) { return x === b[b.length - 1]; });
+  }
   function quartier(ev, m) {
     var l = [];
     Object.keys(m).forEach(function (k) {
@@ -98,7 +113,7 @@
     return true;
   }
   function appliquer(liste, genre, v, d, m) {
-    var bars = (d.bars && d.bars[v]) || {}, salles = (d.salles && d.salles[v]) || [];
+    var bars = (d.bars && d.bars[v]) || {}, salles = (d.salles && d.salles[v]) || [], partage = genre === "events" ? pointsPartages(liste) : null;
     liste.forEach(function (ev) {
       if (!ev || !illustre(ev)) return;
       if (genre === "bars") {
@@ -117,7 +132,7 @@
         if (s.m && cle(ev.place).indexOf(s.m) < 0) continue;     // plusieurs lieux à la même adresse : le nom doit y être
         poser(ev, s.u, "Photo du lieu : " + s.c, s.p); return;
       }
-      if (ev.photoNeutral) quartier(ev, m);
+      if (ev.photoNeutral && !vague(ev.place) && !partage(ev)) quartier(ev, m);
     });
   }
   window.fetch = function (input) {

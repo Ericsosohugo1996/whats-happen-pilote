@@ -21,6 +21,10 @@ const P = { a: photo("place du Forum") }, dessin = async (e, v) => assert.ok((aw
   await t("sans position : dessin", () => dessin({ lat: null }, P));
   await t("théâtre, musée ou château voisin : dessin (on croirait que c'est là)", () => dessin({}, { a: photo("Théâtre municipal"), b: photo("Musée Untel"), c: photo("Château"), d: photo("jardin du musée Untel") }));
   await t("photo sans auteur, sans licence ou venue d'ailleurs : dessin", () => dessin({}, { a: photo("place A", { auteur: "" }), b: photo("place B", { licence: "" }), c: photo("place C", { u: "https://ailleurs.fr/c.jpg" }) }));
+  await t("« divers lieux » ou seulement le nom de la ville : dessin", async () => { for (const place of ["Divers lieux, voir programme En centre-ville, Ville", "Ville, Ville", "Ville", "34500 Ville, Ville, France"]) await dessin({ place }, P); });
+  await t("un même point pour 3 rues différentes (centre par défaut) : dessin ; pour 2 : photo", async () => {
+    const e = (r, i) => ({ id: "r" + i, place: "3 " + r + ", Ville" }), n = async (l) => (await voir(l.map(e), P)).filter((x) => x.photoQuartier).length;
+    assert.strictEqual(await n(["rue Haute", "rue Basse", "place Ronde"]), 0); assert.strictEqual(await n(["rue Haute", "rue Basse", "rue Haute"]), 3); });
   await t("intérieur d'une cathédrale : dessin, ce n'est pas le quartier", () => dessin({}, { a: photo("Cathédrale", { u: W + "Cath%C3%A9drale_-_Int%C3%A9rieur.jpg" }) }));
   await t("photo refusée à l'œil : dessin", () => dessin({}, { "ess-wd-Q14629222": photo("place A") }));
   await t("photo de la commune, d'ambiance ou affiche : gardée", async () => { for (const x of [{ photoCommune: true }, { photoAmbiance: true }, { photoGeneric: undefined }]) assert.strictEqual((await voir({ photo: "https://x/p.jpg", photoNeutral: undefined, ...x }, P))[0].photo, "https://x/p.jpg"); });
