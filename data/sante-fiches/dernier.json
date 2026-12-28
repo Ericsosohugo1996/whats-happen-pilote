@@ -3,21 +3,21 @@
  "toutes": {
   "sorties": 17138,
   "heure": 82,
-  "prix": 37.6,
+  "prix": 37.9,
   "photo": 63.5,
   "texte": 88,
   "lien": 98.9,
-  "completes": 23
+  "completes": 23.1
  },
  "sources": {
   "datatourisme": {
    "sorties": 9320,
    "heure": 72.9,
-   "prix": 31.9,
+   "prix": 32.4,
    "photo": 39.3,
    "texte": 93.2,
    "lien": 98.2,
-   "completes": 13
+   "completes": 13.1
   },
   "ticketmaster": {
    "sorties": 1166,
@@ -40,11 +40,11 @@
   "openagenda": {
    "sorties": 4062,
    "heure": 98,
-   "prix": 34.1,
+   "prix": 34.4,
    "photo": 99,
    "texte": 85.3,
    "lien": 99.5,
-   "completes": 26.8
+   "completes": 27.1
   },
   "paris-opendata": {
    "sorties": 1127,

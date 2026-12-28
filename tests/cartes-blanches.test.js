@@ -21,4 +21,7 @@ assert(/"deeplink\.js"/.test(lire("lots.js")), "deeplink.js absent de lots.js");
 
 // 4) « Voir plus » : les lieux ouverts toute l'année ne sont plus comptés comme des sorties
 assert(!/événements de plus · /.test(lire("home-polish.js")), "l'ancien compte est revenu");
+// 5) les petites vignettes de l'accueil attendent leur photo sur le même bleu nuit
+assert(/\.nv-mp\{[^}]*background:#1A1E45\}/.test(lire("nouveau/nouveau.css")), "vignettes de la rangée");
+assert(/\.wz-cp-ph \{ background-color: #1A1E45; \}/.test(lire("home-v2.css")), "vignettes des souvenirs");
 console.log("cartes-blanches : OK");
