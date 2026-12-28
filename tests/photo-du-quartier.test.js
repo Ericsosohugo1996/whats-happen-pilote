@@ -21,7 +21,7 @@ const P = { a: photo("place du Forum") }, dessin = async (e, v) => assert.ok((aw
   await t("sans position : dessin", () => dessin({ lat: null }, P));
   await t("théâtre, musée ou château voisin : dessin (on croirait que c'est là)", () => dessin({}, { a: photo("Théâtre municipal"), b: photo("Musée Untel"), c: photo("Château"), d: photo("jardin du musée Untel") }));
   await t("photo sans auteur, sans licence ou venue d'ailleurs : dessin", () => dessin({}, { a: photo("place A", { auteur: "" }), b: photo("place B", { licence: "" }), c: photo("place C", { u: "https://ailleurs.fr/c.jpg" }) }));
-  await t("« divers lieux » ou seulement le nom de la ville : dessin", async () => { for (const place of ["Divers lieux, voir programme En centre-ville, Ville", "Ville, Ville", "Ville", "34500 Ville, Ville, France"]) await dessin({ place }, P); });
+  await t("« divers lieux » ou seulement le nom de la ville : dessin", async () => { for (const place of ["Divers lieux, voir programme En centre-ville, Ville", "Ville, Ville", "Ville", "En Côte-d'Or, Ville", "34500 Ville, Ville, France"]) await dessin({ place }, P); });
   await t("un même point pour 3 rues différentes (centre par défaut) : dessin ; pour 2 : photo", async () => {
     const e = (r, i) => ({ id: "r" + i, place: "3 " + r + ", Ville" }), n = async (l) => (await voir(l.map(e), P)).filter((x) => x.photoQuartier).length;
     assert.strictEqual(await n(["rue Haute", "rue Basse", "place Ronde"]), 0); assert.strictEqual(await n(["rue Haute", "rue Basse", "rue Haute"]), 3); });
