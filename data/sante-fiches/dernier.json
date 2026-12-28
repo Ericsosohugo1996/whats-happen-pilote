@@ -1,7 +1,7 @@
 {
  "jour": "2026-12-28",
  "toutes": {
-  "sorties": 17138,
+  "sorties": 17136,
   "heure": 82,
   "prix": 37.9,
   "photo": 63.5,
@@ -38,7 +38,7 @@
    "completes": 74.2
   },
   "openagenda": {
-   "sorties": 4062,
+   "sorties": 4060,
    "heure": 98,
    "prix": 34.4,
    "photo": 99,
@@ -74,7 +74,7 @@
   "toulouse": 516,
   "marseille": 373,
   "montgeron": 25,
-  "lille": 304,
+  "lille": 303,
   "dijon": 65,
   "chambery": 75,
   "rouen": 178,
@@ -115,7 +115,7 @@
   "nimes": 108,
   "auch": 37,
   "chateauroux": 77,
-  "tours": 150,
+  "tours": 149,
   "grenoble": 151,
   "lons": 97,
   "montdemarsan": 58,
