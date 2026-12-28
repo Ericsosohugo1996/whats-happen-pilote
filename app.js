@@ -9619,7 +9619,7 @@ document.getElementById("detail-distance").textContent = window.__wzDistLine ? w
 }
  
 function iconFor(cat){
-  return { Musique:"🎷", Marché:"🛍️", Brocante:"🧺", Festival:"🎪", Sport:"🏁", Soirée:"🎧", Expo:"🖼️", "À voir":"🏛️", "Bons plans":"🏷️" }[cat] || "📌"; 
+  return { Musique:"🎷", Marché:"🛍️", Brocante:"🧺", Festival:"🎪", Sport:"🏁", Soirée:"🎧", Expo:"🖼️", "À voir":"🏛️", "Bons plans":"🏷️", Bar:"🍸" }[cat] || "📌"; 
 }
  
 // ---- view switching ----
