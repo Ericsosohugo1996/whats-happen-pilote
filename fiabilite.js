@@ -39,6 +39,13 @@ function lieuxGroupes(items, fq) {
     e.title = String(e.title).replace(/\s*\(groupes?\)\s*/i, " ").trim(); deja.add(e.city + "|" + nom(e)); return true;
   });
 }
+// lieux « À voir » du fichier du tourisme qui sont en fait un hébergement ou une salle à louer (gîte, chambres d'hôtes, appart-hôtel) :
+// on ne les montre pas. Lu dans le TITRE seulement : un château ouvert à la visite peut aussi avoir des chambres, il reste.
+const LOGEMENT = /\bgites?\b|\bchambres? d ?hotes?\b|\bappart(s|ements?)?\b|\bmeubles? |\b(cottages?|lodges?|goelia|kyriad|campanile|novotel)\b|\bauberge de jeunesse\b|\bstudio\b|\blocations? de (salles?|vacances?)\b|\blocation (chateau|le|lune)\b/;
+const PAS_LOGEMENT = /\bet ses gites\b|\bstudio (theatre|cinema|danse|photo|musique|enregistrement)|\bappartements? (temoin|de (napoleon|le corbusier)|royaux|imperia|des? (ducs?|rois?|reines?))|\bmusee\b(?!.*\blocation\b)/;
+function sansHebergements(items, fq) {
+  return items.filter((e) => { const t = fq(e.title); return !LOGEMENT.test(t + " ") || PAS_LOGEMENT.test(t); });
+}
 const OPTION = /^(parking|navettes?|abonnements?)\b(?! \w+ parking)|\bpass saison\b/;
 const PACKAGE = /^(packages?|pack)( vip| meet ?greet| meet greet)?\b\s*/;
 const BILLET_DATE = /\bbillets? (date|open)\b|\b(parcs?|jours?) dates?$/;
@@ -159,4 +166,4 @@ function estAnnulee(ev, fq) {
   const phrase = fq(String(ev.description || "").trim().split(/[.!?\n]/)[0]);
   return phrase.length <= 100 && ANNULEE.test(phrase) && !AUTRE_CAS.test(phrase);
 }
-module.exports = { lieuxGroupes, fiabiliser, estAnnulee, autreJour, dateDouteuse };
+module.exports = { lieuxGroupes, sansHebergements, fiabiliser, estAnnulee, autreJour, dateDouteuse };
