@@ -185,7 +185,7 @@
       var on = k === "cal" ? !std : k === p;
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
       if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(p) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
-      else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres ? chipN(k).toLocaleString("fr-FR") : "");
+      else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres && !enRoute() ? chipN(k).toLocaleString("fr-FR") : "");
     });
     var qi = $("#nv-q"); if (document.activeElement !== qi && qi.value !== q) qi.value = q;
 
@@ -208,8 +208,8 @@
     var key = p ? p : "cal", nb;   // sans date choisie : le vrai total (la case « Date » ne compte qu'une partie)
     if (p && $('#wz-chips [data-key="' + key + '"]')) nb = chipN(key);
     else { var ck = p + "|" + s.city + "|" + act + "|" + q + "|" + document.querySelectorAll("#event-list .event-card").length + "|" + arrivees(); if (cnt.k !== ck) cnt = { k: ck, n: countPeriod(p) }; nb = cnt.n; }
-    setText($(".nv-meta span", xhead), nb && !window.__wzPremieres ?   // Paris : jamais « 12 sorties » pendant que les 79 arrivent (premier-paquet.js)
-       nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
+    setText($(".nv-meta span", xhead), nb && !window.__wzPremieres && !enRoute() ?   // Paris : jamais « 12 sorties » pendant que les 79 arrivent (premier-paquet.js)
+       nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading || enRoute() ? "Chargement des sorties…" : "");
     $(".nv-meta button", xhead).hidden = !(p || act.length || q);
     // ville avec peu de concerts : on dit clairement que ceux de la grande ville proche sont ajoutés (data-loader.js)
     var au = $(".nv-autour", xhead), vo = []; try { vo = !S().userPos && nb && (!act.length || act.every(function (c) { return /^(Musique|Soirées?)$/.test(c); })) ? window.__wzConcertsAutour(S().city) : []; } catch (e) {}
@@ -439,8 +439,12 @@
       setTimeout(voir, 60);
     })();
   }
+  var VIDES = '<i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i>';
+  function enRoute() { return !!(window.__wzEnRoute && window.__wzEnRoute(S().city)); }   // sorties de la ville pas encore reçues (data-loader.js)
   function strip(p) {
     var prets = tete(p); if (prets && prets.length >= 2) { strip.lieu = S().city + "|wz-tonight"; return poser("wz-tonight", prets.map(mini).join("")); }
+    // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
+    if (window.__wzSortiesLa && !window.__wzPremieres && enRoute()) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
     var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, choix.map(mini).join("")); }
     // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
     var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
@@ -449,7 +453,7 @@
     list = vary(list);
     if (list.length < 2) {
       if (!window.__wzDataLoading && $("#event-list .event-card")) mq.hidden = true;
-      else if (strip.lieu !== lieu) { strip.lieu = lieu; poser(p, '<i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i>'); }   // en attendant : cases vides
+      else if (strip.lieu !== lieu) { strip.lieu = lieu; poser(p, VIDES); }   // en attendant : cases vides
       return;
     }
     strip.lieu = lieu;

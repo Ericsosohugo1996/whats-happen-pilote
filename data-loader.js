@@ -261,6 +261,11 @@
     avance[path] = lire(path); avance[path].catch(function () {});
   }
 
+  // ville choisie dont les sorties ne sont pas encore arrivées : pas de nombre ni de cartes provisoires (Paris affichait « Aujourd'hui 5 » en quittant Sens)
+  var essaye = {};
+  window.__wzEnRoute = function (key) {
+    try { var id = "events/" + key; return !!(index && index.events && index.events[key] && !state.userPos && !loaded[id] && !essaye[id]); } catch (e) { return false; }
+  };
   function loadKey(kind, key) {
     var id = kind + "/" + key;
     if (loaded[id] || inflight[id]) return inflight[id] || Promise.resolve();
@@ -324,7 +329,7 @@
     }
     inflight[id] = job
       .catch(function (e) { console.error("Chargement de " + id + " impossible", e); })
-      .then(function () { delete inflight[id]; pending--; setLoading(); });
+      .then(function () { delete inflight[id]; essaye[id] = 1; pending--; setLoading(); });
     return inflight[id];
   }
 
@@ -381,8 +386,8 @@
       var orig = window[name];
       if (typeof orig !== "function") return;
       window[name] = function () {
-        var self = this, args = arguments, done = false;
-        function go() { if (done) return; done = true; orig.apply(self, args); }
+        var self = this, args = arguments, done = false, demande = Date.now();
+        function go() { if (done) return; done = true; window.__wzDemande = demande; orig.apply(self, args); }   // __wzDemande : voir goHome, home-v2.js
         var t = setTimeout(go, 4000); // sécurité : on n'attend jamais plus de 4 s
         ensure().then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
       };
@@ -479,25 +484,11 @@
   }
   // défilement rapide : les photos de la liste partent environ trois écrans avant d'arriver sous les yeux (le téléphone, seul, les demande trop tard).
   // Seulement après le premier défilement : dès l'ouverture, elles retardaient la première photo de Paris de 0,5 s
-  // La carte aussi est dessinée d'avance, au-dessus comme au-dessous : perf-boost.js la laisse vide tant qu'elle est loin (content-visibility),
-  // et l'iPhone montrait des cartes sans titre ni heure en remontant très vite (vidéo d'Eric, 28/12)
-  var avance = null, econome = !!(navigator.connection && navigator.connection.saveData), defile = false;
-  // deux cartes par image affichée, la plus proche d'abord : toutes d'un coup, le premier défilement marquait un à-coup
-  var file = [], enCours = false;
-  function dessiner() {
-    var m = window.innerHeight / 2;
-    if (file.length > 2) file = file.filter(function (c) { return c.isConnected; }).map(function (c) { return { c: c, d: Math.abs(c.getBoundingClientRect().top - m) }; }).sort(function (a, b) { return a.d - b.d; }).map(function (x) { return x.c; });
-    file.splice(0, 2).forEach(function (c) {
-      c.style.contentVisibility = "visible";
-      if (!econome) c.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; });
-    });
-    enCours = file.length > 0; if (enCours) requestAnimationFrame(dessiner);
-  }
-  try { if (window.IntersectionObserver) avance = new IntersectionObserver(function (l) {
-    l.forEach(function (x) { if (x.isIntersecting) { avance.unobserve(x.target); file.push(x.target); } });
-    if (file.length && !enCours) { enCours = true; requestAnimationFrame(dessiner); }
+  var avance = null, defile = false;
+  function preparer(c) { if (avance && !c._wzPrete) { c._wzPrete = 1; avance.observe(c); } }
+  try { if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) avance = new IntersectionObserver(function (l) {
+    l.forEach(function (x) { if (x.isIntersecting) { avance.unobserve(x.target); x.target.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; }); } });
   }, { rootMargin: "2400px 0px" }); } catch (e) {}
-  if (avance) window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list .event-card").forEach(function (c) { avance.observe(c); }); }, { once: true, passive: true });
   function prep(img) {
     try {
       if (!img || img.tagName !== "IMG" || img._wz || img.hasAttribute("data-prive")) return;   // data-prive : photo personnelle (carnet), jamais envoyée au service d'images
@@ -509,9 +500,10 @@
       if (!(img.complete && img.naturalWidth)) img.classList.add("wz-ld");
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
-      var carte = defile && avance && img.closest("#event-list .event-card"); if (carte && !carte.style.contentVisibility) avance.observe(carte);
+      var carte = defile && img.closest("#event-list .event-card"); if (carte) preparer(carte);
     } catch (e) {}
   }
+  window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list .event-card").forEach(preparer); }, { once: true, passive: true });
   function scan(node) {
     if (!node || node.nodeType !== 1) return;
     if (node.tagName === "IMG") prep(node);

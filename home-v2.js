@@ -547,7 +547,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
           if (typeof __arrivalShowCityView === "function") __arrivalShowCityView();
           var fl2 = document.getElementById("arrival-back-floating");
           if (fl2) fl2.remove();
-          window.scrollTo(0, 0);
+          if (!(window.__wzGeste > window.__wzDemande)) window.scrollTo(0, 0);   // l'écran a été touché pendant l'attente des sorties (nav-back.js) : la page ne remonte pas toute seule
         } catch (e) {}
       };
       goHome.__wzV2 = true;
