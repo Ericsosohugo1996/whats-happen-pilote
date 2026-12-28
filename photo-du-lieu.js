@@ -93,15 +93,23 @@
     var b = String(p || "").replace(/,\s*France\s*$/i, "").split(",").map(function (x) { return cle(x.replace(/\b\d{5}\b/, "")); }).filter(Boolean);
     return !b.length || /^\s*(en|dans) /i.test(p) || /\b(divers|differents|plusieurs) (lieux|sites|endroits)\b/.test(R.fold(p)) || b.every(function (x) { return x === b[b.length - 1]; });
   }
-  function quartier(ev, m) {
-    var l = [];
+  // les endroits possibles d'une ville, triés une seule fois : les relire pour chaque sortie marquait un à-coup au premier défilement
+  var DEHORS_DE = new Map();
+  function dehors(m) {
+    var l = DEHORS_DE.get(m); if (l) return l;
+    l = [];
     Object.keys(m).forEach(function (k) {
       m[k].forEach(function (p) {
         var t = R.fold(p.titre);
         if (!DEHORS.test(t) || PAS_DEHORS.test(t) || !/^https:\/\/(thumb|upload)\.wikimedia\.org\//.test(p.u) || !p.auteur || !p.licence || /int(%C3%A9|e)rieur|interior|[_-]nef[_-]|crypt/i.test(p.u) || LAIDES.indexOf(" " + p.id + " ") >= 0) return;
-        var x = metres(ev, p); if (x <= 500) l.push({ x: x, p: p });
+        l.push(p);
       });
     });
+    DEHORS_DE.set(m, l); return l;
+  }
+  function quartier(ev, m) {
+    var l = [];
+    dehors(m).forEach(function (p) { var x = metres(ev, p); if (x <= 500) l.push({ x: x, p: p }); });
     if (!l.length) return false;
     l = l.sort(function (a, b) { return a.x - b.x; }).slice(0, 3);
     var n = 0; String(ev.title || ev.id).split("").forEach(function (c) { n = (n * 31 + c.charCodeAt(0)) >>> 0; });
