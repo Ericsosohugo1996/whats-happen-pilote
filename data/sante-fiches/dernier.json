@@ -1,7 +1,7 @@
 {
  "jour": "2026-12-30",
  "toutes": {
-  "sorties": 17042,
+  "sorties": 17041,
   "heure": 82.4,
   "prix": 38.5,
   "photo": 64.5,
@@ -20,11 +20,11 @@
    "completes": 13
   },
   "ticketmaster": {
-   "sorties": 1106,
+   "sorties": 1105,
    "heure": 100,
    "prix": 4,
    "photo": 54.6,
-   "texte": 32.8,
+   "texte": 32.9,
    "lien": 100,
    "completes": 2.6
   },
@@ -66,7 +66,7 @@
   "drag": 76,
   "moug": 37,
   "mart": 99,
-  "paris": 3419,
+  "paris": 3418,
   "nantes": 329,
   "rennes": 197,
   "brest": 154,
