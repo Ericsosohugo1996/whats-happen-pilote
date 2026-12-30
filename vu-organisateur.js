@@ -14,13 +14,31 @@ function dates(items, table) {
   for (const e of items) { const x = t.get(e.id); if (x && jourDe(e) === x.date && !e.dateFin) { e.date = x.nouvelleDate; if (x.note) e.description = x.note + "\n\n" + String(e.description || ""); n++; } }
   return n;
 }
+const vaut = (x, e) => jourDe(e) === x.date || !!x.jusqua && jourDe(e) > x.date && jourDe(e) <= x.jusqua;   // « jusqua » : sortie de plusieurs dates
 function complets(items, table) {
   const t = new Map(table.filter((x) => x.complet).map((x) => [x.id, x])); let n = 0;
   for (const e of items) {
     if (e.isPlace || !e.title || DEJA.test(e.title)) continue;
     const x = t.get(e.id), un = !e.dateFin || e.dateFin === e.date;
-    if ((x && jourDe(e) === x.date) || (un && !(e.jours && e.jours.length > 1) && !e.periodes && DEBUT.test(String(e.description || "")))) { e.title = "COMPLET - " + e.title; n++; }
+    if ((x && vaut(x, e)) || (un && !(e.jours && e.jours.length > 1) && !e.periodes && DEBUT.test(String(e.description || "")))) { e.title = "COMPLET - " + e.title; n++; }
   }
   return n;
 }
-module.exports = { dates, complets };
+// 3) details() : prix, heure ou précision lus sur la page officielle (« inscriptions closes », « deux séances »)
+function details(items, table) {
+  const t = new Map(table.filter((x) => !x.nouvelleDate && (x.prix || x.heure || x.note)).map((x) => [x.id, x])); let n = 0;
+  for (const e of items) {
+    const x = t.get(e.id); if (!x || !vaut(x, e)) continue;
+    if (x.prix) e.price = x.prix;
+    if (x.heure) { e.time = x.heure; if (e.horaires || x.fin) e.horaires = x.fin ? { debut: x.heure, fin: x.fin } : { debut: x.heure }; }
+    if (x.note) e.description = x.note + "\n\n" + String(e.description || "");
+    n++;
+  }
+  return n;
+}
+// 4) doublons() : deux fiches de la même soirée, titres trop différents pour doublons.js ; l'ancien lien ouvre la fiche gardée
+function doublons(items, table, garderId) {
+  const t = new Map(table.filter((x) => x.doublonDe).map((x) => [x.id, x])), par = new Map(items.map((e) => [e.id, e]));
+  return items.filter((e) => { const x = t.get(e.id), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
+}
+module.exports = { dates, complets, details, doublons };
