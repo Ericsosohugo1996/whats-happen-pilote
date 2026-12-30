@@ -30,7 +30,7 @@ function details(items, table) {
   for (const e of items) {
     const x = t.get(e.id); if (!x || !vaut(x, e)) continue;
     if (x.prix) e.price = x.prix;
-    if (x.periodes) { e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; }   // dates exactes d'une série
+    if (x.periodes) { e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; if (jourDe(e) < e.dateDebut) e.date = e.dateDebut; }   // dates exactes d'une série
     if (x.heure) { e.time = x.heure; if (e.horaires || x.fin) e.horaires = x.fin ? { debut: x.heure, fin: x.fin } : { debut: x.heure }; }
     if (x.note) e.description = x.note + "\n\n" + String(e.description || "");
     n++;
