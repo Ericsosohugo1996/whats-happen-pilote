@@ -81,7 +81,8 @@ const FINIE = /[.!?…»")\]]\s*$/;
 function decoller(s) {
   if (typeof s !== "string") return s;
   const r = s.split(/(\s+)/).map((m) => (/[@/#]|www\.|\.(?:com|fr|org|net|eu)\b/i.test(m) ? m : m
-    .replace(COLLE_NOMBRE, "$1\n").replace(COLLE_MINUTES, "$1$2\n").replace(COLLE_CHIFFRE, "$1\n").replace(COLLE_MOT, "$1\n").replace(COLLE_MIN, "$1\n").replace(COLLE_POINT, "$1 "))).join("");
+    .replace(COLLE_MINUTES, "$1$2\n").replace(COLLE_CHIFFRE, "$1\n").replace(COLLE_MOT, "$1\n").replace(COLLE_MIN, "$1\n").replace(COLLE_POINT, "$1 "))).join("")
+    .replace(COLLE_NOMBRE, "$1\n").replace(/ :(?=[A-ZÀ-Þ][a-zà-ÿ])/g, " : ");
   // texte coupé par la source : le site le reconnaît à sa longueur (fiche-texte.js), on la garde
   return r.length > s.length && !FINIE.test(s) && [160, 200, 255, 300, 400, 500].some((c) => s.length <= c && s.length >= c - 4) ? r.slice(0, s.length) : r;
 }

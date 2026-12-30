@@ -24,8 +24,8 @@ test("« Marathon du Jazz » n'est pas du sport ; le marathon, si", () => {
 });
 test("mots collés par la source : séparés, sans toucher aux noms de marque ni aux adresses", () => {
   const { decoller } = require("../tidy-text.js");
-  assert.strictEqual(decoller("Et Moi !!One man Show musical60 minDate : Vendredi 11 septembre 2026 à 20h15Pitch : Alex. Une crise de rire ?Une comédie. Deux heures de concertLe meilleur."),
-    "Et Moi !! One man Show musical60 min\nDate : Vendredi 11 septembre 2026 à 20h15\nPitch : Alex. Une crise de rire ? Une comédie. Deux heures de concert\nLe meilleur.");
+  assert.strictEqual(decoller("Et Moi !!One man Show musical60 minDate : Vendredi 11 septembre 2026 à 20h15Pitch :Alex. Une crise de rire ?Une comédie. Deux heures de concertLe meilleur."),
+    "Et Moi !! One man Show musical\n60 min\nDate : Vendredi 11 septembre 2026 à 20h15\nPitch : Alex. Une crise de rire ? Une comédie. Deux heures de concert\nLe meilleur.");
   for (const t of ["HelloAsso, YouTube, iPhone, BilletReduc, RandoDate", "(Re)Découvrez www.Le-Site.fr", "M.Dupont et J.K.Rowling", "#NuitDeLaLecture", "https://a.fr/parLeHaut", "19h30 à 20h"]) assert.strictEqual(decoller(t), t);
   const coupe = ("a bcd".repeat(60).slice(0, 180) + " fin.Le mot suivant est").slice(0, 200).padEnd(200, "x");
   assert.strictEqual(decoller(coupe).length, 200);   // le site reconnaît un texte coupé à sa longueur
@@ -40,5 +40,5 @@ test("un texte repris d'une autre source est nettoyé aussi", () => {
   const { reprendreTextes } = require("../textes-repris.js"), l = { lat: 48.86, lng: 2.35, title: "Awalbrok dans Piano", date: "2026-12-30" };
   const e = { ...l, description: "Billetterie : Théâtre Bo", source: "ticketmaster" };
   assert.strictEqual(reprendreTextes([e], [[{ ...l, source: "openagenda", description: "Awalbrok, un one man show musical60 minDate : Vendredi 11 septembre 2026 à 20h15Pitch : le piano et moi." }]]), 1);
-  assert.match(e.description, /musical60 min\nDate : .*20h15\nPitch/);
+  assert.match(e.description, /musical\n60 min\nDate : .*20h15\nPitch/);
 });
