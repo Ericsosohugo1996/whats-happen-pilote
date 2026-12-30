@@ -10,6 +10,7 @@
 //     même chose pour randonnées et raquettes (« Sport »), balades, sorties nature, jeux de société et lotos
 //  8) rangés en « Marché » sans être un marché : « Trail du soleil couchant », « Nuits de Champagne // Patrick Fiori », « Brunch du Nouvel An »,
 //     « Babel - Le Bon Marché, Paris ». Déplacés seulement si le titre (ou, pour une scène, le texte) dit ce que c'est.
+//  9) rangés en « Sport » à cause d'un seul mot (marathon, vélo, ski, match) : « Marathon du Jazz », « Le Vélo de course » au théâtre, « Dune 1 marathon (VOST) »
 // Aucun identifiant ne change. Pour annuler : retirer la ligne « categories.js » de split-data.js.
 "use strict";
 const { reclassify, titrePourTri } = require("./reclass.js");
@@ -85,8 +86,24 @@ function pasUnMarche(ev) {
   const d = mots(ev.description);
   return SCENE_TXT.test(d) || /\bbon marche\b/.test(mots(ev.title)) && /\bchoregraph/.test(d) ? "Spectacles" : /\bbon marche\b/.test(mots(ev.title)) && /\bexpos(ition|e|ent)\b/.test(d) ? "Expo" : "";
 }
+// Une activité physique dans le titre laisse la sortie en « Sport », même dans un théâtre ou un musée.
+const BOUGER = /\b(yoga|pilates|gym|aquagym|fitness|stretching|zumba|rando\w*|marches?|trails?|foulees|run|semi-marathon|pedestre|piscine|patinoire|ateliers?|stages?|cours|initiation|sorties?|acroyoga|parkour|marathon des?|marathon d')\b/;
+const PAS_SPORT = [
+  [/\bmarathon (du |de )?(jazz|chanson|musi\w+|piano)|\bcafe chanson\b|^dj |\bjazz\b|^concerts?\b|\bcarnaval des animaux\b/, "Musique"],
+  [/\bmarathon de (la )?lecture\b|\brandonnee en bibliotheque\b|\b(jeux? video|gaming|e-?sport|mario (kart|party)|smash bros|fc ?27|worldguessr|skyjo|poker)\b/, "Divers"],
+  [/^(super |grand |le )*lotos?\b|^quiz\b/, "Soirée"],
+  [/^(ladies |tournoi d.|match d.).*\bimpro|\bimprovisation theatrale\b|\btheatre d.impro|^(les \w+ ?: ?)?theatre\b(?! de la nature)|\bseul en scene\b|^spectacle\b|\bspectacle du\b|\bshen yun\b|^la pastorale\b|^revue\b|\bconference.spectacle\b|\(vost\)|^cine\b|^film\b|^projection\b/, "Spectacles"],
+  [/^(\w+ ?\| ?)?conference\b/, "Expo"],
+];
+const SALLE = /\btheatre\b|\btheatro\b|^la divine comedie\b|^(la )?comedie (de|du|d'|la) ?\w+|\bcrazy horse\b/, DEHORS = /^(devant|place|parking|a cote)\b/;
+function pasDuSport(ev) {
+  const t = fold(ev.title).replace(/^[^a-z0-9]+/, ""), lieu = fold(ev.place).trim();
+  if (/sport pour tous/.test(t)) return "";
+  for (const [re, c] of PAS_SPORT) if (re.test(t)) return c;
+  return SALLE.test(lieu) && !DEHORS.test(lieu) && !BOUGER.test(t) && !/amphitheatre|theatre de verdure/.test(lieu) ? "Spectacles" : "";
+}
 function corrigerCategories(items) {
-  const n = { matchs: 0, aPied: 0, contes: 0, artistes: 0, noms: 0, premierMot: 0, participer: 0, pasMarche: 0 }, genres = genresTicketmaster(items);
+  const n = { matchs: 0, aPied: 0, contes: 0, artistes: 0, noms: 0, premierMot: 0, participer: 0, pasMarche: 0, pasSport: 0 }, genres = genresTicketmaster(items);
   for (const ev of items) {
     if (ev.isPlace) continue;
     let c = ev.category, quoi = "";
@@ -105,8 +122,9 @@ function corrigerCategories(items) {
     if (!quoi && /^(openagenda|datatourisme|paris-opendata)$/.test(ev.source)) { const p = premierMot(ev, c); if (p) { c = p; quoi = "premierMot"; } }
     if (!quoi && !/^(ticketmaster|shotgun)$/.test(ev.source)) { const p = participer(ev, c); if (p) { c = p; quoi = "participer"; } }
     if (!quoi && c === "Marché" && /^(openagenda|datatourisme|paris-opendata)$/.test(ev.source)) { const p = pasUnMarche(ev); if (p) { c = p; quoi = "pasMarche"; } }
+    if (!quoi && c === "Sport" && /^(openagenda|datatourisme|paris-opendata)$/.test(ev.source)) { const p = pasDuSport(ev); if (p) { c = p; quoi = "pasSport"; } }
     if (c !== ev.category) { ev.category = c; ev.scene = SCENE[c] || ev.scene; n[quoi]++; }
   }
   return n;
 }
-module.exports = { pasUnMarche, corrigerCategories, estMatch, titreBase };
+module.exports = { pasUnMarche, pasDuSport, corrigerCategories, estMatch, titreBase };

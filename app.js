@@ -12785,14 +12785,19 @@ document.getElementById("detail-distance").textContent = window.__wzDistLine ? w
   detailPriceEl.className = "price-badge " + (detailPriceType === "free" || detailPriceType === "libre" ? "free" : detailPriceType === "inscription" ? "inscr" : "paid");  
   document.getElementById("detail-desc").textContent = ev.description;
  
-   const favBtn = document.getElementById("btn-favorite");
-  const isFav = setHasEvent(state.favorites, ev);
-  favBtn.classList.toggle("active", isFav);
- document.getElementById("favorite-icon").textContent = isFav ? "❤️" : "🤍";
+  montrerCoeur(ev);
   renderBeenThereButton();
   loadInterestState(id);
 
   showView("detail");
+}
+// le cœur de la fiche ouverte : lui seul est redessiné quand on le touche, la page reste où elle est
+function montrerCoeur(ev){
+  const isFav = setHasEvent(state.favorites, ev);
+  document.getElementById("btn-favorite").classList.toggle("active", isFav);
+  document.getElementById("favorite-icon").textContent = isFav ? "❤️" : "🤍";
+  const barre = document.querySelector('[data-fb="btn-favorite"]'); // barre du bas (nouveau/nouveau.js)
+  if (barre) barre.setAttribute("aria-pressed", String(isFav));
 }
  
 function iconFor(cat){
@@ -13382,7 +13387,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (state.favorites.has(id)) state.favorites.delete(id);
     else state.favorites.add(id);
     saveFavorites();
-    openDetail(id);
+    const ev = findEventById(id); if (ev) montrerCoeur(ev);
   };
  
   document.getElementById("btn-publish-header").onclick = () => showView("publish");
