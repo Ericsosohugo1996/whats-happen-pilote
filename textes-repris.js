@@ -5,7 +5,7 @@
 // Appelé APRÈS les prix : un texte repris ne sert pas à deviner un prix.
 // Pour annuler : retirer la ligne « textes-repris.js » de split-data.js.
 "use strict";
-const { cleanDescription } = require("./tidy-text.js");   // le texte brut d'une source peut contenir des « <p> »
+const { cleanDescription, decoller } = require("./tidy-text.js");   // le texte brut d'une source peut contenir des « <p> »
 const plie = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, " ").trim();
 const VIDE = /^(source :|evenement importe|billetterie :|sortie pres de chez|brocante vide grenier)/i;
 const sansTexte = (e) => { const d = String(e.description || "").trim(); return d.length < 40 || VIDE.test(d.normalize("NFD").replace(/[\u0300-\u036f]/g, "")); };
@@ -27,7 +27,7 @@ function reprendreTextes(items, sources) {
     const l = (parTitre.get(t) || []).filter((e) => metres(e, ev) <= 400);
     const a = l.find((e) => e.date === ev.date) || (precis && l.find((e) => !DATE.test(e.description.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())));
     if (!a) continue;
-    ev.description = cleanDescription(a.description); ev.texteSource = a.source; n++;
+    ev.description = decoller(cleanDescription(a.description)); ev.texteSource = a.source; n++;
   }
   return n;
 }

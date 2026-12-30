@@ -43,3 +43,9 @@ test("ligne « Date : » passée retirée, date à venir gardée", () => {
   assert.strictEqual(lignesPassees(l, "2026-12-30"), 1);
   assert.strictEqual(l[0].description, "Show\nPitch"); assert.match(l[1].description, /8 janvier 2027/);
 });
+test("un texte repris d'une autre source est nettoyé aussi", () => {
+  const { reprendreTextes } = require("../textes-repris.js"), l = { lat: 48.86, lng: 2.35, title: "Awalbrok dans Piano", date: "2026-12-30" };
+  const e = { ...l, description: "Billetterie : Théâtre Bo", source: "ticketmaster" };
+  assert.strictEqual(reprendreTextes([e], [[{ ...l, source: "openagenda", description: "Awalbrok, un one man show musical60 minDate : Vendredi 11 septembre 2026 à 20h15Pitch : le piano et moi." }]]), 1);
+  assert.match(e.description, /musical60 min\nDate : .*20h15\nPitch/);
+});
