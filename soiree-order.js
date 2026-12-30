@@ -201,6 +201,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       if (!Array.isArray(all)) return all;
       var cats = state.selectedCategories;
       var nightMode = cats && cats.size > 0 && Array.from(cats).every(function (c) { return NIGHT.indexOf(c) >= 0; });
+      var loin = window.__nvLoin && (state.selectedPeriod === "today" || state.selectedPeriod === "wz-tonight");
       return all
         .filter(passF)
         .filter(function (ev) { if (cats && cats.size === 1) return catOk(ev, Array.from(cats)[0]); return true; })
@@ -214,37 +215,34 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         })
         .filter(Boolean)
         .filter(function (ev) { return !(nightMode && !ev.isPlace && !ev.time && ev.source === "paris-opendata"); })
+        // chaque critère est calculé une fois par sortie, pas à chaque comparaison (environ 100 000 à Paris)
+        .map(function (ev) {
+          var lieu = !!ev.isPlace, soir = nightMode;
+          return { ev: ev, lieu: lieu, date: !lieu && ev.date ? ev.date : "9999-99-99", fame: lieu && !soir ? fame(ev) : 0, pp: lieu && !soir ? placePhoto(ev) : 0, loin: loin ? window.__nvLoin(ev) : 0, voisine: !!ev.wzVoisine,
+            rang: rang(ev, cats), moment: soir ? rank(ev) : dayBucket(ev), photo: photoTier(ev), heure: soir ? nightKey(ev.time) : dayKey(ev), km: ev.distance || 0 };
+        })
         .sort(function (a, b) {
-          var aD = !a.isPlace && a.date ? a.date : "9999-99-99";
-          var bD = !b.isPlace && b.date ? b.date : "9999-99-99";
-          if (aD !== bD) return aD < bD ? -1 : 1;
-          if (a.isPlace && b.isPlace && !nightMode) {
-            var fm = fame(a) - fame(b); if (fm) return fm;
-            var pp = placePhoto(a) - placePhoto(b); if (pp) return pp;
+          if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+          if (a.lieu && b.lieu && !nightMode) {
+            if (a.fame !== b.fame) return a.fame - b.fame;
+            if (a.pp !== b.pp) return a.pp - b.pp;
           }
-          if (window.__nvLoin && (state.selectedPeriod === "today" || state.selectedPeriod === "wz-tonight")) { var lo = window.__nvLoin(a) - window.__nvLoin(b); if (lo) return lo; }   // nouveau/ameliorations.js : tout près d'abord
-          if (!a.wzVoisine !== !b.wzVoisine) return a.wzVoisine ? 1 : -1;   // le même jour, les sorties de la ville avant les concerts de la grande ville proche
-          var rg = a.isPlace || b.isPlace ? 0 : rang(a, cats) - rang(b, cats); if (rg) return rg;
-          if (nightMode) {
-            if (rank(a) !== rank(b)) return rank(a) - rank(b);
-            var dt = photoTier(a) - photoTier(b); // à moment égal, les événements avec une vraie photo d'abord
-            if (dt) return dt;
-            var d = nightKey(a.time) - nightKey(b.time);
-            if (d) return d;
-          } else {
-            if (dayBucket(a) !== dayBucket(b)) return dayBucket(a) - dayBucket(b);
-            var dt2 = photoTier(a) - photoTier(b);
-            if (dt2) return dt2;
-            var d2 = dayKey(a) - dayKey(b);
-            if (d2) return d2;
-          }
-          return (a.distance || 0) - (b.distance || 0);
-        });
+          var lo = a.loin - b.loin; if (lo) return lo;   // nouveau/ameliorations.js : tout près d'abord
+          if (a.voisine !== b.voisine) return a.voisine ? 1 : -1;   // le même jour, les sorties de la ville avant les concerts de la grande ville proche
+          if (!a.lieu && !b.lieu && a.rang !== b.rang) return a.rang - b.rang;
+          if (a.moment !== b.moment) return a.moment - b.moment;
+          if (a.photo !== b.photo) return a.photo - b.photo;   // à moment égal, les événements avec une vraie photo d'abord
+          if (a.heure !== b.heure) return a.heure - b.heure;
+          return a.km - b.km;
+        })
+        .map(function (x) { return x.ev; });
     };
     // séries répétitives (ex. « Les Samedis en Famille · Crèche A / B / C… » avec la même photo) :
     // on en montre 2 par jour et le reste passe en fin de journée, pour ne pas noyer le reste
     var baseReorder = window.__wzReorder;
-    var fold2 = fold;
+    // gardés comme les titres sans accents : la liste est refaite plusieurs fois avec les mêmes sorties
+    function garde(f) { var m = new Map(); return function (t) { t = String(t || ""); var v = m.get(t); if (v === undefined) { if (m.size > 40000) m.clear(); m.set(t, v = f(fold(t))); } return v; }; }
+    var colle = garde(function (t) { return t.replace(/[^a-z0-9]+/g, ""); }), debut = garde(function (t) { return t.split(/ [·\-–:|] /)[0].trim().slice(0, 40); });
     function spread(list) {
       if (!Array.isArray(list)) return list;
       var out = [], keep = [], over = [], curDay = null, c1 = {}, c2 = {};
@@ -253,7 +251,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       list.forEach(function (ev) {
         // même événement présent deux fois (même titre, même lieu, même jour, même heure) : une seule carte
         if (!ev.isPlace && ev.date) {
-          var dk = fold2(ev.title).replace(/[^a-z0-9]+/g, "").slice(0, 45) + "|" + fold2(ev.place).replace(/[^a-z0-9]+/g, "").slice(0, 20) + "|" + ev.date + "|" + (ev.time || "");
+          var dk = colle(ev.title).slice(0, 45) + "|" + colle(ev.place).slice(0, 20) + "|" + ev.date + "|" + (ev.time || "");
           if (dupSeen[dk]) return;
           dupSeen[dk] = 1;
         }
@@ -264,7 +262,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
           if (ev.isPlace && fm) { var fk = "F:" + fm[0]; if (c1[fk]) { over.push(ev); return; } c1[fk] = 1; }
           keep.push(ev); return;
         }
-        var pre = fold2(ev.title).split(/ [·\-–:|] /)[0].trim().slice(0, 40);
+        var pre = debut(ev.title);
         var ph = ev.photo ? String(ev.photo).split("?")[0] : "";
         var k1 = pre + "|" + ev.date, k2 = ph ? ph + "|" + ev.date : "";
         c1[k1] = (c1[k1] || 0) + 1; if (k2) c2[k2] = (c2[k2] || 0) + 1;

@@ -691,7 +691,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     // appelés par l'écran unique : les 3 questions, une envie (« Bien manger », « Boire un verre »…), une phrase comme « je m'ennuie »
     guide: function (w) { depart(w); guide(); },
     // écran de recherche : « restaurant », « bar à cocktails », « musée ouvert demain » -> { dit, l } ou null ; pret() est appelé quand les adresses choisies arrivent
-    lieux: function (q, pret) { if (!window.__wzRestos) restosLoad().then(pret); if (!barsVille[state.city] && /\b(bars?|boire|verres?|cocktails?|apero)\b/i.test(normT(q))) barsLire().then(pret); var x = repondre(q); return x.lieux && !x.ville ? x : null; },
+    lieux: function (q, pret) { if (!window.__wzRestos) restosLoad().then(pret); if (!barsVille[state.city] && /\b(bars?|boire|verres?|cocktails?|apero)\b/i.test(normT(q))) barsLire().then(pret); var x = repondre(q, true); return x.lieux && !x.ville ? x : null; },
     // « Adresses à découvrir » pour la dernière phrase lue par lieux() : du HTML, ou null (rien, ou pas encore arrivé : pret() est alors appelé)
     adresses: adressesPres,
     adressesEnRoute: function () { return !!genre && (window.WzAdresses ? window.WzAdresses.enRoute() : !!enChemin); },
@@ -800,7 +800,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     }).map(function (e) { return { ev: e, label: "À visiter · vérifie les horaires", score: e.distance * 6 - (e.photo && !e.photoGeneric ? 30 : 0) - (e.source === "openstreetmap" ? 0 : 20) }; }).sort(function (a, b) { return a.score - b.score; });
     return l.length ? { dit: g[3], l: l } : null;
   }
-  function repondre(txt) {
+  function repondre(txt, adressesSeules) {
     genre = null;
     var R = window.WzRecherche, r = Object.assign({}, R.lire(txt)), lieu = null, pres = /\b(pres de|a cote de|autour de) (moi|chez moi)\b|\ba pied\b|\btout pres\b/.test(r.tape);
     r.reste = r.reste.replace(/\b(pied|tout|cote|euros?|heures?|bonjour|salut|stp|svp|merci|bon|bonne|bien|sympa|peux|trouve[rz]?|propose[rz]?|voudrais|aimerais|connais|as|tu|ai|me|te|quand|comment|possible|sais|pas|plus|envie|idees?|ennuie|endroits?|coins?|lieux?|adresses?|chouettes?|cool|agreables?)\b/g, " ").replace(/\s+/g, " ").trim();
@@ -835,6 +835,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         if (lx.length) return { dit: sansEnvie ? "Pas d’adresse « " + (r.gouter ? "café" : envie === "gouter" ? "goûter" : envie) + " » dans notre sélection, voici les autres tables" : { resto: "Bonnes tables", bar: "Bars", musee: "Musées et monuments" }[lieu] + (dit ? " · " + dit.charAt(0).toLowerCase() + dit.slice(1) : ""), l: lx, lieux: true, ville: r.ville };
       }
       var lv = lieu ? null : aVoir(r); if (lv) return { dit: lv.dit, l: lv.l, lieux: true, visite: true, ville: r.ville };
+      if (adressesSeules) return { dit: "", l: [], ville: r.ville };   // la recherche ne garde que les adresses : inutile de chercher aussi les sorties (0,5 s à Paris sur un téléphone lent)
       var tout = pool().filter(function (e) {
         if (e.isPlace) return !JUNK_PLACE_RE.test(String(e.title || ""));
         if (!e.date || (e.dateFin || e.dateEnd || e.date) < t || isClosed(e.title) || SKIP_RE.test(String(e.title || ""))) return false;

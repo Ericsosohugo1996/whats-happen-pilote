@@ -3,10 +3,14 @@ const fs = require("fs"), path = require("path"), vm = require("vm"), assert = r
 const lire = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 // écran « envies + recherche » : deux demandes rapprochées, un seul calcul, le dernier
 const A = lire("nouveau/ameliorations.js"), a = A.indexOf("    var attend = 0;"), b = A.indexOf("    function marquer()", a); assert.ok(a > 0 && b > a);
-const file = [], fait = [], ctx = { requestAnimationFrame: (f) => file.push(f), setTimeout: (f) => file.push(f), marquer: () => fait.push("bouton"), calculer: () => fait.push("calcul") };
-const dessiner = vm.runInNewContext("(function(){" + A.slice(a, b) + "return dessiner;})()", ctx);
+const file = [], fait = [], q = { value: "jazz" }, ctx = { q, moment: "", R: { lire: () => ({ p: null }) }, requestAnimationFrame: (f) => file.push(f), setTimeout: (f) => file.push(f), marquer: () => fait.push("bouton"),
+  trouver: (v) => { fait.push("cherche " + v); return []; }, calculer: () => { fait.push("combien"); return () => fait.push("montre"); } };
+const dessiner = vm.runInNewContext("(function(){" + A.slice(a, b) + "return dessiner;})()", ctx), tout = () => { while (file.length) file.shift()(); };
 dessiner(); dessiner(); assert.deepStrictEqual(fait, ["bouton", "bouton"], "rien de lourd pendant le geste");
-while (file.length) file.shift()(); assert.deepStrictEqual(fait, ["bouton", "bouton", "calcul"], "un seul calcul ensuite");
+fait.length = 0; tout(); assert.deepStrictEqual(fait, ["cherche jazz", "combien", "montre"], "un seul calcul, en trois étapes");
+// une lettre de plus pendant le calcul : la suite est abandonnée (un nouveau calcul arrive, 220 ms après la lettre)
+fait.length = 0; dessiner(); while (!fait.some((x) => /^cherche/.test(x))) file.shift()(); q.value = "jazzy"; tout(); assert.deepStrictEqual(fait, ["bouton", "cherche jazz"]);
+fait.length = 0; dessiner(); tout(); assert.deepStrictEqual(fait, ["bouton", "cherche jazzy", "combien", "montre"], "et le calcul suivant va au bout");
 // accueil : même règle, et le calendrier s'ouvre toujours pendant le geste (l'iPhone l'exige)
 const N = lire("nouveau/nouveau.js"), c = N.indexOf("  function repond("), d = N.indexOf("  document.addEventListener(\"click\"", c); assert.ok(c > 0 && d > c);
 const suite = [], n = { v: 0, s: 0 }, bouton = (on) => { const at = { "aria-pressed": String(on) }; return { hasAttribute: (k) => k in at, setAttribute: (k, v) => { at[k] = v; }, at }; };
