@@ -61,7 +61,7 @@ jobs:
           DOSSIER: .
           NAVIGATEUR: ${{ matrix.navigateur }}
           IMAGES: ecrans
-        run: node controle-gestes.js
+        run: node controle-gestes.js && node tests/navigateur/feuilles.js
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

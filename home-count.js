@@ -42,6 +42,7 @@
   // Dès que le lieu change, on affiche « Chargement des sorties autour de Lyon… » à la place du chiffre,
   // puis le nouveau chiffre dès qu’il ne bouge plus (0,6 s), ou quand tout est chargé (8 s maximum).
   // (le chiffre de la semaine ne dépend que des 7 prochains jours, chargés en premier)
+  var faits = {};  // dernier chiffre montré, par lieu
   var pend = null; // { c: lieu attendu, t: début, n: dernier compte vu, s: depuis quand il ne bouge plus }
   function paint() {
     var host = document.getElementById("view-discover");
@@ -54,14 +55,16 @@
       slogan.parentNode.insertBefore(box, slogan.nextSibling);
     }
     var c = whereName();
-    if (box.__w !== undefined && c !== box.__w && !(pend && pend.c === c)) {
+    var n = weekCount();
+    // retour dans une ville déjà vue, dont toutes les sorties sont encore là : son chiffre tout de suite (vidéo d'Eric, 31/12/2026)
+    if (box.__w !== undefined && (c !== box.__w || pend && pend.c !== c) && n > 0 && faits[c] === n) pend = null;
+    else if (box.__w !== undefined && c !== box.__w && !(pend && pend.c === c)) {
       pend = { c: c, t: Date.now(), n: -1, s: Date.now() };
       if (box.style.display !== "none" && c) {
         var wait = "✨ Chargement des sorties autour de " + c.replace(/[<>&]/g, "") + "…";
         box.innerHTML = wait; box.__h = wait;
       }
     }
-    var n = weekCount();
     if (pend) {
       var now = Date.now(), age = now - pend.t;
       if (n !== pend.n) { pend.n = n; pend.s = now; }
@@ -70,7 +73,7 @@
       if (age < 8000 && !pret) return;
       pend = null;
     }
-    box.__w = c;
+    box.__w = c; faits[c] = n;
     if (n < 20 || !c) { box.style.display = "none"; return; }
     box.style.display = "";
     var html = "✨ <b>" + n.toLocaleString("fr-FR") + "</b> sorties cette semaine autour de " + c.replace(/[<>&]/g, "");
