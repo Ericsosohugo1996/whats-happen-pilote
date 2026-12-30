@@ -409,6 +409,8 @@ for (const { kind, file } of SOURCES) {
     console.log("jours d'ouverture :", JSON.stringify(require("./jours-ouverture.js").corriger(items)));
     // « ouvert le mercredi et le samedi de 14h à 17h », écrit seulement dans le texte : plus annoncé tous les jours (voir jours-texte.js)
     console.log("jours lus dans le texte :", JSON.stringify(require("./jours-texte.js").completer(items)));
+    // date fausse dans la source, corrigée d'après la page officielle (voir vu-organisateur.js et sa table)
+    console.log("dates corrigées d'après l'organisateur :", require("./vu-organisateur.js").dates(items, require("./vu-organisateur.json")));
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
@@ -548,6 +550,10 @@ for (const { kind, file } of SOURCES) {
     { const lu = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
       const d2 = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: require("./prix.js").chercheurPrix(["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lu)) });
       items = d2.items; console.log("doublons, après lecture des heures :", JSON.stringify(d2.n)); for (const [k, p] of d2.paires) console.log("   ", k.date, "|", k.title, "<=", p.title, "|", String(k.place).slice(0, 40), "/", String(p.place).slice(0, 40)); }
+    // derniers prix et gratuités écrits dans les textes, un seul montant douteux et la fiche reste « à vérifier » (voir prix-textes.js)
+    console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
+    // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
+    console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json")));
     // une phrase coupée ou une adresse internet n'est pas un prix : étiquette courte, phrase remise dans le texte (voir prix-lisible.js)
     console.log("étiquettes de prix rendues lisibles :", require("./prix-lisible.js").rendreLisibles(items));
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));

@@ -152,8 +152,19 @@ function autreJour(e) {
   return new Set(cites).size === 1 ? cites[0] : "";
 }
 const DATE_DOUTEUSE = "Date à vérifier : ";
+// « samedi 30 décembre » pour une fiche du mercredi 30 décembre 2026, sans année écrite : peut-être un texte d'une autre année. On le dit.
+// Pas pour Shotgun : la date y est celle du billet vendu.
+function jourFaux(e) {
+  if (e.isPlace || !/^(datatourisme|openagenda)$/.test(e.source) || !/^\d{4}-\d\d-\d\d$/.test(String(e.date)) || e.dateFin && e.dateFin > e.date || e.jours || e.periodes || e.recurring) return "";
+  const t = String(e.title + " . " + (e.description || "")).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ");
+  const [an, mois, jour] = e.date.split("-").map(Number), vrai = JOURS_S[new Date(Date.UTC(an, mois - 1, jour)).getUTCDay()], l = [...t.matchAll(JOUR_CITE)];
+  if (l.length !== 1 || l[0][4] || +l[0][2] !== jour || l[0][3] !== MOIS_S[mois - 1] || l[0][1] === vrai || t.includes(String(an))) return "";
+  const d = (jour === 1 ? "1er" : jour) + " " + MOIS_F[mois - 1];
+  return "l'organisateur écrit « " + l[0][1] + " " + d + " », mais en " + an + " le " + d + " est un " + vrai + ".";
+}
 function dateDouteuse(e) {
   if (String(e.description || "").startsWith(DATE_DOUTEUSE)) return false;
+  const f = jourFaux(e); if (f) { e.description = DATE_DOUTEUSE + f + "\n\n" + String(e.description || ""); return true; }
   const c = autreJour(e); if (!c) return false;
   e.description = DATE_DOUTEUSE + "le texte de l'organisateur parle du " + c + ".\n\n" + String(e.description || "");
   return true;
