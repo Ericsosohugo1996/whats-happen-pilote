@@ -31,6 +31,10 @@ test("prix, heure et précision : seulement aux dates de la ligne", () => {
   const l = [{ id: "a", date: "2027-02-25", price: "Dès 20 €" }, { id: "a", date: "2027-05-01", price: "Dès 20 €" }, { id: "b", date: "2027-01-08", time: "14:00", horaires: { debut: "14:00", fin: "17:30" }, description: "Truffe" }];
   assert.equal(details(l, T), 2); assert.deepEqual([l[0].price, l[1].price, l[2].time, l[2].horaires.fin, l[2].description], ["Dès 24 €", "Dès 20 €", "09:00", "13:00", "Départ à 9 h.\n\nTruffe"]);
 });
+test("dates exactes d'une série : remplacent celles de la source", () => {
+  const l = [{ id: "a", date: "2027-01-06", dateFin: "2027-01-13", periodes: [["2027-01-06", "2027-01-06"], ["2027-01-13", "2027-01-13"]] }], p = [["2027-01-06", "2027-01-06"], ["2027-01-20", "2027-01-20"]];
+  assert.equal(details(l, [{ id: "a", date: "2027-01-06", periodes: p }]), 1); assert.deepEqual([l[0].periodes, l[0].dateFin, l[0].date], [p, "2027-01-20", "2027-01-06"]);
+});
 test("doublon : retiré seulement si la fiche gardée est là, le même jour", () => {
   const T = [{ id: "a", date: "2026-12-31", doublonDe: "b" }], vus = [], f = (l) => doublons(l, T, (g, e) => vus.push(g.id + "<" + e.id)).map((e) => e.id).join();
   assert.equal(f([{ id: "a", date: "2026-12-31" }, { id: "b", date: "2026-12-31" }]), "b"); assert.deepEqual(vus, ["b<a"]);
