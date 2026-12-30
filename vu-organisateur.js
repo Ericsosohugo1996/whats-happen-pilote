@@ -26,10 +26,11 @@ function complets(items, table) {
 }
 // 3) details() : prix, heure ou précision lus sur la page officielle (« inscriptions closes », « deux séances »)
 function details(items, table) {
-  const t = new Map(table.filter((x) => !x.nouvelleDate && (x.prix || x.heure || x.note)).map((x) => [x.id, x])); let n = 0;
+  const t = new Map(table.filter((x) => !x.nouvelleDate && (x.prix || x.heure || x.note || x.periodes)).map((x) => [x.id, x])); let n = 0;
   for (const e of items) {
     const x = t.get(e.id); if (!x || !vaut(x, e)) continue;
     if (x.prix) e.price = x.prix;
+    if (x.periodes) { e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; if (jourDe(e) < e.dateDebut) e.date = e.dateDebut; }   // dates exactes d'une série
     if (x.heure) { e.time = x.heure; if (e.horaires || x.fin) e.horaires = x.fin ? { debut: x.heure, fin: x.fin } : { debut: x.heure }; }
     if (x.note) e.description = x.note + "\n\n" + String(e.description || "");
     n++;

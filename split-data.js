@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { nameMatches } = require("./photo-match.js");
 const { pickFor } = require("./type-photos.js");
-const { retoucher, tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
+const { retoucher, tidyText, tidyPlace, cleanTitle, cleanDescription, decoller } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
 const PREMIER = require("./premier-paquet.js"); // Paris : les meilleures sorties, demandées en premier
 const CARTES = require("./premieres-cartes.js"); // Paris : les cartes « À ne pas manquer ce soir », choisies à l'avance
@@ -400,11 +400,12 @@ for (const { kind, file } of SOURCES) {
     // 5) texte : « &amp; » -> « & » et espaces doubles dans les titres, balises HTML retirées des descriptions
     let txt = 0;
     for (const ev of items) {
-      const t = cleanTitle(ev.title), d = cleanDescription(ev.description);
+      const t = cleanTitle(ev.title), d = /^\s*\{"/.test(ev.description || "") ? "" : decoller(cleanDescription(ev.description));   // un bout de code reçu à la place du texte n'est pas montré
       if (typeof ev.place === "string" && /<[a-z/]/i.test(ev.place)) ev.place = cleanTitle(ev.place);
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
+    console.log("anciennes lignes « Date : » retirées du texte :", require("./dates-du-texte.js").lignesPassees(items, REC.parisToday(0)));
     // jours de fermeture lus comme des jours d'ouverture (musées, médiathèques) : voir jours-ouverture.js
     console.log("jours d'ouverture :", JSON.stringify(require("./jours-ouverture.js").corriger(items)));
     // « ouvert le mercredi et le samedi de 14h à 17h », écrit seulement dans le texte : plus annoncé tous les jours (voir jours-texte.js)
@@ -556,6 +557,9 @@ for (const { kind, file } of SOURCES) {
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
     console.log("prix, heures et précisions de l'organisateur :", require("./vu-organisateur.js").details(items, require("./vu-organisateur.json")));
     console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json")));
+    // « fermé le 1er janvier », « jusqu'au 29 juin 2025 » : dits par l'organisateur dans son texte (voir dates-du-texte.js)
+    { const DT = require("./dates-du-texte.js"), long = require("./jours-texte.js").long, auj = REC.parisToday(0);
+      console.log("fermetures, dates périmées :", DT.fermetures(items, auj, long), DT.perimees(items, auj) + DT.lignesPassees(items, auj)); }   // une seconde fois : textes repris entre-temps d'une autre source
     // une phrase coupée ou une adresse internet n'est pas un prix : étiquette courte, phrase remise dans le texte (voir prix-lisible.js)
     console.log("étiquettes de prix rendues lisibles :", require("./prix-lisible.js").rendreLisibles(items));
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));

@@ -12,6 +12,7 @@
 const REC = require("./recurrence.js");
 const { fuseauVille, parisVersLocal } = require("./fuseaux.js");
 const PAS_UNE_SORTIE = new RegExp([
+  "^we (are|re) closed\\b", "^(club|bar|salle|etablissement) (est )?(ferme|privatise)( ce soir)?$",   // un club qui annonce sa fermeture sur sa billetterie
   "\\bdons? (de|du) sang\\b", "\\bgroupes? de parole\\b", "\\bjob dating\\b", "^recrutement\\b", "\\bfrance ?(services|travail)\\b",
   "\\bpermanences? (d |de |du |sur |numerique|juridique|ecrivain|ecoute|mercredi|france)", "^permanences?$", "\\baide aux devoirs\\b", "\\bsoutien scolaire\\b", "\\becrivains? publics?$",
   "\\bassemblee generale\\b", "\\bconseil municipal\\b", "\\breunion publique\\b", "\\bprofil de competences\\b", "\\bimage pro\\b", "\\bdepistage\\b",
@@ -145,7 +146,9 @@ function autreJour(e) {
     const quand = (m[4] ? [+m[4]] : [an - 1, an, an + 1]).map((a) => Date.UTC(a, mo - 1, j)).filter((d) => JOURS_S[new Date(d).getUTCDay()] === m[1] && new Date(d).getUTCDate() === j).sort((x, y) => Math.abs(x - notre) - Math.abs(y - notre))[0];
     if (quand === undefined) return "";   // le jour et la date cités ne vont pas ensemble : faute de frappe, on ne conclut rien
     const ecart = Math.abs(quand - notre) / 864e5;
-    if (ecart > 45 || ecart === 1 && (String(e.time || "") < "06:00" || String(e.time) >= "22:00")) return "";   // « vendredi 15 » pour une nuit qui commence à 0 h 30 le 16
+    // une date passée écrite en entier, avec l'année et l'heure (« vendredi 11 septembre 2026 à 20h15 ») se signale aussi au-delà de 45 jours
+    const vieille = m[4] && quand < Date.parse(REC.parisToday(0)) && ecart < 300 && e.source !== "ticketmaster" && e.source !== "shotgun" && /^\s*(,|-|a|de)?\s*\d{1,2} ?h/.test(t.slice(JOUR_CITE.lastIndex));
+    if (ecart > 45 && !vieille || ecart === 1 && (String(e.time || "") < "06:00" || String(e.time) >= "22:00")) return "";   // « vendredi 15 » pour une nuit qui commence à 0 h 30 le 16
     if (AUTRE_SUJET.test(t.slice(Math.max(0, m.index - 60), m.index).split(/[.!?] /).pop())) return "";
     cites.push(m[1] + " " + (j === 1 ? "1er" : j) + " " + MOIS_F[mo - 1] + " " + new Date(quand).getUTCFullYear());
   }

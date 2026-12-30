@@ -71,4 +71,19 @@ function cleanDescription(s) {
     .replace(/&nbsp;/gi, " ").replace(/&quot;/gi, '"').replace(/&#0*39;|&apos;/gi, "'").replace(/&amp;/gi, "&")
     .replace(/[ \t\u00a0]{2,}/g, " ").replace(/ +([,.;:!?)])/g, (m, c) => (/[;:!?]/.test(c) ? " " + c : c)).trim();
 }
-module.exports = { retoucher, tidyText, tidyPlace, cleanTitle, cleanDescription };
+// retours à la ligne perdus par la source : « One man Show musical60 minDate : », « deux heures de concertLe meilleur », « crise de rire ?Une comédie ».
+// Un nom de marque (« HelloAsso », « YouTube », « iPhone »), une adresse internet ou « (Re)Découvrez » ne sont jamais coupés.
+const COUPE_MOT = "Le|La|Les|Un|Une|Des|Du|De|Ce|Cette|Ces|Il|Elle|Ils|Elles|On|Nous|Vous|Tu|Je|Et|Avec|Dans|Pour|Par|Sur|Au|Aux|En|Entre|Date|Dates|Durée|Pitch|Auteur|Auteurs|Autrice|Mise|Texte|Musique|Avis|Tarif|Tarifs|Horaires?|Distribution|Synopsis|Réservations?|Public|Lieu|Artistes?|Interprètes?|Comédiens?|Spectacle|Concert|Présenté|Venez|Découvrez|Après|Depuis|Quand|Mais|Tout|Enfin";
+const COLLE_MOT = new RegExp("(?<![A-Za-zÀ-ÿŒœ])(?!RandoDate)([A-Za-zÀ-ÿŒœ]?[a-zà-ÿœ]{2,})(?=(?:" + COUPE_MOT + ")(?![a-zà-ÿœ]))", "g"), COLLE_MIN = /(?<![A-Za-zÀ-ÿŒœ])([a-zà-ÿœ]{4,})(?=[A-ZÀÉÊ][a-zà-ÿœ]{2,}(?![A-ZÀ-Þ]))/g;
+const COLLE_CHIFFRE = /(\d{1,2}h\d\d|\b20\d\d)(?=[A-ZÀ-Þ][a-zà-ÿ]{2,})/g, COLLE_POINT = /((?:[a-zà-ÿœ)»\d]{2}|[a-zà-ÿœ] )[.!?…]+|(?<=^)[!?]+|(?<!\([Rr]e)[)»])(?=[A-ZÀ-Þ][a-zà-ÿ]*(?:[\s,'’:]|$))/g;
+const COLLE_MINUTES = /(\d ?)(min|mn|h)(?=(?:Date|Pitch|Durée|Auteur|Texte|Mise|De|Avec|Le|La|Les|Un|Une)(?![a-zà-ÿ]))/g, COLLE_NOMBRE = /(?<![A-Za-zÀ-ÿŒœ])([a-zà-ÿœ]{5,})(?=\d{1,3} ?(?:min|mn|minutes)(?![a-zà-ÿ]))/g;
+const FINIE = /[.!?…»")\]]\s*$/;
+function decoller(s) {
+  if (typeof s !== "string") return s;
+  const r = s.split(/(\s+)/).map((m) => (/[@/#]|www\.|\.(?:com|fr|org|net|eu)\b/i.test(m) ? m : m
+    .replace(COLLE_MINUTES, "$1$2\n").replace(COLLE_CHIFFRE, "$1\n").replace(COLLE_MOT, "$1\n").replace(COLLE_MIN, "$1\n").replace(COLLE_POINT, "$1 "))).join("")
+    .replace(COLLE_NOMBRE, "$1\n").replace(/ :(?=[A-ZÀ-Þ][a-zà-ÿ])/g, " : ");
+  // texte coupé par la source : le site le reconnaît à sa longueur (fiche-texte.js), on la garde
+  return r.length > s.length && !FINIE.test(s) && [160, 200, 255, 300, 400, 500].some((c) => s.length <= c && s.length >= c - 4) ? r.slice(0, s.length) : r;
+}
+module.exports = { retoucher, tidyText, tidyPlace, cleanTitle, cleanDescription, decoller };
