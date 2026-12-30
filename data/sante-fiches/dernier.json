@@ -1,17 +1,17 @@
 {
  "jour": "2026-12-30",
  "toutes": {
-  "sorties": 17041,
+  "sorties": 17039,
   "heure": 82.4,
-  "prix": 38.5,
+  "prix": 38.6,
   "photo": 64.5,
-  "texte": 88,
+  "texte": 88.2,
   "lien": 98.9,
-  "completes": 24
+  "completes": 24.1
  },
  "sources": {
   "datatourisme": {
-   "sorties": 8977,
+   "sorties": 8976,
    "heure": 72.6,
    "prix": 32.3,
    "photo": 39,
@@ -39,21 +39,21 @@
   },
   "openagenda": {
    "sorties": 4197,
-   "heure": 98.1,
-   "prix": 35,
+   "heure": 97.9,
+   "prix": 35.3,
    "photo": 99,
-   "texte": 84.2,
+   "texte": 84.8,
    "lien": 99.5,
-   "completes": 27.3
+   "completes": 27.4
   },
   "paris-opendata": {
-   "sorties": 1148,
+   "sorties": 1147,
    "heure": 65.9,
-   "prix": 83.2,
+   "prix": 83,
    "photo": 100,
    "texte": 99.4,
    "lien": 100,
-   "completes": 55.1
+   "completes": 54.9
   }
  },
  "villes": {
@@ -66,7 +66,7 @@
   "drag": 76,
   "moug": 37,
   "mart": 99,
-  "paris": 3418,
+  "paris": 3417,
   "nantes": 329,
   "rennes": 197,
   "brest": 154,
@@ -158,7 +158,7 @@
   "poitiers": 71,
   "limoges": 187,
   "epinal": 42,
-  "auxerre": 61,
+  "auxerre": 60,
   "belfort": 71,
   "evry": 41,
   "nanterre": 83,
