@@ -50,4 +50,6 @@ function doublons(items, table, garderId) {
   items = items.filter((e) => { const x = ligne(reportees, e); return !(x && jourDe(e) === x.date); });
   return items.filter((e) => { const x = ligne(t, e), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
 }
-module.exports = { dates, complets, details, doublons };
+// 5) liensCoupes() : « helloasso.com/.../titre », lien recopié avec ses points de suspension : il n'ouvre rien
+function liensCoupes(items) { let n = 0; for (const e of items) for (const k of ["link", "billetterie"]) if (/\/(\.\.\.|…)\/|(\.\.\.|…)$/.test(e[k] || "")) { delete e[k]; n++; } return n; }
+module.exports = { liensCoupes, dates, complets, details, doublons };

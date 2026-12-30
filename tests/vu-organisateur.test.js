@@ -66,3 +66,7 @@ test("lieu corrigé et lien périmé retiré : seulement à la date de la ligne"
   assert.deepStrictEqual(l, [{ id: "a", date: "2027-01-10", place: "Bordeaux", lat: 2, lng: 3 }, { id: "a", date: "2027-01-11", place: "Bègles", link: "x" }]);
 });
 test("un lieu corrigé vient avec sa position", () => { for (const x of table) if (x.lieu) assert.ok(isFinite(x.lat) && isFinite(x.lng), x.id); });
+test("lien coupé par des points de suspension : retiré, les autres gardés", () => {
+  const l = [{ link: "https://www.helloasso.com/.../bain" }, { link: "https://a.fr/501970-q..." }, { link: "https://lamaisondutheatre.com/fiche_517_Valse+avec+W....htm" }, {}];
+  assert.strictEqual(require("../vu-organisateur.js").liensCoupes(l), 2); assert.ok(l[2].link && !l[0].link && !l[1].link);
+});

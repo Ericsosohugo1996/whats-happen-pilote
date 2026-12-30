@@ -92,6 +92,10 @@ function fiabiliser(items, o) {
     const m = NUIT.exec(String(e.id)); if (!m || e.time || (e.dateFin && e.dateFin > e.date)) return true;
     const hier = REC.addDays(e.date, -1), base = veille.get(m[1] + "|" + hier);
     if (base) { garderId(base, e); n.nuits++; return false; }
+    // la fiche de la veille est déjà réunie avec celle d'une autre billetterie (« Nantes Rave Techno ») : même lieu, même début de titre, la veille au soir
+    const debut = (x) => String(T.get(x) || "").split(" ").slice(0, 4).join(" ");
+    const autre = m[2] === hier && items.find((x) => x !== e && x.city === e.city && x.date === hier && String(x.time || "") >= "20:00" && debut(x).length >= 8 && debut(x) === debut(e) && Math.abs(x.lat - e.lat) < 0.005 && Math.abs(x.lng - e.lng) < 0.008);
+    if (autre) { garderId(autre, e); n.nuits++; return false; }
     // la fiche de la veille est déjà partie (le lendemain matin) : seulement les réveillons
     if (m[2] === hier && !items.some((x) => x !== e && String(x.id).startsWith(m[1] + "-")) && /-01-01$/.test(e.date) && /reveillon|sylvestre|31 decembre|nouvel an|new year/.test(T.get(e))) { n.nuits++; return false; }
     return true;
