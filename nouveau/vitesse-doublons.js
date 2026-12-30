@@ -24,9 +24,9 @@
     return a.m.some(function (w) { return b.m.indexOf(w) >= 0; });
   }
   function possibles(S) {
-    var g = new Map(), ok = new Set();
+    var g = new Map(), ok = new Set(), saisies = new Set(typeof SEED_EVENTS !== "undefined" ? SEED_EVENTS : []);   // sorties saisies à la main, sans « source » : dedupe.js les compare aussi
     S.forEach(function (e) {
-      if (!e.date || !e.source || !e.id) return;
+      if (!e.date || !e.id || (!e.source && !saisies.has(e))) return;
       var k = e.date + "|" + e.city, l = g.get(k); if (l) l.push(e); else g.set(k, [e]);
     });
     g.forEach(function (l) {
