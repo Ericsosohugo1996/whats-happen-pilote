@@ -11578,6 +11578,7 @@ function loadFavorites(){
 function saveFavorites(){
   localStorage.setItem("wh_favorites", JSON.stringify([...state.favorites]));
   majCompteurs();
+  if (window.__nvSync) try { window.__nvSync(); } catch (e) {}   // le nombre du cœur en haut, tout de suite, même depuis une fiche (nouveau.js)
   syncToCloud();
 }
 function loadLocalEvents(){

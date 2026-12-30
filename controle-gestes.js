@@ -18,7 +18,7 @@ const voir = (p, quoi, css, o = {}) => (o.texte ? p.locator(css + ":visible").fi
 // plusieurs écrans se superposent : on vise le premier élément qui est vraiment au-dessus, comme un doigt
 const toucher = async (p, quoi, css, texte) => {
   const tous = texte ? p.locator(css + ":visible").filter({ hasText: texte }) : p.locator(css + ":visible"); await tous.first().waitFor({ timeout: ATTENTE }).catch(() => { throw new Error(quoi + " n'apparaît pas"); });
-  const n = await tous.evaluateAll((l) => l.findIndex((x) => { const r = x.getBoundingClientRect(), d = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return d && (x.contains(d) || d.contains(x) && d.closest("button,a") === x); }));
+  let n = -1; for (const fin = Date.now() + ATTENTE; n < 0 && Date.now() < fin; n < 0 && await p.waitForTimeout(200)) n = await tous.evaluateAll((l) => l.findIndex((x) => { const r = x.getBoundingClientRect(), d = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return d && (x.contains(d) || d.contains(x) && d.closest("button,a") === x); }));
   await tous.nth(Math.max(0, n)).tap({ timeout: ATTENTE }).catch((e) => { throw new Error("impossible de toucher " + quoi + (/intercepts pointer/.test(e.message) ? " (quelque chose est par-dessus)" : "")); });
 };
 const attendre = (p, sinon, f, arg) => p.waitForFunction(f, arg, { timeout: ATTENTE, polling: 200 }).catch(() => { throw new Error(sinon); });
@@ -36,8 +36,9 @@ const GESTES = {
   "Choisir un jour": async (p) => { await toucher(p, "« Demain »", "button", /^\s*Demain/); await attendre(p, "aucune sortie de demain ne s'affiche", () => [...document.querySelectorAll(".nv-aff")].some((x) => x.offsetWidth && /demain/i.test(x.textContent))); },
   "Recherche": async (p) => {
     await toucher(p, "la recherche", "#nv-q"); await voir(p, "L'écran de recherche", "#nv-rq"); await p.locator("#nv-rq").pressSequentially("concert", { delay: 60 });
-    await attendre(p, "« concert » ne trouve rien", () => /(^|\s)[1-9]\d* sorties?/.test(document.body.innerText) && [...document.querySelectorAll(".nv-aff, .nr-s")].some((x) => x.offsetWidth && x.closest("body")));
-    await ouvrirFiche(p);
+    // dans l'écran de recherche lui-même : l'accueil, derrière, a aussi ses cartes et son nombre de sorties
+    await attendre(p, "« concert » ne trouve rien", () => { const e = document.getElementById("nv-rech"); return /[1-9]\d* sorties?.*concert/i.test(e.querySelector(".nr-d span").textContent) && [...e.querySelectorAll(".nv-aff")].some((x) => x.offsetWidth); });
+    await toucher(p, "le premier résultat", "#nv-rech " + CARTE); await voir(p, "La fiche", "#view-detail #detail-title"); if (!(await texte(p, "#detail-title"))) throw new Error("la fiche s'ouvre sans titre");
   },
   "Une idée ?": async (p) => { await toucher(p, "« Une idée ? »", "#nav-idea"); await toucher(p, "une envie", "button.id-m", "Gratuit"); await voir(p, "Une sortie gratuite", CARTE); },
   "Favoris": async (p) => {
@@ -74,7 +75,9 @@ async function un(b, nom, o) {
       await p.waitForFunction(() => document.body.classList.contains("wz-v2") && !document.documentElement.classList.contains("wz-boot") && !document.getElementById("splash-screen") && !document.getElementById("wz-veil-mascot"), null, { timeout: 25000 }).catch(() => { throw new Error("l'accueil ne s'ouvre pas"); });
       await voir(p, "La première sortie", CARTE); await p.waitForTimeout(o.pose == null ? 2500 : o.pose);   // le temps que le code chargé après l'accueil soit là, comme pour un visiteur
       await GESTES[nom](p);
-    } catch (e) { pb = String(e.message).split("\n")[0].slice(0, 200); if (o.images) await p.screenshot({ path: path.join(o.images, nom.replace(/[^\p{L}]+/gu, "-") + ".png") }).catch(() => {}); }
+    } catch (e) { pb = String(e.message).split("\n")[0].slice(0, 200); 
+      if (o.log) o.log("   écran de « " + nom + " » : " + await p.evaluate(() => { const d = document.elementFromPoint(innerWidth / 2, innerHeight / 2), q = (x) => x ? x.tagName + "#" + x.id + "." + String(x.className).slice(0, 40) : "-"; return "au centre " + q(d) + " dans " + q(d && d.closest("[id]")) + " ; cœurs " + [...document.querySelectorAll(".nv-badge")].map((x) => (x.hidden ? "caché " : "") + x.textContent).join("/") + " ; gardés " + (typeof state === "undefined" ? "?" : state.favorites.size) + " ; " + document.body.innerText.replace(/\s+/g, " ").slice(0, 160); }).catch(() => "illisible"));
+      if (o.images) await p.screenshot({ path: path.join(o.images, nom.replace(/[^\p{L}]+/gu, "-") + ".png") }).catch(() => {}); }
   } finally { await c.close(); }
   if (!pb && erreurs.length) pb = "erreur dans la page : " + erreurs[0];
   return pb;

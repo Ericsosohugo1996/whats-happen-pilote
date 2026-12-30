@@ -30,4 +30,13 @@ test("Paris seulement, sans les longs textes", () => {
   assert.deepStrictEqual(C.VILLES, ["paris"]); assert.strictEqual(C.ecrire("/nulle-part", "lyon", [], () => J), 0);
   assert(!/"description"/.test(JSON.stringify(C.preparer(R, TITRES.map((_, i) => s(i)), [J]))));
 });
+test("la photo préparée en avance est celle que la carte affichera, jamais l'originale en plus", () => {
+  const vm = require("vm"), src = lire("data-loader.js"), a = src.indexOf('  var PROXY = "https://wsrv.nl'), b = src.indexOf("  // dernier recours affiché", a); assert(a > 0 && b > a);
+  const w = { window: {}, Math, Date, encodeURIComponent }; vm.createContext(w); vm.runInContext(src.slice(a, b) + "\nthis.candidates = candidates; this.liste = function (m) { local = m; };", w);
+  const h = JSON.parse(lire("photos-local/index.json")).h[0], chez = "https://x.fr/a.jpg", loin = "https://s1.ticketm.net/b.jpg", A = w.window.__wzAdressePhoto;
+  assert.strictEqual(A(loin), w.candidates({}, loin)[0]); assert(/^https:\/\/wsrv\.nl\//.test(A(loin)));
+  const p = A(chez, 1); assert(/^photos-local\/[0-9a-f]{8}\.webp$/.test(p)); assert.strictEqual(w.candidates({}, chez)[0], p);
+  w.liste({}); assert(/^https:\/\/wsrv/.test(w.candidates({}, chez)[0]), "la vraie liste, une fois là, décide");
+  assert(/^[0-9a-f]{8}$/.test(h)); assert(/p\.href = window\.__wzAdressePhoto\(e\.photo, e\.local\)/.test(src));
+});
 console.log(n + " tests réussis");

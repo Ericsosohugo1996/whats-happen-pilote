@@ -14,6 +14,6 @@ vm.runInContext(["majCompteurs", "renderProfileStats", "syncToCloud", "loadFromC
   await c.renderProfileStats(); assert.strictEqual(els["account-stat-favoris"].textContent, "0");
   c.loadFromCloud({ uid: "u" }); await new Promise(r => setTimeout(r, 20));
   assert.strictEqual(els["account-stat-favoris"].textContent, "2", "favoris du compte arrivés"); assert.strictEqual(els["account-stat-lieux"].textContent, "1");
-  c.state.favorites.delete("a"); c.saveFavorites(); assert.strictEqual(els["account-stat-favoris"].textContent, "1", "favori retiré");
+  let refait = 0; (c.window = c.window || {}).__nvSync = () => { refait++; }; c.state.favorites.delete("a"); c.saveFavorites(); assert.strictEqual(refait, 1, "le nombre du cœur est refait tout de suite, même depuis une fiche"); assert.strictEqual(els["account-stat-favoris"].textContent, "1", "favori retiré");
   console.log("compte-compteurs : OK");
 })().catch(e => { console.error(e); process.exit(1); });

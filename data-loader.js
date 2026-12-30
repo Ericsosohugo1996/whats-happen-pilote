@@ -241,7 +241,8 @@
       var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && !(e.time < now && !(e.horaires && e.horaires.fin > now)); });
       if (l.length < 2) return;
       window.__wzTete = { ville: "paris", jour: jour, l: l, quand: Date.now() };
-      l.slice(0, 2).forEach(function (e) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.href = e.photo; document.head.appendChild(p); });
+      l.slice(2).forEach(function (e) { window.__wzAdressePhoto(e.photo, e.local); });
+      l.slice(0, 2).forEach(function (e) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.href = window.__wzAdressePhoto(e.photo, e.local); document.head.appendChild(p); });   // l'adresse que la carte affichera : demander l'originale la téléchargeait pour rien
       if (window.__nvTete) window.__nvTete();
     }).catch(function () {});
   } catch (e) {}
@@ -405,6 +406,8 @@
 (function () {
   var PROXY = "https://wsrv.nl/?url=";
   var SKIP = /wsrv\.nl|whazup\.fr|github|pexels\.com|google|gstatic|firebase|openstreetmap|flagcdn|tile|^data:|^blob:/i;
+  var dites = {};   // hébergées chez nous d'après le robot (premieres-cartes.js), connues avant l'arrivée de la liste
+  function chezNous(h) { return !!(local || dites)[h]; }
   var local = null; // liste des photos hébergées chez nous (photos-local/index.json)
   function hash(s) { var x = 0x811c9dc5; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return ("00000000" + x.toString(16)).slice(-8); }
   function eligible(u) { return /^https?:\/\//i.test(u) && !SKIP.test(u); }
@@ -419,11 +422,13 @@
   window.__wzPhotoReduite = reduite;   // aussi pour Surprends-moi (nouveau/surprise.js)
   function candidates(img, u) {
     var c = [], w = width(img), h = hash(u);
-    if (local && local[h]) c.push("photos-local/" + h + ".webp");
+    if (chezNous(h)) c.push("photos-local/" + h + ".webp");
     var r = reduite(u); if (r) c.push(prox(r, w), r);
     c.push(prox(u, w), u, prox(u, w, "&r=" + Date.now()), bust(u));
     return c;
   }
+  // l'adresse demandée en premier par une carte, pour la préparer en avance (cartes de Paris, plus haut)
+  window.__wzAdressePhoto = function (u, heberge) { if (!eligible(u)) return u; if (heberge) dites[hash(u)] = 1; return candidates({}, u)[0]; };
   // même adresse avec un petit paramètre en plus : le navigateur ne réutilise pas un échec gardé en mémoire
   function bust(u) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "wz=" + Date.now(); }
   // dernier recours affiché (illustration) : on retente discrètement plus tard (4 s, 12 s, 30 s) et on remet la vraie photo dès qu'elle répond
@@ -504,7 +509,7 @@
       if (!u || !eligible(u)) return;
       var cle = width(img) + "|" + u; if (reprendre(img, cle)) return;
       var c = candidates(img, u), h = hash(u);
-      img._wz = { o: u, k: cle, c: c, i: 0, h: h, L: !!(local && local[h]) };
+      img._wz = { o: u, k: cle, c: c, i: 0, h: h, L: chezNous(h) };
       if (!(img.complete && img.naturalWidth)) img.classList.add("wz-ld");
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
