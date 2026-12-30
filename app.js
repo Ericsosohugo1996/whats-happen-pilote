@@ -12635,8 +12635,8 @@ function recurrenceLabel(ev){
 }
 // Le jour noté sur la fiche s'il est vraiment un jour d'ouverture, sinon le prochain ; "" s'il n'y en a plus avant la fin (marché du dimanche valable jusqu'au jeudi 31 décembre)
 function prochaineOuverture(ev){
-  const R = window.WzRecurrence; if (!R || !R.hasRecurrence(ev) || R.isOpenOn(ev, ev.date)) return ev.date;
-  return R.nextOpening(ev, parisIsoDate(0)) || "";
+  const R = window.WzRecurrence; const auj = parisIsoDate(0); if (!R || !R.hasRecurrence(ev) || (ev.date >= auj && R.isOpenOn(ev, ev.date))) return ev.date;
+  return R.nextOpening(ev, auj) || "";
 }
 window.wzProchaineOuverture = prochaineOuverture;
 // Heure absente de la source : on le dit, au lieu de laisser un blanc (demande d'Eric).
