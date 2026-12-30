@@ -1,7 +1,7 @@
 {
  "jour": "2026-12-30",
  "toutes": {
-  "sorties": 17039,
+  "sorties": 17043,
   "heure": 82.4,
   "prix": 38.6,
   "photo": 64.5,
@@ -38,9 +38,9 @@
    "completes": 72.8
   },
   "openagenda": {
-   "sorties": 4197,
+   "sorties": 4198,
    "heure": 97.9,
-   "prix": 35.3,
+   "prix": 35.4,
    "photo": 99,
    "texte": 84.8,
    "lien": 99.5,
@@ -137,7 +137,7 @@
   "beauvais": 19,
   "alencon": 29,
   "arras": 51,
-  "clermont": 135,
+  "clermont": 139,
   "pau": 199,
   "tarbes": 136,
   "perpignan": 150,
