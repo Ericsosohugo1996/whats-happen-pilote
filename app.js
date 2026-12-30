@@ -12633,6 +12633,12 @@ function formatRadius(km){
 function recurrenceLabel(ev){
   try { return (window.WzRecurrence && ev && !ev.isPlace) ? window.WzRecurrence.label(ev, parisIsoDate(0)) : null; } catch (e) { return null; }
 }
+// Le jour noté sur la fiche s'il est vraiment un jour d'ouverture, sinon le prochain ; "" s'il n'y en a plus avant la fin (marché du dimanche valable jusqu'au jeudi 31 décembre)
+function prochaineOuverture(ev){
+  const R = window.WzRecurrence; if (!R || !R.hasRecurrence(ev) || R.isOpenOn(ev, ev.date)) return ev.date;
+  return R.nextOpening(ev, parisIsoDate(0)) || "";
+}
+window.wzProchaineOuverture = prochaineOuverture;
 // Heure absente de la source : on le dit, au lieu de laisser un blanc (demande d'Eric).
 const HEURE_INCONNUE = "Horaire : voir avec l'organisateur";
 function heureInconnue(ev){ return !!ev && !ev.isPlace && (!ev.time || ev.time === "00:00") && !(ev.horaires && ev.horaires.debut); }
@@ -13448,7 +13454,8 @@ function openDetail(id){
       // plusieurs jours : le rythme d'ouverture, puis le prochain jour d'ouverture
       document.getElementById("detail-date").textContent = rl;
       const h = ev.horaires && ev.horaires.debut ? ev.horaires.debut.replace(":", "h") + (ev.horaires.fin ? "-" + ev.horaires.fin.replace(":", "h") : "") : (ev.time || "");
-      document.getElementById("detail-time").textContent = "Prochaine ouverture : " + (ev.date === parisIsoDate(0) ? "aujourd'hui" : formatDate(ev.date)) + (h ? ", " + h : ". " + HEURE_INCONNUE);
+      const po = prochaineOuverture(ev);   // un marché du dimanche ne s'annonce pas « aujourd'hui » un mercredi
+      document.getElementById("detail-time").textContent = po ? "Prochaine ouverture : " + (po === parisIsoDate(0) ? "aujourd'hui" : formatDate(po)) + (h ? ", " + h : ". " + HEURE_INCONNUE) : "Plus d'autre ouverture annoncée d'ici là. Pour la suite, vérifie auprès de l'organisateur" + (h ? " (horaire habituel : " + h + ")" : "");
     } else {
     document.getElementById("detail-date").textContent = formatDate(ev.date);
     document.getElementById("detail-time").textContent = ev.time ? "à " + ev.time : HEURE_INCONNUE;
