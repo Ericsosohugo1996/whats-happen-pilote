@@ -64,10 +64,12 @@
   var cacheLen = -1, cacheDay = "", hidden = null;
   function compute(list) {
     hidden = {};
-    var groups = {};
+    // 30/12/2026 : les sorties saisies à la main (SEED_EVENTS, sans « source ») sont comparées aussi. Un robot peut trouver plus tard la même
+    // (« Ghetto : compagnie Dissociée » / « Spectacle Ghetto », Verdun) : on garde la fiche la plus complète. Les sorties proposées par des visiteurs ne sont pas touchées.
+    var groups = {}, saisies = new Set(typeof SEED_EVENTS !== "undefined" ? SEED_EVENTS : []);
     for (var i = 0; i < list.length; i++) {
       var e = list[i];
-      if (!e || e.isPlace || !e.date || !e.source || !e.id) continue;
+      if (!e || e.isPlace || !e.date || !e.id || (!e.source && !saisies.has(e))) continue;
       var k = e.date + "|" + e.city;
       (groups[k] = groups[k] || []).push(e);
     }
