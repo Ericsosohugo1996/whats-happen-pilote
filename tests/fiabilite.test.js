@@ -89,3 +89,10 @@ test("fin de nuit coupée à minuit, la veille au soir vendue par une autre bill
   assert.strictEqual(passe({ ...a, lat: 47.3 }, b).length, 2);   // autre lieu : deux sorties
   assert.strictEqual(passe({ ...a, title: "Nuit du disco à Nantes" }, b).length, 2);
 });
+
+test("année mal écrite dans le texte : corrigée seulement si le jour de la semaine le prouve", () => {
+  const { anneeFautive } = require("../fiabilite.js"), f = (description, date, dateFin) => { const e = { description, date, dateFin }; anneeFautive(e); return e.description; };
+  assert.strictEqual(f("Le vendredi 22 janvier 2026 au Louroux", "2027-01-22"), "Le vendredi 22 janvier 2027 au Louroux");
+  assert.strictEqual(f("les samedi 9 et dimanche 10 janvier 2026", "2027-01-09", "2027-01-10"), "les samedi 9 et dimanche 10 janvier 2027");
+  for (const t of ["le samedi 24 janvier 2026", "le vendredi 15 janvier 2026", "le dimanche 24 janvier 2027"]) assert.strictEqual(f(t, "2027-01-24"), t);   // vrai texte de 2026, autre jour, déjà juste
+});
