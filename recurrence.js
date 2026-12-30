@@ -87,6 +87,8 @@
     if (!r) {
       if (!ok(ev && ev.date)) return null;
       if (!j) return ev.date >= todayIso ? ev.date : null;
+      // un seul jour de semaine, celui de la date : c'est la date elle-même, pas « tous les dimanches ». Seul un marché habituel revient.
+      if (ev.date < todayIso && j.length === 1 && j[0] === dow(ev.date) && !(ev.category === "Marché" && !/no[eë]l/i.test(ev.title || ""))) return null;
       // date simple + jours connus (marché hebdomadaire sans date de fin) : prochain bon jour
       var s = ev.date > todayIso ? ev.date : todayIso;
       for (var k = 0; k < 7; k++) { var d0 = addDays(s, k); if (j.indexOf(dow(d0)) >= 0) return d0; }

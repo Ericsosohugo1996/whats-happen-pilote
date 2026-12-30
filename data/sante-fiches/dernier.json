@@ -1,7 +1,7 @@
 {
  "jour": "2026-12-30",
  "toutes": {
-  "sorties": 17042,
+  "sorties": 17041,
   "heure": 82.4,
   "prix": 38.8,
   "photo": 64.6,
@@ -11,7 +11,7 @@
  },
  "sources": {
   "datatourisme": {
-   "sorties": 8975,
+   "sorties": 8974,
    "heure": 72.6,
    "prix": 32.5,
    "photo": 39,
@@ -83,7 +83,7 @@
   "angers": 76,
   "avignon": 150,
   "strasbourg": 234,
-  "metz": 143,
+  "metz": 142,
   "caen": 138,
   "bourgenbresse": 48,
   "laon": 19,
