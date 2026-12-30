@@ -65,8 +65,9 @@
       (/^https?:|^photos-/.test(e.photo || "") && !(e.photoGeneric || e.photoVenue || e.photoNeutral || /llustration|pixabay|pexel|unsplash|shutterstock|istock|getty/i.test(c + e.photo)) ? 1 : 0) + (String(e.description || "").trim().length >= 80 ? 1 : 0);
   }
   function note(e, lointain) {
-    var t = fold(e.title), l = fold(e.place), c = String(e.photoCredit || ""), n = CAT[e.category] || 0;
-    if (JAMAIS.test(t) || !/^https?:|^photos-/.test(e.photo || "") || e.photoGeneric || /llustration|pixabay|pexel|unsplash/i.test(c)) return null;
+    var c = String(e.photoCredit || ""), n = CAT[e.category] || 0;
+    if (!/^https?:|^photos-/.test(e.photo || "") || e.photoGeneric || /llustration|pixabay|pexel|unsplash/i.test(c)) return null;   // le moins cher d'abord
+    var t = fold(e.title), l; if (JAMAIS.test(t)) return null; l = fold(e.place);
     if (SALLE.test(l) || SALLE.test(t)) n += 28;
     if (e.source === "ticketmaster") n += 10;
     var fin = e.dateFin || e.dateEnd, deb = e.dateDebut || e.date, duree = fin && fin > deb ? jours(deb, fin) : 0;
@@ -94,15 +95,17 @@
       if (e.date === today && !jour && e.time && e.time !== "00:00" && e.time < now && !(hf && hf > now)) return;   // déjà commencé
       var n = note(e, periode ? "" : today); if (n === null) return;
       if (jour && e.date < jour) { e = Object.assign({}, e, { date: jour }); }   // sortie de plusieurs jours : le jour choisi sur la pastille
-      R.push({ e: e, n: n, t: fold(titre(e)).replace(/\d+ ?h\b ?\d*|[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim(), c: fold(e.place).split(",")[0].replace(/[^a-z0-9]+/g, "") + e.date + (e.time || "") });
+      R.push({ e: e, n: n });
     });
+    // titre et créneau sans accents : seulement pour les sorties comparées, pas pour les milliers d'autres
+    function lu(x) { if (x.t === undefined) { var e = x.e; x.t = fold(titre(e)).replace(/\d+ ?h\b ?\d*|[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim(); x.c = fold(e.place).split(",")[0].replace(/[^a-z0-9]+/g, "") + e.date + (e.time || ""); } return x; }
     R.sort(function (a, b) { return b.n - a.n; });
     var mots = function (t) { return t.split(" ").filter(function (w) { return w.length > 4 && !/^(concert|spectacle|theatre|musique|soiree|festival|visite|exposition|grand|petit|petite|noel)$/.test(w); }); };
     function pareil(a, b) { if (a.e.date !== b.e.date || Math.abs(parseInt(a.e.time || 0, 10) - parseInt(b.e.time || 0, 10)) > 1) return false; var B = mots(b.t); return mots(a.t).some(function (w) { return B.indexOf(w) >= 0; }); }
     while (out.length < (max || 8) && R.length) {
       var best = -1, bn = -1e9, i, x;
       for (i = 0; i < R.length && R[i].n > bn; i++) {   // chaque genre à son tour : une deuxième sortie du même genre doit être nettement meilleure
-        x = R[i]; var v = x.n - (cats[x.e.category] || 0) * 14 - (creneau[x.c] ? 30 : 0); if (v > bn) { bn = v; best = i; }
+        x = lu(R[i]); var v = x.n - (cats[x.e.category] || 0) * 14 - (creneau[x.c] ? 30 : 0); if (v > bn) { bn = v; best = i; }
       }
       x = R.splice(best, 1)[0];
       if (bn < 5 && out.length >= 4 || bn < -20) break;

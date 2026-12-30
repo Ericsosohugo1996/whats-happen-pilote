@@ -90,7 +90,7 @@
     }
     function choisie(e, lu) { return e[2] === "idee" ? false : e[2] ? e[2].every(function (x) { return lu.types.some(function (T) { return T[1] === x; }); }) : lu.gratuit; }
     function sorties(n) { return n.toLocaleString("fr-FR") + " sortie" + (n > 1 ? "s" : ""); }
-    function prix(e) { var t = ""; try { t = eventPriceType(e) === "free" ? "Gratuit" : /\d.*€/.test(e.price || "") ? e.price : ""; } catch (x) {} return t; }
+    function prix(e) { var t = ""; try { t = eventPriceType(e) === "free" ? "Gratuit" : /\d.*€/.test(e.price || "") ? e.price : ""; } catch (x) {} return t.length > 22 ? t.replace(/^Payant\s*·.*$/, "Payant") : t; }   // un prix long écrasait le titre ; le détail est sur la fiche
     function carte(e, i) {
       var b = billet(e);
       return '<div class="nv-cd">' + window.__nvMini(e, i) + (b && b.res ? '<a class="nv-res" href="' + esc(b.u) + '" target="_blank" rel="noopener">Réserver</a>' : '<button type="button" class="nr-v" data-ev="' + esc(e.id) + '">Voir la sortie</button>') + "</div>";
@@ -99,7 +99,11 @@
     var attend = 0;
     var lasse = "";   // lasse : la phrase dont on n'attend plus les adresses
     function dessiner() {
-      var n = ++attend, go = function () { if (n === attend) { attend++; calculer(); } };
+      // en trois étapes, pour que le téléphone reste libre entre deux : chercher, dire combien, montrer. Une lettre de plus ou un autre choix : la suite est abandonnée, un nouveau calcul arrive.
+      var n = ++attend, go = function () {
+        if (n !== attend) return; var v = q.value.trim(), m = ++attend, L = trouver(v, (v && R.lire(v).p) || moment), encore = function () { return m === attend && q.value.trim() === v; };
+        setTimeout(function () { if (!encore()) return; var montrer = calculer(L); setTimeout(function () { if (encore()) montrer(); }, 0); }, 0);
+      };
       marquer(); requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200);
     }
     function marquer() {
@@ -110,8 +114,8 @@
       $(".nr-p", ec).setAttribute("aria-pressed", String(pres));
       MOMENTS.forEach(function (m) { $('[data-moment="' + m[0] + '"]', ec).setAttribute("aria-pressed", String(m[0] === p)); });
     }
-    function calculer() {
-      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment, L = trouver(v, p);
+    function calculer(L) {
+      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment;
       var dite = v ? R.dire(lu) : "", charge = !!window.__wzDataLoading, h = "";
       if (lu.ville) h = '<button type="button" data-ville="' + esc(lu.ville.cle) + '">Chercher à ' + esc(lu.ville.nom) + "</button>";
       // rien trouvé : plutôt qu'un écran vide, ce qui s'en approche le plus, et on dit en quoi c'est différent
@@ -138,6 +142,7 @@
         var plusTard = trouver(v, "");
         if (plusTard.length) { L = plusTard; p = ""; dit.textContent += " · " + sorties(L.length) + " à d’autres dates"; }
       }
+      return function () {
       // « conférence » : celles dont le titre le dit d'abord, puis celles dont seul le texte en parle
       var W = !proche && lu.reste ? lu.reste.split(" ") : [], dansTitre = function (e) { var t = " " + String(e.title || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " "); return W.every(function (w) { return t.indexOf(" " + w) >= 0; }); };
       var choix = function (l) { return window.WzSelection.choisir(l, p, 8); }, T = W.length ? L.filter(dansTitre) : [];
@@ -154,6 +159,7 @@
         var km = e.distance != null ? (Math.round(e.distance * 10) / 10).toString().replace(".", ",") + " km" : "";
         return '<button type="button" class="nr-s" data-ev="' + esc(e.id) + '"><span><b>' + esc(window.WzSelection ? window.WzSelection.titre(e) : e.title) + "</b><small>" + esc([w.pill, String(e.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</small></span><em>" + esc(prix(e)) + "</em></button>";
       }).join("") + (reste.length > combien ? '<button type="button" class="nr-b" data-plus>Voir plus de sorties</button>' : "") + (L.length && !proche ? '<button type="button" class="nr-b" data-liste>Voir ces sorties sur la carte</button>' : "");
+      };
     }
 
     // « Une idée ? » prend la suite (3 questions, adresses) ; son bouton retour ramène ici, comme on l'avait laissé
@@ -169,7 +175,7 @@
       moment = MOMENTS.some(function (m) { return m[0] === p; }) ? p : ""; duSoir = false; combien = 20;
       if (cherche) moment = "";   // un artiste cherché ne doit pas être caché parce qu'il ne joue pas aujourd'hui
       adresses.innerHTML = lignes.innerHTML = cartes.innerHTML = aide.innerHTML = vu = ""; dit.textContent = "…";   // jamais les réponses de la fois d'avant
-      montrer(); ec.scrollTop = 0; dessiner();
+      montrer(); ec.scrollTop = 0; dessiner(); if (window.__wzPreparerTextes) setTimeout(window.__wzPreparerTextes, 400);
       // la recherche et l'ordinateur : on écrit tout de suite ; « Une idée ? » au téléphone : pas de clavier par-dessus les envies
       if (cherche || matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus(); else titre.focus({ preventScroll: true });
     }
@@ -326,7 +332,7 @@
       B + ".nr .nv-min{width:min(74vw,300px)!important;flex-basis:auto!important;height:320px!important}" + B + ".nr .nv-min .title{font-size:21px!important}",
       B + ".nr-v," + B + ".nr-b{min-height:48px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600}" + B + ".nr-b{display:block;width:100%;margin-top:12px}",
       B + ".nr h3{margin:24px 0 4px;font:800 22px/1.2 var(--disp)!important;letter-spacing:-.03em;color:var(--ink)!important}",
-      B + ".nr-s{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left}" + B + ".nr-s b{display:block;font-size:16px;font-weight:600;line-height:1.3}" + B + ".nr-s small{display:block;margin-top:2px;color:var(--muted);font-size:14px;line-height:1.35}" + B + ".nr-s em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:var(--coralk)}",
+      B + ".nr-s{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left}" + B + ".nr-s b{display:block;font-size:16px;font-weight:600;line-height:1.3}" + B + ".nr-s small{display:block;margin-top:2px;color:var(--muted);font-size:14px;line-height:1.35}" + B + ".nr-s em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:var(--coralk);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       B + "a.nv-res{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;padding:0 16px;border:0;border-radius:15px;background:linear-gradient(95deg,var(--coral),#FF8A5B);color:#0B0D24!important;font:700 16px/1 var(--txt);text-decoration:none;cursor:pointer}",
       B + "a.nv-res[hidden]," + B + "#nv-lien[hidden]{display:none!important}",
       B + "#view-detail #nv-lien{display:flex;align-items:center;justify-content:center;min-height:52px;margin:14px 0 6px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink)!important;font:600 16px/1.2 var(--txt);text-decoration:none}",
