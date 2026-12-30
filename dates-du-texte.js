@@ -1,12 +1,11 @@
-// dates-du-texte.js — trois précisions que l'organisateur écrit dans son texte et que la fiche ne disait pas (30 déc. 2026). Appelé par split-data.js.
+// dates-du-texte.js — précisions que l'organisateur écrit dans son texte et que la fiche ne disait pas (30 déc. 2026). Appelé par split-data.js.
 // 1) fermetures() : « fermé le 1er janvier », « fermé du 21 décembre au 3 janvier » : la sortie n'est plus annoncée ces jours-là (la période est coupée en deux).
-// 2) reservations() : « réservation avant le 20 décembre », quand cette date est passée : une phrase en tête du texte invite à appeler. Rien n'est caché.
+// 2) lignesPassees() : ancienne ligne « Date : » d'une autre représentation, retirée du texte. (« Réserver avant le… » dépassé : déjà dit par jours-marche.js, limiteResa.)
 // 3) perimees() : « jusqu'au 29 juin 2025 » sur un spectacle encore à l'affiche : ces mots sont retirés du texte.
 // Rien n'est deviné : sans date écrite en toutes lettres, on ne touche à rien. Pour annuler : retirer les lignes « dates-du-texte.js » de split-data.js.
 "use strict";
 const REC = require("./recurrence.js");
 const MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"], M = "(" + MOIS.join("|") + ")";
-const VRAI = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 const net = (s) => String(s || "").replace(/<[^>]*>/g, " ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").toLowerCase().replace(/\s+/g, " ");
 const p2 = (n) => String(n).padStart(2, "0");
 // année non écrite : la date la plus proche du jour de référence
@@ -37,17 +36,6 @@ function fermetures(items, auj, texteDe) {
   }
   return n;
 }
-const LIMITE = new RegExp("\\b(?:reserv|inscri)[a-z]*[^.!?;€]{0,60}?(?:jusqu'au|avant le|au plus tard le|date limite :?(?: le)?) (?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) )?(\\d{1,2})(?:er)? " + M + "(?: (20\\d\\d))?");
-function reservations(items, auj, texteDe) {
-  let n = 0;
-  for (const e of items) {
-    if (e.isPlace || (e.dateFin && e.dateFin !== e.date) || (e.periodes || []).length > 1 || /\bcomplet\b/i.test(e.title) || !e.date) continue;
-    const t = net(texteDe(e)), m = LIMITE.exec(t); if (!m || /^(?:inscriptions? closes?|toutes les places)/.test(t) || /(?:tarif|prevente|€)[^.!?]{0,40}$/.test(t.slice(0, m.index))) continue;
-    const d = iso(m[1], m[2], m[3], e.date); if (!(d < auj && d < e.date) || Date.parse(e.date) - Date.parse(d) > 60 * 864e5) continue;
-    e.description = "L'organisateur demandait de réserver " + (/avant/.test(m[0]) ? "avant le " : "au plus tard le ") + (+m[1] === 1 ? "1er" : +m[1]) + " " + VRAI[MOIS.indexOf(m[2])] + " : appelle avant de te déplacer.\n\n" + String(e.description || ""); n++;
-  }
-  return n;
-}
 const PERIMEE = /(^|[ ,])jusqu['’]au (\d{1,2})(?:er)? ([a-zéûA-Z]+) (20\d\d)( ?,)?/g;
 function perimees(items, auj) {
   let n = 0;
@@ -69,4 +57,4 @@ function lignesPassees(items, auj) {
   }
   return n;
 }
-module.exports = { lignesPassees, joursFermes, fermetures, reservations, perimees };
+module.exports = { lignesPassees, joursFermes, fermetures, perimees };

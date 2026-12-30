@@ -557,9 +557,9 @@ for (const { kind, file } of SOURCES) {
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
     console.log("prix, heures et précisions de l'organisateur :", require("./vu-organisateur.js").details(items, require("./vu-organisateur.json")));
     console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json")));
-    // « fermé le 1er janvier », « réserver avant le 20 décembre », « jusqu'au 29 juin 2025 » : dits par l'organisateur dans son texte (voir dates-du-texte.js)
+    // « fermé le 1er janvier », « jusqu'au 29 juin 2025 » : dits par l'organisateur dans son texte (voir dates-du-texte.js)
     { const DT = require("./dates-du-texte.js"), long = require("./jours-texte.js").long, auj = REC.parisToday(0);
-      console.log("fermetures, réservations à temps, dates périmées :", DT.fermetures(items, auj, long), DT.reservations(items, auj, long), DT.perimees(items, auj) + DT.lignesPassees(items, auj)); }   // une seconde fois : textes repris entre-temps d'une autre source
+      console.log("fermetures, dates périmées :", DT.fermetures(items, auj, long), DT.perimees(items, auj) + DT.lignesPassees(items, auj)); }   // une seconde fois : textes repris entre-temps d'une autre source
     // une phrase coupée ou une adresse internet n'est pas un prix : étiquette courte, phrase remise dans le texte (voir prix-lisible.js)
     console.log("étiquettes de prix rendues lisibles :", require("./prix-lisible.js").rendreLisibles(items));
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));

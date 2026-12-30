@@ -1,6 +1,6 @@
 // Ce que l'organisateur écrit dans son texte : fermetures, réservations à temps, « jusqu'au » périmé ; et les faux « Sport »
 const test = require("node:test"), assert = require("node:assert/strict");
-const { joursFermes, fermetures, reservations, perimees } = require("../dates-du-texte.js"), { pasDuSport } = require("../categories.js");
+const { joursFermes, fermetures, perimees } = require("../dates-du-texte.js"), { pasDuSport } = require("../categories.js");
 const A = "2026-12-30", d = (e) => e.description;
 test("fermé un jour de fête : lu seulement si c'est fermé toute la journée", () => {
   const un = (x) => joursFermes(x, A).some((p) => p[0] === "2027-01-01");
@@ -12,13 +12,6 @@ test("fermé un jour de fête : lu seulement si c'est fermé toute la journée",
 test("la sortie n'est plus annoncée le jour de fermeture", () => {
   const l = [{ id: "a", date: A, dateDebut: "2026-12-19", dateFin: "2027-01-03", description: "Fermé les 25 décembre et 1er janvier." }, { id: "b", date: A, dateDebut: "2026-11-27", dateFin: "2027-01-10", description: "Fermé du 21 décembre 2026 au 3 janvier 2027" }, { id: "c", date: "2027-01-01", description: "Fermé le 1er janvier" }];
   assert.equal(fermetures(l, A, d), 2); assert.deepEqual(l[0].periodes, [["2026-12-19", "2026-12-31"], ["2027-01-02", "2027-01-03"]]); assert.equal(l[0].date, A); assert.equal(l[1].date, "2027-01-04");
-});
-test("réservation demandée avant une date passée : dit en tête, rien n'est caché", () => {
-  const f = (description, o) => { const l = [Object.assign({ id: "a", title: "Réveillon", date: "2026-12-31", description }, o)]; reservations(l, A, d); return l[0].description.split("\n")[0]; };
-  assert.equal(f("Réservation avant le 20 décembre."), "L'organisateur demandait de réserver avant le 20 décembre : appelle avant de te déplacer.");
-  assert.match(f("Réservations jusqu'au 10 décembre"), /au plus tard le 10 décembre/);
-  for (const x of ["Réservation avant le 30 décembre.", "Tarif réduit avec réservation avant le 20 décembre", "Venez nombreux le 20 décembre"]) assert.equal(f(x), x);
-  assert.equal(f("Réservation avant le 20 décembre.", { title: "COMPLET - Réveillon" }), "Réservation avant le 20 décembre.");
 });
 test("« jusqu'au » d'une ancienne saison : retiré ; une date récente reste", () => {
   const f = (description) => { const l = [{ id: "a", date: A, dateFin: "2027-01-30", description }]; perimees(l, A); return l[0].description; };
