@@ -2810,11 +2810,9 @@
   <url><loc>https://whazup.fr/sorties/evenement/bain-de-la-saint-sylvestre-52a33e01</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bain-de-mer-du-31-decembre-3e-edition-ffd8471f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bain-de-mer-du-31-decembre-57c7da72</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/bain-de-midi-6135bc67</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bain-de-midi-bd45e95a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bain-des-phoques-3182504d</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bain-du-nouvel-an-40d5a14c</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/bain-du-nouvel-an-6193ddf0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bain-du-nouvel-an-7e605a8e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bain-du-nouvel-an-8dfd3386</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/bain-du-nouvel-an-bff761fb</loc></url>
@@ -5764,6 +5762,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/complet-concert-du-nouvel-an-made-in-usa-4b6381ac</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-cours-de-chocolaterie-cook-and-make-tablettes-de-chocolat-bc1a7a51</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-defi-cap-sciences-drones-d-engins-853e0004</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/complet-diner-spectacle-du-nouvel-an-10ef9a70</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-gala-des-etoiles-a8ef5fae</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-humour-musical-les-goguettes-saison-romans-scenes-26-27-7ff942de</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-j-aime-beaucoup-ce-que-vous-faites-reveillon-0c087890</loc></url>
@@ -5772,6 +5771,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/complet-la-petite-histoire-qui-va-te-faire-flipper-tellement-qu-elle-ac9a683b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-les-animaux-hibernants-fusain-et-peinture-naturelle-fde354e6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-menu-du-nouvel-an-90ae7fb3</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/complet-opera-sirba-octet-36901f90</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-plaisirs-de-lire-5f23fb57</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-reveillon-9c01c5df</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-reveillon-avec-barbara-butch-5772e109</loc></url>
@@ -5779,6 +5779,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/complet-reveillon-de-la-saint-sylvestre-8900c8e5</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-reveillon-de-la-saint-sylvestre-e1d33a72</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-reveillon-du-nouvel-an-172bf876</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/complet-saint-sylvestre-soiree-cabaret-1ee71297</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-saison-culturelle-changer-l-eau-des-fleurs-e03421e1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-spectacle-de-danse-in-the-brain-interprete-308aa51a</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/complet-spectacle-l-art-d-avoir-toujours-raison-a6e97b7a</loc></url>
@@ -7581,7 +7582,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/derive-gibilaro-invite-itszora-e96dad40</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/dernier-appel-pour-broadway-539162b1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/dernier-appel-pour-broadway-ef09d355</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/dernier-bain-de-l-annee-2026-bdbad7fc</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/dernier-bain-de-mer-de-l-annee-a61b7f70</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/dernier-bain-de-mer-de-l-annee-costume-41aaf12b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/dernier-coup-de-chapeau-pour-capelito-0236544f</loc></url>
@@ -7785,7 +7785,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/diner-spectacle-diner-revue-l-oiseau-paradis-56f93c88</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/diner-spectacle-disco-fever-fee596e6</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/diner-spectacle-du-nouvel-an-au-cirque-arlette-gruss-59251382</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/diner-spectacle-du-nouvel-an-b5270e72</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/diner-spectacle-en-chantier-46ff1e9b</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/diner-spectacle-essentiel-cirque-arlette-gruss-e587e0d1</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/diner-spectacle-immersif-vive-les-maries-b0418482</loc></url>
@@ -21757,6 +21756,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/nouvel-an-bal-masque-underground-dj-benn-hawks-2d51f462</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nouvel-an-balkan-lekip-nomadic-kolectiv-dj-tagada-guests-a0438f53</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nouvel-an-brewlyn-x-replay-5426787e</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/nouvel-an-cabaret-theatre-l-etoile-bleue-f14427ff</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nouvel-an-caliente-reveillon-100-latino-au-bateau-phare-bd4e86e9</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nouvel-an-campus-party-dj-mirage-563128cd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/nouvel-an-canailles-circus-places-limitees-253ba22b</loc></url>
@@ -22323,7 +22323,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/opera-miaou-la-scene-parisienne-paris-91435c49</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/opera-new-year-s-eve-chateau-saint-hilaire-a5ab8991</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/opera-sans-diva-acte-iii-par-le-quartuor-anches-hantees-4e1367e3</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/opera-sirba-octet-1d2a6f4f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/opera-tosca-a5cf5745</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/operation-2-fois-plus-de-gout-c8c85ddd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/operation-accrochez-un-v-u-78123d92</loc></url>
@@ -24426,6 +24425,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/reveil-livres-historiettes-en-noir-et-blanc-eafabff3</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveil-livres-special-sac-a-historiettes-6584d2c0</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-2026-5254fabf</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/reveillon-2026-a1cec418</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-2026-chez-oliv-guinguette-cabaret-d34dad74</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-2026-diner-concert-rai-kabyle-et-chaoui-67d5eedd</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-2026-l-usine-complexe-de-loisirs-40083691</loc></url>
@@ -24485,6 +24485,7 @@
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-dansant-de-la-saint-sylvestre-765be0d4</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-dansant-de-la-saint-sylvestre-f86f9f26</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-dansant-son-menu-saint-sylvestre-c2f9d04f</loc></url>
+  <url><loc>https://whazup.fr/sorties/evenement/reveillon-de-fin-d-annee-du-comite-des-fetes-de-fronton-ea14405e</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-de-l-an-cdeaea0f</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-de-la-saint-sylvestre-0061d586</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/reveillon-de-la-saint-sylvestre-174566d3</loc></url>
@@ -25076,7 +25077,6 @@
   <url><loc>https://whazup.fr/sorties/evenement/saint-sylvestre-domaine-du-grand-puy-9e53d4e7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/saint-sylvestre-du-relais-de-gorre-c3b70577</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/saint-sylvestre-jour-de-l-an-un-sejour-festif-en-bourgogne-aa75b832</loc></url>
-  <url><loc>https://whazup.fr/sorties/evenement/saint-sylvestre-soiree-cabaret-a773e2fe</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/saint-valentin-47a0f8b2</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/saint-valentin-a-montmartre-f682c5f7</loc></url>
   <url><loc>https://whazup.fr/sorties/evenement/saint-valentin-gouter-dansant-avec-sophie-gouby-b9531315</loc></url>
