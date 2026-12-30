@@ -1,4 +1,4 @@
-// creer-evenement.js — carte « Crée ton événement » sur l'accueil, sous « Surprends-moi » et « Cafés & tables sympas ».
+// creer-evenement.js — carte « Invite tes amis » sur l'accueil, sous « Surprends-moi » et « Cafés & tables sympas ».
 // Un seul appui : connecté, le formulaire de création s'ouvre ; sinon la connexion, puis le formulaire (soirees.js).
 // Juste dessous, pour qui a déjà des événements : « 📅 Mes événements (N) › », qui ouvre directement la liste.
 // POUR TOUT ANNULER : retirer la ligne <script defer src="creer-evenement.js"> dans index.html.
@@ -48,7 +48,7 @@
       var c = document.getElementById("wz-ce");
       if (!c) {
         c = document.createElement("div"); c.id = "wz-ce";
-        c.innerHTML = '<button type="button" class="ce-card"><span class="ce-i">🎉</span><span class="ce-t"><b>Crée ton événement</b><small>Soirée, sortie, rendez-vous : invite tes amis en 1 minute.</small></span><span class="ce-go">Créer</span></button>' +
+        c.innerHTML = '<button type="button" class="ce-card"><span class="ce-i">🎉</span><span class="ce-t"><b>Invite tes amis</b><small>Une soirée ou une sortie privée, sur invitation.</small></span><span class="ce-go">Créer</span></button>' +
           '<button type="button" class="ce-mine" hidden><span>📅</span><span class="cm-n">Mes événements</span><span>›</span></button>';
         c.querySelector(".ce-card").addEventListener("click", go);
         c.querySelector(".ce-mine").addEventListener("click", openMine);
