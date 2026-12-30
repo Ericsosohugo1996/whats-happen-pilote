@@ -431,6 +431,9 @@ function renderAccountState(user){
     let mv = document.getElementById("btn-mes-validations");
     if (modBtn && !mv){ mv = document.createElement("button"); mv.type = "button"; mv.id = "btn-mes-validations"; mv.className = modBtn.className; mv.style.cssText = "margin-bottom:8px;"; mv.textContent = "✅ Mes validations"; modBtn.after(mv); mv.onclick = () => window.__wzMesValidations && window.__wzMesValidations(); }
     if (mv) mv.classList.toggle("hidden", user.email !== "ericbrunebarbe@gmail.com");
+    // « Envoyer le formulaire » (administrateur seulement, demande d'Eric du 30/12/2026) : partage du lien, voir publier-evenement.js
+    const env = document.getElementById("btn-envoyer-formulaire");
+    if (env) env.classList.toggle("hidden", user.email !== "ericbrunebarbe@gmail.com");
     renderProfileStats();
    } else {
     loggedOut.classList.remove("hidden");
