@@ -1,7 +1,7 @@
 {
  "jour": "2026-12-30",
  "toutes": {
-  "sorties": 16954,
+  "sorties": 16953,
   "heure": 82.4,
   "prix": 39,
   "photo": 64.6,
@@ -38,7 +38,7 @@
    "completes": 72.8
   },
   "openagenda": {
-   "sorties": 4198,
+   "sorties": 4197,
    "heure": 97.9,
    "prix": 35.4,
    "photo": 99,
@@ -142,7 +142,7 @@
   "tarbes": 136,
   "perpignan": 150,
   "colmar": 229,
-  "lyon": 549,
+  "lyon": 548,
   "vesoul": 36,
   "macon": 102,
   "lemans": 107,

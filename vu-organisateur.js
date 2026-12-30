@@ -40,6 +40,8 @@ function details(items, table) {
 // 4) doublons() : deux fiches de la même soirée, titres trop différents pour doublons.js ; l'ancien lien ouvre la fiche gardée
 function doublons(items, table, garderId) {
   const t = new Map(table.filter((x) => x.doublonDe).map((x) => [x.id, x])), par = new Map(items.map((e) => [e.id, e]));
+  const reportees = new Map(table.filter((x) => x.reportee).map((x) => [x.id, x]));   // reportée sans nouvelle date : la date de la source est fausse, la fiche attend la nouvelle
+  items = items.filter((e) => { const x = reportees.get(e.id); return !(x && jourDe(e) === x.date); });
   return items.filter((e) => { const x = t.get(e.id), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
 }
 module.exports = { dates, complets, details, doublons };
