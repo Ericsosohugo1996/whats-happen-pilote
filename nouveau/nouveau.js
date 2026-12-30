@@ -448,7 +448,7 @@
     var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, choix.map(mini).join("")); }
     // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
     var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
-    if (strip.cb !== cb) { try { baseVisibleEvents().forEach(function (e) { if (matchesPeriod(e, p || null)) bons[e.id] = 1; }); } catch (e) {} strip.cb = cb; strip.bons = bons; }
+    if (strip.cb !== cb) { try { baseVisibleEvents().forEach(function (e) { if (matchesPeriod(e, p || null) && (/^\d{4}-/.test(p || "") || !window.WzSelection || !WzSelection.passee(e))) bons[e.id] = 1; }); } catch (e) {} strip.cb = cb; strip.bons = bons; }
     var list = $$("#event-list .event-card.nv-aff:not(.event-card--place):not(.nv-dess)").filter(function (c) { return bons[c.dataset.id] && !$(".wz-amb-tag", c) && !bad[c.dataset.id] && !/llustration/.test($(".info", c).textContent); });
     list = vary(list);
     if (list.length < 2) {
