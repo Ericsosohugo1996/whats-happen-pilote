@@ -29,6 +29,15 @@ function trier(code, jour) {
   return { code: code.slice(0, a + DEBUT.length) + garde.join("\n") + "\n];\nwindow.__wzVillesPasse = " + JSON.stringify(villes.join(" ")) + ".split(\" \");" + code.slice(b + 3), passe };
 }
 
+// Le site est en français seulement (lang-fr.js) : les traductions restent dans app.js, mais ne partent plus chez chaque visiteur (15 Ko compressés).
+// Traductions de nouveau voulues : retirer lang-fr.js de index.html suffit, elles reviennent dans min/app.js.
+const LANGUES = ["TRANSLATIONS", "CITY_INFO_EN"];
+function sansTraductions(code, html) {
+  if (!/src="min\/lang-fr\.js"/.test(html)) return code;
+  for (const n of LANGUES) { const a = code.indexOf("\nconst " + n + " = {\n"), b = code.indexOf("\n};", a); if (a >= 0 && b >= 0) code = code.slice(0, a) + "\nconst " + n + " = {" + code.slice(b + 1); }
+  return code;
+}
+
 const lots = (racine) => { const f = path.resolve(racine, "lots.js"); return fs.existsSync(f) ? require(f) : {}; };
 // les fichiers demandés sous min/ par l'accueil, et ceux des paquets
 function liste(racine) {
@@ -48,7 +57,7 @@ function alleger(code, esbuild) { return esbuild.transformSync(code, { minify: t
 function fabriquer(racine, esbuild, maintenant) {
   const l = liste(racine), min = path.join(racine, "min"); let change = 0;
   const t = trier(fs.readFileSync(path.join(racine, "app.js"), "utf8"), lundi(maintenant || Date.now()));
-  const neufs = l.map((f) => [f, alleger(f === "app.js" ? t.code : fs.readFileSync(path.join(racine, f), "utf8"), esbuild)]);   // tout d'abord : une erreur n'écrit rien
+  const neufs = l.map((f) => [f, alleger(f === "app.js" ? sansTraductions(t.code, fs.readFileSync(path.join(racine, "index.html"), "utf8")) : fs.readFileSync(path.join(racine, f), "utf8"), esbuild)]);   // tout d'abord : une erreur n'écrit rien
   l.push(PASSE); neufs.push([PASSE, alleger("SEED_EVENTS.push(\n" + t.passe.join(",\n") + "\n);", esbuild)]);
   const parNom = new Map(neufs);
   for (const [lot, membres] of Object.entries(lots(racine))) { l.push(lot); neufs.push([lot, membres.map((f) => parNom.get(f)).join(";\n")]); }
@@ -64,4 +73,4 @@ if (require.main === module) {
   const r = fabriquer(path.resolve(process.argv[2] || __dirname), require("esbuild"));
   console.log("min/ : " + r.fichiers + " fichiers, " + r.change + " mis à jour");
 }
-module.exports = { fabriquer, liste, listeCss, lots, trier, lundi, VERSION };
+module.exports = { fabriquer, liste, listeCss, lots, trier, lundi, sansTraductions, VERSION };
