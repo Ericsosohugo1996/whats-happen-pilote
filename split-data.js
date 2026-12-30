@@ -540,6 +540,8 @@ for (const { kind, file } of SOURCES) {
     console.log("événements reclassés depuis « Festival » :", JSON.stringify(moved));
     console.log("rubriques corrigées :", JSON.stringify(require("./categories.js").corrigerCategories(items))); // matchs, marches à pied, artistes (voir categories.js)
     console.log("horaires lus dans la description :", require("./horaires-texte.js").completerHoraires(items)); // une seule plage écrite, sans doute possible (voir horaires-texte.js)
+    // réveillon « à 4 h », exposition « à 0 h 30 », « 20h00-20h00 » : heures impossibles des sources (voir heures-justes.js)
+    console.log("heures impossibles corrigées :", JSON.stringify(require("./heures-justes.js").corriger(items)));
     // une heure vient d'être lue : la fiche peut maintenant être reconnue comme doublon (« K-Pop Forever », « Le Bourgeois gentilhomme »), donc second passage de l'étape 11
     { const lu = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
       const d2 = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: require("./prix.js").chercheurPrix(["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lu)) });
