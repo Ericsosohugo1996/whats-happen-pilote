@@ -254,7 +254,7 @@
       if (l.length < 2) return;
       window.__wzTete = { ville: "paris", jour: jour, l: l, quand: Date.now() };
       l.slice(2).forEach(function (e) { window.__wzAdressePhoto(e.photo, e.local); });
-      l.slice(0, 2).forEach(function (e) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.fetchPriority = "high"; p.href = window.__wzAdressePhoto(e.photo, e.local); document.head.appendChild(p); });   // l'adresse que la carte affichera : demander l'originale la téléchargeait pour rien
+      l.slice(0, 2).forEach(function (e, i) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.fetchPriority = i ? "auto" : "high"; p.href = window.__wzAdressePhoto(e.photo, e.local); document.head.appendChild(p); });   // l'adresse que la carte affichera : demander l'originale la téléchargeait pour rien
       if (window.__nvTete) window.__nvTete();
     }).catch(function () {});
   } catch (e) {}
