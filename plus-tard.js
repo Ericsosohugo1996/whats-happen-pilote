@@ -17,8 +17,7 @@
   function charger() {
     if (parti) return; parti = true;
     // l'habillage de la carte passe avant celui du site, qui le complète
-    // media « print » puis « all » : sinon Safari ne dessine aucun élément nouveau tant que la feuille n'est pas arrivée (cartes de l'accueil disparues 0,45 s, vidéo d'Eric, 31/12/2026)
-    var l = document.createElement("link"), un = document.head.querySelector('link[rel="stylesheet"]'); l.rel = "stylesheet"; l.media = "print"; l.onload = function () { l.media = "all"; }; l.href = CARTE + ".css"; document.head.insertBefore(l, un);
+    window.__wzFeuille(CARTE + ".css");   // index.html : sans empêcher Safari de dessiner
     var reste = FICHIERS.length, suivant = function () { if (!--reste) fini(); };   // un fichier en échec n'empêche pas les autres
     FICHIERS.forEach(function (f) {
       var s = document.createElement("script"); s.src = f; s.async = false;   // async = false : exécutés dans l'ordre

@@ -1,8 +1,7 @@
 // Une feuille de style ajoutée après l'ouverture ne doit pas empêcher Safari de dessiner (voir tests/navigateur/feuilles.js), et le chiffre
 // d'une ville déjà vue revient tout de suite. Lancer : node tests/feuilles-tardives.test.js
 const assert = require("assert"), fs = require("fs"), path = require("path"), lire = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-for (const [f, l] of [["index.html", /function polices\(\)\{.*/.exec(lire("index.html"))[0]], ["plus-tard.js", /var l = document\.createElement\("link"\).*/.exec(lire("plus-tard.js"))[0]]])
-  assert.ok(/media ?= ?"print"/.test(l) && /onload ?=.*media ?= ?"all"/.test(l) && l.indexOf('"print"') < l.indexOf("href"), f);
+assert.ok(/function polices\(\)\{ window\.__wzFeuille\(/.test(lire("index.html")) && /window\.__wzFeuille\(CARTE \+ "\.css"\)/.test(lire("plus-tard.js")));
 const h = lire("home-count.js"), a = h.indexOf("  var faits = "), b = h.indexOf("  // nouveau.js l'appelle avant de recopier"); assert.ok(a > 0 && b > a);
 let ville = "Paris", nb = { Paris: 900, Lyon: 300, Aix: 40 }, t = 1e6; const box = { style: {}, innerHTML: "", setAttribute() {} };
 const doc = { getElementById: (i) => i === "wz-count" ? box : {}, body: { classList: { contains: () => false } } }, w = { __wzDataLoading: true }; box.__w = undefined;
