@@ -2,7 +2,7 @@
 //  - une commune absente de la liste des villes se cherche par son nom (même liste que la recherche du site, local-areas.js) ;
 //    l'événement est rangé près de sa vraie commune ; à plus de 30 km de nos villes, « loin » : même règle que tourisme-loin.js ;
 //  - le prix n'est jamais deviné : case vide = « Voir sur place », que la fiche écrit « Prix à vérifier avec l'organisateur » ;
-//  - https://whazup.fr/#evenement ouvre directement le formulaire (à envoyer à un ami).
+//  - https://whazup.fr/#evenement ouvre directement le formulaire (à envoyer à un ami, aussi par « Envoyer le formulaire », dans le compte et en haut de la page).
 // Pour tout annuler : retirer ce fichier de plus-tard.js, et le bouton « Ta commune n'est pas dans la liste ? » d'index.html.
 (function () {
   "use strict";
@@ -75,11 +75,24 @@
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   }
 
+  // « Envoyer le formulaire », dans le compte et en haut du formulaire (pour qui n'a pas de compte) : le menu de partage du téléphone ; sur ordinateur, message et lien copiés.
+  // Le lien reste dans le texte, comme pour une sortie : voir share-event.js.
+  function envoyer() {
+    var texte = "Tu peux ajouter ton événement sur Whazup, c'est gratuit et sans compte :\n\nhttps://whazup.fr/#evenement";
+    function copier() {
+      (navigator.clipboard ? navigator.clipboard.writeText(texte) : Promise.reject()).then(function () { showShareToast("✓ Message copié, colle-le où tu veux"); })
+        .catch(function () { showShareToast("Lien à envoyer : whazup.fr/#evenement"); });
+    }
+    if (!navigator.share) return copier();
+    navigator.share({ title: "Publie ton événement sur Whazup", text: texte }).catch(function (e) { if (!e || e.name !== "AbortError") copier(); });
+  }
+
   function installer() {
     var b = $("publish-commune-btn"), champ = $("publish-commune-input"), date = document.querySelector('#publish-form input[name="date"]');
     if (!b || !champ) return;
     b.addEventListener("click", function () { if (communeActive) liste(); else { montrer(true); champ.focus(); } });
     champ.addEventListener("input", chercher);
+    ["btn-envoyer-formulaire", "publish-envoyer"].forEach(function (id) { var e = $(id); if (e) e.addEventListener("click", envoyer); });
     if (date && typeof parisIsoDate === "function") date.min = parisIsoDate(0);   // une sortie déjà passée ne s'afficherait jamais
     window.addEventListener("hashchange", adresse);
     adresse();
