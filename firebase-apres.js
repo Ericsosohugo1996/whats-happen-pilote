@@ -100,8 +100,8 @@
       function second() { if (fini || lance) return; lance = true; clearTimeout(tard); (vrai ? secours(chemin, liste).then(function (s) { if (!fini) muette = Date.now(); return s; }) : Promise.reject(new Error("Firebase pas encore là"))).then(gagne, perd); }
       var tard = setTimeout(second, Date.now() - muette < 60000 ? 300 : 3000);
       q.get().then(function (s) {
-        // sans réseau, Firebase rend une liste vide « de mémoire » : ce n'est pas une réponse
-        if (s.metadata && s.metadata.fromCache && (liste ? s.empty : !s.exists)) throw new Error("pas de réponse de la base");
+        // sans réseau, Firebase répond « de mémoire » : une liste vide, ou seulement ce que le téléphone vient d'écrire. Ce n'est pas une réponse complète.
+        if (s.metadata && s.metadata.fromCache) throw new Error("pas de réponse de la base");
         gagne(s);
       }).catch(function (e) { second(); perd(e); });
     });
