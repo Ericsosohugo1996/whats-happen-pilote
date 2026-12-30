@@ -10633,6 +10633,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/agenda/lille/2027-02-2/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/agenda/limoges/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
