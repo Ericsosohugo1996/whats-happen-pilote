@@ -22,3 +22,6 @@ t("un seul nom par bouton, partout", () => {
   assert.ok(!/Suggérer un événement|Publier un événement|Inviter mes amis|Crée ton événement<|>[＋ ]*Créer un événement</.test(tout));
   const cles = [...nv.matchAll(/qa\("(\w+)"/g)].map((x) => x[1]); assert.ok(cles.indexOf("suggest") - cles.indexOf("create") > 1, "les deux tuiles se touchent");
 });
+t("« Envoyer le formulaire » : caché par défaut, un seul texte, avec le vrai lien", () => {
+  assert.ok(/class="[^"]*\bhidden"[^>]*id="btn-envoyer-formulaire"/.test(page)); const c = lire("publier-evenement.js"); assert.ok(/\\n\\nhttps:\/\/whazup\.fr\/#evenement"/.test(c)); assert.ok(!/navigator\.share\(\{[^}]*url:/.test(c));
+});
