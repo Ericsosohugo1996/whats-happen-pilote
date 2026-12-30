@@ -42,8 +42,12 @@ const GESTES = {
   },
   "Une idée ?": async (p) => { await toucher(p, "« Une idée ? »", "#nav-idea"); await toucher(p, "une envie", "button.id-m", "Gratuit"); await voir(p, "Une sortie gratuite", CARTE); },
   "Favoris": async (p) => {
-    await ouvrirFiche(p); const t = await texte(p, "#detail-title"); await toucher(p, "le cœur", COEUR);
+    await ouvrirFiche(p); const t = await texte(p, "#detail-title");
+    // fiche lue plus bas : le cœur ne doit pas la faire remonter (vu sur l'iPhone d'Eric, 30 déc. 2026)
+    await attendre(p, "la fiche ne défile pas", () => { window.scrollTo(0, 300); return window.scrollY > 250; }); await toucher(p, "le cœur", COEUR);
     await attendre(p, "le nombre du cœur ne passe pas à 1", () => [...document.querySelectorAll(".nv-badge")].some((x) => !x.hidden && x.textContent.trim() === "1"));
+    await p.waitForTimeout(300); if (await p.evaluate(() => window.scrollY) < 200) throw new Error("le cœur fait remonter la fiche tout en haut");
+    if (await p.locator(COEUR).first().getAttribute("aria-pressed") !== "true") throw new Error("le cœur touché ne se remplit pas");
     await toucher(p, "« Mes favoris »", '.nv-btn[aria-label*="avori"]'); await attendre(p, "la sortie gardée n'est pas dans la liste", (x) => [...document.querySelectorAll("#favorites-list .event-card")].some((c) => c.offsetWidth && c.textContent.replace(/\s+/g, " ").includes(x.slice(0, 12))), t);
   },
   "Comment y aller": async (p) => { await ouvrirFiche(p); await toucher(p, "l'adresse", ".info-row-place"); await voir(p, "« À pied »", "button", { texte: "À pied" }); await voir(p, "« Transports en commun »", "#wz-rt-transit"); },

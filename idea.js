@@ -1761,7 +1761,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var fIds = (window.__wzEventIds && window.__wzFindEvent) ? window.__wzEventIds(window.__wzFindEvent(id)) : [];
     if (fIds.some(function (i) { return state.favorites.has(i); })) fIds.forEach(function (i) { state.favorites.delete(i); }); // aussi les anciens identifiants
     else if (state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
-    saveFavorites(); openDetail(id); track("fav_guest");
+    saveFavorites(); var ev = window.__wzFindEvent ? window.__wzFindEvent(id) : null; if (ev && typeof montrerCoeur === "function") montrerCoeur(ev); else openDetail(id); track("fav_guest");   // la fiche n'est plus rouverte : elle remontait en haut
     favNudge();
   }, true);
   // ---- points & fidélité : masqués pour l'instant (ils continuent de se compter en arrière-plan, rien n'est supprimé) ----
