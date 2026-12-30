@@ -76,7 +76,8 @@
       if (bmp && bmp.close) bmp.close();
       var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, "image/jpeg", quality); });
       if (!blob) return file;
-      return (blob.size < file.size) ? blob : file;
+      // toujours la copie : la photo d'origine peut contenir l'endroit exact où elle a été prise
+      return blob;
     } catch (e) {
       console.error("Réduction de la photo impossible, envoi de l'original :", e);
       return file;
@@ -84,20 +85,45 @@
   }
   window.__compressImage = compressImage;
 
-  async function saveSouvenir({ file, text, placeName, placeId, lat, lng, category, city, createdAt, skipWeather, importKey, sharedFrom, ville, lieu, maxSide }) {
+  // réseau trop faible : on le dit, au lieu de laisser « Enregistrement… » sans fin
+  function horsReseau() { const e = new Error("pas de réponse du réseau"); e.code = "wz-reseau"; return e; }
+  function auPlus(promesse, ms) {
+    let t;
+    return Promise.race([promesse, new Promise(function (_, non) { t = setTimeout(function () { non(horsReseau()); }, ms); })]).finally(function () { clearTimeout(t); });
+  }
+  // une photo peut être longue à envoyer : on n'abandonne que si plus rien n'avance pendant une minute
+  function envoyerPhoto(ref, file) {
+    return new Promise(function (ok, non) {
+      const envoi = ref.put(file, { contentType: "image/jpeg" });
+      let t, vu = -1;
+      function relance() { clearTimeout(t); t = setTimeout(function () { non(horsReseau()); try { envoi.cancel(); } catch (e) {} }, 60000); }
+      relance();
+      if (envoi.on) envoi.on("state_changed", function (s) { if (s.bytesTransferred > vu) { vu = s.bytesTransferred; relance(); } }, function () {});
+      envoi.then(function () { clearTimeout(t); ok(); }, function (e) { clearTimeout(t); non(e); });
+    });
+  }
+  function messageErreur(e) {
+    return (e && e.code === "wz-reseau") || navigator.onLine === false
+      ? "Le réseau est trop faible. Rien de ce que tu as écrit n'est perdu : laisse cette fenêtre ouverte, et touche « Enregistrer » dans un moment."
+      : "Erreur lors de l'enregistrement, réessaie.";
+  }
+  window.__wzSouvenirErreur = messageErreur;   // carnet-note.js
+
+  // « id » : le même à chaque essai d'une même fenêtre, pour qu'un second essai ne crée pas un second souvenir
+  async function saveSouvenir({ id, file, text, placeName, placeId, lat, lng, category, city, createdAt, skipWeather, importKey, sharedFrom, ville, lieu, maxSide }) {
     const user = auth.currentUser;
     if (!user) {
       alert("Connecte-toi pour enregistrer un souvenir.");
       return null;
     }
     const col = souvenirsCollection();
-    const id = uid4();
+    id = id || uid4();
     let photoUrl = "";
     if (file) {
       file = await compressImage(file, maxSide);
       const ref = storage.ref().child("souvenirs/" + user.uid + "/" + id + ".jpg");
-      await ref.put(file, { contentType: "image/jpeg" });
-      photoUrl = await ref.getDownloadURL();
+      await envoyerPhoto(ref, file);
+      photoUrl = await auPlus(ref.getDownloadURL(), 20000);
     }
     const resolvedCity = (lat && lng) ? nearestCityForCoords(lat, lng) : (city || null);
     // Instantané météo automatique : coordonnées précises si connues, sinon coordonnées de la
@@ -107,7 +133,7 @@
       const weatherCoords = (lat && lng) ? { lat: lat, lng: lng } : (resolvedCity && CITIES[resolvedCity] ? CITIES[resolvedCity] : null);
       // skipWeather : photos importées après coup — la météo « actuelle » serait fausse pour ce jour-là.
       if (weatherCoords && !skipWeather && typeof fetchWeatherSnapshot === "function") {
-        const snap = await fetchWeatherSnapshot(weatherCoords.lat, weatherCoords.lng);
+        const snap = await auPlus(fetchWeatherSnapshot(weatherCoords.lat, weatherCoords.lng), 4000);
         if (snap) { weatherIcon = snap.icon; weatherTemp = snap.temp; }
       }
     } catch (e) { /* météo indisponible, on continue sans */ }
@@ -129,7 +155,7 @@
     if (lieu) data.lieu = lieu; // la salle ou le musée d'une sortie choisie avec « Surprends-moi » (placeName est le nom de la sortie)
     if (sharedFrom) data.sharedFrom = sharedFrom; // prénom de l'invité qui a pris la photo
     if (importKey) data.importKey = importKey; // évite d'importer deux fois la même photo
-    await col.doc(id).set(data);
+    await auPlus(col.doc(id).set(data), 20000);
     nbARelire();
     return data;
   }
@@ -209,6 +235,11 @@
     if (!user) return;
     await db.collection("users").doc(user.uid).collection("souvenirs").doc(s.id).delete();
     nbARelire();
+    if (s.photoUrl) try {   // montrée aux amis (7 jours) : retirée chez eux aussi
+      const p = await db.collection("sharedPhotos").where("ownerUid", "==", user.uid).get(), l = [];
+      p.forEach(function (d) { if (d.data().photoUrl === s.photoUrl) l.push(d.ref.delete()); });
+      await Promise.all(l);
+    } catch (e) { console.error("Photo montrée aux amis non retirée :", e); }
     if (s.photoUrl) {
       try {
         await storage.refFromURL(s.photoUrl).delete();
@@ -348,6 +379,7 @@
 
     // deuxième photo, facultative (« Surprends-moi ») : un second souvenir du même nom et du même jour, donc rangé dans le même dossier
     let file2 = null, premier = null;
+    const idSouvenir = uid4(), idSeconde = uid4();
     const btn2 = document.getElementById("souvenir-photo2"), input2 = document.getElementById("souvenir-photo2-input");
     if (btn2) {
       photoInput.addEventListener("change", function () { btn2.hidden = !selectedFile; });
@@ -371,7 +403,7 @@
       const text = document.getElementById("souvenir-text-input").value;
       const category = document.getElementById("souvenir-category-input").value;
       try {
-        const saved = premier || await saveSouvenir({   // « premier » : déjà enregistré, seule la 2e photo avait échoué
+        const saved = premier || await saveSouvenir({ id: idSouvenir,   // « premier » : déjà enregistré, seule la 2e photo avait échoué
           file: selectedFile,
           text: text,
           placeName: chosenPlace,
@@ -387,7 +419,7 @@
         });
         if (!saved) { btn.textContent = "Enregistrer"; btn.disabled = false; return; } // pas connecté : rien de ce qui est écrit n'est perdu
         if (saved !== premier) { premier = saved; if (prefill.onSaved) prefill.onSaved(saved); } // même si la 2e photo échoue : pas de second souvenir plus tard
-        const seconde = file2 && selectedFile ? await saveSouvenir({ file: file2, placeName: chosenPlace, placeId: placeEdited ? "" : prefill.placeId, lat: prefill.lat, lng: prefill.lng, category: category, createdAt: saved.createdAt - 1, skipWeather: true, importKey: prefill.importKey + "-2", ville: prefill.ville, lieu: prefill.lieu }) : null;
+        const seconde = file2 && selectedFile ? await saveSouvenir({ id: idSeconde, file: file2, placeName: chosenPlace, placeId: placeEdited ? "" : prefill.placeId, lat: prefill.lat, lng: prefill.lng, category: category, createdAt: saved.createdAt - 1, skipWeather: true, importKey: prefill.importKey + "-2", ville: prefill.ville, lieu: prefill.lieu }) : null;
 
         const vis = overlay.querySelector('input[name="souvenir-visib"]:checked');
         if (saved && saved.photoUrl && vis && vis.value === "amis" && window.__wzSharePhoto) { await window.__wzSharePhoto(saved); if (seconde) await window.__wzSharePhoto(seconde); }
@@ -396,8 +428,8 @@
         if (window.__renderSouvenirsScreen) window.__renderSouvenirsScreen();
       } catch (err) {
         console.error("Erreur souvenir:", err);
-        alert("Erreur lors de l'enregistrement, réessaie.");
         btn.textContent = "Enregistrer";
+        if (overlay.isConnected) alert(messageErreur(err));   // fenêtre déjà fermée : plus rien à dire
         btn.disabled = false;
       }
     });
