@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { dates, complets, details, doublons } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
 const { fiabiliser } = require("../fiabilite.js");
 test("chaque ligne de la table a sa page officielle et le jour où on l'a lue", () => {
-  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe); }
+  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe || x.nouveauTitre); }
 });
 test("la date fausse est corrigée, et plus touchée si la source l'a changée", () => {
   const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
@@ -54,4 +54,9 @@ test("sortie reportée : nouvelle date et nouvelle heure ; heure vide si elle n'
 test("série d'OpenAgenda : la ligne suit l'identifiant, dont la date change chaque matin", () => {
   const T = [{ id: "oa-1-*-h1900", date: "2027-01-07", jusqua: "2027-01-16", note: "Complet du 8 au 16." }], l = [{ id: "oa-1-2026-12-31-h1900", date: "2027-01-07" }, { id: "oa-1-2027-01-08-h1900", date: "2027-01-08" }, { id: "oa-1-2026-12-31-h1800", date: "2027-01-07" }, { id: "oa-12-2026-12-31-h1900", date: "2027-01-07" }];
   assert.strictEqual(details(l, T), 2);
+});
+test("titre recopié d'un autre spectacle : corrigé ce jour-là seulement", () => {
+  const l = [{ id: "a", date: "2027-01-22", title: "Les bouffons" }, { id: "a", date: "2027-01-23", title: "Les bouffons" }];
+  assert.strictEqual(details(l, [{ id: "a", date: "2027-01-22", nouveauTitre: "Peau de cigale" }]), 1);
+  assert.deepStrictEqual(l.map((e) => e.title), ["Peau de cigale", "Les bouffons"]);
 });
