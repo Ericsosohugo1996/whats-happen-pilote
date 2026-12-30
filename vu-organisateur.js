@@ -1,5 +1,6 @@
 // vu-organisateur.js — ce que le site de l'organisateur dit et que la source ne dit pas (30 déc. 2026). Appelé par split-data.js.
 // 1) dates() : une date fausse, corrigée d'après la page officielle (table vu-organisateur.json, avec la page et le jour où on l'a lue).
+//    « note » : ce que la page précise, ajouté en tête du texte (bal qui commence à minuit, la nuit du 31).
 //    La ligne ne sert plus dès que la source change sa date.
 // 2) complets() : « COMPLET » ajouté au titre, comme l'écrivent les organisateurs ; le site montre alors son étiquette « Complet ».
 //    Seulement si la table le dit, ou si le texte de l'organisateur commence par « COMPLET » en capitales. Le texte n'est pas changé.
@@ -10,7 +11,7 @@ const DEJA = /\bcomplets?\b|sold ?out/i;
 const jourDe = (e) => String(e.date || "").slice(0, 10);
 function dates(items, table) {
   const t = new Map(table.filter((x) => x.nouvelleDate).map((x) => [x.id, x])); let n = 0;
-  for (const e of items) { const x = t.get(e.id); if (x && jourDe(e) === x.date && !e.dateFin) { e.date = x.nouvelleDate; n++; } }
+  for (const e of items) { const x = t.get(e.id); if (x && jourDe(e) === x.date && !e.dateFin) { e.date = x.nouvelleDate; if (x.note) e.description = x.note + "\n\n" + String(e.description || ""); n++; } }
   return n;
 }
 function complets(items, table) {
