@@ -2,7 +2,7 @@
 // feuille de style ajoutée à l'en-tête n'est pas arrivée. On prend le vrai code qui ajoute les polices et l'habillage de la carte, on fait
 // attendre la feuille 1,5 s et on remplace une carte entre-temps : elle doit se voir. Lancer (gestes.yml) : NAVIGATEUR=webkit node tests/navigateur/feuilles.js
 const fs = require("fs"), path = require("path"), lire = (f) => fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8");
-const polices = /function polices\(\)\{.*\}/.exec(lire("index.html"))[0] + " polices();";
+const polices = "0; " + /function polices\(\)\{.*\}/.exec(lire("index.html"))[0] + " polices();";
 const carte = 'var CARTE = "https://cdnjs.cloudflare.com/x"; ' + /var l = document\.createElement\("link"\), un = .*;/.exec(lire("plus-tard.js"))[0];
 const ancien = 'var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://cdnjs.cloudflare.com/x.css"; document.head.appendChild(l);';
 (async () => {
