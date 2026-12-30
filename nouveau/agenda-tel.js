@@ -29,7 +29,7 @@
   b.style.cssText = "display:block;min-height:36px;margin:4px 0 -4px;padding:6px 0;border:0;background:none;color:inherit;font:600 14px/1.3 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left";
   quand.parentNode.insertBefore(b, quand.nextSibling);
   function courant() { try { return findEventById(state.currentEventId); } catch (e) { return null; } }
-  function voir() { var ev = courant(); b.hidden = b.disabled = !(ev && !ev.isPlace && !ev.isBar && /^\d{4}-\d{2}-\d{2}$/.test(ev.date || "") && ev.date >= window.__wzIsoDay(0)); if (b.hidden) b.style.display = "none"; else b.style.display = "block"; }
+  function voir() { var ev = courant(); b.hidden = b.disabled = !(ev && !ev.isPlace && !ev.isBar && /^\d{4}-\d{2}-\d{2}$/.test(ev.date || "") && ev.date >= window.__wzIsoDay(0) && !(window.wzProchaineOuverture && window.wzProchaineOuverture(ev) !== ev.date)); if (b.hidden) b.style.display = "none"; else b.style.display = "block"; }
   b.addEventListener("click", function (e) {
     e.stopPropagation(); var ev = courant(); if (!ev) return;
     var lien = "https://whazup.fr/?ev=" + encodeURIComponent(ev.id) + "&v=" + encodeURIComponent(ev.city || "") + "&d=" + ev.date;

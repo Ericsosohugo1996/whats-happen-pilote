@@ -14,6 +14,8 @@ on:
       - secours-tourisme.js
       - vu-organisateur.js
       - vu-organisateur.json
+      - marches-2027.json
+      - marches-2027.js
       - dernier-jour.js
       - reveillons.js
       - autres-sorties.js

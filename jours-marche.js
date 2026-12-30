@@ -68,7 +68,7 @@ function feriePasSur(e) {
   const m = f.exec(t); return !m || /(ferm|sauf|except|hors)[^.!?]{0,60}$/.test(t.slice(0, m.index)) || /^[^.!?]{0,20} ferm/.test(t.slice(m.index + m[0].length));
 }
 // mention à écrire à côté de la sortie, vide si la date est sûre
-const mention = (e) => (e.__jourInconnu ? "jour à vérifier" : e.category === "Marché" && FERIE.test(e.date || "") && !estNoel(e) && REC.hasRecurrence(e) || e.category !== "Marché" && feriePasSur(e) ? "jour férié : à vérifier" : "");
+const mention = (e) => (e.__jourInconnu ? "jour à vérifier" : e.category === "Marché" && FERIE.test(e.date || "") && !estNoel(e) && REC.hasRecurrence(e) || e.category !== "Marché" && feriePasSur(e) ? "jour férié : à vérifier" : e.dates2027 && e.date > "2026-12-31" ? "dates 2027 à vérifier" : "");   // dates2027 : marches-2027.js
 // liste d'une ville : marchés prouvés remis à leur prochain vrai jour (retirés s'il n'y en a plus avant la fin), les autres signalés
 function corriger(liste, today) {
   const out = [];
