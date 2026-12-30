@@ -267,6 +267,7 @@ function rangerLoin(items) {
 
 for (const { kind, file } of SOURCES) {
   if (!fs.existsSync(file)) { console.log("absent :", file); continue; }
+  let completOA = () => false;   // voir openagenda-etat.js
   let items = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!Array.isArray(items)) { console.log("format inattendu :", file); continue; }
   // lieux OpenStreetMap (osm-places.js) : ils complètent les villes où DataTourisme n'a presque rien
@@ -415,6 +416,8 @@ for (const { kind, file } of SOURCES) {
     // date fausse dans la source, corrigée d'après la page officielle (voir vu-organisateur.js et sa table)
     console.log("dates corrigées d'après l'organisateur :", require("./vu-organisateur.js").dates(items, require("./vu-organisateur.json")));
     // annulée chez une source, encore annoncée par une autre ; « annulé et reporté au 6 février » sur la nouvelle date (voir annulees.js)
+    // « Complet » coché par l'organisateur sur OpenAgenda (voir openagenda-etat.js), relevé avant la réunion des doublons
+    completOA = require("./openagenda-etat.js").relever(items);
     { const AN = require("./annulees.js"), r = AN.reportees(items), c = AN.autresCopies(items, (e) => require("./fiabilite.js").estAnnulee(e, fq)); items = c.items; console.log("annulées chez une autre source :", JSON.stringify(c.retirees), "| reportées à leur nouvelle date :", r); }
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
@@ -560,7 +563,7 @@ for (const { kind, file } of SOURCES) {
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
     console.log("prix, heures et précisions de l'organisateur :", require("./vu-organisateur.js").details(items, require("./vu-organisateur.json")));
-    console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json")));
+    console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json"), completOA));
     // « fermé le 1er janvier », « jusqu'au 29 juin 2025 » : dits par l'organisateur dans son texte (voir dates-du-texte.js)
     { const DT = require("./dates-du-texte.js"), long = require("./jours-texte.js").long, auj = REC.parisToday(0);
       console.log("fermetures, dates périmées :", DT.fermetures(items, auj, long), DT.perimees(items, auj) + DT.lignesPassees(items, auj)); }   // une seconde fois : textes repris entre-temps d'une autre source

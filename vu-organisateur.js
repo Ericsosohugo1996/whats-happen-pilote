@@ -15,12 +15,12 @@ function dates(items, table) {
   return n;
 }
 const vaut = (x, e) => jourDe(e) === x.date || !!x.jusqua && jourDe(e) > x.date && jourDe(e) <= x.jusqua;   // « jusqua » : sortie de plusieurs dates
-function complets(items, table) {
+function complets(items, table, coche) {   // coche : « Complet » coché sur OpenAgenda (openagenda-etat.js)
   const t = new Map(table.filter((x) => x.complet).map((x) => [x.id, x])); let n = 0;
   for (const e of items) {
     if (e.isPlace || !e.title || DEJA.test(e.title)) continue;
     const x = t.get(e.id), un = !e.dateFin || e.dateFin === e.date;
-    if ((x && vaut(x, e)) || (un && !(e.jours && e.jours.length > 1) && !e.periodes && DEBUT.test(String(e.description || "")))) { e.title = "COMPLET - " + e.title; n++; }
+    if ((x && vaut(x, e)) || coche && coche(e) || (un && !(e.jours && e.jours.length > 1) && !e.periodes && DEBUT.test(String(e.description || "")))) { e.title = "COMPLET - " + e.title; n++; }
   }
   return n;
 }

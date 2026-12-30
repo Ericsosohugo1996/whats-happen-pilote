@@ -4,6 +4,7 @@
 const fs = require("fs");
 const { prixConditions } = require("./prix.js"); // « Gratuit pour les -12 ans, 8 € » n'est pas « Gratuit »
 const FICHE = require("./openagenda-fiche.js"); // prix écrit dans le texte complet, lien de la billetterie
+const { etat } = require("./openagenda-etat.js"); // « Complet » et « Annulé » cochés par l'organisateur
 const KEY = process.env.OPENAGENDA_KEY || "";
 const BASE = process.env.OA_BASE || "https://api.openagenda.com/v2";
 const OUT = "openagenda-events.json", REPORT = "openagenda-events-report.txt";
@@ -276,7 +277,7 @@ async function fetchBrocantes(cities, nowIso, seen, prev) {
     for (const r of list) {
       got++;
       const title = strip(r.title_fr || "");
-      if (!title || !RX.test(fold(title))) { hors++; continue; }
+      if (!title || !RX.test(fold(title)) || etat(r.status) === "retirer") { hors++; continue; }
       const co = r.location_coordinates || {};
       const lat = +(co.lat != null ? co.lat : r.latitude), lng = +(co.lon != null ? co.lon : r.longitude);
       if (!isFinite(lat) || !isFinite(lng) || (!lat && !lng)) { hors++; continue; }
@@ -394,7 +395,7 @@ async function fetchLocal(cities, nowIso, seen, prev, dejaPris) {
   const voisins = faireVoisins(fold, dejaPris || [], lireFichier); let etalees = 0, joursAjoutes = 0;
   const ODS = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/records";
   const out = [], t0 = Date.now();
-  let calls = 0, lus = 0, hors = 0, bruit = 0, erreurs = 0, jours = 0;
+  let calls = 0, lus = 0, hors = 0, bruit = 0, erreurs = 0, jours = 0, annules = 0;
   const day0 = new Date(nowIso.slice(0, 10) + "T00:00:00Z");
   for (let i = 0; i < DAYS_AHEAD; i++) {
     if (Date.now() - t0 > 9 * 60 * 1000) { log("Sorties locales : temps limite atteint au jour", i); break; }
@@ -419,6 +420,7 @@ async function fetchLocal(cities, nowIso, seen, prev, dejaPris) {
         lus++;
         const title = strip(r.title_fr || "");
         if (!title) continue;
+        const et = etat(r.status, r.originagenda_uid); if (et === "retirer") { annules++; continue; }
         const co = r.location_coordinates || {};
         const lat = +(co.lat != null ? co.lat : r.latitude), lng = +(co.lon != null ? co.lon : r.longitude);
         if (!isFinite(lat) || !isFinite(lng) || (!lat && !lng)) { hors++; continue; }
@@ -441,6 +443,7 @@ async function fetchLocal(cities, nowIso, seen, prev, dejaPris) {
           description: texteEntier(strip(r.description_fr || "")) || "Sortie près de chez vous",   // jeu de données ouvert
         };
         if (r.canonicalurl) o.link = r.canonicalurl;
+        if (et) o.etat = et;
         FICHE.completer(o, r.longdescription_fr, r.registration);
         const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
         const l = tousLesJours(o, r, nowIso, voisins);
@@ -451,7 +454,7 @@ async function fetchLocal(cities, nowIso, seen, prev, dejaPris) {
       await sleep(150);
     }
   }
-  log("Sorties locales — jours lus :", jours, "— appels :", calls, "— lus :", lus, "— hors villes :", hors, "— écartés (bruit / divers) :", bruit, "— erreurs :", erreurs, "— gardés :", out.length);
+  log("Sorties locales — jours lus :", jours, "— appels :", calls, "— lus :", lus, "— hors villes :", hors, "— écartés (bruit / divers) :", bruit, "— annulés ou reportés :", annules, "— erreurs :", erreurs, "— gardés :", out.length);
   log("Sorties de plusieurs jours :", etalees, "— jours ajoutés après la première date :", joursAjoutes);
   return out;
 }
@@ -494,7 +497,7 @@ if (require.main === module) (async () => {
       for (const ev of list) {
         got++;
         if (!sample) sample = ev;
-        if (ev.status === 6 || ev.status === 4 || ev.status === 3) continue; // annulé, reporté, en ligne seulement
+        const et = etat(ev.status, uid); if (et === "retirer") continue; // annulé, reporté, en ligne seulement
         const loc = ev.location || {};
         const lat = +loc.latitude, lng = +loc.longitude;
         if (!isFinite(lat) || !isFinite(lng) || (!lat && !lng)) { hors++; continue; }
@@ -522,6 +525,7 @@ if (require.main === module) (async () => {
           description: strip(txt(ev.description)).slice(0, 300) || ("Source : " + name),   // API OpenAgenda (agendas de salles, clubs et billetteries comme Shotgun) : texte court + lien « texte complet »
         };
         const lk = linkOf(ev); if (lk) o.link = lk;
+        if (et) o.etat = et;
         FICHE.completer(o, txt(ev.longDescription), ev.registration);
         const im = imageOf(ev); if (im) { o.photo = im; o.photoCredit = name + " (OpenAgenda)"; }
         const l = tousLesJours(o, { timings: ev.timings }, nowIso, () => []);
