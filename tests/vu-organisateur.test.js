@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { dates, complets, details, doublons } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
 const { fiabiliser } = require("../fiabilite.js");
 test("chaque ligne de la table a sa page officielle et le jour où on l'a lue", () => {
-  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.doublonDe); }
+  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.doublonDe); }
 });
 test("la date fausse est corrigée, et plus touchée si la source l'a changée", () => {
   const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
@@ -30,6 +30,11 @@ test("prix, heure et précision : seulement aux dates de la ligne", () => {
   const T = [{ id: "a", date: "2027-01-07", jusqua: "2027-04-15", prix: "Dès 24 €" }, { id: "b", date: "2027-01-08", heure: "09:00", fin: "13:00", note: "Départ à 9 h." }];
   const l = [{ id: "a", date: "2027-02-25", price: "Dès 20 €" }, { id: "a", date: "2027-05-01", price: "Dès 20 €" }, { id: "b", date: "2027-01-08", time: "14:00", horaires: { debut: "14:00", fin: "17:30" }, description: "Truffe" }];
   assert.equal(details(l, T), 2); assert.deepEqual([l[0].price, l[1].price, l[2].time, l[2].horaires.fin, l[2].description], ["Dès 24 €", "Dès 20 €", "09:00", "13:00", "Départ à 9 h.\n\nTruffe"]);
+});
+test("dates exactes d'une série : remplacent celles de la source", () => {
+  const l = [{ id: "a", date: "2027-01-06", dateFin: "2027-01-13", periodes: [["2027-01-06", "2027-01-06"], ["2027-01-13", "2027-01-13"]] }], p = [["2027-01-06", "2027-01-06"], ["2027-01-20", "2027-01-20"]];
+  assert.equal(details(l, [{ id: "a", date: "2027-01-06", periodes: p }]), 1); assert.deepEqual([l[0].periodes, l[0].dateFin, l[0].date], [p, "2027-01-20", "2027-01-06"]);
+  const m = [{ id: "b", date: "2027-01-03", dateFin: "2027-07-04", jours: [0] }]; details(m, [{ id: "b", date: "2026-12-30", jusqua: "2027-07-04", periodes: [["2027-01-10", "2027-07-04"]] }]); assert.equal(m[0].date, "2027-01-10");
 });
 test("doublon : retiré seulement si la fiche gardée est là, le même jour", () => {
   const T = [{ id: "a", date: "2026-12-31", doublonDe: "b" }], vus = [], f = (l) => doublons(l, T, (g, e) => vus.push(g.id + "<" + e.id)).map((e) => e.id).join();

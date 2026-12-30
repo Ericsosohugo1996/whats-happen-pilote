@@ -1,7 +1,19 @@
 // Jours écrits seulement dans le texte : un marché du mardi n'est plus annoncé tous les jours ; au moindre doute, rien ne change
-const assert = require("assert"), { lire, completer } = require("../jours-texte.js");
+const assert = require("assert"), { lire, regulier, completer } = require("../jours-texte.js");
 const t = (n, f) => { try { f(); console.log("ok  ", n); } catch (e) { console.log("KO  ", n, "\n", e.message); process.exitCode = 1; } };
 const eq = (texte, jours, h, titre) => assert.deepStrictEqual(lire(texte, titre), jours && { jours, horaires: h ? (h[1] ? { debut: h[0], fin: h[1] } : { debut: h[0] }) : null }, texte);
+t("cours et ateliers : seulement les jours nommés dans le texte", () => {
+  const r = (x, titre) => (regulier(x, titre) || {}).jours;
+  assert.deepStrictEqual(r("Cours hebdomadaires le mardi.", "Atelier Feldenkrais"), [2]);
+  assert.deepStrictEqual(r("MERCREDIS : enfants de 14h30 à 15h45 JEUDIS : adultes de 20h à 22h", "Ateliers de théâtre"), [3, 4]);
+  assert.deepStrictEqual(r("Les mercredis, jeudis et vendredis : l'après-midi. Durant le week-end : toute la journée", "Les Ateliers Palavasiens"), [0, 3, 4, 5, 6]);
+  assert.strictEqual(r("Reprise de l'atelier à partir du lundi 7 septembre 2026.", "Atelier Art-Cad'"), undefined);
+  assert.strictEqual(r("Bimensuels les samedis au Domaine", "Ateliers artistiques"), undefined);
+  assert.strictEqual(r("Un dimanche après-midi par mois", "Atelier jeux"), undefined);
+  assert.strictEqual(r("Inscriptions le lundi matin", "Cours de danse"), undefined);
+  assert.strictEqual(r("Deux sessions, les lundi et mercredi, ou mardi et jeudi", "Atelier modelage"), undefined);
+  assert.strictEqual(r("Tous les mardis, la troupe joue", "Le Malade imaginaire"), undefined);
+});
 t("jours et une plage", () => {
   eq("Tous les mercredis de 8h à 13h sur la place de l'Eglise.", [3], ["08:00", "13:00"]);
   eq("Les mardis et vendredis de 8 h 00 à 13 h 00", [2, 5], ["08:00", "13:00"]);

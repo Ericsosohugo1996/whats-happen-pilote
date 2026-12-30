@@ -64,6 +64,17 @@ function chaque(t, annexe) {
   if (n && !(n === 1 && m)) return { jours, horaires: null };
   return { jours, horaires: m && !MOMENT.test(reste) && heure(m[1]) >= "06:00" ? { debut: heure(m[1]) } : null };
 }
+// cours, atelier, séances sur plusieurs mois : « Cours hebdomadaires le mardi », « Le mercredi et jeudi à 10h ». Les seuls jours nommés dans le texte
+// sont ceux des séances, tous groupes confondus : la fiche n'est plus annoncée les autres jours. L'heure n'est jamais déduite ici.
+const REGULIER = /\b(?:cours|ateliers?|seances?|stages?|gym|yoga|pilates|danse therapie|sport familles)\b/;
+function regulier(texte, titre) {
+  if (!REGULIER.test(net(titre))) return null;
+  const t = net(texte).replace(/\([^)]*\)/g, " ").replace(new RegExp("\\b(?:du |au |le |a partir du )?" + J + " (?=\\d{1,2}(?:er)? ?[a-z/])", "g"), " ");   // « lundi 7 septembre » est une date
+  if (NON.test(t) || /tous les jours|7 ?j|bimensuel|quinzaine|ponctuel|du lundi au|\bou\b(?: le| les)? (?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)/.test(t)) return null;
+  const vues = [...t.matchAll(new RegExp("\\b" + J + "\\b", "g"))]; if (!vues.length) return null;
+  if (vues.some((v) => /(?:billetterie|boutique|restaurant|secretariat|standard|accueil|reserv\w*|renseign\w*|inscri\w*|telephon\w*|\btel\b|ferme\w*|avant|jusqu'au)[^.;!]{0,40}$/.test(t.slice(0, v.index)))) return null;
+  const jours = joursDe(vues.map((v) => v[0]).join(" ") + (/week-?ends?/.test(t) ? " samedi dimanche" : "")); return jours.length < 6 ? { jours, horaires: null } : null;
+}
 // texte entier des fiches de Paris, rangé à part (data/textes/<ville>/NN.json) : la fiche n'en garde que le début
 const longs = {};
 function long(e) {
@@ -77,7 +88,7 @@ function completer(items) {
     if (e.isPlace) continue;
     const a = e.dateDebut || e.date, b = e.dateFin || e.dateEnd; if (!b || Date.parse(b) - Date.parse(a) < 7 * 864e5) continue;
     if ((e.periodes || []).length > 1) continue;                      // des dates précises : elles priment
-    const r = lire(long(e), e.title); if (!r) continue;
+    const r = lire(long(e), e.title) || regulier(long(e), e.title); if (!r) continue;
     const deja = Array.isArray(e.jours) && e.jours.length ? [...new Set(e.jours)].sort().join() : "";
     if (deja && deja !== r.jours.join()) continue;                    // la fiche et le texte se contredisent
     if (!deja && r.jours.length < 7) { e.jours = r.jours; n.jours++; if (e.dateDebut) e.date = e.dateDebut; }   // l'étape des périodes cherche ensuite le prochain bon jour
@@ -85,4 +96,4 @@ function completer(items) {
   }
   return n;
 }
-module.exports = { lire, completer };
+module.exports = { lire, regulier, completer };
