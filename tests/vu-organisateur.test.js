@@ -1,0 +1,28 @@
+const test = require("node:test"), assert = require("node:assert");
+const { dates, complets } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
+const { fiabiliser } = require("../fiabilite.js");
+test("chaque ligne de la table a sa page officielle et le jour où on l'a lue", () => {
+  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet); }
+});
+test("la date fausse est corrigée, et plus touchée si la source l'a changée", () => {
+  const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
+  assert.equal(dates(l, T), 1); assert.deepEqual(l.map((e) => e.date), ["2028-01-09", "2027-02-01", "2027-01-09"]);
+});
+test("bal de minuit : rangé au soir du 31, et le texte dit l'heure", () => {
+  const l = [{ id: "r", date: "2027-01-01", description: "Bal gratuit" }];
+  dates(l, [{ id: "r", date: "2027-01-01", nouvelleDate: "2026-12-31", note: "De minuit à 5 h." }]);
+  assert.equal(l[0].date, "2026-12-31"); assert.equal(l[0].description, "De minuit à 5 h.\n\nBal gratuit");
+});
+test("complet : table ou texte qui commence par COMPLET, jamais autrement", () => {
+  const l = [{ id: "z", date: "2026-12-31", title: "Zack" }, { id: "1", date: "d", title: "La Fuvelaine", description: "COMPLET! Après les fêtes" }, { id: "2", date: "d", title: "Stage", description: "Complet et varié" },
+    { id: "3", date: "d", title: "Contes", description: "COMPLET 11h, places à 14h" }, { id: "4", date: "d", title: "Bal - COMPLET", description: "COMPLET" }, { id: "5", date: "d", dateFin: "e", title: "Visites", description: "COMPLET" }];
+  assert.equal(complets(l, [{ id: "z", date: "2026-12-31", complet: true }]), 2);
+  assert.deepEqual(l.map((e) => e.title), ["COMPLET - Zack", "COMPLET - La Fuvelaine", "Stage", "Contes", "Bal - COMPLET", "Visites"]);
+});
+test("jour de la semaine d'une autre année : la fiche le dit", () => {
+  const f = (o) => { const e = Object.assign({ id: "x", source: "datatourisme", city: "macon", category: "Divers", title: "Après midi jeux", date: "2026-12-30", time: "14:30" }, o); const r = fiabiliser([e], { fq: (s) => String(s || "").toLowerCase(), rememberOldId() {} }).items[0]; return r.description; };
+  assert.match(f({ description: "Venez jouer samedi 30 décembre de 14h30 à 18h30" }), /^Date à vérifier : l'organisateur écrit « samedi 30 décembre », mais en 2026 le 30 décembre est un mercredi\./);
+  assert.doesNotMatch(f({ description: "Venez jouer mercredi 30 décembre" }), /vérifier/);
+  assert.doesNotMatch(f({ description: "Match vendredi 30 décembre 2026 à 18h" }), /vérifier/);
+  assert.doesNotMatch(f({ source: "shotgun", description: "samedi 30 décembre" }), /vérifier/);
+});
