@@ -1,17 +1,17 @@
 {
  "jour": "2026-12-30",
  "toutes": {
-  "sorties": 16953,
+  "sorties": 16949,
   "heure": 82.4,
   "prix": 39,
   "photo": 64.6,
-  "texte": 88.1,
+  "texte": 88.2,
   "lien": 98.9,
   "completes": 24.3
  },
  "sources": {
   "datatourisme": {
-   "sorties": 8888,
+   "sorties": 8885,
    "heure": 72.6,
    "prix": 32.8,
    "photo": 38.9,
@@ -38,13 +38,13 @@
    "completes": 72.8
   },
   "openagenda": {
-   "sorties": 4197,
+   "sorties": 4196,
    "heure": 97.9,
    "prix": 35.4,
    "photo": 99,
-   "texte": 84.8,
+   "texte": 84.9,
    "lien": 99.5,
-   "completes": 27.5
+   "completes": 27.6
   },
   "paris-opendata": {
    "sorties": 1147,
@@ -172,13 +172,13 @@
   "mamoudzou": 0,
   "saintmalo": 80,
   "lorient": 63,
-  "stnazaire": 283,
+  "stnazaire": 282,
   "cherbourg": 2,
-  "dieppe": 82,
+  "dieppe": 81,
   "deauville": 223,
   "dunkerque": 49,
   "calais": 12,
-  "boulognesurmer": 103,
+  "boulognesurmer": 102,
   "compiegne": 59,
   "mulhouse": 162,
   "verdun": 5,
@@ -192,7 +192,7 @@
   "antibes": 24,
   "hyeres": 29,
   "arles": 155,
-  "bayonne": 251,
+  "bayonne": 250,
   "arcachon": 75,
   "beziers": 143,
   "sete": 70
