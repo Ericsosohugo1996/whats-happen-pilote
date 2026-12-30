@@ -1291,6 +1291,24 @@
     "c": "Lionel Allorge, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Musee_Guimet_en_2013_1.jpg",
     "m": "musee national arts asiatiques"
+   },
+   {
+    "lat": 48.8446,
+    "lng": 2.3397,
+    "r": 100,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/La_Com%C3%A9die_Saint-Michel_1.jpg/960px-La_Com%C3%A9die_Saint-Michel_1.jpg",
+    "c": "Celette, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:La_Com%C3%A9die_Saint-Michel_1.jpg",
+    "m": "comedie saint michel"
+   },
+   {
+    "lat": 48.85147,
+    "lng": 2.35002,
+    "r": 100,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/La_Nouvelle_Seine%2C_3_Quai_de_Montebello%2C_75005_Paris_2014.jpg/960px-La_Nouvelle_Seine%2C_3_Quai_de_Montebello%2C_75005_Paris_2014.jpg",
+    "c": "Matt Casagrande from Somerville, MA, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:La_Nouvelle_Seine,_3_Quai_de_Montebello,_75005_Paris_2014.jpg",
+    "m": "nouvelle seine"
    }
   ],
   "sete": [
