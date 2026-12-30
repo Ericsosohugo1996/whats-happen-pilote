@@ -1,11 +1,24 @@
 // ---- recherche libre ----
 let __searchQuery = "";
 
+// le texte de chaque sortie, sans accents : lu une seule fois (0,3 s à Paris sur un téléphone lent, à chaque mot cherché avant)
+const __pli = function (x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }, __textes = new WeakMap();
+function __texteDe(ev) {
+  const n = String(ev.description || "").length; let c = __textes.get(ev);
+  if (!c || c.n !== n || c.t !== ev.title || c.p !== ev.place) __textes.set(ev, c = { n: n, t: ev.title, p: ev.place, h: __pli(ev.title) + " " + __pli(ev.category) + " " + __pli(ev.description) + " " + __pli(ev.place) });
+  return c.h;
+}
+// la recherche s'ouvre (nouveau/ameliorations.js) : les textes sont préparés par petits morceaux, pendant que la personne commence à écrire
+window.__wzPreparerTextes = function () {
+  let i = 0, l; try { l = allEvents(); } catch (e) { return; }
+  (function suite() { const fin = performance.now() + 12; while (i < l.length && performance.now() < fin) __texteDe(l[i++]); if (i < l.length) setTimeout(suite, 16); })();
+};
+
 const __baseVisibleEventsOriginal = baseVisibleEvents;
 baseVisibleEvents = function () {
   let events = __baseVisibleEventsOriginal();
   if (!__searchQuery) return events;
-  const fold = function (x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  const fold = __pli;
   let q = fold(__searchQuery);
   // nouveau/recherche.js comprend « concert demain gratuit » : il filtre, et on cherche ici les mots qui restent
   const lu = window.WzRecherche ? window.WzRecherche.lire(__searchQuery) : null;
@@ -37,17 +50,16 @@ baseVisibleEvents = function () {
   }
   // un mot court est cherché en entier (« lac » n'est pas dans « place », « spa » n'est pas dans « spatial ») ;
   // pendant la frappe (« fest »), à défaut, comme début de mot
-  const texte = function (ev) { return " " + fold(ev.title + " " + (ev.category || "") + " " + (ev.description || "") + " " + (ev.place || "")).replace(/[^a-z0-9]+/g, " ") + " "; };
   qw.filter(function (w) { return w.length <= 4; }).forEach(function (w) {
-    const T = events.map(texte), tient = function (re) { return events.filter(function (ev, i) { return re.test(T[i]); }); };
-    const l = tient(new RegExp(" " + w + "(s|x|e|es)? "));
-    events = l.length ? l : tient(new RegExp(" " + w));
+    const tient = function (re) { return events.filter(function (ev) { return re.test(__texteDe(ev)); }); };
+    const l = tient(new RegExp("(^|[^a-z0-9])" + w + "(s|x|e|es)?([^a-z0-9]|$)"));
+    events = l.length ? l : tient(new RegExp("(^|[^a-z0-9])" + w));
   });
   // un mot qui existe tel quel n'est pas une faute de frappe : « trail » ne cherche pas « trait » ; et la première lettre est presque toujours juste : « foire » n'est pas « Loire »
   const exacts = {};
   qw.forEach(function (w) { const re = new RegExp("(^|[^a-z0-9])" + w); exacts[w] = events.some(function (ev) { return re.test(fold(ev.title) + " " + fold(ev.place)); }); });
   // un mot est cherché au début des mots (« trail » n'est pas dans « vitrail ») ; à l'intérieur seulement si aucune sortie ne le contient ainsi
-  const H = events.map(function (ev) { return fold(ev.title) + " " + fold(ev.category) + " " + fold(ev.description) + " " + fold(ev.place); });
+  const H = events.map(__texteDe);
   const debuts = {}, dedans = function (hay, w) { return debuts[w] ? debuts[w].test(hay) : hay.includes(w); };
   qw.concat(q, entier).forEach(function (w) { const re = new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9 ]/g, "\\$&")); if (w && H.some(function (h) { return re.test(h); })) debuts[w] = re; });
   return events.filter(function (ev, i) {

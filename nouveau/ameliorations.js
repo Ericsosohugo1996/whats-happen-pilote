@@ -99,7 +99,11 @@
     var attend = 0;
     var lasse = "";   // lasse : la phrase dont on n'attend plus les adresses
     function dessiner() {
-      var n = ++attend, go = function () { if (n === attend) { attend++; calculer(); } };
+      // en trois étapes, pour que le téléphone reste libre entre deux : chercher, dire combien, montrer. Une lettre de plus ou un autre choix : la suite est abandonnée, un nouveau calcul arrive.
+      var n = ++attend, go = function () {
+        if (n !== attend) return; var v = q.value.trim(), m = ++attend, L = trouver(v, (v && R.lire(v).p) || moment), encore = function () { return m === attend && q.value.trim() === v; };
+        setTimeout(function () { if (!encore()) return; var montrer = calculer(L); setTimeout(function () { if (encore()) montrer(); }, 0); }, 0);
+      };
       marquer(); requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200);
     }
     function marquer() {
@@ -110,8 +114,8 @@
       $(".nr-p", ec).setAttribute("aria-pressed", String(pres));
       MOMENTS.forEach(function (m) { $('[data-moment="' + m[0] + '"]', ec).setAttribute("aria-pressed", String(m[0] === p)); });
     }
-    function calculer() {
-      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment, L = trouver(v, p);
+    function calculer(L) {
+      var v = q.value.trim(), lu = v ? R.lire(v) : { types: [], gratuit: false, p: null }, p = lu.p || moment;
       var dite = v ? R.dire(lu) : "", charge = !!window.__wzDataLoading, h = "";
       if (lu.ville) h = '<button type="button" data-ville="' + esc(lu.ville.cle) + '">Chercher à ' + esc(lu.ville.nom) + "</button>";
       // rien trouvé : plutôt qu'un écran vide, ce qui s'en approche le plus, et on dit en quoi c'est différent
@@ -138,6 +142,7 @@
         var plusTard = trouver(v, "");
         if (plusTard.length) { L = plusTard; p = ""; dit.textContent += " · " + sorties(L.length) + " à d’autres dates"; }
       }
+      return function () {
       // « conférence » : celles dont le titre le dit d'abord, puis celles dont seul le texte en parle
       var W = !proche && lu.reste ? lu.reste.split(" ") : [], dansTitre = function (e) { var t = " " + String(e.title || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " "); return W.every(function (w) { return t.indexOf(" " + w) >= 0; }); };
       var choix = function (l) { return window.WzSelection.choisir(l, p, 8); }, T = W.length ? L.filter(dansTitre) : [];
@@ -154,6 +159,7 @@
         var km = e.distance != null ? (Math.round(e.distance * 10) / 10).toString().replace(".", ",") + " km" : "";
         return '<button type="button" class="nr-s" data-ev="' + esc(e.id) + '"><span><b>' + esc(window.WzSelection ? window.WzSelection.titre(e) : e.title) + "</b><small>" + esc([w.pill, String(e.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</small></span><em>" + esc(prix(e)) + "</em></button>";
       }).join("") + (reste.length > combien ? '<button type="button" class="nr-b" data-plus>Voir plus de sorties</button>' : "") + (L.length && !proche ? '<button type="button" class="nr-b" data-liste>Voir ces sorties sur la carte</button>' : "");
+      };
     }
 
     // « Une idée ? » prend la suite (3 questions, adresses) ; son bouton retour ramène ici, comme on l'avait laissé
@@ -169,7 +175,7 @@
       moment = MOMENTS.some(function (m) { return m[0] === p; }) ? p : ""; duSoir = false; combien = 20;
       if (cherche) moment = "";   // un artiste cherché ne doit pas être caché parce qu'il ne joue pas aujourd'hui
       adresses.innerHTML = lignes.innerHTML = cartes.innerHTML = aide.innerHTML = vu = ""; dit.textContent = "…";   // jamais les réponses de la fois d'avant
-      montrer(); ec.scrollTop = 0; dessiner();
+      montrer(); ec.scrollTop = 0; dessiner(); if (window.__wzPreparerTextes) setTimeout(window.__wzPreparerTextes, 400);
       // la recherche et l'ordinateur : on écrit tout de suite ; « Une idée ? » au téléphone : pas de clavier par-dessus les envies
       if (cherche || matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus(); else titre.focus({ preventScroll: true });
     }
