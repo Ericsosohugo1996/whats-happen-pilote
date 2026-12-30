@@ -8,7 +8,7 @@
   "use strict";
   var CARTE = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min", FB = "https://www.gstatic.com/firebasejs/10.7.1/firebase-";
   // retirés du départ de l'accueil (26 déc. 2026) : fenêtres et liens qu'on n'ouvre qu'en touchant quelque chose. « app-passe.js » : sorties saisies à la main déjà passées (voir alleger.js)
-  var LEGERS = ["min/app-passe.js", "min/bars-publish.js", "min/publier-evenement.js", "min/propose-city.js", "min/propose-place.js", "min/layover-mode.js", "min/connexion-creation.js", "min/show-password.js", "min/onboarding.js", "min/legal-links.js", "min/report-content.js", "min/signaler-photo.js", "min/delete-account.js", "min/route-modes.js", "min/nouveau/surprise.js"];
+  var LEGERS = ["min/app-villes.js", "min/app-passe.js", "min/bars-publish.js", "min/publier-evenement.js", "min/propose-city.js", "min/propose-place.js", "min/layover-mode.js", "min/connexion-creation.js", "min/show-password.js", "min/onboarding.js", "min/legal-links.js", "min/report-content.js", "min/signaler-photo.js", "min/delete-account.js", "min/route-modes.js", "min/nouveau/surprise.js"];
   var FICHIERS = LEGERS.concat([FB + "app-compat.js", FB + "auth-compat.js", FB + "firestore-compat.js", CARTE + ".js", FB + "storage-compat.js", FB + "messaging-compat.js", "min/mes-chiffres.js", "min/halloween.js", "min/souvenirs.js", "min/carnet-note.js", "min/friends.js", "min/carnet-profile.js",
     "min/soirees.js", "min/propose-outing.js", "min/profile-photo.js", "min/recap.js", "min/guided-quest.js", "min/sejour.js", "min/push-notifications.js", "min/creer-evenement.js", "min/nouveau/agenda-tel.js"]);
   var ECRANS = ["__renderSouvenirsScreen", "__renderFriendsScreen", "__renderPassportScreen", "__openAddSouvenirModal", "__wzOpenSoirees", "__wzSoireeStartCreate", "openSejour", "__layoverOpen"];
@@ -20,6 +20,7 @@
     var l = document.createElement("link"), un = document.head.querySelector('link[rel="stylesheet"]'); l.rel = "stylesheet"; l.href = CARTE + ".css"; document.head.insertBefore(l, un);
     var reste = FICHIERS.length, suivant = function () { if (!--reste) fini(); };   // un fichier en échec n'empêche pas les autres
     FICHIERS.forEach(function (f) {
+      if (f === "min/app-villes.js") { if (window.__wzVillesDem || (window.__wzV || {}).tout) return suivant(); window.__wzVillesDem = 1; }   // les autres villes : déjà là, ou déjà demandées
       var s = document.createElement("script"); s.src = f; s.async = false;   // async = false : exécutés dans l'ordre
       s.onload = s.onerror = suivant;
       if (f === FB + "firestore-compat.js") s.onload = function () { if (window.__wzFirebaseLa) window.__wzFirebaseLa(); suivant(); };   // avant l'exécution du fichier suivant
