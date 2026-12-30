@@ -23,6 +23,10 @@ const muet = { get: () => new Promise(() => {}) }, liste = { from: [{ collection
   // « vide de mémoire » n'est pas un carnet vide ; un carnet vraiment vide le reste
   s = await ctx.__wzLire({ get: async () => ({ size: 0, empty: true, metadata: { fromCache: true } }) }, "users/u", liste); assert.strictEqual(s.size, 1);
   reponse = { status: 200, j: [{ readTime: "x" }] }; s = await ctx.__wzLire(muet, "users/u", liste); assert(s.empty && !s.metadata.fromCache);
+  // « de mémoire » mais pas vide (un enregistrement en attente) : un carnet d'un seul souvenir, ou une fiche sans la photo choisie, seraient faux
+  const partiel = { size: 1, empty: false, exists: true, data: () => ({ pushCity: "paris" }), metadata: { fromCache: true } };
+  reponse = { status: 200, j: [{ document: doc }, { document: doc }] }; assert.strictEqual((await ctx.__wzLire({ get: async () => partiel }, "users/u", liste)).size, 2);
+  reponse = { status: 200, j: doc }; assert.strictEqual((await ctx.__wzLire({ get: async () => partiel }, "users/u")).data().text, "Expo");
   // une seule fiche
   reponse = { status: 200, j: doc }; assert.strictEqual((await ctx.__wzLire(muet, "users/u")).data().text, "Expo"); assert.strictEqual(appels[appels.length - 1][1].method, "GET");
   reponse = { status: 404 }; assert.strictEqual((await ctx.__wzLire(muet, "users/u")).exists, false);
