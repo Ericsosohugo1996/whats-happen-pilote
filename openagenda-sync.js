@@ -485,6 +485,7 @@ if (require.main === module) (async () => {
   const now = new Date(), nowIso = now.toISOString(), endIso = new Date(now.getTime() + DAYS_AHEAD * 86400000).toISOString();
   const out = [], seen = new Set();
   let errors = 0, sample = null;
+  const complets = [];
   for (const [uid, name, keepAll] of AGENDAS) {
     let after = null, got = 0, kept = 0, hors = 0;
     for (let page = 0; page < 30; page++) {
@@ -497,7 +498,7 @@ if (require.main === module) (async () => {
       for (const ev of list) {
         got++;
         if (!sample) sample = ev;
-        const et = etat(ev.status, uid); if (et === "retirer") continue; // annulé, reporté, en ligne seulement
+        const et = etat(ev.status, (ev.originAgenda || {}).uid); if (et === "retirer") continue; // annulé, reporté, en ligne seulement
         const loc = ev.location || {};
         const lat = +loc.latitude, lng = +loc.longitude;
         if (!isFinite(lat) || !isFinite(lng) || (!lat && !lng)) { hors++; continue; }
@@ -525,7 +526,7 @@ if (require.main === module) (async () => {
           description: strip(txt(ev.description)).slice(0, 300) || ("Source : " + name),   // API OpenAgenda (agendas de salles, clubs et billetteries comme Shotgun) : texte court + lien « texte complet »
         };
         const lk = linkOf(ev); if (lk) o.link = lk;
-        if (et) o.etat = et;
+        if (et) { o.etat = et; complets.push(s.date + " " + title + " (" + ev.originAgenda.title + ", par " + name + ")"); }
         FICHE.completer(o, txt(ev.longDescription), ev.registration);
         const im = imageOf(ev); if (im) { o.photo = im; o.photoCredit = name + " (OpenAgenda)"; }
         const l = tousLesJours(o, { timings: ev.timings }, nowIso, () => []);
@@ -536,6 +537,7 @@ if (require.main === module) (async () => {
     }
     log("Agenda", name, "— reçus :", got, "— gardés :", kept, "— écartés (hors villes / sans position / pas musique-soirée) :", hors);
   }
+  log("Complets, dits par l'organisateur :", complets.length, "—", complets.join(" ; "));
   try { for (const e of await fetchBrocantes(cities, nowIso, seen, prev)) out.push(e); } catch (e) { log("Brocantes : erreur", e.message); }
   try { for (const e of await fetchLocal(cities, nowIso, seen, prev, out)) out.push(e); } catch (e) { log("Sorties locales : erreur", e.message); }
   // expos, pièces, marchés déjà commencés et qui continuent : voir openagenda-en-cours.js
