@@ -1,0 +1,13 @@
+const assert = require("assert"), fs = require("fs"), vm = require("vm"), path = require("path");
+const eg = { lat: 49.1612, lng: 5.3841, city: "verdun", date: "2027-01-14", time: "20:30" };
+const saisie = { id: "verdun-ghetto", title: "Ghetto : compagnie Dissociée", place: "Église Jeanne d'Arc, Verdun", description: "Pièce.", ...eg };
+const robot = { id: "dt-1", source: "datatourisme", title: "Spectacle Ghetto", place: "Eglise Jeanne d'Arc 6 Place georges, Verdun", link: "https://x", description: "Une longue présentation de la pièce.", ...eg };
+const visiteur = { id: "c-1", title: "Ghetto", place: "Verdun", ...eg };
+const voir = (seeds, autres) => { const ctx = { console, liste: [...seeds, ...autres] }; ctx.window = ctx; vm.createContext(ctx);
+  vm.runInContext("const SEED_EVENTS = liste.slice(0, " + seeds.length + "); function allEvents() { return liste; }", ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../dedupe.js"), "utf8"), ctx); return vm.runInContext("allEvents().map((e) => e.id).join()", ctx); };
+assert.strictEqual(voir([saisie], [robot]), "dt-1", "la même sortie, trouvée aussi par un robot : une seule fiche");
+assert.strictEqual(voir([saisie], [{ ...robot, time: "18:00" }]), "verdun-ghetto,dt-1", "autre heure : deux fiches");
+assert.strictEqual(voir([saisie], []), "verdun-ghetto", "saisie seule : elle reste");
+assert.strictEqual(voir([], [visiteur, robot]), "c-1,dt-1", "sortie proposée par un visiteur : jamais cachée");
+console.log("4 tests réussis");
