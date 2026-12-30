@@ -89,7 +89,7 @@ renderCategoryChips = function () {
 };
  
 document.addEventListener("click", (e) => {
-  if (e.target.closest(".chip-btn[data-city]") || e.target.closest("#btn-geoloc")) {
+  if (e.target.closest(".chip-btn[data-city]")) {   // pas « Me localiser » : position refusée, on montrait Paris à tout le monde ; __nearMeShow s'en charge quand la position arrive
     __hasPickedCity = true;
     // On affiche directement les résultats dès qu'une ville est choisie, sans obliger à
     // ouvrir les filtres et cliquer "Tout voir" en plus.

@@ -17,4 +17,7 @@ test("idea.js et la liste des photos attendent la première photo, ou le premier
   const d = lire("data-loader.js"); assert(/__wzApresPhoto\(f\)/.test(lire("home-v2.js"))); assert(/window\.__wzParisTete \? new Promise/.test(d)); assert(/addEventListener\("pointerdown", partir/.test(d));
   assert(/Date\.now\(\) - vu > 1500 \|\| Date\.now\(\) - depart > 8000/.test(d)); });   // jamais plus longtemps
 test("la photo de l'ancien bandeau de ville n'est plus demandée", () => assert(/#locate-bar-photo\{display:none !important\}/.test(lire("index.html"))));
+test("position refusée : on reste au choix de la ville, sans fenêtre d'alerte ; position donnée : la ville est choisie", () => {
+  assert(!/closest\("#btn-geoloc"\)/.test(lire("bonhomme-banner.js"))); const a = lire("app.js"); assert(!/alert\("Position indisponible/.test(a));
+  const i = a.indexOf("function __nearMeShow"); assert(/__hasPickedCity = true/.test(a.slice(i, i + 900))); });
 console.log(n + " tests réussis");
