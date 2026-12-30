@@ -473,6 +473,8 @@ for (const { kind, file } of SOURCES) {
     // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
     const db = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: PRIX.chercheurPrix(sourcesPrix) });
     items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
+    // 11 bis) même point « centre-ville » donné à des adresses différentes : la vraie position, lue dans l'adresse (voir positions-adresses.js)
+    console.log("positions lues dans l'adresse :", JSON.stringify(require("./positions-adresses.js").corriger(items, require("./positions-adresses.json"))));
     // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
     console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
     { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
@@ -540,10 +542,14 @@ for (const { kind, file } of SOURCES) {
     console.log("événements reclassés depuis « Festival » :", JSON.stringify(moved));
     console.log("rubriques corrigées :", JSON.stringify(require("./categories.js").corrigerCategories(items))); // matchs, marches à pied, artistes (voir categories.js)
     console.log("horaires lus dans la description :", require("./horaires-texte.js").completerHoraires(items)); // une seule plage écrite, sans doute possible (voir horaires-texte.js)
+    // réveillon « à 4 h », exposition « à 0 h 30 », « 20h00-20h00 » : heures impossibles des sources (voir heures-justes.js)
+    console.log("heures impossibles corrigées :", JSON.stringify(require("./heures-justes.js").corriger(items)));
     // une heure vient d'être lue : la fiche peut maintenant être reconnue comme doublon (« K-Pop Forever », « Le Bourgeois gentilhomme »), donc second passage de l'étape 11
     { const lu = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
       const d2 = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: require("./prix.js").chercheurPrix(["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lu)) });
       items = d2.items; console.log("doublons, après lecture des heures :", JSON.stringify(d2.n)); for (const [k, p] of d2.paires) console.log("   ", k.date, "|", k.title, "<=", p.title, "|", String(k.place).slice(0, 40), "/", String(p.place).slice(0, 40)); }
+    // une phrase coupée ou une adresse internet n'est pas un prix : étiquette courte, phrase remise dans le texte (voir prix-lisible.js)
+    console.log("étiquettes de prix rendues lisibles :", require("./prix-lisible.js").rendreLisibles(items));
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
     console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
