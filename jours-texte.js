@@ -96,4 +96,4 @@ function completer(items) {
   }
   return n;
 }
-module.exports = { lire, regulier, completer };
+module.exports = { lire, regulier, completer, long };
