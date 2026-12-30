@@ -27,6 +27,12 @@
           if (e.horaires && e.horaires.debut) e.time = e.horaires.debut;
           else if (!/^(paris-opendata|officiel-ville)$/.test(String(e.source))) e.time = "";
         }
+        // plus aucun jour d'ouverture avant la date de fin (marché du dimanche valable jusqu'au jeudi 31 décembre) : la sortie est
+        // terminée, datée de son dernier jour d'ouverture. Avant, elle restait dans « Aujourd'hui » un jour où elle est fermée.
+        else if (!n && e.date >= t && !R.isOpenOn(e, e.date)) {
+          var k = 1; while (k < 7 && !R.isOpenOn(e, R.addDays(t, -k))) k++;
+          e.date = R.addDays(t, R.isOpenOn(e, R.addDays(t, -k)) ? -k : -1);
+        }
         e.__roll = t;
       } else if (e.dateEnd && e.date && e.date < t && e.dateEnd >= t) { e.date = t; e.time = ""; e.__roll = t; } // ancien comportement (sans recurrence.js)
     }
