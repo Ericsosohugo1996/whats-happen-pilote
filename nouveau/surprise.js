@@ -152,7 +152,7 @@
   // le prix connu, comme sur la fiche ; sinon la phrase choisie par Eric. Un marché n'a pas de billet d'entrée : rien
   function prix(ev) {
     var f = window.wzPrixFiche ? window.wzPrixFiche(ev) : null, t = String((f ? f.texte : ev.price) || "").replace(/\s+/g, " ").trim();
-    if (!t || /^(voir sur place|billetterie\b.*|prix à vérifier.*|[\d.,]+)$/i.test(t)) return ev.category === "Marché" ? "" : ev.duSoir ? "Prix à voir sur place" : "Prix à vérifier avec l’organisateur";
+    if (!t || /^(voir sur place|non précisé|billetterie\b.*|prix à vérifier.*|[\d.,]+)$/i.test(t)) return ev.category === "Marché" ? "" : ev.duSoir ? "Prix à voir sur place" : "Prix à vérifier avec l’organisateur";
     if (t.length > 48 || /^prix : voir/i.test(t)) return "Prix : voir la fiche";
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
