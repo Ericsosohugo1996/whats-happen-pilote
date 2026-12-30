@@ -8233,12 +8233,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/soustons/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/fuveau/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -8372,6 +8366,12 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/balaruc-les-bains/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/soustons/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
