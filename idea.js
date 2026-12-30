@@ -199,7 +199,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // « ouvert » (expo, marché dont on connaît la fermeture), « bientot » (l'heure de début est devant nous), « commence » (l'heure de début est passée), « inconnu ».
   function etat(ev) {
     var m = mins(ev.time), n = nowMin(), f = ev.horaires ? mins(ev.horaires.fin) : null;
-    if (ev.date !== today() || !m) return "inconnu";
+    if (ev.date !== today() || !m || horsHabitude(ev, n)) return "inconnu";
     if (!ouverte(ev)) return m > n ? "bientot" : "commence";
     if (f == null || f === m || ev.jours && ev.jours.length && ev.jours.indexOf(new Date(ev.date + "T12:00:00").getDay()) === -1 || ev.periodes && !ev.periodes.some(function (p) { return ev.date >= p[0] && ev.date <= p[1]; })) return "inconnu";
     if (f < m) f += 1440;   // ferme après minuit
@@ -1289,14 +1289,31 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // une expo ou un marché ouvert aujourd'hui compte aussi pour demain ou ce week-end, si la fiche donne ses jours d'ouverture et une date de fin
   function prochaine(ev, w) {
     var fin = ev.dateFin || ev.dateEnd; if (ev.date !== today() || !fin || !ev.jours || !ev.jours.length || (w !== "tomorrow" && w !== "weekend") || !ouverte(ev)) return ev;
-    var d = (w === "tomorrow" ? [plus(1)] : weekendDates()).filter(function (j) { return j > ev.date && j <= fin && ev.jours.indexOf(new Date(j + "T12:00:00").getDay()) !== -1 && (!ev.periodes || ev.periodes.some(function (p) { return j >= p[0] && j <= p[1]; })); })[0];
+    var d = (w === "tomorrow" ? [plus(1)] : weekendDates()).filter(function (j) { return j > ev.date && j <= fin && ev.jours.indexOf(new Date(j + "T12:00:00").getDay()) !== -1 && (!ev.periodes || ev.periodes.some(function (p) { return j >= p[0] && j <= p[1]; })) && !horsHabitude(Object.assign({}, ev, { date: j }), 0); })[0];
     return d ? Object.assign({}, ev, { date: d }) : ev;
   }
-  var A_VERIFIER_RE = /jour (exact )?à (vérifier|confirmer)/i;   // marché dont le jour n'est pas sûr
+  var A_VERIFIER_RE = /jour (exact |férié : )?à (vérifier|confirmer)/i;   // marché dont le jour n'est pas sûr
   // Le soir, quand il y a moins de trois sorties faisables tout de suite : un bar de caractère à moins de 2 km, dont les heures sont écrites dans OpenStreetMap
   // (data/bars-plus/<ville>.json, déjà utilisé par surprise-me.js). Un seul par jour, toujours après les vraies sorties.
   var barsVille = {}, barsSoir = {}, JOUR_OSM = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
   var BAR_CHAINE_RE = /v and b|levrette|o'?sullivan|au bureau|caf[ée] leffe|delirium|hippopotamus|columbus|ninkasi|frog and rosbif|pmu|tabac|laser|bowling|h[ôo]tel|cin[ée]ma|casino|golf|camping|restaurant|pizz|kebab/i;
+  // Une expo donne ses heures habituelles : un jour férié, elle n'est « ouverte » que si la fiche le dit (une visite guidée répétée toute la saison non plus). Les 24 et 31 décembre, beaucoup de lieux ferment plus tôt : plus rien à partir de 15 h.
+  var FERIE_OUVERT_RE = /(y compris|m[êe]me|ouverte?s?)[^.!?]{0,40}(jours? f[ée]ri[ée]s?|1er janvier)|jours? f[ée]ri[ée]s? (compris|inclus)/i, FERIE_FERME_RE = /(ferm[ée]|sauf|hors|except[ée])[^.!?]{0,60}(f[ée]ri[ée]|1er janvier)/i;
+  function horsHabitude(ev, n) {
+    if (ev.category !== "Expo" || !ouverte(ev) && !((ev.dateFin || ev.dateEnd) > ev.date) || !ev.date || !jourSpecial(ev.date) || /-12-26$/.test(ev.date)) return false;
+    if (/-12-(24|31)$/.test(ev.date)) return n >= 900;
+    var d = String(ev.description || ""); return !FERIE_OUVERT_RE.test(d) || FERIE_FERME_RE.test(d);
+  }
+  // un lieu réduit au nom d'une grande ville (« Nîmes », « Angers, Angers ») : personne ne saurait où aller
+  var GRANDES = null;
+  function sansAdresse(ev) {
+    if (ev.duSoir) return false;
+    if (!GRANDES) { GRANDES = {}; Object.keys(CITIES).forEach(function (k) { GRANDES[normT(CITIES[k].name)] = 1; }); }
+    var p = String(ev.place || "").split(",").map(function (x) { return normT(x.replace(/\b\d{5}\b/, "")); }).filter(function (x) { return x && x !== "france"; });
+    return !p.length || p.every(function (x) { return x === p[0]; }) && !!GRANDES[p[0]];
+  }
+  // un soir de réveillon, un dîner qui commence dans l'heure est réservé depuis longtemps : pas « Maintenant »
+  function repasDeFete(ev) { return /-12-(24|31)$/.test(ev.date) && /\b(menus?|repas|diners?|gala|buffet|restaurant)\b/.test(normT(ev.title)); }
   // jours fériés, veilles de fête et 26 décembre : les heures habituelles ne valent plus, on ne propose rien
   function jourSpecial(iso) {
     if (/-(01-01|05-01|05-08|07-14|08-15|11-01|11-11|12-24|12-25|12-26|12-31)$/.test(iso)) return true;
@@ -1411,6 +1428,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         var ev = x.ev, t = String(ev.title || ""), k = normT(t), m = mins(ev.time), open = ouverte(ev), vraie = vraiePhoto(ev), endroit = !vraie && photoDuLieu(ev);
         if (ev.isPlace || !ev.date || m == null || got[k] || skip.indexOf(ev.id) !== -1 || ev.category === "Resto") return;
         if (SLOW_RE.test(t) || PRATIQUE_RE.test(t) || A_VERIFIER_RE.test(t) || ev.distance > (now ? 10 : 25)) return;
+        if (horsHabitude(ev, nowMin()) || sansAdresse(ev) || now && repasDeFete(ev)) return;
         if (!now && ev.date === today() && (open || m < n + 60)) return;   // bientôt ou déjà ouvert : c'est « Maintenant »
         // ce qui dure des semaines (expo, marché…) passe après ce qui n'a lieu que maintenant
         var end = ev.dateFin || ev.dateEnd, long = !end || end <= ev.date ? 0 : (new Date(end) - new Date(ev.date)) / 864e5;
@@ -1481,7 +1499,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var s0 = S, j = demain ? plus(1) : today(), l;
     S = { when: "prog", jour: j, want: ["any"], zone: "city", planSkip: [] };
     try {
-      l = rank(pool().map(function (ev) { return demain ? prochaine(ev, "tomorrow") : ev; })).filter(function (x) { var t = String(x.ev.title || ""); return !SLOW_RE.test(t) && !PRATIQUE_RE.test(t) && !A_VERIFIER_RE.test(t) && x.ev.distance <= 12; });
+      l = rank(pool().map(function (ev) { return demain ? prochaine(ev, "tomorrow") : ev; })).filter(function (x) { var t = String(x.ev.title || ""); return !SLOW_RE.test(t) && !PRATIQUE_RE.test(t) && !A_VERIFIER_RE.test(t) && !horsHabitude(x.ev, nowMin()) && !sansAdresse(x.ev) && x.ev.distance <= 12; });
       l = l.filter(function (x) { return (x.k = creneau(x.ev, j)); });   // les marchés sans date sont aussi dans la liste : pas ici
       return enchaine(l, demain ? null : nowMin(), duree).map(function (st) {
         // une vraie pause à l'heure d'un repas : une adresse choisie à la main, sur le chemin (horaires à vérifier)
