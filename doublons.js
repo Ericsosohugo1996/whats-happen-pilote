@@ -24,7 +24,8 @@ const HEURE = (e) => { const h = String(e.time || "").slice(0, 5); return h === 
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 
 function sansDates(titre) {
-  return String(titre || "").replace(/\b\d{1,2}[./]\d{1,2}([./]\d{2,4})?\b(?!\s*ans)/g, " ").replace(/\b\d{1,2}(er)?\s+(janv|f[ée]vr?|mars|avril|mai|juin|juil|ao[uû]t|sept|oct|nov|d[ée]c)[a-zé]*\.?(\s+\d{4})?/gi, " ").replace(/\b\d{1,2}\s?h\s?(\d{2})?\b/gi, " ");
+  // « Le Bourgeois Gentilhomme de Molière » / « Le Bourgeois Gentilhomme (Avec Jean-Paul Rouve) » : l'auteur, en fin de titre, ne distingue pas deux sorties
+  return String(titre || "").replace(/\s+(de|d')\s*(moli[eè]re|shakespeare|feydeau|marivaux|victor hugo)\s*$/i, "").replace(/\b\d{1,2}[./]\d{1,2}([./]\d{2,4})?\b(?!\s*ans)/g, " ").replace(/\b\d{1,2}(er)?\s+(janv|f[ée]vr?|mars|avril|mai|juin|juil|ao[uû]t|sept|oct|nov|d[ée]c)[a-zé]*\.?(\s+\d{4})?/gi, " ").replace(/\b\d{1,2}\s?h\s?(\d{2})?\b/gi, " ");
 }
 const nomLieu = (e) => mots(String(e.place || "").split(",")[0]).split(" ").filter((w) => w.length > 2 && !VIDES.has(w) && !/^\d+$/.test(w));
 function fiche(e, i) {
