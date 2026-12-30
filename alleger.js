@@ -39,7 +39,7 @@ function sansTraductions(code, html) {
 }
 
 // Ce que app.js sait de chaque ville (sorties saisies à la main, marchés, monuments, présentation) : 45 Ko compressés, dont un visiteur de Paris n'attend qu'un ou deux.
-// Rien ne change dans app.js. min/villes/<ville>.js : la ville demandée, avant app.js (index.html) ; min/app-villes.js : toutes les autres, juste après l'accueil (plus-tard.js).
+// Rien ne change dans app.js. min/villes/<ville>.js : la ville demandée, avant app.js (index.html) ; min/app-villes.js : toutes les autres, une fois l'accueil affiché, ou au premier toucher (secours).
 // Lien vers une sortie, position, commune : app-villes.js passe avant app.js, tout est là dès le départ comme avant.
 // Pour annuler : dans fabriquer(), remplacer « parVille(code) » par « { code, fichiers: {} } », et retirer la balise « wz-ville » de index.html.
 const VILLES = "app-villes.js", LISTES = { SEED_EVENTS: "s", CITY_INFO: "i", LANDMARK_INFO: "l", CITY_MARKETS: "m", LANDMARK_SCENES: "d" };
@@ -77,13 +77,14 @@ function apres(T) {   // min/app-villes.js
   const vi = Object.keys(T.i).filter(pas), vm = Object.keys(T.m).filter(pas);
   vi.forEach((k) => { CITY_INFO[k] = T.i[k]; }); vm.forEach((k) => { CITY_MARKETS[k] = T.m[k]; });
   PLACE_EVENTS.push(...buildPlaceEvents(vi)); MARKET_EVENTS.push(...buildMarketEvents(vm));
-  // l'écran n'est refait que s'il montre autre chose que la ville déjà complète
-  try { if (__hasPickedCity && (state.userPos || state.city !== ici || (window.__wzNeighbors && window.__wzNeighbors(state.city) || []).length)) renderDiscover(); } catch (e) {}
+  // l'écran n'est refait que s'il montre autre chose que la ville déjà complète : position, autre ville, ou voisine qui vient de recevoir quelque chose
+  try { const v = window.__wzNeighbors ? window.__wzNeighbors(state.city) || [] : []; if (__hasPickedCity && (state.userPos || state.city !== ici || neuves.some((e) => v.includes(e.city)) || vi.concat(vm).some((k) => v.includes(k)))) renderDiscover(); } catch (e) {}
 }
-function secours() {   // fin de min/app.js : pas de ville connue au départ, ou fichier jamais demandé (ancienne page gardée par le téléphone)
+function secours() {   // fin de min/app.js : demande les autres villes au premier toucher, ou 3 s après l'arrivée de la page ; tout de suite si aucune ville n'est connue
   const demander = () => { if (__wzD.tout || window.__wzVillesDem) return; window.__wzVillesDem = 1; const s = document.createElement("script"); s.src = "min/app-villes.js"; document.body.appendChild(s); };
   if (__wzD.tout) return;
-  if (!__wzD.v) window.addEventListener("load", demander);
+  ["pointerdown", "keydown"].forEach((n) => window.addEventListener(n, demander, { once: true, capture: true, passive: true }));
+  window.addEventListener("load", () => setTimeout(demander, __wzD.v ? 3000 : 0));
   setTimeout(demander, 12000);
 }
 /* eslint-enable no-undef */
