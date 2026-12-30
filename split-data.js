@@ -370,6 +370,8 @@ for (const { kind, file } of SOURCES) {
   if (kind === "events" && fs.existsSync("openagenda-events.json")) {
     try {
       const extra3 = JSON.parse(fs.readFileSync("openagenda-events.json", "utf8"));
+      // position arrondie à l'unité (43, 7) : la vraie commune est lue dans l'adresse (voir positions.js)
+      try { console.log("positions arrondies :", JSON.stringify(require("./positions.js").corriger(extra3, JSON.parse(fs.readFileSync("communes.json", "utf8")), CENTERS, km))); } catch (e) { console.log("positions arrondies, ignoré :", e.message); }
       const fold3 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const added3 = ajouterSource(items, extra3, (e) => e.city + "|" + fold3(e.title) + "|" + e.date);
       console.log("événements OpenAgenda ajoutés :", added3);
@@ -538,6 +540,10 @@ for (const { kind, file } of SOURCES) {
     console.log("événements reclassés depuis « Festival » :", JSON.stringify(moved));
     console.log("rubriques corrigées :", JSON.stringify(require("./categories.js").corrigerCategories(items))); // matchs, marches à pied, artistes (voir categories.js)
     console.log("horaires lus dans la description :", require("./horaires-texte.js").completerHoraires(items)); // une seule plage écrite, sans doute possible (voir horaires-texte.js)
+    // une heure vient d'être lue : la fiche peut maintenant être reconnue comme doublon (« K-Pop Forever », « Le Bourgeois gentilhomme »), donc second passage de l'étape 11
+    { const lu = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+      const d2 = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: require("./prix.js").chercheurPrix(["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lu)) });
+      items = d2.items; console.log("doublons, après lecture des heures :", JSON.stringify(d2.n)); for (const [k, p] of d2.paires) console.log("   ", k.date, "|", k.title, "<=", p.title, "|", String(k.place).slice(0, 40), "/", String(p.place).slice(0, 40)); }
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
     console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
