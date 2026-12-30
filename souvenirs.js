@@ -218,8 +218,9 @@
     const col = souvenirsCollection();
     if (!col) return null;
     try {
-      // réseau trop faible : après 15 s, « Réessayer » plutôt que des cases grises sans fin
-      const snap = await Promise.race([col.orderBy("createdAt", "desc").get(), new Promise(function (_, non) { setTimeout(function () { non(new Error("souvenirs : pas de réponse après 15 s")); }, 15000); })]);
+      // liaison muette : __wzLire (firebase-apres.js) redemande par un second chemin après 3 s. Réseau trop faible : après 15 s, « Réessayer » plutôt que des cases grises sans fin
+      const q = col.orderBy("createdAt", "desc");
+      const snap = await Promise.race([window.__wzLire ? window.__wzLire(q, "users/" + auth.currentUser.uid, { from: [{ collectionId: "souvenirs" }], orderBy: [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING" }] }) : q.get(), new Promise(function (_, non) { setTimeout(function () { non(new Error("souvenirs : pas de réponse après 15 s")); }, 15000); })]);
       try { console.info("[carnet] uid=" + auth.currentUser.uid + " anonyme=" + auth.currentUser.isAnonymous + " souvenirs=" + snap.size); } catch (e) {}
       // sans réseau, Firebase rend une liste vide « de mémoire » au lieu d'une erreur : ce n'est pas un carnet vide
       if (snap.empty && snap.metadata && snap.metadata.fromCache) return null;
@@ -888,7 +889,7 @@
     const u = auth.currentUser;
     if (!u) return null;
     if (couverture.uid !== u.uid) {
-      const d = await db.collection("users").doc(u.uid).get();
+      const f = db.collection("users").doc(u.uid), d = await (window.__wzLire ? window.__wzLire(f, "users/" + u.uid) : f.get());
       couverture = { uid: u.uid, v: (d.exists && d.data().carnetPhoto) || null };
     }
     return couverture.v;
