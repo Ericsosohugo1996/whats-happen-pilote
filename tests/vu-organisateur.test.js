@@ -8,6 +8,11 @@ test("la date fausse est corrigée, et plus touchée si la source l'a changée",
   const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
   assert.equal(dates(l, T), 1); assert.deepEqual(l.map((e) => e.date), ["2028-01-09", "2027-02-01", "2027-01-09"]);
 });
+test("bal de minuit : rangé au soir du 31, et le texte dit l'heure", () => {
+  const l = [{ id: "r", date: "2027-01-01", description: "Bal gratuit" }];
+  dates(l, [{ id: "r", date: "2027-01-01", nouvelleDate: "2026-12-31", note: "De minuit à 5 h." }]);
+  assert.equal(l[0].date, "2026-12-31"); assert.equal(l[0].description, "De minuit à 5 h.\n\nBal gratuit");
+});
 test("complet : table ou texte qui commence par COMPLET, jamais autrement", () => {
   const l = [{ id: "z", date: "2026-12-31", title: "Zack" }, { id: "1", date: "d", title: "La Fuvelaine", description: "COMPLET! Après les fêtes" }, { id: "2", date: "d", title: "Stage", description: "Complet et varié" },
     { id: "3", date: "d", title: "Contes", description: "COMPLET 11h, places à 14h" }, { id: "4", date: "d", title: "Bal - COMPLET", description: "COMPLET" }, { id: "5", date: "d", dateFin: "e", title: "Visites", description: "COMPLET" }];

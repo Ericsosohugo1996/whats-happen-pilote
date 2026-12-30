@@ -69,7 +69,10 @@
     if (inc && recurrenceLabel(ev)) { b.textContent = inc + (h ? ". Horaire annoncé : " + h.t : ""); return; }   // pas de « prochaine ouverture : aujourd'hui » sans preuve
     if (ev.isPlace || !ev.date || recurrenceLabel(ev)) return;
     var mot = ev.date === D(0) ? (h && h.m >= 1020 ? "Ce soir" : "Aujourd’hui") : ev.date === D(1) ? (h && h.m >= 1020 ? "Demain soir" : "Demain") : "";
-    var j = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    // l'année est écrite quand la sortie est loin, comme sur les cartes (« dimanche 9 janvier 2028 »)
+    var jd = new Date(ev.date + "T12:00:00"), jo = { weekday: "long", day: "numeric", month: "long" };
+    if (Math.abs(jd - Date.now()) > 150 * 86400000) jo.year = "numeric";
+    var j = jd.toLocaleDateString("fr-FR", jo);
     a.textContent = mot ? mot + " · " + j : j.charAt(0).toUpperCase() + j.slice(1);
     if (!h) { b.textContent = window.wzHeureInconnue && window.wzHeureInconnue(ev) ? window.WZ_HEURE_INCONNUE : ""; return; }
     var dans = "";
