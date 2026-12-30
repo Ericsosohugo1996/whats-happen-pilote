@@ -38,6 +38,7 @@ const liste = (s) => JSON.stringify({ fichiers: { "index.html": E.empreinte(s["/
     s["/empreinte.json"] = JSON.stringify({ fichiers: Object.fromEntries([["index.html", E.empreinte("page")]].concat(l.map((f) => [f, E.empreinte(s["/" + f])]))) });
     const t2 = telephone(s); for (const f of l) await t2.demander("/" + f); await new Promise((r) => setTimeout(r, 50)); t2.lus.length = 0;
     for (const f of l) assert.strictEqual(await t2.demander("/" + f), "contenu de " + f);
+    const robot = fs.readFileSync(path.join(RACINE, ".github/workflows/empreinte.yml"), "utf8"); for (const d of new Set(l.filter((f) => f.includes("/")).map((f) => f.split("/")[0]))) assert(new RegExp("^ +" + d + "$", "m").test(robot), "dossier que le robot ne reçoit pas : " + d);
     assert.deepStrictEqual(t2.lus, []); assert(l.includes("polices/inter.woff2") && l.filter((f) => /^min\//.test(f)).length > 40);
   });
   await t("la liste couvre le code de l'accueil, chargé tout de suite ou après", () => { const l = E.liste(RACINE); for (const f of ["index.html", "min/app.js", "min/home-v2.js", "min/idea.js", "city-picker.js", "min/lot-6.js", "nouveau/bonhomme/body.webp"]) assert.ok(l.includes(f), f); assert.ok(!l.includes("split-data.js") && !l.includes("service-worker.js")); });
