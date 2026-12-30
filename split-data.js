@@ -473,6 +473,8 @@ for (const { kind, file } of SOURCES) {
     // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
     const db = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: PRIX.chercheurPrix(sourcesPrix) });
     items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
+    // 11 bis) même point « centre-ville » donné à des adresses différentes : la vraie position, lue dans l'adresse (voir positions-adresses.js)
+    console.log("positions lues dans l'adresse :", JSON.stringify(require("./positions-adresses.js").corriger(items, require("./positions-adresses.json"))));
     // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
     console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
     { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
