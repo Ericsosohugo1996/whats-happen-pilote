@@ -15,12 +15,12 @@ const NOTE = "Jours d'ouverture à vérifier auprès du lieu";
 const NOMS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 const FERMES = new Set(["1", "2", "0,1", "1,2", "0,1,2"]), PEUT_ETRE = new Set(["0", "0,6"]);
 const net = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[’`]/g, "'").toLowerCase();
-const PUBLIC = /\b(musees?|mediatheques?|bibliotheques?|archives|mairie|hotel de ville|office de tourisme|centre culturel|maison pour tous|foyer|conservatoire|maison cantonale|maison du terroir|scene nationale?)\b/;
+const PUBLIC = /\b(musees?|mediatheques?|bibliotheques?|archives|mairie|hotel de ville|office de tourisme|centre culturel|maison pour tous|foyer|conservatoire|maison cantonale|maison du terroir|scene nationale?|hotel du departement|maison de quartier|maison des services publics)\b/;
 // une activité qui a vraiment lieu ce jour-là chaque semaine
 const ACTIVITE = /\b(marches?|foires?|bourses?|brocantes?|salon|fetes?|chasse|projections?|concerts?|ateliers?|cours|stages?|concours|don du sang|belote|loto|lecteurs?|conte|sophrologie|yoga|running|randonnees?|balades?|initiation|presentation|rencontres?|conferences?|soirees?|jeux|patins?|horse|championnats?)\b/;
 const VISITE = /\bvisites?\b/;
 const EXPO = /\b(expositions?|expos?|retrospective|photographies|peintures?|sculptures?|commissariat)\b/;
-const MUSEE = /\b(musees?|museums?|palais|philharmonie|monnaie de paris|cinemat\w*|ecole des arts|chateau de fontainebleau|chateau de versailles)\b/;
+const MUSEE = /\b(musees?|museums?|palais|philharmonie|monnaie de paris|cinemat\w*|ecole des arts|chateau de fontainebleau|chateau de versailles|mucem|luma arles|centre d'arts?|chateau de l'emperi|77 rue de varenne)\b/;
 const jourDe = (t) => (Date.parse(String(t).slice(0, 10) + "T00:00:00Z") / 864e5);
 
 // "ferme" (les jours donnés sont des jours de fermeture), "inconnu" (on ne sait pas), ou "" (rien à changer)
@@ -35,6 +35,9 @@ function cas(e) {
   const expo = e.category === "Expo" || musee || EXPO.test(titre + " " + texte);
   // « Exposition des artistes des ateliers » : une exposition, pas un atelier
   if (ACTIVITE.test(titre.replace(/expositions?|expos?/g, " ")) && !(FERMES.has(k) && /^exposition\b/.test(titre))) return "";
+  // ouvert sept heures de suite pendant des semaines, un seul jour : c'est le jour de fermeture (Mucem et LUMA « mardi, 10 h à 18 h », Hôtel du Département « samedi et dimanche, 8 h à 17 h 30 »), 30/12/2026
+  const hj = e.horaires || {}, journee = hj.fin && parseInt(hj.fin, 10) - parseInt(hj.debut, 10) >= 7;
+  if (journee && duree >= 14 && !VISITE.test(titre) && !e.jours.some((d) => new RegExp("\\b" + NOMS[d] + "s?\\b").test(titre + " " + texte))) return FERMES.has(k) || PUBLIC.test(net(e.place)) ? "ferme" : "inconnu";
   // avec une heure, « lundi à 14 h » peut être une vraie séance : seulement une exposition, ou un musée ouvert quatre heures de suite ou plus
   if (e.time || e.horaires) {
     const h = e.horaires || {}, large = h.fin && parseInt(h.fin, 10) - parseInt(h.debut, 10) >= 4;

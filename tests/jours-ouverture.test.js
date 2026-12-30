@@ -21,6 +21,14 @@ test("dimanche et lundi, samedi et dimanche : selon le lieu ; dans le doute aucu
   assert.strictEqual(cas(ev({ jours: [0, 6], place: "Archives départementales, Digne" })), "ferme");
   const e = ev({ jours: [0, 6], place: "Galerie du Sophora, Charroux" }); corriger([e]); assert.ok(!e.jours); noter([e]); assert.strictEqual(e.description, NOTE + ".");
 });
+test("ouvert toute la journée, un seul jour : c'est le jour de fermeture (Mucem, LUMA, Hôtel du Département)", () => {
+  const large = { category: "Divers", title: "Manger les images", time: "10:00", horaires: { debut: "10:00", fin: "18:00" }, jours: [2], place: "7 Promenade Robert Laffont Mucem, Marseille" };
+  assert.strictEqual(cas(ev(large)), "ferme");
+  assert.strictEqual(cas(ev({ ...large, jours: [0, 6], place: "Hôtel du Département, Le Puy" })), "ferme");
+  assert.strictEqual(cas(ev({ ...large, jours: [0, 6], place: "Galerie, Soyaux" })), "inconnu");
+  assert.strictEqual(cas(ev({ ...large, title: "Fête de la mer", description: "les trois derniers mardis de janvier" })), "");
+  assert.strictEqual(cas(ev({ ...large, title: "Visite guidée" })), "");
+});
 test("ce qui ne change pas", () => {
   for (const o of [{ time: "14:00", title: "Visite guidée du musée" }, { time: "14:00", jours: [0, 6], place: "Mairie" }, { category: "Musique", title: "Les Professeurs en scène", time: "19:00", place: "Conservatoire" }, { category: "Festival", title: "L'heure du thé", time: "15:00", horaires: { debut: "15:00", fin: "16:30" } }, { source: "openagenda" }, { category: "Marché" }, { jours: [3, 6] }, { jours: [0, 6], dateDebut: "2027-02-06", dateFin: "2027-02-07" },
     { title: "Marché du lundi", place: "Combronde" }, { category: "Festival", title: "Don du sang", place: "rue du Stade" }, { category: "Festival", title: "Atelier taoïste", jours: [2], place: "Plage" },
