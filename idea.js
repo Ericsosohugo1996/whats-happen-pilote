@@ -1292,7 +1292,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var d = (w === "tomorrow" ? [plus(1)] : weekendDates()).filter(function (j) { return j > ev.date && j <= fin && ev.jours.indexOf(new Date(j + "T12:00:00").getDay()) !== -1 && (!ev.periodes || ev.periodes.some(function (p) { return j >= p[0] && j <= p[1]; })) && !horsHabitude(Object.assign({}, ev, { date: j }), 0); })[0];
     return d ? Object.assign({}, ev, { date: d }) : ev;
   }
-  var A_VERIFIER_RE = /jour (exact |férié : )?à (vérifier|confirmer)/i;   // marché dont le jour n'est pas sûr
+  var A_VERIFIER_RE = /jour (exact |férié : )?à (vérifier|confirmer)/i;   // jour pas sûr, ou jour férié (jours-marche.js) : jamais une surprise. Dans la liste « Horaires à vérifier », un jour férié reste montré.
   // Le soir, quand il y a moins de trois sorties faisables tout de suite : un bar de caractère à moins de 2 km, dont les heures sont écrites dans OpenStreetMap
   // (data/bars-plus/<ville>.json, déjà utilisé par surprise-me.js). Un seul par jour, toujours après les vraies sorties.
   var barsVille = {}, barsSoir = {}, JOUR_OSM = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -1554,7 +1554,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       var sansHeure = heureAVerifier(), ref = referencePoint(), lieux = [], cours = [], slot = dinnerSlot(), vus = {};
       function km(e) { return haversineKm(ref.lat, ref.lng, e.lat, e.lng); }
       allEvents().forEach(function (e) {
-        if (!e.lat || !surpriseOk(e) || A_VERIFIER_RE.test(e.title)) return; var d = km(e), fin = e.dateFin || e.dateEnd;
+        if (!e.lat || !surpriseOk(e) || A_VERIFIER_RE.test(String(e.title || "").replace("jour férié : à vérifier", ""))) return; var d = km(e), fin = e.dateFin || e.dateEnd;
         if (!e.isPlace && e.date === today() && fin > e.date && ouverte(e) && !SLOW_RE.test(String(e.title || "")) && d <= 25) cours.push({ ev: e, km: d, fin: fin, photo: vraiePhoto(e) ? e.photo : "" });
         // « Théâtre X : tel spectacle » est une ancienne affiche, pas un lieu
         if (e.isPlace && e.category === "À voir" && d <= 10 && !/ : /.test(e.title)) lieux.push({ ev: e, km: d, photo: vraiePhoto(e) && !e.photoCommune ? e.photo : "" });
