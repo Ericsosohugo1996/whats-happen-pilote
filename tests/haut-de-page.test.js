@@ -11,7 +11,7 @@ for (const g of ["touchstart", "pointerdown", "wheel", "keydown"]) {
   ecoute[g](); toTop(); assert.strictEqual(monte, 1, g + " : la page ne bouge plus toute seule");
 }
 // « Retour » à l'accueil (goHome, home-v2.js) : en haut si l'écran a été touché avant la demande, pas s'il l'a été pendant l'attente des sorties
-const v2 = fs.readFileSync(path.join(__dirname, "..", "home-v2.js"), "utf8"), ligne = /if \(!\(window\.__wzGeste > window\.__wzDemande\)\) window\.scrollTo\(0, 0\);/.exec(v2); assert(ligne);
-const va = (geste, demande) => { let n = 0; vm.runInNewContext(ligne[0], { window: { __wzGeste: geste, __wzDemande: demande, scrollTo: () => { n++; } } }); return n; };
+const v2 = fs.readFileSync(path.join(__dirname, "..", "home-v2.js"), "utf8"), ligne = /if \(!\(window\.__wzDernierGeste > window\.__wzDemande\)\) window\.scrollTo\(0, 0\);/.exec(v2); assert(ligne);
+const va = (geste, demande) => { let n = 0; vm.runInNewContext(ligne[0], { window: { __wzDernierGeste: geste, __wzDemande: demande, scrollTo: () => { n++; } } }); return n; };
 assert.strictEqual(va(100, 200), 1); assert.strictEqual(va(undefined, 200), 1); assert.strictEqual(va(300, 200), 0); assert.strictEqual(va(300, undefined), 1);
 console.log("haut-de-page : OK");

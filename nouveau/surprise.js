@@ -12,7 +12,7 @@
   var calme = false; try { calme = matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) {}
   var host = null, R = null, G = null, run = 0, focusBack = null, pose = null, avant = null, refus = false;   // pose : position prise pour cet écran seulement ; refus : ne pas redemander aujourd'hui dans cette page. G : la partie en cours
   function api() { return window.__wzSurpriseApi; }
-  function mesure(g) { if (window.__wzGeste) window.__wzGeste(g); else (window.__wzGestes = window.__wzGestes || []).push(g); }   // un simple total, sans la sortie ni la personne (retours.js)
+  function mesure(g) { try { if (typeof window.__wzGeste === "function") window.__wzGeste(g); else (window.__wzGestes = window.__wzGestes || []).push(g); } catch (e) {} }   // un simple total, sans la sortie ni la personne (retours.js)
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(q) { return R.querySelector(q); }
   function D(n) { return window.__wzIsoDay(n); }
