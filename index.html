@@ -93,7 +93,8 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   function go(){ if(done) return; done=true; d.classList.remove("wz-boot"); plusTard(0); }
   /* les polices des autres écrans passent après les sorties de la ville (8 s au plus) */
   function plusTard(n){ if(window.__wzSortiesLa||n>=16) return polices(); setTimeout(function(){ plusTard(n+1); },500); }
-  function polices(){ var l=document.createElement("link"); l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"; document.head.appendChild(l); }
+  /* media « print » puis « all », et avant les autres feuilles : sinon Safari ne dessine aucun élément nouveau (les cartes de l'accueil) tant que la feuille n'est pas arrivée */
+  function polices(){ var l=document.createElement("link"); l.rel="stylesheet"; l.media="print"; l.onload=function(){ l.media="all"; }; l.href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"; document.head.insertBefore(l,document.head.querySelector('link[rel="stylesheet"]')); }
   /* Le délai de secours (5,5 s) se compte maintenant À PARTIR de la disparition du bonhomme de départ : sur une connexion lente, il durait plus longtemps que le voile, et on voyait l'accueil se réorganiser juste après. Plafond absolu : 12 s. */
   var seen=false, goneAt=0;
   (function loop(){ if(done) return; try{
