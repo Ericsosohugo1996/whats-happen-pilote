@@ -29,10 +29,12 @@ function complets(items, table, coche) {   // coche : « Complet » coché sur O
 }
 // 3) details() : prix, heure ou précision lus sur la page officielle (« inscriptions closes », « deux séances »)
 function details(items, table) {
-  const t = new Map(table.filter((x) => !x.nouvelleDate && (x.prix || x.heure || x.note || x.periodes || x.nouveauTitre)).map((x) => [x.id, x])); let n = 0;
+  const t = new Map(table.filter((x) => !x.nouvelleDate && (x.prix || x.heure || x.note || x.periodes || x.nouveauTitre || x.lieu || x.lienPerime)).map((x) => [x.id, x])); let n = 0;
   for (const e of items) {
     const x = ligne(t, e); if (!x || !vaut(x, e)) continue;
     if (x.nouveauTitre) e.title = x.nouveauTitre;   // la source a recopié le titre d'un autre spectacle
+    if (x.lieu) { e.place = x.lieu; e.lat = x.lat; e.lng = x.lng; }   // la source donne un autre stade, une autre salle
+    if (x.lienPerime) delete e.link;   // le lien ouvre la billetterie d'une date passée ou d'un autre spectacle
     if (x.prix) e.price = x.prix;
     if (x.periodes) { e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; if (jourDe(e) < e.dateDebut) e.date = e.dateDebut; }   // dates exactes d'une série
     if (x.heure) { e.time = x.heure; if (e.horaires || x.fin) e.horaires = x.fin ? { debut: x.heure, fin: x.fin } : { debut: x.heure }; }

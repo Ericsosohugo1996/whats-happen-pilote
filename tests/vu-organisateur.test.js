@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { dates, complets, details, doublons } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
 const { fiabiliser } = require("../fiabilite.js");
 test("chaque ligne de la table a sa page officielle et le jour où on l'a lue", () => {
-  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe || x.nouveauTitre); }
+  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe || x.nouveauTitre || x.lieu || x.lienPerime); }
 });
 test("la date fausse est corrigée, et plus touchée si la source l'a changée", () => {
   const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
@@ -60,3 +60,9 @@ test("titre recopié d'un autre spectacle : corrigé ce jour-là seulement", () 
   assert.strictEqual(details(l, [{ id: "a", date: "2027-01-22", nouveauTitre: "Peau de cigale" }]), 1);
   assert.deepStrictEqual(l.map((e) => e.title), ["Peau de cigale", "Les bouffons"]);
 });
+test("lieu corrigé et lien périmé retiré : seulement à la date de la ligne", () => {
+  const l = [{ id: "a", date: "2027-01-10", place: "Bègles", lat: 1, lng: 1, link: "x" }, { id: "a", date: "2027-01-11", place: "Bègles", link: "x" }];
+  assert.strictEqual(details(l, [{ id: "a", date: "2027-01-10", lieu: "Bordeaux", lat: 2, lng: 3, lienPerime: true }]), 1);
+  assert.deepStrictEqual(l, [{ id: "a", date: "2027-01-10", place: "Bordeaux", lat: 2, lng: 3 }, { id: "a", date: "2027-01-11", place: "Bègles", link: "x" }]);
+});
+test("un lieu corrigé vient avec sa position", () => { for (const x of table) if (x.lieu) assert.ok(isFinite(x.lat) && isFinite(x.lng), x.id); });
