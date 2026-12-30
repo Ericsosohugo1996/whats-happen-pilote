@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { dates, complets, details, doublons } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
 const { fiabiliser } = require("../fiabilite.js");
 test("chaque ligne de la table a sa page officielle et le jour où on l'a lue", () => {
-  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.doublonDe); }
+  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe); }
 });
 test("la date fausse est corrigée, et plus touchée si la source l'a changée", () => {
   const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
@@ -40,4 +40,9 @@ test("doublon : retiré seulement si la fiche gardée est là, le même jour", (
   const T = [{ id: "a", date: "2026-12-31", doublonDe: "b" }], vus = [], f = (l) => doublons(l, T, (g, e) => vus.push(g.id + "<" + e.id)).map((e) => e.id).join();
   assert.equal(f([{ id: "a", date: "2026-12-31" }, { id: "b", date: "2026-12-31" }]), "b"); assert.deepEqual(vus, ["b<a"]);
   assert.equal(f([{ id: "a", date: "2026-12-31" }]), "a"); assert.equal(f([{ id: "a", date: "2026-12-31" }, { id: "b", date: "2027-01-02" }]), "a,b");
+});
+test("sortie reportée sans nouvelle date : plus annoncée au jour faux ; elle revient si la source change la date", () => {
+  const { doublons } = require("../vu-organisateur.js"), t = [{ id: "a", date: "2027-01-05", reportee: true }];
+  assert.strictEqual(doublons([{ id: "a", date: "2027-01-05" }], t, () => {}).length, 0);
+  assert.strictEqual(doublons([{ id: "a", date: "2027-03-02" }], t, () => {}).length, 1);
 });
