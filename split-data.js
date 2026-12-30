@@ -405,6 +405,8 @@ for (const { kind, file } of SOURCES) {
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
+    // un identifiant partagé par deux fiches ouvrait la mauvaise (voir ids-uniques.js)
+    { const u = require("./ids-uniques.js").rendreUniques(items); items = u.items; console.log("identifiants partagés :", JSON.stringify(u.n)); }
     console.log("anciennes lignes « Date : » retirées du texte :", require("./dates-du-texte.js").lignesPassees(items, REC.parisToday(0)));
     // jours de fermeture lus comme des jours d'ouverture (musées, médiathèques) : voir jours-ouverture.js
     console.log("jours d'ouverture :", JSON.stringify(require("./jours-ouverture.js").corriger(items)));
@@ -412,6 +414,8 @@ for (const { kind, file } of SOURCES) {
     console.log("jours lus dans le texte :", JSON.stringify(require("./jours-texte.js").completer(items)));
     // date fausse dans la source, corrigée d'après la page officielle (voir vu-organisateur.js et sa table)
     console.log("dates corrigées d'après l'organisateur :", require("./vu-organisateur.js").dates(items, require("./vu-organisateur.json")));
+    // annulée chez une source, encore annoncée par une autre ; « annulé et reporté au 6 février » sur la nouvelle date (voir annulees.js)
+    { const AN = require("./annulees.js"), r = AN.reportees(items), c = AN.autresCopies(items, (e) => require("./fiabilite.js").estAnnulee(e, fq)); items = c.items; console.log("annulées chez une autre source :", JSON.stringify(c.retirees), "| reportées à leur nouvelle date :", r); }
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
