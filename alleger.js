@@ -86,6 +86,8 @@ function secours() {   // fin de min/app.js : demande les autres villes au premi
   ["pointerdown", "keydown"].forEach((n) => window.addEventListener(n, demander, { once: true, capture: true, passive: true }));
   window.addEventListener("load", () => setTimeout(demander, __wzD.v ? 3000 : 0));
   setTimeout(demander, 12000);
+  // la fiche de la ville est gardée pour la visite suivante, une fois le site prêt à garder son code (service-worker.js)
+  if (__wzD.v && navigator.serviceWorker) navigator.serviceWorker.ready.then(() => setTimeout(() => fetch("min/villes/" + __wzD.v + ".js").catch(() => {}), 2000));
 }
 /* eslint-enable no-undef */
 
