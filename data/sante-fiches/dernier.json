@@ -1,18 +1,18 @@
 {
  "jour": "2026-12-30",
  "toutes": {
-  "sorties": 16957,
+  "sorties": 16954,
   "heure": 82.4,
-  "prix": 38.9,
+  "prix": 39,
   "photo": 64.6,
   "texte": 88.1,
   "lien": 98.9,
-  "completes": 24.2
+  "completes": 24.3
  },
  "sources": {
   "datatourisme": {
-   "sorties": 8890,
-   "heure": 72.5,
+   "sorties": 8888,
+   "heure": 72.6,
    "prix": 32.8,
    "photo": 38.9,
    "texte": 93.3,
@@ -29,7 +29,7 @@
    "completes": 2.6
   },
   "shotgun": {
-   "sorties": 1521,
+   "sorties": 1520,
    "heure": 99.7,
    "prix": 74.6,
    "photo": 100,
@@ -57,7 +57,7 @@
   }
  },
  "villes": {
-  "aix": 205,
+  "aix": 204,
   "st": 3,
   "ram": 4,
   "ste": 14,
@@ -66,7 +66,7 @@
   "drag": 76,
   "moug": 37,
   "mart": 99,
-  "paris": 3417,
+  "paris": 3415,
   "nantes": 329,
   "rennes": 197,
   "brest": 154,
