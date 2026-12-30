@@ -548,6 +548,8 @@ for (const { kind, file } of SOURCES) {
     { const lu = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
       const d2 = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: require("./prix.js").chercheurPrix(["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lu)) });
       items = d2.items; console.log("doublons, après lecture des heures :", JSON.stringify(d2.n)); for (const [k, p] of d2.paires) console.log("   ", k.date, "|", k.title, "<=", p.title, "|", String(k.place).slice(0, 40), "/", String(p.place).slice(0, 40)); }
+    // derniers prix et gratuités écrits dans les textes, un seul montant douteux et la fiche reste « à vérifier » (voir prix-textes.js)
+    console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
     // une phrase coupée ou une adresse internet n'est pas un prix : étiquette courte, phrase remise dans le texte (voir prix-lisible.js)
     console.log("étiquettes de prix rendues lisibles :", require("./prix-lisible.js").rendreLisibles(items));
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
