@@ -1,0 +1,71 @@
+name: Gestes avant mise en ligne
+
+# À chaque demande de fusion qui touche au code du site : tous les tests, puis les gestes principaux d'un visiteur au format téléphone
+# (controle-gestes.js), avec Chrome et avec le moteur de Safari. Rouge = on ne met pas en ligne.
+# Lecture seule : rien n'est écrit dans le dépôt ni sur whazup.fr. Les écrans des gestes ratés sont gardés 7 jours.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "*.js"
+      - "*.css"
+      - index.html
+      - "nouveau/**"
+      - "tests/**"
+      - .github/workflows/gestes.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gestes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fabriquer min/ comme en ligne
+        run: |
+          npm install --no-save --no-package-lock --silent esbuild@0.28.2
+          node alleger.js && node empreinte.js
+      - name: Tous les tests
+        run: |
+          ls tests/*.test.js | xargs -P4 -I{} sh -c 'timeout 120 node {} > /tmp/$(basename {}).txt 2>&1 || { echo "ÉCHEC {}"; tail -n 12 /tmp/$(basename {}).txt; exit 1; }'
+
+  gestes:
+    runs-on: ubuntu-24.04   # le moteur de Safari n'existe pas pour la machine la plus récente
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        navigateur: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/sorties/
+          sparse-checkout-cone-mode: false
+      - name: Fabriquer min/ comme en ligne
+        run: |
+          npm install --no-save --no-package-lock --silent --ignore-scripts=false esbuild@0.28.2 playwright-core@1.56.0
+          node alleger.js && node empreinte.js
+      - name: Installer le moteur de Safari
+        if: matrix.navigateur == 'webkit'
+        run: npx playwright-core install --with-deps webkit
+      - name: Refaire les gestes d'un visiteur
+        env:
+          DOSSIER: .
+          NAVIGATEUR: ${{ matrix.navigateur }}
+          IMAGES: ecrans
+        run: node controle-gestes.js
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ecrans-${{ matrix.navigateur }}
+          path: ecrans
+          if-no-files-found: ignore
+          retention-days: 7

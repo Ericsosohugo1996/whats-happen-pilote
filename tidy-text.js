@@ -43,10 +43,15 @@ function tidyText(s) {
     return out;
   });
 }
+// « Place du 8 Mai, Place du 8 Mai, 41160 Morée » -> une seule fois. « Manziat, Manziat » reste tel quel : l'affichage le règle, et photo-du-lieu.js s'en sert.
+function sansRepetition(s) {
+  const p = s.split(/\s*,\s*/), q = p.filter((x, i) => !x || !i || x.toLowerCase() !== p[i - 1].toLowerCase());
+  return q.length > 1 && q.length < p.length ? q.join(", ") : s;
+}
 // lieu : « MARCHÉ SAINT CYPRIEN Place Saint-Cyprien, Toulouse » -> seules les parties en majuscules sont retouchées
 function tidyPlace(s) {
   if (typeof s !== "string") return s;
-  return s.replace(/((?:[A-ZÀ-ÖØ-ÞŒ0-9'’\-]{2,}[ ]?)+)/g, (run) => {
+  return sansRepetition(s).replace(/((?:[A-ZÀ-ÖØ-ÞŒ0-9'’\-]{2,}[ ]?)+)/g, (run) => {
     const t = run.trim();
     return letters(t).length >= 4 ? tidyText(t) + (run.endsWith(" ") ? " " : "") : run;
   });

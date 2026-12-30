@@ -140,8 +140,8 @@
   // à l'ouverture, on part toujours du haut de la page (le navigateur ne doit pas restaurer l'ancienne position)
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
   // mais plus rien dès que la personne a touché l'écran : la page lui échappait et remontait toute seule, jusqu'à 2 s après l'ouverture (vidéo d'Eric, 28/12, 11 h 39)
-  ["touchstart", "pointerdown", "wheel", "keydown"].forEach(function (g) { window.addEventListener(g, function () { window.__wzGeste = Date.now(); }, { capture: true, passive: true }); });
-  function toTop() { try { if (!window.__wzGeste && !location.hash) window.scrollTo(0, 0); } catch (e) {} }
+  ["touchstart", "pointerdown", "wheel", "keydown"].forEach(function (g) { window.addEventListener(g, function () { window.__wzDernierGeste = Date.now(); }, { capture: true, passive: true }); });
+  function toTop() { try { if (!window.__wzDernierGeste && !location.hash) window.scrollTo(0, 0); } catch (e) {} }
   toTop();
 
   function start() {
