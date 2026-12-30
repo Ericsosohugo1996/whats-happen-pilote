@@ -3,6 +3,13 @@ const assert = require("assert"), fs = require("fs"), path = require("path");
 const { corriger, noter, cas, NOTE } = require("../jours-ouverture.js"), REC = require("../recurrence.js");
 let n = 0; const test = (t, f) => { f(); n++; console.log("ok -", t); };
 const ev = (o) => Object.assign({ id: "x", source: "datatourisme", category: "Expo", title: "Exposition", place: "Musée d'Orsay, Paris", time: "", date: "2026-12-28", dateDebut: "2026-10-01", dateFin: "2027-01-31", jours: [1] }, o);
+test("un concert du dimanche 20/12 n'est pas reporté au 27 ; un marché du dimanche sans date de fin, si", () => {
+  const c = { title: "Concert de Noël", category: "Musique", date: "2026-12-20", jours: [0] };
+  assert.strictEqual(REC.nextOpening(c, "2026-12-20"), "2026-12-20"); assert.strictEqual(REC.nextOpening(c, "2026-12-21"), null);
+  assert.strictEqual(REC.nextOpening({ ...c, title: "Marché de Noël", category: "Marché" }, "2026-12-21"), null);
+  assert.strictEqual(REC.nextOpening({ ...c, title: "Marché paysan", category: "Marché" }, "2026-12-21"), "2026-12-27");
+  assert.strictEqual(REC.nextOpening({ ...c, jours: [0, 3] }, "2026-12-21"), "2026-12-23");
+});
 test("musée « lundi » : fermé le lundi, ouvert les autres jours, et on le dit", () => {
   const e = ev({ description: "Une artiste libre." }); assert.deepStrictEqual(corriger([e]), { fermes: 1, inconnus: 0 });
   assert.deepStrictEqual(e.jours, [0, 2, 3, 4, 5, 6]); assert.strictEqual(REC.nextOpening(e, "2026-12-27"), "2026-12-27"); assert.strictEqual(REC.nextOpening(e, "2026-12-28"), "2026-12-29");
