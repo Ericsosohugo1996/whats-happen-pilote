@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"stetienne",s:[],i:{},l:{},m:{stetienne:[{title:"Marché de Carnot",place:"Place Carnot, Saint-Étienne",recurring:"Mardi et vendredi 6h-13h, dimanche 6h-13h30",description:"Le plus grand marché de Saint-Étienne, plus de 120 exposants le dimanche."}]},d:{}};

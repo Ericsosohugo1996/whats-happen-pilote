@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"chaumont",s:[],i:{},l:{},m:{chaumont:[{title:"Marché des Halles de Chaumont",place:"Les Halles, 21 Rue Georges Clémenceau, Chaumont",recurring:"Mercredi et samedi, 7h30-13h (grand marché le samedi)",description:"Le marché couvert de Chaumont, en Haute-Marne."}]},d:{}};

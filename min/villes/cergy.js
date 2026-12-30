@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"cergy",s:[],i:{},l:{},m:{cergy:[{title:"Marché de Saint-Christophe",place:"Axe Majeur-Horloge, Cergy",recurring:"Mercredi et samedi, 8h30-13h15",description:"L'un des plus grands marchés d'Île-de-France, environ 244 exposants."}]},d:{}};

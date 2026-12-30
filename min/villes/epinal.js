@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"epinal",s:[],i:{},l:{},m:{epinal:[{title:"Marché couvert d'Épinal",place:"Rue de la Comédie, Épinal",recurring:"Du mardi au samedi, horaires variables (env. 6h30-19h selon jours)",description:"Le marché couvert quotidien du centre d'Épinal."}]},d:{}};

@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"roanne",s:[],i:{},l:{},m:{roanne:[{title:"Marché Place du Marché",place:"Place du Marché, Roanne",recurring:"Mardi et vendredi, 8h-12h30",description:"Le marché alimentaire du centre de Roanne."}]},d:{}};

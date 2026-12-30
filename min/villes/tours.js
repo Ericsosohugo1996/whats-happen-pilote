@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"tours",s:[],i:{},l:{},m:{tours:[{title:"Les Halles de Tours",place:"Les Halles, Tours",recurring:"Lun.-sam. 7h-19h, dim. et jours fériés 7h-13h (+ marché extérieur mer./sam. matin)",description:"Le marché couvert central de Tours."}]},d:{}};

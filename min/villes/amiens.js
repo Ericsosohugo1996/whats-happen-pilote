@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"amiens",s:[],i:{},l:{},m:{amiens:[{title:"Marché Saint-Leu",place:"Place Parmentier, Amiens",recurring:"Samedi 6h-13h",description:"Marché hebdomadaire du pittoresque quartier Saint-Leu à Amiens."}]},d:{}};

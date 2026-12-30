@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"blois",s:[],i:{},l:{},m:{blois:[{title:"Marché Place Louis XII",place:"Place Louis XII, Blois",recurring:"Mardi 8h30-12h45 (petit marché), samedi 8h30-12h45 (grand marché, une centaine de commerçants)",description:"Le marché du centre-ville de Blois, au pied du château."}]},d:{}};

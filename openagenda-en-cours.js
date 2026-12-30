@@ -9,6 +9,7 @@
 const fs = require("fs");
 const { prixConditions } = require("./prix.js"); // « Gratuit pour les -12 ans, 8 € » n'est pas « Gratuit »
 const FICHE = require("./openagenda-fiche.js"); // prix écrit dans le texte complet, lien de la billetterie
+const { etat } = require("./openagenda-etat.js"); // « Complet » et « Annulé » cochés par l'organisateur
 const REC = require("./recurrence.js");
 const { fuseauVille, parts } = require("./fuseaux.js"); // outre-mer : heure du lieu
 const { etaler, joursDe } = require("./representations.js");
@@ -118,6 +119,7 @@ function calendrier(seances, nowIso, limite, parisParts, opt) {
 function convertir(r, ctx) {
   const { cities, km, strip, fold, parisParts, classifyAll, texteEntier, maxKm, joursAvance, nowIso, prev, ailleurs } = ctx;
   const title = strip(r.title_fr || ""); if (!title) return "sans titre";
+  const et = etat(r.status, r.originagenda_uid); if (et === "retirer") return "annulée ou reportée";
   if (PAS_UNE_SORTIE.test(fold(title).replace(/['’]/g, " "))) return "pas une sortie";
   const now = Date.parse(nowIso);
   if ((Date.parse(r.lastdate_end) - Date.parse(r.firstdate_begin)) / JOUR > MAX_DUREE) return "permanente";
@@ -150,6 +152,7 @@ function convertir(r, ctx) {
   }, recurrence);
   if (tz) o.heureLocale = true; // déjà à l'heure du lieu : fiabilite.js ne la convertit pas une seconde fois
   if (r.canonicalurl) o.link = r.canonicalurl;
+  if (et) o.etat = et;
   FICHE.completer(o, r.longdescription_fr, r.registration);
   const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
   return o;

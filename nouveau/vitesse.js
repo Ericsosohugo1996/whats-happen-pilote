@@ -50,7 +50,8 @@
   function poser() {
     var base = allEvents, garde = null, vu = null, quand = 0;
     function etat() {
-      var a = [version, state.city, window.__wzIsoDay(0), SEED_EVENTS.length,
+      var a = [version, state.city, window.__wzIsoDay(0), SEED_EVENTS.length, PLACE_EVENTS.length + MARKET_EVENTS.length,   // les autres villes arrivent après l'accueil (min/app-villes.js)
+       
         state.communityEvents.filter(function (x) { return x.loin; }).map(communeVisible).join()];   // sorties proposées loin de nos villes : visibles seulement autour d'elles
       CLES.forEach(function (k) { a.push(state[k], state[k] ? state[k].length : 0); });
       return a;

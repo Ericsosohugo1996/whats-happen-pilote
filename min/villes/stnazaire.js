@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"stnazaire",s:[],i:{},l:{},m:{stnazaire:[{title:"Les Halles de Saint-Nazaire",place:"Les Halles, Saint-Nazaire",recurring:"Mardi, vendredi, samedi 7h30-12h30/13h, dimanche 7h30-13h/13h30",description:"Le marché couvert de Saint-Nazaire."}]},d:{}};

@@ -652,6 +652,9 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     <script src="min/geocode-throttle.js"></script>      
 <!-- les scripts de l'accueil, regroupés en paquets : la liste et l'ordre sont dans lots.js, les paquets sont fabriqués par alleger.js -->
    <script defer src="min/lot-1.js"></script>
+<!-- ce que app.js sait de la ville demandée ; les autres villes arrivent après l'accueil (alleger.js, parVille). Lien vers une sortie, position, commune : tout, tout de suite -->
+<script id="wz-ville">(function(){var k="",tout=location.hash.length>1;try{new URLSearchParams(location.search).forEach(function(v,n){if(n==="ville")k=v;else if(!/^(page|utm_\w+|fbclid|gclid)$/.test(n))tout=true});if(!k&&!tout){var d=JSON.parse(localStorage.getItem("wz_last_open_v1")||"null");if(d&&d.city){k=d.city;if(d.pos)tout=true}}}catch(e){tout=true}
+if(tout)k="app-villes";else if(/^[a-z0-9-]+$/.test(k))k="villes/"+k;else return;document.write('<script defer src="min/'+k+'.js"><\/script>')})()</script>
 <script defer src="min/app.js"></script>
  <script defer src="min/lot-2.js"></script>
  <script defer src="min/lot-3.js"></script>

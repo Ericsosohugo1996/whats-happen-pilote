@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"bayonne",s:[],i:{},l:{},m:{bayonne:[{title:"Les Halles de Bayonne",place:"Les Halles, Bayonne",recurring:"Lun.-jeu. 7h-13h30, ven. 7h-14h30, sam. 6h-14h30, dim. 8h-14h30",description:"Le marché couvert emblématique de Bayonne, sous sa verrière."}]},d:{}};

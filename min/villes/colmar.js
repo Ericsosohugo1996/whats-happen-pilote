@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"colmar",s:[],i:{},l:{},m:{colmar:[{title:"Marché couvert de Colmar",place:"Marché couvert, Colmar",recurring:"Mar.-jeu. 8h-18h, vendredi 8h-19h, samedi 8h-17h, dimanche 10h-14h (fermé le lundi)",description:"Le marché couvert historique de Colmar."}]},d:{}};

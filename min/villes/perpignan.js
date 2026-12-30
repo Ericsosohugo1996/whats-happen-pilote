@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"perpignan",s:[],i:{},l:{},m:{perpignan:[{title:"Marché Cassanyes",place:"Place Cassanyes, Perpignan",recurring:"Du mardi au dimanche, 7h30-13h",description:"L'un des marchés les plus animés et colorés de Perpignan."}]},d:{}};

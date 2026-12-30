@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"macon",s:[],i:{},l:{},m:{macon:[{title:"Marché de l'Esplanade Lamartine",place:"Esplanade Lamartine, Mâcon",recurring:"Samedi 7h30-13h",description:"Le grand marché hebdomadaire de Mâcon, environ 150 exposants."}]},d:{}};

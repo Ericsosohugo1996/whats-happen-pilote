@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"vichy",s:[],i:{},l:{},m:{vichy:[{title:"Grand Marché Couvert de Vichy",place:"Marché couvert, Vichy",recurring:"Du mardi au dimanche, 7h-13h",description:"Le marché couvert historique de Vichy."}]},d:{}};

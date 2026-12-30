@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"annecy",s:[],i:{},l:{},m:{annecy:[{title:"Marché de la Vieille Ville",place:"Vieille Ville, Annecy",recurring:"Mardi, vendredi et dimanche, 7h-13h",description:"Le marché du dimanche est considéré comme le meilleur d'Annecy, dans le cadre de la vieille ville."}]},d:{}};

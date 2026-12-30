@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"tulle",s:[],i:{},l:{},m:{tulle:[{title:"Marché de Tulle",place:"Cathédrale et quartier de la Gare, Tulle",recurring:"Mercredi et samedi, 8h-13h",description:"Le marché hebdomadaire de la préfecture de la Corrèze."}]},d:{}};

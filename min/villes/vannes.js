@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"vannes",s:[],i:{},l:{},m:{vannes:[{title:"Marché de la Place des Lices",place:"Place des Lices, Vannes",recurring:"Mercredi et samedi, 8h-13h30",description:"Considéré comme l'un des plus beaux marchés de France, dans le centre historique de Vannes."}]},d:{}};

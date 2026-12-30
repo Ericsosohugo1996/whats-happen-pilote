@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"angouleme",s:[],i:{},l:{},m:{angouleme:[{title:"Les Halles d'Angoulême",place:"Les Halles, Angoulême",recurring:"Du mardi au dimanche, 7h-13h (fermé le lundi)",description:"Le marché couvert central d'Angoulême."}]},d:{}};

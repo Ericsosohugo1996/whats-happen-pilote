@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"laval",s:[],i:{},l:{},m:{laval:[{title:"Marché Central",place:"Esplanade du Château-Neuf / centre-ville, Laval",recurring:"Mardi et samedi, 8h-13h30",description:"Le marché central de Laval, alimentaire le mardi, plus étendu le samedi."}]},d:{}};

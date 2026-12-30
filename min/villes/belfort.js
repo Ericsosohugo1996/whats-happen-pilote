@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"belfort",s:[],i:{},l:{},m:{belfort:[{title:"Marché des Vosges",place:"Centre-ville, Belfort",recurring:"Jeudi 7h-12h, dimanche 7h-13h",description:"L'un des marchés couverts du centre de Belfort."}]},d:{}};

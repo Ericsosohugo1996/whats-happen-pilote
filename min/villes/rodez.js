@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"rodez",s:[],i:{},l:{},m:{rodez:[{title:"Marché de Rodez",place:"Place du Bourg, Rodez",recurring:"Mercredi et samedi 6h-12h30, vendredi après-midi (Faubourg) 13h30-17h30",description:"Le marché du centre ancien de Rodez."}]},d:{}};

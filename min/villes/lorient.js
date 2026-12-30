@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"lorient",s:[],i:{},l:{},m:{lorient:[{title:"Halles de Merville",place:"Halles de Merville, Lorient",recurring:"Tous les matins, extension le mercredi et le samedi",description:"Le marché couvert emblématique du centre de Lorient, à la façade colorée."}]},d:{}};

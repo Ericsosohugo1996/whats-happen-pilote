@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"laon",s:[],i:{},l:{},m:{laon:[{title:"Marché de la Halle",place:"Place Victor Hugo, Laon",recurring:"Samedi, 8h-13h30",description:"Le marché hebdomadaire du centre de Laon."}]},d:{}};

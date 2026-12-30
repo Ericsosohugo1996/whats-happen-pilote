@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"arcachon",s:[],i:{},l:{},m:{arcachon:[{title:"Halles d'Arcachon",place:"Place des Marquises, Arcachon",recurring:"Mar.-dim. 7h30-14h (tous les jours en vacances scolaires et l'été)",description:"Le marché couvert d'Arcachon, produits de la mer et locaux."}]},d:{}};

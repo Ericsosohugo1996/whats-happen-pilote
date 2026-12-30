@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"vesoul",s:[],i:{},l:{},m:{vesoul:[{title:"Marché des Halles de Vesoul",place:"Places Pierre-Rénet et République, Vesoul",recurring:"Jeudi et samedi matin",description:"Le marché couvert de Vesoul, jusqu'à 250 exposants le jeudi en été."}]},d:{}};

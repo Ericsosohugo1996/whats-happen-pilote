@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"poitiers",s:[],i:{},l:{},m:{poitiers:[{title:"Marché Notre-Dame",place:"Rue du Marché Notre-Dame, Poitiers",recurring:"Halles : mar.-sam. 7h-13h ; marché de plein air samedi 7h-13h",description:"Le marché couvert et de plein air du centre-ville de Poitiers."}]},d:{}};

@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"carcassonne",s:[],i:{},l:{},m:{carcassonne:[{title:"Halles Prosper Montagné",place:"Place Eggenfelden, Carcassonne (Bastide Saint-Louis)",recurring:"Du mardi au samedi, 7h-13h (fermé dimanche et lundi)",description:"Le marché couvert de la Bastide Saint-Louis à Carcassonne."}]},d:{}};

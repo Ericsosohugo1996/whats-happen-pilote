@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"arras",s:[],i:{},l:{},m:{arras:[{title:"Marché de la Place des Héros",place:"Place des Héros, Arras",recurring:"Mercredi et samedi, 8h-13h",description:"Le marché central d'Arras, sous les arcades de la place des Héros et de la Grand'Place."}]},d:{}};

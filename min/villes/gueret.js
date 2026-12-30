@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"gueret",s:[],i:{},l:{},m:{gueret:[{title:"Marché de Guéret",place:"Place Bonnyaud, Guéret",recurring:"Jeudi et samedi, 8h-13h",description:"Le marché hebdomadaire du centre de Guéret."}]},d:{}};

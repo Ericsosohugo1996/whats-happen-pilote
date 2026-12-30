@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"cahors",s:[],i:{},l:{},m:{cahors:[{title:"La Halle de Cahors",place:"Place Galdemar, Cahors",recurring:"Mar.-sam. 7h30-13h et 15h30-19h, dimanche 9h-12h30 (fermé le lundi)",description:"Le marché couvert du centre historique de Cahors."}]},d:{}};

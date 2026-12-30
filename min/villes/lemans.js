@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"lemans",s:[],i:{},l:{},m:{lemans:[{title:"Marché des Jacobins",place:"Place des Jacobins / Place du Jet d'Eau, Le Mans",recurring:"Mercredi 7h-13h, vendredi 7h-17h30, dimanche 7h-13h (brocante ven./dim.)",description:"Marché emblématique du Mans, réputé pour sa brocante du vendredi et dimanche."}]},d:{}};

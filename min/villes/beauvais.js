@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"beauvais",s:[],i:{},l:{},m:{beauvais:[{title:"Marché Place des Halles",place:"Place des Halles, Beauvais",recurring:"Mercredi et samedi, toute la journée",description:"Le grand marché du centre-ville de Beauvais, environ 120 exposants."}]},d:{}};

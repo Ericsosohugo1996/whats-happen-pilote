@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"privas",s:[],i:{},l:{},m:{privas:[{title:"Marché de Privas",place:"Place de l'Hôtel de Ville et Rue Élie Reynier, Privas",recurring:"Mercredi et samedi, 7h-12h",description:"Le marché hebdomadaire de la préfecture de l'Ardèche."}]},d:{}};

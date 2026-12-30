@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"perigueux",s:[],i:{},l:{},m:{perigueux:[{title:"Marché de Périgueux",place:"Place du Coderc à Place Saint-Silain, Périgueux",recurring:"Mercredi et samedi, 8h-13h",description:"Le grand marché du centre historique de Périgueux, producteurs bio et spécialités du Périgord."}]},d:{}};

@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"evry",s:[],i:{},l:{},m:{evry:[{title:"Marché Senghor",place:"Parking Léopold Sédar Senghor-Est, Évry-Courcouronnes",recurring:"Mercredi 11h-18h, samedi 8h30-13h30",description:"Le marché principal d'Évry-Courcouronnes."}]},d:{}};

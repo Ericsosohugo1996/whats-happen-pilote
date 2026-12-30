@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"orleans",s:[],i:{},l:{},m:{orleans:[{title:"Halles Châtelet",place:"Place du Châtelet, Orléans",recurring:"Halles alimentaires : mar.-sam. 8h-19h30, dim. et jours fériés 8h-13h",description:"Le marché couvert central d'Orléans."}]},d:{}};

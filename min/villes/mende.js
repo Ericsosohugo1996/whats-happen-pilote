@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"mende",s:[],i:{},l:{},m:{mende:[{title:"Marché de Mende",place:"Place Urbain V et Place Chaptal, Mende",recurring:"Samedi, 7h-12h",description:"Le marché de producteurs de la préfecture de la Lozère."}]},d:{}};

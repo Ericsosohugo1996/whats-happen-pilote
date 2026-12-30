@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"quimper",s:[],i:{},l:{},m:{quimper:[{title:"Halles Saint-François",place:"Halles Saint-François, Quimper",recurring:"Lundi 8h-14h, mar.-jeu. 8h-19h30, ven.-sam. 8h-20h, dimanche 8h-13h",description:"Le marché couvert central de Quimper."}]},d:{}};

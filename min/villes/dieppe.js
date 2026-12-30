@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"dieppe",s:[],i:{},l:{},m:{dieppe:[{title:"Grand marché de Dieppe",place:"Place Nationale et Grande Rue, Dieppe",recurring:"Samedi matin",description:"Le grand marché hebdomadaire du centre de Dieppe."}]},d:{}};

@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"chartres",s:[],i:{},l:{},m:{chartres:[{title:"Marché Place Billard",place:"Place Billard, Chartres",recurring:"Samedi 8h-14h",description:"Le marché principal de Chartres, alimentaire et produits bio."}]},d:{}};

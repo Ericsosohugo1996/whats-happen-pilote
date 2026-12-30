@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"nevers",s:[],i:{},l:{},m:{nevers:[{title:"Marché Place Carnot",place:"Place Carnot, Nevers",recurring:"Samedi 8h-13h (+ marché couvert en semaine)",description:"Le marché de plein air du centre de Nevers, avec une quarantaine d'exposants."}]},d:{}};
