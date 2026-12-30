@@ -45,5 +45,13 @@ const liste = (s) => JSON.stringify({ fichiers: { "index.html": E.empreinte(s["/
     const robot = fs.readFileSync(path.join(RACINE, ".github/workflows/empreinte.yml"), "utf8"); for (const d of new Set(l.filter((f) => f.includes("/")).map((f) => f.split("/")[0]))) assert(new RegExp("^ +" + d + "$", "m").test(robot), "dossier que le robot ne reçoit pas : " + d);
     assert.deepStrictEqual(t2.lus, []); assert(l.includes("polices/inter.woff2") && l.filter((f) => /^min\//.test(f)).length > 40);
   });
+  await t("une photo hébergée chez nous déjà vue n'est pas retéléchargée ; relue après 3 jours ; retirée du site, elle n'est plus montrée ; 80 au plus", async () => {
+    const s = { "/photos-local/aa.webp": "photo", "/photo-paris.jpg": "ville" }, p = telephone(s), u = "/photos-local/aa.webp";
+    await p.demander(u); await p.demander("/photo-paris.jpg"); p.lus.length = 0;
+    assert.strictEqual(await p.demander(u), "photo"); assert.strictEqual(await p.demander("/photo-paris.jpg"), "ville"); assert.deepStrictEqual(p.lus, []);
+    p.avancer(4 * 864e5); p.couper(true); assert.strictEqual(await p.demander(u), "photo"); p.couper(false);
+    delete s[u]; assert.strictEqual(await p.demander(u), "404");
+    for (let i = 0; i < 100; i++) { s["/photos-local/p" + i + ".webp"] = "x"; await p.demander("/photos-local/p" + i + ".webp"); } assert.strictEqual(p.boites["whazup-photos-v1"].size, 80);
+    await p.activer(); assert.ok(p.boites["whazup-photos-v1"]); });
   await t("la liste couvre le code de l'accueil, chargé tout de suite ou après", () => { const l = E.liste(RACINE); for (const f of ["index.html", "min/app.js", "min/home-v2.js", "min/idea.js", "city-picker.js", "min/lot-6.js", "nouveau/bonhomme/body.webp"]) assert.ok(l.includes(f), f); assert.ok(!l.includes("split-data.js") && !l.includes("service-worker.js")); });
 })();

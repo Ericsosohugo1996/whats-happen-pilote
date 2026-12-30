@@ -51,7 +51,7 @@
   var pretP = {};
   function prete(city, f) {
     if (!city) return Promise.resolve(null);
-    return pretP[city] || (pretP[city] = f("/data/photos-pretes/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : null; })
+    return pretP[city] || (pretP[city] = (city === "paris" && window.__wzParisTete ? new Promise(window.__wzApresPhoto) : Promise.resolve()).then(function () { return f("/data/photos-pretes/" + encodeURIComponent(city) + ".json"); }).then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; }).then(function (d) { return d && d.v && d.g ? d : null; }));
   }
   window.__wzPhotosPretes = function (city) { return origFetch ? prete(city, origFetch) : Promise.resolve(null); };   // photo-du-lieu.js
