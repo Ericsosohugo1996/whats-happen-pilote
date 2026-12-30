@@ -7,7 +7,7 @@
 // Les fichiers des robots ne sont pas modifiés. Pour tout annuler : supprimer marches-2027.json.
 "use strict";
 const REC = require("./recurrence.js");
-const NOTE = "Dates 2027 à vérifier : l'office de tourisme ne les a pas encore publiées. Jours et heures ci-dessous : ceux de 2026.";
+const NOTE = "Dates 2027 à vérifier : l'office de tourisme ne les a pas encore publiées. Les jours et heures indiqués sont ceux de 2026.";
 const fq = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const cle = (e) => fq(e.title);
 const pres = (a, b) => Math.abs(a.lat - b.lat) < 0.004 && Math.abs(a.lng - b.lng) < 0.006;   // moins de 500 m
