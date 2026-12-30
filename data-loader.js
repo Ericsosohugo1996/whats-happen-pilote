@@ -410,9 +410,17 @@
   function eligible(u) { return /^https?:\/\//i.test(u) && !SKIP.test(u); }
   function prox(u, w, extra) { return PROXY + encodeURIComponent(u) + "&w=" + w + "&output=webp&q=75" + (extra || ""); }
   function width(img) { return (img.closest && img.closest("#detail-hero")) ? 1000 : 640; }
+  // Wikimedia refuse les images en taille d'origine (« use thumbnail images ») : la fiche restait bleue (capture d'Eric, 28/12, musée Hèbre).
+  // On demande d'abord sa taille réduite de 500 px ; l'original reste en secours pour une image plus petite.
+  function reduite(u) {
+    var m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/([0-9a-f]\/[0-9a-f]{2})\/([^\/?#]+\.(?:jpe?g|png))(?:[?#].*)?$/i.exec(u);
+    return m ? "https://thumb.wikimedia.org/wikipedia/commons/thumb/" + m[1] + "/" + m[2] + "/500px-" + m[2] : "";
+  }
+  window.__wzPhotoReduite = reduite;   // aussi pour Surprends-moi (nouveau/surprise.js)
   function candidates(img, u) {
     var c = [], w = width(img), h = hash(u);
     if (local && local[h]) c.push("photos-local/" + h + ".webp");
+    var r = reduite(u); if (r) c.push(prox(r, w), r);
     c.push(prox(u, w), u, prox(u, w, "&r=" + Date.now()), bust(u));
     return c;
   }
