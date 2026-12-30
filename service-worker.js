@@ -102,7 +102,7 @@ async function rangerCode() {
     const voulu = new Set(Object.keys(f).map((n) => cleCode(n, f[n])).concat("/empreinte.json"));
     const la = new Set();
     for (const r of await c.keys()) { const u = new URL(r.url), k = u.pathname + u.search; if (voulu.has(k)) la.add(k); else await c.delete(r); }
-    const reste = Object.keys(f).filter((n) => !la.has(cleCode(n, f[n])));
+    const reste = Object.keys(f).filter((n) => !la.has(cleCode(n, f[n])) && n.indexOf("min/villes/"));   // les fiches des villes : gardées seulement une fois demandées (138 fichiers)
     const suite = async () => { while (reste.length) { const n = reste.shift(); try { await garderCode(n, f[n], await fetch(n === "index.html" ? "/" : "/" + n)); } catch (e) {} } };
     await Promise.all([suite(), suite(), suite()]);
   } catch (e) {}
