@@ -90,7 +90,7 @@
     }
     function choisie(e, lu) { return e[2] === "idee" ? false : e[2] ? e[2].every(function (x) { return lu.types.some(function (T) { return T[1] === x; }); }) : lu.gratuit; }
     function sorties(n) { return n.toLocaleString("fr-FR") + " sortie" + (n > 1 ? "s" : ""); }
-    function prix(e) { var t = ""; try { t = eventPriceType(e) === "free" ? "Gratuit" : /\d.*€/.test(e.price || "") ? e.price : ""; } catch (x) {} return t; }
+    function prix(e) { var t = ""; try { t = eventPriceType(e) === "free" ? "Gratuit" : /\d.*€/.test(e.price || "") ? e.price : ""; } catch (x) {} return t.length > 22 ? t.replace(/^Payant\s*·.*$/, "Payant") : t; }   // un prix long écrasait le titre ; le détail est sur la fiche
     function carte(e, i) {
       var b = billet(e);
       return '<div class="nv-cd">' + window.__nvMini(e, i) + (b && b.res ? '<a class="nv-res" href="' + esc(b.u) + '" target="_blank" rel="noopener">Réserver</a>' : '<button type="button" class="nr-v" data-ev="' + esc(e.id) + '">Voir la sortie</button>') + "</div>";
@@ -332,7 +332,7 @@
       B + ".nr .nv-min{width:min(74vw,300px)!important;flex-basis:auto!important;height:320px!important}" + B + ".nr .nv-min .title{font-size:21px!important}",
       B + ".nr-v," + B + ".nr-b{min-height:48px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600}" + B + ".nr-b{display:block;width:100%;margin-top:12px}",
       B + ".nr h3{margin:24px 0 4px;font:800 22px/1.2 var(--disp)!important;letter-spacing:-.03em;color:var(--ink)!important}",
-      B + ".nr-s{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left}" + B + ".nr-s b{display:block;font-size:16px;font-weight:600;line-height:1.3}" + B + ".nr-s small{display:block;margin-top:2px;color:var(--muted);font-size:14px;line-height:1.35}" + B + ".nr-s em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:var(--coralk)}",
+      B + ".nr-s{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left}" + B + ".nr-s b{display:block;font-size:16px;font-weight:600;line-height:1.3}" + B + ".nr-s small{display:block;margin-top:2px;color:var(--muted);font-size:14px;line-height:1.35}" + B + ".nr-s em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:var(--coralk);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       B + "a.nv-res{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;padding:0 16px;border:0;border-radius:15px;background:linear-gradient(95deg,var(--coral),#FF8A5B);color:#0B0D24!important;font:700 16px/1 var(--txt);text-decoration:none;cursor:pointer}",
       B + "a.nv-res[hidden]," + B + "#nv-lien[hidden]{display:none!important}",
       B + "#view-detail #nv-lien{display:flex;align-items:center;justify-content:center;min-height:52px;margin:14px 0 6px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink)!important;font:600 16px/1.2 var(--txt);text-decoration:none}",
