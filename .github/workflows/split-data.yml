@@ -12,6 +12,8 @@ on:
       - split-data.js
       - secours-tourisme.json
       - secours-tourisme.js
+      - marches-2027.json
+      - marches-2027.js
       - dernier-jour.js
       - reveillons.js
       - autres-sorties.js
