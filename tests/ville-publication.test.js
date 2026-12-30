@@ -1,4 +1,4 @@
-// Formulaire « Suggérer un événement » : la ville affichée est proposée, un choix fait à la main est gardé, aucun point tiré au hasard
+// Formulaire « Publie ton événement » : la ville affichée est proposée, un choix fait à la main est gardé, aucun point tiré au hasard
 const assert = require("assert"), fs = require("fs"), path = require("path");
 const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
 const code = /function choisirVillePublication\(\)\{[\s\S]*?\n\}/.exec(app)[0];
@@ -11,4 +11,4 @@ t("la ville du visiteur est proposée", () => { choisir(); assert.strictEqual(se
 t("elle suit un changement de ville", () => { state.city = "paris"; choisir(); assert.strictEqual(select.value, "paris"); });
 t("ville inconnue de la liste : rien ne change", () => { state.city = "nulle-part"; choisir(); assert.strictEqual(select.value, "paris"); });
 t("un choix fait à la main est gardé", () => { select.value = "aix"; ecoute(); state.city = "lyon"; choisir(); assert.strictEqual(select.value, "aix"); });
-t("adresse introuvable : centre-ville, jamais un point au hasard", () => { const f = /publish-form"\)\.onsubmit[\s\S]*?photoUrl = ""/.exec(app)[0]; assert.ok(!/Math\.random/.test(f)); assert.ok(/lat: CITIES\[city\]\.lat,/.test(f)); });
+t("adresse introuvable : centre de la ville ou de la commune, jamais un point au hasard", () => { const f = /publish-form"\)\.onsubmit[\s\S]*?photoUrl = ""/.exec(app)[0]; assert.ok(!/Math\.random/.test(f)); assert.ok(/centre = commune \|\| CITIES\[city\]/.test(f) && /lat: centre\.lat,/.test(f)); });
