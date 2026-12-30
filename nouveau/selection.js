@@ -128,5 +128,5 @@
     }
     return out.map(function (o) { return o.e; });
   }
-  window.WzSelection = { choisir: choisir, titre: titre, complet: complet, note: note, qualite: qualite, limite: limite, passee: function (e) { return passee(e, maintenant()); } };
+  window.WzSelection = { choisir: choisir, titre: titre, complet: complet, note: note, qualite: qualite, limite: limite, passee: function (e) { return e.date === window.__wzIsoDay(0) && passee(e, maintenant()); } };
 })();
