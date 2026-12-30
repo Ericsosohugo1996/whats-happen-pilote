@@ -7,6 +7,7 @@
 //  5) rubriques qui n'existent pas dans l'appli (« Exposition », « Visite »…) : ramenées à la bonne
 //  6) le titre commence par le mot juste : « Marché hebdomadaire » rangé en « Expo », « Théâtre - … » en « Sport »
 //  7) ateliers, stages, cours et escape games rangés en « Expo » : « Famille » si le titre s'adresse aux enfants, sinon « Autres sorties »
+//     même chose pour randonnées et raquettes (« Sport »), balades, sorties nature, jeux de société et lotos
 //  8) rangés en « Marché » sans être un marché : « Trail du soleil couchant », « Nuits de Champagne // Patrick Fiori », « Brunch du Nouvel An »,
 //     « Babel - Le Bon Marché, Paris ». Déplacés seulement si le titre (ou, pour une scène, le texte) dit ce que c'est.
 // Aucun identifiant ne change. Pour annuler : retirer la ligne « categories.js » de split-data.js.
@@ -58,7 +59,14 @@ function premierMot(ev, c) {
 // « Atelier poterie », « Escape game au musée » : on y participe, on ne vient pas voir une exposition. Un titre mêlé (« Exposition et ateliers ») ne bouge pas.
 const PARTICIPER = /^(les |l'|le |la |un |grand |petit |mini |nouveaux? )*(ateliers?|workshops?|stages?|cours (?!mirabeau|d'honneur|saint)|initiations?|masterclass|escape.?games?)\b(?!.*(\bexpo|vernissage|\bvisites?\b|\bcours (mirabeau|d'honneur|des? |saint)))|^(visite )?escape.?game\b/;
 const PETITS = /\benfants?\b|petite enfance|\bparents?\b|\bfamill?(e|es|ial|iaux|iale|iales)\b|\bbebes?\b|tout.petits?|jeune public|\bados?\b|\bjuniors?\b|\bkids\b|\b\d+ ?(-|a|\/) ?\d+ ans\b|\bdes \d ans\b/;
-function participer(ev, c) { const t = fold(ev.title).replace(/^[^a-z0-9]+/, ""); return c === "Expo" && PARTICIPER.test(t) ? (PETITS.test(t) ? "Famille" : "Divers") : ""; }
+// randonnée, balade, sortie nature, jeux de société, loto : rien à voir accroché au mur (28 déc. 2026). « visite », « exposition » ou « musée » dans le titre, ou une exposition dans le texte : ne bouge pas.
+const PAS_EXPO = /\bbalades?\b|\bsorties? (nature|accompagnees?)\b|\bjeux? de (societe|piste|cartes)\b|\blotos?\b|\bbelote\b|\bbingo\b/;
+const A_VOIR = /\bexpos?(itions?)?\b|vernissage|\bvisites?\b|\bmusees?\b|\bgaleries?\b/;
+function participer(ev, c) {
+  const t = fold(ev.title).replace(/^[^a-z0-9]+/, ""); if (c !== "Expo") return "";
+  if (!A_VOIR.test(t) && /\b(randonnees?|rando|raquettes)\b/.test(t)) return "Sport";
+  return PARTICIPER.test(t) || PAS_EXPO.test(t) && !A_VOIR.test(t) && !/\bexpos?(itions?)?\b/.test(fold(ev.description)) ? (PETITS.test(t) ? "Famille" : "Divers") : "";
+}
 // Le titre parle-t-il d'un marché ? Un nom de magasin ou une expression (« la loi du marché ») ne compte pas.
 const VRAI_MARCHE = /\bmarches?\b|\bmercatu\b|\bfoires?\b|\bhalles?\b|\bnoels?\b|\bproducteurs?\b|\bpuces\b|\betals?\b|\bartisan|\bventes?\b|\bbraderie|\bbrocant|\bvide|\btruffes?\b|\bchalets?\b|\bcircuits courts\b|\bmarket\b/;
 const PAS_MARCHE = [
