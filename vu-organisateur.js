@@ -36,4 +36,9 @@ function details(items, table) {
   }
   return n;
 }
-module.exports = { dates, complets, details };
+// 4) doublons() : deux fiches de la même soirée, titres trop différents pour doublons.js ; l'ancien lien ouvre la fiche gardée
+function doublons(items, table, garderId) {
+  const t = new Map(table.filter((x) => x.doublonDe).map((x) => [x.id, x])), par = new Map(items.map((e) => [e.id, e]));
+  return items.filter((e) => { const x = t.get(e.id), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
+}
+module.exports = { dates, complets, details, doublons };
