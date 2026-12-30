@@ -36,6 +36,7 @@ jobs:
           sparse-checkout: |
             nouveau
             min
+            polices
       - name: Calculer et enregistrer
         run: |
           git config user.name "whazup-bot"
