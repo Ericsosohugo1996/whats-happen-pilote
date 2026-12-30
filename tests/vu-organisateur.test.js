@@ -51,3 +51,7 @@ test("sortie reportée : nouvelle date et nouvelle heure ; heure vide si elle n'
   assert.strictEqual(dates(l, [{ id: "a", date: "2027-01-01", nouvelleDate: "2027-01-03", heure: "15:30", note: "Reporté." }, { id: "b", date: "2027-01-01", nouvelleDate: "2027-01-10", heure: "" }]), 2);
   assert.deepStrictEqual([l[0].date, l[0].time, l[0].horaires, l[0].description, l[1].date, l[1].time], ["2027-01-03", "15:30", { debut: "15:30" }, "Reporté.\n\nBal", "2027-01-10", ""]);
 });
+test("série d'OpenAgenda : la ligne suit l'identifiant, dont la date change chaque matin", () => {
+  const T = [{ id: "oa-1-*-h1900", date: "2027-01-07", jusqua: "2027-01-16", note: "Complet du 8 au 16." }], l = [{ id: "oa-1-2026-12-31-h1900", date: "2027-01-07" }, { id: "oa-1-2027-01-08-h1900", date: "2027-01-08" }, { id: "oa-1-2026-12-31-h1800", date: "2027-01-07" }, { id: "oa-12-2026-12-31-h1900", date: "2027-01-07" }];
+  assert.strictEqual(details(l, T), 2);
+});
