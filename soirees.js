@@ -278,7 +278,8 @@
   async function loadMine(maxAge) {
     var u = realUser(); if (!u) return [];
     if (mineCache && mineCache.uid === u.uid && Date.now() - mineCache.t < (maxAge || 60000)) return mineCache.list;
-    var snap = await DB().collection("soirees").where("members", "array-contains", u.uid).get();
+    var q = DB().collection("soirees").where("members", "array-contains", u.uid);
+    var snap = await (window.__wzLire ? window.__wzLire(q, "", { from: [{ collectionId: "soirees" }], where: { fieldFilter: { field: { fieldPath: "members" }, op: "ARRAY_CONTAINS", value: { stringValue: u.uid } } } }) : q.get());
     var list = snap.docs.map(function (d) { var x = d.data(); x.id = d.id; return x; });
     mineCache = { uid: u.uid, t: Date.now(), list: list };
     return list;
