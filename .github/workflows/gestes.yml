@@ -36,7 +36,7 @@ jobs:
           ls tests/*.test.js | xargs -P4 -I{} sh -c 'timeout 120 node {} > /tmp/$(basename {}).txt 2>&1 || { echo "ÉCHEC {}"; tail -n 12 /tmp/$(basename {}).txt; exit 1; }'
 
   gestes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # le moteur de Safari n'existe pas pour la machine la plus récente
     timeout-minutes: 15
     strategy:
       fail-fast: false
