@@ -1,23 +1,23 @@
 {
  "jour": "2026-12-30",
  "toutes": {
-  "sorties": 17043,
+  "sorties": 17042,
   "heure": 82.4,
-  "prix": 38.6,
-  "photo": 64.5,
+  "prix": 38.8,
+  "photo": 64.6,
   "texte": 88.2,
   "lien": 98.9,
   "completes": 24.1
  },
  "sources": {
   "datatourisme": {
-   "sorties": 8976,
+   "sorties": 8975,
    "heure": 72.6,
-   "prix": 32.3,
+   "prix": 32.5,
    "photo": 39,
    "texte": 93.3,
    "lien": 98.2,
-   "completes": 13
+   "completes": 13.1
   },
   "ticketmaster": {
    "sorties": 1105,
@@ -72,7 +72,7 @@
   "brest": 154,
   "bordeaux": 435,
   "toulouse": 545,
-  "marseille": 396,
+  "marseille": 395,
   "montgeron": 27,
   "lille": 311,
   "dijon": 66,

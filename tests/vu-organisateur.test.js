@@ -1,8 +1,8 @@
 const test = require("node:test"), assert = require("node:assert");
-const { dates, complets } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
+const { dates, complets, details } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
 const { fiabiliser } = require("../fiabilite.js");
 test("chaque ligne de la table a sa page officielle et le jour où on l'a lue", () => {
-  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet); }
+  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note); }
 });
 test("la date fausse est corrigée, et plus touchée si la source l'a changée", () => {
   const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
@@ -25,4 +25,9 @@ test("jour de la semaine d'une autre année : la fiche le dit", () => {
   assert.doesNotMatch(f({ description: "Venez jouer mercredi 30 décembre" }), /vérifier/);
   assert.doesNotMatch(f({ description: "Match vendredi 30 décembre 2026 à 18h" }), /vérifier/);
   assert.doesNotMatch(f({ source: "shotgun", description: "samedi 30 décembre" }), /vérifier/);
+});
+test("prix, heure et précision : seulement aux dates de la ligne", () => {
+  const T = [{ id: "a", date: "2027-01-07", jusqua: "2027-04-15", prix: "Dès 24 €" }, { id: "b", date: "2027-01-08", heure: "09:00", fin: "13:00", note: "Départ à 9 h." }];
+  const l = [{ id: "a", date: "2027-02-25", price: "Dès 20 €" }, { id: "a", date: "2027-05-01", price: "Dès 20 €" }, { id: "b", date: "2027-01-08", time: "14:00", horaires: { debut: "14:00", fin: "17:30" }, description: "Truffe" }];
+  assert.equal(details(l, T), 2); assert.deepEqual([l[0].price, l[1].price, l[2].time, l[2].horaires.fin, l[2].description], ["Dès 24 €", "Dès 20 €", "09:00", "13:00", "Départ à 9 h.\n\nTruffe"]);
 });
