@@ -27,6 +27,7 @@ function liste(racine) {
   ["inter", "inter-tight", "bonhomme-fraunces", "bonhomme-jakarta"].forEach((f) => { f = "polices/" + f + ".woff2"; if (fs.existsSync(path.join(racine, f))) vus.add(f); });
   const villes = path.join(racine, "min/villes");   // une petite fiche par ville, demandée par index.html (alleger.js, parVille)
   if (fs.existsSync(villes)) fs.readdirSync(villes).filter((f) => /\.js$/.test(f)).forEach((f) => vus.add("min/villes/" + f));
+  if (fs.existsSync(path.join(racine, "min/app-villes.js"))) vus.add("min/app-villes.js");
   if (fs.existsSync(path.join(racine, "logo.svg"))) vus.add("logo.svg");
   return [...vus].sort();
 }
