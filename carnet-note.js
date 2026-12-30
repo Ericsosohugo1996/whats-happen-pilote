@@ -121,6 +121,7 @@
       trouves = [];
     });
 
+    var idSouvenir = Math.random().toString(36).slice(2, 10);   // un second essai ne crée pas un second souvenir
     o.querySelector("#wz-note-ok").addEventListener("click", async function () {
       var btn = this, nom = titre.value.replace(/\s+/g, " ").trim().slice(0, 120), mot = o.querySelector("#wz-note-texte").value.trim();
       if (!nom && !mot) { titre.focus(); titre.style.borderColor = "#E85D3D"; return; }
@@ -130,6 +131,7 @@
       try {
         var ev = choisi && fold(choisi.title) === fold(nom) ? choisi : null;
         var saved = await window.__wzSaveSouvenir({
+          id: idSouvenir,
           text: mot,
           placeName: nom,
           placeId: ev ? ev.id : "",
@@ -145,7 +147,7 @@
         if (window.__renderSouvenirsScreen && document.getElementById("souvenirs-screen")) window.__renderSouvenirsScreen();
         if (window.__wzCarnetRefresh) window.__wzCarnetRefresh();
       } catch (err) {
-        alert("Erreur lors de l'enregistrement, réessaie.");
+        if (o.isConnected) alert(window.__wzSouvenirErreur ? window.__wzSouvenirErreur(err) : "Erreur lors de l'enregistrement, réessaie.");
         btn.disabled = false; btn.textContent = "Enregistrer";
       }
     });

@@ -219,7 +219,7 @@
         id: id, city: city, category: kind === "concert" ? "Musique" : "Soirée",
         scene: (typeof CATEGORY_SCENE !== "undefined" && CATEGORY_SCENE[kind === "concert" ? "Musique" : "Soirée"]) || "village",
         title: title, isPlace: false, date: date, time: time, place: bar + ", " + address + ", " + CITIES[city].name,
-        lat: coords.lat, lng: coords.lng, price: price || "Non précisé", thumb: "alt", photo: photo || null,
+        lat: coords.lat, lng: coords.lng, price: price || "Voir sur place", thumb: "alt", photo: photo || null,
         description: head + (extra ? "\n" + extra : ""), status: "pending", authorId: user.uid,
         authorEmail: user.email || contact, createdAt: Date.now()
       };
@@ -261,7 +261,7 @@
   window.addEventListener("hashchange", checkHash);
   window.__wzBarsOpen = landing;
 
-  // lien en haut du formulaire « Nouvel événement »
+  // lien en haut du formulaire « Publie ton événement »
   function addPublishLink() {
     var v = document.getElementById("view-publish"), f = document.getElementById("publish-form");
     if (!v || !f || v.querySelector(".wz-bars-link")) return;

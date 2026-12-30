@@ -501,7 +501,7 @@ function loadFromCloud(user, fusionner, deja){
 const TRANSLATIONS = {
   en: {
     "＋ Publier": "＋ Post",
-    "＋ Suggérer un événement": "＋ Suggest an event",
+    "＋ Publie ton événement": "＋ Publish an event",
     "Publier": "Post",
     "Explorer": "Explore",
     "Favoris": "Favorites",
@@ -516,7 +516,7 @@ const TRANSLATIONS = {
     "📤 Inviter un ami (il reçoit 10 pts de bienvenue)": "📤 Invite a friend (they get 10 welcome pts)",
     "❤️ Mes favoris": "❤️ My favorites",
     "Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.": "You don't have any favorites yet. Open an event and tap the heart to add it here.",
-    "Nouvel événement": "New event",
+    "Publie ton événement": "Publish an event",
     "Publier l'événement": "Publish event",
     "📩 Recevoir les nouveaux événements par email": "📩 Get new events by email",
     "Événement envoyé !": "Event submitted!",
@@ -637,7 +637,7 @@ const TRANSLATIONS = {
   }, 
   es: {
     "＋ Publier": "＋ Publicar",
-    "＋ Suggérer un événement": "＋ Sugerir un evento",
+    "＋ Publie ton événement": "＋ Publicar un evento",
     "Publier": "Publicar",
     "Explorer": "Explorar",
     "Favoris": "Favoritos",
@@ -652,7 +652,7 @@ const TRANSLATIONS = {
     "📤 Inviter un ami (il reçoit 10 pts de bienvenue)": "📤 Invitar a un amigo (recibe 10 pts de bienvenida)",
     "❤️ Mes favoris": "❤️ Mis favoritos",
     "Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.": "Aún no tienes favoritos. Abre un evento y pulsa el corazón para añadirlo aquí.",
-    "Nouvel événement": "Nuevo evento",
+    "Publie ton événement": "Publicar un evento",
     "Publier l'événement": "Publicar el evento",
     "📩 Recevoir les nouveaux événements par email": "📩 Recibir nuevos eventos por email",
     "Événement envoyé !": "¡Evento enviado!",
@@ -757,7 +757,7 @@ const TRANSLATIONS = {
   },
   de: {
     "＋ Publier": "＋ Veröffentlichen",
-    "＋ Suggérer un événement": "＋ Event vorschlagen",
+    "＋ Publie ton événement": "＋ Event veröffentlichen",
     "Publier": "Veröffentlichen",
     "Explorer": "Entdecken",
     "Favoris": "Favoriten",
@@ -772,7 +772,7 @@ const TRANSLATIONS = {
     "📤 Inviter un ami (il reçoit 10 pts de bienvenue)": "📤 Freund einladen (erhält 10 Willkommenspunkte)",
     "❤️ Mes favoris": "❤️ Meine Favoriten",
     "Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.": "Du hast noch keine Favoriten. Öffne ein Event und tippe auf das Herz, um es hier hinzuzufügen.",
-    "Nouvel événement": "Neues Event",
+    "Publie ton événement": "Event veröffentlichen",
     "Publier l'événement": "Event veröffentlichen",
     "📩 Recevoir les nouveaux événements par email": "📩 Neue Events per E-Mail erhalten",
     "Événement envoyé !": "Event gesendet!",
@@ -877,7 +877,7 @@ const TRANSLATIONS = {
   },
   it: {  
     "＋ Publier": "＋ Pubblica",
-    "＋ Suggérer un événement": "＋ Suggerisci un evento",
+    "＋ Publie ton événement": "＋ Pubblica un evento",
     "Publier": "Pubblica",
     "Explorer": "Esplora",
     "Favoris": "Preferiti",
@@ -892,7 +892,7 @@ const TRANSLATIONS = {
     "📤 Inviter un ami (il reçoit 10 pts de bienvenue)": "📤 Invita un amico (riceve 10 pt di benvenuto)",
     "❤️ Mes favoris": "❤️ I miei preferiti",
     "Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.": "Non hai ancora preferiti. Apri un evento e tocca il cuore per aggiungerlo qui.",
-    "Nouvel événement": "Nuovo evento",
+    "Publie ton événement": "Pubblica un evento",
     "Publier l'événement": "Pubblica l'evento",
     "📩 Recevoir les nouveaux événements par email": "📩 Ricevi i nuovi eventi via email",
     "Événement envoyé !": "Evento inviato!",
@@ -997,7 +997,7 @@ const TRANSLATIONS = {
   },
   ja: {
     "＋ Publier": "＋ 投稿",
-    "＋ Suggérer un événement": "＋ イベントを提案",
+    "＋ Publie ton événement": "＋ イベントを公開",
     "Publier": "投稿",
     "Explorer": "探す",
     "Favoris": "お気に入り",
@@ -1012,7 +1012,7 @@ const TRANSLATIONS = {
     "📤 Inviter un ami (il reçoit 10 pts de bienvenue)": "📤 友達を招待（10ポイント進呈）",
     "❤️ Mes favoris": "❤️ お気に入り",
     "Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.": "まだお気に入りがありません。イベントを開いてハートをタップすると追加されます。",
-    "Nouvel événement": "新しいイベント",
+    "Publie ton événement": "イベントを公開",
     "Publier l'événement": "イベントを投稿",
     "📩 Recevoir les nouveaux événements par email": "📩 新着イベントをメールで受け取る",
     "Événement envoyé !": "イベントを送信しました！",
@@ -1117,7 +1117,7 @@ const TRANSLATIONS = {
   },
   zh: {
     "＋ Publier": "＋ 发布",
-    "＋ Suggérer un événement": "＋ 推荐活动",
+    "＋ Publie ton événement": "＋ 发布活动",
     "Publier": "发布",
     "Explorer": "探索",
     "Favoris": "收藏",
@@ -1132,7 +1132,7 @@ const TRANSLATIONS = {
     "📤 Inviter un ami (il reçoit 10 pts de bienvenue)": "📤 邀请好友（可获得10欢迎积分）",
     "❤️ Mes favoris": "❤️ 我的收藏",
     "Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.": "你还没有收藏。打开一个活动并点击爱心即可添加到这里。",
-    "Nouvel événement": "新活动",
+    "Publie ton événement": "发布活动",
     "Publier l'événement": "发布活动",
     "📩 Recevoir les nouveaux événements par email": "📩 通过邮件接收新活动",
     "Événement envoyé !": "活动已提交！",
@@ -8920,6 +8920,9 @@ const CATEGORY_SCENE = {
   Sport: "sport",
   Soirée: "village",
   Expo: "expo",
+  Spectacles: "spectacle",
+  Famille: "festif",
+  Divers: "festif",
 };
 // ---- illustrations de scène (SVG faits maison, sans photo, pour éviter tout souci de droits) ----
 const SCENES = {
@@ -11387,8 +11390,12 @@ function sansSerie(list){
   if (!out || out.n !== list.length){ out = { n: list.length, l: list.filter(e => !(e && EN_SERIE.test(e.link || ""))) }; __sansSerie.set(list, out); }
   return out.l;
 }
+// sortie proposée dans une commune loin de nos villes (publier-evenement.js) : visible autour de cette commune, pas dans la liste de la ville.
+// Gardée pour son lien partagé et les favoris (sa fiche : findEventById). nouveau/vitesse.js refait la liste quand cette réponse change.
+const LIEN_EV = new URLSearchParams(location.search).get("ev");
+function communeVisible(e){ return !e.loin || !!state.userPos || e.id === LIEN_EV || state.favorites.has(e.id); }
 function allEvents(){
-  return [...SEED_EVENTS, ...state.localEvents, ...sansSerie(state.openAgendaEvents), ...state.communityEvents, ...state.brocanteEvents, ...sansSerie(state.dataTourismeEvents), ...state.dataTourismePlaces, ...state.osmBars, ...PLACE_EVENTS, ...MARKET_EVENTS];
+  return [...SEED_EVENTS, ...state.localEvents, ...sansSerie(state.openAgendaEvents), ...state.communityEvents.filter(communeVisible), ...state.brocanteEvents, ...sansSerie(state.dataTourismeEvents), ...state.dataTourismePlaces, ...state.osmBars, ...PLACE_EVENTS, ...MARKET_EVENTS];
 }
  
 // ---- geo helpers ----
@@ -11551,7 +11558,7 @@ const PQ_DATED = /^(pq-.+)-\d{4}-\d{2}-\d{2}$/;
 function findEventById(id){
   if (id == null || id === "") return null;
   const all = allEvents();
-  const hit = all.find(e => e.id === id) || eventAliasMap().get(String(id)) || state.dataTourismeEvents.find(e => e.id === id);
+  const hit = all.find(e => e.id === id) || eventAliasMap().get(String(id)) || state.dataTourismeEvents.find(e => e.id === id) || state.communityEvents.find(e => e.loin && e.id === id);
   if (hit) return hit;
   const m = PQ_DATED.exec(String(id));
   return m ? (all.find(e => e.id === m[1]) || null) : null;
@@ -11666,7 +11673,7 @@ function calcVisibleEvents(tout){
   const nbTowns = (!state.userPos && window.__wzNeighbors) ? window.__wzNeighbors(state.city) : [];
   // peu de concerts et de soirées ici : ceux des grandes villes proches (data-loader.js)
   const caTowns = (!state.userPos && window.__wzConcertsAutour) ? window.__wzConcertsAutour(state.city) : [];
-  const preFiltered = state.userPos ? tout : tout.filter(ev => ev.city === state.city || (nbTowns.length && !ev.isPlace && !ev.isBar && nbTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 45) || (caTowns.length && (ev.category === "Musique" || ev.category === "Soirée") && !ev.isPlace && !ev.isBar && caTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 60));
+  const preFiltered = state.userPos ? tout : tout.filter(ev => !(ev.commune && ev.loin) && (ev.city === state.city || (nbTowns.length && !ev.isPlace && !ev.isBar && nbTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 45) || (caTowns.length && (ev.category === "Musique" || ev.category === "Soirée") && !ev.isPlace && !ev.isBar && caTowns.indexOf(ev.city) >= 0 && haversineKm(ref.lat, ref.lng, ev.lat, ev.lng) <= 60)));
   return preFiltered
     .map(ev => ({ ...ev, distance: haversineKm(ref.lat, ref.lng, ev.lat, ev.lng), wzVoisine: caTowns.length > 0 && nbTowns.indexOf(ev.city) < 0 && caTowns.indexOf(ev.city) >= 0 }))
     .filter(ev => state.userPos ? ev.distance <= state.radiusKm : true)
@@ -12581,7 +12588,7 @@ function populatePublishCitySelect(){
     ...CITY_REGIONS_ORDER.filter(r => byRegion[r]),
     ...Object.keys(byRegion).filter(r => !CITY_REGIONS_ORDER.includes(r)),
   ];
-  select.innerHTML = orderedRegions.map(region => {
+  select.innerHTML = '<option value="">' + t("Choisis la ville") + "</option>" + orderedRegions.map(region => {
     const keys = byRegion[region].sort((a, b) => CITIES[a].name.localeCompare(CITIES[b].name, "fr"));
     const options = keys.map(k => '<option value="' + k + '">' + CITIES[k].name + "</option>").join("");
     return '<optgroup label="' + region + '">' + options + "</optgroup>";
@@ -12594,6 +12601,8 @@ function choisirVillePublication(){
   const select = document.getElementById("publish-city-select");
   if (!select || select.dataset.choisie) return;
   if (!select.dataset.suivi) { select.dataset.suivi = "1"; select.addEventListener("change", () => { select.dataset.choisie = "1"; }); }
+  // aucune ville choisie (arrivée par le lien du formulaire) : à la personne de choisir, sinon tout partait à Paris
+  if (typeof __hasPickedCity !== "undefined" && !__hasPickedCity && !state.userPos) { select.value = ""; return; }
   if (state.city && [...select.options].some(o => o.value === state.city)) select.value = state.city;
 }
 
@@ -12812,7 +12821,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.innerHTML =
           (/^https:\/\//.test(ev.photo || "") ? '<img alt="" src="' + h(ev.photo) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
           '<div style="font-weight:700; font-size:14px;">' + (bar ? (resto ? "🍸 " : "🏛️ ") : "") + h(ev.title) + "</div>" +
-          '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? (resto ? "Inscription d'un bar · " : "Inscription d'un lieu · ") + h(ev.place) : h(ev.category) + " · " + h(ev.city) + " · " + h(ev.date) + " " + h(ev.time || "")) + "</div>" +
+          '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? (resto ? "Inscription d'un bar · " : "Inscription d'un lieu · ") + h(ev.place) : h(ev.category) + " · " + h(ev.commune || (CITIES[ev.city] ? CITIES[ev.city].name : ev.city)) + " · " + h(ev.date || "sans date") + " " + h(ev.time || "") + "<br>📍 " + h(ev.place) + "<br>💶 " + (/^(Voir sur place|Non précisé)$/.test(ev.price || "") || !ev.price ? "prix non donné" : h(ev.price))) + "</div>" +
           '<div style="font-size:13px; margin-bottom:8px; white-space:pre-line;">' + h(ev.description) + "</div>" +
           '<div style="font-size:11px; color:#999; margin-bottom:8px;">Par : ' + h(ev.authorEmail || "utilisateur anonyme") + "</div>" +
           '<div style="display:flex; gap:8px;">' +
@@ -12886,7 +12895,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const b = e.target.closest("button"); if (!b) return;
     const statut = (id, s, ok) => { b.disabled = true; (s === "approved" ? validerFiche(id) : db.collection("communityEvents").doc(id).update({ status: s })).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
     if (b.dataset.voir){
-      const f = allEvents().find(x => x.id === b.dataset.voir || String(x.id).startsWith(b.dataset.voir + "~"));   // « ~ » : soirée de bar qui revient chaque semaine
+      const f = allEvents().find(x => x.id === b.dataset.voir || String(x.id).startsWith(b.dataset.voir + "~")) || findEventById(b.dataset.voir);   // « ~ » : soirée de bar qui revient chaque semaine
       if (!f){ b.textContent = "Fiche introuvable"; return; }
       moderationModal.classList.add("hidden"); openDetail(f.id); window.scrollTo(0, 0);
     } else if (b.dataset.retirer){
@@ -13233,8 +13242,11 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const submitBtn = e.target.querySelector("button[type=submit], .btn-primary");
     const fd = new FormData(e.target);
-    const city = fd.get("city");
-    const place = fd.get("place");
+    const P = window.__wzPublier, commune = P ? P.commune() : null;   // petite commune (publier-evenement.js)
+    const city = commune ? commune.ville : fd.get("city");
+    if (!CITIES[city]) return;
+    const centre = commune || CITIES[city], nomVille = commune ? commune.nom : CITIES[city].name;
+    const place = commune && !fd.get("place").toLowerCase().includes(commune.nom.toLowerCase()) ? fd.get("place") + ", " + commune.nom : fd.get("place");
     const user = auth.currentUser;
     if (!user) {
       alert("Un instant, la connexion n'est pas encore prête — réessaie dans quelques secondes.");
@@ -13246,11 +13258,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 1. on tente de localiser précisément l'adresse saisie ; à défaut, le centre-ville
     // (avant : un point tiré au hasard, donc une fausse adresse sur la carte).
-    let coords = await geocodePlace(place, CITIES[city].name);
-    if (!coords) {
+    let coords = await geocodePlace(fd.get("place"), nomVille);
+    // une adresse trouvée à plus de 30 km est celle d'une autre commune du même nom
+    if (!coords || haversineKm(coords.lat, coords.lng, centre.lat, centre.lng) > 30) {
       coords = {
-        lat: CITIES[city].lat,
-        lng: CITIES[city].lng,
+        lat: centre.lat,
+        lng: centre.lng,
       };
     }
 
@@ -13279,7 +13292,7 @@ document.addEventListener("DOMContentLoaded", () => {
       place, 
       lat: coords.lat,
       lng: coords.lng,
-      price: "Non précisé",
+      price: P ? P.prix(fd.get("price")) : fd.get("price") || "Voir sur place",
       thumb: "alt",
       photo: photoUrl || null,
       description: fd.get("description") || "Événement publié par un utilisateur.",
@@ -13288,6 +13301,7 @@ document.addEventListener("DOMContentLoaded", () => {
       authorEmail: user.email || null,
       createdAt: Date.now(),
     };
+    if (commune) { newEvent.commune = commune.nom; if (commune.loin) newEvent.loin = true; }
 
     db.collection("communityEvents").doc(newEvent.id).set(newEvent)
       .then(() => {
@@ -13295,6 +13309,7 @@ document.addEventListener("DOMContentLoaded", () => {
         saveLoyalty();
         renderLoyalty();
         e.target.reset();
+        if (P) P.remettre();
         publishPhotoFile = null;
         if (publishPhotoPreview) publishPhotoPreview.innerHTML = "";
         showView("confirm");

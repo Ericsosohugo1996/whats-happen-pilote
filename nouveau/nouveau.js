@@ -39,7 +39,7 @@
 
   var head = el("header", "nv-head",
     '<div class="nv-bar"><button type="button" class="nv-logo" data-nv="top" aria-label="Whazup, haut de la page"><img src="logo.svg" width="30" height="30" alt=""><span>Whazup</span></button>' +
-    '<nav aria-label="Navigation principale"><button type="button" data-nv="explore">Explorer</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="carnet">Mon carnet</button><button type="button" data-nv="create">Créer un événement</button></nav>' +
+    '<nav aria-label="Navigation principale"><button type="button" data-nv="explore">Explorer</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="carnet">Mon carnet</button><button type="button" data-nv="create">Invite tes amis</button></nav>' +
     '<span class="nv-sp"></span>' +
     '<button type="button" class="nv-btn" data-nv="city" aria-label="Changer de ville">' + ic("pin", 16) + '<span class="nv-city">Ville</span></button>' +
     '<button type="button" class="nv-btn nv-ic" data-nv="favs" aria-label="Mes favoris">' + ic("heart", 18) + '<span class="nv-badge" hidden></span></button>' +
@@ -57,16 +57,16 @@
     '<div class="nv-seg" role="group" aria-label="Choisir un moment">' + SEG.map(function (s) { return '<button type="button" data-when="' + s[0] + '" aria-pressed="false"><span>' + s[1] + "</span><em></em></button>"; }).join("") + "</div>" +
     '<div class="nv-row nv-sur"><button type="button" class="nv-big nv-coral" data-nv="surprise" data-mag>' + ic("star") + 'Surprends-moi</button></div>' +   // déc. 2026 : visible dès l'arrivée, avant « À ne pas manquer »
     '<div id="nv-mq"><div class="nv-mqh"><b>À ne pas manquer</b><button type="button" data-nv="explore">Tout voir</button></div><div class="nv-mqr"><i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i></div></div>' +
-    '<div class="nv-row"><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("plus") + "Crée ton événement</button></div>" +
+    '<div class="nv-row"><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("send") + "Invite tes amis</button></div>" +
     '<button type="button" class="nv-mine" data-nv="mine" hidden></button>');
 
   function qa(key, icon, col, t, s, tag) { return "<" + (tag || "button") + (tag === "a" ? ' href="adresses.html"' : ' type="button"') + ' class="nv-qa" data-nv="' + key + '"><span class="nv-qi" style="--c:' + col + '">' + ic(icon, 22) + "</span><b>" + t + "</b><small>" + s + "</small></" + (tag || "button") + ">"; }
   var quick = el("section", "nv-quick",
-    '<div class="nv-qg">' + qa("cafe", "cup", "#C8381F", "Cafés &amp; tables sympas", "Où déjeuner, goûter ou dîner.", "a") +
+    '<div class="nv-qg">' + qa("create", "send", "#C2257A", "Invite tes amis", "Une soirée ou une sortie privée, sur invitation.") +   // loin de « Publie ton événement » : l'un est privé, l'autre public (Eric, 30/12/2026)
     '<div class="nv-qa nv-thu" hidden><span class="nv-qi" style="--c:#4B4CE0">' + ic("bell", 22) + "</span><b>Ton week-end, chaque jeudi</b><small></small><span class=\"nv-thu-a\"><button type=\"button\" data-nv=\"thu\">Activer</button><button type=\"button\" data-nv=\"thu-no\">Plus tard</button></span></div>" +
-    qa("create", "send", "#C2257A", "Invite tes amis", "Soirée, sortie, rendez-vous, en 1 minute.") +
-    qa("suggest", "pen", "#0B7A46", "Les Whazupeurs", "Fais découvrir ta commune : propose une sortie.") + "</div>" +
-    '<div class="nv-links"><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="news">Nouveautés</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="photo">Photo souvenir</button><button type="button" data-nv="trip">Prépare ton séjour</button><button type="button" data-nv="about">À propos de la ville</button></div>');
+    qa("cafe", "cup", "#C8381F", "Cafés &amp; tables sympas", "Où déjeuner, goûter ou dîner.", "a") +
+    qa("suggest", "pen", "#0B7A46", "Publie ton événement", "Visible par tous sur Whazup, après vérification.") + "</div>" +
+    '<div class="nv-links"><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="news">Nouveautés</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="photo">Photo souvenir</button><button type="button" data-nv="trip">Prépare ton séjour</button><button type="button" data-nv="whazupeurs">Les Whazupeurs</button><button type="button" data-nv="about">À propos de la ville</button></div>');
 
   var xhead = el("section", "nv-xhead",
     '<div class="nv-h"><div><div class="nv-kick">Explorer</div><h2></h2></div><div class="nv-weather"></div></div>' +
@@ -86,7 +86,7 @@
   var foot = el("footer", "nv-foot",
     '<div><span class="nv-logo"><img src="logo.svg" width="28" height="28" alt="" loading="lazy"><span>Whazup</span></span><p>Les sorties autour de toi.</p></div>' +
     '<div><b>Explorer</b><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="city">Changer de ville</button><button type="button" data-nv="back">Retour aux choix</button></div>' +
-    '<div><b>Participer</b><button type="button" data-nv="create">Créer un événement</button><button type="button" data-nv="suggest">Les Whazupeurs</button><button type="button" data-nv="friends">Mes amis</button></div>' +
+    '<div><b>Pour tout le monde</b><button type="button" data-nv="suggest">Publie ton événement</button></div><div><b>Entre amis</b><button type="button" data-nv="create">Invite tes amis</button><button type="button" data-nv="friends">Mes amis</button></div>' +
     '<div><b>Whazup</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>');
   var aurora = el("div", "nv-aurora", "<i></i><i></i><i></i>"); aurora.setAttribute("aria-hidden", "true");
   [aurora, hero, quick, xhead, more, suiv, marq, season, town, villes, news, foot].forEach(function (e) { host.appendChild(e); });
@@ -490,7 +490,8 @@
     favs: function () { showView("favorites"); },
     friends: function () { press("#btn-friends-header"); },
     account: function () { press("#btn-account"); },
-    suggest: function () { if (window.__wzWhazupeurs) window.__wzWhazupeurs(); else showView("publish"); },
+    suggest: function () { showView("publish"); },
+    whazupeurs: function () { if (window.__wzWhazupeurs) window.__wzWhazupeurs(); },
     surprise: function (b) { var r = b.getBoundingClientRect(); if (!window.__wzEnveloppe) confetti(r.left + r.width / 2, r.top + r.height / 2); press("#sc-surprise"); },
     near: function () { if (typeof __nearMeShow === "function") __nearMeShow(); },
     news: function () { press("#sc-new"); },
@@ -685,7 +686,7 @@
         bar.firstChild.setAttribute("aria-pressed", String(!!ev && setHasEvent(state.favorites, ev)));
         // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là
         if (ev && !ev.description) { var n = 0, t = setInterval(function () { var e2 = state.currentEventId === ev.id && !vd.classList.contains("hidden") ? findEventById(ev.id) : null; if (e2 && e2.description) $("#detail-desc").textContent = e2.description; if (!e2 || e2.description || ++n > 30) clearInterval(t); }, 700); }
-        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : "Prix à vérifier avec l’organisateur";   // mots choisis par Eric
+        var pr = $("#detail-price"); if (pr && /^(Voir sur place|Non précisé)$/.test(pr.textContent.trim())) pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : "Prix à vérifier avec l’organisateur";   // mots choisis par Eric
         if (pr && !(ev && ev.isPlace)) prixOu(pr, ev);
         // l'organisateur a écrit « complet » dans le titre : on le dit clairement, avant le prix et « J'y vais »
         var cp = $("#nv-complet"), plein = ev && !ev.isPlace && window.WzSelection && WzSelection.complet(ev);

@@ -60,6 +60,11 @@ const GESTES = {
   },
   "Mon carnet": async (p) => { await toucher(p, "« Mon carnet »", "#nav-carnet-btn"); await voir(p, "« Ajouter une photo »", "#cn-photo"); await toucher(p, "« Passeport »", "button", /^\s*Passeport/); await voir(p, "Le passeport", "*", { texte: /^\s*Mon passeport\s*$/ }); await toucher(p, "« Retour » du passeport", "button", /Retour/); await toucher(p, "« Retour » du carnet", "#souvenirs-close-btn"); await voir(p, "L'accueil après le carnet", "#nv-q"); },
   "Photo souvenir": async (p) => { await toucher(p, "« Photo souvenir »", ".wz-cam"); await voir(p, "« Enregistrer »", "#souvenir-save-btn"); await toucher(p, "« Annuler »", "#souvenir-cancel-btn"); await voir(p, "L'accueil après la photo", "#nv-q"); },
+  "Publie ton événement": async (p) => {
+    await toucher(p, "« Publie ton événement »", ".nv-qa", "Publie ton événement"); await voir(p, "La case du prix", '#publish-form [name="price"]'); await toucher(p, "« Ta commune n'est pas dans la liste ? »", "#publish-commune-btn");
+    await p.locator("#publish-commune-input").pressSequentially("chamonix", { delay: 60 }); await toucher(p, "la commune proposée", "#publish-commune-res button", "Chamonix"); await attendre(p, "la commune touchée n'est pas gardée", () => (window.__wzPublier.commune() || {}).dep === "74");
+    await toucher(p, "« Retour »", "#btn-back-publish"); await voir(p, "L'accueil après le formulaire", "#nv-q");
+  },
   "Mes amis": async (p) => { await toucher(p, "« Mes amis »", '[aria-label="Mes amis"]'); await voir(p, "« Inviter un ami »", "#friends-invite-big"); },
   "Mon compte": async (p) => { await toucher(p, "« Mon compte »", '[aria-label="Mon compte"]'); await voir(p, "« Se connecter »", "#btn-account-login"); }
 };

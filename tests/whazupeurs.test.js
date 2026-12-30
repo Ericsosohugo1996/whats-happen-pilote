@@ -93,7 +93,8 @@ test("les exemples ne se chargent que sur la version d'essai", () => {
   const w = { location: { hostname: "whazup.fr" }, document: {} }; w.window = w; vm.runInNewContext(lire("whazupeurs-exemples.js"), w); assert.strictEqual(w.__wzpExemples, undefined);
 });
 test("branchements : tuile de l'accueil, chargement, modération", () => {
-  assert.match(lire("nouveau/nouveau.js"), /suggest: function \(\) \{ if \(window\.__wzWhazupeurs\)/);
+  // essai du 30/12 : la tuile ouvre « Publie ton événement » (validé pour le 31/12), les Whazupeurs ont leur propre lien
+  assert.match(lire("nouveau/nouveau.js"), /whazupeurs: function \(\) \{ if \(window\.__wzWhazupeurs\)/);
   const p = lire("plus-tard.js"); assert.ok(p.includes('"min/whazupeurs.js"') && p.includes('"__wzWhazupeurs"') && p.indexOf("whazupeurs.js") < p.indexOf('FB + "app-compat.js"'));
   assert.match(lire("app.js"), /data-wzp="moderation"/); assert.strictEqual(lire("app.js").split('startsWith("community-whazupeur-")').length, 4);   // à vérifier, validées, refusées
   assert.match(lire("delete-account.js"), /quoi: "compte"/);

@@ -268,7 +268,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
 </div> 
      <button class="btn-ghost" id="btn-friends-header" aria-label="Mes amis" style="margin-right:6px;">👥</button>
     <button class="btn-ghost" id="btn-account" aria-label="Mon compte" style="margin-right:6px;">👤</button>
-    <button class="btn-ghost" id="btn-publish-header" data-i18n="＋ Suggérer un événement">＋ Suggérer un événement</button>
+    <button class="btn-ghost" id="btn-publish-header" data-i18n="＋ Publie ton événement">＋ Publie ton événement</button>
   </header>
    <div id="itinerary-modal" class="modal hidden">
   <div class="modal-content">
@@ -525,7 +525,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   <!-- ===================== VUE : PUBLICATION ===================== -->
   <main id="view-publish" class="view hidden">
     <button class="back-btn" id="btn-back-publish" data-i18n="← Retour">← Retour</button>
-    <h1 class="form-title" data-i18n="Nouvel événement">Nouvel événement</h1>
+    <h1 class="form-title" data-i18n="Publie ton événement">Publie ton événement</h1>
     <p class="form-sub" data-i18n="Ton événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).">Ton événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).</p>
     <form id="publish-form" class="publish-form">
       <label class="field">
@@ -542,7 +542,11 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   <option value="Sport">Sport</option>
   <option value="Soirée">Soirée</option>
     <option value="Expo">Expo</option>
+  <option value="Spectacles">Théâtre, spectacle</option>
+  <option value="Famille">En famille</option>
+  <option value="Divers">Atelier</option>
   <option value="Bons plans">Bons plans</option>
+  <option value="Divers">Autre sortie</option>
 </select> 
       </label> 
       <div class="field-row">
@@ -555,14 +559,26 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
           <input type="time" name="time" required>
         </label>
       </div>
-      <label class="field">
+      <label class="field" id="publish-city-field">
         <span data-i18n="Ville">Ville</span>
         <select name="city" id="publish-city-select" required>
         </select>
       </label>
+      <div class="field hidden" id="publish-commune-field">
+        <label class="field">
+          <span data-i18n="Commune">Commune</span>
+          <input type="text" id="publish-commune-input" autocomplete="off" data-i18n-placeholder="Écris le nom de ta commune" placeholder="Écris le nom de ta commune">
+        </label>
+        <div class="wz-com-res" id="publish-commune-res" aria-live="polite"></div>
+      </div>
+      <button type="button" class="publish-lien" id="publish-commune-btn">Ta commune n'est pas dans la liste ?</button>
       <label class="field">
         <span data-i18n="Lieu précis">Lieu précis</span>
         <input type="text" name="place" data-i18n-placeholder="Adresse ou nom du lieu" placeholder="Adresse ou nom du lieu" required>
+      </label>
+      <label class="field">
+        <span data-i18n="Prix (facultatif)">Prix (facultatif)</span>
+        <input type="text" name="price" maxlength="40" data-i18n-placeholder="Gratuit, 5 €…" placeholder="Gratuit, 5 €…">
       </label>
       <label class="field">
         <span data-i18n="Description">Description</span>
