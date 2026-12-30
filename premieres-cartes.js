@@ -20,6 +20,9 @@ function regle(racine, jour, heure) {
   vm.runInNewContext(fs.readFileSync(path.join(racine, "nouveau", "selection.js"), "utf8"), w);
   return w.window.WzSelection.choisir;
 }
+// photos dont une copie réduite est chez nous (photo-cache.js) : marquées, pour que le téléphone demande tout de suite la bonne adresse (data-loader.js)
+function copies(racine) { try { return new Set(JSON.parse(fs.readFileSync(path.join(racine, "photos-local", "index.json"), "utf8")).h); } catch (e) { return new Set(); } }
+function cle(s) { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return ("00000000" + x.toString(16)).slice(-8); }   // même calcul que data-loader.js
 // « Ce soir » : la même définition que window.__wzIsTonight (app.js), relue dans app.js
 function ceSoir(racine) {
   const s = fs.readFileSync(path.join(racine, "app.js"), "utf8"), a = s.indexOf("window.__wzIsTonight = window.__wzIsTonight ||"), b = s.indexOf("\n};", a);
@@ -35,13 +38,13 @@ function auJour(e, jour) {
   return c;
 }
 function preparer(racine, liste, jours) {
-  const soir = ceSoir(racine), sorties = [], place = new Map(), j = {};
+  const soir = ceSoir(racine), chezNous = copies(racine), sorties = [], place = new Map(), j = {};
   for (const jour of jours) {
     const l = liste.map((e) => auJour(e, jour)).filter((e) => e && soir(e, jour)), creneaux = [];
     for (const h of HEURES) {
       const choix = regle(racine, jour, h)(l, "wz-tonight", NOMBRE); if (choix.length < MINI) { creneaux.push([h, []]); continue; }
       const nos = Array.from(choix).map((e) => {
-        const k = jour + "|" + e.id; if (!place.has(k)) { const c = {}; CHAMPS.forEach((x) => { if (e[x] !== undefined && e[x] !== "") c[x] = e[x]; }); place.set(k, sorties.push(c) - 1); }
+        const k = jour + "|" + e.id; if (!place.has(k)) { const c = {}; CHAMPS.forEach((x) => { if (e[x] !== undefined && e[x] !== "") c[x] = e[x]; }); if (chezNous.has(cle(String(e.photo)))) c.local = 1; place.set(k, sorties.push(c) - 1); }
         return place.get(k);
       });
       if (!creneaux.length || JSON.stringify(creneaux[creneaux.length - 1][1]) !== JSON.stringify(nos)) creneaux.push([h, nos]);
