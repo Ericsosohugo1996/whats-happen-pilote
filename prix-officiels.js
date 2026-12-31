@@ -57,10 +57,13 @@ const charger = (f) => { try { const j = JSON.parse(fs.readFileSync(f || FICHIER
 // case « Gratuit » cochée sur une sortie qui se paie presque toujours (repas, ski, ciné-conférence), ou vendue en billetterie : on ne l'affiche pas
 const DOUTE_TITRE = /\b(diners?|dejeuners?|repas|brunchs?|banquets?|menus?|degustations?|oenolog\w*|ski|raquettes?|premieres traces|connaissance du monde|croisieres?|lotos?|bingo|stages?|spa|massages?|escape game)\b/;
 const DOUTE_TEXTE = /\b(diners?[- ](?:spectacles?|concerts?)|billetterie|tarifs? (?:plein|reduit)|payante?s?|places? en vente)\b/;
+const SELON = "Gratuit selon l'office de tourisme";
 function gratuitDouteux(e) { return DOUTE_TITRE.test(fold(e.title)) || DOUTE_TEXTE.test(fold(e.description)) || !!fauxGratuit({ title: e.title, description: e.description, price: "Gratuit" }) || enVente(e.link) || enVente(e.billetterie); }
 function appliquer(items, prix) {
   const n = { prix: 0, gratuits: 0, gratuitsDouteux: 0 };
-  for (const e of items) { if (e.isPlace || !sansPrix(e.price) || !String(e.id).startsWith("dt-")) continue; const p = prix[String(e.id).slice(3)]; if (!p) continue; if (p === "Gratuit" && gratuitDouteux(e)) { n.gratuitsDouteux++; continue; } e.price = p; e.priceSource = "DATAtourisme"; n[p === "Gratuit" ? "gratuits" : "prix"]++; }
+  for (const e of items) { if (e.isPlace || !sansPrix(e.price) || !String(e.id).startsWith("dt-")) continue; const p = prix[String(e.id).slice(3)]; if (!p) continue; if (p === "Gratuit" && gratuitDouteux(e)) { n.gratuitsDouteux++; continue; }
+    e.price = p === "Gratuit" && /^(Spectacles|Musique|Musique classique)$/.test(e.category) ? SELON : p;   // un spectacle est rarement gratuit : on dit qui l'affirme
+    e.priceSource = "DATAtourisme"; n[p === "Gratuit" ? "gratuits" : "prix"]++; }
   return n;
 }
 module.exports = { FICHIER, prixEcrit, prixOffres, charger, appliquer };

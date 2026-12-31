@@ -497,9 +497,9 @@ for (const { kind, file } of SOURCES) {
     console.log("positions lues dans l'adresse :", JSON.stringify(require("./positions-adresses.js").corriger(items, require("./positions-adresses.json"))));
     // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
     console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
+    { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
     // en dernier, celui que l'office écrit lui-même dans DATAtourisme : « Gratuit » coché, « Plein 19 € / Réduit 17 € » (voir prix-officiels.js)
     { const PO = require("./prix-officiels.js"); console.log("prix écrits par l'office :", JSON.stringify(PO.appliquer(items, PO.charger()))); }
-    { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
     // 12 bis) description de la même sortie, publiée par une autre source ; après les prix, exprès (voir textes-repris.js)
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
     console.log("jours à vérifier, dits dans le texte :", require("./jours-ouverture.js").noter(items));

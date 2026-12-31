@@ -31,5 +31,6 @@ test("« Gratuit » coché sur un repas, un cours de ski ou une sortie en billet
   for (const t of ["Soirée Dîner-Concert KARAOKÉ à la Meunerie", "Dégustation de vins", "Connaissance du monde : Australie", "Premières traces"]) assert.strictEqual(F(t, ""), "Voir sur place", t);
   assert.strictEqual(F("Concert", "Tarif plein à la billetterie du théâtre."), "Voir sur place");
   assert.strictEqual(F("Fête de la musique", "Venez vous divertir."), "Gratuit");
+  assert.strictEqual(F("Concert du Nouvel An", "", { category: "Musique" }), "Gratuit selon l'office de tourisme");
   assert.strictEqual(P.prixEcrit("Billet de 12 à 18€."), "Billet de 12 à 18€");
 });
