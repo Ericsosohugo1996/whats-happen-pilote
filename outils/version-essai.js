@@ -2,7 +2,9 @@
 // Lancer : node outils/version-essai.js [dossier]   (par défaut : version-essai/)
 // - même site, sans les pages Google (sorties/, 50 000 fichiers) : leurs adresses renvoient vers whazup.fr ;
 // - invisible pour Google (robots.txt et en-tête noindex), bandeau « Version d'essai » en haut ;
-// - aucune écriture dans la base : favoris de compte, demandes, photos, votes sont refusés. La lecture reste normale.
+// - aucune écriture dans la base : favoris de compte, demandes, photos, votes sont refusés. La lecture reste normale ;
+// - avec ?base=essai dans l'adresse, le site utilise le Firebase d'essai (projet whazup-essai, séparé) et tout y est enregistré pour de vrai.
+//   Le téléphone s'en souvient ; ?base=normale revient au réglage habituel. Le vrai Firebase reste toujours sans écriture ici.
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const RACINE = path.join(__dirname, ".."), SORTIE = path.resolve(process.argv[2] || path.join(RACINE, "version-essai"));
 const EXCLUS = /^(sorties|partage|\.github|tests|outils|data\/photos-verifiees\/_|CNAME$|robots\.txt$|sitemap.*\.xml$|google[0-9a-f]+\.html$|CLAUDE\.md$)/;
@@ -11,8 +13,16 @@ const MAX_FICHIERS = 20000;   // limite gratuite de Cloudflare
 const NAVIGATEUR = `// Version d'essai : rien n'est enregistré dans la base du vrai site.
 (function () {
   function non() { console.warn("Version d'essai : enregistrement ignoré"); return Promise.reject(Object.assign(new Error("Version d'essai : rien n'est enregistré."), { code: "essai/lecture-seule" })); }
+  var ESSAI = { apiKey: "AIzaSyDRMh_CbcfE_Il_yEOXXsNWkv9yII6nrdY", authDomain: "whazup-essai.firebaseapp.com", projectId: "whazup-essai", storageBucket: "whazup-essai.firebasestorage.app", messagingSenderId: "886391058263", appId: "1:886391058263:web:2fd190ed2f258b26701812" };
+  var base = false;
+  try { var q = /[?&]base=(essai|normale)\\b/.exec(location.search); if (q) localStorage.setItem("wz_base", q[1]); base = localStorage.getItem("wz_base") === "essai"; } catch (e) {}
+  if (base) {   // app.js donne la configuration du vrai site : elle est remplacée avant de servir
+    window.__wzBaseEssai = true; var vraie;
+    Object.defineProperty(window, "__wzFirebase", { configurable: true, get: function () { return vraie && function () { return vraie(ESSAI); }; }, set: function (f) { vraie = f; } });
+  }
   // firebase-apres.js appelle ceci dès que Firebase est chargé, avant la moindre écriture
   window.__wzAvantFirebase = function () {
+    if (firebase.app().options.projectId === "whazup-essai") return;   // seul le Firebase d'essai accepte d'enregistrer
     var f = firebase.firestore;
     ["set", "update", "delete"].forEach(function (k) { f.DocumentReference.prototype[k] = non; });
     f.CollectionReference.prototype.add = non; f.WriteBatch.prototype.commit = non; f.Firestore.prototype.runTransaction = non;
@@ -22,7 +32,7 @@ const NAVIGATEUR = `// Version d'essai : rien n'est enregistré dans la base du 
     }, 30);
   };
   function bandeau() {
-    var b = document.createElement("div"); b.textContent = "Version d'essai · rien n'est enregistré"; b.id = "wz-essai";
+    var b = document.createElement("div"); b.textContent = base ? "Version d'essai · base de test" : "Version d'essai · rien n'est enregistré"; b.id = "wz-essai";
     b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0);z-index:2147483647;background:#FFD23F;color:#14213D;font:700 11px/1.6 system-ui,sans-serif;padding:1px 12px;border-radius:0 0 10px 10px;pointer-events:none;white-space:nowrap";
     document.body.appendChild(b);
   }
