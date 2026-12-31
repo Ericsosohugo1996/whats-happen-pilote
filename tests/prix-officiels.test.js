@@ -23,6 +23,13 @@ test("« Gratuit » coché : gratuit pour tous seulement, sans autre tarif", () 
 });
 test("seules les fiches officielles sans prix sont complétées", () => {
   const l = [{ id: "dt-a", price: "Voir sur place" }, { id: "dt-b", price: "5 €" }, { id: "oa-a", price: "Voir sur place" }, { id: "dt-c", price: "Voir sur place" }];
-  assert.deepStrictEqual(P.appliquer(l, { a: "Gratuit", b: "Gratuit" }), { prix: 0, gratuits: 1 });
+  assert.deepStrictEqual(P.appliquer(l, { a: "Gratuit", b: "Gratuit" }), { prix: 0, gratuits: 1, gratuitsDouteux: 0 });
   assert.deepStrictEqual(l.map((e) => e.price), ["Gratuit", "5 €", "Voir sur place", "Voir sur place"]);
+});
+test("« Gratuit » coché sur un repas, un cours de ski ou une sortie en billetterie : le prix reste à vérifier", () => {
+  const F = (title, description, x) => { const e = { id: "dt-a", price: "Voir sur place", title, description, ...x }; P.appliquer([e], { a: "Gratuit" }); return e.price; };
+  for (const t of ["Soirée Dîner-Concert KARAOKÉ à la Meunerie", "Dégustation de vins", "Connaissance du monde : Australie", "Premières traces"]) assert.strictEqual(F(t, ""), "Voir sur place", t);
+  assert.strictEqual(F("Concert", "Tarif plein à la billetterie du théâtre."), "Voir sur place");
+  assert.strictEqual(F("Fête de la musique", "Venez vous divertir."), "Gratuit");
+  assert.strictEqual(P.prixEcrit("Billet de 12 à 18€."), "Billet de 12 à 18€");
 });
