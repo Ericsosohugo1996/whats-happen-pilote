@@ -88,6 +88,18 @@
     return BANQUE.test(u + " " + c) || PIXABAY.test(u) || (/^datatourisme/.test(src) && LIBRE.test(c));
   }
 
+  // L'image d'ambiance des listes communes (stade, boîte de nuit, scène rock, halle) correspond-elle vraiment à la sortie ? (30/12/2026)
+  // Une piste de danse va à un réveillon ou à un bal, une scène à un concert rock ; pas à un loto, à un concert d'épiphanie ni à une randonnée.
+  // Sinon, on montre plutôt la commune ou le quartier de la sortie.
+  var FETE = /\b(bals?|djs?|dans\w*|disco\w*|clubbing|karaoke|electro|techno|salsa|bachata|kizomba|nouvel an|reveillons?|sylvestre|31 decembre|fete|party|new year)\b/,
+    SCENE = /\b(rock|metal|punk|blues|jazz|funk|reggae|rap|hip hop|pop|tribute|jam|live)\b/;
+  function ambianceJuste(ev) {
+    var t = fold(String((ev && ev.title) || "")).replace(/[^a-z0-9]+/g, " "), c = ev && ev.category;
+    if (c === "Soirée") return FETE.test(t) || SCENE.test(t);
+    if (c === "Musique") return SCENE.test(t) || (FETE.test(t) && !/\bconcert\b/.test(t));
+    return !/^(Marché|Brocante|Expo|Festival|Sport)$/.test(c);
+  }
+
   return { fold: fold, words: words, shareWord: shareWord, isTourist: isTourist, isLarge: isLarge,
-    isBarOrResto: isBarOrResto, isMarketLike: isMarketLike, AMBIANCE_POOLS: AMBIANCE_POOLS, banque: banque, COMMON: COMMON };
+    isBarOrResto: isBarOrResto, isMarketLike: isMarketLike, AMBIANCE_POOLS: AMBIANCE_POOLS, banque: banque, ambianceJuste: ambianceJuste, COMMON: COMMON };
 });

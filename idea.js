@@ -275,7 +275,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // complet / annulé / reporté : on ne propose pas une sortie qu'on ne peut pas faire
   var CLOSED_START_RE = /^\s*\W*(complet|annul[ée]e?|report[ée]e?|sold.?out)(?![a-zà-ÿ])/i, CLOSED_CAPS_RE = /\b(COMPLET|ANNUL[ÉE]E?|REPORT[ÉE]E?)(?![A-Za-zÀ-ÿ])/;   // \b ne marche pas après « É » : « Concert ANNULÉ » passait
   var CLOSED_DESC_RE = /^\W*(COMPLET|ANNUL[ÉE]E?|REPORT[ÉE]E?)(?![A-Za-zÀ-ÿ])/;   // l'organisateur l'écrit en tête de son texte
-  function isClosed(t) { t = String(t || ""); return CLOSED_START_RE.test(t) || CLOSED_CAPS_RE.test(t); }
+  var CLOSED_END_RE = /[:|(\[\-–—]\s*(complet|sold.?out|annul[ée]e?|report[ée]e?)\W*$/i;   // « Bal du Nouvel An : Complet »
+  function isClosed(t) { t = String(t || ""); return CLOSED_START_RE.test(t) || CLOSED_CAPS_RE.test(t) || CLOSED_END_RE.test(t); }
   var BENEV_RE = /(b[ée]n[ée]vol|cherche (son|ses) |recherche de volontaires|\bstaff\b)/i;
   // liste à compléter : mots du titre qu'on ne veut jamais voir dans « Surprends-moi » (ils restent visibles dans la liste complète)
   var SKIP_RE = /(\bagenda\s+20\d\d\b|visite\s+coquine|maisons?\s+closes)/i;
@@ -284,6 +285,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (ev.isPlace) return !JUNK_PLACE_RE.test(String(ev.title || ""));
     if (ev.category === "Divers" && JOB_RE.test(String(ev.title || "") + " " + String(ev.place || ""))) return false;
     if (BENEV_RE.test(String(ev.title || "")) || isClosed(ev.title) || CLOSED_DESC_RE.test(String(ev.description || "")) || /^(Date à vérifier : |Jours d'ouverture à vérifier)/.test(String(ev.description || ""))) return false;   // en doute : voir fiabilite.js et jours-ouverture.js
+    if (/^\W*fermeture\b/i.test(String(ev.title || "")) || window.WzMarches && WzMarches.pasSure && WzMarches.pasSure(ev, today())) return false;   // réservation close, vente terminée, lieu fermé ce jour-là (jours-marche.js)
     if (STAGE_RE.test(String(ev.title || ""))) return false;
     if (DATING_RE.test(String(ev.title || ""))) return false;
     var m = mins(ev.time);
