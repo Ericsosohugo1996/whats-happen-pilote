@@ -44,7 +44,7 @@
   function photo(ev) {
     var u = String(ev.photo || ""); if (!u) return Promise.resolve(null);
     u = window.__wzPhotoReduite && window.__wzPhotoReduite(u) || u;   // Wikimedia refuse ses images en taille d'origine
-    var small = /^https?:/i.test(u) && !/wsrv\.nl|whazup\.fr/i.test(u) ? "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=900&we&output=webp&q=78" : "";   // même service de réduction que les cartes
+    var small = /^https?:/i.test(u) && !/wsrv\.nl|whazup\.fr|firebase/i.test(u) ? "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=900&we&output=webp&q=78" : "";   // même service de réduction que les cartes
     if (!small) return load(u, 4000);
     return new Promise(function (ok) {   // image réduite d'abord ; si elle échoue ou traîne, l'image d'origine part aussi : la première arrivée gagne
       var left = 1, started = false;

@@ -67,6 +67,11 @@ test("attendre puis refuser : motif lu par l'auteur, historique complet, photo e
   await M.recharger(); await M.refuser(id, "Publicité", "Non merci"); assert.deepStrictEqual([base.communityEvents[id].status, base.communityEvents[id].suivi.motif, "photoAttente" in base.communityEvents[id]], ["rejected", "Publicité", false]);
   assert.deepStrictEqual(base.communityContacts[id].historique.map((l) => l.etat), ["attente", "refusee"]);
 });
+test("compte supprimé : les photos restantes partent seules, jamais celles d'une fiche qui existe", async () => {
+  const id = "community-whazupeur-demande-9", { M, base, photos } = moderation([P("1", { status: "approved", authorId: "autre" }), F({ id, status: "pending", authorId: "parti", createdAt: 9, photo: null, demande: { quoi: "compte", pour: "", texte: "community-whazupeur-1 community-whazupeur-7 ../x" } }, null)]);
+  photos["community-whazupeur-1"] = photos["community-whazupeur-7"] = 1; await M.recharger();
+  assert.deepStrictEqual(Object.keys(photos), ["community-whazupeur-1"]); assert.ok(!(id in base.communityEvents));
+});
 test("retirée n'est pas refusée : l'auteur et les chiffres font la différence", async () => {
   const { M, base } = moderation([P("1", { status: "approved" }), P("2", {})]), a = "community-whazupeur-1", b = "community-whazupeur-2";
   await M.recharger(); await M.refuser(a, "Demande de son auteur", "Retirée"); await M.refuser(b, "Publicité", "Non");
