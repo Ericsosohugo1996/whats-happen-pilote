@@ -5,7 +5,7 @@
 //  - lien : seulement une billetterie connue (même liste que « Réserver » dans nouveau/ameliorations.js).
 // Aucune demande de plus à OpenAgenda. Pour annuler : retirer les lignes « openagenda-fiche.js » des deux robots openagenda-*.js.
 "use strict";
-const { extrait } = require("./textes-organisateur.js"), { sansTexte } = require("./textes-repris.js");
+const { extrait, mention } = require("./textes-organisateur.js"), { sansTexte } = require("./textes-repris.js");
 const { prixDuTexte, sansPrix, enVente } = require("./prix.js");
 const BILLETTERIE = /(^|\.)(ticketmaster\.fr|shotgun\.live|fnacspectacles\.com|francebillet\.com|billetweb\.fr|helloasso\.com|weezevent\.com|digitick\.com|eventbrite\.(fr|com)|dice\.fm|seetickets\.com|yurplan\.com|billetreduc\.com)$/;
 const MAX_TEXTE = 2000, MAX_MONTANTS = 6, MIN_EUROS = 3, MIN_VENTE = 5 /* billetterie payante : moins de 5 €, ou « gratuit », parle d'autre chose (parking, vestiaire, enfants) */, MAX_EUROS = 150;
@@ -39,11 +39,12 @@ function lienBilletterie(reg) {
 }
 
 // o : la fiche préparée par le robot ; texte et inscription : ce qu'OpenAgenda a envoyé
-function completer(o, texte, inscription) {
+function completer(o, texte, inscription, droits) {
   const b = lienBilletterie(inscription);
   if (sansPrix(o.price)) { const p = prixTexteComplet(o.title, texte), v = parseFloat((/\d+(?:,\d+)?/.exec(p) || ["0"])[0].replace(",", ".")); if (p && !(v < MIN_VENTE && (enVente(b) || enVente(o.link)))) { o.price = p; o.priceSource = "texte complet OpenAgenda"; } }
   if (b && b !== o.link) o.billetterie = b;
-  if (sansTexte(o)) { const t = extrait(texte); if (t) o.texteComplet = t; }
+  const m = sansTexte(o) && mention(droits); // jamais de texte repris sans sa mention de source
+  if (m) { const t = extrait(texte); if (t) o.texteComplet = { t, mention: m }; }
   return o;
 }
 module.exports = { completer, prixTexteComplet, lienBilletterie };

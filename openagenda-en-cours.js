@@ -9,6 +9,7 @@
 const fs = require("fs");
 const { prixConditions } = require("./prix.js"); // « Gratuit pour les -12 ans, 8 € » n'est pas « Gratuit »
 const FICHE = require("./openagenda-fiche.js"); // prix écrit dans le texte complet, lien de la billetterie
+const { droitsOuverts } = require("./textes-organisateur.js"); // source et licence des textes repris
 const { etat } = require("./openagenda-etat.js"); // « Complet » et « Annulé » cochés par l'organisateur
 const REC = require("./recurrence.js");
 const { fuseauVille, parts } = require("./fuseaux.js"); // outre-mer : heure du lieu
@@ -153,7 +154,7 @@ function convertir(r, ctx) {
   if (tz) o.heureLocale = true; // déjà à l'heure du lieu : fiabilite.js ne la convertit pas une seconde fois
   if (r.canonicalurl) o.link = r.canonicalurl;
   if (et) o.etat = et;
-  FICHE.completer(o, r.longdescription_fr, r.registration);
+  FICHE.completer(o, r.longdescription_fr, r.registration, droitsOuverts(r));
   const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
   return o;
 }

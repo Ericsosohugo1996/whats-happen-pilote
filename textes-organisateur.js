@@ -2,6 +2,8 @@
 // Beaucoup d'organisateurs laissent le résumé vide et décrivent la sortie dans le texte complet, que le robot jetait.
 //  - extrait() : le début de ce texte, sans balises, coupé à la fin d'une phrase, jamais réécrit. Le robot le range dans « texteComplet ».
 //  - appliquer() : le découpage le montre quand la fiche n'a presque pas de texte. Appelé APRÈS la lecture des prix et des heures : ce texte ne change ni prix, ni date, ni heure.
+//  - droits : OpenAgenda publie ces textes sous Licence Ouverte 2.0, à condition de nommer l'agenda qui les publie et leur date de mise à jour
+//    (developers.openagenda.com/licence). La mention est écrite sous le texte ; sans nom d'agenda, ou avec une autre licence, rien n'est repris.
 // Pour annuler : retirer la ligne « textes-organisateur.js » de split-data.js.
 "use strict";
 const { cleanDescription, decoller } = require("./tidy-text.js");
@@ -10,6 +12,15 @@ const MAX = 300, MIN = 60;
 const ENTITES = { eacute: "é", egrave: "è", ecirc: "ê", agrave: "à", acirc: "â", ccedil: "ç", ocirc: "ô", icirc: "î", iuml: "ï", ugrave: "ù", ucirc: "û", oelig: "œ", laquo: "«", raquo: "»", hellip: "…", ndash: "–", mdash: "—", euro: "€", deg: "°", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", bull: "•", middot: "·" };
 const BALISES = /\[\/?(color|b|i|u|url|size|font|img)\b/i; // texte mal exporté : pas repris
 const plie = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+const LICENCES = { "etalab-2.0": "Licence Ouverte 2.0", "cc-by-4.0": "CC BY 4.0" };
+// ce qu'OpenAgenda dit des droits : la fiche de l'API porte « rights » ; le jeu ouvert est en entier sous Licence Ouverte
+const droitsApi = (ev) => { const r = ev.rights || {}, l = LICENCES[String((r.license || {}).id || "").toLowerCase()]; return l ? { nom: (r.licensor || {}).name, maj: ev.updatedAt, licence: l } : null; };
+const droitsOuverts = (r) => ({ nom: r.originagenda_title, maj: r.updatedat, licence: "Licence Ouverte" });
+function mention(d) {
+  const nom = String((d && d.nom) || "").replace(/\s+/g, " ").trim(), j = /^(20\d\d)-(\d\d)-(\d\d)/.exec(String((d && d.maj) || ""));
+  return nom && j && d.licence ? "Texte : " + nom + ", sur OpenAgenda, mis à jour le " + j[3] + "/" + j[2] + "/" + j[1] + " (" + d.licence + ")." : "";
+}
 
 function extrait(html) {
   let t = String(html || "").replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, " ").replace(/<\s*(br|\/p|\/div|\/li|\/h[1-6])\b[^>]*>/gi, "\n").replace(/<li\b[^>]*>/gi, "• ");
@@ -40,14 +51,20 @@ const MARCHE = /\b(marche|brocante|vide grenier|braderie|puces)s?\b/; // jours-m
 function appliquer(items) {
   let n = 0;
   for (const e of items) {
-    const t = e.texteComplet; if (t === undefined) continue; delete e.texteComplet;
-    if (!t || e.isPlace || !sansTexte(e) || MARCHE.test(plie(e.title)) || autreDate(e, t)) continue;
+    const c = e.texteComplet; if (c === undefined) continue; delete e.texteComplet;
+    const t = c && c.t; if (!t || !c.mention || e.isPlace || !sansTexte(e) || MARCHE.test(plie(e.title)) || autreDate(e, t)) continue;
     const d = String(e.description || "").trim(), a = plie(d);
     if (a === "exposition" && e.category === "Divers") { e.category = "Expo"; e.scene = "expo"; } // autres-sorties.js le lisait dans ce résumé d'un seul mot
     // un résumé court mais vrai reste en tête, sauf s'il redit le titre ou le début du texte
     e.description = !a || /^(source|sortie pres de chez|brocante vide grenier)/.test(a) || plie(e.title).includes(a) || plie(t).includes(a) ? t : d + "\n\n" + t;
+    e.texteMention = c.mention; // écrite par mentions(), une fois la rubrique choisie : « Fnac Spectacles » ne dit pas que c'est un spectacle
     n++;
   }
   return n;
 }
-module.exports = { extrait, appliquer, autreDate };
+function mentions(items) {
+  let n = 0;
+  for (const e of items) if (e.texteMention) { e.description += "\n\n" + e.texteMention; delete e.texteMention; n++; }
+  return n;
+}
+module.exports = { extrait, appliquer, mentions, autreDate, mention, droitsApi, droitsOuverts };
