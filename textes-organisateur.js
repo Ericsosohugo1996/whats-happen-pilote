@@ -43,6 +43,7 @@ function appliquer(items) {
     const t = e.texteComplet; if (t === undefined) continue; delete e.texteComplet;
     if (!t || e.isPlace || !sansTexte(e) || MARCHE.test(plie(e.title)) || autreDate(e, t)) continue;
     const d = String(e.description || "").trim(), a = plie(d);
+    if (a === "exposition" && e.category === "Divers") { e.category = "Expo"; e.scene = "expo"; } // autres-sorties.js le lisait dans ce résumé d'un seul mot
     // un résumé court mais vrai reste en tête, sauf s'il redit le titre ou le début du texte
     e.description = !a || /^(source|sortie pres de chez|brocante vide grenier)/.test(a) || plie(e.title).includes(a) || plie(t).includes(a) ? t : d + "\n\n" + t;
     n++;

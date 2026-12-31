@@ -568,8 +568,6 @@ for (const { kind, file } of SOURCES) {
     // derniers prix et gratuités écrits dans les textes, un seul montant douteux et la fiche reste « à vérifier » (voir prix-textes.js)
     console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
     // fiche OpenAgenda presque vide : début du texte complet de l'organisateur, après la lecture des prix et des heures (voir textes-organisateur.js)
-    // rubrique lue d'abord dans le résumé seul (« Exposition »), puis de nouveau plus bas avec le texte complet
-    console.log("retrouvées dans « Autres sorties », avant les textes :", JSON.stringify(require("./autres-sorties.js").retrouver(items)));
     console.log("textes de l'organisateur :", require("./textes-organisateur.js").appliquer(items));
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
