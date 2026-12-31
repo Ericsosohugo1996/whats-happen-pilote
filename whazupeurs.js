@@ -325,7 +325,7 @@
     var ti = "« " + esc(net(x.title, 90)) + " »", co = esc(net(x.whazupeur.commune, 60)), b = function (k, y, plein) { return '<button type="button" class="' + (plein ? "wzp-go" : "wzp-non") + '" data-wzp="' + k + '" data-id="' + esc(x.id) + '">' + y + "</button>"; };
     c.innerHTML = p.length ? "<h2>Merci" + (x.whazupeur.pseudo ? " " + esc(x.whazupeur.pseudo) : "") + "&nbsp;!</h2><p>" + (p.length > 1 ? p.length + " de tes découvertes sont publiées" : "Ta découverte " + ti + " est publiée") + " sur Whazup. Grâce à toi, on connaît un peu mieux " + co + ".</p>" + (p.length > 1 ? b("propositions", "Voir mes contributions", 1) : b("voir", "Voir ma découverte", 1)) + '<div style="display:flex;flex-wrap:wrap;gap:0 18px">' + (p.length > 1 ? "" : b("partager", "Envoyer à mes proches") + b("propositions", "Mes contributions")) + b("vu", "Fermer") + "</div>"
       : "<h2>Whazup t’a répondu</h2><p>Au sujet de " + ti + ".</p>" + b("propositions", "Lire la réponse", 1) + b("vu", "Fermer");
-    c.wzpDites = p.length ? p : l; h.insertAdjacentElement("afterend", c);
+    c.wzpDites = p.length ? p : l; var mq = document.getElementById("nv-mq"); if (mq && h.contains(mq)) mq.insertAdjacentElement("beforebegin", c); else h.insertAdjacentElement("afterend", c);   // juste sous « Surprends-moi » : plus bas, on pouvait ne jamais le voir (essai d'Eric, 31 déc.)
   }
   // la personne envoie elle-même la fiche, avec ses mots à elle : Whazup n'écrit à personne
   function partager(id) {
