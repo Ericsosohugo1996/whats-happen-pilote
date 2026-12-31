@@ -182,10 +182,10 @@
     delete ev.photoVenue; delete ev.photoArtist; delete ev.photoDt; delete ev.photoOrganizer;
   }
   // marché, brocante, festival, exposition… sans photo : la vraie photo de SA commune plutôt que la halle d'une autre ville (27/12/2026).
-  // Un concert, une soirée, un match ou un bar gardent l'image de leur ambiance. Dans la ville de la page elle-même aussi :
+  // Un concert rock, un réveillon ou un bar gardent l'image de leur ambiance ; un loto, une randonnée ou un concert d'église, non (R.ambianceJuste). Dans la ville de la page elle-même aussi :
   // sinon tous ses marchés montreraient la même photo.
   function communeDabord(ev) {
-    if (/^(Musique|Soirée|Sport|Bar)$/.test(ev.category) || ev.isPlace || R.isBarOrResto(ev)) return false;
+    if (ev.category === "Bar" || ev.isPlace || R.isBarOrResto(ev) || (/^(Musique|Soirée)$/.test(ev.category) && R.ambianceJuste(ev))) return false;
     if (cleCommune(ev.place).replace(/ /g, "").replace(/^sainte?(?=.)/, "st") === String(ev.city || "").replace(/^sainte?(?=.)/, "st")) return false;
     return setCommune(ev);
   }
