@@ -92,6 +92,34 @@ test("refus et validations : enregistrés comme avant", () => {
   const s = site({ v1: { a: wm("A"), b: wm("B") } }); s.lot("2026-12-01"); s.decider("2026-12-01", "refus=2:carte");
   assert.deepStrictEqual(s.lire("photos-controlees/v1.json").valide, { a: "A.jpg" }); assert.deepStrictEqual(s.lire("photos-refusees.json").lieux, { "B.jpg": ["B"] });
 });
+test("tracé GPS ou PDF reconnu à son adresse : écarté, jamais présenté, ni validé ni refusé", () => {
+  const s = site({ v1: { a: { ...dt("a", "ot.fr"), u: "https://ot.fr/tour.gpx" }, b: { ...dt("b", "ot.fr"), u: "https://ot.fr/plan.PDF?v=2" }, c: dt("c", "ot.fr") } });
+  assert.deepStrictEqual(ids(s.lot("2026-12-01")), ["v1/c"]); assert.ok(s.appels.every((u) => u.endsWith("/c.jpg"))); s.decider("2026-12-01");
+  assert.deepStrictEqual(s.lire("photos-controlees/v1.json").valide, { c: "datatourisme:c" }); assert.deepStrictEqual(s.lire("photos-refusees.json"), {});
+  const e = s.lancer("2026-12-01", ["etat"]); assert.ok(e.includes("1 ville(s) terminée(s) sur 1")); assert.ok(e.includes("introuvables 0 · pas une photo 2"));
+});
+test("page absente : écartée au 3e constat, jamais refusée, et nouvelle si le robot change l'adresse", () => {
+  const s = site({ v1: { a: dt("a", "ot.fr") } }), non = { "ot.fr": 404 };
+  for (const j of ["01", "08", "15"]) { assert.strictEqual(s.lot("2026-12-" + j, non).length, 1); s.decider("2026-12-" + j); }
+  assert.strictEqual(s.lot("2026-12-31", non).length, 0); assert.deepStrictEqual(s.lire("photos-refusees.json"), {}); assert.ok(!fs.existsSync(path.join(s.R, "photos-controlees/v1.json")));
+  assert.ok(s.lancer("2026-12-31", ["etat"]).includes("introuvables 1 · pas une photo 0"));
+  s.lancer("2026-12-31", ["planche", "introuvables", "intr"]); assert.ok(s.lire("intr/a-controler.json")[0].img);
+  s.villes.v1.a = { ...dt("a", "ot.fr"), u: "https://ot.fr/neuve.jpg" }; s.ecrire(); assert.strictEqual(s.lot("2026-12-31").length, 1);
+});
+test("un seul constat d'absence par jour ; un site bloqué ne compte jamais", () => {
+  const s = site({ v1: { a: dt("a", "ot.fr") } }), att = (jour, r) => { s.dir = "att" + Math.random(); s.lancer(jour, ["planche", "attente", s.dir], r); s.decider(jour); };
+  s.lot("2026-12-01", { "ot.fr": 404 }); s.decider("2026-12-01"); att("2026-12-01", { "ot.fr": 404 }); att("2026-12-01", { "ot.fr": 404 });
+  for (const j of ["02", "03", "04"]) att("2026-12-" + j, { "ot.fr": "bloque" }); att("2026-12-05", { "ot.fr": 500 });
+  assert.strictEqual(s.lire("photos-controlees/_attente.json").v1.a.absences, 1);
+});
+test("Wikimedia : vignette absente mais site principal bloqué, ce n'est pas une absence", () => {
+  const s = site({ v1: { a: wm("A") } }); s.lot("2026-12-01", { "thumb.wikimedia.org": 404, "upload.wikimedia.org": "bloque" }); s.decider("2026-12-01");
+  assert.strictEqual(s.lire("photos-controlees/_attente.json").v1.a.absences, undefined);
+});
+test("ville terminée : seulement quand il ne reste rien à contrôler", () => {
+  const s = site({ v1: { a: wm("A") }, v2: { b: wm("B") } }); s.lot("2026-12-01"); s.decider("2026-12-01", "revoir=2");
+  assert.ok(s.lancer("2026-12-01", ["etat"]).includes("Tour national : 1 ville(s) terminée(s) sur 2"));
+});
 
 let ko = 0;
 for (const [nom, f] of tests) try { f(); console.log("✓ " + nom); } catch (e) { ko++; console.log("✗ " + nom + "\n  " + e.message); }

@@ -17,6 +17,12 @@
 // Mémoire des photos en attente : photos-controlees/_attente.json ({ ville: { id: { file, motif, vu } } }), mise à jour par
 // « decider ». Une photo en attente ne bloque plus les nouvelles : une image non chargée est réessayée après 7 jours,
 // un doute revient après 30 jours (ou tout de suite avec « attente »). Si le robot change la photo, elle redevient nouvelle.
+//
+// Photos ÉCARTÉES du contrôle (ni validées ni refusées : personne ne les a vues, et elles ne s'affichent pas) :
+//   - « pas une photo » : l'adresse mène à un tracé GPS, un PDF… (reconnu à son extension) ;
+//   - « introuvable » : le site a répondu « page absente » (404 ou 410) lors de 3 contrôles, à des jours différents. Un site bloqué
+//     ou en panne ne compte jamais. Pour les réessayer quand même : planche introuvables <dossier>.
+//   Une photo écartée redevient nouvelle dès que le robot lui trouve une autre adresse.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const ROOT = path.join(__dirname, ".."), OK_DIR = path.join(ROOT, "photos-controlees"), ATTENTE = path.join(OK_DIR, "_attente.json"), REFUS = path.join(ROOT, "photos-refusees.json");
 const rj = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return d; } };
@@ -29,7 +35,12 @@ function refusees() {
   for (const [f, ts] of Object.entries(r.lieux || {})) for (const t of [].concat(ts)) out.add(fold(f.replace(/^File:/i, "")) + "|" + fold(t));
   return (file, titre) => out.has(fold(file)) || out.has(fold(file) + "|" + fold(titre));
 }
-function enAttente(k) {
+const ABSENCES_MAX = 3;   // nombre de contrôles où le site répond « page absente » avant d'écarter la photo
+const pasUnePhoto = (u) => /\.(gpx|kml|kmz|tcx|fit|pdf|zip)$/i.test(String(u).split(/[?#]/)[0]);
+const memoire = (memo, it) => { const m = (memo[it.ville] || {})[it.id]; return m && m.file === it.file && (!m.u || m.u === it.u) ? m : null; };   // m.u : adresse constatée absente
+const introuvable = (memo, it) => ((memoire(memo, it) || {}).absences || 0) >= ABSENCES_MAX;
+function enAttente(k) { const memo = rj(ATTENTE, {}); return nonDecidees(k).filter((it) => !pasUnePhoto(it.u) && !introuvable(memo, it)); }
+function nonDecidees(k) {
   const d = trouvees(k), ok = controlees(k).valide || {}, refuse = refusees();
   return Object.entries(d.items || {}).filter(([id, it]) => it && it.u && it.file && ok[id] !== it.file && !refuse(it.file, it.titre)).map(([id, it]) => ({ ville: k, id, ...it }));
 }
@@ -42,8 +53,8 @@ const age = (d) => (Date.parse(jour()) - Date.parse(d)) / 864e5;
 function trier(villes) {
   const memo = rj(ATTENTE, {}), nouvelles = [], rappels = [];
   for (const k of villes) for (const it of enAttente(k)) {
-    const m = (memo[k] || {})[it.id];
-    if (m && m.file === it.file) rappels.push({ ...it, motif: m.motif, dejaVu: m.vu }); else nouvelles.push(it);
+    const m = memoire(memo, it);
+    if (m) rappels.push({ ...it, motif: m.motif, dejaVu: m.vu }); else nouvelles.push(it);
   }
   rappels.sort((a, b) => (a.dejaVu < b.dejaVu ? -1 : a.dejaVu > b.dejaVu ? 1 : 0));   // la plus anciennement présentée d'abord
   return { nouvelles, rappels };
@@ -61,18 +72,19 @@ const pause = (ms) => new Promise((z) => setTimeout(z, ms));
 const estImage = (b) => /^(ffd8ff|89504e47|47494638|424d)/.test(b.subarray(0, 4).toString("hex")) || (b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP") || b.subarray(4, 12).toString() === "ftypavif";
 const pannes = {};   // site → échecs réseau de suite : après 2, on ne l'attend plus (site bloqué ou en panne)
 
+// Rend { image } si elle est chargée, sinon { absente: true } quand le site répond « page absente », ou {} (site bloqué, en panne, autre fichier…)
 async function telecharger(u) {
   const site = new URL(u).host;
   for (let i = 0; i < 5; i++) {   // poli avec Wikimedia : une image à la fois, pause, et attente plus longue si « trop de requêtes »
-    if (pannes[site] >= 2) return null;
+    if (pannes[site] >= 2) return {};
     const r = await fetch(u, { headers: { "User-Agent": "WhazupControle/1.0" }, signal: AbortSignal.timeout(25000) })
       .then(async (x) => ({ status: x.status, corps: x.ok ? Buffer.from(await x.arrayBuffer()) : null })).catch(() => ({ status: 0 }));
     pannes[site] = r.status === 0 ? (pannes[site] || 0) + 1 : 0;
-    if (r.corps) { await pause(/wikimedia\.org$/.test(site) ? 1200 : 400); return estImage(r.corps) ? r.corps : null; }
-    if (r.status !== 429 && r.status !== 0) return null;
+    if (r.corps) { await pause(/wikimedia\.org$/.test(site) ? 1200 : 400); return estImage(r.corps) ? { image: r.corps } : {}; }
+    if (r.status !== 429 && r.status !== 0) return { absente: r.status === 404 || r.status === 410 };
     await pause(4000 * (i + 1));
   }
-  return null;
+  return {};
 }
 
 async function vignette(it, dir) {
@@ -83,7 +95,9 @@ async function vignette(it, dir) {
     const f = it.file.replace(/ /g, "_"), h = crypto.createHash("md5").update(f).digest("hex"), tif = /\.tiff?$/i.test(f);
     adresses.unshift("https://thumb.wikimedia.org/wikipedia/commons/thumb/" + h[0] + "/" + h.slice(0, 2) + "/" + encodeURIComponent(f) + "/" + (tif ? "lossy-page1-" : "") + "330px-" + encodeURIComponent(f) + (tif ? ".jpg" : ""));
   }
-  for (const u of adresses) { const image = await telecharger(u); if (image) { fs.writeFileSync(out, image); return out; } }
+  let absentes = 0;
+  for (const u of adresses) { const r = await telecharger(u); if (r.image) { fs.writeFileSync(out, r.image); return out; } if (r.absente) absentes++; }
+  it.absente = absentes === adresses.length;   // absente partout où on l'a cherchée
   return null;
 }
 
@@ -91,7 +105,7 @@ async function vignette(it, dir) {
   const [cmd, a, b, c] = process.argv.slice(2);
   if (cmd === "etat") {
     const st = etat(); let T = 0, C = 0, A = 0;
-    console.log("Tour national : " + (st.ordre ? (st.prochain || 0) + " ville(s) terminée(s) sur " + st.ordre.length + (st.enCours ? ", en cours : " + st.enCours : "") : "pas encore commencé"));
+    console.log("Tour national : " + (st.ordre ? st.ordre.filter((k) => st.faites && st.faites[k] && !enAttente(k).length).length + " ville(s) terminée(s) sur " + st.ordre.length + " (robot passé, plus rien à contrôler)" + (st.enCours ? ", en cours : " + st.enCours : "") : "pas encore commencé"));
     for (const k of villesConnues()) {
       const d = trouvees(k), n = Object.values(d.items || {}).filter((x) => x && x.u).length, att = enAttente(k).length, ok = Object.keys(controlees(k).valide || {}).length;
       if (!n) continue; T += n; C += ok; A += att;
@@ -99,11 +113,14 @@ async function vignette(it, dir) {
     }
     const { nouvelles, rappels } = trier(villesConnues()), doutes = rappels.filter((x) => x.motif === "doute").length;
     console.log("TOTAL : trouvées " + T + " · contrôlées " + C + " · à contrôler " + A + " (jamais présentées " + nouvelles.length + " · doutes " + doutes + " · images non chargées " + (rappels.length - doutes) + ")");
+    const memo = rj(ATTENTE, {}), reste = villesConnues().flatMap(nonDecidees), autres = reste.filter((x) => pasUnePhoto(x.u)).length, perdues = reste.filter((x) => !pasUnePhoto(x.u) && introuvable(memo, x)).length;
+    console.log("Écartées du contrôle, ni validées ni refusées : " + (autres + perdues) + " (introuvables " + perdues + " · pas une photo " + autres + ")");
     return;
   }
   if (cmd === "planche") {
     const max = +c || 200, dir = path.resolve(b || "controle"); fs.mkdirSync(path.join(dir, "img"), { recursive: true });
     const liste = a === "lot" ? lotDuJour(max) : a === "attente" ? trier(villesConnues()).rappels.slice(0, max)
+      : a === "introuvables" ? villesConnues().flatMap(nonDecidees).filter((x) => !pasUnePhoto(x.u) && introuvable(rj(ATTENTE, {}), x)).slice(0, max)
       : String(a || "").split(",").filter(Boolean).flatMap(enAttente).slice(0, max);
     const villes = [...new Set(liste.map((x) => x.ville))];
     liste.forEach((it, i) => { it.n = i + 1; });
@@ -136,8 +153,14 @@ async function vignette(it, dir) {
     const memo = rj(ATTENTE, {}), garder = (it, motif) => { (memo[it.ville] = memo[it.ville] || {})[it.id] = { file: it.file, motif, vu: jour() }; };
     const parVille = {}, rap = { valides: [], refuses: [], attente: [] };
     for (const it of liste) {
+      const avant = memoire(memo, it);
       if (memo[it.ville]) delete memo[it.ville][it.id];
-      if (!it.img) { garder(it, "non-chargee"); rap.attente.push({ n: it.n, ville: it.ville, titre: it.titre, file: it.file, nonVue: true }); continue; }   // non vue : en attente, même si son numéro est dans refus=
+      if (!it.img) {
+        garder(it, "non-chargee");
+        const n = ((avant || {}).absences || 0) + (it.absente && !(avant && avant.absences && avant.vu === jour()) ? 1 : 0);   // un seul constat par jour ; un site bloqué n'ajoute rien
+        if (n) Object.assign(memo[it.ville][it.id], { absences: n, u: it.u });
+        rap.attente.push({ n: it.n, ville: it.ville, titre: it.titre, file: it.file, nonVue: true, absences: it.absente ? n : 0 }); continue;
+      }   // non vue : en attente, même si son numéro est dans refus=
       const raison = refus.has(it.n) ? refus.get(it.n) : null;
       if (raison) {
         const t = R.lieux[it.file] = [].concat(R.lieux[it.file] || []); if (!t.includes(it.titre)) t.push(it.titre);
@@ -162,7 +185,7 @@ async function vignette(it, dir) {
       "Photos validées : " + rap.valides.length + " · refusées : " + rap.refuses.length + " · en attente : " + rap.attente.length, "", "## Refus (avec raison)"];
     for (const x of rap.refuses) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " » : " + x.raison);
     if (!rap.refuses.length) L.push("- aucun");
-    L.push("", "## En attente (doute, à revoir)"); for (const x of rap.attente) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " »" + (x.nonVue ? " (image non chargée)" : "")); if (!rap.attente.length) L.push("- aucune");
+    L.push("", "## En attente (doute, à revoir)"); for (const x of rap.attente) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " »" + (x.nonVue ? " (image non chargée" + (x.absences ? " : page absente, constat " + x.absences + (x.absences >= ABSENCES_MAX ? ", écartée comme introuvable" : " sur " + ABSENCES_MAX) : "") + ")" : "")); if (!rap.attente.length) L.push("- aucune");
     L.push("", "## Validées"); for (const x of rap.valides) L.push("- n° " + x.n + " · " + x.ville + " · " + x.titre + " — « " + x.file + " »");
     fs.writeFileSync(path.join(dir, "point.md"), L.join("\n") + "\n");
     console.log("validées " + rap.valides.length + " · refusées " + rap.refuses.length + " · en attente " + rap.attente.length + " — point écrit dans " + path.join(dir, "point.md"));
