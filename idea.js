@@ -275,7 +275,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // complet / annulé / reporté : on ne propose pas une sortie qu'on ne peut pas faire
   var CLOSED_START_RE = /^\s*\W*(complet|annul[ée]e?|report[ée]e?|sold.?out)(?![a-zà-ÿ])/i, CLOSED_CAPS_RE = /\b(COMPLET|ANNUL[ÉE]E?|REPORT[ÉE]E?)(?![A-Za-zÀ-ÿ])/;   // \b ne marche pas après « É » : « Concert ANNULÉ » passait
   var CLOSED_DESC_RE = /^\W*(COMPLET|ANNUL[ÉE]E?|REPORT[ÉE]E?)(?![A-Za-zÀ-ÿ])/;   // l'organisateur l'écrit en tête de son texte
-  function isClosed(t) { t = String(t || ""); return CLOSED_START_RE.test(t) || CLOSED_CAPS_RE.test(t); }
+  var CLOSED_END_RE = /[:|(\[\-–—]\s*(complet|sold.?out|annul[ée]e?|report[ée]e?)\W*$/i;   // « Bal du Nouvel An : Complet »
+  function isClosed(t) { t = String(t || ""); return CLOSED_START_RE.test(t) || CLOSED_CAPS_RE.test(t) || CLOSED_END_RE.test(t); }
   var BENEV_RE = /(b[ée]n[ée]vol|cherche (son|ses) |recherche de volontaires|\bstaff\b)/i;
   // liste à compléter : mots du titre qu'on ne veut jamais voir dans « Surprends-moi » (ils restent visibles dans la liste complète)
   var SKIP_RE = /(\bagenda\s+20\d\d\b|visite\s+coquine|maisons?\s+closes)/i;
@@ -284,6 +285,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (ev.isPlace) return !JUNK_PLACE_RE.test(String(ev.title || ""));
     if (ev.category === "Divers" && JOB_RE.test(String(ev.title || "") + " " + String(ev.place || ""))) return false;
     if (BENEV_RE.test(String(ev.title || "")) || isClosed(ev.title) || CLOSED_DESC_RE.test(String(ev.description || "")) || /^(Date à vérifier : |Jours d'ouverture à vérifier)/.test(String(ev.description || ""))) return false;   // en doute : voir fiabilite.js et jours-ouverture.js
+    if (/^\W*fermeture\b/i.test(String(ev.title || "")) || window.WzMarches && WzMarches.pasSure && WzMarches.pasSure(ev, today())) return false;   // réservation close, vente terminée, lieu fermé ce jour-là (jours-marche.js)
     if (STAGE_RE.test(String(ev.title || ""))) return false;
     if (DATING_RE.test(String(ev.title || ""))) return false;
     var m = mins(ev.time);
@@ -1292,7 +1294,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var d = (w === "tomorrow" ? [plus(1)] : weekendDates()).filter(function (j) { return j > ev.date && j <= fin && ev.jours.indexOf(new Date(j + "T12:00:00").getDay()) !== -1 && (!ev.periodes || ev.periodes.some(function (p) { return j >= p[0] && j <= p[1]; })) && !horsHabitude(Object.assign({}, ev, { date: j }), 0); })[0];
     return d ? Object.assign({}, ev, { date: d }) : ev;
   }
-  var A_VERIFIER_RE = /jour (exact |férié : )?à (vérifier|confirmer)/i;   // jour pas sûr, ou jour férié (jours-marche.js) : jamais une surprise. Dans la liste « Horaires à vérifier », un jour férié reste montré.
+  var A_VERIFIER_RE = /(jour (exact |férié : )?|dates 2027 )à (vérifier|confirmer)/i;   // jour pas sûr, ou jour férié (jours-marche.js) : jamais une surprise. Dans la liste « Horaires à vérifier », un jour férié reste montré.
   // Le soir, quand il y a moins de trois sorties faisables tout de suite : un bar de caractère à moins de 2 km, dont les heures sont écrites dans OpenStreetMap
   // (data/bars-plus/<ville>.json, déjà utilisé par surprise-me.js). Un seul par jour, toujours après les vraies sorties.
   var barsVille = {}, barsSoir = {}, JOUR_OSM = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
