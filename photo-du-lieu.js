@@ -77,7 +77,7 @@
   // Seulement des endroits où l'on passe à pied, sur Wikimedia Commons (auteur et licence connus). Un des trois plus proches, toujours le même pour un même événement.
   var DEHORS = /^(place|placette|square|jardin|parc|pont|port|vieux port|quai|fontaine|cathedrale|basilique|esplanade|promenade|plage|phare|tour|porte|remparts|cours|beffroi)\b/, PAS_DEHORS = /\b(musee|cimetiere|centre commercial|parking|gare)\b/;
   // photos justes mais laides, vides ou trop étirées pour illustrer un quartier (parking, rond-point, travaux…), ou pas encore regardées (28/12/2026)
-  var LAIDES = " Q107751641 Q19407182 Q105734780 Q14629222 Q97782675 Q125765588 Q116143981 Q3390418 Q105106677 Q114853219 Q139741852 Q3390335 Q110958473 Q22976829 Q65155752 Q105732097 Q108428270 Q66232791 Q105962256 Q108433053 Q125546226 Q3390499 Q116143991 Q61455064 Q105106671 Q105106669 Q65096269 Q58030906 Q57840803 Q141534863 Q97066194 Q75205256 Q39075635 Q57415551 Q1810430 Q105734008 Q21795323 Q3396554 Q3390246 Q22934157 Q17355461 Q18221741 Q109660329 Q14629239 Q3390323 Q20127530 ";
+  var LAIDES = " Q107751641 Q19407182 Q105734780 Q14629222 Q97782675 Q125765588 Q116143981 Q3390418 Q105106677 Q114853219 Q139741852 Q3390335 Q110958473 Q22976829 Q65155752 Q105732097 Q108428270 Q66232791 Q105962256 Q108433053 Q125546226 Q3390499 Q116143991 Q61455064 Q105106671 Q105106669 Q65096269 Q58030906 Q57840803 Q141534863 Q97066194 Q75205256 Q39075635 Q57415551 Q1810430 Q105734008 Q21795323 Q3396554 Q3390246 Q22934157 Q17355461 Q18221741 Q109660329 Q14629239 Q3390323 Q20127530 Q113474406 Q105950459 dt-place-d6adca48-8a13-3910-ba23-48cf6f99f1c5 Q130475916 Q3396916 Q116503667 Q61986949 Q3390183 Q141566497 Q125953313 Q127869704 Q60617610 Q136379146 ";
   // position douteuse : « divers lieux », aucune adresse (« Béziers, Béziers », « En Côte-d'Or, Dijon »), ou un point que 3 rues ou plus de la ville se partagent (centre par défaut).
   // On ne sait pas dans quel quartier c'est : le dessin reste.
   function rue(p) {
@@ -107,6 +107,8 @@
     });
     DEHORS_DE.set(m, l); return l;
   }
+  // Marché, brocante, exposition : l'image d'ambiance est la halle ou le musée d'une AUTRE ville ; une place contrôlée tout près est plus juste (30/12/2026).
+  function halleDAilleurs(ev) { return !!ev.photoAmbiance && /^(Marché|Brocante|Expo|Festival)$/.test(ev.category); }
   function quartier(ev, m) {
     var l = [];
     dehors(m).forEach(function (p) { var x = metres(ev, p); if (x <= 500) l.push({ x: x, p: p }); });
@@ -116,7 +118,7 @@
     var p = l[n % l.length].p;
     ev.photo = p.u + (p.u.indexOf("?") < 0 ? "?" : "&") + "wz=quartier";   // adresse à part : la fiche de la place elle-même garde sa photo sans cette mention
     ev.photoCredit = "Photo du quartier (" + p.titre + "), pas de l'événement · " + p.auteur + ", " + p.licence + " · Wikimedia Commons";
-    ev.photoPage = p.page || ""; ev.photoGeneric = true; ev.photoQuartier = true; delete ev.photoNeutral;
+    ev.photoPage = p.page || ""; ev.photoGeneric = true; ev.photoQuartier = true; delete ev.photoNeutral; delete ev.photoAmbiance;
     if (window.__wzMentionPhoto) window.__wzMentionPhoto(ev.photo, "Quartier : " + p.titre);
     return true;
   }
@@ -140,7 +142,7 @@
         if (s.m && cle(ev.place).indexOf(s.m) < 0) continue;     // plusieurs lieux à la même adresse : le nom doit y être
         poser(ev, s.u, "Photo du lieu : " + s.c, s.p); return;
       }
-      if (ev.photoNeutral && !vague(ev.place) && !partage(ev)) quartier(ev, m);
+      if ((ev.photoNeutral || halleDAilleurs(ev)) && !vague(ev.place) && !partage(ev)) quartier(ev, m);
     });
   }
   window.fetch = function (input) {
