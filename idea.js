@@ -1292,7 +1292,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var d = (w === "tomorrow" ? [plus(1)] : weekendDates()).filter(function (j) { return j > ev.date && j <= fin && ev.jours.indexOf(new Date(j + "T12:00:00").getDay()) !== -1 && (!ev.periodes || ev.periodes.some(function (p) { return j >= p[0] && j <= p[1]; })) && !horsHabitude(Object.assign({}, ev, { date: j }), 0); })[0];
     return d ? Object.assign({}, ev, { date: d }) : ev;
   }
-  var A_VERIFIER_RE = /jour (exact |férié : )?à (vérifier|confirmer)/i;   // jour pas sûr, ou jour férié (jours-marche.js) : jamais une surprise. Dans la liste « Horaires à vérifier », un jour férié reste montré.
+  var A_VERIFIER_RE = /(jour (exact |férié : )?|dates 2027 )à (vérifier|confirmer)/i;   // jour pas sûr, ou jour férié (jours-marche.js) : jamais une surprise. Dans la liste « Horaires à vérifier », un jour férié reste montré.
   // Le soir, quand il y a moins de trois sorties faisables tout de suite : un bar de caractère à moins de 2 km, dont les heures sont écrites dans OpenStreetMap
   // (data/bars-plus/<ville>.json, déjà utilisé par surprise-me.js). Un seul par jour, toujours après les vraies sorties.
   var barsVille = {}, barsSoir = {}, JOUR_OSM = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];

@@ -145,7 +145,7 @@
     if (future && future.length) {
       var first = future[0][0], last = future[future.length - 1][1];
       if (first > todayIso) tail = first === last ? "le " + fin(first, todayIso) : "du " + fin(first, todayIso) + " au " + fin(last, todayIso);
-      else tail = "jusqu'au " + fin(last, todayIso);
+      else if (!ev.dates2027) tail = "jusqu'au " + fin(last, todayIso);   // dates 2027 pas publiées (marches-2027.js) : pas de date de fin à annoncer
     } else if (r) {
       tail = "terminé";
     }
