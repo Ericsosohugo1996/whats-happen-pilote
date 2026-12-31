@@ -458,6 +458,9 @@ body.nv:not(#_#_#_) #wz-dc .dc-go{background:var(--grad)!important;color:#0B0D24
    Un écran mis de côté par nouveau/fiche.js (display: none) ne compte pas : la fiche s'ouvre dans « main ». */
 @media (pointer:coarse) and (max-width:600px){
   body:has(> :is(#friends-screen,#souvenirs-screen,#passport-screen,#souvenir-dossier,#souvenirs-map-overlay,#newfinds-overlay,#wz-idea,#wz-bars,#wz-nl-ov,#wz-ny-ov,#wz-hw-ov,#wz-sj,#wz-so,#wz-sheet,#wz-dc,#wz-sur,#nv-rech):not(.hidden):not([style*="display: none"]):not([style*="display:none"])) > main{visibility:hidden;transition:visibility 0s .25s}
+  /* « Mon compte » (vu sur un vrai iPhone le 31/12) : le titre de l'accueil restait net derrière l'heure, au-dessus du voile gris */
+  body:has(#account-modal:not(.hidden)) > main{visibility:hidden}
+  body #account-modal{visibility:visible}
 }
 
 /* ---------- 13. mouvement : court, seulement opacité et position ---------- */
