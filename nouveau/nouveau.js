@@ -102,7 +102,9 @@
     try { return CITIES[s.userPos && typeof nearestCityKey === "function" ? nearestCityKey() : s.city].name; } catch (e) { return ""; }
   }
   function at(n) { return /^Le /.test(n) ? "au " + n.slice(3) : /^Les /.test(n) ? "aux " + n.slice(4) : "à " + n; }
-  function where() { var s = S(), n = place(); return s && s.userPos ? "autour de toi" + (n ? " (" + n + ")" : "") : n ? at(n) : ""; }
+  function where() { var s = S(), n = place(), L = window.__wzLocal;
+    if (s && s.userPos && L && L.commune && L.label === n && window.__wzDeLa) return "autour " + window.__wzDeLa(n) + (s.radiusKm > 15 && !L.attend ? ", jusqu’à " + Math.round(s.radiusKm) + " km" : "");
+    return s && s.userPos ? "autour de toi" + (n ? " (" + n + ")" : "") : n ? at(n) : ""; }
   function query() { try { return __searchQuery || ""; } catch (e) { return ""; } }
   function catLabel(b) { var l = $(".quick-cat-label", b); return ((l || b).textContent || "").replace(/\s+/g, " ").trim(); }
   function cats() { return $$("#home-category-quickbar .quick-cat").filter(function (b) { return b.style.display !== "none"; }); }
@@ -178,7 +180,7 @@
     if (window.__wzCountPaint) try { window.__wzCountPaint(); } catch (e) {}
     var wc = $("#wz-count"), vis = wc && wc.style.display !== "none";
     // petit écran : « autour de Lyon » (déjà écrit en haut) s'efface (nouveau.css), sinon le chiffre passait sur deux lignes et toute la page descendait
-    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "").replace(/ autour de .*$/, "<i>$&</i>") : "Les sorties " + esc(where()));
+    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "").replace(/ autour de .*$/, "<i>$&</i>") : "Les sorties " + esc(where().replace(/, jusqu’à \d+ km$/, "")));   // la distance est dite juste au-dessus et dans le titre de la liste
 
     $$(".nv-seg button", hero).forEach(function (b) {
       var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === p && x[0] !== "cal"; });
@@ -460,7 +462,8 @@
     var prets = tete(p); if (prets && prets.length >= 2) { strip.lieu = S().city + "|wz-tonight"; return poser("wz-tonight", retenir("wz-tonight", prets).map(mini).join("")); }
     // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
     // (31/12/2026 : à l'ouverture aussi, et tant que le moment, « ce soir » ou « demain », n'est pas choisi ; à Gap et à Alençon, des dates lointaines passaient avant celles du jour)
-    if (!window.__wzPremieres && (enRoute() || !p && !opened && window.__wzDataLoading)) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
+    // autour d'une commune proche de Paris, le premier paquet de Paris ne compte pas : on attend le bon rayon
+    if (S().userPos && enRoute() || !window.__wzPremieres && (enRoute() || !p && !opened && window.__wzDataLoading)) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
     var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, retenir(p, choix).map(mini).join("")); }
     // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
     var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
@@ -469,9 +472,14 @@
     var list = $$("#event-list .event-card.nv-aff:not(.event-card--place):not(.nv-dess)").filter(function (c) { return bons[c.dataset.id] && digne(evOf(c.dataset.id)) && !$(".wz-amb-tag", c) && !(window.__wzMentionnee && window.__wzMentionnee(($(".thumb img", c) || c).getAttribute("src"))) && !bad[c.dataset.id] && !/llustration/.test($(".info", c).textContent); });
     list = vary(list);
     // mêmes cartes, même place : dans une petite ville, la sélection et la liste se relaient (Épernay échangeait ses deux cartes)
-    if (montrees.k === memeVue(p)) list = list.map(function (c, i) { var r = montrees.ids.indexOf(c.dataset.id); return [r < 0 ? 99 + i : r, c]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
-    if (list.length < 2) {
-      if (!window.__wzDataLoading && $("#event-list .event-card")) {
+    // une carte déjà montrée reste, même si la liste refaite ne l'a plus dans ses premières (Bettancourt-la-Longue, 31/12), tant que sa sortie est toujours là
+    var cartes = list.map(function (c) { return [c.dataset.id, carteDe, c]; });
+    if (montrees.k === memeVue(p)) {
+      var gard = montrees.ids.filter(function (id) { return bons[id] && !bad[id] && digne(evOf(id)) && evOf(id).photo; }), vieux = strip.html || {};
+      cartes = gard.map(function (id) { return cartes.filter(function (x) { return x[0] === id; })[0] || [id, function (c, i) { return vieux[id] || mini(evOf(id), i); }]; }).concat(cartes.filter(function (x) { return gard.indexOf(x[0]) < 0; })).slice(0, 8);
+    }
+    if (cartes.length < 2) {
+      if (!window.__wzDataLoading && ($("#event-list .event-card") || S().userPos && !Object.keys(bons).length)) {   // commune sans aucune sortie : pas de cases vides pour toujours
         // les sorties viennent d'arriver, la liste n'est pas encore redessinée : on garde les cases vides un instant, au lieu de retirer la rangée pour la remettre
         // (seulement si deux de ces sorties au moins ont une vraie photo ; sinon elle part tout de suite, avant d'être vue)
         if (!$(".nv-min[data-ev]", mq) && !strip.rien && baseVisibleEvents().filter(function (e) { return bons[e.id] && !e.isPlace && digne(e) && !(window.__wzMentionnee && window.__wzMentionnee(e.photo)); }).length > 1) { strip.rien = Date.now(); setTimeout(sync, 750); }
@@ -480,11 +488,12 @@
       else if (strip.lieu !== lieu) { strip.lieu = lieu; poser(p, VIDES); }   // en attendant : cases vides
       return;
     }
-    strip.lieu = lieu; retenir(p, list.map(function (c) { return { id: c.dataset.id }; }));
-    poser(p, list.map(function (c, i) {
-      var k = $(".info > div[style]:not(.cat)", c), x = function (s) { var e = $(s, c); return e ? e.innerHTML : ""; }, w = $(".nv-when", c);
+    strip.lieu = lieu; retenir(p, cartes.map(function (x) { return { id: x[0] }; })); strip.html = {};
+    poser(p, cartes.map(function (x, i) { return (strip.html[x[0]] = x[1](x[2], i)); }).join(""));
+  }
+  function carteDe(c, i) {
+    var k = $(".info > div[style]:not(.cat)", c), x = function (s) { var e = $(s, c); return e ? e.innerHTML : ""; }, w = $(".nv-when", c);
       return '<button type="button" class="nv-aff nv-min" data-ev="' + esc(c.dataset.id) + '" data-src="' + esc(c.dataset.src) + '"><span class="thumb"><img alt="" decoding="async" referrerpolicy="no-referrer"' + (i > 1 ? ' loading="lazy"' : "") + ' src="' + esc($(".thumb img", c).getAttribute("src")) + '"></span><span class="nv-top">' + (w ? w.outerHTML : "") + '</span><span class="info"><span class="cat">' + x(".cat") + '</span><span class="title">' + x(".title") + '</span><span class="nv-l">' + x(".nv-l") + "</span>" + (k ? '<span class="nv-k">' + k.innerHTML + "</span>" : "") + "</span></button>";
-    }).join(""));
   }
   function poser(p, html) {
     mq.hidden = false; if (html !== VIDES) strip.rien = 0;
