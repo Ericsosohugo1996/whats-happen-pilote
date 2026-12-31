@@ -10,7 +10,7 @@ const { preuve } = require("./jours-marche.js");
 const COMMUNES = require("./communes-recherche.json");
 const LONG = 400;
 // « Marché de Noël », « patinoire », « balade »… dans le titre ; une exposition, un menu, un spectacle, une médiathèque restent à l'abri
-const DEHORS = /\bbains?\b (?:de |du |givr|gel|solidaire)|baignade|march[ée]s?(?![a-zà-ÿ])|village de no[ëe]l|no[ëe]l (?:à|au|en) |patinoire|piste de luge|f[êe]te foraine|foire|balades?\b|randonn[ée]e|marche\b|zoo|plein air|feux? d.artifice|illumin[ée]e?s?\b|lumi[èe]res|jardin|\bparcs?\b|nettoyage de plage|trail|course|chiens? de tra[iî]neau|p[ée]tanque|brocante|vide.grenier/i;
+const DEHORS = /\bbains?\b (?:de |du |givr|gel|solidaire)|baignade|march[ée]s?(?![a-zà-ÿ])|village de no[ëe]l|no[ëe]l (?:à|au|en) |patinoire|piste de luge|f[êe]te foraine|foire|balades?\b|randonn[ée]e|marche\b|zoo|plein air|feux? d.artifice|illumin[ée]e?s?\b|lumineu|lanternes|magie de no[ëe]l|lumi[èe]res|jardin|\bparcs?\b|nettoyage de plage|trail|course|chiens? de tra[iî]neau|p[ée]tanque|brocante|vide.grenier/i;
 const DEDANS = /expo|menu|buffet|brunch|d[îi]ner|repas|r[ée]veillon|atelier|conte|spectacle|concert|th[ée][âa]tre|cin[ée]|livre|m[ée]diath|biblioth|visite (?:libre|guid[ée]e) (?:du|de la|de l) ?(?:mus|ch[âa]t)|escape|jeu|cours\b|offre|photo|peinture|march[ée] couvert|halles?\b|accor arena|mus[ée]e|\bcaves?\b|cr[èe]che|œuvre|bassins des lumi|cirque|orsay|grand h[ôo]tel|aquarium|tuffeau|p[âa]tisser|(?:à|de) l.[ée]glise/i;
 const departement = (lat, lng) => {
   let m = null, d = 0.02;   // au plus 15 km environ du centre d'une commune
