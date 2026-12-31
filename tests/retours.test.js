@@ -88,6 +88,6 @@ const plus = (j, n) => new Date(Date.parse(j + "T12:00:00Z") + n * JOUR).toISOSt
   assert.equal((await corpsDe({ tagName: "BUTTON" }, { wz_pas_compter: "1" })).length, 0); assert.equal((await corpsDe({ tagName: "BUTTON" }, { ...m }, 1, { nav: { globalPrivacyControl: true } })).length, 0);
   // les deux portes d'entrée chargent bien le fichier, et la page Confidentialité offre le refus
   for (const f of ["home-v2.js", "sorties-partage.js"]) assert(lire(f).includes('"/retours.js"'), f);
-  assert(/id="refus"/.test(lire("confidentialite.html")) && lire("confidentialite.html").includes("wz_pas_compter")); assert(/setItem\("wz_pas_compter"/.test(lire("delete-account.js")));
+  assert(/id="refus"/.test(lire("confidentialite.html")) && lire("confidentialite.html").includes("wz_pas_compter")); assert(/\["wz_pas_compter", "wz_base"\]\.map/.test(lire("delete-account.js")));
   console.log("retours : OK");
 })().catch((e) => { console.error(e); process.exit(1); });

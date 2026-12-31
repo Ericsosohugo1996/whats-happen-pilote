@@ -186,7 +186,10 @@
       }
       return firebase.auth().currentUser.delete().then(function () {
         setMsg("Ton compte et tes données ont été supprimés.", true);
-        try { var refus = localStorage.getItem("wz_pas_compter"); localStorage.clear(); if (refus) localStorage.setItem("wz_pas_compter", refus); } catch (e) {}   // « Ne pas me compter » reste respecté
+        try {   // restent : « Ne pas me compter », et sur la version d'essai le choix de la base de test
+          var garde = ["wz_pas_compter", "wz_base"].map(function (k) { return [k, localStorage.getItem(k)]; }); localStorage.clear();
+          garde.forEach(function (x) { if (x[1]) localStorage.setItem(x[0], x[1]); });
+        } catch (e) {}
         setTimeout(function () { location.reload(); }, 1800);
       });
     }).catch(function (e) {
