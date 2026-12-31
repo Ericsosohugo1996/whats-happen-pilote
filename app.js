@@ -13615,7 +13615,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 };
   auth.onAuthStateChanged(surEtat);
-  const compteCree = () => { if (!connecte) surEtat(auth.currentUser); closeAccountModalAndResume(); if (typeof showShareToast === "function") showShareToast("✓ Tu es connecté"); };
+  const compteCree = () => { if (!connecte){ surEtat(auth.currentUser); document.dispatchEvent(new Event("wz-compte-cree")); } closeAccountModalAndResume(); if (typeof showShareToast === "function") showShareToast("✓ Tu es connecté"); };
  
   const accountModal = document.getElementById("account-modal");
   document.getElementById("btn-account").onclick = () => accountModal.classList.remove("hidden");

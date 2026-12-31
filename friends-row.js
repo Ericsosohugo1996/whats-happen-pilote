@@ -215,7 +215,7 @@
     var hooked = false;
     function hook() {
       if (hooked) return;
-      try { auth.onAuthStateChanged(function () { cache = null; render(true); }); hooked = true; } catch (e) {}
+      try { auth.onAuthStateChanged(function () { cache = null; render(true); }); document.addEventListener("wz-compte-cree", function () { cache = null; render(true); }); hooked = true; } catch (e) {}
       try { if (window.__authReady) { window.__authReady.then(function () { render(true); }); } } catch (e) {}
     }
     hook();
