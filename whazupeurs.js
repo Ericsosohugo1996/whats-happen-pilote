@@ -156,6 +156,7 @@
     ".wzp ul{margin:0 0 6px;padding-left:20px}.wzp li{margin:7px 0}.wzp-ex{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:10px;background:#FFD23F;color:#14213D;font-weight:700;font-size:13.5px}" +
     "#wzp-badge{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;box-sizing:border-box;margin:0 0 14px;padding:7px 14px 7px 8px;border:0;border-radius:18px;background:color-mix(in srgb,var(--coral) 13%,var(--card));color:var(--coralk);font:600 14px/1.35 var(--txt);text-align:left;cursor:pointer}#wzp-badge svg{flex:none}#wzp-badge[hidden]{display:none}" +
     "html body.wz-v2.nv.nv #view-discover>.nv-wzp{order:12;margin:34px 0 6px}body.wz-nocity #view-discover>.nv-wzp,.nv-wzp[hidden]{display:none!important}.nv-wzp h2{margin:4px 0 14px!important}.nv-wzr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -24px;padding:0 24px 4px}.nv-wzr::-webkit-scrollbar{display:none}@media(max-width:760px){.nv-wzr{margin:0 -16px;padding:0 16px 4px}}" +
+    "@media(max-width:700px){#view-discover .nv-thu[hidden] ~ #wzp-carte{grid-column:auto}#view-discover .nv-thu:not([hidden]) ~ #wzp-carte{grid-column:1/-1}}#wzp-carte[hidden]{display:none!important}" +
     "#view-discover .nv-wzc{flex:none;scroll-snap-align:center;width:250px;height:262px;padding:0;border:0;border-radius:22px;position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,#5B5CF0,#E84393);text-align:left;font-family:var(--txt);cursor:pointer}.nv-wzc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nv-wzc:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 22%,rgba(11,13,36,.9) 74%)}.nv-wzc em{position:absolute;z-index:1;left:12px;top:12px;padding:6px 12px;border-radius:15px;background:#fff;color:#0B0D24;font:600 13px/1.4 var(--txt)}.nv-wzc>span{position:absolute;z-index:1;inset:auto 15px 14px}.nv-wzc b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:800 19px/1.14 var(--disp);letter-spacing:-.03em;margin:3px 0 7px}.nv-wzc small{display:block;font-size:13px}.nv-wzc small:first-child{color:#FFC9C0;font-weight:600}" +
     "#view-discover .nv-wzl{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:52px;margin-top:14px;padding:8px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 15px var(--txt);text-align:left;cursor:pointer}.nv-wzl span{color:var(--coralk);white-space:nowrap}";
   var PIN = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C8381F"/><path d="M12 5a5 5 0 0 0-5 5c0 3.600 5 9 5 9s5-5.400 5-9a5 5 0 0 0-5-5zm0 6.700A1.700 1.700 0 1 1 12 8.300a1.700 1.700 0 0 1 0 3.400z" fill="#fff"/></svg>';
@@ -509,13 +510,30 @@
       habiller(); b.innerHTML = h; voir(b, nom);
     });
   }
+  // les entrées : une case à côté de « Publie ton événement », une ligne en pied de page, « Mes propositions » dans « Mon compte ».
+  // (Sur l'iPhone d'Eric, le 31/12, le petit bouton caché au bout d'une rangée qui glisse était introuvable : la case le remplace.)
+  function entrees() {
+    var ok = ouverte(affichee()) && !document.body.classList.contains("wz-nocity"), g = document.querySelector("#nv-quick .nv-qg"), pub = g && g.querySelector('[data-nv="suggest"]'), c = document.getElementById("wzp-carte");
+    if (pub && ok && !c) {
+      habiller(); c = document.createElement("button"); c.type = "button"; c.id = "wzp-carte"; c.className = "nv-qa"; c.setAttribute("data-wzp", "page");
+      c.innerHTML = '<span class="nv-qi" style="--c:#C8381F">' + PIN + "</span><b>Les Whazupeurs</b><small>Fais découvrir ta commune : un lieu, une sortie, une bonne adresse.</small>"; pub.insertAdjacentElement("afterend", c);
+    }
+    if (c) c.hidden = !ok;
+    var petit = document.querySelector('.nv-links [data-nv="whazupeurs"]'); if (petit) petit.hidden = !!c && ok;
+    var pf = document.querySelector('#nv-foot [data-nv="suggest"]'), lf = document.getElementById("wzp-pied");
+    if (pf && ok && !lf) { lf = document.createElement("button"); lf.type = "button"; lf.id = "wzp-pied"; lf.setAttribute("data-wzp", "page"); lf.textContent = "Les Whazupeurs"; pf.insertAdjacentElement("afterend", lf); }
+    if (lf) lf.hidden = !ok;
+    var am = document.getElementById("btn-open-friends"), mp = document.getElementById("wzp-compte"), vu = ouverte(affichee()) || Object.keys(notes("wzp_fait")).length > 0;
+    if (am && vu && !mp) { mp = document.createElement("button"); mp.type = "button"; mp.id = "wzp-compte"; mp.className = "btn-outline btn-block"; mp.style.marginBottom = "8px"; mp.textContent = "📍 Mes propositions"; mp.setAttribute("data-wzp", "propositions"); am.insertAdjacentElement("afterend", mp); }
+    if (mp) mp.classList.toggle("hidden", !vu);
+  }
   // comptée quand elle est vraiment à l'écran, une fois par commune et par visite
   function voir(b, nom) {
     var c = b.querySelector(".wzp-go"); if (!c || vues[nom] || typeof IntersectionObserver === "undefined") return;
     var o = new IntersectionObserver(function (l) { if (!l.some(function (x) { return x.isIntersecting; })) return; o.disconnect(); if (!vues[nom]) { vues[nom] = 1; mesure("s-wzvue"); } }, { threshold: 0.6 }); o.observe(c);
   }
   window.__wzpInviter = inviter;   // à appeler après avoir posé la place
-  var t0 = 0; function plusTard() { clearTimeout(t0); t0 = setTimeout(function () { try { bloc(); } catch (e) {} try { inviter(); } catch (e2) {} }, 80); }
+  var t0 = 0; function plusTard() { clearTimeout(t0); t0 = setTimeout(function () { try { bloc(); } catch (e) {} try { inviter(); } catch (e2) {} try { entrees(); } catch (e3) {} }, 80); }
   if (typeof renderDiscover === "function") {
     var baseRendu = renderDiscover, r2 = function () { var r = baseRendu.apply(this, arguments); plusTard(); return r; };
     for (var k2 in baseRendu) r2[k2] = baseRendu[k2];
