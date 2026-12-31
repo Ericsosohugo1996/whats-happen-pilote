@@ -28,7 +28,7 @@ assert.strictEqual(ids("exposition matisse"), "f"); assert.strictEqual(R.lire("c
 assert.strictEqual(R.lire("porte ouverte").reste, "porte ouverte");
 // remplacements : proches de la demande, et la phrase dit la différence
 const P = (q) => { const x = R.proches(L, R.lire(q), "Bientôt"); return x && [x.l.map((e) => e.id).join(""), x.dit]; };
-assert.deepStrictEqual(P("match de foot"), ["g", "Rien pour « foot ». Bientôt, le même genre :"]);
+assert.deepStrictEqual(P("match de foot"), ["g", "Rien d’exact. Bientôt, du sport :"]);
 assert.deepStrictEqual(P("randonnée"), ["h", "Rien d’exact. Bientôt, le même genre :"]);
 assert.strictEqual(P("visite guidée du musée romain")[0], "i");
 assert.strictEqual(P("expo moins de 5 euros")[0], "f"); assert.ok(/Aucun prix annoncé à 5 € ou moins/.test(P("expo moins de 5 euros")[1]));

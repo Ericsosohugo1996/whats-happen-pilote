@@ -19,7 +19,9 @@ const { prevenir, donnees, TITRE } = require("../controle-site.js"), F = require
   assert.ok(/aucune sortie/.test(donnees(sorties(45, 84), "2027-03-01")), "sorties trop lointaines ou passées : non comptées");
   // lancé à l'heure par la fin de l'alerte des robots : les deux noms doivent rester les mêmes
   const wf = (f) => fs.readFileSync(path.join(__dirname, "../.github/workflows", f), "utf8");
-  assert.strictEqual(/workflow_run:\s+workflows: \["([^"]+)"\]/.exec(wf("controle-site.yml"))[1], /^name: (.+?)\r?$/m.exec(wf("alerte-robots.yml"))[1]);
+  // et par la fin de « Empreinte du code », après chaque mise en ligne
+  const nomDe = (f) => /^name: (.+?)\r?$/m.exec(wf(f))[1];
+  assert.deepStrictEqual(JSON.parse(/workflow_run:\s+workflows: (\[.+\])/.exec(wf("controle-site.yml"))[1]), [nomDe("alerte-robots.yml"), nomDe("empreinte.yml")]);
 
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "finies-"));
   const page = (slug, titre, o) => fs.writeFileSync(path.join(d, slug + ".html"), "<h1 class=\"ev\">" + titre + "</h1>\n<h2>Où ?</h2>\n<p><b>Salle &amp; Cie</b></p>\n" + (o ? F.marque(o) : ""));

@@ -143,7 +143,7 @@ self.addEventListener("fetch", (event) => {
   if (!event.request.url.startsWith(self.location.origin)) return;
   const url = new URL(event.request.url);
   const code = event.request.mode === "navigate" ? url.pathname === "/" || url.pathname === "/index.html"
-    : /^\/(nouveau\/)?[\w-]+\.(js|css)$|^\/nouveau\/bonhomme\/|^\/logo\.svg$/.test(url.pathname);
+    : /^\/(min\/)?(nouveau\/)?[\w-]+\.(js|css)$|^\/nouveau\/bonhomme\/|^\/polices\/[\w-]+\.woff2$|^\/logo\.svg$/.test(url.pathname);   // tout ce que liste empreinte.js (tests/empreinte.test.js le vérifie)
   event.respondWith(code ? rendreCode(event, nomCode(url)) : reseauDabord(event));
 });
 

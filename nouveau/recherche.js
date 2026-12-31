@@ -21,9 +21,16 @@
   var ou = function (a, b) { return function (e, t, h) { return a(e, t, h) || b(e, t, h); }; };
   // « classique » seul est trop large (théâtre, danse, voitures) : seulement avec « concert » ou « musique »
   var CLASSIQUE = /\b(musique|concerts?|recital) (de (la )?musique )?classiques?\b|symphoni|philharmoni|\b(orchestre (de chambre|national|baroque)|quatuor|requiem|baroque|sonates?|cantates?|opera|orgues?|vivaldi|mozart|beethoven|bach|chopin|schubert|brahms|debussy|ravel|haendel|tchaikov\w*|rachmaninov|verdi|puccini|candlelight)\b/;
+  var DANSE = /\b(dans(e|er|ez|ante?s?|ons)|dance\w*|dj|djs|clubs?|clubbing|techno|house|electro|disco|bals?|salsa|bachata|kizomba|dancefloor|reggaeton)\b/;
+  var ASSIS = /\b(repas|diners?|menu|gospel|theatre|quine|loto|jeux de societe|quiz|conference|cine\w*|projection)\b/;
   var TYPES = [
+    // le même jeu change de nom selon la région : « quine » dans le Sud-Ouest, « rifle » en Catalogne
+    [/\b(super |grands? )?(lotos?|quines?|bingos?|rifles?)\b/, "Lotos et quines", titre(/\b(lotos?|quines?|bingos?|rifles)\b/)],
+    [/\b(soirees? )?((entre|pour|de|des) )?(celibataires?|celibs?|speed[ -]?dating)\b/, "Célibataires", function (e, t, h) { return e.category !== "Spectacles" && !/divorce/.test(t) && (/celibataire|speed.?dating/.test(t) || /speed.?dating|(soirees?|rencontres?|reservee?s?) (entre |pour |aux |de )?(les )?celibataires/.test(h)); }],
+    [/\b(ados?|adolescente?s?)\b/, "Ados", function (e, t, h) { return /\b(ados?|adolescent\w*)\b/.test(h); }],
     [/\b(concerts?|musiques?)( de musique)? classiques?\b/, "Musique classique", function (e, t) { return e.category === "Musique classique" || /^(Musique|Spectacles|Festival)$/.test(e.category) && CLASSIQUE.test(t); }],
-    [/\b(thes? dansants?|apres[- ]midis? dansants?|bals?)\b/, "Bals et thés dansants", titre(/\bthes? dansants?\b|\bapres[- ]midis? dansants?\b|\bbals?\b/)],
+    [/\b(thes? dansants?|apres[- ]midis? dansants?|bals?)\b/, "Bals et thés dansants", function (e, t) { return !/^(Expo|Exposition)$/.test(e.category) && /\bthes? dansants?\b|\bapres[- ]midis? dansants?\b|\bbals?\b/.test(t); }],
+    [/\b(courses? (a pied|nature|pedestres?)|trails?|running|jogging|footing|marathons?|semi[- ]marathons?)\b/, "Courses à pied et trails", function (e, t) { return /\btrails?\b|\bcourses? (a pied|nature|pedestres?)\b/.test(t) && !/^(Expo|Exposition)$/.test(e.category) || e.category === "Sport" && /\b(corrida|foulees?|(semi[- ]?)?marathons?|\d+ ?km|cross|ekiden|running|courir|coureurs?)\b/.test(t); }],
     [/\b(randonn?ees?|randos?|balades?)\b/, "Balades et randonnées", titre(/\brandonn|\brandos?\b|\bbalades?\b|marche nordique/)],
     [/\b(concerts?|musique|musiques|live)\b/, "Concerts", function (e, t) { return /\bconcerts?\b/.test(t) || (e.category === "Musique" || e.category === "Musique classique") && !/^marche\b/.test(t); }],
     [/\b(stand ?-?up|humour|humoristes?|one ?-?(wo)?man ?-?show|comedy ?club|comiques?|rire|rigoler|se marrer)\b/, "Humour", drole],
@@ -33,14 +40,45 @@
     [/\b(brocantes?|vides?[ -]greniers?|puces)\b/, "Brocantes", ou(cat("Brocante"), titre(/brocante|vides?[ -]greniers?|\bpuces\b/))],
     [/\bmarches?\b/, "Marchés", ou(cat("Marché", "Marché de Noël"), titre(/\bmarches?\b/))],
     [/\bfestivals?\b/, "Festivals", ou(cat("Festival"), titre(/\bfestivals?\b/))],
-    [/\b(soirees?|clubbing|danser|en boite|boite de nuit|discotheques?)\b/, "Soirées", cat("Soirée")],
-    [/\b(sports?|matchs?)\b/, "Sport", cat("Sport")],
+    // « danser » : pas un repas de réveillon ni un concert de gospel rangés en « Soirée »
+    [/\b(clubbing|danser|en boite|boites? de nuit|discotheques?)\b/, "Soirées", function (e, t, h) { return e.category === "Soirée" && (DANSE.test(h) || !ASSIS.test(h)) || /\bbals?\b|\bthes? dansants?\b|\bsoirees? dansantes?\b/.test(t); }],
+    [/\bsoirees?\b/, "Soirées", cat("Soirée")],
+    [/\bmatch(e?s)? (de |du )?(foot(ball)?|futsal)\b/, "Matchs de foot", function (e, t) { return foot(e, t) && match(e, t); }],
+    [/\b(foot(ball)?|futsal)\b/, "Foot", foot],
+    [/\bmatch(e?s)?\b/, "Matchs", match],
+    [/\bsports?\b/, "Sport", cat("Sport")],
     [/\b(cine|cinema|films?)\b/, "Cinéma", titre(/\bcine|\bfilms?\b|projection/)],
     // les envies : elles s'ajoutent aux autres critères (« rire entre amis » = les deux)
     [/\b((en |entre )?(amoureux|couple)|romantiques?|avec (ma|mon) (copine|copain|cherie?|femme|mari))\b/, "En amoureux", amoureux],
     [/\b(entre|avec (mes|des|les)) (amis?|potes?|copains|copines)\b/, "Entre amis", amis],
     [/\b(enfants?|en famille|familles?|bambins?|kids|jeune public|tout[- ]petits?)\b/, "Avec les enfants", enfants]
   ];
+  // « match » : une rencontre, pas une randonnée ni un atelier rangés en « Sport » ; « Nantes / Toulouse », « Lyon - Pau » sont des matchs
+  function match(e, t) {
+    if (/\b(lotos?|motricite|gym|paris sport(ives?)?|ou encourager|trails?|randos?|randonn\w*|marches?|foulees?|courses?|croisieres?|ateliers?|stages?|camp|cours|debat|conferences?|gala|corrida|ekiden|marathons?|cross|visites?|initiation|expo\w*)\b|\bparis match\b|\bsport (proximite|dimanches?|nature|familles?|seniors?)\b/.test(t)) return false;
+    return e.category === "Sport" && /\bmatch(e?s)?\b|\b(vs|contre|championnats?|coupe|tournoi|rugby|foot(ball)?|futsal|basket|hand(ball)?|hbc|hockey|volley)\b|\S ?\/ \S/.test(t) || /\bmatch(e?s)?\b/.test(t) && e.category !== "Expo";
+  }
+  // « Toulouse FC / OGC Nice » est du foot même si le titre ne le dit pas
+  function foot(e, t) {
+    if (/\blotos?\b/.test(t)) return false;
+    return /\bfoot(ball)?\b|\bfutsal\b/.test(t) || match(e, t) && /\b(fc|afc|ogc|losc|psg|sco|asse|olympique (de )?(marseille|lyonnais))\b/.test(t) && !/\b(basket\w*|hand\w*|hbc|rugby|volley\w*|hockey)\b/.test(t);
+  }
+  // « 3 ans », « enfant de 8 ans » : l'âge écrit par l'organisateur (« dès 3 ans », « 6-10 ans »), jamais supposé. Un tarif (« gratuit jusqu'à 12 ans ») n'est pas un âge conseillé.
+  var AGES = /(?:\b(?:de )?(\d{1,2})(?: ans)? ?(?:a|-|–|\/|et) ?(\d{1,2})|(?:\ba partir de(?: l'age de)?|@des(?: l'age de)?|\+) ?(\d{1,2})|(?:\b(?:mois|naissance) a|\b(?:enfants|petits)(?: ages)? (?:de moins de|jusqu'?a)) (\d{1,2})) ?ans\b/g;
+  function age(q, r) {
+    return q.replace(/(\bles )?\b(?:(?:pour|enfants?|bebes?|fille|fils|garcons?|ados?|age|de|d'|des|a) (?:un |une |mon |ma |mes )?)*(\d{1,2}) ans\b(?! de\b)/, function (x, les, n) { if (les || +n < 1 || +n > 17) return x; r.age = +n; return " "; });
+  }
+  function agePour(e, n) {
+    if (e.isPlace) return false;
+    var x = fold((e.title + " . " + (e.description || "")).replace(/d[èÈ]s(?= )/gi, "@des").replace(/’/g, "'")), m;   // « dès 10 ans », pas « tournée des 10 ans »
+    AGES.lastIndex = 0;
+    while ((m = AGES.exec(x))) {
+      var a = m[4] ? 0 : +(m[3] || m[1]), b = m[4] ? +m[4] : m[3] ? (a >= 12 ? 99 : a + 7) : +m[2];
+      if (a > b || /tarif|reduit|gratuit|€|euros?|moins|interdit/.test(x.slice(Math.max(0, m.index - 28), m.index)) || /^ ?:? ?\d+ ?(€|euros?)/.test(x.slice(AGES.lastIndex))) continue;
+      if (n >= a && n <= b) return true;
+    }
+    return false;
+  }
   // budget : « moins de 10 euros », « 15 € max », « pas cher » (15 € au plus, écrit dans la réponse). Un prix inconnu n'est jamais supposé bas.
   var PAS_CHER = 15;
   function budget(q, r) {
@@ -58,9 +96,10 @@
   // « quand il pleut » : ce qui se passe d'habitude en salle, sauf si le texte parle de plein air
   var PLUIE = /\b(quand il pleut|s'il pleut|il pleut|en cas de pluie|(les? )?jours? de pluie|(quand |par )?temps de pluie|sous la pluie|pluie|pluvieux|a l'abri|(en )?interieur)\b/;
   function abrite(e, t, h) { return /^(Expo|Exposition|Spectacles|Musique|Musique classique|Cinéma)$/.test(e.category) && !/plein air|exterieur|parade|deambul|balade|randonn|\bjardins?\b|\bparcs?\b|feu d.artifice|illuminations?|de rue\b/.test(h); }
-  var CUMUL = ["Avec les enfants", "En amoureux", "Entre amis"];
+  var CUMUL = ["Ados", "Avec les enfants", "En amoureux", "Entre amis"];
   function enfants(e, t, h) { return e.category !== "Soirée" && (e.category === "Famille" || /\benfants?\b|en famille|familial|jeune public|tout.petit|\bbebes?\b/.test(t) || /jeune public|en famille|spectacle familial|pour (les )?(petits|enfants|toute la famille)|des (l'age de )?[1-9] ans|a partir de [1-9] ans/.test(h) && !/interdit aux|adultes? (seulement|uniquement)|deconseille/.test(h) && (e.time || "") < "20:30"); }
-  function drole(e, t, h) { return e.kind === "humour" || /stand.?up|\bhumour|humorist|one.?(wo)?.?man|comedy club|fous? rires?|hilarant|desopilant/.test(h) || /\bcomedie\b(?! musicale)/.test(t); }
+  function drole(e, t, h) { return !/^(Expo|Exposition)$/.test(e.category) && drole0(e, t, h); }
+  function drole0(e, t, h) { return e.kind === "humour" || /stand.?up|\bhumour|humorist|one.?(wo)?.?man|comedy club|fous? rires?|hilarant|desopilant/.test(h) || /\bcomedie\b(?![- ](musicale|francaise))/.test(t); }
   function amoureux(e, t, h) {
     if (/^(Famille|Sport|Marché|Brocante|Soirée)$/.test(e.category) || enfants(e, t, h) || /stand.?up|\bhumour|humorist|one.?(wo)?.?man|comedy club/.test(h) || /\bvisites?\b|celibat|divorce|rupture|\brater\b|connasse|emmerd|\b(ateliers?|stages?|cours|conferences?|reunions?)\b/.test(t)) return false;
     if (/\bcomedies?\b(?! musicale)|sketch|galeres|humour/.test(h.replace(/billetterie : .*/, "")) || /boui.?boui|comedy|cafe.?theatre|espace gerson|\bcomplexe du rire/.test(fold(e.place))) return false;   // café-théâtre : plutôt « Rire »
@@ -75,6 +114,9 @@
   var VIDES = /^(a|au|aux|en|et|ou|le|la|les|l|un|une|des|du|de|d|pour|avec|sans|sur|dans|par|ce|cet|cette|ces|mon|ma|mes|nos|qui|que|quoi|qu|quel|quels|quelle|quelles|faire|fait|voir|aller|sortir|sorties?|idees?|evenements?|activites?|trucs?|choses?|je|j|on|nous|veux|cherche|envie|envies|y|il|t|est|c|s|se|passe|prochaine?s?|pres|chez|moi|ici|autour|ville|quelque|chose|seule?s?|the)$/;
   // mots corrigés s'ils sont tapés avec une seule faute (« cnocert », « demian ») et s'ils n'existent dans aucun titre
   var CONNUS = "concert concerts musique spectacle spectacles theatre expo exposition festival brocante marche soiree soirees gratuit gratuite gratuits enfants famille cinema humour demain weekend aujourd samedi dimanche vendredi mercredi jeudi lundi janvier fevrier decembre novembre".split(" ");
+  // des mots de sortie bien écrits : « karting » n'est pas « Karine », « piscine » n'est pas « Pucine »
+  var SURS = /^(piscines?|patinoires?|kartings?|bowlings?|poteries?|loteries?|lotos?|quines?|bingos?|yoga|pilates|zumba|salsa|bachata|kizomba|tango|guinguettes?|brunchs?|coutures?|tricot|zoos?|aquariums?|fermes?|jardins?|parcs?|plages?|chateaux?|musees?|galeries?|orgues?|piano|opera|ballets?|cirques?|magie|magiciens?|contes?|lectures?|poesie|peintures?|photos?|sculptures?|quiz|karaoke|laser|escalade|velos?|natation|football|rugby|basket|tennis|escape|games?|vins?|bieres?|fromages?|cuisines?|chocolats?|croisieres?|bateaux?|trains?|jazz|rock|rap|techno|electro|reggae|metal|gospel|chorales?)$/;
+  function sur(w) { return SURS.test(w); }
   function uneFaute(a, b) {
     if (a === b || Math.abs(a.length - b.length) > 1) return false;
     var i = 0; while (i < a.length && a[i] === b[i]) i++;
@@ -179,8 +221,9 @@
   function lire(txt) {
     var v = "", n = !!window.__wzDataLoading; try { v = state.city; } catch (e) {}
     if (memo.q === txt && memo.v === v && memo.n === n && memo.j === today()) return memo.r;
-    var r = { p: null, moment: "", nye: false, heure: null, types: [], gratuit: false, max: null, abri: false, ville: null }, q = corrige(fold(txt).replace(/\s+/g, " ").trim()); r.tape = q;
+    var r = { p: null, moment: "", nye: false, heure: null, types: [], gratuit: false, max: null, abri: false, age: null, ville: null }, q = corrige(fold(txt).replace(/\s+/g, " ").trim()); r.tape = q;
     q = budget(q, r);
+    q = age(q, r);
     q = q.replace(PLUIE, function () { r.abri = true; return " "; });
     if (/\b(musees?|bars?|restos?|restaurants?)\b/.test(q)) q = q.replace(/\bouverte?s?\b/, " ");
     q = quand(q, r);
@@ -190,7 +233,7 @@
     q = ville(q, r);
     r.reste = q.split(/[^a-z0-9]+/).filter(function (w) { return w && !VIDES.test(w); }).join(" ");
     var W = r.reste.split(" "); r.mots = txt.split(/[\s,;:!?]+/).filter(function (w) { return fold(w).split(/[^a-z0-9]+/).some(function (x) { return x && W.indexOf(x) >= 0; }); }).join(" ") || r.reste;   // tels que tapés, avec les accents
-    r.compris = !!(r.p || r.moment || r.heure || r.types.length || r.gratuit || r.max != null || r.abri);
+    r.compris = !!(r.p || r.moment || r.heure || r.types.length || r.gratuit || r.max != null || r.abri || r.age);
     r.vide = !r.compris && !r.reste;     // que des petits mots (« quoi faire ») : tout montrer
     r.entier = fold(txt).trim();
     memo = { q: txt, j: today(), v: v, n: n, r: r };
@@ -201,10 +244,11 @@
   function texte(e) { var c = textes.get(e), n = (e.description || "").length; if (!c || c.n !== n) { c = { n: n, t: fold(e.title) }; c.h = c.t + " " + fold(e.description); textes.set(e, c); } return c; }
   function garde(e, r) {
     var c = texte(e);
-    if (r.entier.length > 3 && c.t.indexOf(r.entier) >= 0 && !r.types.some(function (T) { return CUMUL.indexOf(T[1]) >= 0; })) return true;   // « En famille » : une envie, pas un titre
+    if (r.entier.length > 3 && !r.age && (" " + c.t.replace(/[^a-z0-9]+/g, " ")).indexOf(" " + r.entier.replace(/[^a-z0-9]+/g, " ").trim()) >= 0 && !r.types.some(function (T) { return CUMUL.indexOf(T[1]) >= 0 || /^(Matchs|Foot)/.test(T[1]); })) return true;   // « En famille » : une envie, pas un titre
     if (r.gratuit) { try { if (eventPriceType(e) !== "free") return false; } catch (x) {} }
     if (r.max != null) { var pm = prixMini(e); if (pm == null || pm > r.max) return false; }
     if (r.abri && !abrite(e, c.t, c.h)) return false;
+    if (r.age && !agePour(e, r.age)) return false;
     if (r.moment && !e.isPlace) { var h = e.time || ""; if (!h || h === "00:00") return false; if (r.moment === "soir" ? h < "17:00" && h > "04:00" : r.moment === "matin" ? h >= "12:00" || h < "05:00" : h < "12:00" || h >= "18:00") return false; }
     if (r.heure && !e.isPlace && !aLHeure(e, r.heure)) return false;
     if (r.nye && !(e.category === "Soirée" || /nouvel an|jour de l.an|reveillon|sylvestre|new year|\bnye\b|2027|31 dec/.test(c.t))) return false;
@@ -220,6 +264,8 @@
   // rien trouvé : ce qui ressemble le plus à la demande. Rend { l, dit } ou null.
   // L : toutes les sorties du moment demandé ; r : la phrase lue ; quel : « Le même jour » ou « Bientôt »
   var VOISINS = [
+    [/\b(celibataires?|celibs?|speed[ -]?dating)\b/, "des soirées", function (e) { return e.category === "Soirée"; }],
+    [/\b(ados?|adolescente?s?)\b/, "des sorties en famille", function (e, t, h) { return enfants(e, t, h); }],
     [/\b(foot(ball)?|rugby|basket|hand(ball)?|tennis|volley|hockey|course|running|yoga|fitness)\b/, "du sport", function (e) { return e.category === "Sport"; }],
     [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature)\b/, "des balades", function (e, t) { return /\bbalade|\brando|promenade|marche nordique/.test(t); }],
     [/\b(randonn?ees?|rando|balades?|promenades?|marcher|nature|visites?|guidees?)\b/, "des balades et des visites", function (e, t) { return /balade|\brando|promenade|visite/.test(t); }],
@@ -242,6 +288,8 @@
     if (r.reste && sujet && (l = essai({})).length) return { l: l, dit: mots + quel + ", le même genre :" };
     if ((r.heure || r.moment) && !r.reste && (l = essai({ heure: null, moment: "" })).length) return { l: l, dit: "Rien à cette heure-là. " + quel + ", à un autre moment :" };
     if (r.max != null && !r.reste && (l = essai({ max: null })).length) return { l: l, dit: "Aucun prix annoncé à " + r.max + " € ou moins. " + quel + ", prix plus élevé ou à vérifier :" };
+    var petits = r.age ? essai({ age: null }).filter(function (e) { var c = texte(e); return enfants(e, c.t, c.h); }) : [], avecMots = W.length ? petits.filter(function (e) { var t = " " + texte(e).t.replace(/[^a-z0-9]+/g, " "); return W.every(function (w) { return t.indexOf(" " + w) >= 0; }); }) : [];   // « atelier 10 ans » : d'abord les ateliers
+    if ((l = avecMots.length ? avecMots : petits).length) return { l: l, dit: "Aucun âge annoncé pour " + r.age + " an" + (r.age > 1 ? "s" : "") + ". " + quel + ", avec les enfants (âge à vérifier) :" };
     if (r.reste) for (var i = 0; i < VOISINS.length; i++) if (VOISINS[i][0].test(r.reste)) {
       l = essai({ types: [], heure: null, moment: "" }).filter(function (e) { var c = texte(e); return VOISINS[i][2](e, c.t, c.h); });
       if (l.length) return { l: l, dit: mots + quel + ", " + VOISINS[i][1] + " :" };
@@ -267,11 +315,12 @@
     else if (r.moment) l.push(r.moment === "après-midi" ? "l’après-midi" : "le " + r.moment);
     if (r.heure) l.push(r.heure.d);
     if (r.abri) l.push("plutôt en intérieur");
+    if (r.age) l.push("annoncé pour " + r.age + " an" + (r.age > 1 ? "s" : ""));
     if (r.gratuit) l.push("gratuit");
     if (r.max != null) l.push(r.max + " € ou moins");
     if (r.reste) l.push("« " + r.mots + " »");
     var s = l.join(" · "); return s.charAt(0).toUpperCase() + s.slice(1);
     function court(i) { return +i.slice(8) + " " + MOISF[+i.slice(5, 7) - 1]; }
   }
-  window.WzRecherche = { lire: lire, garde: garde, dire: dire, proches: proches };
+  window.WzRecherche = { lire: lire, garde: garde, dire: dire, proches: proches, sur: sur };
 })();

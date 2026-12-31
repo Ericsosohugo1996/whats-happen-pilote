@@ -57,9 +57,9 @@ async function main() {
   try { cache = JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch (e) {}
   if (cache._v !== 1) cache = { _v: 1 };
   const need = new Set();
-  for (const f of fs.readdirSync("data/events")) {
+  for (const dir of ["data/events", "data/events-loin"]) if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) {   // events-loin : sorties loin de nos villes (tourisme-loin.js)
     if (!f.endsWith(".json") || f.endsWith(".soon.json")) continue;
-    let d = []; try { d = JSON.parse(fs.readFileSync(path.join("data/events", f), "utf8")); } catch (e) { continue; }
+    let d = []; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { continue; }
     for (const ev of d) if (ev.source === "datatourisme" && String(ev.id).startsWith("dt-") && (ev.photoGeneric || !ev.photo)) need.add(String(ev.id).slice(3));
   }
   console.log("événements DATAtourisme à illustrer :", need.size);

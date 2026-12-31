@@ -144,6 +144,7 @@
     var cmp = function (a, b) { return (b[4] || 0) - (a[4] || 0) || a[0].length - b[0].length || a[0].localeCompare(b[0], "fr"); };
     return exact.sort(cmp).concat(pre.sort(cmp), mid.sort(cmp)).slice(0, 8);
   }
+  window.__wzCommunes = { charger: loadCom, chercher: communeHits, echec: function () { return comEchec; } };   // formulaire « Publie ton événement » (publier-evenement.js)
   var MSG_HORS_LIGNE = "La recherche des communes demande une connexion la première fois.";
   function paintCommunes(host, q, after) {
     var old = host.querySelector(".wz-com-res"); if (old) old.remove();

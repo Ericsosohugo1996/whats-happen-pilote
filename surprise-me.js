@@ -158,7 +158,7 @@ function __ensureSurpriseUI() {
       result.innerHTML =
         '<div style="display:flex; align-items:flex-start; gap:10px;">' +
           '<img src="logo.svg" alt="" style="width:32px;height:32px;border-radius:50%;background:#14213D;padding:6px;flex:0 0 auto;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);">' +
-          '<div style="background:#fff; border-radius:4px 16px 16px 16px; padding:12px 14px; border:0.5px solid rgba(0,0,0,0.08); font-size:13px; color:#666; flex:1;">Aucun événement trouvé pour l\'instant dans ce rayon. Essayez un temps plus large.</div>' +
+          '<div style="background:#fff; border-radius:4px 16px 16px 16px; padding:12px 14px; border:0.5px solid rgba(0,0,0,0.08); font-size:13px; color:#666; flex:1;">Aucun événement trouvé pour l\'instant dans ce rayon. Essaie un temps plus large.</div>' +
         '</div>';
       result.style.display = "block";
       return;

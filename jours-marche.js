@@ -8,7 +8,8 @@
 //   - Pas de preuve : le marché reste, avec « jour à vérifier », après les sorties sûres du même jour.
 //   - La source donne un jour et son texte un autre : « jour à vérifier » aussi.
 //   - Marchés de Noël, périodes de moins de deux semaines, jours déjà donnés par la source : inchangés.
-//   - Le 1er janvier, le 1er mai et le 25 décembre : « jour férié : à vérifier ».
+//   - Le 1er janvier, le 1er mai et le 25 décembre : « jour férié : à vérifier ». Aussi pour les expositions et autres sorties d'une semaine ou plus,
+//     annoncées d'après leurs jours habituels (30/12/2026), sauf si la source donne ce jour précis ou si l'organisateur parle de ce jour-là.
 // Les données des robots ne sont pas modifiées. Pour annuler dans les pages Google : retirer les lignes « MARCHÉS » de city-pages.js.
 (function () {
 "use strict";
@@ -58,8 +59,16 @@ function etat(e) {
 }
 // 1er janvier, 1er mai, 25 décembre : beaucoup de marchés sont déplacés ou supprimés, et leur texte ne le dit pas toujours
 const FERIE = /-(01-01|05-01|12-25)$/;
+const FETE = { "01-01": /1er janvier|premier janvier|jour de l'an|nouvel an/, "05-01": /1er mai|premier mai|fete du travail/, "12-25": /25 decembre|jour de noel/ };
+function feriePasSur(e) {
+  if (!e || e.isPlace || !FERIE.test(e.date || "") || Array.isArray(e.periodes) && e.periodes.some((p) => p[0] === e.date && p[1] === e.date)) return false;   // ce jour précis donné par la source (« du mardi au dimanche » n'en est pas la preuve)
+  const a = e.dateDebut || e.date, b = e.dateFin || e.dateEnd; if (!a || !b || jours(a, b) < 7) return false;
+  const t = fold(e.title) + " . " + fold(e.description).replace(/\s+/g, " "), f = FETE[e.date.slice(5)];
+  // le texte nomme ce jour : l'organisateur a prévu le cas, sauf s'il dit seulement qu'il ferme
+  const m = f.exec(t); return !m || /(ferm|sauf|except|hors)[^.!?]{0,60}$/.test(t.slice(0, m.index)) || /^[^.!?]{0,20} ferm/.test(t.slice(m.index + m[0].length));
+}
 // mention à écrire à côté de la sortie, vide si la date est sûre
-const mention = (e) => (e.__jourInconnu ? "jour à vérifier" : e.category === "Marché" && FERIE.test(e.date || "") && !estNoel(e) && REC.hasRecurrence(e) ? "jour férié : à vérifier" : "");
+const mention = (e) => (e.__jourInconnu ? "jour à vérifier" : e.category === "Marché" && FERIE.test(e.date || "") && !estNoel(e) && REC.hasRecurrence(e) || e.category !== "Marché" && feriePasSur(e) ? "jour férié : à vérifier" : "");
 // liste d'une ville : marchés prouvés remis à leur prochain vrai jour (retirés s'il n'y en a plus avant la fin), les autres signalés
 function corriger(liste, today) {
   const out = [];

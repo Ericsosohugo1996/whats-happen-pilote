@@ -11,6 +11,8 @@ on:
       - loin-pages.js
       - nouvel-an-pages.js
       - partage-pages.js
+      - photo-partage.js
+      - photos-villes.json
       - indexnow.js
       - .github/workflows/city-pages.yml
 

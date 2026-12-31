@@ -1,9 +1,9 @@
 // ---- partager un événement avec un ami ----
 // Sortie d'un robot, dans les 31 jours : adresse de sa mini-page (partage-pages.js), qui donne à WhatsApp, Messenger…
-// sa photo, son titre et sa date, puis ouvre la fiche. Les autres gardent l'ancienne adresse.
+// sa photo, son titre et sa date, puis ouvre la fiche. Les autres gardent l'ancienne adresse, comme les sorties loin de nos villes (pas de mini-page).
 function eventShareUrl(ev) {
   try {
-    if (!ev.isPlace && ev.date && /^(oa|dt|tm|sg|pq|onoel|pfidee|nice|pbroc)-[\w.-]+$/.test(ev.id) && (new Date(ev.date) - Date.now()) / 864e5 < 30)
+    if (!ev.isPlace && !ev.loin && ev.date && /^(oa|dt|tm|sg|pq|onoel|pfidee|nice|pbroc)-[\w.-]+$/.test(ev.id) && (new Date(ev.date) - Date.now()) / 864e5 < 30)
       return "https://whazup.fr/sorties/e/" + ev.id + (ev.city ? "?v=" + encodeURIComponent(ev.city) : "");
     return "https://whazup.fr/?ev=" + encodeURIComponent(ev.id) + (ev.city ? "&v=" + encodeURIComponent(ev.city) : "") + (/^\d{4}-\d{2}-\d{2}$/.test(ev.date || "") ? "&d=" + ev.date : "");
   } catch (e) { return "https://whazup.fr"; }
@@ -52,7 +52,7 @@ async function shareCurrentEvent() {
   }
   try {
     await navigator.clipboard.writeText(text);
-    showShareToast("✓ Lien copié ! Collez-le dans votre message.");
+    showShareToast("✓ Lien copié ! Colle-le dans ton message.");
   } catch (e) {
     showShareToast("Impossible de copier automatiquement.");
   }

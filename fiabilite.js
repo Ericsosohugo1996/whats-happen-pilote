@@ -6,11 +6,13 @@
 //  4) billets datés d'un parc (une fiche par jour) : une seule carte, avec toutes ses dates
 //  5) ateliers, stages et cours : dans « Autres sorties » (ou « Famille » pour les enfants), plus dans Spectacles / Musique / Soirée
 //  6) « 00:00 » du fichier du tourisme : heure inconnue, on n'affiche rien
+//  7) le texte cite un autre jour que la fiche : on ne tranche pas, on le dit en tête du texte (« Date à vérifier : … »)
 // Pour annuler : retirer la ligne « fiabiliser » de split-data.js.
 "use strict";
 const REC = require("./recurrence.js");
 const { fuseauVille, parisVersLocal } = require("./fuseaux.js");
 const PAS_UNE_SORTIE = new RegExp([
+  "^we (are|re) closed\\b", "^(club|bar|salle|etablissement) (est )?(ferme|privatise)( ce soir)?$",   // un club qui annonce sa fermeture sur sa billetterie
   "\\bdons? (de|du) sang\\b", "\\bgroupes? de parole\\b", "\\bjob dating\\b", "^recrutement\\b", "\\bfrance ?(services|travail)\\b",
   "\\bpermanences? (d |de |du |sur |numerique|juridique|ecrivain|ecoute|mercredi|france)", "^permanences?$", "\\baide aux devoirs\\b", "\\bsoutien scolaire\\b", "\\becrivains? publics?$",
   "\\bassemblee generale\\b", "\\bconseil municipal\\b", "\\breunion publique\\b", "\\bprofil de competences\\b", "\\bimage pro\\b", "\\bdepistage\\b",
@@ -37,6 +39,13 @@ function lieuxGroupes(items, fq) {
     if (/^visite/i.test(e.title) || /^g[iî]te\b/i.test(e.title) || deja.has(e.city + "|" + nom(e))) return false;
     e.title = String(e.title).replace(/\s*\(groupes?\)\s*/i, " ").trim(); deja.add(e.city + "|" + nom(e)); return true;
   });
+}
+// lieux « À voir » du fichier du tourisme qui sont en fait un hébergement ou une salle à louer (gîte, chambres d'hôtes, appart-hôtel) :
+// on ne les montre pas. Lu dans le TITRE seulement : un château ouvert à la visite peut aussi avoir des chambres, il reste.
+const LOGEMENT = /\bgites?\b|\bchambres? d ?hotes?\b|\bappart(s|ements?)?\b|\bmeubles? |\b(cottages?|lodges?|goelia|kyriad|campanile|novotel)\b|\bauberge de jeunesse\b|\bstudio\b|\blocations? de (salles?|vacances?)\b|\blocation (chateau|le|lune)\b/;
+const PAS_LOGEMENT = /\bet ses gites\b|\bstudio (theatre|cinema|danse|photo|musique|enregistrement)|\bappartements? (temoin|de (napoleon|le corbusier)|royaux|imperia|des? (ducs?|rois?|reines?))|\bmusee\b(?!.*\blocation\b)/;
+function sansHebergements(items, fq) {
+  return items.filter((e) => { const t = fq(e.title); return !LOGEMENT.test(t + " ") || PAS_LOGEMENT.test(t); });
 }
 const OPTION = /^(parking|navettes?|abonnements?)\b(?! \w+ parking)|\bpass saison\b/;
 const PACKAGE = /^(packages?|pack)( vip| meet ?greet| meet greet)?\b\s*/;
@@ -116,7 +125,52 @@ function fiabiliser(items, o) {
   }
   if (retires.size) items = items.filter((e) => !retires.has(e));
   for (const e of items) if (/^(Spectacles|Musique|Soirée)$/.test(e.category) && COURS.test(T.get(e)) && !FETE.test(T.get(e))) { e.category = ENFANTS.test(T.get(e)) ? "Famille" : "Divers"; e.scene = "festif"; n.cours++; }
+  n.dates = items.filter(dateDouteuse).length;
   return { items, n };
+}
+// ---- le texte de l'organisateur cite un autre jour (« Samedi 26 décembre 2026 » pour une fiche du 9 janvier) ----
+// Seulement une sortie d'un seul jour, un jour cité avec son nom (« samedi 26 décembre »), à 45 jours au plus, et si le texte ne cite jamais notre jour.
+// Rend le jour cité (« samedi 26 décembre 2026 »), ou « » : dans le doute sur notre lecture du texte, on ne dit rien.
+const JOURS_S = "dimanche lundi mardi mercredi jeudi vendredi samedi".split(" "), MOIS_S = "janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre".split(" "), MOIS_F = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" ");
+const JOUR_CITE = new RegExp("\\b(" + JOURS_S.join("|") + ")\\s+(\\d{1,2})(?:er)?\\s+(" + MOIS_S.join("|") + ")\\b(?:\\s+(20\\d\\d))?", "g");
+// ce qui parle d'autre chose : ouverture des ventes, inscriptions, première rencontre, période (« jusqu'au », « du … au … »), autre évènement
+const AUTRE_SUJET = /\b(jusqu|avant le|a partir du|depuis|des le|du|au|et|puis|debut|fin|ouverture|billetterie|vente|inscri\w*|reserv\w*|rencontre|vernissage|finissage|patrimoine|initialement|report\w*|precedent\w*|dernier\w*|prochain\w*|edition|publi\w*|sortie|limite|resultats?|repetition)\b/;
+function autreJour(e) {
+  if (e.isPlace || !/^\d{4}-\d\d-\d\d$/.test(String(e.date)) || e.dateFin && e.dateFin > e.date || e.dateEnd && e.dateEnd > e.date || e.jours || e.periodes || e.recurring) return "";
+  const t = String(e.title + " . " + (e.description || "")).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ");
+  const [an, mois, jour] = e.date.split("-").map(Number), notre = Date.UTC(an, mois - 1, jour), cites = []; let m;
+  if (new RegExp("\\b0?" + jour + "(er)?\\b(?!\\s*(h\\b|h\\d|:|€|euros?|ans|min|rue|avenue|bis|personnes|places))").test(t)) return "";   // notre jour est cité quelque part
+  JOUR_CITE.lastIndex = 0;
+  while ((m = JOUR_CITE.exec(t))) {
+    const mo = MOIS_S.indexOf(m[3]) + 1, j = +m[2];
+    const quand = (m[4] ? [+m[4]] : [an - 1, an, an + 1]).map((a) => Date.UTC(a, mo - 1, j)).filter((d) => JOURS_S[new Date(d).getUTCDay()] === m[1] && new Date(d).getUTCDate() === j).sort((x, y) => Math.abs(x - notre) - Math.abs(y - notre))[0];
+    if (quand === undefined) return "";   // le jour et la date cités ne vont pas ensemble : faute de frappe, on ne conclut rien
+    const ecart = Math.abs(quand - notre) / 864e5;
+    // une date passée écrite en entier, avec l'année et l'heure (« vendredi 11 septembre 2026 à 20h15 ») se signale aussi au-delà de 45 jours
+    const vieille = m[4] && quand < Date.parse(REC.parisToday(0)) && ecart < 300 && e.source !== "ticketmaster" && e.source !== "shotgun" && /^\s*(,|-|a|de)?\s*\d{1,2} ?h/.test(t.slice(JOUR_CITE.lastIndex));
+    if (ecart > 45 && !vieille || ecart === 1 && (String(e.time || "") < "06:00" || String(e.time) >= "22:00")) return "";   // « vendredi 15 » pour une nuit qui commence à 0 h 30 le 16
+    if (AUTRE_SUJET.test(t.slice(Math.max(0, m.index - 60), m.index).split(/[.!?] /).pop())) return "";
+    cites.push(m[1] + " " + (j === 1 ? "1er" : j) + " " + MOIS_F[mo - 1] + " " + new Date(quand).getUTCFullYear());
+  }
+  return new Set(cites).size === 1 ? cites[0] : "";
+}
+const DATE_DOUTEUSE = "Date à vérifier : ";
+// « samedi 30 décembre » pour une fiche du mercredi 30 décembre 2026, sans année écrite : peut-être un texte d'une autre année. On le dit.
+// Pas pour Shotgun : la date y est celle du billet vendu.
+function jourFaux(e) {
+  if (e.isPlace || !/^(datatourisme|openagenda)$/.test(e.source) || !/^\d{4}-\d\d-\d\d$/.test(String(e.date)) || e.dateFin && e.dateFin > e.date || e.jours || e.periodes || e.recurring) return "";
+  const t = String(e.title + " . " + (e.description || "")).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ");
+  const [an, mois, jour] = e.date.split("-").map(Number), vrai = JOURS_S[new Date(Date.UTC(an, mois - 1, jour)).getUTCDay()], l = [...t.matchAll(JOUR_CITE)];
+  if (l.length !== 1 || l[0][4] || +l[0][2] !== jour || l[0][3] !== MOIS_S[mois - 1] || l[0][1] === vrai || t.includes(String(an))) return "";
+  const d = (jour === 1 ? "1er" : jour) + " " + MOIS_F[mois - 1];
+  return "l'organisateur écrit « " + l[0][1] + " " + d + " », mais en " + an + " le " + d + " est un " + vrai + ".";
+}
+function dateDouteuse(e) {
+  if (String(e.description || "").startsWith(DATE_DOUTEUSE)) return false;
+  const f = jourFaux(e); if (f) { e.description = DATE_DOUTEUSE + f + "\n\n" + String(e.description || ""); return true; }
+  const c = autreJour(e); if (!c) return false;
+  e.description = DATE_DOUTEUSE + "le texte de l'organisateur parle du " + c + ".\n\n" + String(e.description || "");
+  return true;
 }
 // sortie annulée : le titre le dit (« Visite - Annulée », « Cancelada »), ou la toute première phrase de la description (« La conférence est annulée. »).
 // Une première phrase avec un chiffre (« Le café du 19 décembre est annulé »), un « peut être », un « sauf »… parle d'autre chose : la sortie reste.
@@ -126,4 +180,4 @@ function estAnnulee(ev, fq) {
   const phrase = fq(String(ev.description || "").trim().split(/[.!?\n]/)[0]);
   return phrase.length <= 100 && ANNULEE.test(phrase) && !AUTRE_CAS.test(phrase);
 }
-module.exports = { lieuxGroupes, fiabiliser, estAnnulee };
+module.exports = { lieuxGroupes, sansHebergements, fiabiliser, estAnnulee, autreJour, dateDouteuse };

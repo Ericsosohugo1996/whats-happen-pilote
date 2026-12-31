@@ -23,6 +23,8 @@ function liste(racine) {
   }
   const bonhomme = path.join(racine, "nouveau/bonhomme");
   if (fs.existsSync(bonhomme)) fs.readdirSync(bonhomme).filter((f) => /\.webp$/.test(f)).forEach((f) => vus.add("nouveau/bonhomme/" + f));
+  // les quatre polices de l'accueil (les « -ext », pour les lettres rares, restent demandées au besoin)
+  ["inter", "inter-tight", "bonhomme-fraunces", "bonhomme-jakarta"].forEach((f) => { f = "polices/" + f + ".woff2"; if (fs.existsSync(path.join(racine, f))) vus.add(f); });
   if (fs.existsSync(path.join(racine, "logo.svg"))) vus.add("logo.svg");
   return [...vus].sort();
 }

@@ -49,7 +49,8 @@
     var f = pile.pop();
     if (!f && favoris) { var y = favoris.y; showView("favorites"); window.scrollTo(0, y); sync(); return true; }
     if (!f) { revenir = true; setTimeout(function () { revenir = false; }, 0); return false; }
-    openDetail(f.id); window.scrollTo(0, f.y); sync(); return true;
+    deSuite = true; try { openDetail(f.id); } finally { deSuite = false; }   // on revient au bandeau du bas : il doit déjà être là
+    window.scrollTo(0, f.y); sync(); return true;
   }
   function sync() { if (window.__wzNavSync) window.__wzNavSync(); }
   window.__nvFiche = { retour: retour, depuisPanneau: depuisPanneau, dessous: function () { return dessous && dessous.ov; }, combien: function () { return visible(vd) ? pile.length + (favoris ? 1 : 0) : 0; } };   // pour nav-back.js (bouton retour du téléphone)
@@ -68,7 +69,10 @@
     if (inc && recurrenceLabel(ev)) { b.textContent = inc + (h ? ". Horaire annoncé : " + h.t : ""); return; }   // pas de « prochaine ouverture : aujourd'hui » sans preuve
     if (ev.isPlace || !ev.date || recurrenceLabel(ev)) return;
     var mot = ev.date === D(0) ? (h && h.m >= 1020 ? "Ce soir" : "Aujourd’hui") : ev.date === D(1) ? (h && h.m >= 1020 ? "Demain soir" : "Demain") : "";
-    var j = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    // l'année est écrite quand la sortie est loin, comme sur les cartes (« dimanche 9 janvier 2028 »)
+    var jd = new Date(ev.date + "T12:00:00"), jo = { weekday: "long", day: "numeric", month: "long" };
+    if (Math.abs(jd - Date.now()) > 150 * 86400000) jo.year = "numeric";
+    var j = jd.toLocaleDateString("fr-FR", jo);
     a.textContent = mot ? mot + " · " + j : j.charAt(0).toUpperCase() + j.slice(1);
     if (!h) { b.textContent = window.wzHeureInconnue && window.wzHeureInconnue(ev) ? window.WZ_HEURE_INCONNUE : ""; return; }
     var dans = "";
@@ -115,6 +119,16 @@
     openDetail(b.dataset.ev); sync();
   });
   bloc.addEventListener("error", function (e) { var b = e.target.closest && e.target.closest(".nv-min"); if (b) { b.hidden = true; if (!bloc.querySelector(".nv-min:not([hidden])")) bloc.hidden = true; } }, true);
+  // Ce bandeau est tout en bas : la fiche s'affiche d'abord, il est calculé juste après (27/12/2026). Avant, il prenait la moitié du temps d'ouverture.
+  var tour = 0, deSuite = false;
+  function aussiApres(ev) {
+    var n = ++tour; bloc.hidden = true;
+    if (deSuite) { aussi(ev); return; }
+    requestAnimationFrame(function () { setTimeout(function () {
+      if (n !== tour || !visible(vd)) return;   // une autre fiche a été ouverte, ou celle-ci est déjà fermée
+      try { aussi(ev); } catch (e) { console.error("fiche :", e); }
+    }, 0); });
+  }
   function aussi(ev, apres) {   // apres : rien d'autre aujourd'hui, on regarde demain
     bloc.hidden = true;
     if (!window.WzSelection || !window.__nvMini || !ev.lat || !ev.lng) return;
@@ -143,7 +157,7 @@
       place = { y: window.scrollY, id: b && b.bottom > 0 && b.top < innerHeight ? String(id) : "", haut: b ? b.top : null };
     }
     var r = base.apply(this, arguments);
-    try { var ev = findEventById(id); if (ev) { utiles(ev); quand(ev); limite(ev); if (ligne) ou(ev); aussi(ev); } } catch (e) { console.error("fiche :", e); }
+    try { var ev = findEventById(id); if (ev) { utiles(ev); quand(ev); limite(ev); if (ligne) ou(ev); aussiApres(ev); } } catch (e) { console.error("fiche :", e); }
     return r;
   };
   for (var k in base) w[k] = base[k];

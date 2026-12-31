@@ -42,10 +42,12 @@ function image(e) {
   if (/^https?:\/\/[^/]+\.live\//.test(u)) { const h = cle(u); return LOCALES.has(h) ? SITE + "/photos-local/" + h + ".webp" : u.replace(/\/upload\/(?=v\d+\/)/, "/upload/c_limit,w_800,fl_lossy,f_webp,q_auto:good/"); }   // le format léger que Shotgun utilise lui-même (l'original peut peser 5 Mo : refusé par WhatsApp)
   return "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=1200&h=630&fit=cover&a=attention&output=jpg&q=78";
 }
+// date à 300 jours ou plus : l'année est écrite, comme dans la fiche (recurrence.js) et sur les pages Google
+const loin = (d) => (Date.parse(String(d).slice(0, 10)) - Date.now() >= 300 * 864e5 ? " " + String(d).slice(0, 4) : "");
 function quand(e) {
   const fin = e.dateFin || e.dateEnd;
-  if (fin && fin > e.date) return "Jusqu’au " + jour(fin);   // plusieurs jours : la page ne change pas chaque matin
-  return maj(jour(e.date)) + (heure(e.time) ? " · " + heure(e.time) : "");
+  if (fin && fin > e.date) return "Jusqu’au " + jour(fin) + loin(fin);   // plusieurs jours : la page ne change pas chaque matin
+  return maj(jour(e.date)) + loin(e.date) + (heure(e.time) ? " · " + heure(e.time) : "");
 }
 function lieu(p) { const a = String(p || "").split(",").map((s) => s.replace(/\b\d{5}\b/, "").trim()).filter((s) => s && s !== "France"), z = a[a.length - 1]; return a.length < 2 || a[0].includes(z) ? a[0] || "" : a[0] + ", " + z; }
 

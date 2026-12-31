@@ -101,14 +101,47 @@
       .catch(function () { return null; }).then(function (d) { ESS[city] = Array.isArray(d) ? d.filter(function (p) { return p && p.id && p.title; }) : []; });
     return essP[city];
   }
+  // noms simplifiés gardés en mémoire : addEss repasse sur toutes les sorties à chaque lecture de la liste (plusieurs fois par geste)
+  var PLIS = new Map(), MOTS = new Map();
+  function garde(m, t, f) { t = String(t || ""); var v = m.get(t); if (v === undefined) { if (m.size > 30000) m.clear(); v = f(t); m.set(t, v); } return v; }
+  function pli(t) { return garde(PLIS, t, R.fold); }
+  function mots(t) { return garde(MOTS, t, function (x) { return R.words(x, ""); }); }
+  // Appelée à chaque remise à neuf de la liste (11 500 sorties et lieux à Paris) : on cherche seulement les quelques noms et numéros
+  // des lieux essentiels, au lieu de ranger toute la liste ; les comparaisons de lieux sont gardées tant que les lieux sont les mêmes.
+  var VOULUS = {}, DERNIER = null;
+  // Ouvrir une fiche relit la liste entière plusieurs fois : tant que ce sont les mêmes sorties et les mêmes lieux essentiels,
+  // les ajouts sont les mêmes (Paris, téléphone lent : les trois quarts de l'attente au toucher, 28/12)
+  function pareil(d, list, cles) {
+    if (!d || d.list.length !== list.length || d.cles.length !== cles.length) return false;
+    for (var k = 0; k < cles.length; k++) if (d.arrs[k] !== ESS[cles[k]] || d.nb[k] !== (ESS[cles[k]] || []).length || d.cles[k] !== cles[k]) return false;
+    for (var i = 0; i < list.length; i++) if (d.list[i] !== list[i]) return false;
+    return true;
+  }
   function addEss(list) {
+    var cles = Object.keys(ESS);
+    if (!pareil(DERNIER, list, cles)) DERNIER = { list: list.slice(), cles: cles, arrs: cles.map(function (c) { return ESS[c]; }), nb: cles.map(function (c) { return (ESS[c] || []).length; }), add: aAjouter(list) };
+    return DERNIER.add.length ? list.concat(DERNIER.add) : list;
+  }
+  function aAjouter(list) {
     var add = [];
     Object.keys(ESS).forEach(function (c) {
       var arr = ESS[c]; if (!arr || !arr.length) return;
-      var have = {}, near = []; list.forEach(function (e) { if (e && e.city === c) { have[R.fold(e.title)] = 1; if (e.isPlace) near.push(e); } if (e && e.id) have["#" + e.id] = 1; });
-      arr.forEach(function (p) { if (!have["#" + p.id] && !have[R.fold(p.title)] && !memeLieu(p, near)) add.push(p); });
+      var v = VOULUS[c];
+      if (!v || v.arr !== arr || v.n !== arr.length) v = VOULUS[c] = { arr: arr, n: arr.length, ids: new Set(arr.map(function (p) { return p.id; })), noms: new Set(arr.map(function (p) { return pli(p.title); })), near: [], meme: new Map() };
+      var ids = new Set(), noms = new Set(), near = [];
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i]; if (!e) continue;
+        if (v.ids.has(e.id)) ids.add(e.id);
+        if (e.city === c) { var t = pli(e.title); if (v.noms.has(t)) noms.add(t); if (e.isPlace) near.push(e); }
+      }
+      if (near.length !== v.near.length || near.some(function (e, i) { return e !== v.near[i]; })) { v.near = near; v.meme = new Map(); }
+      arr.forEach(function (p) {
+        if (ids.has(p.id) || noms.has(pli(p.title))) return;
+        var m = v.meme.get(p); if (m === undefined) { m = !!memeLieu(p, near); v.meme.set(p, m); }
+        if (!m) add.push(p);
+      });
     });
-    return add.length ? list.concat(add) : list;
+    return add;
   }
   function verified(ev) {
     var m = ev && VER[ev.city]; if (!m) return null;
@@ -128,8 +161,9 @@
       .catch(function () { return {}; }).then(function (d) { COM[city] = d || {}; });
     return comP[city];
   }
+  window.__wzMentionPhoto = function (u, texte) { COM_URL[u] = texte; };   // photo-du-lieu.js : « Quartier : place du Forum »
   function cleCommune(place) {
-    return R.fold(String(place || "").split(",").pop()).replace(/^.*\b\d{5}\b/, "").replace(/\bcedex\b.*$/, "").replace(/\d+(er|e|eme)? arr.*$/, "").replace(/œ/g, "oe")
+    return R.fold(String(place || "").replace(/,\s*France\s*$/i, "").split(",").pop()).replace(/^.*\b\d{5}\b/, "").replace(/\bcedex\b.*$/, "").replace(/\d+(er|e|eme)? arr.*$/, "").replace(/œ/g, "oe")
       .replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(le|la|les|l) /, "");
   }
   function setCommune(ev) {
@@ -146,6 +180,14 @@
     ev.photo = dessin(ev); ev.photoCredit = CREDIT_DESSIN;
     ev.photoGeneric = true; ev.photoNeutral = true; delete ev.photoAmbiance;
     delete ev.photoVenue; delete ev.photoArtist; delete ev.photoDt; delete ev.photoOrganizer;
+  }
+  // marché, brocante, festival, exposition… sans photo : la vraie photo de SA commune plutôt que la halle d'une autre ville (27/12/2026).
+  // Un concert, une soirée, un match ou un bar gardent l'image de leur ambiance. Dans la ville de la page elle-même aussi :
+  // sinon tous ses marchés montreraient la même photo.
+  function communeDabord(ev) {
+    if (/^(Musique|Soirée|Sport|Bar)$/.test(ev.category) || ev.isPlace || R.isBarOrResto(ev)) return false;
+    if (cleCommune(ev.place).replace(/ /g, "").replace(/^sainte?(?=.)/, "st") === String(ev.city || "").replace(/^sainte?(?=.)/, "st")) return false;
+    return setCommune(ev);
   }
   function setAmbiance(ev, u, credit) {
     var c = String(credit || "").replace(/^Illustration\s*·\s*/i, "");
@@ -177,12 +219,15 @@
       return;
     }
     // 3. bars, restaurants, marchés, brocantes, événements : photo d'ambiance permise, avec la mention
+    if ((!u || typeof u !== "string" || ev.photoGeneric || isStock(u)) && communeDabord(ev)) return;
     if (!u || typeof u !== "string") {
       var st = R.isBarOrResto(ev) ? stockFor("Bar") : AMB_CATS[ev.category] ? stockFor(ev.category) : "";
       if (st) setAmbiance(ev, st, ""); else if (!setCommune(ev)) setDessin(ev);
       return;
     }
     if (isStock(u)) { setAmbiance(ev, u, ""); return; }
+    // banque d'images : gardée, mais annoncée comme illustration ; photo-du-lieu.js met la vraie photo du lieu à la place quand on l'a
+    if (!ev.photoGeneric && R.banque(ev)) { setAmbiance(ev, u, String(ev.photoCredit || "").replace(/^(Photo|Image)\s*:\s*/i, "")); return; }
     if (ev.photoGeneric) {
       var pool = POOL && POOL[u];
       if (pool ? R.AMBIANCE_POOLS[pool] : (R.isBarOrResto(ev) || R.isMarketLike(ev))) setAmbiance(ev, u, ev.photoCredit);
@@ -192,10 +237,11 @@
   // même lieu déjà présent sous un autre nom, à moins de 200 m (« jardin botanique privé L'Hardy-Denonain » et
   // « Jardin remarquable L'Hardy-Denonain ») : au moins 2 mots distinctifs en commun → une seule fiche (14 déc. 2026)
   function memeLieu(p, near) {
-    var wp = R.words(p.title, ""); if (wp.length < 2) return false;
+    var wp = mots(p.title); if (wp.length < 2) return false;
     return near.some(function (e) {
+      if (Math.abs(e.lat - p.lat) > 0.002 && isFinite(+e.lng) && isFinite(+p.lng)) return false;   // déjà plus de 220 m du nord au sud : inutile de calculer la distance
       if (!isFinite(+e.lat) || !isFinite(+p.lat) || km(p, e) > 0.2) return false;
-      var we = R.words(e.title, ""); return wp.filter(function (x) { return we.indexOf(x) >= 0; }).length >= 2;
+      var we = mots(e.title); return wp.filter(function (x) { return we.indexOf(x) >= 0; }).length >= 2;
     });
   }
   function stockFor(cat) { try { return (typeof CATEGORY_PHOTOS !== "undefined" && CATEGORY_PHOTOS[cat]) || ""; } catch (e) { return ""; } }
@@ -298,7 +344,8 @@
   var css = document.createElement("style");
   css.textContent = ".wz-amb-tag{position:absolute;right:8px;top:8px;z-index:4;max-width:calc(100% - 16px);box-sizing:border-box;" +
     "background:rgba(20,33,61,.86);color:#fff;font:700 11px/1.25 system-ui,-apple-system,'Segoe UI',sans-serif;padding:4px 9px;" +
-    "border-radius:999px;pointer-events:none;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+    "border-radius:999px;pointer-events:none;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    "html body .wz-amb-tag.wz-mini:not(#_#_#_#_#_#_){left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:2px 0!important;border-radius:0!important;text-align:center!important;font-size:9px!important;letter-spacing:0!important;white-space:nowrap!important;text-overflow:clip!important;color:#fff!important;opacity:1!important}";
   (document.head || document.documentElement).appendChild(css);
   function srcOf(el) {
     if (el.tagName === "IMG") return el.getAttribute("src") || "";
@@ -321,10 +368,13 @@
   function tag(el, text) {
     var host = el.tagName === "IMG" ? el.parentElement : el;
     if (!host) return;
+    if (isDessin(srcOf(el)) && host.id === "detail-hero" && document.getElementById("wz-ev-credit")) {   // le crédit de la fiche dit déjà « Illustration Whazup » : une seule mention
+      var double = host.querySelector(":scope > .wz-amb-tag"); if (double) double.remove(); return;
+    }
     var old = host.querySelector(":scope > .wz-amb-tag");
-    if (old) { if (old.textContent === text) return; old.remove(); }
-    if ((text === MENTION || text.indexOf("Photo : ") === 0) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
-    var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = text;
+    if (old) { if (old.title === text && !old.__wzCache) return; if (old.title !== text) old.remove(); }
+    if ((text === MENTION || /^(Photo|Quartier) : /.test(text)) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
+    var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = t.title = text;
     aPoser.push([host, t]);
   }
   // les mentions sont posées toutes ensemble : d'abord on lit les styles, ensuite on écrit
@@ -334,8 +384,11 @@
     var l = aPoser; aPoser = [];
     // petite vignette : le nom de la commune n'y tient pas, et il est déjà écrit juste à côté, dans l'adresse
     l = l.filter(function (x) { return x[1].textContent.indexOf("Photo : ") !== 0 || !x[0].offsetWidth || x[0].offsetWidth >= 120; });
-    l.map(function (x) { return getComputedStyle(x[0]).position === "static"; }).forEach(function (fixe, i) {
-      if (fixe) l[i][0].style.position = "relative";
+    // et les autres mentions y devenaient « P… » : on y écrit « Illustration », en bas de l'image (28/12/2026). Image encore cachée : mesurée à nouveau au passage suivant.
+    l.map(function (x) { var w = x[0].offsetWidth; return { fixe: getComputedStyle(x[0]).position === "static", mini: w > 0 && w < 120, cache: !w }; }).forEach(function (m, i) {
+      if (m.fixe) l[i][0].style.position = "relative";
+      if (m.mini) { l[i][1].className += " wz-mini"; l[i][1].textContent = "Illustration"; }
+      l[i][1].__wzCache = m.cache;
       var deja = l[i][0].querySelector(":scope > .wz-amb-tag"); if (deja) deja.remove();   // deux images dans le même cadre : une seule mention
       l[i][0].appendChild(l[i][1]);
     });

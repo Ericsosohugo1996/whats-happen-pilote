@@ -9,7 +9,7 @@
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if (!origFetch || typeof Response === "undefined") return;
   var BIG = { "/datatourisme-events.json": "events", "/datatourisme-places.json": "places", "/osm-bars.json": "bars" };
-  var STATE_KEY = { events: "dataTourismeEvents", places: "dataTourismePlaces", bars: "osmBars" };
+  var STATE_KEY = { events: "dataTourismeEvents", places: "dataTourismePlaces", bars: "osmBars", loin: "dataTourismeEvents" };
   var index = null, indexPromise = null, fallback = false, fallbackDone = false;
   var loaded = {}, inflight = {}, pending = 0;
   window.__wzDataLoading = true;
@@ -189,9 +189,37 @@
     return keys.filter(Boolean);
   }
 
+  // ---- sorties loin de nos villes (Royan, Montluçon, Chamonix… : tourisme-loin.js, data/events-loin/) ----
+  // Demandées seulement autour d'une commune ou de « autour de moi », si le visiteur est dans la zone du fichier ; et pour un lien
+  // partagé vers une sortie, dont la fiche peut être là. Jamais pour une ville : son affichage ne change pas.
+  // Pour tout annuler : remplacer le contenu par « return []; ».
+  var lienVille = "", lienId = ""; try { var qe = new URLSearchParams(location.search); lienId = qe.get("ev") || ""; lienVille = lienId ? qe.get("v") || "" : ""; } catch (e) {}
+  function loinKeys() {
+    try {
+      var L = (index && index.loin) || {}, p = state.userPos;
+      if (!p) return lienVille && L[lienVille] && state.city === lienVille ? [lienVille] : [];
+      var r = Math.min(state.radiusKm || 20, 50);
+      return Object.keys(L).filter(function (k) {   // L[k] = [nombre, lat mini, lng mini, lat maxi, lng maxi] : distance au bord de la zone
+        var z = L[k], la = Math.min(Math.max(p.lat, z[1]), z[3]), lo = Math.min(Math.max(p.lng, z[2]), z[4]);
+        return haversineKm(p.lat, p.lng, la, lo) <= r;
+      });
+    } catch (e) { return []; }
+  }
+  // elles appartiennent à leur commune : dans la liste d'une ville, on ne garde que celle du lien partagé
+  function duLien(e) { return !!lienId && (e.id === lienId || (Array.isArray(e.anciensIds) && e.anciensIds.indexOf(lienId) >= 0)); }
+  function oterLoin() {   // retour à une ville après une commune : elles sortent de la liste (relues sans attente si on y revient)
+    try {
+      if (state.userPos || !state.dataTourismeEvents.some(function (e) { return e.loin && !duLien(e); })) return;
+      state.dataTourismeEvents = state.dataTourismeEvents.filter(function (e) { return !e.loin || duLien(e); });
+      Object.keys(loaded).forEach(function (id) { if (id.indexOf("loin/") === 0) loaded[id] = "lien"; });
+    } catch (e) { console.error(e); }
+  }
+  var recu = {};   // fichiers complets déjà arrivés
+
   // ---- lien vers une sortie (?ev=…&v=…) : sa ville part tout de suite ----
-  // Avant : ses sorties n'étaient demandées qu'une fois toute la page chargée. (Pas pour l'accueil : mesuré sur téléphone
-  // lent, cela retardait son affichage.) Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
+  // Avant : ses sorties n'étaient demandées qu'une fois toute la page chargée. Pas pour l'accueil d'une ville : réessayé le 27/12/2026,
+  // sur whazup.fr et téléphone lent, les sorties passent devant app.js et Paris s'affiche 1,5 s plus TARD (0,4 s avec le premier paquet). Ne pas refaire.
+  // Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
   // le fichier complet part directement : le petit paquet des prochains jours ne la contient pas.
   // Pour tout annuler : retirer ce bloc, « lointain » et prendre() dans loadKey().
   var avance = {}, lointain = "";
@@ -200,6 +228,28 @@
     // le petit paquet couvre 10 jours (split-data.js), 11 par prudence : on ne le saute que si la sortie est sûrement après
     if (/^\d{4}-\d{2}-\d{2}$/.test(jour) && Date.parse(jour) > Date.now() + 11 * 864e5) lointain = ql.get("v") || "";
   } catch (e) {}
+  // ---- Paris : les cartes « À ne pas manquer ce soir », choisies à l'avance par le robot (premieres-cartes.js, 6 Ko) ----
+  // Demandées tout de suite avec leurs deux premières photos ; nouveau/nouveau.js les montre jusqu'à l'arrivée du calendrier complet.
+  // Pour annuler : retirer ce bloc.
+  try {
+    if (backCity === "paris" && !new URLSearchParams(location.search).get("ev") && !window.__wzTete) origFetch("/data/premieres/paris.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var jour = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });   // AAAA-MM-JJ : app.js, et son calcul du jour, ne sont pas encore là
+      var creneaux = d && d.j && d.j[jour]; if (!creneaux || !creneaux.length) return;
+      var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, now = h(20), ici = creneaux[0];
+      creneaux.forEach(function (c) { if (c[0] <= h(0)) ici = c; });
+      // une sortie commencée depuis plus de 20 minutes n'est jamais montrée, même règle que nouveau/selection.js
+      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && !(e.time < now && !(e.horaires && e.horaires.fin > now)); });
+      if (l.length < 2) return;
+      window.__wzTete = { ville: "paris", jour: jour, l: l, quand: Date.now() };
+      l.slice(2).forEach(function (e) { window.__wzAdressePhoto(e.photo, e.local); });
+      l.slice(0, 2).forEach(function (e) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.href = window.__wzAdressePhoto(e.photo, e.local); document.head.appendChild(p); });   // l'adresse que la carte affichera : demander l'originale la téléchargeait pour rien
+      if (window.__nvTete) window.__nvTete();
+    }).catch(function () {});
+  } catch (e) {}
+  // les photos des deux premières cartes sont demandées dès que les cartes existent, sans attendre le calcul de la page
+  function premieresPhotos() {
+    [].slice.call(document.querySelectorAll("#event-list .event-card img"), 0, 2).forEach(function (i) { i.fetchPriority = "high"; i.loading = "eager"; });
+  }
   function lire(path) { return origFetch(path).then(function (r) { return r.ok ? r.json() : null; }); }
   function prendre(path) {   // la réponse déjà en route si elle existe (une seule fois), sinon une demande normale
     var p = avance[path]; delete avance[path];
@@ -212,6 +262,11 @@
     avance[path] = lire(path); avance[path].catch(function () {});
   }
 
+  // ville choisie dont les sorties ne sont pas encore arrivées : pas de nombre ni de cartes provisoires (Paris affichait « Aujourd'hui 5 » en quittant Sens)
+  var essaye = {};
+  window.__wzEnRoute = function (key) {
+    try { var id = "events/" + key; return !!(index && index.events && index.events[key] && !state.userPos && !loaded[id] && !essaye[id]); } catch (e) { return false; }
+  };
   function loadKey(kind, key) {
     var id = kind + "/" + key;
     if (loaded[id] || inflight[id]) return inflight[id] || Promise.resolve();
@@ -221,10 +276,16 @@
     pending++; setLoading();
     function addFull(soonItems) {
       // chargement complet en arrière-plan : il remplace le petit paquet, sans rien perdre
-      return prendre("/data/" + kind + "/" + key + ".json")
+      return prendre("/data/" + (kind === "loin" ? "events-loin" : kind) + "/" + key + ".json")
         .then(function (arr) {
-          if (kind === "events") (window.__wzComplet = window.__wzComplet || {})[key] = 1;   // toutes les sorties de la ville sont là (lu par share-event.js)
+          recu[id] = 1;
+          var toutLa = recu["events/" + key] && (key !== lienVille || !(index.loin && index.loin[key]) || recu["loin/" + key]);   // lien partagé : attendre aussi le fichier « loin »
+          if (toutLa) (window.__wzComplet = window.__wzComplet || {})[key] = 1;   // toutes les sorties de la ville sont là (lu par share-event.js)
           if (!Array.isArray(arr) || !arr.length) return;
+          if (kind === "loin") {
+            if (!state.userPos) arr = arr.filter(duLien);
+            state[sk] = state[sk].filter(function (e) { return !(e.loin && e.city === key); });
+          }
           if (soonItems && soonItems.length) {
             var set = new Set(soonItems);
             state[sk] = state[sk].filter(function (e) { return !set.has(e); });
@@ -248,6 +309,7 @@
             state[sk] = state[sk].concat(soon);
             loaded[id] = true;
             rerender(); // les événements des prochains jours s'affichent tout de suite
+            premieresPhotos();
             window.__wzSortiesLa = true;   // plus-tard.js et bar-tri.js attendent ce signal pour charger le reste
             // le reste arrive en arrière-plan puis on redessine
             // on laisse d'abord le site respirer (affichage, photos) : le gros fichier arrive ~4 s plus tard
@@ -257,18 +319,18 @@
             var later = function (f) { setTimeout(f, absente ? 0 : 4000); };
             later(function () {
               addFull(soon).catch(function (e) { console.error("Chargement complet de " + id + " impossible", e); })
-                .then(function () { rerender(); });
+                .then(function () { window.__wzCalendrier = key; rerender(); });
             });
           } else {
             return addFull(null).then(function () { loaded[id] = true; });
           }
         });
     } else {
-      job = addFull(null).then(function () { loaded[id] = true; });
+      job = addFull(null).then(function () { loaded[id] = kind === "loin" && !state.userPos ? "lien" : true; });   // « lien » : lu, mais une seule sortie gardée
     }
     inflight[id] = job
       .catch(function (e) { console.error("Chargement de " + id + " impossible", e); })
-      .then(function () { delete inflight[id]; pending--; setLoading(); });
+      .then(function () { delete inflight[id]; essaye[id] = 1; pending--; setLoading(); });
     return inflight[id];
   }
 
@@ -287,6 +349,10 @@
         } else {
           ["events", "places", "bars"].forEach(function (kind) { jobs.push(loadKey(kind, k)); });
         }
+      });
+      loinKeys().forEach(function (k) {
+        var id = "loin/" + k; if (loaded[id] === "lien" && state.userPos) loaded[id] = false;
+        if (!loaded[id]) jobs.push(loadKey("loin", k));
       });
       return Promise.all(jobs).then(function () { return jobs.length; });
     });
@@ -310,6 +376,7 @@
     if (typeof renderDiscover === "function") {
       var origRender = renderDiscover;
       renderDiscover = function () {
+        oterLoin();
         var r = origRender.apply(this, arguments);
         try { ensureThenRender(); } catch (e) {}
         return r;
@@ -320,8 +387,8 @@
       var orig = window[name];
       if (typeof orig !== "function") return;
       window[name] = function () {
-        var self = this, args = arguments, done = false;
-        function go() { if (done) return; done = true; orig.apply(self, args); }
+        var self = this, args = arguments, done = false, demande = Date.now();
+        function go() { if (done) return; done = true; window.__wzDemande = demande; orig.apply(self, args); }   // __wzDemande : voir goHome, home-v2.js
         var t = setTimeout(go, 4000); // sécurité : on n'attend jamais plus de 4 s
         ensure().then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
       };
@@ -338,18 +405,30 @@
 // ---- photos fiables : copie hébergée chez nous → image réduite → image d'origine → nouvel essai → illustration (dernier recours) ----
 (function () {
   var PROXY = "https://wsrv.nl/?url=";
-  var SKIP = /wsrv\.nl|whazup\.fr|github|pexels\.com|google|gstatic|firebase|openstreetmap|tile|^data:|^blob:/i;
+  var SKIP = /wsrv\.nl|whazup\.fr|github|pexels\.com|google|gstatic|firebase|openstreetmap|flagcdn|tile|^data:|^blob:/i;
+  var dites = {};   // hébergées chez nous d'après le robot (premieres-cartes.js), connues avant l'arrivée de la liste
+  function chezNous(h) { return !!(local || dites)[h]; }
   var local = null; // liste des photos hébergées chez nous (photos-local/index.json)
   function hash(s) { var x = 0x811c9dc5; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return ("00000000" + x.toString(16)).slice(-8); }
   function eligible(u) { return /^https?:\/\//i.test(u) && !SKIP.test(u); }
   function prox(u, w, extra) { return PROXY + encodeURIComponent(u) + "&w=" + w + "&output=webp&q=75" + (extra || ""); }
   function width(img) { return (img.closest && img.closest("#detail-hero")) ? 1000 : 640; }
+  // Wikimedia refuse les images en taille d'origine (« use thumbnail images ») : la fiche restait bleue (capture d'Eric, 28/12, musée Hèbre).
+  // On demande d'abord sa taille réduite de 500 px ; l'original reste en secours pour une image plus petite.
+  function reduite(u) {
+    var m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/([0-9a-f]\/[0-9a-f]{2})\/([^\/?#]+\.(?:jpe?g|png))(?:[?#].*)?$/i.exec(u);
+    return m ? "https://thumb.wikimedia.org/wikipedia/commons/thumb/" + m[1] + "/" + m[2] + "/500px-" + m[2] : "";
+  }
+  window.__wzPhotoReduite = reduite;   // aussi pour Surprends-moi (nouveau/surprise.js)
   function candidates(img, u) {
     var c = [], w = width(img), h = hash(u);
-    if (local && local[h]) c.push("photos-local/" + h + ".webp");
+    if (chezNous(h)) c.push("photos-local/" + h + ".webp");
+    var r = reduite(u); if (r) c.push(prox(r, w), r);
     c.push(prox(u, w), u, prox(u, w, "&r=" + Date.now()), bust(u));
     return c;
   }
+  // l'adresse demandée en premier par une carte, pour la préparer en avance (cartes de Paris, plus haut)
+  window.__wzAdressePhoto = function (u, heberge) { if (!eligible(u)) return u; if (heberge) dites[hash(u)] = 1; return candidates({}, u)[0]; };
   // même adresse avec un petit paramètre en plus : le navigateur ne réutilise pas un échec gardé en mémoire
   function bust(u) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "wz=" + Date.now(); }
   // dernier recours affiché (illustration) : on retente discrètement plus tard (4 s, 12 s, 30 s) et on remet la vraie photo dès qu'elle répond
@@ -389,26 +468,55 @@
       attempt(0);
     } catch (e) {}
   }
-  // pendant le chargement : zone grise qui scintille (au lieu d'une illustration), puis la photo apparaît en fondu
+  // pendant le chargement : le bleu nuit des cartes, avec un léger reflet, puis la photo apparaît en fondu
+  // (avant, un gris presque blanc : en défilant vite, les cartes semblaient vides ; vidéo d'Eric, 28/12)
   try {
     var st = document.createElement("style");
-    st.textContent = "img.wz-ld{background:linear-gradient(100deg,#E6EBF2 30%,#F4F6FA 50%,#E6EBF2 70%) 0 0/300% 100%;animation:wzsh 1.3s linear 12;color:transparent;font-size:0}" +
+    st.textContent = "img.wz-ld{background:linear-gradient(100deg,#1A1E45 30%,#262B5C 50%,#1A1E45 70%) 0 0/300% 100%;animation:wzsh 1.3s linear 12;color:transparent;font-size:0}" +
       "@keyframes wzsh{0%{background-position:100% 0}100%{background-position:0 0}}img.wz-in{animation:wzfade .35s ease}@keyframes wzfade{from{opacity:0}to{opacity:1}}";
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
-  function done(img) { img.classList.remove("wz-ld"); img.classList.add("wz-in"); }
+  // La liste est refaite à chaque arrivée de sorties (jusqu'à 8 fois à l'ouverture de Paris) : une photo déjà chargée repartait du gris, même
+  // pendant que le visiteur défilait. L'image déjà affichée est maintenant remise à sa place, sans rechargement ni fondu.
+  // Pour annuler : retirer reprendre(), « pretes » et leurs deux appels.
+  var pretes = new Map();
+  function done(img) {
+    var z = img._wz; img.classList.remove("wz-ld"); if (!z || !z.vue) img.classList.add("wz-in");   // le fondu, une seule fois par image
+    if (!z || !z.k) return; z.vue = true;
+    // la même photo peut servir à plusieurs endroits (sélection, liste, bandeau) : jusqu'à 4 images gardées par photo, 80 photos au plus
+    var l = (pretes.get(z.k) || []).filter(function (x) { return x !== img; }); l.push(img); if (l.length > 4) l.shift();
+    pretes.delete(z.k); pretes.set(z.k, l); if (pretes.size > 80) pretes.delete(pretes.keys().next().value);
+  }
+  function reprendre(img, k) {
+    var v = (pretes.get(k) || []).filter(function (x) { return !x.isConnected && x.complete && x.naturalWidth; })[0], i, a; if (!v || !img.parentNode) return false;
+    // seulement les attributs qui changent : réécrire « referrerpolicy », même identique, fait relire la photo
+    for (i = v.attributes.length - 1; i >= 0; i--) { a = v.attributes[i].name; if (a !== "src" && !img.hasAttribute(a)) v.removeAttribute(a); }
+    for (i = 0; i < img.attributes.length; i++) { a = img.attributes[i]; if (a.name !== "src" && a.name !== "loading" && v.getAttribute(a.name) !== a.value) v.setAttribute(a.name, a.value); }
+    img.parentNode.replaceChild(v, img);
+    return true;
+  }
+  // défilement rapide : les photos de la liste partent environ trois écrans avant d'arriver sous les yeux (le téléphone, seul, les demande trop tard).
+  // Seulement après le premier défilement : dès l'ouverture, elles retardaient la première photo de Paris de 0,5 s
+  var avance = null, defile = false;
+  function preparer(c) { if (avance && !c._wzPrete) { c._wzPrete = 1; avance.observe(c); } }
+  try { if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) avance = new IntersectionObserver(function (l) {
+    l.forEach(function (x) { if (x.isIntersecting) { avance.unobserve(x.target); x.target.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; }); } });
+  }, { rootMargin: "2400px 0px" }); } catch (e) {}
   function prep(img) {
     try {
       if (!img || img.tagName !== "IMG" || img._wz || img.hasAttribute("data-prive")) return;   // data-prive : photo personnelle (carnet), jamais envoyée au service d'images
       var u = img.getAttribute("src");
       if (!u || !eligible(u)) return;
+      var cle = width(img) + "|" + u; if (reprendre(img, cle)) return;
       var c = candidates(img, u), h = hash(u);
-      img._wz = { o: u, c: c, i: 0, h: h, L: !!(local && local[h]) };
+      img._wz = { o: u, k: cle, c: c, i: 0, h: h, L: chezNous(h) };
       if (!(img.complete && img.naturalWidth)) img.classList.add("wz-ld");
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
+      var carte = defile && img.closest("#event-list .event-card"); if (carte) preparer(carte);
     } catch (e) {}
   }
+  window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list .event-card").forEach(preparer); }, { once: true, passive: true });
   function scan(node) {
     if (!node || node.nodeType !== 1) return;
     if (node.tagName === "IMG") prep(node);
@@ -436,7 +544,7 @@
   scan(document.documentElement);
   var localReady = Promise.resolve();
   try {
-    localReady = fetch("photos-local/index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    localReady = fetch("photos-local/index.json", { priority: "low" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.h) return; var m = {}; for (var i = 0; i < j.h.length; i++) m[j.h[i]] = 1; local = m;
     }).catch(function () {});
   } catch (e) {}

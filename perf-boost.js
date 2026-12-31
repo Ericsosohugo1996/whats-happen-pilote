@@ -68,7 +68,12 @@
     } else schedule(wait);
   };
 
-  var css = document.createElement("style");
-  css.textContent = ".event-card{content-visibility:auto;contain-intrinsic-size:auto 96px}";
-  document.head.appendChild(css);
+  // les cartes loin de l'écran ne sont pas dessinées. Sauf sur iPhone et iPad : Safari les dessine une image trop tard, et des cartes
+  // entières passaient vides en remontant vite (vidéo d'Eric, 28/12, 11 h 29)
+  var apple = false; try { apple = CSS.supports("-webkit-touch-callout", "none"); } catch (e) {}
+  if (!apple) {
+    var css = document.createElement("style");
+    css.textContent = ".event-card{content-visibility:auto;contain-intrinsic-size:auto 96px}";
+    document.head.appendChild(css);
+  }
 })();

@@ -64,6 +64,49 @@
     vrai = { auth: firebase.auth(), db: firebase.firestore() }; ok(vrai);
   };
 
+  // Le téléphone garde parfois une liaison morte avec la base (appli rouverte, changement de réseau) : la lecture reste alors muette, plus de 40 s mesurées.
+  // Après 3 s sans réponse, on demande la même chose par un second chemin, neuf ; la première vraie réponse gagne. Lecture seule, avec le compte et les règles habituels.
+  //  q : la lecture habituelle ; chemin : « users/<uid> » ; liste : { from, where, orderBy } pour une liste sous ce chemin, rien pour lire la fiche elle-même
+  function valeur(v) {
+    var k = Object.keys(v)[0], x = v[k];
+    if (k === "nullValue") return null;
+    if (k === "stringValue" || k === "booleanValue") return x;
+    if (k === "integerValue" || k === "doubleValue") return Number(x);
+    if (k === "timestampValue") return firebase.firestore.Timestamp.fromDate(new Date(x));
+    if (k === "arrayValue") return (x.values || []).map(valeur);
+    if (k === "mapValue") return champs(x.fields);
+    throw new Error("valeur non prévue : " + k);
+  }
+  function champs(f) { var o = {}; Object.keys(f || {}).forEach(function (k) { o[k] = valeur(f[k]); }); return o; }
+  function fiche(d) { var o = champs(d.fields); return { id: d.name.split("/").pop(), exists: true, data: function () { return o; } }; }
+  async function secours(chemin, liste) {
+    var jeton = await vrai.auth.currentUser.getIdToken();
+    // « omit » : le navigateur ouvre une autre liaison que celle, peut-être morte, de Firebase
+    var r = await fetch("https://firestore.googleapis.com/v1/projects/" + config.projectId + "/databases/(default)/documents" + (chemin ? "/" + chemin : "") + (liste ? ":runQuery" : ""), {
+      method: liste ? "POST" : "GET", credentials: "omit", cache: "no-store", headers: { Authorization: "Bearer " + jeton }, body: liste ? JSON.stringify({ structuredQuery: liste }) : undefined });
+    if (!liste && r.status === 404) return { exists: false, data: function () {}, metadata: { fromCache: false } };
+    if (!r.ok) throw new Error("second chemin : " + r.status);
+    var j = await r.json();
+    if (!liste) { var une = fiche(j); une.metadata = { fromCache: false }; return une; }
+    var docs = j.filter(function (x) { return x.document; }).map(function (x) { return fiche(x.document); });
+    return { docs: docs, size: docs.length, empty: !docs.length, metadata: { fromCache: false } };
+  }
+  var muette = 0;   // la liaison vient d'être muette : on n'attend plus 3 s à chaque lecture de la minute qui suit
+  window.__wzLire = function (q, chemin, liste) {
+    return new Promise(function (oui, non) {
+      var fini = false, lance = false, echecs = 0;
+      function gagne(s) { fini = true; clearTimeout(tard); oui(s); }
+      function perd(e) { if (++echecs === 2 && !fini) { fini = true; non(e); } }
+      function second() { if (fini || lance) return; lance = true; clearTimeout(tard); (vrai ? secours(chemin, liste).then(function (s) { if (!fini) muette = Date.now(); return s; }) : Promise.reject(new Error("Firebase pas encore là"))).then(gagne, perd); }
+      var tard = setTimeout(second, Date.now() - muette < 60000 ? 300 : 3000);
+      q.get().then(function (s) {
+        // sans réseau, Firebase répond « de mémoire » : une liste vide, ou seulement ce que le téléphone vient d'écrire. Ce n'est pas une réponse complète.
+        if (s.metadata && s.metadata.fromCache) throw new Error("pas de réponse de la base");
+        gagne(s);
+      }).catch(function (e) { second(); perd(e); });
+    });
+  };
+
   // « Me connecter » touché avant que tout soit prêt : le geste est gardé, pas perdu. On attend aussi la session de visiteur sans compte
   // (4 s au plus) : partie en même temps que la connexion, elle pourrait finir après elle et prendre sa place.
   var compte = false;

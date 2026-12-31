@@ -37,6 +37,7 @@ function nights(today) { const y = +today.slice(0, 4); return { d31: y + "-12-31
 
 // mêmes règles que nouvel-an.js : réveillon sur plusieurs jours qui a lieu le 31, « Réveillon » annoncé vers 16 h 30
 const REC = require("./recurrence.js"), { limiteResa } = require("./jours-marche.js");
+const { banque } = require("./photo-regles.js");
 let auj = "";   // jour des pages, pour les réservations closes
 const fermee = (e) => (/\bcomplet\b/i.test(e.title) || limiteResa(e, auj) ? 1 : 0);   // complet ou date limite passée : après les autres
 const VUS = /^dt-43581c57-c89a-312d-bc07-21d2dc208a72$/;   // affiche regardée : « Carte à emporter » (Les 7, Tulle)
@@ -134,7 +135,7 @@ function priceOf(e) {
 function photoOf(e) {
   const u = String(e.photo || "");
   if (!/^https:\/\/[^\s"'<>]+$/.test(u) || e.photoGeneric) return "";
-  if (/pexels|unsplash|pixabay|wikimedia|wikipedia/i.test(u) || /illustration|pexels|unsplash|pixabay/i.test(e.photoCredit || "")) return "";
+  if (/pexels|unsplash|pixabay|wikimedia|wikipedia/i.test(u) || /illustration|pexels|unsplash|pixabay/i.test(e.photoCredit || "") || banque(e)) return "";
   return u;
 }
 // adresse envoyée aux amis : la mini-page de la sortie (partage-pages.js), pour que WhatsApp montre son affiche, son titre et sa date.

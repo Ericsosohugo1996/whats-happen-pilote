@@ -33,5 +33,13 @@ const liste = (s) => JSON.stringify({ fichiers: { "index.html": E.empreinte(s["/
   await t("sans réseau : le site s'ouvre quand même", async () => { site["/empreinte.json"] = liste(site); await tel.visite(); tel.couper(true); assert.deepStrictEqual(await tel.visite(), ["page 1", "code 4"]); tel.couper(false); });
   await t("liste retirée du site : tout se recharge comme avant", async () => { const l = site["/empreinte.json"]; delete site["/empreinte.json"]; assert.deepStrictEqual(await tel.visite(), ["page 1", "code 4"]); assert.ok(tel.lus.includes("/app.js")); site["/empreinte.json"] = l; });
   await t("mise à jour : les anciennes versions gardées sont jetées", async () => { tel.avancer(36e5); await tel.activer(); assert.deepStrictEqual([...tel.boites["whazup-code-v1"].keys()].sort(), ["/app.js?empreinte=" + E.empreinte("code 4"), "/empreinte.json", "/index.html?empreinte=" + E.empreinte("page 1")]); });
-  await t("la liste couvre le code de l'accueil, chargé tout de suite ou après", () => { const l = E.liste(RACINE); for (const f of ["index.html", "min/app.js", "min/home-v2.js", "idea.js", "city-picker.js", "min/lot-6.js", "nouveau/bonhomme/body.webp"]) assert.ok(l.includes(f), f); assert.ok(!l.includes("split-data.js") && !l.includes("service-worker.js")); });
+  await t("chaque fichier de la liste est bien rendu par la réserve du téléphone (min/ en était oublié : tout se retéléchargeait)", async () => {
+    const l = E.liste(RACINE).filter((f) => f !== "index.html"), s = { "/": "page" }; l.forEach((f) => { s["/" + f] = "contenu de " + f; });
+    s["/empreinte.json"] = JSON.stringify({ fichiers: Object.fromEntries([["index.html", E.empreinte("page")]].concat(l.map((f) => [f, E.empreinte(s["/" + f])]))) });
+    const t2 = telephone(s); for (const f of l) await t2.demander("/" + f); await new Promise((r) => setTimeout(r, 50)); t2.lus.length = 0;
+    for (const f of l) assert.strictEqual(await t2.demander("/" + f), "contenu de " + f);
+    const robot = fs.readFileSync(path.join(RACINE, ".github/workflows/empreinte.yml"), "utf8"); for (const d of new Set(l.filter((f) => f.includes("/")).map((f) => f.split("/")[0]))) assert(new RegExp("^ +" + d + "$", "m").test(robot), "dossier que le robot ne reçoit pas : " + d);
+    assert.deepStrictEqual(t2.lus, []); assert(l.includes("polices/inter.woff2") && l.filter((f) => /^min\//.test(f)).length > 40);
+  });
+  await t("la liste couvre le code de l'accueil, chargé tout de suite ou après", () => { const l = E.liste(RACINE); for (const f of ["index.html", "min/app.js", "min/home-v2.js", "min/idea.js", "city-picker.js", "min/lot-6.js", "nouveau/bonhomme/body.webp"]) assert.ok(l.includes(f), f); assert.ok(!l.includes("split-data.js") && !l.includes("service-worker.js")); });
 })();

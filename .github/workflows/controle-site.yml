@@ -4,9 +4,10 @@ name: Contrôle du site
 # Un problème = une issue GitHub (donc un e-mail), fermée toute seule quand tout remarche.
 # Lancé vers 10 h par la fin de « Alerte robots en retard », que le planificateur Cloudflare démarre à l'heure ; l'horaire GitHub ci-dessous,
 # souvent en retard de plusieurs heures, reste en secours.
+# Passe aussi après chaque mise en ligne du code (« Empreinte du code »), une fois que whazup.fr sert la nouvelle version.
 on:
   workflow_run:
-    workflows: ["Alerte robots en retard"]
+    workflows: ["Alerte robots en retard", "Empreinte du code"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -26,18 +27,30 @@ concurrency:
 
 jobs:
   controle:
-    # seulement après un passage lancé par le planificateur, pas après l'horaire de secours de l'alerte
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'workflow_dispatch'
+    # seulement après un passage lancé par le planificateur, pas après l'horaire de secours de l'alerte ; ou après une mise en ligne du code réussie
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'workflow_dispatch' || (github.event.workflow_run.name == 'Empreinte du code' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-          sparse-checkout: controle-site.js
+          sparse-checkout: |
+            /controle-site.js
+            /controle-gestes.js
+            /empreinte.json
+            /data/sante-fiches/dernier.json
           sparse-checkout-cone-mode: false
       - name: Installer le pilote de navigateur (Chrome est déjà sur la machine)
         run: npm install --no-save --ignore-scripts playwright-core@1.56.0
+      - name: Attendre que whazup.fr serve la nouvelle version (10 minutes au plus)
+        if: github.event.workflow_run.name == 'Empreinte du code'
+        run: |
+          for i in $(seq 40); do
+            if curl -s "https://whazup.fr/empreinte.json?v=$i$RANDOM" | cmp -s - empreinte.json; then echo "Nouvelle version servie"; exit 0; fi
+            sleep 15
+          done
+          echo "Toujours l'ancienne version : le contrôle le dira si c'est un problème"
       - name: Ouvrir le site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

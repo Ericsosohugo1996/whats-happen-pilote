@@ -72,19 +72,19 @@
     o.innerHTML =
       '<div role="dialog" aria-modal="true" aria-label="Noter une sortie" style="background:#fff;border-radius:24px 24px 0 0;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;box-sizing:border-box;">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
-      '<div style="font-size:16px;font-weight:800;color:#14213D;">✏️ Noter une sortie</div>' +
+      '<div style="font-size:16px;font-weight:800;color:#14213D;">Noter une sortie</div>' +
       '<button type="button" data-x="1" aria-label="Fermer" style="width:28px;height:28px;border-radius:50%;border:none;background:#f0f0f0;color:#666;font-size:14px;cursor:pointer;">✕</button></div>' +
-      '<label style="display:block;font-size:11px;color:#888;font-weight:700;margin-bottom:6px;">QUELLE SORTIE ?</label>' +
+      '<label style="display:block;font-size:11px;color:#888;font-weight:700;margin-bottom:6px;">Quelle sortie ?</label>' +
       '<input id="wz-note-titre" type="text" maxlength="120" autocomplete="off" placeholder="Ex. concert, expo Picasso, marché de Noël…" style="' + champ + '">' +
       '<div id="wz-note-res" style="display:flex;flex-direction:column;gap:6px;margin:8px 0 4px;"></div>' +
       '<div id="wz-note-aide" style="font-size:12px;color:#888;margin:2px 0 12px;">Tape quelques mots : les sorties du site s\'affichent, même sans connaître la date.</div>' +
-      '<label style="display:block;font-size:11px;color:#888;font-weight:700;margin-bottom:6px;">QUAND ?</label>' +
+      '<label style="display:block;font-size:11px;color:#888;font-weight:700;margin-bottom:6px;">Quand ?</label>' +
       '<input id="wz-note-date" type="date" max="' + auj + '" value="' + auj + '" style="' + champ + 'margin-bottom:12px;">' +
-      '<label style="display:block;font-size:11px;color:#888;font-weight:700;margin-bottom:6px;">MON PETIT MOT</label>' +
+      '<label style="display:block;font-size:11px;color:#888;font-weight:700;margin-bottom:6px;">Mon petit mot</label>' +
       '<textarea id="wz-note-texte" maxlength="2000" placeholder="Avec qui, ce qui t\'a plu…" style="' + champ + 'min-height:90px;margin-bottom:14px;"></textarea>' +
       '<div style="display:flex;gap:10px;">' +
       '<button type="button" data-x="1" style="flex:1;padding:12px;border-radius:999px;border:1px solid #ddd;background:#fff;color:#333;font-size:13px;">Annuler</button>' +
-      '<button type="button" id="wz-note-ok" style="flex:2;padding:12px;border-radius:999px;border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;font-size:13px;font-weight:700;">Enregistrer dans mon carnet</button>' +
+      '<button type="button" id="wz-note-ok" style="flex:2;padding:12px;border-radius:999px;border:none;background:linear-gradient(90deg,#F2864B,#E85D3D);color:#fff;font-size:13px;font-weight:700;">Enregistrer</button>' +
       '</div></div>';
     document.body.appendChild(o);
     // Safari (iPhone) donne aux cases de date une largeur minimale à lui et ignore « width:100% » :
@@ -121,6 +121,7 @@
       trouves = [];
     });
 
+    var idSouvenir = Math.random().toString(36).slice(2, 10);   // un second essai ne crée pas un second souvenir
     o.querySelector("#wz-note-ok").addEventListener("click", async function () {
       var btn = this, nom = titre.value.replace(/\s+/g, " ").trim().slice(0, 120), mot = o.querySelector("#wz-note-texte").value.trim();
       if (!nom && !mot) { titre.focus(); titre.style.borderColor = "#E85D3D"; return; }
@@ -130,6 +131,7 @@
       try {
         var ev = choisi && fold(choisi.title) === fold(nom) ? choisi : null;
         var saved = await window.__wzSaveSouvenir({
+          id: idSouvenir,
           text: mot,
           placeName: nom,
           placeId: ev ? ev.id : "",
@@ -140,13 +142,13 @@
           createdAt: d === auj ? Date.now() : new Date(d + "T12:00:00").getTime(),
           skipWeather: d !== auj // la météo d'aujourd'hui serait fausse pour une sortie passée
         });
-        if (!saved) { btn.disabled = false; btn.textContent = "Enregistrer dans mon carnet"; return; }
+        if (!saved) { btn.disabled = false; btn.textContent = "Enregistrer"; return; }
         fermer();
         if (window.__renderSouvenirsScreen && document.getElementById("souvenirs-screen")) window.__renderSouvenirsScreen();
         if (window.__wzCarnetRefresh) window.__wzCarnetRefresh();
       } catch (err) {
-        alert("Erreur lors de l'enregistrement, réessaie.");
-        btn.disabled = false; btn.textContent = "Enregistrer dans mon carnet";
+        if (o.isConnected) alert(window.__wzSouvenirErreur ? window.__wzSouvenirErreur(err) : "Erreur lors de l'enregistrement, réessaie.");
+        btn.disabled = false; btn.textContent = "Enregistrer";
       }
     });
     setTimeout(function () { try { titre.focus(); } catch (e) {} }, 50);

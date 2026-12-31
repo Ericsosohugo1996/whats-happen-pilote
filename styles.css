@@ -384,6 +384,8 @@ input[type="range"]{ width:100%; accent-color:var(--primary); }
   content:""; position:absolute; left:0; top:4px; bottom:4px; width:4px;
   background:linear-gradient(180deg, #6C5CE7, #0984E3); border-radius:2px;
 }
+.publish-lien{ align-self:flex-start; min-height:44px; padding:0; border:0; background:none; color:inherit; font:inherit; font-size:14.5px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+#publish-envoyer{ margin:-10px 0 12px; }
 .field-row{ display:flex; gap:12px; }
 .field-row .field{ flex:1; }
  

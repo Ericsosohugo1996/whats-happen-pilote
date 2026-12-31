@@ -10,34 +10,34 @@
   "dt-place-259cc4bc-dded-3d22-bfb0-438cff675df3": {
    "file": "datatourisme:259cc4bc-dded-3d22-bfb0-438cff675df3",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   }
  },
  "toulouse": {
   "dt-place-db72ca7f-3ba8-372f-af15-bd84e02fa2c6": {
    "file": "datatourisme:db72ca7f-3ba8-372f-af15-bd84e02fa2c6",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-11b8acae-7e88-3e5c-bc12-6958430226d3": {
    "file": "datatourisme:11b8acae-7e88-3e5c-bc12-6958430226d3",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-e875af84-7e10-32a9-bd46-1b30dac025b6": {
    "file": "datatourisme:e875af84-7e10-32a9-bd46-1b30dac025b6",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-25be8f70-d0ba-3532-ab96-d350a2137a2a": {
    "file": "datatourisme:25be8f70-d0ba-3532-ab96-d350a2137a2a",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-4043a2cb-b59e-3b9c-9a7f-a88671b657a3": {
    "file": "datatourisme:4043a2cb-b59e-3b9c-9a7f-a88671b657a3",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   }
  },
  "colmar": {
@@ -89,15 +89,15 @@
   }
  },
  "troyes": {
-  "dt-place-1a521731-d4e2-399c-a47c-c0f5cf7aa638": {
-   "file": "datatourisme:1a521731-d4e2-399c-a47c-c0f5cf7aa638",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
   "dt-place-c9f39d4a-2162-3743-b65d-82672bebcacc": {
    "file": "datatourisme:c9f39d4a-2162-3743-b65d-82672bebcacc",
    "motif": "doute",
    "vu": "2026-12-22"
+  },
+  "dt-place-1a521731-d4e2-399c-a47c-c0f5cf7aa638": {
+   "file": "datatourisme:1a521731-d4e2-399c-a47c-c0f5cf7aa638",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
   }
  },
  "arles": {
@@ -111,72 +111,72 @@
   "dt-place-6913475f-042f-36ed-a704-92dc87f2fbe9": {
    "file": "datatourisme:6913475f-042f-36ed-a704-92dc87f2fbe9",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-7215a0f8-0f37-3dc1-8607-e50d79bd303f": {
    "file": "datatourisme:7215a0f8-0f37-3dc1-8607-e50d79bd303f",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-2d8e883c-a24c-37cb-89b2-d268f1aadf58": {
    "file": "datatourisme:2d8e883c-a24c-37cb-89b2-d268f1aadf58",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-62429d73-125d-3a3a-9ab5-943a790c3e30": {
    "file": "datatourisme:2d8e883c-a24c-37cb-89b2-d268f1aadf58",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-39b0618c-3809-3724-a774-884b8fb18f4e": {
    "file": "datatourisme:39b0618c-3809-3724-a774-884b8fb18f4e",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-fcee4c5a-e6f0-35b2-941e-b87eb0a936cf": {
    "file": "datatourisme:fcee4c5a-e6f0-35b2-941e-b87eb0a936cf",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-73e061ad-0cbe-3332-b9cd-24d57edad405": {
    "file": "datatourisme:73e061ad-0cbe-3332-b9cd-24d57edad405",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-bdee617d-f454-3c00-b87f-51239d728298": {
    "file": "datatourisme:bdee617d-f454-3c00-b87f-51239d728298",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-fea16189-f61a-37bd-9d83-897dc1224a90": {
    "file": "datatourisme:fea16189-f61a-37bd-9d83-897dc1224a90",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-afd239f4-aa39-393e-a243-5d70a7ef3cd7": {
    "file": "datatourisme:afd239f4-aa39-393e-a243-5d70a7ef3cd7",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-f2dcc1e9-7f1c-329e-a7aa-7c19561c34e1": {
    "file": "datatourisme:f2dcc1e9-7f1c-329e-a7aa-7c19561c34e1",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-3596cdbc-e290-3495-9c2b-aecc22012a7c": {
    "file": "datatourisme:3596cdbc-e290-3495-9c2b-aecc22012a7c",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-085a0768-f895-3488-8dc8-d69ab6548ee6": {
    "file": "datatourisme:085a0768-f895-3488-8dc8-d69ab6548ee6",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-26801ac7-eec6-390e-a0cf-715fe580e3e9": {
    "file": "datatourisme:26801ac7-eec6-390e-a0cf-715fe580e3e9",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   }
  },
  "chalonsursaone": {
@@ -290,22 +290,22 @@
   "dt-place-ed0e9013-7258-3ff6-a4b5-75eb7c0c384e": {
    "file": "datatourisme:ed0e9013-7258-3ff6-a4b5-75eb7c0c384e",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-a33715b2-4e0c-3079-9a39-62364354fd3b": {
    "file": "datatourisme:a33715b2-4e0c-3079-9a39-62364354fd3b",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-4b4d2ea2-8426-339a-9624-5fc639205c0a": {
    "file": "datatourisme:4b4d2ea2-8426-339a-9624-5fc639205c0a",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   },
   "dt-place-58ffe7aa-c432-34a1-a6b2-964ad7c4d276": {
    "file": "datatourisme:58ffe7aa-c432-34a1-a6b2-964ad7c4d276",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   }
  },
  "nanterre": {
@@ -329,7 +329,7 @@
   "dt-place-65c57cd0-07cb-3659-8d40-6a4f10f11abe": {
    "file": "datatourisme:65c57cd0-07cb-3659-8d40-6a4f10f11abe",
    "motif": "non-chargee",
-   "vu": "2026-12-22"
+   "vu": "2026-12-30"
   }
  },
  "nice": {
@@ -352,31 +352,6 @@
   }
  },
  "perpignan": {
-  "dt-place-7b1b3245-3430-33c2-80a0-eb8822b14d28": {
-   "file": "datatourisme:7b1b3245-3430-33c2-80a0-eb8822b14d28",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-6a79e917-971e-312a-bc5a-a2c838da9ee9": {
-   "file": "datatourisme:6a79e917-971e-312a-bc5a-a2c838da9ee9",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-1c0fbe3b-0b45-3c48-8677-665717276db2": {
-   "file": "datatourisme:1c0fbe3b-0b45-3c48-8677-665717276db2",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-4350fc8c-a553-31f0-b9d8-3bb9eb680d27": {
-   "file": "datatourisme:4350fc8c-a553-31f0-b9d8-3bb9eb680d27",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-712d979c-6ba4-3359-bcff-f296d0006fdc": {
-   "file": "datatourisme:712d979c-6ba4-3359-bcff-f296d0006fdc",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
   "dt-place-f130f367-1f71-3260-94df-93ba6ce70bce": {
    "file": "Perpinyà. Sant Jaume. Santa Maria del Convent de Sant Domènec 2.jpg",
    "motif": "doute",
@@ -385,51 +360,6 @@
   "dt-place-1f86dff0-c76e-3b41-a741-1ebc4f2daa5e": {
    "file": "Église de la Nativité-de-Notre-Dame de Baixas (36029).jpg",
    "motif": "doute",
-   "vu": "2026-12-22"
-  },
-  "dt-place-e877c6af-9ae8-3639-8c23-01f88a700a12": {
-   "file": "datatourisme:e877c6af-9ae8-3639-8c23-01f88a700a12",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-75881023-da2c-3dba-84d1-16a7c65036e0": {
-   "file": "datatourisme:75881023-da2c-3dba-84d1-16a7c65036e0",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-7ee67387-4362-30e2-b188-fee55a9b3c4a": {
-   "file": "datatourisme:7ee67387-4362-30e2-b188-fee55a9b3c4a",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-eb9de47f-4679-3133-97d4-87e158e3cf44": {
-   "file": "datatourisme:eb9de47f-4679-3133-97d4-87e158e3cf44",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-946bc3be-f327-30ac-a705-8eeff042ce21": {
-   "file": "datatourisme:946bc3be-f327-30ac-a705-8eeff042ce21",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-6d8be3ef-8d26-3fd7-8968-97aa0a8131c7": {
-   "file": "datatourisme:6d8be3ef-8d26-3fd7-8968-97aa0a8131c7",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-13d154d8-45d1-383f-8ce8-31a27f00544c": {
-   "file": "datatourisme:13d154d8-45d1-383f-8ce8-31a27f00544c",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-b4da26bc-3585-32f8-afbe-099790a54357": {
-   "file": "datatourisme:b4da26bc-3585-32f8-afbe-099790a54357",
-   "motif": "non-chargee",
-   "vu": "2026-12-22"
-  },
-  "dt-place-0faa5836-91b3-3b26-b3c7-847fd970ab78": {
-   "file": "datatourisme:0faa5836-91b3-3b26-b3c7-847fd970ab78",
-   "motif": "non-chargee",
    "vu": "2026-12-22"
   },
   "dt-place-b73606e7-97c8-31e1-96e5-22700cc48c56": {
@@ -466,6 +396,76 @@
    "file": "datatourisme:6de09891-f55a-3910-96a8-4389784e741a",
    "motif": "non-chargee",
    "vu": "2026-12-22"
+  },
+  "dt-place-7b1b3245-3430-33c2-80a0-eb8822b14d28": {
+   "file": "datatourisme:7b1b3245-3430-33c2-80a0-eb8822b14d28",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-6a79e917-971e-312a-bc5a-a2c838da9ee9": {
+   "file": "datatourisme:6a79e917-971e-312a-bc5a-a2c838da9ee9",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-1c0fbe3b-0b45-3c48-8677-665717276db2": {
+   "file": "datatourisme:1c0fbe3b-0b45-3c48-8677-665717276db2",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-4350fc8c-a553-31f0-b9d8-3bb9eb680d27": {
+   "file": "datatourisme:4350fc8c-a553-31f0-b9d8-3bb9eb680d27",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-712d979c-6ba4-3359-bcff-f296d0006fdc": {
+   "file": "datatourisme:712d979c-6ba4-3359-bcff-f296d0006fdc",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-e877c6af-9ae8-3639-8c23-01f88a700a12": {
+   "file": "datatourisme:e877c6af-9ae8-3639-8c23-01f88a700a12",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-75881023-da2c-3dba-84d1-16a7c65036e0": {
+   "file": "datatourisme:75881023-da2c-3dba-84d1-16a7c65036e0",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-7ee67387-4362-30e2-b188-fee55a9b3c4a": {
+   "file": "datatourisme:7ee67387-4362-30e2-b188-fee55a9b3c4a",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-eb9de47f-4679-3133-97d4-87e158e3cf44": {
+   "file": "datatourisme:eb9de47f-4679-3133-97d4-87e158e3cf44",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-946bc3be-f327-30ac-a705-8eeff042ce21": {
+   "file": "datatourisme:946bc3be-f327-30ac-a705-8eeff042ce21",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-6d8be3ef-8d26-3fd7-8968-97aa0a8131c7": {
+   "file": "datatourisme:6d8be3ef-8d26-3fd7-8968-97aa0a8131c7",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-13d154d8-45d1-383f-8ce8-31a27f00544c": {
+   "file": "datatourisme:13d154d8-45d1-383f-8ce8-31a27f00544c",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-b4da26bc-3585-32f8-afbe-099790a54357": {
+   "file": "datatourisme:b4da26bc-3585-32f8-afbe-099790a54357",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
+  },
+  "dt-place-0faa5836-91b3-3b26-b3c7-847fd970ab78": {
+   "file": "datatourisme:0faa5836-91b3-3b26-b3c7-847fd970ab78",
+   "motif": "non-chargee",
+   "vu": "2026-12-30"
   }
  },
  "rouen": {

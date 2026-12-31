@@ -14,6 +14,12 @@ t("aucune preuve : gardé à sa date, avec la mention", () => { const [e] = M.co
 t("la source donne un jour, son texte un autre : on ne tranche pas", () => { const [e] = M.corriger([m("Marché", "Tous les jeudis matins", { jours: [6] })], "2026-12-26"); assert.deepStrictEqual([e.date, M.mention(e)], ["2026-12-26", "jour à vérifier"]); });
 t("jours donnés par la source, mais mauvaise date : remise au bon jour", () => assert.strictEqual(M.corriger([m("Marché à Bozouls", "", { jours: [4] })], "2026-12-26")[0].date, "2026-12-31"));
 t("jour férié : à vérifier", () => { const [e] = M.corriger([m("Marché du vendredi", "", { date: "2027-01-01" })], "2027-01-01"); assert.deepStrictEqual([e.date, M.mention(e)], ["2027-01-01", "jour férié : à vérifier"]); });
+t("exposition ou spectacle de plusieurs semaines, un jour férié : à vérifier, sauf jour donné par la source ou l'organisateur", () => {
+  const x = (d, o) => M.mention(Object.assign({ category: "Expo", title: "Peintures", description: d, date: "2027-01-01", dateDebut: "2026-11-01", dateFin: "2027-02-01" }, o)), F = "jour férié : à vérifier";
+  assert.strictEqual(x("Du mardi au dimanche"), F); assert.strictEqual(x("Tous les jours sauf le 25 décembre et le 1er janvier."), F); assert.strictEqual(x("", { category: "Spectacles" }), F);
+  assert.strictEqual(x("Vendredi 1er janvier : 11h à 18h"), ""); assert.strictEqual(x("", { date: "2027-01-02" }), ""); assert.strictEqual(x("", { dateDebut: "2026-12-30", dateFin: "2027-01-02" }), "");
+  assert.strictEqual(x("", { periodes: [["2026-12-30", "2026-12-30"], ["2027-01-01", "2027-01-01"]] }), ""); assert.strictEqual(x("", { periodes: [["2026-12-30", "2027-01-03"], ["2027-01-05", "2027-01-10"]] }), F, "semaine habituelle"); assert.strictEqual(x("", { dateDebut: undefined, dateFin: undefined }), "");
+});
 t("marché de Noël, brocante d'un jour et autres sorties : inchangés", () => { const l = [m("Marché de Noël", "Animations le samedi matin"), m("Brocante", "", { dateDebut: undefined, dateFin: undefined }), m("Concert", "Tous les mardis", { category: "Musique" })]; assert.deepStrictEqual(M.corriger(l, "2026-12-26"), l); assert.ok(l.every((e) => !M.mention(e))); });
 t("les données d'origine ne sont pas modifiées", () => { const e = m("Marché", "Tous les mardis matins"), a = JSON.stringify(e); M.corriger([e], "2026-12-26"); assert.strictEqual(JSON.stringify(e), a); });
 

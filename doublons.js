@@ -19,17 +19,19 @@ const GENERIQUES = set("marche marches noel exposition expo concert concerts spe
 const FORMULE = /\b(packages?|packs?|vip|meet greet|abonnements?|pass|parking|navette|croisiere|boat)\b/;
 const VARIANTE = /\b(avant premiere|vernissage|finissage|rencontre|dedicace|visite|ateliers?|stages?|initiation|masterclass|conference|before|after|afterparty|brunch|diner|dejeuner|menu|audiodescription|version|vf|vo|vost|lsf|scolaires?|bord de scene|repetition)\b/g;
 const SAISON = /\bsaison 20\d\d\s?[/-]\s?(20)?\d\d\b/i;
-const HEURE = (e) => String(e.time || "").slice(0, 5);
+// Ticketmaster écrit « 00:00 » quand il ne connaît pas l'heure (« Laurent Voulzy ») ; ailleurs, minuit est une vraie heure
+const HEURE = (e) => { const h = String(e.time || "").slice(0, 5); return h === "00:00" && e.source === "ticketmaster" ? "" : h; };
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 
 function sansDates(titre) {
-  return String(titre || "").replace(/\b\d{1,2}[./]\d{1,2}([./]\d{2,4})?\b(?!\s*ans)/g, " ").replace(/\b\d{1,2}(er)?\s+(janv|f[ée]vr?|mars|avril|mai|juin|juil|ao[uû]t|sept|oct|nov|d[ée]c)[a-zé]*\.?(\s+\d{4})?/gi, " ").replace(/\b\d{1,2}\s?h\s?(\d{2})?\b/gi, " ");
+  // « Le Bourgeois Gentilhomme de Molière » / « Le Bourgeois Gentilhomme (Avec Jean-Paul Rouve) » : l'auteur, en fin de titre, ne distingue pas deux sorties
+  return String(titre || "").replace(/\s+(de|d')\s*(moli[eè]re|shakespeare|feydeau|marivaux|victor hugo)\s*$/i, "").replace(/\b\d{1,2}[./]\d{1,2}([./]\d{2,4})?\b(?!\s*ans)/g, " ").replace(/\b\d{1,2}(er)?\s+(janv|f[ée]vr?|mars|avril|mai|juin|juil|ao[uû]t|sept|oct|nov|d[ée]c)[a-zé]*\.?(\s+\d{4})?/gi, " ").replace(/\b\d{1,2}\s?h\s?(\d{2})?\b/gi, " ");
 }
 const nomLieu = (e) => mots(String(e.place || "").split(",")[0]).split(" ").filter((w) => w.length > 2 && !VIDES.has(w) && !/^\d+$/.test(w));
 function fiche(e, i) {
   const t = mots(sansDates(e.title)), lieu = new Set(mots(String(e.place || "")).split(" ").concat(mots(e.city).split(" ")));
   const tous = t.split(" ").filter((w) => w && !VIDES.has(w));
-  return { e, i, t, tous: new Set(tous), lieu, nom: new Set(nomLieu(e)), nums: tous.filter((w) => /\d/.test(w) && !lieu.has(w)).sort().join(" "), var: (t.match(VARIANTE) || []).sort().join(" "), bruts: mots(e.title) };
+  return { e, i, t, tous: new Set(tous), lieu, nom: new Set(nomLieu(e)), nums: tous.filter((w) => /\d/.test(w) && !lieu.has(w)).sort().join(" "), var: (t.match(VARIANTE) || []).filter((w) => !(/^ateliers?$/.test(w) && /\bl ateliers?\b/.test(t) && lieu.has(w))).sort().join(" "), bruts: mots(e.title) };
 }
 // mots propres à la sortie : ni la salle, ni la ville, ni un mot passe-partout
 const propres = (f, autre) => [...f.tous].filter((w) => !f.lieu.has(w) && !autre.lieu.has(w) && !GENERIQUES.has(w) && w.length > 1);
@@ -40,6 +42,8 @@ const REVEILLON = /\b(reveillons?|sylvestre|nouvel an|jour de l an|new years?|ny
 // « 45-47 rue La Boétie » : 45 et 47 ; un numéro collé à un nom de voie, jamais un code postal
 const numeros = (e) => { const m = /\b((?:\d{1,4} )+)(?:bis |ter )?(?:rue|r|avenue|av|place|boulevard|bd|chemin|route|quai|allee|impasse|esplanade|cours) /.exec(mots(e.place)); return m ? m[1].trim().split(" ") : []; };
 const voie = (e) => ((/\b\d{1,4} (?:bis |ter )?((?:rue|avenue|place|boulevard|chemin|route|quai|allee|impasse|esplanade|cours) \w+(?: \w+)?)/.exec(mots(e.place)) || [])[1] || "");
+// « TMP, 40 rue principale » / « Theatre Musical, 40 rue Principale » : même numéro, même rue, à moins de 300 m
+const memeAdresse = (a, b, d) => { const x = numeros(a), y = numeros(b), v = voie(a).split(" ").slice(0, 2).join(" "); return d <= 0.3 && v.length > 8 && v === voie(b).split(" ").slice(0, 2).join(" ") && !/ (de|du|des|la|le|les|l|d)$/.test(v) && x.some((n) => y.includes(n)); };
 const montant = (e) => { const m = /(\d+(?:[.,]\d+)?) ?(?:€|eur)/i.exec(String(e.price || "")); return m ? +m[1].replace(",", ".") : 0; };
 function memeReveillon(a, b, d, memeSalle, pa, pb) {
   if (String(a.e.date).slice(5) !== "12-31" || a.e.date !== b.e.date || HEURE(a.e) !== HEURE(b.e) || HEURE(a.e) < "17:00") return false;
@@ -51,17 +55,22 @@ function memeReveillon(a, b, d, memeSalle, pa, pb) {
   if (a.e.source === b.e.source && (/shotgun/i.test(a.e.source) || ((pa.length || pb.length) && (!pxa || pxa !== pxb)))) return false;
   return (memeSalle && d <= 1) || (memeNumero && !!voie(a.e) && voie(a.e) === voie(b.e) && d <= 0.3);
 }
+// OpenAgenda relaie deux billetteries (Fnac Spectacles et See Tickets) qui vendent la même soirée : comme deux robots différents
+const billetterie = (e) => ((/openagenda\.com\/(fnac-spectacles|seeticket)\//.exec(String(e.link || "")) || [])[1] || "");
 function memeSortie(a, b) {
-  const ha = HEURE(a.e), hb = HEURE(b.e), unRobot = a.e.source === b.e.source, sansHeure = !ha || !hb;
+  const ba = billetterie(a.e), bb = billetterie(b.e), deuxBilletteries = !!ba && !!bb && ba !== bb;
+  const ha = HEURE(a.e), hb = HEURE(b.e), unRobot = a.e.source === b.e.source && !deuxBilletteries, sansHeure = !ha || !hb;
   // même robot, même titre au mot près, même endroit, aucune des deux n'a d'heure : « Marché de Gannat » publié deux fois
   if (unRobot && !ha && !hb && a.bruts === b.bruts && a.bruts.length > 6 && km(+a.e.lat, +a.e.lng, +b.e.lat, +b.e.lng) <= 0.1) return true;
   if (sansHeure ? unRobot : ha !== hb || ha === "00:00") return false;
   if (FORMULE.test(a.bruts) !== FORMULE.test(b.bruts) || a.var !== b.var) return false;
-  const chiffreEnPlus = a.nums !== b.nums;
-  if (chiffreEnPlus && (unRobot || sansHeure || (a.nums && b.nums))) return false;
+  const chiffreEnPlus = a.nums !== b.nums, x = a.nums.split(" "), y = b.nums.split(" ");
+  // « 500 Voix pour Johnny » / « 500 Voix Pour Johnny - 10 Ans Après » : tous les chiffres d'un titre sont dans l'autre, qui commence pareil
+  const memesChiffres = a.nums && b.nums && (x.every((n) => y.includes(n)) ? (b.t + " ").startsWith(a.t + " ") : y.every((n) => x.includes(n)) && (a.t + " ").startsWith(b.t + " "));
+  if (chiffreEnPlus && (unRobot || sansHeure || (a.nums && b.nums && !memesChiffres))) return false;
   const d = km(+a.e.lat, +a.e.lng, +b.e.lat, +b.e.lng);
   let commun = 0; for (const w of a.nom) if (b.nom.has(w)) commun++;
-  const petit = Math.min(a.nom.size, b.nom.size), memeSalle = petit > 0 && commun / petit >= 0.6 && commun >= Math.min(2, petit);
+  const petit = Math.min(a.nom.size, b.nom.size), memeSalle = petit > 0 && commun / petit >= 0.6 && commun >= Math.min(2, petit) || memeAdresse(a.e, b.e, d);
   if (!(d <= 0.4 || (d <= 2 && memeSalle))) return false;
   // chaque titre nomme sa propre salle : « … Crèche Convention » / « … Crèche Versailles » sont deux sorties
   const saSalle = (x, y) => [...x.tous].some((w) => w.length > 2 && !GENERIQUES.has(w) && x.lieu.has(w) && !y.lieu.has(w) && !y.tous.has(w));
@@ -72,9 +81,13 @@ function memeSortie(a, b) {
   if (!pa.length || !pb.length) return false;
   const [court, long, fc, fl] = pa.length <= pb.length ? [pa, pb, a, b] : [pb, pa, b, a];
   if (!court.every((w) => fl.tous.has(w))) return false;
+  // deux robots, même minute, même porte (100 m) : un seul nom rare suffit, « Sellig » / « SELLIG "Episode 7" », « Synchronicité » / « Mathieu Chesneau dans Synchronicité »
+  if (!unRobot && !sansHeure && d <= 0.1 && court.length === 1 && long.length <= 4 && court[0].length >= 6 && !/^\d/.test(court[0])) return true;
   if (sansHeure || chiffreEnPlus) return court.length >= 2 && (memeSalle || d <= 0.1) && (chiffreEnPlus || court.length / long.length >= 0.5 || fl.t.startsWith(fc.t));
   // deux robots, même salle, même minute : deux mots propres suffisent ; un seul robot : le titre court entier (trois mots propres) dans le long
   if (memeSalle && (unRobot ? court.length >= 3 && (" " + fl.t + " ").includes(" " + fc.t + " ") : court.length >= 2)) return true;
+  // « Le Secret » / « Léo Brière - Le Secret » : la description de la fiche au titre court nomme l'artiste de l'autre titre
+  if (deuxBilletteries && memeSalle && !chiffreEnPlus && long.length > court.length) { const texte = set(mots(fc.e.description)); if (long.every((w) => fc.tous.has(w) || (w.length > 2 && texte.has(w)))) return true; }
   // un seul mot distinctif : il doit ouvrir les deux titres (« Forever » / « Forever - Tribute To… »)
   if (court.length === 1 && long.length > 1) return court[0].length >= 4 && fl.t.startsWith(fc.t.split(" ").filter((w) => !GENERIQUES.has(w)).join(" ")) && (memeSalle || d <= 0.1);
   // « Un Noël à Pornic » n'est pas « Patinoire / Un Noël à Pornic » : le titre court doit couvrir au moins le tiers du long, ou l'ouvrir
@@ -91,10 +104,18 @@ function retirerDoublons(items, o) {
   const jours = new Map(), retires = new Set(), paires = [], n = { memeVille: 0, villesVoisines: 0, datesDifferentes: 0 };
   items.forEach((e, i) => { if (e.isPlace || !e.date || !HEURE(e) || !isFinite(+e.lat) || !+e.lat) return; const k = e.date + "|" + HEURE(e); if (!jours.has(k)) jours.set(k, []); jours.get(k).push(fiche(e, i)); });
   // fiches sans heure : comparées à toutes celles du même jour, une fois le premier tri fait
-  const sansH = new Map(), groupes = [...jours.values()];
+  const suite = new Map(), sansH = new Map(), groupes = [...jours.values()];
   items.forEach((e, i) => { if (e.isPlace || !e.date || HEURE(e) || !isFinite(+e.lat) || !+e.lat) return; if (!sansH.has(e.date)) sansH.set(e.date, []); sansH.get(e.date).push(fiche(e, i)); });
   for (const [k, l] of jours) { const s = sansH.get(k.slice(0, 10)); if (s) s.push(...l); }
   groupes.push(...sansH.values());
+  // fiche de plusieurs jours (« Alice in Wonderland », les 23 et 24 à 15 h) et fiche d'un seul de ces jours, à la même heure :
+  // la première est aussi comparée aux fiches de ses autres jours (« couvre » garantit qu'aucune date n'est perdue)
+  for (const [k, l] of [...jours]) for (const f of l) {
+    if (HEURE(f.e) !== k.slice(11)) continue;
+    const js = joursDe(f.e); if (js.length < 2 || js.length > 120) continue;
+    for (const d of js) { const k2 = d + "|" + k.slice(11); if (d === f.e.date || !jours.has(k2)) continue; if (!suite.has(k2)) suite.set(k2, jours.get(k2).filter((g) => HEURE(g.e))); suite.get(k2).push(f); }
+  }
+  groupes.push(...suite.values());
   for (const tous of groupes) {
     const l = tous.filter((f) => !retires.has(f.e));
     if (l.length < 2) continue;
@@ -113,7 +134,10 @@ function retirerDoublons(items, o) {
         // sortie de plusieurs jours : on ne retire une fiche que si l'autre montre tous ses jours (aucune date perdue)
         if (!couvre(k, p)) { if (!couvre(p, k)) { n.datesDifferentes++; continue; } [k, p] = [p, k]; }
         if (k.city !== p.city) { n.villesVoisines++; if (/\b75\d{3}\b/.test(k.place + " " + p.place) && (k.city === "paris" || p.city === "paris")) k.city = "paris"; } else n.memeVille++;
-        if (!k.time && p.time) k.time = p.time;
+        // « Le Secret » / « Léo Brière - Le Secret - Tournée » : le titre qui nomme l'artiste est gardé
+        const entier = String(p.title || "").replace(/\s*[-–,]\s*tourn[ée]e\s*$/i, ""), kt = mots(k.title), pt = mots(entier);
+        if (billetterie(k) && billetterie(p) && billetterie(k) !== billetterie(p) && kt && pt.length > kt.length && pt.endsWith(" " + kt) && /\s[-–]\s/.test(entier)) k.title = entier;
+        if (!HEURE(k) && HEURE(p)) k.time = p.time;
         if (!k.link && p.link) k.link = p.link;
         if (!k.photo && p.photo) { k.photo = p.photo; if (p.photoCredit) k.photoCredit = p.photoCredit; }
         // la fiche gardée n'a pas de prix, l'autre annonce un montant : on le garde, avec sa source (« Gratuit » n'est jamais repris ici)

@@ -87,6 +87,8 @@
     if (!r) {
       if (!ok(ev && ev.date)) return null;
       if (!j) return ev.date >= todayIso ? ev.date : null;
+      // un seul jour de semaine, celui de la date : c'est la date elle-même, pas « tous les dimanches ». Seul un marché habituel revient.
+      if (ev.date < todayIso && j.length === 1 && j[0] === dow(ev.date) && !(ev.category === "Marché" && !/no[eë]l/i.test(ev.title || ""))) return null;
       // date simple + jours connus (marché hebdomadaire sans date de fin) : prochain bon jour
       var s = ev.date > todayIso ? ev.date : todayIso;
       for (var k = 0; k < 7; k++) { var d0 = addDays(s, k); if (j.indexOf(dow(d0)) >= 0) return d0; }
@@ -106,6 +108,8 @@
   }
 
   function ddmm(iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7); }
+  // à dix mois ou plus, l'année est dite : « jusqu'au 22/10 » voulait dire le 22 octobre 2028 (« Papillons », Lyon)
+  function fin(iso, todayIso) { return ddmm(iso) + (iso >= addDays(todayIso, 300) ? "/" + iso.slice(0, 4) : ""); }
   function moment(h) {
     if (!h || !h.debut) return "";
     var a = h.debut, b = h.fin || "";
@@ -140,8 +144,8 @@
     var tail = "";
     if (future && future.length) {
       var first = future[0][0], last = future[future.length - 1][1];
-      if (first > todayIso) tail = first === last ? "le " + ddmm(first) : "du " + ddmm(first) + " au " + ddmm(last);
-      else tail = "jusqu'au " + ddmm(last);
+      if (first > todayIso) tail = first === last ? "le " + fin(first, todayIso) : "du " + fin(first, todayIso) + " au " + fin(last, todayIso);
+      else tail = "jusqu'au " + fin(last, todayIso);
     } else if (r) {
       tail = "terminé";
     }

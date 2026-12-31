@@ -61,4 +61,23 @@ test("soirée qui passe minuit : pas de deuxième fiche le lendemain", () => {
   // vraies sorties de deux jours : gardées (l'après-midi, avec une heure, ou sur plusieurs jours)
   assert.strictEqual(passe({ ...a, time: "14:00" }, b).length, 2); assert.strictEqual(passe(a, { ...b, time: "10:00" }).length, 2); assert.strictEqual(passe(a, { ...b, dateFin: "2027-01-03" }).length, 2);
 });
+test("texte qui cite un autre jour : on le dit, sans changer la date ; dans le doute, rien", () => {
+  const { autreJour, dateDouteuse } = require("../fiabilite.js"), j = (o) => autreJour(ev(Object.assign({ date: "2027-01-09", time: "23:59" }, o)));
+  assert.strictEqual(j({ description: "SAMEDI 26 DÉCEMBRE 2026, hangar DS" }), "samedi 26 décembre 2026");
+  assert.strictEqual(j({ date: "2027-01-23", time: "14:00", description: "Nage à Hermanville le dimanche 24 janvier 2027." }), "dimanche 24 janvier 2027");
+  // notre jour est cité, faute de frappe du jour, nuit après minuit, autre sujet, trop loin, plusieurs jours
+  assert.strictEqual(j({ description: "Samedi 26 décembre et 9 janvier" }), ""); assert.strictEqual(j({ description: "Samedi 16 décembre 2026" }), "");
+  assert.strictEqual(j({ date: "2027-01-16", time: "00:30", description: "Vendredi 15 janvier" }), ""); assert.strictEqual(j({ description: "Ouverture de la billetterie ce lundi 21 décembre" }), "");
+  assert.strictEqual(j({ description: "Une rencontre aura lieu le samedi 21 novembre" }), ""); assert.strictEqual(j({ description: "Le samedi 19 septembre 2026" }), "");
+  assert.strictEqual(j({ dateFin: "2027-02-01", description: "Samedi 26 décembre 2026" }), "");
+  const e = passe({ date: "2027-01-09", time: "14:00", description: "Atelier couture. Samedi 12 décembre de 14h à 17h." })[0];
+  assert.strictEqual(e.date, "2027-01-09"); assert.ok(e.description.startsWith("Date à vérifier : le texte de l'organisateur parle du samedi 12 décembre 2026.")); assert.ok(!dateDouteuse(e), "dit une seule fois");
+  assert.ok(/\^\(Date à vérifier : \|/.test(require("fs").readFileSync(require("path").join(__dirname, "../idea.js"), "utf8")), "Surprends-moi ne la propose pas");
+});
+test("lieux « À voir » : ni gîtes, ni appart-hôtels, ni salles à louer ; les vrais lieux restent", () => {
+  const fq = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const garde = (t) => require("../fiabilite.js").sansHebergements([{ title: t }], fq).length === 1;
+  for (const t of ["Appart' City Confort Lyon Gerland", "Gîte du Château", "Chambres d'Hôtes le Moulin Neuf", "Chambre d'hôte du château de Belcastel", "Meublé de tourisme > Fort de Vauville", "Location de salles Château d'Effiat", "Château de Logne - studio 3"]) assert(!garde(t), t);
+  for (const t of ["Comédie-Française - Studio-Théâtre", "Château de Chanteloup et ses gîtes", "Hôtel de Caumont", "Résidence préfectorale", "Vestiges du Temple de mercure à Orcines", "Location de kayaks au moulin de Vilaine", "Musée Paul Ricard", "Château de Miromesnil", "Appartement témoin Perret"]) assert(garde(t), t);
+});
 console.log(n + " tests réussis");

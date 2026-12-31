@@ -6,9 +6,11 @@
 //  - paquets (lots.js, 26/12/2026) : les scripts de l'accueil sont mis bout à bout, dans le même ordre, en quelques fichiers « min/lot-N.js ».
 //    Un nouveau script de l'accueil s'ajoute dans lots.js, à sa place. Un fichier dont les noms sont utilisés par un voisin d'avant ouvre un nouveau paquet (vérifié par tests/lots.test.js).
 //    Pour annuler les paquets : remettre une ligne par script dans index.html et supprimer lots.js.
+//  - feuilles de style (27/12/2026) : « min/styles.css » vient de « styles.css », sans commentaires et avec des règles plus faciles à trier (alleger-css.js).
 // Pour tout annuler : remettre « app.js » au lieu de « min/app.js » (et pareil pour les autres) dans index.html et event-links.js.
 "use strict";
 const fs = require("fs"), path = require("path");
+const { allegerCss } = require("./alleger-css.js");
 const VERSION = "0.28.2";
 
 // Sorties saisies à la main (SEED_EVENTS de app.js) déjà passées : 280 sur 311 le 26/12/2026, un quart du plus gros fichier de l'accueil.
@@ -31,9 +33,15 @@ const lots = (racine) => { const f = path.resolve(racine, "lots.js"); return fs.
 // les fichiers demandés sous min/ par l'accueil, et ceux des paquets
 function liste(racine) {
   const l = new Set();
-  for (const page of ["index.html", "event-links.js", "plus-tard.js"]) for (const m of fs.readFileSync(path.join(racine, page), "utf8").matchAll(/["']min\/((?:nouveau\/)?[\w-]+\.js)["']/g)) l.add(m[1]);
+  for (const page of ["index.html", "event-links.js", "plus-tard.js", "home-v2.js", "bar-tri.js"]) for (const m of fs.readFileSync(path.join(racine, page), "utf8").matchAll(/["']min\/((?:nouveau\/)?[\w-]+\.js)["']/g)) l.add(m[1]);
   for (const [lot, membres] of Object.entries(lots(racine))) { l.delete(lot); membres.forEach((f) => l.add(f)); }
   l.delete(PASSE); return [...l].sort();   // app-passe.js n'a pas d'original : il est tiré de app.js
+}
+// les feuilles de style demandées sous min/
+function listeCss(racine) {
+  const l = new Set();
+  for (const page of ["index.html", "home-v2.js", "warm-theme.js", "event-links.js"]) if (fs.existsSync(path.join(racine, page))) for (const m of fs.readFileSync(path.join(racine, page), "utf8").matchAll(/["']min\/((?:nouveau\/)?[\w-]+\.css)["']/g)) l.add(m[1]);
+  return [...l].sort();
 }
 function alleger(code, esbuild) { return esbuild.transformSync(code, { minify: true, charset: "utf8", legalComments: "none", target: "es2020" }).code; }
 
@@ -44,15 +52,16 @@ function fabriquer(racine, esbuild, maintenant) {
   l.push(PASSE); neufs.push([PASSE, alleger("SEED_EVENTS.push(\n" + t.passe.join(",\n") + "\n);", esbuild)]);
   const parNom = new Map(neufs);
   for (const [lot, membres] of Object.entries(lots(racine))) { l.push(lot); neufs.push([lot, membres.map((f) => parNom.get(f)).join(";\n")]); }
+  for (const f of listeCss(racine)) { l.push(f); neufs.push([f, allegerCss(fs.readFileSync(path.join(racine, f), "utf8"), esbuild)]); }
   for (const [f, code] of neufs) {
     const s = path.join(min, f); fs.mkdirSync(path.dirname(s), { recursive: true });
     if (!fs.existsSync(s) || fs.readFileSync(s, "utf8") !== code) { fs.writeFileSync(s, code); change++; }
   }
-  for (const d of ["", "nouveau"]) if (fs.existsSync(path.join(min, d))) for (const f of fs.readdirSync(path.join(min, d))) if (/\.js$/.test(f) && !l.includes((d ? d + "/" : "") + f)) { fs.unlinkSync(path.join(min, d, f)); change++; }
+  for (const d of ["", "nouveau"]) if (fs.existsSync(path.join(min, d))) for (const f of fs.readdirSync(path.join(min, d))) if (/\.(js|css)$/.test(f) && !l.includes((d ? d + "/" : "") + f)) { fs.unlinkSync(path.join(min, d, f)); change++; }
   return { fichiers: l.length, change };
 }
 if (require.main === module) {
   const r = fabriquer(path.resolve(process.argv[2] || __dirname), require("esbuild"));
   console.log("min/ : " + r.fichiers + " fichiers, " + r.change + " mis à jour");
 }
-module.exports = { fabriquer, liste, lots, trier, lundi, VERSION };
+module.exports = { fabriquer, liste, listeCss, lots, trier, lundi, VERSION };

@@ -74,6 +74,20 @@
   // (théâtres et cinémas : ce sont de vraies salles reconnaissables, donc un dessin plutôt que la salle d'une autre ville)
   var AMBIANCE_POOLS = { livre: 1, concert: 1, club: 1, marche: 1, sport: 1, brocante: 1, festival: 1 };
 
+  // photo de banque d'images donnée par l'organisateur ou l'office (déc. 2026) : une illustration, pas une photo de la sortie.
+  // On regarde le crédit et le nom du fichier (« market-3860952-1280.jpg » : la façon de nommer de Pixabay).
+  // Laissés tels quels : affiches, Canva et Getty (souvent la vraie affiche ou le vrai artiste), visuels Shotgun et Ticketmaster,
+  // et « libre de droits » seul hors DATAtourisme (à Paris, c'est souvent la photo de presse du groupe).
+  var BANQUE = /pixabay|unsplash|pexels?(?![a-z])|freepik|shutterstock|istock|adobe[ _-]?stock|depositphotos|dreamstime|123rf|fotolia/i,
+    PIXABAY = /[-_]\d{5,8}[-_](640|1280|1920|960[-_]720)(?=[-_.])/, LIBRE = /libres? de droits?|librededroits?/i;
+  function banque(ev) {
+    var u = String((ev && ev.photo) || ""), c = String((ev && ev.photoCredit) || ""), src = String((ev && ev.source) || "");
+    if (!/^https?:/i.test(u) || ev.isPlace || /shotgun|ticketmaster/.test(src)) return false;
+    try { u = decodeURIComponent(u); } catch (e) {}
+    if (/canva(?!s)|affiche|flyer/i.test(u + " " + c)) return false;
+    return BANQUE.test(u + " " + c) || PIXABAY.test(u) || (/^datatourisme/.test(src) && LIBRE.test(c));
+  }
+
   return { fold: fold, words: words, shareWord: shareWord, isTourist: isTourist, isLarge: isLarge,
-    isBarOrResto: isBarOrResto, isMarketLike: isMarketLike, AMBIANCE_POOLS: AMBIANCE_POOLS, COMMON: COMMON };
+    isBarOrResto: isBarOrResto, isMarketLike: isMarketLike, AMBIANCE_POOLS: AMBIANCE_POOLS, banque: banque, COMMON: COMMON };
 });

@@ -151,7 +151,7 @@ html body #view-discover .locate-bar:has(.locate-bar-photo.visible){background:t
 .locate-body .chip-btn.active,.locate-body .chip-btn--primary{background:linear-gradient(135deg,#F2C879,#E85D3D)!important;border-color:transparent!important;color:#fff!important}
 .locate-body #btn-notif-follow{background:#fff!important;color:#14213D!important;border:1px solid #D5D9E1!important}
 .locate-body .locate-hint{color:#6B7280!important;border-top-color:#E5E7EB!important}
-.locate-body #propose-city-btn{color:#E85D3D!important}
+.locate-body #propose-city-btn{color:#B93A1E!important}
 .locate-body #propose-city-form{background:#fff!important}
 
 /* ===== "Surprends-moi" : choix bien visibles (fond bleu très clair) ===== */

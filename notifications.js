@@ -136,7 +136,7 @@ function checkNearbyImminentEvents(){
     const minutesUntil = (startAt - now) / 60000;
     // en cours (jusqu'à 2h après le début) ou imminent (dans les 30 min)
     if (minutesUntil >= -120 && minutesUntil <= 30){
-      showLocalNotification("📍 Tout près de vous", ev.title + (minutesUntil > 0 ? " · dans " + Math.round(minutesUntil) + " min" : " · en cours"));
+      showLocalNotification("📍 Tout près de toi", ev.title + (minutesUntil > 0 ? " · dans " + Math.round(minutesUntil) + " min" : " · en cours"));
       markProximityAlerted(ev.id);
     }
   });
@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setFollowedCity(state.city);
         saveSeenEvents(state.city, new Set(followedCityEvents(state.city).map(ev => ev.id)));
       } else {
-        alert("Notifications refusées. Vous pouvez les autoriser dans les réglages du navigateur.");
+        alert("Notifications refusées. Tu peux les autoriser dans les réglages du navigateur.");
       }
     });
   };

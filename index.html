@@ -31,6 +31,19 @@
 <link rel="icon" href="logo.svg">
 <link rel="apple-touch-icon" href="logo-192.png">
 <link rel="manifest" href="manifest.json">
+<!-- ouverture par l'icône de l'iPhone : fond bleu nuit du bonhomme, au lieu d'un écran blanc, le temps que la page arrive (une image par taille d'écran, 1 Ko) -->
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="demarrage/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="demarrage/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage/1320x2868.png">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,9 +62,9 @@
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;font-display:swap;src:url(/polices/bonhomme-jakarta.woff2) format("woff2");unicode-range:U+0020,U+002C,U+002E,U+0053,U+0057,U+0061,U+0065,U+0068-006A,U+006C,U+0070,U+0072-0073,U+0075-0076,U+0079-007A,U+00E9,U+2019}
 </style>
 <!-- demandées plus tard par home-v2.js et event-links.js : sans ces deux lignes, l'accueil restait caché le temps de les recevoir -->
-<link rel="preload" as="style" href="home-v2.css"><link rel="preload" as="style" href="warm-theme.css"><link rel="preload" as="script" href="min/home-v2.js"><link rel="preload" as="style" href="light-theme.css">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="nouveau/nouveau.css">
+<link rel="preload" as="style" href="min/home-v2.css"><link rel="preload" as="style" href="min/warm-theme.css"><link rel="preload" as="script" href="min/home-v2.js"><link rel="preload" as="style" href="min/light-theme.css">
+<link rel="stylesheet" href="min/styles.css">
+<link rel="stylesheet" href="min/nouveau/nouveau.css">
 <style id="wz-seo-links-css">#wz-seo-links,html body.wz-v2 #view-discover > #wz-seo-links{order:89}#wz-seo-links{text-align:center;font-size:12px;line-height:1.7;color:#9BA5C2;padding:18px 16px 4px}#wz-seo-links a{color:#9BA5C2;text-decoration:none}</style>
 <style id="wz-veil-css">html.wz-boot #view-discover,html.wz-boot .topbar,html.wz-boot .bottomnav,html.wz-boot #wz-nav,html.wz-boot #unified-explore-btn{visibility:hidden !important}
 /* déc. 2026 : tant que le petit écran du début (ancien logo) est affiché, le fond de la page est lui aussi bleu nuit. Sur iPhone, Safari peut ne dessiner un court instant que ce fond (en attendant une feuille de style) : il était clair, d'où un flash blanc juste avant la mascotte. */
@@ -69,6 +82,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     var b=document.body; if(!b||!b.classList.contains("wz-v2")) return false;
     if(document.getElementById("splash-screen")) return false;   /* le bonhomme de départ dure ~3,4 s : on attend qu'il ait disparu */
     var l=document.getElementById("wz-home-v2-css"); if(!l||!l.sheet) return false;
+    if(b.classList.contains("wz-nocity")&&/[?&]ville=[^&]/.test(location.search)&&!window.__wzVilleVue) return false;   /* lien vers une ville : jamais « Que fais-tu aujourd'hui ? » entrevu avant elle (deeplink.js) */
     if(b.classList.contains("wz-nocity")) return !!document.getElementById("wz-locate-top")&&!!document.getElementById("wz-pop-cities");   /* choix de ville : complet */
     if(window.__wzCityPending&&window.__wzCityPending()) return false;   /* visiteur qui revient : sa ville n'est pas encore remise */
     return !!document.getElementById("wz-chips")&&!!(document.getElementById("nv-hero")||document.getElementById("wz-searchbar"));
@@ -103,6 +117,8 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
 </noscript>
 <!-- déc. 2026 : même fond bleu nuit que l'écran d'ouverture (ouverture.js), pour ne plus voir d'abord l'ancien dégradé bleu clair -->
 <div id="splash-screen" class="splash-screen" style="background:radial-gradient(120% 90% at 50% 38%,#14264d 0%,#050e22 100%)">
+    <!-- image transparente : Safari garde un écran blanc tant que la page n'a ni image de plus de 32 x 32 points ni 200 caractères (WebKit, LocalFrameView) ; un fond de couleur ne compte pas -->
+    <img alt="" aria-hidden="true" width="64" height="64" style="position:absolute;left:0;top:0;pointer-events:none" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAQMAAACQp+OdAAAAA1BMVEULFziGru4zAAAAAXRSTlMAQObYZgAAAA9JREFUeNpjYBgFo4B8AAACQAAB4E0dRAAAAABJRU5ErkJggg==">
     <svg class="splash-logo" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bgSober" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -252,7 +268,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
 </div> 
      <button class="btn-ghost" id="btn-friends-header" aria-label="Mes amis" style="margin-right:6px;">👥</button>
     <button class="btn-ghost" id="btn-account" aria-label="Mon compte" style="margin-right:6px;">👤</button>
-    <button class="btn-ghost" id="btn-publish-header" data-i18n="＋ Suggérer un événement">＋ Suggérer un événement</button>
+    <button class="btn-ghost" id="btn-publish-header" data-i18n="＋ Publie ton événement">＋ Publie ton événement</button>
   </header>
    <div id="itinerary-modal" class="modal hidden">
   <div class="modal-content">
@@ -324,6 +340,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
              <button type="button" class="btn-primary btn-block" id="btn-open-souvenirs" style="margin-bottom:8px;">📖 Mes souvenirs</button>
 <button type="button" class="btn-outline btn-block" id="btn-open-friends" style="margin-bottom:8px;">👥 Mes amis</button>
 <button type="button" class="btn-outline btn-block hidden" id="btn-open-moderation" style="margin-bottom:8px;">🛡️ Modération</button>
+<button type="button" class="btn-outline btn-block" id="btn-envoyer-formulaire" style="margin-bottom:8px;">📤 Envoyer le formulaire</button>
 <button type="button" class="btn-outline btn-block" id="btn-account-logout">Se déconnecter</button>
       </div>
           <div id="propose-place-block" style="margin-top:16px; padding-top:16px; border-top:1px solid #e0e0e0;">
@@ -335,7 +352,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
           <div style="text-align:center; width:52px;"><div style="width:38px;height:38px;border-radius:50%;background:#FCEAE7;color:#E8604C;display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 4px;">👥</div><div style="font-size:8.5px;font-weight:700;color:#6B7280;">Habitants</div></div>
           <div style="text-align:center; width:52px;"><div style="width:38px;height:38px;border-radius:50%;background:#FCEAE7;color:#E8604C;display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 4px;">🏺</div><div style="font-size:8.5px;font-weight:700;color:#6B7280;">Patrimoine</div></div>
         </div>
-        <button type="button" id="propose-place-btn" style="width:100%; padding:12px; border-radius:12px; border:1px dashed #ccc; background:transparent; color:#333; font-size:13px; font-weight:600; cursor:pointer;">🏪 Vous gérez un bar, un lieu ou une association ? Proposez-le</button>
+        <button type="button" id="propose-place-btn" style="width:100%; padding:12px; border-radius:12px; border:1px dashed #ccc; background:transparent; color:#333; font-size:13px; font-weight:600; cursor:pointer;">🏪 Tu gères un bar, un lieu ou une association ? Propose-le</button>
         <div id="propose-place-form" style="display:none; margin-top:10px;">
           <label class="field">
             <span>Nom du lieu</span>
@@ -360,16 +377,16 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
           </label>
           <label class="field">
             <span>Description courte</span>
-            <textarea id="propose-place-description" rows="3" placeholder="Quelques mots pour présenter votre établissement"></textarea>
+            <textarea id="propose-place-description" rows="3" placeholder="Quelques mots pour présenter ton établissement"></textarea>
           </label>
           <label class="field">
-            <span>Votre email de contact</span>
+            <span>Ton email de contact</span>
             <input type="email" id="propose-place-email" placeholder="ton@email.com">
           </label>
           <p id="propose-place-error" style="display:none; color:#c0392b; font-size:12px; margin:0 0 8px;"></p>
           <button type="button" class="btn-primary btn-block" id="propose-place-submit">Envoyer ma proposition</button>
         </div>
-        <div id="propose-place-confirm" style="display:none; margin-top:10px; background:rgba(46,204,113,0.15); border-radius:12px; padding:12px 14px; font-size:12.5px; color:#1c5f3a;">✓ Merci ! Votre proposition a bien été reçue, elle sera étudiée sous quelques jours.</div>
+        <div id="propose-place-confirm" style="display:none; margin-top:10px; background:rgba(46,204,113,0.15); border-radius:12px; padding:12px 14px; font-size:12.5px; color:#1c5f3a;">✓ Merci ! Ta proposition a bien été reçue, elle sera étudiée sous quelques jours.</div>
       </div>
     </div>
   </div>
@@ -509,8 +526,9 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   <!-- ===================== VUE : PUBLICATION ===================== -->
   <main id="view-publish" class="view hidden">
     <button class="back-btn" id="btn-back-publish" data-i18n="← Retour">← Retour</button>
-    <h1 class="form-title" data-i18n="Nouvel événement">Nouvel événement</h1>
-    <p class="form-sub" data-i18n="Votre événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).">Votre événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).</p>
+    <h1 class="form-title" data-i18n="Publie ton événement">Publie ton événement</h1>
+    <p class="form-sub" data-i18n="Ton événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).">Ton événement sera visible par tous les utilisateurs de Whazup après une validation rapide (généralement sous 24h).</p>
+    <button type="button" class="publish-lien" id="publish-envoyer">📤 Envoyer le formulaire à un ami</button>
     <form id="publish-form" class="publish-form">
       <label class="field">
         <span data-i18n="Titre">Titre</span>
@@ -526,7 +544,11 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   <option value="Sport">Sport</option>
   <option value="Soirée">Soirée</option>
     <option value="Expo">Expo</option>
+  <option value="Spectacles">Théâtre, spectacle</option>
+  <option value="Famille">En famille</option>
+  <option value="Divers">Atelier</option>
   <option value="Bons plans">Bons plans</option>
+  <option value="Divers">Autre sortie</option>
 </select> 
       </label> 
       <div class="field-row">
@@ -539,14 +561,26 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
           <input type="time" name="time" required>
         </label>
       </div>
-      <label class="field">
+      <label class="field" id="publish-city-field">
         <span data-i18n="Ville">Ville</span>
         <select name="city" id="publish-city-select" required>
         </select>
       </label>
+      <div class="field hidden" id="publish-commune-field">
+        <label class="field">
+          <span data-i18n="Commune">Commune</span>
+          <input type="text" id="publish-commune-input" autocomplete="off" data-i18n-placeholder="Écris le nom de ta commune" placeholder="Écris le nom de ta commune">
+        </label>
+        <div class="wz-com-res" id="publish-commune-res" aria-live="polite"></div>
+      </div>
+      <button type="button" class="publish-lien" id="publish-commune-btn">Ta commune n'est pas dans la liste ?</button>
       <label class="field">
         <span data-i18n="Lieu précis">Lieu précis</span>
         <input type="text" name="place" data-i18n-placeholder="Adresse ou nom du lieu" placeholder="Adresse ou nom du lieu" required>
+      </label>
+      <label class="field">
+        <span data-i18n="Prix (facultatif)">Prix (facultatif)</span>
+        <input type="text" name="price" maxlength="40" data-i18n-placeholder="Gratuit, 5 €…" placeholder="Gratuit, 5 €…">
       </label>
       <label class="field">
         <span data-i18n="Description">Description</span>
@@ -569,7 +603,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   <span class="confetti confetti-4"></span>
   <div class="confirm-icon">✓</div>
  <h1 data-i18n="Événement envoyé !">Événement envoyé !</h1>
-  <p data-i18n="Il sera visible par tous après validation (généralement sous 24h). Merci pour votre contribution !">Il sera visible par tous après validation (généralement sous 24h). Merci pour votre contribution !</p>
+  <p data-i18n="Il sera visible par tous après validation (généralement sous 24h). Merci pour ta contribution !">Il sera visible par tous après validation (généralement sous 24h). Merci pour ta contribution !</p>
   <button class="btn-primary" id="btn-confirm-back" data-i18n="Retour à l'accueil">Retour à l'accueil</button>
 </div>
   </main>
@@ -584,7 +618,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     <h1 class="form-title favorites-title" data-i18n="❤️ Mes favoris">❤️ Mes favoris</h1>
     <button type="button" id="btn-invite-friend" data-i18n="📤 Inviter un ami (il reçoit 10 pts de bienvenue)" style="display:block; width: calc(100% - 32px); box-sizing: border-box; margin: 14px 16px; padding: 14px 20px; background: linear-gradient(135deg, #6C5CE7, #4834b0); color: #ffffff; border: none; border-radius: 14px; font-weight: 700; font-size: 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); cursor: pointer;">📤 Inviter un ami (il reçoit 10 pts de bienvenue)</button>
     <section id="favorites-list" class="event-list"></section>
-    <p id="favorites-empty" class="empty-state hidden" data-i18n="Vous n'avez pas encore de favoris. Ouvrez un événement et appuyez sur le cœur pour l'ajouter ici.">Vous n'avez pas encore de favoris. Ouvrez un événement et appuyez sur le cœur pour l'ajouter ici.</p>
+    <p id="favorites-empty" class="empty-state hidden" data-i18n="Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.">Tu n'as pas encore de favoris. Ouvre un événement et appuie sur le cœur pour l'ajouter ici.</p>
   </main>
   <!-- ===================== VUE : MES PHOTOS (souvenirs par ville) ===================== -->
   <main id="view-photos" class="view hidden">
@@ -625,9 +659,9 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
  
    
     <script defer src="min/lot-5.js"></script>
-<link rel="stylesheet" href="soft-theme.css">
-<link rel="stylesheet" href="insta-home.css">
-<link rel="stylesheet" href="nouveau/ecrans.css"> 
+<link rel="stylesheet" href="min/soft-theme.css">
+<link rel="stylesheet" href="min/insta-home.css">
+<link rel="stylesheet" href="min/nouveau/ecrans.css"> 
 <script defer src="min/lot-6.js"></script>
 </body>
 </html>

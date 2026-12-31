@@ -1,0 +1,48 @@
+// vu-organisateur.js — ce que le site de l'organisateur dit et que la source ne dit pas (30 déc. 2026). Appelé par split-data.js.
+// 1) dates() : une date fausse, corrigée d'après la page officielle (table vu-organisateur.json, avec la page et le jour où on l'a lue).
+//    « note » : ce que la page précise, ajouté en tête du texte (bal qui commence à minuit, la nuit du 31).
+//    « heure » : la nouvelle heure ; vide quand elle n'est pas encore annoncée.
+//    La ligne ne sert plus dès que la source change sa date.
+// 2) complets() : « COMPLET » ajouté au titre, comme l'écrivent les organisateurs ; le site montre alors son étiquette « Complet ».
+//    Seulement si la table le dit, ou si le texte de l'organisateur commence par « COMPLET » en capitales. Le texte n'est pas changé.
+// Pour annuler : retirer les deux lignes « vu-organisateur.js » de split-data.js.
+"use strict";
+const DEBUT = /^[^A-Za-zÀ-ÿ0-9]*COMPLET(?![A-Za-zÀ-ÿ])(?!\s*(?:\d|:|le |les |pour |à ))/;
+const DEJA = /\bcomplets?\b|sold ?out/i;
+const jourDe = (e) => String(e.date || "").slice(0, 10);
+function dates(items, table) {
+  const t = new Map(table.filter((x) => x.nouvelleDate).map((x) => [x.id, x])); let n = 0;
+  for (const e of items) { const x = t.get(e.id); if (x && jourDe(e) === x.date && !e.dateFin) { e.date = x.nouvelleDate; if (x.heure !== undefined) { e.time = x.heure; if (e.horaires) e.horaires = x.heure ? { debut: x.heure } : undefined; } if (x.note) e.description = x.note + "\n\n" + String(e.description || ""); n++; } }
+  return n;
+}
+const vaut = (x, e) => jourDe(e) === x.date || !!x.jusqua && jourDe(e) > x.date && jourDe(e) <= x.jusqua;   // « jusqua » : sortie de plusieurs dates
+function complets(items, table) {
+  const t = new Map(table.filter((x) => x.complet).map((x) => [x.id, x])); let n = 0;
+  for (const e of items) {
+    if (e.isPlace || !e.title || DEJA.test(e.title)) continue;
+    const x = t.get(e.id), un = !e.dateFin || e.dateFin === e.date;
+    if ((x && vaut(x, e)) || (un && !(e.jours && e.jours.length > 1) && !e.periodes && DEBUT.test(String(e.description || "")))) { e.title = "COMPLET - " + e.title; n++; }
+  }
+  return n;
+}
+// 3) details() : prix, heure ou précision lus sur la page officielle (« inscriptions closes », « deux séances »)
+function details(items, table) {
+  const t = new Map(table.filter((x) => !x.nouvelleDate && (x.prix || x.heure || x.note || x.periodes)).map((x) => [x.id, x])); let n = 0;
+  for (const e of items) {
+    const x = t.get(e.id); if (!x || !vaut(x, e)) continue;
+    if (x.prix) e.price = x.prix;
+    if (x.periodes) { e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; if (jourDe(e) < e.dateDebut) e.date = e.dateDebut; }   // dates exactes d'une série
+    if (x.heure) { e.time = x.heure; if (e.horaires || x.fin) e.horaires = x.fin ? { debut: x.heure, fin: x.fin } : { debut: x.heure }; }
+    if (x.note) e.description = x.note + "\n\n" + String(e.description || "");
+    n++;
+  }
+  return n;
+}
+// 4) doublons() : deux fiches de la même soirée, titres trop différents pour doublons.js ; l'ancien lien ouvre la fiche gardée
+function doublons(items, table, garderId) {
+  const t = new Map(table.filter((x) => x.doublonDe).map((x) => [x.id, x])), par = new Map(items.map((e) => [e.id, e]));
+  const reportees = new Map(table.filter((x) => x.reportee).map((x) => [x.id, x]));   // reportée sans nouvelle date : la date de la source est fausse, la fiche attend la nouvelle
+  items = items.filter((e) => { const x = reportees.get(e.id); return !(x && jourDe(e) === x.date); });
+  return items.filter((e) => { const x = t.get(e.id), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
+}
+module.exports = { dates, complets, details, doublons };

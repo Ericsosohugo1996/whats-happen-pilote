@@ -3,11 +3,14 @@
 //  1) l'accueil s'affiche, sans erreur ; 2) une ville montre ses sorties ; 3) une fiche s'ouvre avec « Réserver » ;
 //  4) les pages lues par Google répondent (ville, sortie, plan du site) ; 5) l'empreinte du code est à jour ;
 //  6) « Retour » ramène à la liste (page du week-end et application) ; 7) le formulaire de l'email est là (jamais envoyé) ;
-//  8) les prix et les horaires n'ont pas disparu d'un coup, et aucun billet vendu en ligne n'est écrit « Gratuit ».
+//  8) les prix et les horaires n'ont pas disparu d'un coup, et aucun billet vendu en ligne n'est écrit « Gratuit » ;
+//  9) les alertes de sante-fiches.js, qui mesure toutes les villes ; 10) les gestes principaux vont au bout, Surprends-moi compris (controle-gestes.js).
+// Passe aussi après chaque mise en ligne du code (fin de « Empreinte du code »).
 // Lecture seule : aucun compte, aucune écriture (les envois vers la base sont bloqués), visite non comptée par Cloudflare.
 // Un problème doit se produire deux fois de suite pour alerter. Une issue GitHub (donc un e-mail), une seule à la fois, fermée toute seule ensuite.
 // Essai sans rien ouvrir :  DRY_RUN=true node controle-site.js      (il faut playwright-core et Chrome)
 "use strict";
+const { gestes } = require("./controle-gestes.js");
 const SITE = process.env.SITE || "https://whazup.fr", VILLE = "lyon", LABEL = "alerte-robot", TITRE = "⚠️ whazup.fr : une page ne marche pas bien";
 const MIN_SORTIES = 500,   // sorties des robots à Lyon : environ 1 200 en décembre 2026, dont 400 dans le premier petit fichier
   MIN_PAGES = 10000, MAX_OUVERTURE = 12000,
@@ -98,6 +101,8 @@ async function google(o) {
     if (vieux.length) return "pas à jour pour " + vieux.join(", ") + " (relancer « Empreinte du code » sur GitHub)";
   });
   await etape(pb, "Prix et horaires", async () => { const l = []; for (const v of VILLES_DONNEES) l.push(...JSON.parse(await lire("/data/events/" + v + ".json"))); return donnees(l, new Date().toISOString().slice(0, 10), o.log); });
+  // chutes repérées le matin même par sante-fiches.js (heures, prix, photos, textes, villes qui se vident) ; pas de fichier du jour : rien à dire
+  await etape(pb, "Santé des fiches", async () => sante(o.sante || "data/sante-fiches/dernier.json", new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })));
   return pb;
 }
 
@@ -113,8 +118,11 @@ function donnees(liste, jour, log) {
   return pb.join(" ; ");
 }
 
+// lu dans le dépôt, pas sur le site : la mesure du matin n'est pas forcément déjà publiée. Une mesure d'un autre jour ne dit rien.
+function sante(fichier, jour) { let s; try { s = JSON.parse(require("fs").readFileSync(fichier, "utf8")); } catch (e) { return ""; } return s.jour === jour ? (s.alertes || []).join(" ; ") : ""; }
+
 async function controler(chromium, o) {
-  const une = async () => [...(await navigateur(chromium, o)), ...(await google(o))];
+  const une = async () => [...(await navigateur(chromium, o)), ...(await gestes(chromium, o)), ...(await google(o))];
   const a = await une(); if (!a.length) return a;
   o.log("Premier passage, à confirmer :\n- " + a.join("\n- ")); await new Promise((r) => setTimeout(r, o.pause == null ? 60000 : o.pause));
   const nom = (x) => x.split("** :")[0], b = await une(), vus = new Set(a.map(nom)); return b.filter((x) => vus.has(nom(x)));
@@ -131,12 +139,12 @@ async function prevenir(pb, api) {
 
 async function main() {
   const { chromium } = require("playwright-core"), pb = await controler(chromium, { site: SITE, lancement: { channel: "chrome" }, log: console.log });
-  console.log(pb.length ? "PROBLÈMES :\n- " + pb.join("\n- ") : "Tout marche : accueil, ville, fiche, retour à la liste, email, pages Google, prix et horaires.");
+  console.log(pb.length ? "PROBLÈMES :\n- " + pb.join("\n- ") : "Tout marche : accueil, ville, fiche, retour à la liste, email, pages Google, prix et horaires, gestes principaux.");
   const token = process.env.GITHUB_TOKEN, repo = process.env.GITHUB_REPOSITORY; if (String(process.env.DRY_RUN) === "true" || !token) return;
   await prevenir(pb, async (method, chemin, body) => {
     const r = await fetch("https://api.github.com/repos/" + repo + chemin, { method, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "User-Agent": "whazup-alerte", "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
     if (!r.ok) throw new Error(method + " " + chemin + " : HTTP " + r.status); return r.json();
   });
 }
-module.exports = { controler, navigateur, google, donnees, prevenir, TITRE };
+module.exports = { controler, navigateur, google, donnees, sante, prevenir, TITRE };
 if (require.main === module) main().catch((e) => { console.error("Erreur :", e.message); process.exitCode = 1; });

@@ -39,7 +39,7 @@
 
   var head = el("header", "nv-head",
     '<div class="nv-bar"><button type="button" class="nv-logo" data-nv="top" aria-label="Whazup, haut de la page"><img src="logo.svg" width="30" height="30" alt=""><span>Whazup</span></button>' +
-    '<nav aria-label="Navigation principale"><button type="button" data-nv="explore">Explorer</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="carnet">Mon carnet</button><button type="button" data-nv="create">Créer un événement</button></nav>' +
+    '<nav aria-label="Navigation principale"><button type="button" data-nv="explore">Explorer</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="carnet">Mon carnet</button><button type="button" data-nv="create">Invite tes amis</button></nav>' +
     '<span class="nv-sp"></span>' +
     '<button type="button" class="nv-btn" data-nv="city" aria-label="Changer de ville">' + ic("pin", 16) + '<span class="nv-city">Ville</span></button>' +
     '<button type="button" class="nv-btn nv-ic" data-nv="favs" aria-label="Mes favoris">' + ic("heart", 18) + '<span class="nv-badge" hidden></span></button>' +
@@ -57,15 +57,15 @@
     '<div class="nv-seg" role="group" aria-label="Choisir un moment">' + SEG.map(function (s) { return '<button type="button" data-when="' + s[0] + '" aria-pressed="false"><span>' + s[1] + "</span><em></em></button>"; }).join("") + "</div>" +
     '<div class="nv-row nv-sur"><button type="button" class="nv-big nv-coral" data-nv="surprise" data-mag>' + ic("star") + 'Surprends-moi</button></div>' +   // déc. 2026 : visible dès l'arrivée, avant « À ne pas manquer »
     '<div id="nv-mq"><div class="nv-mqh"><b>À ne pas manquer</b><button type="button" data-nv="explore">Tout voir</button></div><div class="nv-mqr"><i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i></div></div>' +
-    '<div class="nv-row"><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("plus") + "Crée ton événement</button></div>" +
+    '<div class="nv-row"><button type="button" class="nv-big" data-nv="create" data-mag>' + ic("send") + "Invite tes amis</button></div>" +
     '<button type="button" class="nv-mine" data-nv="mine" hidden></button>');
 
   function qa(key, icon, col, t, s, tag) { return "<" + (tag || "button") + (tag === "a" ? ' href="adresses.html"' : ' type="button"') + ' class="nv-qa" data-nv="' + key + '"><span class="nv-qi" style="--c:' + col + '">' + ic(icon, 22) + "</span><b>" + t + "</b><small>" + s + "</small></" + (tag || "button") + ">"; }
   var quick = el("section", "nv-quick",
-    '<div class="nv-qg">' + qa("cafe", "cup", "#C8381F", "Cafés &amp; tables sympas", "Où déjeuner, goûter ou dîner.", "a") +
+    '<div class="nv-qg">' + qa("create", "send", "#C2257A", "Invite tes amis", "Une soirée ou une sortie privée, sur invitation.") +   // loin de « Publie ton événement » : l'un est privé, l'autre public (Eric, 30/12/2026)
     '<div class="nv-qa nv-thu" hidden><span class="nv-qi" style="--c:#4B4CE0">' + ic("bell", 22) + "</span><b>Ton week-end, chaque jeudi</b><small></small><span class=\"nv-thu-a\"><button type=\"button\" data-nv=\"thu\">Activer</button><button type=\"button\" data-nv=\"thu-no\">Plus tard</button></span></div>" +
-    qa("create", "send", "#C2257A", "Invite tes amis", "Soirée, sortie, rendez-vous, en 1 minute.") +
-    qa("suggest", "pen", "#0B7A46", "Les Whazupeurs", "Fais découvrir ta commune : propose une sortie.") + "</div>" +
+    qa("cafe", "cup", "#C8381F", "Cafés &amp; tables sympas", "Où déjeuner, goûter ou dîner.", "a") +
+    qa("suggest", "pen", "#0B7A46", "Publie ton événement", "Visible par tous sur Whazup, après vérification.") + "</div>" +
     '<div class="nv-links"><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="news">Nouveautés</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="photo">Photo souvenir</button><button type="button" data-nv="trip">Prépare ton séjour</button><button type="button" data-nv="about">À propos de la ville</button></div>');
 
   var xhead = el("section", "nv-xhead",
@@ -86,7 +86,7 @@
   var foot = el("footer", "nv-foot",
     '<div><span class="nv-logo"><img src="logo.svg" width="28" height="28" alt="" loading="lazy"><span>Whazup</span></span><p>Les sorties autour de toi.</p></div>' +
     '<div><b>Explorer</b><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="city">Changer de ville</button><button type="button" data-nv="back">Retour aux choix</button></div>' +
-    '<div><b>Participer</b><button type="button" data-nv="create">Créer un événement</button><button type="button" data-nv="suggest">Les Whazupeurs</button><button type="button" data-nv="friends">Mes amis</button></div>' +
+    '<div><b>Pour tout le monde</b><button type="button" data-nv="suggest">Publie ton événement</button></div><div><b>Entre amis</b><button type="button" data-nv="create">Invite tes amis</button><button type="button" data-nv="friends">Mes amis</button></div>' +
     '<div><b>Whazup</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>');
   var aurora = el("div", "nv-aurora", "<i></i><i></i><i></i>"); aurora.setAttribute("aria-hidden", "true");
   [aurora, hero, quick, xhead, more, suiv, marq, season, town, villes, news, foot].forEach(function (e) { host.appendChild(e); });
@@ -171,20 +171,21 @@
     var s = S(); if (!s || !ready()) return;
     var p = s.selectedPeriod || "", n = place(), q = query();
     setText($(".nv-city", head), noCity() ? "Choisir ma ville" : n || "Ville");
-    var f = s.favorites ? s.favorites.size : 0, bd = $(".nv-badge", head);
-    bd.hidden = !f; setText(bd, String(f));
+    var f = window.__nvFavN ? window.__nvFavN() : s.favorites ? s.favorites.size : 0, bd = $(".nv-badge", head);
+    bd.hidden = !f; setText(bd, String(f)); if (typeof majCompteurs === "function") majCompteurs();   // le même nombre dans « Mon compte » (favoris.js)
     if (noCity()) return;
 
     if (window.__wzCountPaint) try { window.__wzCountPaint(); } catch (e) {}
     var wc = $("#wz-count"), vis = wc && wc.style.display !== "none";
-    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "") : "Les sorties " + esc(where()));
+    // petit écran : « autour de Lyon » (déjà écrit en haut) s'efface (nouveau.css), sinon le chiffre passait sur deux lignes et toute la page descendait
+    setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "").replace(/ autour de .*$/, "<i>$&</i>") : "Les sorties " + esc(where()));
 
     $$(".nv-seg button", hero).forEach(function (b) {
       var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === p && x[0] !== "cal"; });
       var on = k === "cal" ? !std : k === p;
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
       if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(p) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
-      else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres ? chipN(k).toLocaleString("fr-FR") : "");
+      else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres && !enRoute() ? chipN(k).toLocaleString("fr-FR") : "");
     });
     var qi = $("#nv-q"); if (document.activeElement !== qi && qi.value !== q) qi.value = q;
 
@@ -207,8 +208,8 @@
     var key = p ? p : "cal", nb;   // sans date choisie : le vrai total (la case « Date » ne compte qu'une partie)
     if (p && $('#wz-chips [data-key="' + key + '"]')) nb = chipN(key);
     else { var ck = p + "|" + s.city + "|" + act + "|" + q + "|" + document.querySelectorAll("#event-list .event-card").length + "|" + arrivees(); if (cnt.k !== ck) cnt = { k: ck, n: countPeriod(p) }; nb = cnt.n; }
-    setText($(".nv-meta span", xhead), nb && !window.__wzPremieres ?   // Paris : jamais « 12 sorties » pendant que les 79 arrivent (premier-paquet.js)
-       nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading ? "Chargement des sorties…" : "");
+    setText($(".nv-meta span", xhead), nb && !window.__wzPremieres && !enRoute() ?   // Paris : jamais « 12 sorties » pendant que les 79 arrivent (premier-paquet.js)
+       nb.toLocaleString("fr-FR") + " sortie" + (nb > 1 ? "s" : "") + (q ? " pour « " + q + " »" : "") : window.__wzDataLoading || enRoute() ? "Chargement des sorties…" : "");
     $(".nv-meta button", xhead).hidden = !(p || act.length || q);
     // ville avec peu de concerts : on dit clairement que ceux de la grande ville proche sont ajoutés (data-loader.js)
     var au = $(".nv-autour", xhead), vo = []; try { vo = !S().userPos && nb && (!act.length || act.every(function (c) { return /^(Musique|Soirées?)$/.test(c); })) ? window.__wzConcertsAutour(S().city) : []; } catch (e) {}
@@ -224,7 +225,7 @@
     if (sig !== sync.sig) { sync.sig = sig; document.body.classList.add("nv-short"); }
     var all = $$("#event-list .event-card").length, lim = small.matches ? 6 : 12;
     more.hidden = !(document.body.classList.contains("nv-short") && all > lim);
-    setText(more, "Voir plus de sorties" + (nb > lim ? " (" + nb.toLocaleString("fr-FR") + ")" : ""));
+    setText(more, "Voir plus de sorties" + (nb > lim ? " (" + (nb - lim).toLocaleString("fr-FR") + ")" : ""));   // celles qui restent, comme le bouton suivant (home-polish.js)
 
     // temps forts : textes et nombres repris des bandeaux du site
     [["#wz-nl", ".nv-nl"], ["#wz-ny", ".nv-ny"]].forEach(function (x) {
@@ -278,7 +279,7 @@
     saveFavorites(); repaintHearts(); sync(); if (muet) return; toast(had ? "Retiré de tes favoris" : "Ajouté à tes favoris ♥");
     try { var u = auth.currentUser; if (!had && (!u || u.isAnonymous) && window.__wzFavNudge) window.__wzFavNudge(); } catch (e) {}
   }
-  window.__nvFav = toggleFav;
+  window.__nvFav = toggleFav; window.__nvSync = sync;
   // capture : avant l'ouverture de la fiche par la carte
   function heartEvent(e) {
     var h = e.target.closest && e.target.closest(".nv-heart"); if (!h) return;
@@ -417,7 +418,33 @@
     return '<button type="button" class="nv-aff nv-min" data-ev="' + esc(ev.id) + '" data-src="' + esc(ev.source || "") + '"><span class="thumb"><img alt="" decoding="async" referrerpolicy="no-referrer"' + (i > 1 ? ' loading="lazy"' : "") + ' src="' + esc(ev.photo) + '"></span><span class="nv-top">' + (w.pill ? '<span class="nv-when">' + esc(w.pill) + "</span>" : "") + '</span><span class="info"><span class="cat">' + esc(ev.category) + '</span><span class="title">' + esc(WzSelection.titre(ev)) + '</span><span class="nv-l">' + ic("pin", 15) + "<span>" + esc([String(ev.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</span></span>" + (ev.photoCredit ? '<span class="nv-k">📷 ' + esc(ev.photoCredit) + "</span>" : "") + "</span></button>";
   }
   window.__nvMini = mini; window.__nvForme = shape;   // aussi pour le bas de la fiche (fiche.js)
+  // Paris : les cartes choisies par le robot (premieres-cartes.js), montrées en attendant le calendrier complet, 20 s au plus. Seulement
+  // pour « Ce soir » (ou avant que ce moment soit choisi tout seul, voir openOnTonight) sans filtre, recherche ni position ; abandonnées dès que l'une d'elles manque dans les sorties reçues (annulée, retirée).
+  var teteFinie = false;
+  function tete(p) {
+    var t = window.__wzTete, s = S(); if (!t || teteFinie) return null;
+    if (window.__wzCalendrier === t.ville || Date.now() - t.quand > 20000 || s.city !== t.ville || t.jour !== window.__wzIsoDay(0)) { teteFinie = true; return null; }
+    if (p !== "wz-tonight" && (p || opened) || s.userPos || (s.selectedCategories && s.selectedCategories.size) || s.selectedArrondissement || query()) return null;
+    if (window.__wzSortiesLa && !t.vu) { t.vu = true; if (t.l.some(function (e) { return !evOf(e.id); })) { teteFinie = true; return null; } }
+    return t.l.filter(function (e) { return !bad[e.id]; });
+  }
+  window.__nvTete = function () { sync(); };
+  // carte touchée avant l'arrivée des sorties : elle s'enfonce tout de suite, et sa fiche s'ouvre dès qu'elle est là (6 s au plus)
+  function ouvrir(b) {
+    var id = b.getAttribute("data-ev"), t = window.__wzTete, fin = Date.now() + 6000; if (evOf(id) || !t || !t.l.some(function (e) { return e.id === id; })) return openDetail(id);
+    if (ouvrir.id) { ouvrir.id = id; return; }
+    ouvrir.id = id; b.classList.add("nv-att"); b.setAttribute("aria-busy", "true");
+    (function voir() {
+      if (evOf(ouvrir.id) || Date.now() > fin) { id = ouvrir.id; ouvrir.id = ""; $$(".nv-att").forEach(function (x) { x.classList.remove("nv-att"); x.removeAttribute("aria-busy"); }); if (evOf(id)) openDetail(id); return; }
+      setTimeout(voir, 60);
+    })();
+  }
+  var VIDES = '<i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i>';
+  function enRoute() { return !!(window.__wzEnRoute && window.__wzEnRoute(S().city)); }   // sorties de la ville pas encore reçues (data-loader.js)
   function strip(p) {
+    var prets = tete(p); if (prets && prets.length >= 2) { strip.lieu = S().city + "|wz-tonight"; return poser("wz-tonight", prets.map(mini).join("")); }
+    // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
+    if (window.__wzSortiesLa && !window.__wzPremieres && enRoute()) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
     var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, choix.map(mini).join("")); }
     // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
     var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
@@ -426,7 +453,7 @@
     list = vary(list);
     if (list.length < 2) {
       if (!window.__wzDataLoading && $("#event-list .event-card")) mq.hidden = true;
-      else if (strip.lieu !== lieu) { strip.lieu = lieu; poser(p, '<i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i>'); }   // en attendant : cases vides
+      else if (strip.lieu !== lieu) { strip.lieu = lieu; poser(p, VIDES); }   // en attendant : cases vides
       return;
     }
     strip.lieu = lieu;
@@ -463,7 +490,8 @@
     favs: function () { showView("favorites"); },
     friends: function () { press("#btn-friends-header"); },
     account: function () { press("#btn-account"); },
-    suggest: function () { if (window.__wzWhazupeurs) window.__wzWhazupeurs(); else showView("publish"); },
+    suggest: function () { showView("publish"); },
+    whazupeurs: function () { if (window.__wzWhazupeurs) window.__wzWhazupeurs(); },
     surprise: function (b) { var r = b.getBoundingClientRect(); if (!window.__wzEnveloppe) confetti(r.left + r.width / 2, r.top + r.height / 2); press("#sc-surprise"); },
     near: function () { if (typeof __nearMeShow === "function") __nearMeShow(); },
     news: function () { press("#sc-new"); },
@@ -485,14 +513,21 @@
   };
   // la barre du haut est la même sur tous les écrans : ces boutons ramènent d'abord à l'accueil
   ["top", "explore", "city"].forEach(function (k) { var f = A[k]; A[k] = function (t) { if (host.classList.contains("hidden")) { showView("discover"); if (k === "top") return; } f(t); }; });
+  // le bouton touché change tout de suite ; la liste (jusqu'à 0,8 s de calcul à Paris sur un téléphone lent) suit, une fois l'écran repeint
+  function repond(b, on) { [].forEach.call(b.parentNode.children, function (x) { if (x.hasAttribute("aria-pressed")) x.setAttribute("aria-pressed", String(x === on)); }); }
+  function apresEcran(f) { var fait = 0, go = function () { if (!fait) { fait = 1; f(); setTimeout(sync, 60); } }; requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200); }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-nv],[data-when],[data-cat],[data-ev],#nv-more"); if (!t || !(host.contains(t) || head.contains(t))) return;
     if (t === more) { document.body.classList.remove("nv-short"); more.hidden = true; return; }
-    if (t.hasAttribute("data-when")) { if (t.closest("#nv-hero")) setPeriod(t.getAttribute("data-when")); }
-    else if (t.hasAttribute("data-ev")) openDetail(t.getAttribute("data-ev"));
+    if (t.hasAttribute("data-when")) {
+      if (t.closest("#nv-hero")) { var w = t.getAttribute("data-when"); if (w === "cal") setPeriod(w); else { repond(t, t); return apresEcran(function () { setPeriod(w); }); } }
+    }
+    else if (t.hasAttribute("data-ev")) ouvrir(t);
     else if (t.hasAttribute("data-cat") && t.closest(".nv-chips")) {
       var c = t.getAttribute("data-cat");
-      if (c === "all") { S().selectedCategories = new Set(); redraw(); } else { var b = cats()[+c]; if (b) b.click(); }
+      var b = cats()[+c]; repond(t, c === "all" || t.getAttribute("aria-pressed") === "true" ? t.parentNode.querySelector('[data-cat="all"]') : t);
+      t.parentNode.__h = "";   // redessinée ensuite d'après le vrai choix
+      return apresEcran(function () { if (c === "all") { S().selectedCategories = new Set(); redraw(); } else if (b) b.click(); });
     } else { var a = A[t.getAttribute("data-nv")]; if (a) a(t); }
     setTimeout(sync, 60);
   });
@@ -588,7 +623,22 @@
   function later() { if (!t) t = setTimeout(function () { t = 0; run(); }, 60); }
   function run() { try { document.body.classList.remove("wz-lc"); openOnTonight(); hearts(); posters(); sync(); } catch (e) { console.error("Nouveau design", e); } }
   var lists = [$("#event-list"), $("#event-list-featured"), $("#home-category-quickbar"), $("#wz-chips")].filter(Boolean);
-  var mo = new MutationObserver(later); lists.forEach(function (l) { mo.observe(l, { childList: true }); });
+  // Liste refaite (nouvelles sorties arrivées) : les cartes déjà vues ne rejouent pas leur apparition et sont habillées avant d'être dessinées.
+  // Avant, tout l'écran pâlissait puis revenait, parfois pendant que le visiteur défilait.
+  var vues = {}, bouge = false;
+  function refaite() {
+    try {
+      var c = $$("#event-list .event-card");
+      c.forEach(function (x) { if (vues[x.dataset.id]) x.classList.add("nv-deja"); vues[x.dataset.id] = 1; });
+      posters();
+      if (bouge) proches(c);
+    } catch (e) {}
+    later();
+  }
+  // dès que le visiteur défile, les photos des premières cartes partent sans attendre d'arriver à l'écran
+  function proches(c) { c.slice(0, small.matches ? 6 : 12).forEach(function (x) { var i = $(".thumb img", x); if (i && i.loading === "lazy") i.loading = "eager"; }); }
+  window.addEventListener("scroll", function () { if (bouge || window.scrollY < 20) return; bouge = true; proches($$("#event-list .event-card")); }, { passive: true });
+  var mo = new MutationObserver(refaite); lists.forEach(function (l) { mo.observe(l, { childList: true }); });
   setInterval(function () { if (document.hidden) return; if (!host.classList.contains("hidden")) run(); else try { posters(); } catch (e) {} }, 1000);
   // rangée des dates : le fondu de droite disparaît quand on est au bout ; le choix en cours reste visible
   var seg = $(".nv-seg", hero);
@@ -636,7 +686,7 @@
         bar.firstChild.setAttribute("aria-pressed", String(!!ev && setHasEvent(state.favorites, ev)));
         // fiche ouverte dans les premières secondes : le texte arrive un peu après, on l'ajoute dès qu'il est là
         if (ev && !ev.description) { var n = 0, t = setInterval(function () { var e2 = state.currentEventId === ev.id && !vd.classList.contains("hidden") ? findEventById(ev.id) : null; if (e2 && e2.description) $("#detail-desc").textContent = e2.description; if (!e2 || e2.description || ++n > 30) clearInterval(t); }, 700); }
-        var pr = $("#detail-price"); if (pr && pr.textContent.trim() === "Voir sur place") pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : "Prix à vérifier avec l’organisateur";   // mots choisis par Eric
+        var pr = $("#detail-price"); if (pr && /^(Voir sur place|Non précisé)$/.test(pr.textContent.trim())) pr.textContent = ev && ev.isPlace ? "Prix : voir sur place" : "Prix à vérifier avec l’organisateur";   // mots choisis par Eric
         if (pr && !(ev && ev.isPlace)) prixOu(pr, ev);
         // l'organisateur a écrit « complet » dans le titre : on le dit clairement, avant le prix et « J'y vais »
         var cp = $("#nv-complet"), plein = ev && !ev.isPlace && window.WzSelection && WzSelection.complet(ev);

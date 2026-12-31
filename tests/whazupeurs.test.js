@@ -88,12 +88,17 @@ test("communes : article, tirets, Saint/St, la plus peuplée d'abord", () => {
   assert.deepStrictEqual([n("st denis").join(), n("mans").join(), n("zz").join(), n("s").join()], ["Saint-Denis,Saint-Denis-sur-Loire", "Le Mans", "", ""]);
   assert.deepStrictEqual(["Le Mans", "Les Rousses", "Épernay", "Verdun"].map(O.de), ["du Mans", "des Rousses", "d’Épernay", "de Verdun"]);
 });
+test("invitation des communes peu fournies : seulement là où les Whazupeurs sont ouverts", () => {
+  assert.strictEqual(O.invitation("Die", 0), ""); assert.strictEqual(O.invitation("", 0), "");
+  assert.match(O.invitation("Épernay", 0), /Tu connais une sortie à Épernay/); assert.match(O.invitation("Épernay (51200)", 3), /autre chose à Épernay&nbsp;\?/);
+  assert.match(O.invitation("Épernay", 0), /data-wzp="page"/);
+});
 test("les exemples ne se chargent que sur la version d'essai", () => {
   assert.deepStrictEqual([monde("whazup.fr").ajoutes, monde("www.whazup.fr").ajoutes, monde("whazup-essai.ericbrunebarbe.workers.dev").ajoutes], [[], [], ["whazupeurs-exemples.js"]]);
   const w = { location: { hostname: "whazup.fr" }, document: {} }; w.window = w; vm.runInNewContext(lire("whazupeurs-exemples.js"), w); assert.strictEqual(w.__wzpExemples, undefined);
 });
 test("branchements : tuile de l'accueil, chargement, modération", () => {
-  assert.match(lire("nouveau/nouveau.js"), /suggest: function \(\) \{ if \(window\.__wzWhazupeurs\)/);
+  assert.match(lire("nouveau/nouveau.js"), /whazupeurs: function \(\) \{ if \(window\.__wzWhazupeurs\)/);
   const p = lire("plus-tard.js"); assert.ok(p.includes('"min/whazupeurs.js"') && p.includes('"__wzWhazupeurs"') && p.indexOf("whazupeurs.js") < p.indexOf('FB + "app-compat.js"'));
   assert.match(lire("app.js"), /data-wzp="moderation"/); assert.strictEqual(lire("app.js").split('startsWith("community-whazupeur-")').length, 4);   // à vérifier, validées, refusées
   assert.match(lire("delete-account.js"), /quoi: "compte"/);

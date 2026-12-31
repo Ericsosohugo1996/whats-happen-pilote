@@ -7,6 +7,7 @@
 // Les mini-pages de partage (sorties/e/) ne changent pas.
 // POUR ANNULER : dans city-pages.js, remplacer l'appel à build() par « new Map() », et retirer sorties/sitemap.xml de robots.txt.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const GOOGLE = require("./titre-google.js");   // titre court pour Google : la ville et la date toujours lisibles
 const TITRES = require("./titres-clairs.js");   // TITRES : « Marché » devient « Marché – Kilstett »
 const REC = require("./recurrence.js"), MARCHES = require("./jours-marche.js");
 const { image, lecteur } = require("./partage-pages.js");
@@ -29,7 +30,7 @@ function texte(e) {
 }
 
 async function build({ inscrire, cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }) {
-  const longDate = (d) => longue(d).replace(/ 1 /, " 1er ");
+  const longDate = (d) => longue(d).replace(/ 1 /, " 1er ") + (d >= addDays(today, 300) && !/\b20\d\d$/.test(longue(d)) ? " " + String(d).slice(0, 4) : "");   // loin : l'année est dite (voir recurrence.js)
   const lire = lecteur(), last = addDays(today, JOURS), byId = new Map();
   for (const key of Object.keys(cities)) {
     let l; try { l = await lire(key); } catch (e) { continue; }
@@ -66,10 +67,21 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
   const maj = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const finDe = (e) => e.dateFin || e.dateEnd || "";
   fs.mkdirSync(path.join(OUT, DIR), { recursive: true });
+  // titre pour Google ; deux pages au même titre (même atelier dans deux médiathèques) : le lieu les départage
+  const dateDe = ({ e, l }) => { const j = [...new Set(l.map((y) => y.e.date))].sort(), fin = l.map((y) => finDe(y.e) || y.e.date).sort().pop();
+    return l.some((y) => finDe(y.e) > y.e.date) ? "jusqu’au " + longDate(fin) : j.length > 1 ? "du " + longDate(j[0]) + " au " + longDate(j[j.length - 1]) : longDate(e.date); };
+  const pourGoogle = (p, lieu, entier) => { const quoi = plat(TITRES.clair(p.e)), v = cities[p.key]; return GOOGLE.titre({ quoi, ville: TITRES.commune(p.e) || nameKey(quoi).includes(nameKey(v)) ? "" : v, quand: dateDe(p), lieu, entier }); };
+  for (const p of pages) p.google = pourGoogle(p);
+  // d'abord le nom complet, puis le lieu, puis les deux : on garde ce qui rend chaque titre du groupe unique
+  const groupe = new Map(); for (const p of pages) { if (!groupe.has(p.google)) groupe.set(p.google, []); groupe.get(p.google).push(p); }
+  for (const g of groupe.values()) if (g.length > 1) for (const [avecLieu, entier] of [[0, 1], [1, 0], [1, 1]]) {
+    const t = g.map((p) => pourGoogle(p, avecLieu ? plat(venueOf(p.e)) : "", entier));
+    if (new Set(t).size === g.length || avecLieu && entier) { g.forEach((p, i) => { p.google = t[i]; }); break; }
+  }
   for (const p of pages) {
     const { e, l } = p, ville = cities[p.key], vs = citySlug[p.key], fin = l.map((y) => finDe(y.e) || y.e.date).sort().pop(), long = l.some((y) => finDe(y.e) > y.e.date), recur = REC.hasRecurrence(e);
     const dates = [...new Set(l.map((y) => y.e.date + "|" + (y.e.time || "")))].sort().map((s) => s.split("|"));
-    const court = long ? "jusqu’au " + longDate(fin) : dates.length > 1 ? "du " + longDate(dates[0][0]) + " au " + longDate(dates[dates.length - 1][0]) : longDate(e.date);
+    const court = long ? "jusqu’au " + longDate(fin) : dates[0][0] !== dates[dates.length - 1][0] ? "du " + longDate(dates[0][0]) + " au " + longDate(dates[dates.length - 1][0]) : longDate(e.date);
     const meme = new Set(dates.map((d) => d[0])).size === 1;
     const h = hm(e.time) || hm(e.horaires && e.horaires.debut);
     // plusieurs jours : une ligne par fiche, car un même spectacle peut avoir un autre horaire certains jours (dimanche à 16 h)
@@ -108,6 +120,7 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
       const v = y.e, o = { "@type": "Event", name: plat(TITRES.clair(v)), url, startDate: (long ? debut : v.date) + (!long && hm(v.time) ? "T" + v.time : ""), eventStatus: statusOf(v), eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: venue, address: { "@type": "PostalAddress", streetAddress: adresse || venue, addressCountry: "FR" } } };
       const pc = String(v.place).match(/\b\d{5}\b/); if (pc) o.location.address.postalCode = pc[0];
+      const lo = commune(v.place, ville, v.source); if (lo) o.location.address.addressLocality = lo;
       if (v.lat && v.lng) o.location.geo = { "@type": "GeoCoordinates", latitude: Number(v.lat), longitude: Number(v.lng) };
       const end = long ? finDe(v) : endDateOf(v); if (end) o.endDate = end;
       if (p.desc) o.description = clip(p.desc, 300); if (p.photo) o.image = [p.photo];
@@ -116,7 +129,7 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
     }
     const quoi = plat(TITRES.clair(e)), ou = TITRES.commune(e) || nameKey(quoi).includes(nameKey(ville)) ? "" : " – " + ville;
     fs.writeFileSync(path.join(OUT, DIR, p.slug + ".html"), shell({
-      title: clip(quoi, 70) + ou + ", " + court + " | Whazup",
+      title: p.google,
       desc: clip(maj(court) + (meme && h && lignes.length < 2 ? " à " + h : "") + ", " + venue + (ou ? " (" + ville + ")" : "") + ". " + (prix ? clip(prix, 40) + ". " : "") + p.desc, 158),
       canonical: url, body, ld: { "@context": "https://schema.org", "@graph": graph }, image: p.photo || undefined
     }));
@@ -147,4 +160,12 @@ function carte({ esc, href, photo, tag, titre, meta }) {
 // « Envoyer à mes amis » (sorties-partage.js ; l'adresse envoyée est celle de la page) et place du formulaire « Reçois ton week-end » (inscription-ville.js, vide tant qu'il est éteint)
 const partager = (t, esc) => "<button type=\"button\" class=\"wz-sh\" data-t=\"" + esc(t) + "\">Envoyer à mes amis</button>";
 const inscription = (cle, nom, esc) => "<div id=\"wz-mail\" data-v=\"" + esc(cle) + "\" data-n=\"" + esc(nom) + "\"></div>\n";
-module.exports = { build, carte, texte, partager, inscription };
+// commune écrite dans l'adresse (« 75003 Paris », « …, Lyon ») ; rien si elle n'y est pas : la ville de la page peut être à 30 km
+function commune(place, ville, source) {
+  const t = String(place || ""), m = /\b\d{5},?\s+([A-ZÀ-ÖØ-ÞŒ][A-Za-zÀ-ÿŒœ'’ -]{1,44}?)\s*(?:cedex\b.*)?(?:,|\(|$)/i.exec(t);
+  if (m && !/\d/.test(m[1])) return m[1].trim();
+  const fin = t.split(",").map((x) => x.trim()).pop();
+  if (source === "datatourisme" && t.includes(",") && /^[A-ZÀ-ÖØ-ÞŒ][^\d:]{1,44}$/.test(fin)) return fin;   // DATAtourisme : « adresse, Commune »
+  return ville && fin.toLowerCase() === String(ville).toLowerCase() ? ville : "";
+}
+module.exports = { commune, build, carte, texte, partager, inscription };

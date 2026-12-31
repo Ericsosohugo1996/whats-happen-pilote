@@ -15,6 +15,7 @@
   var PILOTE = "Épernay";   // choisie par Eric le 27/12/2026, nom exact : le formulaire n'accepte alors qu'elle. Vide = toutes les communes.
   var GENRES = ["Marché", "Brocante", "Festival", "Musique", "Spectacles", "Expo", "Sport", "Famille", "Soirée", "Divers"];
   var ESSAI = /^whazup-essai\.|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (ESSAI && /[?&]whazupeurs=partout\b/.test(location.search)) PILOTE = "";   // essai seulement : voir l'invitation comme si toutes les communes étaient ouvertes
   var ROLES = [["habitant", "Habitant"], ["association", "Association"], ["mairie", "Mairie ou office"], ["organisateur", "Organisateur"]];
 
   // ---------- petits outils ----------
@@ -122,6 +123,7 @@
     ".wzp p{margin:0 0 14px}.wzp .m{color:var(--muted)}.wzp .k,.nv-wzp .nv-kick{font-size:14px;font-weight:600;color:var(--coralk)}.wzp .k{margin:0 0 5px}.wzp small,.wzp .s{font-size:14px;line-height:1.45}" +
     ".wzp button{font-family:inherit;cursor:pointer}.wzp-back{min-height:44px;padding:0 15px;margin:0 0 22px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;font-size:14.5px}" +
     ".wzp-go{display:block;width:100%;min-height:54px;border:0;border-radius:16px;padding:12px 18px;background:linear-gradient(95deg,#FF6B57,#FF8A5B);color:#0B0D24;font-weight:600;font-size:16.5px;box-shadow:0 14px 28px -14px rgba(255,107,87,.8)}.wzp-go[disabled]{opacity:.6}" +
+    ".wzp-inv{max-width:560px;margin:18px auto;padding:18px;box-sizing:border-box;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-align:left}.wzp-inv h2{margin:0 0 6px!important;font-size:20px;line-height:1.25;overflow-wrap:anywhere}.wzp-inv p{margin:0 0 14px;font-size:16px;line-height:1.5}.wzp-inv small{display:block;margin-top:10px;font-size:14px;color:var(--muted)}" +
     ".wzp-c{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:4px 16px}.wzp-l{display:flex;gap:13px;align-items:center;padding:12px 0;width:100%;border:0;background:none;color:inherit;text-align:left;font-size:16px}.wzp-l+.wzp-l{border-top:1px solid var(--line)}.wzp-l b,.wzp-l small{display:block}.wzp-l small{color:var(--muted)}.wzp-l>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}" +
     ".wzp-n{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--coral) 13%,var(--card));color:var(--coralk);font-weight:800}.wzp-f{color:var(--coralk);font-weight:700;white-space:nowrap}" +
     ".wzp label.t,.wzp legend{display:block;font-weight:600;font-size:14.5px;margin:16px 0 6px;padding:0}.wzp legend{margin-top:0}.wzp fieldset{border:0;margin:16px 0 0;padding:0;min-width:0}.wzp i{font-style:normal;font-weight:400;color:var(--muted)}" +
@@ -391,7 +393,22 @@
       return '<button type="button" class="nv-wzc" data-ev="' + esc(e.id) + '">' + (e.photo ? '<img alt="" loading="lazy" decoding="async" src="' + esc(e.photo) + '">' : "") + "<em>" + esc(jour.charAt(0).toUpperCase() + jour.slice(1)) + "</em><span><small>" + esc(e.category) + " · " + esc(e.whazupeur.commune) + "</small><b>" + esc(e.title) + "</b><small>Par " + esc(e.whazupeur.pseudo) + ", Whazupeur</small></span></button>";
     }).join("") + '</div><button type="button" class="nv-wzl" data-wzp="form">' + (ville ? "Tu connais une belle sortie " + esc(a(ville)) + " ?" : "Tu connais une belle sortie ?") + "<span>Proposer →</span></button>";
   }
-  var t0 = 0; function plusTard() { clearTimeout(t0); t0 = setTimeout(function () { try { bloc(); } catch (e) {} }, 80); }
+  // ---------- commune avec peu ou pas de sorties : invitation à devenir Whazupeur (demande d'Eric, 31/12/2026) ----------
+  // L'écran des communes peu fournies pose <div data-wz-inviter="Die" data-nb="0">…« Publie ton événement »…</div>.
+  // Son contenu reste tel quel tant que la commune n'est pas ouverte aux Whazupeurs : on n'invite jamais quelqu'un pour le refuser ensuite.
+  function invitation(nom, nb) {
+    nom = net(nom, 80).replace(/ \(.*$/, ""); if (!nom || (PILOTE && nom !== PILOTE)) return "";
+    return '<div class="wzp-inv"><h2>' + (nb > 0 ? "Il se passe autre chose " + esc(a(nom)) + "&nbsp;?" : "Tu connais une sortie " + esc(a(nom)) + "&nbsp;?") + "</h2><p>Un marché, une fête, un lieu que tu aimes&nbsp;: fais-le découvrir. On vérifie tout avant de publier.</p>" +
+      '<button type="button" class="wzp-go" data-wzp="page">Devenir Whazupeur</button><small>Gratuit, pour les adultes.</small></div>';
+  }
+  function inviter() {
+    [].forEach.call(document.querySelectorAll("[data-wz-inviter]"), function (b) {
+      if (b.querySelector(".wzp-inv")) return;
+      var h = invitation(b.getAttribute("data-wz-inviter"), +b.getAttribute("data-nb") || 0); if (h) { habiller(); b.innerHTML = h; }
+    });
+  }
+  window.__wzpInviter = inviter;   // à appeler après avoir posé la place
+  var t0 = 0; function plusTard() { clearTimeout(t0); t0 = setTimeout(function () { try { bloc(); } catch (e) {} try { inviter(); } catch (e2) {} }, 80); }
   if (typeof renderDiscover === "function") {
     var baseRendu = renderDiscover, r2 = function () { var r = baseRendu.apply(this, arguments); plusTard(); return r; };
     for (var k2 in baseRendu) r2[k2] = baseRendu[k2];
@@ -437,7 +454,7 @@
   }
   window.addEventListener("hashchange", adresse);
   window.__wzWhazupeurs = page; page.pret = true;
-  window.__wzpOutils = { PRE: PRE, esc: esc, net: net, est: est, etat: etat, objectif: objectif, verifier: verifier, chercher: chercher, prixTexte: prixTexte, fiche: fiche, demande: demande, deja: deja, nettoyer: nettoyer, plat: plat, de: de, quand: quand, ecran: ecran, fermer: fermer, erreur: erreur, EX: EX };   // whazupeurs-moderation.js, tests/whazupeurs.test.js
+  window.__wzpOutils = { PRE: PRE, esc: esc, net: net, est: est, etat: etat, objectif: objectif, verifier: verifier, chercher: chercher, invitation: invitation, prixTexte: prixTexte, fiche: fiche, demande: demande, deja: deja, nettoyer: nettoyer, plat: plat, de: de, quand: quand, ecran: ecran, fermer: fermer, erreur: erreur, EX: EX };   // whazupeurs-moderation.js, tests/whazupeurs.test.js
   window.__wzpRendu = plusTard;
   if (ESSAI) { var ex = document.createElement("script"); ex.src = "whazupeurs-exemples.js"; document.head.appendChild(ex); }
   adresse(); plusTard();

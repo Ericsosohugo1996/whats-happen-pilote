@@ -1,0 +1,51 @@
+name: Adresses à découvrir (OpenStreetMap)
+
+# Une fois par mois : relit la copie mensuelle d'OpenStreetMap et refait data/adresses/ (voir adresses-osm.js).
+# Une source en panne ou incomplète n'efface rien.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 3 4 * *"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: split-data
+  cancel-in-progress: false
+
+jobs:
+  adresses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Choisir les adresses
+        run: node adresses-osm.js
+
+      - name: Vérifier avant d'enregistrer
+        run: node tests/adresses-osm.test.js && node tests/adresses-locales.test.js
+
+      - name: Enregistrer
+        run: |
+          git config user.name "whazup-bot"
+          git config user.email "bot@whazup.fr"
+          git add data/adresses
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau à enregistrer"
+          else
+            git commit -m "Adresses à découvrir (automatique)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Relancer la publication du site
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages/builds || true

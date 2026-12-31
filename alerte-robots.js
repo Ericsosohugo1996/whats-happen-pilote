@@ -17,6 +17,7 @@ const SOURCES = [
   { nom: "Soirées et concerts (Shotgun)", fichier: "shotgun-events.yml", delai: QUOTIDIEN },
   { nom: "Photos des lieux", fichier: "place-photos.yml", delai: QUOTIDIEN },
   { nom: "Photos DATAtourisme", fichier: "dt-photos.yml", delai: QUOTIDIEN },
+  { nom: "Sorties loin de nos villes (DATAtourisme)", fichier: "tourisme-loin.yml", delai: QUOTIDIEN },
   { nom: "Photos des organisateurs", fichier: "og-photos.yml", delai: QUOTIDIEN },
   { nom: "Pages par ville", fichier: "city-pages.yml", delai: QUOTIDIEN },
   { nom: "Photos hébergées", fichier: "photo-cache.yml", delai: QUOTIDIEN },

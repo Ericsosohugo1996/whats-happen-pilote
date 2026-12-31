@@ -20,7 +20,7 @@
   try {
     if (!document.getElementById("wz-light-css")) {
       var lk = document.createElement("link");
-      lk.id = "wz-light-css"; lk.rel = "stylesheet"; lk.href = "light-theme.css";
+      lk.id = "wz-light-css"; lk.rel = "stylesheet"; lk.href = "min/light-theme.css";
       document.head.appendChild(lk);
     }
   } catch (e) {}
@@ -46,11 +46,6 @@
       sc4.id = "wz-geo-fallback-js"; sc4.src = "geo-fallback.js";
       document.head.appendChild(sc4);
     }
-    if (!document.getElementById("wz-deeplink-js")) {
-      var sc5 = document.createElement("script");
-      sc5.id = "wz-deeplink-js"; sc5.src = "deeplink.js";
-      document.head.appendChild(sc5);
-    }
     // nouvelle page d'accueil « nuit festive » : fichiers séparés (les supprimer sur GitHub = retour à l'ancien look)
     if (!document.getElementById("wz-home-v2-js")) {
       var sc6 = document.createElement("script");
@@ -70,8 +65,9 @@
       var hero = document.getElementById("detail-hero");
       if (hero && ev.photo && ev.photoCredit) {
         hero.style.position = "relative";
+        // le crédit entier, sur deux lignes si besoin : coupé, il cachait la licence, que les licences libres demandent d'indiquer
         var c = el("span", { id: "wz-ev-credit", textContent: "📷 " + ev.photoCredit },
-          "position:absolute;right:10px;bottom:10px;background:rgba(20,16,40,.62);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;");
+          "position:absolute;right:10px;bottom:10px;background:rgba(20,16,40,.62);color:#fff;font-size:11px;font-weight:600;line-height:1.35;padding:3px 9px;border-radius:11px;max-width:80%;box-sizing:border-box;overflow-wrap:anywhere;");
         hero.appendChild(c);
       }
       var link = safeUrl(ev.link);

@@ -297,7 +297,7 @@ overlay.innerHTML =
 '<div style="position:absolute; top:-30px; right:-20px; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle, rgba(242,134,75,0.4), transparent 70%); filter:blur(24px); pointer-events:none;"></div>' +
 '<div style="position:absolute; bottom:-30px; left:-20px; width:80px; height:80px; border-radius:50%; background:radial-gradient(circle, rgba(139,108,242,0.35), transparent 70%); filter:blur(24px); pointer-events:none;"></div>' +
 '<div style="position:relative;">' +
-'<div style="font-size:10px; font-weight:700; letter-spacing:0.6px; color:rgba(255,255,255,0.6); text-transform:uppercase;">📍 Vous êtes à</div>' +
+'<div style="font-size:10px; font-weight:700; letter-spacing:0.6px; color:rgba(255,255,255,0.6); text-transform:uppercase;">📍 Tu es à</div>' +
 '<div style="font-family:var(--font-display); font-size:23px; font-weight:700; color:#fff; margin-top:2px; line-height:1.1;">' + cityName + '</div>' +
 '<div id="explore-weather-badge" style="font-family:var(--font-display); font-style:italic; font-size:12.5px; font-weight:500; color:rgba(255,255,255,0.78); margin-top:3px;">…</div>' +
 '</div>' +
@@ -804,7 +804,7 @@ greetingTemplate = "Il est {time} à {city}. Qu'est-ce qu'on fait de cet après-
 } else if (hour >= 17 && hour < 20) {
 greetingTemplate = "Le soleil décline sur {city}. Qu'est-ce qu'on fait de cette soirée ?";
 } else {
-greetingTemplate = "{city} s'anime pour la nuit. Qu'est-ce qui vous tente ?";
+greetingTemplate = "{city} s'anime pour la nuit. Qu'est-ce qui te tente ?";
 }
 } else {
 if (hour >= 5 && hour < 12) {
@@ -971,7 +971,7 @@ function __arrivalShareCity() {
     navigator.share({ title: "Whazup", text: text }).catch(function () {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(function () {
-      if (typeof showShareToast === "function") showShareToast("✓ Lien copié ! Collez-le dans votre message.");
+      if (typeof showShareToast === "function") showShareToast("✓ Lien copié ! Colle-le dans ton message.");
     }).catch(function () {});
   }
 }
@@ -983,7 +983,7 @@ function __arrivalShowSearching() {
   overlay.innerHTML =
     '<div id="arrival-searching-wrap" style="display:flex; flex-direction:column; align-items:center; gap:12px; animation:arrivalBounce 1s ease-in-out infinite;">' +
    '<svg width="72" height="72" viewBox="0 0 200 220"><path d="M100 20 C 62 20 34 50 34 88 C 34 116 60 142 82 162 L100 178 L118 162 C 140 142 166 116 166 88 C 166 50 138 20 100 20 Z" fill="#fff"></path><circle cx="78" cy="92" r="9" fill="#14213D"></circle><circle cx="122" cy="92" r="9" fill="#14213D"></circle><path d="M74 116 Q100 138 126 116" fill="none" stroke="#14213D" stroke-width="6" stroke-linecap="round"></path></svg>' +
-    '<span style="color:#fff; font-size:13px; font-weight:600;">📍 Recherche de votre position...</span>' +
+    '<span style="color:#fff; font-size:13px; font-weight:600;">📍 Recherche de ta position...</span>' +
     "</div>" +
     '<button type="button" id="arrival-searching-cancel" style="margin-top:22px; background:transparent; border:1px solid rgba(255,255,255,.5); color:#fff; font-size:13px; font-weight:600; padding:9px 18px; border-radius:999px;">Annuler</button>';
   document.body.appendChild(overlay);

@@ -180,5 +180,57 @@
   },
   "nbAlertes": 1,
   "photosCassees": 0
+ },
+ {
+  "date": "2026-12-27",
+  "total": {
+   "lieux": 14471,
+   "vraiePhoto": 8567,
+   "vraiePhotoVerifiee": 7833,
+   "vraiePhotoOrigine": 734,
+   "dessin": 5904,
+   "sansVisuel": 0
+  },
+  "nbAlertes": 1,
+  "photosCassees": 0
+ },
+ {
+  "date": "2026-12-28",
+  "total": {
+   "lieux": 14024,
+   "vraiePhoto": 8420,
+   "vraiePhotoVerifiee": 7710,
+   "vraiePhotoOrigine": 710,
+   "dessin": 5604,
+   "sansVisuel": 0
+  },
+  "nbAlertes": 1,
+  "photosCassees": 0
+ },
+ {
+  "date": "2026-12-29",
+  "total": {
+   "lieux": 14030,
+   "vraiePhoto": 8419,
+   "vraiePhotoVerifiee": 7707,
+   "vraiePhotoOrigine": 712,
+   "dessin": 5611,
+   "sansVisuel": 0
+  },
+  "nbAlertes": 1,
+  "photosCassees": 0
+ },
+ {
+  "date": "2026-12-30",
+  "total": {
+   "lieux": 14030,
+   "vraiePhoto": 8419,
+   "vraiePhotoVerifiee": 7707,
+   "vraiePhotoOrigine": 712,
+   "dessin": 5611,
+   "sansVisuel": 0
+  },
+  "nbAlertes": 1,
+  "photosCassees": 0
  }
 ]

@@ -7,9 +7,10 @@ const fs = require("fs");
 const path = require("path");
 const { nameMatches } = require("./photo-match.js");
 const { pickFor } = require("./type-photos.js");
-const { tidyText, tidyPlace, cleanTitle, cleanDescription } = require("./tidy-text.js");
+const { retoucher, tidyText, tidyPlace, cleanTitle, cleanDescription, decoller } = require("./tidy-text.js");
 const { reclassify } = require("./reclass.js");
 const PREMIER = require("./premier-paquet.js"); // Paris : les meilleures sorties, demandées en premier
+const CARTES = require("./premieres-cartes.js"); // Paris : les cartes « À ne pas manquer ce soir », choisies à l'avance
 const COLONNES = require("./colonnes.js"); // petit paquet de Paris rangé en colonnes
 const REC = require("./recurrence.js"); // lot 2C : prochain jour d'ouverture des marchés, expos, événements de plusieurs jours
 
@@ -20,7 +21,7 @@ const SOURCES = [
   { kind: "events", file: "datatourisme-events.json" },
 ];
 const crypto = require("crypto"), OUT = "data", SUITE = path.join(OUT, "events-suite"), suites = [];
-const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {}, vite: {} };
+const index = { generatedAt: new Date().toISOString(), events: {}, places: {}, bars: {}, soon: {}, concerts: {}, vite: {}, loin: {} };
 
 function safe(key) {
   return String(key || "autre").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
@@ -151,6 +152,7 @@ try {
 // qui pointe vers une fiche retirée. Aucun identifiant n'est modifié.
 function rememberOldId(keep, gone) {
   if (!keep || !gone || gone.id == null || gone.id === keep.id) return;
+  if (keep.loin && !gone.loin) delete keep.loin;   // la fiche retirée était dans la liste de la ville : celle qui la remplace y va aussi
   const list = Array.isArray(keep.anciensIds) ? keep.anciensIds.slice() : [];
   for (const x of [String(gone.id)].concat(Array.isArray(gone.anciensIds) ? gone.anciensIds : [])) if (x !== String(keep.id) && list.indexOf(x) < 0) list.push(x);
   if (list.length) keep.anciensIds = list;
@@ -244,6 +246,23 @@ function dedupeSure(items, fq) {
     fs.writeFileSync(process.env.WZ_DEDUP_LOG, JSON.stringify(removed.map((r) => ({ kept: slim(r.kept), gone: slim(r.gone) }))));
   } catch (e) {}
   return { items: items.map((e, i) => restes.get(i) || e).filter((_, i) => !drop.has(i)), removed };
+}
+
+// sorties loin de nos villes : un fichier par ville la plus proche, data/events-loin/<ville>.json, demandé seulement par la recherche
+// d'une commune ou « autour de moi » (data-loader.js). index.loin : [nombre, latitude mini, longitude mini, latitude maxi, longitude maxi].
+// Rend les sorties des villes, sans celles-là.
+function rangerLoin(items) {
+  const loin = items.filter((e) => e.loin && isFinite(+e.lat) && isFinite(+e.lng)), dir = path.join(OUT, "events-loin"), par = {};
+  for (const e of loin) (par[safe(e.city)] = par[safe(e.city)] || []).push(e);
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (!par[f.slice(0, -5)]) fs.unlinkSync(path.join(dir, f));
+  if (loin.length) fs.mkdirSync(dir, { recursive: true });
+  for (const [ville, l] of Object.entries(par)) {
+    const cible = path.join(dir, ville + ".json"), json = JSON.stringify(l), a = l.map((e) => +e.lat), o = l.map((e) => +e.lng);
+    if (!fs.existsSync(cible) || fs.readFileSync(cible, "utf8") !== json) fs.writeFileSync(cible, json);
+    index.loin[ville] = [l.length, Math.min(...a), Math.min(...o), Math.max(...a), Math.max(...o)].map((x) => Math.round(x * 100) / 100);
+  }
+  console.log("sorties loin de nos villes :", loin.length, "dans", Object.keys(par).length, "fichiers");
+  return items.filter((e) => !e.loin);
 }
 
 for (const { kind, file } of SOURCES) {
@@ -351,10 +370,27 @@ for (const { kind, file } of SOURCES) {
   if (kind === "events" && fs.existsSync("openagenda-events.json")) {
     try {
       const extra3 = JSON.parse(fs.readFileSync("openagenda-events.json", "utf8"));
+      // position arrondie à l'unité (43, 7) : la vraie commune est lue dans l'adresse (voir positions.js)
+      try { console.log("positions arrondies :", JSON.stringify(require("./positions.js").corriger(extra3, JSON.parse(fs.readFileSync("communes.json", "utf8")), CENTERS, km))); } catch (e) { console.log("positions arrondies, ignoré :", e.message); }
       const fold3 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const added3 = ajouterSource(items, extra3, (e) => e.city + "|" + fold3(e.title) + "|" + e.date);
       console.log("événements OpenAgenda ajoutés :", added3);
     } catch (e) { console.log("openagenda-events.json illisible :", e.message); }
+  }
+  // sorties officielles à plus de 30 km de nos villes (tourisme-loin.js), en dernier : une sortie déjà là reste comme elle est.
+  // Elles suivent les mêmes contrôles que les autres, puis sont rangées à part (data/events-loin/), voir la fin du fichier.
+  if (kind === "events" && fs.existsSync("tourisme-loin.json")) {
+    try {
+      const extraL = JSON.parse(fs.readFileSync("tourisme-loin.json", "utf8"));
+      const foldL = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      require("./dernier-jour.js").completer(extraL);
+      console.log("sorties loin de nos villes ajoutées :", ajouterSource(items, extraL, (e) => e.city + "|" + foldL(e.title) + "|" + e.date));
+    } catch (e) { console.log("tourisme-loin.json illisible :", e.message); }
+  }
+  // courses à pied de Localrun.fr et agenda de Clermont-Ferrand, en données ouvertes (agendas-ouverts.js) : ajoutés s'ils manquent
+  if (kind === "events" && fs.existsSync("agendas-ouverts.json")) {
+    try { console.log("agendas ouverts :", JSON.stringify(require("./agendas-ouverts.js").ajouter(items, Object.values(JSON.parse(fs.readFileSync("agendas-ouverts.json", "utf8"))).flat(), CENTERS, REC.parisToday(0)))); }
+    catch (e) { console.log("agendas-ouverts.json illisible :", e.message); }
   }
   // ---- qualité des données (lot 1) : texte nettoyé, puis on écarte annulés, dates absurdes,
   // coordonnées fausses et doublons exacts. Aucun identifiant n'est modifié.
@@ -364,11 +400,18 @@ for (const { kind, file } of SOURCES) {
     // 5) texte : « &amp; » -> « & » et espaces doubles dans les titres, balises HTML retirées des descriptions
     let txt = 0;
     for (const ev of items) {
-      const t = cleanTitle(ev.title), d = cleanDescription(ev.description);
+      const t = cleanTitle(ev.title), d = /^\s*\{"/.test(ev.description || "") ? "" : decoller(cleanDescription(ev.description));   // un bout de code reçu à la place du texte n'est pas montré
       if (typeof ev.place === "string" && /<[a-z/]/i.test(ev.place)) ev.place = cleanTitle(ev.place);
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
+    console.log("anciennes lignes « Date : » retirées du texte :", require("./dates-du-texte.js").lignesPassees(items, REC.parisToday(0)));
+    // jours de fermeture lus comme des jours d'ouverture (musées, médiathèques) : voir jours-ouverture.js
+    console.log("jours d'ouverture :", JSON.stringify(require("./jours-ouverture.js").corriger(items)));
+    // « ouvert le mercredi et le samedi de 14h à 17h », écrit seulement dans le texte : plus annoncé tous les jours (voir jours-texte.js)
+    console.log("jours lus dans le texte :", JSON.stringify(require("./jours-texte.js").completer(items)));
+    // date fausse dans la source, corrigée d'après la page officielle (voir vu-organisateur.js et sa table)
+    console.log("dates corrigées d'après l'organisateur :", require("./vu-organisateur.js").dates(items, require("./vu-organisateur.json")));
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
@@ -395,6 +438,7 @@ for (const { kind, file } of SOURCES) {
     const farAway = [], noCenter = new Set();
     items = items.filter((ev) => {
       const c = centers[safe(ev.city)];
+      if (ev.loin) return true;   // loin de nos villes, c'est voulu
       if (!c) { noCenter.add(safe(ev.city)); return true; }
       if (!metro(c) || !isFinite(ev.lat) || !isFinite(ev.lng)) return true;
       const d = km(c[0], c[1], +ev.lat, +ev.lng);
@@ -432,11 +476,14 @@ for (const { kind, file } of SOURCES) {
     // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
     const db = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: PRIX.chercheurPrix(sourcesPrix) });
     items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
+    // 11 bis) même point « centre-ville » donné à des adresses différentes : la vraie position, lue dans l'adresse (voir positions-adresses.js)
+    console.log("positions lues dans l'adresse :", JSON.stringify(require("./positions-adresses.js").corriger(items, require("./positions-adresses.json"))));
     // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
     console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
     { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
     // 12 bis) description de la même sortie, publiée par une autre source ; après les prix, exprès (voir textes-repris.js)
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
+    console.log("jours à vérifier, dits dans le texte :", require("./jours-ouverture.js").noter(items));
     // 13) lien de réservation gardé quand la fiche de la billetterie a été réunie avec une autre (voir billetterie.js)
     console.log("billetterie gardée :", require("./billetterie.js").garderBilletterie(items, ["ticketmaster-events.json", "shotgun-events.json"].map(lire)));
     // 13 bis) site d'images fermé : ses photos cassées laissent la place à une autre (voir photos-mortes.js) ; refait après l'étape 14, qui peut en reprendre
@@ -455,6 +502,7 @@ for (const { kind, file } of SOURCES) {
   // photos des lieux (trouvées par enrich-photos.js) : on les ajoute aux lieux qui n'en ont pas
   if (kind === "places") {
     { const avant = items.length; items = require("./fiabilite.js").lieuxGroupes(items, (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()); console.log("lieux réservés aux groupes retirés :", avant - items.length); }
+    { const avant = items.length; items = require("./fiabilite.js").sansHebergements(items, (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()); console.log("hébergements et salles à louer retirés des lieux :", avant - items.length); }
     let cache = {};
     try { cache = JSON.parse(fs.readFileSync("photos-cache.json", "utf8")); } catch (e) {}
     let n = 0;
@@ -463,6 +511,7 @@ for (const { kind, file } of SOURCES) {
       if (c && c.u && !ev.photo && nameMatches(ev.title, c.w)) { ev.photo = c.u; ev.photoCredit = "Wikimedia Commons"; n++; }
     }
     console.log("photos ajoutées aux lieux :", n);
+    { const b = require("./credits-wikimedia.js").completer(items); console.log("lieux : auteur et licence écrits :", b.credites, "| photos sans droit vérifié retirées :", b.retirees); }
     // lieux toujours sans photo : photo d'illustration de leur type (théâtre, musée…), si type-photos.json existe
     let typePhotos = null;
     try { typePhotos = JSON.parse(fs.readFileSync("type-photos.json", "utf8")); } catch (e) {}
@@ -480,7 +529,7 @@ for (const { kind, file } of SOURCES) {
   if (kind === "events" || kind === "places") {
     let n = 0;
     for (const ev of items) {
-      const t = tidyText(ev.title), pl = tidyPlace(ev.place);
+      const t = retoucher(tidyText(ev.title)), pl = tidyPlace(ev.place);
       if (t !== ev.title || pl !== ev.place) n++;
       ev.title = t; ev.place = pl;
     }
@@ -496,6 +545,23 @@ for (const { kind, file } of SOURCES) {
     console.log("événements reclassés depuis « Festival » :", JSON.stringify(moved));
     console.log("rubriques corrigées :", JSON.stringify(require("./categories.js").corrigerCategories(items))); // matchs, marches à pied, artistes (voir categories.js)
     console.log("horaires lus dans la description :", require("./horaires-texte.js").completerHoraires(items)); // une seule plage écrite, sans doute possible (voir horaires-texte.js)
+    // réveillon « à 4 h », exposition « à 0 h 30 », « 20h00-20h00 » : heures impossibles des sources (voir heures-justes.js)
+    console.log("heures impossibles corrigées :", JSON.stringify(require("./heures-justes.js").corriger(items)));
+    // une heure vient d'être lue : la fiche peut maintenant être reconnue comme doublon (« K-Pop Forever », « Le Bourgeois gentilhomme »), donc second passage de l'étape 11
+    { const lu = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+      const d2 = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: require("./prix.js").chercheurPrix(["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lu)) });
+      items = d2.items; console.log("doublons, après lecture des heures :", JSON.stringify(d2.n)); for (const [k, p] of d2.paires) console.log("   ", k.date, "|", k.title, "<=", p.title, "|", String(k.place).slice(0, 40), "/", String(p.place).slice(0, 40)); }
+    // derniers prix et gratuités écrits dans les textes, un seul montant douteux et la fiche reste « à vérifier » (voir prix-textes.js)
+    console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
+    // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
+    items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
+    console.log("prix, heures et précisions de l'organisateur :", require("./vu-organisateur.js").details(items, require("./vu-organisateur.json")));
+    console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json")));
+    // « fermé le 1er janvier », « jusqu'au 29 juin 2025 » : dits par l'organisateur dans son texte (voir dates-du-texte.js)
+    { const DT = require("./dates-du-texte.js"), long = require("./jours-texte.js").long, auj = REC.parisToday(0);
+      console.log("fermetures, dates périmées :", DT.fermetures(items, auj, long), DT.perimees(items, auj) + DT.lignesPassees(items, auj)); }   // une seconde fois : textes repris entre-temps d'une autre source
+    // une phrase coupée ou une adresse internet n'est pas un prix : étiquette courte, phrase remise dans le texte (voir prix-lisible.js)
+    console.log("étiquettes de prix rendues lisibles :", require("./prix-lisible.js").rendreLisibles(items));
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
     console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
@@ -526,6 +592,9 @@ for (const { kind, file } of SOURCES) {
       }
       console.log("événements : photo du lieu ajoutée :", v);
     } catch (e) { console.log("photos des lieux (événements) :", e.message); }
+    // photos des robots relues et refusées (autre lieu, tableau, autre artiste…)
+    let refusees = { salles: {}, artistes: {} };
+    try { refusees = Object.assign(refusees, JSON.parse(fs.readFileSync("photos-refusees-salles.json", "utf8"))); } catch (e) { console.log("photos-refusees-salles.json :", e.message); }
     // photo réelle du lieu trouvée sur Wikipédia (venue-photos.json, robot « Photos des salles »)
     try {
       const { venueKey } = require("./venue-photos.js");
@@ -534,7 +603,7 @@ for (const { kind, file } of SOURCES) {
       for (const ev of items) {
         if (ev.photo && !ev.photoGeneric) continue;
         if (!["Spectacles", "Musique", "Soirée", "Sport", "Famille", "Expo", "Festival"].includes(ev.category)) continue;
-        const r = vp[venueKey(ev.place, ev.city)];
+        const k = venueKey(ev.place, ev.city), r = refusees.salles[k] ? null : vp[k];
         if (r && r.u) { ev.photo = r.u; ev.photoCredit = r.c; ev.photoVenue = true; delete ev.photoGeneric; w++; }
       }
       console.log("événements : photo du lieu (Wikipédia) :", w);
@@ -547,12 +616,14 @@ for (const { kind, file } of SOURCES) {
       for (const ev of items) {
         if (ev.category !== "Musique" && ev.category !== "Soirée") continue;
         if (ev.photo && !ev.photoGeneric && !ev.photoVenue) continue; // vraie affiche : on la garde
-        const k = artistKey(ev.title); if (!k) continue;
+        const k = artistKey(ev.title); if (!k || refusees.artistes[k]) continue;
         const r = ap[k];
         if (r && r.u) { ev.photo = r.u; ev.photoCredit = r.c; ev.photoArtist = true; delete ev.photoGeneric; delete ev.photoVenue; a++; }
       }
       console.log("événements : photo de l'artiste (Wikipédia) :", a);
     } catch (e) { /* pas encore d'artist-photos.json */ }
+    // auteur et licence des photos de Wikipédia ; sans droit vérifié, la photo n'est plus montrée
+    { const b = require("./credits-wikimedia.js").completer(items); console.log("événements : auteur et licence écrits :", b.credites, "| photos sans droit vérifié retirées :", b.retirees); }
     // photo officielle DATAtourisme (robot « Photos DATAtourisme », API officielle, Licence Ouverte) : on crédite l'auteur et la source
     try {
       const dp = JSON.parse(fs.readFileSync("dt-photos.json", "utf8"));
@@ -560,7 +631,7 @@ for (const { kind, file } of SOURCES) {
       for (const ev of items) {
         if (ev.source !== "datatourisme" || (ev.photo && !ev.photoGeneric && !ev.photoVenue && !ev.photoArtist)) continue;
         const r = dp[String(ev.id).replace(/^dt-/, "")]; if (!r || !r.u) continue;
-        ev.photo = r.u; ev.photoCredit = "Photo : " + (r.s || "office de tourisme") + " · DATAtourisme" + (r.d ? ", mis à jour le " + r.d.split("-").reverse().join("/") : ""); ev.photoDt = true; delete ev.photoGeneric; delete ev.photoVenue; delete ev.photoArtist; n++;
+        ev.photo = r.u; ev.photoCredit = "Photo : " + (/[a-z]{3}/i.test(r.a || "") && !/non communiqu/i.test(r.a) ? r.a.replace(/^[©\s]+/, "") + " · " : "") + (r.s || "office de tourisme") + " · DATAtourisme" + (r.d ? ", mis à jour le " + r.d.split("-").reverse().join("/") : ""); ev.photoDt = true; delete ev.photoGeneric; delete ev.photoVenue; delete ev.photoArtist; n++;
       }
       console.log("événements : photo officielle DATAtourisme :", n);
     } catch (e) { /* pas encore de dt-photos.json */ }
@@ -622,6 +693,7 @@ for (const { kind, file } of SOURCES) {
     } catch (e) {}
   }
   const byCity = {};
+  if (kind === "events") items = rangerLoin(items);
   for (const ev of items) (byCity[safe(ev.city)] = byCity[safe(ev.city)] || []).push(ev);
   const dir = path.join(OUT, kind);
   fs.mkdirSync(dir, { recursive: true });
@@ -649,6 +721,7 @@ for (const { kind, file } of SOURCES) {
           paquet = Object.assign({ s }, COLONNES.ecrire(soon)); suites.push(city + ".json");
           // et quelques centaines de sorties, les meilleures, à montrer avant même ce paquet (premier-paquet.js)
           try { const n = PREMIER.ecrire(__dirname, city, list, REC.parisToday, leger); if (n) index.vite[city] = n; } catch (e) { console.log("premier paquet de", city, ": rien,", e.message); }
+          try { CARTES.ecrire(__dirname, city, list, REC.parisToday); } catch (e) { console.log("premières cartes de", city, ": rien de changé,", e.message); }
           fs.mkdirSync(SUITE, { recursive: true }); if (!fs.existsSync(xp) || fs.readFileSync(xp, "utf8") !== xj) fs.writeFileSync(xp, xj);
         }
         const sj = JSON.stringify(paquet);
@@ -665,7 +738,7 @@ for (const { kind, file } of SOURCES) {
 const idxPath = path.join(OUT, "index.json");
 try {
   const old = JSON.parse(fs.readFileSync(idxPath, "utf8"));
-  const same = JSON.stringify([old.events, old.places, old.bars, old.soon, old.concerts, old.vite]) === JSON.stringify([index.events, index.places, index.bars, index.soon, index.concerts, index.vite]);
+  const same = JSON.stringify([old.events, old.places, old.bars, old.soon, old.concerts, old.vite, old.loin]) === JSON.stringify([index.events, index.places, index.bars, index.soon, index.concerts, index.vite, index.loin]);
   if (same) index.generatedAt = old.generatedAt;
 } catch (e) {}
 fs.mkdirSync(OUT, { recursive: true });

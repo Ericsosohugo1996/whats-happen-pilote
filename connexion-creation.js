@@ -1,4 +1,4 @@
-// connexion-creation.js — la fenêtre de connexion adapte ses textes quand on vient de « Crée ton événement »
+// connexion-creation.js — la fenêtre de connexion adapte ses textes quand on vient de « Invite tes amis »
 // ou de « Mes événements » (soirees.js l'ouvre avec le contexte « creation »).
 // Depuis les favoris, les souvenirs ou le bouton 👤 : fenêtre strictement inchangée.
 // Rien n'est supprimé de la page : des textes sont remplacés le temps de l'affichage, puis remis à l'identique.
@@ -8,7 +8,7 @@
   if (window.__wzConnexionCreation) return;
   window.__wzConnexionCreation = true;
 
-  var TITLE = "Connecte-toi pour créer ton événement";
+  var TITLE = "Connecte-toi pour inviter tes amis";
   var SUB = "Un compte gratuit te permet d'inviter tes amis et de suivre leurs réponses.";
   var CLS = "wz-ctx-create";
 

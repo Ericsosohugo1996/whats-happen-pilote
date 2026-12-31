@@ -46,7 +46,7 @@
     var h = document.getElementById("wz-deeplink-hide"); if (h) h.remove();
   }
 
-  function unhide() { var h = document.getElementById("wz-deeplink-hide"); if (h) h.remove(); }
+  function unhide() { window.__wzVilleVue = 1; var h = document.getElementById("wz-deeplink-hide"); if (h) h.remove(); }
 
   var tries = 0;
   function start() {
@@ -62,6 +62,7 @@
     var go = function () {
       var open = (page === "accueil" || page === "decouvre") ? __arrivalShow : __newFindsShow;
       try { open(); } catch (e) {}
+      window.__wzVilleVue = 1;   // index.html peut lever le voile
     };
     var ens = (typeof window.__wzEnsureData === "function") ? window.__wzEnsureData() : Promise.resolve();
     var done = false;
@@ -174,6 +175,8 @@
     "paris-opendata": { t: "Source : Ville de Paris, « Que faire à Paris ? » (données ouvertes, licence ODbL)", u: "https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/" },
     "datatourisme": { t: "Source : DATAtourisme (licence ouverte)", u: "https://www.datatourisme.fr/" },
     "openagenda": { t: "Source : OpenAgenda (agendas publics des collectivités et organisateurs)", u: "https://openagenda.com/" },
+    "localrun": { t: "Source : Localrun.fr (licence ouverte)", u: "https://localrun.fr/calendrier-des-courses/" },
+    "clermont-ferrand": { t: "Source : Ville de Clermont-Ferrand (licence ouverte)", u: "https://opendata.clermontmetropole.eu/explore/dataset/agenda-vcf/" },
     "ticketmaster": { t: "Source : Ticketmaster", u: "https://www.ticketmaster.fr/" }
   };
   function decorate(id) {

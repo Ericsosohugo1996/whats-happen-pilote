@@ -5,7 +5,7 @@ const CURATED_BARS = [];
   let parti = false;
   function charger() {
     if (parti || CURATED_BARS.length) return; parti = true;
-    const s = document.createElement("script"); s.src = "bar-places.js";
+    const s = document.createElement("script"); s.src = "min/bar-places.js";
     s.onload = function () {
       // nouvelle liste : nouveau/vitesse.js garde allEvents() en mémoire tant que state ne change pas
       state.osmBars = (state.osmBars || []).slice();
