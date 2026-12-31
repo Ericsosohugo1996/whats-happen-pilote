@@ -222,7 +222,7 @@
     panel.className = "hidden";
     panel.innerHTML =
       "<b>Supprimer définitivement ton compte ?</b>" +
-      "Tes favoris, souvenirs (photos comprises), photos de soirées partagées, amis et demandes seront effacés. Cette action est irréversible. Tes propositions pour le site sont ensuite effacées par Whazup, sauf ce que tu choisis de laisser." +
+      "Tes favoris, souvenirs (photos comprises), photos de soirées partagées, amis et demandes seront effacés. Cette action est irréversible. Tes propositions pour le site sont ensuite effacées par Whazup, au plus tard sous un mois, sauf ce que tu choisis de laisser. Pour la lettre d’information, utilise le lien de désinscription en bas de l’email." +
       '<div id="wz-del-publies"></div>' +
       '<input type="password" id="wz-del-pass" placeholder="Ton mot de passe" autocomplete="current-password" style="display:none">' +
       '<div id="wz-del-msg" role="status"></div>' +
