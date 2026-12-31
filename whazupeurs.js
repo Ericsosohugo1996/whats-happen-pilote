@@ -270,9 +270,11 @@
 
   // ---------- « Mes contributions » : ce que la personne a envoyé, avec ce compte ou depuis ce téléphone ----------
   var ETATS = { recue: ["Reçue", "Whazup la vérifie."], attente: ["En attente", ""], validee: ["Publiée", "Vérifiée et visible par tous. Merci !"], refusee: ["Refusée", "Elle n’est pas sur le site."] }, miennes = [];
-  function mesFiches() {
+  function mesFiches(attendu) {
     if (exemples().length) return Promise.resolve(window.__wzpExemplesMiennes || []);
     var u = null; try { u = auth.currentUser; } catch (e) {}
+    // page tout juste ouverte ou rechargée par le téléphone : le compte n'est retrouvé qu'après quelques secondes, on l'attend (12 s au plus)
+    if (!u && !attendu) return Promise.race([window.__authReady, new Promise(function (r) { setTimeout(r, 12000); })]).then(function () { return mesFiches(1); });
     if (!u) return Promise.reject(new Error("pas de session"));
     return db.collection("communityEvents").where("authorId", "==", u.uid).get().then(function (s) { return s.docs.map(function (d) { return Object.assign({}, d.data(), { id: d.id }); }); });
   }
@@ -289,7 +291,7 @@
           (dem[e.id + "|retrait"] ? '<p class="m s" style="margin:8px 0 0">Ta demande de retrait est envoyée.</p>' : (k === "validee" && net(e.whazupeur.pseudo, 20) ? b("sanspseudo", "Retirer mon pseudo") : "") + b("retrait", k === "refusee" ? "Demander l’effacement" : "Demander le retrait")) + "</div>";
       }, L = [["attente", "Une question pour toi"], ["validee", "Publiées sur Whazup"], ["recue", "En cours de vérification"], ["refusee", "Pas sur le site"]].map(function (x) { return [x[1], f.filter(function (e) { return etat(e) === x[0]; })]; }).filter(function (x) { return x[1].length; });
       z.innerHTML = (f.length ? fierte(f) + L.map(function (x) { return (L.length > 1 ? "<h2>" + x[0] + "</h2>" : "") + x[1].map(carte).join(""); }).join("") : "<p>Tu n’as encore rien proposé" + (connecte() ? "" : " depuis ce téléphone") + ".</p>" + '<button type="button" class="wzp-go" data-wzp="form">Faire découvrir ma commune</button>') +
-        (connecte() || exemples().length ? "" : '<p class="m s" style="margin-top:14px">Sans compte, tes propositions restent visibles seulement sur ce téléphone, qui peut finir par les oublier. Crée un compte ici pour les garder.</p>') +
+        (connecte() || exemples().length ? "" : '<p class="m s" style="margin-top:14px">Sans compte, tes propositions restent visibles seulement sur ce téléphone, qui peut finir par les oublier. Crée un compte ici pour les garder. Tu en as déjà un ? Connecte-toi avec le bonhomme, en haut de l’accueil, pour les retrouver.</p>') +
         (exemples().length ? "" : '<p class="m s" style="margin-top:14px">Une précision à ajouter, ou une proposition introuvable ? Écris à <a href="mailto:whazup.contact@gmail.com" style="color:var(--coralk)">whazup.contact@gmail.com</a>, depuis l’email de ta proposition.</p>');
       marquer(f);
     }).catch(function (e) { console.error(e); z.innerHTML = "<p>Tes propositions ne répondent pas. Vérifie ta connexion, puis reviens dans un instant.</p>"; });
