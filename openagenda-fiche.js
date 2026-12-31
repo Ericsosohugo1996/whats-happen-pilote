@@ -1,10 +1,11 @@
 // openagenda-fiche.js — ce que la fiche OpenAgenda dit déjà et que le robot jetait (déc. 2026).
 // OpenAgenda envoie, avec chaque sortie, le texte complet de l'organisateur et le lien d'inscription. Le robot ne gardait que
 // le résumé : un prix écrit seulement dans le texte complet était perdu, et « Réserver » manquait quand le lien mène à une billetterie.
-//  - prix : seulement si la fiche n'en a pas, avec les règles prudentes de prix.js. Le texte complet lui-même n'est PAS gardé.
+//  - prix : seulement si la fiche n'en a pas, avec les règles prudentes de prix.js. Le texte complet n'est gardé (son début) que si la fiche n'a presque pas de description (textes-organisateur.js).
 //  - lien : seulement une billetterie connue (même liste que « Réserver » dans nouveau/ameliorations.js).
 // Aucune demande de plus à OpenAgenda. Pour annuler : retirer les lignes « openagenda-fiche.js » des deux robots openagenda-*.js.
 "use strict";
+const { extrait } = require("./textes-organisateur.js"), { sansTexte } = require("./textes-repris.js");
 const { prixDuTexte, sansPrix, enVente } = require("./prix.js");
 const BILLETTERIE = /(^|\.)(ticketmaster\.fr|shotgun\.live|fnacspectacles\.com|francebillet\.com|billetweb\.fr|helloasso\.com|weezevent\.com|digitick\.com|eventbrite\.(fr|com)|dice\.fm|seetickets\.com|yurplan\.com|billetreduc\.com)$/;
 const MAX_TEXTE = 2000, MAX_MONTANTS = 6, MIN_EUROS = 3, MIN_VENTE = 5 /* billetterie payante : moins de 5 €, ou « gratuit », parle d'autre chose (parking, vestiaire, enfants) */, MAX_EUROS = 150;
@@ -42,6 +43,7 @@ function completer(o, texte, inscription) {
   const b = lienBilletterie(inscription);
   if (sansPrix(o.price)) { const p = prixTexteComplet(o.title, texte), v = parseFloat((/\d+(?:,\d+)?/.exec(p) || ["0"])[0].replace(",", ".")); if (p && !(v < MIN_VENTE && (enVente(b) || enVente(o.link)))) { o.price = p; o.priceSource = "texte complet OpenAgenda"; } }
   if (b && b !== o.link) o.billetterie = b;
+  if (sansTexte(o)) { const t = extrait(texte); if (t) o.texteComplet = t; }
   return o;
 }
 module.exports = { completer, prixTexteComplet, lienBilletterie };

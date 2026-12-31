@@ -567,6 +567,10 @@ for (const { kind, file } of SOURCES) {
       items = d2.items; console.log("doublons, après lecture des heures :", JSON.stringify(d2.n)); for (const [k, p] of d2.paires) console.log("   ", k.date, "|", k.title, "<=", p.title, "|", String(k.place).slice(0, 40), "/", String(p.place).slice(0, 40)); }
     // derniers prix et gratuités écrits dans les textes, un seul montant douteux et la fiche reste « à vérifier » (voir prix-textes.js)
     console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
+    // fiche OpenAgenda presque vide : début du texte complet de l'organisateur, après la lecture des prix et des heures (voir textes-organisateur.js)
+    // rubrique lue d'abord dans le résumé seul (« Exposition »), puis de nouveau plus bas avec le texte complet
+    console.log("retrouvées dans « Autres sorties », avant les textes :", JSON.stringify(require("./autres-sorties.js").retrouver(items)));
+    console.log("textes de l'organisateur :", require("./textes-organisateur.js").appliquer(items));
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
     console.log("liens coupés retirés :", require("./vu-organisateur.js").liensCoupes(items));
