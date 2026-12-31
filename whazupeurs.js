@@ -28,12 +28,21 @@
   function est(e) { return !!(e && e.whazupeur && String(e.id || "").indexOf(PRE) === 0); }
   function connecte() { try { var u = auth.currentUser; return u && !u.isAnonymous && u.email ? u : null; } catch (e) { return null; } }
 
+  // de simples totaux par semaine, sans la commune ni la personne : retours.js les envoie (et respecte « Ne pas me compter ») ; en essai ils restent en mémoire
+  var comptes = window.__wzpComptes = {}, vues = {};
+  function mesure(g) { try { if (ESSAI) comptes[g] = (comptes[g] || 0) + 1; else if (typeof window.__wzGeste === "function") window.__wzGeste(g); else (window.__wzGestes = window.__wzGestes || []).push(g); } catch (e) {} }
+  // sur ce téléphone seulement : communes où l'invitation a été fermée, ou où la personne a déjà proposé quelque chose
+  function notes(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
+  function noter(k, nom) { try { var o = notes(k); o[plat(nom)] = Date.now(); localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  // fermée une fois : plus rien dans cette commune pendant 30 jours ; fermée dans deux communes : plus rien nulle part pendant 30 jours
+  function silence(nom, t) { var o = notes("wzp_non"), l = Object.keys(o).filter(function (k) { return t - o[k] < 30 * 864e5; }); return l.length > 1 || l.indexOf(plat(nom)) >= 0; }
+
   // textes envoyés par le public : jamais de code, même si une fiche a été fabriquée hors du formulaire
   function nettoyer(e) {
     if (!est(e) || e.__wzp) return e;
     e.__wzp = 1;
-    ["title", "place", "description", "price", "time"].forEach(function (k) { if (e[k]) e[k] = net(e[k], k === "description" ? 700 : 200); });
-    e.whazupeur = { pseudo: net(e.whazupeur.pseudo, 20) || "un habitant", commune: net(e.whazupeur.commune, 60), dep: net(e.whazupeur.dep, 3), compte: e.whazupeur.compte === true, citer: e.whazupeur.citer === true, maPhoto: e.whazupeur.maPhoto === true, adresseTrouvee: e.whazupeur.adresseTrouvee === true };
+    ["title", "place", "description", "price", "time", "recurring"].forEach(function (k) { if (e[k]) e[k] = net(e[k], k === "description" ? 700 : 200); });
+    e.whazupeur = { pseudo: net(e.whazupeur.pseudo, 20) || "un habitant", commune: net(e.whazupeur.commune, 60), dep: net(e.whazupeur.dep, 3), compte: e.whazupeur.compte === true, citer: e.whazupeur.citer === true, maPhoto: e.whazupeur.maPhoto === true, adresseTrouvee: e.whazupeur.adresseTrouvee === true, sorte: SORTES[e.whazupeur.sorte] ? e.whazupeur.sorte : e.isPlace ? "lieu" : "evenement", lien: e.whazupeur.lien === true };
     if (e.photo && !/^(https:\/\/|data:image\/)/.test(e.photo)) e.photo = null;
     return e;
   }
@@ -83,19 +92,26 @@
   }
 
   // ---------- contrôle du formulaire (sans écran, pour les tests) : renvoie [champ, message] ou null ----------
+  // cinq sortes : un événement a une date ; un lieu, une activité ou une bonne adresse n'en ont pas ; une affiche photographiée est lue par Whazup, qui écrit la fiche
+  var SORTES = { evenement: "Un événement", lieu: "Un lieu", activite: "Une activité", adresse: "Une bonne adresse", affiche: "Une affiche" };
+  function sansDate(t) { return t === "lieu" || t === "activite" || t === "adresse"; }
   function verifier(v, auj) {
-    var lieu = v.type === "lieu";
-    if (v.titre.length < 4) return ["titre", lieu ? "Écris le nom du lieu." : "Écris le nom de l’événement."];
+    var fixe = sansDate(v.type), affiche = v.type === "affiche";
+    if (!affiche && v.titre.length < 4 && !(fixe && v.titre.length > 1)) return ["titre", { lieu: "Écris le nom du lieu.", activite: "Écris le nom de l’activité.", adresse: "Écris le nom de cette adresse." }[v.type] || "Écris le nom de l’événement."];
     if (!v.commune) return ["commune", "Choisis ta commune dans la liste."];
     if (PILOTE && v.commune.nom !== PILOTE) return ["commune", "Pendant l’essai, on commence par " + PILOTE + ". Les autres communes viendront ensuite."];
-    if (v.lieu.length < 3) return ["lieu", lieu ? "Indique où il se trouve : une rue, une place ou un repère." : "Indique le lieu : une salle, une place ou une adresse."];
-    if (!lieu && !/^\d{4}-\d\d-\d\d$/.test(v.date)) return ["date", "Choisis le jour."];
-    if (!lieu && v.date < auj) return ["date", "Cette date est déjà passée."];
-    if (!lieu && v.date > (+auj.slice(0, 4) + 1) + auj.slice(4)) return ["date", "Cette date est dans plus d’un an."];
-    if (v.prix === "payant" && v.montant && !(parseFloat(v.montant.replace(",", ".")) > 0 && /^\d{1,4}([.,]\d{1,2})?$/.test(v.montant))) return ["montant", "Écris seulement le prix, par exemple 5 ou 7,50."];
-    if (!v.prix) return ["prix", "Dis-nous si c’est gratuit ou payant."];
-    if (v.photo && !v.droit) return ["droit", "Dis-nous d’où vient la photo."];
-    if (v.photo && !v.gens) return ["gens", "Confirme que les personnes visibles sont d’accord et qu’aucun enfant n’est reconnaissable."];
+    if (affiche) { if (!v.photo) return ["photo", "Prends l’affiche en photo."]; }
+    else {
+      if (v.lieu.length < 3) return ["lieu", fixe ? "Indique où c’est : une rue, une place ou un repère." : "Indique le lieu : une salle, une place ou une adresse."];
+      if (!fixe && !/^\d{4}-\d\d-\d\d$/.test(v.date)) return ["date", "Choisis le jour."];
+      if (!fixe && v.date < auj) return ["date", "Cette date est déjà passée."];
+      if (!fixe && v.date > (+auj.slice(0, 4) + 1) + auj.slice(4)) return ["date", "Cette date est dans plus d’un an."];
+      if (v.type === "adresse") { if (!v.lien) return ["lien", "Dis-nous si tu y travailles. Les deux réponses conviennent."]; }
+      else if (!v.prix) return ["prix", "Dis-nous si c’est gratuit ou payant."];
+      if (v.prix === "payant" && v.montant && !(parseFloat(v.montant.replace(",", ".")) > 0 && /^\d{1,4}([.,]\d{1,2})?$/.test(v.montant))) return ["montant", "Écris seulement le prix, par exemple 5 ou 7,50."];
+      if (v.photo && !v.droit) return ["droit", "Dis-nous d’où vient la photo."];
+      if (v.photo && !v.gens) return ["gens", "Confirme que les personnes visibles sont d’accord et qu’aucun enfant n’est reconnaissable."];
+    }
     if (v.pseudo.length < 2) return ["pseudo", "Choisis un pseudo d’au moins 2 lettres."];
     if (/@|https?:|www\.|\d{6}/.test(v.pseudo.replace(/[ .]/g, "")) || /\.(fr|com|net|org)\b/i.test(v.pseudo)) return ["pseudo", "Pas d’email, de numéro ni de site dans le pseudo : il est visible par tout le monde."];
     if (!v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.contact)) return ["contact", "Écris un email valable, pour qu’on puisse te poser une question."];
@@ -109,7 +125,7 @@
     var mots = plat(v.titre).split(" ").filter(function (m) { return m.length > 3; }), l = liste || []; if (!mots.length) return null;
     if (!liste) try { l = allEvents(); } catch (e) {}
     return l.filter(function (e) {
-      if (v.type === "lieu" ? !e.isPlace : e.isPlace || e.date !== v.date) return false;
+      if (sansDate(v.type) ? !e.isPlace : e.isPlace || e.date !== v.date) return false;
       if (!(km(pos.lat, pos.lng, e.lat, e.lng) < 5)) return false;
       var t = " " + plat(e.title) + " ", n = mots.filter(function (m) { return t.indexOf(" " + m + " ") >= 0; }).length; return n / mots.length >= 0.6;
     })[0] || null;
@@ -131,7 +147,7 @@
     ".wzp :is(input,select,textarea,button):focus-visible,.wzp label:has(input:focus-visible){outline:2px solid var(--indigo);outline-offset:2px}.wzp [aria-invalid=true]{border-color:var(--coralk)!important}" +
     ".wzp-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wzp-2>div{min-width:0}.wzp-ch{display:flex;flex-wrap:wrap;gap:8px}.wzp-ch label{position:relative;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-weight:600;font-size:14.5px;cursor:pointer}.wzp-ch input{position:absolute;opacity:0;inset:0;margin:0}.wzp-ch label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}" +
     ".wzp-k{display:flex;gap:11px;align-items:flex-start;padding:10px 0;font-size:14.5px;line-height:1.45;cursor:pointer}.wzp-k input{flex:none;width:24px;height:24px;margin:0;accent-color:#C8381F}" +
-    ".wzp form.lieu .wzp-ev{display:none}.wzp-ph{position:relative;display:grid;place-items:center;min-height:76px;border:1.5px dashed var(--line);border-radius:16px;background:var(--card);font-weight:600;overflow:hidden;cursor:pointer}.wzp-ph input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.wzp-ph img{display:block;width:100%;max-height:220px;object-fit:cover}" +
+    ".wzp-inv .wzp-non{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 -8px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14.5px var(--txt);cursor:pointer}.wzp-ph{position:relative;display:grid;place-items:center;min-height:76px;border:1.5px dashed var(--line);border-radius:16px;background:var(--card);font-weight:600;overflow:hidden;cursor:pointer}.wzp-ph input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.wzp-ph img{display:block;width:100%;max-height:220px;object-fit:cover}" +
     ".wzp-sg{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:6px;overflow:hidden}.wzp-sg button{display:block;width:100%;min-height:46px;padding:0 14px;border:0;background:none;color:var(--ink);text-align:left;font-size:15.5px}.wzp-sg button+button{border-top:1px solid var(--line)}.wzp-sg p{margin:0;padding:12px 14px;font-size:14px;color:var(--muted)}" +
     ".wzp-er{margin:16px 0 0!important;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--coral) 13%,var(--card));font-weight:600;font-size:14.5px}.wzp [hidden]{display:none!important}" +
     ".wzp-ba{height:12px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin:7px 0 16px}.wzp-ba span{display:block;height:100%;border-radius:9px;background:#C8381F}.wzp-p{padding:14px 16px;margin-bottom:12px}.wzp-p>b,.wzp-p>small{display:block}.wzp-p>b{font-size:17px;margin-top:8px}.wzp-p>small{color:var(--muted)}.wzp-ms{margin:10px 0 0!important;padding:11px 13px;border-radius:13px;background:var(--bg2);font-size:15px;overflow-wrap:anywhere;white-space:pre-line}.wzp-et{display:inline-block;border-radius:9px;padding:4px 10px;font-weight:700;font-size:13px;background:#E3E5F5;color:#2B2D66}.wzp-et.attente{background:#FFE9A8;color:#5A4200}.wzp-et.validee{background:#D3F3E0;color:#0C5A33}.wzp-et.refusee{background:#FFDDD7;color:#8E2412}.wzp-sq{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--bg2);border-radius:15px;padding:4px;margin:16px 0 8px}.wzp-sq button{min-height:44px;border:0;border-radius:11px;background:none;color:var(--muted);font-weight:600;font-size:14.5px}.wzp-sq [aria-pressed=true]{background:var(--ink);color:var(--bg)}" +
@@ -156,7 +172,7 @@
   }
   function fermer(d) {
     if (!d) return;
-    if (d.id === "wzp-form") brouillon = lire(d);   // un « retour » par erreur ne fait pas tout perdre
+    if (d.id === "wzp-form") { brouillon = lire(d); brouillon.etape = d.dataset.etape; }   // un « retour » par erreur ne fait pas tout perdre
     d.remove(); var r = retourA[d.id]; delete retourA[d.id]; if (r && r.isConnected) try { r.focus({ preventScroll: true }); } catch (e) {}
     if (!document.querySelector(".wzp")) {
       document.documentElement.style.overflow = "";
@@ -191,7 +207,7 @@
     ecran("page", "Les Whazupeurs", '<p class="k">Les Whazupeurs' + (c ? " · " + esc(c) : "") + '</p><h1>La France se découvre ensemble.</h1><p class="m" style="font-size:17px">' + (pro || "Fais découvrir ta commune ! Tu connais une belle sortie ? Raconte-la, on s’occupe du reste.") + "</p>" +
       (ok ? '<button type="button" class="wzp-go" data-wzp="form">Faire découvrir ' + (c ? esc(c) : "ma commune") + "</button>" : '<p>Les Whazupeurs commencent ' + esc(a(PILOTE)) + '. Ta commune viendra ensuite. Tu peux déjà y annoncer un événement.</p><button type="button" class="wzp-go" data-wzp="publier">Publie ton événement</button>') +
       (pro ? '<p class="m s" style="margin-top:14px">Tu as déjà un agenda en ligne ? <a href="mailto:whazup.contact@gmail.com?subject=' + encodeURIComponent("Notre agenda" + (c ? " à " + c : "")) + '" style="color:var(--coralk)">Envoie-nous son adresse</a>, on regarde comment le reprendre sans double saisie.</p>' : "") +
-      '<h2>Comment ça marche</h2><div class="wzp-c">' + e(1, "Tu proposes", "Un événement ou un lieu de ta commune.") + e(2, "Whazup vérifie", "Rien n’est publié sans vérification.") + e(3, "Les visiteurs découvrent", "Avec ton pseudo, jamais ton nom.") + "</div>" +
+      '<h2>Comment ça marche</h2><div class="wzp-c">' + e(1, "Tu proposes", "Un événement, un lieu, une activité ou une bonne adresse.") + e(2, "Whazup vérifie", "Rien n’est publié sans vérification.") + e(3, "Les visiteurs découvrent", "Avec ton pseudo, jamais ton nom.") + "</div>" +
       '<div class="wzp-c" style="margin-top:12px">' + lien("propositions", "Mes propositions", "Où en est ce que tu as envoyé") + (c && ok ? lien("objectif", "Notre objectif commun", "Ce qu’on veut faire découvrir ensemble") + lien("inviter", "Inviter quelqu’un d’ici", "Un voisin, une association, la mairie") : "") + lien("regles", "Les règles", "Photos, enfants, vérification") + "</div>" +
       (ESSAI ? '<h2>Pour Eric, en essai seulement</h2><div class="wzp-c">' + lien("moderation", "L’espace de modération", "Avec des exemples, rien n’est enregistré") + "</div>" : "") +
       '<p class="m s" style="margin-top:16px">Gratuit. Réservé aux adultes pendant l’essai. Habitants, associations et mairies bienvenus.</p>');
@@ -213,7 +229,7 @@
     return ici && ici.dep ? va(ici) : situerIci(n).then(va);
   }
   function envoyerInvitation(role) {
-    var t = message(role, ici), dire = function (x) { var p = document.querySelector("#wzp-inviter .wzp-cp"); if (p) { p.hidden = false; p.textContent = x; } };
+    mesure("s-wzinvite"); var t = message(role, ici), dire = function (x) { var p = document.querySelector("#wzp-inviter .wzp-cp"); if (p) { p.hidden = false; p.textContent = x; } };
     var copier = function () { return (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { dire("Message copié. Colle-le où tu veux."); }).catch(function () { dire(t); }); };
     if (!navigator.share) return copier();
     return navigator.share({ title: "Les Whazupeurs", text: t }).catch(function (e) { if (!e || e.name !== "AbortError") return copier(); });   // le lien reste dans le texte, comme pour une sortie : voir share-event.js
@@ -222,7 +238,7 @@
   function regles() {
     var u = function (t, l) { return "<h2>" + t + "</h2><ul>" + l.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; };
     ecran("regles", "Les règles des Whazupeurs", '<h1>Les règles</h1><p class="m">Courtes, pour que tout le monde puisse s’y fier.</p>' +
-      u("Ce que tu peux proposer", ["Un événement ouvert à tous, avec un lieu et une date.", "Un lieu public à découvrir.", PILOTE ? "Pendant l’essai, seulement " + a(PILOTE) + "." : "Dans ta commune, même toute petite.", "Ce que tu écris est exact, à ta connaissance. Tu ne connais pas l’heure ou le prix ? Dis-le. N’invente rien."]) +
+      u("Ce que tu peux proposer", ["Un événement ouvert à tous, avec un lieu et une date.", "Un lieu public à découvrir, une activité ouverte à tous, une bonne adresse. Si tu y travailles, dis-le.", PILOTE ? "Pendant l’essai, seulement " + a(PILOTE) + "." : "Dans ta commune, même toute petite.", "Ce que tu écris est exact, à ta connaissance. Tu ne connais pas l’heure ou le prix ? Dis-le. N’invente rien."]) +
       u("Ce qu’on refuse", ["Les soirées privées et les adresses de particuliers sans leur accord.", "La publicité, les arnaques, les contenus illégaux, haineux, violents ou sexuels.", "Se faire passer pour quelqu’un d’autre. Si tu représentes une mairie, une association ou un organisateur, on peut te demander de le prouver."]) +
       u("Les photos", ["Tu as pris la photo, ou son auteur t’a donné son accord écrit. Une image trouvée sur Internet ne convient pas.", "L’avoir prise ne suffit pas toujours : une œuvre, une affiche ou une personne visible peut demander un autre accord.", "Les personnes qu’on reconnaît sont d’accord. Aucun enfant reconnaissable.", "Tu gardes tes droits. Whazup peut seulement l’afficher avec ta proposition, sur whazup.fr, jusqu’à son retrait."]) +
       u("La vérification", ["Chaque proposition est vérifiée par une personne avant d’apparaître.", "S’il manque quelque chose, on te pose une question. Si on refuse, on te dit pourquoi.", "Une erreur, une annulation ? Écris-nous et on corrige."]) +
@@ -263,7 +279,7 @@
         (connecte() || exemples().length ? "" : '<p class="m s" style="margin-top:14px">Sans compte, tes propositions restent visibles seulement sur ce téléphone.</p>');
     }).catch(function (e) { console.error(e); z.innerHTML = "<p>Tes propositions ne répondent pas. Vérifie ta connexion, puis reviens dans un instant.</p>"; });
   }
-  function quand(e) { if (e.isPlace) return "Lieu à découvrir"; var d = new Date(e.date + "T12:00:00"); return isNaN(d) ? "Date inconnue" : d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + (e.time ? " à " + String(e.time).replace(":", " h ") : ", heure inconnue"); }
+  function quand(e) { var so = e.whazupeur && e.whazupeur.sorte; if (so === "affiche" && !e.date) return "À lire sur l’affiche"; if (e.isPlace) return (so === "activite" ? "Activité" : so === "adresse" ? "Bonne adresse" : "Lieu à découvrir") + (e.recurring ? ", " + net(e.recurring, 80) : ""); var d = new Date(e.date + "T12:00:00"); return isNaN(d) ? "Date inconnue" : d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + (e.time ? " à " + String(e.time).replace(":", " h ") : ", heure inconnue"); }
   // répondre ou demander un retrait
   function ecranDemande(quoi, id) {
     var e = miennes.filter(function (x) { return x.id === id; })[0]; if (!e) return;
@@ -284,7 +300,7 @@
   function lire(d) {
     var q = function (n) { var x = d.querySelector('[name="' + n + '"]'); return x ? net(x.value, x.maxLength > 0 ? x.maxLength : 200) : ""; }, r = function (n) { var x = d.querySelector('[name="' + n + '"]:checked'); return x ? x.value : ""; }, u = connecte();
     return { titre: q("titre"), genre: q("genre"), saisie: q("commune"), commune: choisie, lieu: q("lieu"), date: q("date"), heure: q("heure"), prix: r("prix"), montant: q("montant").replace(/\s*(€|euros?)\s*$/i, ""), texte: q("texte"),
-      photo: image, droit: r("droit"), gens: !!r("gens"), pseudo: q("pseudo"), contact: q("contact"), type: r("type") === "lieu" ? "lieu" : "evenement", role: q("role"), citer: !!r("citer"), regles: !!r("regles"), majeur: !!r("majeur"), email: u ? u.email : "" };
+      photo: image, droit: r("droit"), gens: !!r("gens"), pseudo: q("pseudo"), contact: q("contact"), type: SORTES[q("type")] ? q("type") : "evenement", quand: q("quand"), lien: r("lien"), role: q("role"), citer: !!r("citer"), regles: !!r("regles"), majeur: !!r("majeur"), email: u ? u.email : "" };
   }
   function formulaire(neuf) {
     if (neuf || !brouillon) {
@@ -294,33 +310,67 @@
     var b = brouillon || { type: "evenement", role: neuf && neuf.role || roleLien || "habitant", genre: "", prix: "", pseudo: neuf && neuf.pseudo || "", contact: neuf && neuf.contact || "" }, j = new Date(), max = new Date(j.getFullYear() + 1, j.getMonth(), j.getDate()), u = connecte();
     var v = function (n) { return ' name="' + n + '" id="wzp-i-' + n + '" value="' + esc(b[n] || "") + '"'; }, L = function (n, t) { return '<label class="t" for="wzp-i-' + n + '">' + t + "</label>"; };
     var R = function (n, k, t) { return '<label><input type="radio" name="' + n + '" value="' + k + '"' + (b[n] === k ? " checked" : "") + ">" + t + "</label>"; }, K = function (n, t) { return '<label class="wzp-k"><input type="checkbox" name="' + n + '" value="1"' + (b[n] ? " checked" : "") + "><span>" + t + "</span></label>"; };
-    var d = ecran("form", "Faire découvrir ma commune", '<h1>Fais découvrir ta commune</h1><p class="m">On vérifie avant de publier.</p><form novalidate class="' + (b.type === "lieu" ? "lieu" : "") + '"><fieldset><legend>Tu proposes…</legend><div class="wzp-ch">' + R("type", "evenement", "Un événement") + R("type", "lieu", "Un lieu") + "</div></fieldset>" +
-      L("titre", "Son nom") + "<input" + v("titre") + ' maxlength="90" placeholder="Ex. Fête de la soupe, vieux lavoir" autocomplete="off">' +
-      '<div class="wzp-ev">' + L("genre", "Quel genre ?") + '<select name="genre" id="wzp-i-genre"><option value="">Choisir (facultatif)</option>' + GENRES.map(function (g) { return "<option" + (g === b.genre ? " selected" : "") + ' value="' + g + '">' + (g === "Divers" ? "Autre" : g) + "</option>"; }).join("") + "</select></div>" +
-      L("commune", "Ta commune") + '<input name="commune" id="wzp-i-commune" value="' + esc(b.saisie || "") + '" maxlength="60" placeholder="Tape les premières lettres" autocomplete="off"><div class="wzp-sg" aria-live="polite" hidden></div>' +
-      L("lieu", "Où ?") + "<input" + v("lieu") + ' maxlength="110" placeholder="Une salle, une place ou une adresse" autocomplete="off">' +
-      '<div class="wzp-ev"><div class="wzp-2"><div>' + L("date", "Quel jour ?") + "<input" + v("date") + ' type="date" min="' + iso(j) + '" max="' + iso(max) + '"></div><div>' + L("heure", "À quelle heure ?") + "<input" + v("heure") + ' type="time"></div></div><p class="m s" style="margin:6px 0 0">Tu ne connais pas l’heure ? Laisse vide.</p></div>' +
-      '<fieldset><legend>Combien ça coûte ?</legend><div class="wzp-ch">' + R("prix", "gratuit", "Gratuit") + R("prix", "payant", "Payant") + R("prix", "inconnu", "Je ne sais pas") + "</div></fieldset>" +
-      '<div class="wzp-mt"' + (b.prix === "payant" ? "" : " hidden") + ">" + L("montant", "Le prix en euros <i>(si tu le connais)</i>") + "<input" + v("montant") + ' inputmode="decimal" maxlength="12" placeholder="Ex. 5"></div>' +
-      L("texte", "Raconte en deux phrases <i>(facultatif)</i>") + '<textarea name="texte" id="wzp-i-texte" rows="3" maxlength="400" placeholder="Pourquoi il faut y aller ?">' + esc(b.texte || "") + "</textarea>" +
-      '<label class="t" for="wzp-i-photo">Ta photo <i>(facultatif)</i></label><div class="wzp-ph"><span>+ Ajouter une photo</span><input type="file" id="wzp-i-photo" accept="image/*"></div>' +
-      '<div class="wzp-dp" hidden><button type="button" class="wzp-back" data-wzp="sansphoto" style="margin:8px 0 0">Retirer la photo</button><fieldset><legend>D’où vient cette photo ?</legend><div class="wzp-ch">' + R("droit", "moi", "Je l’ai prise") + R("droit", "accord", "J’ai l’accord écrit de son auteur") + "</div></fieldset>" + K("gens", "Les personnes reconnaissables sont d’accord. Aucun enfant n’est reconnaissable.") + "</div>" +
-      L("pseudo", "Ton pseudo") + "<input" + v("pseudo") + ' maxlength="20" placeholder="Il sera affiché avec ta proposition" autocomplete="nickname">' +
-      L("role", "Tu es") + '<select name="role" id="wzp-i-role">' + ROLES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === b.role ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select>" +
-      (u ? "" : L("contact", "Ton email <i>(jamais affiché)</i>") + "<input" + v("contact") + ' type="email" maxlength="100" placeholder="Pour te poser une question" autocomplete="email"><p class="m s" style="margin:8px 0 0">Sans compte, tu suis ta proposition seulement sur ce téléphone.</p>') +
-      '<div style="margin-top:10px">' + K("majeur", "J’ai 18 ans ou plus.") + K("regles", "J’accepte les règles, et ce que j’écris est exact à ma connaissance.") + K("citer", "Vous pouvez citer mon pseudo dans les remerciements <i>(facultatif)</i>") + '</div><button type="button" class="wzp-back" data-wzp="regles" style="margin:0 0 4px">Lire les règles</button>' +
-      '<p class="wzp-er" role="alert" hidden></p><button type="submit" class="wzp-go" style="margin-top:16px">Envoyer</button></form>');
+    var P = function (pour, h) { return '<div data-pour="' + pour + '">' + h + "</div>"; }, E = function (n, h) { return '<div class="wzp-e" data-e="' + n + '" hidden>' + h + "</div>"; };
+    var S = function (k, t, x) { return '<button type="button" class="wzp-l" data-wzp="sorte" data-s="' + k + '"><span hidden></span><span><b>' + t + "</b><small>" + x + '</small></span><span class="wzp-f" aria-hidden="true">→</span></button>'; };
+    var d = ecran("form", "Faire découvrir ma commune", '<p class="k"></p><h1></h1><form novalidate><input type="hidden" name="type" value="' + esc(b.type) + '">' +
+      E("quoi", '<div class="wzp-c">' + S("evenement", "Un événement", "Une fête, un marché, un concert") + S("lieu", "Un lieu", "Un parc, un vieux lavoir, une vue") + S("activite", "Une activité", "Pétanque, chorale, balade, club") + S("adresse", "Une bonne adresse", "Un café, un artisan, une boutique") + S("affiche", "J’ai juste une affiche", "Prends-la en photo, on recopie tout") + '</div><p class="m s" style="margin-top:16px">Tu préfères nous écrire ? <a href="mailto:whazup.contact@gmail.com?subject=' + encodeURIComponent("Une idée pour ma commune") + '" style="color:var(--coralk)">Envoie un email</a>, avec tes mots.</p>') +
+      E("nom", P("evenement lieu activite adresse", L("titre", "Son nom") + "<input" + v("titre") + ' maxlength="90" autocomplete="off">') +
+        L("commune", "Ta commune") + '<input name="commune" id="wzp-i-commune" value="' + esc(b.saisie || "") + '" maxlength="60" placeholder="Tape les premières lettres" autocomplete="off"><div class="wzp-sg" aria-live="polite" hidden></div>' +
+        P("evenement lieu activite adresse", L("lieu", "Où, exactement ?") + "<input" + v("lieu") + ' maxlength="110" placeholder="Une salle, une rue ou un repère" autocomplete="off">')) +
+      E("quand", P("evenement", '<div class="wzp-2"><div>' + L("date", "Quel jour ?") + "<input" + v("date") + ' type="date" min="' + iso(j) + '" max="' + iso(max) + '"></div><div>' + L("heure", "À quelle heure ?") + "<input" + v("heure") + ' type="time"></div></div><p class="m s" style="margin:6px 0 0">Tu ne connais pas l’heure ? Laisse vide.</p>') +
+        P("activite", L("quand", "Quels jours, à quelle heure ? <i>(si tu sais)</i>") + "<input" + v("quand") + ' maxlength="80" placeholder="Ex. le mardi à 14 h" autocomplete="off">') +
+        P("evenement lieu activite", '<fieldset><legend>Combien ça coûte ?</legend><div class="wzp-ch">' + R("prix", "gratuit", "Gratuit") + R("prix", "payant", "Payant") + R("prix", "inconnu", "Je ne sais pas") + "</div></fieldset>" +
+        '<div class="wzp-mt"' + (b.prix === "payant" ? "" : " hidden") + ">" + L("montant", "Le prix en euros <i>(si tu le connais)</i>") + "<input" + v("montant") + ' inputmode="decimal" maxlength="12" placeholder="Ex. 5"></div>') +
+        P("adresse", '<fieldset><legend>Tu y travailles, ou elle est à toi ?</legend><div class="wzp-ch">' + R("lien", "non", "Non") + R("lien", "oui", "Oui") + '</div></fieldset><p class="m s" style="margin:10px 0 0">Les deux conviennent. On l’indique, pour rester honnête avec les visiteurs.</p>') +
+        P("evenement", L("genre", "Quel genre ? <i>(facultatif)</i>") + '<select name="genre" id="wzp-i-genre"><option value="">Je ne sais pas</option>' + GENRES.map(function (g) { return "<option" + (g === b.genre ? " selected" : "") + ' value="' + g + '">' + (g === "Divers" ? "Autre" : g) + "</option>"; }).join("") + "</select>")) +
+      E("raconte", P("evenement lieu activite adresse", L("texte", "Pourquoi il faut y aller ? <i>(facultatif)</i>") + '<textarea name="texte" id="wzp-i-texte" rows="4" maxlength="400" placeholder="Une ou deux phrases suffisent">' + esc(b.texte || "") + '</textarea><p class="m s" style="margin:6px 0 0">Tu peux dicter avec le micro de ton clavier.</p>') +
+        '<label class="t" for="wzp-i-photo"><span class="wzp-tp"></span></label><div class="wzp-ph"><span>+ Ajouter une photo</span><input type="file" id="wzp-i-photo" accept="image/*"></div>' +
+        '<div class="wzp-dp" hidden><button type="button" class="wzp-back" data-wzp="sansphoto" style="margin:8px 0 0">Retirer la photo</button>' + P("evenement lieu activite adresse", "<fieldset><legend>D’où vient cette photo ?</legend><div class=\"wzp-ch\">" + R("droit", "moi", "Je l’ai prise") + R("droit", "accord", "J’ai l’accord écrit de son auteur") + "</div></fieldset>" + K("gens", "Les personnes reconnaissables sont d’accord. Aucun enfant n’est reconnaissable.")) + "</div>" +
+        P("affiche", '<p class="m s" style="margin-top:12px">Elle sert seulement à lire les informations. Elle n’est jamais publiée.</p>')) +
+      E("toi", L("pseudo", "Ton pseudo") + "<input" + v("pseudo") + ' maxlength="20" placeholder="Un prénom ou un surnom, visible par tous" autocomplete="nickname">' +
+        (u ? "" : L("contact", "Ton email <i>(jamais affiché)</i>") + "<input" + v("contact") + ' type="email" maxlength="100" placeholder="Pour te poser une question" autocomplete="email"><p class="m s" style="margin:8px 0 0">Sans compte, tu suis ta proposition seulement sur ce téléphone.</p>') +
+        L("role", "Tu es") + '<select name="role" id="wzp-i-role">' + ROLES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === b.role ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select>" +
+        '<div style="margin-top:10px">' + K("majeur", "J’ai 18 ans ou plus.") + K("regles", "J’accepte les règles, et ce que j’écris est exact à ma connaissance.") + K("citer", "Vous pouvez citer mon pseudo dans les remerciements <i>(facultatif)</i>") + '</div><button type="button" class="wzp-back" data-wzp="regles" style="margin:0 0 4px">Lire les règles</button>') +
+      '<p class="wzp-er" role="alert" hidden></p><button type="submit" class="wzp-go" style="margin-top:18px">Continuer</button></form>');
+    aller(d, b.etape || "quoi"); mesure("s-wzform");
     if (image) montrerPhoto(d);
     if (!b.saisie && ici && ouverte(ici.nom)) iciPret.then(function () { var i = d.querySelector("#wzp-i-commune"); if (d.isConnected && ici && ici.lat && !choisie && !i.value) choisir(d, ici); });
     d.addEventListener("input", function (e) {
       var n = e.target.name; e.target.removeAttribute("aria-invalid");
       if (n === "commune") { choisie = null; proposer(d, e.target.value); }
-      if (n === "type") d.querySelector("form").classList.toggle("lieu", e.target.value === "lieu");
       if (n === "prix") d.querySelector(".wzp-mt").hidden = e.target.value !== "payant";
     });
     d.querySelector("#wzp-i-commune").addEventListener("focus", function () { communes().catch(function () {}); }, { once: true });
     d.querySelector("#wzp-i-photo").addEventListener("change", function () { var f = this.files[0]; this.value = ""; if (f) reduire(f).then(function (x) { image = x; montrerPhoto(d); }, function () { erreur(d, ["photo", "Cette photo ne peut pas être lue. Essaie avec une autre."]); }); });
-    d.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); envoyer(d); });
+    d.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); if (d.dataset.etape === "toi") envoyer(d); else suivant(d); });
+  }
+  // une question par écran ; « Retour » (et celui du téléphone) revient à la question d'avant
+  var ETAPE = { titre: "nom", commune: "nom", lieu: "nom", date: "quand", heure: "quand", quand: "quand", prix: "quand", montant: "quand", lien: "quand", genre: "quand", texte: "raconte", photo: "raconte", droit: "raconte", gens: "raconte" };
+  function chemin(t) { return t === "affiche" ? ["quoi", "raconte", "nom", "toi"] : ["quoi", "nom", "quand", "raconte", "toi"]; }
+  function aller(d, e) {
+    var t = d.querySelector("[name=type]").value, c = chemin(t), n = Math.max(0, c.indexOf(e)); e = c[n]; d.dataset.etape = e;
+    d.querySelectorAll("[data-e]").forEach(function (x) { x.hidden = x.getAttribute("data-e") !== e; });
+    d.querySelectorAll("[data-pour]").forEach(function (x) { x.hidden = x.getAttribute("data-pour").split(" ").indexOf(t) < 0; });
+    d.querySelector(".k").textContent = n ? SORTES[t] + " · Étape " + n + " sur " + (c.length - 1) : "Les Whazupeurs" + (laCommune() ? " · " + laCommune() : "");
+    d.querySelector("h1").textContent = { quoi: "Que veux-tu faire découvrir ?", nom: t === "affiche" ? "C’est dans quelle commune ?" : "Son nom, et où ?", quand: { evenement: "C’est quand ?", lieu: "C’est gratuit ?", activite: "C’est quand ?", adresse: "Juste une question" }[t], raconte: t === "affiche" ? "Montre-nous l’affiche" : "Donne envie d’y aller", toi: "Et toi ?" }[e];
+    d.querySelector("#wzp-i-titre").placeholder = { evenement: "Ex. Fête de la soupe", lieu: "Ex. Le vieux lavoir", activite: "Ex. Pétanque du mardi", adresse: "Ex. Le café de la place" }[t] || "";
+    d.querySelector(".wzp-tp").innerHTML = t === "affiche" ? "La photo de l’affiche" : "Ta photo <i>(facultatif)</i>";
+    d.querySelector(".wzp-er").hidden = true; var g = d.querySelector("form>.wzp-go"); g.hidden = e === "quoi"; g.textContent = e === "toi" ? "Envoyer" : "Continuer";
+    d.scrollTop = 0; d.querySelector("h1").focus({ preventScroll: true }); if (window.__wzNavSync) window.__wzNavSync();
+  }
+  window.__wzpEtapes = { combien: function () { var d = document.getElementById("wzp-form"); return d && d.dataset.etape ? chemin(d.querySelector("[name=type]").value).indexOf(d.dataset.etape) : 0; }, retour: function () { return precedente(document.getElementById("wzp-form")); } };   // nav-back.js
+  function precedente(d) { var c = chemin(d.querySelector("[name=type]").value), n = c.indexOf(d.dataset.etape); if (n < 1) return false; aller(d, c[n - 1]); return true; }
+  // commune tapée en entier sans toucher la liste : acceptée s'il n'y en a qu'une de ce nom
+  function completer(d, v) { return choisie || v.saisie.length < 2 ? Promise.resolve() : communes().then(function (l) { var x = l.filter(function (c) { return c.p === plat(v.saisie); }); if (x.length === 1) { choisir(d, x[0]); v.commune = x[0]; } }).catch(function () {}); }
+  function suivant(d) {
+    var v = lire(d), c = chemin(v.type), n = c.indexOf(d.dataset.etape);
+    // sur cet écran seulement : les questions suivantes n'ont pas encore été posées
+    return (d.dataset.etape === "nom" ? completer(d, v) : Promise.resolve()).then(function () {
+      var essaiV = Object.assign({}, v), bad;
+      if (v.type === "affiche" && !essaiV.commune && d.dataset.etape === "raconte") essaiV.commune = { nom: PILOTE };
+      bad = verifier(essaiV, iso(new Date())); if (bad && c.indexOf(ETAPE[bad[0]] || "toi") <= n) return erreur(d, bad);
+      aller(d, c[n + 1]);
+    });
   }
   function proposer(d, q) {
     var z = d.querySelector(".wzp-sg"); if (plat(q).length < 2) { z.hidden = true; return; }
@@ -357,6 +407,7 @@
     z.replaceWith(n); d.querySelector(".wzp-dp").hidden = !image; if (image) d.querySelector(".wzp-er").hidden = true;
   }
   function erreur(d, e) {
+    if (d.id === "wzp-form" && ETAPE[e[0]] && ETAPE[e[0]] !== d.dataset.etape) aller(d, ETAPE[e[0]]);
     var p = d.querySelector(".wzp-er"); p.textContent = e[1]; p.hidden = false;
     var c = d.querySelector('[name="' + e[0] + '"]') || d.querySelector("#wzp-i-" + e[0]); if (!c) return p.scrollIntoView({ block: "center" });
     c.setAttribute("aria-invalid", "true"); c.focus({ preventScroll: true });
@@ -365,40 +416,42 @@
 
   function envoyer(d) {
     if (envoi) return;
-    var b = d.querySelector(".wzp-go"), v = lire(d), bad = null, u = null;
+    var b = d.querySelector("form>.wzp-go"), v = lire(d), bad = null, u = null;
     d.querySelector(".wzp-er").hidden = true;
     var fin = function (e) { envoi = false; b.disabled = false; b.textContent = "Envoyer"; if (e) erreur(d, e); };
-    // commune tapée en entier sans toucher la liste : acceptée s'il n'y en a qu'une de ce nom
-    var pret = choisie || v.saisie.length < 2 ? Promise.resolve() : communes().then(function (l) { var x = l.filter(function (c) { return c.p === plat(v.saisie); }); if (x.length === 1) { choisir(d, x[0]); v.commune = x[0]; } }).catch(function () {});
+    var pret = completer(d, v);
     envoi = true; b.disabled = true; b.textContent = "Envoi…";
     return pret.then(function () {
       if ((bad = verifier(v, iso(new Date())))) return fin(bad);
       try { u = auth.currentUser; } catch (e) {}
       if (!u) return fin(["", "Un instant, la connexion n’est pas encore prête. Réessaie dans quelques secondes."]);
-      return situer(v.lieu, v.commune).then(function (pos) {
-        var x = deja(v, pos), cle = v.titre + v.date;
-        if (x && vuDeja !== cle) { vuDeja = cle; return fin(["titre", "« " + net(x.title, 70) + " » est déjà sur Whazup" + (v.type === "lieu" ? "" : " ce jour-là") + ". Si c’est autre chose, touche encore « Envoyer »."]); }
-        var id = PRE + Date.now(), essai = false;
-        return db.collection("communityEvents").doc(id).set(fiche(id, v, pos, u))
+      return (v.type === "affiche" ? Promise.resolve({ lat: v.commune.lat, lng: v.commune.lng, trouvee: false }) : situer(v.lieu, v.commune)).then(function (pos) {
+        var x = v.type === "affiche" ? null : deja(v, pos), cle = v.titre + v.date;
+        if (x && vuDeja !== cle) { vuDeja = cle; return fin(["", "« " + net(x.title, 70) + " » est déjà sur Whazup" + (sansDate(v.type) ? "" : " ce jour-là") + ". Si c’est autre chose, touche encore « Envoyer »."]); }
+        var id = PRE + Date.now(), essai = false, f = fiche(id, v, pos, u);
+        return db.collection("communityEvents").doc(id).set(f)
           .catch(function (e) { if (e && e.code === "essai/lecture-seule") essai = true; else throw e; })
-          .then(function () { fin(); brouillon = null; image = null; choisie = null; d.remove(); delete retourA["wzp-form"]; merci(v, essai); });
+          .then(function () { mesure("s-wzenvoi"); noter("wzp_fait", v.commune.nom); if (essai) garderEssai(f); fin(); brouillon = null; image = null; choisie = null; d.remove(); delete retourA["wzp-form"]; merci(v, essai); });
       });
     }).catch(function (e) { console.error(e); fin(["", "L’envoi a échoué. Rien n’est perdu : réessaie dans un instant."]); });
   }
   function fiche(id, v, pos, u) {
-    var lieu = v.type === "lieu", f = { id: id, city: villeProche(v.commune), category: lieu ? "À voir" : v.genre || "Divers", scene: lieu ? "expo" : (typeof CATEGORY_SCENE !== "undefined" && CATEGORY_SCENE[v.genre]) || "village", title: v.titre, isPlace: lieu, date: lieu ? null : v.date, time: lieu ? "" : v.heure,
-      place: v.lieu + (plat(v.lieu).indexOf(v.commune.p) >= 0 ? "" : ", " + v.commune.nom), lat: pos.lat, lng: pos.lng, price: prixTexte(v), thumb: "alt", photo: null,
-      description: v.texte || (lieu ? "Lieu proposé" : "Sortie proposée") + " par un Whazupeur " + de(v.commune.nom) + ".", status: "pending", authorId: u.uid, authorEmail: v.email || v.contact, createdAt: Date.now(),
-      whazupeur: { pseudo: v.pseudo, commune: v.commune.nom, dep: v.commune.dep, role: v.role || "habitant", compte: !!v.email, citer: !!v.citer, maPhoto: !!v.photo && v.droit === "moi", adresseTrouvee: pos.trouvee } };
+    var fixe = sansDate(v.type), affiche = v.type === "affiche", f = { id: id, city: villeProche(v.commune), category: v.type === "adresse" ? "Bons plans" : fixe ? "À voir" : v.genre || "Divers", scene: fixe ? "expo" : (typeof CATEGORY_SCENE !== "undefined" && CATEGORY_SCENE[v.genre]) || "village", title: affiche ? "Affiche à lire" : v.titre, isPlace: fixe, date: fixe || affiche ? null : v.date, time: fixe || affiche ? "" : v.heure,
+      place: affiche ? v.commune.nom : v.lieu + (plat(v.lieu).indexOf(v.commune.p) >= 0 ? "" : ", " + v.commune.nom), lat: pos.lat, lng: pos.lng, price: v.type === "adresse" || affiche ? "Voir sur place" : prixTexte(v), thumb: "alt", photo: null,
+      description: !affiche && v.texte || ({ lieu: "Lieu proposé", activite: "Activité proposée", adresse: "Adresse proposée" }[v.type] || "Sortie proposée") + " par un Whazupeur " + de(v.commune.nom) + ".", status: "pending", authorId: u.uid, authorEmail: v.email || v.contact, createdAt: Date.now(),
+      whazupeur: { pseudo: v.pseudo, commune: v.commune.nom, dep: v.commune.dep, role: v.role || "habitant", compte: !!v.email, citer: !!v.citer, maPhoto: !affiche && !!v.photo && v.droit === "moi", adresseTrouvee: pos.trouvee, sorte: v.type, lien: v.type === "adresse" && v.lien === "oui" } };
+    if (v.type === "activite" && v.quand) f.recurring = v.quand;
     if (v.photo) f.photoAttente = v.photo.url;
     return f;
   }
+  // version d'essai : la proposition ne quitte pas le téléphone, mais on peut la suivre et la modérer jusqu'au prochain chargement de la page
+  function garderEssai(f) { f.essaiReel = true; [window.__wzpExemplesMiennes, window.__wzpExemplesModeration].forEach(function (l) { if (l) l.unshift(f); }); }
   var dernier = null;
   function merci(v, essai) {
     ici = v.commune; iciPret = Promise.resolve(ici);
     dernier = { type: v.type, role: v.role, pseudo: v.pseudo, contact: v.contact };
-    ecran("merci", "Proposition envoyée", (essai ? '<span class="wzp-ex">Version d’essai : rien n’a été envoyé</span>' : "") + '<h1>Merci ' + esc(v.pseudo) + ' !</h1><p style="font-size:17px">« ' + esc(v.titre) + " » sera sur Whazup dès que tout sera vérifié. S’il manque quelque chose, on te posera une question.</p>" +
-      '<button type="button" class="wzp-go" data-wzp="propositions">Suivre mes propositions</button><button type="button" class="wzp-back" data-wzp="autre" style="margin:12px 8px 0 0">En proposer une autre</button><button type="button" class="wzp-back" data-wzp="inviter" style="margin:12px 8px 0 0">Inviter quelqu’un d’ici</button><button type="button" class="wzp-back" data-wzp="fin" style="margin:12px 0 0">Revenir à l’accueil</button>');
+    ecran("merci", "Proposition envoyée", (essai ? '<span class="wzp-ex">Version d’essai : rien n’a été envoyé</span>' : "") + '<h1>Merci ' + esc(v.pseudo) + ' !</h1><p style="font-size:17px">' + (v.type === "affiche" ? "On lit ton affiche et on prépare la fiche. Elle" : "« " + esc(v.titre) + " »") + " sera sur Whazup dès que tout sera vérifié. S’il manque quelque chose, on te posera une question.</p>" +
+      '<button type="button" class="wzp-go" data-wzp="propositions">Suivre mes propositions</button><button type="button" class="wzp-back" data-wzp="autre" style="margin:12px 8px 0 0">En proposer une autre</button><button type="button" class="wzp-back" data-wzp="inviter" style="margin:12px 8px 0 0">Inviter quelqu’un d’ici</button><button type="button" class="wzp-back" data-wzp="fin" style="margin:12px 8px 0 0">Revenir à l’accueil</button>' + (essai ? '<button type="button" class="wzp-back" data-wzp="moderation" style="margin:12px 0 0">Pour Eric : la vérifier</button>' : ""));
   }
 
   // ---------- badge sur la fiche ----------
@@ -409,7 +462,7 @@
     habiller(); nettoyer(e);
     if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "wzp-badge"; b.setAttribute("data-wzp", "page"); }
     t.insertAdjacentElement("afterend", b); b.hidden = false;
-    b.innerHTML = PIN + "<span>Proposé par " + esc(e.whazupeur.pseudo) + ", Whazupeur " + esc(de(e.whazupeur.commune)) + "</span>";
+    b.innerHTML = PIN + "<span>Proposé par " + esc(e.whazupeur.pseudo) + ", Whazupeur " + esc(de(e.whazupeur.commune)) + (e.whazupeur.lien ? ", qui y travaille" : "") + "</span>";
   }
   if (typeof openDetail === "function") {
     var baseOuvrir = openDetail, w = function (id) { var r = baseOuvrir.apply(this, arguments); try { badge(id); } catch (e) {} return r; };
@@ -443,13 +496,21 @@
   function invitation(nom, nb) {
     nom = net(nom, 80).replace(/ \(.*$/, ""); if (!ouverte(nom)) return "";
     return '<div class="wzp-inv"><h2>' + (nb > 0 ? "Il se passe autre chose " + esc(a(nom)) + "&nbsp;?" : "Tu connais une sortie " + esc(a(nom)) + "&nbsp;?") + "</h2><p>Un marché, une fête, un lieu que tu aimes&nbsp;: fais-le découvrir. On vérifie tout avant de publier.</p>" +
-      '<button type="button" class="wzp-go" data-wzp="page" data-commune="' + esc(nom) + '">Devenir Whazupeur</button><small>Gratuit, pour les adultes.</small></div>';
+      '<button type="button" class="wzp-go" data-wzp="page" data-commune="' + esc(nom) + '">Devenir Whazupeur</button><small>Gratuit, pour les adultes.</small><button type="button" class="wzp-non" data-wzp="pasmaintenant" data-commune="' + esc(nom) + '">Pas maintenant</button></div>';
   }
   function inviter() {
     [].forEach.call(document.querySelectorAll("[data-wz-inviter]"), function (b) {
-      if (b.querySelector(".wzp-inv")) return;
-      var h = invitation(b.getAttribute("data-wz-inviter"), +b.getAttribute("data-nb") || 0); if (h) { habiller(); b.innerHTML = h; }
+      var nom = net(b.getAttribute("data-wz-inviter"), 80).replace(/ \(.*$/, ""), h = ""; if (b.querySelector(".wzp-inv") || !ouverte(nom)) return;
+      if (silence(nom, Date.now())) { b.innerHTML = ""; return; }
+      if (notes("wzp_fait")[plat(nom)]) h = '<div class="wzp-inv"><p style="margin:0">Merci de faire découvrir ' + esc(nom) + '&nbsp;! <button type="button" class="wzp-non" data-wzp="propositions" style="margin:0;color:var(--coralk)">Suivre mes propositions</button></p></div>';
+      else h = invitation(nom, +b.getAttribute("data-nb") || 0);
+      habiller(); b.innerHTML = h; voir(b, nom);
     });
+  }
+  // comptée quand elle est vraiment à l'écran, une fois par commune et par visite
+  function voir(b, nom) {
+    var c = b.querySelector(".wzp-go"); if (!c || vues[nom] || typeof IntersectionObserver === "undefined") return;
+    var o = new IntersectionObserver(function (l) { if (!l.some(function (x) { return x.isIntersecting; })) return; o.disconnect(); if (!vues[nom]) { vues[nom] = 1; mesure("s-wzvue"); } }, { threshold: 0.6 }); o.observe(c);
   }
   window.__wzpInviter = inviter;   // à appeler après avoir posé la place
   var t0 = 0; function plusTard() { clearTimeout(t0); t0 = setTimeout(function () { try { bloc(); } catch (e) {} try { inviter(); } catch (e2) {} }, 80); }
@@ -463,8 +524,10 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-wzp]"); if (!t) return;
     var x = t.getAttribute("data-wzp"), d = t.closest(".wzp"); e.preventDefault();
-    if (x === "retour") { if (d.id === "wzp-merci") toutFermer(); else fermer(d); }
-    else if (x === "page") { roleLien = ""; if (t.getAttribute("data-commune")) situerIci(t.getAttribute("data-commune")); else ici = null; page(); }
+    if (x === "retour") { if (d.id === "wzp-merci") toutFermer(); else if (d.id === "wzp-form" && precedente(d)) {} else fermer(d); }
+    else if (x === "sorte") { d.querySelector("[name=type]").value = t.getAttribute("data-s"); aller(d, chemin(t.getAttribute("data-s"))[1]); }
+    else if (x === "pasmaintenant") { noter("wzp_non", t.getAttribute("data-commune")); mesure("s-wzferme"); var pi = t.closest("[data-wz-inviter]"); if (pi) { pi.innerHTML = ""; pi.setAttribute("data-wz-ferme", "1"); } }
+    else if (x === "page") { roleLien = ""; if (t.getAttribute("data-commune")) { mesure("s-wzouvre"); situerIci(t.getAttribute("data-commune")); } else ici = null; page(); }
     else if (x === "inviter") inviterQuelquun();
     else if (x === "envoyer") envoyerInvitation(t.getAttribute("data-role"));
     else if (x === "publier") { toutFermer(); showView("publish"); }
@@ -504,7 +567,7 @@
   window.addEventListener("hashchange", adresse);
   function entree() { ici = null; roleLien = ""; page(); }
   window.__wzWhazupeurs = entree; entree.pret = true;
-  window.__wzpOutils = { PRE: PRE, esc: esc, net: net, est: est, etat: etat, objectif: objectif, verifier: verifier, chercher: chercher, invitation: invitation, trouver: trouver, slug: slug, but: but, message: message, prixTexte: prixTexte, fiche: fiche, demande: demande, deja: deja, nettoyer: nettoyer, plat: plat, de: de, quand: quand, ecran: ecran, fermer: fermer, erreur: erreur, EX: EX };   // whazupeurs-moderation.js, tests/whazupeurs.test.js
+  window.__wzpOutils = { PRE: PRE, esc: esc, net: net, est: est, etat: etat, objectif: objectif, verifier: verifier, chercher: chercher, invitation: invitation, trouver: trouver, slug: slug, but: but, message: message, chemin: chemin, SORTES: SORTES, silence: silence, prixTexte: prixTexte, fiche: fiche, demande: demande, deja: deja, nettoyer: nettoyer, plat: plat, de: de, quand: quand, ecran: ecran, fermer: fermer, erreur: erreur, EX: EX };   // whazupeurs-moderation.js, tests/whazupeurs.test.js
   window.__wzpRendu = plusTard;
   if (ESSAI) { var ex = document.createElement("script"); ex.src = "whazupeurs-exemples.js"; document.head.appendChild(ex); }
   adresse(); plusTard();

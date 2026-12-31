@@ -38,10 +38,13 @@
     };
   }
   function enMemoire() {
-    var F = window.__wzpExemplesModeration || [], P = {}, un = function (id) { return F.filter(function (e) { return e.id === id; })[0]; };
+    var F = (window.__wzpExemplesModeration || []).slice(), P = {}, un = function (id) { return F.filter(function (e) { return e.id === id; })[0]; };
     F.forEach(function (e) { P[e.id] = { historique: [] }; });
     return {
-      lire: function () { return Promise.resolve({ fiches: F.slice(), contacts: P }); },
+      lire: function () {   // et ce que l'on vient de proposer sur cette version d'essai
+        (window.__wzpExemplesModeration || []).forEach(function (e) { if (!P[e.id]) { P[e.id] = { historique: [] }; F.unshift(e); } });
+        return Promise.resolve({ fiches: F.slice(), contacts: P });
+      },
       ecrire: function (id, maj, prive, ligne, finies) {
         var e = un(id); Object.keys(maj).forEach(function (k) { if (maj[k] === EFFACE) delete e[k]; else e[k] = maj[k]; });
         Object.assign(P[id], prive); P[id].historique.push(ligne); F = F.filter(function (x) { return finies.indexOf(x.id) < 0; }); return Promise.resolve();
@@ -62,7 +65,7 @@
     return new Promise(function (ok, ko) { var i = new Image(); i.onerror = function () { ko(new Error("photo illisible")); }; i.onload = function () { var c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); c.toBlob(function (b) { if (b) ok(b); else ko(new Error("photo illisible")); }, "image/jpeg", 0.86); }; i.src = t; });
   }
   function valider(id, source, corrige, avecPhoto) {
-    var e = une(id), t = avecPhoto ? photoSure(e.photoAttente) : "", p = t ? redessiner(t).then(function (b) { return B.envoyerPhoto(id, b, t); }) : Promise.resolve(null);
+    var e = une(id), t = avecPhoto && e.whazupeur.sorte !== "affiche" ? photoSure(e.photoAttente) : "", p = t ? redessiner(t).then(function (b) { return B.envoyerPhoto(id, b, t); }) : Promise.resolve(null);
     return p.then(function (url) {
       var maj = Object.assign({}, corrige, { status: "approved", photo: url }), prive = { source: source };
       ["authorEmail", "contact"].forEach(function (k) { if (k in e) { if (e[k]) prive[k] = e[k]; maj[k] = EFFACE; } });
@@ -78,6 +81,33 @@
   // effacement définitif : les photos d'abord ; si l'une résiste, la fiche reste, pour ne pas perdre sa trace
   function effacer(ids) { return Promise.all(ids.map(function (id) { var e = fiches.filter(function (f) { return f.id === id; })[0]; return e && e.photo && !/^data:/.test(e.photo) ? B.effacerPhoto(id) : null; })).then(function () { return B.effacer(ids); }); }
   function duCompte(uid) { return fiches.filter(function (f) { return f.authorId === uid; }).map(function (f) { return f.id; }); }
+
+  // ---------- chiffres : calculés avec les fiches, rien de plus n'est enregistré ----------
+  function bilan(l, c, t) {
+    var J = 864e5, f = l.filter(O.est), gens = {}, actifs = {}, avant = {}, comptes = {}, lieux = {}, delais = [], motifs = {}, o = { recues: f.length, recentes: 0, validees: 0, refusees: 0, ouvertes: 0, retard: 0 };
+    f.forEach(function (e) {
+      var w = e.whazupeur, k = O.etat(e), h = ((c[e.id] || {}).historique || [])[0], x = lieux[w.commune + "|" + w.dep] = lieux[w.commune + "|" + w.dep] || { commune: w.commune, dep: w.dep, recues: 0, validees: 0, lieux: 0, evenements: 0, gens: {} };
+      gens[e.authorId] = 1; x.gens[e.authorId] = 1; x.recues++; if (w.compte) comptes[e.authorId] = 1;
+      if (t - e.createdAt < 30 * J) { o.recentes++; actifs[e.authorId] = 1; } else avant[e.authorId] = 1;
+      if (k === "validee") { o.validees++; x.validees++; x[e.isPlace ? "lieux" : "evenements"]++; } else if (k === "refusee") { o.refusees++; var m = e.suivi && e.suivi.motif || "Sans motif"; motifs[m] = (motifs[m] || 0) + 1; } else o.ouvertes++;
+      if (h) delais.push(h.le - e.createdAt); else if (t - e.createdAt > 2 * J) o.retard++;
+    });
+    delais.sort(function (x, y) { return x - y; }); var n = Object.keys;
+    o.contributeurs = n(gens).length; o.actifs = n(actifs).length; o.nouveaux = n(actifs).filter(function (u) { return !avant[u]; }).length; o.avecCompte = n(comptes).length;
+    o.delai = delais.length ? Math.round(delais[Math.floor((delais.length - 1) / 2)] / 36e5) : null; o.motifs = n(motifs).map(function (m) { return [m, motifs[m]]; }).sort(function (x, y) { return y[1] - x[1]; });
+    o.communes = n(lieux).map(function (k) { var x = lieux[k]; x.gens = n(x.gens).length; return x; }).sort(function (x, y) { return y.validees - x.validees || y.recues - x.recues; });
+    return o;
+  }
+  function chiffres() {
+    var o = bilan(fiches, contacts, Date.now()), g = window.__wzpComptes || {}, li = function (t, v) { return '<div class="wzp-l"><span hidden></span><span>' + t + "</span><b>" + v + "</b></div>"; }, bloc = function (t, x) { return h(t) + '<div class="wzp-c">' + x + "</div>"; }, dec = o.validees + o.refusees;
+    O.ecran("chiffres", "Les chiffres des Whazupeurs", "<h1>Les chiffres</h1>" + (essai ? O.EX() : "") +
+      bloc("Les invitations", essai ? li("Invitations vues", g["s-wzvue"] || 0) + li("« Devenir Whazupeur » touché", g["s-wzouvre"] || 0) + li("« Pas maintenant »", g["s-wzferme"] || 0) + li("Formulaires ouverts", g["s-wzform"] || 0) + li("Propositions envoyées", g["s-wzenvoi"] || 0) + li("Messages préparés pour quelqu’un", g["s-wzinvite"] || 0) : '<p style="margin:12px 0">Elles sont dans « Mes chiffres », avec les visites.</p>') +
+      (essai ? '<p class="m s" style="margin-top:8px">Tes propres gestes, depuis l’ouverture de la page.</p>' : "") +
+      bloc("Les contributeurs", li("Personnes ayant proposé quelque chose", o.contributeurs) + li("Actives ces 30 derniers jours", o.actifs) + li("Dont nouvelles", o.nouveaux) + li("Avec un compte Whazup", o.avecCompte)) +
+      bloc("Les propositions", li("Reçues", o.recues) + li("Validées", o.validees) + li("Refusées ou retirées", o.refusees) + li("À décider", o.ouvertes) + li("Sans réponse depuis plus de 48 heures", o.retard) + li("Validées sur 10 décidées", dec ? (o.validees / dec * 10).toFixed(1).replace(".", ",").replace(",0", "") : "–") + li("Première réponse, délai médian", o.delai == null ? "–" : o.delai + " h")) +
+      (o.communes.length ? bloc("Commune par commune", o.communes.slice(0, 50).map(function (x) { return '<div class="wzp-l"><span hidden></span><span><b>' + esc(net(x.commune, 60)) + " (" + esc(net(x.dep, 3)) + ")</b><small>" + x.gens + (x.gens > 1 ? " personnes" : " personne") + ", " + x.recues + (x.recues > 1 ? " reçues" : " reçue") + '</small></span><span class="s">' + x.lieux + (x.lieux > 1 ? " lieux" : " lieu") + "<br>" + x.evenements + (x.evenements > 1 ? " événements" : " événement") + "</span></div>"; }).join("")) : "") +
+      (o.motifs.length ? bloc("Pourquoi on refuse", o.motifs.map(function (m) { return li(esc(net(m[0], 80)), m[1]); }).join("")) : ""));
+  }
 
   // ---------- contrôles ----------
   function semblables(e) {
@@ -106,24 +136,24 @@
       var e = une(f.demande.pour); if (!e || e.authorId !== f.authorId || f.demande.quoi !== "retrait") return "";
       return '<div class="wzp-c wzp-p"><b>Demande de retrait</b><small>' + esc(net(e.title, 90)) + '</small><p class="wzp-ms">' + esc(net(f.demande.texte, 600)) + "</p>" + bouton("fiche", "Ouvrir la proposition", 0, e.id) + "</div>";
     }).join("");
-    z.innerHTML = speciales + '<div class="wzp-ch" style="margin:14px 0">' + LISTES.map(function (x) { return '<button type="button" class="wzp-back" data-wzm="liste" data-l="' + x[0] + '" aria-pressed="' + (x[0] === liste) + '" style="margin:0;' + (x[0] === liste ? "background:var(--ink);color:var(--bg)" : "") + '">' + x[1] + " " + par[x[0]].length + "</button>"; }).join("") + "</div>" +
+    z.innerHTML = '<button type="button" class="wzp-back" data-wzm="chiffres" style="margin:0 0 14px">Les chiffres</button>' + speciales + '<div class="wzp-ch" style="margin:14px 0">' + LISTES.map(function (x) { return '<button type="button" class="wzp-back" data-wzm="liste" data-l="' + x[0] + '" aria-pressed="' + (x[0] === liste) + '" style="margin:0;' + (x[0] === liste ? "background:var(--ink);color:var(--bg)" : "") + '">' + x[1] + " " + par[x[0]].length + "</button>"; }).join("") + "</div>" +
       (l.length ? '<div class="wzp-c">' + l.map(function (e) { return '<button type="button" class="wzp-l" data-wzm="fiche" data-id="' + esc(e.id) + '"><span hidden></span><span><b>' + esc(net(e.title, 90)) + "</b><small>" + esc(O.quand(e)) + " · " + esc(net(e.whazupeur.commune, 60)) + (reponses(e.id).length ? "<br><b>Nouvelle réponse</b>" : "") + '</small></span><span class="wzp-f">Ouvrir →</span></button>'; }).join("") + "</div>" : "<p>Rien ici pour le moment.</p>");
   }
   function fiche(id) {
     var e = une(id); if (!e) return;
-    var k = O.etat(e), w = e.whazupeur, c = contacts[id] || {}, mail = e.authorEmail || e.contact || c.authorEmail || c.contact || "", ph = photoSure(e.photoAttente) || (/^https:\/\//.test(e.photo || "") || essai ? e.photo : ""), rep = reponses(id);
+    var k = O.etat(e), w = e.whazupeur, affiche = w.sorte === "affiche" && k !== "validee", c = contacts[id] || {}, mail = e.authorEmail || e.contact || c.authorEmail || c.contact || "", ph = photoSure(e.photoAttente) || (/^https:\/\//.test(e.photo || "") || essai ? e.photo : ""), rep = reponses(id);
     var x = function (a, b) { return "<b>" + a + "</b><span>" + b + "</span>"; }, L = function (ok, t) { return '<div class="wzp-l"><span class="wzp-n" aria-hidden="true">' + (ok ? "✓" : "!") + "</span><span>" + t + "</span></div>"; }, I = function (n, t, v, type) { return '<label class="t" for="wzp-i-m' + n + '">' + t + '</label><input id="wzp-i-m' + n + '" name="m-' + n + '" type="' + (type || "text") + '" maxlength="200" value="' + esc(v || "") + '">'; };
     var roles = { association: "une association", mairie: "une mairie ou un office", organisateur: "l’organisateur" }, aDecider = k === "recue" || k === "attente";
     var d = O.ecran("fiche", "Une proposition", '<div><span class="wzp-et ' + k + '">' + LISTES.filter(function (y) { return y[0] === k; })[0][1].replace("À vérifier", "Reçue").replace(/ées$/, "ée") + '</span></div><h1 style="margin-top:10px">' + esc(net(e.title, 90)) + "</h1>" + (essai ? O.EX() : "") + (ph ? '<img alt="Photo envoyée" src="' + esc(ph) + '" style="display:block;width:100%;border-radius:16px;margin:0 0 14px">' : "") +
       rep.map(function (f) { return '<p class="wzp-ms"><b>' + (f.demande.quoi === "retrait" ? "Demande de retrait : " : "Sa réponse : ") + "</b>" + esc(net(f.demande.texte, 600)) + "</p>"; }).join("") +
-      '<div class="wzm-d">' + x(e.isPlace ? "Type" : "Quand", esc(O.quand(e))) + x("Où", esc(net(e.place, 200)) + " (" + esc(net(w.dep, 3)) + ")") + x("Prix", esc(e.price === "Voir sur place" ? "non connu" : net(e.price, 40))) + x("Description", esc(net(e.description, 700))) + x("Pseudo", esc(net(w.pseudo, 20)) + (w.citer ? "" : " (ne veut pas être cité)")) + x("Email", mail ? esc(net(mail, 120)) : essai ? "visible par toi seul" : "aucun") + x("Reçue", esc(jour(e.createdAt))) + (c.source ? x("Source", esc(net(c.source, 300))) : "") + "</div>" +
-      (aDecider ? h("Contrôles") + '<div class="wzp-c">' + L(w.adresseTrouvee, w.adresseTrouvee ? "Adresse trouvée dans la commune" : "Adresse non trouvée : placée au centre de la commune") + '<div class="wzm-s">' + L(0, "Recherche de doublons…") + "</div>" + (e.isPlace || e.time ? "" : L(0, "Heure non connue")) + (/^(Voir sur place|Payant)$/.test(e.price) ? L(0, "Prix non connu") : "") + (roles[w.role] ? L(0, "Dit représenter " + roles[w.role] + " : demande une preuve") : "") + (ph ? L(0, (w.maPhoto ? "Photo prise par la personne, dit-elle." : "Photo avec l’accord écrit de l’auteur, dit la personne.") + " Regarde : enfant, visage reconnaissable, image de presse ?") : "") + "</div>" : "") +
-      (aDecider || k === "refusee" ? '<details class="wzp-c" style="margin-top:14px;padding:4px 16px 14px"><summary style="cursor:pointer;padding:12px 0;font-weight:600">Corriger avant de publier</summary>' + I("title", "Titre", e.title) + (e.isPlace ? "" : I("date", "Date", e.date, "date") + I("time", "Heure", e.time, "time")) + I("place", "Lieu", e.place) + I("price", "Prix", e.price) + '<label class="t" for="wzp-i-mdescription">Description</label><textarea id="wzp-i-mdescription" name="m-description" rows="4" maxlength="700">' + esc(e.description || "") + "</textarea></details>" +
-        (ph ? '<label class="wzp-k"><input type="checkbox" name="m-photo"><span>J’ai regardé la photo : je la publie aussi. Sinon, elle est effacée.</span></label>' : "") +
+      '<div class="wzm-d">' + x("Type", O.SORTES[w.sorte] || (e.isPlace ? "Un lieu" : "Un événement")) + (w.sorte === "lieu" || w.sorte === "adresse" || e.isPlace && !w.sorte ? "" : x("Quand", esc(e.isPlace ? net(e.recurring, 80) || "non précisé" : O.quand(e)))) + x("Où", esc(net(e.place, 200)) + " (" + esc(net(w.dep, 3)) + ")") + x("Prix", esc(e.price === "Voir sur place" ? "non connu" : net(e.price, 40))) + x("Description", esc(net(e.description, 700))) + x("Pseudo", esc(net(w.pseudo, 20)) + (w.citer ? "" : " (ne veut pas être cité)")) + x("Email", mail ? esc(net(mail, 120)) : essai ? "visible par toi seul" : "aucun") + x("Reçue", esc(jour(e.createdAt))) + (c.source ? x("Source", esc(net(c.source, 300))) : "") + "</div>" +
+      (aDecider ? h("Contrôles") + '<div class="wzp-c">' + L(w.adresseTrouvee, w.adresseTrouvee ? "Adresse trouvée dans la commune" : "Adresse non trouvée : placée au centre de la commune") + '<div class="wzm-s">' + L(0, "Recherche de doublons…") + "</div>" + (e.isPlace || e.time ? "" : L(0, "Heure non connue")) + (/^(Voir sur place|Payant)$/.test(e.price) ? L(0, "Prix non connu") : "") + (roles[w.role] ? L(0, "Dit représenter " + roles[w.role] + " : demande une preuve") : "") + (w.lien ? L(0, "Y travaille ou en est propriétaire : c’est indiqué sur la fiche. Refuse si c’est seulement une publicité") : "") + (affiche ? L(0, "Affiche à lire : écris toi-même le nom, le lieu, la date et le prix ci-dessous") : ph ? L(0, (w.maPhoto ? "Photo prise par la personne, dit-elle." : "Photo avec l’accord écrit de l’auteur, dit la personne.") + " Regarde : enfant, visage reconnaissable, image de presse ?") : "") + "</div>" : "") +
+      (aDecider || k === "refusee" ? '<details class="wzp-c"' + (affiche ? " open" : "") + ' style="margin-top:14px;padding:4px 16px 14px"><summary style="cursor:pointer;padding:12px 0;font-weight:600">Corriger avant de publier</summary>' + I("title", "Titre", e.title) + (e.isPlace ? "" : I("date", "Date", e.date, "date") + I("time", "Heure", e.time, "time")) + (w.sorte === "activite" ? I("recurring", "Jours et heures", e.recurring) : "") + I("place", "Lieu", e.place) + I("price", "Prix", e.price) + '<label class="t" for="wzp-i-mdescription">Description</label><textarea id="wzp-i-mdescription" name="m-description" rows="4" maxlength="700">' + esc(e.description || "") + "</textarea></details>" +
+        (ph && !affiche ? '<label class="wzp-k"><input type="checkbox" name="m-photo"><span>J’ai regardé la photo : je la publie aussi. Sinon, elle est effacée.</span></label>' : "") +
         '<label class="t" for="wzp-i-msource">Ta source</label><input id="wzp-i-msource" name="m-source" maxlength="300" placeholder="Un lien, une affiche, la mairie…" value="' + esc(c.source || "") + '"><p class="wzp-er" role="alert" hidden></p>' + '<button type="button" class="wzp-go" data-wzm="valider" data-id="' + esc(id) + '" style="margin-top:14px">Valider et publier</button>' : '<p class="wzp-er" role="alert" hidden></p>') +
       (aDecider ? bouton("attente", "Mettre en attente", 0, id) + bouton("refus", "Refuser", 0, id) : k === "validee" ? bouton("retirer", "Retirer du site", 0, id) : bouton("effacer", "Effacer définitivement", 0, id)) +
       h("Historique") + '<div class="wzp-c s" style="padding:12px 16px">' + [{ le: e.createdAt, etat: "recue" }].concat(c.historique || []).map(function (y) { return "<div>" + esc(jour(y.le)) + " : " + ({ recue: "reçue", attente: "en attente", validee: "validée", refusee: "refusée", retiree: "retirée du site" }[y.etat] || "") + (y.motif ? ", " + esc(net(y.motif, 80)) : "") + (y.source ? " (source : " + esc(net(y.source, 300)) + ")" : "") + "</div>"; }).join("") + '</div><p class="m s" style="margin-top:10px">L’email, la source et l’historique sont visibles par toi seul.</p>');
-    if (aDecider) semblables(e).then(function (s) { return L(!s, s ? "Peut-être déjà sur Whazup : « " + esc(net(s.title, 80)) + " »" : "Rien de semblable sur Whazup"); }, function () { return L(0, "Doublons non vérifiés : cherche toi-même sur Whazup"); }).then(function (t) { var z = d.querySelector(".wzm-s"); if (z) z.innerHTML = t; });
+    if (affiche) d.querySelector(".wzm-s").innerHTML = L(0, "Doublons : à chercher toi-même, une fois l’affiche lue"); else if (aDecider) semblables(e).then(function (s) { return L(!s, s ? "Peut-être déjà sur Whazup : « " + esc(net(s.title, 80)) + " »" : "Rien de semblable sur Whazup"); }, function () { return L(0, "Doublons non vérifiés : cherche toi-même sur Whazup"); }).then(function (t) { var z = d.querySelector(".wzm-s"); if (z) z.innerHTML = t; });
   }
   function decision(quoi, id) {
     var e = une(id), M = quoi === "attente" ? ATTENTE : quoi === "refus" ? REFUS : RETRAIT, c = contacts[id] || {}, mail = e.authorEmail || e.contact || c.authorEmail || c.contact || "", titre = { attente: "Que manque-t-il ?", refus: "Pourquoi refuser ?", retirer: "Pourquoi retirer ?" }[quoi];
@@ -133,10 +163,15 @@
     d.addEventListener("change", function (x) { if (x.target.name === "motif" && (!t.value || t.value === auto)) t.value = auto = M[+x.target.value][1]; });
     var m = d.querySelector("[data-mail]"); if (m) m.addEventListener("click", function () { m.href = "mailto:" + encodeURIComponent(mail).replace("%40", "@") + "?subject=" + encodeURIComponent("Ta proposition sur Whazup : " + net(e.title, 90)) + "&body=" + encodeURIComponent("Bonjour " + net(e.whazupeur.pseudo, 20) + ",\n\n" + t.value + "\n\nMerci,\nWhazup"); });
   }
+  // essai : une proposition validée apparaît sur le site de ce téléphone, et disparaît si on la retire
+  function surLeSite() {
+    var l = window.__wzpExemples || []; fiches.filter(function (e) { return e.essaiReel; }).forEach(function (e) { var i = l.indexOf(e); if (e.status === "approved" && i < 0) l.push(e); else if (e.status !== "approved" && i >= 0) l.splice(i, 1); });
+    try { renderDiscover(); } catch (e) {}
+  }
   function deux(b, texte) { if (b.dataset.sur) return true; var avant = b.textContent; b.dataset.sur = "1"; b.textContent = texte; setTimeout(function () { if (b.isConnected && !b.disabled) { delete b.dataset.sur; b.textContent = avant; } }, 5000); return false; }
   function fini(b, travail) {   // après une décision : on revient à la liste, à jour
     var d = b.closest(".wzp"), t = b.textContent; b.disabled = true; b.textContent = "Un instant…";
-    var rafraichir = function () { return recharger().then(function () { if (!essai) try { state.communityEvents = toutes.filter(function (e) { return e.status === "approved"; }); renderDiscover(); } catch (e) { console.error(e); } }); };
+    var rafraichir = function () { return recharger().then(function () { if (essai) { surLeSite(); return; } try { state.communityEvents = toutes.filter(function (e) { return e.status === "approved"; }); renderDiscover(); } catch (e) { console.error(e); } }); };
     return travail().then(rafraichir).then(function () { ["decision", "fiche"].forEach(function (n) { O.fermer(document.getElementById("wzp-" + n)); }); montrer(document.getElementById("wzp-moderation")); }, function (e) {
       console.error("Modération :", e); b.disabled = false; b.textContent = t; delete b.dataset.sur;
       var m = e && e.code && e.code.indexOf("storage/") === 0 ? "La photo n’a pas pu être rangée ou effacée. Vérifie l’état de la proposition avant de recommencer." : "Échec : rien n’a changé. Réessaie dans un instant.";
@@ -148,6 +183,7 @@
     var b = ev.target.closest && ev.target.closest("[data-wzm]"); if (!b) return;
     var k = b.getAttribute("data-wzm"), id = b.getAttribute("data-id"), d = b.closest(".wzp"), q = function (n) { var x = d.querySelector('[name="' + n + '"]'); return x ? net(x.value, x.maxLength > 0 ? x.maxLength : 200) : ""; };
     if (k === "liste") { liste = b.getAttribute("data-l"); montrer(d); var a = d.querySelector('[aria-pressed="true"]'); if (a) a.focus(); }
+    else if (k === "chiffres") chiffres();
     else if (k === "fiche") fiche(id);
     else if (k === "attente" || k === "refus" || k === "retirer") decision(k, id);
     else if (k === "decider") {
@@ -155,7 +191,8 @@
       var motif = (x === "attente" ? ATTENTE : x === "refus" ? REFUS : RETRAIT)[+r.value][0]; fini(b, function () { return x === "attente" ? attendre(id, motif, m) : refuser(id, motif, m); });
     } else if (k === "valider") {
       var e = une(id), c = {}, bon = true; if (q("m-source").length < 3) return O.erreur(d, ["m-source", "Indique ce qui confirme cette proposition : un lien, une affiche, la mairie…"]);
-      ["title", "place", "price", "description"].concat(e.isPlace ? [] : ["date", "time"]).forEach(function (n) { var v = q("m-" + n); if (v !== net(e[n], 700)) c[n] = v; if (/title|place|date/.test(n) && !v) bon = false; });
+      ["title", "place", "price", "description"].concat(e.isPlace ? (e.whazupeur.sorte === "activite" ? ["recurring"] : []) : ["date", "time"]).forEach(function (n) { var v = q("m-" + n); if (v !== net(e[n], 700)) c[n] = v; if (/title|place|date/.test(n) && !v) bon = false; });
+      if ((c.title || e.title) === "Affiche à lire") return O.erreur(d, ["m-title", "Écris le vrai nom de l’événement, lu sur l’affiche."]);
       if (!bon) return O.erreur(d, ["m-title", "Le titre, la date et le lieu ne peuvent pas être vides."]);
       if (c.title) c.title = c.title.slice(0, 90); var p = d.querySelector("[name=m-photo]"); fini(b, function () { return valider(id, q("m-source"), c, !!(p && p.checked)); });
     } else if (k === "effacer") { if (deux(b, "Sûr ? C’est définitif")) fini(b, function () { return effacer([id]); }); }
@@ -163,5 +200,5 @@
   });
   var s = document.createElement("style"); s.textContent = ".wzm-d{display:grid;grid-template-columns:96px minmax(0,1fr);gap:7px 10px;font-size:15px;margin-top:12px}.wzm-d b{font-weight:500;color:var(--muted)}.wzm-d span{overflow-wrap:anywhere}.wzm-s{border-top:1px solid var(--line)}.wzm-s+.wzp-l{border-top:1px solid var(--line)}"; document.head.appendChild(s);
   window.__wzpModeration = ouvrir;
-  window.__wzpModerationOutils = { recharger: recharger, valider: valider, attendre: attendre, refuser: refuser, effacer: effacer, duCompte: duCompte, reponses: reponses, photoSure: photoSure };   // tests/whazupeurs.test.js
+  window.__wzpModerationOutils = { recharger: recharger, valider: valider, attendre: attendre, refuser: refuser, effacer: effacer, duCompte: duCompte, reponses: reponses, photoSure: photoSure, bilan: bilan };   // tests/whazupeurs.test.js
 })();

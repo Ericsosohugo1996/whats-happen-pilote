@@ -57,6 +57,7 @@
       if (shown(el)) now.push(genericKey(el, i));
     });
     for (var g = 1, ng = window.__wzIdee ? window.__wzIdee.combien() : 0; g <= ng; g++) now.push("idee:" + g);   // étapes de « Une idée ? » (idea.js)
+    for (var w = 1, nw = window.__wzpEtapes ? window.__wzpEtapes.combien() : 0; w <= nw; w++) now.push("wzp:" + w);   // questions du formulaire des Whazupeurs (whazupeurs.js)
     return now.filter(function (k) { return !bad[k]; });
   }
 
@@ -102,6 +103,7 @@
   function closeLayer(key) {
     try {
       if (key.indexOf("fiche:") === 0) return !!(window.__nvFiche && window.__nvFiche.retour());
+      if (key.indexOf("wzp:") === 0) return !!(window.__wzpEtapes && window.__wzpEtapes.retour());
       if (key.indexOf("idee:") === 0) return !!(window.__wzIdee && window.__wzIdee.retour());
       if (key === "view:detail" && window.__nvFiche) window.__nvFiche.retour();   // la liste retrouve sa place
       if (key.indexOf("view:") === 0) { if (typeof showView === "function") { showView("discover"); return true; } return false; }
