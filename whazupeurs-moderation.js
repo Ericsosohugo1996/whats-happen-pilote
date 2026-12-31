@@ -34,6 +34,7 @@
         finies.forEach(function (x) { l.delete(C().doc(x)); }); return l.commit();
       },
       effacer: function (ids) { var l = db.batch(); ids.forEach(function (id) { l.delete(C().doc(id)); l.delete(P().doc(id)); }); return l.commit(); },
+      detacher: function (id, maj, prive) { var l = db.batch(); l.update(C().doc(id), brut(maj)); l.set(P().doc(id), prive); return l.commit(); },
       envoyerPhoto: function (id, b) { var r = photo(id); return r.put(b, { contentType: "image/jpeg" }).then(function () { return r.getDownloadURL(); }); },
       effacerPhoto: function (id) { return photo(id).delete().catch(function (e) { if (e && e.code === "storage/object-not-found") return; throw e; }); }
     };
@@ -51,6 +52,7 @@
         Object.assign(P[id], prive); P[id].historique.push(ligne); F = F.filter(function (x) { return finies.indexOf(x.id) < 0; }); return Promise.resolve();
       },
       effacer: function (ids) { F = F.filter(function (x) { return ids.indexOf(x.id) < 0; }); return Promise.resolve(); },
+      detacher: function (id, maj, prive) { var e = un(id); Object.keys(maj).forEach(function (k) { if (maj[k] === EFFACE) delete e[k]; else e[k] = maj[k]; }); P[id] = prive; return Promise.resolve(); },
       envoyerPhoto: function (id, b, texte) { return Promise.resolve(texte); }, effacerPhoto: function () { return Promise.resolve(); }
     };
   }
@@ -81,8 +83,29 @@
     return Promise.resolve(e.photo ? B.effacerPhoto(id) : null).then(function () { return B.ecrire(id, maj, {}, ligne(e.status === "approved" ? "retiree" : "refusee", motif, message), reponses(id).map(function (f) { return f.id; })); });
   }
   // effacement définitif : les photos d'abord ; si l'une résiste, la fiche reste, pour ne pas perdre sa trace
-  function effacer(ids) { return Promise.all(ids.map(function (id) { var e = fiches.filter(function (f) { return f.id === id; })[0]; return e && e.photo && !/^data:/.test(e.photo) ? B.effacerPhoto(id) : null; })).then(function () { return B.effacer(ids); }); }
-  function duCompte(uid) { return fiches.filter(function (f) { return f.authorId === uid; }).map(function (f) { return f.id; }); }
+  function effacer(ids) { return Promise.all(ids.map(function (id) { var e = toutes.filter(function (f) { return f.id === id; })[0]; return e && e.photo && !/^data:/.test(e.photo) ? B.effacerPhoto(id) : null; })).then(function () { return B.effacer(ids); }); }
+  function duCompte(uid) { return toutes.filter(function (f) { return f.authorId === uid; }).map(function (f) { return f.id; }); }
+  // ---------- compte supprimé : la personne a choisi de laisser ses fiches publiées, ou de tout retirer ----------
+  // On ne garde que ce qui est publié et encore utile : ni proposition jamais publiée, ni sortie passée.
+  function gardee(e) {
+    var j = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    return e.status === "approved" && !e.demande && (e.isPlace || e.id.indexOf("community-lieu-") === 0 || e.repeatDay >= 0 || /🔁 Chaque /.test(e.description || "") || !e.date || e.date >= j);
+  }
+  function partage(f) { var l = toutes.filter(function (t) { return t.authorId === f.authorId; }), k = f.demande.texte === "garder" ? l.filter(gardee) : []; return { garder: k, effacer: l.filter(function (t) { return k.indexOf(t) < 0; }) }; }
+  // la fiche reste sans rien de la personne ; la partie privée ne garde que la source et les dates des décisions
+  function detacher(e) {
+    var maj = { authorId: "compte-supprime", photo: null }, c = contacts[e.id] || {};
+    ["authorEmail", "contact", "photoAttente", "suivi"].forEach(function (k) { if (k in e) maj[k] = EFFACE; });
+    if (e.whazupeur) maj.whazupeur = { pseudo: "", commune: e.whazupeur.commune || "", dep: e.whazupeur.dep || "", role: "", compte: false, citer: false, maPhoto: false, lien: false, adresseTrouvee: e.whazupeur.adresseTrouvee === true, sorte: e.whazupeur.sorte || "" };
+    return Promise.resolve(e.photo && !/^data:/.test(e.photo) ? B.effacerPhoto(e.id) : null).then(function () {
+      return B.detacher(e.id, maj, { source: c.source || "", historique: (c.historique || []).map(function (l) { return { le: l.le, etat: l.etat }; }).concat({ le: Date.now(), etat: "detachee" }) });
+    });
+  }
+  // les fiches gardées d'abord, la demande en dernier : après une panne, on peut recommencer
+  function finirCompte(id) {
+    var f = toutes.filter(function (t) { return t.id === id; })[0], p = partage(f), reste = p.effacer.filter(function (t) { return t.id !== id; }).map(function (t) { return t.id; });
+    return Promise.all(p.garder.map(detacher)).then(function () { return effacer(reste); }).then(function () { return B.effacer([id]); });
+  }
 
   // ---------- chiffres : calculés avec les fiches, rien de plus n'est enregistré ----------
   function bilan(l, c, t) {
@@ -127,23 +150,18 @@
     var d = O.ecran("moderation", "Modération des Whazupeurs", '<h1>Les Whazupeurs</h1>' + (essai ? '<p class="m">Essaie les boutons : ce sont des exemples, rien n’est enregistré.</p>' : "") + '<div class="wzm" aria-live="polite"><p class="m">Un instant…</p></div>');
     return recharger().then(function () { montrer(d); }, function (e) { console.error(e); d.querySelector(".wzm").innerHTML = "<p>La base refuse la lecture ou ne répond pas. La modération est réservée au compte de l’administrateur.</p>"; });
   }
-  function recharger() { return B.lire().then(function (r) { fiches = r.fiches.filter(function (f) { return f.id.indexOf(O.PRE) === 0 || essai; }); toutes = r.fiches; contacts = r.contacts; }).then(terminer); }
+  function recharger() { return B.lire().then(function (r) { fiches = r.fiches.filter(function (f) { return f.id.indexOf(O.PRE) === 0 || essai; }); toutes = r.fiches; contacts = r.contacts; }); }
   var toutes = [];
-  // Compte supprimé dont les fiches sont déjà parties : il ne reste que des photos rangées chez l'administrateur. Elles sont effacées sans geste.
-  // Une photo dont la fiche existe encore n'est jamais touchée : la demande est écrite par la personne, pas par nous.
-  function terminer() {
-    var l = fiches.filter(function (f) { return f.demande && f.demande.quoi === "compte" && f.status === "pending" && !toutes.some(function (t) { return t.id !== f.id && t.authorId === f.authorId; }); });
-    return Promise.all(l.map(function (f) {
-      var ids = String(f.demande.texte || "").split(" ").filter(function (i) { return /^community-[\w-]{1,80}$/.test(i) && !toutes.some(function (t) { return t.id === i; }); }).slice(0, 100);
-      return Promise.all(ids.map(function (i) { return B.effacerPhoto(i); })).then(function () { return B.effacer([f.id]); }).then(function () { var g = function (x) { return x.id !== f.id; }; fiches = fiches.filter(g); toutes = toutes.filter(g); }).catch(function (x) { console.error(x); });
-    }));
-  }
   function montrer(d) {
     var z = d && d.querySelector(".wzm"); if (!z) return;
     var par = {}; LISTES.forEach(function (x) { par[x[0]] = []; }); fiches.filter(O.est).forEach(function (e) { par[O.etat(e)].push(e); });
     var dem = fiches.filter(function (f) { return f.demande && f.status === "pending"; }), l = par[liste].sort(function (x, y) { return liste === "recue" ? x.createdAt - y.createdAt : y.createdAt - x.createdAt; });
     var speciales = dem.map(function (f) {
-      if (f.demande.quoi === "compte") { var n = toutes.filter(function (t) { return t.authorId === f.authorId && t.id !== f.id; }).length; return '<div class="wzp-c wzp-p"><b>Compte supprimé</b><p class="s" style="margin:6px 0 0">Cette personne a supprimé son compte. ' + (n ? n + (n > 1 ? " fiches restent" : " fiche reste") + " à effacer." : "Il ne reste rien à effacer.") + "</p>" + bouton("compte", n ? "Tout effacer" : "Terminé", 0, f.id) + "</div>"; }
+      if (f.demande.quoi === "compte") {
+        var p = partage(f), x = p.effacer.filter(function (t) { return t.id !== f.id; }), noms = function (t, l) { return l.length ? '<p class="s" style="margin:6px 0 0"><b>' + t + "</b> " + l.map(function (y) { return esc(net(y.title, 60) || "Sans titre"); }).join(", ") + "</p>" : ""; };
+        return '<div class="wzp-c wzp-p"><b>Compte supprimé</b><p class="s" style="margin:6px 0 0">' + (f.demande.texte === "garder" ? "Cette personne accepte que ses fiches publiées restent, sans son pseudo, son email ni sa photo." : f.demande.texte === "effacer" ? "Cette personne veut tout retirer du site." : "Cette personne a supprimé son compte.") + "</p>" +
+          noms("Restent sans son nom :", p.garder) + noms("Seront effacées :", x) + (p.garder.length || x.length ? "" : '<p class="s" style="margin:6px 0 0">Il ne reste rien à effacer.</p>') + (p.garder.length ? '<p class="s" style="margin:6px 0 0">Ouvre-les d’abord : leur texte ne doit pas parler d’elle.</p>' : "") + bouton("compte", p.garder.length || x.length ? "Terminer la suppression" : "Terminé", 0, f.id) + "</div>";
+      }
       var e = une(f.demande.pour); if (!e || e.authorId !== f.authorId || f.demande.quoi !== "retrait") return "";
       return '<div class="wzp-c wzp-p"><b>Demande de retrait</b><small>' + esc(net(e.title, 90)) + '</small><p class="wzp-ms">' + esc(net(f.demande.texte, 600)) + "</p>" + bouton("fiche", "Ouvrir la proposition", 0, e.id) + "</div>";
     }).join("");
@@ -208,9 +226,9 @@
       if (!bon) return O.erreur(d, ["m-title", "Le titre, la date et le lieu ne peuvent pas être vides."]);
       if (c.title) c.title = c.title.slice(0, 90); var p = d.querySelector("[name=m-photo]"); fini(b, function () { return valider(id, q("m-source"), c, !!(p && p.checked)); });
     } else if (k === "effacer") { if (deux(b, "Sûr ? C’est définitif")) fini(b, function () { return effacer([id]); }); }
-    else if (k === "compte") { if (deux(b, "Sûr ? C’est définitif")) { var f = fiches.filter(function (y) { return y.id === id; })[0]; fini(b, function () { var avant = fiches; fiches = toutes; return effacer(duCompte(f.authorId)).then(function () {}, function (y) { fiches = avant; throw y; }); }); } }
+    else if (k === "compte") { if (deux(b, "Sûr ? C’est définitif")) fini(b, function () { return finirCompte(id); }); }
   });
   var s = document.createElement("style"); s.textContent = ".wzm-d{display:grid;grid-template-columns:96px minmax(0,1fr);gap:7px 10px;font-size:15px;margin-top:12px}.wzm-d b{font-weight:500;color:var(--muted)}.wzm-d span{overflow-wrap:anywhere}.wzm-s{border-top:1px solid var(--line)}.wzm-s+.wzp-l{border-top:1px solid var(--line)}"; document.head.appendChild(s);
   window.__wzpModeration = ouvrir;
-  window.__wzpModerationOutils = { recharger: recharger, valider: valider, attendre: attendre, refuser: refuser, effacer: effacer, duCompte: duCompte, reponses: reponses, photoSure: photoSure, bilan: bilan };   // tests/whazupeurs.test.js
+  window.__wzpModerationOutils = { recharger: recharger, valider: valider, attendre: attendre, refuser: refuser, effacer: effacer, duCompte: duCompte, partage: partage, finirCompte: finirCompte, reponses: reponses, photoSure: photoSure, bilan: bilan };   // tests/whazupeurs.test.js
 })();

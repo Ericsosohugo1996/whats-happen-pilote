@@ -91,25 +91,30 @@
     }).catch(function (e) { failures.push("soirées (lecture) : " + (e && e.code || e)); });
   }
 
-  // Fiches proposées pour le site (Whazupeurs, événements, bars) : photo rangée, fiche, et sa partie privée (email, historique).
-  // Une demande part d'abord à l'administrateur : si la connexion coupe, ou si les règles réservent l'effacement à l'administrateur, il termine.
-  // Si tout a pu être effacé, la demande l'est aussi. Si même la demande ne part pas, le compte est conservé.
-  function effacerPropositions(db, storage, uid, failures) {
-    var c = db.collection("communityEvents"), p = db.collection("communityContacts");
-    return c.where("authorId", "==", uid).get().then(function (snap) {
+  // Fiches proposées pour le site (Whazupeurs, événements, bars) : la base réserve leur effacement à l'administrateur.
+  // Une demande lui est envoyée avec le choix de la personne : tout effacer, ou garder ce qui est publié sans elle.
+  // Si elle ne part pas, le compte est conservé.
+  function propositions(db, uid) { return db.collection("communityEvents").where("authorId", "==", uid).get(); }
+  function demanderRetrait(db, uid, failures) {
+    return propositions(db, uid).then(function (snap) {
       if (snap.empty) return;
-      var t = Date.now(), id = "community-whazupeur-demande-" + t, avec = [], restent = 0;
-      snap.forEach(function (d) { if (/\/o\/souvenirs%2F[^?]*whazupeur-/.test(d.data().photo || "")) avec.push(d); });
-      return c.doc(id).set({ id: id, status: "pending", authorId: uid, createdAt: t, demande: { quoi: "compte", pour: "", texte: avec.map(function (d) { return d.id; }).join(" ") } }).then(function () {
-        return Promise.all(avec.map(function (d) {
-          return Promise.resolve().then(function () { return storage.refFromURL(d.data().photo).delete(); }).catch(function (e) { if (!e || e.code !== "storage/object-not-found") restent++; });
-        }));
-      }).then(function () {
-        return Promise.all(snap.docs.map(function (d) {
-          var l = db.batch(); l.delete(d.ref); l.delete(p.doc(d.id)); return l.commit().catch(function () { restent++; });
-        }));
-      }).then(function () { if (!restent) return c.doc(id).delete().catch(function () {}); });
+      var t = Date.now(), id = "community-whazupeur-demande-" + t;
+      return db.collection("communityEvents").doc(id).set({ id: id, status: "pending", authorId: uid, createdAt: t, demande: { quoi: "compte", pour: "", texte: choix() } });
     }).catch(function (e) { failures.push("propositions : " + (e && e.code || e)); });
+  }
+  function choix() { var c = document.querySelector("[name=wz-del-choix]:checked"); return c ? c.value : ""; }
+  // Rien n'est coché d'avance : un bar ne disparaît pas du site parce que la personne qui l'a inscrit n'a pas été prévenue.
+  function montrerPublies(user) {
+    var z = $("wz-del-publies"); if (!z) return; z.innerHTML = "";
+    propositions(firebase.firestore(), user.uid).then(function (snap) {
+      var l = []; snap.forEach(function (d) { var e = d.data(); if (e.status === "approved" && !e.demande) l.push(e); });
+      if (!l.length) return;
+      var b = document.createElement("div"), p = document.createElement("p"), o = function (v, t) { return '<label style="display:flex;gap:8px;align-items:flex-start;padding:8px 0;min-height:28px"><input type="radio" name="wz-del-choix" value="' + v + '" style="margin-top:2px"><span>' + t + "</span></label>"; };
+      b.style.cssText = "margin:10px 0 0;padding:10px 12px;background:#fff;border:1px solid #DCE3E6;border-radius:12px";
+      p.style.margin = "0 0 4px"; p.textContent = "Publié sur Whazup grâce à toi : " + l.slice(0, 5).map(function (e) { return "« " + String(e.title || "").slice(0, 60) + " »"; }).join(", ") + (l.length > 5 ? " et " + (l.length - 5) + " de plus" : "") + ".";
+      b.appendChild(p); b.insertAdjacentHTML("beforeend", o("garder", "Laisser ces fiches sur Whazup, sans mon pseudo, mon email ni ma photo") + o("effacer", "Les retirer aussi du site"));
+      z.appendChild(b);
+    }).catch(function (e) { console.error("propositions :", e); });
   }
 
   function deleteEverything(user) {
@@ -147,7 +152,7 @@
       .then(function () { return delQuery(db.collection("pendingFriendInvites").where("fromUid", "==", uid), failures, "pendingFriendInvites"); })
       .then(function () { return delQuery(db.collection("outingProposals").where("fromUid", "==", uid), failures, "outingProposals"); })
       .then(function () { return delSoirees(db, storage, uid, failures); })
-      .then(function () { return effacerPropositions(db, storage, uid, failures); })
+      .then(function () { return demanderRetrait(db, uid, failures); })
       // 4) Profils puis document principal
       .then(function () { return delDoc(db.collection("publicProfiles").doc(uid), failures, "publicProfiles"); })
       .then(function () {   // absente si le compte n'est jamais repassé depuis sa création : ce n'est pas un échec
@@ -162,6 +167,7 @@
   function run() {
     var user = firebase.auth().currentUser;
     if (!user) { setMsg("Tu n'es pas connecté."); return; }
+    if (document.querySelector("[name=wz-del-choix]") && !choix()) { setMsg("Choisis ce que deviennent tes fiches publiées."); return; }
     var go = $("wz-del-go");
     var passEl = $("wz-del-pass");
     var password = passEl ? passEl.value : "";
@@ -213,10 +219,11 @@
     panel.className = "hidden";
     panel.innerHTML =
       "<b>Supprimer définitivement ton compte ?</b>" +
-      "Tes favoris, souvenirs (photos comprises), photos de soirées partagées, amis, demandes et propositions seront effacés. Cette action est irréversible. Si tu as proposé des sorties ou des lieux pour le site, Whazup les retire ensuite." +
+      "Tes favoris, souvenirs (photos comprises), photos de soirées partagées, amis et demandes seront effacés. Cette action est irréversible. Tes propositions pour le site sont ensuite effacées par Whazup, sauf ce que tu choisis de laisser." +
+      '<div id="wz-del-publies"></div>' +
       '<input type="password" id="wz-del-pass" placeholder="Ton mot de passe" autocomplete="current-password" style="display:none">' +
       '<div id="wz-del-msg" role="status"></div>' +
-      '<button type="button" id="wz-del-go">Oui, tout supprimer</button>' +
+      '<button type="button" id="wz-del-go">Supprimer mon compte</button>' +
       '<button type="button" id="wz-del-cancel">Annuler</button>';
 
     logout.insertAdjacentElement("afterend", open);
@@ -229,6 +236,7 @@
       $("wz-del-pass").value = "";
       setMsg("");
       $("wz-del-go").disabled = false;
+      if (user) montrerPublies(user);
       panel.classList.remove("hidden");
       open.style.display = "none";
     };

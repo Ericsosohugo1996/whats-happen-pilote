@@ -464,7 +464,7 @@
     habiller(); nettoyer(e);
     if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "wzp-badge"; b.setAttribute("data-wzp", "page"); }
     t.insertAdjacentElement("afterend", b); b.hidden = false;
-    b.innerHTML = PIN + "<span>Proposé par " + esc(e.whazupeur.pseudo) + ", Whazupeur " + esc(de(e.whazupeur.commune)) + (e.whazupeur.lien ? ", qui y travaille" : "") + "</span>";
+    b.innerHTML = PIN + "<span>Proposé par " + (e.whazupeur.pseudo && e.whazupeur.pseudo !== "un habitant" ? esc(e.whazupeur.pseudo) + ", " : "un ") + "Whazupeur " + esc(de(e.whazupeur.commune)) + (e.whazupeur.lien ? ", qui y travaille" : "") + "</span>";
   }
   if (typeof openDetail === "function") {
     var baseOuvrir = openDetail, w = function (id) { var r = baseOuvrir.apply(this, arguments); try { badge(id); } catch (e) {} return r; };
