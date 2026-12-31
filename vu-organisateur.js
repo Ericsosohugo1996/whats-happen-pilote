@@ -9,27 +9,32 @@
 "use strict";
 const DEBUT = /^[^A-Za-zÀ-ÿ0-9]*COMPLET(?![A-Za-zÀ-ÿ])(?!\s*(?:\d|:|le |les |pour |à ))/;
 const DEJA = /\bcomplets?\b|sold ?out/i;
+// une série d'OpenAgenda porte dans son identifiant la date du prochain jour, qui change chaque matin : la table écrit « oa-123-*-h1900 »
+const ligne = (t, e) => t.get(e.id) || t.get(String(e.id).replace(/^(oa-\d+)-\d{4}-\d\d-\d\d/, "$1-*"));
 const jourDe = (e) => String(e.date || "").slice(0, 10);
 function dates(items, table) {
   const t = new Map(table.filter((x) => x.nouvelleDate).map((x) => [x.id, x])); let n = 0;
-  for (const e of items) { const x = t.get(e.id); if (x && jourDe(e) === x.date && !e.dateFin) { e.date = x.nouvelleDate; if (x.heure !== undefined) { e.time = x.heure; if (e.horaires) e.horaires = x.heure ? { debut: x.heure } : undefined; } if (x.note) e.description = x.note + "\n\n" + String(e.description || ""); n++; } }
+  for (const e of items) { const x = ligne(t, e); if (x && jourDe(e) === x.date && !e.dateFin) { e.date = x.nouvelleDate; if (x.heure !== undefined) { e.time = x.heure; if (e.horaires) e.horaires = x.heure ? { debut: x.heure } : undefined; } if (x.note) e.description = x.note + "\n\n" + String(e.description || ""); n++; } }
   return n;
 }
 const vaut = (x, e) => jourDe(e) === x.date || !!x.jusqua && jourDe(e) > x.date && jourDe(e) <= x.jusqua;   // « jusqua » : sortie de plusieurs dates
-function complets(items, table) {
+function complets(items, table, coche) {   // coche : « Complet » coché sur OpenAgenda (openagenda-etat.js)
   const t = new Map(table.filter((x) => x.complet).map((x) => [x.id, x])); let n = 0;
   for (const e of items) {
     if (e.isPlace || !e.title || DEJA.test(e.title)) continue;
-    const x = t.get(e.id), un = !e.dateFin || e.dateFin === e.date;
-    if ((x && vaut(x, e)) || (un && !(e.jours && e.jours.length > 1) && !e.periodes && DEBUT.test(String(e.description || "")))) { e.title = "COMPLET - " + e.title; n++; }
+    const x = ligne(t, e), un = !e.dateFin || e.dateFin === e.date;
+    if ((x && vaut(x, e)) || coche && coche(e) || (un && !(e.jours && e.jours.length > 1) && !e.periodes && DEBUT.test(String(e.description || "")))) { e.title = "COMPLET - " + e.title; n++; }
   }
   return n;
 }
 // 3) details() : prix, heure ou précision lus sur la page officielle (« inscriptions closes », « deux séances »)
 function details(items, table) {
-  const t = new Map(table.filter((x) => !x.nouvelleDate && (x.prix || x.heure || x.note || x.periodes)).map((x) => [x.id, x])); let n = 0;
+  const t = new Map(table.filter((x) => !x.nouvelleDate && (x.prix || x.heure || x.note || x.periodes || x.nouveauTitre || x.lieu || x.lienPerime)).map((x) => [x.id, x])); let n = 0;
   for (const e of items) {
-    const x = t.get(e.id); if (!x || !vaut(x, e)) continue;
+    const x = ligne(t, e); if (!x || !vaut(x, e)) continue;
+    if (x.nouveauTitre) e.title = x.nouveauTitre;   // la source a recopié le titre d'un autre spectacle
+    if (x.lieu) { e.place = x.lieu; e.lat = x.lat; e.lng = x.lng; }   // la source donne un autre stade, une autre salle
+    if (x.lienPerime) delete e.link;   // le lien ouvre la billetterie d'une date passée ou d'un autre spectacle
     if (x.prix) e.price = x.prix;
     if (x.periodes) { e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; if (jourDe(e) < e.dateDebut) e.date = e.dateDebut; }   // dates exactes d'une série
     if (x.heure) { e.time = x.heure; if (e.horaires || x.fin) e.horaires = x.fin ? { debut: x.heure, fin: x.fin } : { debut: x.heure }; }
@@ -42,7 +47,9 @@ function details(items, table) {
 function doublons(items, table, garderId) {
   const t = new Map(table.filter((x) => x.doublonDe).map((x) => [x.id, x])), par = new Map(items.map((e) => [e.id, e]));
   const reportees = new Map(table.filter((x) => x.reportee).map((x) => [x.id, x]));   // reportée sans nouvelle date : la date de la source est fausse, la fiche attend la nouvelle
-  items = items.filter((e) => { const x = reportees.get(e.id); return !(x && jourDe(e) === x.date); });
-  return items.filter((e) => { const x = t.get(e.id), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
+  items = items.filter((e) => { const x = ligne(reportees, e); return !(x && jourDe(e) === x.date); });
+  return items.filter((e) => { const x = ligne(t, e), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
 }
-module.exports = { dates, complets, details, doublons };
+// 5) liensCoupes() : « helloasso.com/.../titre », lien recopié avec ses points de suspension : il n'ouvre rien
+function liensCoupes(items) { let n = 0; for (const e of items) for (const k of ["link", "billetterie"]) if (/\/(\.\.\.|…)\/|(\.\.\.|…)$/.test(e[k] || "")) { delete e[k]; n++; } return n; }
+module.exports = { liensCoupes, dates, complets, details, doublons };

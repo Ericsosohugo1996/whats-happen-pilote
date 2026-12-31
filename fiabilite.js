@@ -92,6 +92,10 @@ function fiabiliser(items, o) {
     const m = NUIT.exec(String(e.id)); if (!m || e.time || (e.dateFin && e.dateFin > e.date)) return true;
     const hier = REC.addDays(e.date, -1), base = veille.get(m[1] + "|" + hier);
     if (base) { garderId(base, e); n.nuits++; return false; }
+    // la fiche de la veille est déjà réunie avec celle d'une autre billetterie (« Nantes Rave Techno ») : même lieu, même début de titre, la veille au soir
+    const debut = (x) => String(T.get(x) || "").split(" ").slice(0, 4).join(" ");
+    const autre = m[2] === hier && items.find((x) => x !== e && x.city === e.city && x.date === hier && String(x.time || "") >= "20:00" && debut(x).length >= 8 && debut(x) === debut(e) && Math.abs(x.lat - e.lat) < 0.005 && Math.abs(x.lng - e.lng) < 0.008);
+    if (autre) { garderId(autre, e); n.nuits++; return false; }
     // la fiche de la veille est déjà partie (le lendemain matin) : seulement les réveillons
     if (m[2] === hier && !items.some((x) => x !== e && String(x.id).startsWith(m[1] + "-")) && /-01-01$/.test(e.date) && /reveillon|sylvestre|31 decembre|nouvel an|new year/.test(T.get(e))) { n.nuits++; return false; }
     return true;
@@ -125,6 +129,7 @@ function fiabiliser(items, o) {
   }
   if (retires.size) items = items.filter((e) => !retires.has(e));
   for (const e of items) if (/^(Spectacles|Musique|Soirée)$/.test(e.category) && COURS.test(T.get(e)) && !FETE.test(T.get(e))) { e.category = ENFANTS.test(T.get(e)) ? "Famille" : "Divers"; e.scene = "festif"; n.cours++; }
+  n.annees = items.filter(anneeFautive).length;
   n.dates = items.filter(dateDouteuse).length;
   return { items, n };
 }
@@ -154,6 +159,19 @@ function autreJour(e) {
   }
   return new Set(cites).size === 1 ? cites[0] : "";
 }
+// « le vendredi 22 janvier 2026 » pour une fiche du vendredi 22 janvier 2027 : le 22 janvier 2026 était un jeudi, l'année est une faute de frappe.
+// On corrige l'année du texte seulement si le jour, la date et la fiche vont ensemble ; un vrai texte de l'an dernier (« jeudi 22 janvier 2026 ») n'est pas touché.
+const ANNEE_ECRITE = /\b(dimanche|lundi|mardi|mercredi|jeudi|vendredi|samedi)(\s+)(\d{1,2})(er)?(\s+)(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)(\s+)(20\d\d)\b/gi;
+function anneeFautive(e) {
+  if (e.isPlace || !e.description || !/^\d{4}-\d\d-\d\d$/.test(String(e.date))) return false;
+  const avant = e.description, an = +e.date.slice(0, 4), fin = e.dateFin || e.date;
+  e.description = avant.replace(ANNEE_ECRITE, (tout, nom, a, j, er, b, mois, c, annee) => {
+    if (+annee >= an) return tout;
+    const m = MOIS_S.indexOf(mois.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()), jour = (y) => JOURS_S[new Date(Date.UTC(y, m, +j)).getUTCDay()], d = an + "-" + String(m + 1).padStart(2, "0") + "-" + j.padStart(2, "0");
+    return d >= e.date && d <= fin && jour(an) === nom.toLowerCase() && jour(+annee) !== nom.toLowerCase() ? nom + a + j + (er || "") + b + mois + c + an : tout;
+  });
+  return e.description !== avant;
+}
 const DATE_DOUTEUSE = "Date à vérifier : ";
 // « samedi 30 décembre » pour une fiche du mercredi 30 décembre 2026, sans année écrite : peut-être un texte d'une autre année. On le dit.
 // Pas pour Shotgun : la date y est celle du billet vendu.
@@ -180,4 +198,4 @@ function estAnnulee(ev, fq) {
   const phrase = fq(String(ev.description || "").trim().split(/[.!?\n]/)[0]);
   return phrase.length <= 100 && ANNULEE.test(phrase) && !AUTRE_CAS.test(phrase);
 }
-module.exports = { lieuxGroupes, sansHebergements, fiabiliser, estAnnulee, autreJour, dateDouteuse };
+module.exports = { lieuxGroupes, sansHebergements, fiabiliser, estAnnulee, autreJour, dateDouteuse, anneeFautive };

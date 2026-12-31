@@ -267,6 +267,7 @@ function rangerLoin(items) {
 
 for (const { kind, file } of SOURCES) {
   if (!fs.existsSync(file)) { console.log("absent :", file); continue; }
+  let completOA = () => false;   // voir openagenda-etat.js
   let items = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!Array.isArray(items)) { console.log("format inattendu :", file); continue; }
   // lieux OpenStreetMap (osm-places.js) : ils complètent les villes où DataTourisme n'a presque rien
@@ -410,6 +411,8 @@ for (const { kind, file } of SOURCES) {
       if (t !== ev.title || d !== ev.description) txt++;
       ev.title = t; if (ev.description !== undefined) ev.description = d;
     }
+    // un identifiant partagé par deux fiches ouvrait la mauvaise (voir ids-uniques.js)
+    { const u = require("./ids-uniques.js").rendreUniques(items); items = u.items; console.log("identifiants partagés :", JSON.stringify(u.n)); }
     console.log("anciennes lignes « Date : » retirées du texte :", require("./dates-du-texte.js").lignesPassees(items, REC.parisToday(0)));
     // jours de fermeture lus comme des jours d'ouverture (musées, médiathèques) : voir jours-ouverture.js
     console.log("jours d'ouverture :", JSON.stringify(require("./jours-ouverture.js").corriger(items)));
@@ -417,6 +420,10 @@ for (const { kind, file } of SOURCES) {
     console.log("jours lus dans le texte :", JSON.stringify(require("./jours-texte.js").completer(items)));
     // date fausse dans la source, corrigée d'après la page officielle (voir vu-organisateur.js et sa table)
     console.log("dates corrigées d'après l'organisateur :", require("./vu-organisateur.js").dates(items, require("./vu-organisateur.json")));
+    // annulée chez une source, encore annoncée par une autre ; « annulé et reporté au 6 février » sur la nouvelle date (voir annulees.js)
+    // « Complet » coché par l'organisateur sur OpenAgenda (voir openagenda-etat.js), relevé avant la réunion des doublons
+    completOA = require("./openagenda-etat.js").relever(items);
+    { const AN = require("./annulees.js"), r = AN.reportees(items), c = AN.autresCopies(items, (e) => require("./fiabilite.js").estAnnulee(e, fq)); items = c.items; console.log("annulées chez une autre source :", JSON.stringify(c.retirees), "| reportées à leur nouvelle date :", r); }
     console.log("réveillons d'une seule nuit, plus annoncés le 1er janvier :", require("./reveillons.js").uneSeuleNuit(items));
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
@@ -561,8 +568,14 @@ for (const { kind, file } of SOURCES) {
     console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
+    console.log("liens coupés retirés :", require("./vu-organisateur.js").liensCoupes(items));
     console.log("prix, heures et précisions de l'organisateur :", require("./vu-organisateur.js").details(items, require("./vu-organisateur.json")));
-    console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json")));
+    console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json"), completOA));
+    // tempête du 1er janvier 2027 : marchés fermés ce jour-là, plein air à vérifier (voir tempete.js)
+    if (fs.existsSync("tempete.json")) try {
+      const T = JSON.parse(fs.readFileSync("tempete.json", "utf8")), M = require("./tempete.js"), auj = REC.parisToday(0), f = M.fermetures(items, T, auj);
+      items = f.items; console.log("tempête : fermetures", f.n, ", plein air à vérifier", M.prevenir(items, T, auj));
+    } catch (e) { console.log("tempete.json illisible :", e.message); }
     // « fermé le 1er janvier », « jusqu'au 29 juin 2025 » : dits par l'organisateur dans son texte (voir dates-du-texte.js)
     { const DT = require("./dates-du-texte.js"), long = require("./jours-texte.js").long, auj = REC.parisToday(0);
       console.log("fermetures, dates périmées :", DT.fermetures(items, auj, long), DT.perimees(items, auj) + DT.lignesPassees(items, auj)); }   // une seconde fois : textes repris entre-temps d'une autre source
