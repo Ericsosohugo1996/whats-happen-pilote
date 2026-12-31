@@ -133,6 +133,7 @@
 
   // ---------- écrans : une fenêtre par écran, pour que le « retour » du téléphone ferme seulement le dernier (nav-back.js) ----------
   var CSS = ".wzp{position:fixed;inset:0;z-index:100000;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--txt);text-align:left}" +
+    "body:has(> .wzp) > main{visibility:hidden}" +   // Safari sur iPhone montre la page de derrière au-dessus de l'écran, sous sa barre d'adresse
     ".wzp *{box-sizing:border-box}.wzp-in{position:relative;max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(44px + env(safe-area-inset-bottom,0px))}" +
     ".wzp:before{content:'';position:absolute;inset:0 0 auto;height:420px;pointer-events:none;background:radial-gradient(420px 300px at 0 0,var(--h2),transparent),radial-gradient(460px 340px at 100% 8%,var(--h1),transparent)}" +
     ".wzp h1{font:800 34px/1.08 var(--disp);letter-spacing:-.035em;margin:0 0 10px;color:var(--ink);text-wrap:balance}.wzp h1:focus{outline:0}.wzp h2{font:800 22px/1.15 var(--disp);letter-spacing:-.03em;margin:28px 0 10px;color:var(--ink)}" +
