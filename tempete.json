@@ -5,8 +5,8 @@
 "vent":["22","29","35","56","14","27","50","61","76","44","49","53","72","85","18","28","36","37","41","45","75","77","78","91","92","93","94","95","02","60","80","08","10","51","52","54","55","57","67","68","88","21","25","39","58","70","71","89","90","17","79","86"],
 "pluie":["19","24","33","40"],
 "fermes":[
-{"id":"dt-543e09e1-fd7c-370e-8dda-cdd13ac11614","note":"Marché annulé vendredi 1er janvier à cause de la tempête Éric.","titre":"Marché de Mireuil (La Rochelle)","preuve":"https://www.agglo-larochelle.fr/-/tempete-hivernale-eric","vu":"2026-12-31"},
-{"id":"dt-279b74ce-e32c-3b9f-af67-e666f05cf407","note":"Marché annulé vendredi 1er janvier à cause de la tempête Éric.","titre":"Marché de la place de Verdun (La Rochelle)","preuve":"https://www.agglo-larochelle.fr/-/tempete-hivernale-eric","vu":"2026-12-31"},
-{"id":"dt-701c4a92-8b4d-3ef9-81fc-65178f5c14fc","note":"Marché de Noël et patinoire fermés du jeudi 31 décembre à 21 h au samedi 2 janvier à 10 h, à cause de la tempête Éric.","titre":"Noël à Lannion","preuve":"https://www.ouest-france.fr/meteo/tempete/patinoire-parcs-et-plages-fermees-la-ville-de-lannion-prend-des-mesures-avant-larrivee-de-la-tempete-eric-prevue-pour-le-nouvel-an-a47c4466-0469-11f2-9efb-48a3d252f214","vu":"2026-12-31"}
+{"id":"dt-543e09e1-fd7c-370e-8dda-cdd13ac11614","note":"Marché annulé le 1er janvier à cause de la tempête Éric.","titre":"Marché de Mireuil (La Rochelle)","preuve":"https://www.agglo-larochelle.fr/-/tempete-hivernale-eric","vu":"2026-12-31"},
+{"id":"dt-279b74ce-e32c-3b9f-af67-e666f05cf407","note":"Marché annulé le 1er janvier à cause de la tempête Éric.","titre":"Marché de la place de Verdun (La Rochelle)","preuve":"https://www.agglo-larochelle.fr/-/tempete-hivernale-eric","vu":"2026-12-31"},
+{"id":"dt-701c4a92-8b4d-3ef9-81fc-65178f5c14fc","note":"Marché de Noël et patinoire fermés du 31 décembre à 21 h au 2 janvier à 10 h, à cause de la tempête Éric.","titre":"Noël à Lannion","preuve":"https://www.ouest-france.fr/meteo/tempete/patinoire-parcs-et-plages-fermees-la-ville-de-lannion-prend-des-mesures-avant-larrivee-de-la-tempete-eric-prevue-pour-le-nouvel-an-a47c4466-0469-11f2-9efb-48a3d252f214","vu":"2026-12-31"}
 ]
 }

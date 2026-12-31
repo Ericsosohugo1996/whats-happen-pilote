@@ -1,9 +1,12 @@
 // tempete.js — tempête Éric, vendredi 1er janvier 2027 (31 déc. 2026). Appelé par split-data.js. À supprimer après le 1er janvier.
 // 1) fermetures() : un marché ou un village de Noël que la ville ferme ce jour-là perd ce jour, et lui seul ; ses autres dates restent.
 // 2) prevenir() : une sortie en plein air prévue ce jour-là, dans un département en vigilance orange, dit en tête de son texte de vérifier avant de partir.
+//    La phrase ne nomme pas le jour de la semaine : jours-marche.js y lirait un jour de marché.
 //    Rien n'est annoncé annulé sans page officielle. Départements : carte de Météo-France du 31 décembre au matin (table tempete.json).
 "use strict";
 const { joursDe, champs } = require("./representations.js");
+const REC = require("./recurrence.js");
+const { preuve } = require("./jours-marche.js");
 const COMMUNES = require("./communes-recherche.json");
 const LONG = 400;
 // « Marché de Noël », « patinoire », « balade »… dans le titre ; une exposition, un menu, un spectacle, une médiathèque restent à l'abri
@@ -20,9 +23,10 @@ function prevenir(items, T, aujourdhui) {
   for (const e of items) {
     if (e.isPlace || !isFinite(e.lat) || !isFinite(e.lng) || String(e.date || "").slice(0, 10) > T.jour || !DEHORS.test(e.title || "") || DEDANS.test(e.title)) continue;
     if (/tempête/i.test(String(e.description || "").slice(0, 200)) || !joursDe(e, LONG).includes(T.jour)) continue;
+    const p = /march/i.test(e.title) && preuve(e); if (p && !p.includes(REC.dow(T.jour))) continue;   // marché du samedi : pas concerné
     const d = departement(e.lat, e.lng), quoi = vent.has(d) ? "Tempête annoncée" : pluie.has(d) ? "Fortes pluies annoncées" : "";
     if (!quoi) continue;
-    e.description = quoi + " vendredi 1er janvier : vérifie auprès de l'organisateur avant de te déplacer.\n\n" + String(e.description || ""); n++;
+    e.description = quoi + " le 1er janvier : vérifie auprès de l'organisateur avant de te déplacer.\n\n" + String(e.description || ""); n++;
   }
   return n;
 }
