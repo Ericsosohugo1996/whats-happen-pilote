@@ -414,10 +414,22 @@ function whazupEnrichiToHtml(text){
   out = out.replace(/\n/g, "<br>");
   return out;
 }
+// Déjà connecté sur ce téléphone : Firebase met de 1 à 4 s à retrouver le compte. En attendant, « On retrouve ton compte… » au lieu du formulaire de connexion.
+// Sans réponse après 12 s (réseau perdu), le formulaire revient. Seule trace gardée sur le téléphone : « un compte était ouvert » (ni email, ni nom).
+let compteAttente = null;
+function compteCherche(oui){
+  const mot = document.getElementById("account-cherche"), form = document.getElementById("account-logged-out");
+  clearTimeout(compteAttente);
+  if (!mot || !form) return;
+  mot.classList.toggle("hidden", !oui); form.classList.toggle("hidden", oui);
+  if (oui) compteAttente = setTimeout(() => compteCherche(false), 12000);
+}
 function renderAccountState(user){
   const loggedOut = document.getElementById("account-logged-out");
   const loggedIn = document.getElementById("account-logged-in");
   const accountBtn = document.getElementById("btn-account");
+  compteCherche(false);
+  try { if (user && !user.isAnonymous) localStorage.setItem("wz_compte", "1"); else localStorage.removeItem("wz_compte"); } catch (e) {}
   if (user && !user.isAnonymous){
     loggedOut.classList.add("hidden");
     loggedIn.classList.remove("hidden");
@@ -13614,6 +13626,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 };
+  try { if (localStorage.getItem("wz_compte")) compteCherche(true); } catch (e) {}
   auth.onAuthStateChanged(surEtat);
   const compteCree = () => { if (!connecte){ surEtat(auth.currentUser); document.dispatchEvent(new Event("wz-compte-cree")); } closeAccountModalAndResume(); if (typeof showShareToast === "function") showShareToast("✓ Tu es connecté"); };
  
