@@ -46,7 +46,7 @@ function moderation(fiches, o) {
     batch: () => { const l = []; return { update: (r, v) => l.push(() => { for (const k in v) if (v[k] === EFF) delete base[r.c][r.id][k]; else base[r.c][r.id][k] = v[k]; }), delete: (r) => l.push(() => { delete base[r.c][r.id]; }), commit: async () => l.forEach((f) => f()),
       set: (r, v) => l.push(() => { const x = base[r.c][r.id] = { ...base[r.c][r.id] }; for (const k in v) x[k] = v[k].plus ? [...(x[k] || []), v[k].plus] : v[k]; }) }; } };
   const FS = () => {}; FS.FieldValue = { delete: () => EFF, arrayUnion: (x) => ({ plus: x }) };
-  w.firebase = { firestore: FS, storage: () => ({ ref: () => ({ child: (n) => { const id = n.slice(16, -4); return { put: async () => { photos[id] = 1; }, getDownloadURL: async () => "https://photos/" + id, delete: async () => { if (o && o.photoResiste) throw { code: "storage/unauthorized" }; delete photos[id]; } }; } }) }) };
+  w.firebase = { firestore: FS, auth: () => ({ currentUser: { uid: "admin" } }), storage: () => ({ ref: () => ({ child: (n) => { const id = n.replace(/^souvenirs\/admin\/whazupeur-|\.jpg$/g, ""); return { put: async () => { photos[id] = 1; }, getDownloadURL: async () => "https://photos/" + id, delete: async () => { if (o && o.photoResiste) throw { code: "storage/unauthorized" }; delete photos[id]; } }; } }) }) };
   w.Image = function () { setTimeout(() => this.onload(), 0); }; w.document.createElement = () => ({ getContext: () => ({ drawImage() {} }), toBlob: (f) => f({}) });
   vm.runInNewContext(lire("whazupeurs-moderation.js"), w); return { base, photos, M: w.__wzpModerationOutils };
 }

@@ -19,7 +19,8 @@
   function enBase() {
     var C = function () { return db.collection("communityEvents"); }, P = function () { return db.collection("communityContacts"); }, V = firebase.firestore.FieldValue;
     var brut = function (o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k] === EFFACE ? V.delete() : o[k]; }); return r; };
-    var photo = function (id) { return firebase.storage().ref().child("communityEvents/" + id + ".jpg"); };
+    // le stockage n'accepte une photo que dans le dossier de la personne connectée : ici, celui de l'administrateur qui publie
+    var photo = function (id) { return firebase.storage().ref().child("souvenirs/" + firebase.auth().currentUser.uid + "/whazupeur-" + id + ".jpg"); };
     return {
       lire: function () {
         return Promise.all(["pending", "approved", "rejected"].map(function (s) { return C().where("status", "==", s).get(); }).concat(P().get())).then(function (r) {
