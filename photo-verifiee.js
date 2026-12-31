@@ -365,6 +365,7 @@
   }
   // dessin Whazup : l'image porte la marque « Illustration Whazup » (voir dessins-whazup.js)
   function isDessin(s) { return !!s && s.indexOf("data:image/svg+xml") === 0 && s.indexOf("Illustration%20Whazup") > 0; }
+  window.__wzMentionnee = function (s) { return isDessin(s) || isAmb(s) || !!commune(s); };   // cette image aura une mention (nouveau/nouveau.js)
   function tag(el, text) {
     var host = el.tagName === "IMG" ? el.parentElement : el;
     if (!host) return;

@@ -277,7 +277,7 @@
   // ville choisie dont les sorties ne sont pas encore arrivées : pas de nombre ni de cartes provisoires (Paris affichait « Aujourd'hui 5 » en quittant Sens)
   var essaye = {};
   window.__wzEnRoute = function (key) {
-    try { var id = "events/" + key; return !!(index && index.events && index.events[key] && !state.userPos && !loaded[id] && !essaye[id]); } catch (e) { return false; }
+    try { if (!index && !fallbackDone) return !state.userPos; var id = "events/" + key; return !!(index && index.events && index.events[key] && !state.userPos && !loaded[id] && !essaye[id]); } catch (e) { return false; }
   };
   function loadKey(kind, key) {
     var id = kind + "/" + key;
