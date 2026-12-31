@@ -16,7 +16,7 @@ const champ = (o) => { const r = O.verifier(bon(Object.assign({ commune: PILOTE 
 test("formulaire : ce qui passe, ce qui est refusé", () => {
   assert.strictEqual(champ({}), null); assert.strictEqual(champ({ heure: "", prix: "inconnu" }), null); assert.strictEqual(champ({ contact: "", email: "a@example.com" }), null);
   for (const [o, c] of [[{ titre: "a" }, "titre"], [{ commune: null }, "commune"], [{ commune: COMMUNE }, "commune"], [{ lieu: "" }, "lieu"], [{ date: "" }, "date"], [{ date: "2026-12-26" }, "date"], [{ date: "2028-01-09" }, "date"], [{ prix: "" }, "prix"], [{ prix: "payant", montant: "beaucoup" }, "montant"], [{ prix: "payant", montant: "0" }, "montant"], [{ contact: "" }, "contact"], [{ majeur: false }, "majeur"], [{ regles: false }, "regles"],
-    [{ photo: {} }, "droit"], [{ photo: {}, droit: "moi" }, "gens"], [{ pseudo: "" }, "pseudo"], [{ pseudo: "a@b.fr" }, "pseudo"], [{ pseudo: "06 12 34 56 78" }, "pseudo"], [{ pseudo: "monsite.fr" }, "pseudo"]]) assert.strictEqual(champ(o), c, JSON.stringify(o));
+    [{ photo: {} }, "droit"], [{ photo: {}, droit: "moi" }, "gens"], [{ pseudo: "a" }, "pseudo"], [{ pseudo: "a@b.fr" }, "pseudo"], [{ pseudo: "06 12 34 56 78" }, "pseudo"], [{ pseudo: "monsite.fr" }, "pseudo"]]) assert.strictEqual(champ(o), c, JSON.stringify(o));
   assert.strictEqual(champ({ photo: {}, droit: "accord", gens: true }), null);
   assert.strictEqual(champ({ type: "lieu", date: "", heure: "" }), null);   // un lieu n'a pas de date
 });
@@ -24,7 +24,7 @@ test("prix : jamais inventé", () => { assert.deepStrictEqual([bon(), bon({ prix
 test("fiche envoyée : en attente, au nom de la personne, ville la plus proche, acceptée par les règles actuelles", () => {
   const f = O.fiche("community-whazupeur-1", bon(), { lat: 49.21, lng: 5.38, trouvee: false }, { uid: "u1" });
   assert.deepStrictEqual([f.status, f.authorId, f.city, f.isPlace, f.photo, f.price, f.place], ["pending", "u1", "verdun", false, null, "Gratuit", "Salle des fêtes, Bras-sur-Meuse"]);
-  assert.deepStrictEqual(plain(f.whazupeur), { pseudo: "Mirabelle", commune: "Bras-sur-Meuse", dep: "55", role: "habitant", compte: false, citer: false, maPhoto: false, adresseTrouvee: false, sorte: "evenement", lien: false });
+  assert.deepStrictEqual(plain(f.whazupeur), { pseudo: "Mirabelle", commune: "Bras-sur-Meuse", dep: "55", role: "habitant", compte: false, citer: true, maPhoto: false, adresseTrouvee: false, sorte: "evenement", lien: false });
   assert.ok(!("photoAttente" in f));
   const l = O.fiche("community-whazupeur-2", bon({ type: "lieu", date: "", photo: { url: "data:image/jpeg;base64,AAAA" }, droit: "moi" }), { lat: 1, lng: 1, trouvee: true }, { uid: "u1" });
   assert.deepStrictEqual([l.isPlace, l.category, l.date, l.photo, l.photoAttente], [true, "À voir", null, null, "data:image/jpeg;base64,AAAA"]);   // la photo attend dans la fiche privée
@@ -32,7 +32,7 @@ test("fiche envoyée : en attente, au nom de la personne, ville la plus proche, 
 const F = (o, w) => Object.assign({ id: "community-whazupeur-" + Math.random(), status: "approved", authorId: "u1", createdAt: +new Date(2027, 0, 5), title: "x", price: "Gratuit", time: "10:00", photo: "https://a/b.jpg", date: "2027-01-09" }, o, { whazupeur: Object.assign({ pseudo: "Mirabelle", commune: "Verdun", dep: "55", compte: true, maPhoto: true, adresseTrouvee: true }, w) });
 test("objectif commun : validées seulement, une commune, pseudo cité seulement avec accord", () => {
   const l = [F({}, { citer: true }), F({ isPlace: true }, { citer: true }), F({ authorId: "u2" }, { pseudo: "B" }), F({ authorId: "u3", status: "pending" }, { citer: true }), F({ authorId: "u4" }, { commune: "Metz", citer: true }), { id: "community-1", status: "approved" }];
-  assert.deepStrictEqual(plain(O.objectif(l, "Verdun")), { lieux: 1, evenements: 2, merci: ["Mirabelle"], autres: 1 });
+  assert.deepStrictEqual(plain(O.objectif(l, "Verdun")), { lieux: 1, evenements: 2, sortes: { lieu: 1, adresse: 0, activite: 0, evenement: 2 }, merci: ["Mirabelle"], autres: 1 });
 });
 test("états d'une proposition", () => {
   assert.deepStrictEqual([{ status: "pending" }, { status: "pending", suivi: { etat: "attente" } }, { status: "approved" }, { status: "rejected", suivi: { etat: "attente" } }].map(O.etat), ["recue", "attente", "validee", "refusee"]);
@@ -154,4 +154,31 @@ test("branchements : tuile de l'accueil, chargement, modération", () => {
   const p = lire("plus-tard.js"); assert.ok(p.includes('"min/whazupeurs.js"') && p.includes('"__wzWhazupeurs"') && p.indexOf("whazupeurs.js") < p.indexOf('FB + "app-compat.js"'));
   assert.match(lire("app.js"), /data-wzp="moderation"/); assert.strictEqual(lire("app.js").split('startsWith("community-whazupeur-")').length, 4);   // à vérifier, validées, refusées
   const s = lire("delete-account.js"); assert.match(s, /quoi: "compte"/); assert.ok(!/wz-del-choix[^\n]*checked[^\n]*<span>/.test(s));
+});
+test("page de la ville : huit événements ne cachent pas les lieux, adresses et activités", () => {
+  const l = Array.from({ length: 10 }, (_, i) => ({ id: "e" + i })).concat([{ id: "p1", isPlace: true }, { id: "p2", isPlace: true }, { id: "p3", isPlace: true }]);
+  assert.deepStrictEqual(plain(O.melanger(l)).slice(0, 8).map((e) => e.id), ["e0", "p1", "e1", "p2", "e2", "p3", "e3", "e4"]);
+});
+test("bonne nouvelle : seulement mes fiches décidées, une seule fois, jamais un événement passé", () => {
+  const f = (id, o) => Object.assign({ id: "community-whazupeur-" + id, status: "approved", authorId: "moi", isPlace: true, title: id, whazupeur: { commune: "Épernay", sorte: "lieu" } }, o);
+  const l = [f("a"), f("b", { authorId: "autre" }), f("c", { status: "pending" }), f("d", { isPlace: false, date: "2027-01-01" }), f("e")];
+  const n = plain(O.aDire(l, "moi", { "community-whazupeur-e|validee": 1 }, "2027-01-10")).map((e) => e.title);
+  assert.deepStrictEqual(n, ["a"]);
+  assert.strictEqual(O.dire({ lieu: 2, adresse: 0, activite: 1, evenement: 1 }), "2 lieux, 1 activité et 1 événement");
+});
+test("pseudo jamais imposé, et retiré seul sur demande", async () => {
+  assert.strictEqual(champ({ pseudo: "" }), null);
+  const f = O.fiche("community-whazupeur-3", bon({ pseudo: "" }), { lat: 1, lng: 1, trouvee: true }, { uid: "u1" }).whazupeur; assert.deepStrictEqual([f.pseudo, f.citer], ["", false]);
+  const id = "community-whazupeur-1", { M, base } = moderation([P("1", { status: "approved", authorId: "u1", photo: "https://photos/x" }), { id: "community-whazupeur-demande-1", status: "pending", authorId: "u1", createdAt: 2, demande: { quoi: "retrait", pour: id, texte: "Seulement mon pseudo" } }]);
+  await M.recharger(); await M.sansPseudo(id);
+  const e = base.communityEvents[id]; assert.deepStrictEqual([e.status, e.photo, e.whazupeur.pseudo, e.whazupeur.commune, "community-whazupeur-demande-1" in base.communityEvents], ["approved", "https://photos/x", "", "Verdun", false]);
+});
+test("« raconté par ses habitants » s'accorde avec la commune", () => { assert.deepStrictEqual(["Épernay", "La Rochelle", "Les Lilas"].map(O.raconte), ["Épernay raconté par ses habitants", "La Rochelle racontée par ses habitants", "Les Lilas racontés par ses habitants"]); });
+test("refus d'un coup : une seule personne, seulement ce qui attend, jamais une fiche publiée", async () => {
+  const id = (n) => "community-whazupeur-" + n, l = []; for (let i = 10; i < 35; i++) l.push(P(String(i), { photoAttente: JPG }));
+  const { base, M, photos } = moderation([...l, P("1", { status: "approved", photo: "https://photos/x" }), P("2", { authorId: "u2" }), P("3", { suivi: { etat: "attente" } })]); await M.recharger();
+  const lot = M.aDeciderDe("u1"); assert.strictEqual(lot.length, 26); assert.ok(!lot.includes(id(1)) && !lot.includes(id(2)));
+  base.communityEvents[id(40)] = P("40"); assert.strictEqual(await M.refuserLot([...lot, id(1), "inconnue"], "Publicité", "Non merci"), 26);   // une fiche publiée glissée dans le lot est ignorée
+  assert.deepStrictEqual([1, 2, 3, 10, 34, 40].map((n) => base.communityEvents[id(n)].status), ["approved", "pending", "rejected", "rejected", "rejected", "pending"]);
+  assert.ok(photos[id(1)] && !("photoAttente" in base.communityEvents[id(20)])); assert.strictEqual(base.communityContacts[id(20)].historique[0].motif, "Publicité");
 });

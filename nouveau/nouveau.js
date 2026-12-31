@@ -66,7 +66,7 @@
     '<div class="nv-qa nv-thu" hidden><span class="nv-qi" style="--c:#4B4CE0">' + ic("bell", 22) + "</span><b>Ton week-end, chaque jeudi</b><small></small><span class=\"nv-thu-a\"><button type=\"button\" data-nv=\"thu\">Activer</button><button type=\"button\" data-nv=\"thu-no\">Plus tard</button></span></div>" +
     qa("cafe", "cup", "#C8381F", "Cafés &amp; tables sympas", "Où déjeuner, goûter ou dîner.", "a") +
     qa("suggest", "pen", "#0B7A46", "Publie ton événement", "Visible par tous sur Whazup, après vérification.") + "</div>" +
-    '<div class="nv-links"><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="news">Nouveautés</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="photo">Photo souvenir</button><button type="button" data-nv="trip">Prépare ton séjour</button><button type="button" data-nv="whazupeurs">Les Whazupeurs</button><button type="button" data-nv="about">À propos de la ville</button></div>');
+    '<div class="nv-links"><button type="button" data-nv="near">Autour de moi</button><button type="button" data-nv="news">Nouveautés</button><button type="button" data-nv="wishes">Mes envies</button><button type="button" data-nv="photo">Photo souvenir</button><button type="button" data-nv="trip">Prépare ton séjour</button><button type="button" data-nv="about">À propos de la ville</button></div>');
 
   var xhead = el("section", "nv-xhead",
     '<div class="nv-h"><div><div class="nv-kick">Explorer</div><h2></h2></div><div class="nv-weather"></div></div>' +

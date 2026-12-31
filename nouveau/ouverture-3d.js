@@ -179,7 +179,7 @@
     });
     function voir() {
       if (!veil) return;
-      var played = direct || skip || (began && Date.now() - began > (still ? 1500 : revient ? 1300 : 2900));
+      var played = direct || skip || (began && Date.now() - began > (still ? 1500 : revient ? 1300 : 2000));
       if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = Infinity; gone.style.opacity = 0; setTimeout(function () { gone.remove(); requestAnimationFrame(function () { leftAt = performance.now(); }); }, 450); return; }
     }
     (function chk() { voir(); if (veil) setTimeout(chk, 25); })();

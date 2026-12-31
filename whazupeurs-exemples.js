@@ -22,7 +22,7 @@
     var modele = l.filter(function (e) { return e.whazupeur.commune === x[1]; })[0];
     l.push(Object.assign({}, modele, { id: "community-whazupeur-exemple-lieu-" + i, isPlace: true, category: "À voir", scene: "expo", title: x[0], date: null, time: "", price: "Gratuit", photo: dessin("#0B7A46", "#5B5CF0") }));
   });
-  // propositions d'exemple : celles de l'auteur (« Mes propositions ») et celles de l'espace de modération
+  // propositions d'exemple : celles de l'auteur (« Mes contributions ») et celles de l'espace de modération
   function p(id, titre, statut, o, w) {
     var j = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 20);
     return Object.assign({ id: "community-whazupeur-essai-" + id, city: "epernay", category: "Famille", scene: "village", title: "Exemple : " + titre, isPlace: false, date: j.getFullYear() + "-" + ("0" + (j.getMonth() + 1)).slice(-2) + "-" + ("0" + j.getDate()).slice(-2), time: "", place: "Salle des fêtes, Épernay", lat: 49.0434, lng: 3.9556,

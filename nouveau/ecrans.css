@@ -453,6 +453,13 @@ body.nv:not(#_#_#_) #category-chips .cat-chip{background:none!important;border:0
 
 body.nv:not(#_#_#_) #wz-dc .dc-go{background:var(--grad)!important;color:#0B0D24!important;font:700 16px var(--txt)!important;min-height:54px;border-radius:15px!important;box-shadow:var(--glow)!important}body.nv:not(#_#_#_) #wz-dc :is(.dc-n,.dc-dots i.on){background:var(--coralk)!important}
 
+/* ---------- iPhone : Safari montre la page de derrière autour d'un écran plein écran, sous sa barre d'adresse et l'heure ----------
+   L'accueil est donc caché, une fois l'écran apparu (.25s), et revient aussitôt à la fermeture. Il garde sa place dans la page : le défilement ne bouge pas.
+   Un écran mis de côté par nouveau/fiche.js (display: none) ne compte pas : la fiche s'ouvre dans « main ». */
+@media (pointer:coarse) and (max-width:600px){
+  body:has(> :is(#friends-screen,#souvenirs-screen,#passport-screen,#souvenir-dossier,#souvenirs-map-overlay,#newfinds-overlay,#wz-idea,#wz-bars,#wz-nl-ov,#wz-ny-ov,#wz-hw-ov,#wz-sj,#wz-so,#wz-sheet,#wz-dc,#wz-sur,#nv-rech):not(.hidden):not([style*="display: none"]):not([style*="display:none"])) > main{visibility:hidden;transition:visibility 0s .25s}
+}
+
 /* ---------- 13. mouvement : court, seulement opacité et position ---------- */
 @media (prefers-reduced-motion:no-preference){
   body.nv:not(#_#_#_) main.view:not(#view-discover):not(.hidden) > *{animation:ecIn .32s cubic-bezier(.2,.7,.2,1) backwards}
