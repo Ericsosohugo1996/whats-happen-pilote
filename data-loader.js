@@ -526,8 +526,14 @@
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
       var carte = defile && img.closest("#event-list .event-card"); if (carte) preparer(carte);
+      if (tot && !defile && img.closest("#event-list")) { clearTimeout(tot); tot = setTimeout(premieres, 300); }
     } catch (e) {}
   }
+  // premier coup de pouce : les trois premières cartes de la liste attendaient ce moment-là pour demander leur photo (fond bleu 0,4 s, vidéo d'Eric,
+  // 31/12/2026). Elles sont demandées un peu avant, une fois la première photo montrée et les sorties de la ville arrivées. Pour annuler : retirer tot et premieres()
+  var tot = 0;
+  function premieres() { if (!defile) [].slice.call(document.querySelectorAll("#event-list .event-card"), 0, 3).forEach(function (c) { if (avance) c.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; }); }); }
+  window.__wzApresPhoto(function () { var n = 0; (function voir() { if (!window.__wzSortiesLa && n++ < 20) return setTimeout(voir, 500); tot = setTimeout(premieres, 700); })(); });
   window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list .event-card").forEach(preparer); }, { once: true, passive: true });
   function scan(node) {
     if (!node || node.nodeType !== 1) return;
