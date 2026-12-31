@@ -91,8 +91,16 @@ test("communes : article, tirets, Saint/St, la plus peuplée d'abord", () => {
 test("invitation des communes peu fournies : seulement là où les Whazupeurs sont ouverts", () => {
   assert.strictEqual(O.invitation("Die", 0), ""); assert.strictEqual(O.invitation("", 0), "");
   assert.match(O.invitation("Épernay", 0), /Tu connais une sortie à Épernay/); assert.match(O.invitation("Épernay (51200)", 3), /autre chose à Épernay&nbsp;\?/);
-  assert.match(O.invitation("Épernay", 0), /data-wzp="page"/);
+  assert.match(O.invitation("Épernay", 0), /data-wzp="page" data-commune="Épernay"/);
+  assert.match(monde("whazup-essai.ericbrunebarbe.workers.dev").__wzpOutils.invitation("Die", 0), /à Die/);   // en essai, toutes les communes
 });
+test("lien d'invitation : la bonne commune, même quand le nom existe plusieurs fois", () => {
+  const l = [["Saint-Denis", "93", 48.93, 2.35, 100], ["Saint-Denis", "974", -20.9, 55.4, 150], ["Ajaccio", "2A", 41.9, 8.7, 70]].map(([nom, dep, lat, lng, pop]) => ({ nom, dep, lat, lng, pop, p: O.plat(nom) }));
+  assert.strictEqual(O.trouver(l, "", "saint-denis-93").dep, "93"); assert.strictEqual(O.trouver(l, "", "ajaccio-2a").nom, "Ajaccio"); assert.strictEqual(O.trouver(l, "", "rien-12"), null);
+  assert.strictEqual(O.trouver(l, "Saint-Denis", "", { lat: 48.8, lng: 2.3 }).dep, "93"); assert.strictEqual(O.trouver(l, "Saint-Denis", "", { lat: -21, lng: 55 }).dep, "974");
+  const m = O.message("association", l[2]); assert.ok(m.endsWith("https://whazup.fr/#whazupeurs/ajaccio-2a/association")); assert.ok(O.message("habitant", l[0]).endsWith("/saint-denis-93"));
+});
+test("objectif à la taille de la commune", () => { assert.deepStrictEqual([300, 4500, 22000, 0].map((n) => O.but(n).lieux), [3, 8, 15, 15]); });
 test("les exemples ne se chargent que sur la version d'essai", () => {
   assert.deepStrictEqual([monde("whazup.fr").ajoutes, monde("www.whazup.fr").ajoutes, monde("whazup-essai.ericbrunebarbe.workers.dev").ajoutes], [[], [], ["whazupeurs-exemples.js"]]);
   const w = { location: { hostname: "whazup.fr" }, document: {} }; w.window = w; vm.runInNewContext(lire("whazupeurs-exemples.js"), w); assert.strictEqual(w.__wzpExemples, undefined);
