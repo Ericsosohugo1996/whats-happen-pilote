@@ -146,10 +146,13 @@
   // Au démarrage state.city vaut encore la ville par défaut (Paris) ; fast-open.js remet la ville du visiteur un peu après.
   // Avant, toutes les sorties de Paris (1,3 Mo) partaient pour rien et passaient devant celles de sa ville.
   // Pour tout annuler : remplacer « returningCity() » par « "" » dans neededKeys().
+  var communeRetour = null;   // le visiteur avait choisi une commune (Die, Loudun…) : elle revient, pas la ville par défaut (avant, il retombait sur Paris)
+  window.__wzCommuneRetour = function () { return communeRetour; };
   var backCity = "", defCity = null, backBorn = Date.now();
   try {
     var qs = new URLSearchParams(location.search);   // lien direct vers une ville (?ville=…) ou une sortie (?ev=…&v=…) : la ville du lien d'abord
     backCity = qs.get("ville") || (qs.get("ev") ? qs.get("v") || "" : hasStoredCity ? lastOpen.city : "");
+    if (hasStoredCity && !qs.get("ville") && !qs.get("ev") && lastOpen.com && isFinite(lastOpen.com.lat) && isFinite(lastOpen.com.lng) && lastOpen.com.label) { communeRetour = lastOpen.com; backCity = ""; }
   } catch (e) {}
   ["pointerdown", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { if (!document.getElementById("splash-screen")) backCity = ""; }, true); });
   function returningCity() {
@@ -162,7 +165,7 @@
   // déc. 2026 : la ville du visiteur est posée dès le premier affichage (event-links.js). Avant, Paris était dessiné d'abord, et un
   // téléphone lent le montrait ~2 s avant la bonne ville. Si l'écran « Où sors-tu ? » passe en attendant fast-open.js, le voile reste (20 s au plus).
   // Pour annuler : retirer __wzVilleRetour ici et dans event-links.js.
-  var retour = hasStoredCity && backCity && backCity === lastOpen.city ? backCity : "";
+  var retour = communeRetour || hasStoredCity && backCity && backCity === lastOpen.city ? lastOpen.city : "";
   window.__wzVilleRetour = function () { try { return retour && CITIES[retour] ? retour : ""; } catch (e) { return ""; } };
   window.__wzCityPending = function () { try { return !!returningCity() || document.body.classList.contains("wz-nocity") && !!window.__wzVilleRetour() && !window.__wzVillePosee && Date.now() - backBorn < 20000; } catch (e) { return false; } };   // lu par le voile de démarrage (index.html)
 
@@ -277,7 +280,8 @@
   // ville choisie dont les sorties ne sont pas encore arrivées : pas de nombre ni de cartes provisoires (Paris affichait « Aujourd'hui 5 » en quittant Sens)
   var essaye = {};
   window.__wzEnRoute = function (key) {
-    try { if (!index && !fallbackDone) return !state.userPos; var id = "events/" + key; return !!(index && index.events && index.events[key] && !state.userPos && !loaded[id] && !essaye[id]); } catch (e) { return false; }
+    try { if (state.userPos) return !!(window.__wzLocal && window.__wzLocal.attend && window.__wzLocal.lat === state.userPos.lat && window.__wzLocal.lng === state.userPos.lng);   // commune : le rayon n'est pas encore choisi (local-areas.js)
+      if (!index && !fallbackDone) return true; var id = "events/" + key; return !!(index && index.events && index.events[key] && !state.userPos && !loaded[id] && !essaye[id]); } catch (e) { return false; }
   };
   function loadKey(kind, key) {
     var id = kind + "/" + key;

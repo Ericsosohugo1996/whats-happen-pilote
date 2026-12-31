@@ -13,7 +13,7 @@ function essai(o) {
   const w = Object.assign({ __wzSortiesLa: true, __wzDataLoading: false, __wzMentionnee: (u) => (o.mention || []).some((i) => u.endsWith("/" + i)) }, o.fenetre);
   w.WzSelection = { note: (e) => e.complet ? null : 1, passee: () => false }; const montrees = { k: "vue", ids: o.montrees || [] };
   const strip = new Function("window", "WzSelection", "$", "$$", "S", "tete", "retenir", "mini", "best", "enRoute", "VIDES", "poser", "allEvents", "baseVisibleEvents", "query", "matchesPeriod", "bad", "vary", "mq", "montrees", "memeVue", "opened", "evOf", "esc", "sync", "setTimeout",
-    s.slice(a, b) + "return strip;")(w, w.WzSelection, $, () => liste, () => ({ city: "v" }), () => null, (p, l) => { montrees.ids = l.map((e) => e.id); return l; }, (e) => e.id, () => null, () => !!o.enRoute, "VIDES", (p, h) => { poses.push(h === "VIDES" ? h : (h.match(/data-ev="([^"]+)/g) || []).map((x) => x.slice(9)).join("")); },
+    s.slice(a, b) + "return strip;")(w, w.WzSelection, $, () => liste, () => ({ city: "v" }), () => null, (p, l) => { montrees.ids = l.map((e) => e.id); return l; }, (e) => `data-ev="${e.id}"`, () => null, () => !!o.enRoute, "VIDES", (p, h) => { poses.push(h === "VIDES" ? h : (h.match(/data-ev="([^"]+)/g) || []).map((x) => x.slice(9)).join("")); },
     () => Object.values(evs), () => Object.values(evs), () => "", () => true, {}, (l) => l, mq, montrees, () => "vue", !!o.choisi, (id) => evs[id], String, () => {}, (f, t) => minuteurs.push(t));
   strip(o.periode === undefined ? "wz-tonight" : o.periode); return { pose: poses.join(), cachee: mq.hidden, attend: minuteurs.length > 0 };
 }
@@ -23,6 +23,8 @@ assert.strictEqual(essai({ liste: ["A", "B", "C"], sorties: { A: { complet: 1 },
 assert.strictEqual(essai({ liste: ["A", "B"], sorties: { A: {}, B: {} }, enRoute: true, fenetre: { __wzSortiesLa: false } }).pose, "VIDES", "à l'ouverture : cases vides, pas de cartes provisoires");
 assert.strictEqual(essai({ liste: ["A", "B"], sorties: { A: {}, B: {} }, fenetre: { __wzSortiesLa: false, __wzDataLoading: true }, periode: "" }).pose, "VIDES", "moment pas encore choisi");
 assert.strictEqual(essai({ liste: ["A", "B"], sorties: { A: {}, B: {} }, enRoute: true, fenetre: { __wzPremieres: "paris" } }).pose, "AB", "Paris : les premières sorties comptent");
+assert.strictEqual(essai({ liste: ["C", "A"], sorties: { A: {}, B: {}, C: {} }, montrees: ["A", "B"] }).pose, "ABC", "une carte montrée reste, même absente de la liste refaite");
+assert.strictEqual(essai({ liste: ["C", "A"], sorties: { A: {}, B: { complet: 1 }, C: {} }, montrees: ["A", "B"] }).pose, "AC", "mais pas si sa sortie est complète");
 let r = essai({ liste: ["A", "B"], sorties: { A: {}, B: {} }, mention: ["A", "B"] }); assert.ok(r.cachee && !r.pose, "image d'ambiance : écartée avant même que la mention soit posée");
 r = essai({ liste: ["A"], sorties: { A: {}, B: {} } }); assert.ok(!r.cachee && r.attend, "liste pas encore redessinée : on attend un instant");
 r = essai({ liste: ["A"], sorties: { A: {} } }); assert.ok(r.cachee && !r.attend, "rien à montrer : la rangée part tout de suite");
