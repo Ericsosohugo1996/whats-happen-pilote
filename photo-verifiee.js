@@ -227,6 +227,7 @@
     }
     if (isStock(u)) { setAmbiance(ev, u, ""); return; }
     // banque d'images : gardée, mais annoncée comme illustration ; photo-du-lieu.js met la vraie photo du lieu à la place quand on l'a
+    if (!ev.photoGeneric && R.banque(ev) && /^(Marché|Brocante|Expo|Festival)$/.test(ev.category) && communeDabord(ev)) return;   // un étal ou un tableau de banque d'images : sa commune d'abord (30/12/2026)
     if (!ev.photoGeneric && R.banque(ev)) { setAmbiance(ev, u, String(ev.photoCredit || "").replace(/^(Photo|Image)\s*:\s*/i, "")); return; }
     if (ev.photoGeneric) {
       var pool = POOL && POOL[u];

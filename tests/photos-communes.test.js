@@ -22,6 +22,9 @@ const voir = (e) => ctx.wzCheckPhotos([{ id: "x", title: "Lecture", category: "S
   const halle = { category: "Marché", photo: "https://x/halle.jpg" };
   t("marché : la photo de sa commune, pas la halle d'une autre ville", () => assert.strictEqual(voir(halle).photo, "https://x/village.jpg"));
   t("marché sans photo : pareil", () => assert.ok(voir({ category: "Marché", photo: undefined, photoGeneric: undefined }).photoCommune));
+  t("marché illustré par une banque d'images : la photo de sa commune ; un atelier garde l'image de son activité", () => {
+    const b = { photo: "https://x/legumes.jpg", photoGeneric: undefined, photoCredit: "Photo : Pixabay" };
+    assert.ok(voir({ ...b, category: "Marché" }).photoCommune); assert.ok(voir({ ...b, category: "Famille" }).photoAmbiance); });
   t("marché d'une commune sans photo : garde l'ambiance, annoncée", () => { const e = voir({ ...halle, place: "Place, Ailleurs" }); assert.ok(e.photoAmbiance && /^Photo d'illustration, pas le lieu/.test(e.photoCredit)); });
   t("marché dans la ville de la page elle-même : garde l'ambiance (sinon la même photo partout)", () => assert.ok(voir({ ...halle, city: "saintmartin" }).photoAmbiance));
   t("concert, soirée, sport : gardent l'image de leur ambiance", () => ["Musique", "Soirée", "Sport"].forEach((category) => assert.ok(voir({ category, photo: "https://x/scene.jpg" }).photoAmbiance, category)));
