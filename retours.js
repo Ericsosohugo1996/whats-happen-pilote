@@ -22,8 +22,8 @@
   // Pour une billetterie, sa famille part aussi (Shotgun, Ticketmaster, Fnac Spectacles, autre), jamais l'adresse ni la sortie. Un programme Cloudflare d'avant l'ignore : le total ne change pas.
   function famille(h) { return /(^|\.)shotgun\.live$/.test(h) ? "b-shotgun" : /(^|\.)ticketmaster\.(fr|com)$/.test(h) ? "b-ticketmaster" : /(^|\.)(fnacspectacles|francebillet)\.com$/.test(h) ? "b-fnac" : "b-autre"; }
   // Nos liens vers ces billetteries disent « whazup » (31 déc. 2026) : la même mention pour tout le monde, ajoutée au moment du toucher. Le reste de l'adresse ne bouge pas ; un lien déjà signé par l'organisateur est laissé tel quel.
-  // Seulement les billetteries dont une page a été ouverte avec la mention. Ticketmaster et Fnac Spectacles : à ajouter après un essai réel (31 déc. 2026).
-  var SIGNEES = /(^|\.)(shotgun\.live|(helloasso|weezevent)\.com|billetweb\.fr)$/, MARQUE = "utm_source=whazup&utm_medium=site";
+  // Seulement les billetteries dont une page a été ouverte avec la mention. Ticketmaster et Fnac Spectacles : ouvertes par Eric sur son iPhone (31 déc. 2026).
+  var SIGNEES = /(^|\.)(shotgun\.live|ticketmaster\.fr|(fnacspectacles|helloasso|weezevent)\.com|billetweb\.fr)$/, MARQUE = "utm_source=whazup&utm_medium=site";
   function signer(u, h) { return !/^https?:/.test(u) || !SIGNEES.test(h) || /[?&]utm_source=/i.test(u) ? u : u.replace(/^([^#]*)/, function (x) { return x + (x.indexOf("?") < 0 ? "?" : /[?&]$/.test(x) ? "" : "&") + MARQUE; }); }
   function refuse() { return !!(localStorage.getItem(REFUS) || navigator.globalPrivacyControl || navigator.doNotTrack === "1"); }
   var faits = {};
