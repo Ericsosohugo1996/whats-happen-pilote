@@ -174,3 +174,11 @@ test("pseudo jamais imposé, et retiré seul sur demande", async () => {
   const e = base.communityEvents[id]; assert.deepStrictEqual([e.status, e.photo, e.whazupeur.pseudo, e.whazupeur.commune, "community-whazupeur-demande-1" in base.communityEvents], ["approved", "https://photos/x", "", "Verdun", false]);
 });
 test("« raconté par ses habitants » s'accorde avec la commune", () => { assert.deepStrictEqual(["Épernay", "La Rochelle", "Les Lilas"].map(O.raconte), ["Épernay raconté par ses habitants", "La Rochelle racontée par ses habitants", "Les Lilas racontés par ses habitants"]); });
+test("refus d'un coup : une seule personne, seulement ce qui attend, jamais une fiche publiée", async () => {
+  const id = (n) => "community-whazupeur-" + n, l = []; for (let i = 10; i < 35; i++) l.push(P(String(i), { photoAttente: JPG }));
+  const { base, M, photos } = moderation([...l, P("1", { status: "approved", photo: "https://photos/x" }), P("2", { authorId: "u2" }), P("3", { suivi: { etat: "attente" } })]); await M.recharger();
+  const lot = M.aDeciderDe("u1"); assert.strictEqual(lot.length, 26); assert.ok(!lot.includes(id(1)) && !lot.includes(id(2)));
+  base.communityEvents[id(40)] = P("40"); assert.strictEqual(await M.refuserLot([...lot, id(1), "inconnue"], "Publicité", "Non merci"), 26);   // une fiche publiée glissée dans le lot est ignorée
+  assert.deepStrictEqual([1, 2, 3, 10, 34, 40].map((n) => base.communityEvents[id(n)].status), ["approved", "pending", "rejected", "rejected", "rejected", "pending"]);
+  assert.ok(photos[id(1)] && !("photoAttente" in base.communityEvents[id(20)])); assert.strictEqual(base.communityContacts[id(20)].historique[0].motif, "Publicité");
+});

@@ -34,6 +34,10 @@
   // sur ce téléphone seulement : communes où l'invitation a été fermée, ou où la personne a déjà proposé quelque chose
   function notes(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
   function noter(k, nom) { try { var o = notes(k); o[plat(nom)] = Date.now(); localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  // cinq propositions par jour et par téléphone : un frein aux envois en masse, compté sur ce téléphone seulement
+  var PAR_JOUR = 5, duJour = null;
+  function envoisDuJour() { var j = iso(new Date()), o = notes("wzp_jour"), m = duJour && duJour.jour === j ? duJour.n : 0; if (o.jour && o.jour !== j) try { localStorage.removeItem("wzp_jour"); } catch (e) {} return Math.max(m, o.jour === j && o.n > 0 ? Math.floor(o.n) : 0); }
+  function compterEnvoi() { duJour = { jour: iso(new Date()), n: envoisDuJour() + 1 }; try { localStorage.setItem("wzp_jour", JSON.stringify(duJour)); } catch (e) {} }
   // fermée une fois : plus rien dans cette commune pendant 30 jours ; fermée dans deux communes : plus rien nulle part pendant 30 jours
   function silence(nom, t) { var o = notes("wzp_non"), l = Object.keys(o).filter(function (k) { return t - o[k] < 30 * 864e5; }); return l.length > 1 || l.indexOf(plat(nom)) >= 0; }
 
@@ -353,6 +357,8 @@
       photo: image, droit: r("droit"), gens: !!r("gens"), pseudo: q("pseudo"), contact: q("contact"), type: SORTES[q("type")] ? q("type") : "evenement", quand: q("quand"), lien: r("lien"), role: q("role"), regles: !!r("regles"), majeur: !!r("majeur"), email: u ? u.email : "" };
   }
   function formulaire(neuf) {
+    if (envoisDuJour() >= PAR_JOUR) return ecran("limite", "À demain", "<h1>Merci, c’est déjà beaucoup&nbsp;!</h1><p>Tu as envoyé " + PAR_JOUR + " propositions aujourd’hui. Une personne de Whazup vérifie chacune d’elles, alors on s’arrête là pour ce jour. Tu pourras continuer demain.</p>" +
+      '<p>Quelque chose d’urgent&nbsp;? Écris à <a href="mailto:whazup.contact@gmail.com" style="color:var(--coralk)">whazup.contact@gmail.com</a>.</p><button type="button" class="wzp-go" data-wzp="propositions">Voir mes contributions</button>');
     if (neuf || !brouillon) {
       if (neuf) brouillon = null; choisie = null; image = null;
     }
@@ -466,6 +472,7 @@
 
   function envoyer(d) {
     if (envoi) return;
+    if (envoisDuJour() >= PAR_JOUR) return erreur(d, ["", "Tu as déjà envoyé " + PAR_JOUR + " propositions aujourd’hui. Reviens demain pour celle-ci."]);   // formulaire resté ouvert dans un autre onglet
     var b = d.querySelector("form>.wzp-go"), v = lire(d), bad = null, u = null;
     d.querySelector(".wzp-er").hidden = true;
     var fin = function (e) { envoi = false; b.disabled = false; b.textContent = "Envoyer"; if (e) erreur(d, e); };
@@ -481,7 +488,7 @@
         var id = PRE + Date.now(), essai = false, f = fiche(id, v, pos, u);
         return db.collection("communityEvents").doc(id).set(f)
           .catch(function (e) { if (e && e.code === "essai/lecture-seule") essai = true; else throw e; })
-          .then(function () { mesure("s-wzenvoi"); noter("wzp_fait", v.commune.nom); if (essai) garderEssai(f); fin(); brouillon = null; image = null; choisie = null; d.remove(); delete retourA["wzp-form"]; merci(v, essai); });
+          .then(function () { mesure("s-wzenvoi"); noter("wzp_fait", v.commune.nom); if (essai) garderEssai(f); else compterEnvoi(); fin(); brouillon = null; image = null; choisie = null; d.remove(); delete retourA["wzp-form"]; merci(v, essai); });
       });
     }).catch(function (e) { console.error(e); fin(["", "L’envoi a échoué. Rien n’est perdu : réessaie dans un instant."]); });
   }
@@ -639,6 +646,7 @@
   window.addEventListener("hashchange", adresse);
   function entree() { ici = null; roleLien = ""; page(); }
   window.__wzWhazupeurs = entree; entree.pret = true;
+  envoisDuJour();   // le compteur d'un autre jour ne reste pas sur le téléphone
   window.__wzpOutils = { raconte: raconte, aDire: aDire, dire: dire, compter: compter, melanger: melanger, genre: genre, PRE: PRE, esc: esc, net: net, est: est, etat: etat, retiree: retiree, objectif: objectif, verifier: verifier, chercher: chercher, invitation: invitation, trouver: trouver, slug: slug, but: but, message: message, chemin: chemin, SORTES: SORTES, silence: silence, prixTexte: prixTexte, fiche: fiche, demande: demande, deja: deja, nettoyer: nettoyer, plat: plat, de: de, quand: quand, ecran: ecran, fermer: fermer, erreur: erreur, EX: EX };   // whazupeurs-moderation.js, tests/whazupeurs.test.js
   window.__wzpRendu = plusTard;
   if (ESSAI && !window.__wzBaseEssai) { var ex = document.createElement("script"); ex.src = "whazupeurs-exemples.js"; document.head.appendChild(ex); }
