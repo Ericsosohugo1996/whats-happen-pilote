@@ -146,10 +146,13 @@
   // Au démarrage state.city vaut encore la ville par défaut (Paris) ; fast-open.js remet la ville du visiteur un peu après.
   // Avant, toutes les sorties de Paris (1,3 Mo) partaient pour rien et passaient devant celles de sa ville.
   // Pour tout annuler : remplacer « returningCity() » par « "" » dans neededKeys().
+  var communeRetour = null;   // le visiteur avait choisi une commune (Die, Loudun…) : elle revient, pas la ville par défaut (avant, il retombait sur Paris)
+  window.__wzCommuneRetour = function () { return communeRetour; };
   var backCity = "", defCity = null, backBorn = Date.now();
   try {
     var qs = new URLSearchParams(location.search);   // lien direct vers une ville (?ville=…) ou une sortie (?ev=…&v=…) : la ville du lien d'abord
     backCity = qs.get("ville") || (qs.get("ev") ? qs.get("v") || "" : hasStoredCity ? lastOpen.city : "");
+    if (hasStoredCity && !qs.get("ville") && !qs.get("ev") && lastOpen.com && isFinite(lastOpen.com.lat) && isFinite(lastOpen.com.lng) && lastOpen.com.label) { communeRetour = lastOpen.com; backCity = ""; }
   } catch (e) {}
   ["pointerdown", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { if (!document.getElementById("splash-screen")) backCity = ""; }, true); });
   function returningCity() {
@@ -162,7 +165,7 @@
   // déc. 2026 : la ville du visiteur est posée dès le premier affichage (event-links.js). Avant, Paris était dessiné d'abord, et un
   // téléphone lent le montrait ~2 s avant la bonne ville. Si l'écran « Où sors-tu ? » passe en attendant fast-open.js, le voile reste (20 s au plus).
   // Pour annuler : retirer __wzVilleRetour ici et dans event-links.js.
-  var retour = hasStoredCity && backCity && backCity === lastOpen.city ? backCity : "";
+  var retour = communeRetour || hasStoredCity && backCity && backCity === lastOpen.city ? lastOpen.city : "";
   window.__wzVilleRetour = function () { try { return retour && CITIES[retour] ? retour : ""; } catch (e) { return ""; } };
   window.__wzCityPending = function () { try { return !!returningCity() || document.body.classList.contains("wz-nocity") && !!window.__wzVilleRetour() && !window.__wzVillePosee && Date.now() - backBorn < 20000; } catch (e) { return false; } };   // lu par le voile de démarrage (index.html)
 
@@ -222,29 +225,41 @@
   // Pour un lien vers une sortie lointaine (?d=AAAA-MM-JJ, ou date dans l'identifiant),
   // le fichier complet part directement : le petit paquet des prochains jours ne la contient pas.
   // Pour tout annuler : retirer ce bloc, « lointain » et prendre() dans loadKey().
-  var avance = {}, lointain = "";
+  var avance = {}, lointain = "", depart = Date.now();
   try {
     var ql = new URLSearchParams(location.search), jour = (ql.get("ev") && (ql.get("d") || (/(\d{4}-\d{2}-\d{2})$/.exec(ql.get("ev")) || [])[1])) || "";
     // le petit paquet couvre 10 jours (split-data.js), 11 par prudence : on ne le saute que si la sortie est sûrement après
     if (/^\d{4}-\d{2}-\d{2}$/.test(jour) && Date.parse(jour) > Date.now() + 11 * 864e5) lointain = ql.get("v") || "";
   } catch (e) {}
+  // Ce qui peut attendre la première photo : idea.js, la liste des photos gardées chez nous (Paris). Sur un téléphone lent, ces fichiers lui prenaient
+  // la moitié du réseau. Partent dès que l'accueil est montré avec sa première photo, au premier toucher, ou une seconde et demie après l'accueil.
+  var apres = [], parti = false;
+  function partir() { if (parti) return; parti = true; apres.splice(0).forEach(function (f) { try { f(); } catch (e) {} }); }
+  window.__wzApresPhoto = function (f) { if (parti) f(); else apres.push(f); };
+  document.addEventListener("pointerdown", partir, { once: true, capture: true, passive: true });
+  (function voirPhoto(vu) {
+    if (parti) return;
+    var ici = !document.documentElement.classList.contains("wz-boot"), im = ici && document.querySelector("#nv-mq .nv-min[data-ev] img"); if (ici) vu = vu || Date.now();
+    if (im && im.complete || vu && Date.now() - vu > 1500 || Date.now() - depart > 8000) return partir();
+    setTimeout(function () { voirPhoto(vu); }, 60);
+  })(0);
   // ---- Paris : les cartes « À ne pas manquer ce soir », choisies à l'avance par le robot (premieres-cartes.js, 6 Ko) ----
   // Demandées tout de suite avec leurs deux premières photos ; nouveau/nouveau.js les montre jusqu'à l'arrivée du calendrier complet.
   // Pour annuler : retirer ce bloc.
   try {
-    if (backCity === "paris" && !new URLSearchParams(location.search).get("ev") && !window.__wzTete) origFetch("/data/premieres/paris.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (backCity === "paris" && !new URLSearchParams(location.search).get("ev") && !window.__wzTete && (window.__wzParisTete = true)) origFetch("/data/premieres/paris.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var jour = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });   // AAAA-MM-JJ : app.js, et son calcul du jour, ne sont pas encore là
       var creneaux = d && d.j && d.j[jour]; if (!creneaux || !creneaux.length) return;
-      var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, now = h(20), ici = creneaux[0];
+      var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, mn = +h(0).slice(0, 2) * 60 + +h(0).slice(3), now = mn < 20 ? "00:00" : h(20), ici = creneaux[0];
       creneaux.forEach(function (c) { if (c[0] <= h(0)) ici = c; });
-      // une sortie commencée depuis plus de 20 minutes n'est jamais montrée, même règle que nouveau/selection.js
-      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && !(e.time < now && !(e.horaires && e.horaires.fin > now)); });
+      // une sortie commencée ou bientôt finie n'est jamais montrée : « lim », calculé par le robot avec la règle de nouveau/selection.js
+      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && (e.lim ? mn <= e.lim : !(e.time < now)); });
       if (l.length < 2) return;
       window.__wzTete = { ville: "paris", jour: jour, l: l, quand: Date.now() };
       l.slice(2).forEach(function (e) { window.__wzAdressePhoto(e.photo, e.local); });
-      l.slice(0, 2).forEach(function (e) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.href = window.__wzAdressePhoto(e.photo, e.local); document.head.appendChild(p); });   // l'adresse que la carte affichera : demander l'originale la téléchargeait pour rien
+      l.slice(0, 2).forEach(function (e, i) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.fetchPriority = i ? "auto" : "high"; p.href = window.__wzAdressePhoto(e.photo, e.local); document.head.appendChild(p); });   // l'adresse que la carte affichera : demander l'originale la téléchargeait pour rien
       if (window.__nvTete) window.__nvTete();
-    }).catch(function () {});
+    }).catch(function () {}).then(function () { if (!window.__wzTete) partir(); });   // pas de cartes prêtes (petit fichier absent, plus rien ce soir) : rien ne doit attendre
   } catch (e) {}
   // les photos des deux premières cartes sont demandées dès que les cartes existent, sans attendre le calcul de la page
   function premieresPhotos() {
@@ -265,7 +280,8 @@
   // ville choisie dont les sorties ne sont pas encore arrivées : pas de nombre ni de cartes provisoires (Paris affichait « Aujourd'hui 5 » en quittant Sens)
   var essaye = {};
   window.__wzEnRoute = function (key) {
-    try { var id = "events/" + key; return !!(index && index.events && index.events[key] && !state.userPos && !loaded[id] && !essaye[id]); } catch (e) { return false; }
+    try { if (state.userPos) return !!(window.__wzLocal && window.__wzLocal.attend && window.__wzLocal.lat === state.userPos.lat && window.__wzLocal.lng === state.userPos.lng);   // commune : le rayon n'est pas encore choisi (local-areas.js)
+      if (!index && !fallbackDone) return true; var id = "events/" + key; return !!(index && index.events && index.events[key] && !state.userPos && !loaded[id] && !essaye[id]); } catch (e) { return false; }
   };
   function loadKey(kind, key) {
     var id = kind + "/" + key;
@@ -296,7 +312,7 @@
     var job;
     if (hasSoon) {
       // Paris : d'abord quelques centaines de sorties, les meilleures (premier-paquet.js), remplacées par le petit paquet dès qu'il est là
-      var premieres = null, tete = index.vite && index.vite[key] && !lointain && !avance["/data/events/" + key + ".soon.json"] ? lire("/data/events-vite/" + key + ".json").catch(function () { return null; }).then(function (l) {
+      var premieres = null, tete = index.vite && index.vite[key] && !lointain && !avance["/data/events/" + key + ".soon.json"] ? (window.__wzParisTete && key === "paris" ? new Promise(window.__wzApresPhoto) : Promise.resolve()).then(function () { return lire("/data/events-vite/" + key + ".json"); }).catch(function () { return null; }).then(function (l) {
         if (!Array.isArray(l) || !l.length) return;
         premieres = new Set(l); state[sk] = state[sk].concat(l); window.__wzPremieres = key;
         rerender();
@@ -514,8 +530,14 @@
       img.addEventListener("load", function () { done(img); });
       img.setAttribute("src", c[0]);
       var carte = defile && img.closest("#event-list .event-card"); if (carte) preparer(carte);
+      if (tot && !defile && img.closest("#event-list")) { clearTimeout(tot); tot = setTimeout(premieres, 300); }
     } catch (e) {}
   }
+  // premier coup de pouce : les trois premières cartes de la liste attendaient ce moment-là pour demander leur photo (fond bleu 0,4 s, vidéo d'Eric,
+  // 31/12/2026). Elles sont demandées un peu avant, une fois la première photo montrée et les sorties de la ville arrivées. Pour annuler : retirer tot et premieres()
+  var tot = 0;
+  function premieres() { if (!defile) [].slice.call(document.querySelectorAll("#event-list .event-card"), 0, 3).forEach(function (c) { if (avance) c.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; }); }); }
+  window.__wzApresPhoto(function () { var n = 0; (function voir() { if (!window.__wzSortiesLa && n++ < 20) return setTimeout(voir, 500); tot = setTimeout(premieres, 700); })(); });
   window.addEventListener("scroll", function () { defile = true; document.querySelectorAll("#event-list .event-card").forEach(preparer); }, { once: true, passive: true });
   function scan(node) {
     if (!node || node.nodeType !== 1) return;
@@ -544,7 +566,7 @@
   scan(document.documentElement);
   var localReady = Promise.resolve();
   try {
-    localReady = fetch("photos-local/index.json", { priority: "low" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    localReady = (window.__wzParisTete ? new Promise(function (ok) { window.__wzApresPhoto(ok); }) : localReady).then(function () { return fetch("photos-local/index.json", { priority: "low" }); }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.h) return; var m = {}; for (var i = 0; i < j.h.length; i++) m[j.h[i]] = 1; local = m;
     }).catch(function () {});
   } catch (e) {}

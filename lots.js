@@ -9,7 +9,7 @@ module.exports = {
   ],
   "lot-2.js": [
     "city-photos-loader.js", "event-links.js", "intro-globe.js", "weather.js", "notifications.js", "time-filter.js", "surprise-me.js",
-    "bars-inscription.js", "ongoing-events.js", "shotgun-link.js", "itinerary-me.js", "share-event.js", "week-view.js", "free-search.js",
+    "ongoing-events.js", "shotgun-link.js", "itinerary-me.js", "share-event.js", "week-view.js", "free-search.js",
     "loading-mascot.js",
   ],
   "lot-3.js": [
@@ -25,7 +25,7 @@ module.exports = {
     "dedupe.js", "bonnes-adresses-home.js",
   ],
   "lot-6.js": [
-    "decouvrir.js", "noel.js", "nouvel-an.js", "nouveau/recherche.js", "nouveau/selection.js", "nouveau/nouveau.js", "nouveau/carte.js",
+    "noel.js", "nouvel-an.js", "nouveau/recherche.js", "nouveau/selection.js", "nouveau/nouveau.js", "nouveau/carte.js",
     "nouveau/fiche.js", "nouveau/favoris.js", "nouveau/ameliorations.js", "deeplink.js",
   ],
 };

@@ -75,7 +75,9 @@
       // pendant « Prépare ton séjour » la ville est changée provisoirement : on ne la retient pas
       try { if (typeof __exploreSavedCity !== "undefined" && __exploreSavedCity !== undefined) return; } catch (e) {}
       if (!cityOk(state.city)) return;
-      var v = JSON.stringify({ city: state.city, pos: !!state.userPos, t: Date.now() });
+      var o = { city: state.city, pos: !!state.userPos, t: Date.now() }, L = window.__wzLocal, u = state.userPos;
+      if (L && u && L.commune && L.lat === u.lat && L.lng === u.lng) o.com = { lat: L.lat, lng: L.lng, label: L.label, km: L.km };   // la commune choisie, pour la retrouver
+      var v = JSON.stringify(o);
       if (localStorage.getItem(KEY) !== v) localStorage.setItem(KEY, v);
     } catch (e) {}
   }
@@ -92,7 +94,8 @@
       };
     } catch (e) {}
     if (fast && cityOk(last.city)) {
-      try { applyCity(last.city); upgradeToPosition(); } catch (e) { console.error("Ouverture rapide impossible", e); }
+      var com = window.__wzCommuneRetour && window.__wzCommuneRetour();
+      try { if (com && window.__wzAllerCommune) window.__wzAllerCommune(com); else { applyCity(last.city); upgradeToPosition(); } } catch (e) { console.error("Ouverture rapide impossible", e); }
     }
   }
 

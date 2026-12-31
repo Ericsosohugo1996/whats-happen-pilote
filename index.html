@@ -71,6 +71,8 @@
 html:has(> body > #splash-screen > .splash-logo),html:has(> body > #splash-screen > .splash-logo) body{background:#050e22 !important}
 /* l'ancien bonhomme plat reste caché : il s'animait avant celui en 3D, on croyait voir l'ouverture deux fois */
 #splash-screen>.splash-logo{display:none !important}
+/* ancien bandeau de ville, jamais montré : sans cette ligne, sa photo (35 Ko) partait avant celles des sorties */
+#locate-bar-photo{display:none !important}
 html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;text-align:center;z-index:1;font:600 34px/1 Fraunces,Georgia,serif;color:#E85D3D;opacity:.75;pointer-events:none}</style>
 <script id="wz-veil-js">
 /* Voile de démarrage : l'accueil reste invisible tant que son habillage n'est pas prêt (évite de voir défiler plusieurs versions). Filet : 5,5 s maximum.
@@ -91,7 +93,11 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   function go(){ if(done) return; done=true; d.classList.remove("wz-boot"); plusTard(0); }
   /* les polices des autres écrans passent après les sorties de la ville (8 s au plus) */
   function plusTard(n){ if(window.__wzSortiesLa||n>=16) return polices(); setTimeout(function(){ plusTard(n+1); },500); }
-  function polices(){ var l=document.createElement("link"); l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"; document.head.appendChild(l); }
+  /* feuille ajoutée après l'ouverture : son texte est lu, puis posé avant les autres feuilles. Avec une balise link, Safari ne dessine aucun élément nouveau (les cartes de l'accueil) tant qu'elle n'est pas arrivée. Lecture impossible : la balise, comme avant */
+  window.__wzFeuille=function(u){ function poser(e){ document.head.insertBefore(e,document.head.querySelector('link[rel="stylesheet"]')); }
+    fetch(u).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ var e=document.createElement("style"); e.textContent=t.replace(/url\((["']?)(?!["']?(?:https?:|data:|#|\/))/g,"url($1"+u.replace(/[^\/]*$/,"")); poser(e); })
+      .catch(function(){ var l=document.createElement("link"); l.rel="stylesheet"; l.href=u; poser(l); }); };
+  function polices(){ window.__wzFeuille("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"); }
   /* Le délai de secours (5,5 s) se compte maintenant À PARTIR de la disparition du bonhomme de départ : sur une connexion lente, il durait plus longtemps que le voile, et on voyait l'accueil se réorganiser juste après. Plafond absolu : 12 s. */
   var seen=false, goneAt=0;
   (function loop(){ if(done) return; try{
@@ -652,6 +658,9 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
     <script src="min/geocode-throttle.js"></script>      
 <!-- les scripts de l'accueil, regroupés en paquets : la liste et l'ordre sont dans lots.js, les paquets sont fabriqués par alleger.js -->
    <script defer src="min/lot-1.js"></script>
+<!-- ce que app.js sait de la ville demandée ; les autres villes arrivent après l'accueil (alleger.js, parVille). Lien vers une sortie, position, commune : tout, tout de suite -->
+<script id="wz-ville">(function(){var k="",tout=location.hash.length>1;try{new URLSearchParams(location.search).forEach(function(v,n){if(n==="ville")k=v;else if(!/^(page|utm_\w+|fbclid|gclid)$/.test(n))tout=true});if(!k&&!tout){var d=JSON.parse(localStorage.getItem("wz_last_open_v1")||"null");if(d&&d.city){k=d.city;if(d.pos)tout=true}}}catch(e){tout=true}
+if(tout)k="app-villes";else if(/^[a-z0-9-]+$/.test(k))k="villes/"+k;else return;document.write('<script defer src="min/'+k+'.js"><\/script>')})()</script>
 <script defer src="min/app.js"></script>
  <script defer src="min/lot-2.js"></script>
  <script defer src="min/lot-3.js"></script>

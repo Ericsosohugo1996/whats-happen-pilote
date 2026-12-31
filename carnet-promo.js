@@ -10,18 +10,9 @@
   }
   function openCarnet() { try { var b = document.getElementById("nav-carnet-btn"); if (b) b.click(); } catch (e) {} }
 
-  // ---------- 1. barre du bas : « Photo souvenir » + pastille « nouveau » sur le carnet ----------
+  // ---------- 1. cœur de la barre du haut + pastille « nouveau » sur le carnet ----------
   function nav() {
     try {
-      var bar = document.getElementById("wz-nav");
-      if (bar && !document.getElementById("nav-idea")) {
-        var b = document.createElement("button");
-        b.type = "button"; b.id = "nav-idea"; b.className = "nav-item";
-        b.innerHTML = '<span class="dot">💡</span><span class="nav-label">Une idée ?</span>';
-        bar.insertBefore(b, bar.firstChild);
-        // touché avant que l'écran (idea.js) soit arrivé : on l'ouvre dès qu'il est là
-        b.addEventListener("click", function () { if (window.__wzIdee) return; var n = 0, t = setInterval(function () { if (window.__wzIdee || ++n > 50) { clearInterval(t); if (window.__wzIdee) b.click(); } }, 100); });
-      }
       // favoris : un cœur dans la barre du haut
       var top = document.querySelector(".topbar"), fr = document.getElementById("btn-friends-header");
       if (top && fr && !document.getElementById("btn-fav-header")) {
@@ -31,8 +22,6 @@
         h.addEventListener("click", function () { var n = document.querySelector('#wz-nav .nav-item[data-view="favorites"]'); if (n) n.click(); else { try { showView("favorites"); } catch (e) {} } });
         fr.parentNode.insertBefore(h, fr);
       }
-      var cam = document.querySelector("#wz-nav .wz-cam .nav-label");
-      if (cam && cam.textContent !== "Photo souvenir") cam.textContent = "Photo souvenir";
       var car = document.getElementById("nav-carnet-btn");
       if (car && !ls("wz-carnet-seen") && !car.querySelector(".wz-new")) {
         var n = document.createElement("span"); n.className = "wz-new"; n.textContent = "nouveau"; car.appendChild(n);
