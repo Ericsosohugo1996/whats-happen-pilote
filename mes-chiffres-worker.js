@@ -117,7 +117,9 @@ async function compter(req, env, now) {
 }
 // les gestes : partages et clics vers une billetterie, un total par semaine et par sorte de page
 // « s-… » : ce qu'on fait dans « Surprends-moi » (ouvertures, enveloppes révélées, « J'y vais », fiches, partages, cœurs, réponses à la question du lendemain, souvenirs gardés)
-const SURPRISE = ["s-ouverte", "s-revelee", "s-jyvais", "s-fiche", "s-partage", "s-coeur", "s-reponse", "s-souvenir"], GESTES = ["partage", "billet"].concat(SURPRISE), TABLE_G = "CREATE TABLE IF NOT EXISTS gestes (s TEXT, p TEXT, g TEXT, n INTEGER, PRIMARY KEY (s, p, g))";
+// « s-wz… » : Les Whazupeurs (invitations vues, touchées, fermées, formulaires ouverts, propositions envoyées, messages préparés), sans la commune
+const WHAZUPEURS = ["s-wzvue", "s-wzouvre", "s-wzferme", "s-wzform", "s-wzenvoi", "s-wzinvite"];
+const SURPRISE = ["s-ouverte", "s-revelee", "s-jyvais", "s-fiche", "s-partage", "s-coeur", "s-reponse", "s-souvenir"], GESTES = ["partage", "billet"].concat(SURPRISE, WHAZUPEURS), TABLE_G = "CREATE TABLE IF NOT EXISTS gestes (s TEXT, p TEXT, g TEXT, n INTEGER, PRIMARY KEY (s, p, g))";
 async function compterGeste(x, env, now) {
   if (!ARRIVEES.includes(x.p) || !GESTES.includes(x.g) || !/^\d{4}-\d\d-\d\d$/.test(x.s)) return 400;
   const t = Date.parse(x.s + "T00:00:00Z"), age = (now - t) / JOUR; if (new Date(t).getUTCDay() !== 1 || age < -1 || age > 9) return 400;
@@ -132,8 +134,8 @@ async function gestes(env, now) {
   const j = Date.parse(jourParis(now) + "T00:00:00Z"), lundi = (k) => new Date(j - ((new Date(j).getUTCDay() + 6) % 7 + 7 * k) * JOUR).toISOString().slice(0, 10), S = [0, 1, 2, 3].map(lundi);
   const de = (g) => { const m = l.filter((x) => x.g === g && S.includes(x.s)), t = (f) => m.filter(f).reduce((a, x) => a + x.n, 0);
     return { cette: t((x) => x.s === S[0]), avant: t((x) => x.s === S[1]), pages: ARRIVEES.map((p) => [p, t((x) => x.p === p)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]) }; };
-  const surprise = SURPRISE.map((g) => { const x = de(g); return [g, x.cette, x.avant]; });
-  return { partage: de("partage"), billet: de("billet"), surprise: surprise.some((x) => x[1] || x[2]) ? surprise : null };
+  const groupe = (G) => { const t = G.map((g) => { const x = de(g); return [g, x.cette, x.avant]; }); return t.some((x) => x[1] || x[2]) ? t : null; }, wz = groupe(WHAZUPEURS);
+  return Object.assign({ partage: de("partage"), billet: de("billet"), surprise: groupe(SURPRISE) }, wz ? { whazupeurs: wz } : {});
 }
 // Seulement les semaines dont tous les visiteurs ont eu le temps de revenir (12 dernières). Nombres arrondis à la dizaine, pourcentages à l'unité.
 async function retours(env, now) {

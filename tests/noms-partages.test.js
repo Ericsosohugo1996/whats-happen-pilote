@@ -2,7 +2,8 @@
 // Le 28/12/2026, nav-back.js a ainsi remplacé une fonction de retours.js : « Surprends-moi » est resté bloqué deux jours.
 const fs = require("fs"), path = require("path"), assert = require("assert"), racine = path.join(__dirname, "..");
 // partages voulus et relus : même sens dans chaque fichier. Avant d'ajouter un nom ici, vérifier que les fichiers y rangent bien la MÊME chose.
-const VOULUS = ["__pendingFriendInviteEmail", "__pendingFriendInviteUid", "__wzIsTonight", "__wzIsoDay", "__wzListes", "__wzQuerySig", "__wzSortiesAvant", "__wzWeekend"];
+// __wzGestes : la même file d’attente dans surprise.js et whazupeurs.js (« … || [] », jamais remplacée), vidée par retours.js
+const VOULUS = ["__wzGestes", "__pendingFriendInviteEmail", "__pendingFriendInviteUid", "__wzIsTonight", "__wzIsoDay", "__wzListes", "__wzQuerySig", "__wzSortiesAvant", "__wzWeekend"];
 function partages(fichiers) {
   const qui = {};
   for (const [nom, code] of Object.entries(fichiers)) for (const m of new Set([...code.matchAll(/window\.(__\w+)\s*=(?![=>])/g)].map((x) => x[1]))) (qui[m] = qui[m] || []).push(nom);

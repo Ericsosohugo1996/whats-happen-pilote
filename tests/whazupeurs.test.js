@@ -24,7 +24,7 @@ test("prix : jamais inventé", () => { assert.deepStrictEqual([bon(), bon({ prix
 test("fiche envoyée : en attente, au nom de la personne, ville la plus proche, acceptée par les règles actuelles", () => {
   const f = O.fiche("community-whazupeur-1", bon(), { lat: 49.21, lng: 5.38, trouvee: false }, { uid: "u1" });
   assert.deepStrictEqual([f.status, f.authorId, f.city, f.isPlace, f.photo, f.price, f.place], ["pending", "u1", "verdun", false, null, "Gratuit", "Salle des fêtes, Bras-sur-Meuse"]);
-  assert.deepStrictEqual(plain(f.whazupeur), { pseudo: "Mirabelle", commune: "Bras-sur-Meuse", dep: "55", role: "habitant", compte: false, citer: false, maPhoto: false, adresseTrouvee: false });
+  assert.deepStrictEqual(plain(f.whazupeur), { pseudo: "Mirabelle", commune: "Bras-sur-Meuse", dep: "55", role: "habitant", compte: false, citer: false, maPhoto: false, adresseTrouvee: false, sorte: "evenement", lien: false });
   assert.ok(!("photoAttente" in f));
   const l = O.fiche("community-whazupeur-2", bon({ type: "lieu", date: "", photo: { url: "data:image/jpeg;base64,AAAA" }, droit: "moi" }), { lat: 1, lng: 1, trouvee: true }, { uid: "u1" });
   assert.deepStrictEqual([l.isPlace, l.category, l.date, l.photo, l.photoAttente], [true, "À voir", null, null, "data:image/jpeg;base64,AAAA"]);   // la photo attend dans la fiche privée
@@ -99,6 +99,33 @@ test("lien d'invitation : la bonne commune, même quand le nom existe plusieurs 
   assert.strictEqual(O.trouver(l, "", "saint-denis-93").dep, "93"); assert.strictEqual(O.trouver(l, "", "ajaccio-2a").nom, "Ajaccio"); assert.strictEqual(O.trouver(l, "", "rien-12"), null);
   assert.strictEqual(O.trouver(l, "Saint-Denis", "", { lat: 48.8, lng: 2.3 }).dep, "93"); assert.strictEqual(O.trouver(l, "Saint-Denis", "", { lat: -21, lng: 55 }).dep, "974");
   const m = O.message("association", l[2]); assert.ok(m.endsWith("https://whazup.fr/#whazupeurs/ajaccio-2a/association")); assert.ok(O.message("habitant", l[0]).endsWith("/saint-denis-93"));
+});
+test("cinq sortes : chacune sa vérification et sa fiche", () => {
+  const f = (o) => O.fiche("community-whazupeur-1", bon(o), { lat: 1, lng: 1, trouvee: true }, { uid: "u1" }), PH = { url: JPG };
+  assert.strictEqual(champ({ type: "activite", date: "", quand: "" }), null); assert.strictEqual(champ({ type: "adresse", date: "", prix: "" }), "lien"); assert.strictEqual(champ({ type: "adresse", date: "", prix: "", lien: "oui" }), null);
+  assert.strictEqual(champ({ type: "affiche", titre: "", lieu: "", date: "", prix: "" }), "photo"); assert.strictEqual(champ({ type: "affiche", titre: "", lieu: "", date: "", prix: "", photo: PH }), null);
+  const x = f({ type: "activite", date: "", quand: "Le mardi à 14 h" }); assert.deepStrictEqual([x.isPlace, x.recurring, x.date, x.category], [true, "Le mardi à 14 h", null, "À voir"]);
+  const y = f({ type: "adresse", lien: "oui" }); assert.deepStrictEqual([y.category, y.whazupeur.lien, y.price], ["Bons plans", true, "Voir sur place"]);
+  const z = f({ type: "affiche", photo: PH, droit: "moi" }); assert.deepStrictEqual([z.title, z.date, z.isPlace, z.place, z.whazupeur.maPhoto], ["Affiche à lire", null, false, "Bras-sur-Meuse", false]);
+});
+test("une affiche n'est jamais publiée, même si la case est cochée", async () => {
+  const { base, photos, M } = moderation([P("1", { photoAttente: JPG, title: "Affiche à lire" }, { sorte: "affiche" })]); await M.recharger(); await M.valider("community-whazupeur-1", "affiche", { title: "Loto" }, true);
+  const f = base.communityEvents["community-whazupeur-1"]; assert.deepStrictEqual([f.title, f.photo, "photoAttente" in f], ["Loto", null, false]); assert.deepStrictEqual(photos, {});
+});
+test("invitation fermée : rien pendant 30 jours dans la commune, ni ailleurs après deux refus", () => {
+  const w = monde("whazup-essai.ericbrunebarbe.workers.dev"), J = 864e5, t = 100 * J; let m = {}; w.localStorage = { getItem: () => JSON.stringify(m) }; const S = w.__wzpOutils.silence;
+  m = { die: t - J }; assert.deepStrictEqual([S("Die", t), S("Gap", t), S("Die", t + 30 * J)], [true, false, false]); m = { die: t - J, gap: t - J }; assert.strictEqual(S("Verdun", t), true);
+});
+test("chiffres : contributeurs, actifs, délais, retards, communes", () => {
+  const J = 864e5, t = +new Date(2027, 1, 1), { M } = moderation([]);
+  const l = [F({ id: "community-whazupeur-1", createdAt: t - J }), F({ id: "community-whazupeur-2", createdAt: t - 40 * J, isPlace: true }), F({ id: "community-whazupeur-3", createdAt: t - 3 * J, status: "pending", authorId: "u2" }, { compte: false }), F({ id: "community-whazupeur-4", createdAt: t - J, status: "rejected", authorId: "u3", suivi: { motif: "Publicité" } }, { commune: "Metz", dep: "57" })];
+  const o = plain(M.bilan(l, { "community-whazupeur-1": { historique: [{ le: t - J + 2 * 36e5 }] }, "community-whazupeur-2": { historique: [{ le: t - 40 * J + 10 * 36e5 }] }, "community-whazupeur-4": { historique: [{ le: t - J + 4 * 36e5 }] } }, t));
+  assert.deepStrictEqual([o.recues, o.validees, o.refusees, o.ouvertes, o.retard, o.contributeurs, o.actifs, o.nouveaux, o.avecCompte, o.delai], [4, 2, 1, 1, 1, 3, 3, 2, 2, 4]);
+  assert.deepStrictEqual(o.communes.map((c) => [c.commune, c.gens, c.lieux, c.evenements]), [["Verdun", 2, 1, 1], ["Metz", 1, 0, 0]]); assert.deepStrictEqual(o.motifs, [["Publicité", 1]]);
+});
+test("gestes : mêmes noms dans le site, le compteur et « Mes chiffres »", () => {
+  const g = [...new Set(lire("whazupeurs.js").match(/mesure\("s-[a-z]+"\)/g))].map((x) => x.slice(8, -2)).sort(), noms = (t) => [...new Set(t.match(/s-wz[a-z]+/g))].sort();
+  assert.strictEqual(g.length, 6); assert.ok(g.every((x) => /^s-[a-z]{4,10}$/.test(x))); assert.deepStrictEqual(noms(lire("mes-chiffres-worker.js")), g); assert.deepStrictEqual(noms(lire("mes-chiffres.js")), g);
 });
 test("objectif à la taille de la commune", () => { assert.deepStrictEqual([300, 4500, 22000, 0].map((n) => O.but(n).lieux), [3, 8, 15, 15]); });
 test("les exemples ne se chargent que sur la version d'essai", () => {

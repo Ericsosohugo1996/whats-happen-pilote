@@ -37,9 +37,9 @@
 "min/lot-2.js":"337362ee0e2577e0",
 "min/lot-3.js":"bbef7549642245e6",
 "min/lot-4.js":"4ddb7f77f6fbf65e",
-"min/lot-5.js":"f19e7482d535b078",
-"min/lot-6.js":"45045bf73cd8ff8b",
-"min/mes-chiffres.js":"ea27273402a5f513",
+"min/lot-5.js":"cf2bda6628d46ce3",
+"min/lot-6.js":"97fe23702cadffbe",
+"min/mes-chiffres.js":"f057fb1a56805844",
 "min/nouveau/agenda-tel.js":"e385fb30eb78ef8d",
 "min/nouveau/ecrans.css":"6d06a3770e937f56",
 "min/nouveau/nouveau.css":"fd3e7c0d93001a54",
@@ -202,7 +202,7 @@
 "min/villes/vesoul.js":"64828aa2f5b2a2f5",
 "min/villes/vichy.js":"4d6b33a6a72b3312",
 "min/warm-theme.css":"cd1b4fcafec483a6",
-"min/whazupeurs.js":"aa1cbe91fdb62856",
+"min/whazupeurs.js":"516b7c22a5ba60ec",
 "native-ios.js":"aca04b672c301907",
 "nouveau/bonhomme/body-noel.webp":"d4a0890fdbed569a",
 "nouveau/bonhomme/body.webp":"31a7a3a7af90fb9e",
@@ -224,4 +224,4 @@
 "screens-light.js":"28357c901936bd26",
 "soiree-order.js":"111702d4e3bb5d19",
 "whazupeurs-exemples.js":"10c2746c43881b3f",
-"whazupeurs-moderation.js":"be5b6d759ecf1008"}}
+"whazupeurs-moderation.js":"8bc4ec3ece64d776"}}

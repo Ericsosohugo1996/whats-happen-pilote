@@ -46,6 +46,13 @@
     }).join("") + "<p>Ce sont des gestes, pas des personnes. « J’y vais » ne prouve pas que la personne y est allée.</p>";
   }
 
+  // Les Whazupeurs : rien tant qu'aucun geste n'est arrivé
+  var WHAZUPEURS = { "s-wzvue": "Invitations vues", "s-wzouvre": "« Devenir Whazupeur » touché", "s-wzferme": "« Pas maintenant »", "s-wzform": "Formulaires ouverts", "s-wzenvoi": "Propositions envoyées", "s-wzinvite": "Messages préparés pour quelqu’un" };
+  function whazupeurs(g) {
+    if (!g || !g.whazupeurs) return "";
+    return "<h2>Les Whazupeurs</h2>" + [["Cette semaine", 1], ["La semaine d’avant", 2]].map(function (s) { return "<h3>" + s[0] + "</h3><ul>" + g.whazupeurs.map(function (x) { return "<li><span>" + (WHAZUPEURS[x[0]] || esc(x[0])) + "</span><b>" + nb(x[s[1]]) + "</b></li>"; }).join("") + "</ul>"; }).join("") + "<p>Ce sont des gestes, pas des personnes. Les contributeurs et les propositions validées sont dans « Modération », « Les Whazupeurs », « Les chiffres ».</p>";
+  }
+
   function corps(d) {
     var v = d.visites || {}, i = d.inscrits || {}, h = "<h2>Visites</h2>";
     if (v.erreur) h += panne("Visites", v.erreur);
@@ -60,7 +67,7 @@
     else h += '<div class="mc-g">' + tuile(i.vrais, i.vrais > 1 ? "personnes inscrites" : "personne inscrite") + tuile(i.ceMois, "ce mois-ci") + "</div>" +
       liste("Nouveaux inscrits par mois", i.mois.map(function (x) { var m = x[0].split("-"); return [MOIS[m[1] - 1] + " " + m[0], x[1]]; })) +
       "<p>Non comptés : " + nb(i.anonymes) + " visiteurs anonymes et " + nb(i.essais) + " comptes d’essai." + (i.partiel ? " Attention : liste trop longue, total incomplet." : "") + "</p>";
-    return h + surprise(d.gestes) + revenus(d.retours) + gestes(d.gestes) + '<p>Relevé à ' + new Date(d.le).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Les visites sont une estimation de Cloudflare.</p>";
+    return h + surprise(d.gestes) + whazupeurs(d.gestes) + revenus(d.retours) + gestes(d.gestes) + '<p>Relevé à ' + new Date(d.le).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Les visites sont une estimation de Cloudflare.</p>";
   }
 
   var fen, tour = 0;
