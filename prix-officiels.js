@@ -29,7 +29,7 @@ function prixEcrit(texte) {
   if (!l.length || l.some((v) => v > 500) || !l.some((v) => v > 0)) return "";
   if (l.length === 1 && /\b(supplement|en plus|en sus)\b|^\+/.test(t)) return "";
   // trop long pour l'étiquette : les premiers tarifs entiers
-  if (brut.length > 60) { let k = ""; for (const m of brut.split(" / ")) { if ((k + " / " + m).length > 63) break; k += (k ? " / " : "") + m; } k = k.replace(/(?: \/ )?[^/\d]*$/, (x) => (/€|euro/i.test(x) ? x : "")); if (/\d ?(€|euro)/i.test(k)) return /gratuit/i.test(k) ? "Payant · " + k : k; }
+  if (brut.length > 60) { let k = ""; for (const m of brut.split(" / ")) { if ((k + " / " + m).length > 63) break; k += (k ? " / " : "") + m; } k = k.replace(/(?: \/ )?[^/\d]*$/, (x) => (/€|euro/i.test(x) ? x : "")); if (k.lastIndexOf("(") > k.lastIndexOf(")")) k = k.slice(0, k.lastIndexOf("(")).trim(); if (/\d ?(€|euro)/i.test(k)) return /gratuit/i.test(k) ? "Payant · " + k : k; }
   const p = lisible(brut.length > 60 ? brut.slice(0, 60).replace(/[\s/;,:-]+$/, "").padEnd(59, " ") : brut);
   if (sansPrix(p) || !/\d/.test(p)) return "Payant";
   return /gratuit/i.test(p) && !/^payant/i.test(p) ? "Payant · " + p : p;   // l'appli lit « Gratuit » en premier : « 12 € - gratuit moins de 18 ans » est payant

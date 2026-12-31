@@ -4,7 +4,7 @@ const P = require("../prix-officiels.js");
 const L = (k, l) => [{ key: k, label: { "@fr": l || k } }], S = (...p) => ({ offers: [{ priceSpecification: p }] });
 
 test("texte écrit par l'office : le prix, ou rien", () => {
-  for (const [t, p] of [["Entrée libre, sans réservation.", "Gratuit"], ["gratuit", "Gratuit"], ["Visite gratuite", "Gratuit"], ["8€", "8€"], ["Payant", "Payant"], ["Participation libre mais nécessaire", "Participation libre"],
+  for (const [t, p] of [["Entrée libre, sans réservation.", "Gratuit"], ["gratuit", "Gratuit"], ["Visite gratuite", "Gratuit"], ["8€", "8€"], ["18€ / 14€\nEligible aux pass Liberté et Passion", "18€ / 14€ / Eligible aux pass Liberté et Passion"], ["Tarifs par mail", ""], ["Payant", "Payant"], ["Participation libre mais nécessaire", "Participation libre"],
     ["Plein 19€\nRéduit 17€\nAbonné 14€\nJunior 8€", "Plein 19€ / Réduit 17€ / Abonné 14€ / Junior 8€"], ["12/8€ - Gratuit moins de 18 ans", "Payant · 12/8€ - Gratuit moins de 18 ans"],
     ["Tarif plein : 10€ / Tarif réduit : 5€ / Tarif enfant (12 à 18 ans) : 2,50€ / Tarif senior : 8€", "Tarif plein : 10€ / Tarif réduit : 5€"]]) assert.strictEqual(P.prixEcrit(t), p, t);
   for (const t of ["", "NC", "sur place", "/", "Gratuit pour les moins de 12 ans", "Sur inscription", "Entrée gratuite sous invitation. +3€ le verre", "Adhésion annuelle : 20 €", "Animations gratuites à la médiathèque. Projections payantes au cinéma.", "Parking gratuit", "+1€ en supplément"]) assert.strictEqual(P.prixEcrit(t), "", t);
