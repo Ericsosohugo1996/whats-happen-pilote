@@ -182,10 +182,10 @@
     delete ev.photoVenue; delete ev.photoArtist; delete ev.photoDt; delete ev.photoOrganizer;
   }
   // marché, brocante, festival, exposition… sans photo : la vraie photo de SA commune plutôt que la halle d'une autre ville (27/12/2026).
-  // Un concert, une soirée, un match ou un bar gardent l'image de leur ambiance. Dans la ville de la page elle-même aussi :
+  // Un concert rock, un réveillon ou un bar gardent l'image de leur ambiance ; un loto, une randonnée ou un concert d'église, non (R.ambianceJuste). Dans la ville de la page elle-même aussi :
   // sinon tous ses marchés montreraient la même photo.
   function communeDabord(ev) {
-    if (/^(Musique|Soirée|Sport|Bar)$/.test(ev.category) || ev.isPlace || R.isBarOrResto(ev)) return false;
+    if (ev.category === "Bar" || ev.isPlace || R.isBarOrResto(ev) || (/^(Musique|Soirée)$/.test(ev.category) && R.ambianceJuste(ev))) return false;
     if (cleCommune(ev.place).replace(/ /g, "").replace(/^sainte?(?=.)/, "st") === String(ev.city || "").replace(/^sainte?(?=.)/, "st")) return false;
     return setCommune(ev);
   }
@@ -227,6 +227,7 @@
     }
     if (isStock(u)) { setAmbiance(ev, u, ""); return; }
     // banque d'images : gardée, mais annoncée comme illustration ; photo-du-lieu.js met la vraie photo du lieu à la place quand on l'a
+    if (!ev.photoGeneric && R.banque(ev) && /^(Marché|Brocante|Expo|Festival)$/.test(ev.category) && communeDabord(ev)) return;   // un étal ou un tableau de banque d'images : sa commune d'abord (30/12/2026)
     if (!ev.photoGeneric && R.banque(ev)) { setAmbiance(ev, u, String(ev.photoCredit || "").replace(/^(Photo|Image)\s*:\s*/i, "")); return; }
     if (ev.photoGeneric) {
       var pool = POOL && POOL[u];

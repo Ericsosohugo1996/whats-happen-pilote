@@ -426,6 +426,7 @@ for (const { kind, file } of SOURCES) {
     // « Complet » coché par l'organisateur sur OpenAgenda (voir openagenda-etat.js), relevé avant la réunion des doublons
     completOA = require("./openagenda-etat.js").relever(items);
     { const AN = require("./annulees.js"), r = AN.reportees(items), c = AN.autresCopies(items, (e) => require("./fiabilite.js").estAnnulee(e, fq)); items = c.items; console.log("annulées chez une autre source :", JSON.stringify(c.retirees), "| reportées à leur nouvelle date :", r); }
+    console.log("réveillons d'une seule nuit, plus annoncés le 1er janvier :", require("./reveillons.js").uneSeuleNuit(items));
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));

@@ -28,6 +28,14 @@ const P = { a: photo("place du Forum") }, dessin = async (e, v) => assert.ok((aw
   await t("intérieur d'une cathédrale : dessin, ce n'est pas le quartier", () => dessin({}, { a: photo("Cathédrale", { u: W + "Cath%C3%A9drale_-_Int%C3%A9rieur.jpg" }) }));
   await t("photo refusée à l'œil : dessin", () => dessin({}, { "ess-wd-Q14629222": photo("place A") }));
   await t("photo de la commune, d'ambiance ou affiche : gardée", async () => { for (const x of [{ photoCommune: true }, { photoAmbiance: true }, { photoGeneric: undefined }]) assert.strictEqual((await voir({ photo: "https://x/p.jpg", photoNeutral: undefined, ...x }, P))[0].photo, "https://x/p.jpg"); });
+  await t("marché, brocante, exposition : la place voisine plutôt que la halle d'une autre ville ; un concert garde son ambiance", async () => {
+    const x = { photo: "https://x/halle.jpg", photoNeutral: undefined, photoAmbiance: true };
+    for (const category of ["Marché", "Brocante", "Expo", "Festival"]) { const e = (await voir({ ...x, category }, P))[0]; assert.ok(e.photoQuartier && !e.photoAmbiance && e.photoGeneric, category); }
+    for (const [category, title] of [["Musique", "Soirée jazz"], ["Soirée", "Bal du nouvel an"], ["Famille", "Atelier"]]) assert.ok((await voir({ ...x, category, title }, P))[0].photoAmbiance, category);
+    for (const [category, title] of [["Musique", "Concert de l'Épiphanie"], ["Soirée", "Loto"], ["Sport", "Badminton"]]) {
+      assert.ok((await voir({ ...x, category, title, photo: W + "stade.jpg" }, P))[0].photoQuartier, title);
+      assert.ok((await voir({ ...x, category, title }, P))[0].photoAmbiance, "image choisie par l'organisateur : gardée"); }
+    assert.ok((await voir({ ...x, category: "Marché", lat: 45.006 }, P))[0].photoAmbiance, "trop loin : garde l'ambiance"); });
   await t("monument sans photo : dessin", () => dessin({ isPlace: true }, P));
   await t("même événement, même photo chaque jour ; trois photos au plus, les plus proches", async () => {
     const v = { a: photo("place A"), b: photo("place B"), c: photo("place C"), loin: photo("place D", { lat: 44.998 }) }, l = await voir(Array.from({ length: 40 }, (_, i) => ({ id: "e" + i, title: "Pièce " + (i >> 1) })), v);
