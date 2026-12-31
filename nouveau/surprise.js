@@ -565,13 +565,17 @@
   };
   // lien reçu d'un ami : ?ev=…&v=…&surprise=1 → l'enveloppe fermée au lieu de la fiche (une seule fois)
   try {
-    var q = new URLSearchParams(location.search), wait = q.get("surprise") === "1" && (q.get("ev") || "").trim();
+    var q = new URLSearchParams(location.search), wait = q.get("surprise") === "1" && (q.get("ev") || "").trim(), debut = 0;
     if (wait) {
       var wrap = function () {
         var o = window.openDetail; if (!wait || typeof o !== "function" || o.__wzSur) return;
         var w = function (id) {
           if (!wait || String(id) !== wait) return o.apply(this, arguments);
-          wait = ""; var ev = api() && api().find(id); if (!ev) return o.apply(this, arguments);
+          if (!api()) {   // idea.js pas encore arrivé : la fiche s'ouvrait et la surprise était gâchée. On l'attend, 6 s au plus
+            if (!debut) { debut = Date.now(); (function voir() { if (!api() && Date.now() - debut < 6000) return void setTimeout(voir, 80); if (!api()) wait = ""; w(id); })(); }
+            return;
+          }
+          wait = ""; var ev = api().find(id); if (!ev) return o.apply(this, arguments);
           G = { ami: true, ids: [], seen: {}, list: [], ratees: [], jours: [], next: (api().montrable(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { return { ev: ev, src: good(im) ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0 }; }) };
           build(); envelope();
         };

@@ -1397,6 +1397,7 @@
       const s = doc.data();
       const dateStr = new Date(s.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
       const overlay = document.createElement("div");
+      overlay.id = "souvenir-partage"; overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-label", "Souvenir partagé");   // le retour du téléphone le ferme (nav-back.js) au lieu de quitter le site
       overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;";
       overlay.innerHTML = '<div style="background:#fff;border-radius:20px;padding:20px;max-width:380px;width:100%;">' +
         '<div style="font-size:10px;color:#E85D3D;font-weight:700;margin-bottom:10px;">✨ SOUVENIR PARTAGÉ SUR WHAZUP</div>' +
