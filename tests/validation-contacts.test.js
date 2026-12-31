@@ -14,7 +14,7 @@ function essai(fiche, panne) {
       commit: async () => { if (panne) throw new Error("panne"); l.forEach((f) => f()); } }; },
   };
   const firebase = { firestore: { FieldValue: { delete: () => EFFACE } } };
-  return new Function("db", "firebase", code + "; return validerFiche;")(db, firebase)("x").then(() => base, () => base);
+  return new Function("db", "firebase", "window", code + "; return validerFiche;")(db, firebase, {})("x").then(() => base, () => base);
 }
 const t = async (n, f) => { try { await f(); console.log("ok  ", n); } catch (e) { console.log("KO  ", n, "\n", e.message); process.exitCode = 1; } };
 (async () => {

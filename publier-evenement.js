@@ -22,6 +22,35 @@
     remettre: function () { liste(); }   // après l'envoi : le formulaire repart de la liste des villes
   };
 
+  // ---------- photo jointe à une fiche proposée (événement, lieu, soirée d'un bar) ----------
+  // Le stockage n'accepte une photo que dans le dossier de la personne connectée. Avant (31/12/2026), elle partait dans « communityEvents/ », refusé :
+  // elle se perdait sans un mot. Elle est maintenant redessinée et réduite sur le téléphone (sans position GPS), gardée dans la fiche en attente
+  // (« photoAttente », lue seulement par son auteur et par l'administrateur), et rangée avec les photos publiques à la validation. Même méthode que whazupeurs.js.
+  var POIDS = 700000;   // une fiche fait 1 Mo au plus dans la base
+  function sure(t) { return /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/.test(t || "") && t.length <= POIDS ? t : ""; }
+  function dessiner(i, cote) {
+    var k = Math.min(1, cote / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k);
+    var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); return c;
+  }
+  function charger(u) { return new Promise(function (ok, ko) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ko(new Error("photo illisible")); }; i.src = u; }); }
+  window.__wzPhotoFiche = {
+    sure: sure,
+    reduire: function (f) {
+      if (/svg/i.test(f.type) || f.size > 30e6) return Promise.reject(new Error("photo refusée"));
+      var u = URL.createObjectURL(f), fin = function () { URL.revokeObjectURL(u); };
+      return charger(u).then(function (i) {
+        for (var cote = 1200, q = 0.82, t = ""; cote >= 300; cote = Math.round(cote * 0.85), q = 0.75) { t = sure(dessiner(i, cote).toDataURL("image/jpeg", q)); if (t) break; }
+        if (!t) throw new Error("photo illisible"); return t;
+      }).then(function (t) { fin(); return t; }, function (e) { fin(); throw e; });
+    },
+    // à la validation : la photo est redessinée, puis rangée dans le dossier de l'administrateur connecté ; renvoie son adresse publique.
+    // Même nom que dans whazupeurs-moderation.js, qui sait l'effacer.
+    ranger: function (id, t) {
+      return charger(sure(t)).then(function (i) { return new Promise(function (ok, ko) { dessiner(i, 1200).toBlob(function (b) { if (b) ok(b); else ko(new Error("photo illisible")); }, "image/jpeg", 0.85); }); })
+        .then(function (b) { var ref = firebase.storage().ref().child("souvenirs/" + firebase.auth().currentUser.uid + "/whazupeur-" + id + ".jpg"); return ref.put(b, { contentType: "image/jpeg" }).then(function () { return ref.getDownloadURL(); }); });
+    }
+  };
+
   // la ville Whazup la plus proche de la commune, et si elle est loin
   function rattacher(c) {
     var k = "", d = Infinity;

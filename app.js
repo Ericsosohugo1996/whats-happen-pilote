@@ -13728,10 +13728,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Mettre une fiche en ligne : l'email et le contact de la personne partent dans « communityContacts » (administrateur seulement),
   // la fiche publique n'en garde rien. Les deux écritures passent ensemble, ou aucune.
+  // une photo jamais publiée ne reste pas dans une fiche refusée
+  function refus(s){ return { status: s, photoAttente: firebase.firestore.FieldValue.delete() }; }
   function validerFiche(id){
     const ref = db.collection("communityEvents").doc(id);
     return ref.get().then(d => {
-      const ev = d.data() || {}, prive = {}, maj = { status: "approved" }, lot = db.batch();
+      const ev = d.data() || {}, P = window.__wzPhotoFiche, t = P && P.sure(ev.photoAttente);
+      if (ev.photoAttente && !P) throw new Error("page pas encore prête");   // jamais de photo effacée sans avoir été rangée
+      return (t ? P.ranger(id, t) : Promise.resolve("")).then(url => [ev, url]);   // photo non rangée : la fiche n'est pas validée, on peut recommencer
+    }).then(([ev, url]) => {
+      const prive = {}, maj = { status: "approved" }, lot = db.batch();
+      if (url) maj.photo = url;
+      if ("photoAttente" in ev) maj.photoAttente = firebase.firestore.FieldValue.delete();
       ["authorEmail", "contact"].forEach(c => { if (c in ev){ if (ev[c]) prive[c] = ev[c]; maj[c] = firebase.firestore.FieldValue.delete(); } });
       if (Object.keys(prive).length) lot.set(db.collection("communityContacts").doc(id), prive, { merge: true });
       lot.update(ref, maj);
@@ -13753,7 +13761,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
         const idf = String(ev.id || doc.id), bar = idf.startsWith("community-lieu-"), resto = idf.startsWith("community-lieu-bar-");
         card.innerHTML =
-          (/^https:\/\//.test(ev.photo || "") ? '<img alt="" src="' + h(ev.photo) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
+          (/^https:\/\//.test(ev.photo || "") || (window.__wzPhotoFiche && window.__wzPhotoFiche.sure(ev.photoAttente)) ? '<img alt="" src="' + h(/^https:\/\//.test(ev.photo || "") ? ev.photo : ev.photoAttente) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
           '<div style="font-weight:700; font-size:14px;">' + (bar ? (resto ? "🍸 " : "🏛️ ") : "") + h(ev.title) + "</div>" +
           '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? (resto ? "Inscription d'un bar · " : "Inscription d'un lieu · ") + h(ev.place) : h(ev.category) + " · " + h(ev.commune || (CITIES[ev.city] ? CITIES[ev.city].name : ev.city)) + " · " + h(ev.date || "sans date") + " " + h(ev.time || "") + "<br>📍 " + h(ev.place) + "<br>💶 " + (/^(Voir sur place|Non précisé)$/.test(ev.price || "") || !ev.price ? "prix non donné" : h(ev.price))) + "</div>" +
           '<div style="font-size:13px; margin-bottom:8px; white-space:pre-line;">' + h(ev.description) + "</div>" +
@@ -13827,7 +13835,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function validatedClick(e){
     const b = e.target.closest("button"); if (!b) return;
-    const statut = (id, s, ok) => { b.disabled = true; (s === "approved" ? validerFiche(id) : db.collection("communityEvents").doc(id).update({ status: s })).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
+    const statut = (id, s, ok) => { b.disabled = true; (s === "approved" ? validerFiche(id) : db.collection("communityEvents").doc(id).update(refus(s))).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
     if (b.dataset.voir){
       const f = allEvents().find(x => x.id === b.dataset.voir || String(x.id).startsWith(b.dataset.voir + "~")) || findEventById(b.dataset.voir);   // « ~ » : soirée de bar qui revient chaque semaine
       if (!f){ b.textContent = "Fiche introuvable"; return; }
@@ -13897,7 +13905,7 @@ document.addEventListener("DOMContentLoaded", () => {
       validerFiche(approveId).then(() => { renderModerationList(); renderValidated(); })
         .catch(err => { e.target.disabled = false; e.target.textContent = "Échec, réessaie"; console.error("Modération :", err); });
     } else if (rejectId) {
-      db.collection("communityEvents").doc(rejectId).update({ status: "rejected" }).then(renderModerationList);
+      db.collection("communityEvents").doc(rejectId).update(refus("rejected")).then(renderModerationList);
     }
   });
 
@@ -14202,14 +14210,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. on envoie la photo si l'utilisateur en a joint une.
-    let photoUrl = "";
+    // elle reste dans la fiche en attente et n'est rangée avec les photos publiques qu'à la validation (publier-evenement.js)
+    let photoAttente = "";
     if (publishPhotoFile) {
-      try {
-        const ref = firebase.storage().ref().child("communityEvents/" + eventId + ".jpg");
-        await ref.put(publishPhotoFile);
-        photoUrl = await ref.getDownloadURL();
-      } catch (err) {
-        console.error("Envoi de la photo impossible :", err);
+      try { photoAttente = await window.__wzPhotoFiche.reduire(publishPhotoFile); }
+      catch (err) {
+        console.error("Photo illisible :", err);
+        publishPhotoFile = null; if (publishPhotoInput) publishPhotoInput.value = ""; if (publishPhotoPreview) publishPhotoPreview.innerHTML = "";
+        if (submitBtn) submitBtn.disabled = false;
+        return showShareToast("Cette photo ne peut pas être lue. Choisis-en une autre, ou envoie sans photo.");
       }
     }
 
@@ -14228,13 +14237,14 @@ document.addEventListener("DOMContentLoaded", () => {
       lng: coords.lng,
       price: P ? P.prix(fd.get("price")) : fd.get("price") || "Voir sur place",
       thumb: "alt",
-      photo: photoUrl || null,
+      photo: null,
       description: fd.get("description") || "Événement publié par un utilisateur.",
       status: "pending",
       authorId: user.uid,
       authorEmail: user.email || null,
       createdAt: Date.now(),
     };
+    if (photoAttente) newEvent.photoAttente = photoAttente;
     if (commune) { newEvent.commune = commune.nom; if (commune.loin) newEvent.loin = true; }
 
     db.collection("communityEvents").doc(newEvent.id).set(newEvent)

@@ -128,17 +128,18 @@
       }
       var id = M.pre + Date.now(), url = "", rate = false;
       if (photo) {
-        try { var ref = firebase.storage().ref().child("communityEvents/" + id + ".jpg"); await ref.put(photo); url = await ref.getDownloadURL(); }
-        catch (e) { rate = true; console.error("Envoi de la photo impossible :", e); }
+        try { url = await window.__wzPhotoFiche.reduire(photo); }   // gardée dans la fiche en attente, voir publier-evenement.js
+        catch (e) { rate = true; console.error("Photo illisible :", e); }
       }
       var s = M.styles.filter(function (x) { var on = f.querySelector(".wb-chip.on"); return on && x[0] === on.getAttribute("data-style"); })[0] || M.styles[0], n = new Date();
       var fiche = {
         id: id, city: villeProche(pos), category: "Soirée", scene: "village", title: bar, isPlace: false,
         date: n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2), time: "20:00",
-        place: bar + ", " + adresse, lat: pos.lat, lng: pos.lng, price: "Voir sur place", thumb: "alt", photo: url || null,
+        place: bar + ", " + adresse, lat: pos.lat, lng: pos.lng, price: "Voir sur place", thumb: "alt", photo: null,
         description: M.tete + s[2] + "\n" + desc + (heures ? "\n🕒 " + heures : "") + (web ? "\n🔗 " + web : ""),
         status: "pending", authorId: user.uid, authorEmail: user.email || contact, createdAt: Date.now()
       };
+      if (url) fiche.photoAttente = url;
       if (user.email && user.email !== contact) fiche.authorEmail = contact;
       await db.collection("communityEvents").doc(id).set(fiche);
       page().innerHTML = '<div class="wb-in">' + TOP + '<div class="wb-ok"><div class="wb-big">🎉</div><h3>' + M.ok + '</h3><p style="color:#6B7280;font-size:14px;line-height:1.5">Sa fiche sera visible sur Whazup après vérification.' +

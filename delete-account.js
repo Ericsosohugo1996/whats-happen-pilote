@@ -118,11 +118,14 @@
       });
       return Promise.all(jobs);
     }).catch(function (e) { failures.push("souvenirs (lecture) : " + (e && e.code || e)); })
-      // 1b) Photos restantes éventuelles dans le dossier de l'utilisateur
+      // 1b) Photo choisie pour le haut du carnet : son adresse est dans le compte (le stockage refuse de lister un dossier)
       .then(function () {
-        return storage.ref().child("souvenirs/" + uid).listAll().then(function (res) {
-          return Promise.all(res.items.map(function (it) { return it.delete().catch(function () {}); }));
-        }).catch(function () {});
+        return me.get().then(function (d) {
+          var c = d.exists && d.data().carnetPhoto;
+          if (c && c.url) return storage.refFromURL(c.url).delete().catch(function (e) {
+            if (!e || e.code !== "storage/object-not-found") failures.push("photo du carnet : " + (e && e.code || e));
+          });
+        }).catch(function (e) { failures.push("compte (lecture) : " + (e && e.code || e)); });
       })
       // 2) Sous-collection « interests » de l'utilisateur
       .then(function () { return delQuery(me.collection("interests"), failures, "interests"); })

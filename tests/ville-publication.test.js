@@ -11,4 +11,4 @@ t("la ville du visiteur est proposée", () => { choisir(); assert.strictEqual(se
 t("elle suit un changement de ville", () => { state.city = "paris"; choisir(); assert.strictEqual(select.value, "paris"); });
 t("ville inconnue de la liste : rien ne change", () => { state.city = "nulle-part"; choisir(); assert.strictEqual(select.value, "paris"); });
 t("un choix fait à la main est gardé", () => { select.value = "aix"; ecoute(); state.city = "lyon"; choisir(); assert.strictEqual(select.value, "aix"); });
-t("adresse introuvable : centre de la ville ou de la commune, jamais un point au hasard", () => { const f = /publish-form"\)\.onsubmit[\s\S]*?photoUrl = ""/.exec(app)[0]; assert.ok(!/Math\.random/.test(f)); assert.ok(/centre = commune \|\| CITIES\[city\]/.test(f) && /lat: centre\.lat,/.test(f)); });
+t("adresse introuvable : centre de la ville ou de la commune, jamais un point au hasard", () => { const f = /publish-form"\)\.onsubmit[\s\S]*?photoAttente = ""/.exec(app)[0]; assert.ok(!/Math\.random/.test(f)); assert.ok(/centre = commune \|\| CITIES\[city\]/.test(f) && /lat: centre\.lat,/.test(f)); });
