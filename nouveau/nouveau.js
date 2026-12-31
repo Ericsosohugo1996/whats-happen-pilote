@@ -483,7 +483,11 @@
         // les sorties viennent d'arriver, la liste n'est pas encore redessinée : on garde les cases vides un instant, au lieu de retirer la rangée pour la remettre
         // (seulement si deux de ces sorties au moins ont une vraie photo ; sinon elle part tout de suite, avant d'être vue)
         if (!$(".nv-min[data-ev]", mq) && !strip.rien && baseVisibleEvents().filter(function (e) { return bons[e.id] && !e.isPlace && digne(e) && !(window.__wzMentionnee && window.__wzMentionnee(e.photo)); }).length > 1) { strip.rien = Date.now(); setTimeout(sync, 750); }
-        if (!strip.rien || Date.now() - strip.rien > 700) mq.hidden = true;
+        // liste pas encore refaite (téléphone lent) : on attend encore un peu, 3 s au plus
+        var enPlace = $$("#event-list .event-card").filter(function (c) { return bons[c.dataset.id]; }).length < Math.min(8, Object.keys(bons).filter(function (id) { return !(evOf(id) || {}).isPlace; }).length) ? 3000 : 700;
+        if (strip.rien && Date.now() - strip.rien <= enPlace) return void (enPlace > 700 && setTimeout(sync, 400));
+        var b = bientot(p, lieu); if (b.length > 1) { strip.lieu = lieu; return poser(p, b.map(mini).join(""), " bientôt"); }
+        mq.hidden = true;
       }
       else if (strip.lieu !== lieu) { strip.lieu = lieu; poser(p, VIDES); }   // en attendant : cases vides
       return;
@@ -491,13 +495,26 @@
     strip.lieu = lieu; retenir(p, cartes.map(function (x) { return { id: x[0] }; })); strip.html = {};
     poser(p, cartes.map(function (x, i) { return (strip.html[x[0]] = x[1](x[2], i)); }).join(""));
   }
+  // moins de deux sorties à montrer pour ce moment (Calais, Reims, Albi…) : les plus belles des 30 jours à venir, sous « À ne pas manquer bientôt », avec leur date.
+  // Avant, la rangée se repliait sous les yeux. Pas avec un filtre, une recherche ou un jour précis.
+  var suivantes = { k: "", ids: [] };
+  function bientot(p, lieu) {
+    var s = S(); if (p && !/^(today|tomorrow|wz-tonight|wz-weekend)$/.test(p) || !window.WzSelection || query() || s.selectedArrondissement || (s.selectedCategories && s.selectedCategories.size)) return [];
+    try {
+      var fin = window.__wzIsoDay(30), tous = baseVisibleEvents().filter(function (e) { return !bad[e.id] && !e.isPlace && e.photo && e.date <= fin && digne(e) && !WzSelection.passee(e) && !(window.__wzMentionnee && window.__wzMentionnee(e.photo)); }), par = {};
+      tous.forEach(function (e) { par[e.id] = e; });
+      var gard = suivantes.k === lieu ? suivantes.ids.map(function (id) { return par[id]; }).filter(Boolean) : tous.filter(function (e) { return matchesPeriod(e, p || null); }).slice(0, 1);
+      var l = gard.concat(WzSelection.choisir(tous, null, 8).filter(function (e) { return gard.indexOf(e) < 0; })).slice(0, 8);
+      suivantes = { k: lieu, ids: l.map(function (e) { return e.id; }) }; return l;
+    } catch (e) { return []; }
+  }
   function carteDe(c, i) {
     var k = $(".info > div[style]:not(.cat)", c), x = function (s) { var e = $(s, c); return e ? e.innerHTML : ""; }, w = $(".nv-when", c);
       return '<button type="button" class="nv-aff nv-min" data-ev="' + esc(c.dataset.id) + '" data-src="' + esc(c.dataset.src) + '"><span class="thumb"><img alt="" decoding="async" referrerpolicy="no-referrer"' + (i > 1 ? ' loading="lazy"' : "") + ' src="' + esc($(".thumb img", c).getAttribute("src")) + '"></span><span class="nv-top">' + (w ? w.outerHTML : "") + '</span><span class="info"><span class="cat">' + x(".cat") + '</span><span class="title">' + x(".title") + '</span><span class="nv-l">' + x(".nv-l") + "</span>" + (k ? '<span class="nv-k">' + k.innerHTML + "</span>" : "") + "</span></button>";
   }
-  function poser(p, html) {
+  function poser(p, html, quand) {
     mq.hidden = false; if (html !== VIDES) strip.rien = 0;
-    setText($("b", mq), "À ne pas manquer" + ({ today: " aujourd’hui", "wz-tonight": " ce soir", tomorrow: " demain", "wz-weekend": " ce week-end" }[p] || ""));
+    setText($("b", mq), "À ne pas manquer" + (quand || { today: " aujourd’hui", "wz-tonight": " ce soir", tomorrow: " demain", "wz-weekend": " ce week-end" }[p] || ""));
     if (setHTML($(".nv-mqr", mq), html)) $$(".nv-min", mq).forEach(function (b) {
       var im = $("img", b); if (!im) return; if (im.complete) shape(im, b); else im.addEventListener("load", function () { shape(im, b); }, { once: true });
     });

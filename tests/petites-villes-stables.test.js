@@ -2,7 +2,7 @@
 // quand la sélection en trouve moins de deux. Elle échangeait deux cartes (Épernay), montrait des dates lointaines puis celles du jour (Gap),
 // venait et repartait (Digne, Tarbes) et mettait en avant un bal complet (Lons). Lancer : node tests/petites-villes-stables.test.js
 const assert = require("assert"), fs = require("fs"), path = require("path"), lire = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-const s = lire("nouveau/nouveau.js"), a = s.indexOf("  function digne(e) {"), b = s.indexOf("  function poser(p, html) {"); assert.ok(a > 0 && b > a);
+const s = lire("nouveau/nouveau.js"), a = s.indexOf("  function digne(e) {"), b = s.indexOf("  function poser(p, html, quand) {"); assert.ok(a > 0 && b > a);
 
 function essai(o) {
   const poses = [], minuteurs = [], mq = { hidden: false, cartes: o.dejaMontre ? 2 : 0 };
@@ -11,7 +11,7 @@ function essai(o) {
   const $ = (q, c) => q === "#event-list .event-card" ? liste[0] : q === ".nv-min[data-ev]" ? (mq.cartes ? {} : null) : q === ".wz-amb-tag" ? (o.mention || []).includes(c.id) && o.mentionPosee ? {} : null
     : q === ".thumb img" ? { getAttribute: () => "https://x/" + c.id } : q === ".info" ? { textContent: "" } : null;
   const w = Object.assign({ __wzSortiesLa: true, __wzDataLoading: false, __wzMentionnee: (u) => (o.mention || []).some((i) => u.endsWith("/" + i)) }, o.fenetre);
-  w.WzSelection = { note: (e) => e.complet ? null : 1, passee: () => false }; const montrees = { k: "vue", ids: o.montrees || [] };
+  w.WzSelection = { note: (e) => e.complet ? null : 1, passee: () => false, choisir: (l) => l }; if (o.bientot) w.__wzIsoDay = (n) => new Date(Date.UTC(2026, 11, 31 + n)).toISOString().slice(0, 10); const montrees = { k: "vue", ids: o.montrees || [] };
   const strip = new Function("window", "WzSelection", "$", "$$", "S", "tete", "retenir", "mini", "best", "enRoute", "VIDES", "poser", "allEvents", "baseVisibleEvents", "query", "matchesPeriod", "bad", "vary", "mq", "montrees", "memeVue", "opened", "evOf", "esc", "sync", "setTimeout",
     s.slice(a, b) + "return strip;")(w, w.WzSelection, $, () => liste, () => ({ city: "v" }), () => null, (p, l) => { montrees.ids = l.map((e) => e.id); return l; }, (e) => `data-ev="${e.id}"`, () => null, () => !!o.enRoute, "VIDES", (p, h) => { poses.push(h === "VIDES" ? h : (h.match(/data-ev="([^"]+)/g) || []).map((x) => x.slice(9)).join("")); },
     () => Object.values(evs), () => Object.values(evs), () => "", () => true, {}, (l) => l, mq, montrees, () => "vue", !!o.choisi, (id) => evs[id], String, () => {}, (f, t) => minuteurs.push(t));
@@ -29,5 +29,8 @@ let r = essai({ liste: ["A", "B"], sorties: { A: {}, B: {} }, mention: ["A", "B"
 r = essai({ liste: ["A"], sorties: { A: {}, B: {} } }); assert.ok(!r.cachee && r.attend, "liste pas encore redessinée : on attend un instant");
 r = essai({ liste: ["A"], sorties: { A: {} } }); assert.ok(r.cachee && !r.attend, "rien à montrer : la rangée part tout de suite");
 r = essai({ liste: ["A"], sorties: { A: {}, B: {} }, dejaMontre: true }); assert.ok(r.cachee, "filtre choisi par le visiteur : pas d'anciennes cartes");
+r = essai({ liste: ["A"], sorties: { A: {}, B: { date: "2027-01-20" }, C: { date: "2027-03-01" }, D: { complet: 1 } }, dejaMontre: true, bientot: true });
+assert.ok(!r.cachee && r.pose === "AB", "rien d'assez beau pour ce moment : les sorties des 30 jours à venir, au lieu d'une rangée qui se replie");
+r = essai({ liste: ["A"], sorties: { A: {}, B: {} }, dejaMontre: true, bientot: true, periode: "2027-02-14" }); assert.ok(r.cachee, "un jour précis est choisi : jamais d'autres dates");
 assert.ok(/window\.__wzMentionnee = function/.test(lire("photo-verifiee.js")));
 console.log("petites-villes-stables : tout est bon");
