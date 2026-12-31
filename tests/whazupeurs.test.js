@@ -159,3 +159,10 @@ test("page de la ville : huit événements ne cachent pas les lieux, adresses et
   const l = Array.from({ length: 10 }, (_, i) => ({ id: "e" + i })).concat([{ id: "p1", isPlace: true }, { id: "p2", isPlace: true }, { id: "p3", isPlace: true }]);
   assert.deepStrictEqual(plain(O.melanger(l)).slice(0, 8).map((e) => e.id), ["e0", "p1", "e1", "p2", "e2", "p3", "e3", "e4"]);
 });
+test("bonne nouvelle : seulement mes fiches décidées, une seule fois, jamais un événement passé", () => {
+  const f = (id, o) => Object.assign({ id: "community-whazupeur-" + id, status: "approved", authorId: "moi", isPlace: true, title: id, whazupeur: { commune: "Épernay", sorte: "lieu" } }, o);
+  const l = [f("a"), f("b", { authorId: "autre" }), f("c", { status: "pending" }), f("d", { isPlace: false, date: "2027-01-01" }), f("e")];
+  const n = plain(O.aDire(l, "moi", { "community-whazupeur-e|validee": 1 }, "2027-01-10")).map((e) => e.title);
+  assert.deepStrictEqual(n, ["a"]);
+  assert.strictEqual(O.dire({ lieu: 2, adresse: 0, activite: 1, evenement: 1 }), "2 lieux, 1 activité et 1 événement");
+});
