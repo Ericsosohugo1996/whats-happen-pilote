@@ -8,6 +8,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const OUT = "tourisme-loin.json";
+const PO = require("./prix-officiels.js");   // prix écrits en toutes lettres, pour toutes les sorties officielles
 const URL_FMA = "https://www.data.gouv.fr/api/1/datasets/r/2c6023f2-ffce-4c1a-9728-bdc020e463b5";
 const MIN_KM = 30;       // en dessous, le robot Cloudflare s'en occupe (RAYON_LARGE_KM)
 const JOURS = 60;        // comme OpenAgenda
@@ -105,7 +106,7 @@ function completer(e, o, R, auj) {
     }
     if (!e.time) e.time = R.pickTime(o.takesPlaceAt, e.date, auj) || "";
   }
-  e.price = R.priceFromApi(o) || "Voir sur place";
+  e.price = R.priceFromApi(o) || PO.prixOffres(o, auj) || "Voir sur place";
   const ph = R.pickPhoto(o); if (ph) { e.photo = ph.url; if (ph.credit) e.photoCredit = ph.credit; else delete e.photoCredit; }
   const c = R.pickLink(o); if (c.phone) e.phone = c.phone;
   if (!e.link && c.link) { e.link = c.link; if (c.ticket) e.ticket = true; }
@@ -118,7 +119,7 @@ function ficheDe(o, par) {
 }
 
 // lit toutes les sorties à venir de l'API (100 par page, environ 450 demandes sur les 1 000 permises par heure). Sans clé ou en cas de panne : rien ne change.
-async function parApi(fiches, R, auj, cle, aller = fetch, attendre = (ms) => new Promise((r) => setTimeout(r, ms))) {
+async function parApi(fiches, R, auj, cle, aller = fetch, attendre = (ms) => new Promise((r) => setTimeout(r, ms)), ecrits = {}) {
   const n = { demandes: 0, completees: 0, echecs: 0 }, par = new Map(fiches.map((e) => [e.id.slice(3), e])); if (!cle) return n;
   const debut = Date.now(), base = R.API_BASE + "?page_size=100&fields=uri,uuid,id,label,takesPlaceAt,hasMainRepresentation,hasContact,offers&filters=type[eq]=EntertainmentAndEvent AND takesPlaceAt.endDate[gt]=" + R.addDays(auj, -1);
   for (let p = 1, total = 1; p <= total && n.demandes < MAX_DEMANDES && n.echecs < 6 && Date.now() - debut < MAX_MINUTES * 60000;) {
@@ -128,7 +129,8 @@ async function parApi(fiches, R, auj, cle, aller = fetch, attendre = (ms) => new
     total = (j.meta && j.meta.total_pages) || 1; n.pages = p + " sur " + total; p++;
     for (const o of j.objects || []) {
       if (o && !n.exemple) n.exemple = { uri: o.uri, uuid: o.uuid, id: o.id };   // rien que des identifiants, pour le journal
-      const e = o && ficheDe(o, par);
+      const e = o && ficheDe(o, par), ecrit = o && PO.prixOffres(o, auj);
+      if (ecrit) for (const v of new Set([o.uri, o.uuid])) if (v) ecrits[String(v).split("/").pop()] = ecrit;
       if (e) { completer(e, o, R, auj); n.completees++; }
     }
     await attendre(120);
@@ -157,8 +159,12 @@ async function main() {
   if (non) { console.error("Rien n'est changé :", non); process.exitCode = 1; return; }
   const R = reglesDuRobot(), avant = new Map(prec.map((e) => [e.id, e]));
   for (const e of r.fiches) reprendre(e, avant.get(e.id), R, auj);
-  const api = await parApi(r.fiches, R, auj, process.env.DATATOURISME_API_KEY), avec = (f) => r.fiches.filter(f).length;
+  const ecrits = {}, api = await parApi(r.fiches, R, auj, process.env.DATATOURISME_API_KEY, undefined, undefined, ecrits), avec = (f) => r.fiches.filter(f).length;
   console.log("API officielle :", JSON.stringify(api), "| avec une heure :", avec((e) => e.time), "| un prix :", avec((e) => e.price !== "Voir sur place"), "| une photo :", avec((e) => e.photo));
+  // lecture coupée en route : les prix de la veille complètent ceux du jour
+  const complet = api.demandes > 10 && !api.echecs && /^(\d+) sur \1$/.test(api.pages || ""), prix = complet ? ecrits : { ...PO.charger(), ...ecrits };
+  fs.writeFileSync(PO.FICHIER, JSON.stringify(prix, Object.keys(prix).sort(), 0).replace(/","/g, '",\n"') + "\n");
+  console.log("prix écrits en toutes lettres :", Object.keys(ecrits).length, complet ? "" : "(lecture incomplète, ceux de la veille gardés)");
   fs.writeFileSync(OUT, "[" + r.fiches.map((e) => JSON.stringify(e)).join(",\n") + "]\n");
   console.log("lignes lues :", r.lignes, "| sorties à plus de", MIN_KM, "km de nos villes, dans les", JOURS, "jours :", r.fiches.length, "| communes :", new Set(r.fiches.map((e) => e.place.split(", ").pop())).size);
   if (muette(api)) { console.error("::error::L'API officielle répond, mais aucune fiche n'est reconnue : voir « exemple » ci-dessus."); process.exitCode = 1; }   // les sorties sont écrites quand même ; le passage est marqué en échec
