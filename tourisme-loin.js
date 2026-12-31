@@ -130,7 +130,7 @@ async function parApi(fiches, R, auj, cle, aller = fetch, attendre = (ms) => new
     for (const o of j.objects || []) {
       if (o && !n.exemple) n.exemple = { uri: o.uri, uuid: o.uuid, id: o.id };   // rien que des identifiants, pour le journal
       const e = o && ficheDe(o, par), ecrit = o && PO.prixOffres(o, auj);
-      if (ecrit) for (const v of new Set([o.uri, o.uuid])) if (v) ecrits[String(v).split("/").pop()] = ecrit;
+      if (ecrit && o.uri) ecrits[String(o.uri).split("/").pop()] = ecrit;   // nos identifiants viennent de la fin de « uri »
       if (e) { completer(e, o, R, auj); n.completees++; }
     }
     await attendre(120);

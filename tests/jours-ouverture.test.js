@@ -41,6 +41,11 @@ test("exposition avec une heure : corrigée aussi, l'heure est gardée", () => {
   assert.strictEqual(cas(ev({ category: "Festival", title: "Georges Kars", place: "Musée d'art, Paris", time: "11:00", horaires: { debut: "11:00", fin: "18:00" } })), "ferme");
   assert.strictEqual(cas(ev({ title: "Exposition des artistes des ateliers", jours: [0, 1] })), "ferme");
 });
+test("salon de plusieurs jours dont la fiche ne garde que le dernier : toutes les dates, jours à vérifier", () => {
+  const f = (o) => ({ source: "datatourisme", category: "Marché", title: "Salon de l'Automobile", dateDebut: "2027-09-21", dateFin: "2027-09-26", date: "2027-09-26", jours: [0], place: "Eurexpo", ...o });
+  const e = f(); corriger([e]); assert.strictEqual(e.jours, undefined); assert.strictEqual(e.date, "2027-09-21");
+  for (const o of [{ jours: [2] }, { time: "08:30" }, { title: "Marché de Noël" }, { dateFin: "2027-10-26" }]) assert.strictEqual(cas(f(o)), "", JSON.stringify(o));
+});
 test("branché : robot, Surprends-moi", () => {
   const s = fs.readFileSync(path.join(__dirname, "../split-data.js"), "utf8"); assert.ok(s.indexOf('jours-ouverture.js").corriger') < s.indexOf("recurrenceStep(items, fq, todayParis)") && s.indexOf("reprendreTextes(") < s.indexOf('jours-ouverture.js").noter'));
   assert.ok(fs.readFileSync(path.join(__dirname, "../idea.js"), "utf8").includes("Jours d'ouverture à vérifier)/.test"));
