@@ -417,6 +417,7 @@ for (const { kind, file } of SOURCES) {
     console.log("jours lus dans le texte :", JSON.stringify(require("./jours-texte.js").completer(items)));
     // date fausse dans la source, corrigée d'après la page officielle (voir vu-organisateur.js et sa table)
     console.log("dates corrigées d'après l'organisateur :", require("./vu-organisateur.js").dates(items, require("./vu-organisateur.json")));
+    console.log("réveillons d'une seule nuit, plus annoncés le 1er janvier :", require("./reveillons.js").uneSeuleNuit(items));
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));

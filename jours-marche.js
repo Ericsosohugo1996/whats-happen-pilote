@@ -95,15 +95,29 @@ function joursInconnus(e) {
 }
 // date limite de réservation écrite par l'organisateur et déjà passée (« réservation avant le 10 décembre ») : la sortie reste, mais on prévient. Sinon "".
 const MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"], MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-const LIMITE = new RegExp("(?:reserv|inscri)[^.!?]{0,60}?(avant|jusqu'au|au plus tard)(?: le)? (?:(?:" + J.join("|") + ") )?(\\d{1,2})(?:er)? (" + MOIS.join("|") + ")(?![a-z])(?: (20\\d\\d))?");
-const extraitResa = (e) => (LIMITE.exec(fold(e.description).replace(/\s+/g, " ")) || [""])[0];   // gardé dans le petit paquet, qui part sans les descriptions (split-data.js)
+const LE = "(?: le)? (?:(?:" + J.join("|") + ") )?", QUAND = "(\\d{1,2})(?:er)?(?: (" + MOIS.join("|") + ")(?![a-z])|/(0?[1-9]|1[0-2])(?!\\d))(?:[ /](20\\d\\d|\\d\\d(?!\\d)))?";
+const LIMITES = [
+  new RegExp("(?:reserv|inscri)[^.!?]{0,60}?(avant|jusqu'au|au plus tard)" + LE + QUAND),
+  new RegExp("(?:date limite|cloture|fin) (?:de|des|d')(?: la| les)? ?(?:reserv|inscri)[a-z]*(limite)? ?:?" + LE + QUAND)   // « date limite de réservation : 24 décembre », « clôture des inscriptions le 6 décembre »
+];
+const plat = (t) => fold(t).replace(/\s+/g, " ");
+const limiteDans = (t) => { for (const r of LIMITES) { const m = r.exec(t); if (m) return m; } return null; };
+// ce que le site a noté en tête du texte (vu-organisateur.js : inscriptions closes, ventes terminées, tempête), ou l'organisateur qui dit être fermé ce jour-là
+const FERME_JOUR = new RegExp("(?:est|sera|sommes|serons) exceptionnellement fermee?s?[^.!?]{0,40}?(?:aujourd'hui|(\\d{1,2})(?:er)? (" + MOIS.join("|") + "))");
+function douteDit(e) {
+  const t = fold(e.description), m = FERME_JOUR.exec(t.replace(/\s+/g, " "));
+  return /^[^\n]{0,220}avant de te deplacer/.test(t) || m && (!m[1] || +m[1] === +String(e.date).slice(8, 10) && MOIS.indexOf(m[2]) + 1 === +String(e.date).slice(5, 7)) ? "avant de te deplacer" : "";
+}
+const extraitResa = (e) => (limiteDans(plat(e.description)) || [""])[0] || douteDit(e);   // gardé dans le petit paquet, qui part sans les descriptions (split-data.js)
 function limiteResa(e, today) {
   if (!e || e.isPlace || !e.date || e.date < today || e.dateDebut && e.dateDebut < e.date) return "";   // déjà commencée (marché de Noël, exposition) : la limite parle d'autre chose
-  const m = LIMITE.exec(fold(e.title + " . " + (e.description || e.resa || "")).replace(/\s+/g, " ")); if (!m || /exposant|commercant|createur|benevole|concours|early|tarif reduit/.test(m[0])) return "";
-  const mois = MOIS.indexOf(m[3]) + 1, an = m[4] || String(+e.date.slice(0, 4) - (mois > +e.date.slice(5, 7) ? 1 : 0)), d = an + "-" + String(mois).padStart(2, "0") + "-" + m[2].padStart(2, "0");
+  const m = limiteDans(plat(e.title + " . " + (e.description || e.resa || ""))); if (!m || /exposant|commercant|createur|benevole|concours|early|tarif reduit/.test(m[0])) return "";
+  const mois = m[3] ? MOIS.indexOf(m[3]) + 1 : +m[4], an = m[5] ? (m[5].length === 2 ? "20" + m[5] : m[5]) : String(+e.date.slice(0, 4) - (mois > +e.date.slice(5, 7) ? 1 : 0)), d = an + "-" + String(mois).padStart(2, "0") + "-" + m[2].padStart(2, "0");
   if (!(m[1] === "avant" ? d <= today : d < today) || (Date.parse(e.date) - Date.parse(d)) / 864e5 > 90) return "";
   return "Réservation demandée " + (m[1] === "jusqu'au" ? "jusqu’au" : m[1] === "avant" ? "avant le" : "au plus tard le") + " " + (+m[2] === 1 ? "1er" : +m[2]) + " " + MOIS_FR[mois - 1];
 }
-const api = { preuve, etat, corriger, mention, joursInconnus, limiteResa, extraitResa };
+// à ne pas proposer d'office (Surprends-moi) : réservation close, vente terminée, lieu fermé ce jour-là. La fiche, elle, reste dans les listes.
+const pasSure = (e, today) => !!(limiteResa(e, today) || douteDit(e) || /^avant de te deplacer/.test(e.resa || ""));
+const api = { preuve, etat, corriger, mention, joursInconnus, limiteResa, extraitResa, pasSure };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else window.WzMarches = api;
 })();
