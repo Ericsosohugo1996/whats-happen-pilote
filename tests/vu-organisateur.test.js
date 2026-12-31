@@ -46,3 +46,8 @@ test("sortie reportée sans nouvelle date : plus annoncée au jour faux ; elle r
   assert.strictEqual(doublons([{ id: "a", date: "2027-01-05" }], t, () => {}).length, 0);
   assert.strictEqual(doublons([{ id: "a", date: "2027-03-02" }], t, () => {}).length, 1);
 });
+test("sortie reportée : nouvelle date et nouvelle heure ; heure vide si elle n'est pas annoncée", () => {
+  const { dates } = require("../vu-organisateur.js"), l = [{ id: "a", date: "2027-01-01", time: "17:30", horaires: { debut: "17:30", fin: "20:00" }, description: "Bal" }, { id: "b", date: "2027-01-01", time: "13:00" }];
+  assert.strictEqual(dates(l, [{ id: "a", date: "2027-01-01", nouvelleDate: "2027-01-03", heure: "15:30", note: "Reporté." }, { id: "b", date: "2027-01-01", nouvelleDate: "2027-01-10", heure: "" }]), 2);
+  assert.deepStrictEqual([l[0].date, l[0].time, l[0].horaires, l[0].description, l[1].date, l[1].time], ["2027-01-03", "15:30", { debut: "15:30" }, "Reporté.\n\nBal", "2027-01-10", ""]);
+});
