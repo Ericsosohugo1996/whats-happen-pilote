@@ -24,5 +24,17 @@ async function valider(fiche, ranger) {
   r = await valider({ photo: "https://ancienne/x.jpg" }, () => { throw new Error("jamais appelé"); }); assert.deepStrictEqual(r.ecrits, [["communityEvents", { status: "approved" }]], "une ancienne fiche garde sa photo");
   r = await valider({ photoAttente: "data:text/html,x" }, () => { throw new Error("jamais appelé"); }); assert.deepStrictEqual(r.ecrits, [["communityEvents", { status: "approved", photoAttente: "EFFACE" }]], "une fausse image est effacée");
   assert.strictEqual((app.match(/update\(refus\(/g) || []).length, 2, "au refus, la photo en attente est effacée"); assert.ok(!/update\(\{ status: "rejected" \}\)/.test(app));
+  // validation en panne après le rangement : la photo est effacée, l'erreur remonte ; photo jamais passée par un service extérieur
+  const suite = async (panne, photo) => {
+    const faits = [], code = /  function validerFiche\(id\)\{[\s\S]*?\n  \}/.exec(app)[0];
+    const db = { collection: () => ({ doc: () => ({ get: async () => ({ data: () => (photo ? { photoAttente: "x" } : {}) }) }) }), batch: () => ({ set() {}, update() {}, commit: async () => { if (panne) throw new Error("panne"); faits.push("validée"); } }) };
+    const P = { sure: (t) => t || "", ranger: async () => { faits.push("rangée"); return "https://photo"; }, effacer: async () => { faits.push("effacée"); } };
+    await new Function("db", "firebase", "window", code + "; return validerFiche;")(db, { firestore: { FieldValue: { delete: () => 0 } } }, { __wzPhotoFiche: P })("a").catch((e) => faits.push(e.message));
+    return faits.join();
+  };
+  assert.strictEqual(await suite(true, true), "rangée,effacée,panne"); assert.strictEqual(await suite(false, true), "rangée,validée"); assert.strictEqual(await suite(true, false), "panne");
+  const surprise = require("fs").readFileSync(require("path").join(__dirname, "..", "nouveau", "surprise.js"), "utf8");
+  const filtre = /!(\/wsrv[^/]*\/i)\.test\(u\)/.exec(surprise)[1];
+  assert.ok(new Function("return " + filtre)().test("https://firebasestorage.googleapis.com/v0/b/x/o/y")); assert.ok(!new Function("return " + filtre)().test("https://exemple.fr/a.jpg"));
   console.log("photo proposée : bon");
 })().catch((e) => { console.error(e); process.exit(1); });

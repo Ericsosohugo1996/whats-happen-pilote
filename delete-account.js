@@ -91,14 +91,24 @@
     }).catch(function (e) { failures.push("soirées (lecture) : " + (e && e.code || e)); });
   }
 
-  // Fiches proposées pour le site (Whazupeurs, événements, lieux) : la base réserve leur effacement à l'administrateur.
-  // Une demande lui est envoyée ; il efface tout depuis la modération. Si elle ne part pas, le compte est conservé.
-  function demanderRetrait(db, uid, failures) {
-    var c = db.collection("communityEvents");
+  // Fiches proposées pour le site (Whazupeurs, événements, bars) : photo rangée, fiche, et sa partie privée (email, historique).
+  // Une demande part d'abord à l'administrateur : si la connexion coupe, ou si les règles réservent l'effacement à l'administrateur, il termine.
+  // Si tout a pu être effacé, la demande l'est aussi. Si même la demande ne part pas, le compte est conservé.
+  function effacerPropositions(db, storage, uid, failures) {
+    var c = db.collection("communityEvents"), p = db.collection("communityContacts");
     return c.where("authorId", "==", uid).get().then(function (snap) {
       if (snap.empty) return;
-      var t = Date.now(), id = "community-whazupeur-demande-" + t;
-      return c.doc(id).set({ id: id, status: "pending", authorId: uid, createdAt: t, demande: { quoi: "compte", pour: "", texte: "" } });
+      var t = Date.now(), id = "community-whazupeur-demande-" + t, avec = [], restent = 0;
+      snap.forEach(function (d) { if (/\/o\/souvenirs%2F[^?]*whazupeur-/.test(d.data().photo || "")) avec.push(d); });
+      return c.doc(id).set({ id: id, status: "pending", authorId: uid, createdAt: t, demande: { quoi: "compte", pour: "", texte: avec.map(function (d) { return d.id; }).join(" ") } }).then(function () {
+        return Promise.all(avec.map(function (d) {
+          return Promise.resolve().then(function () { return storage.refFromURL(d.data().photo).delete(); }).catch(function (e) { if (!e || e.code !== "storage/object-not-found") restent++; });
+        }));
+      }).then(function () {
+        return Promise.all(snap.docs.map(function (d) {
+          var l = db.batch(); l.delete(d.ref); l.delete(p.doc(d.id)); return l.commit().catch(function () { restent++; });
+        }));
+      }).then(function () { if (!restent) return c.doc(id).delete().catch(function () {}); });
     }).catch(function (e) { failures.push("propositions : " + (e && e.code || e)); });
   }
 
@@ -137,7 +147,7 @@
       .then(function () { return delQuery(db.collection("pendingFriendInvites").where("fromUid", "==", uid), failures, "pendingFriendInvites"); })
       .then(function () { return delQuery(db.collection("outingProposals").where("fromUid", "==", uid), failures, "outingProposals"); })
       .then(function () { return delSoirees(db, storage, uid, failures); })
-      .then(function () { return demanderRetrait(db, uid, failures); })
+      .then(function () { return effacerPropositions(db, storage, uid, failures); })
       // 4) Profils puis document principal
       .then(function () { return delDoc(db.collection("publicProfiles").doc(uid), failures, "publicProfiles"); })
       .then(function () {   // absente si le compte n'est jamais repassé depuis sa création : ce n'est pas un échec

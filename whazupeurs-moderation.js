@@ -71,13 +71,14 @@
       var maj = Object.assign({}, corrige, { status: "approved", photo: url }), prive = { source: source };
       ["authorEmail", "contact"].forEach(function (k) { if (k in e) { if (e[k]) prive[k] = e[k]; maj[k] = EFFACE; } });
       ["photoAttente", "suivi"].forEach(function (k) { if (k in e) maj[k] = EFFACE; });
-      return B.ecrire(id, maj, prive, ligne("validee", "", "", source), reponses(id).map(function (f) { return f.id; }));
+      return B.ecrire(id, maj, prive, ligne("validee", "", "", source), reponses(id).map(function (f) { return f.id; })).catch(function (x) { var fin = function () { throw x; }; return url ? B.effacerPhoto(id).then(fin, fin) : fin(); });   // fiche non validée : sa photo ne reste pas dans le stockage
     });
   }
   function attendre(id, motif, message) { return B.ecrire(id, { suivi: { etat: "attente", motif: motif, message: message, le: Date.now() } }, {}, ligne("attente", motif, message), reponses(id).filter(function (f) { return f.demande.quoi === "reponse"; }).map(function (f) { return f.id; })); }
   function refuser(id, motif, message) {   // refuser, ou retirer du site ; la photo est effacée dans les deux cas
     var e = une(id), maj = { status: "rejected", photo: null, suivi: { etat: e.status === "approved" ? "retiree" : "refusee", motif: motif, message: message, le: Date.now() } }; if ("photoAttente" in e) maj.photoAttente = EFFACE;
-    return B.ecrire(id, maj, {}, ligne(e.status === "approved" ? "retiree" : "refusee", motif, message), reponses(id).map(function (f) { return f.id; })).then(function () { return e.photo ? B.effacerPhoto(id) : null; });
+    // la photo d'abord : si elle résiste, la fiche garde sa trace et on peut recommencer
+    return Promise.resolve(e.photo ? B.effacerPhoto(id) : null).then(function () { return B.ecrire(id, maj, {}, ligne(e.status === "approved" ? "retiree" : "refusee", motif, message), reponses(id).map(function (f) { return f.id; })); });
   }
   // effacement définitif : les photos d'abord ; si l'une résiste, la fiche reste, pour ne pas perdre sa trace
   function effacer(ids) { return Promise.all(ids.map(function (id) { var e = fiches.filter(function (f) { return f.id === id; })[0]; return e && e.photo && !/^data:/.test(e.photo) ? B.effacerPhoto(id) : null; })).then(function () { return B.effacer(ids); }); }
@@ -126,8 +127,17 @@
     var d = O.ecran("moderation", "Modération des Whazupeurs", '<h1>Les Whazupeurs</h1>' + (essai ? '<p class="m">Essaie les boutons : ce sont des exemples, rien n’est enregistré.</p>' : "") + '<div class="wzm" aria-live="polite"><p class="m">Un instant…</p></div>');
     return recharger().then(function () { montrer(d); }, function (e) { console.error(e); d.querySelector(".wzm").innerHTML = "<p>La base refuse la lecture ou ne répond pas. La modération est réservée au compte de l’administrateur.</p>"; });
   }
-  function recharger() { return B.lire().then(function (r) { fiches = r.fiches.filter(function (f) { return f.id.indexOf(O.PRE) === 0 || essai; }); toutes = r.fiches; contacts = r.contacts; }); }
+  function recharger() { return B.lire().then(function (r) { fiches = r.fiches.filter(function (f) { return f.id.indexOf(O.PRE) === 0 || essai; }); toutes = r.fiches; contacts = r.contacts; }).then(terminer); }
   var toutes = [];
+  // Compte supprimé dont les fiches sont déjà parties : il ne reste que des photos rangées chez l'administrateur. Elles sont effacées sans geste.
+  // Une photo dont la fiche existe encore n'est jamais touchée : la demande est écrite par la personne, pas par nous.
+  function terminer() {
+    var l = fiches.filter(function (f) { return f.demande && f.demande.quoi === "compte" && f.status === "pending" && !toutes.some(function (t) { return t.id !== f.id && t.authorId === f.authorId; }); });
+    return Promise.all(l.map(function (f) {
+      var ids = String(f.demande.texte || "").split(" ").filter(function (i) { return /^community-[\w-]{1,80}$/.test(i) && !toutes.some(function (t) { return t.id === i; }); }).slice(0, 100);
+      return Promise.all(ids.map(function (i) { return B.effacerPhoto(i); })).then(function () { return B.effacer([f.id]); }).then(function () { var g = function (x) { return x.id !== f.id; }; fiches = fiches.filter(g); toutes = toutes.filter(g); }).catch(function (x) { console.error(x); });
+    }));
+  }
   function montrer(d) {
     var z = d && d.querySelector(".wzm"); if (!z) return;
     var par = {}; LISTES.forEach(function (x) { par[x[0]] = []; }); fiches.filter(O.est).forEach(function (e) { par[O.etat(e)].push(e); });

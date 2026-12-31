@@ -45,6 +45,8 @@
     },
     // à la validation : la photo est redessinée, puis rangée dans le dossier de l'administrateur connecté ; renvoie son adresse publique.
     // Même nom que dans whazupeurs-moderation.js, qui sait l'effacer.
+    // la fiche n'a pas pu être validée : la photo déjà rangée ne reste pas publique
+    effacer: function (id) { return firebase.storage().ref().child("souvenirs/" + firebase.auth().currentUser.uid + "/whazupeur-" + id + ".jpg").delete(); },
     ranger: function (id, t) {
       return charger(sure(t)).then(function (i) { return new Promise(function (ok, ko) { dessiner(i, 1200).toBlob(function (b) { if (b) ok(b); else ko(new Error("photo illisible")); }, "image/jpeg", 0.85); }); })
         .then(function (b) { var ref = firebase.storage().ref().child("souvenirs/" + firebase.auth().currentUser.uid + "/whazupeur-" + id + ".jpg"); return ref.put(b, { contentType: "image/jpeg" }).then(function () { return ref.getDownloadURL(); }); });
