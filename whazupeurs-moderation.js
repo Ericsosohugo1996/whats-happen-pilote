@@ -8,11 +8,12 @@
   if (window.__wzpModeration) return;
   var O = window.__wzpOutils, esc = O.esc, net = O.net, EFFACE = {};
   // sur un ordinateur sans application d'email, le bouton « Préparer » n'ouvre rien (essai d'Eric, 31 déc.) : le même message se copie
-  var COPIER = '<button type="button" class="wzp-back" data-wzm="copier" style="margin:10px 8px 0 0">Copier le message</button><p class="m s wzm-cp" role="status" style="margin:8px 0 0;overflow-wrap:anywhere;white-space:pre-line" hidden></p>';
+  var COPIER = '<button type="button" class="wzp-back" data-wzm="copier" style="margin:10px 8px 0 0">Copier le message</button><p class="m s wzm-cp" role="status" style="margin:8px 0 0;overflow-wrap:anywhere;white-space:pre-line" hidden></p><div><button type="button" class="wzp-back" data-wzm="copieradresse" style="margin:8px 0 0" hidden>Copier l’adresse</button></div>';
+  function presse(t) { return navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject(); }
   function copier(b) {
     var a = b.previousElementSibling, z = b.nextElementSibling; if (a.wzpMail) a.wzpMail();
-    var u = new URL(a.href), t = u.searchParams.get("body"), dit = function (x) { z.hidden = false; z.textContent = x + "\nÀ : " + decodeURIComponent(u.pathname) + "\nObjet : " + u.searchParams.get("subject"); };
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { dit("Message copié. Colle-le dans ta boîte email."); }, function () { dit("La copie n’a pas marché. Voici le message :\n\n" + t + "\n"); });
+    var u = new URL(a.href), t = u.searchParams.get("body"), dit = function (x) { z.hidden = false; z.textContent = x + "\nÀ : " + decodeURIComponent(u.pathname) + "\nObjet : " + u.searchParams.get("subject"); var ad = z.nextElementSibling.firstChild; ad.hidden = false; ad.textContent = "Copier l’adresse"; ad.wzpA = decodeURIComponent(u.pathname); };
+    presse(t).then(function () { dit("Message copié. Colle-le dans ta boîte email."); }, function () { dit("La copie n’a pas marché. Voici le message :\n\n" + t + "\n"); });
   }
   var LISTES = [["recue", "Nouvelles"], ["attente", "En attente"], ["validee", "Validées"], ["refusee", "Refusées ou retirées"]];
   var ATTENTE = [["La date ou l’heure", "Il nous manque la date ou l’heure exacte. Peux-tu nous la donner, ou nous dire où la vérifier ?"], ["Le lieu ou l’adresse", "Nous n’avons pas trouvé l’adresse. Peux-tu la préciser ?"], ["Une source qui confirme", "Nous n’avons pas trouvé de confirmation. As-tu un lien, une affiche ou un contact qui l’annonce ?"],
@@ -242,6 +243,7 @@
     if (k === "liste") { liste = b.getAttribute("data-l"); montrer(d); var a = d.querySelector('[aria-pressed="true"]'); if (a) a.focus(); }
     else if (k === "chiffres") chiffres();
     else if (k === "copier") copier(b);
+    else if (k === "copieradresse") presse(b.wzpA).then(function () { b.textContent = "Adresse copiée"; }, function () { b.textContent = "À copier à la main : " + b.wzpA; });
     else if (k === "fiche") fiche(id);
     else if (k === "attente" || k === "refus" || k === "retirer" || k === "lot") decision(k, id);
     else if (k === "decider") {
