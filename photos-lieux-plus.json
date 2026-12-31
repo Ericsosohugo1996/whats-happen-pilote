@@ -726,10 +726,10 @@
     "lat": 43.29748,
     "lng": 5.36352,
     "r": 40,
-    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Mus%C3%A9e_Regards_de_Provence.JPG/960px-Mus%C3%A9e_Regards_de_Provence.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Likemonkeys, CC BY-SA 3.0 · Wikimedia Commons",
-    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Regards_de_Provence.JPG",
-    "m": "musee regards provence allees regards provence avenue vaudoyer"
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Mus%C3%A9e_Regards_de_Provence_fa%C3%A7ade.jpg/500px-Mus%C3%A9e_Regards_de_Provence_fa%C3%A7ade.jpg",
+    "c": "Karmakolle, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Regards_de_Provence_fa%C3%A7ade.jpg",
+    "m": "musee regards provence"
    },
    {
     "lat": 43.29177,
@@ -1309,6 +1309,33 @@
     "c": "Matt Casagrande from Somerville, MA, CC BY-SA 2.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:La_Nouvelle_Seine,_3_Quai_de_Montebello,_75005_Paris_2014.jpg",
     "m": "nouvelle seine"
+   },
+   {
+    "lat": 48.85657,
+    "lng": 2.3393,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Monnaie_de_Paris.jpg/960px-Monnaie_de_Paris.jpg",
+    "c": "PHGCOM, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Monnaie_de_Paris.jpg",
+    "m": "monnaie"
+   },
+   {
+    "lat": 48.8505,
+    "lng": 2.3439,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/H%C3%B4tel_de_Cluny%2C_Paris_24_April_2012.jpg/960px-H%C3%B4tel_de_Cluny%2C_Paris_24_April_2012.jpg",
+    "c": "ctj71081, CC BY-SA 2.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_Cluny,_Paris_24_April_2012.jpg",
+    "m": "cluny"
+   },
+   {
+    "lat": 48.848604,
+    "lng": 2.350387,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Maison_Mutualit%C3%A9_Paris_1.jpg/960px-Maison_Mutualit%C3%A9_Paris_1.jpg",
+    "c": "Chabe01, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Maison_Mutualit%C3%A9_Paris_1.jpg",
+    "m": "mutualite"
    }
   ],
   "sete": [
@@ -5765,6 +5792,15 @@
     "c": "Aimelaime~commonswiki (changes by Rabanus Flavus ), CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Nancy_%C3%89glise_de_Notre-Dame-de-Bonsecours.jpg",
     "m": "eglise notre dame bonsecours"
+   },
+   {
+    "lat": 48.69668,
+    "lng": 6.17237,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Conservatoire_de_Nancy.jpg/960px-Conservatoire_de_Nancy.jpg",
+    "c": "Speculos, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Conservatoire_de_Nancy.jpg",
+    "m": "conservatoire regional"
    }
   ],
   "nanterre": [
@@ -6081,6 +6117,15 @@
     "c": "isamiga76 from Saint Pierre Lavis,Normandie, France, CC BY 2.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Chateau_d'Eu%2CNormandie%3BFrance_(4583526734).jpg",
     "m": "theatre chateau"
+   },
+   {
+    "lat": 49.9275109,
+    "lng": 1.0878759,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Chateau_de_Dieppe.JPG/960px-Chateau_de_Dieppe.JPG",
+    "c": "Georgio, CC BY-SA 3.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Chateau_de_Dieppe.JPG",
+    "m": "musee dieppe"
    }
   ],
   "perigueux": [
@@ -6915,6 +6960,15 @@
     "c": "Patafisik, CC BY-SA 4.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:Allevard_mairie.jpg",
     "m": "mairie allevard"
+   },
+   {
+    "lat": 45.566753,
+    "lng": 5.91912,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/March%C3%A9_et_Halles_de_Chamb%C3%A9ry_%28%C3%A9t%C3%A9_2016%29_1.JPG/960px-March%C3%A9_et_Halles_de_Chamb%C3%A9ry_%28%C3%A9t%C3%A9_2016%29_1.JPG",
+    "c": "Florian Pépellin, CC BY-SA 4.0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:March%C3%A9_et_Halles_de_Chamb%C3%A9ry_(%C3%A9t%C3%A9_2016)_1.JPG",
+    "m": "halles chambery"
    }
   ],
   "chateauroux": [
@@ -7145,6 +7199,15 @@
     "c": "Sequajectrof, CC BY-SA 3.0 · Wikimedia Commons",
     "p": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Paul-l%C3%A8s-Romans_2012-08-26-004.jpg",
     "m": "eglise"
+   },
+   {
+    "lat": 44.93268,
+    "lng": 4.89527,
+    "r": 80,
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Valence_-_Boulevard_d%27Alsace_-_Cin%C3%A9ma_Le_Navire.jpg/960px-Valence_-_Boulevard_d%27Alsace_-_Cin%C3%A9ma_Le_Navire.jpg",
+    "c": "Romainbehar, CC0 · Wikimedia Commons",
+    "p": "https://commons.wikimedia.org/wiki/File:Valence_-_Boulevard_d'Alsace_-_Cin%C3%A9ma_Le_Navire.jpg",
+    "m": "navire"
    }
   ],
   "versailles": [
