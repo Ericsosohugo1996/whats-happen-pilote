@@ -67,6 +67,13 @@ test("attendre puis refuser : motif lu par l'auteur, historique complet, photo e
   await M.recharger(); await M.refuser(id, "Publicité", "Non merci"); assert.deepStrictEqual([base.communityEvents[id].status, base.communityEvents[id].suivi.motif, "photoAttente" in base.communityEvents[id]], ["rejected", "Publicité", false]);
   assert.deepStrictEqual(base.communityContacts[id].historique.map((l) => l.etat), ["attente", "refusee"]);
 });
+test("retirée n'est pas refusée : l'auteur et les chiffres font la différence", async () => {
+  const { M, base } = moderation([P("1", { status: "approved" }), P("2", {})]), a = "community-whazupeur-1", b = "community-whazupeur-2";
+  await M.recharger(); await M.refuser(a, "Demande de son auteur", "Retirée"); await M.refuser(b, "Publicité", "Non");
+  assert.deepStrictEqual([base.communityEvents[a].suivi.etat, base.communityEvents[b].suivi.etat], ["retiree", "refusee"]);
+  assert.deepStrictEqual([O.retiree(base.communityEvents[a]), O.retiree(base.communityEvents[b]), O.etat(base.communityEvents[a])], [true, false, "refusee"]);
+  const o = M.bilan(Object.values(base.communityEvents), {}, Date.now()); assert.deepStrictEqual([o.refusees, o.retirees, o.motifs.length], [1, 1, 1]);
+});
 test("retirer du site : la photo publique est effacée ; si elle résiste, on le sait", async () => {
   const f = () => P("1", { status: "approved", photo: "https://photos/x" }), a = moderation([f()]); await a.M.recharger(); await a.M.refuser("community-whazupeur-1", "Annulée", "Annulée"); assert.deepStrictEqual(a.photos, {}); assert.strictEqual(a.base.communityContacts["community-whazupeur-1"].historique[0].etat, "retiree");
   const b = moderation([f()], { photoResiste: 1 }); await b.M.recharger(); await assert.rejects(b.M.refuser("community-whazupeur-1", "Annulée", "Annulée")); await assert.rejects(b.M.effacer(["community-whazupeur-1"]));

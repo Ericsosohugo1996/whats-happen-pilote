@@ -67,6 +67,7 @@
     return o;
   }
   // où en est une proposition, pour son auteur et pour la modération
+  function retiree(e) { return e.status === "rejected" && !!e.suivi && e.suivi.etat === "retiree"; }   // validée, puis enlevée du site
   function etat(e) { return e.status === "approved" ? "validee" : e.status === "rejected" ? "refusee" : e.suivi && e.suivi.etat === "attente" ? "attente" : "recue"; }
 
   // ---------- communes : même liste que la recherche du site, téléchargée au premier besoin ----------
@@ -273,9 +274,9 @@
       var f = l.filter(est).sort(function (x, y) { return y.createdAt - x.createdAt; });
       z.innerHTML = (f.length ? f.map(function (e) {
         var k = etat(e), m = e.suivi && k !== "validee" && k !== "recue" ? net(e.suivi.message, 600) : "", b = function (x, t, plein) { return '<button type="button" class="' + (plein ? "wzp-go" : "wzp-back") + '" data-wzp="' + x + '" data-id="' + esc(e.id) + '" style="margin:10px 8px 0 0">' + t + "</button>"; };
-        return '<div class="wzp-c wzp-p"><span class="wzp-et ' + k + '">' + ETATS[k][0] + "</span><b>" + esc(net(e.title, 90)) + "</b><small>" + esc(quand(e)) + " · " + esc(net(e.whazupeur.commune, 60)) + "</small>" + (m ? '<p class="wzp-ms">' + esc(m) + "</p>" : '<p class="s" style="margin:6px 0 0">' + ETATS[k][1] + "</p>") +
+        return '<div class="wzp-c wzp-p"><span class="wzp-et ' + k + '">' + (retiree(e) ? "Retirée" : ETATS[k][0]) + "</span><b>" + esc(net(e.title, 90)) + "</b><small>" + esc(quand(e)) + " · " + esc(net(e.whazupeur.commune, 60)) + "</small>" + (m ? '<p class="wzp-ms">' + esc(m) + "</p>" : '<p class="s" style="margin:6px 0 0">' + ETATS[k][1] + "</p>") +
           (k === "attente" ? (dem[e.id + "|reponse"] ? '<p class="m s" style="margin:8px 0 0">Ta réponse est envoyée.</p>' : b("repondre", "Répondre", 1)) : "") + (k === "validee" && !exemples().length ? b("voir", "Voir la fiche") : "") +
-          (dem[e.id + "|retrait"] ? '<p class="m s" style="margin:8px 0 0">Ta demande de retrait est envoyée.</p>' : b("retrait", "Demander le retrait")) + "</div>";
+          (dem[e.id + "|retrait"] ? '<p class="m s" style="margin:8px 0 0">Ta demande de retrait est envoyée.</p>' : b("retrait", k === "refusee" ? "Demander l’effacement" : "Demander le retrait")) + "</div>";
       }).join("") : "<p>Tu n’as encore rien proposé" + (connecte() ? "" : " depuis ce téléphone") + ".</p>" + '<button type="button" class="wzp-go" data-wzp="form">Faire découvrir ma commune</button>') +
         (connecte() || exemples().length ? "" : '<p class="m s" style="margin-top:14px">Sans compte, tes propositions restent visibles seulement sur ce téléphone.</p>');
     }).catch(function (e) { console.error(e); z.innerHTML = "<p>Tes propositions ne répondent pas. Vérifie ta connexion, puis reviens dans un instant.</p>"; });
@@ -284,7 +285,7 @@
   // répondre ou demander un retrait
   function ecranDemande(quoi, id) {
     var e = miennes.filter(function (x) { return x.id === id; })[0]; if (!e) return;
-    var rep = quoi === "reponse", d = ecran("demande", rep ? "Répondre" : "Demander le retrait", "<h1>" + (rep ? "Ta réponse" : "Demander le retrait") + '</h1><p class="m">' + esc(net(e.title, 90)) + "</p>" + (rep && e.suivi ? '<p class="wzp-ms">' + esc(net(e.suivi.message, 600)) + "</p>" : "") +
+    var rep = quoi === "reponse", titre = etat(e) === "refusee" ? "Demander l’effacement" : "Demander le retrait", d = ecran("demande", rep ? "Répondre" : titre, "<h1>" + (rep ? "Ta réponse" : titre) + '</h1><p class="m">' + esc(net(e.title, 90)) + "</p>" + (rep && e.suivi ? '<p class="wzp-ms">' + esc(net(e.suivi.message, 600)) + "</p>" : "") +
       '<form novalidate><label class="t" for="wzp-i-rep">' + (rep ? "Écris ta réponse" : "Que veux-tu retirer, et pourquoi ? <i>(la raison est facultative)</i>") + '</label><textarea name="texte" id="wzp-i-rep" rows="4" maxlength="600">' + (rep ? "" : "Toute la proposition") + '</textarea><p class="wzp-er" role="alert" hidden></p><button type="submit" class="wzp-go" style="margin-top:16px">Envoyer</button></form>');
     d.querySelector("form").addEventListener("submit", function (ev) {
       ev.preventDefault(); var b = d.querySelector(".wzp-go"), t = net(d.querySelector("textarea").value, 600), u = null; if (b.disabled) return;
@@ -568,7 +569,7 @@
   window.addEventListener("hashchange", adresse);
   function entree() { ici = null; roleLien = ""; page(); }
   window.__wzWhazupeurs = entree; entree.pret = true;
-  window.__wzpOutils = { PRE: PRE, esc: esc, net: net, est: est, etat: etat, objectif: objectif, verifier: verifier, chercher: chercher, invitation: invitation, trouver: trouver, slug: slug, but: but, message: message, chemin: chemin, SORTES: SORTES, silence: silence, prixTexte: prixTexte, fiche: fiche, demande: demande, deja: deja, nettoyer: nettoyer, plat: plat, de: de, quand: quand, ecran: ecran, fermer: fermer, erreur: erreur, EX: EX };   // whazupeurs-moderation.js, tests/whazupeurs.test.js
+  window.__wzpOutils = { PRE: PRE, esc: esc, net: net, est: est, etat: etat, retiree: retiree, objectif: objectif, verifier: verifier, chercher: chercher, invitation: invitation, trouver: trouver, slug: slug, but: but, message: message, chemin: chemin, SORTES: SORTES, silence: silence, prixTexte: prixTexte, fiche: fiche, demande: demande, deja: deja, nettoyer: nettoyer, plat: plat, de: de, quand: quand, ecran: ecran, fermer: fermer, erreur: erreur, EX: EX };   // whazupeurs-moderation.js, tests/whazupeurs.test.js
   window.__wzpRendu = plusTard;
   if (ESSAI && !window.__wzBaseEssai) { var ex = document.createElement("script"); ex.src = "whazupeurs-exemples.js"; document.head.appendChild(ex); }
   adresse(); plusTard();
