@@ -16,7 +16,7 @@ const champ = (o) => { const r = O.verifier(bon(Object.assign({ commune: PILOTE 
 test("formulaire : ce qui passe, ce qui est refusé", () => {
   assert.strictEqual(champ({}), null); assert.strictEqual(champ({ heure: "", prix: "inconnu" }), null); assert.strictEqual(champ({ contact: "", email: "a@example.com" }), null);
   for (const [o, c] of [[{ titre: "a" }, "titre"], [{ commune: null }, "commune"], [{ commune: COMMUNE }, "commune"], [{ lieu: "" }, "lieu"], [{ date: "" }, "date"], [{ date: "2026-12-26" }, "date"], [{ date: "2028-01-09" }, "date"], [{ prix: "" }, "prix"], [{ prix: "payant", montant: "beaucoup" }, "montant"], [{ prix: "payant", montant: "0" }, "montant"], [{ contact: "" }, "contact"], [{ majeur: false }, "majeur"], [{ regles: false }, "regles"],
-    [{ photo: {} }, "droit"], [{ photo: {}, droit: "moi" }, "gens"], [{ pseudo: "" }, "pseudo"], [{ pseudo: "a@b.fr" }, "pseudo"], [{ pseudo: "06 12 34 56 78" }, "pseudo"], [{ pseudo: "monsite.fr" }, "pseudo"]]) assert.strictEqual(champ(o), c, JSON.stringify(o));
+    [{ photo: {} }, "droit"], [{ photo: {}, droit: "moi" }, "gens"], [{ pseudo: "a" }, "pseudo"], [{ pseudo: "a@b.fr" }, "pseudo"], [{ pseudo: "06 12 34 56 78" }, "pseudo"], [{ pseudo: "monsite.fr" }, "pseudo"]]) assert.strictEqual(champ(o), c, JSON.stringify(o));
   assert.strictEqual(champ({ photo: {}, droit: "accord", gens: true }), null);
   assert.strictEqual(champ({ type: "lieu", date: "", heure: "" }), null);   // un lieu n'a pas de date
 });
@@ -24,7 +24,7 @@ test("prix : jamais inventé", () => { assert.deepStrictEqual([bon(), bon({ prix
 test("fiche envoyée : en attente, au nom de la personne, ville la plus proche, acceptée par les règles actuelles", () => {
   const f = O.fiche("community-whazupeur-1", bon(), { lat: 49.21, lng: 5.38, trouvee: false }, { uid: "u1" });
   assert.deepStrictEqual([f.status, f.authorId, f.city, f.isPlace, f.photo, f.price, f.place], ["pending", "u1", "verdun", false, null, "Gratuit", "Salle des fêtes, Bras-sur-Meuse"]);
-  assert.deepStrictEqual(plain(f.whazupeur), { pseudo: "Mirabelle", commune: "Bras-sur-Meuse", dep: "55", role: "habitant", compte: false, citer: false, maPhoto: false, adresseTrouvee: false, sorte: "evenement", lien: false });
+  assert.deepStrictEqual(plain(f.whazupeur), { pseudo: "Mirabelle", commune: "Bras-sur-Meuse", dep: "55", role: "habitant", compte: false, citer: true, maPhoto: false, adresseTrouvee: false, sorte: "evenement", lien: false });
   assert.ok(!("photoAttente" in f));
   const l = O.fiche("community-whazupeur-2", bon({ type: "lieu", date: "", photo: { url: "data:image/jpeg;base64,AAAA" }, droit: "moi" }), { lat: 1, lng: 1, trouvee: true }, { uid: "u1" });
   assert.deepStrictEqual([l.isPlace, l.category, l.date, l.photo, l.photoAttente], [true, "À voir", null, null, "data:image/jpeg;base64,AAAA"]);   // la photo attend dans la fiche privée
@@ -166,3 +166,11 @@ test("bonne nouvelle : seulement mes fiches décidées, une seule fois, jamais u
   assert.deepStrictEqual(n, ["a"]);
   assert.strictEqual(O.dire({ lieu: 2, adresse: 0, activite: 1, evenement: 1 }), "2 lieux, 1 activité et 1 événement");
 });
+test("pseudo jamais imposé, et retiré seul sur demande", async () => {
+  assert.strictEqual(champ({ pseudo: "" }), null);
+  const f = O.fiche("community-whazupeur-3", bon({ pseudo: "" }), { lat: 1, lng: 1, trouvee: true }, { uid: "u1" }).whazupeur; assert.deepStrictEqual([f.pseudo, f.citer], ["", false]);
+  const id = "community-whazupeur-1", { M, base } = moderation([P("1", { status: "approved", authorId: "u1", photo: "https://photos/x" }), { id: "community-whazupeur-demande-1", status: "pending", authorId: "u1", createdAt: 2, demande: { quoi: "retrait", pour: id, texte: "Seulement mon pseudo" } }]);
+  await M.recharger(); await M.sansPseudo(id);
+  const e = base.communityEvents[id]; assert.deepStrictEqual([e.status, e.photo, e.whazupeur.pseudo, e.whazupeur.commune, "community-whazupeur-demande-1" in base.communityEvents], ["approved", "https://photos/x", "", "Verdun", false]);
+});
+test("« raconté par ses habitants » s'accorde avec la commune", () => { assert.deepStrictEqual(["Épernay", "La Rochelle", "Les Lilas"].map(O.raconte), ["Épernay raconté par ses habitants", "La Rochelle racontée par ses habitants", "Les Lilas racontés par ses habitants"]); });
