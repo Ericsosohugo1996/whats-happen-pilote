@@ -19,4 +19,20 @@ function rangerReveillons(items) {
   }
   return n;
 }
-module.exports = { rangerReveillons };
+// Une seule nuit, du 31 décembre au 1er janvier : la source écrit deux jours, et le site reproposait le réveillon le soir du 1er janvier (30/12/2026, environ 60 fiches).
+// La fiche garde le 31 seulement si tout concorde : du 31/12 au 01/01, le soir, et une fin après minuit ou un texte qui parle du réveillon ou du 31.
+// Texte qui parle du 1er janvier, du jour de l'an ou d'un brunch : rien ne change.
+const DEUX_JOURS = /1 ?er janv|\b0?1[/.]0?1\b|brunch|\bles deux (?:soirs|jours)/, AUSSI_LE_1ER = /1 ?er janv|jour de l.an|brunch/, LE_31 = /\b31 ?(?:dec|\/ ?12)/, LA_NUIT = /reveillon|sylvest|soiree (?:du )?nouvel.an|\b31 ?(?:dec|\/ ?12)/;
+function uneSeuleNuit(items) {
+  let n = 0;
+  for (const ev of items || []) {
+    const a = ev.dateDebut || ev.date, b = ev.dateFin || ev.dateEnd;
+    if (ev.isPlace || !/-12-31$/.test(a || "") || b !== (+a.slice(0, 4) + 1) + "-01-01" || ev.periodes && ev.periodes.length > 1) continue;
+    const t = fold(ev.title), d = fold(ev.description), h = ev.horaires || {}, debut = String(ev.time || h.debut || ""), fin = String(h.fin || "");
+    if (debut && debut !== "00:00" && debut < "17:00" && !(LE_31.test(t) && fin && fin <= "12:00" && fin < debut) || AUSSI_LE_1ER.test(t) || DEUX_JOURS.test(d)) continue;
+    if (!(debut >= "17:00" && fin && fin <= "12:00") && !LA_NUIT.test(t) && !(debut >= "17:00" && LA_NUIT.test(d))) continue;
+    ev.date = a; delete ev.dateDebut; delete ev.dateFin; delete ev.dateEnd; delete ev.periodes; delete ev.jours; n++;
+  }
+  return n;
+}
+module.exports = { rangerReveillons, uneSeuleNuit };

@@ -4,6 +4,12 @@ name: Email « Ton week-end »
 run-name: "Email Ton week-end — ${{ inputs.mode || 'reel' }}"
 on:
   schedule:
+    # GitHub lance souvent ces robots 4 à 8 heures en retard : plusieurs départs, le premier qui arrive après 16 h (heure de Paris) envoie,
+    # les suivants sautent les villes déjà envoyées. Arrivé avant 16 h le jeudi, un départ ne fait rien (AUTO).
+    - cron: "37 6 * * 4"
+    - cron: "37 8 * * 4"
+    - cron: "37 10 * * 4"
+    - cron: "37 12 * * 4"
     - cron: "37 15 * * 4"
     - cron: "37 7 * * 5"
   workflow_dispatch:
@@ -34,6 +40,7 @@ jobs:
         env:
           TZ: Europe/Paris
           MODE: ${{ github.event_name == 'schedule' && 'reel' || inputs.mode }}
+          AUTO: ${{ github.event_name == 'schedule' && '1' || '' }}
           VILLE: ${{ inputs.ville }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BREVO_EMAIL_ESSAI: ${{ secrets.BREVO_EMAIL_ESSAI }}
