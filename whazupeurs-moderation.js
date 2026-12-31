@@ -109,12 +109,12 @@
 
   // ---------- chiffres : calculés avec les fiches, rien de plus n'est enregistré ----------
   function bilan(l, c, t) {
-    var J = 864e5, f = l.filter(O.est), gens = {}, actifs = {}, avant = {}, comptes = {}, lieux = {}, delais = [], motifs = {}, o = { recues: f.length, recentes: 0, validees: 0, refusees: 0, retirees: 0, ouvertes: 0, retard: 0 };
+    var J = 864e5, f = l.filter(O.est), gens = {}, actifs = {}, avant = {}, comptes = {}, lieux = {}, delais = [], motifs = {}, o = { recues: f.length, recentes: 0, validees: 0, refusees: 0, retirees: 0, ouvertes: 0, retard: 0, sortes: { lieu: 0, adresse: 0, activite: 0, evenement: 0 } };
     f.forEach(function (e) {
       var w = e.whazupeur, k = O.etat(e), h = ((c[e.id] || {}).historique || [])[0], x = lieux[w.commune + "|" + w.dep] = lieux[w.commune + "|" + w.dep] || { commune: w.commune, dep: w.dep, recues: 0, validees: 0, lieux: 0, evenements: 0, gens: {} };
       gens[e.authorId] = 1; x.gens[e.authorId] = 1; x.recues++; if (w.compte) comptes[e.authorId] = 1;
       if (t - e.createdAt < 30 * J) { o.recentes++; actifs[e.authorId] = 1; } else avant[e.authorId] = 1;
-      if (k === "validee") { o.validees++; x.validees++; x[e.isPlace ? "lieux" : "evenements"]++; } else if (O.retiree(e)) o.retirees++; else if (k === "refusee") { o.refusees++; var m = e.suivi && e.suivi.motif || "Sans motif"; motifs[m] = (motifs[m] || 0) + 1; } else o.ouvertes++;
+      if (k === "validee") { o.validees++; x.validees++; x[e.isPlace ? "lieux" : "evenements"]++; o.sortes[O.genre(e)]++; } else if (O.retiree(e)) o.retirees++; else if (k === "refusee") { o.refusees++; var m = e.suivi && e.suivi.motif || "Sans motif"; motifs[m] = (motifs[m] || 0) + 1; } else o.ouvertes++;
       if (h) delais.push(h.le - e.createdAt); else if (t - e.createdAt > 2 * J) o.retard++;
     });
     delais.sort(function (x, y) { return x - y; }); var n = Object.keys;
@@ -130,6 +130,7 @@
       (essai ? '<p class="m s" style="margin-top:8px">Tes propres gestes, depuis l’ouverture de la page.</p>' : "") +
       bloc("Les contributeurs", li("Personnes ayant proposé quelque chose", o.contributeurs) + li("Actives ces 30 derniers jours", o.actifs) + li("Dont nouvelles", o.nouveaux) + li("Avec un compte Whazup", o.avecCompte)) +
       bloc("Les propositions", li("Reçues", o.recues) + li("Validées", o.validees) + li("Refusées", o.refusees) + li("Retirées après publication", o.retirees) + li("À décider", o.ouvertes) + li("Sans réponse depuis plus de 48 heures", o.retard) + li("Validées sur 10 décidées", dec ? (o.validees / dec * 10).toFixed(1).replace(".", ",").replace(",0", "") : "–") + li("Première réponse, délai médian", o.delai == null ? "–" : o.delai + " h")) +
+      bloc("Ce qui est publié", li("Lieux", o.sortes.lieu) + li("Bonnes adresses", o.sortes.adresse) + li("Activités", o.sortes.activite) + li("Événements", o.sortes.evenement)) +
       (o.communes.length ? bloc("Commune par commune", o.communes.slice(0, 50).map(function (x) { return '<div class="wzp-l"><span hidden></span><span><b>' + esc(net(x.commune, 60)) + " (" + esc(net(x.dep, 3)) + ")</b><small>" + x.gens + (x.gens > 1 ? " personnes" : " personne") + ", " + x.recues + (x.recues > 1 ? " reçues" : " reçue") + '</small></span><span class="s">' + x.lieux + (x.lieux > 1 ? " lieux" : " lieu") + "<br>" + x.evenements + (x.evenements > 1 ? " événements" : " événement") + "</span></div>"; }).join("")) : "") +
       (o.motifs.length ? bloc("Pourquoi on refuse", o.motifs.map(function (m) { return li(esc(net(m[0], 80)), m[1]); }).join("")) : ""));
   }

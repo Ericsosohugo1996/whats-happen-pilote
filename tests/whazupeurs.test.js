@@ -32,7 +32,7 @@ test("fiche envoyée : en attente, au nom de la personne, ville la plus proche, 
 const F = (o, w) => Object.assign({ id: "community-whazupeur-" + Math.random(), status: "approved", authorId: "u1", createdAt: +new Date(2027, 0, 5), title: "x", price: "Gratuit", time: "10:00", photo: "https://a/b.jpg", date: "2027-01-09" }, o, { whazupeur: Object.assign({ pseudo: "Mirabelle", commune: "Verdun", dep: "55", compte: true, maPhoto: true, adresseTrouvee: true }, w) });
 test("objectif commun : validées seulement, une commune, pseudo cité seulement avec accord", () => {
   const l = [F({}, { citer: true }), F({ isPlace: true }, { citer: true }), F({ authorId: "u2" }, { pseudo: "B" }), F({ authorId: "u3", status: "pending" }, { citer: true }), F({ authorId: "u4" }, { commune: "Metz", citer: true }), { id: "community-1", status: "approved" }];
-  assert.deepStrictEqual(plain(O.objectif(l, "Verdun")), { lieux: 1, evenements: 2, merci: ["Mirabelle"], autres: 1 });
+  assert.deepStrictEqual(plain(O.objectif(l, "Verdun")), { lieux: 1, evenements: 2, sortes: { lieu: 1, adresse: 0, activite: 0, evenement: 2 }, merci: ["Mirabelle"], autres: 1 });
 });
 test("états d'une proposition", () => {
   assert.deepStrictEqual([{ status: "pending" }, { status: "pending", suivi: { etat: "attente" } }, { status: "approved" }, { status: "rejected", suivi: { etat: "attente" } }].map(O.etat), ["recue", "attente", "validee", "refusee"]);
@@ -154,4 +154,8 @@ test("branchements : tuile de l'accueil, chargement, modération", () => {
   const p = lire("plus-tard.js"); assert.ok(p.includes('"min/whazupeurs.js"') && p.includes('"__wzWhazupeurs"') && p.indexOf("whazupeurs.js") < p.indexOf('FB + "app-compat.js"'));
   assert.match(lire("app.js"), /data-wzp="moderation"/); assert.strictEqual(lire("app.js").split('startsWith("community-whazupeur-")').length, 4);   // à vérifier, validées, refusées
   const s = lire("delete-account.js"); assert.match(s, /quoi: "compte"/); assert.ok(!/wz-del-choix[^\n]*checked[^\n]*<span>/.test(s));
+});
+test("page de la ville : huit événements ne cachent pas les lieux, adresses et activités", () => {
+  const l = Array.from({ length: 10 }, (_, i) => ({ id: "e" + i })).concat([{ id: "p1", isPlace: true }, { id: "p2", isPlace: true }, { id: "p3", isPlace: true }]);
+  assert.deepStrictEqual(plain(O.melanger(l)).slice(0, 8).map((e) => e.id), ["e0", "p1", "e1", "p2", "e2", "p3", "e3", "e4"]);
 });
