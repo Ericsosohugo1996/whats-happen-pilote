@@ -13598,7 +13598,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
  
   let invite = false, connecte = false, deja = null;   // invite : session sans compte en cours ; deja : favoris du compte quitté pendant cette visite
-  auth.onAuthStateChanged(user => {
+  // Créer un compte garde la même session : Firebase ne prévient pas, il faut mettre l'écran à jour soi-même (compteCree).
+  const surEtat = user => {
   renderAccountState(user);
   if (user) {
     loadFromCloud(user, invite && !user.isAnonymous, deja);
@@ -13612,7 +13613,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.__wzSoireeAuthFailed) window.__wzSoireeAuthFailed(e); // invité d'une soirée : écran de secours
     });
   }
-});
+};
+  auth.onAuthStateChanged(surEtat);
+  const compteCree = () => { if (!connecte){ surEtat(auth.currentUser); document.dispatchEvent(new Event("wz-compte-cree")); } closeAccountModalAndResume(); if (typeof showShareToast === "function") showShareToast("✓ Tu es connecté"); };
  
   const accountModal = document.getElementById("account-modal");
   document.getElementById("btn-account").onclick = () => accountModal.classList.remove("hidden");
@@ -13658,11 +13661,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ? current.linkWithCredential(credential)
       : auth.createUserWithEmailAndPassword(email, password);
        doSignup
-      .then(() => closeAccountModalAndResume())
+      .then(compteCree)
       .catch(err => {
         if (err.code === "auth/email-already-in-use" || err.code === "auth/credential-already-in-use") {
           auth.signInWithEmailAndPassword(email, password)
-            .then(() => closeAccountModalAndResume())
+            .then(compteCree)
             .catch(function(){
               showAccountError("Un compte existe déjà avec cet email, mais ce mot de passe ne correspond pas. Utilise \"Mot de passe oublié ?\" juste au-dessus pour le réinitialiser.");
             });
@@ -13703,11 +13706,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ? current.linkWithPopup(provider)
       : auth.signInWithPopup(provider);
        doGoogle
-      .then(() => closeAccountModalAndResume())
+      .then(compteCree)
       .catch(err => {
         if (err.code === "auth/credential-already-in-use") {
           auth.signInWithCredential(err.credential)
-            .then(() => closeAccountModalAndResume())
+            .then(compteCree)
             .catch(err2 => showAccountError(translateAuthError(err2)));
         } else if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
           showAccountError(translateAuthError(err));
