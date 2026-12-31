@@ -426,6 +426,7 @@ for (const { kind, file } of SOURCES) {
     // « Complet » coché par l'organisateur sur OpenAgenda (voir openagenda-etat.js), relevé avant la réunion des doublons
     completOA = require("./openagenda-etat.js").relever(items);
     { const AN = require("./annulees.js"), r = AN.reportees(items), c = AN.autresCopies(items, (e) => require("./fiabilite.js").estAnnulee(e, fq)); items = c.items; console.log("annulées chez une autre source :", JSON.stringify(c.retirees), "| reportées à leur nouvelle date :", r); }
+    console.log("réveillons d'une seule nuit, plus annoncés le 1er janvier :", require("./reveillons.js").uneSeuleNuit(items));
     // 0) fiabilité : heures de l'outre-mer, « pas une sortie », options de billetterie, billets datés, ateliers (voir fiabilite.js)
     const fia = require("./fiabilite.js").fiabiliser(items, { fq, rememberOldId });
     items = fia.items; console.log("fiabilité :", JSON.stringify(fia.n));
@@ -496,9 +497,9 @@ for (const { kind, file } of SOURCES) {
     console.log("positions lues dans l'adresse :", JSON.stringify(require("./positions-adresses.js").corriger(items, require("./positions-adresses.json"))));
     // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
     console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
+    { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
     // en dernier, celui que l'office écrit lui-même dans DATAtourisme : « Gratuit » coché, « Plein 19 € / Réduit 17 € » (voir prix-officiels.js)
     { const PO = require("./prix-officiels.js"); console.log("prix écrits par l'office :", JSON.stringify(PO.appliquer(items, PO.charger()))); }
-    { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
     // 12 bis) description de la même sortie, publiée par une autre source ; après les prix, exprès (voir textes-repris.js)
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
     console.log("jours à vérifier, dits dans le texte :", require("./jours-ouverture.js").noter(items));
