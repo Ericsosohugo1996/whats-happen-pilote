@@ -111,7 +111,7 @@
     var brut = d.textContent;
     if (brut === dernier) return;   // déjà traité (c'est nous qui venons d'écrire)
     var ev = evCourant();
-    var src = ev && COMPLETS[ev.id] ? COMPLETS[ev.id] : ev && typeof ev.description === "string" ? ev.description : brut;
+    var src = ev && COMPLETS[ev.id] ? (ev.avis ? ev.avis + "\n\n" : "") + COMPLETS[ev.id] : ev && typeof ev.description === "string" ? ev.description : brut;
     if (ev && !COMPLETS[ev.id]) texteEntier(ev);
     var t = terminer(src, ev && ev.title);
     dernier = t;

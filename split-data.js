@@ -576,6 +576,8 @@ for (const { kind, file } of SOURCES) {
       const T = JSON.parse(fs.readFileSync("tempete.json", "utf8")), M = require("./tempete.js"), auj = REC.parisToday(0), f = M.fermetures(items, T, auj);
       items = f.items; console.log("tempête : fermetures", f.n, ", plein air à vérifier", M.prevenir(items, T, auj));
     } catch (e) { console.log("tempete.json illisible :", e.message); }
+    // l'avertissement écrit en tête d'une fiche de Paris reste devant le texte entier, chargé à part (voir avis-texte.js)
+    console.log("avertissements gardés devant le texte entier :", require("./avis-texte.js").garder(items, fs.existsSync("paris-events.json") ? JSON.parse(fs.readFileSync("paris-events.json", "utf8")) : []));
     // « fermé le 1er janvier », « jusqu'au 29 juin 2025 » : dits par l'organisateur dans son texte (voir dates-du-texte.js)
     { const DT = require("./dates-du-texte.js"), long = require("./jours-texte.js").long, auj = REC.parisToday(0);
       console.log("fermetures, dates périmées :", DT.fermetures(items, auj, long), DT.perimees(items, auj) + DT.lignesPassees(items, auj)); }   // une seconde fois : textes repris entre-temps d'une autre source
