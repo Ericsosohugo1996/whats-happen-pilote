@@ -278,21 +278,22 @@
     if (!u) return Promise.reject(new Error("pas de session"));
     return db.collection("communityEvents").where("authorId", "==", u.uid).get().then(function (s) { return s.docs.map(function (d) { return Object.assign({}, d.data(), { id: d.id }); }); });
   }
-  function propositions() {
+  function propositions(vers) {   // vers : la fiche dont on vient d'envoyer la demande, montrée tout de suite (sinon la page repart du haut et la confirmation ne se voit pas)
     var d = ecran("propositions", "Mes contributions", '<h1>Mes contributions</h1><p class="m">Ce que tu fais découvrir, et où en est chaque proposition.</p>' + EX() + '<div class="wzp-mp" aria-live="polite"><p class="m">Un instant…</p></div>'), z = d.querySelector(".wzp-mp");
     mesFiches().then(function (l) {
       miennes = l;
-      var dem = {}; l.forEach(function (e) { if (e.demande && e.status === "pending") dem[e.demande.pour + "|" + e.demande.quoi] = 1; });
+      var dem = {}; l.forEach(function (e) { var q = e.demande, c2 = q && q.pour + "|" + q.quoi; if (q && e.status === "pending" && !(dem[c2] && q.pseudo)) dem[c2] = q; });
       var f = l.filter(est).sort(function (x, y) { return y.createdAt - x.createdAt; });
       var carte = function (e) {
         var k = etat(e), m = e.suivi && k !== "validee" && k !== "recue" ? net(e.suivi.message, 600) : "", b = function (x, t, plein) { return '<button type="button" class="' + (plein ? "wzp-go" : "wzp-back") + '" data-wzp="' + x + '" data-id="' + esc(e.id) + '" style="margin:10px 8px 0 0">' + t + "</button>"; };
-        return '<div class="wzp-c wzp-p"><span class="wzp-et ' + k + '">' + (retiree(e) ? "Retirée" : ETATS[k][0]) + "</span><b>" + esc(net(e.title, 90)) + "</b><small>" + esc(quand(e)) + " · " + esc(net(e.whazupeur.commune, 60)) + "</small>" + (m ? '<p class="wzp-ms">' + esc(m) + "</p>" : '<p class="s" style="margin:6px 0 0">' + (k === "validee" && !e.isPlace && e.date < iso(new Date()) ? "L’événement est passé. Merci de l’avoir fait découvrir !" : ETATS[k][1]) + "</p>") +
+        return '<div class="wzp-c wzp-p" data-fiche="' + esc(e.id) + '"><span class="wzp-et ' + k + '">' + (retiree(e) ? "Retirée" : ETATS[k][0]) + "</span><b>" + esc(net(e.title, 90)) + "</b><small>" + esc(quand(e)) + " · " + esc(net(e.whazupeur.commune, 60)) + "</small>" + (m ? '<p class="wzp-ms">' + esc(m) + "</p>" : '<p class="s" style="margin:6px 0 0">' + (k === "validee" && !e.isPlace && e.date < iso(new Date()) ? "L’événement est passé. Merci de l’avoir fait découvrir !" : ETATS[k][1]) + "</p>") +
           (k === "attente" ? (dem[e.id + "|reponse"] ? '<p class="m s" style="margin:8px 0 0">Ta réponse est envoyée.</p>' : b("repondre", "Répondre", 1)) : "") + (k === "validee" && !exemples().length ? b("voir", "Voir la fiche") + b("partager", "Partager") : "") +
-          (dem[e.id + "|retrait"] ? '<p class="m s" style="margin:8px 0 0">Ta demande de retrait est envoyée.</p>' : (k === "validee" && net(e.whazupeur.pseudo, 20) ? b("sanspseudo", "Retirer mon pseudo") : "") + b("retrait", k === "refusee" ? "Demander l’effacement" : "Demander le retrait")) + "</div>";
+          (dem[e.id + "|retrait"] ? '<p class="m s" style="margin:8px 0 0">' + (dem[e.id + "|retrait"].pseudo === true ? "Ta demande est envoyée : ton pseudo sera retiré, la découverte reste." : "Ta demande de retrait est envoyée.") + "</p>" + (dem[e.id + "|retrait"].pseudo === true ? b("retrait", "Demander le retrait") : "") : (k === "validee" && net(e.whazupeur.pseudo, 20) ? b("sanspseudo", "Retirer mon pseudo") : "") + b("retrait", k === "refusee" ? "Demander l’effacement" : "Demander le retrait")) + "</div>";
       }, L = [["attente", "Une question pour toi"], ["validee", "Publiées sur Whazup"], ["recue", "En cours de vérification"], ["refusee", "Pas sur le site"]].map(function (x) { return [x[1], f.filter(function (e) { return etat(e) === x[0]; })]; }).filter(function (x) { return x[1].length; });
       z.innerHTML = (f.length ? fierte(f) + L.map(function (x) { return (L.length > 1 ? "<h2>" + x[0] + "</h2>" : "") + x[1].map(carte).join(""); }).join("") : "<p>Tu n’as encore rien proposé" + (connecte() ? "" : " depuis ce téléphone") + ".</p>" + '<button type="button" class="wzp-go" data-wzp="form">Faire découvrir ma commune</button>') +
         (connecte() || exemples().length ? "" : '<p class="m s" style="margin-top:14px">Sans compte, tes propositions restent visibles seulement sur ce téléphone, qui peut finir par les oublier. Crée un compte ici pour les garder. Tu en as déjà un ? Connecte-toi avec le bonhomme, en haut de l’accueil, pour les retrouver.</p>') +
         (exemples().length ? "" : '<p class="m s" style="margin-top:14px">Une précision à ajouter, ou une proposition introuvable ? Écris à <a href="mailto:whazup.contact@gmail.com" style="color:var(--coralk)">whazup.contact@gmail.com</a>, depuis l’email de ta proposition.</p>');
+      var la = typeof vers === "string" && [].filter.call(z.querySelectorAll("[data-fiche]"), function (x) { return x.getAttribute("data-fiche") === vers; })[0]; if (la) { la.tabIndex = -1; la.focus({ preventScroll: true }); la.scrollIntoView({ block: "center" }); }
       marquer(f);
     }).catch(function (e) { console.error(e); z.innerHTML = "<p>Tes propositions ne répondent pas. Vérifie ta connexion, puis reviens dans un instant.</p>"; });
   }
@@ -345,11 +346,11 @@
       ev.preventDefault(); var b = d.querySelector(".wzp-go"), t = net(d.querySelector("textarea").value, 600), u = null; if (b.disabled) return;
       if (t.length < 2) return erreur(d, ["texte", "Écris quelques mots."]);
       try { u = auth.currentUser; } catch (x) {}
-      var f = demande(quoi, id, t, u || { uid: "exemple" }); b.disabled = true;
-      (exemples().length ? Promise.resolve(miennes.push(f)) : db.collection("communityEvents").doc(f.id).set(f)).then(function () { fermer(d); propositions(); }).catch(function (x) { console.error(x); b.disabled = false; erreur(d, ["", "L’envoi a échoué. Réessaie dans un instant."]); });
+      var f = demande(quoi, id, t, u || { uid: "exemple" }, pseudo); b.disabled = true;
+      (exemples().length ? Promise.resolve(miennes.push(f)) : db.collection("communityEvents").doc(f.id).set(f)).then(function () { fermer(d); propositions(id); }).catch(function (x) { console.error(x); b.disabled = false; erreur(d, ["", "L’envoi a échoué. Réessaie dans un instant."]); });
     });
   }
-  function demande(quoi, pour, texte, u) { var t = Date.now(); return { id: PRE + "demande-" + t, status: "pending", authorId: u.uid, createdAt: t, demande: { quoi: quoi, pour: pour, texte: texte } }; }
+  function demande(quoi, pour, texte, u, pseudo) { var t = Date.now(), q = { quoi: quoi, pour: pour, texte: texte }; if (pseudo) q.pseudo = true; return { id: PRE + "demande-" + t, status: "pending", authorId: u.uid, createdAt: t, demande: q }; }
 
   // ---------- formulaire ----------
   var brouillon = null, choisie = null, image = null, vuDeja = "", envoi = false;
