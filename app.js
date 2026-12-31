@@ -13599,8 +13599,15 @@ document.addEventListener("DOMContentLoaded", () => {
  
   let invite = false, connecte = false, deja = null;   // invite : session sans compte en cours ; deja : favoris du compte quitté pendant cette visite
   // Créer un compte garde la même session : Firebase ne prévient pas, il faut mettre l'écran à jour soi-même (compteCree).
+  // compte ouvert : le formulaire de connexion est remis à zéro
+  const oublierMotDePasse = () => {
+    const mdp = document.getElementById("account-password"); if (!mdp) return;
+    mdp.value = "";
+    if (mdp.type !== "password"){ const b = mdp.parentNode.querySelector(".wz-pw-btn"); if (b) b.click(); mdp.type = "password"; }   // « Afficher » avait été touché : son bouton suit (show-password.js)
+  };
   const surEtat = user => {
   renderAccountState(user);
+  if (user && !user.isAnonymous) oublierMotDePasse();
   if (user) {
     loadFromCloud(user, invite && !user.isAnonymous, deja);
     invite = user.isAnonymous; connecte = !user.isAnonymous;
