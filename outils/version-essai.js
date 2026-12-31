@@ -2,6 +2,7 @@
 // Lancer : node outils/version-essai.js [dossier]   (par défaut : version-essai/)
 // - même site, sans les pages Google (sorties/, 50 000 fichiers) : leurs adresses renvoient vers whazup.fr ;
 // - invisible pour Google (robots.txt et en-tête noindex), bandeau « Version d'essai » en haut ;
+// - aucune inscription à l'email du jeudi, aucune notification envoyée ;
 // - aucune écriture dans la base : favoris de compte, demandes, photos, votes sont refusés. La lecture reste normale ;
 // - avec ?base=essai dans l'adresse, le site utilise le Firebase d'essai (projet whazup-essai, séparé) et tout y est enregistré pour de vrai.
 //   Le téléphone s'en souvient ; ?base=normale revient au réglage habituel. Le vrai Firebase reste toujours sans écriture ici.
@@ -31,6 +32,11 @@ const NAVIGATEUR = `// Version d'essai : rien n'est enregistré dans la base du 
       if (s || ++n > 2000) clearInterval(t);
     }, 30);
   };
+  // jamais d'inscription dans la vraie liste d'emails, ni de notification envoyée aux vrais téléphones
+  var aller = window.fetch;
+  if (aller) window.fetch = function (u) {
+    return /^https:\\/\\/([a-z0-9-]+\\.sibforms\\.com|whazup-push-reminder\\.)/i.test(String(u && u.url || u)) ? non() : aller.apply(window, arguments);
+  };
   function bandeau() {
     var b = document.createElement("div"); b.textContent = base ? "Version d'essai · base de test" : "Version d'essai · rien n'est enregistré"; b.id = "wz-essai";
     b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0);z-index:2147483647;background:#FFD23F;color:#14213D;font:700 11px/1.6 system-ui,sans-serif;padding:1px 12px;border-radius:0 0 10px 10px;pointer-events:none;white-space:nowrap";
@@ -39,6 +45,9 @@ const NAVIGATEUR = `// Version d'essai : rien n'est enregistré dans la base du 
   if (document.body) bandeau(); else document.addEventListener("DOMContentLoaded", bandeau);
 })();
 `;
+
+// le cadre d'inscription de Brevo écrit dans la vraie liste : il est remplacé par une phrase
+const sansEmail = (html) => html.replace(/<iframe[^>]*sibforms\.com[^>]*>[\s\S]*?<\/iframe>/g, "<p>Version d'essai : l'inscription à l'email est coupée ici.</p>");
 
 function fabriquer() {
   if (fs.existsSync(SORTIE) && fs.readdirSync(SORTIE).length) throw new Error(SORTIE + " n'est pas vide : choisir un dossier neuf");
@@ -49,7 +58,7 @@ function fabriquer() {
   const page = path.join(SORTIE, "index.html"), html = fs.readFileSync(page, "utf8"), lot = Object.entries(require("../lots.js")).find(([, l]) => l.includes("firebase-apres.js"));   // le paquet qui contient firebase-apres.js
   const repere = lot && new RegExp('<script defer src="min/' + lot[0].replace(".", "\\.") + '"></script>');
   if (!repere || !repere.test(html)) throw new Error("paquet de firebase-apres.js introuvable dans index.html : version d'essai non fabriquée");
-  fs.writeFileSync(page, html.replace(repere, (m) => '<script defer src="/essai.js"></script>\n' + m));
+  fs.writeFileSync(page, sansEmail(html).replace(repere, (m) => '<script defer src="/essai.js"></script>\n' + m));
   fs.writeFileSync(path.join(SORTIE, "essai.js"), NAVIGATEUR);
   fs.writeFileSync(path.join(SORTIE, "empreinte.json"), require("../empreinte.js").fabriquer(SORTIE));   // index.html vient de changer
   fs.writeFileSync(path.join(SORTIE, "robots.txt"), "User-agent: *\nDisallow: /\n");
@@ -58,4 +67,4 @@ function fabriquer() {
   console.log("Version d'essai : " + (fichiers.length + 4) + " fichiers dans " + SORTIE);
 }
 if (require.main === module) fabriquer();
-module.exports = { NAVIGATEUR, EXCLUS };
+module.exports = { NAVIGATEUR, EXCLUS, sansEmail };
