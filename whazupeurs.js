@@ -214,7 +214,7 @@
     var e = function (n, t, s) { return '<div class="wzp-l"><span class="wzp-n">' + n + "</span><span><b>" + t + "</b><small>" + s + "</small></span></div>"; };
     var c = laCommune(), oc = objectif(publiees(), c), total = oc.lieux + oc.evenements, ok = !c || ouverte(c), pro = { association: "Une activité toute l’année, un lieu à montrer, un événement ouvert à tous ? Fais-le découvrir ici, gratuitement.", mairie: "Une fête, un marché, un lieu à montrer ? Annonce-le ici, gratuitement, pour les habitants et les visiteurs.", organisateur: "Tu organises quelque chose d’ouvert à tous ? Annonce-le ici, gratuitement." }[roleLien];
     ecran("page", "Les Whazupeurs", '<p class="k">Les Whazupeurs' + (c ? " · " + esc(c) : "") + '</p><h1>La France se découvre ensemble.</h1><p class="m" style="font-size:17px">' + (pro || "Fais découvrir ta commune ! Un lieu que tu aimes, une bonne adresse, une activité, une sortie : raconte, on s’occupe du reste.") + "</p>" +
-      (ok ? '<button type="button" class="wzp-go" data-wzp="form">Faire découvrir ' + (c ? esc(c) : "ma commune") + "</button>" : '<p>Les Whazupeurs commencent ' + esc(a(PILOTE)) + '. Ta commune viendra ensuite. Tu peux déjà y annoncer un événement.</p><button type="button" class="wzp-go" data-wzp="publier">Publie ton événement</button>') +
+      (ok ? '<button type="button" class="wzp-go" data-wzp="form"' + (c ? ' data-commune="' + esc(c) + '"' : "") + ">Faire découvrir " + (c ? esc(c) : "ma commune") + "</button>" : '<p>Les Whazupeurs commencent ' + esc(a(PILOTE)) + '. Ta commune viendra ensuite. Tu peux déjà y annoncer un événement.</p><button type="button" class="wzp-go" data-wzp="publier">Publie ton événement</button>') +
       (pro ? '<p class="m s" style="margin-top:14px">Tu as déjà un agenda en ligne ? <a href="mailto:whazup.contact@gmail.com?subject=' + encodeURIComponent("Notre agenda" + (c ? " à " + c : "")) + '" style="color:var(--coralk)">Envoie-nous son adresse</a>, on regarde comment le reprendre sans double saisie.</p>' : "") +
       '<h2>Comment ça marche</h2><div class="wzp-c">' + e(1, "Tu proposes", "Un lieu, une bonne adresse, une activité ou un événement.") + e(2, "Whazup vérifie", "Rien n’est publié sans vérification.") + e(3, "Les visiteurs découvrent", "Avec ton pseudo si tu veux, jamais ton nom.") + "</div>" +
       '<div class="wzp-c" style="margin-top:12px">' + lien("propositions", "Mes contributions", "Ce que tu fais découvrir, et ce qui est en cours") + (c && ok ? lien("objectif", raconte(c), total ? "Déjà " + total + (total > 1 ? " découvertes vérifiées" : " découverte vérifiée") : "Ce qu’on veut faire découvrir ensemble") + lien("inviter", "Inviter quelqu’un d’ici", "Un voisin, une association, la mairie") : "") + lien("regles", "Les règles", "Photos, enfants, vérification") + "</div>" +
@@ -264,7 +264,7 @@
         var mots = /proposée? par un Whazupeur/.test(e.description || "") ? "" : net(e.description, 140);
         return '<button type="button" class="wzp-c wzp-dc" data-wzp="voir" data-id="' + esc(e.id) + '">' + (/souvenirs(%2F|\/)/i.test(e.photo || "") ? '<img alt="" loading="lazy" decoding="async" src="' + esc(e.photo) + '">' : "") + "<span><small>" + esc(quand(e)) + "</small><b>" + esc(e.title) + "</b>" + (mots ? "<i>«&nbsp;" + esc(mots) + "&nbsp;»</i>" : "") + (e.whazupeur.pseudo ? "<small>Fait découvrir par " + esc(e.whazupeur.pseudo) + "</small>" : "") + "</span></button>";
       }).join("") + (passe ? '<p class="m s" style="margin:12px 0 0">Et ' + passe + (passe > 1 ? " événements déjà passés." : " événement déjà passé.") + "</p>" : "") +
-      '<button type="button" class="wzp-go" data-wzp="form" style="margin-top:16px">Faire découvrir ' + esc(c) + "</button>" + '<button type="button" class="wzp-back" data-wzp="inviter" style="margin:12px 0 0">Inviter quelqu’un d’ici</button>' +
+      '<button type="button" class="wzp-go" data-wzp="form" data-commune="' + esc(c) + '" style="margin-top:16px">Faire découvrir ' + esc(c) + "</button>" + '<button type="button" class="wzp-back" data-wzp="inviter" style="margin:12px 0 0">Inviter quelqu’un d’ici</button>' +
       '<h2>Ce qu’on fait découvrir ensemble</h2><div class="wzp-c">' + li(S.lieu, "Lieu à découvrir", "Lieux à découvrir") + li(S.adresse, "Bonne adresse", "Bonnes adresses") + li(S.activite, "Activité", "Activités") + li(S.evenement, "Événement", "Événements") + '</div><p class="m s" style="margin:12px 0 0">Pour se repérer : ' + OBJ.lieux + " lieux, adresses ou activités, et " + OBJ.evenements + (OBJ.evenements > 1 ? " événements" : " événement") + ". Ce n’est pas une course : une proposition vérifiée et utile compte plus que dix à peu près.</p>");
   }
 
@@ -278,21 +278,22 @@
     if (!u) return Promise.reject(new Error("pas de session"));
     return db.collection("communityEvents").where("authorId", "==", u.uid).get().then(function (s) { return s.docs.map(function (d) { return Object.assign({}, d.data(), { id: d.id }); }); });
   }
-  function propositions() {
+  function propositions(vers) {   // vers : la fiche dont on vient d'envoyer la demande, montrée tout de suite (sinon la page repart du haut et la confirmation ne se voit pas)
     var d = ecran("propositions", "Mes contributions", '<h1>Mes contributions</h1><p class="m">Ce que tu fais découvrir, et où en est chaque proposition.</p>' + EX() + '<div class="wzp-mp" aria-live="polite"><p class="m">Un instant…</p></div>'), z = d.querySelector(".wzp-mp");
     mesFiches().then(function (l) {
       miennes = l;
-      var dem = {}; l.forEach(function (e) { if (e.demande && e.status === "pending") dem[e.demande.pour + "|" + e.demande.quoi] = 1; });
+      var dem = {}; l.forEach(function (e) { var q = e.demande, c2 = q && q.pour + "|" + q.quoi; if (q && e.status === "pending" && !(dem[c2] && q.pseudo)) dem[c2] = q; });
       var f = l.filter(est).sort(function (x, y) { return y.createdAt - x.createdAt; });
       var carte = function (e) {
         var k = etat(e), m = e.suivi && k !== "validee" && k !== "recue" ? net(e.suivi.message, 600) : "", b = function (x, t, plein) { return '<button type="button" class="' + (plein ? "wzp-go" : "wzp-back") + '" data-wzp="' + x + '" data-id="' + esc(e.id) + '" style="margin:10px 8px 0 0">' + t + "</button>"; };
-        return '<div class="wzp-c wzp-p"><span class="wzp-et ' + k + '">' + (retiree(e) ? "Retirée" : ETATS[k][0]) + "</span><b>" + esc(net(e.title, 90)) + "</b><small>" + esc(quand(e)) + " · " + esc(net(e.whazupeur.commune, 60)) + "</small>" + (m ? '<p class="wzp-ms">' + esc(m) + "</p>" : '<p class="s" style="margin:6px 0 0">' + (k === "validee" && !e.isPlace && e.date < iso(new Date()) ? "L’événement est passé. Merci de l’avoir fait découvrir !" : ETATS[k][1]) + "</p>") +
+        return '<div class="wzp-c wzp-p" data-fiche="' + esc(e.id) + '"><span class="wzp-et ' + k + '">' + (retiree(e) ? "Retirée" : ETATS[k][0]) + "</span><b>" + esc(net(e.title, 90)) + "</b><small>" + esc(quand(e)) + " · " + esc(net(e.whazupeur.commune, 60)) + "</small>" + (m ? '<p class="wzp-ms">' + esc(m) + "</p>" : '<p class="s" style="margin:6px 0 0">' + (k === "validee" && !e.isPlace && e.date < iso(new Date()) ? "L’événement est passé. Merci de l’avoir fait découvrir !" : ETATS[k][1]) + "</p>") +
           (k === "attente" ? (dem[e.id + "|reponse"] ? '<p class="m s" style="margin:8px 0 0">Ta réponse est envoyée.</p>' : b("repondre", "Répondre", 1)) : "") + (k === "validee" && !exemples().length ? b("voir", "Voir la fiche") + b("partager", "Partager") : "") +
-          (dem[e.id + "|retrait"] ? '<p class="m s" style="margin:8px 0 0">Ta demande de retrait est envoyée.</p>' : (k === "validee" && net(e.whazupeur.pseudo, 20) ? b("sanspseudo", "Retirer mon pseudo") : "") + b("retrait", k === "refusee" ? "Demander l’effacement" : "Demander le retrait")) + "</div>";
+          (dem[e.id + "|retrait"] ? '<p class="m s" style="margin:8px 0 0">' + (dem[e.id + "|retrait"].pseudo === true ? "Ta demande est envoyée : ton pseudo sera retiré, la découverte reste." : "Ta demande de retrait est envoyée.") + "</p>" + (dem[e.id + "|retrait"].pseudo === true ? b("retrait", "Demander le retrait") : "") : (k === "validee" && net(e.whazupeur.pseudo, 20) ? b("sanspseudo", "Retirer mon pseudo") : "") + b("retrait", k === "refusee" ? "Demander l’effacement" : "Demander le retrait")) + "</div>";
       }, L = [["attente", "Une question pour toi"], ["validee", "Publiées sur Whazup"], ["recue", "En cours de vérification"], ["refusee", "Pas sur le site"]].map(function (x) { return [x[1], f.filter(function (e) { return etat(e) === x[0]; })]; }).filter(function (x) { return x[1].length; });
       z.innerHTML = (f.length ? fierte(f) + L.map(function (x) { return (L.length > 1 ? "<h2>" + x[0] + "</h2>" : "") + x[1].map(carte).join(""); }).join("") : "<p>Tu n’as encore rien proposé" + (connecte() ? "" : " depuis ce téléphone") + ".</p>" + '<button type="button" class="wzp-go" data-wzp="form">Faire découvrir ma commune</button>') +
         (connecte() || exemples().length ? "" : '<p class="m s" style="margin-top:14px">Sans compte, tes propositions restent visibles seulement sur ce téléphone, qui peut finir par les oublier. Crée un compte ici pour les garder. Tu en as déjà un ? Connecte-toi avec le bonhomme, en haut de l’accueil, pour les retrouver.</p>') +
         (exemples().length ? "" : '<p class="m s" style="margin-top:14px">Une précision à ajouter, ou une proposition introuvable ? Écris à <a href="mailto:whazup.contact@gmail.com" style="color:var(--coralk)">whazup.contact@gmail.com</a>, depuis l’email de ta proposition.</p>');
+      var la = typeof vers === "string" && [].filter.call(z.querySelectorAll("[data-fiche]"), function (x) { return x.getAttribute("data-fiche") === vers; })[0]; if (la) { la.tabIndex = -1; la.focus({ preventScroll: true }); la.scrollIntoView({ block: "center" }); }
       marquer(f);
     }).catch(function (e) { console.error(e); z.innerHTML = "<p>Tes propositions ne répondent pas. Vérifie ta connexion, puis reviens dans un instant.</p>"; });
   }
@@ -325,7 +326,7 @@
     var ti = "« " + esc(net(x.title, 90)) + " »", co = esc(net(x.whazupeur.commune, 60)), b = function (k, y, plein) { return '<button type="button" class="' + (plein ? "wzp-go" : "wzp-non") + '" data-wzp="' + k + '" data-id="' + esc(x.id) + '">' + y + "</button>"; };
     c.innerHTML = p.length ? "<h2>Merci" + (x.whazupeur.pseudo ? " " + esc(x.whazupeur.pseudo) : "") + "&nbsp;!</h2><p>" + (p.length > 1 ? p.length + " de tes découvertes sont publiées" : "Ta découverte " + ti + " est publiée") + " sur Whazup. Grâce à toi, on connaît un peu mieux " + co + ".</p>" + (p.length > 1 ? b("propositions", "Voir mes contributions", 1) : b("voir", "Voir ma découverte", 1)) + '<div style="display:flex;flex-wrap:wrap;gap:0 18px">' + (p.length > 1 ? "" : b("partager", "Envoyer à mes proches") + b("propositions", "Mes contributions")) + b("vu", "Fermer") + "</div>"
       : "<h2>Whazup t’a répondu</h2><p>Au sujet de " + ti + ".</p>" + b("propositions", "Lire la réponse", 1) + b("vu", "Fermer");
-    c.wzpDites = p.length ? p : l; h.insertAdjacentElement("afterend", c);
+    c.wzpDites = p.length ? p : l; var mq = document.getElementById("nv-mq"); if (mq && h.contains(mq)) mq.insertAdjacentElement("beforebegin", c); else h.insertAdjacentElement("afterend", c);   // juste sous « Surprends-moi » : plus bas, on pouvait ne jamais le voir (essai d'Eric, 31 déc.)
   }
   // la personne envoie elle-même la fiche, avec ses mots à elle : Whazup n'écrit à personne
   function partager(id) {
@@ -345,11 +346,11 @@
       ev.preventDefault(); var b = d.querySelector(".wzp-go"), t = net(d.querySelector("textarea").value, 600), u = null; if (b.disabled) return;
       if (t.length < 2) return erreur(d, ["texte", "Écris quelques mots."]);
       try { u = auth.currentUser; } catch (x) {}
-      var f = demande(quoi, id, t, u || { uid: "exemple" }); b.disabled = true;
-      (exemples().length ? Promise.resolve(miennes.push(f)) : db.collection("communityEvents").doc(f.id).set(f)).then(function () { fermer(d); propositions(); }).catch(function (x) { console.error(x); b.disabled = false; erreur(d, ["", "L’envoi a échoué. Réessaie dans un instant."]); });
+      var f = demande(quoi, id, t, u || { uid: "exemple" }, pseudo); b.disabled = true;
+      (exemples().length ? Promise.resolve(miennes.push(f)) : db.collection("communityEvents").doc(f.id).set(f)).then(function () { fermer(d); propositions(id); }).catch(function (x) { console.error(x); b.disabled = false; erreur(d, ["", "L’envoi a échoué. Réessaie dans un instant."]); });
     });
   }
-  function demande(quoi, pour, texte, u) { var t = Date.now(); return { id: PRE + "demande-" + t, status: "pending", authorId: u.uid, createdAt: t, demande: { quoi: quoi, pour: pour, texte: texte } }; }
+  function demande(quoi, pour, texte, u, pseudo) { var t = Date.now(), q = { quoi: quoi, pour: pour, texte: texte }; if (pseudo) q.pseudo = true; return { id: PRE + "demande-" + t, status: "pending", authorId: u.uid, createdAt: t, demande: q }; }
 
   // ---------- formulaire ----------
   var brouillon = null, choisie = null, image = null, vuDeja = "", envoi = false;
@@ -549,7 +550,7 @@
     s.innerHTML = '<div class="nv-kick">Les Whazupeurs</div><h2>' + (ville && l.every(function (e) { return plat(e.whazupeur.commune) === plat(ville) ; }) ? esc(raconte(ville)) : "Les bons plans des gens d’ici") + '</h2><p class="nv-wzm">Merci à celles et ceux qui font découvrir leur commune.</p><div class="nv-wzr">' + l.map(function (e) {
       var jour = e.isPlace ? "À découvrir" : new Date(e.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
       return '<button type="button" class="nv-wzc" data-ev="' + esc(e.id) + '">' + (e.photo ? '<img alt="" loading="lazy" decoding="async" src="' + esc(e.photo) + '">' : "") + "<em>" + esc(jour.charAt(0).toUpperCase() + jour.slice(1)) + "</em><span><small>" + esc(e.category) + " · " + esc(e.whazupeur.commune) + "</small><b>" + esc(e.title) + "</b>" + (e.whazupeur.pseudo ? "<small>Fait découvrir par " + esc(e.whazupeur.pseudo) + "</small>" : "") + "</span></button>";
-    }).join("") + "</div>" + (function () { var o = objectif(publiees(), ville), n = o.lieux + o.evenements, g = o.merci.length + o.autres; return n ? '<button type="button" class="nv-wzl" data-wzp="objectif"><b style="font-weight:600">' + n + (n > 1 ? " découvertes vérifiées " : " découverte vérifiée ") + esc(a(ville)) + (g > 1 ? ", par " + g + " personnes" : "") + "</b><span>Voir →</span></button>" : ""; })() + '<button type="button" class="nv-wzl" data-wzp="form">' + (ville ? "Tu connais un lieu ou une sortie " + esc(a(ville)) + " ?" : "Tu connais un lieu ou une sortie ?") + "<span>Proposer →</span></button>";
+    }).join("") + "</div>" + (function () { var o = objectif(publiees(), ville), n = o.lieux + o.evenements, g = o.merci.length + o.autres; return n ? '<button type="button" class="nv-wzl" data-wzp="objectif"><b style="font-weight:600">' + n + (n > 1 ? " découvertes vérifiées " : " découverte vérifiée ") + esc(a(ville)) + (g > 1 ? ", par " + g + " personnes" : "") + "</b><span>Voir →</span></button>" : ""; })() + '<button type="button" class="nv-wzl" data-wzp="form"' + (ville ? ' data-commune="' + esc(ville) + '"' : "") + ">" + (ville ? "Tu connais un lieu ou une sortie " + esc(a(ville)) + " ?" : "Tu connais un lieu ou une sortie ?") + "<span>Proposer →</span></button>";
   }
   // ---------- commune avec peu ou pas de sorties : invitation à devenir Whazupeur (demande d'Eric, 31/12/2026) ----------
   // L'écran des communes peu fournies pose <div data-wz-inviter="Die" data-nb="0">…« Publie ton événement »…</div>.
@@ -609,7 +610,7 @@
     else if (x === "inviter") inviterQuelquun();
     else if (x === "envoyer") envoyerInvitation(t.getAttribute("data-role"));
     else if (x === "publier") { toutFermer(); showView("publish"); }
-    else if (x === "form") formulaire();
+    else if (x === "form") { var nomme = t.getAttribute("data-commune"); if (nomme && !ici) situerIci(nomme); formulaire(); }   // le bouton nomme la commune : on ne la redemande pas
     else if (x === "regles") regles();
     else if (x === "objectif") ecranObjectif();
     else if (x === "propositions") { if (d && d.id === "wzp-merci") { d.remove(); delete retourA["wzp-merci"]; } propositions(); }
