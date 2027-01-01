@@ -567,5 +567,6 @@
   {"id":"oa-30568209-*","date":"2027-02-06","note":"Complet sur internet, l'opéra propose une liste d'attente.","titre":"Ici, là-bas, samedi","preuve":"https://billetterie.opera-bordeaux.com/event/701189-ici-la-bas","vu":"2027-01-01"},
   {"id":"oa-30568209-*-h1600","date":"2027-02-07","note":"Complet sur internet, l'opéra propose une liste d'attente.","titre":"Ici, là-bas, dimanche","preuve":"https://billetterie.opera-bordeaux.com/event/701189-ici-la-bas","vu":"2027-01-01"},
   {"id":"oa-52100805-2027-02-07","date":"2027-02-07","note":"Complet sur internet, l'opéra propose une liste d'attente.","titre":"Blind test cinéma","preuve":"https://billetterie.opera-bordeaux.com/event/701231-blindtest-cinema","vu":"2027-01-01"},
-  {"id":"oa-11230106-2027-02-06","date":"2027-02-06","complet":true,"titre":"La p'tite cuisine des animaux, toutes les séances","preuve":"https://billetterie.lille.fr/event/nature2027/4314","vu":"2027-01-01"}
+  {"id":"oa-11230106-2027-02-06","date":"2027-02-06","complet":true,"titre":"La p'tite cuisine des animaux, toutes les séances","preuve":"https://billetterie.lille.fr/event/nature2027/4314","vu":"2027-01-01"},
+  {"id":"oa-245847-2027-02-17","date":"2027-02-17","complet":true,"titre":"La laine, une drôle d'aventure","preuve":"https://billetterie.lille.fr/event/nature2027/4315","vu":"2027-01-01"}
 ]
