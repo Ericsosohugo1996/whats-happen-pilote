@@ -417,6 +417,8 @@ for (const { kind, file } of SOURCES) {
     // jours de fermeture lus comme des jours d'ouverture (musées, médiathèques) : voir jours-ouverture.js
     console.log("jours d'ouverture :", JSON.stringify(require("./jours-ouverture.js").corriger(items)));
     // « ouvert le mercredi et le samedi de 14h à 17h », écrit seulement dans le texte : plus annoncé tous les jours (voir jours-texte.js)
+    // « tous les 2èmes dimanches de chaque mois » : jours de marché lus un par un (voir marches-lus.js)
+    if (fs.existsSync("marches-lus.json")) try { const r = require("./marches-lus.js").poser(items, JSON.parse(fs.readFileSync("marches-lus.json", "utf8")), REC.parisToday(0)); items = r.items; console.log("jours de marché lus un par un :", r.n); } catch (e) { console.log("marches-lus.json illisible :", e.message); }
     console.log("jours lus dans le texte :", JSON.stringify(require("./jours-texte.js").completer(items)));
     // date fausse dans la source, corrigée d'après la page officielle (voir vu-organisateur.js et sa table)
     console.log("dates corrigées d'après l'organisateur :", require("./vu-organisateur.js").dates(items, require("./vu-organisateur.json")));
