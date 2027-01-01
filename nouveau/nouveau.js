@@ -555,7 +555,7 @@
   var A = {
     top: function () { window.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); },
     explore: function () { scrollToEl(noCity() ? host : xhead); },
-    city: function (b) { if (noCity()) { var i = $("#wz-city-q") || $("#city-search-input"); if (i && i.offsetHeight) i.focus(); else A.top(); } else quand(b, function () { return $("#wz-searchbar"); }, function () { press("#wz-searchbar"); }); },
+    city: function (b) { if (noCity()) { var i = $("#wz-city-q") || $("#city-search-input"); if (i && i.offsetHeight) i.focus(); else A.top(); } else quand(b, function () { if (!$("#wz-searchbar") && window.__wzBarreVille) try { window.__wzBarreVille(); } catch (e) {} return $("#wz-searchbar"); }, function () { press("#wz-searchbar"); }); },
     wishes: function () { if (window.__questOpen) window.__questOpen(); },
     carnet: function () { if (window.__renderSouvenirsScreen) window.__renderSouvenirsScreen(); },
     create: function () { if (!press("#wz-ce .ce-card") && window.__wzSoireeStartCreate) window.__wzSoireeStartCreate(); },
