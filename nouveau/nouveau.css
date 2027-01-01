@@ -270,6 +270,7 @@ body.nv:not(#_#_#_#_#_) .nv-des > .nv-bon{width:96px!important;height:103px!impo
 body.nv:not(#_#_#_#_#_) .nv-min{flex:0 0 232px!important;width:232px!important;height:290px!important;border-radius:22px!important;scroll-snap-align:start}
 body.nv:not(#_#_#_#_#_) .nv-min[hidden]{display:none!important}
 body.nv:not(#_#_#_#_#_) .nv-min.nv-att{opacity:.6!important;transform:scale(.97)}
+body.nv:not(#_#_#_#_#_) :is([data-nv],.nav-item).nv-att{opacity:.6!important}
 body.nv:not(#_#_#_#_#_) .nv-min .info{padding:0 14px 13px!important}
 body.nv:not(#_#_#_#_#_) .nv-min .nv-top{right:12px}
 body.nv:not(#_#_#_#_#_) .nv-min .title{font-size:18px!important;letter-spacing:-.02em!important}
