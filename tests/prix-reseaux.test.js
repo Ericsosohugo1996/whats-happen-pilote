@@ -14,5 +14,7 @@ test("billetterie officielle : le prix de la page, pour toutes ses séances, jam
   const u = "https://billetterie.musee-augustins.toulouse.fr/selection/timeslotpass?productId=10229521327800";
   assert.strictEqual(prix({ link: u }), "Dès 3 €"); assert.strictEqual(prix({ billetterie: u }), "Dès 3 €");
   assert.strictEqual(prix({ link: u + "1" }), "Voir sur place"); assert.strictEqual(prix({ link: u, price: "8 €" }), "8 €");
+  for (const p of ["https://www.helloasso.com/associations/x1/evenements", "Événement payant, billetterie en ligne"]) assert.strictEqual(prix({ link: u, price: p }), "Dès 3 €", p);
+  for (const p of ["Entrée libre", "Gratuit sur inscription"]) assert.strictEqual(prix({ link: u, price: p }), p);
   const l = R.filter((r) => r.lien).map((r) => r.lien); assert.strictEqual(new Set(l).size, l.length);
 });

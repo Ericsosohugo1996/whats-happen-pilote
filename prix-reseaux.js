@@ -11,14 +11,17 @@ const { sansPrix, enVente } = require("./prix.js");
 const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const ARGENT = /€|\beuros?\b|\bpayante?s?\b|\btarifs?\b|\bbilletterie\b|\bparticipation (?:financiere|libre|demandee)\b|\bprix (?:d'entree|libre)\b/;
 const charger = (f) => { try { const j = JSON.parse(fs.readFileSync(f || "prix-reseaux.json", "utf8")); return Array.isArray(j) ? j : []; } catch (e) { return []; } };
+// une ligne « lien » remplace aussi un champ prix sans montant : adresse de billetterie, « Événement payant »… Jamais un montant ou un « Gratuit ».
+const sansMontantEcrit = (p) => sansPrix(p) || /^https?:\/\//i.test(p) || !/\d|gratuit|libre|offert/.test(fold(p));
 function appliquer(items, reseaux) {
   let n = 0; const par = new Map(reseaux.filter((r) => r.agenda).map((r) => [r.agenda, { ...r, re: new RegExp(r.lieu) }]));
   const liens = new Map(reseaux.filter((r) => r.lien).map((r) => [r.lien, r]));
   if (!par.size && !liens.size) return n;
   for (const e of items) {
-    if (e.isPlace || !sansPrix(e.price)) continue;
+    if (e.isPlace) continue;
     const l = liens.get(e.billetterie) || liens.get(e.link);
-    if (l) { e.price = l.prix; e.priceSource = l.source; n++; continue; }
+    if (l && sansMontantEcrit(e.price)) { e.price = l.prix; e.priceSource = l.source; n++; continue; }
+    if (!sansPrix(e.price)) continue;
     const a = /^https?:\/\/(?:www\.)?openagenda\.com\/(?:[a-z]{2}\/)?([^/]+)\/events\//.exec(e.link || ""), r = a && par.get(a[1]);
     if (!r || !r.re.test(fold(e.place)) || enVente(e.billetterie) || ARGENT.test(fold(e.title + " " + (e.description || "")))) continue;
     e.price = r.prix; e.priceSource = r.source; n++;
