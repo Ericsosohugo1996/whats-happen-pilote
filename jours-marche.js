@@ -22,7 +22,12 @@ const PREUVES = [
   "(?:tous les|toutes les semaines,? les?|chaque|chaque semaine,? les?) " + LISTE,          // tous les mardis et vendredis, chaque samedi
   "marches?(?: [a-z'-]+){0,3} (?:du|des|le|les) " + LISTE + "(?! (?:\\d|1er))",             // marché du samedi, marché de producteurs le mercredi
   "(?:les?|du|:|-|\\.|\\()? ?" + LISTE + MOMENT,                                             // le vendredi matin, les samedis de 8h
-  "du " + N + " au " + N + "(?! \\d)"
+  "du " + N + " au " + N + "(?! \\d)",
+  // écrits sans « tous les » (31/12/2026) : « Marché de Pithiviers - Samedi », « Marché de Parthenay (samedi) », « Marché hebdomadaire de Luçon : mercredi et samedi »
+  "marches?(?: [a-z'-]+){0,7} ?(?:-|:|\\() ?" + LISTE + "(?: matins?| apres-midis?| soirs?)?(?= ?(?:\\)|\\.|$))",
+  // « Les mercredis et samedis, le marché s'anime », « se tient le mardi toute l'année » ; « le mardi 6 janvier » est une date, pas un jour de marché
+  "(?:^|\\. ?)les? " + LISTE + "(?: ?\\.|, (?:venez|le marche)|(?: \\(\\d+ exposants\\))? (?:pour un marche|toute l'annee))",
+  "(?:marche|marches)[^.]{0,60} (?:se tient|a lieu|ont lieu) (?:le|les|chaque) " + LISTE + "(?= ?(?:\\.|,|toute|sur|$))"
 ].map((s) => new RegExp("(?:^|[^a-z])(?:" + s + ")(?![a-z])"));
 // rythmes et exceptions qu'on ne sait pas lire à coup sûr
 const DOUTE = new RegExp([
