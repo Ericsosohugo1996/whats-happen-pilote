@@ -488,6 +488,8 @@ for (const { kind, file } of SOURCES) {
       console.log("répétitions : fiches retirées", sr.retirees, "| fiches raccourcies", sr.raccourcies); }
     const lire = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
     const sourcesPrix = ["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lire), PRIX = require("./prix.js");
+    // 10 bis) point donné par l'agenda à plus de 25 km de la commune écrite dans l'adresse : la sortie rejoint sa vraie ville (voir communes-adresse.js)
+    console.log("sorties remises dans la ville de leur adresse :", JSON.stringify(require("./communes-adresse.js").corriger(items, require("./communes-recherche.json"), CENTERS, km)));
     // 10 bis) salle placée au mauvais endroit par la billetterie ou l'agenda : la position de son adresse, avant de chercher les doublons (voir positions-salles.js)
     console.log("salles mal placées :", JSON.stringify(require("./positions-salles.js").corriger(items, require("./positions-salles.json"), CENTERS, km)));
     // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
