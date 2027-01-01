@@ -245,11 +245,11 @@
     if (im && im.complete || vu && Date.now() - vu > 1500 || Date.now() - depart > 8000) return partir();
     setTimeout(function () { voirPhoto(vu); }, 60);
   })(0);
-  // ---- Paris : les cartes « À ne pas manquer ce soir », choisies à l'avance par le robot (premieres-cartes.js, 6 Ko) ----
+  // ---- Les cartes « À ne pas manquer », choisies à l'avance par le robot : Paris (premieres-cartes.js, 6 Ko), autres villes (premieres-villes.js, 1 à 2 Ko) ----
   // Demandées tout de suite avec leurs deux premières photos ; nouveau/nouveau.js les montre jusqu'à l'arrivée du calendrier complet.
   // Pour annuler : retirer ce bloc.
   try {
-    if (backCity === "paris" && !new URLSearchParams(location.search).get("ev") && !window.__wzTete && (window.__wzParisTete = true)) origFetch("/data/premieres/paris.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var vt = backCity; if (/^[a-z0-9]+$/.test(vt) && !new URLSearchParams(location.search).get("ev") && !window.__wzTete && (window.__wzParisTete = true)) origFetch("/data/premieres/" + vt + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var jour = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });   // AAAA-MM-JJ : app.js, et son calcul du jour, ne sont pas encore là
       var creneaux = d && d.j && d.j[jour]; if (!creneaux || !creneaux.length) return;
       var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, mn = +h(0).slice(0, 2) * 60 + +h(0).slice(3), now = mn < 20 ? "00:00" : h(20), ici = creneaux[0];
@@ -257,7 +257,7 @@
       // une sortie commencée ou bientôt finie n'est jamais montrée : « lim », calculé par le robot avec la règle de nouveau/selection.js
       var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && (e.lim ? mn <= e.lim : !(e.time < now)); });
       if (l.length < 2) return;
-      window.__wzTete = { ville: "paris", jour: jour, l: l, quand: Date.now() };
+      window.__wzTete = { ville: vt, p: ici[2] || "wz-tonight", jour: jour, l: l, quand: Date.now() };
       l.slice(2).forEach(function (e) { window.__wzAdressePhoto(e.photo, e.local); });
       l.slice(0, 2).forEach(function (e, i) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.fetchPriority = i ? "auto" : "high"; p.href = window.__wzAdressePhoto(e.photo, e.local); document.head.appendChild(p); });   // l'adresse que la carte affichera : demander l'originale la téléchargeait pour rien
       if (window.__nvTete) window.__nvTete();
