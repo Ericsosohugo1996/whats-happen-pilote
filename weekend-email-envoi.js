@@ -84,6 +84,7 @@ async function main() {
   if (!CLE) { console.log("Brevo n'est pas branché (BREVO_API_KEY absente) : rien n'a été envoyé."); if (MODE !== "apercu") process.exitCode = 1; return; }
   if (MODE === "essai") return essai(process.env.VILLE || "lyon", maintenant);
   if (MODE === "reel" && ![4, 5].includes(maintenant.getDay())) throw new Error("l'envoi réel se fait le jeudi ou le vendredi");
+  if (MODE === "reel" && process.env.AUTO && maintenant.getDay() === 4 && maintenant.getHours() < 16) { console.log("jeudi avant 16 h : rien n'est envoyé, un départ suivant s'en charge"); return; }
   return tous(maintenant, MODE === "reel");
 }
 main().catch((e) => { console.error("ARRÊT :", e.message); process.exitCode = 1; });

@@ -455,6 +455,9 @@
     })();
   }
   var VIDES = '<i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i>';
+  // le moment (« ce soir », « aujourd'hui »…) ne dépend que des sorties : dès qu'elles sont là, on le choisit, sans attendre les lieux et les bars de la ville
+  // (50 Ko de plus : sur un téléphone lent, la première photo attendait près d'une seconde pour rien). Pour annuler : remplacer charge() par window.__wzDataLoading.
+  function charge() { return !!window.__wzDataLoading && !(window.__wzSortiesLa && !S().userPos && !enRoute()); }
   function enRoute() { return !!(window.__wzEnRoute && window.__wzEnRoute(S().city)); }   // sorties de la ville pas encore reçues (data-loader.js)
   // jamais une sortie complète, annulée ou reportée, même quand la rangée reprend les cartes de la liste (à Lons, le 31/12 : « Bal Réveillon : Complet »)
   function digne(e) { return !!e && (!window.WzSelection || WzSelection.note(e, "") !== null); }
@@ -463,7 +466,7 @@
     // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
     // (31/12/2026 : à l'ouverture aussi, et tant que le moment, « ce soir » ou « demain », n'est pas choisi ; à Gap et à Alençon, des dates lointaines passaient avant celles du jour)
     // autour d'une commune proche de Paris, le premier paquet de Paris ne compte pas : on attend le bon rayon
-    if (S().userPos && enRoute() || !window.__wzPremieres && (enRoute() || !p && !opened && window.__wzDataLoading)) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
+    if (S().userPos && enRoute() || !window.__wzPremieres && (enRoute() || !p && !opened && charge())) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
     var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, retenir(p, choix).map(mini).join("")); }
     // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
     var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
@@ -662,7 +665,7 @@
     var s = S(); if (opened || !s || noCity() || !ready()) return;
     if (window.__wzCityPending && window.__wzCityPending()) return;   // visiteur qui revient : fast-open.js remet sa ville et efface le moment choisi ; avant, « Ce soir » sautait une fois sur deux
     if (s.selectedPeriod || query() || (s.selectedCategories && s.selectedCategories.size)) { opened = true; return; }
-    var k = chipN("wz-tonight") >= 6 ? "wz-tonight" : window.__wzDataLoading ? "" : ["today", "tomorrow", "wz-weekend"].filter(function (x) { return chipN(x) >= 6; })[0] ||   // soir calme : le moment le mieux rempli
+    var k = chipN("wz-tonight") >= 6 ? "wz-tonight" : charge() ? "" : ["today", "tomorrow", "wz-weekend"].filter(function (x) { return chipN(x) >= 6; })[0] ||   // soir calme : le moment le mieux rempli
       ["wz-tonight", "wz-weekend"].filter(function (x) { return chipN(x) >= 3; })[0] || "-";
     if (!k) return; opened = true;
     if (k !== "-") { s.selectedPeriod = k; renderDiscover(); }
