@@ -14,3 +14,8 @@ test("séances datées, liste exacte, et fiche absente de la table", () => {
   assert.ok(REC.isOpenOn(f, "2027-01-13") && !REC.isOpenOn(f, "2027-01-20") && f.date === "2027-01-13");
   assert.strictEqual(H.appliquer([{ id: "z", date: "2027-02-10" }], [{ id: "y", zone: "C" }], "2027-01-10"), 0);
 });
+test("« jour exact à vérifier » : dit sur la fiche, même sans la description, jamais proposé d'office", () => {
+  const J = require("../jours-marche.js"), e = { id: "a", date: "2027-01-07", dateDebut: "2027-01-07", dateFin: "2027-07-01", jours: [4], description: "Une semaine sur deux : jour exact à vérifier auprès de l'organisateur.\n\nClub tricot" };
+  assert.match(J.joursInconnus(e), /^Jour exact à vérifier/); const c = { ...e, resa: J.extraitResa(e) }; delete c.description;
+  assert.match(J.joursInconnus(c), /^Jour exact à vérifier/); assert.ok(J.pasSure(c, "2027-01-02")); assert.strictEqual(J.joursInconnus({ ...e, description: "Club tricot" }), "");
+});

@@ -13455,7 +13455,7 @@ function openDetail(id){
       document.getElementById("detail-date").textContent = rl;
       const h = ev.horaires && ev.horaires.debut ? ev.horaires.debut.replace(":", "h") + (ev.horaires.fin ? "-" + ev.horaires.fin.replace(":", "h") : "") : (ev.time || "");
       const po = prochaineOuverture(ev);   // un marché du dimanche ne s'annonce pas « aujourd'hui » un mercredi
-      document.getElementById("detail-time").textContent = /jour exact à vérifier/i.test(ev.description || "") ? "Jour exact à vérifier auprès de l'organisateur" + (h ? " (horaire : " + h + ")" : "") : po ? "Prochaine ouverture : " + (po === parisIsoDate(0) ? "aujourd'hui" : formatDate(po)) + (h ? ", " + h : ". " + HEURE_INCONNUE) : "Plus d'autre ouverture annoncée d'ici là. Pour la suite, vérifie auprès de l'organisateur" + (h ? " (horaire habituel : " + h + ")" : "");
+      document.getElementById("detail-time").textContent = po ? "Prochaine ouverture : " + (po === parisIsoDate(0) ? "aujourd'hui" : formatDate(po)) + (h ? ", " + h : ". " + HEURE_INCONNUE) : "Plus d'autre ouverture annoncée d'ici là. Pour la suite, vérifie auprès de l'organisateur" + (h ? " (horaire habituel : " + h + ")" : "");
     } else {
     document.getElementById("detail-date").textContent = formatDate(ev.date);
     document.getElementById("detail-time").textContent = ev.time ? "à " + ev.time : HEURE_INCONNUE;
