@@ -469,7 +469,11 @@
     // (31/12/2026 : à l'ouverture aussi, et tant que le moment, « ce soir » ou « demain », n'est pas choisi ; à Gap et à Alençon, des dates lointaines passaient avant celles du jour)
     // autour d'une commune proche de Paris, le premier paquet de Paris ne compte pas : on attend le bon rayon
     if (S().userPos && enRoute() || !window.__wzPremieres && (enRoute() || !p && !opened && charge())) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
-    var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, retenir(p, choix).map(mini).join("")); }
+    var choix = best(p), lieu = S().city + "|" + p;
+    // « bientôt » déjà à l'écran quand d'autres sorties du moment arrivent (Rennes, Rouen, 01/01/2027, 3 s après l'ouverture) : les deux cartes vues restent, les nouvelles passent derrière
+    var vues = strip.lieu === lieu && suivantes.k === lieu && $(".nv-min[data-ev]", mq) ? bientot(p, lieu) : [];
+    if (vues.length > 1) { var tete2 = vues.slice(0, 2); return poser(p, tete2.concat((choix || []).concat(vues).filter(function (e, i, t) { return ![].concat(tete2, t.slice(0, i)).some(function (g) { return g.id === e.id; }); })).slice(0, 8).map(mini).join(""), " bientôt"); }
+    if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, retenir(p, choix).map(mini).join("")); }
     // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
     var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
     if (strip.cb !== cb) { try { baseVisibleEvents().forEach(function (e) { if (matchesPeriod(e, p || null) && (/^\d{4}-/.test(p || "") || !window.WzSelection || !WzSelection.passee(e))) bons[e.id] = 1; }); } catch (e) {} strip.cb = cb; strip.bons = bons; }
@@ -508,8 +512,10 @@
     try {
       var fin = window.__wzIsoDay(30), tous = baseVisibleEvents().filter(function (e) { return !bad[e.id] && !e.isPlace && e.photo && e.date <= fin && digne(e) && !WzSelection.passee(e) && !(window.__wzMentionnee && window.__wzMentionnee(e.photo)); }), par = {};
       tous.forEach(function (e) { par[e.id] = e; });
-      var gard = suivantes.k === lieu ? suivantes.ids.map(function (id) { return par[id]; }).filter(Boolean) : tous.filter(function (e) { return matchesPeriod(e, p || null); }).slice(0, 1);
-      var l = gard.concat(WzSelection.choisir(tous, null, 8).filter(function (e) { return gard.indexOf(e) < 0; })).slice(0, 8);
+      // les cartes préparées par le robot restent devant ; une sortie de plusieurs jours garde la date du robot tant que ongoing-events.js ne l'a pas remise au jour
+      var D = window.__wzIsoDay(0), T = window.__wzTete, sienne = function (id) { var e = par[id]; return e && e.date >= D ? e : T && T.ville === s.city && T.jour === D && !bad[id] && evOf(id) ? T.l.filter(function (x) { return x.id === id; })[0] : null; };
+      var dejaLa = suivantes.k === lieu ? suivantes.ids : montrees.k === memeVue(p) ? montrees.ids : [], gard = dejaLa.length ? dejaLa.map(sienne).filter(Boolean) : tous.filter(function (e) { return matchesPeriod(e, p || null); }).slice(0, 1);
+      var l = gard.concat(WzSelection.choisir(tous, null, 8).filter(function (e) { return !gard.some(function (g) { return g.id === e.id; }); })).slice(0, 8);
       suivantes = { k: lieu, ids: l.map(function (e) { return e.id; }) }; return l;
     } catch (e) { return []; }
   }
