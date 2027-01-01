@@ -13,6 +13,7 @@
   var FICHIERS = LEGERS.concat([FB + "app-compat.js", FB + "auth-compat.js", FB + "firestore-compat.js", CARTE + ".js", FB + "storage-compat.js", FB + "messaging-compat.js", "min/mes-chiffres.js", "min/halloween.js", "min/souvenirs.js", "min/carnet-note.js", "min/friends.js", "min/carnet-profile.js",
     "min/soirees.js", "min/propose-outing.js", "min/profile-photo.js", "min/recap.js", "min/guided-quest.js", "min/sejour.js", "min/push-notifications.js", "min/creer-evenement.js", "min/nouveau/agenda-tel.js"]);
   var ECRANS = ["__renderSouvenirsScreen", "__renderFriendsScreen", "__renderPassportScreen", "__openAddSouvenirModal", "__wzOpenSoirees", "__wzSoireeStartCreate", "openSejour", "__layoverOpen", "__wzWhazupeurs", "__exploreOpen"];
+  try { window.__wzDejaVenu = !!localStorage.getItem("wz_last_open_v1"); } catch (e) {}   // avant fast-open.js : pour la visite guidée (welcome-tour.js)
   var parti = false, fini, pret = new Promise(function (ok) { fini = ok; });
 
   function charger() {
