@@ -6811,6 +6811,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/audierne/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/audierne/ce-week-end/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/bagneres-de-luchon/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -6877,6 +6889,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/cognac/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cognac/expos/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/cognac/ce-week-end/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/thiviers/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -6937,18 +6967,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/audierne/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/audierne/ce-week-end/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/thann/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -7003,6 +7021,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/grignan/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/grignan/expos/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/grignan/ce-week-end/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/figeac/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -7025,6 +7061,12 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/aucun/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/issy-les-moulineaux/</loc>
@@ -7111,24 +7153,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/grignan/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/grignan/expos/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/grignan/ce-week-end/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/valreas/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -7136,6 +7160,18 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/valreas/ce-week-end/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/orthez/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/orthez/expos/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7195,13 +7231,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cognac/</loc>
+    <loc>https://whazup.fr/sorties/bergerac/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/cognac/expos/</loc>
+    <loc>https://whazup.fr/sorties/bergerac/expos/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7262,24 +7298,6 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/saverne/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/bergerac/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/bergerac/expos/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/aucun/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -7405,31 +7423,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/aurignac/</loc>
+    <loc>https://whazup.fr/sorties/eaux-bonnes/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/aurignac/expos/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/aurignac/gratuit/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/orthez/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/orthez/expos/</loc>
+    <loc>https://whazup.fr/sorties/eaux-bonnes/gratuit/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7519,13 +7519,31 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/eaux-bonnes/</loc>
+    <loc>https://whazup.fr/sorties/aurignac/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/eaux-bonnes/gratuit/</loc>
+    <loc>https://whazup.fr/sorties/aurignac/expos/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/aurignac/gratuit/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/marmande/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/marmande/expos/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -7613,12 +7631,6 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/metabief/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/lodeve/</loc>
@@ -7753,22 +7765,16 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/marmande/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/marmande/expos/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/salies-de-bearn/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/salies-de-bearn/gratuit/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/saint-herblain/</loc>
@@ -7951,10 +7957,40 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://whazup.fr/sorties/nyons/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/nyons/expos/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/metabief/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://whazup.fr/sorties/gramat/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/arette/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/arette/ce-week-end/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/gavarnie-gedre/</loc>
@@ -7967,6 +8003,18 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/carvin/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/carvin/gratuit/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/bayeux/</loc>
@@ -8125,12 +8173,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/luz-saint-sauveur/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/fuveau/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -8159,18 +8201,6 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/carvin/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whazup.fr/sorties/carvin/gratuit/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://whazup.fr/sorties/saint-jean-de-vedas/</loc>
@@ -8263,12 +8293,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/nyons/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://whazup.fr/sorties/barbezieux-saint-hilaire/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -8281,7 +8305,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whazup.fr/sorties/arette/</loc>
+    <loc>https://whazup.fr/sorties/luz-saint-sauveur/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -11054,6 +11078,12 @@
   </url>
   <url>
     <loc>https://whazup.fr/sorties/agenda/rouen/2027-02/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://whazup.fr/sorties/agenda/rouen/2027-03/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
