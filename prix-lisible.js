@@ -9,6 +9,13 @@
 // Pour annuler : retirer la ligne « prix-lisible.js » de split-data.js.
 "use strict";
 const INCONNU = "Voir sur place", COUPE = 60;
+//  4. étiquette entière qui ne dit rien du prix (« Renseignements », « NC », « Tarif B », « Voir modalités sur le site », 1er janv. 2027) : prix à vérifier,
+//     la fiche donne alors le lien pour le demander ; fautes de frappe (« Gartuit », « Entré libre ») : écrites correctement.
+const SANS_REPONSE = new RegExp("^(?:" + ["[-/.?]+", "n\\.?c\\.?", "(?:sur )?renseignements?", "(?:nous )?contacte[rz](?: la structure)?", "(?:a|à) (?:pr[ée]ciser|d[ée]finir|confirmer|venir)", "non communiqu[ée]s?",
+  "(?:(?:tarifs?|payant),? ?)?(?:tarifs? )?(?:non communiqu[ée]s?|(?:a|à) venir|variables?|en ligne|(?:a|à) confirmer|diff[ée]rents selon les propositions)", "(?:divers|autres?) (?:prix|tarifs?)(?: — non communiqu[ée])?", "other rates", "tarifs? [a-d]", "tout public ?[-/] ?tarif [a-d]",
+  "voir (?:en ligne|(?:les )?tarifs?|(?:le )?programme|l'affiche|(?:la )?billetterie(?: en ligne)?|modalit[ée]s sur le site de l'organisateur|tarifs aupr[èe]s du cin[ée]ma)", "retrouvez nos tarifs sur notre site", "tous les tarifs sur l'affiche", "tarifs sur le site de [\\w-]+", "tarifs et (?:billetterie|r[ée]servation) (?:a|à) consulter en ligne",
+  "billetterie (?:(?:a|à) venir|du lieu|des lieux programmant le spectacle)", "d[ée]pend des lieux", "selon (?:concerts|les sites|cin[ée]ma)", "variable selon spectacle", "en fonction des [ée]v[ée]nements", "horaire en attente", "adulte, jeunesse(?:, famille)?", "esp[eè]ces?", "organis[ée] par .{3,50}", "projection en diff[ée]r[ée]", "s[ée]ance en version originale sous-titr[ée]e"].join("|") + ")\\.?$", "i");
+const FAUTES = [[/^(?:entr[ée]e? )?(?:gartuite?|gratis)\.?$/i, "Gratuit"], [/^entr[ée]e? libre\.?$/i, "Entrée libre"], [/^entr[ée]e eu chapeau\.?$/i, "Participation libre"]];
 const MONTANT = /\d{1,4}(?:[.,]\d{1,2})?\s*(?:€|euros?\b|eur\b)(?:\s?\d{2}\b)?|chf\s*\d+(?:[.,]\d+)?(?:\.-)?/gi;
 // ce qui suit le dernier montant compte (« 2 € en supplément de l'entrée ») : on s'arrête à la fin d'un morceau entier, sinon « … »
 function couper(s, fin) {
@@ -23,6 +30,8 @@ function lisible(prix) {
   const p = String(prix || "").replace(/\s+/g, " ").trim().replace(/(\d)\.(\d\d)00(?= ?€)/g, "$1,$2"), sans = p.replace(/^payant\s*·\s*/i, ""), payant = sans !== p;
   if (/^\d{1,3}(?:[.,]\d{1,2})?$/.test(sans)) return +sans.replace(",", ".") > 0 ? sans.replace(".", ",") + " €" : INCONNU;
   if (/^(?:chf\s*0(?:\.-|\.00)?|0\s*chf)$/i.test(sans)) return "Gratuit";
+  const droit = p.replace(/’/g, "'"); if (SANS_REPONSE.test(droit)) return INCONNU;
+  for (const [re, bon] of FAUTES) if (re.test(droit)) return bon;
   const coupee = sans.length >= COUPE - 1, lien = /https?:|www\.|@/i.test(sans);
   if (!coupee && !lien) return p;
   const m = [...sans.matchAll(MONTANT)].pop();

@@ -22,3 +22,8 @@ test("rien n'est perdu : la phrase passe dans le texte, avant la source, une seu
   assert.equal(e.description, "Un atelier.\n\nBon à savoir : Inscription en ligne, à l'accueil jeunesse ou par téléphone…\n\nSource : OpenAgenda");
   assert.equal(rendreLisibles([e]), 0);
 });
+test("étiquette qui ne dit rien du prix : prix à vérifier ; faute de frappe : corrigée ; le reste ne bouge pas", () => {
+  for (const p of ["Renseignements", "NC", "/", "-", "Tarif B", "Tout public - Tarif A", "Tarifs non communiqués.", "Payant, tarif non communiqué", "Voir en ligne.", "Voir modalités sur le site de l’organisateur", "à définir", "Divers tarifs", "Organisé par la Ville de Condé-en-Normandie", "Tarifs et billetterie à consulter en ligne."]) assert.equal(lisible(p), "Voir sur place", p);
+  for (const [p, r] of [["Gartuit", "Gratuit"], ["entrée gartuite", "Gratuit"], ["Entré libre.", "Entrée libre"], ["Entrée eu chapeau", "Participation libre"]]) assert.equal(lisible(p), r, p);
+  for (const p of ["Tarif B : 12 €", "Entrée payante", "Sur réservation", "Tarif réduit", "Billetterie sur place", "Chacun paie sa boisson", "Prix libre", "Avec le billet d'entrée", "Complet", "Payant"]) assert.equal(lisible(p), p);
+});
