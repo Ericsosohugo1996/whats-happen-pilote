@@ -232,5 +232,31 @@
   },
   "nbAlertes": 1,
   "photosCassees": 0
+ },
+ {
+  "date": "2026-12-31",
+  "total": {
+   "lieux": 14025,
+   "vraiePhoto": 8418,
+   "vraiePhotoVerifiee": 7703,
+   "vraiePhotoOrigine": 715,
+   "dessin": 5607,
+   "sansVisuel": 0
+  },
+  "nbAlertes": 1,
+  "photosCassees": 0
+ },
+ {
+  "date": "2027-01-01",
+  "total": {
+   "lieux": 14019,
+   "vraiePhoto": 8414,
+   "vraiePhotoVerifiee": 7699,
+   "vraiePhotoOrigine": 715,
+   "dessin": 5605,
+   "sansVisuel": 0
+  },
+  "nbAlertes": 1,
+  "photosCassees": 0
  }
 ]

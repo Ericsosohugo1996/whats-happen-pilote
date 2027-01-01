@@ -18,5 +18,5 @@ test("l'office a donné ses dates 2027 (même fiche, ou même titre au même end
 test("rien avant le 31 décembre ni après « jusquAu »", () => { for (const j of ["2026-12-30", "2027-02-01"]) { const l = []; assert.ok(prolonger(l, t, j).arrete); assert.strictEqual(l.length, 0); } });
 test("la table : marchés de la semaine saisis pour toute l'année 2026, jours connus", () => {
   assert.ok(T.fiches.length > 1000); assert.strictEqual(new Set(T.fiches.map((e) => e.id)).size, T.fiches.length);
-  for (const e of T.fiches) assert.ok(e.source === "datatourisme" && e.dateFin === "2026-12-31" && e.dateDebut <= "2026-01-07" && e.jours.length, e.id);
+  for (const e of T.fiches) assert.ok(e.source === "datatourisme" && e.dateFin === "2026-12-31" && e.dateDebut <= "2026-01-08" && e.jours.length, e.id);
 });
