@@ -26,6 +26,7 @@ on:
       - photos-pretes.js
       - premier-paquet.js
       - premieres-cartes.js
+      - premieres-villes.js
       - .github/workflows/split-data.yml
 
 permissions:
