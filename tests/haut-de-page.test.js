@@ -15,3 +15,6 @@ const v2 = fs.readFileSync(path.join(__dirname, "..", "home-v2.js"), "utf8"), li
 const va = (geste, demande) => { let n = 0; vm.runInNewContext(ligne[0], { window: { __wzDernierGeste: geste, __wzDemande: demande, scrollTo: () => { n++; } } }); return n; };
 assert.strictEqual(va(100, 200), 1); assert.strictEqual(va(undefined, 200), 1); assert.strictEqual(va(300, 200), 0); assert.strictEqual(va(300, undefined), 1);
 console.log("haut-de-page : OK");
+// lien « ?ville=…&page=accueil » : l'accueil se redessine quand les sorties arrivent, la page ne remonte pas si elle a été touchée entre-temps (01/01/2027)
+const lien = fs.readFileSync(path.join(__dirname, "..", "deeplink.js"), "utf8"), dl = fs.readFileSync(path.join(__dirname, "..", "data-loader.js"), "utf8");
+assert(/var arrive = Date\.now\(\);/.test(lien) && /__wzDemandeDe = arrive;[\s\S]{0,400}open\(\);[\s\S]{0,40}__wzDemandeDe = 0;/.test(lien) && /demande = window\.__wzDemandeDe \|\| Date\.now\(\)/.test(dl));

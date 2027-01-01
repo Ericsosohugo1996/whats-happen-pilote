@@ -416,7 +416,7 @@
       var orig = window[name];
       if (typeof orig !== "function") return;
       window[name] = function () {
-        var self = this, args = arguments, done = false, demande = Date.now();
+        var self = this, args = arguments, done = false, demande = window.__wzDemandeDe || Date.now();
         function go() { if (done) return; done = true; window.__wzDemande = demande; orig.apply(self, args); }   // __wzDemande : voir goHome, home-v2.js
         var t = setTimeout(go, 4000); // sécurité : on n'attend jamais plus de 4 s
         ensure().then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
