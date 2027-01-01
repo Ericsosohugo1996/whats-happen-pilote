@@ -1,0 +1,1 @@
+(function(){"use strict";window.WzRecherche||(window.WzRecherche={attente:!0,garde:function(){return!0},dire:function(){return""},proches:null,sur:function(){return!1},lire:function(e){return window.__wzPlusTard&&window.__wzPlusTard(),{types:[],gratuit:!1,p:null,ville:null,tape:String(e||"").trim().toLowerCase(),reste:"",mots:"",entier:""}}})})();

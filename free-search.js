@@ -21,7 +21,7 @@ baseVisibleEvents = function () {
   const fold = __pli;
   let q = fold(__searchQuery);
   // nouveau/recherche.js comprend « concert demain gratuit » : il filtre, et on cherche ici les mots qui restent
-  const lu = window.WzRecherche ? window.WzRecherche.lire(__searchQuery) : null;
+  const lu = window.WzRecherche && !window.WzRecherche.attente ? window.WzRecherche.lire(__searchQuery) : null;
   if (lu && (lu.compris || lu.vide)) {
     events = events.filter(function (ev) { return window.WzRecherche.garde(ev, lu); });
     if (!lu.reste) return events;
