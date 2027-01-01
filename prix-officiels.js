@@ -66,4 +66,17 @@ function appliquer(items, prix) {
     e.priceSource = "DATAtourisme"; n[p === "Gratuit" ? "gratuits" : "prix"]++; }
   return n;
 }
-module.exports = { FICHIER, prixEcrit, prixOffres, charger, appliquer };
+// 1er janv. 2027 : « La Clémence de Titus » (Opéra de Limoges, 40 à 65 €) ou un stage à 200 € s'affichaient « Gratuit » : l'office a saisi 0 €.
+// « Gratuit » sans un mot dans le texte pour le confirmer : spectacle vendu en billetterie = prix à vérifier ; autre spectacle, loto, stage… = on dit qui l'affirme.
+const CONFIRME = /\bgratuit|\b(?:entree|acces|visite|participation) libre|\blibre (?:acces|participation|entree)|\bchapeau\b/, GUICHET = /billetterie|\/billets?\b|shop\.utick/i;
+function revoirGratuits(items) {
+  const n = { retires: 0, attribues: 0 };
+  for (const e of items) {
+    if (e.isPlace || e.price !== "Gratuit" || e.priceSource || !String(e.id).startsWith("dt-") || CONFIRME.test(fold(e.title + " " + (e.description || "")))) continue;
+    const scene = /^(Spectacles|Musique|Musique classique|Festival)$/.test(e.category);
+    if (scene && (GUICHET.test(e.link || "") || GUICHET.test(e.billetterie || "") || enVente(e.link))) { e.price = "Voir sur place"; n.retires++; }
+    else if (/^(Spectacles|Musique|Musique classique)$/.test(e.category) || DOUTE_TITRE.test(fold(e.title))) { e.price = SELON; e.priceSource = "DATAtourisme"; n.attribues++; }
+  }
+  return n;
+}
+module.exports = { FICHIER, prixEcrit, prixOffres, charger, appliquer, revoirGratuits };

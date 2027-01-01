@@ -54,7 +54,7 @@
 {"id":"pq-69685","jours":[1,2,3,5,6],"titre":"Paris sport proximité : badminton, futsal, basket et tennis ","texte":"Jour et horaires : Lundi, Mardi, Mercredi, Vendredi, Samedi"},
 {"id":"pq-49654","jours":[4],"titre":"Paris sport proximité : cardio / circuit training au parc Ch","texte":"Jour et horaires : Jeudi 14h00-16h00"},
 {"id":"pq-69708","jours":[1,3,5,6],"titre":"Paris sport proximité : marche sportive et préparation physi","texte":"Jour et horaires : Lundi, Mercredi, Vendredi, Samedi"},
-{"id":"pq-90759","jours":[2],"titre":"Paris sport proximité : remise en forme au square Léon Serpo","texte":"Jour et horaires : Mardi 12h00-14h00"},
+{"id":"pq-90759","jours":[2],"des":"2027-04-01","titre":"Paris sport proximité : remise en forme au square Léon Serpo","texte":"Créneau saisonnier du 01/04 au 31/10. Jour et horaires : Mardi 12h00-14h00"},
 {"id":"pq-123222","jours":[1],"titre":"Paris sport proximité : badminton au gymnase Patriarches","texte":"Jour et horaires : Lundi 12h00-13h30"},
 {"id":"pq-69491","jours":[3,5],"titre":"Paris sport proximité : Parkour au Centr'Halles Suzanne Berl","texte":"Jour et horaires : Mercredi 14h00-16h00, Vendredi 16h00-18h00"},
 {"id":"pq-123189","jours":[1],"titre":"Paris sport proximité : remise en forme féminin au centre sp","texte":"Jour et horaires : Lundi 15h00-17h00"},
