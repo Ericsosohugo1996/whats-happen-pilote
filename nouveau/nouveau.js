@@ -540,19 +540,31 @@
     if (k && (s.selectedPeriod || "") !== k) press('#wz-chips [data-key="' + k + '"]');   // le vrai bouton du site
     else if (!k && s.selectedPeriod) { s.selectedPeriod = null; renderDiscover(); }
   }
+  // bouton touché avant que sa fonction soit là (téléphone lent, première seconde) : il s'enfonce, et l'écran s'ouvre dès qu'elle arrive, 8 s au plus.
+  // Avant, le toucher était perdu (01/01/2027 : ville, amis, Surprends-moi). Un autre bouton touché entre-temps l'emporte.
+  function quand(b, la, f) {
+    var n = quand.n = (quand.n || 0) + 1, fin = Date.now() + 8000, attend = false; quand.b = b;
+    (function voir() {
+      var ok = la(), suite = n === quand.n && !ok && Date.now() < fin;
+      if (suite && !attend && b) { attend = true; b.classList.add("nv-att"); b.setAttribute("aria-busy", "true"); }
+      if (suite) return void setTimeout(voir, 60);
+      if (attend && (n === quand.n || quand.b !== b)) { b.classList.remove("nv-att"); b.removeAttribute("aria-busy"); }
+      if (ok && n === quand.n) f();
+    })();
+  }
   var A = {
     top: function () { window.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); },
     explore: function () { scrollToEl(noCity() ? host : xhead); },
-    city: function () { if (noCity()) { var i = $("#wz-city-q") || $("#city-search-input"); if (i && i.offsetHeight) i.focus(); else A.top(); } else press("#wz-searchbar"); },
+    city: function (b) { if (noCity()) { var i = $("#wz-city-q") || $("#city-search-input"); if (i && i.offsetHeight) i.focus(); else A.top(); } else quand(b, function () { return $("#wz-searchbar"); }, function () { press("#wz-searchbar"); }); },
     wishes: function () { if (window.__questOpen) window.__questOpen(); },
     carnet: function () { if (window.__renderSouvenirsScreen) window.__renderSouvenirsScreen(); },
     create: function () { if (!press("#wz-ce .ce-card") && window.__wzSoireeStartCreate) window.__wzSoireeStartCreate(); },
     mine: function () { press("#wz-ce .ce-mine"); },
     favs: function () { showView("favorites"); },
-    friends: function () { press("#btn-friends-header"); },
+    friends: function (b) { var h = $("#btn-friends-header"); if (h && !h.dataset.bound && window.__wzPlusTard) window.__wzPlusTard(); quand(b, function () { return h && h.dataset.bound; }, function () { press("#btn-friends-header"); }); },
     account: function () { press("#btn-account"); },
     suggest: function () { showView("publish"); },
-    surprise: function (b) { var r = b.getBoundingClientRect(); if (!window.__wzEnveloppe) confetti(r.left + r.width / 2, r.top + r.height / 2); press("#sc-surprise"); },
+    surprise: function (b) { var r = b.getBoundingClientRect(); if (!window.__wzEnveloppe) confetti(r.left + r.width / 2, r.top + r.height / 2); quand(b, function () { return window.__wzEnveloppe && window.__wzSurpriseOpen && $("#sc-surprise"); }, function () { press("#sc-surprise"); }); },
     near: function () { if (typeof __nearMeShow === "function") __nearMeShow(); },
     news: function () { press("#sc-new"); },
     photo: function () { press("#wz-nav .wz-cam"); },
@@ -573,6 +585,16 @@
   };
   // la barre du haut est la même sur tous les écrans : ces boutons ramènent d'abord à l'accueil
   ["top", "explore", "city"].forEach(function (k) { var f = A[k]; A[k] = function (t) { if (host.classList.contains("hidden")) { showView("discover"); if (k === "top") return; } f(t); }; });
+  window.addEventListener("click", function (e) { if (e.isTrusted) quand.n = (quand.n || 0) + 1; }, true);   // un nouveau toucher annule celui qui attendait
+  // barre du bas : « Mon carnet » et « Photo souvenir » reçoivent leur fonction de souvenirs.js, chargé après l'accueil
+  var bas = $("#nav-carnet-btn"); bas = bas && bas.parentNode;
+  if (bas) bas.addEventListener("click", function (e) {
+    var b = e.target.closest("#nav-carnet-btn,.wz-cam"); if (!b) return;
+    var la = b.id ? function () { return b.dataset.bound; } : function () { return $("#souvenir-fab"); };
+    if (la()) return;
+    if (window.__wzPlusTard) window.__wzPlusTard();
+    quand(b, la, function () { b.click(); });
+  }, true);
   // le bouton touché change tout de suite ; la liste (jusqu'à 0,8 s de calcul à Paris sur un téléphone lent) suit, une fois l'écran repeint
   function repond(b, on) { [].forEach.call(b.parentNode.children, function (x) { if (x.hasAttribute("aria-pressed")) x.setAttribute("aria-pressed", String(x === on)); }); }
   function apresEcran(f) { var fait = 0, go = function () { if (!fait) { fait = 1; f(); setTimeout(sync, 60); } }; requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 200); }
