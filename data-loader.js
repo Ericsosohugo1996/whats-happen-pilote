@@ -154,6 +154,8 @@
     backCity = qs.get("ville") || (qs.get("ev") ? qs.get("v") || "" : hasStoredCity ? lastOpen.city : "");
     if (hasStoredCity && !qs.get("ville") && !qs.get("ev") && lastOpen.com && isFinite(lastOpen.com.lat) && isFinite(lastOpen.com.lng) && lastOpen.com.label) { communeRetour = lastOpen.com; backCity = ""; }
   } catch (e) {}
+  var villeDepart = backCity;   // backCity s'efface dès que la ville est posée
+  window.__wzSansVille = !backCity && !communeRetour;   // personne n'a encore choisi de ville : la liste des photos (28 Ko) attend l'accueil, au lieu de le retarder
   ["pointerdown", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { if (!document.getElementById("splash-screen")) backCity = ""; }, true); });
   function returningCity() {
     if (!backCity) return "";
@@ -276,6 +278,16 @@
     var path = "/data/events/" + v + (index.soon && index.soon[v] && lointain !== v ? ".soon" : "") + ".json";
     avance[path] = lire(path); avance[path].catch(function () {});
   }
+  // Ville connue dès l'ouverture (hors Paris, qui a ses cartes prêtes) : ses sorties sont demandées dès que les scripts de la page ont tourné, sans attendre
+  // la fin de l'affichage. Sur un téléphone lent, la première photo arrivait près de 2 s après l'accueil (mesuré à Lyon, janv. 2027). Pour annuler : retirer ce bloc.
+  document.addEventListener("DOMContentLoaded", function () {
+    var v = villeDepart; if (!v || v === "paris" || lointain) return;
+    getIndex().then(function () {
+      if (!index || !index.soon || !index.soon[v] || loaded["events/" + v] || inflight["events/" + v]) return;
+      var path = "/data/events/" + v + ".soon.json"; if (avance[path]) return;
+      avance[path] = lire(path); avance[path].catch(function () {});
+    });
+  });
 
   // ville choisie dont les sorties ne sont pas encore arrivées : pas de nombre ni de cartes provisoires (Paris affichait « Aujourd'hui 5 » en quittant Sens)
   var essaye = {};
@@ -361,7 +373,8 @@
         if (!fresh) { ["events", "places", "bars"].forEach(function (kind) { if (inflight[kind + "/" + k]) jobs.push(inflight[kind + "/" + k]); }); return; }
         if (index.soon && index.soon[k]) {
           // grande ville : les événements d'abord (petit paquet), puis les lieux et les bars
-          jobs.push(loadKey("events", k).then(function () { return Promise.all([loadKey("places", k), loadKey("bars", k)]); }));
+          // lieux et bars après la première photo de l'accueil (50 Ko qui lui prenaient la moitié du réseau) : voir __wzApresPhoto plus bas
+          jobs.push(loadKey("events", k).then(function () { return new Promise(function (ok) { if (window.__wzApresPhoto) window.__wzApresPhoto(ok); else ok(); }); }).then(function () { return Promise.all([loadKey("places", k), loadKey("bars", k)]); }));
         } else {
           ["events", "places", "bars"].forEach(function (kind) { jobs.push(loadKey(kind, k)); });
         }
@@ -566,7 +579,7 @@
   scan(document.documentElement);
   var localReady = Promise.resolve();
   try {
-    localReady = (window.__wzParisTete ? new Promise(function (ok) { window.__wzApresPhoto(ok); }) : localReady).then(function () { return fetch("photos-local/index.json", { priority: "low" }); }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    localReady = (window.__wzParisTete || window.__wzSansVille ? new Promise(function (ok) { window.__wzApresPhoto(ok); }) : localReady).then(function () { return fetch("photos-local/index.json", { priority: "low" }); }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.h) return; var m = {}; for (var i = 0; i < j.h.length; i++) m[j.h[i]] = 1; local = m;
     }).catch(function () {});
   } catch (e) {}
