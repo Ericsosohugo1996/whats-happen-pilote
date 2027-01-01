@@ -1,0 +1,5 @@
+[
+  { "agenda": "bibliotheques-de-marseille", "lieu": "^(bibliotheque|mediatheque)s?\\b", "prix": "Gratuit", "source": "Bibliothèques de Marseille", "preuve": "https://www.marseille.fr/culture/actualites/bibliotheques-municipales-mode-d-emploi", "dit": "la participation à tous les évènements organisés dans les bibliothèques sont gratuits", "vu": "2027-01-01" },
+  { "agenda": "bibliotheques-de-toulouse", "lieu": "^(bibliotheque|mediatheque)\\b", "prix": "Gratuit", "source": "Bibliothèque de Toulouse", "preuve": "https://bibliotheque.toulouse.fr/wp-content/uploads/sites/16/2025/09/manifesta-oct-nov-dec2025.pdf", "dit": "Entrée libre et gratuite pour toutes les animations, dans la limite des places disponibles", "vu": "2027-01-01" },
+  { "agenda": "bibliotheques-de-rennes", "lieu": "^bibliotheque\\b", "prix": "Gratuit", "source": "Bibliothèques de Rennes", "preuve": "https://www.bibliotheques.rennes.fr", "dit": "L'entrée dans les 12 bibliothèques et la participation aux animations sont libres et gratuites.", "vu": "2027-01-01" }
+]

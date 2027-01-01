@@ -502,6 +502,8 @@ for (const { kind, file } of SOURCES) {
     { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
     // en dernier, celui que l'office écrit lui-même dans DATAtourisme : « Gratuit » coché, « Plein 19 € / Réduit 17 € » (voir prix-officiels.js)
     { const PO = require("./prix-officiels.js"); console.log("prix écrits par l'office :", JSON.stringify(PO.appliquer(items, PO.charger())), "; « Gratuit » sans preuve :", JSON.stringify(PO.revoirGratuits(items))); }
+    // bibliothèques qui écrivent que toutes leurs animations sont gratuites (voir prix-reseaux.js)
+    { const PR = require("./prix-reseaux.js"); console.log("animations gratuites des bibliothèques :", PR.appliquer(items, PR.charger())); }
     // 12 bis) description de la même sortie, publiée par une autre source ; après les prix, exprès (voir textes-repris.js)
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
     console.log("jours à vérifier, dits dans le texte :", require("./jours-ouverture.js").noter(items));
