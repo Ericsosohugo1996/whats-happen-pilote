@@ -310,21 +310,31 @@ const { auth, db } = window.__wzFirebase(firebaseConfig);
 // auth.currentUser — sert à éviter qu'un écran lisant Firestore juste après le chargement
 // (ex. "Mon carnet"/passeport) ne conclue à tort que l'utilisateur n'a aucune donnée.
 window.__authReady = new Promise(function (resolve) { window.__authReadyResolve = resolve; });
-function showAccountError(message){
+function showAccountError(message, bonneNouvelle){
   const el = document.getElementById("account-error");
   el.textContent = message;
+  el.style.color = bonneNouvelle ? "#2e7d32" : "#c0392b";   // avant, le vert de « Email envoyé » restait sur les erreurs suivantes
   el.style.display = "block";
 }
 function hideAccountError(){
   document.getElementById("account-error").style.display = "none";
 }
+// case vide : on dit laquelle, et on y place le curseur (1er janvier 2027 : des points gris d'exemple faisaient croire que le mot de passe était écrit)
+function champManquant(email, password, creation){
+  if (email && password) return false;
+  document.getElementById(email ? "account-password" : "account-email").focus();
+  showAccountError(!email ? "Écris ton email dans la case « Email »."
+    : creation ? "Choisis un mot de passe (6 caractères au moins) et écris-le dans la case « Mot de passe »."
+    : "Écris ton mot de passe dans la case « Mot de passe » : elle est vide. Compte créé avec Google ? Touche « Continuer avec Google ».");
+  return true;
+}
 function translateAuthError(err){
   const code = err && err.code;
   if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-    return "Aucun compte ne correspond à cet email et ce mot de passe. Si tu n'as pas encore de compte, utilise \"Créer un compte\".";
+    return "Cet email et ce mot de passe ne vont pas ensemble. Compte créé avec Google ? Touche « Continuer avec Google ». Mot de passe perdu ? Touche « Mot de passe oublié ? ». Pas encore de compte ? Touche « Créer un compte ».";
   }
   if (code === "auth/email-already-in-use") {
-    return "Un compte existe déjà avec cet email. Utilise \"Se connecter\" avec ton mot de passe.";
+    return "Un compte existe déjà avec cet email. Touche « Se connecter » avec ton mot de passe, ou « Continuer avec Google » s'il a été créé avec Google.";
   }
   if (code === "auth/weak-password") {
     return "Le mot de passe doit faire au moins 6 caractères.";
@@ -13658,10 +13668,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hideAccountError();
     const email = document.getElementById("account-email").value.trim();
     const password = document.getElementById("account-password").value;
-    if (!email || !password) {
-      showAccountError("Remplis ton email et ton mot de passe avant de valider.");
-      return;
-    }
+    if (champManquant(email, password)) return;
       auth.signInWithEmailAndPassword(email, password)
       .then(() => closeAccountModalAndResume())
       .catch(err => showAccountError(translateAuthError(err)));
@@ -13671,10 +13678,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hideAccountError();
     const email = document.getElementById("account-email").value.trim();
     const password = document.getElementById("account-password").value;
-    if (!email || !password) {
-      showAccountError("Remplis ton email et ton mot de passe avant de valider.");
-      return;
-    }
+    if (champManquant(email, password, true)) return;
     const credential = firebase.auth.EmailAuthProvider.credential(email, password); 
     const current = auth.currentUser;
     const doSignup = (current && current.isAnonymous)
@@ -13687,7 +13691,7 @@ document.addEventListener("DOMContentLoaded", () => {
           auth.signInWithEmailAndPassword(email, password)
             .then(compteCree)
             .catch(function(){
-              showAccountError("Un compte existe déjà avec cet email, mais ce mot de passe ne correspond pas. Utilise \"Mot de passe oublié ?\" juste au-dessus pour le réinitialiser.");
+              showAccountError("Un compte existe déjà avec cet email, mais ce mot de passe ne correspond pas. Compte créé avec Google ? Touche « Continuer avec Google ». Sinon, touche « Mot de passe oublié ? » juste au-dessus.");
             });
         } else {
           showAccountError(translateAuthError(err));
@@ -13699,20 +13703,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (forgotPasswordLink) {
     forgotPasswordLink.addEventListener("click", (e) => {
       e.preventDefault();
-      const errEl = document.getElementById("account-error");
       const email = document.getElementById("account-email").value.trim();
       if (!email) {
-        errEl.style.color = "#c0392b";
         showAccountError("Tape d'abord ton email ci-dessus, puis clique à nouveau sur \"Mot de passe oublié ?\".");
         return;
       }
       auth.sendPasswordResetEmail(email)
         .then(() => {
-          errEl.style.color = "#2e7d32";
-                 showAccountError("✓ Email envoyé ! S'il n'arrive pas sous 5 min, regarde dans tes spams : il vient de \"noreply@whazup-46bb4.firebaseapp.com\" avec pour objet \"Reset your password\" (en anglais, c'est normal).");  
+                 showAccountError("✓ Email envoyé ! S'il n'arrive pas sous 5 min, regarde dans tes spams : il vient de \"noreply@whazup-46bb4.firebaseapp.com\" avec pour objet \"Reset your password\" (en anglais, c'est normal).", true);  
         })
         .catch(err => {
-          errEl.style.color = "#c0392b";
           showAccountError(translateAuthError(err));
         });
     });
