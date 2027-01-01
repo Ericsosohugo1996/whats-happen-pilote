@@ -142,6 +142,25 @@
 {"id":"dt-48a0ebd2-21d7-39b8-8fdb-ccc8d2002e71","jours":[1,2,3,4,5,6],"titre":"Le rallye des lutins","texte":"Sauf dimanches et jours fériés"},
 {"id":"dt-9bf9ebc8-0d06-3ccd-bec6-b5adb7a367bb","jours":[1,2,3,4,5],"titre":"Les matinales gonflées au centre aquatique Forméo","texte":"Du lundi au vendredi de 10h à 12h"},
 {"id":"dt-95da0088-d2df-3687-b637-9af01b14586b","jours":[1,2,3,6],"titre":"Planning animations - Vacances de Noël","texte":"de 15h à 17h du lundi au mercredi ; instant famille le samedi"},
-{"id":"dt-437a7e4d-130a-3a1b-b689-6dcb29fc3a3c","jours":[4,5,6],"titre":"Les Nuits Lumière de Bourges","texte":"du jeudi au samedi à la tombée de la nuit"}
+{"id":"dt-437a7e4d-130a-3a1b-b689-6dcb29fc3a3c","jours":[4,5,6],"titre":"Les Nuits Lumière de Bourges","texte":"du jeudi au samedi à la tombée de la nuit"},
+{"id":"dt-7ba4e276-d812-3013-9b38-2ea5eed657d2","jours":[3],"titre":"Sortie accompagnée : Raqu’lette en cabane au clair de lune","texte":"Tous les mercredis des vacances d'hiver : sortie nocturne"},
+{"id":"dt-cd17c991-707e-3ff5-9c0d-5173f8c33881","jours":[2,4],"titre":"Initiation au biathlon","texte":"Les mardis et jeudis des vacances scolaires d'hive"},
+{"id":"dt-690265b3-a2c3-3583-b23b-56dc1ac89a3b","jours":[3],"titre":"Réveil VIP : dameuse et premières traces","texte":"Tous les mercredis des vacances scolaires, réveil VIP : ba"},
+{"id":"dt-7433255e-52c8-31f8-9863-6fa661189777","jours":[4],"titre":"Cherche et trouve ... sous la neige !","texte":"Tous les jeudis des vacances d'hiver : Jeu de piste et"},
+{"id":"dt-beeb3cf4-127a-3805-bbdd-d8df3c30e8e4","jours":[5],"titre":"Sortie accompagnée : Rando grillades","texte":"Tous les vendredis des vacances d'hiver : Une balade sur l"},
+{"id":"dt-df2d80df-47fa-35cf-a40c-4051f6719dab","jours":[3],"titre":"Programmation sur Scratch","texte":"Les mercredis du 24/02 au 31/03 Ados de 11 à 14 ans R"},
+{"id":"dt-fc21afa1-d94f-371e-bf2c-dbff3cc515a0","jours":[2],"titre":"Sortie accompagnée : Rando trappeur","texte":"Tous les mardis des vacances scolaires : Un après-midi"},
+{"id":"dt-df1d6aa5-821b-3664-8a16-c473eb4effd0","jours":[3],"titre":"Crochète et papote","texte":"Un mercredi sur deux 14h à 16h Quel que soit votre"},
+{"id":"pq-124935","jours":[4],"titre":"Club | Tricot","texte":"Un jeudi sur deux - 18h 20h Un fil, des aiguille"},
+{"id":"pq-129200","jours":[3],"titre":"Jam avec l'association Zikapanam","texte":"Un mercredi par mois, participez à des jams convivi"},
+{"id":"pq-90161","jours":[4],"titre":"Atelier de conversation Français Langue Etrangère","texte":"deux jeudis par mois de 12h15 à 13h15. Vous échange"},
+{"id":"pq-129381","jours":[2],"titre":"Mardis de l'histoire 2027 : les lieux de justice et d'enferm","texte":"le mardi 19 janvier 2027, lors d'une soirée inau"},
+{"id":"dt-e6e8c4eb-6994-34fd-a476-42c7fd1c2e69","jours":[6],"titre":"Samedis des histoires - Enfants de 3 à 8 ans","texte":"Samedis des histoires - Enfants de 3 à 8 ans"},
+{"id":"dt-c7d34b39-266d-3729-9ba9-be825fda9e9e","jours":[6],"titre":"Ateliers de pratiques artistiques","texte":"les samedis au Domaine du Tournefou. A partir du 5"},
+{"id":"dt-02b1dbeb-4fb0-3234-b8b5-83c319c3239d","jours":[6],"titre":"Circomotricité","texte":"un samedi matin par mois. Prochain samedi : le 19"},
+{"id":"dt-44e4e820-c182-38d7-9602-44628c6d6782","jours":[6],"titre":"Système de santé et herboristerie pratique du samedi","texte":"Système de santé et herboristerie pratique du samedi"},
+{"id":"dt-b4796bdb-48da-30e6-8baf-257b3cce8d38","jours":[5],"titre":"Système de santé et herboristerie pratique du vendredi","texte":"Système de santé et herboristerie pratique du vendredi"},
+{"id":"pq-111463","jours":[1,2,3,4,5],"titre":"Cours de théâtre, tous les jeudis soirs, pour adultes à Pari","texte":"Créneaux : au choix du lundi au vendredi soir"},
+{"id":"pq-118131","mois":[[2,6],[3,6],[4,6],[5,6]],"titre":"Les histoires de Colette","texte":"tous les samedis à 11h30, d'octobre à juin (sauf le 1 er samedi du mois - hors vacances scolaires)"}
 ]
 }
