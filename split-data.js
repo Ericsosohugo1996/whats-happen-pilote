@@ -420,8 +420,6 @@ for (const { kind, file } of SOURCES) {
     // « tous les 2èmes dimanches de chaque mois » : jours de marché lus un par un (voir marches-lus.js)
     if (fs.existsSync("marches-lus.json")) try { const r = require("./marches-lus.js").poser(items, JSON.parse(fs.readFileSync("marches-lus.json", "utf8")), REC.parisToday(0)); items = r.items; console.log("jours de marché lus un par un :", r.n); } catch (e) { console.log("marches-lus.json illisible :", e.message); }
     console.log("jours lus dans le texte :", JSON.stringify(require("./jours-texte.js").completer(items)));
-    // « hors vacances scolaires » : plus montré pendant les vacances de sa zone (voir hors-vacances.js et sa table)
-    { const HV = require("./hors-vacances.js"); console.log("activités hors vacances scolaires :", HV.appliquer(items, HV.charger(), REC.parisToday(0))); }
     // date fausse dans la source, corrigée d'après la page officielle (voir vu-organisateur.js et sa table)
     console.log("dates corrigées d'après l'organisateur :", require("./vu-organisateur.js").dates(items, require("./vu-organisateur.json")));
     // annulée chez une source, encore annoncée par une autre ; « annulé et reporté au 6 février » sur la nouvelle date (voir annulees.js)
@@ -580,6 +578,8 @@ for (const { kind, file } of SOURCES) {
     console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
     // fiche OpenAgenda presque vide : début du texte complet de l'organisateur, après la lecture des prix et des heures (voir textes-organisateur.js)
     console.log("textes de l'organisateur :", require("./textes-organisateur.js").appliquer(items));
+    // « hors vacances scolaires » : plus montré pendant les vacances de sa zone (voir hors-vacances.js et sa table) ; après la réunion des doublons, qui compare les jours
+    { const HV = require("./hors-vacances.js"); console.log("activités hors vacances scolaires :", HV.appliquer(items, HV.charger(), REC.parisToday(0))); }
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
     console.log("liens coupés retirés :", require("./vu-organisateur.js").liensCoupes(items));
