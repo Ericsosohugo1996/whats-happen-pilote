@@ -60,4 +60,4 @@ function ecrire(racine, ville, liste, jourDe) {
   if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== t) fs.writeFileSync(f, t);
   return p.e.length;
 }
-module.exports = { preparer, ecrire, VILLES };
+module.exports = { preparer, ecrire, VILLES, CHAMPS, copies, cle };
