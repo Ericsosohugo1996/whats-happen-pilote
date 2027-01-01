@@ -9,9 +9,12 @@
   var CARTE = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min", FB = "https://www.gstatic.com/firebasejs/10.7.1/firebase-";
   // retirés du départ de l'accueil (26 déc. 2026) : fenêtres et liens qu'on n'ouvre qu'en touchant quelque chose. « app-passe.js » : sorties saisies à la main déjà passées (voir alleger.js)
   // janvier 2027 : la lecture des phrases de la recherche (remplacée en attendant par recherche-attente.js), l'ancien panneau de surprise, l'itinéraire, la visite guidée
-  var LEGERS = ["min/nouveau/recherche.js", "min/surprise-me.js", "min/itinerary-me.js", "min/welcome-tour.js", "min/app-passe.js", "min/whazupeurs.js", "min/arrival-explorer.js", "min/bars-publish.js", "min/bars-inscription.js", "min/decouvrir.js", "min/publier-evenement.js", "min/propose-city.js", "min/propose-place.js", "min/layover-mode.js", "min/connexion-creation.js", "min/show-password.js", "min/onboarding.js", "min/legal-links.js", "min/report-content.js", "min/signaler-photo.js", "min/delete-account.js", "min/route-modes.js", "min/nouveau/surprise.js"];
-  var FICHIERS = LEGERS.concat([FB + "app-compat.js", FB + "auth-compat.js", FB + "firestore-compat.js", CARTE + ".js", FB + "storage-compat.js", FB + "messaging-compat.js", "min/mes-chiffres.js", "min/halloween.js", "min/souvenirs.js", "min/carnet-note.js", "min/friends.js", "min/carnet-profile.js",
-    "min/soirees.js", "min/propose-outing.js", "min/profile-photo.js", "min/recap.js", "min/guided-quest.js", "min/sejour.js", "min/push-notifications.js", "min/creer-evenement.js", "min/nouveau/agenda-tel.js"]);
+  var LEGERS = ["min/nouveau/recherche.js", "min/surprise-me.js", "min/itinerary-me.js", "min/welcome-tour.js", "min/app-passe.js", "min/whazupeurs.js", "min/arrival-explorer.js", "min/bars-publish.js", "min/bars-inscription.js", "min/decouvrir.js", "min/publier-evenement.js", "min/propose-city.js", "min/propose-place.js", "min/layover-mode.js", "min/connexion-creation.js", "min/show-password.js", "min/onboarding.js", "min/legal-links.js", "min/report-content.js", "min/signaler-photo.js", "min/delete-account.js", "min/route-modes.js"];
+  // d'abord les écrans des grands boutons de l'accueil : « Surprends-moi », puis « Mon carnet », « Photo souvenir » et « Mes amis », qui ont besoin des comptes et de la base.
+  // Ils arrivaient après tout le reste : 3 à 5 s d'attente au premier toucher sur un téléphone lent (01/01/2027).
+  var PREMIERS = ["min/nouveau/surprise.js", FB + "app-compat.js", FB + "auth-compat.js", FB + "firestore-compat.js", FB + "storage-compat.js", "min/souvenirs.js", "min/carnet-note.js", "min/friends.js", "min/carnet-profile.js"];
+  var SUITE = [CARTE + ".js", FB + "messaging-compat.js", "min/mes-chiffres.js", "min/halloween.js",
+    "min/soirees.js", "min/propose-outing.js", "min/profile-photo.js", "min/recap.js", "min/guided-quest.js", "min/sejour.js", "min/push-notifications.js", "min/creer-evenement.js", "min/nouveau/agenda-tel.js"];
   var ECRANS = ["__renderSouvenirsScreen", "__renderFriendsScreen", "__renderPassportScreen", "__openAddSouvenirModal", "__wzOpenSoirees", "__wzSoireeStartCreate", "openSejour", "__layoverOpen", "__wzWhazupeurs", "__exploreOpen"];
   try { window.__wzDejaVenu = !!localStorage.getItem("wz_last_open_v1"); } catch (e) {}   // avant fast-open.js : pour la visite guidée (welcome-tour.js)
   var parti = false, fini, pret = new Promise(function (ok) { fini = ok; });
@@ -20,14 +23,25 @@
     if (parti) return; parti = true;
     // l'habillage de la carte passe avant celui du site, qui le complète
     window.__wzFeuille(CARTE + ".css");   // index.html : sans empêcher Safari de dessiner
-    var reste = FICHIERS.length, suivant = function () { if (!--reste) fini(); };   // un fichier en échec n'empêche pas les autres
-    FICHIERS.forEach(function (f) {
-      var s = document.createElement("script"); s.src = f; s.async = false;   // async = false : exécutés dans l'ordre
-      s.onload = s.onerror = suivant;
-      if (f === FB + "firestore-compat.js") s.onload = function () { if (window.__wzFirebaseLa) window.__wzFirebaseLa(); suivant(); };   // avant l'exécution du fichier suivant
-      if (f === CARTE + ".js") s.onload = function () { suivant(); var m = document.getElementById("map-mock"); if (m && !m.classList.contains("hidden")) try { renderDiscover(); } catch (e) {} };   // carte ouverte entre-temps
+    var reste = PREMIERS.length + LEGERS.length + SUITE.length, la = 0, legers = false;
+    function fait() { if (!--reste) fini(); }   // un fichier en échec n'empêche pas les autres
+    function ajouter(f, apres, seul) {
+      var s = document.createElement("script"); s.src = f; s.async = !!seul;   // async = false : exécutés dans l'ordre
+      s.onload = s.onerror = function (e) {
+        var bon = e.type === "load", m;
+        if (bon && f === FB + "firestore-compat.js" && window.__wzFirebaseLa) window.__wzFirebaseLa();   // avant l'exécution du fichier suivant
+        if (apres) apres();
+        fait();
+        if (bon && f === CARTE + ".js" && (m = document.getElementById("map-mock")) && !m.classList.contains("hidden")) try { renderDiscover(); } catch (x) {}   // carte ouverte entre-temps
+      };
       document.body.appendChild(s);
+    }
+    // la suite part quand les premiers sont là : demandés ensemble, ils se partageaient le réseau et arrivaient tous tard
+    PREMIERS.forEach(function (f) {
+      ajouter(f, function () { if (++la < PREMIERS.length) return; if (!legers) { legers = true; LEGERS.forEach(function (x) { ajouter(x); }); } SUITE.forEach(function (x) { ajouter(x); }); });
     });
+    // comptes et base injoignables : le reste du site n'attend pas (un par un, hors de la file des premiers, encore bloquée)
+    setTimeout(function () { if (legers) return; legers = true; (function un(i) { if (i < LEGERS.length) ajouter(LEGERS[i], function () { un(i + 1); }, true); })(0); }, 6000);
   }
   window.__wzPlusTard = function () { charger(); return pret; };
 
