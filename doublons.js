@@ -9,7 +9,7 @@
 // Dans le doute, on garde les deux. Une fiche de plusieurs jours n'est retirée que si l'autre montre tous ses jours. L'identifiant retiré va dans « anciensIds » (favoris et liens partagés protégés).
 // Pour annuler : retirer la ligne « doublons.js » de split-data.js.
 "use strict";
-const REC = require("./recurrence.js"), { joursDe } = require("./representations.js");
+const REC = require("./recurrence.js"), { joursDe, champs } = require("./representations.js");
 const memo = new Map();
 const mots = (s) => { let v = memo.get(s); if (v === undefined) { v = String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&amp;/g, " ").replace(/[^a-z0-9#]+/g, " ").trim(); memo.set(s, v); } return v; };
 const set = (t) => new Set(String(t).split(" "));
@@ -99,9 +99,25 @@ function score(e) {
   const l = String(e.place || "").split(",").map(mots), vague = l.length > 1 && l[0] === l[l.length - 1];
   return (vague ? -5 : 0) + (e.photo && !e.photoGeneric ? 4 : 0) + (e.link || e.ticket ? 2 : 0) + (/\d ?(€|eur)|gratuit/i.test(p) ? 1 : 0) + (/ticketmaster|shotgun/.test(e.source) ? 1 : 0) + Math.min(String(e.description || "").length, 400) / 400;
 }
+// 31/12/2026 : « Max et la Pyramide Magique », jusqu'en février chez Ticketmaster et jusqu'en juin chez OpenAgenda. Aucune des deux fiches ne montre
+// tous les jours : les deux restaient, et l'appli cachait la seconde en entier (les dates de mars à juin étaient perdues).
+// Même sortie, même heure, au moins un jour en commun : une seule fiche, avec les jours des deux. Rend vrai si c'est fait.
+// Seulement entre deux billetteries (leurs dates sont celles des billets vendus) : un agenda qui se trompe d'un jour ne doit pas salir l'autre fiche.
+// Pas pour une tournée (les dates peuvent être dans d'autres villes), ni quand une journée a deux séances (« Séances à 14 h 30 et 19 h 30 »).
+const MAX_JOURS = 200, VEND = (e) => e.source === "ticketmaster" || !!billetterie(e), DEUX_SEANCES = /^s[ée]ances [àa] /i;
+function reunirJours(k, p) {
+  if (!VEND(k) || !VEND(p) || /tourn[ée]e/i.test(k.title + p.title) || DEUX_SEANCES.test(k.description || "") || DEUX_SEANCES.test(p.description || "")) return false;
+  const a = joursDe(k, MAX_JOURS + 1), b = joursDe(p, MAX_JOURS + 1), h = HEURE(k);
+  if (!h || h !== HEURE(p) || !a.length || !b.length || a.length > MAX_JOURS || b.length > MAX_JOURS || !b.some((d) => a.includes(d))) return false;
+  const tous = [...new Set(a.concat(b))], fin = k.horaires && k.horaires.fin, finP = p.horaires && p.horaires.fin;
+  for (const c of ["dateDebut", "dateFin", "dateEnd", "periodes", "jours"]) delete k[c];
+  Object.assign(k, champs(tous));
+  k.horaires = fin && (!finP || fin === finP) ? { debut: h, fin } : { debut: h };
+  return true;
+}
 const couvre = (k, p) => joursDe(p).every((d) => REC.isOpenOn(k, d));
 function retirerDoublons(items, o) {
-  const jours = new Map(), retires = new Set(), paires = [], n = { memeVille: 0, villesVoisines: 0, datesDifferentes: 0 };
+  const jours = new Map(), retires = new Set(), paires = [], n = { memeVille: 0, villesVoisines: 0, joursReunis: 0, datesDifferentes: 0 };
   items.forEach((e, i) => { if (e.isPlace || !e.date || !HEURE(e) || !isFinite(+e.lat) || !+e.lat) return; const k = e.date + "|" + HEURE(e); if (!jours.has(k)) jours.set(k, []); jours.get(k).push(fiche(e, i)); });
   // fiches sans heure : comparées à toutes celles du même jour, une fois le premier tri fait
   const suite = new Map(), sansH = new Map(), groupes = [...jours.values()];
@@ -132,7 +148,7 @@ function retirerDoublons(items, o) {
         const sf = SAISON.test(f.e.title), sg = SAISON.test(g.e.title);
         if (sf !== sg) [k, p] = sf ? [g.e, f.e] : [f.e, g.e];
         // sortie de plusieurs jours : on ne retire une fiche que si l'autre montre tous ses jours (aucune date perdue)
-        if (!couvre(k, p)) { if (!couvre(p, k)) { n.datesDifferentes++; continue; } [k, p] = [p, k]; }
+        if (!couvre(k, p)) { if (couvre(p, k)) [k, p] = [p, k]; else if (reunirJours(k, p)) n.joursReunis++; else { n.datesDifferentes++; continue; } }
         if (k.city !== p.city) { n.villesVoisines++; if (/\b75\d{3}\b/.test(k.place + " " + p.place) && (k.city === "paris" || p.city === "paris")) k.city = "paris"; } else n.memeVille++;
         // « Le Secret » / « Léo Brière - Le Secret - Tournée » : le titre qui nomme l'artiste est gardé
         const entier = String(p.title || "").replace(/\s*[-–,]\s*tourn[ée]e\s*$/i, ""), kt = mots(k.title), pt = mots(entier);
