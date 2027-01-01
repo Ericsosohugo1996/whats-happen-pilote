@@ -322,5 +322,8 @@
     var s = l.join(" · "); return s.charAt(0).toUpperCase() + s.slice(1);
     function court(i) { return +i.slice(8) + " " + MOISF[+i.slice(5, 7) - 1]; }
   }
-  window.WzRecherche = { lire: lire, garde: garde, dire: dire, proches: proches, sur: sur };
+  // chargé après l'accueil (plus-tard.js) : l'objet de recherche-attente.js est gardé, ceux qui le tiennent déjà ont les vraies fonctions
+  window.WzRecherche = Object.assign(window.WzRecherche || {}, { lire: lire, garde: garde, dire: dire, proches: proches, sur: sur, attente: false });
+  // une phrase déjà commencée est relue
+  if (typeof document !== "undefined" && document.querySelectorAll) [].forEach.call(document.querySelectorAll("#nv-q,#nv-rq"), function (i) { if (i.value.trim()) i.dispatchEvent(new Event("input", { bubbles: true })); });
 })();

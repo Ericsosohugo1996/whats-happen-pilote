@@ -103,3 +103,5 @@ renderLocateBar = function () {
     __ensureItineraryUI();
   }
 };
+// chargé après l'accueil (plus-tard.js) : la barre est déjà dessinée
+try { if (typeof __hasPickedCity !== "undefined" && __hasPickedCity) __ensureItineraryUI(); } catch (e) {}

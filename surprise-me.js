@@ -263,6 +263,8 @@ renderLocateBar = function () {
     __ensureSurpriseUI();
   }
 };
+// chargé après l'accueil (plus-tard.js) : la barre est déjà dessinée
+try { if (typeof __hasPickedCity !== "undefined" && __hasPickedCity) __ensureSurpriseUI(); } catch (e) {}
 
 
 // ---- « À ne pas manquer » dans l'écran « Ta surprise » (le panneau de l'accueil) ----

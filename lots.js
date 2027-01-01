@@ -8,8 +8,8 @@ module.exports = {
     "prix-coherent.js", "firebase-apres.js",
   ],
   "lot-2.js": [
-    "city-photos-loader.js", "event-links.js", "intro-globe.js", "weather.js", "notifications.js", "time-filter.js", "surprise-me.js",
-    "ongoing-events.js", "shotgun-link.js", "itinerary-me.js", "share-event.js", "week-view.js", "free-search.js",
+    "city-photos-loader.js", "event-links.js", "intro-globe.js", "weather.js", "notifications.js", "time-filter.js",
+    "ongoing-events.js", "shotgun-link.js", "share-event.js", "week-view.js", "free-search.js",
     "loading-mascot.js",
   ],
   "lot-3.js": [
@@ -20,12 +20,12 @@ module.exports = {
     "search-pill.js", "home-clean.js",
   ],
   "lot-5.js": [
-    "fiche-texte.js", "warm-theme.js", "install-banner.js", "warm-motion.js", "home-count.js", "welcome-tour.js", "local-areas.js",
+    "fiche-texte.js", "warm-theme.js", "install-banner.js", "warm-motion.js", "home-count.js", "local-areas.js",
     "nav-back.js", "date-picker.js", "multi-day-dates.js", "divers-rescue.js", "jours-marche.js", "market-days.js", "nouveau/vitesse-doublons.js",
     "dedupe.js", "bonnes-adresses-home.js",
   ],
   "lot-6.js": [
-    "noel.js", "nouvel-an.js", "nouveau/recherche.js", "nouveau/selection.js", "nouveau/nouveau.js", "nouveau/carte.js",
+    "nouveau/recherche-attente.js", "nouveau/selection.js", "nouveau/nouveau.js", "nouveau/carte.js",
     "nouveau/fiche.js", "nouveau/favoris.js", "nouveau/ameliorations.js", "deeplink.js",
   ],
 };

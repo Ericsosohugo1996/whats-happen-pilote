@@ -672,5 +672,7 @@ if(tout)k="app-villes";else if(/^[a-z0-9-]+$/.test(k))k="villes/"+k;else return;
 <link rel="stylesheet" href="min/insta-home.css">
 <link rel="stylesheet" href="min/nouveau/ecrans.css"> 
 <script defer src="min/lot-6.js"></script>
+<!-- Noël et Nouvel An : du 20 novembre au 1er janvier seulement, ces deux fichiers ne font rien le reste de l'année -->
+<script id="wz-fetes">(function(){var j=new Date(),d=(j.getMonth()+1)*100+j.getDate();if(d<102||d>1119)document.write('<script defer src="min/noel.js"><\/script><script defer src="min/nouvel-an.js"><\/script>')})()</script>
 </body>
 </html>
