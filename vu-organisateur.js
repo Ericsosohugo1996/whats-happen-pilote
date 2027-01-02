@@ -53,6 +53,28 @@ function doublons(items, table, garderId) {
   items = items.filter((e) => { const x = ligne(reportees, e); return !(x && vaut(x, e)); });   // avec « jusqua » : sortie d'un seul jour, passée, que la source étale sur un an (feu d'artifice d'Aniane)
   return items.filter((e) => { const x = ligne(t, e), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || g === e || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
 }
+// 4 bis) seances() : un spectacle dont l'heure change selon le jour (20 h 30 en semaine, 15 h le dimanche), d'après le calendrier officiel (2 janv. 2027).
+//    « seances » : [[heure, [jours]], …]. Une fiche par heure, comme pour la billetterie (representations.js) : l'heure affichée est vraie chaque jour.
+//    La première heure de la ligne garde l'identifiant d'origine, les autres portent « -hHHMM » ; quand elle est finie, la suivante prend sa place.
+//    À appeler après complets() : chaque fiche garde le mot « COMPLET ». Les séances passées ne sont plus montrées.
+function seances(items, table, auj) {
+  const t = new Map(table.filter((x) => x.seances).map((x) => [x.id, x])), { champs } = require("./representations.js"); let n = 0;
+  const out = [];
+  for (const e of items) {
+    const x = ligne(t, e);
+    if (!x || !vaut(x, e)) { out.push(e); continue; }
+    const g = x.seances.map(([h, jours]) => [h, jours.filter((d) => d >= auj).sort()]).filter((y) => y[1].length);
+    n++;
+    g.forEach(([h, jours], i) => {
+      const c = Object.assign({}, e, i ? { id: e.id + "-h" + h.replace(":", "") } : {});
+      for (const k of ["dateDebut", "dateFin", "dateEnd", "periodes", "jours"].concat(i ? ["anciensIds"] : [])) delete c[k];
+      if (!i && h !== x.seances[0][0]) c.anciensIds = [...(c.anciensIds || []), e.id + "-h" + h.replace(":", "")];
+      out.push(Object.assign(c, champs(jours), { time: h, horaires: { debut: h } }));
+    });
+  }
+  items.splice(0, items.length, ...out);
+  return n;
+}
 // 5) liensCoupes() : « helloasso.com/.../titre », lien recopié avec ses points de suspension : il n'ouvre rien
 function liensCoupes(items) { let n = 0; for (const e of items) for (const k of ["link", "billetterie"]) if (/\/(\.\.\.|…)\/|(\.\.\.|…)$/.test(e[k] || "")) { delete e[k]; n++; } return n; }
-module.exports = { liensCoupes, dates, complets, details, doublons };
+module.exports = { seances, liensCoupes, dates, complets, details, doublons };

@@ -19,4 +19,5 @@ assert.equal(remplacer([P({ lat: 48.856578, lng: 2.351828 })], [T()], g, auj).n,
 assert.ok(memeTitre("J'AURAI VOULU ETRE ASTRONAUTE", "«J'aurais voulu être astronaute» au Funambule"));
 { const t = T({ title: "LA CLAQUE" }); remplacer([P({ title: "On a vu, on a aimé « La Claque » au théâtre" })], [t], g, auj); assert.equal(t.title, "La Claque"); }
 assert.equal(remplacer([P()], null, g, auj).paris.length, 1, "billetterie illisible : rien ne change");
+assert.equal(remplacer([P({ title: "Le Cirque Phénix présente Odyssée par les étoiles du Cirque de Pékin", place: "Pelouse de Reuilly, Place du Cardinal Lavigerie, 75012 Paris", lat: 48.83296, lng: 2.40286 })], [T({ title: "'Odyssee' - Odyssee", place: "CIRQUE PHENIX, Place Cardinal Lavigerie, 75012 Paris", lat: 48.829787, lng: 2.406944 })], g, auj).n, 1, "entrée de la pelouse à 460 m du chapiteau");
 console.log("ok");
