@@ -7132,6 +7132,21 @@ const SEED_EVENTS = [
     description: "Déjeuner avec l'orchestre Kilibibi, Jean-Marc Ferdinand et un DJ, organisé par Les Enfants du Soleil. Frais de réservation en plus. Source : Bizouk."
   },
   {
+    id: "lille-ballet-of-lights-2027-01-03",
+    scene: "spectacle",
+    city: "lille",
+    category: "Spectacles",
+    title: "Ballet of Lights : La Belle au bois dormant",
+    date: "2027-01-03",
+    time: "17:00",
+    place: "Théâtre Sébastopol, place Sébastopol, 59000 Lille",
+    lat: 50.628846,
+    lng: 3.058748,
+    price: "De 25 à 44 €",
+    thumb: "",
+    description: "Ballet classique avec six danseurs, costumes phosphorescents et effets lumineux. Environ une heure, conseillé dès 5 ans. Ouverture des portes une heure avant ; les retardataires ne sont pas admis. Prix relevés en octobre, à vérifier à la réservation. Source : Théâtre Sébastopol et Lille Évasion."
+  },
+  {
     id: "basseterre-marie-galante-ouverture-carnaval-2027-01-09",
     scene: "festif",
     city: "basseterre",
