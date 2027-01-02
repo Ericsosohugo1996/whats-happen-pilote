@@ -5,12 +5,12 @@
 const fs = require("fs"), path = require("path");
 const net = (t) => String(t || "").replace(/\s+/g, " ");
 const charger = () => JSON.parse(fs.readFileSync(path.join(__dirname, "prix-du-texte.json"), "utf8"));
-function appliquer(items, lignes) {
+function appliquer(items, lignes, long = (e) => e.description) {
   const par = new Map(lignes.map((l) => [l.id, l])); let n = 0;
   for (const e of items) {
     const id = String(e.id), l = par.get(id) || par.get((id.match(/^oa-\d+/) || [])[0]);
     if (!l || /\d|gratuit|libre/i.test(e.price || "")) continue;
-    if (!net(e.description).includes(net(l.dit))) continue;
+    if (!net(e.description + " " + long(e)).includes(net(l.dit))) continue;   // long : texte entier, la fiche n'en garde que le début
     e.price = l.prix; e.priceSource = "description"; n++;
   }
   return n;
