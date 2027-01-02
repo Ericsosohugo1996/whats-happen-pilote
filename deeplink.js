@@ -59,9 +59,12 @@
     try { state.city = key; state.userPos = null; } catch (e) {}
     try { __hasPickedCity = true; } catch (e) {}
     cleanup();
+    var arrive = Date.now();
     var go = function () {
+      window.__wzDemandeDe = arrive;   // l'accueil est demandé depuis l'arrivée : si la page a été touchée depuis, elle ne remonte pas (data-loader.js, goHome dans home-v2.js)
       var open = (page === "accueil" || page === "decouvre") ? __arrivalShow : __newFindsShow;
       try { open(); } catch (e) {}
+      window.__wzDemandeDe = 0;
       window.__wzVilleVue = 1;   // index.html peut lever le voile
     };
     var ens = (typeof window.__wzEnsureData === "function") ? window.__wzEnsureData() : Promise.resolve();

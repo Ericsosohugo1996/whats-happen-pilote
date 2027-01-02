@@ -250,6 +250,8 @@
     try { if (typeof CITIES === "undefined" || typeof state === "undefined" || typeof renderDiscover !== "function") return setTimeout(boot, 250); } catch (e) { return setTimeout(boot, 250); }
     setTimeout(install, 800);
   }
+  // « ville » touchée avant la fin du chargement (nouveau.js) : la barre est posée tout de suite, sans attendre les photos
+  window.__wzBarreVille = function () { if (CITIES && state && document.body.classList.contains("nv")) ensureBar(); };
   if (document.readyState === "complete") setTimeout(boot, 100);
   else window.addEventListener("load", function () { setTimeout(boot, 100); });
 })();
