@@ -137,6 +137,7 @@ document.addEventListener("click", (e) => {
     function ailleurs() { try { return (vKey && CITIES[vKey] && state.city !== vKey) || document.getElementById("view-discover").classList.contains("hidden"); } catch (e) { return false; } }
     function fire() {
       if (done) return; done = true; window.__wzLienAttendu = false; finMot();
+      setTimeout(function () { window.__wzLienVu = 1; }, 0);   // index.html peut lever le voile : la fiche est dessous, pas l'accueil
       var ouverte = false;
       try { if (la() && !ailleurs()) { openDetail(evId); ouverte = true; } } catch (e) {}
       if (!ouverte && !ailleurs()) dire(navigator.onLine === false ? "Pas de réseau : la sortie n'a pas pu s'ouvrir." : window.__wzComplet && window.__wzComplet[vKey] ? "Cette sortie n'est plus dans notre liste. Voici les autres." : "La sortie n'a pas pu s'ouvrir. Réessaie dans un instant.");
@@ -153,6 +154,8 @@ document.addEventListener("click", (e) => {
     })();
     setTimeout(fire, 45000);
   }
-  if (document.readyState === "complete") setTimeout(start, 50);
-  else window.addEventListener("load", function () { setTimeout(start, 50); });
+  // dès que les scripts de la page ont tourné. Avant, on attendait aussi toutes les images de l'accueil, qui passait 2,5 s avant la fiche (téléphone lent, 02/01/2027)
+  var nav = window.performance && performance.timing;
+  if (document.readyState === "complete" || (nav && nav.domContentLoadedEventEnd > 0)) setTimeout(start, 50);
+  else document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 50); });
 })();

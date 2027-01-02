@@ -330,4 +330,6 @@
       from = state.userPos; liens(); go();
     }, function () { go(); }, { timeout: 8000 });
   };
+  // fiche déjà ouverte à l'arrivée de ce fichier (lien reçu, Google) : sa distance est remise au clair
+  try { var v = el("view-detail"), e = v && !v.classList.contains("hidden") && state.currentEventId && findEventById(state.currentEventId); if (e) window.__wzDistLine(e), majFiche(e); } catch (x) {}
 })();
