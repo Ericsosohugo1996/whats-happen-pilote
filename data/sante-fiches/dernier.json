@@ -1,7 +1,7 @@
 {
  "jour": "2027-01-02",
  "toutes": {
-  "sorties": 15137,
+  "sorties": 15134,
   "heure": 86.6,
   "prix": 47.1,
   "photo": 66.7,
@@ -11,7 +11,7 @@
  },
  "sources": {
   "datatourisme": {
-   "sorties": 7397,
+   "sorties": 7396,
    "heure": 77.3,
    "prix": 44.3,
    "photo": 38.5,
@@ -29,9 +29,9 @@
    "completes": 9.3
   },
   "shotgun": {
-   "sorties": 1312,
+   "sorties": 1310,
    "heure": 99.8,
-   "prix": 72.8,
+   "prix": 72.7,
    "photo": 100,
    "texte": 97.3,
    "lien": 100,
@@ -84,7 +84,7 @@
   "avignon": 129,
   "strasbourg": 185,
   "metz": 129,
-  "caen": 126,
+  "caen": 123,
   "bourgenbresse": 47,
   "laon": 16,
   "moulins": 60,
