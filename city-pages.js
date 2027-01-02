@@ -428,6 +428,8 @@ function locate(byName, e, cityName) {
   }
   return null;
 }
+// SURPRISE : une seule ligne après la liste d'une ville du site ; elle ouvre l'enveloppe de cette ville dans l'appli (?page=surprise). Aucune idée n'est promise.
+const surprise = (key, name) => "<p class=\"lead\">Tu hésites ? <a href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=surprise\">Surprends-moi " + esc(A.a(name)) + "</a></p>\n";
 // sortie retirée des listes d'une page pilote : emploi, don du sang, caractère cassé (�) dans le titre
 function skipReason(e) {
   const t = String(e.title || "");
@@ -635,6 +637,7 @@ async function main() {
       "<a class=\"cta\" href=\"" + cta + "\">" + esc(ici) + "</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(shown, today, MAX_LISTED);
     const reste = ev.length - I.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">" + (E.loin ? "Chercher autour de moi" : "Tout voir") + " sur Whazup</a>\n";
+    if (E.kind === "ville") html += surprise(key, name);
     if (pl.length >= MIN_PLACES) html += "<h2>À voir " + esc(A.a(name)) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter " + esc(A.a(name)) + "</a>\n";
     if (E.kind === "ville") html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
     else html += voisines.autour(E) + voisines.liens(E);
@@ -775,7 +778,7 @@ async function main() {
       }
       const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>" + esc(h1) + "</h1>\n<p class=\"lead\">" + esc(intro2) + " Mise à jour chaque jour.</p>\n" + chips(T.slug) +
         "<a class=\"cta\" href=\"" + cta + "\">" + esc(ici) + "</a>" + partage + listing +
-        (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "") + mail;
+        (rest > 0 ? "<p class=\"lead\">… et " + rest + " autres sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">Tout voir sur Whazup</a>\n" : "") + (T.weekend && E.kind === "ville" ? surprise(key, name) : "") + mail;
       const can = SITE + "/" + OUT + "/" + slug + "/" + T.slug + "/";
       if (SAISON.FETES[T.slug]) SAISON.retenir(memoireSaison, T.slug, { slug, name, key, dept: E.dept }, ordered, today, lieu);   // SAISON
       write(slug + "/" + T.slug, shell({ title, desc, canonical: can, photo, body, ld: ldFil(ldList(name, ordered, T.label + " à"), name, slug, T.label, can) }));
@@ -835,6 +838,7 @@ async function main() {
     let html = crumb + "<h1>Que faire " + esc(A.a(name)) + " cette semaine ?</h1>\n<p class=\"lead\">" + intro + "</p>\n" + chips("") +
       cta + "Voir les sorties " + esc(A.a(name)) + " sur Whazup</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") : "") + "<h2>La sélection jour par jour</h2>\n" + itemsHtml(sel, today, MAX_LISTED);
     if (n > sel.length + I.length) html += "<p class=\"lead\">… et " + nFr(n - sel.length - I.length) + " autres sorties " + esc(A.a(name)) + " sur Whazup.</p>\n" + cta + "Tout voir sur Whazup</a>\n";
+    html += surprise(key, name);
 
     // autour de la ville
     if (around.length) {
