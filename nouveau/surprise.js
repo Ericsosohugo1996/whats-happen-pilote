@@ -112,10 +112,11 @@
     return new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
   }
   // les dates qui restent, quand la fiche donne ses périodes ou ses jours d'ouverture ET une date de fin
+  // on cherche jusqu'à la date de fin : en s'arrêtant à 40 jours, une sortie mensuelle annonçait « dernière date » à tort
   function left(ev) {
     var end = ev.dateFin || ev.dateEnd; if (!end || !(ev.periodes || (ev.jours && ev.jours.length))) return null;
     var out = [], d = new Date(ev.date + "T12:00:00Z");
-    for (var i = 0; i < 40 && out.length < 5; i++, d.setUTCDate(d.getUTCDate() + 1)) {
+    for (var i = 0; i < 800 && out.length < 5; i++, d.setUTCDate(d.getUTCDate() + 1)) {
       var iso = d.toISOString().slice(0, 10); if (iso > end) break;
       if (ev.jours && ev.jours.length && ev.jours.indexOf(d.getUTCDay()) === -1) continue;
       if (ev.periodes && !ev.periodes.some(function (p) { return iso >= p[0] && iso <= p[1]; })) continue;
