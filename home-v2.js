@@ -657,5 +657,5 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
 (function(){try{var s=document.createElement("script");s.src="soiree-order.js?v=1";document.body.appendChild(s);}catch(e){}})();
 (function(){try{var s=document.createElement("script");s.src="city-picker.js?v=1";document.body.appendChild(s);}catch(e){}})();
 (function(){try{var s=document.createElement("script");s.src="finish.js?v=1";document.body.appendChild(s);}catch(e){}})();
-(function(){try{var f=function(){var s=document.createElement("script");s.src="min/idea.js";document.body.appendChild(s);};if(window.__wzApresPhoto&&!/[?&]surprise=1/.test(location.search))window.__wzApresPhoto(f);else f();}catch(e){}})();   // après la première photo (data-loader.js)
+(function(){try{var f=function(){var s=document.createElement("script");s.src="min/idea.js";document.body.appendChild(s);};if(window.__wzApresPhoto&&!window.__wzTouche&&!/[?&]surprise=1/.test(location.search))window.__wzApresPhoto(f);else f();}catch(e){}})();   // après la première photo (data-loader.js)
 (function(){try{var s=document.createElement("script");s.src="carnet-promo.js?v=1";document.body.appendChild(s);}catch(e){}})();
