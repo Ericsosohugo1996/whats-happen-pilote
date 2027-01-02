@@ -60,7 +60,7 @@ function fabriquer(racine, villes, jours) {
       const ids = x[1].map((e) => {
         const k = v + "|" + e.date + "|" + e.id; if (place[k] === undefined) {
           const c = {}; CHAMPS.forEach((f) => { if (e[f] !== undefined && e[f] !== "") c[f] = e[f]; });
-          if (e.distance != null) c.distance = Math.round(e.distance * 10) / 10; if (nos.has(cle(String(e.photo)))) c.local = 1;
+          const ti = w.WzSelection.titre(e); if (ti !== e.title) c.ti = ti; if (e.distance != null) c.distance = Math.round(e.distance * 10) / 10; if (nos.has(cle(String(e.photo)))) c.local = 1;
           const lim = w.WzSelection.limite(e); if (lim !== null && e.date === jour) c.lim = lim; place[k] = r.e.push(c) - 1;
         }
         return place[k];
