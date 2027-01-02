@@ -39,6 +39,7 @@ jobs:
           name: sorties
           path: |
             tourisme-loin.json
+            prix-officiels.json
             agendas-ouverts.json
           retention-days: 3
 
@@ -68,7 +69,7 @@ jobs:
         run: |
           git config user.name "whazup-bot"
           git config user.email "bot@whazup.fr"
-          for f in tourisme-loin.json agendas-ouverts.json; do [ -f "$f" ] && git add "$f"; done
+          for f in tourisme-loin.json prix-officiels.json agendas-ouverts.json; do [ -f "$f" ] && git add "$f"; done
           git add data
           if git diff --cached --quiet; then
             echo "Rien de nouveau à enregistrer"
