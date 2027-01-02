@@ -18,6 +18,7 @@
   var ECRANS = ["__renderSouvenirsScreen", "__renderFriendsScreen", "__renderPassportScreen", "__openAddSouvenirModal", "__wzOpenSoirees", "__wzSoireeStartCreate", "openSejour", "__layoverOpen", "__exploreOpen"];
   try { window.__wzDejaVenu = !!localStorage.getItem("wz_last_open_v1"); } catch (e) {}   // avant fast-open.js : pour la visite guidée (welcome-tour.js)
   var parti = false, fini, pret = new Promise(function (ok) { fini = ok; });
+  var grands, premiersLa = new Promise(function (ok) { grands = ok; });   // les écrans des grands boutons sont là (souvenirs, amis, comptes) : « Photo souvenir » n'attend pas toute la suite (janvier 2027)
 
   function charger() {
     if (parti) return; parti = true;
@@ -38,7 +39,7 @@
     }
     // la suite part quand les premiers sont là : demandés ensemble, ils se partageaient le réseau et arrivaient tous tard
     PREMIERS.forEach(function (f) {
-      ajouter(f, function () { if (++la < PREMIERS.length) return; if (!legers) { legers = true; LEGERS.forEach(function (x) { ajouter(x); }); } SUITE.forEach(function (x) { ajouter(x); }); });
+      ajouter(f, function () { if (++la < PREMIERS.length) return; grands(); if (!legers) { legers = true; LEGERS.forEach(function (x) { ajouter(x); }); } SUITE.forEach(function (x) { ajouter(x); }); });
     });
     // comptes et base injoignables : le reste du site n'attend pas (un par un, hors de la file des premiers, encore bloquée)
     setTimeout(function () { if (legers) return; legers = true; (function un(i) { if (i < LEGERS.length) ajouter(LEGERS[i], function () { un(i + 1); }, true); })(0); }, 6000);
@@ -50,7 +51,7 @@
     if (window[n]) return;
     var attente = window[n] = function () {
       var a = arguments; charger();
-      return pret.then(function () { if (window[n] !== attente) return window[n].apply(window, a); });
+      return premiersLa.then(function () { return window[n] === attente ? pret : 0; }).then(function () { if (window[n] !== attente) return window[n].apply(window, a); });
     };
   });
 

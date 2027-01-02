@@ -6,9 +6,16 @@
   v=u.get("ville")||"";
   // visiteur qui revient : sa dernière ville (pas une commune ni une position)
   if(!v) try{ var o=JSON.parse(localStorage.getItem("wz_last_open_v1")||"null"); if(o&&o.city&&!o.com&&!o.pos&&!localStorage.getItem("wz_pending_soiree")) v=o.city; }catch(e){}
-  if(!P) return; if(autre||!/^[a-z0-9]+$/.test(v)||!NOMS[v]||!P.attachShadow){ P.remove(); return; }
+  // première visite : aucune ville dans l'adresse ni en mémoire, l'écran « Que fais-tu aujourd'hui ? »
+  var rien=false; if(!v) try{ rien=!(JSON.parse(localStorage.getItem("wz_last_open_v1")||"null")||{}).city&&!localStorage.getItem("wz_pending_soiree"); }catch(e){}
+  if(!P) return; if(autre||!rien&&(!/^[a-z0-9]+$/.test(v)||!NOMS[v])||!P.attachShadow){ P.remove(); return; }
   window.__wzPrem=1600;   // le bonhomme finit son clin d'œil (nouveau/ouverture-3d.js)
-  var R=P.attachShadow({mode:"open"}); R.appendChild(T.content.cloneNode(true)); P.hidden=false;
+  var R=P.attachShadow({mode:"open"});
+  if(rien){
+    R.appendChild(document.getElementById("wz-prem-r").content.cloneNode(true)); var hh=new Date().getHours(); R.querySelector("x-body").setAttribute("data-wz-moment",hh>=18?"soir":hh>=12?"aprem":hh>=5?"matin":"nuit"); P.hidden=false;   // même règle que city-picker.js
+    try{ navigator.permissions.query({name:"geolocation"}).then(function(r){ if(r.state==="granted") P.remove(); }).catch(function(){}); }catch(e){}   // position déjà permise : l'accueil arrive avec sa ville (warm-theme.js)
+    return; }
+  R.appendChild(T.content.cloneNode(true)); P.hidden=false;
   var $=function(s){ return R.querySelector(s); }, nom=NOMS[v]; $(".nv-city").textContent=$(".nv-count u").textContent=nom;
   var esc=function(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return "&#"+c.charCodeAt(0)+";"; }); };
   function hash(s){ var x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return ("00000000"+x.toString(16)).slice(-8); }
@@ -36,11 +43,16 @@
   R.addEventListener("pointerdown",function(e){ var t=cible(e); appui=t; if(t) marque(t); },{passive:true});
   R.addEventListener("pointercancel",function(){ appui=null; if(!q) marque(null); },{passive:true});
   R.addEventListener("click",function(e){ e.preventDefault(); var t=cible(e); appui=null; if(!t) return; q=t.getAttribute("data-q"); champ=t.tagName==="INPUT"?t:null; marque(t); window.__wzTouche=Math.round(performance.now()); });
+  // la première visite peut déjà faire défiler l'écran écrit : le vrai reprend à la même hauteur
+  // (pendant qu'il se prépare, la page s'élargit un instant et cet écran revenait tout en haut : un saut sans doigt posé est annulé)
+  var H=R.querySelector(".wz-nocity")&&R.querySelector("x-html"),haut=0,doigt=0;
+  if(H){ H.addEventListener("touchmove",function(){ doigt=Date.now(); },{passive:true}); H.addEventListener("scroll",function(){ if(!H.scrollTop&&haut>40&&Date.now()-doigt>800) H.scrollTop=haut; else haut=H.scrollTop; },{passive:true}); }
+  function partir(){ if(haut>0){ window.dispatchEvent(new Event("wheel")); window.scrollTo({top:haut,behavior:"instant"}); } P.remove(); }
   function lancer(){ var fin=Date.now()+4000; (function voir(){ var t=document.querySelector(q);
       if(t&&!P.contains(t)){ window.dispatchEvent(new Event("wheel")); if(champ){ var v=champ.value; t.focus({preventScroll:true}); if(v&&!t.value){ t.value=v; t.dispatchEvent(new Event("input",{bubbles:true})); } t.click(); } else t.click(); window.__wzLance=Math.round(performance.now()); q=""; P.remove(); return; }
-      if(Date.now()<fin) setTimeout(voir,30); else P.remove(); })(); }
+      if(Date.now()<fin) setTimeout(voir,30); else partir(); })(); }
   // la place n'est rendue qu'à un accueil qui montre la même ville et, si des cartes sont dessinées, les mêmes avec leurs photos (2 s au plus) : rien ne change sous les yeux
-  function pareil(){ var n=R.querySelector(".nv-city"),c=document.querySelector("#nv-head .nv-city"),i=document.querySelectorAll("#nv-mq .nv-min[data-ev] img"); return !document.body.classList.contains("wz-nocity")&&!!c&&!!n&&c.textContent.trim()===n.textContent.trim()&&(!R.querySelector(".nv-aff:not(.nv-sk)")||!!document.querySelector("[data-when][aria-pressed=true]")&&i.length>1&&i[0].complete&&i[1].complete); }
-  function pret(){ if(fini||h.classList.contains("wz-boot")) return; fini=true; o.disconnect(); requestAnimationFrame(function(){ var fin=Date.now()+600,tard=Date.now()+2000; (function voir(){ if(appui&&Date.now()<fin||Date.now()<tard&&!pareil()) return setTimeout(voir,20); if(q) lancer(); else P.remove(); })(); }); }
+  function pareil(){ if(H) return document.body.classList.contains("wz-nocity")&&["wz-locate-top","wz-pop-cities","wz-regions-btn"].every(function(id){ var a=R.getElementById(id),b=document.getElementById(id); return !!b&&Math.abs(a.getBoundingClientRect().top+H.scrollTop-b.getBoundingClientRect().top-window.scrollY)<3; }); var n=R.querySelector(".nv-city"),c=document.querySelector("#nv-head .nv-city"),i=document.querySelectorAll("#nv-mq .nv-min[data-ev] img"); return !document.body.classList.contains("wz-nocity")&&!!c&&!!n&&c.textContent.trim()===n.textContent.trim()&&(!R.querySelector(".nv-aff:not(.nv-sk)")||!!document.querySelector("[data-when][aria-pressed=true]")&&i.length>1&&i[0].complete&&i[1].complete); }
+  function pret(){ if(fini||h.classList.contains("wz-boot")) return; fini=true; o.disconnect(); requestAnimationFrame(function(){ var fin=Date.now()+600,tard=Date.now()+2000; (function voir(){ if(appui&&Date.now()<fin||Date.now()<tard&&!pareil()) return setTimeout(voir,20); if(q) lancer(); else partir(); })(); }); }
   var o=new MutationObserver(pret); o.observe(h,{attributes:true,attributeFilter:["class"]});
 })();
