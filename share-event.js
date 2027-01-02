@@ -146,14 +146,19 @@ document.addEventListener("click", (e) => {
     // la personne est déjà partie ailleurs (autre ville, autre écran) : on ne la dérange pas
     function ailleurs() { try { return (vKey && CITIES[vKey] && state.city !== vKey) || document.getElementById("view-discover").classList.contains("hidden"); } catch (e) { return false; } }
     function fire() {
-      if (done) return; done = true; window.__wzLienAttendu = false; finMot();
+      if (done) return; done = true; finMot();
       setTimeout(function () { window.__wzLienVu = 1; }, 0);   // index.html peut lever le voile : la fiche est dessous, pas l'accueil
       var ouverte = false;
       try { if (la() && !ailleurs()) { openDetail(evId); ouverte = true; } } catch (e) {}
       if (!ouverte && !ailleurs()) dire(navigator.onLine === false ? "Pas de réseau : la sortie n'a pas pu s'ouvrir." : window.__wzComplet && window.__wzComplet[vKey] ? "Cette sortie n'est plus dans notre liste. Voici les autres." : "La sortie n'a pas pu s'ouvrir. Réessaie dans un instant.");
       unhide();
-      // l'accueil se dessine derrière la fiche, une fois celle-ci à l'écran
-      setTimeout(function () { try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) {} }, ouverte ? 600 : 0);
+      // l'accueil se dessine derrière la fiche, une fois celle-ci vraiment à l'écran : dessiné pendant que le voile s'en va, il le retenait près d'une seconde sur un téléphone lent
+      var derriere = function () { if (!window.__wzLienAttendu) return; window.__wzLienAttendu = false; try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) {} };
+      if (!ouverte) setTimeout(derriere, 0);
+      else {
+        document.addEventListener("pointerdown", function () { setTimeout(derriere, 0); }, { once: true, capture: true, passive: true });   // retour touché tout de suite : l'accueil est prêt dessous
+        var n = 0; (function voir() { if (!document.documentElement.classList.contains("wz-boot") || ++n > 30) setTimeout(derriere, 600); else setTimeout(voir, 100); })();
+      }
     }
     (function () {   // on regarde tout de suite, sans attendre les bars et les lieux
       var n = 0;
