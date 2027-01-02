@@ -23,6 +23,7 @@ const { enFamille } = require("./en-famille.js");   // FAMILLE : sorties à fair
 const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const VACANCES = require("./vacances-hiver.js");   // vacances d'hiver : dates par zone
+const CARNAVAL = require("./carnaval.js");   // CARNAVAL : les dates déjà annoncées, sorties/carnaval/
 const VALENTIN = require("./saint-valentin.js");   // Saint-Valentin : sorties prévues pour l'occasion, puis idées du 12 au 14 février
 const VOISINES = require("./communes-voisines.js");
 const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
@@ -872,6 +873,17 @@ async function main() {
   } catch (e) { console.log("fêtes gardées : non faites cette fois (les autres pages continuent) :", e.message); }
   SAISON.ecrire(OUT, memoireSaison);
 
+  // CARNAVAL : une page pour toute la France, avec la commune et le département de chaque carnaval
+  let carnavals = 0;
+  try {
+    const loinC = []; for (const key of Object.keys(cities)) { try { const l = JSON.parse(fs.readFileSync(path.join("data", "events-loin", key + ".json"), "utf8")); if (Array.isArray(l)) loinC.push(...l.filter((e) => e && e.title && CARNAVAL.vrai(e.title))); } catch (e) {} }
+    const debut = SITE + "/" + OUT + "/", faites = new Set(urls.map((x) => x.u));
+    const r = CARNAVAL.page(Object.values(hubsLong).flat().concat(loinC), { byName, nameKey, km, coords, cities, today, shell, esc, itemsHtml, shortDate, SITE, OUT, doute: (e) => MARCHES.mention(e) || skipReason(e),
+      villes: ents.filter((E) => faites.has(debut + E.slug + "/carnaval/")).map((E) => ({ nom: E.name, href: "/" + OUT + "/" + E.slug + "/carnaval/" })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
+    write("carnaval", r.html); if (r.google) { urls.push({ u: debut + "carnaval/", p: "0.7" }); carnavals = r.n; }
+    console.log("carnavals en France :", r.n, "dans", r.lieux, "communes");
+  } catch (e) { console.log("page des carnavals : non faite cette fois (les autres pages continuent) :", e.message); }
+
   // 4 bis. adresses déjà en ligne qui n'ont plus assez de sorties : page légère ou renvoi, jamais une page introuvable (voir pages-stables.js)
   try {
     const n = STABLES.completer({ dossier: OUT, connus, voisines: voisines.liens, ents, communes, cities, hubs, coords, lointaines: lointaines.map((x) => x.e), propres: (nom, dept) => sortEv((com.get(nom + "|" + dept) || { ev: [] }).ev),
@@ -891,6 +903,7 @@ async function main() {
     canonical: SITE + "/" + OUT + "/",
     body: "<h1>Sorties en France, ville par ville</h1>\n<p class=\"lead\">Choisis ta ville pour voir les sorties des prochains jours.</p>\n" +
       (NA.urls.length ? "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Nouvel An : les soirées du 31 décembre, ville par ville</a></p>\n" : "") +
+      (carnavals ? "<p class=\"lead\"><a href=\"/" + OUT + "/carnaval/\">Carnaval : " + carnavals + " dates déjà annoncées</a></p>\n" : "") +
       ((PAGES.agenda || []).length ? "<p class=\"lead\"><a href=\"/" + OUT + "/agenda/\">L’agenda complet, mois par mois</a></p>\n" : "") + lis(V) +
       (C.length ? "<h2>Autres communes</h2>\n" + lis(C) : "")
   }));

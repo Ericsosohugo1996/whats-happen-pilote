@@ -1,7 +1,7 @@
 {
  "jour": "2027-01-02",
  "toutes": {
-  "sorties": 15209,
+  "sorties": 15210,
   "heure": 86.1,
   "prix": 46.9,
   "photo": 66.7,
@@ -47,9 +47,9 @@
    "completes": 39.7
   },
   "paris-opendata": {
-   "sorties": 1152,
+   "sorties": 1153,
    "heure": 71,
-   "prix": 84.1,
+   "prix": 84,
    "photo": 99.9,
    "texte": 99.2,
    "lien": 100,
@@ -66,7 +66,7 @@
   "drag": 71,
   "moug": 31,
   "mart": 92,
-  "paris": 3177,
+  "paris": 3178,
   "nantes": 348,
   "rennes": 222,
   "brest": 148,
