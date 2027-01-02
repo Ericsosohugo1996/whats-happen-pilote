@@ -10,6 +10,7 @@ const path = require("path");
 const A = require("./a-ville.js");   // « à Lyon », « au Havre »
 const nouvelAn = require("./nouvel-an-pages.js");
 const sortiePages = require("./sortie-pages.js");
+const COMMUNE_FICHE = require("./commune-fiche.js");   // la vraie commune dans le titre d'une sortie
 const photoPartage = require("./photo-partage.js");
 let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
 const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
@@ -559,7 +560,7 @@ async function main() {
   const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
 
   // une vraie page par sortie, pour toutes les villes ; en cas de souci, les listes ouvrent les fiches de l'application
-  try { PAGES = await sortiePages.build({ inscrire, cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
+  try { PAGES = await sortiePages.build({ communeDe: COMMUNE_FICHE.creer({ byName, nameKey, km, coords, cities }), inscrire, cities, coords, citySlug: mainSlug, today, addDays, longDate, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }); }
   catch (e) { console.log("pages de sorties : non faites cette fois (les autres pages continuent) :", e.message); }
 
   const uneFois = (l) => { const vus = new Set(); return l.filter((e) => { const k = nameKey(e.title) + "|" + nameKey(String(e.place || "").split(",")[0]); if (vus.has(k)) return false; vus.add(k); return true; }); };
