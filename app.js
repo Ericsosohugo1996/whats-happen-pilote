@@ -13959,7 +13959,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/datatourisme-events.json")
     .then(res => (res.ok ? res.json() : []))
     .then(events => {
-      state.dataTourismeEvents = Array.isArray(events) ? events : [];
+      if (Array.isArray(events) && events.length) state.dataTourismeEvents = events;   // data-loader.js répond « vide » ici : ne jamais effacer les sorties de la ville déjà arrivées (Gap, 02/01/2027)
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des événements DataTourisme :", err));
@@ -13970,7 +13970,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/datatourisme-places.json")
     .then(res => (res.ok ? res.json() : []))
     .then(places => {
-      state.dataTourismePlaces = Array.isArray(places) ? places : [];
+      if (Array.isArray(places) && places.length) state.dataTourismePlaces = places;
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des lieux DataTourisme :", err));
@@ -13980,7 +13980,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/osm-bars.json")
     .then(res => (res.ok ? res.json() : []))
     .then(bars => {
-      state.osmBars = Array.isArray(bars) ? bars : [];
+      if (Array.isArray(bars) && bars.length) state.osmBars = bars;
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des bars OpenStreetMap :", err));
