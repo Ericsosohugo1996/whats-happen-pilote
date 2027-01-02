@@ -9,4 +9,6 @@ const t = /<template id="wz-prem-t">([\s\S]*?)<\/template>/.exec(b)[1]; assert(!
 // aucune sortie, aucun compteur ni aucune ville figés dans la page
 assert(!/data-ev|nv-when">|\d+ sorties|photos-local\//.test(t) && /nv-city"><\/span>/.test(t)); const noms = JSON.parse(lire("premier-ecran.json")).noms; assert(Object.keys(noms).length > 130);
 assert(/"ti"|\.ti = /.test(lire("premieres-villes.js")) && /\.ti = /.test(lire("premieres-cartes.js")));
+// le bonhomme parti avant l'arrivée d'app.js : le vrai accueil se prépare tout de suite, sans l'attente de 3,4 s
+assert(/getElementById\("wz-veil-mascot"\) \|\| window\.__wzPrem\) \{/.test(lire("app.js")) && /window\.__wzPrem=1600/.test(b), "l'accueil rapide ne doit pas attendre l'ancienne minuterie");
 console.log("premier-ecran : tout est bon");
