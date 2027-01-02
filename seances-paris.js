@@ -3,11 +3,11 @@
 // les jours, sans heure, alors que la billetterie connaît les vraies séances (le week-end et les vacances).
 // Quand la billetterie vend ce spectacle dans la même salle, à au moins 4 dates, ses fiches remplacent celle de paris.fr
 // et reprennent son texte, sa photo et son prix. Une séance n'est jamais ajoutée ni déduite : un jour sans billet en vente n'est pas montré.
-// Règle : même salle (400 m, ou même adresse) et tous les mots du titre de la billetterie dans le titre de paris.fr.
+// Règle : même salle (500 m, l'entrée de la pelouse de Reuilly étant à 460 m du chapiteau, ou même adresse) et tous les mots du titre de la billetterie dans le titre de paris.fr.
 // Pour annuler : retirer les deux lignes « seances-paris.js » de split-data.js.
 "use strict";
 const { joursDe } = require("./representations.js");
-const MIN = 4, KM = 0.4;
+const MIN = 4, KM = 0.5;
 const VIDES = new Set("le la les l un une et de du des d a au aux en the sur ce c est y musical musicale comedie spectacle show theatre paris".split(" "));
 // seuls, ces mots ne nomment pas un spectacle
 const COURANTS = new Set("noel concert concerts cirque magie magique festival danse ballet opera humour jazz famille enfants exposition visite atelier impro cabaret revue gala soiree nuit hiver jardin amour".split(" "));

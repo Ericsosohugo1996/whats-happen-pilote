@@ -591,6 +591,7 @@ for (const { kind, file } of SOURCES) {
     console.log("liens coupés retirés :", require("./vu-organisateur.js").liensCoupes(items));
     console.log("prix, heures et précisions de l'organisateur :", require("./vu-organisateur.js").details(items, require("./vu-organisateur.json")));
     console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json"), completOA));
+    console.log("spectacles à leurs vraies séances :", require("./vu-organisateur.js").seances(items, require("./vu-organisateur.json"), REC.parisToday(0)));
     // tempête du 1er janvier 2027 : marchés fermés ce jour-là, plein air à vérifier (voir tempete.js)
     if (fs.existsSync("tempete.json")) try {
       const T = JSON.parse(fs.readFileSync("tempete.json", "utf8")), M = require("./tempete.js"), auj = REC.parisToday(0), f = M.fermetures(items, T, auj);
