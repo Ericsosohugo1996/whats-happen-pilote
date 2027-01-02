@@ -724,6 +724,11 @@
   // dès que le visiteur défile, les photos des premières cartes partent sans attendre d'arriver à l'écran
   function proches(c) { c.slice(0, small.matches ? 6 : 12).forEach(function (x) { var i = $(".thumb img", x); if (i && i.loading === "lazy") i.loading = "eager"; }); }
   window.addEventListener("scroll", function () { if (bouge || window.scrollY < 20) return; bouge = true; proches($$("#event-list .event-card")); }, { passive: true });
+  // cartes encore cachées derrière « Voir plus de sorties » : data-loader.js ne les voit pas venir, et la première restait sans photo plus d'une seconde
+  // après le toucher (vidéo d'Eric, iPhone 17, 2/01/2027). Les cinq premières partent quand le bouton approche de l'écran. Pour annuler : retirer ce bloc
+  if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) new IntersectionObserver(function (l) {
+    if (bouge && l[l.length - 1].isIntersecting) $$("#event-list .event-card").filter(function (c) { return !c.offsetParent; }).slice(0, 5).forEach(function (c) { var i = $(".thumb img", c); if (i && i.loading === "lazy") i.loading = "eager"; });
+  }, { rootMargin: "900px 0px" }).observe(more);
   var mo = new MutationObserver(refaite); lists.forEach(function (l) { mo.observe(l, { childList: true }); });
   setInterval(function () { if (document.hidden) return; if (!host.classList.contains("hidden")) run(); else try { posters(); } catch (e) {} }, 1000);
   // rangée des dates : le fondu de droite disparaît quand on est au bout ; le choix en cours reste visible
