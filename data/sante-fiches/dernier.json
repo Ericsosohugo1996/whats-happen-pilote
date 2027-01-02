@@ -1,10 +1,10 @@
 {
  "jour": "2027-01-02",
  "toutes": {
-  "sorties": 15150,
+  "sorties": 15169,
   "heure": 86.4,
   "prix": 47.1,
-  "photo": 66.7,
+  "photo": 66.8,
   "texte": 93.2,
   "lien": 98.9,
   "completes": 31
@@ -29,13 +29,13 @@
    "completes": 9.3
   },
   "shotgun": {
-   "sorties": 1293,
+   "sorties": 1312,
    "heure": 99.8,
-   "prix": 73.2,
+   "prix": 72.8,
    "photo": 100,
-   "texte": 97.2,
+   "texte": 97.3,
    "lien": 100,
-   "completes": 71.2
+   "completes": 70.8
   },
   "openagenda": {
    "sorties": 4256,
@@ -66,13 +66,13 @@
   "drag": 71,
   "moug": 31,
   "mart": 92,
-  "paris": 3142,
+  "paris": 3158,
   "nantes": 348,
   "rennes": 222,
   "brest": 148,
   "bordeaux": 407,
-  "toulouse": 543,
-  "marseille": 328,
+  "toulouse": 542,
+  "marseille": 329,
   "montgeron": 33,
   "lille": 319,
   "dijon": 61,
@@ -82,7 +82,7 @@
   "montpellier": 209,
   "angers": 56,
   "avignon": 129,
-  "strasbourg": 182,
+  "strasbourg": 185,
   "metz": 129,
   "caen": 126,
   "bourgenbresse": 47,
