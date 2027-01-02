@@ -15,5 +15,9 @@ assert.deepStrictEqual(rubriques(l({ "Marché": 4, "Expo": 6, "Divers": 9 })), [
 const { variee } = new Function("const nameKey = (x) => x;" + bout("const variee", "\n") + "; return { variee };")(), huit = (f) => Array.from({ length: 8 }, (_, i) => f(i));
 assert.ok(variee(huit((i) => ({ title: "S" + i, category: i % 2 ? "Musique" : "Divers" }))));
 assert.ok(!variee(huit(() => ({ title: "Loto", category: "Famille" }))) && !variee(huit((i) => ({ title: "S" + i, category: i < 5 ? "Marché" : "Expo" }))));
+// petite commune : 5 sorties ouvrent une page si 4 titres sont différents et 3 ne sont ni des marchés ni des « Divers »
+const { petite } = new Function("const nameKey = (x) => x;" + bout("const petite", "\n") + "; return { petite };")(), cinq = (c) => c.map((x, i) => ({ title: "S" + i, category: x }));
+assert.ok(petite(cinq(["Musique", "Expo", "Famille", "Marché", "Divers"])) && !petite(cinq(["Musique", "Expo", "Marché", "Marché", "Divers"])) && !petite(cinq(["Musique", "Expo", "Famille"])));
+assert.ok(!petite([1, 2, 3, 4, 5].map(() => ({ title: "Même atelier", category: "Famille" }))));
 assert.ok(!/concerts, expositions, spectacles, marchés, soirées\. Ce soir/.test(s) && !/" à " \+ (esc\()?name/.test(s));
 console.log("titres des villes : OK");
