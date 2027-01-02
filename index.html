@@ -52,7 +52,7 @@
 <!-- L'accueil n'écrit qu'en Inter et Inter Tight : ces polices sont chez nous (polices/), réduites aux caractères et aux épaisseurs utiles
      (53 Ko au lieu de 93), sans attendre ni appeler Google à l'ouverture. Les fichiers « -ext » (ł, ő…) ne partent que si un texte en a besoin.
      Fraunces, Plus Jakarta Sans et Caveat servent à d'autres écrans : voir polices() plus bas. Le bonhomme du début reçoit seulement ses lettres. -->
-<link rel="preload" as="font" type="font/woff2" href="/polices/inter.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/polices/inter-tight.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/polices/inter.woff2" fetchpriority="low" crossorigin><link rel="preload" as="font" type="font/woff2" href="/polices/inter-tight.woff2" fetchpriority="low" crossorigin>
 <style id="wz-polices">
 @font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/polices/inter-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/polices/inter.woff2) format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+0178,U+02C6,U+02DA,U+02DC,U+0300-0302,U+0308,U+0327,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
@@ -71,8 +71,8 @@
 html:has(> body > #splash-screen > .splash-logo),html:has(> body > #splash-screen > .splash-logo) body{background:#050e22 !important}
 /* l'ancien bonhomme plat reste caché : il s'animait avant celui en 3D, on croyait voir l'ouverture deux fois */
 #splash-screen>.splash-logo{display:none !important}
-/* ancien bandeau de ville, jamais montré : sans cette ligne, sa photo (35 Ko) partait avant celles des sorties */
-#locate-bar-photo{display:none !important}
+/* ancien bandeau de ville, jamais montré : sans cette ligne, sa photo (jusqu'à 96 Ko) partait avant celles des sorties. Le sélecteur est long exprès : home-polish.js remet le bandeau avec « display:flex !important ». */
+html body #view-discover #locate-bar-photo.locate-bar-photo{display:none !important}
 html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;text-align:center;z-index:1;font:600 34px/1 Fraunces,Georgia,serif;color:#E85D3D;opacity:.75;pointer-events:none}</style>
 <script id="wz-veil-js">
 /* Voile de démarrage : l'accueil reste invisible tant que son habillage n'est pas prêt (évite de voir défiler plusieurs versions). Filet : 5,5 s maximum.
@@ -293,6 +293,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
         <div class="account-hero-title">Bienvenue sur Whazup</div>
         <div class="account-hero-sub">Retrouve tes favoris et tes souvenirs sur tous tes appareils</div>
       </div>
+      <p id="account-cherche" class="hidden" role="status" style="font-size:15px; color:#4A5568; text-align:center; margin:28px 0;">On retrouve ton compte…</p>
       <div id="account-logged-out">
                 <p id="account-gate-msg" class="hidden" style="font-size:13px; color:#E85D3D; font-weight:700; margin-top:0;">🔒 Crée un compte pour voir le détail de cet événement — c'est gratuit et ça prend 10 secondes.</p>
         <p style="font-size:13px; color:#666; margin-top:0;">Connecte-toi pour voir les événements en détail et synchroniser tes points et favoris entre tes appareils.</p>

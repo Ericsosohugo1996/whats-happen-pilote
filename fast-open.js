@@ -14,6 +14,8 @@
   if (/[?&]intro=1/.test(location.search)) last = null;
   // lien direct « ?ville=… » (pages « Sorties à … », Instagram) : la ville du lien passe avant la dernière ville visitée
   if (/[?&]ville=[^&]/.test(location.search)) last = null;
+  // lien vers une sortie d'une autre ville : la ville de la sortie reste en place. Avant, celle du visiteur revenait un instant après et la fiche pouvait ne jamais s'ouvrir (31 déc. 2026)
+  var lien = ""; try { var ql = new URLSearchParams(location.search); lien = ql.get("ev") ? (ql.get("v") || "").trim() : ""; } catch (e) {}
   var fast = !!(last && typeof last.city === "string" && last.city);
 
   // ---- on passe les écrans de bienvenue/choix (uniquement pour ceux qui reviennent) ; le bonhomme d'ouverture reste ----
@@ -75,6 +77,7 @@
       // pendant « Prépare ton séjour » la ville est changée provisoirement : on ne la retient pas
       try { if (typeof __exploreSavedCity !== "undefined" && __exploreSavedCity !== undefined) return; } catch (e) {}
       if (!cityOk(state.city)) return;
+      if (fast && lien && state.city === lien && !state.userPos) return;   // sortie reçue d'un ami : sa ville ou sa commune à lui n'est pas oubliée
       var o = { city: state.city, pos: !!state.userPos, t: Date.now() }, L = window.__wzLocal, u = state.userPos;
       if (L && u && L.commune && L.lat === u.lat && L.lng === u.lng) o.com = { lat: L.lat, lng: L.lng, label: L.label, km: L.km };   // la commune choisie, pour la retrouver
       var v = JSON.stringify(o);
@@ -93,7 +96,7 @@
         return r;
       };
     } catch (e) {}
-    if (fast && cityOk(last.city)) {
+    if (fast && cityOk(last.city) && !(lien && cityOk(lien))) {
       var com = window.__wzCommuneRetour && window.__wzCommuneRetour();
       try { if (com && window.__wzAllerCommune) window.__wzAllerCommune(com); else { applyCity(last.city); upgradeToPosition(); } } catch (e) { console.error("Ouverture rapide impossible", e); }
     }
