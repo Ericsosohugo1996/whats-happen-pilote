@@ -7,6 +7,7 @@
 // Pour tout retirer : supprimer le dossier sorties/, ce fichier, son workflow, et remettre l'ancien sitemap.xml.
 const fs = require("fs");
 const path = require("path");
+const A = require("./a-ville.js");   // « à Lyon », « au Havre »
 const nouvelAn = require("./nouvel-an-pages.js");
 const sortiePages = require("./sortie-pages.js");
 const photoPartage = require("./photo-partage.js");
@@ -24,6 +25,8 @@ const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (
 const SITE = "https://whazup.fr";
 const MIN_EVENTS = 15;          // page principale d'une ville : minimum de sorties
 const MIN_COMMUNE = 12;         // page principale d'une commune (hors grandes villes)
+const MIN_VARIEE = 8;           // commune pas encore en ligne : 8 sorties suffisent si la liste est variée (6 titres différents, la moitié au moins hors marchés et « Divers »)
+const variee = (l) => new Set(l.map((e) => nameKey(e.title))).size >= 6 && l.filter((e) => e.category && !/^(Marché|Brocante|Divers)$/.test(e.category)).length * 2 >= l.length;
 const MIN_NA = 3;              // page « Nouvel An » : minimum de sorties (3 au lieu de 5, car c'est la recherche la plus demandée)
 const MIN_THEME = 5;            // page ciblée : minimum de sorties
 const MIN_THEME_GARDE = 3;      // page ciblée déjà proposée à Google : elle garde son adresse tant qu'il reste 3 sorties
@@ -96,7 +99,7 @@ const DAYS_FR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", 
 const MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 function dayLabel(iso, today) {
   const d = new Date(iso + "T12:00:00Z");
-  const base = DAYS_FR[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS_FR[d.getUTCMonth()];
+  const base = DAYS_FR[d.getUTCDay()] + " " + (d.getUTCDate() === 1 ? "1er" : d.getUTCDate()) + " " + MONTHS_FR[d.getUTCMonth()];
   if (iso === today) return "Aujourd’hui · " + base;
   if (iso === addDays(today, 1)) return "Demain · " + base;
   return base.charAt(0).toUpperCase() + base.slice(1);
@@ -245,13 +248,18 @@ function statusOf(e) {
 const ldLinks = (ev) => [...new Set(ev.map((e) => (PAGES.get(e.id) || {}).href).filter(Boolean))].slice(0, MAX_LD).map((h, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + h }));
 function ldList(name, ev, label) {
   return {
-    "@context": "https://schema.org", "@type": "ItemList", name: label + " " + name,
+    "@context": "https://schema.org", "@type": "ItemList", name: / à$/.test(label) ? label.slice(0, -1) + A.a(name) : label + " " + name,
     itemListElement: ldLinks(ev)
   };
 }
 // --- Lot B : outils de la nouvelle page principale (villes de PILOT) ---
 const CAT_PLURAL = { "Soirée": "soirées", "Spectacles": "spectacles", "Musique": "concerts", "Expo": "expositions", "Exposition": "expositions", "Sport": "événements sportifs", "Famille": "sorties en famille", "Marché": "marchés", "Brocante": "brocantes", "Festival": "festivals" };
-const longDate = (iso) => { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS_FR[d.getUTCMonth()]; };
+const longDate = (iso) => { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()] + " " + (d.getUTCDate() === 1 ? "1er" : d.getUTCDate()) + " " + MONTHS_FR[d.getUTCMonth()]; };
+// rubriques les plus présentes dans la liste, jamais une rubrique absente : « expositions, concerts et marchés »
+const rubriques = (l, n) => { const m = new Map(); for (const e of l) { const c = e.category; if (!c || c === "Divers") continue; const x = CAT_PLURAL[c] || String(c).toLowerCase(); m.set(x, (m.get(x) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n || 3).map((x) => x[0]); };
+// pour le titre Google : toujours dans le même ordre, pour qu'il ne change pas chaque nuit, et seulement des rubriques bien présentes (3 sorties au moins, ou 1 dans une petite liste)
+const ORDRE_TITRE = [["Musique", "concerts"], ["Expo", "expos"], ["Spectacles", "spectacles"], ["Soirée", "soirées"], ["Marché", "marchés"], ["Famille", "famille"], ["Sport", "sport"], ["Brocante", "brocantes"]];
+const enTitre = (ev) => { const min = ev.length >= 30 ? 3 : 1; return ORDRE_TITRE.filter(([c]) => ev.filter((e) => e.category === c).length >= min).slice(0, 3).map((x) => x[1]).join(", ").replace(/^./, (c) => c.toUpperCase()); };
 const nFr = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 const isUrl = (u) => /^https?:\/\/\S+$/i.test(String(u || ""));
 const venueOf = (e) => lieu(e.place);
@@ -501,7 +509,7 @@ async function main() {
     ents.push({ kind: "ville", slug, name: cities[key], key, ev: hubs[key], evLong: hubsLong[key] || [], evLoin: hubsLoin[key] || [] });
   }
   for (const o of [...com.values()].sort((a, b) => b.ev.length - a.ev.length)) {
-    if (o.ev.length < STABLES.minimum(connus.villes, slugify(o.name), o.dept, MIN_COMMUNE)) continue;
+    if (o.ev.length < STABLES.minimum(connus.villes, slugify(o.name), o.dept, variee(o.ev) ? MIN_VARIEE : MIN_COMMUNE)) continue;
     const key = Object.entries(o.src).sort((a, b) => b[1] - a[1])[0][0];
     const slug = take(o.name, o.dept); if (!slug) continue;
     ents.push({ kind: "commune", slug, name: o.name, dept: o.dept, key, loin: o.ev.filter((e) => e.loin).length * 2 > o.ev.length, ev: sortEv(o.ev) });
@@ -518,7 +526,7 @@ async function main() {
   // « Villes proches » : uniquement des villes qui ont bien une page principale (toutes les entrées de ents en ont une)
   const coords = readCityCoords();
   const villes = ents.filter((x) => x.kind === "ville" && coords[x.key]);
-  const agendaHtml = (E) => ((PAGES.agenda || []).includes(SITE + "/" + OUT + "/agenda/" + E.slug + "/") ? "<a class=\"cta\" href=\"/" + OUT + "/agenda/" + E.slug + "/\">L’agenda complet de " + esc(E.name) + ", mois par mois</a>\n" : "");
+  const agendaHtml = (E) => ((PAGES.agenda || []).includes(SITE + "/" + OUT + "/agenda/" + E.slug + "/") ? "<a class=\"cta\" href=\"/" + OUT + "/agenda/" + E.slug + "/\">L’agenda complet " + esc(A.de(E.name)) + ", mois par mois</a>\n" : "");
   const nearbyHtml = (E) => {
     const c = coords[E.key]; if (!c) return "";
     const near = villes.filter((x) => x !== E).map((x) => ({ x, d: km(c[0], c[1], coords[x.key][0], coords[x.key][1]) }))
@@ -574,7 +582,7 @@ async function main() {
   let nMain = 0, nTheme = 0;
   for (const E of ents) {
     const { name, slug, key, ev } = E;
-    const cta = E.loin ? "/" : "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil", ici = E.loin ? "Voir ce qui se passe autour de moi sur Whazup" : "Voir les sorties à " + name + " sur Whazup";   // commune lointaine : l'appli ouvrirait une ville à 60 km
+    const cta = E.loin ? "/" : "/?ville=" + encodeURIComponent(key) + "&amp;page=accueil", ici = E.loin ? "Voir ce qui se passe autour de moi sur Whazup" : "Voir les sorties " + A.a(name) + " sur Whazup";   // commune lointaine : l'appli ouvrirait une ville à 60 km
     const com = E.kind === "ville" ? null : (byName.get(nameKey(name)) || []).find((c) => c[1] === E.dept);
     const photo = E.photo = com ? PHOTOS.commune(key, nameKey(name), com[2], com[3]) : E.kind === "ville" ? PHOTOS.ville(key) : null;
     const { tp, pl } = themesDe(E);
@@ -584,30 +592,28 @@ async function main() {
       return li.length > 1 ? "<ul class=\"chips\">\n" + li.join("\n") + "\n</ul>\n" : "";
     };
 
-    const partage = sortiePages.partager("Que faire à " + name + " ? Regarde les sorties des prochains jours", esc) + "\n";
+    const partage = sortiePages.partager("Que faire " + A.a(name) + " ? Regarde les sorties des prochains jours", esc) + "\n";
     // page principale
     if (E.kind === "ville" && PILOT.has(key)) {   // Lot B : nouvelle page (Paris d'abord)
       pilotPage(E, tp, pl, chips, partage);
       urls.push({ u: SITE + "/" + OUT + "/" + slug + "/", p: "0.7" }); nMain++;
     } else {
-    const cat = {};
-    for (const e of ev) cat[e.category || "Divers"] = (cat[e.category || "Divers"] || 0) + 1;
-    const top = Object.entries(cat).sort((a, b) => b[1] - a[1]).filter((x) => x[0] !== "Divers").slice(0, 3).map((x) => x[0].toLowerCase());
+    const top = rubriques(ev);
     // au plus 2 marchés ordinaires par jour dans la liste : ils commencent tôt et cachaient les concerts et spectacles (ils restent tous dans la page Marchés)
     const I = ideesSemaine(ev, E.kind === "ville" ? coords[key] : com && [com[2], com[3]], today), pris = new Set(I.map((x) => x.e.id));
     const parJour = {}, shown = ev.filter((e) => !pris.has(e.id)).filter((e) => !isPlainMarket(e) || (parJour[e.date] = (parJour[e.date] || 0) + 1) <= MAX_MKT_SEL);
     if (!I.length) shown.sort((a, b) => a.date.localeCompare(b.date) || isPlainMarket(a) - isPlainMarket(b));   // pas de sélection : au moins, pas un marché en premier
-    const intro = ev.length + " sorties à " + name + " et autour dans les " + DAYS + " prochains jours" + (top.length ? " : surtout " + joinFr(top) : "") + ". Mise à jour chaque jour.";
-    let html = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Sorties à " + esc(name) + " cette semaine</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
+    const intro = ev.length + " sorties " + A.a(name) + " et autour dans les " + DAYS + " prochains jours" + (top.length ? ", surtout des " + joinFr(top) : "") + ". Mise à jour chaque jour.";
+    let html = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Que faire " + esc(A.a(name)) + " cette semaine ?</h1>\n<p class=\"lead\">" + esc(intro) + "</p>\n" + chips("") +
       "<a class=\"cta\" href=\"" + cta + "\">" + esc(ici) + "</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(shown, today, MAX_LISTED);
     const reste = ev.length - I.length - Math.min(shown.length, MAX_LISTED);
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">" + (E.loin ? "Chercher autour de moi" : "Tout voir") + " sur Whazup</a>\n";
-    if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
+    if (pl.length >= MIN_PLACES) html += "<h2>À voir " + esc(A.a(name)) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter " + esc(A.a(name)) + "</a>\n";
     if (E.kind === "ville") html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     write(slug, shell({
-      title: "Sorties à " + name + " cette semaine : concerts, expos, spectacles | Whazup",
-      desc: ev.length + " sorties à " + name + " dans les " + DAYS + " prochains jours : concerts, expositions, spectacles, marchés, soirées. Ce soir, demain ou ce week-end.",
+      title: "Que faire " + A.a(name) + " cette semaine ?" + (enTitre(ev) ? " " + enTitre(ev) : "") + " | Whazup",
+      desc: "Que faire " + A.a(name) + " cette semaine ? " + nFr(ev.length) + " sorties dans la ville et autour pour les " + DAYS + " prochains jours" + (top.length ? " : " + joinFr(top) : "") + ". Dates, lieux et horaires, mis à jour chaque jour.",
       canonical, photo, body: html, ld: ldFil(ldList(name, I.map((x) => x.e).concat(shown), "Sorties à"), name, slug)
     }));
     urls.push({ u: canonical, p: "0.7" }); nMain++;
@@ -619,10 +625,10 @@ async function main() {
       if (T.external) continue;
       if (T.places) {
         const can = SITE + "/" + OUT + "/" + slug + "/a-voir/";
-        const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>Que visiter à " + esc(name) + " ? Les lieux à ne pas manquer</h1>\n<p class=\"lead\">" + sub.length + " lieux à voir à " + esc(name) + " et autour : monuments, musées, patrimoine et sites remarquables.</p>\n" + chips("a-voir") + placesHtml(sub, MAX_PLACES) + (sub.wikidata ? "<p class=\"lead\">Sélection établie à partir de Wikidata (données libres) et de DATAtourisme.</p>\n" : "") +
+        const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"/" + OUT + "/" + slug + "/\">" + esc(name) + "</a></p>\n<h1>Que visiter " + esc(A.a(name)) + " ? Les lieux à ne pas manquer</h1>\n<p class=\"lead\">" + sub.length + " lieux à voir " + esc(A.a(name)) + " et autour : monuments, musées, patrimoine et sites remarquables.</p>\n" + chips("a-voir") + placesHtml(sub, MAX_PLACES) + (sub.wikidata ? "<p class=\"lead\">Sélection établie à partir de Wikidata (données libres) et de DATAtourisme.</p>\n" : "") +
           "<a class=\"cta\" href=\"" + cta + "\">" + esc(ici) + "</a>\n" + mail;
-        const ld = { "@context": "https://schema.org", "@type": "ItemList", name: "À voir à " + name, itemListElement: sub.slice(0, MAX_LD).map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "TouristAttraction", name: String(p.title).slice(0, 100), description: clip(p.description, 200), address: String(p.place || "").slice(0, 160) } })) };
-        write(slug + "/a-voir", shell({ title: "Que visiter à " + name + " ? " + sub.length + " lieux à ne pas manquer | Whazup", desc: "Que voir à " + name + " : " + sub.slice(0, 3).map((p) => p.title).join(", ") + " et " + (sub.length - 3) + " autres lieux à visiter.", canonical: can, photo, body, ld: ldFil(ld, name, slug, "À voir", can) }));
+        const ld = { "@context": "https://schema.org", "@type": "ItemList", name: "À voir " + A.a(name), itemListElement: sub.slice(0, MAX_LD).map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "TouristAttraction", name: String(p.title).slice(0, 100), description: clip(p.description, 200), address: String(p.place || "").slice(0, 160) } })) };
+        write(slug + "/a-voir", shell({ title: "Que visiter " + A.a(name) + " ? " + sub.length + " lieux à ne pas manquer | Whazup", desc: "Que voir " + A.a(name) + " : " + sub.slice(0, 3).map((p) => p.title).join(", ") + " et " + (sub.length - 3) + " autres lieux à visiter.", canonical: can, photo, body, ld: ldFil(ld, name, slug, "À voir", can) }));
         urls.push({ u: can, p: "0.6" }); nTheme++;
         continue;
       }
@@ -631,63 +637,63 @@ async function main() {
       const places = [...new Set(sub.map((e) => lieu(e.place)).filter((x) => x && x.length < 50 && !/^\d/.test(x)))].slice(0, 3);
       let h1, title, desc, intro2;
       if (T.weekend) {
-        h1 = "Sorties à " + name + " ce week-end";
-        title = "Que faire à " + name + " ce week-end, " + duAu(from, to) + " | Whazup";
-        desc = n + " sorties à " + name + " ce week-end, " + duAu(from, to) + " : concerts, expos, spectacles, marchés, sorties gratuites.";
-        intro2 = n + " sorties à " + name + " " + duAu(from, to) + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+        h1 = "Que faire " + A.a(name) + " ce week-end ?";
+        title = "Que faire " + A.a(name) + " ce week-end, " + duAu(from, to) + " | Whazup";
+        desc = n + " sorties " + A.a(name) + " ce week-end, " + duAu(from, to) + (rubriques(sub).length ? " : " + joinFr(rubriques(sub, 4)) : "") + ". Dates, lieux et horaires, mis à jour chaque jour.";
+        intro2 = n + " sorties " + A.a(name) + " " + duAu(from, to) + (places.length ? ", notamment " + joinFr(places) : "") + ".";
       } else if (T.slug === "soirees") {
-        h1 = "Soirées à " + name + " : clubs, DJ, bars";
-        title = "Soirées à " + name + " ce soir et ce week-end : " + n + " soirées | Whazup";
-        desc = n + " soirées à " + name + " dans les " + DAYS + " prochains jours : clubs, DJ sets, techno, house, rap, afro, bars et afterworks. Mis à jour chaque jour.";
-        intro2 = n + " soirées à " + name + " dans les " + DAYS + " prochains jours, réparties sur " + days + " jour" + (days > 1 ? "s" : "") + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+        h1 = "Soirées " + A.a(name) + " : clubs, DJ, bars";
+        title = "Soirées " + A.a(name) + " ce soir et ce week-end : " + n + " soirées | Whazup";
+        desc = n + " soirées " + A.a(name) + " dans les " + DAYS + " prochains jours : clubs, DJ sets, techno, house, rap, afro, bars et afterworks. Mis à jour chaque jour.";
+        intro2 = n + " soirées " + A.a(name) + " dans les " + DAYS + " prochains jours, réparties sur " + days + " jour" + (days > 1 ? "s" : "") + (places.length ? ", notamment " + joinFr(places) : "") + ".";
       } else if (T.slug === "noel" || T.slug === "nouvel-an") {
         const yr = NOW_D.getFullYear(), isN = T.slug === "noel";
         const mk = isN ? sub.filter((e) => /march[ée]s? (de )?(no[eë]l|d.hiver)|village (de )?no[eë]l|chalets?/i.test(String(e.title || ""))).length : 0;
         const first = sub[0] && sub[0].date, lastD = sub[sub.length - 1] && sub[sub.length - 1].date;
         const span = first && lastD ? duAu(first, lastD) : "";
         if (isN) {
-          h1 = (mk >= 5 ? "Marchés de Noël " : "Noël ") + yr + " à " + name + " : " + (mk >= 5 ? "marchés, concerts et animations" : "sorties et animations");
-          title = (mk >= 5 ? "Marchés de Noël " : "Noël ") + yr + " à " + name + " : " + n + " sorties et animations | Whazup";
-          desc = "Que faire pour Noël à " + name + " ? " + n + " " + (mk >= 5 ? "marchés de Noël, " : "") + "spectacles, concerts et animations de Noël " + span + ". Dates, horaires et lieux.";
-          intro2 = n + " sorties de Noël à " + name + (span ? " " + span : "") + (mk ? ", dont " + mk + " marché" + (mk > 1 ? "s" : "") + " de Noël" : "") + ".";
+          h1 = (mk >= 5 ? "Marchés de Noël " : "Noël ") + yr + " " + A.a(name) + " : " + (mk >= 5 ? "marchés, concerts et animations" : "sorties et animations");
+          title = (mk >= 5 ? "Marchés de Noël " : "Noël ") + yr + " " + A.a(name) + " : " + n + " sorties et animations | Whazup";
+          desc = "Que faire pour Noël " + A.a(name) + " ? " + n + " " + (mk >= 5 ? "marchés de Noël, " : "") + "spectacles, concerts et animations de Noël " + span + ". Dates, horaires et lieux.";
+          intro2 = n + " sorties de Noël " + A.a(name) + (span ? " " + span : "") + (mk ? ", dont " + mk + " marché" + (mk > 1 ? "s" : "") + " de Noël" : "") + ".";
         } else {
           const yn = NOW_D.getMonth() === 0 ? yr - 1 : yr;
-          h1 = "Nouvel An " + (yn + 1) + " à " + name + " : réveillons et soirées";
-          title = "Nouvel An " + (yn + 1) + " à " + name + " : " + n + " réveillons et soirées | Whazup";
-          desc = "Où fêter le Nouvel An à " + name + " ? " + n + " réveillons, soirées et sorties de la Saint-Sylvestre. Dates, horaires et lieux.";
-          intro2 = n + " réveillons et soirées du Nouvel An à " + name + ".";
+          h1 = "Nouvel An " + (yn + 1) + " " + A.a(name) + " : réveillons et soirées";
+          title = "Nouvel An " + (yn + 1) + " " + A.a(name) + " : " + n + " réveillons et soirées | Whazup";
+          desc = "Où fêter le Nouvel An " + A.a(name) + " ? " + n + " réveillons, soirées et sorties de la Saint-Sylvestre. Dates, horaires et lieux.";
+          intro2 = n + " réveillons et soirées du Nouvel An " + A.a(name) + ".";
         }
       } else if (T.fete) {
         const F = SAISON.FETES[T.slug], fin1 = sub[sub.length - 1].date, du = shortDate(sub[0].date).replace(/^1 /, "1er "), au = shortDate(fin1).replace(/^1 /, "1er ");
         const quand = sub[0].date === fin1 ? "le " + du : "du " + du + " au " + au;
-        h1 = F.nom + " " + today.slice(0, 4) + " à " + name + " : " + F.quoi;
-        title = F.nom + " " + today.slice(0, 4) + " à " + name + " : " + n + " sorties | Whazup";
-        desc = n + " sorties " + F.de + " à " + name + " et autour, " + quand + ". Dates, lieux et horaires quand ils sont connus. Mis à jour chaque jour.";
-        intro2 = n + " sorties " + F.de + " à " + name + " et autour, " + quand + ".";
+        h1 = F.nom + " " + today.slice(0, 4) + " " + A.a(name) + " : " + F.quoi;
+        title = F.nom + " " + today.slice(0, 4) + " " + A.a(name) + " : " + n + " sorties | Whazup";
+        desc = n + " sorties " + F.de + " " + A.a(name) + " et autour, " + quand + ". Dates, lieux et horaires quand ils sont connus. Mis à jour chaque jour.";
+        intro2 = n + " sorties " + F.de + " " + A.a(name) + " et autour, " + quand + ".";
       } else if (T.slug === "halloween") {
         const yr = NOW_D.getFullYear();
-        h1 = "Halloween " + yr + " à " + name + " : soirées et sorties";
-        title = "Halloween " + yr + " à " + name + " : " + n + " soirées et sorties | Whazup";
-        desc = "Que faire pour Halloween à " + name + " ? " + n + " soirées, fêtes et sorties Halloween jusqu'au 1er novembre : clubs, bars, animations en famille.";
-        intro2 = n + " soirées et sorties Halloween à " + name + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+        h1 = "Halloween " + yr + " " + A.a(name) + " : soirées et sorties";
+        title = "Halloween " + yr + " " + A.a(name) + " : " + n + " soirées et sorties | Whazup";
+        desc = "Que faire pour Halloween " + A.a(name) + " ? " + n + " soirées, fêtes et sorties Halloween jusqu'au 1er novembre : clubs, bars, animations en famille.";
+        intro2 = n + " soirées et sorties Halloween " + A.a(name) + (places.length ? ", notamment " + joinFr(places) : "") + ".";
       } else if (T.slug === "gratuit") {
-        h1 = "Sorties gratuites à " + name;
-        title = "Sorties gratuites à " + name + " : " + n + " idées à venir | Whazup";
-        desc = n + " sorties gratuites à " + name + " dans les " + DAYS + " prochains jours : expos, concerts, spectacles, animations en entrée libre.";
-        intro2 = n + " sorties gratuites à " + name + " dans les " + DAYS + " prochains jours, répartis sur " + days + " jour" + (days > 1 ? "s" : "") + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+        h1 = "Sorties gratuites " + A.a(name);
+        title = "Sorties gratuites " + A.a(name) + " : " + n + " idées à venir | Whazup";
+        desc = n + " sorties gratuites " + A.a(name) + " dans les " + DAYS + " prochains jours" + (rubriques(sub).length ? " : " + joinFr(rubriques(sub)) : "") + ". Dates, lieux et horaires, mis à jour chaque jour.";
+        intro2 = n + " sorties gratuites " + A.a(name) + " dans les " + DAYS + " prochains jours, réparties sur " + days + " jour" + (days > 1 ? "s" : "") + (places.length ? ", notamment " + joinFr(places) : "") + ".";
       } else {
         const L = T.label, long = E.kind === "ville" && LOIN_THEMES.has(T.slug);
-        h1 = L + " à " + name;
-        title = L + " à " + name + " : " + n + " à venir | Whazup";
-        desc = n + " " + T.one + " à " + name + " dans les " + DAYS + " prochains jours, avec dates, horaires et lieux. Mis à jour chaque jour.";
-        intro2 = n + " " + T.one + " à " + name + " dans les " + DAYS + " prochains jours, répartis sur " + days + " jour" + (days > 1 ? "s" : "") + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+        h1 = L + " " + A.a(name);
+        title = L + " " + A.a(name) + " : " + n + " à venir | Whazup";
+        desc = n + " " + T.one + " " + A.a(name) + " dans les " + DAYS + " prochains jours, avec dates, horaires et lieux. Mis à jour chaque jour.";
+        intro2 = n + " " + T.one + " " + A.a(name) + " dans les " + DAYS + " prochains jours, " + (T.slug === "expos" ? "réparties" : "répartis") + " sur " + days + " jour" + (days > 1 ? "s" : "") + (places.length ? ", notamment " + joinFr(places) : "") + ".";
         if (long) {
           const nb = new Map(); for (const e of sub) { const x = lieu(e.place); if (x && x.length < 40 && !/^\d|m[ée]diath|biblioth|\b(rue|place|avenue|boulevard)\b/i.test(x)) nb.set(x, (nb.get(x) || 0) + 1); }
           const places = [...nb.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);   // les salles les plus actives
           const mois = parMois(sub).map((x) => x.titre), my = mois.length > 1 ? mois[0].toLowerCase() + " à " + mois[mois.length - 1].toLowerCase() : mois[0].toLowerCase();
-          title = L + " à " + name + " : " + nFr(n) + " à venir, dates et horaires | Whazup";
-          desc = nFr(n) + " " + T.one + " à " + name + " et autour, de " + my + (places.length ? " : " + joinFr(places) + "…" : "") + " Dates, horaires, lieux et prix quand ils sont connus. Mis à jour chaque jour.";
-          intro2 = nFr(n) + " " + T.one + " à " + name + " et autour d'ici au " + shortDate(to).replace(/^1 /, "1er ") + (places.length ? ", notamment " + joinFr(places) : "") + ". Une sortie qui se joue plusieurs fois est montrée à sa prochaine date.";
+          title = L + " " + A.a(name) + " : " + nFr(n) + " à venir, dates et horaires | Whazup";
+          desc = nFr(n) + " " + T.one + " " + A.a(name) + " et autour, de " + my + (places.length ? " : " + joinFr(places) + "…" : "") + " Dates, horaires, lieux et prix quand ils sont connus. Mis à jour chaque jour.";
+          intro2 = nFr(n) + " " + T.one + " " + A.a(name) + " et autour d'ici au " + shortDate(to).replace(/^1 /, "1er ") + (places.length ? ", notamment " + joinFr(places) : "") + ". Une sortie qui se joue plusieurs fois est montrée à sa prochaine date.";
         }
       }
       // Noël : les marchés d'abord, puis les autres animations.
@@ -696,7 +702,7 @@ async function main() {
       if (mkts.length >= 5) {
         const others = sub.filter((e) => !MKT_RE.test(String(e.title || "")));
         const a = Math.min(mkts.length, MAX_MARKETS), b = Math.min(others.length, MAX_OTHERS);
-        listing = "<h2>Marchés de Noël à " + esc(name) + "</h2>\n" + itemsHtml(mkts, today, a) +
+        listing = "<h2>Marchés de Noël " + esc(A.a(name)) + "</h2>\n" + itemsHtml(mkts, today, a) +
           (others.length ? "<h2>Autres animations de Noël</h2>\n" + itemsHtml(others, today, b) : "");
         rest = n - a - b;
         ordered = mkts.concat(others);
@@ -764,7 +770,7 @@ async function main() {
       const seen = new Set();
       const mk = (E.evLong || []).filter((e) => e.date >= today && e.date <= NOEL_END && MKT_RE.test(String(e.title || "")) && !NOEL_EXC_RE.test(String(e.title || "")) && (locate(byName, e, name) || {}).inCity)
         .filter((e) => { const k = nameKey(e.title) + "|" + nameKey(venueOf(e)); if (seen.has(k)) return false; seen.add(k); return true; }).length;
-      if (mk) { s3 = "Saison oblige, " + nFr(mk) + " marché" + (mk > 1 ? "s" : "") + " de Noël " + (mk > 1 ? "sont annoncés" : "est annoncé") + " d’ici au " + shortDate(NOEL_END) + "."; if (tp.some((t) => t.T.slug === "noel")) noelLink = " <a href=\"/" + OUT + "/" + slug + "/noel/\">Voir Noël à " + esc(name) + "</a>."; }
+      if (mk) { s3 = "Saison oblige, " + nFr(mk) + " marché" + (mk > 1 ? "s" : "") + " de Noël " + (mk > 1 ? "sont annoncés" : "est annoncé") + " d’ici au " + shortDate(NOEL_END) + "."; if (tp.some((t) => t.T.slug === "noel")) noelLink = " <a href=\"/" + OUT + "/" + slug + "/noel/\">Voir Noël " + esc(A.a(name)) + "</a>."; }
     }
     // lieux cités : ceux de la sélection présents dans plusieurs agendas (grandes salles), les plus actifs d'abord
     const vCount = new Map(); for (const e of inCity) { const k = nameKey(venueOf(e)); vCount.set(k, (vCount.get(k) || 0) + 1); }
@@ -775,9 +781,9 @@ async function main() {
 
     const crumb = "<p class=\"crumb\"><a href=\"/\">Accueil</a> › <a href=\"/" + OUT + "/\">Sorties</a> › " + esc(name) + "</p>\n";
     const cta = "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(key) + "&amp;page=accueil\">";
-    let html = crumb + "<h1>Que faire à " + esc(name) + " cette semaine ?</h1>\n<p class=\"lead\">" + intro + "</p>\n" + chips("") +
-      cta + "Voir les sorties à " + esc(name) + " sur Whazup</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") : "") + "<h2>La sélection jour par jour</h2>\n" + itemsHtml(sel, today, MAX_LISTED);
-    if (n > sel.length + I.length) html += "<p class=\"lead\">… et " + nFr(n - sel.length - I.length) + " autres sorties à " + esc(name) + " sur Whazup.</p>\n" + cta + "Tout voir sur Whazup</a>\n";
+    let html = crumb + "<h1>Que faire " + esc(A.a(name)) + " cette semaine ?</h1>\n<p class=\"lead\">" + intro + "</p>\n" + chips("") +
+      cta + "Voir les sorties " + esc(A.a(name)) + " sur Whazup</a>" + partage + (I.length ? ideesHtml(I, "À ne pas manquer cette semaine") : "") + "<h2>La sélection jour par jour</h2>\n" + itemsHtml(sel, today, MAX_LISTED);
+    if (n > sel.length + I.length) html += "<p class=\"lead\">… et " + nFr(n - sel.length - I.length) + " autres sorties " + esc(A.a(name)) + " sur Whazup.</p>\n" + cta + "Tout voir sur Whazup</a>\n";
 
     // autour de la ville
     if (around.length) {
@@ -787,9 +793,9 @@ async function main() {
       const aPool = around.map((x) => x.e).filter(keep), aND = aPool.filter((e) => e.category && e.category !== "Divers");
       const aSel = pickSpread(aND.length >= MAX_AROUND ? aND : aPool, MAX_AROUND, score, { maxMkt: Math.max(0, MAX_MKT_SEL - sel.filter(isPlainMarket).length), usedTitles: sel.map((e) => titleKey(e.title)) }).map((e) => ({ ...e, place: venueOf(e) + " (" + cName.get(e) + ")" }));
       const cl = [...byC.values()].sort((a, b) => b.n - a.n || a.c[0].localeCompare(b.c[0], "fr")).map(({ c, n: k }) => { const sl = slugByName.get(nameKey(c[0])); return (sl ? "<a href=\"/" + OUT + "/" + sl + "/\">" + esc(c[0]) + "</a>" : esc(c[0])) + " (" + k + ")"; });
-      html += "<h2>Autour de " + esc(name) + "</h2>\n<p class=\"lead\">" + nFr(around.length) + " sorties dans les communes voisines : " + cl.join(", ") + ".</p>\n" + itemsHtml(aSel, today, MAX_AROUND);
+      html += "<h2>Autour " + esc(A.de(name)) + "</h2>\n<p class=\"lead\">" + nFr(around.length) + " sorties dans les communes voisines : " + cl.join(", ") + ".</p>\n" + itemsHtml(aSel, today, MAX_AROUND);
     }
-    if (pl.length >= MIN_PLACES) html += "<h2>À voir à " + esc(name) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter à " + esc(name) + "</a>\n";
+    if (pl.length >= MIN_PLACES) html += "<h2>À voir " + esc(A.a(name)) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter " + esc(A.a(name)) + "</a>\n";
     html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
 
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
@@ -798,12 +804,12 @@ async function main() {
         { "@type": "ListItem", position: 1, name: "Accueil", item: SITE + "/" },
         { "@type": "ListItem", position: 2, name: "Sorties", item: SITE + "/" + OUT + "/" },
         { "@type": "ListItem", position: 3, name: name, item: canonical }] },
-      { "@type": "ItemList", name: "Que faire à " + name + " cette semaine", itemListElement: ldLinks(I.map((x) => x.e).concat(sel)) }
+      { "@type": "ItemList", name: "Que faire " + A.a(name) + " cette semaine", itemListElement: ldLinks(I.map((x) => x.e).concat(sel)) }
     ] };
     console.log("page pilote", slug, ":", n, "sorties dans la ville,", around.length, "autour · retirées des listes :", JSON.stringify(skipped), "· Divers en renfort :", notDivers.length < MAX_LISTED ? "oui" : "non");
     write(slug, shell({
-      title: "Que faire à " + name + " cette semaine ? Concerts, expos, spectacles | Whazup",
-      desc: "Que faire à " + name + " cette semaine ? " + nFr(n) + " sorties dans les " + DAYS + " prochains jours" + (top.length ? " : " + joinFr(top.map((x) => x.slice(4))) : "") + ". Ce soir, ce week-end et autour de " + name + ".",
+      title: "Que faire " + A.a(name) + " cette semaine ? Concerts, expos, spectacles | Whazup",
+      desc: "Que faire " + A.a(name) + " cette semaine ? " + nFr(n) + " sorties dans les " + DAYS + " prochains jours" + (top.length ? " : " + joinFr(top.map((x) => x.slice(4))) : "") + ". Ce soir, ce week-end et autour " + A.de(name) + ".",
       canonical, body: html, ld, photo: E.photo
     }));
   }
