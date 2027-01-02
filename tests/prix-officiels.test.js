@@ -34,3 +34,11 @@ test("« Gratuit » coché sur un repas, un cours de ski ou une sortie en billet
   assert.strictEqual(F("Concert du Nouvel An", "", { category: "Musique" }), "Gratuit selon l'office de tourisme");
   assert.strictEqual(P.prixEcrit("Billet de 12 à 18€."), "Billet de 12 à 18€");
 });
+test("« Gratuit » sans un mot pour le confirmer : billetterie = à vérifier, autre spectacle = on dit qui l'affirme", () => {
+  const { revoirGratuits } = require("../prix-officiels.js");
+  const f = (o) => Object.assign({ id: "dt-x", price: "Gratuit", category: "Musique", title: "Concert", description: "" }, o);
+  const l = [f({ title: "La Clémence de Titus - Opéra de Limoges", link: "https://operalimoges.notre-billetterie.fr/billets?spec=935" }), f({}), f({ title: "Loto", category: "Soirée" }),
+    f({ description: "Concert gratuit." }), f({ description: "Entrée libre", link: "https://billetterie.ville-laon.fr/" }), f({ category: "Divers", title: "Randonnée" }), f({ id: "oa-1" }), f({ priceSource: "description" }), f({ price: "12 €" })];
+  assert.deepEqual(revoirGratuits(l), { retires: 1, attribues: 2 });
+  assert.deepEqual(l.map((e) => e.price), ["Voir sur place", "Gratuit selon l'office de tourisme", "Gratuit selon l'office de tourisme", "Gratuit", "Gratuit", "Gratuit", "Gratuit", "Gratuit", "12 €"]);
+});

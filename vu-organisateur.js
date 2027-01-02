@@ -36,7 +36,7 @@ function details(items, table) {
     if (x.lieu) { e.place = x.lieu; e.lat = x.lat; e.lng = x.lng; }   // la source donne un autre stade, une autre salle
     if (x.lienPerime) delete e.link;   // le lien ouvre la billetterie d'une date passée ou d'un autre spectacle
     if (x.prix) e.price = x.prix;
-    if (x.periodes) { e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; if (jourDe(e) < e.dateDebut) e.date = e.dateDebut; }   // dates exactes d'une série
+    if (x.periodes) { const seul = !e.dateFin; e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; if (jourDe(e) < e.dateDebut || seul) e.date = e.dateDebut; }   // dates exactes d'une série
     if (x.heure) { e.time = x.heure; if (e.horaires || x.fin) e.horaires = x.fin ? { debut: x.heure, fin: x.fin } : { debut: x.heure }; }
     if (x.note) e.description = x.note + "\n\n" + String(e.description || "");
     n++;
