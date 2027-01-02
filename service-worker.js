@@ -102,7 +102,7 @@ async function rangerCode() {
     const voulu = new Set(Object.keys(f).map((n) => cleCode(n, f[n])).concat("/empreinte.json"));
     const la = new Set();
     for (const r of await c.keys()) { const u = new URL(r.url), k = u.pathname + u.search; if (voulu.has(k)) la.add(k); else await c.delete(r); }
-    const reste = Object.keys(f).filter((n) => !la.has(cleCode(n, f[n])));
+    const reste = Object.keys(f).filter((n) => !la.has(cleCode(n, f[n])) && n.indexOf("min/villes/"));   // les fiches des villes : gardées seulement une fois demandées (138 fichiers)
     const suite = async () => { while (reste.length) { const n = reste.shift(); try { await garderCode(n, f[n], await fetch(n === "index.html" ? "/" : "/" + n)); } catch (e) {} } };
     await Promise.all([suite(), suite(), suite()]);
   } catch (e) {}
@@ -143,7 +143,7 @@ self.addEventListener("fetch", (event) => {
   if (!event.request.url.startsWith(self.location.origin)) return;
   const url = new URL(event.request.url);
   const code = event.request.mode === "navigate" ? url.pathname === "/" || url.pathname === "/index.html"
-    : /^\/(min\/)?(nouveau\/)?[\w-]+\.(js|css)$|^\/nouveau\/bonhomme\/|^\/polices\/[\w-]+\.woff2$|^\/logo\.svg$/.test(url.pathname);   // tout ce que liste empreinte.js (tests/empreinte.test.js le vérifie)
+    : /^\/(min\/)?(nouveau\/|villes\/)?[\w-]+\.(js|css)$|^\/nouveau\/bonhomme\/|^\/polices\/[\w-]+\.woff2$|^\/logo\.svg$/.test(url.pathname);   // tout ce que liste empreinte.js (tests/empreinte.test.js le vérifie)
   event.respondWith(code ? rendreCode(event, nomCode(url)) : reseauDabord(event));
 });
 

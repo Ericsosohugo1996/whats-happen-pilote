@@ -11731,9 +11731,9 @@ mode: "liste",
 }; 
  
 // ---- lieux emblématiques transformés en "événements toujours ouverts" ----
-function buildPlaceEvents(){
+function buildPlaceEvents(villes){   // sans liste : toutes ; min/app-villes.js ajoute les autres villes après l'accueil (alleger.js)
   const results = [];
-  Object.keys(CITY_INFO).forEach(cityKey => {
+  (villes || Object.keys(CITY_INFO)).forEach(cityKey => {
     const info = CITY_INFO[cityKey];
     const cityCoords = CITIES[cityKey];
     if (!info.tags || !cityCoords) return;
@@ -12282,9 +12282,9 @@ const CITY_MARKETS = {
     { title: "Marché des Halles", place: "Place du Marché, La Roche-sur-Yon", recurring: "Tous les jours sauf lundi et mercredi, 8h-13h (7h le samedi)", description: "Le plus grand marché de produits frais de Vendée, certifié Qualité Marché." },
   ],
 };
-function buildMarketEvents(){
+function buildMarketEvents(villes){
   const results = [];
-  Object.keys(CITY_MARKETS).forEach(cityKey => {
+  (villes || Object.keys(CITY_MARKETS)).forEach(cityKey => {
     const cityCoords = CITIES[cityKey];
     if (!cityCoords) return;
     CITY_MARKETS[cityKey].forEach((m, i) => {
@@ -13204,7 +13204,7 @@ function __nearMeShow(){
 function curatedCityKeys(){
   const keys = new Set();
   SEED_EVENTS.forEach(ev => keys.add(ev.city));
-  (window.__wzVillesPasse || []).forEach(k => keys.add(k));   // villes des sorties déjà passées, chargées plus tard (alleger.js)
+  (window.__wzVillesPasse || []).forEach(k => keys.add(k));   // villes dont les sorties et les lieux arrivent plus tard (alleger.js)
   if (typeof OPENAGENDA_SOURCES !== "undefined") OPENAGENDA_SOURCES.forEach(s => keys.add(s.cityKey));
   if (typeof PLACE_EVENTS !== "undefined") PLACE_EVENTS.forEach(ev => keys.add(ev.city));
   return keys;
