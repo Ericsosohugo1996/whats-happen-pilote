@@ -1,19 +1,19 @@
 {
  "jour": "2027-01-02",
  "toutes": {
-  "sorties": 15150,
-  "heure": 86.4,
+  "sorties": 15137,
+  "heure": 86.6,
   "prix": 47.1,
   "photo": 66.7,
   "texte": 93.2,
   "lien": 98.9,
-  "completes": 31
+  "completes": 31.1
  },
  "sources": {
   "datatourisme": {
    "sorties": 7397,
    "heure": 77.3,
-   "prix": 44.2,
+   "prix": 44.3,
    "photo": 38.5,
    "texte": 96.7,
    "lien": 98,
@@ -29,13 +29,13 @@
    "completes": 9.3
   },
   "shotgun": {
-   "sorties": 1293,
+   "sorties": 1312,
    "heure": 99.8,
-   "prix": 73.2,
+   "prix": 72.8,
    "photo": 100,
-   "texte": 97.2,
+   "texte": 97.3,
    "lien": 100,
-   "completes": 71.2
+   "completes": 70.8
   },
   "openagenda": {
    "sorties": 4256,
@@ -47,13 +47,13 @@
    "completes": 39.7
   },
   "paris-opendata": {
-   "sorties": 1096,
-   "heure": 74.6,
-   "prix": 85.4,
+   "sorties": 1064,
+   "heure": 76.9,
+   "prix": 85.2,
    "photo": 99.9,
    "texte": 99.2,
    "lien": 100,
-   "completes": 63.3
+   "completes": 65.2
   }
  },
  "villes": {
@@ -66,13 +66,13 @@
   "drag": 71,
   "moug": 31,
   "mart": 92,
-  "paris": 3142,
+  "paris": 3126,
   "nantes": 348,
   "rennes": 222,
   "brest": 148,
   "bordeaux": 407,
-  "toulouse": 543,
-  "marseille": 328,
+  "toulouse": 542,
+  "marseille": 329,
   "montgeron": 33,
   "lille": 319,
   "dijon": 61,
@@ -82,7 +82,7 @@
   "montpellier": 209,
   "angers": 56,
   "avignon": 129,
-  "strasbourg": 182,
+  "strasbourg": 185,
   "metz": 129,
   "caen": 126,
   "bourgenbresse": 47,
