@@ -107,7 +107,8 @@
       host.insertBefore(bar, host.firstChild);
     }
     var s = summary();
-    bar.innerHTML = '<span class="sp-i" aria-hidden="true">📍</span><span class="sp-t"><span class="sp-a">' + esc(s.a) + '</span><span class="sp-b">' + esc(s.b) + '</span></span><span class="sp-c" aria-hidden="true">▾</span>';
+    var h = '<span class="sp-i" aria-hidden="true">📍</span><span class="sp-t"><span class="sp-a">' + esc(s.a) + '</span><span class="sp-b">' + esc(s.b) + '</span></span><span class="sp-c" aria-hidden="true">▾</span>';
+    if (bar.__h !== h) { bar.__h = h; bar.innerHTML = h; }   // réécrite seulement quand elle change
   }
 
   // ---- l'écran de recherche ----

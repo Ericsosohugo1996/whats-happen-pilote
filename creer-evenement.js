@@ -56,7 +56,9 @@
       // juste après « Cafés & tables sympas » (#wz-ba) s'il existe, sinon après « Surprends-moi »
       var ba = document.getElementById("wz-ba");
       var prev = ba && ba.parentNode === host ? ba : sc;
-      if (c.parentNode !== host || c.previousElementSibling !== prev) host.insertBefore(c, prev.nextSibling);
+      // le bloc du jeudi (#wz-wk) veut la même place : on le laisse devant, sinon les deux se déplaçaient sans fin (2 janv. 2027)
+      var av = c.previousElementSibling; if (av && av.id === "wz-wk") av = av.previousElementSibling;
+      if (c.parentNode !== host || av !== prev) host.insertBefore(c, prev.nextSibling);
       refreshMine(c.querySelector(".ce-mine"));
     } catch (e) {}
   }
