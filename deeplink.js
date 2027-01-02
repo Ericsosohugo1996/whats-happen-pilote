@@ -2,6 +2,7 @@
 // Exemples :
 //   https://whazup.fr/?ville=paris&page=nouveautes
 //   https://whazup.fr/?ville=toulouse&page=accueil
+//   https://whazup.fr/?ville=lyon&page=surprise    l'accueil de la ville, puis l'enveloppe de « Surprends-moi » par-dessus (pages sorties/, janv. 2027)
 // Pour retirer cette fonction : supprimer ce fichier sur GitHub.
 (function () {
   "use strict";
@@ -48,6 +49,17 @@
 
   function unhide() { window.__wzVilleVue = 1; var h = document.getElementById("wz-deeplink-hide"); if (h) h.remove(); }
 
+  // l'enveloppe, dès que ses deux fichiers (nouveau/surprise.js, idea.js) sont là. Une seule fois : l'adresse redevient celle de l'accueil, recharger ou revenir ne la rouvre pas
+  function surprise(key) {
+    var t0 = Date.now();
+    (function voir() {
+      if (!(window.__wzSurpriseOpen && window.__wzEnveloppe)) { if (Date.now() - t0 < 30000) setTimeout(voir, 80); return; }
+      try { history.replaceState(history.state, "", "/?ville=" + encodeURIComponent(key) + "&page=accueil"); } catch (e) {}
+      // la personne a déjà ouvert autre chose, ou changé de ville : on ne la dérange pas
+      try { if (state.city !== key || document.getElementById("view-discover").classList.contains("hidden") || document.getElementById("wz-sur")) return; } catch (e) {}
+      window.__wzSurpriseOpen();
+    })();
+  }
   var tries = 0;
   function start() {
     tries++;
@@ -62,9 +74,10 @@
     var arrive = Date.now();
     var go = function () {
       window.__wzDemandeDe = arrive;   // l'accueil est demandé depuis l'arrivée : si la page a été touchée depuis, elle ne remonte pas (data-loader.js, goHome dans home-v2.js)
-      var open = (page === "accueil" || page === "decouvre") ? __arrivalShow : __newFindsShow;
+      var open = (page === "accueil" || page === "decouvre" || page === "surprise") ? __arrivalShow : __newFindsShow;
       try { open(); } catch (e) {}
       window.__wzDemandeDe = 0;
+      if (page === "surprise") surprise(key);
       window.__wzVilleVue = 1;   // index.html peut lever le voile
     };
     var ens = (typeof window.__wzEnsureData === "function") ? window.__wzEnsureData() : Promise.resolve();
