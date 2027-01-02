@@ -10,7 +10,7 @@
   }
   function openCarnet() { try { var b = document.getElementById("nav-carnet-btn"); if (b) b.click(); } catch (e) {} }
 
-  // ---------- 1. cœur de la barre du haut + pastille « nouveau » sur le carnet ----------
+  // ---------- 1. cœur de la barre du haut + pastille sur le carnet (« nouveau », ou la sortie choisie) ----------
   function nav() {
     try {
       // favoris : un cœur dans la barre du haut
@@ -23,9 +23,18 @@
         fr.parentNode.insertBefore(h, fr);
       }
       var car = document.getElementById("nav-carnet-btn");
-      if (car && !ls("wz-carnet-seen") && !car.querySelector(".wz-new")) {
-        var n = document.createElement("span"); n.className = "wz-new"; n.textContent = "nouveau"; car.appendChild(n);
-        car.addEventListener("click", function () { ls("wz-carnet-seen", "1"); var x = car.querySelector(".wz-new"); if (x) x.remove(); }, { once: true });
+      if (car) {
+        // une sortie choisie avec « J'y vais » passe devant « nouveau » : le jour même, puis le lendemain (surprise.js)
+        var sv = window.__wzSurpriseSuivi, p = sv && sv.pastille ? sv.pastille() : null; if (p && ls("wz-carnet-pastille") === p.cle) p = null;
+        var mot = p ? p.mot : ls("wz-carnet-seen") ? "" : "nouveau", n = car.querySelector(".wz-new");
+        if (!mot) { if (n) n.remove(); } else { if (!n) { n = document.createElement("span"); n.className = "wz-new"; car.appendChild(n); } if (n.textContent !== mot) n.textContent = mot; }
+        if (!car.dataset.pastille) {
+          car.dataset.pastille = "1";
+          car.addEventListener("click", function () {
+            var s2 = window.__wzSurpriseSuivi, q = s2 && s2.pastille ? s2.pastille() : null, x = car.querySelector(".wz-new");
+            ls("wz-carnet-seen", "1"); if (q) ls("wz-carnet-pastille", q.cle); if (x) x.remove();
+          });
+        }
       }
     } catch (e) {}
   }

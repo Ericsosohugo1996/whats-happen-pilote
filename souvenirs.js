@@ -1043,7 +1043,7 @@
     if (passee) {
       const b = document.createElement("div");
       b.className = "cn-info cn-surp";
-      b.innerHTML = "<span>✉️ Ta surprise, " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
+      b.innerHTML = "<span>✉️ Ta " + (passee.fiche ? "sortie" : "surprise") + ", " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
       screen.insertBefore(b, prochaine && prochaine.isConnected ? prochaine : tabsEl);
       b.querySelector("[data-oui]").addEventListener("click", function () { suivi.garder(passee.id); });
       b.querySelector("[data-non]").addEventListener("click", function () { b.replaceWith(retiree(suivi, suivi.retirer(passee.id))); });
