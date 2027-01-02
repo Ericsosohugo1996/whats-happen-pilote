@@ -15,6 +15,10 @@ assert.ok(/<h2>Autour de Thann/.test(h) && /moins de 20 km à vol/.test(h));
 assert.ok(/Concert \[Salle, Cernay, 10 km\]/.test(h) && /Bal \[Salle, Belfort, 20 km\]/.test(h), "commune et distance écrites");
 for (const t of ["Ici même", "Déjà là", "Position fausse", "Passée", "Trop tard", "Sans position", "Très loin", "Jour à vérifier"]) assert.ok(!h.includes(t), t);
 assert.strictEqual(faire(base.slice(0, 2)).autour(thann), "", "moins de 3 sorties : rien");
+// page « ce week-end » : seulement ces jours-là, à 20 km au plus
+const wk = ["A", "B", "C"].map((t) => ev(t, "Cernay", { date: "2027-01-09" })), jours = { du: "2027-01-08", au: "2027-01-10", max: 12 }, r = faire(base.concat(wk)).autour(thann, jours);
+assert.ok(r.n === 3 && /Autour de Thann ce week-end/.test(r.html) && /A \[Salle, Cernay, 10 km\]/.test(r.html) && !/Concert/.test(r.html));
+assert.deepStrictEqual(faire(base.concat(wk.slice(1))).autour(thann, jours), { n: 0, html: "" });
 h = faire(base).liens(thann);
 assert.ok(/cernay\/">Cernay · 10 km<\/a>[\s\S]*belfort\/">Belfort · 20 km<\/a>/.test(h) && !/thann\/"|loin\//.test(h), "les plus proches d'abord, jamais soi-même");
 assert.ok(/cernay\//.test(faire(base).communesAutour(ents[0])) && !/loin\//.test(faire(base).communesAutour(ents[0])), "la ville renvoie vers ses communes");

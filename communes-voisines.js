@@ -25,15 +25,18 @@ function creer({ ents, coords, byName, sorties, outils }) {
     return L && L.c && km(+e.lat, +e.lng, L.c[2], L.c[3]) <= ECART_MAX ? { e, c: L.c } : null;
   }).filter(Boolean);
   const ou = (o) => { const v = venueOf(o.e) || "", court = v.length > 34 ? v.slice(0, 34).replace(/\s+\S*$/, "") + "…" : v; return [nameKey(court) === nameKey(o.c[0]) ? "" : court, o.c[0], kmDit(o.d)].filter(Boolean).join(", "); };
-  const autour = (E) => {
-    const c = centreDe(E); if (!c) return "";
+  // w = { du, au, max } : seulement ces jours-là et à 20 km au plus (page « ce week-end ») ; rend alors { n, html }
+  const autour = (E, w) => {
+    const rien = w ? { n: 0, html: "" } : "", c = centreDe(E); if (!c) return rien;
     situees = situees || situer();
     const ici = new Set((E.ev || []).map((e) => titleKey(e.title)));
-    const tout = situees.filter((o) => !(nameKey(o.c[0]) === nameKey(E.name) && o.c[1] === E.dept) && !ici.has(titleKey(o.e.title))).map((o) => ({ e: o.e, c: o.c, d: km(c[0], c[1], +o.e.lat, +o.e.lng) }));
-    let l = [], rayon = 0; for (rayon of RAYONS) { l = tout.filter((o) => o.d <= rayon); if (l.length >= ASSEZ) break; }
-    const par = new Map(l.map((o) => [o.e, o])), sel = pickSpread(l.map((o) => o.e), MAX_SORTIES, (e) => (e.time ? 1 : 0) + (isUrl(e.photo) && !e.photoGeneric ? 1 : 0) - par.get(e).d / 10, { maxMkt: 1 });
-    return sel.length < MIN_SORTIES ? "" : "<h2>Autour " + esc(A.de(E.name)) + "</h2>\n<p class=\"lead\"><small>Des sorties à moins de " + rayon + " km à vol d’oiseau. Par la route, c’est souvent plus long.</small></p>\n" +
-      itemsHtml(sel.map((e) => Object.assign({}, e, { __ou: ou(par.get(e)) })), today, MAX_SORTIES);
+    const tout = situees.filter((o) => !(nameKey(o.c[0]) === nameKey(E.name) && o.c[1] === E.dept) && !ici.has(titleKey(o.e.title)) && (!w || o.e.date >= w.du && o.e.date <= w.au)).map((o) => ({ e: o.e, c: o.c, d: km(c[0], c[1], +o.e.lat, +o.e.lng) }));
+    let l = [], rayon = 0; for (rayon of w ? RAYONS.slice(0, 1) : RAYONS) { l = tout.filter((o) => o.d <= rayon); if (l.length >= ASSEZ) break; }
+    const par = new Map(l.map((o) => [o.e, o])), sel = pickSpread(l.map((o) => o.e), w ? w.max : MAX_SORTIES, (e) => (e.time ? 1 : 0) + (isUrl(e.photo) && !e.photoGeneric ? 1 : 0) - par.get(e).d / 10, { maxMkt: 1 });
+    if (sel.length < MIN_SORTIES) return rien;
+    const html = "<h2>Autour " + esc(A.de(E.name)) + (w ? " ce week-end" : "") + "</h2>\n<p class=\"lead\"><small>Des sorties à moins de " + rayon + " km à vol d’oiseau. Par la route, c’est souvent plus long.</small></p>\n" +
+      itemsHtml(sel.map((e) => Object.assign({}, e, { __ou: ou(par.get(e)) })), today, sel.length);
+    return w ? { n: sel.length, html } : html;
   };
   return { autour, liens, communesAutour };
 }

@@ -41,6 +41,7 @@ const MIN_THEME_GARDE = 3;      // page ciblée déjà proposée à Google : ell
 const MIN_PLACES = 5;           // page « à voir » : minimum de lieux
 const MAX_PLACES = 24;
 const MIN_WEEKEND = 8;          // page « ce week-end » : minimum de sorties
+const MAX_PRES = 12;            // page « ce week-end » peu fournie : sorties des environs ajoutées, au plus
 const DAYS = 14;
 const MAX_LISTED = 40, MAX_THEME_LISTED = 30, MAX_LD = 15, MAX_MARKETS = 25, MAX_OTHERS = 20;
 const MKT_RE = /march[ée]s? (de )?(no[eë]l|d.hiver)|village (de )?no[eë]l|chalets?/i;
@@ -578,6 +579,9 @@ async function main() {
       else if (T.long) { if (E.kind !== "ville") continue; sub = uneFois(E.evLong.filter((e) => e.date <= T.long && T.test(e, E))); to = T.long; }   // un marché qui dure 20 jours n'apparaît qu'une fois (à sa première date)
       else if (E.kind === "ville" && LOIN_THEMES.has(T.slug)) { sub = regrouper(E.evLoin.filter(T.test), { titleKey, nameKey, venueOf, ville: name }); to = loin; }
       else sub = ev.filter(T.test);
+      // moins de 8 sorties ce week-end : la page reste (ville du site, ou adresse déjà donnée) si les environs la complètent, présentés à part ; 5 suffisent pour une ville du site
+      const pres = T.weekend && sub.length >= MIN_THEME_GARDE && sub.length < MIN_WEEKEND && (E.kind === "ville" || connus.sous.includes(E.slug + "/" + T.slug)) ? voisines.autour(E, { du: from, au: to, max: MAX_PRES }) : null;
+      if (pres && (sub.length + pres.n >= MIN_WEEKEND || E.kind === "ville" && sub.length >= MIN_THEME)) { tp.push({ T, sub, from, to, pres: pres.html }); continue; }
       if (sub.length < (T.weekend ? MIN_WEEKEND : T.slug === "nouvel-an" ? MIN_NA : enLigne(E.slug, T.slug) ? MIN_THEME_GARDE : MIN_THEME)) continue;
       tp.push({ T, sub, from, to });
     }
@@ -644,7 +648,7 @@ async function main() {
 
     // pages ciblées ; formulaire de l'email du jeudi : seulement pour les villes du site, qui ont une sélection
     const mail = E.kind === "ville" && hubs[key] ? inscrire(key, name) : "";
-    for (const { T, sub, from, to, V } of tp) {
+    for (const { T, sub, from, to, V, pres } of tp) {
       if (T.external) continue;
       if (T.places) {
         const can = SITE + "/" + OUT + "/" + slug + "/a-voir/";
@@ -662,8 +666,8 @@ async function main() {
       if (T.weekend) {
         h1 = "Que faire " + A.a(name) + " ce week-end ?";
         title = "Que faire " + A.a(name) + " ce week-end, " + duAu(from, to) + " | Whazup";
-        desc = n + " sorties " + A.a(name) + " ce week-end, " + duAu(from, to) + (rubriques(sub).length ? " : " + joinFr(rubriques(sub, 4)) : "") + ". Dates, lieux et horaires, mis à jour chaque jour.";
-        intro2 = n + " sorties " + A.a(name) + " " + duAu(from, to) + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+        desc = n + " sorties " + A.a(name) + " ce week-end, " + duAu(from, to) + (rubriques(sub).length ? " : " + joinFr(rubriques(sub, 4)) : "") + (pres ? ", et d’autres à moins de 20 km" : "") + ". Dates, lieux et horaires, mis à jour chaque jour.";
+        intro2 = n + " sorties " + A.a(name) + " " + duAu(from, to) + (places.length ? ", notamment " + joinFr(places) : "") + (pres ? ", et d’autres à moins de 20 km, plus bas" : "") + ".";
       } else if (T.slug === "soirees") {
         h1 = "Soirées " + A.a(name) + " : clubs, DJ, bars";
         title = "Soirées " + A.a(name) + " ce soir et ce week-end : " + n + " soirées | Whazup";
@@ -762,6 +766,7 @@ async function main() {
         const suite = marchesApres(sub.filter((e) => !pris.has(e.id)));
         listing = (I.length ? ideesHtml(I) + "<h2>Le programme, jour par jour</h2>\n" : "") + itemsHtml(suite, today, MAX_THEME_LISTED);
         rest = suite.length - MAX_THEME_LISTED;
+        if (pres) listing += pres;
         ordered = I.map((x) => x.e).concat(suite);
       } else {
         listing = itemsHtml(sub, today, MAX_THEME_LISTED);
