@@ -1,7 +1,7 @@
 // carnaval.js — les vrais carnavals (janv. 2027). Utilisé par pages-saison.js (pages « Carnaval à … ») et city-pages.js (page « Carnavals en France »).
 //   - vrai(titre) : carnaval, cavalcade, corso, bataille de fleurs ; pas « Le Carnaval des animaux », le musée Carnavalet, une conférence, un loto ou un opéra ;
 //   - fete(e) : défilé, bal ou fête de carnaval, sans les ateliers, spectacles, soirées de club et rendez-vous de bibliothèque ;
-//   - page(...) : sorties/carnaval/, tous les carnavals annoncés, jour par jour, avec la commune et le département. Même une fois la fête passée, l'adresse reste.
+//   - page(...) : sorties/carnaval/, les carnavals du catalogue, jour par jour, avec la commune et le département. Même une fois la fête passée, l'adresse reste.
 // Rien n'est inventé : la page ne montre que des sorties du catalogue, et dit qu'elle n'est pas complète. Testé par tests/carnaval.test.js
 // Pour annuler : retirer les lignes « CARNAVAL » de city-pages.js et remettre l'ancien test dans pages-saison.js.
 "use strict";
@@ -48,9 +48,9 @@ function page(sorties, o) {
   const ev = l.map(({ e, c }) => { const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10); return Object.assign({}, e, { category: "Carnaval", __ou: c[0] + " (" + c[1] + ")" + (fin > e.date ? ", jusqu’au " + jour(fin) : "") }); });
   const liens = villes.length ? "<h2>Carnaval, ville par ville</h2>\n<ul class=\"cities\">\n" + villes.map((v) => "<li><a href=\"" + v.href + "\">" + esc(v.nom) + "</a></li>").join("\n") + "\n</ul>\n" : "";
   const fil = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › Carnaval</p>\n", bas = "<a class=\"cta\" href=\"/" + OUT + "/\">Les sorties, ville par ville</a>\n";
-  const html = ouverte ? shell({ canonical: can, title: "Carnaval " + an + " : dates des défilés et cavalcades en France | Whazup",
-    desc: "Carnavals " + an + " : " + l.length + " défilés, cavalcades, bals et fêtes dans " + lieux + " communes, du " + jour(ev[0].date) + " au " + jour(ev[ev.length - 1].date) + ". Dates, communes et horaires quand ils sont connus.",
-    body: fil + "<h1>Carnaval " + an + " : les dates des défilés, cavalcades et bals</h1>\n<p class=\"lead\">" + l.length + " rendez-vous de carnaval déjà annoncés dans " + lieux + " communes, jour par jour, avec le département. La liste grandit chaque jour mais n’est pas complète : si ton carnaval n’y est pas, sa date ne nous est pas encore connue. Vérifie l’horaire auprès de l’organisateur avant de partir.</p>\n" + liens + itemsHtml(ev, today, MAX) + bas })
+  const html = ouverte ? shell({ canonical: can, title: "Carnaval " + an + " : " + l.length + " dates de défilés et cavalcades déjà annoncées | Whazup",
+    desc: "Carnaval " + an + " : " + l.length + " défilés, cavalcades, bals et fêtes déjà annoncés dans " + lieux + " communes, du " + jour(ev[0].date) + " au " + jour(ev[ev.length - 1].date) + ". Dates, communes et horaires quand ils sont connus.",
+    body: fil + "<h1>Carnaval " + an + " : les dates déjà annoncées</h1>\n<p class=\"lead\">" + l.length + " défilés, cavalcades, bals et fêtes dans " + lieux + " communes, jour par jour, avec le département. La liste grandit chaque jour mais n’est pas complète : si ton carnaval n’y est pas, sa date ne nous est pas encore connue. Vérifie l’horaire auprès de l’organisateur avant de partir.</p>\n" + liens + itemsHtml(ev, today, MAX) + bas })
     : shell({ canonical: can, title: "Carnaval : dates des défilés et cavalcades en France | Whazup", desc: "Les dates des carnavals en France, dès qu’elles sont annoncées.",
       body: fil + "<h1>Carnaval : les dates des défilés et cavalcades</h1>\n<p class=\"lead\">" + (saison ? "Peu de carnavals sont annoncés en ce moment." : "Les prochaines dates seront publiées ici à partir de début janvier, dès qu’elles sont annoncées.") + "</p>\n" + (ev.length ? itemsHtml(ev, today, MAX) : "") + liens + bas }).replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex,follow\">");
   return { html, google: ouverte, n: l.length, lieux, ev };
