@@ -492,6 +492,7 @@ for (const { kind, file } of SOURCES) {
     console.log("sorties remises dans la ville de leur adresse :", JSON.stringify(require("./communes-adresse.js").corriger(items, require("./communes-recherche.json"), CENTERS, km)));
     // 10 bis) salle placée au mauvais endroit par la billetterie ou l'agenda : la position de son adresse, avant de chercher les doublons (voir positions-salles.js)
     console.log("salles mal placées :", JSON.stringify(require("./positions-salles.js").corriger(items, require("./positions-salles.json"), CENTERS, km)));
+    console.log("salles mal placées, reconnues à leur nom :", JSON.stringify(require("./positions-salles.js").parNom(items, require("./positions-salles-noms.json"), CENTERS, km)));
     // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
     const db = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: PRIX.chercheurPrix(sourcesPrix) });
     items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
