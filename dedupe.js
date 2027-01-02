@@ -60,6 +60,12 @@
   }
   function score(e){return (e.time?8:0)+(e.photo?4:0)+(e.link?2:0)+(/ticketmaster|shotgun/.test(e.source)?1:0)+Math.min(String(e.description||"").length,400)/1000;}
 
+  // janv. 2027 : la fiche gardée n'a pas toujours le prix (« Voir sur place »), alors que la fiche cachée le donne (Yves Duteil à Béziers : 38 €).
+  // On recopie alors ce prix sur la fiche gardée. Un prix déjà précis n'est jamais remplacé. Rien n'est écrit dans les données.
+  // Pour annuler : retirer les deux appels à prixDe().
+  var VAGUE=/^(voir sur place|billetterie en ligne|payant|prix [aà] v[ée]rifier)?$/i,PRECIS=/\d\s*(€|eur)|^gratuit$|prix libre/i;
+  function prixDe(cachee,gardee){if(VAGUE.test(String(gardee.price||"").trim())&&PRECIS.test(String(cachee.price||"").trim()))gardee.price=cachee.price;}
+
   function key(e) { return e.source + "|" + e.id; }
   var cacheLen = -1, cacheDay = "", hidden = null;
   function compute(list) {
@@ -85,7 +91,7 @@
           if (hidden[key(l[b])]) continue;
           var x = l[a], y = l[b];
           try { if (!same(x, y, pass)) continue; } catch (err) { continue; }
-          if (score(x) >= score(y)) hidden[key(y)] = 1; else { hidden[key(x)] = 1; break; }
+          if (score(x) >= score(y)) { hidden[key(y)] = 1; prixDe(y, x); } else { hidden[key(x)] = 1; prixDe(x, y); break; }
         }
       }
     }
