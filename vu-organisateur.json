@@ -568,5 +568,11 @@
   {"id":"oa-30568209-*-h1600","date":"2027-02-07","note":"Complet sur internet, l'opéra propose une liste d'attente.","titre":"Ici, là-bas, dimanche","preuve":"https://billetterie.opera-bordeaux.com/event/701189-ici-la-bas","vu":"2027-01-01"},
   {"id":"oa-52100805-2027-02-07","date":"2027-02-07","note":"Complet sur internet, l'opéra propose une liste d'attente.","titre":"Blind test cinéma","preuve":"https://billetterie.opera-bordeaux.com/event/701231-blindtest-cinema","vu":"2027-01-01"},
   {"id":"oa-11230106-2027-02-06","date":"2027-02-06","complet":true,"titre":"La p'tite cuisine des animaux, toutes les séances","preuve":"https://billetterie.lille.fr/event/nature2027/4314","vu":"2027-01-01"},
-  {"id":"oa-245847-2027-02-17","date":"2027-02-17","complet":true,"titre":"La laine, une drôle d'aventure","preuve":"https://billetterie.lille.fr/event/nature2027/4315","vu":"2027-01-01"}
+  {"id":"oa-245847-2027-02-17","date":"2027-02-17","complet":true,"titre":"La laine, une drôle d'aventure","preuve":"https://billetterie.lille.fr/event/nature2027/4315","vu":"2027-01-01"},
+  {"id":"oa-86677663-*","date":"2027-01-07","jusqua":"2027-01-17","complet":true,"titre":"Le Porteur d'Histoire, les sept dates","preuve":"https://billetterie-theatre100noms.mapado.com/event/720857-le-porteur-dhistoire","vu":"2027-01-02"},
+  {"id":"oa-86677663-*-h1715","date":"2027-01-07","jusqua":"2027-01-17","complet":true,"titre":"Le Porteur d'Histoire, les sept dates","preuve":"https://billetterie-theatre100noms.mapado.com/event/720857-le-porteur-dhistoire","vu":"2027-01-02"},
+  {"id":"oa-23583500-2027-02-06","date":"2027-02-06","complet":true,"titre":"Lips & Love 12, billets épuisés","preuve":"https://www.helloasso.com/associations/la-familips/evenements/lips-and-love-12","vu":"2027-01-02"},
+  {"id":"oa-84607589-2027-01-03","date":"2027-01-03","note":"Complet sur internet, l'opéra propose une liste d'attente.","titre":"Concert du dimanche","preuve":"https://billetterie.opera-bordeaux.com/event/701154-classic-jazz","vu":"2027-01-02"},
+  {"id":"oa-78947857-2027-01-12","date":"2027-01-12","note":"Au 2 janvier, l'opéra ne proposait plus de billet en ligne.","titre":"Idylle dramatique","preuve":"https://billetterie.opera-lille.fr/selection/event/date?productId=10229904695423","vu":"2027-01-02"},
+  {"id":"oa-92550675-2027-01-21","date":"2027-01-21","note":"Au 2 janvier, l'opéra ne proposait plus de billet en ligne.","titre":"Feux cosmiques","preuve":"https://billetterie.opera-lille.fr/selection/event/date?productId=10229904695429","vu":"2027-01-02"}
 ]
