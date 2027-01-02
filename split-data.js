@@ -502,6 +502,8 @@ for (const { kind, file } of SOURCES) {
     { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
     // en dernier, celui que l'office écrit lui-même dans DATAtourisme : « Gratuit » coché, « Plein 19 € / Réduit 17 € » (voir prix-officiels.js)
     { const PO = require("./prix-officiels.js"); console.log("prix écrits par l'office :", JSON.stringify(PO.appliquer(items, PO.charger())), "; « Gratuit » sans preuve :", JSON.stringify(PO.revoirGratuits(items))); }
+    // bibliothèques qui écrivent que toutes leurs animations sont gratuites (voir prix-reseaux.js)
+    { const PR = require("./prix-reseaux.js"); console.log("animations gratuites des bibliothèques :", PR.appliquer(items, PR.charger())); }
     // 12 bis) description de la même sortie, publiée par une autre source ; après les prix, exprès (voir textes-repris.js)
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
     console.log("jours à vérifier, dits dans le texte :", require("./jours-ouverture.js").noter(items));
@@ -576,6 +578,8 @@ for (const { kind, file } of SOURCES) {
     console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
     // fiche OpenAgenda presque vide : début du texte complet de l'organisateur, après la lecture des prix et des heures (voir textes-organisateur.js)
     console.log("textes de l'organisateur :", require("./textes-organisateur.js").appliquer(items));
+    // « hors vacances scolaires » : plus montré pendant les vacances de sa zone (voir hors-vacances.js et sa table) ; après la réunion des doublons, qui compare les jours
+    { const HV = require("./hors-vacances.js"); console.log("activités hors vacances scolaires :", HV.appliquer(items, HV.charger(), REC.parisToday(0))); }
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
     console.log("liens coupés retirés :", require("./vu-organisateur.js").liensCoupes(items));

@@ -1,0 +1,23 @@
+// prix-reseaux.js — bibliothèques dont la page officielle écrit que TOUTES leurs animations sont gratuites (1er janv. 2027).
+// Leur agenda ne remplit pas le prix, fiche par fiche. Chaque ligne de prix-reseaux.json a sa phrase et sa page officielle.
+// Jamais de déduction : une bibliothèque sans cette phrase n'entre pas dans la liste (à Quimperlé, une conférence coûte 9 €).
+// Seulement les sorties publiées par l'agenda du réseau lui-même, DANS une de ses bibliothèques, sans prix ni mot qui parle d'argent.
+// Pour annuler : supprimer prix-reseaux.json, puis lancer « Découper les données par ville ».
+"use strict";
+const fs = require("fs");
+const { sansPrix, enVente } = require("./prix.js");
+const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const ARGENT = /€|\beuros?\b|\bpayante?s?\b|\btarifs?\b|\bbilletterie\b|\bparticipation (?:financiere|libre|demandee)\b|\bprix (?:d'entree|libre)\b/;
+const charger = (f) => { try { const j = JSON.parse(fs.readFileSync(f || "prix-reseaux.json", "utf8")); return Array.isArray(j) ? j : []; } catch (e) { return []; } };
+function appliquer(items, reseaux) {
+  let n = 0; const par = new Map(reseaux.map((r) => [r.agenda, { ...r, re: new RegExp(r.lieu) }]));
+  if (!par.size) return n;
+  for (const e of items) {
+    if (e.isPlace || !sansPrix(e.price)) continue;
+    const a = /^https?:\/\/(?:www\.)?openagenda\.com\/(?:[a-z]{2}\/)?([^/]+)\/events\//.exec(e.link || ""), r = a && par.get(a[1]);
+    if (!r || !r.re.test(fold(e.place)) || enVente(e.billetterie) || ARGENT.test(fold(e.title + " " + (e.description || "")))) continue;
+    e.price = r.prix; e.priceSource = r.source; n++;
+  }
+  return n;
+}
+module.exports = { charger, appliquer };
