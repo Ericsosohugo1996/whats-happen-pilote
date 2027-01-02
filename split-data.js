@@ -568,6 +568,8 @@ for (const { kind, file } of SOURCES) {
       items = d2.items; console.log("doublons, après lecture des heures :", JSON.stringify(d2.n)); for (const [k, p] of d2.paires) console.log("   ", k.date, "|", k.title, "<=", p.title, "|", String(k.place).slice(0, 40), "/", String(p.place).slice(0, 40)); }
     // derniers prix et gratuités écrits dans les textes, un seul montant douteux et la fiche reste « à vérifier » (voir prix-textes.js)
     console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
+    // fiche OpenAgenda presque vide : début du texte complet de l'organisateur, après la lecture des prix et des heures (voir textes-organisateur.js)
+    console.log("textes de l'organisateur :", require("./textes-organisateur.js").appliquer(items));
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
     console.log("liens coupés retirés :", require("./vu-organisateur.js").liensCoupes(items));
@@ -585,6 +587,7 @@ for (const { kind, file } of SOURCES) {
     console.log("étiquettes de prix rendues lisibles :", require("./prix-lisible.js").rendreLisibles(items));
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
     console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
+    console.log("mentions de source des textes repris :", require("./textes-organisateur.js").mentions(items));
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
     try {
       const STOP = new Set(["theatre", "le", "la", "les", "de", "du", "des", "salle", "paris", "et", "au", "aux", "l", "d", "st", "saint", "sainte", "cafe", "bar", "club", "espace", "centre", "maison", "palais"]);

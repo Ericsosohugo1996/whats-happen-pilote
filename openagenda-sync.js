@@ -4,6 +4,7 @@
 const fs = require("fs");
 const { prixConditions } = require("./prix.js"); // « Gratuit pour les -12 ans, 8 € » n'est pas « Gratuit »
 const FICHE = require("./openagenda-fiche.js"); // prix écrit dans le texte complet, lien de la billetterie
+const { droitsOuverts, droitsApi } = require("./textes-organisateur.js"); // source et licence des textes repris
 const { etat } = require("./openagenda-etat.js"); // « Complet » et « Annulé » cochés par l'organisateur
 const KEY = process.env.OPENAGENDA_KEY || "";
 const BASE = process.env.OA_BASE || "https://api.openagenda.com/v2";
@@ -303,7 +304,7 @@ async function fetchBrocantes(cities, nowIso, seen, prev) {
         description: texteEntier(strip(r.description_fr || "")) || "Brocante / vide-grenier",   // jeu de données ouvert
       };
       if (r.canonicalurl) o.link = r.canonicalurl;
-      FICHE.completer(o, r.longdescription_fr, r.registration);
+      FICHE.completer(o, r.longdescription_fr, r.registration, droitsOuverts(r));
       const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
       out.push(o);
     }
@@ -444,7 +445,7 @@ async function fetchLocal(cities, nowIso, seen, prev, dejaPris) {
         };
         if (r.canonicalurl) o.link = r.canonicalurl;
         if (et) o.etat = et;
-        FICHE.completer(o, r.longdescription_fr, r.registration);
+        FICHE.completer(o, r.longdescription_fr, r.registration, droitsOuverts(r));
         const im = typeof r.image === "string" ? r.image : (r.image && r.image.url) || ""; if (im) { o.photo = im; o.photoCredit = "OpenAgenda"; }
         const l = tousLesJours(o, r, nowIso, voisins);
         if (l.length > 1 || l[0].dateFin) { etalees++; joursAjoutes += l.reduce((n, e) => n + joursDe(e).length, 0) - 1; }
@@ -527,7 +528,7 @@ if (require.main === module) (async () => {
         };
         const lk = linkOf(ev); if (lk) o.link = lk;
         if (et) { o.etat = et; complets.push(s.date + " " + title + " (" + ev.originAgenda.title + ", par " + name + ")"); }
-        FICHE.completer(o, txt(ev.longDescription), ev.registration);
+        FICHE.completer(o, txt(ev.longDescription), ev.registration, droitsApi(ev));
         const im = imageOf(ev); if (im) { o.photo = im; o.photoCredit = name + " (OpenAgenda)"; }
         const l = tousLesJours(o, { timings: ev.timings }, nowIso, () => []);
         for (const e of l) out.push(e); kept++;

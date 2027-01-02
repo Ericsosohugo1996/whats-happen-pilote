@@ -126,6 +126,22 @@
 {"id":"dt-e11feef8-607f-3f65-a029-878f682c74af","jours":[2,3,5,6],"titre":"\" Du Nord au Sud\" d’Elke Daemmrich","texte":"Ouvert mardi mercredi vendredi et samedi"},
 {"id":"dt-10f0d2de-b9a9-39c8-8f33-dd49dadb9e9d","jours":[2,3,4,5,6,0],"titre":"Exposition « La mémoire des routes » à La Grande Place, musé","texte":"Du mardi au dimanche, de 10h à 13h et de 14h à 18h"},
 {"id":"dt-f3a89553-fdbd-32bb-8c8e-0543261dd1f2","jours":[2,3,4,5,6],"titre":"Exposition : \"Les couleurs de l'air\"","texte":"Du mardi au samedi"},
-{"id":"dt-6b4ad81d-6f05-3095-a976-bc0b9e03c154","jours":[2,3,4,5,6,0],"titre":"Exposition : Collections inédites et Objets révélés : L'Egyp","texte":"ouvert tous les jours sauf le lundi"}
+{"id":"dt-6b4ad81d-6f05-3095-a976-bc0b9e03c154","jours":[2,3,4,5,6,0],"titre":"Exposition : Collections inédites et Objets révélés : L'Egyp","texte":"ouvert tous les jours sauf le lundi"},
+{"id":"dt-3ff499c0-2267-3d62-a8e6-eab5feb6c5d7","jours":[4,5,6],"titre":"Tournoi qualificatif de MUS","texte":"En janvier et février : parties les jeudis, vendredis et samedis soir"},
+{"id":"dt-0da34064-fd93-3d13-bcb3-74a2ba600d73","dates":["2027-01-24"],"titre":"Loto au Profit de la Ligue Contre le Cancer","texte":"Dimanche 24 Janvier 2027 à 15h30"},
+{"id":"dt-b00481b5-d8c9-308e-991a-ebbb3e945dbf","jours":[2,3,4,5,6,0],"titre":"Mémoires de Lagune","texte":"Fermé le lundi"},
+{"id":"dt-16871c59-7e7d-3957-a0f4-58bbd16cb116","jours":[1,3,4],"titre":"Capoeira senzala","texte":"lundi à Cambes, mercredi à Floirac, jeudi à Langoiran"},
+{"id":"dt-cbe61dec-3d20-3d01-b1db-02b726ecd8e3","jours":[3,4,5,6,0],"titre":"Grande Escape Game","texte":"Toute l’année, du mercredi au dimanche sur demande"},
+{"id":"dt-3b72bf36-9a32-3cb9-ab74-ef6c7ab6d45d","jours":[1,4,0],"titre":"Sortie marche avec \"Les Marcheurs du Noroît\"","texte":"3 fois par semaine : le lundi et le jeudi de 14h à 16h et le dimanche à 9h"},
+{"id":"dt-611c9be7-bade-3bf5-be48-e2412c56da1f","jours":[1,2,3,4,6],"titre":"Exposition : Le design en commun","texte":"De 14h à 17h du lundi au jeudi ainsi que le samedi"},
+{"id":"dt-f9910afa-d0c7-3321-859f-d3d1931d8feb","dates":["2027-01-01","2027-01-02","2027-01-03","2027-01-06","2027-01-08","2027-01-09","2027-01-10"],"titre":"American Lunapark","texte":"Ouvert les mercredis, vendredis, samedis et dimanches puis tous les jours pendant les vacances scolaires (du 19/12/26 au 03/01/27)"},
+{"id":"dt-6e01ecf2-982f-3e4b-9c5f-91a178d3ab1a","jours":[3,4,5,6],"titre":"Le Bel Ordinaire: Saison 2026-27","texte":"le lieu accueille le public du mercredi au samedi, de 15h à 19h"},
+{"id":"dt-e5ef5890-98c0-3b33-b1e0-9ceec74d3600","dates":["2027-02-06","2027-03-06","2027-04-03"],"titre":"Programmation dîner et/ou spectacles 2026/2027 - Compagnie B","texte":"samedi 6 février 2027, samedi 6 mars 2027, samedi 3 avril 2027 ; relâche en janvier"},
+{"id":"dt-b7d13392-9116-340c-8d8f-78711d24aebb","dates":["2026-12-30"],"titre":"Visites guidées spéciale tout-petits au château","texte":"Tous les mercredis pendant les vacances scolaires à 16h"},
+{"id":"dt-43f082a3-99c7-3557-88e3-e9cbb2e4f458","jours":[3,6,0],"titre":"Sortie Running Nature pendant les vacances de Noël","texte":"Mercredi soir 19h, samedi matin 9h, dimanche matin 9h"},
+{"id":"dt-48a0ebd2-21d7-39b8-8fdb-ccc8d2002e71","jours":[1,2,3,4,5,6],"titre":"Le rallye des lutins","texte":"Sauf dimanches et jours fériés"},
+{"id":"dt-9bf9ebc8-0d06-3ccd-bec6-b5adb7a367bb","jours":[1,2,3,4,5],"titre":"Les matinales gonflées au centre aquatique Forméo","texte":"Du lundi au vendredi de 10h à 12h"},
+{"id":"dt-95da0088-d2df-3687-b637-9af01b14586b","jours":[1,2,3,6],"titre":"Planning animations - Vacances de Noël","texte":"de 15h à 17h du lundi au mercredi ; instant famille le samedi"},
+{"id":"dt-437a7e4d-130a-3a1b-b689-6dcb29fc3a3c","jours":[4,5,6],"titre":"Les Nuits Lumière de Bourges","texte":"du jeudi au samedi à la tombée de la nuit"}
 ]
 }
