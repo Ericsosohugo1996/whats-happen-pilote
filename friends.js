@@ -509,7 +509,9 @@
        function run() {
       checkFriendInviteLink();
       if (auth.currentUser) { upsertPublicProfile(auth.currentUser); resolvePendingInvites(auth.currentUser); }
-      auth.onAuthStateChanged(function (user) { upsertPublicProfile(user); resolvePendingInvites(user); });
+      var compte = function (user) { upsertPublicProfile(user); resolvePendingInvites(user); };
+      auth.onAuthStateChanged(compte);
+      document.addEventListener("wz-compte-cree", function () { compte(auth.currentUser); });   // app.js : Firebase ne prévient pas quand un compte vient d'être créé
     } 
     if (window.__authReady) { window.__authReady.then(run); } else { run(); }
   }
