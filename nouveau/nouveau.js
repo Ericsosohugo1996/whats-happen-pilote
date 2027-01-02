@@ -404,11 +404,24 @@
   }
   // la sélection (selection.js) lit toutes les sorties de la date choisie, pas seulement les cartes affichées ; refaite toutes les 10 min au plus
   var sel = { k: "", l: null };
+  // Une carte déjà montrée garde sa place : quand la suite des sorties arrive (descriptions, prix), les notes changent un peu et deux cartes
+  // échangeaient leur place sous le doigt (vidéo d'Eric, 31/12). Celles qui ont disparu (annulée, passée, doublon) s'en vont, les nouvelles vont au bout.
+  var montrees = { k: "", ids: [] };
+  function memeVue(p) { var s = S(); return [p, s.city, !!s.userPos, Array.from(s.selectedCategories || []), s.selectedArrondissement, query()].join("|"); }
+  function retenir(p, l) { montrees = { k: memeVue(p), ids: l.map(function (e) { return e.id; }) }; return l; }
+  function rang(e) { var i = montrees.ids.indexOf(e.id); return i < 0 ? 99 : i; }
+  function gardees(tous, p, l) {
+    if (montrees.k !== memeVue(p) || !montrees.ids.length) return l;
+    var par = {}, D = window.__wzIsoDay(0); tous.forEach(function (e) { par[e.id] = e; }); l.forEach(function (e) { par[e.id] = e; });
+    var avant = montrees.ids.map(function (id) { return par[id]; }).filter(function (e) { return e && e.date >= D && !WzSelection.passee(e) && WzSelection.note(e, "") !== null; });
+    if (/^\d{4}-/.test(p) || p === "tomorrow") return l.slice().sort(function (a, b) { return rang(a) - rang(b); });   // jour précis : choisir() a daté ses cartes de ce jour-là
+    return avant.concat(l.filter(function (e) { return avant.indexOf(e) < 0; })).slice(0, 8);
+  }
   function best(p) {
     if (!window.WzSelection || window.__wzDataLoading && !sel.l && !window.__wzSortiesLa && !window.__wzPremieres) return null;
     var s = S(), k = [p, s.city, !!s.userPos, Array.from(s.selectedCategories || []), s.selectedArrondissement, query(), allEvents().length, Object.keys(bad).length, Math.floor(Date.now() / 6e5)].join("|");
     if (k !== sel.k) {
-      var l = []; try { l = WzSelection.choisir(baseVisibleEvents().filter(function (e) { return !bad[e.id] && matchesPeriod(e, p || null); }), p, 8); } catch (e) { return null; }
+      var l = []; try { var tous = baseVisibleEvents().filter(function (e) { return !bad[e.id] && matchesPeriod(e, p || null); }); l = gardees(tous, p, WzSelection.choisir(tous, p, 8)); } catch (e) { return null; }
       sel = { k: k, l: l };
     }
     return sel.l;
@@ -419,13 +432,13 @@
   }
   window.__nvMini = mini; window.__nvForme = shape;   // aussi pour le bas de la fiche (fiche.js)
   // Paris : les cartes choisies par le robot (premieres-cartes.js), montrées en attendant le calendrier complet, 20 s au plus. Seulement
-  // pour « Ce soir » (ou avant que ce moment soit choisi tout seul, voir openOnTonight) sans filtre, recherche ni position ; abandonnées dès que l'une d'elles manque dans les sorties reçues (annulée, retirée).
+  // pour « Ce soir » (ou avant que ce moment soit choisi tout seul, voir openOnTonight) sans filtre, recherche ni position ; celle qui manque dans les sorties reçues (annulée, retirée, doublon) s'en va, les autres ne bougent pas.
   var teteFinie = false;
   function tete(p) {
     var t = window.__wzTete, s = S(); if (!t || teteFinie) return null;
     if (window.__wzCalendrier === t.ville || Date.now() - t.quand > 20000 || s.city !== t.ville || t.jour !== window.__wzIsoDay(0)) { teteFinie = true; return null; }
     if (p !== "wz-tonight" && (p || opened) || s.userPos || (s.selectedCategories && s.selectedCategories.size) || s.selectedArrondissement || query()) return null;
-    if (window.__wzSortiesLa && !t.vu) { t.vu = true; if (t.l.some(function (e) { return !evOf(e.id); })) { teteFinie = true; return null; } }
+    if (window.__wzSortiesLa && !t.vu) { t.vu = true; t.l = t.l.filter(function (e) { return evOf(e.id); }); if (t.l.length < 2) { teteFinie = true; return null; } }
     return t.l.filter(function (e) { return !bad[e.id]; });
   }
   window.__nvTete = function () { sync(); };
@@ -442,10 +455,10 @@
   var VIDES = '<i class="nv-aff nv-min nv-sk"></i><i class="nv-aff nv-min nv-sk"></i>';
   function enRoute() { return !!(window.__wzEnRoute && window.__wzEnRoute(S().city)); }   // sorties de la ville pas encore reçues (data-loader.js)
   function strip(p) {
-    var prets = tete(p); if (prets && prets.length >= 2) { strip.lieu = S().city + "|wz-tonight"; return poser("wz-tonight", prets.map(mini).join("")); }
+    var prets = tete(p); if (prets && prets.length >= 2) { strip.lieu = S().city + "|wz-tonight"; return poser("wz-tonight", retenir("wz-tonight", prets).map(mini).join("")); }
     // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
     if (window.__wzSortiesLa && !window.__wzPremieres && enRoute()) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
-    var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, choix.map(mini).join("")); }
+    var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, retenir(p, choix).map(mini).join("")); }
     // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
     var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
     if (strip.cb !== cb) { try { baseVisibleEvents().forEach(function (e) { if (matchesPeriod(e, p || null) && (/^\d{4}-/.test(p || "") || !window.WzSelection || !WzSelection.passee(e))) bons[e.id] = 1; }); } catch (e) {} strip.cb = cb; strip.bons = bons; }
