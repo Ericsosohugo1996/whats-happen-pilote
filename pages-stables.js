@@ -60,7 +60,7 @@ function completer({ dossier, connus, ents, communes, cities, hubs, coords, loin
       (ici.length ? itemsHtml(ici, today, MAX_AUTOUR) : "") +
       (autour.length ? "<h2>À moins de " + rayon + " km " + esc(de(name)) + "</h2>\n" + itemsHtml(autour, today, MAX_AUTOUR) : "") +
       (faites.size && !ville && ents.some((E) => E.kind === "ville" && E.key === proche) ? "<a class=\"cta\" href=\"/sorties/" + ents.find((E) => E.kind === "ville" && E.key === proche).slug + "/\">Toutes les sorties " + esc(A.a(cities[proche])) + "</a>\n" : "") +
-      (voisines && !ville ? voisines({ kind: "commune", name, dept, slug }) : "");
+      (voisines ? voisines(ville ? { kind: "ville", key: dept, name, slug } : { kind: "commune", name, dept, slug }) : "");
     poser(slug, sansGoogle(shell({ title: "Sorties " + A.a(name) + " et autour | Whazup", desc: "Les sorties " + A.a(name) + " et dans les communes voisines, mises à jour chaque jour.", canonical: SITE + "/sorties/" + slug + "/", body })));
     n.legeres++;
   }
