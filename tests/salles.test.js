@@ -30,5 +30,10 @@ r = S.pages({ sorties: [], connus: S.lire("sorties"), villes, o }); assert.ok(/n
 fs.mkdirSync("sorties/toulouse"); fs.writeFileSync("sorties/toulouse/index.html", "<main>x\n<footer>y");
 assert.strictEqual(S.relier({ parVille: { toulouse: [{ nom: "Le Bikini", href: "/sorties/salle/b/", n: 9 }] }, villes, cities: o.cities, esc: String, OUT: "sorties" }), 1);
 assert.ok(/salles à Toulouse[^]*salle\/b\/[^]*<footer>y$/.test(fs.readFileSync("sorties/toulouse/index.html", "utf8")));
+// la fiche d'une sortie mène au programme de sa salle, sous le lieu ; jamais si deux salles se la disputent
+fs.mkdirSync("sorties/evenement"); for (const x of ["a", "b"]) fs.writeFileSync("sorties/evenement/" + x + ".html", "<h2>Où\u00a0?</h2>\n<p><b>Le Bikini</b></p>\n<h2>Tarif</h2>\n<p>10 €</p>");
+const salle = (slug, ids, google = true) => ({ nom: "Le Bikini", slug, ids, google, l: dix("x") });
+assert.strictEqual(S.relierFiches({ liste: [salle("s1", [1, 2, 3]), salle("s2", [4]), salle("s3", [5], false)], adresse: (id) => ({ 1: "/sorties/evenement/a", 2: "/sorties/evenement/a", 3: "/sorties/evenement/b", 4: "/sorties/evenement/b", 5: "/sorties/evenement/c" })[id], esc: String, OUT: "sorties" }), 1);
+assert.ok(/<b>Le Bikini<\/b><br><a href="\/sorties\/salle\/s1\/">Le Bikini : 10 rendez-vous à venir<\/a><\/p>\n<h2>Tarif/.test(fs.readFileSync("sorties/evenement/a.html", "utf8")) && !/salle/.test(fs.readFileSync("sorties/evenement/b.html", "utf8")));
 process.chdir(ici); fs.rmSync(T, { recursive: true });
 console.log("salles : OK");

@@ -897,7 +897,7 @@ async function main() {
     const r = SALLES.pages({ sorties: tout, connus: sallesAvant, villes, o: { shell, esc, itemsHtml, parMois, rubriques, joinFr, shortDate, slugify, ldList: (n, l) => Object.assign(ldList(n, l, ""), { name: n }), today, km, coords, cities, habitants, SITE, OUT, ordre: sortEv, doute: (e) => MARCHES.mention(e) || skipReason(e),
       communes: byName, nameKey, commune: (e) => CARNAVAL.commune(e, { byName, nameKey, km, coords, cities }), regrouper: (l, v) => regrouper(l, { titleKey, nameKey, venueOf: () => "", ville: v }) } });
     urls.push(...r.urls.map((u) => ({ u, p: "0.6" }))); salles = r.urls.length;
-    console.log("salles :", r.liste.length, "pages,", r.urls.length, "proposées à Google · reliées depuis", SALLES.relier({ parVille: r.parVille, villes, cities, esc, OUT }), "pages de villes");
+    console.log("salles :", r.liste.length, "pages,", r.urls.length, "proposées à Google · reliées depuis", SALLES.relier({ parVille: r.parVille, villes, cities, esc, OUT }), "pages de villes et", SALLES.relierFiches({ liste: r.liste, adresse: (id) => (PAGES.get(id) || {}).href, esc, OUT }), "fiches");
   } catch (e) { console.log("pages des salles : non faites cette fois (les autres pages continuent) :", e.message); }
 
   // 4 bis. adresses déjà en ligne qui n'ont plus assez de sorties : page légère ou renvoi, jamais une page introuvable (voir pages-stables.js)
