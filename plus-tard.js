@@ -17,7 +17,7 @@
   function charger() {
     if (parti) return; parti = true;
     // l'habillage de la carte passe avant celui du site, qui le complète
-    var l = document.createElement("link"), un = document.head.querySelector('link[rel="stylesheet"]'); l.rel = "stylesheet"; l.href = CARTE + ".css"; document.head.insertBefore(l, un);
+    window.__wzFeuille(CARTE + ".css");   // index.html : sans empêcher Safari de dessiner
     var reste = FICHIERS.length, suivant = function () { if (!--reste) fini(); };   // un fichier en échec n'empêche pas les autres
     FICHIERS.forEach(function (f) {
       var s = document.createElement("script"); s.src = f; s.async = false;   // async = false : exécutés dans l'ordre
