@@ -8539,7 +8539,7 @@ const SEED_EVENTS = [
     lng: 0.338726,
     price: "Dès 13 €",
     thumb: "",
-    description: "Concert de musique baroque. Source : TAP et agendaculturel.fr."
+    description: "Les célèbres Vêpres de Claudio Monteverdi, concert de musique baroque au TAP. Source : TAP et agendaculturel.fr."
   },
   {
     id: "poitiers-dual-claire-bergerault-et-christop-2027-01-18",
@@ -8674,7 +8674,7 @@ const SEED_EVENTS = [
     lng: 0.338726,
     price: "Dès 13 €",
     thumb: "",
-    description: "Concert de musique baroque. Source : agendaculturel.fr."
+    description: "Des cantates de Jean-Sébastien Bach par l'ensemble Il Convito et Maude Gratton, au TAP. Source : agendaculturel.fr."
   },
   {
     id: "poitiers-charlot-s-amuse-cine-concert-2027-02-16",
@@ -8704,7 +8704,7 @@ const SEED_EVENTS = [
     lng: 0.359687,
     price: "Dès 3,50 €",
     thumb: "",
-    description: "Concert de rap. Source : agendaculturel.fr."
+    description: "Le rappeur BEN plg en concert au Confort Moderne, à Poitiers. Source : agendaculturel.fr."
   },
   {
     id: "poitiers-bibi-club-et-jokari-2027-02-05",
@@ -8734,7 +8734,7 @@ const SEED_EVENTS = [
     lng: 0.359687,
     price: "Dès 3,50 €",
     thumb: "",
-    description: "Concert de musique électronique. Source : agendaculturel.fr."
+    description: "Soirée de musique électronique avec Il Est Vilaine, au Confort Moderne. Source : agendaculturel.fr."
   },
   {
     id: "poitiers-artuan-de-lierree-2027-01-14",
@@ -8749,7 +8749,7 @@ const SEED_EVENTS = [
     lng: 0.343305,
     price: "Dès 3,50 €",
     thumb: "",
-    description: "Concert à l'auditorium du conservatoire. Source : agendaculturel.fr."
+    description: "Concert d'Artuan de Lierrée à l'auditorium du conservatoire de Poitiers. Source : agendaculturel.fr."
   },
   {
     id: "poitiers-journees-de-la-musique-de-chambre-2027-01-19",
@@ -8809,7 +8809,7 @@ const SEED_EVENTS = [
     lng: 0.342703,
     price: "Dès 3,50 €",
     thumb: "",
-    description: "Soirée de concerts, 10e édition. Source : agendaculturel.fr."
+    description: "Dixième édition de cette soirée de concerts, à la Maison des 3 Quartiers de Poitiers. Source : agendaculturel.fr."
   },
   {
     id: "poitiers-brume-sieste-musicale-2027-02-07",
@@ -8839,7 +8839,7 @@ const SEED_EVENTS = [
     lng: 2.889769,
     price: "Gratuit",
     thumb: "",
-    description: "Concert. Source : agendaculturel.fr."
+    description: "Alive et Dimoné en concert gratuit à El Mediator, à Perpignan. Source : agendaculturel.fr."
   },
   {
     id: "perpignan-blues2men-et-cisco-herzhaft-2027-01-28",
@@ -8854,7 +8854,7 @@ const SEED_EVENTS = [
     lng: 2.889769,
     price: "2 €",
     thumb: "",
-    description: "Soirée blues. Source : agendaculturel.fr."
+    description: "Soirée blues à 2 € avec Blues2Men et Cisco Herzhaft, à El Mediator. Source : agendaculturel.fr."
   },
   {
     id: "perpignan-mycose-of-you-et-cvlwr-2027-02-04",
@@ -8869,7 +8869,7 @@ const SEED_EVENTS = [
     lng: 2.889769,
     price: "2 €",
     thumb: "",
-    description: "Concert. Source : agendaculturel.fr."
+    description: "Deux groupes pour 2 €, Mycose Of You et CVLWR, sur la scène d'El Mediator. Source : agendaculturel.fr."
   },
   {
     id: "grenoble-moby-dick-plexus-polaire-2027-01-06",
@@ -8959,7 +8959,7 @@ const SEED_EVENTS = [
     lng: 5.73364,
     price: "40 €, réduit dès 5 €",
     thumb: "",
-    description: "Concert à l'Auditorium. 1h40. Source : MC2 Grenoble."
+    description: "Concert de musique classique à l'Auditorium de la MC2, d'une durée de 1h40. Source : MC2 Grenoble."
   },
   {
     id: "grenoble-stephan-eicher-seul-en-scene-2027-01-20",
