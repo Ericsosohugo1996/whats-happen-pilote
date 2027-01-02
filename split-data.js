@@ -296,10 +296,13 @@ for (const { kind, file } of SOURCES) {
   }
   // le dernier jour oublié par le fichier officiel du tourisme (« du 14 au 17 janvier » noté jeudi, vendredi, samedi) : voir dernier-jour.js
   if (kind === "events") console.log("tourisme : dernier jour rétabli :", require("./dernier-jour.js").completer(items));
+  let billetsParis = null;
   // événements officiels de la Ville de Paris (paris-events-sync.js) : on les ajoute, sans doublon avec DATAtourisme
   if (kind === "events" && fs.existsSync("paris-events.json")) {
     try {
-      const extra = JSON.parse(fs.readFileSync("paris-events.json", "utf8"));
+      let extra = JSON.parse(fs.readFileSync("paris-events.json", "utf8"));
+      // spectacles dont la billetterie connaît les séances : plus affichés les jours où ils ne jouent pas (voir seances-paris.js)
+      try { billetsParis = JSON.parse(fs.readFileSync("ticketmaster-events.json", "utf8")); const r = require("./seances-paris.js").remplacer(extra, billetsParis, rememberOldId, REC.parisToday(0)); extra = r.paris; const r2 = require("./seances-paris.js").remplacer(items, billetsParis, rememberOldId, REC.parisToday(0)); items = r2.paris; console.log("spectacles de Paris montrés seulement les jours de séance :", r.n, "de paris.fr,", r2.n, "de l'office de tourisme"); } catch (e) { billetsParis = null; console.log("seances-paris.js, ignoré :", e.message); }
       const fold = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const added = ajouterSource(items, extra, (e) => (e.city === "paris" ? fold(e.title) + "|" + e.date : null));
       console.log("événements Ville de Paris ajoutés :", added);
@@ -338,7 +341,7 @@ for (const { kind, file } of SOURCES) {
   // concerts, soirées et sport via Ticketmaster (ticketmaster-sync.js) : on les ajoute, sans doublon (même ville, même titre, même jour)
   if (kind === "events" && fs.existsSync("ticketmaster-events.json")) {
     try {
-      const extra = JSON.parse(fs.readFileSync("ticketmaster-events.json", "utf8"));
+      const extra = billetsParis || JSON.parse(fs.readFileSync("ticketmaster-events.json", "utf8"));   // déjà complétées par seances-paris.js
       const fold2 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       // lot 2A : la recherche Ticketmaster autour d'une ville (rayon 40 km) peut ranger une salle de Paris à Melun.
       // Si une autre ville Whazup est plus proche d'au moins 10 km, on range l'événement dans la ville la plus proche.
@@ -488,6 +491,11 @@ for (const { kind, file } of SOURCES) {
       console.log("répétitions : fiches retirées", sr.retirees, "| fiches raccourcies", sr.raccourcies); }
     const lire = (f) => { try { const l = JSON.parse(fs.readFileSync(f, "utf8")); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
     const sourcesPrix = ["openagenda-events.json", "shotgun-events.json", "paris-events.json"].map(lire), PRIX = require("./prix.js");
+    // 10 bis) point donné par l'agenda à plus de 25 km de la commune écrite dans l'adresse : la sortie rejoint sa vraie ville (voir communes-adresse.js)
+    console.log("sorties remises dans la ville de leur adresse :", JSON.stringify(require("./communes-adresse.js").corriger(items, require("./communes-recherche.json"), CENTERS, km)));
+    // 10 bis) salle placée au mauvais endroit par la billetterie ou l'agenda : la position de son adresse, avant de chercher les doublons (voir positions-salles.js)
+    console.log("salles mal placées :", JSON.stringify(require("./positions-salles.js").corriger(items, require("./positions-salles.json"), CENTERS, km)));
+    console.log("salles mal placées, reconnues à leur nom :", JSON.stringify(require("./positions-salles.js").parNom(items, require("./positions-salles-noms.json"), CENTERS, km)));
     // 11) doublons aux titres différents, salles mal placées, villes voisines (voir doublons.js)
     const db = require("./doublons.js").retirerDoublons(items, { rememberOldId, prixDe: PRIX.chercheurPrix(sourcesPrix) });
     items = db.items; console.log("doublons (titres différents) :", JSON.stringify(db.n));
@@ -496,6 +504,10 @@ for (const { kind, file } of SOURCES) {
     // 12) prix : repris d'une autre source ou du texte de la fiche, jamais deviné ; faux « Gratuit » corrigés (voir prix.js)
     console.log("prix :", JSON.stringify(PRIX.completerPrix(items, sourcesPrix)));
     { const PP = require("./prix-pages.js"); console.log("prix lus chez l'organisateur :", PP.appliquer(items, PP.charger())); }
+    // en dernier, celui que l'office écrit lui-même dans DATAtourisme : « Gratuit » coché, « Plein 19 € / Réduit 17 € » (voir prix-officiels.js)
+    { const PO = require("./prix-officiels.js"); console.log("prix écrits par l'office :", JSON.stringify(PO.appliquer(items, PO.charger())), "; « Gratuit » sans preuve :", JSON.stringify(PO.revoirGratuits(items))); }
+    // bibliothèques qui écrivent que toutes leurs animations sont gratuites (voir prix-reseaux.js)
+    { const PR = require("./prix-reseaux.js"); console.log("animations gratuites des bibliothèques :", PR.appliquer(items, PR.charger())); }
     // 12 bis) description de la même sortie, publiée par une autre source ; après les prix, exprès (voir textes-repris.js)
     console.log("descriptions de la même sortie :", require("./textes-repris.js").reprendreTextes(items, ["openagenda-events.json", "datatourisme-events.json", "shotgun-events.json"].map(lire)));
     console.log("jours à vérifier, dits dans le texte :", require("./jours-ouverture.js").noter(items));
@@ -568,11 +580,18 @@ for (const { kind, file } of SOURCES) {
       items = d2.items; console.log("doublons, après lecture des heures :", JSON.stringify(d2.n)); for (const [k, p] of d2.paires) console.log("   ", k.date, "|", k.title, "<=", p.title, "|", String(k.place).slice(0, 40), "/", String(p.place).slice(0, 40)); }
     // derniers prix et gratuités écrits dans les textes, un seul montant douteux et la fiche reste « à vérifier » (voir prix-textes.js)
     console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
+    // fiche OpenAgenda presque vide : début du texte complet de l'organisateur, après la lecture des prix et des heures (voir textes-organisateur.js)
+    console.log("textes de l'organisateur :", require("./textes-organisateur.js").appliquer(items));
+    // prix écrits dans ces textes et relus un par un (voir prix-du-texte.js)
+    { const PT = require("./prix-du-texte.js"); console.log("prix du texte, relus :", PT.appliquer(items, PT.charger(), require("./jours-texte.js").long)); }
+    // « hors vacances scolaires » : plus montré pendant les vacances de sa zone (voir hors-vacances.js et sa table) ; après la réunion des doublons, qui compare les jours
+    { const HV = require("./hors-vacances.js"); console.log("activités hors vacances scolaires :", HV.appliquer(items, HV.charger(), REC.parisToday(0))); }
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
     items = require("./vu-organisateur.js").doublons(items, require("./vu-organisateur.json"), rememberOldId);
     console.log("liens coupés retirés :", require("./vu-organisateur.js").liensCoupes(items));
     console.log("prix, heures et précisions de l'organisateur :", require("./vu-organisateur.js").details(items, require("./vu-organisateur.json")));
     console.log("complets dits dans le titre :", require("./vu-organisateur.js").complets(items, require("./vu-organisateur.json"), completOA));
+    console.log("spectacles à leurs vraies séances :", require("./vu-organisateur.js").seances(items, require("./vu-organisateur.json"), REC.parisToday(0)));
     // tempête du 1er janvier 2027 : marchés fermés ce jour-là, plein air à vérifier (voir tempete.js)
     if (fs.existsSync("tempete.json")) try {
       const T = JSON.parse(fs.readFileSync("tempete.json", "utf8")), M = require("./tempete.js"), auj = REC.parisToday(0), f = M.fermetures(items, T, auj);
@@ -585,6 +604,7 @@ for (const { kind, file } of SOURCES) {
     console.log("étiquettes de prix rendues lisibles :", require("./prix-lisible.js").rendreLisibles(items));
     console.log("réveillons du 31 rangés en « Soirée » :", require("./reveillons.js").rangerReveillons(items));
     console.log("retrouvées dans « Autres sorties » :", JSON.stringify(require("./autres-sorties.js").retrouver(items))); // concerts, spectacles, expos mal rangés (voir autres-sorties.js)
+    console.log("mentions de source des textes repris :", require("./textes-organisateur.js").mentions(items));
     // concerts, spectacles et soirées sans affiche : photo du lieu (salle, théâtre) si on en a une à moins de 150 m, avec le même nom
     try {
       const STOP = new Set(["theatre", "le", "la", "les", "de", "du", "des", "salle", "paris", "et", "au", "aux", "l", "d", "st", "saint", "sainte", "cafe", "bar", "club", "espace", "centre", "maison", "palais"]);

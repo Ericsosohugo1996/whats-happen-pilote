@@ -90,10 +90,10 @@
     }).catch(function () { delete PAQUETS[ev.texte]; });
   }
 
-  // La phrase d'alerte (tempete.js) est en tête du texte court : elle reste en tête du texte entier.
+  // La phrase d'alerte (tempete.js) ou la précision (vu-organisateur.json) est en tête du texte court : elle reste en tête du texte entier.
   function alerte(ev) {
     var p = String(ev.description || "").split("\n\n")[0];
-    return p.length < 200 && /tempête|^Fortes pluies annoncées/i.test(p) && COMPLETS[ev.id].indexOf(p) < 0 ? p + "\n\n" : "";
+    return p.length < 200 && /tempête|^Fortes pluies annoncées|jour exact à vérifier|^Programme de l'année/i.test(p) && COMPLETS[ev.id].indexOf(p) < 0 ? p + "\n\n" : "";
   }
 
   var bouton = null;

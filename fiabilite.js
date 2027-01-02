@@ -30,6 +30,10 @@ const unLieu = (e) => { const a = String(e.dateDebut || ""), b = String(e.dateFi
 const ANNULE = /^\s*[[(*!-]*\s*annul[ée]e?s?\s*[\])*!:–-]|[[(–-]\s*annul[ée]e?s?\s*[\])!]*\s*$/i;   // « [ANNULÉ] … », « … - annulé » : l'organisateur le dit lui-même
 // réservé aux groupes constitués (scolaires, autocars) : un visiteur seul ne peut pas y aller. « Rando de groupe », « visite en groupe » restent.
 const POUR_GROUPES = /\(groupes?\)|\b(visites?|ateliers?)\b.*\bpour les groupes\b|\bvisite de groupe\b/i;
+// l'organisateur écrit dans ses conditions que le public n'entre pas (1er janv. 2027) : séance scolaire, professionnels, résidents d'un foyer.
+// Seulement sa phrase exacte, en tête du champ : « Tarif scolaire 5 € », « réservé aux adhérents » (chacun peut adhérer) ou « Public réservé » ne suffisent pas.
+const PAS_PUBLIC = /^(?:sur reservation |invitation )?(?:seances?|representations?) (?:scolaires?|centres? de loisirs)\b|^scolaires?$|^scolaires? \d+ pour\b|^reserve (?:a la creche|aux residents du foyer)\b|^seances? reservees? (?:aux eleves|au personnel)\b|^visitorat strictement professionnel|^public professionnel uniquement|^invitation pour les professionnels|^la residence n est pas ouverte aux visites/;
+const pasPublic = (e, fq) => e.source === "openagenda" && (PAS_PUBLIC.test(fq(e.price)) || /^(?:representations?|seances?) scolaires? (?:theatre|danse|musique)/.test(fq(String(e.description || "").slice(0, 80))) && /scolaire/i.test(e.price || ""));
 // lieux : « Musée Fenaille (groupes) » est la fiche des visites de groupe d'un vrai musée. On retire la mention ; la fiche seulement si le musée a déjà la sienne,
 // si c'est une visite guidée réservée aux groupes, ou un gîte.
 function lieuxGroupes(items, fq) {
@@ -76,6 +80,7 @@ function fiabiliser(items, o) {
     if (PAS_UNE_SORTIE.test(t) || /[([]\s*(séances?\s+|seances?\s+)?scolaires?\s*[)\]]/i.test(e.title) || ANNULE.test(e.title)) { n.pasSortie++; return false; }
     if (ARTICLE.test(t) || unLieu(e)) { n.articles = (n.articles || 0) + 1; return false; }
     if (POUR_GROUPES.test(e.title)) { n.groupes = (n.groupes || 0) + 1; return false; }
+    if (pasPublic(e, fq)) { n.pasPublic = (n.pasPublic || 0) + 1; return false; }
     if (OPTION.test(t)) { n.options++; return false; }
     if (PACKAGE.test(t)) {
       const base = t.replace(PACKAGE, "").trim();

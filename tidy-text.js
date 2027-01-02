@@ -50,6 +50,8 @@ function sansRepetition(s) {
 }
 // lieu : « MARCHÉ SAINT CYPRIEN Place Saint-Cyprien, Toulouse » -> seules les parties en majuscules sont retouchées
 function tidyPlace(s) {
+  // « Zénith de Dijon null Rue de Colchide » : case vide recopiée telle quelle par la source (en minuscules seulement, jamais « Null » dans un nom)
+  if (typeof s === "string" && /\bnull\b/.test(s)) s = s.replace(/(\s*,)?\s*(?<![\p{L}\d])null(?![\p{L}\d])\s*(,\s*)?/gu, ", ").replace(/^, |, $/g, "");
   if (typeof s !== "string") return s;
   return sansRepetition(s).replace(/((?:[A-ZÀ-ÖØ-ÞŒ0-9'’\-]{2,}[ ]?)+)/g, (run) => {
     const t = run.trim();

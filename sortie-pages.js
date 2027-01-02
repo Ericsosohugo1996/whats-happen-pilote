@@ -7,6 +7,7 @@
 // Les mini-pages de partage (sorties/e/) ne changent pas.
 // POUR ANNULER : dans city-pages.js, remplacer l'appel à build() par « new Map() », et retirer sorties/sitemap.xml de robots.txt.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const A = require("./a-ville.js");   // « à Lyon », « au Havre »
 const GOOGLE = require("./titre-google.js");   // titre court pour Google : la ville et la date toujours lisibles
 const TITRES = require("./titres-clairs.js");   // TITRES : « Marché » devient « Marché – Kilstett »
 const REC = require("./recurrence.js"), MARCHES = require("./jours-marche.js");
@@ -108,8 +109,8 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
       (prix || e.category !== "Marché" ? "<h2>Tarif</h2>\n<p>" + (prix ? esc(prix) : "Non précisé : à vérifier auprès de l’organisateur.") + "</p>\n" : "") +   // un marché n'a pas de billet d'entrée : comme dans l'appli
       "<a class=\"cta\" href=\"" + esc(app) + "\">J’y vais : trajet et infos sur Whazup</a>" + partager("On y va ? " + plat(TITRES.clair(e)) + ", " + court + (!long && meme && h ? " à " + h : ""), esc) + (site ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.link) + "\">" + (/^(ticketmaster|shotgun)$/.test(e.source) ? "Billetterie" : "Page de l’événement") + " (" + esc(site) + ")</a></p>" : "") + (isUrl(e.billetterie) ? "\n<p class=\"src\"><a rel=\"nofollow noopener\" href=\"" + esc(e.billetterie) + "\">Billetterie (" + esc(new URL(e.billetterie).hostname.replace(/^www\./, "")) + ")</a></p>" : "") + "</div>\n</div>\n" +
       (p.desc ? "<h2>À propos</h2>\n<p class=\"lead\">" + esc(p.desc) + "</p>\n" : "") +
-      (autres.length ? "<h2>D’autres sorties à " + esc(ville) + "</h2>\n<ul>\n" + autres.map((q) => carte({ esc, href: "/" + OUT + "/" + DIR + "/" + q.slug, photo: q.photo, tag: q.e.category || "Sortie", titre: plat(TITRES.clair(q.e)), meta: maj(finDe(q.e) > q.e.date ? "jusqu’au " + longDate(finDe(q.e)) : longDate(q.e.date)) + " · " + venueOf(q.e).slice(0, 60) })).join("") + "</ul>\n" : "") + (inscrire ? inscrire(p.key, ville) : inscription(p.key, ville, esc)) +
-      (vs ? "<a class=\"cta\" href=\"" + vUrl + "\">Toutes les sorties à " + esc(ville) + "</a>\n" : "") +
+      (autres.length ? "<h2>D’autres sorties " + esc(A.a(ville)) + "</h2>\n<ul>\n" + autres.map((q) => carte({ esc, href: "/" + OUT + "/" + DIR + "/" + q.slug, photo: q.photo, tag: q.e.category || "Sortie", titre: plat(TITRES.clair(q.e)), meta: maj(finDe(q.e) > q.e.date ? "jusqu’au " + longDate(finDe(q.e)) : longDate(q.e.date)) + " · " + venueOf(q.e).slice(0, 60) })).join("") + "</ul>\n" : "") + (inscrire ? inscrire(p.key, ville) : inscription(p.key, ville, esc)) +
+      (vs ? "<a class=\"cta\" href=\"" + vUrl + "\">Toutes les sorties " + esc(A.a(ville)) + "</a>\n" : "") +
       "<p class=\"src\">Un événement peut être modifié ou annulé : vérifie auprès de l’organisateur avant de te déplacer.</p>\n" + FINIES.marque({ fin, v: p.key, ids: l.map((y) => y.e.id).slice(0, 12) });
 
     // Google : une balise Event seulement si la date de début est sûre (les robots avancent la date des événements déjà commencés)
@@ -130,7 +131,7 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
     const quoi = plat(TITRES.clair(e)), ou = TITRES.commune(e) || nameKey(quoi).includes(nameKey(ville)) ? "" : " – " + ville;
     fs.writeFileSync(path.join(OUT, DIR, p.slug + ".html"), shell({
       title: p.google,
-      desc: clip(maj(court) + (meme && h && lignes.length < 2 ? " à " + h : "") + ", " + venue + (ou ? " (" + ville + ")" : "") + ". " + (prix ? clip(prix, 40) + ". " : "") + p.desc, 158),
+      desc: clip(maj(court) + (meme && h && lignes.length < 2 ? " à " + h : "") + ", " + venue + (ou ? " (" + ville + ")" : "") + ". " + (prix ? clip(prix, 40).replace(/[.\s]+$/, "") + ". " : "") + p.desc, 158),
       canonical: url, body, ld: { "@context": "https://schema.org", "@graph": graph }, image: p.photo || undefined
     }));
   }

@@ -182,11 +182,13 @@
     // petit écran : « autour de Lyon » (déjà écrit en haut) s'efface (nouveau.css), sinon le chiffre passait sur deux lignes et toute la page descendait
     setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "").replace(/ autour de .*$/, "<i>$&</i>") : "Les sorties " + esc(where().replace(/, jusqu’à \d+ km$/, "")));   // la distance est dite juste au-dessus et dans le titre de la liste
 
+    // cartes préparées déjà à l'écran (« À ne pas manquer ce soir ») : leur moment est enfoncé tout de suite, sans attendre que les sorties arrivent
+    var pv = !p && !opened && tete(p) ? window.__wzTete.p : p;
     $$(".nv-seg button", hero).forEach(function (b) {
-      var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === p && x[0] !== "cal"; });
-      var on = k === "cal" ? !std : k === p;
+      var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === pv && x[0] !== "cal"; });
+      var on = k === "cal" ? !std : k === pv;
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
-      if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(p) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
+      if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(pv) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
       else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres && !enRoute() ? chipN(k).toLocaleString("fr-FR") : "");
     });
     var qi = $("#nv-q"); if (document.activeElement !== qi && qi.value !== q) qi.value = q;
@@ -464,7 +466,7 @@
   // jamais une sortie complète, annulée ou reportée, même quand la rangée reprend les cartes de la liste (à Lons, le 31/12 : « Bal Réveillon : Complet »)
   function digne(e) { return !!e && (!window.WzSelection || WzSelection.note(e, "") !== null); }
   function strip(p) {
-    var prets = tete(p); if (prets && prets.length >= 2) { var tp = window.__wzTete.p; strip.lieu = S().city + "|" + tp; return poser(tp, retenir(tp, prets).map(mini).join("")); }
+    var prets = tete(p); if (prets && prets.length >= 2) { var tp = window.__wzTete.p; strip.lieu = S().city + "|" + tp; retenir(tp, prets); if (window.__wzTete.b) suivantes = { k: strip.lieu, ids: montrees.ids }; return poser(tp, prets.map(mini).join(""), window.__wzTete.b && " bientôt"); }   // b : peu de sorties pour ce moment, le robot a pris les plus belles à venir
     // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
     // (31/12/2026 : à l'ouverture aussi, et tant que le moment, « ce soir » ou « demain », n'est pas choisi ; à Gap et à Alençon, des dates lointaines passaient avant celles du jour)
     // autour d'une commune proche de Paris, le premier paquet de Paris ne compte pas : on attend le bon rayon
@@ -723,6 +725,11 @@
   // dès que le visiteur défile, les photos des premières cartes partent sans attendre d'arriver à l'écran
   function proches(c) { c.slice(0, small.matches ? 6 : 12).forEach(function (x) { var i = $(".thumb img", x); if (i && i.loading === "lazy") i.loading = "eager"; }); }
   window.addEventListener("scroll", function () { if (bouge || window.scrollY < 20) return; bouge = true; proches($$("#event-list .event-card")); }, { passive: true });
+  // cartes encore cachées derrière « Voir plus de sorties » : data-loader.js ne les voit pas venir, et la première restait sans photo plus d'une seconde
+  // après le toucher (vidéo d'Eric, iPhone 17, 2/01/2027). Les cinq premières partent quand le bouton approche de l'écran. Pour annuler : retirer ce bloc
+  if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) new IntersectionObserver(function (l) {
+    if (bouge && l[l.length - 1].isIntersecting) $$("#event-list .event-card").filter(function (c) { return !c.offsetParent; }).slice(0, 5).forEach(function (c) { var i = $(".thumb img", c); if (i && i.loading === "lazy") i.loading = "eager"; });
+  }, { rootMargin: "900px 0px" }).observe(more);
   var mo = new MutationObserver(refaite); lists.forEach(function (l) { mo.observe(l, { childList: true }); });
   setInterval(function () { if (document.hidden) return; if (!host.classList.contains("hidden")) run(); else try { posters(); } catch (e) {} }, 1000);
   // rangée des dates : le fondu de droite disparaît quand on est au bout ; le choix en cours reste visible
@@ -740,7 +747,9 @@
       '<button type="button" data-fb="btn-share" aria-label="Partager">' + ic("send", 23) + "</button>" +
       '<button type="button" class="nv-big nv-coral" data-fb="btn-itinerary">J’y vais</button>');
     vd.appendChild(bar);
-    bar.addEventListener("click", function (e) { var b = e.target.closest("[data-fb]"), t = b && document.getElementById(b.getAttribute("data-fb")); if (t) t.click(); });
+    bar.addEventListener("click", function (e) { var b = e.target.closest("[data-fb]"), t = b && document.getElementById(b.getAttribute("data-fb")); if (t) t.click(); if (b && b.getAttribute("data-fb") === "btn-itinerary") noterSortie(findEventById(state.currentEventId)); });
+    // « J'y vais » : la sortie attend dans le carnet, sur ce téléphone seulement (surprise.js, qui arrive parfois un peu après)
+    function noterSortie(ev) { var n = 0; (function f() { var s = window.__wzSurpriseSuivi; if (s) s.noter(ev); else if (++n < 30) setTimeout(f, 400); })(); }
     // la hauteur suit l'image : une affiche en hauteur est grande, une photo en largeur n'a plus de bandes floues
     var hero = $("#detail-hero");
     function fit(im) { if (im && im.naturalWidth > 1 && im.parentNode === hero) hero.style.setProperty("--hh", "calc(" + Math.min(135, Math.max(56, 100 * im.naturalHeight / im.naturalWidth)).toFixed(1) + "vw + 28px)"); }

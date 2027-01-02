@@ -11,8 +11,9 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const A = require("./a-ville.js");   // « à Lyon », « au Havre »
 const FICHIER = "communes.json", MIN_GARDE = 5, RAYONS_KM = [20, 50], MAX_AUTOUR = 20;
-const RESERVES = new Set(["e", "evenement", "agenda", "nouvel-an"]);
+const RESERVES = new Set(["e", "carnaval", "evenement", "salle", "agenda", "nouvel-an"]);
 
 function lire(dossier) {
   let villes = {}; const sous = [];
@@ -38,7 +39,7 @@ const de = (nom) => (/^[aeiouyàâéèêëîïôœh]/i.test(nom) ? "d’" : "de 
 const sansGoogle = (html, plus) => html.replace("<meta name=\"theme-color\"", "<meta name=\"robots\" content=\"noindex,follow\">\n" + (plus || "") + "<meta name=\"theme-color\"");
 
 // pages légères et renvois ; rend le nombre de chaque
-function completer({ dossier, connus, ents, communes, cities, hubs, coords, lointaines, propres, outils }) {
+function completer({ dossier, connus, ents, communes, cities, hubs, coords, lointaines, propres, voisines, outils }) {
   const { shell, esc, km, itemsHtml, nameKey, sortEv, today, SITE, DAYS } = outils;
   const faites = new Set(ents.map((E) => E.slug)), n = { legeres: 0, renvois: 0 };
   const existe = (rel) => fs.existsSync(path.join(dossier, rel, "index.html"));
@@ -54,19 +55,20 @@ function completer({ dossier, connus, ents, communes, cities, hubs, coords, loin
     let autour = [], rayon = 0;
     if (!ville) for (rayon of RAYONS_KM) { autour = sortEv((hubs[proche] || []).concat(lointaines || []).filter((e) => !vus.has(e.id) && e.lat && e.lng && km(c[0], c[1], e.lat, e.lng) <= rayon)); if (autour.length || ici.length) break; }
     const cta = "<a class=\"cta\" href=\"/?ville=" + encodeURIComponent(proche) + "&amp;page=accueil\">Voir les sorties autour " + esc(de(name)) + " sur Whazup</a>\n";
-    const lead = ici.length ? ici.length + " sortie" + (ici.length > 1 ? "s" : "") + " à " + name + " dans les " + DAYS + " prochains jours." : "Aucune sortie annoncée à " + name + " dans les " + DAYS + " prochains jours, à notre connaissance.";
-    const body = "<p class=\"crumb\"><a href=\"/sorties/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Sorties à " + esc(name) + " et autour</h1>\n<p class=\"lead\">" + esc(lead) + " Mise à jour chaque jour.</p>\n" + cta +
+    const lead = ici.length ? ici.length + " sortie" + (ici.length > 1 ? "s" : "") + " " + A.a(name) + " dans les " + DAYS + " prochains jours." : "Aucune sortie annoncée " + A.a(name) + " dans les " + DAYS + " prochains jours, à notre connaissance.";
+    const body = "<p class=\"crumb\"><a href=\"/sorties/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Sorties " + esc(A.a(name)) + " et autour</h1>\n<p class=\"lead\">" + esc(lead) + " Mise à jour chaque jour.</p>\n" + cta +
       (ici.length ? itemsHtml(ici, today, MAX_AUTOUR) : "") +
       (autour.length ? "<h2>À moins de " + rayon + " km " + esc(de(name)) + "</h2>\n" + itemsHtml(autour, today, MAX_AUTOUR) : "") +
-      (faites.size && !ville && ents.some((E) => E.kind === "ville" && E.key === proche) ? "<a class=\"cta\" href=\"/sorties/" + ents.find((E) => E.kind === "ville" && E.key === proche).slug + "/\">Toutes les sorties à " + esc(cities[proche]) + "</a>\n" : "");
-    poser(slug, sansGoogle(shell({ title: "Sorties à " + name + " et autour | Whazup", desc: "Les sorties à " + name + " et dans les communes voisines, mises à jour chaque jour.", canonical: SITE + "/sorties/" + slug + "/", body })));
+      (faites.size && !ville && ents.some((E) => E.kind === "ville" && E.key === proche) ? "<a class=\"cta\" href=\"/sorties/" + ents.find((E) => E.kind === "ville" && E.key === proche).slug + "/\">Toutes les sorties " + esc(A.a(cities[proche])) + "</a>\n" : "") +
+      (voisines ? voisines(ville ? { kind: "ville", key: dept, name, slug } : { kind: "commune", name, dept, slug }) : "");
+    poser(slug, sansGoogle(shell({ title: "Sorties " + A.a(name) + " et autour | Whazup", desc: "Les sorties " + A.a(name) + " et dans les communes voisines, mises à jour chaque jour.", canonical: SITE + "/sorties/" + slug + "/", body })));
     n.legeres++;
   }
   for (const rel of connus.sous) {
     const slug = rel.split("/")[0]; if (existe(rel) || !existe(slug)) continue;
     const name = connus.villes[slug][0], url = "/sorties/" + slug + "/";
-    poser(rel, sansGoogle(shell({ title: "Sorties à " + name + " | Whazup", desc: "Les sorties à " + name + ", mises à jour chaque jour.", canonical: SITE + url,
-      body: "<h1>Sorties à " + esc(name) + "</h1>\n<p class=\"lead\">Cette liste n’a plus assez de sorties en ce moment.</p>\n<a class=\"cta\" href=\"" + url + "\">Voir toutes les sorties à " + esc(name) + "</a>\n" }), "<meta http-equiv=\"refresh\" content=\"0;url=" + url + "\">\n"));
+    poser(rel, sansGoogle(shell({ title: "Sorties " + A.a(name) + " | Whazup", desc: "Les sorties " + A.a(name) + ", mises à jour chaque jour.", canonical: SITE + url,
+      body: "<h1>Sorties " + esc(A.a(name)) + "</h1>\n<p class=\"lead\">Cette liste n’a plus assez de sorties en ce moment.</p>\n<a class=\"cta\" href=\"" + url + "\">Voir toutes les sorties " + esc(A.a(name)) + "</a>\n" }), "<meta http-equiv=\"refresh\" content=\"0;url=" + url + "\">\n"));
     n.renvois++;
   }
   return n;

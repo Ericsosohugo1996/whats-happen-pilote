@@ -90,7 +90,10 @@ function corriger(liste, today) {
 }
 // sortie d'une semaine ou plus (expo, stage, marché…) dont la source ne donne pas les jours d'ouverture : ce qu'il faut dire, ou "" si on les connaît.
 // « prochaine ouverture : aujourd'hui » serait une invention.
+// « Une semaine sur deux : jour exact à vérifier… », noté en tête du texte (vu-organisateur.js) : aucune « prochaine ouverture » n'est sûre
+const jourExact = (e) => (/jour exact a verifier/.test(fold((e.description || "").slice(0, 220)) + " " + fold(e.resa)) ? "jour exact a verifier" : "");
 function joursInconnus(e) {
+  if (e && !e.isPlace && jourExact(e)) return "Jour exact à vérifier auprès de l’organisateur";
   if (!e || e.isPlace || REC.jours(e) && !e.__jourInconnu && !e.__wzDayUnknown || (Array.isArray(e.periodes) && e.periodes.length > 1)) return "";
   const a = e.dateDebut || e.date, b = e.dateFin || e.dateEnd;
   if (!a || !b || jours(a, b) < 7) return "";
@@ -113,7 +116,7 @@ function douteDit(e) {
   const t = fold(e.description), m = FERME_JOUR.exec(t.replace(/\s+/g, " "));
   return /^[^\n]{0,220}avant de te deplacer/.test(t) || m && (!m[1] || +m[1] === +String(e.date).slice(8, 10) && MOIS.indexOf(m[2]) + 1 === +String(e.date).slice(5, 7)) ? "avant de te deplacer" : "";
 }
-const extraitResa = (e) => (limiteDans(plat(e.description)) || [""])[0] || douteDit(e);   // gardé dans le petit paquet, qui part sans les descriptions (split-data.js)
+const extraitResa = (e) => (limiteDans(plat(e.description)) || [""])[0] || douteDit(e) || jourExact(e);   // gardé dans le petit paquet, qui part sans les descriptions (split-data.js)
 function limiteResa(e, today) {
   if (!e || e.isPlace || !e.date || e.date < today || e.dateDebut && e.dateDebut < e.date) return "";   // déjà commencée (marché de Noël, exposition) : la limite parle d'autre chose
   const m = limiteDans(plat(e.title + " . " + (e.description || e.resa || ""))); if (!m || /exposant|commercant|createur|benevole|concours|early|tarif reduit/.test(m[0])) return "";
@@ -122,7 +125,7 @@ function limiteResa(e, today) {
   return "Réservation demandée " + (m[1] === "jusqu'au" ? "jusqu’au" : m[1] === "avant" ? "avant le" : "au plus tard le") + " " + (+m[2] === 1 ? "1er" : +m[2]) + " " + MOIS_FR[mois - 1];
 }
 // à ne pas proposer d'office (Surprends-moi) : réservation close, vente terminée, lieu fermé ce jour-là. La fiche, elle, reste dans les listes.
-const pasSure = (e, today) => !!(limiteResa(e, today) || douteDit(e) || /^avant de te deplacer/.test(e.resa || ""));
+const pasSure = (e, today) => !!(limiteResa(e, today) || douteDit(e) || jourExact(e) || /^avant de te deplacer/.test(e.resa || ""));
 const api = { preuve, etat, corriger, mention, joursInconnus, limiteResa, extraitResa, pasSure };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else window.WzMarches = api;
 })();

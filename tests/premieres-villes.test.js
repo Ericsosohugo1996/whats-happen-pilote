@@ -14,7 +14,8 @@ const a = (r, v, j, h) => { let c; r[v].j[j].forEach((x) => { if (x[0] <= h) c =
 
 test("même moment que l'accueil : le premier qui a 6 sorties", () => {
   assert.strictEqual(P.moment({ "wz-tonight": 6, today: 9, tomorrow: 9, "wz-weekend": 9 }), "wz-tonight"); assert.strictEqual(P.moment({ "wz-tonight": 5, today: 6, tomorrow: 9, "wz-weekend": 9 }), "today");
-  assert.strictEqual(P.moment({ "wz-tonight": 5, today: 5, tomorrow: 5, "wz-weekend": 7 }), "wz-weekend"); assert.strictEqual(P.moment({ "wz-tonight": 5, today: 5, tomorrow: 5, "wz-weekend": 5 }), "");
+  assert.strictEqual(P.moment({ "wz-tonight": 5, today: 5, tomorrow: 5, "wz-weekend": 7 }), "wz-weekend"); assert.strictEqual(P.moment({ "wz-tonight": 5, today: 5, tomorrow: 5, "wz-weekend": 5 }), "wz-tonight");
+  assert.strictEqual(P.moment({ "wz-tonight": 2, today: 5, tomorrow: 5, "wz-weekend": 5 }), "wz-weekend"); assert.strictEqual(P.moment({ "wz-tonight": 2, today: 5, tomorrow: 5, "wz-weekend": 2 }), "");
   const s = lire("nouveau/nouveau.js"), f = s.slice(s.indexOf("function openOnTonight"), s.indexOf('document.addEventListener("pointerdown"', s.indexOf("function openOnTonight")));
   assert(/chipN\("wz-tonight"\) >= 6/.test(f) && /\["today", "tomorrow", "wz-weekend"\]\.filter\(function \(x\) \{ return chipN\(x\) >= 6; \}\)/.test(f), "règle changée dans nouveau.js : changer aussi moment()");
 });
@@ -33,7 +34,16 @@ test("deux villes de même taille : chacune garde ses doublons à elle", () => {
   const w = P.horloge(dos, J + "T15:00:00"), L = (v) => P.duJour(w, JSON.parse(fs.readFileSync(path.join(dos, "data/events", v + ".json"), "utf8"))).map((x) => x.id);
   assert.strictEqual(L("lyon").filter((i) => /^b/.test(i)).length, 1); assert.strictEqual(L("nantes").filter((i) => /^b/.test(i)).length, 2);
 });
-test("petite ville : rien de préparé, le téléphone ajoute les villes voisines et choisit seul", () => { poser("gap", Array.from({ length: 12 }, (_, i) => e(i, { city: "gap" }))); assert.deepStrictEqual(P.fabriquer(dos, ["gap"], [J]).gap.e, []); });
+test("petite ville : ses propres cartes, jamais celles des voisines", () => {
+  poser("gap", Array.from({ length: 12 }, (_, i) => e(i, { city: "gap" }))); const r = P.fabriquer(dos, ["gap"], [J]), x = a(r, "gap", J, "15:00"); assert.strictEqual(x.p, "wz-tonight"); assert(x.ids.length >= 4 && r.gap.e.every((c) => c.city === "gap"));
+});
+test("une seule sortie à montrer : les plus belles à venir, et seulement celles du premier fichier reçu", () => {
+  const sans = (i) => e(i, { city: "digne", photo: "" }), plus = [40, 41, 42].map((i) => e(i, { city: "digne", date: "2027-02-18" })), l = [e(0, { city: "digne" })].concat([1, 2, 3, 4, 5, 6].map(sans), plus);
+  poser("digne", l); let r = P.fabriquer(dos, ["digne"], [J]).digne, c = r.j[J].filter((x) => x[0] <= "15:00").pop(); assert.strictEqual(c[3], 1); assert.strictEqual(r.e[c[1][0]].id, "a0", "celle du jour d'abord"); assert.strictEqual(c[1].length, 4);
+  poser("digne.soon", l.slice(0, 9)); r = P.fabriquer(dos, ["digne"], [J]).digne; assert(!r.e.some((x) => x.id === "a42")); fs.unlinkSync(path.join(dos, "data", "events", "digne.soon.json"));
+  assert(/b: ici\[3\]/.test(lire("data-loader.js")) && /e\.date > jour \|\|/.test(lire("data-loader.js")), "une sortie d'un autre jour n'est pas « déjà commencée »");
+  assert(/__wzTete\.b && " bientôt"/.test(lire("nouveau/nouveau.js")) && /ici\[3\]\?" bientôt"/.test(lire("nouveau/premier-ecran.js")));
+});
 test("branché : robot, téléphone, même moment partout", () => {
   const d = lire("data-loader.js"), s = lire("nouveau/nouveau.js");
   assert(/premieres-villes\.js/.test(lire("split-data.js")) && /- premieres-villes\.js/.test(lire(".github/workflows/split-data.yml")));
