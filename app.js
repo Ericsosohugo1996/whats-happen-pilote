@@ -13669,10 +13669,6 @@ const LANDMARK_INFO = {
     scene: "village",
     caption: "Surnommée « l'Œuf » par les Montpelliérains, cette place du XVIIIᵉ siècle est le cœur battant de la ville, bordée de cafés.",
   },
-  "Arc de Triomphe": {
-    scene: "village",
-    caption: "Édifié à la gloire de Louis XIV à la fin du XVIIᵉ siècle, il marque l'entrée de la promenade du Peyrou.",
-  },
   "Promenade du Peyrou": {
     scene: "village",
     caption: "Vaste esplanade du XVIIIᵉ siècle offrant une vue dégagée sur les Cévennes, avec son château d'eau et son aqueduc.",
@@ -13791,10 +13787,6 @@ const LANDMARK_INFO = {
   "Plage du Débarquement": {
     scene: "plage-debarquement",
     caption: "Une plage de La Croix-Valmer où ont débarqué les troupes alliées le 15 août 1944.",
-  },
-  "Cathédrale Saint-Étienne": {
-    scene: "cathedrale-saint-etienne",
-    caption: "Commencée en 1135, elle est considérée comme la première cathédrale gothique de France, avec ses deux tours inégales.",
   },
   "Palais Synodal": {
     scene: "palais-synodal",
@@ -13936,7 +13928,7 @@ const LANDMARK_INFO = {
   },
 };
 function openLandmark(tag){
-  const info = LANDMARK_INFO[tag] || { scene: "village", caption: "" };
+  const ville = CITY_INFO[state.city], info = (ville && ville.notices && ville.notices[tag]) || LANDMARK_INFO[tag] || { scene: "village", caption: "" };
   const imgWrap = document.getElementById("landmark-modal-img");
   const photoUrl = info.photo || ("photo-" + info.scene + ".jpg");
   imgWrap.innerHTML = `<img src="${photoUrl}" alt="${tag}">`;
@@ -14073,7 +14065,7 @@ const CITY_INFO = {
   aix: {
     population: "147 933 habitants (2022)",
     desc: "Fondée en 122 av. J.-C. par le consul romain Sextius sous le nom d'Aquae Sextiae, autour de ses sources thermales. Surnommée « la ville aux cent fontaines », c'est aujourd'hui la ville natale du peintre Paul Cézanne et une grande ville universitaire de Provence.",
-    tags: ["Cours Mirabeau", "Quartier Mazarin", "Ville de Cézanne", "Ville universitaire"],
+    tags: ["Cours Mirabeau", "Quartier Mazarin", "Ville de Cézanne", "Ville universitaire"], tagsPos: [[43.52682,5.44917],null,null,null],
     facts: [
       { ico: "🎓", text: "Ville universitaire depuis 1409 — près d'un habitant sur quatre est étudiant." },
       { ico: "🎭", text: "Festival international d'art lyrique chaque été depuis 1948." },
@@ -14083,7 +14075,7 @@ const CITY_INFO = {
   st: {
     population: "3 582 habitants (2023)",
     desc: "Ancien village de pêcheurs devenu station internationale à partir de la fin des années 1950, popularisé notamment par le cinéma. Un tout petit village qui accueille pourtant des millions de visiteurs chaque année, entre son port et ses plages.",
-    tags: ["Le Port", "La Citadelle", "Plage de Pampelonne", "Village de pêcheurs"],
+    tags: ["Le Port", "La Citadelle", "Plage de Pampelonne", "Village de pêcheurs"], tagsPos: [[43.2727,6.63788],[43.27242,6.64424],[43.22915,6.66248],null],
     facts: [
       { ico: "⛵", text: "Le port historique compte environ 800 places de mouillage." },
       { ico: "🏖️", text: "La plage de Pampelonne s'étend sur près de 5 km au sud du village." },
@@ -14093,7 +14085,7 @@ const CITY_INFO = {
   ram: {
     population: "1 889 habitants (2022)",
     desc: "Village perché à quelques kilomètres de Saint-Tropez, sur la presqu'île éponyme. Son terroir viticole (AOC Côtes-de-Provence) et la plage de Pampelonne, qui s'étend sur son littoral, en font une destination à la fois nature et festive, réputée aussi pour son festival de théâtre en plein air.",
-    tags: ["Plage de Pampelonne", "Cap Camarat", "Théâtre de verdure", "Vignobles AOC"],
+    tags: ["Plage de Pampelonne", "Cap Camarat", "Théâtre de verdure", "Vignobles AOC"], tagsPos: [[43.22915,6.66248],[43.20095,6.6745],null,null],
     facts: [
       { ico: "🏖️", text: "La majeure partie de la plage de Pampelonne se trouve sur la commune de Ramatuelle." },
       { ico: "🎭", text: "Le Festival de Ramatuelle, créé en 1985 par Jean-Claude Brialy, anime le théâtre de verdure chaque été." },
@@ -14103,7 +14095,7 @@ const CITY_INFO = {
   ste: {
     population: "14 118 habitants (2023)",
     desc: "Fondée vers l'an 1000 par les moines de Lérins, la station fait face au golfe de Saint-Tropez au pied du massif des Maures. Longtemps village de pêcheurs avant de se tourner vers le tourisme, elle a conservé son vieux village et sa tour du XVIe siècle tout en développant un long front de mer animé.",
-    tags: ["Tour Carrée", "Vieux village", "Plage de la Nartelle", "Théâtre de la Mer"],
+    tags: ["Tour Carrée", "Vieux village", "Plage de la Nartelle", "Théâtre de la Mer"], tagsPos: [null,null,[43.32263,6.66489],null],
     facts: [
       { ico: "🗼", text: "La Tour Carrée, construite au XVIe siècle pour se défendre des attaques, abrite aujourd'hui un musée." },
       { ico: "🏖️", text: "Près de 10 km de littoral accessible, dont plusieurs plages labellisées Pavillon bleu." },
@@ -14113,7 +14105,7 @@ const CITY_INFO = {
   lcv: {
     population: "3 855 habitants (2023)",
     desc: "Commune créée en 1934 entre Saint-Tropez et Cavalaire, à l'histoire liée à une légende : c'est ici que l'empereur Constantin aurait eu sa vision avant la bataille du pont Milvius. Ses plages, dont celle de Gigaro, ont aussi servi de site de débarquement allié en août 1944.",
-    tags: ["Plage de Gigaro", "Cap Lardier", "Croix de Constantin", "Plage du Débarquement"],
+    tags: ["Plage de Gigaro", "Cap Lardier", "Croix de Constantin", "Plage du Débarquement"], tagsPos: [[43.18473,6.59647],[43.15815,6.62108],null,[43.18877,6.559]],
     facts: [
       { ico: "✝️", text: "Une croix de pierre érigée en 1893 marque le lieu légendaire de la vision de l'empereur Constantin." },
       { ico: "🪖", text: "Ses plages ont servi de point de débarquement allié le 15 août 1944, lors du débarquement de Provence." },
@@ -14123,7 +14115,7 @@ const CITY_INFO = {
   sens: {
     population: "27 275 habitants (2022)",
     desc: "Née de l'ancienne cité gallo-romaine d'Agedincum, capitale du peuple gaulois des Sénons, Sens fut ensuite le siège d'un puissant archevêché ayant eu la primatie sur une grande partie de la France jusqu'au XVIIe siècle. Sa cathédrale, commencée en 1135, est considérée comme la première cathédrale gothique de France.",
-    tags: ["Cathédrale Saint-Étienne", "Palais Synodal", "Basilique Saint-Savinien", "Vestiges gallo-romains"],
+    tags: ["Cathédrale Saint-Étienne", "Palais Synodal", "Basilique Saint-Savinien", "Vestiges gallo-romains"], tagsPos: [[48.19802,3.284],null,[48.19657,3.30046],null], notices: { "Cathédrale Saint-Étienne": { scene: "cathedrale-saint-etienne", caption: "Commencée en 1135, elle est considérée comme la première cathédrale gothique de France, avec ses deux tours inégales." } },
     facts: [
       { ico: "⛪", text: "La cathédrale Saint-Étienne, commencée en 1135, est considérée comme la première cathédrale gothique de France." },
       { ico: "🏛️", text: "Sens fut la capitale du peuple gaulois des Sénons, à l'origine de la cité gallo-romaine d'Agedincum." },
@@ -14133,7 +14125,7 @@ const CITY_INFO = {
   drag: {
     population: "40 826 habitants (2023)",
     desc: "Sous-préfecture du Var et cœur de la Dracénie, la ville doit une partie de sa notoriété à son passé militaire ainsi qu'à son riche patrimoine culturel, entre musées, chapelle historique et hôtel départemental des expositions.",
-    tags: ["Tour de l'Horloge", "Musée des Beaux-Arts", "Musée des Arts et Traditions Populaires", "Dolmen de la Pierre de la Fée"],
+    tags: ["Tour de l'Horloge", "Musée des Beaux-Arts", "Musée des Arts et Traditions Populaires", "Dolmen de la Pierre de la Fée"], tagsPos: [[43.53995,6.46636],[43.53791,6.46491],[43.53785,6.46653],[43.54479,6.45312]],
     facts: [
       { ico: "🖼️", text: "Le Musée des Beaux-Arts et le Musée des Arts et Traditions populaires font vivre le patrimoine culturel dracénois." },
       { ico: "🏛️", text: "L'Hôtel départemental des expositions du Var accueille de grandes expositions temporaires." },
@@ -14143,7 +14135,7 @@ const CITY_INFO = {
    moug: {
     population: "19 782 habitants (2023)",
     desc: "Village médiéval perché des Alpes-Maritimes, entre Cannes et Grasse. Réputé pour sa gastronomie étoilée et son marché d'art, Mougins fut aussi le dernier lieu de résidence de Pablo Picasso, qui y vécut ses douze dernières années.",
-    tags: ["Vieux Village", "Chapelle Notre-Dame-de-Vie", "Musée FAMM", "Porte Sarrazine"],
+    tags: ["Vieux Village", "Chapelle Notre-Dame-de-Vie", "Musée FAMM", "Porte Sarrazine"], tagsPos: [null,[43.59513,7.00561],null,null],
     facts: [
       { ico: "🎨", text: "Pablo Picasso a vécu ses douze dernières années à Mougins, jusqu'à sa mort en 1973." },
       { ico: "🍽️", text: "Un village réputé pour sa gastronomie, avec plusieurs tables étoilées au guide Michelin." },
@@ -14153,7 +14145,7 @@ const CITY_INFO = {
   mart: {
     population: "49 455 habitants (2023)",
     desc: "Quatrième ville des Bouches-du-Rhône, construite au bord de l'eau entre mer et étang de Berre, ce qui lui vaut le surnom de « Venise Provençale ». Ses canaux, son port et son quartier de l'Île en font une destination prisée sur la Côte Bleue.",
-    tags: ["Miroir aux Oiseaux", "Église Sainte-Marie-Madeleine", "Chapelle de l'Annonciade", "Fort de Bouc"],
+    tags: ["Miroir aux Oiseaux", "Église Sainte-Marie-Madeleine", "Chapelle de l'Annonciade", "Fort de Bouc"], tagsPos: [[43.40506,5.05538],[43.40537,5.05457],[43.40358,5.05437],[43.39366,4.98586]],
     facts: [
       { ico: "🚤", text: "Surnommée la « Venise Provençale » pour ses canaux traversant le quartier de l'Île." },
       { ico: "🏰", text: "Le Fort de Bouc, aussi appelé Fort Vauban, garde l'entrée du port depuis des siècles." },
@@ -14163,7 +14155,7 @@ const CITY_INFO = {
   paris: {
     population: "2 103 778 habitants (2023)",
     desc: "Capitale de la France et quatrième ville de l'Union européenne, Paris rassemble musées, théâtres, salles de concert et une vie associative foisonnante. Ses événements sont ici récupérés depuis « Que Faire à Paris », l'agenda participatif officiel de la Ville de Paris.",
-    tags: ["Tour Eiffel", "Arc de Triomphe", "Notre-Dame de Paris", "Musée du Louvre"],
+    tags: ["Tour Eiffel", "Arc de Triomphe", "Notre-Dame de Paris", "Musée du Louvre"], tagsPos: [[48.85826,2.29424],[48.87379,2.29506],[48.85321,2.3487],[48.86085,2.33626]],
     facts: [
       { ico: "🗼", text: "La ville la plus visitée au monde, avec des dizaines de millions de touristes chaque année." },
       { ico: "🎭", text: "Des milliers de lieux culturels : théâtres, salles de concert, musées, bibliothèques..." },
@@ -14223,7 +14215,7 @@ const CITY_INFO = {
   marseille: {
     population: "873 076 habitants (2023)",
     desc: "Fondée par des marins grecs vers 600 av. J.-C. sous le nom de Massalia, Marseille est la plus ancienne ville de France et la deuxième plus peuplée. Ville portuaire méditerranéenne au caractère affirmé, elle domine la baie depuis la basilique Notre-Dame-de-la-Garde.",
-    tags: ["Notre-Dame de la Garde", "Vieux-Port", "MuCEM", "Calanques"],
+    tags: ["Notre-Dame de la Garde", "Vieux-Port", "MuCEM", "Calanques"], tagsPos: [[43.28396,5.37119],[43.29587,5.37448],[43.29676,5.36103],null],
     facts: [
       { ico: "⛵", text: "Le Vieux-Port, cœur historique de la ville, existe depuis sa fondation il y a environ 2 600 ans." },
       { ico: "🏔️", text: "Les Calanques, entre falaises et eaux turquoise, s'étendent sur des kilomètres au sud de la ville." },
@@ -14263,7 +14255,7 @@ const CITY_INFO = {
     chambery: {
     population: "59 964 habitants (2023)",
     desc: "Ancienne capitale des ducs de Savoie du XIIIᵉ au XVIᵉ siècle, Chambéry est aujourd'hui préfecture de la Savoie, nichée entre les massifs des Bauges et de la Chartreuse. Son château, sa vieille ville et sa célèbre fontaine des Éléphants en font une étape incontournable entre lac et montagnes.",
-    tags: ["Château des Ducs de Savoie", "Vieille ville", "Fontaine des Éléphants", "Les Halles"],
+    tags: ["Château des Ducs de Savoie", "Vieille ville", "Fontaine des Éléphants", "Les Halles"], tagsPos: [[45.56454,5.91732],null,[45.56659,5.9229],[45.56656,5.91891]],
     facts: [
       { ico: "🏰", text: "Capitale des États de Savoie du XIIIᵉ au XVIᵉ siècle, avant que la cour ne s'installe à Turin." },
       { ico: "🐘", text: "La fontaine des Éléphants, symbole de la ville, rend hommage au général Benoît de Boigne." },
@@ -14273,7 +14265,7 @@ const CITY_INFO = {
    rouen: {
     population: "117 662 habitants (2023)",
     desc: "Capitale historique de la Normandie, Rouen déploie son riche patrimoine médiéval entre sa cathédrale gothique immortalisée par Monet et les maisons à colombages de sa vieille ville. Traversée par la Seine, la ville allie centre historique préservé et dynamisme universitaire et culturel.",
-    tags: ["Cathédrale Notre-Dame de Rouen", "Gros-Horloge", "Place du Vieux-Marché"],
+    tags: ["Cathédrale Notre-Dame de Rouen", "Gros-Horloge", "Place du Vieux-Marché"], tagsPos: [[49.44018,1.095],[49.44152,1.09127],[49.44308,1.08829]],
     facts: [
       { ico: "🎨", text: "Claude Monet a peint plus de 30 tableaux de la cathédrale de Rouen sous différentes lumières." },
       { ico: "⏰", text: "Le Gros-Horloge, horloge astronomique du XIVᵉ siècle, est l'un des plus vieux mécanismes de France." },
@@ -14283,7 +14275,7 @@ const CITY_INFO = {
   reims: {
     population: "177 674 habitants (2023)",
     desc: "Capitale historique du sacre des rois de France et cœur de la Champagne, Reims marie prestige patrimonial et art de vivre pétillant. Sa cathédrale gothique, classée à l'UNESCO, a vu le sacre de 29 rois, tandis que les grandes maisons de champagne veillent sur ses caves centenaires.",
-    tags: ["Cathédrale Notre-Dame de Reims", "Palais du Tau", "Basilique Saint-Remi"],
+    tags: ["Cathédrale Notre-Dame de Reims", "Palais du Tau", "Basilique Saint-Remi"], tagsPos: [[49.25389,4.03406],null,[49.24316,4.04216]],
     facts: [
       { ico: "👑", text: "29 rois de France ont été sacrés dans la cathédrale de Reims, dont Charles VII en 1429 aux côtés de Jeanne d'Arc." },
       { ico: "🍾", text: "Les caves des maisons de champagne, creusées dans la craie, s'étendent sur des kilomètres sous la ville." },
@@ -14293,7 +14285,7 @@ const CITY_INFO = {
   montpellier: {
     population: "302 454 habitants (2023)",
     desc: "Ville universitaire et étudiante depuis le Moyen Âge, Montpellier déploie son élégante place de la Comédie et ses hôtels particuliers du XVIIᵉ siècle. Portée par un dynamisme démographique parmi les plus forts de France, elle mêle patrimoine historique et effervescence contemporaine sous le soleil du Languedoc.",
-    tags: ["Place de la Comédie", "Arc de Triomphe", "Promenade du Peyrou"],
+    tags: ["Place de la Comédie", "Arc de Triomphe", "Promenade du Peyrou"], tagsPos: [[43.60837,3.87977],[43.61175,3.87233],[43.61143,3.87092]], notices: { "Arc de Triomphe": { scene: "village", caption: "Édifié à la gloire de Louis XIV à la fin du XVIIᵉ siècle, il marque l'entrée de la promenade du Peyrou." } },
     facts: [
       { ico: "🎓", text: "Sa faculté de médecine, fondée au XIIᵉ siècle, est la plus ancienne du monde encore en activité." },
       { ico: "🏛️", text: "La place de la Comédie, surnommée « l'Œuf » par les habitants, est l'une des plus grandes places piétonnes d'Europe." },
@@ -14303,7 +14295,7 @@ const CITY_INFO = {
    angers: {
     population: "159 022 habitants (2023)",
     desc: "Ancienne capitale de l'Anjou, Angers déploie son château médiéval aux dix-sept tours de schiste et de calcaire, qui abrite la légendaire tapisserie de l'Apocalypse. Ville fleurie et étudiante au bord de la Maine, elle allie patrimoine préservé et dynamisme culturel.",
-    tags: ["Château d'Angers", "Cathédrale Saint-Maurice", "Place du Ralliement"],
+    tags: ["Château d'Angers", "Cathédrale Saint-Maurice", "Place du Ralliement"], tagsPos: [[47.47004,-0.56009],[47.47059,-0.55483],[47.47115,-0.55172]],
     facts: [
       { ico: "🏰", text: "Le château abrite la tapisserie de l'Apocalypse, la plus grande tenture médiévale conservée au monde (103 mètres à l'origine)." },
       { ico: "🌷", text: "Surnommée « la ville la plus verte de France », Angers multiplie les parcs et jardins depuis le XIXᵉ siècle." },
@@ -14313,7 +14305,7 @@ const CITY_INFO = {
   avignon: {
     population: "92 188 habitants (2023)",
     desc: "Ancienne résidence des papes au XIVᵉ siècle, Avignon a conservé ses remparts intacts et son majestueux Palais des Papes, plus grand édifice gothique du monde. Classée au patrimoine mondial de l'UNESCO, la ville vit chaque été au rythme de son célèbre festival de théâtre.",
-    tags: ["Palais des Papes", "Pont Saint-Bénézet", "Rocher des Doms"],
+    tags: ["Palais des Papes", "Pont Saint-Bénézet", "Rocher des Doms"], tagsPos: [[43.95079,4.80746],[43.95357,4.80514],[43.95314,4.8077]],
     facts: [
       { ico: "👑", text: "Sept papes se sont succédé à Avignon entre 1309 et 1377, faisant de la ville la capitale de la chrétienté." },
       { ico: "🎭", text: "Le Festival d'Avignon, créé en 1947, est aujourd'hui l'un des plus grands rendez-vous mondiaux du théâtre." },
@@ -14323,7 +14315,7 @@ const CITY_INFO = {
   strasbourg: {
     population: "293 771 habitants (2023)",
     desc: "Capitale européenne et carrefour franco-allemand, Strasbourg marie son centre historique classé à l'UNESCO — la Grande Île et le quartier de la Petite France — à son rôle de siège du Parlement européen. Sa cathédrale gothique et ses maisons à colombages en font l'une des villes les plus photogéniques de France.",
-    tags: ["Cathédrale Notre-Dame de Strasbourg", "La Petite France", "Palais Rohan"],
+    tags: ["Cathédrale Notre-Dame de Strasbourg", "La Petite France", "Palais Rohan"], tagsPos: [[48.58189,7.75102],[48.5804,7.74119],[48.58084,7.75239]],
     facts: [
       { ico: "🏛️", text: "Strasbourg est le siège du Parlement européen, symbole de la réconciliation franco-allemande." },
       { ico: "⛪", text: "Sa cathédrale, achevée en 1439, fut le plus haut édifice du monde pendant plus de 200 ans." },
@@ -14333,7 +14325,7 @@ const CITY_INFO = {
     metz: {
     population: "122 572 habitants (2023)",
     desc: "Ville d'art et d'histoire au confluent de la Moselle et de la Seille, Metz marie sa cathédrale gothique aux vitraux de Chagall à l'architecture audacieuse du Centre Pompidou-Metz, antenne messine du grand musée parisien. Ancienne capitale impériale, elle cultive un patrimoine architectural allemand et français unique en France.",
-    tags: ["Centre Pompidou-Metz", "Cathédrale Saint-Étienne", "Place Saint-Louis"],
+    tags: ["Centre Pompidou-Metz", "Cathédrale Saint-Étienne", "Place Saint-Louis"], tagsPos: [[49.10822,6.18166],[49.12009,6.17552],[49.11643,6.17886]],
     facts: [
       { ico: "🏛️", text: "Le Centre Pompidou-Metz, ouvert en 2010, est le plus grand espace d'exposition temporaire de France en dehors de Paris." },
       { ico: "⛪", text: "La cathédrale Saint-Étienne possède la plus grande surface de vitraux de France, dont certains signés Marc Chagall." },
@@ -14343,7 +14335,7 @@ const CITY_INFO = {
   caen: {
     population: "109 400 habitants (2023)",
     desc: "Capitale historique de la Normandie ducale, Caen fut la ville de cœur de Guillaume le Conquérant, qui y fonda deux abbayes jumelles. Largement reconstruite après les bombardements de 1944, elle mêle aujourd'hui patrimoine médiéval préservé et urbanisme moderne, entre château et mémorial pour la paix.",
-    tags: ["Château de Caen", "Abbaye aux Hommes", "Mémorial de Caen"],
+    tags: ["Château de Caen", "Abbaye aux Hommes", "Mémorial de Caen"], tagsPos: [[49.1872,-0.3632],[49.18172,-0.37309],[49.1974,-0.38393]],
     facts: [
       { ico: "👑", text: "Guillaume le Conquérant fit de Caen sa ville favorite et y fut inhumé dans l'abbaye aux Hommes qu'il avait fondée." },
       { ico: "🏰", text: "Le château de Caen, fondé vers 1060, est l'une des plus vastes enceintes fortifiées d'Europe." },
@@ -15077,9 +15069,9 @@ function buildPlaceEvents(villes){   // sans liste : toutes ; min/app-villes.js 
     const cityCoords = CITIES[cityKey];
     if (!info.tags || !cityCoords) return;
     info.tags.forEach((tag, i) => {
-      const landmark = LANDMARK_INFO[tag];
+      const landmark = (info.notices && info.notices[tag]) || LANDMARK_INFO[tag];   // « notices » : même nom dans deux villes (Arc de Triomphe de Paris et de Montpellier)
       if (!landmark) return;
-      const angle = (i / info.tags.length) * Math.PI * 2;
+      const angle = (i / info.tags.length) * Math.PI * 2, p = info.tagsPos && info.tagsPos[i];   // vraie position (IGN) ; sinon autour du centre, et la fiche ne donne pas de distance (approx)
       results.push({
         id: "place-" + cityKey + "-" + i,
         isPlace: true,
@@ -15091,8 +15083,9 @@ function buildPlaceEvents(villes){   // sans liste : toutes ; min/app-villes.js 
         date: null,
         time: "",
         place: tag + ", " + cityCoords.name,
-        lat: cityCoords.lat + Math.cos(angle) * 0.006,
-        lng: cityCoords.lng + Math.sin(angle) * 0.006,
+        lat: p ? p[0] : cityCoords.lat + Math.cos(angle) * 0.006,
+        lng: p ? p[1] : cityCoords.lng + Math.sin(angle) * 0.006,
+        ...(p ? {} : { approx: true }),
         price: "Gratuit / accès libre",
         thumb: "",
         description: landmark.caption,
@@ -15106,112 +15099,112 @@ const PLACE_EVENTS = buildPlaceEvents();
 // ---- marchés hebdomadaires réels par ville ----
 const CITY_MARKETS = {
   aix: [
-    { title: "Marché provençal (Richelme, Hôtel de Ville, Cours Mirabeau)", place: "Place Richelme, Aix-en-Provence", recurring: "Tous les jours, 8h-13h (grand marché mar./jeu./sam.)", description: "Le grand marché provençal historique d'Aix-en-Provence, réparti sur plusieurs places du centre-ville." },
+    { title: "Marché provençal (Richelme, Hôtel de Ville, Cours Mirabeau)", place: "Place Richelme, Aix-en-Provence", pos: [43.52898,5.4482], recurring: "Tous les jours, 8h-13h (grand marché mar./jeu./sam.)", description: "Le grand marché provençal historique d'Aix-en-Provence, réparti sur plusieurs places du centre-ville." },
   ],
   marseille: [
     { title: "Marché du Prado", place: "Avenue du Prado (Rond-point Castellane à Périer), Marseille", recurring: "Du lundi au samedi dès 7h30 (fleurs et artisanat le vendredi)", description: "Marché alimentaire quotidien le long de l'avenue du Prado." },
   ],
    paris: [
-    { title: "Marché Saint-Honoré", place: "Place du Marché Saint-Honoré, 75001 Paris", recurring: "Mercredi 10h-20h, dimanche 7h-14h30", description: "Marché du 1er arrondissement, place du Marché Saint-Honoré." },
-    { title: "Marché des Halles (Saint-Eustache)", place: "Rue Montmartre, 75001 Paris", recurring: "Jeudi 10h-20h, dimanche 7h-14h30", description: "Marché près de l'église Saint-Eustache, dans le quartier des Halles." },
-    { title: "Marché Bourse", place: "Place de la Bourse, 75002 Paris", recurring: "Mardi et vendredi, 10h-20h", description: "Marché du 2e arrondissement, place de la Bourse." },
-    { title: "Marché couvert des Enfants Rouges", place: "39 rue de Bretagne, 75003 Paris", recurring: "Du mardi au dimanche, 8h30-20h30 (21h30 le jeudi)", description: "Le plus vieux marché couvert de Paris, réputé pour ses étals de street-food du monde entier." },
-    { title: "Marché Baudoyer", place: "Place Baudoyer, 75004 Paris", recurring: "Mercredi 10h-20h, samedi 7h-14h30", description: "Marché du 4e arrondissement, près de l'Hôtel de Ville." },
-    { title: "Marché aux fleurs Reine Elizabeth II", place: "Place Louis Lépine et Quai de la Corse, 75004 Paris", recurring: "Tous les jours, 8h-19h30", description: "Le plus ancien marché aux fleurs de Paris, sur l'île de la Cité." },
-    { title: "Marché Maubert", place: "Place Maubert, 75005 Paris", recurring: "Mardi, jeudi et dimanche, 7h-13h30", description: "Marché du Quartier Latin, près de Maubert-Mutualité." },
-    { title: "Marché de la rue Mouffetard", place: "Rue Mouffetard, 75005 Paris", recurring: "Du mardi au dimanche, 8h-13h30 (fermé le lundi)", description: "L'une des plus anciennes rues-marché de Paris, dans le quartier latin." },
-    { title: "Marché Port-Royal", place: "Boulevard de Port-Royal, 75005 Paris", recurring: "Mardi, jeudi et dimanche, 7h-13h30", description: "Marché du 5e arrondissement, boulevard de Port-Royal." },
-    { title: "Marché Monge", place: "Place Monge, 75005 Paris", recurring: "Mercredi, vendredi et dimanche, 7h-13h30", description: "Marché du 5e arrondissement, près du Jardin des Plantes." },
-    { title: "Marché Raspail", place: "Boulevard Raspail, 75006 Paris", recurring: "Vendredi (marché classique), dimanche (marché biologique), 7h-13h30", description: "Marché du 6e arrondissement, dont l'un des plus connus marchés bio de Paris le dimanche." },
-    { title: "Marché couvert Saint-Germain", place: "4-6 rue Lobineau, 75006 Paris", recurring: "Du mardi au dimanche, 8h-20h (13h30 le dimanche)", description: "Marché couvert historique du quartier Saint-Germain-des-Prés." },
-    { title: "Marché Saxe-Breteuil", place: "Avenue de Saxe, 75007 Paris", recurring: "Jeudi et samedi, 7h-13h30", description: "Marché chic avec vue sur la Tour Eiffel, dans le 7e arrondissement." },
-    { title: "Marché Madeleine", place: "Place de la Madeleine, 75008 Paris", recurring: "Mardi et jeudi, 7h30-13h30", description: "Petit marché élégant près de l'église de la Madeleine." },
-    { title: "Marché biologique des Batignolles", place: "Boulevard des Batignolles, 75008 Paris", recurring: "Samedi, 7h-14h30", description: "Marché 100% biologique entre le 8e et le 17e arrondissement." },
-    { title: "Marché aux timbres", place: "Avenue Marigny (angle avenue Gabriel), 75008 Paris", recurring: "Jeudi, samedi et dimanche, 9h-19h", description: "Le rendez-vous historique des philatélistes parisiens, près des Champs-Élysées." },
-    { title: "Marché Anvers", place: "Place d'Anvers, 75009 Paris", recurring: "Vendredi, 10h-20h", description: "Marché du 9e arrondissement, au pied de Montmartre." },
-    { title: "Marché Sainte-Cécile", place: "Rue Sainte-Cécile, 75009 Paris", recurring: "Samedi, 7h30-14h30", description: "Marché du 9e arrondissement, près du Conservatoire." },
-    { title: "Marché couvert Saint-Martin", place: "31-33 rue du Château d'Eau, 75010 Paris", recurring: "Du mercredi au dimanche, 9h-20h (14h le dimanche)", description: "Marché couvert du 10e arrondissement." },
-    { title: "Marché couvert Saint-Quentin", place: "85 bis boulevard Magenta, 75010 Paris", recurring: "Du mercredi au dimanche, 8h-20h", description: "L'un des plus grands marchés couverts de Paris, près de la gare de l'Est." },
-    { title: "Marché Alibert", place: "Rue Alibert, 75010 Paris", recurring: "Dimanche, 7h-14h30", description: "Marché du 10e arrondissement, près du Canal Saint-Martin." },
-    { title: "Marché Belleville", place: "Boulevard de Belleville, 75011 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché populaire et multiculturel à la frontière des 11e et 20e arrondissements." },
-    { title: "Marché Ménilmontant", place: "Boulevard de Ménilmontant, 75011 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché populaire du 11e arrondissement." },
-    { title: "Marché Popincourt", place: "Boulevard Richard-Lenoir, 75011 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 11e arrondissement, boulevard Richard-Lenoir." },
-    { title: "Marché biologique Père Chaillet", place: "Place du Père Chaillet, 75011 Paris", recurring: "Mercredi et vendredi 10h-20h, dimanche 7h-14h30", description: "Marché biologique du 11e arrondissement." },
-    { title: "Marché Charonne", place: "Boulevard de Charonne, 75011 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 11e arrondissement, boulevard de Charonne." },
-    { title: "Marché Bastille", place: "Boulevard Richard-Lenoir, 75011 Paris", recurring: "Jeudi 7h-13h30, dimanche 7h-14h30", description: "Grand marché alimentaire le long du boulevard Richard-Lenoir, entre Bastille et République." },
-    { title: "Marché d'Aligre", place: "Place d'Aligre, 75012 Paris", recurring: "Du mardi au dimanche, 7h30-13h30 (14h30 le samedi)", description: "L'un des marchés les plus populaires et animés de Paris, dans le 12e arrondissement." },
-    { title: "Marché couvert Beauvau", place: "Place d'Aligre, 75012 Paris", recurring: "Du mardi au dimanche, horaires variables (env. 8h-13h et 16h-19h30)", description: "Marché couvert historique attenant au marché d'Aligre." },
-    { title: "Marché Daumesnil", place: "Boulevard de Reuilly, 75012 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 12e arrondissement, près de la coulée verte." },
-    { title: "Marché Bercy", place: "Place Lachambeaudie / Rue Baron-le-Roy, 75012 Paris", recurring: "Mercredi 10h-20h, dimanche 7h-14h30", description: "Marché du 12e arrondissement, quartier de Bercy." },
-    { title: "Marché Cours de Vincennes", place: "Cours de Vincennes, 75012 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 12e arrondissement, cours de Vincennes." },
-    { title: "Marché Porte Dorée", place: "Avenue Daumesnil, 75012 Paris", recurring: "Mercredi et dimanche, 7h-13h30 (14h30 le dimanche)", description: "Marché du 12e arrondissement, près du bois de Vincennes." },
-    { title: "Marché Ledru-Rollin", place: "Avenue Ledru-Rollin, 75012 Paris", recurring: "Jeudi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 12e arrondissement, avenue Ledru-Rollin." },
-    { title: "Marché Saint-Eloi", place: "36-38 rue de Reuilly, 75012 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 12e arrondissement, rue de Reuilly." },
-    { title: "Marché Auguste-Blanqui", place: "Boulevard Auguste-Blanqui, 75013 Paris", recurring: "Mardi, vendredi et dimanche, 7h-13h30", description: "Marché du 13e arrondissement, sous la ligne 6 du métro aérien." },
-    { title: "Marché Bobillot", place: "Rue Bobillot, 75013 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 13e arrondissement, rue Bobillot." },
-    { title: "Marché Salpêtrière", place: "36 Boulevard de l'Hôpital, 75013 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 13e arrondissement, près de l'hôpital de la Salpêtrière." },
-    { title: "Marché Alésia (13e)", place: "Rue de la Glacière, 75013 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 13e arrondissement, rue de la Glacière." },
-    { title: "Marché Vincent-Auriol", place: "Boulevard Vincent-Auriol, 75013 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 13e arrondissement, sous le métro aérien." },
-    { title: "Marché Jeanne d'Arc", place: "Place Jeanne d'Arc, 75013 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 13e arrondissement, place Jeanne d'Arc." },
-    { title: "Marché Maison-Blanche", place: "Avenue d'Italie, 75013 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 13e arrondissement, avenue d'Italie." },
-    { title: "Marché Paris-Rive-Gauche", place: "Rue Jean-Anouilh, 75013 Paris", recurring: "Vendredi, 10h-20h", description: "Marché du 13e arrondissement, quartier Paris Rive Gauche." },
+    { title: "Marché Saint-Honoré", place: "Place du Marché Saint-Honoré, 75001 Paris", pos: [48.86693,2.33179], recurring: "Mercredi 10h-20h, dimanche 7h-14h30", description: "Marché du 1er arrondissement, place du Marché Saint-Honoré." },
+    { title: "Marché des Halles (Saint-Eustache)", place: "Rue Montmartre, 75001 Paris", pos: [48.86405,2.34556], recurring: "Jeudi 10h-20h, dimanche 7h-14h30", description: "Marché près de l'église Saint-Eustache, dans le quartier des Halles." },
+    { title: "Marché Bourse", place: "Place de la Bourse, 75002 Paris", pos: [48.86912,2.34124], recurring: "Mardi et vendredi, 10h-20h", description: "Marché du 2e arrondissement, place de la Bourse." },
+    { title: "Marché couvert des Enfants Rouges", place: "39 rue de Bretagne, 75003 Paris", pos: [48.86295,2.36216], recurring: "Du mardi au dimanche, 8h30-20h30 (21h30 le jeudi)", description: "Le plus vieux marché couvert de Paris, réputé pour ses étals de street-food du monde entier." },
+    { title: "Marché Baudoyer", place: "Place Baudoyer, 75004 Paris", pos: [48.85627,2.35548], recurring: "Mercredi 10h-20h, samedi 7h-14h30", description: "Marché du 4e arrondissement, près de l'Hôtel de Ville." },
+    { title: "Marché aux fleurs Reine Elizabeth II", place: "Place Louis Lépine et Quai de la Corse, 75004 Paris", pos: [48.85519,2.34714], recurring: "Tous les jours, 8h-19h30", description: "Le plus ancien marché aux fleurs de Paris, sur l'île de la Cité." },
+    { title: "Marché Maubert", place: "Place Maubert, 75005 Paris", pos: [48.8503,2.34889], recurring: "Mardi, jeudi et dimanche, 7h-13h30", description: "Marché du Quartier Latin, près de Maubert-Mutualité." },
+    { title: "Marché de la rue Mouffetard", place: "Rue Mouffetard, 75005 Paris", pos: [48.8422,2.34957], recurring: "Du mardi au dimanche, 8h-13h30 (fermé le lundi)", description: "L'une des plus anciennes rues-marché de Paris, dans le quartier latin." },
+    { title: "Marché Port-Royal", place: "Boulevard de Port-Royal, 75005 Paris", pos: [48.8381,2.34477], recurring: "Mardi, jeudi et dimanche, 7h-13h30", description: "Marché du 5e arrondissement, boulevard de Port-Royal." },
+    { title: "Marché Monge", place: "Place Monge, 75005 Paris", pos: [48.84302,2.35178], recurring: "Mercredi, vendredi et dimanche, 7h-13h30", description: "Marché du 5e arrondissement, près du Jardin des Plantes." },
+    { title: "Marché Raspail", place: "Boulevard Raspail, 75006 Paris", pos: [48.84674,2.32821], recurring: "Vendredi (marché classique), dimanche (marché biologique), 7h-13h30", description: "Marché du 6e arrondissement, dont l'un des plus connus marchés bio de Paris le dimanche." },
+    { title: "Marché couvert Saint-Germain", place: "4-6 rue Lobineau, 75006 Paris", pos: [48.85181,2.33631], recurring: "Du mardi au dimanche, 8h-20h (13h30 le dimanche)", description: "Marché couvert historique du quartier Saint-Germain-des-Prés." },
+    { title: "Marché Saxe-Breteuil", place: "Avenue de Saxe, 75007 Paris", pos: [48.84861,2.30968], recurring: "Jeudi et samedi, 7h-13h30", description: "Marché chic avec vue sur la Tour Eiffel, dans le 7e arrondissement." },
+    { title: "Marché Madeleine", place: "Place de la Madeleine, 75008 Paris", pos: [48.87028,2.32463], recurring: "Mardi et jeudi, 7h30-13h30", description: "Petit marché élégant près de l'église de la Madeleine." },
+    { title: "Marché biologique des Batignolles", place: "Boulevard des Batignolles, 75008 Paris", pos: [48.88224,2.32218], recurring: "Samedi, 7h-14h30", description: "Marché 100% biologique entre le 8e et le 17e arrondissement." },
+    { title: "Marché aux timbres", place: "Avenue Marigny (angle avenue Gabriel), 75008 Paris", pos: [48.87002,2.31546], recurring: "Jeudi, samedi et dimanche, 9h-19h", description: "Le rendez-vous historique des philatélistes parisiens, près des Champs-Élysées." },
+    { title: "Marché Anvers", place: "Place d'Anvers, 75009 Paris", pos: [48.88222,2.34467], recurring: "Vendredi, 10h-20h", description: "Marché du 9e arrondissement, au pied de Montmartre." },
+    { title: "Marché Sainte-Cécile", place: "Rue Sainte-Cécile, 75009 Paris", pos: [48.87308,2.34631], recurring: "Samedi, 7h30-14h30", description: "Marché du 9e arrondissement, près du Conservatoire." },
+    { title: "Marché couvert Saint-Martin", place: "31-33 rue du Château d'Eau, 75010 Paris", pos: [48.87099,2.35847], recurring: "Du mercredi au dimanche, 9h-20h (14h le dimanche)", description: "Marché couvert du 10e arrondissement." },
+    { title: "Marché couvert Saint-Quentin", place: "85 bis boulevard Magenta, 75010 Paris", pos: [48.87698,2.35519], recurring: "Du mercredi au dimanche, 8h-20h", description: "L'un des plus grands marchés couverts de Paris, près de la gare de l'Est." },
+    { title: "Marché Alibert", place: "Rue Alibert, 75010 Paris", pos: [48.87148,2.36725], recurring: "Dimanche, 7h-14h30", description: "Marché du 10e arrondissement, près du Canal Saint-Martin." },
+    { title: "Marché Belleville", place: "Boulevard de Belleville, 75011 Paris", pos: [48.8692,2.38], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché populaire et multiculturel à la frontière des 11e et 20e arrondissements." },
+    { title: "Marché Ménilmontant", place: "Boulevard de Ménilmontant, 75011 Paris", pos: [48.86291,2.38638], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché populaire du 11e arrondissement." },
+    { title: "Marché Popincourt", place: "Boulevard Richard-Lenoir, 75011 Paris", pos: [48.86029,2.3712], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 11e arrondissement, boulevard Richard-Lenoir." },
+    { title: "Marché biologique Père Chaillet", place: "Place du Père Chaillet, 75011 Paris", pos: [48.85689,2.37898], recurring: "Mercredi et vendredi 10h-20h, dimanche 7h-14h30", description: "Marché biologique du 11e arrondissement." },
+    { title: "Marché Charonne", place: "Boulevard de Charonne, 75011 Paris", pos: [48.85365,2.39579], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 11e arrondissement, boulevard de Charonne." },
+    { title: "Marché Bastille", place: "Boulevard Richard-Lenoir, 75011 Paris", pos: [48.86029,2.3712], recurring: "Jeudi 7h-13h30, dimanche 7h-14h30", description: "Grand marché alimentaire le long du boulevard Richard-Lenoir, entre Bastille et République." },
+    { title: "Marché d'Aligre", place: "Place d'Aligre, 75012 Paris", pos: [48.84894,2.37818], recurring: "Du mardi au dimanche, 7h30-13h30 (14h30 le samedi)", description: "L'un des marchés les plus populaires et animés de Paris, dans le 12e arrondissement." },
+    { title: "Marché couvert Beauvau", place: "Place d'Aligre, 75012 Paris", pos: [48.84894,2.37818], recurring: "Du mardi au dimanche, horaires variables (env. 8h-13h et 16h-19h30)", description: "Marché couvert historique attenant au marché d'Aligre." },
+    { title: "Marché Daumesnil", place: "Boulevard de Reuilly, 75012 Paris", pos: [48.83935,2.39449], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 12e arrondissement, près de la coulée verte." },
+    { title: "Marché Bercy", place: "Place Lachambeaudie / Rue Baron-le-Roy, 75012 Paris", pos: [48.83622,2.38701], recurring: "Mercredi 10h-20h, dimanche 7h-14h30", description: "Marché du 12e arrondissement, quartier de Bercy." },
+    { title: "Marché Cours de Vincennes", place: "Cours de Vincennes, 75012 Paris", pos: [48.8472,2.40496], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 12e arrondissement, cours de Vincennes." },
+    { title: "Marché Porte Dorée", place: "Avenue Daumesnil, 75012 Paris", pos: [48.84186,2.38932], recurring: "Mercredi et dimanche, 7h-13h30 (14h30 le dimanche)", description: "Marché du 12e arrondissement, près du bois de Vincennes." },
+    { title: "Marché Ledru-Rollin", place: "Avenue Ledru-Rollin, 75012 Paris", pos: [48.84815,2.37161], recurring: "Jeudi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 12e arrondissement, avenue Ledru-Rollin." },
+    { title: "Marché Saint-Eloi", place: "36-38 rue de Reuilly, 75012 Paris", pos: [48.84566,2.38839], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 12e arrondissement, rue de Reuilly." },
+    { title: "Marché Auguste-Blanqui", place: "Boulevard Auguste-Blanqui, 75013 Paris", pos: [48.83055,2.3476], recurring: "Mardi, vendredi et dimanche, 7h-13h30", description: "Marché du 13e arrondissement, sous la ligne 6 du métro aérien." },
+    { title: "Marché Bobillot", place: "Rue Bobillot, 75013 Paris", pos: [48.82639,2.35092], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 13e arrondissement, rue Bobillot." },
+    { title: "Marché Salpêtrière", place: "36 Boulevard de l'Hôpital, 75013 Paris", pos: [48.83738,2.36021], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 13e arrondissement, près de l'hôpital de la Salpêtrière." },
+    { title: "Marché Alésia (13e)", place: "Rue de la Glacière, 75013 Paris", pos: [48.83168,2.344], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 13e arrondissement, rue de la Glacière." },
+    { title: "Marché Vincent-Auriol", place: "Boulevard Vincent-Auriol, 75013 Paris", pos: [48.83397,2.36527], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 13e arrondissement, sous le métro aérien." },
+    { title: "Marché Jeanne d'Arc", place: "Place Jeanne d'Arc, 75013 Paris", pos: [48.82982,2.36829], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 13e arrondissement, place Jeanne d'Arc." },
+    { title: "Marché Maison-Blanche", place: "Avenue d'Italie, 75013 Paris", pos: [48.82477,2.35768], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 13e arrondissement, avenue d'Italie." },
+    { title: "Marché Paris-Rive-Gauche", place: "Rue Jean-Anouilh, 75013 Paris", pos: [48.83183,2.37776], recurring: "Vendredi, 10h-20h", description: "Marché du 13e arrondissement, quartier Paris Rive Gauche." },
     { title: "Marché Mouton-Duvernet", place: "Place Jacques-Demy, 75014 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 14e arrondissement, place Jacques-Demy." },
-    { title: "Marché Edgar Quinet", place: "Boulevard Edgar Quinet, 75014 Paris", recurring: "Mercredi 7h-13h30, samedi 7h-14h30", description: "Marché du quartier Montparnasse, dans le 14e arrondissement." },
-    { title: "Marché de la création Edgar Quinet", place: "Boulevard Edgar Quinet, 75014 Paris", recurring: "Dimanche, 10h-19h", description: "Galerie d'art à ciel ouvert, tenue chaque dimanche boulevard Edgar Quinet." },
-    { title: "Marché Jourdan", place: "Boulevard Jourdan, 75014 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 14e arrondissement, boulevard Jourdan." },
-    { title: "Marché Villemain", place: "Avenue Villemain, 75014 Paris", recurring: "Mercredi et dimanche, 7h-13h30", description: "Marché du 14e arrondissement, avenue Villemain." },
-    { title: "Marché Brune", place: "Boulevard Brune, 75014 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 14e arrondissement, boulevard Brune." },
-    { title: "Marché biologique Brancusi", place: "Place Constantin-Brancusi, 75014 Paris", recurring: "Samedi, 7h-14h30", description: "Marché biologique du 14e arrondissement." },
-    { title: "Marché aux puces de la Porte de Vanves", place: "Avenue Georges-Lafenestre et Marc-Sangnier, 75014 Paris", recurring: "Samedi 7h-14h, dimanche 7h30-19h30", description: "L'un des marchés aux puces historiques de Paris, réputé pour les antiquités et objets de collection." },
-    { title: "Marché Convention", place: "Rue de la Convention, 75015 Paris", recurring: "Mardi, jeudi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 15e arrondissement, rue de la Convention." },
-    { title: "Marché Saint-Charles", place: "Rue Saint-Charles, 75015 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 15e arrondissement, rue Saint-Charles." },
-    { title: "Marché Cervantès", place: "Rue Falguière, 75015 Paris", recurring: "Mercredi et samedi, 7h-13h30", description: "Marché du 15e arrondissement, rue Falguière." },
-    { title: "Marché Grenelle", place: "Boulevard de Grenelle, 75015 Paris", recurring: "Mercredi 7h-13h30, dimanche 7h-14h30", description: "Marché sous le viaduc du métro aérien, dans le 15e arrondissement." },
-    { title: "Marché Lecourbe", place: "Rue Lecourbe, 75015 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 15e arrondissement, rue Lecourbe." },
-    { title: "Marché Lefebvre", place: "Boulevard Lefebvre, 75015 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 15e arrondissement, boulevard Lefebvre." },
+    { title: "Marché Edgar Quinet", place: "Boulevard Edgar Quinet, 75014 Paris", pos: [48.84081,2.32603], recurring: "Mercredi 7h-13h30, samedi 7h-14h30", description: "Marché du quartier Montparnasse, dans le 14e arrondissement." },
+    { title: "Marché de la création Edgar Quinet", place: "Boulevard Edgar Quinet, 75014 Paris", pos: [48.84081,2.32603], recurring: "Dimanche, 10h-19h", description: "Galerie d'art à ciel ouvert, tenue chaque dimanche boulevard Edgar Quinet." },
+    { title: "Marché Jourdan", place: "Boulevard Jourdan, 75014 Paris", pos: [48.82138,2.33358], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 14e arrondissement, boulevard Jourdan." },
+    { title: "Marché Villemain", place: "Avenue Villemain, 75014 Paris", pos: [48.83194,2.31663], recurring: "Mercredi et dimanche, 7h-13h30", description: "Marché du 14e arrondissement, avenue Villemain." },
+    { title: "Marché Brune", place: "Boulevard Brune, 75014 Paris", pos: [48.82556,2.31533], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 14e arrondissement, boulevard Brune." },
+    { title: "Marché biologique Brancusi", place: "Place Constantin-Brancusi, 75014 Paris", pos: [48.83719,2.32108], recurring: "Samedi, 7h-14h30", description: "Marché biologique du 14e arrondissement." },
+    { title: "Marché aux puces de la Porte de Vanves", place: "Avenue Georges-Lafenestre et Marc-Sangnier, 75014 Paris", pos: [48.82474,2.31043], recurring: "Samedi 7h-14h, dimanche 7h30-19h30", description: "L'un des marchés aux puces historiques de Paris, réputé pour les antiquités et objets de collection." },
+    { title: "Marché Convention", place: "Rue de la Convention, 75015 Paris", pos: [48.84053,2.28939], recurring: "Mardi, jeudi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 15e arrondissement, rue de la Convention." },
+    { title: "Marché Saint-Charles", place: "Rue Saint-Charles, 75015 Paris", pos: [48.84442,2.28361], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 15e arrondissement, rue Saint-Charles." },
+    { title: "Marché Cervantès", place: "Rue Falguière, 75015 Paris", pos: [48.84021,2.31336], recurring: "Mercredi et samedi, 7h-13h30", description: "Marché du 15e arrondissement, rue Falguière." },
+    { title: "Marché Grenelle", place: "Boulevard de Grenelle, 75015 Paris", pos: [48.8506,2.29457], recurring: "Mercredi 7h-13h30, dimanche 7h-14h30", description: "Marché sous le viaduc du métro aérien, dans le 15e arrondissement." },
+    { title: "Marché Lecourbe", place: "Rue Lecourbe, 75015 Paris", pos: [48.84082,2.29682], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 15e arrondissement, rue Lecourbe." },
+    { title: "Marché Lefebvre", place: "Boulevard Lefebvre, 75015 Paris", pos: [48.83015,2.29575], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 15e arrondissement, boulevard Lefebvre." },
     { title: "Marché du livre ancien et d'occasion Georges-Brassens", place: "Parc Georges-Brassens, 75015 Paris", recurring: "Samedi et dimanche, 9h-18h", description: "Marché de livres anciens et d'occasion dans le parc Georges-Brassens." },
-    { title: "Marché Gros-La-Fontaine", place: "Rue Gros, 75016 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 16e arrondissement, rue Gros." },
-    { title: "Marché couvert de Passy", place: "Place de Passy, 75016 Paris", recurring: "Du mardi au dimanche, horaires variables (env. 8h-13h et 16h-19h)", description: "Marché couvert historique du quartier de Passy." },
-    { title: "Marché Point-du-Jour", place: "Avenue de Versailles, 75016 Paris", recurring: "Mardi, jeudi et dimanche, 7h-13h30", description: "Marché du 16e arrondissement, avenue de Versailles." },
-    { title: "Marché Porte-Molitor", place: "Place de la Porte Molitor, 75016 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 16e arrondissement, place de la Porte Molitor." },
-    { title: "Marché Président-Wilson", place: "Avenue du Président-Wilson, 75016 Paris", recurring: "Mardi et samedi, 7h-13h30", description: "Marché du 16e arrondissement, près du Palais de Tokyo." },
+    { title: "Marché Gros-La-Fontaine", place: "Rue Gros, 75016 Paris", pos: [48.85136,2.27603], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 16e arrondissement, rue Gros." },
+    { title: "Marché couvert de Passy", place: "Place de Passy, 75016 Paris", pos: [48.85775,2.27774], recurring: "Du mardi au dimanche, horaires variables (env. 8h-13h et 16h-19h)", description: "Marché couvert historique du quartier de Passy." },
+    { title: "Marché Point-du-Jour", place: "Avenue de Versailles, 75016 Paris", pos: [48.84379,2.26866], recurring: "Mardi, jeudi et dimanche, 7h-13h30", description: "Marché du 16e arrondissement, avenue de Versailles." },
+    { title: "Marché Porte-Molitor", place: "Place de la Porte Molitor, 75016 Paris", pos: [48.84544,2.25672], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 16e arrondissement, place de la Porte Molitor." },
+    { title: "Marché Président-Wilson", place: "Avenue du Président-Wilson, 75016 Paris", pos: [48.86438,2.29353], recurring: "Mardi et samedi, 7h-13h30", description: "Marché du 16e arrondissement, près du Palais de Tokyo." },
     { title: "Marché Saint-Didier (16e)", place: "23 rue Mesnil, 75016 Paris", recurring: "Mardi, jeudi et samedi, 7h-13h30", description: "Marché du 16e arrondissement, rue Mesnil." },
     { title: "Marché Auteuil", place: "Place Jean-Lorrain, 75016 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du quartier d'Auteuil, dans le 16e arrondissement." },
-    { title: "Marché Maillot-Malakoff", place: "Avenue Malakoff, 75016 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 16e arrondissement, avenue Malakoff." },
-    { title: "Marché couvert des Batignolles", place: "96 bis rue Lemercier, 75017 Paris", recurring: "Du mercredi au dimanche, horaires variables (env. 9h-20h30)", description: "Marché couvert du quartier des Batignolles." },
-    { title: "Marché couvert des Ternes", place: "8 bis rue Lebon, 75017 Paris", recurring: "Du mercredi au samedi, env. 8h-19h30 (variable), dimanche 8h-13h", description: "Marché couvert du quartier des Ternes." },
-    { title: "Marché aux fleurs Ternes", place: "Place des Ternes, 75017 Paris", recurring: "Tous les jours, 9h-20h", description: "Marché aux fleurs du 17e arrondissement, place des Ternes." },
-    { title: "Marché Berthier", place: "Boulevard de Reims, 75017 Paris", recurring: "Mercredi et samedi, 7h-13h30", description: "Marché du 17e arrondissement, boulevard de Reims." },
-    { title: "Marché Navier", place: "Rue Navier, 75017 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 17e arrondissement, rue Navier." },
-    { title: "Marché Ney", place: "Avenue de la Porte de Montmartre, 75017 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 17e arrondissement, avenue de la Porte de Montmartre." },
-    { title: "Marché couvert de La Chapelle", place: "10 rue de l'Olive, 75018 Paris", recurring: "Du mercredi au dimanche, 9h-19h30", description: "Marché couvert du quartier de La Chapelle." },
-    { title: "Marché Ornano", place: "Boulevard Ornano, 75018 Paris", recurring: "Mardi, vendredi et dimanche, 7h-13h30", description: "Marché du 18e arrondissement, boulevard Ornano." },
-    { title: "Marché Barbès", place: "Boulevard de la Chapelle, 75018 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 18e arrondissement, sous le métro aérien Barbès." },
-    { title: "Marché Ordener", place: "Rue Ordener, 75018 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 18e arrondissement, rue Ordener." },
-    { title: "Marché aux puces de Clignancourt (Saint-Ouen)", place: "Avenue de la Porte de Clignancourt, 75018 Paris", recurring: "Vendredi 10h-13h, samedi et dimanche 10h-18h, lundi 11h-17h", description: "Le plus grand marché aux puces du monde, aux portes de Paris." },
-    { title: "Marché Crimée-Curial", place: "Rue de Crimée, 75019 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 19e arrondissement, rue de Crimée." },
-    { title: "Marché Place des Fêtes", place: "Place des Fêtes, 75019 Paris", recurring: "Mardi, vendredi et dimanche, 7h-13h30", description: "Marché du 19e arrondissement, place des Fêtes." },
-    { title: "Marché Porte-Brunet", place: "Avenue de la Porte-Brunet, 75019 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 19e arrondissement, avenue de la Porte-Brunet." },
-    { title: "Marché Rosa-Parks", place: "Rue Lounès-Matoub, 75019 Paris", recurring: "Mercredi 10h-20h, samedi 7h-14h30", description: "Marché du 19e arrondissement, près de la gare Rosa Parks." },
-    { title: "Marché Villette", place: "Boulevard de la Villette, 75019 Paris", recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 19e arrondissement, boulevard de la Villette." },
-    { title: "Marché Jean-Jaurès", place: "Avenue Jean-Jaurès, 75019 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 19e arrondissement, avenue Jean-Jaurès." },
-    { title: "Marché Joinville", place: "Place de Joinville, 75019 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 19e arrondissement, place de Joinville." },
-    { title: "Marché Davout", place: "Boulevard Davout, 75020 Paris", recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 20e arrondissement, boulevard Davout." },
-    { title: "Marché Belgrand", place: "Rue Belgrand, 75020 Paris", recurring: "Mercredi et samedi, 7h-13h30", description: "Marché du 20e arrondissement, rue Belgrand." },
-    { title: "Marché Télégraphe", place: "Rue du Télégraphe, 75020 Paris", recurring: "Mercredi et dimanche, 7h-13h30", description: "Marché du 20e arrondissement, rue du Télégraphe." },
-    { title: "Marché Mortier", place: "Boulevard Mortier, 75020 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 20e arrondissement, boulevard Mortier." },
-    { title: "Marché des Pyrénées", place: "Rue des Pyrénées, 75020 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 20e arrondissement, rue des Pyrénées." },
-    { title: "Marché Réunion", place: "Place de la Réunion, 75020 Paris", recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 20e arrondissement, place de la Réunion." },
-    { title: "Marché aux puces de la Porte de Montreuil", place: "Avenue du Professeur-André-Lemierre, 75020 Paris", recurring: "Lundi, samedi et dimanche, 7h-19h30", description: "Marché aux puces populaire du 20e arrondissement, réputé pour la brocante et le vintage." },
+    { title: "Marché Maillot-Malakoff", place: "Avenue Malakoff, 75016 Paris", pos: [48.87512,2.28393], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 16e arrondissement, avenue Malakoff." },
+    { title: "Marché couvert des Batignolles", place: "96 bis rue Lemercier, 75017 Paris", pos: [48.88937,2.31913], recurring: "Du mercredi au dimanche, horaires variables (env. 9h-20h30)", description: "Marché couvert du quartier des Batignolles." },
+    { title: "Marché couvert des Ternes", place: "8 bis rue Lebon, 75017 Paris", pos: [48.88113,2.292], recurring: "Du mercredi au samedi, env. 8h-19h30 (variable), dimanche 8h-13h", description: "Marché couvert du quartier des Ternes." },
+    { title: "Marché aux fleurs Ternes", place: "Place des Ternes, 75017 Paris", pos: [48.87839,2.2979], recurring: "Tous les jours, 9h-20h", description: "Marché aux fleurs du 17e arrondissement, place des Ternes." },
+    { title: "Marché Berthier", place: "Boulevard de Reims, 75017 Paris", pos: [48.89018,2.2984], recurring: "Mercredi et samedi, 7h-13h30", description: "Marché du 17e arrondissement, boulevard de Reims." },
+    { title: "Marché Navier", place: "Rue Navier, 75017 Paris", pos: [48.8957,2.32526], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 17e arrondissement, rue Navier." },
+    { title: "Marché Ney", place: "Avenue de la Porte de Montmartre, 75017 Paris", pos: [48.89936,2.33627], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 17e arrondissement, avenue de la Porte de Montmartre." },
+    { title: "Marché couvert de La Chapelle", place: "10 rue de l'Olive, 75018 Paris", pos: [48.89094,2.36135], recurring: "Du mercredi au dimanche, 9h-19h30", description: "Marché couvert du quartier de La Chapelle." },
+    { title: "Marché Ornano", place: "Boulevard Ornano, 75018 Paris", pos: [48.89466,2.34711], recurring: "Mardi, vendredi et dimanche, 7h-13h30", description: "Marché du 18e arrondissement, boulevard Ornano." },
+    { title: "Marché Barbès", place: "Boulevard de la Chapelle, 75018 Paris", pos: [48.88436,2.35676], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 18e arrondissement, sous le métro aérien Barbès." },
+    { title: "Marché Ordener", place: "Rue Ordener, 75018 Paris", pos: [48.89237,2.3446], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 18e arrondissement, rue Ordener." },
+    { title: "Marché aux puces de Clignancourt (Saint-Ouen)", place: "Avenue de la Porte de Clignancourt, 75018 Paris", pos: [48.89884,2.34412], recurring: "Vendredi 10h-13h, samedi et dimanche 10h-18h, lundi 11h-17h", description: "Le plus grand marché aux puces du monde, aux portes de Paris." },
+    { title: "Marché Crimée-Curial", place: "Rue de Crimée, 75019 Paris", pos: [48.88653,2.38157], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 19e arrondissement, rue de Crimée." },
+    { title: "Marché Place des Fêtes", place: "Place des Fêtes, 75019 Paris", pos: [48.87744,2.39305], recurring: "Mardi, vendredi et dimanche, 7h-13h30", description: "Marché du 19e arrondissement, place des Fêtes." },
+    { title: "Marché Porte-Brunet", place: "Avenue de la Porte-Brunet, 75019 Paris", pos: [48.8836,2.39671], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 19e arrondissement, avenue de la Porte-Brunet." },
+    { title: "Marché Rosa-Parks", place: "Rue Lounès-Matoub, 75019 Paris", pos: [48.89937,2.37628], recurring: "Mercredi 10h-20h, samedi 7h-14h30", description: "Marché du 19e arrondissement, près de la gare Rosa Parks." },
+    { title: "Marché Villette", place: "Boulevard de la Villette, 75019 Paris", pos: [48.87891,2.37128], recurring: "Mercredi et samedi, 7h-13h30 (14h30 le samedi)", description: "Marché du 19e arrondissement, boulevard de la Villette." },
+    { title: "Marché Jean-Jaurès", place: "Avenue Jean-Jaurès, 75019 Paris", pos: [48.8861,2.38284], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 19e arrondissement, avenue Jean-Jaurès." },
+    { title: "Marché Joinville", place: "Place de Joinville, 75019 Paris", pos: [48.88939,2.38004], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 19e arrondissement, place de Joinville." },
+    { title: "Marché Davout", place: "Boulevard Davout, 75020 Paris", pos: [48.85555,2.41021], recurring: "Mardi et vendredi, 7h-13h30", description: "Marché du 20e arrondissement, boulevard Davout." },
+    { title: "Marché Belgrand", place: "Rue Belgrand, 75020 Paris", pos: [48.86464,2.40428], recurring: "Mercredi et samedi, 7h-13h30", description: "Marché du 20e arrondissement, rue Belgrand." },
+    { title: "Marché Télégraphe", place: "Rue du Télégraphe, 75020 Paris", pos: [48.87293,2.39944], recurring: "Mercredi et dimanche, 7h-13h30", description: "Marché du 20e arrondissement, rue du Télégraphe." },
+    { title: "Marché Mortier", place: "Boulevard Mortier, 75020 Paris", pos: [48.87064,2.40846], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 20e arrondissement, boulevard Mortier." },
+    { title: "Marché des Pyrénées", place: "Rue des Pyrénées, 75020 Paris", pos: [48.86246,2.39913], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 20e arrondissement, rue des Pyrénées." },
+    { title: "Marché Réunion", place: "Place de la Réunion, 75020 Paris", pos: [48.85562,2.40099], recurring: "Jeudi et dimanche, 7h-13h30", description: "Marché du 20e arrondissement, place de la Réunion." },
+    { title: "Marché aux puces de la Porte de Montreuil", place: "Avenue du Professeur-André-Lemierre, 75020 Paris", pos: [48.8562,2.4148], recurring: "Lundi, samedi et dimanche, 7h-19h30", description: "Marché aux puces populaire du 20e arrondissement, réputé pour la brocante et le vintage." },
   ],
   bordeaux: [
-    { title: "Marché des Capucins", place: "Place des Capucins, Bordeaux", recurring: "Du mardi au samedi 6h-13h30, dimanche 6h-13h (fermé le lundi)", description: "Le grand marché couvert historique de Bordeaux." },
+    { title: "Marché des Capucins", place: "Place des Capucins, Bordeaux", pos: [44.83065,-0.56774], recurring: "Du mardi au samedi 6h-13h30, dimanche 6h-13h (fermé le lundi)", description: "Le grand marché couvert historique de Bordeaux." },
   ],
   toulouse: [
-    { title: "Marché Victor Hugo", place: "Place Victor Hugo, Toulouse", recurring: "Du mardi au dimanche, 7h-13h30 (fermé le lundi)", description: "Marché couvert emblématique de Toulouse, réputé pour ses produits frais et ses restaurants." },
+    { title: "Marché Victor Hugo", place: "Place Victor Hugo, Toulouse", pos: [43.60647,1.44677], recurring: "Du mardi au dimanche, 7h-13h30 (fermé le lundi)", description: "Marché couvert emblématique de Toulouse, réputé pour ses produits frais et ses restaurants." },
   ],
   nantes: [
-    { title: "Marché de Talensac", place: "Rue de Talensac, Nantes", recurring: "Mar.-ven. 8h-13h, sam.-dim. 8h-13h30 (fermé le lundi)", description: "Le marché couvert le plus fréquenté de Nantes." },
+    { title: "Marché de Talensac", place: "Rue de Talensac, Nantes", pos: [47.22153,-1.55741], recurring: "Mar.-ven. 8h-13h, sam.-dim. 8h-13h30 (fermé le lundi)", description: "Le marché couvert le plus fréquenté de Nantes." },
   ],
   drag: [
     { title: "Marché de Draguignan", place: "Place du Marché (alimentaire) et Boulevard Jean Jaurès (textile/artisanat), Draguignan", recurring: "Mercredi et samedi, 7h-12h30", description: "L'un des grands marchés de l'intérieur du Var, plus de 150 exposants le mercredi." },
@@ -15220,61 +15213,61 @@ const CITY_MARKETS = {
     { title: "Marché de Mougins", place: "Cours des Arts, Mougins", recurring: "Dimanche 9h-13h", description: "Marché dominical au cœur du village de Mougins, parking gratuit sur place." },
   ],
   mart: [
-    { title: "Grand marché de Jonquières", place: "Place des Martyrs / Esplanade des Belges / Parking Général Leclerc, Martigues", recurring: "Jeudi 8h-13h, dimanche 8h-13h30", description: "Le plus grand marché de Martigues avec une centaine d'exposants, producteurs et artisans." },
+    { title: "Grand marché de Jonquières", place: "Place des Martyrs / Esplanade des Belges / Parking Général Leclerc, Martigues", pos: [43.40253,5.05733], recurring: "Jeudi 8h-13h, dimanche 8h-13h30", description: "Le plus grand marché de Martigues avec une centaine d'exposants, producteurs et artisans." },
   ],
   rennes: [
-    { title: "Marché des Lices", place: "Place des Lices, Rennes", recurring: "Samedi matin", description: "L'un des plus grands et plus réputés marchés de France, alimentaire et floral." },
+    { title: "Marché des Lices", place: "Place des Lices, Rennes", pos: [48.11309,-1.68296], recurring: "Samedi matin", description: "L'un des plus grands et plus réputés marchés de France, alimentaire et floral." },
   ],
   brest: [
-    { title: "Halles Saint-Martin", place: "Halles Saint-Martin, Brest", recurring: "Du mardi au samedi, 8h30-12h30", description: "Le marché couvert central de Brest." },
+    { title: "Halles Saint-Martin", place: "Halles Saint-Martin, Brest", pos: [48.396,-4.48142], recurring: "Du mardi au samedi, 8h30-12h30", description: "Le marché couvert central de Brest." },
   ],
   lille: [
-    { title: "Marché de Wazemmes", place: "Place Nouvelle Aventure, Lille", recurring: "Mardi, jeudi et dimanche, 7h-14h", description: "Le marché le plus populaire de Lille, jusqu'à 400 exposants et 50 000 visiteurs le dimanche." },
+    { title: "Marché de Wazemmes", place: "Place Nouvelle Aventure, Lille", pos: [50.62636,3.0493], recurring: "Mardi, jeudi et dimanche, 7h-14h", description: "Le marché le plus populaire de Lille, jusqu'à 400 exposants et 50 000 visiteurs le dimanche." },
   ],
   dijon: [
-    { title: "Les Halles de Dijon", place: "Les Halles, Dijon", recurring: "Mardi et jeudi 7h-13h, vendredi 6h30-13h, samedi 6h30-16h30 (fermé dimanche)", description: "Le marché couvert historique de Dijon, dans une halle du 19e siècle." },
+    { title: "Les Halles de Dijon", place: "Les Halles, Dijon", pos: [47.32368,5.03986], recurring: "Mardi et jeudi 7h-13h, vendredi 6h30-13h, samedi 6h30-16h30 (fermé dimanche)", description: "Le marché couvert historique de Dijon, dans une halle du 19e siècle." },
   ],
   chambery: [
-    { title: "Les Halles de Chambéry", place: "Place de Genève, Chambéry", recurring: "Du mardi au samedi, 6h-13h30", description: "Le marché couvert principal de Chambéry, une trentaine de commerçants." },
+    { title: "Les Halles de Chambéry", place: "Place de Genève, Chambéry", pos: [45.56685,5.91918], recurring: "Du mardi au samedi, 6h-13h30", description: "Le marché couvert principal de Chambéry, une trentaine de commerçants." },
   ],
   rouen: [
-    { title: "Marché Place du Vieux-Marché", place: "Place du Vieux-Marché, Rouen", recurring: "Du mardi au samedi 7h-19h, dimanche 7h-13h", description: "Marché emblématique du centre historique de Rouen, sur la place où Jeanne d'Arc fut exécutée." },
+    { title: "Marché Place du Vieux-Marché", place: "Place du Vieux-Marché, Rouen", pos: [49.44308,1.08829], recurring: "Du mardi au samedi 7h-19h, dimanche 7h-13h", description: "Marché emblématique du centre historique de Rouen, sur la place où Jeanne d'Arc fut exécutée." },
   ],
   reims: [
-    { title: "Marché du Boulingrin", place: "Halles du Boulingrin, Reims", recurring: "Mercredi et vendredi 7h-13h, samedi 6h-14h", description: "Institution rémoise depuis 1929, dans une halle Art déco classée." },
+    { title: "Marché du Boulingrin", place: "Halles du Boulingrin, Reims", pos: [49.26031,4.03217], recurring: "Mercredi et vendredi 7h-13h, samedi 6h-14h", description: "Institution rémoise depuis 1929, dans une halle Art déco classée." },
   ],
   montpellier: [
-    { title: "Marché des Arceaux", place: "Les Arceaux, Montpellier", recurring: "Mardi et samedi, 7h-13h30", description: "Marché réputé de Montpellier sous les arches de l'aqueduc Saint-Clément, jusqu'à 80 commerçants." },
+    { title: "Marché des Arceaux", place: "Les Arceaux, Montpellier", pos: [43.61168,3.86418], recurring: "Mardi et samedi, 7h-13h30", description: "Marché réputé de Montpellier sous les arches de l'aqueduc Saint-Clément, jusqu'à 80 commerçants." },
   ],
   angers: [
     { title: "Marché Centre-Ville", place: "Place du Maréchal Leclerc, Angers", recurring: "Samedi 8h-13h30", description: "Le rendez-vous hebdomadaire du centre-ville d'Angers." },
   ],
   avignon: [
-    { title: "Les Halles d'Avignon", place: "Place Pie, Avignon", recurring: "Mar.-jeu. 6h-14h, ven.-dim. 6h-15h (fermé le lundi)", description: "Le marché couvert d'Avignon, avec son célèbre mur végétal sur la façade." },
+    { title: "Les Halles d'Avignon", place: "Place Pie, Avignon", pos: [43.94696,4.8093], recurring: "Mar.-jeu. 6h-14h, ven.-dim. 6h-15h (fermé le lundi)", description: "Le marché couvert d'Avignon, avec son célèbre mur végétal sur la façade." },
   ],
   strasbourg: [
-    { title: "Marché Broglie", place: "Place Broglie, Strasbourg", recurring: "Mercredi et vendredi, 7h-18h", description: "L'un des marchés historiques du centre de Strasbourg." },
+    { title: "Marché Broglie", place: "Place Broglie, Strasbourg", pos: [48.58513,7.75008], recurring: "Mercredi et vendredi, 7h-18h", description: "L'un des marchés historiques du centre de Strasbourg." },
   ],
   metz: [
-    { title: "Marché couvert de Metz", place: "Marché Couvert, Metz", recurring: "Du mardi au samedi, 8h-18h", description: "Le marché couvert historique de Metz, en face de la cathédrale." },
+    { title: "Marché couvert de Metz", place: "Marché Couvert, Metz", pos: [49.11988,6.17357], recurring: "Du mardi au samedi, 8h-18h", description: "Le marché couvert historique de Metz, en face de la cathédrale." },
   ],
   caen: [
-    { title: "Marché Saint-Sauveur", place: "Place Saint-Sauveur, Caen", recurring: "Vendredi 9h-13h30", description: "Considéré comme l'un des plus beaux marchés de France, environ 150 exposants." },
+    { title: "Marché Saint-Sauveur", place: "Place Saint-Sauveur, Caen", pos: [49.18277,-0.36903], recurring: "Vendredi 9h-13h30", description: "Considéré comme l'un des plus beaux marchés de France, environ 150 exposants." },
   ],
    lyon: [
-    { title: "Marché de la Croix-Rousse", place: "Boulevard de la Croix-Rousse, Lyon", recurring: "Tous les jours sauf lundi, 6h-13h (6h-13h30 mar./ven./sam./dim.)", description: "L'un des marchés les plus réputés de Lyon, jusqu'à 95 exposants le week-end." },
+    { title: "Marché de la Croix-Rousse", place: "Boulevard de la Croix-Rousse, Lyon", pos: [45.77386,4.82525], recurring: "Tous les jours sauf lundi, 6h-13h (6h-13h30 mar./ven./sam./dim.)", description: "L'un des marchés les plus réputés de Lyon, jusqu'à 95 exposants le week-end." },
   ],
   nice: [
-    { title: "Marché aux fleurs et à l'alimentation du Cours Saleya", place: "Cours Saleya, Nice", recurring: "Fruits et légumes tous les jours sauf lundi 6h-13h30 ; fleurs mar./jeu./ven. 6h-17h30, mer./sam. 6h30-18h30, dim. 6h30-13h30 ; brocante le lundi 7h-18h", description: "Le marché le plus emblématique de Nice, en plein cœur de la Vieille Ville." },
+    { title: "Marché aux fleurs et à l'alimentation du Cours Saleya", place: "Cours Saleya, Nice", pos: [43.69555,7.2752], recurring: "Fruits et légumes tous les jours sauf lundi 6h-13h30 ; fleurs mar./jeu./ven. 6h-17h30, mer./sam. 6h30-18h30, dim. 6h30-13h30 ; brocante le lundi 7h-18h", description: "Le marché le plus emblématique de Nice, en plein cœur de la Vieille Ville." },
   ],
   toulon: [
-    { title: "Marché du Cours Lafayette", place: "Cours Lafayette, Toulon", recurring: "Du mardi au dimanche, 7h30-12h30 (fermé le lundi hors saison)", description: "Le grand marché provençal de Toulon, alimentaire et non-alimentaire." },
+    { title: "Marché du Cours Lafayette", place: "Cours Lafayette, Toulon", pos: [43.12123,5.93453], recurring: "Du mardi au dimanche, 7h30-12h30 (fermé le lundi hors saison)", description: "Le grand marché provençal de Toulon, alimentaire et non-alimentaire." },
   ],
   grenoble: [
-    { title: "Marché Place aux Herbes", place: "Place aux Herbes, Grenoble", recurring: "Mar.-ven. 7h-13h, sam.-dim. jusqu'à 13h30 (+ vendredi soir 15h-19h)", description: "Marché historique du centre-ville de Grenoble." },
+    { title: "Marché Place aux Herbes", place: "Place aux Herbes, Grenoble", pos: [45.19292,5.72968], recurring: "Mar.-ven. 7h-13h, sam.-dim. jusqu'à 13h30 (+ vendredi soir 15h-19h)", description: "Marché historique du centre-ville de Grenoble." },
   ],
   stetienne: [
-    { title: "Marché de Carnot", place: "Place Carnot, Saint-Étienne", recurring: "Mardi et vendredi 6h-13h, dimanche 6h-13h30", description: "Le plus grand marché de Saint-Étienne, plus de 120 exposants le dimanche." },
+    { title: "Marché de Carnot", place: "Place Carnot, Saint-Étienne", pos: [45.44866,4.38551], recurring: "Mardi et vendredi 6h-13h, dimanche 6h-13h30", description: "Le plus grand marché de Saint-Étienne, plus de 120 exposants le dimanche." },
   ],
   nancy: [
     { title: "Marché Central", place: "Place Henri Mengin, Nancy", recurring: "Du mardi au samedi 7h-19h, dimanche 9h-13h30 (fermé le lundi)", description: "Le marché couvert central de Nancy, alimentation, fleurs et livres." },
@@ -15283,151 +15276,151 @@ const CITY_MARKETS = {
     { title: "Les Halles de Nîmes", place: "Les Halles, Nîmes", recurring: "Tous les jours, 7h-13h", description: "Le marché couvert de Nîmes, ouvert tous les jours de l'année." },
   ],
   clermont: [
-    { title: "Marché Saint-Pierre", place: "Place Saint-Pierre, Clermont-Ferrand", recurring: "Du lundi au samedi, 7h-19h", description: "Marché alimentaire du centre-ville de Clermont-Ferrand, une quarantaine de commerçants." },
+    { title: "Marché Saint-Pierre", place: "Place Saint-Pierre, Clermont-Ferrand", pos: [45.77943,3.08309], recurring: "Du lundi au samedi, 7h-19h", description: "Marché alimentaire du centre-ville de Clermont-Ferrand, une quarantaine de commerçants." },
   ],
   lemans: [
-    { title: "Marché des Jacobins", place: "Place des Jacobins / Place du Jet d'Eau, Le Mans", recurring: "Mercredi 7h-13h, vendredi 7h-17h30, dimanche 7h-13h (brocante ven./dim.)", description: "Marché emblématique du Mans, réputé pour sa brocante du vendredi et dimanche." },
+    { title: "Marché des Jacobins", place: "Place des Jacobins / Place du Jet d'Eau, Le Mans", pos: [48.00767,0.19905], recurring: "Mercredi 7h-13h, vendredi 7h-17h30, dimanche 7h-13h (brocante ven./dim.)", description: "Marché emblématique du Mans, réputé pour sa brocante du vendredi et dimanche." },
   ],
   amiens: [
-    { title: "Marché Saint-Leu", place: "Place Parmentier, Amiens", recurring: "Samedi 6h-13h", description: "Marché hebdomadaire du pittoresque quartier Saint-Leu à Amiens." },
+    { title: "Marché Saint-Leu", place: "Place Parmentier, Amiens", pos: [49.8956,2.30486], recurring: "Samedi 6h-13h", description: "Marché hebdomadaire du pittoresque quartier Saint-Leu à Amiens." },
   ],
   limoges: [
     { title: "Halles Centrales", place: "Halles Centrales, Limoges", recurring: "Mar.-mer. 7h-14h, jeu.-dim. 7h-15h", description: "Le marché couvert historique de Limoges, une trentaine de commerçants." },
   ],
   tours: [
-    { title: "Les Halles de Tours", place: "Les Halles, Tours", recurring: "Lun.-sam. 7h-19h, dim. et jours fériés 7h-13h (+ marché extérieur mer./sam. matin)", description: "Le marché couvert central de Tours." },
+    { title: "Les Halles de Tours", place: "Les Halles, Tours", pos: [47.39273,0.67924], recurring: "Lun.-sam. 7h-19h, dim. et jours fériés 7h-13h (+ marché extérieur mer./sam. matin)", description: "Le marché couvert central de Tours." },
   ],
   perpignan: [
-    { title: "Marché Cassanyes", place: "Place Cassanyes, Perpignan", recurring: "Du mardi au dimanche, 7h30-13h", description: "L'un des marchés les plus animés et colorés de Perpignan." },
+    { title: "Marché Cassanyes", place: "Place Cassanyes, Perpignan", pos: [42.69703,2.90287], recurring: "Du mardi au dimanche, 7h30-13h", description: "L'un des marchés les plus animés et colorés de Perpignan." },
   ],
   besancon: [
-    { title: "Marché de la Révolution", place: "Place de la Révolution, Besançon", recurring: "Mardi et vendredi 7h-13h, samedi 7h-18h", description: "Le grand marché de plein air du centre de Besançon." },
+    { title: "Marché de la Révolution", place: "Place de la Révolution, Besançon", pos: [47.23967,6.0226], recurring: "Mardi et vendredi 7h-13h, samedi 7h-18h", description: "Le grand marché de plein air du centre de Besançon." },
   ],
   mulhouse: [
-    { title: "Marché de Mulhouse", place: "Centre-ville, Mulhouse", recurring: "Mardi, jeudi et samedi, 6h-17h", description: "Le plus grand marché de l'Est de la France, selon les organisateurs." },
+    { title: "Marché de Mulhouse", place: "Centre-ville, Mulhouse", pos: [47.75193,7.32869], recurring: "Mardi, jeudi et samedi, 6h-17h", description: "Le plus grand marché de l'Est de la France, selon les organisateurs." },
   ],
   orleans: [
-    { title: "Halles Châtelet", place: "Place du Châtelet, Orléans", recurring: "Halles alimentaires : mar.-sam. 8h-19h30, dim. et jours fériés 8h-13h", description: "Le marché couvert central d'Orléans." },
+    { title: "Halles Châtelet", place: "Place du Châtelet, Orléans", pos: [47.89903,1.90595], recurring: "Halles alimentaires : mar.-sam. 8h-19h30, dim. et jours fériés 8h-13h", description: "Le marché couvert central d'Orléans." },
   ],
   annecy: [
     { title: "Marché de la Vieille Ville", place: "Vieille Ville, Annecy", recurring: "Mardi, vendredi et dimanche, 7h-13h", description: "Le marché du dimanche est considéré comme le meilleur d'Annecy, dans le cadre de la vieille ville." },
   ],
   cannes: [
-    { title: "Marché Forville", place: "Rue du Marché Forville, Cannes", recurring: "Mar.-ven. 8h-12h30, sam.-dim. 8h-13h30 (tous les jours 8h-13h30 mi-juin à mi-sept.)", description: "Le marché couvert le plus célèbre de Cannes, produits locaux et poissons de la baie." },
+    { title: "Marché Forville", place: "Rue du Marché Forville, Cannes", pos: [43.55219,7.01228], recurring: "Mar.-ven. 8h-12h30, sam.-dim. 8h-13h30 (tous les jours 8h-13h30 mi-juin à mi-sept.)", description: "Le marché couvert le plus célèbre de Cannes, produits locaux et poissons de la baie." },
   ], 
   troyes: [
-    { title: "Marché central des Halles", place: "Rue Claude Huez, Troyes", recurring: "Lun.-jeu. 8h-13h et 15h30-19h, ven.-sam. 7h-19h (non-stop), dim. matin", description: "Le marché couvert central de Troyes, une trentaine de commerces alimentaires." },
+    { title: "Marché central des Halles", place: "Rue Claude Huez, Troyes", pos: [48.29803,4.07354], recurring: "Lun.-jeu. 8h-13h et 15h30-19h, ven.-sam. 7h-19h (non-stop), dim. matin", description: "Le marché couvert central de Troyes, une trentaine de commerces alimentaires." },
   ],
   larochelle: [
-    { title: "Marché Central des Halles", place: "17 rue Léonce Vieljeux, La Rochelle", recurring: "Tous les matins 8h-13h30 (7j/7) ; extension mer./sam. 7h-13h30 ; marché du soir vendredi place de Verdun 13h30-19h30", description: "Le marché couvert central de La Rochelle, ouvert tous les matins de l'année." },
+    { title: "Marché Central des Halles", place: "17 rue Léonce Vieljeux, La Rochelle", pos: [46.15778,-1.15455], recurring: "Tous les matins 8h-13h30 (7j/7) ; extension mer./sam. 7h-13h30 ; marché du soir vendredi place de Verdun 13h30-19h30", description: "Le marché couvert central de La Rochelle, ouvert tous les matins de l'année." },
   ],
   bourges: [
-    { title: "Marché de la Chancellerie", place: "Avenue Gustave Eiffel, Bourges", recurring: "Mercredi 7h30-12h30", description: "Marché hebdomadaire du quartier de la Chancellerie à Bourges." },
+    { title: "Marché de la Chancellerie", place: "Avenue Gustave Eiffel, Bourges", pos: [47.10582,2.40844], recurring: "Mercredi 7h30-12h30", description: "Marché hebdomadaire du quartier de la Chancellerie à Bourges." },
   ],
   chartres: [
-    { title: "Marché Place Billard", place: "Place Billard, Chartres", recurring: "Samedi 8h-14h", description: "Le marché principal de Chartres, alimentaire et produits bio." },
+    { title: "Marché Place Billard", place: "Place Billard, Chartres", pos: [48.44643,1.48936], recurring: "Samedi 8h-14h", description: "Le marché principal de Chartres, alimentaire et produits bio." },
   ],
   quimper: [
-    { title: "Halles Saint-François", place: "Halles Saint-François, Quimper", recurring: "Lundi 8h-14h, mar.-jeu. 8h-19h30, ven.-sam. 8h-20h, dimanche 8h-13h", description: "Le marché couvert central de Quimper." },
+    { title: "Halles Saint-François", place: "Halles Saint-François, Quimper", pos: [47.99547,-4.10494], recurring: "Lundi 8h-14h, mar.-jeu. 8h-19h30, ven.-sam. 8h-20h, dimanche 8h-13h", description: "Le marché couvert central de Quimper." },
   ],
   poitiers: [
-    { title: "Marché Notre-Dame", place: "Rue du Marché Notre-Dame, Poitiers", recurring: "Halles : mar.-sam. 7h-13h ; marché de plein air samedi 7h-13h", description: "Le marché couvert et de plein air du centre-ville de Poitiers." },
+    { title: "Marché Notre-Dame", place: "Rue du Marché Notre-Dame, Poitiers", pos: [46.58233,0.34311], recurring: "Halles : mar.-sam. 7h-13h ; marché de plein air samedi 7h-13h", description: "Le marché couvert et de plein air du centre-ville de Poitiers." },
   ],
   arras: [
-    { title: "Marché de la Place des Héros", place: "Place des Héros, Arras", recurring: "Mercredi et samedi, 8h-13h", description: "Le marché central d'Arras, sous les arcades de la place des Héros et de la Grand'Place." },
+    { title: "Marché de la Place des Héros", place: "Place des Héros, Arras", pos: [50.29084,2.77789], recurring: "Mercredi et samedi, 8h-13h", description: "Le marché central d'Arras, sous les arcades de la place des Héros et de la Grand'Place." },
   ],
   pau: [
-    { title: "Les Halles de Pau", place: "Les Halles, Pau", recurring: "Mardi au samedi 7h-15h, dimanche 9h-15h", description: "Le marché couvert central de Pau." },
+    { title: "Les Halles de Pau", place: "Les Halles, Pau", pos: [43.29945,-0.36934], recurring: "Mardi au samedi 7h-15h, dimanche 9h-15h", description: "Le marché couvert central de Pau." },
   ],
   colmar: [
-    { title: "Marché couvert de Colmar", place: "Marché couvert, Colmar", recurring: "Mar.-jeu. 8h-18h, vendredi 8h-19h, samedi 8h-17h, dimanche 10h-14h (fermé le lundi)", description: "Le marché couvert historique de Colmar." },
+    { title: "Marché couvert de Colmar", place: "Marché couvert, Colmar", pos: [48.07461,7.35972], recurring: "Mar.-jeu. 8h-18h, vendredi 8h-19h, samedi 8h-17h, dimanche 10h-14h (fermé le lundi)", description: "Le marché couvert historique de Colmar." },
   ],
   versailles: [
     { title: "Marché Notre-Dame", place: "Place du Marché Notre-Dame, Versailles", recurring: "Halles : mar.-sam. 7h-13h30 et 15h-19h30, dim. 7h-14h ; carreau plein air mar./ven./dim. 7h30-14h", description: "Le marché historique du quartier Notre-Dame à Versailles." },
   ],
   beziers: [
-    { title: "Les Halles de Béziers", place: "Place Pierre Sémard, Béziers", recurring: "Du mardi au dimanche, 8h-14h (fermé le lundi)", description: "Le marché couvert de Béziers." },
+    { title: "Les Halles de Béziers", place: "Place Pierre Sémard, Béziers", pos: [43.34348,3.21163], recurring: "Du mardi au dimanche, 8h-14h (fermé le lundi)", description: "Le marché couvert de Béziers." },
   ],
   arles: [
-    { title: "Marché du Boulevard des Lices", place: "Boulevard des Lices, Arles", recurring: "Samedi 8h-12h45", description: "L'un des plus grands marchés de Provence, sur les boulevards des Lices et Clemenceau." },
+    { title: "Marché du Boulevard des Lices", place: "Boulevard des Lices, Arles", pos: [43.6753,4.62841], recurring: "Samedi 8h-12h45", description: "L'un des plus grands marchés de Provence, sur les boulevards des Lices et Clemenceau." },
   ],
   antibes: [
-    { title: "Marché Provençal", place: "Cours Masséna, Antibes", recurring: "Mardi au dimanche, le matin (+ lundi en été)", description: "Marché couvert du vieil Antibes, une cinquantaine d'exposants." },
+    { title: "Marché Provençal", place: "Cours Masséna, Antibes", pos: [43.5807,7.12746], recurring: "Mardi au dimanche, le matin (+ lundi en été)", description: "Marché couvert du vieil Antibes, une cinquantaine d'exposants." },
   ],
   vannes: [
-    { title: "Marché de la Place des Lices", place: "Place des Lices, Vannes", recurring: "Mercredi et samedi, 8h-13h30", description: "Considéré comme l'un des plus beaux marchés de France, dans le centre historique de Vannes." },
+    { title: "Marché de la Place des Lices", place: "Place des Lices, Vannes", pos: [47.65622,-2.75719], recurring: "Mercredi et samedi, 8h-13h30", description: "Considéré comme l'un des plus beaux marchés de France, dans le centre historique de Vannes." },
   ],
   ajaccio: [
-    { title: "Marché Central", place: "Place Foch, Ajaccio", recurring: "Tous les matins sauf le lundi, 8h-12h", description: "Le marché central d'Ajaccio, produits corses : charcuterie, fromage, fleurs, fruits et légumes." },
+    { title: "Marché Central", place: "Place Foch, Ajaccio", pos: [41.91899,8.73889], recurring: "Tous les matins sauf le lundi, 8h-12h", description: "Le marché central d'Ajaccio, produits corses : charcuterie, fromage, fleurs, fruits et légumes." },
   ],
   bastia: [
-    { title: "Marché de Bastia", place: "Place Saint-Nicolas, Bastia", recurring: "Vendredi 7h-12h, dimanche 8h-13h (marché nocturne en été)", description: "Le marché de plein air du centre de Bastia, produits locaux et corses." },
+    { title: "Marché de Bastia", place: "Place Saint-Nicolas, Bastia", pos: [42.70043,9.45099], recurring: "Vendredi 7h-12h, dimanche 8h-13h (marché nocturne en été)", description: "Le marché de plein air du centre de Bastia, produits locaux et corses." },
   ],
   perigueux: [
-    { title: "Marché de Périgueux", place: "Place du Coderc à Place Saint-Silain, Périgueux", recurring: "Mercredi et samedi, 8h-13h", description: "Le grand marché du centre historique de Périgueux, producteurs bio et spécialités du Périgord." },
+    { title: "Marché de Périgueux", place: "Place du Coderc à Place Saint-Silain, Périgueux", pos: [45.18481,0.72014], recurring: "Mercredi et samedi, 8h-13h", description: "Le grand marché du centre historique de Périgueux, producteurs bio et spécialités du Périgord." },
   ],
   valence: [
-    { title: "Marché Place des Clercs", place: "Place des Clercs, Valence", recurring: "Jeudi 7h-12h30, samedi 7h-14h", description: "Le marché alimentaire du centre-ville de Valence." },
+    { title: "Marché Place des Clercs", place: "Place des Clercs, Valence", pos: [44.93169,4.89031], recurring: "Jeudi 7h-12h30, samedi 7h-14h", description: "Le marché alimentaire du centre-ville de Valence." },
   ],
   albi: [
-    { title: "Marché Couvert d'Albi", place: "Rue Émile Grand, Albi", recurring: "Du mardi au dimanche, 7h-14h", description: "Le marché couvert d'Albi, dans le centre historique près de la cathédrale Sainte-Cécile." },
+    { title: "Marché Couvert d'Albi", place: "Rue Émile Grand, Albi", pos: [43.92981,2.14557], recurring: "Du mardi au dimanche, 7h-14h", description: "Le marché couvert d'Albi, dans le centre historique près de la cathédrale Sainte-Cécile." },
   ],
   montauban: [
-    { title: "Marché Couvert de Montauban", place: "11 Place Nationale, Montauban", recurring: "Du mardi au dimanche, 8h-13h (fermé le lundi)", description: "Le marché couvert de Montauban, sous les arcades de la Place Nationale." },
+    { title: "Marché Couvert de Montauban", place: "11 Place Nationale, Montauban", pos: [44.01779,1.35455], recurring: "Du mardi au dimanche, 8h-13h (fermé le lundi)", description: "Le marché couvert de Montauban, sous les arcades de la Place Nationale." },
   ],
   niort: [
-    { title: "Les Halles de Niort", place: "Les Halles, Niort", recurring: "Tous les jours sauf lundi (grands jours de marché : jeudi, samedi, dimanche)", description: "Le marché couvert central de Niort, plus de 30 exposants en extérieur les grands jours." },
+    { title: "Les Halles de Niort", place: "Les Halles, Niort", pos: [46.32548,-0.46379], recurring: "Tous les jours sauf lundi (grands jours de marché : jeudi, samedi, dimanche)", description: "Le marché couvert central de Niort, plus de 30 exposants en extérieur les grands jours." },
   ],
   laval: [
     { title: "Marché Central", place: "Esplanade du Château-Neuf / centre-ville, Laval", recurring: "Mardi et samedi, 8h-13h30", description: "Le marché central de Laval, alimentaire le mardi, plus étendu le samedi." },
   ],
   nevers: [
-    { title: "Marché Place Carnot", place: "Place Carnot, Nevers", recurring: "Samedi 8h-13h (+ marché couvert en semaine)", description: "Le marché de plein air du centre de Nevers, avec une quarantaine d'exposants." },
+    { title: "Marché Place Carnot", place: "Place Carnot, Nevers", pos: [46.9886,3.15739], recurring: "Samedi 8h-13h (+ marché couvert en semaine)", description: "Le marché de plein air du centre de Nevers, avec une quarantaine d'exposants." },
   ],
   beauvais: [
-    { title: "Marché Place des Halles", place: "Place des Halles, Beauvais", recurring: "Mercredi et samedi, toute la journée", description: "Le grand marché du centre-ville de Beauvais, environ 120 exposants." },
+    { title: "Marché Place des Halles", place: "Place des Halles, Beauvais", pos: [49.42988,2.08441], recurring: "Mercredi et samedi, toute la journée", description: "Le grand marché du centre-ville de Beauvais, environ 120 exposants." },
   ],
   cherbourg: [
-    { title: "Marché Place de Gaulle", place: "Place de Gaulle, Cherbourg-en-Cotentin", recurring: "Jeudi et dimanche 8h30-13h30, samedi 8h30-13h", description: "Le grand marché du centre de Cherbourg, jusqu'à 115 exposants jeudi et dimanche." },
+    { title: "Marché Place de Gaulle", place: "Place de Gaulle, Cherbourg-en-Cotentin", pos: [49.64433,-1.63977], recurring: "Jeudi et dimanche 8h30-13h30, samedi 8h30-13h", description: "Le grand marché du centre de Cherbourg, jusqu'à 115 exposants jeudi et dimanche." },
   ],
   saintmalo: [
-    { title: "Halle de Rocabey", place: "Rocabey, Saint-Malo", recurring: "Lundi, jeudi et samedi, 8h-12h30", description: "Le marché couvert du quartier de Rocabey à Saint-Malo." },
+    { title: "Halle de Rocabey", place: "Rocabey, Saint-Malo", pos: [48.65129,-2.00535], recurring: "Lundi, jeudi et samedi, 8h-12h30", description: "Le marché couvert du quartier de Rocabey à Saint-Malo." },
   ],
   lorient: [
-    { title: "Halles de Merville", place: "Halles de Merville, Lorient", recurring: "Tous les matins, extension le mercredi et le samedi", description: "Le marché couvert emblématique du centre de Lorient, à la façade colorée." },
+    { title: "Halles de Merville", place: "Halles de Merville, Lorient", pos: [47.74595,-3.36814], recurring: "Tous les matins, extension le mercredi et le samedi", description: "Le marché couvert emblématique du centre de Lorient, à la façade colorée." },
   ],
   angouleme: [
-    { title: "Les Halles d'Angoulême", place: "Les Halles, Angoulême", recurring: "Du mardi au dimanche, 7h-13h (fermé le lundi)", description: "Le marché couvert central d'Angoulême." },
+    { title: "Les Halles d'Angoulême", place: "Les Halles, Angoulême", pos: [45.64962,0.15731], recurring: "Du mardi au dimanche, 7h-13h (fermé le lundi)", description: "Le marché couvert central d'Angoulême." },
   ],
   carcassonne: [
     { title: "Halles Prosper Montagné", place: "Place Eggenfelden, Carcassonne (Bastide Saint-Louis)", recurring: "Du mardi au samedi, 7h-13h (fermé dimanche et lundi)", description: "Le marché couvert de la Bastide Saint-Louis à Carcassonne." },
   ],
   rodez: [
-    { title: "Marché de Rodez", place: "Place du Bourg, Rodez", recurring: "Mercredi et samedi 6h-12h30, vendredi après-midi (Faubourg) 13h30-17h30", description: "Le marché du centre ancien de Rodez." },
+    { title: "Marché de Rodez", place: "Place du Bourg, Rodez", pos: [44.34874,2.57577], recurring: "Mercredi et samedi 6h-12h30, vendredi après-midi (Faubourg) 13h30-17h30", description: "Le marché du centre ancien de Rodez." },
   ],
   aurillac: [
     { title: "Marché Couvert d'Aurillac", place: "Marché couvert, Aurillac", recurring: "Mercredi et samedi, 6h30-12h30", description: "Le marché couvert du centre-ville d'Aurillac." },
   ],
   evreux: [
-    { title: "Marché Place Clemenceau", place: "Place Clemenceau, Évreux", recurring: "Mercredi et samedi, 8h-13h", description: "Le marché principal du centre-ville d'Évreux." },
+    { title: "Marché Place Clemenceau", place: "Place Clemenceau, Évreux", pos: [49.02717,1.14847], recurring: "Mercredi et samedi, 8h-13h", description: "Le marché principal du centre-ville d'Évreux." },
   ],
   chateauroux: [
-    { title: "Marché Place Monestier", place: "Place Monestier, Châteauroux", recurring: "Du mardi au samedi, 7h-13h", description: "Le marché du centre-ville de Châteauroux, produits fermiers et artisanaux." },
+    { title: "Marché Place Monestier", place: "Place Monestier, Châteauroux", pos: [46.81231,1.69095], recurring: "Du mardi au samedi, 7h-13h", description: "Le marché du centre-ville de Châteauroux, produits fermiers et artisanaux." },
   ],
   blois: [
-    { title: "Marché Place Louis XII", place: "Place Louis XII, Blois", recurring: "Mardi 8h30-12h45 (petit marché), samedi 8h30-12h45 (grand marché, une centaine de commerçants)", description: "Le marché du centre-ville de Blois, au pied du château." },
+    { title: "Marché Place Louis XII", place: "Place Louis XII, Blois", pos: [47.58577,1.33369], recurring: "Mardi 8h30-12h45 (petit marché), samedi 8h30-12h45 (grand marché, une centaine de commerçants)", description: "Le marché du centre-ville de Blois, au pied du château." },
   ],
   lepuy: [
-    { title: "Marché du Puy-en-Velay", place: "Place du Plot et Place du Marché Couvert, Le Puy-en-Velay", recurring: "Samedi matin", description: "Le grand marché hebdomadaire du centre historique du Puy-en-Velay." },
+    { title: "Marché du Puy-en-Velay", place: "Place du Plot et Place du Marché Couvert, Le Puy-en-Velay", pos: [45.04352,3.88083], recurring: "Samedi matin", description: "Le grand marché hebdomadaire du centre historique du Puy-en-Velay." },
   ],
   cahors: [
-    { title: "La Halle de Cahors", place: "Place Galdemar, Cahors", recurring: "Mar.-sam. 7h30-13h et 15h30-19h, dimanche 9h-12h30 (fermé le lundi)", description: "Le marché couvert du centre historique de Cahors." },
+    { title: "La Halle de Cahors", place: "Place Galdemar, Cahors", pos: [44.44595,1.44231], recurring: "Mar.-sam. 7h30-13h et 15h30-19h, dimanche 9h-12h30 (fermé le lundi)", description: "Le marché couvert du centre historique de Cahors." },
   ],
   auch: [
-    { title: "Marché du jeudi matin (Halle aux Herbes)", place: "Halle aux Herbes, Auch", recurring: "Jeudi matin", description: "Le marché traditionnel du centre historique d'Auch." },
+    { title: "Marché du jeudi matin (Halle aux Herbes)", place: "Halle aux Herbes, Auch", pos: [43.64689,0.58581], recurring: "Jeudi matin", description: "Le marché traditionnel du centre historique d'Auch." },
   ],
   auxerre: [
-    { title: "Marché Place de l'Hôtel de Ville", place: "Place de l'Hôtel de Ville, Auxerre", recurring: "Mercredi 8h-12h30, samedi 8h-12h", description: "Le marché du centre-ville d'Auxerre, producteurs locaux." },
+    { title: "Marché Place de l'Hôtel de Ville", place: "Place de l'Hôtel de Ville, Auxerre", pos: [47.79614,3.57036], recurring: "Mercredi 8h-12h30, samedi 8h-12h", description: "Le marché du centre-ville d'Auxerre, producteurs locaux." },
   ],
   belfort: [
     { title: "Marché des Vosges", place: "Centre-ville, Belfort", recurring: "Jeudi 7h-12h, dimanche 7h-13h", description: "L'un des marchés couverts du centre de Belfort." },
@@ -15442,7 +15435,7 @@ const CITY_MARKETS = {
     { title: "Les Halles de Bayonne", place: "Les Halles, Bayonne", recurring: "Lun.-jeu. 7h-13h30, ven. 7h-14h30, sam. 6h-14h30, dim. 8h-14h30", description: "Le marché couvert emblématique de Bayonne, sous sa verrière." },
   ],
   arcachon: [
-    { title: "Halles d'Arcachon", place: "Place des Marquises, Arcachon", recurring: "Mar.-dim. 7h30-14h (tous les jours en vacances scolaires et l'été)", description: "Le marché couvert d'Arcachon, produits de la mer et locaux." },
+    { title: "Halles d'Arcachon", place: "Place des Marquises, Arcachon", pos: [44.66175,-1.16988], recurring: "Mar.-dim. 7h30-14h (tous les jours en vacances scolaires et l'été)", description: "Le marché couvert d'Arcachon, produits de la mer et locaux." },
   ],
   deauville: [
     { title: "Marché de Deauville", place: "Place du Marché, Deauville", recurring: "7h-13h30, tous les jours sauf mercredi en haute saison ; mar./ven./sam. en basse saison", description: "Le marché du centre de Deauville, près de la Place Morny." },
@@ -15451,46 +15444,46 @@ const CITY_MARKETS = {
     { title: "Les Halles de Saint-Nazaire", place: "Les Halles, Saint-Nazaire", recurring: "Mardi, vendredi, samedi 7h30-12h30/13h, dimanche 7h30-13h/13h30", description: "Le marché couvert de Saint-Nazaire." },
   ],
   calais: [
-    { title: "Marché Place d'Armes", place: "Place d'Armes, Calais", recurring: "Mercredi et samedi matin", description: "Le marché principal du centre-ville de Calais." },
+    { title: "Marché Place d'Armes", place: "Place d'Armes, Calais", pos: [50.9595,1.85048], recurring: "Mercredi et samedi matin", description: "Le marché principal du centre-ville de Calais." },
   ],
   compiegne: [
-    { title: "Marché du centre-ville", place: "Rue Saint-Corneille, Compiègne", recurring: "Mercredi et samedi, 7h-13h", description: "Le marché alimentaire du centre-ville de Compiègne." },
+    { title: "Marché du centre-ville", place: "Rue Saint-Corneille, Compiègne", pos: [49.41706,2.82383], recurring: "Mercredi et samedi, 7h-13h", description: "Le marché alimentaire du centre-ville de Compiègne." },
   ],
   macon: [
     { title: "Marché de l'Esplanade Lamartine", place: "Esplanade Lamartine, Mâcon", recurring: "Samedi 7h30-13h", description: "Le grand marché hebdomadaire de Mâcon, environ 150 exposants." },
   ],
   vichy: [
-    { title: "Grand Marché Couvert de Vichy", place: "Marché couvert, Vichy", recurring: "Du mardi au dimanche, 7h-13h", description: "Le marché couvert historique de Vichy." },
+    { title: "Grand Marché Couvert de Vichy", place: "Marché couvert, Vichy", pos: [46.13023,3.4246], recurring: "Du mardi au dimanche, 7h-13h", description: "Le marché couvert historique de Vichy." },
   ],
   roanne: [
-    { title: "Marché Place du Marché", place: "Place du Marché, Roanne", recurring: "Mardi et vendredi, 8h-12h30", description: "Le marché alimentaire du centre de Roanne." },
+    { title: "Marché Place du Marché", place: "Place du Marché, Roanne", pos: [46.03639,4.07196], recurring: "Mardi et vendredi, 8h-12h30", description: "Le marché alimentaire du centre de Roanne." },
   ],
   hyeres: [
-    { title: "Grand Marché des Îles d'Or", place: "Place Clemenceau et alentours, Hyères", recurring: "Samedi matin", description: "Le grand marché du centre-ville d'Hyères, environ 120 exposants." },
+    { title: "Grand Marché des Îles d'Or", place: "Place Clemenceau et alentours, Hyères", pos: [43.12106,6.13101], recurring: "Samedi matin", description: "Le grand marché du centre-ville d'Hyères, environ 120 exposants." },
   ],
   chalonsursaone: [
-    { title: "Marché Place Saint-Vincent", place: "Place Saint-Vincent, Chalon-sur-Saône", recurring: "Vendredi et dimanche, 8h-13h", description: "Une institution chalonnaise, marché alimentaire du centre historique." },
+    { title: "Marché Place Saint-Vincent", place: "Place Saint-Vincent, Chalon-sur-Saône", pos: [46.7821,4.85843], recurring: "Vendredi et dimanche, 8h-13h", description: "Une institution chalonnaise, marché alimentaire du centre historique." },
   ],
   st: [
     { title: "Marché Provençal", place: "Place des Lices, Saint-Tropez", recurring: "Mardi et samedi, 8h-13h", description: "Le marché mythique de la place des Lices à Saint-Tropez." },
   ],
   ste: [
-    { title: "Marché Couvert de Sainte-Maxime", place: "Rue Fernand Bessy, Sainte-Maxime", recurring: "Du mardi au dimanche, 8h-14h (fermé le lundi)", description: "Le marché couvert de Sainte-Maxime, près du port." },
+    { title: "Marché Couvert de Sainte-Maxime", place: "Rue Fernand Bessy, Sainte-Maxime", pos: [43.30804,6.64159], recurring: "Du mardi au dimanche, 8h-14h (fermé le lundi)", description: "Le marché couvert de Sainte-Maxime, près du port." },
   ],
   melun: [
     { title: "Marché Gaillardon", place: "Place Gaillardon, Melun", recurring: "Mercredi et samedi, 7h-13h30", description: "Le plus grand des marchés de Melun, plus de 50 commerçants alimentaires." },
   ],
   tarbes: [
-    { title: "Halle Brauhauban", place: "Halle Brauhauban, Tarbes", recurring: "Tous les jours, 7h-13h30 (commerces jusqu'à 20h en semaine)", description: "Le marché gourmand couvert de Tarbes." },
+    { title: "Halle Brauhauban", place: "Halle Brauhauban, Tarbes", pos: [43.23093,0.07491], recurring: "Tous les jours, 7h-13h30 (commerces jusqu'à 20h en semaine)", description: "Le marché gourmand couvert de Tarbes." },
   ],
   gap: [
-    { title: "Marché traditionnel de Gap", place: "Place de la République et Place aux Herbes, Gap", recurring: "Mercredi et samedi, 8h-12h30", description: "Le marché traditionnel du centre-ville de Gap." },
+    { title: "Marché traditionnel de Gap", place: "Place de la République et Place aux Herbes, Gap", pos: [44.55861,6.0771], recurring: "Mercredi et samedi, 8h-12h30", description: "Le marché traditionnel du centre-ville de Gap." },
   ],
   nanterre: [
-    { title: "Marché du Centre", place: "Place du Maréchal Foch, Nanterre", recurring: "Mardi, jeudi et dimanche, 8h-13h30", description: "Le marché du centre-ville de Nanterre." },
+    { title: "Marché du Centre", place: "Place du Maréchal Foch, Nanterre", pos: [48.88885,2.19468], recurring: "Mardi, jeudi et dimanche, 8h-13h30", description: "Le marché du centre-ville de Nanterre." },
   ],
   creteil: [
-    { title: "Marché du Village", place: "Place de l'Abbaye, Créteil", recurring: "Mercredi et samedi, 7h-13h30", description: "Le marché du quartier de l'Abbaye à Créteil." },
+    { title: "Marché du Village", place: "Place de l'Abbaye, Créteil", pos: [48.77763,2.46985], recurring: "Mercredi et samedi, 7h-13h30", description: "Le marché du quartier de l'Abbaye à Créteil." },
   ],
   cergy: [
     { title: "Marché de Saint-Christophe", place: "Axe Majeur-Horloge, Cergy", recurring: "Mercredi et samedi, 8h30-13h15", description: "L'un des plus grands marchés d'Île-de-France, environ 244 exposants." },
@@ -15502,10 +15495,10 @@ const CITY_MARKETS = {
     { title: "Grand Marché Couvert (Marché aux Épices)", place: "Rue A. Siger / rue Isambert, Fort-de-France", recurring: "Lun.-ven. 6h-16h, samedi 6h-15h (fermé le dimanche)", description: "Le marché couvert historique de Fort-de-France, inauguré en 1886." },
   ],
   foix: [
-    { title: "Marché du vendredi", place: "Allées Villote, Halle Saint-Volusien et Place Violet, Foix", recurring: "Vendredi, 8h-13h", description: "Le grand marché hebdomadaire du centre de Foix." },
+    { title: "Marché du vendredi", place: "Allées Villote, Halle Saint-Volusien et Place Violet, Foix", pos: [42.96654,1.60644], recurring: "Vendredi, 8h-13h", description: "Le grand marché hebdomadaire du centre de Foix." },
   ],
   laon: [
-    { title: "Marché de la Halle", place: "Place Victor Hugo, Laon", recurring: "Samedi, 8h-13h30", description: "Le marché hebdomadaire du centre de Laon." },
+    { title: "Marché de la Halle", place: "Place Victor Hugo, Laon", pos: [49.57006,3.63383], recurring: "Samedi, 8h-13h30", description: "Le marché hebdomadaire du centre de Laon." },
   ],
   moulins: [
     { title: "Marché du Quartier des Champins", place: "Quartier des Champins, Moulins", recurring: "Mardi matin", description: "Le marché hebdomadaire de Moulins, une vingtaine d'exposants." },
@@ -15514,111 +15507,111 @@ const CITY_MARKETS = {
     { title: "Petite Halle", place: "Jean Macé, Bourg-en-Bresse", recurring: "Du mardi au dimanche, 8h-13h", description: "Le marché couvert de Bourg-en-Bresse, ouvert toute la semaine." },
   ],
   epernay: [
-    { title: "Halle Saint-Thibault", place: "Halle Saint-Thibault, Épernay", recurring: "Mercredi matin (petit marché), samedi matin (grand marché, environ 50 commerçants)", description: "Le marché couvert principal d'Épernay, capitale du Champagne." },
+    { title: "Halle Saint-Thibault", place: "Halle Saint-Thibault, Épernay", pos: [49.04139,3.95284], recurring: "Mercredi matin (petit marché), samedi matin (grand marché, environ 50 commerçants)", description: "Le marché couvert principal d'Épernay, capitale du Champagne." },
   ],
   ram: [
-    { title: "Marché de Ramatuelle", place: "Place de l'Ormeau, Ramatuelle", recurring: "Jeudi et dimanche matin, toute l'année, 8h-13h", description: "Le marché provençal du village de Ramatuelle." },
+    { title: "Marché de Ramatuelle", place: "Place de l'Ormeau, Ramatuelle", pos: [43.21518,6.61199], recurring: "Jeudi et dimanche matin, toute l'année, 8h-13h", description: "Le marché provençal du village de Ramatuelle." },
   ],
   lcv: [
     { title: "Marché du dimanche", place: "La Croix-Valmer", recurring: "Dimanche matin", description: "Le plus grand marché dominical du Golfe de Saint-Tropez, jusqu'à 170 exposants en saison." },
   ],
   sens: [
-    { title: "Marché des Halles", place: "Place de la République, Sens", recurring: "Lundi, mercredi, vendredi et samedi, 8h-13h", description: "Le marché couvert du centre-ville de Sens." },
+    { title: "Marché des Halles", place: "Place de la République, Sens", pos: [48.19778,3.28277], recurring: "Lundi, mercredi, vendredi et samedi, 8h-13h", description: "Le marché couvert du centre-ville de Sens." },
     { title: "Marché Champs-Plaisants", place: "Place des Champs-Plaisants, Sens", recurring: "Mercredi et dimanche, 8h-13h", description: "Le marché de quartier de Champs-Plaisants à Sens." },
   ],
   montgeron: [
-    { title: "Marché Saint-Hubert", place: "Avenue de la République, Montgeron", recurring: "Mercredi et samedi, 8h-13h", description: "Le marché principal de Montgeron, environ 70 commerçants." },
+    { title: "Marché Saint-Hubert", place: "Avenue de la République, Montgeron", pos: [48.70474,2.45961], recurring: "Mercredi et samedi, 8h-13h", description: "Le marché principal de Montgeron, environ 70 commerçants." },
   ],
   digne: [
-    { title: "Marché provençal de Digne-les-Bains", place: "Place du Général de Gaulle et Boulevard Gassendi, Digne-les-Bains", recurring: "Mercredi et samedi matin", description: "Élu plus beau marché de la région PACA et 7e de France en 2022." },
+    { title: "Marché provençal de Digne-les-Bains", place: "Place du Général de Gaulle et Boulevard Gassendi, Digne-les-Bains", pos: [44.09283,6.23602], recurring: "Mercredi et samedi matin", description: "Élu plus beau marché de la région PACA et 7e de France en 2022." },
   ],
   privas: [
-    { title: "Marché de Privas", place: "Place de l'Hôtel de Ville et Rue Élie Reynier, Privas", recurring: "Mercredi et samedi, 7h-12h", description: "Le marché hebdomadaire de la préfecture de l'Ardèche." },
+    { title: "Marché de Privas", place: "Place de l'Hôtel de Ville et Rue Élie Reynier, Privas", pos: [44.73532,4.59863], recurring: "Mercredi et samedi, 7h-12h", description: "Le marché hebdomadaire de la préfecture de l'Ardèche." },
   ],
   charleville: [
-    { title: "Marché des Halles / Place Nevers", place: "Place Nevers, Charleville-Mézières", recurring: "Mardi, jeudi et samedi, 8h-13h", description: "Le marché couvert du centre de Charleville-Mézières." },
+    { title: "Marché des Halles / Place Nevers", place: "Place Nevers, Charleville-Mézières", pos: [49.77384,4.71854], recurring: "Mardi, jeudi et samedi, 8h-13h", description: "Le marché couvert du centre de Charleville-Mézières." },
     { title: "Marché de la Ronde Couture", place: "Quartier Ronde Couture, Charleville-Mézières", recurring: "Dimanche matin, jusqu'à 13h", description: "Le marché dominical du quartier de la Ronde Couture." },
   ],
   tulle: [
     { title: "Marché de Tulle", place: "Cathédrale et quartier de la Gare, Tulle", recurring: "Mercredi et samedi, 8h-13h", description: "Le marché hebdomadaire de la préfecture de la Corrèze." },
   ],
   gueret: [
-    { title: "Marché de Guéret", place: "Place Bonnyaud, Guéret", recurring: "Jeudi et samedi, 8h-13h", description: "Le marché hebdomadaire du centre de Guéret." },
+    { title: "Marché de Guéret", place: "Place Bonnyaud, Guéret", pos: [46.16861,1.87061], recurring: "Jeudi et samedi, 8h-13h", description: "Le marché hebdomadaire du centre de Guéret." },
   ],
   lons: [
-    { title: "Marché place de Verdun", place: "Place de Verdun, Lons-le-Saunier", recurring: "Jeudi matin", description: "Le marché alimentaire du jeudi à Lons-le-Saunier." },
-    { title: "Marché cours Sully", place: "Cours Sully, Lons-le-Saunier", recurring: "Samedi, 8h-13h", description: "Le grand marché du samedi de Lons-le-Saunier." },
+    { title: "Marché place de Verdun", place: "Place de Verdun, Lons-le-Saunier", pos: [46.67422,5.55892], recurring: "Jeudi matin", description: "Le marché alimentaire du jeudi à Lons-le-Saunier." },
+    { title: "Marché cours Sully", place: "Cours Sully, Lons-le-Saunier", pos: [46.67427,5.54531], recurring: "Samedi, 8h-13h", description: "Le grand marché du samedi de Lons-le-Saunier." },
   ],
   montdemarsan: [
     { title: "Marché Saint-Roch", place: "Marché Saint-Roch, Mont-de-Marsan", recurring: "Mardi et samedi matin", description: "Le marché traditionnel de Mont-de-Marsan, avec les Arènes le mardi." },
   ],
   mende: [
-    { title: "Marché de Mende", place: "Place Urbain V et Place Chaptal, Mende", recurring: "Samedi, 7h-12h", description: "Le marché de producteurs de la préfecture de la Lozère." },
+    { title: "Marché de Mende", place: "Place Urbain V et Place Chaptal, Mende", pos: [44.51726,3.49768], recurring: "Samedi, 7h-12h", description: "Le marché de producteurs de la préfecture de la Lozère." },
   ],
   stlo: [
-    { title: "Marché de Saint-Lô", place: "Place de Gaulle, Saint-Lô", recurring: "Vendredi et samedi, 8h-13h", description: "Le marché hebdomadaire du centre de Saint-Lô." },
+    { title: "Marché de Saint-Lô", place: "Place de Gaulle, Saint-Lô", pos: [49.11541,-1.09129], recurring: "Vendredi et samedi, 8h-13h", description: "Le marché hebdomadaire du centre de Saint-Lô." },
   ],
   chalons: [
-    { title: "Marché de Châlons-en-Champagne", place: "Place Godart (Halles du Marché), Châlons-en-Champagne", recurring: "Mercredi, samedi et dimanche matin", description: "Le marché couvert historique de Châlons-en-Champagne." },
+    { title: "Marché de Châlons-en-Champagne", place: "Place Godart (Halles du Marché), Châlons-en-Champagne", pos: [48.95693,4.36315], recurring: "Mercredi, samedi et dimanche matin", description: "Le marché couvert historique de Châlons-en-Champagne." },
   ],
   chaumont: [
-    { title: "Marché des Halles de Chaumont", place: "Les Halles, 21 Rue Georges Clémenceau, Chaumont", recurring: "Mercredi et samedi, 7h30-13h (grand marché le samedi)", description: "Le marché couvert de Chaumont, en Haute-Marne." },
+    { title: "Marché des Halles de Chaumont", place: "Les Halles, 21 Rue Georges Clémenceau, Chaumont", pos: [48.11036,5.13987], recurring: "Mercredi et samedi, 7h30-13h (grand marché le samedi)", description: "Le marché couvert de Chaumont, en Haute-Marne." },
   ],
   barleduc: [
     { title: "Marché couvert de Bar-le-Duc", place: "Marché couvert, Bar-le-Duc", recurring: "Mardi, jeudi et samedi, 7h15-12h30", description: "Le marché couvert de la préfecture de la Meuse." },
   ],
   alencon: [
-    { title: "Marché de la Magdeleine", place: "Place de la Magdeleine, Alençon", recurring: "Jeudi et samedi matin", description: "Le plus grand marché d'Alençon, au pied de Notre-Dame." },
-    { title: "Marché de Courteille", place: "Place du Point du Jour, Alençon", recurring: "Dimanche matin", description: "Le marché alimentaire du quartier de Courteille." },
+    { title: "Marché de la Magdeleine", place: "Place de la Magdeleine, Alençon", pos: [48.43023,0.08925], recurring: "Jeudi et samedi matin", description: "Le plus grand marché d'Alençon, au pied de Notre-Dame." },
+    { title: "Marché de Courteille", place: "Place du Point du Jour, Alençon", pos: [48.43532,0.10502], recurring: "Dimanche matin", description: "Le marché alimentaire du quartier de Courteille." },
   ],
   vesoul: [
-    { title: "Marché des Halles de Vesoul", place: "Places Pierre-Rénet et République, Vesoul", recurring: "Jeudi et samedi matin", description: "Le marché couvert de Vesoul, jusqu'à 250 exposants le jeudi en été." },
+    { title: "Marché des Halles de Vesoul", place: "Places Pierre-Rénet et République, Vesoul", pos: [47.62113,6.16005], recurring: "Jeudi et samedi matin", description: "Le marché couvert de Vesoul, jusqu'à 250 exposants le jeudi en été." },
   ],
   epinal: [
-    { title: "Marché couvert d'Épinal", place: "Rue de la Comédie, Épinal", recurring: "Du mardi au samedi, horaires variables (env. 6h30-19h selon jours)", description: "Le marché couvert quotidien du centre d'Épinal." },
+    { title: "Marché couvert d'Épinal", place: "Rue de la Comédie, Épinal", pos: [48.17408,6.44968], recurring: "Du mardi au samedi, horaires variables (env. 6h30-19h selon jours)", description: "Le marché couvert quotidien du centre d'Épinal." },
   ],
   bobigny: [
-    { title: "Marché de La Ferme", place: "Rue de Normandie, Bobigny", recurring: "Mercredi et samedi matin", description: "Le marché couvert de La Ferme à Bobigny." },
-    { title: "Marché Édouard-Vaillant", place: "Rue de Vienne, Bobigny", recurring: "Mardi, jeudi et dimanche matin", description: "Le marché couvert Édouard-Vaillant à Bobigny." },
+    { title: "Marché de La Ferme", place: "Rue de Normandie, Bobigny", pos: [48.90916,2.4391], recurring: "Mercredi et samedi matin", description: "Le marché couvert de La Ferme à Bobigny." },
+    { title: "Marché Édouard-Vaillant", place: "Rue de Vienne, Bobigny", pos: [48.91149,2.46652], recurring: "Mardi, jeudi et dimanche matin", description: "Le marché couvert Édouard-Vaillant à Bobigny." },
   ],
   basseterre: [
-    { title: "Marché de Basse-Terre", place: "Centre-ville, Basse-Terre", recurring: "Tous les jours dès 6h, particulièrement animé le samedi matin", description: "Le marché coloré du centre-ville de Basse-Terre, en Guadeloupe." },
+    { title: "Marché de Basse-Terre", place: "Centre-ville, Basse-Terre", pos: [15.9931,-61.72971], recurring: "Tous les jours dès 6h, particulièrement animé le samedi matin", description: "Le marché coloré du centre-ville de Basse-Terre, en Guadeloupe." },
   ],
   cayenne: [
-    { title: "Marché Central de Cayenne", place: "Place du Coq, Cayenne", recurring: "Mercredi, vendredi et samedi, 4h-14h", description: "Le marché central de Cayenne, en Guyane." },
+    { title: "Marché Central de Cayenne", place: "Place du Coq, Cayenne", pos: [4.93618,-52.3344], recurring: "Mercredi, vendredi et samedi, 4h-14h", description: "Le marché central de Cayenne, en Guyane." },
   ],
   stdenisreunion: [
     { title: "Marché du Chaudron", place: "Le Chaudron, Saint-Denis, La Réunion", recurring: "Mercredi et dimanche matin, environ 6h-12h", description: "Un des grands marchés forains de Saint-Denis de La Réunion." },
   ],
   mamoudzou: [
-    { title: "Marché de Mamoudzou", place: "Boulevard Halidi-Selemani, Mamoudzou", recurring: "Du lundi au samedi, 8h-20h (fermé le dimanche)", description: "Le grand marché couvert de Mamoudzou, à Mayotte." },
+    { title: "Marché de Mamoudzou", place: "Boulevard Halidi-Selemani, Mamoudzou", pos: [-12.78113,45.23017], recurring: "Du lundi au samedi, 8h-20h (fermé le dimanche)", description: "Le grand marché couvert de Mamoudzou, à Mayotte." },
   ],
   dieppe: [
-    { title: "Grand marché de Dieppe", place: "Place Nationale et Grande Rue, Dieppe", recurring: "Samedi matin", description: "Le grand marché hebdomadaire du centre de Dieppe." },
+    { title: "Grand marché de Dieppe", place: "Place Nationale et Grande Rue, Dieppe", pos: [49.9265,1.0783], recurring: "Samedi matin", description: "Le grand marché hebdomadaire du centre de Dieppe." },
   ],
   dunkerque: [
     { title: "Marché du Centre-Ville", place: "Centre-ville, Dunkerque", recurring: "Mercredi matin, environ 200 exposants", description: "Le grand marché du centre-ville de Dunkerque." },
     { title: "Marché de Malo-les-Bains", place: "Malo-les-Bains, Dunkerque", recurring: "Mardi matin, environ 60 exposants", description: "Le marché du quartier balnéaire de Malo-les-Bains." },
   ],
   boulognesurmer: [
-    { title: "Marché Place Dalton", place: "Place Dalton, Boulogne-sur-Mer", recurring: "Mercredi et samedi matin, 8h-12h30", description: "Le marché traditionnel devant l'église Saint-Nicolas." },
+    { title: "Marché Place Dalton", place: "Place Dalton, Boulogne-sur-Mer", pos: [50.72302,1.60707], recurring: "Mercredi et samedi matin, 8h-12h30", description: "Le marché traditionnel devant l'église Saint-Nicolas." },
     { title: "Marché Quai Gambetta", place: "Quai Gambetta, Boulogne-sur-Mer", recurring: "Dimanche matin, 8h-12h30", description: "Le marché du dimanche face aux étals de poissons du quai Gambetta." },
   ],
   verdun: [
-    { title: "Marché couvert de Verdun", place: "Marché couvert, Verdun", recurring: "Vendredi matin, 8h-13h", description: "Le marché couvert hebdomadaire de Verdun." },
+    { title: "Marché couvert de Verdun", place: "Marché couvert, Verdun", pos: [49.15924,5.38402], recurring: "Vendredi matin, 8h-13h", description: "Le marché couvert hebdomadaire de Verdun." },
   ],
   beaune: [
-    { title: "Marché de Beaune", place: "Halles de Beaune, Place de la Halle, Place Fleury, Beaune", recurring: "Samedi, 8h-12h", description: "Le grand marché de Beaune, environ 180 exposants." },
+    { title: "Marché de Beaune", place: "Halles de Beaune, Place de la Halle, Place Fleury, Beaune", pos: [47.02275,4.83692], recurring: "Samedi, 8h-12h", description: "Le grand marché de Beaune, environ 180 exposants." },
   ],
   annemasse: [
-    { title: "Marché Place de la Libération", place: "Place de la Libération, Annemasse", recurring: "Mardi et vendredi, 8h-12h30", description: "Le grand marché du centre-ville d'Annemasse, plus de 200 exposants." },
-    { title: "Marché du Perrier", place: "Places du Jumelage et Jean Jaurès, Annemasse", recurring: "Mercredi, 8h-12h30", description: "Le marché du quartier du Perrier à Annemasse." },
+    { title: "Marché Place de la Libération", place: "Place de la Libération, Annemasse", pos: [46.19277,6.23574], recurring: "Mardi et vendredi, 8h-12h30", description: "Le grand marché du centre-ville d'Annemasse, plus de 200 exposants." },
+    { title: "Marché du Perrier", place: "Places du Jumelage et Jean Jaurès, Annemasse", pos: [46.18523,6.24447], recurring: "Mercredi, 8h-12h30", description: "Le marché du quartier du Perrier à Annemasse." },
   ],
   sete: [
     { title: "Marché du centre-ville", place: "Centre-ville, Sète", recurring: "Lundi, mercredi et vendredi matin", description: "Les marchés hebdomadaires du centre-ville de Sète." },
   ],
   laroche: [
-    { title: "Marché des Halles", place: "Place du Marché, La Roche-sur-Yon", recurring: "Tous les jours sauf lundi et mercredi, 8h-13h (7h le samedi)", description: "Le plus grand marché de produits frais de Vendée, certifié Qualité Marché." },
+    { title: "Marché des Halles", place: "Place du Marché, La Roche-sur-Yon", pos: [46.6702,-1.42365], recurring: "Tous les jours sauf lundi et mercredi, 8h-13h (7h le samedi)", description: "Le plus grand marché de produits frais de Vendée, certifié Qualité Marché." },
   ],
 };
 function buildMarketEvents(villes){
@@ -15639,8 +15632,9 @@ function buildMarketEvents(villes){
         time: "",
         recurring: m.recurring,
         place: m.place,
-        lat: cityCoords.lat + Math.cos(angle) * 0.004,
-        lng: cityCoords.lng + Math.sin(angle) * 0.004,
+        lat: m.pos ? m.pos[0] : cityCoords.lat + Math.cos(angle) * 0.004,   // vraie position : service officiel d'adresses et lieux de l'IGN (2 janv. 2027)
+        lng: m.pos ? m.pos[1] : cityCoords.lng + Math.sin(angle) * 0.004,
+        ...(m.pos ? {} : { approx: true }),   // adresse non trouvée : la fiche dit « Distance exacte inconnue »
         price: "Gratuit / accès libre",
         thumb: "",
         description: m.description || "",
@@ -16350,7 +16344,7 @@ function texteSur(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, c =>
 function titreAffiche(ev){ try { return window.WzSelection ? WzSelection.titre(ev, true) : ev.title; } catch (e) { return ev.title; } }
 function estComplet(ev){ return !!(window.WzSelection && WzSelection.complet && !ev.isPlace && WzSelection.complet(ev)); }
 function eventCardHTML(ev){
-  const distTxt = ev.distance != null ? ev.distance.toFixed(1).replace(".", ",") + (state.userPos ? " km" : " km du centre") : "";
+  const distTxt = ev.distance != null && !ev.approx ? ev.distance.toFixed(1).replace(".", ",") + (state.userPos ? " km" : " km du centre") : "";
    const dateTimeTxt = ev.isPlace ? (ev.recurring || "Horaires à vérifier") : (recurrenceLabel(ev) || (formatDate(ev.date) + " · " + heureOuInfo(ev)));
   const metaTxt = distTxt ? ("📍 " + distTxt + "  ·  🕐 " + dateTimeTxt) : ("🕐 " + dateTimeTxt);
   const thumbHTML = eventPhotoHTML(ev);
