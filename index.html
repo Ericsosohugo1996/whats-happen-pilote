@@ -67,6 +67,8 @@
 <link rel="stylesheet" href="min/nouveau/nouveau.css">
 <style id="wz-seo-links-css">#wz-seo-links,html body.wz-v2 #view-discover > #wz-seo-links{order:89}#wz-seo-links{text-align:center;font-size:12px;line-height:1.7;color:#9BA5C2;padding:18px 16px 4px}#wz-seo-links a{color:#9BA5C2;text-decoration:none}</style>
 <style id="wz-veil-css">html.wz-boot #view-discover,html.wz-boot .topbar,html.wz-boot .bottomnav,html.wz-boot #wz-nav,html.wz-boot #unified-explore-btn{visibility:hidden !important}
+/* fiche ouverte par un lien avant home-clean.js : jamais « Explorer » au-dessus d'elle */
+body:has(#view-detail:not(.hidden)) #unified-explore-btn{display:none !important}
 /* déc. 2026 : tant que le petit écran du début (ancien logo) est affiché, le fond de la page est lui aussi bleu nuit. Sur iPhone, Safari peut ne dessiner un court instant que ce fond (en attendant une feuille de style) : il était clair, d'où un flash blanc juste avant la mascotte. */
 html:has(> body > #splash-screen > .splash-logo),html:has(> body > #splash-screen > .splash-logo) body{background:#050e22 !important}
 /* l'ancien bonhomme plat reste caché : il s'animait avant celui en 3D, on croyait voir l'ouverture deux fois */
@@ -79,9 +81,10 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
    POUR ANNULER : supprimer ces 2 balises (wz-veil-css et wz-veil-js) dans index.html. */
 (function(){
   var d=document.documentElement; d.classList.add("wz-boot");
-  var t0=Date.now(), done=false;
+  var t0=Date.now(), done=false, ev=/[?&]ev=[^&]/.test(location.search);
   function ready(){
     var b=document.body; if(!b||!b.classList.contains("wz-v2")) return false;
+    if(/[?&]ev=[^&]/.test(location.search)&&!window.__wzLienVu&&Date.now()-t0<9000) return false;   /* lien vers une sortie : la fiche d'abord, jamais l'accueil entrevu avant elle (share-event.js) */
     if(document.getElementById("splash-screen")) return false;   /* le bonhomme de départ dure ~3,4 s : on attend qu'il ait disparu */
     var l=document.getElementById("wz-home-v2-css"); if(!l||!l.sheet) return false;
     if(b.classList.contains("wz-nocity")&&/[?&]ville=[^&]/.test(location.search)&&!window.__wzVilleVue) return false;   /* lien vers une ville : jamais « Que fais-tu aujourd'hui ? » entrevu avant elle (deeplink.js) */
@@ -103,7 +106,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   (function loop(){ if(done) return; try{
     var sp=!!document.getElementById("splash-screen"), now=Date.now();
     if(sp) seen=true; else if(seen&&!goneAt) goneAt=now;
-    if(ready()||(goneAt?now-goneAt>2500:(!seen&&now-t0>5500))||now-t0>12000) return setTimeout(go,60); }catch(e){ return go(); } setTimeout(loop,25); })();
+    if(ready()||(goneAt?now-goneAt>(ev?5000:2500):(!seen&&now-t0>5500))||now-t0>12000) return setTimeout(go,60); }catch(e){ return go(); } setTimeout(loop,25); })();
   /* sur un téléphone occupé, les minuteries ci-dessus attendent leur tour : on regarde aussi dès que le bonhomme de départ s'en va */
   document.addEventListener("DOMContentLoaded",function(){ try{ var ob=new MutationObserver(function(){ if(done) return ob.disconnect(); try{ if(ready()) go(); }catch(e){} }); ob.observe(document.body,{childList:true,attributes:true,attributeFilter:["class"]}); }catch(e){} });
   setTimeout(go,12500);
