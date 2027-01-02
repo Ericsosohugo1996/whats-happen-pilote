@@ -5,6 +5,7 @@
 //  - moins de 5 : page légère à la même adresse, avec les sorties de la commune s'il y en a, puis celles des environs, présentées comme telles.
 //    Elle n'est pas proposée à Google (noindex, hors du plan du site) ;
 //  - page ciblée disparue (« Expos à … ») : elle renvoie vers la page de la ville.
+// adresses-perdues.json : pages ciblées proposées à Google entre le 21 sept. 2026 et le 2 janv. 2027, disparues avant cette règle. Elles renvoient aussi vers la page de la ville.
 // Une ville qui n'a jamais eu de page doit toujours atteindre le minimum habituel.
 // Mémoire : sorties/communes.json, { adresse: [nom, département ou ville du site] }, relu avant que sorties/ soit refait.
 // Pour annuler : retirer les lignes « STABLES » de city-pages.js.
@@ -38,8 +39,10 @@ function ecrire(dossier, villes, ents) {
 const de = (nom) => (/^[aeiouyàâéèêëîïôœh]/i.test(nom) ? "d’" : "de ") + nom;
 const sansGoogle = (html, plus) => html.replace("<meta name=\"theme-color\"", "<meta name=\"robots\" content=\"noindex,follow\">\n" + (plus || "") + "<meta name=\"theme-color\"");
 
+const perdues = () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "adresses-perdues.json"), "utf8")).filter((r) => /^[a-z0-9-]+\/[a-z0-9-]+$/.test(r)); } catch (e) { return []; } };
+
 // pages légères et renvois ; rend le nombre de chaque
-function completer({ dossier, connus, ents, communes, cities, hubs, coords, lointaines, propres, voisines, outils }) {
+function completer({ dossier, connus, ents, communes, cities, hubs, coords, lointaines, propres, voisines, outils, anciennes = perdues() }) {
   const { shell, esc, km, itemsHtml, nameKey, sortEv, today, SITE, DAYS } = outils;
   const faites = new Set(ents.map((E) => E.slug)), n = { legeres: 0, renvois: 0 };
   const existe = (rel) => fs.existsSync(path.join(dossier, rel, "index.html"));
@@ -64,8 +67,8 @@ function completer({ dossier, connus, ents, communes, cities, hubs, coords, loin
     poser(slug, sansGoogle(shell({ title: "Sorties " + A.a(name) + " et autour | Whazup", desc: "Les sorties " + A.a(name) + " et dans les communes voisines, mises à jour chaque jour.", canonical: SITE + "/sorties/" + slug + "/", body })));
     n.legeres++;
   }
-  for (const rel of connus.sous) {
-    const slug = rel.split("/")[0]; if (existe(rel) || !existe(slug)) continue;
+  for (const rel of new Set(connus.sous.concat(anciennes))) {
+    const slug = rel.split("/")[0]; if (existe(rel) || !existe(slug) || !connus.villes[slug]) continue;
     const name = connus.villes[slug][0], url = "/sorties/" + slug + "/";
     poser(rel, sansGoogle(shell({ title: "Sorties " + A.a(name) + " | Whazup", desc: "Les sorties " + A.a(name) + ", mises à jour chaque jour.", canonical: SITE + url,
       body: "<h1>Sorties " + esc(A.a(name)) + "</h1>\n<p class=\"lead\">Cette liste n’a plus assez de sorties en ce moment.</p>\n<a class=\"cta\" href=\"" + url + "\">Voir toutes les sorties " + esc(A.a(name)) + "</a>\n" }), "<meta http-equiv=\"refresh\" content=\"0;url=" + url + "\">\n"));
