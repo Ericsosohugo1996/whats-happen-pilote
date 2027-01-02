@@ -6,7 +6,7 @@
 const { enFamille } = require("./en-famille.js");
 const MIN_TOTAL = 8, MIN_SANS = 15;   // 8 sorties en tout ; 15 si aucune n'est prévue spécialement
 const plat = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").toLowerCase();
-const PAS_A_DEUX = /\b(enfants?|famille|jeune public|petits|petites|kids|guignol|baby|comptines|mamans|ados?|adolescents?|scolaires?|celibataires?|conferences?|ateliers?|cours|stages?|initiation|cuisinez|audition|repetition|loto|belote|tarot|tournoi|don du sang|match|catch|quiz|rave|techno|hardcore|dub|conseil|reunion|assemblee|annulee?s?|reportee?s?|complet)\b|annul|report/;
+const PAS_A_DEUX = /\b(enfants?|famille|jeune public|petits|petites|kids|guignol|baby|comptines|mamans|ados?|adolescents?|scolaires?|celibataires?|conferences?|ateliers?|cours|stages?|initiation|cuisinez|audition|repetition|loto|belote|tarot|tournoi|don du sang|match|catch|quiz|cine.?club|projections?|telethon|rave|techno|hardcore|dub|conseil|reunion|assemblee|annulee?s?|reportee?s?|complet)\b|annul|report/;
 // « Folia » et « Folia - Tournée », « KYO » deux fois : une seule
 const cle = (t) => plat(t).replace(/\s*[([].*?[)\]]/g, "").replace(/\s+[-–—|]\s+.*$/, "").replace(/[^a-z0-9]+/g, " ").trim();
 function trier(ev, { an, estDe, doute }) {
