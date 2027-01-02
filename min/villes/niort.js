@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"niort",s:[],i:{},l:{},m:{niort:[{title:"Les Halles de Niort",place:"Les Halles, Niort",recurring:"Tous les jours sauf lundi (grands jours de marché : jeudi, samedi, dimanche)",description:"Le marché couvert central de Niort, plus de 30 exposants en extérieur les grands jours."}]},d:{}};

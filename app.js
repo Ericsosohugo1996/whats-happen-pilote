@@ -310,21 +310,31 @@ const { auth, db } = window.__wzFirebase(firebaseConfig);
 // auth.currentUser — sert à éviter qu'un écran lisant Firestore juste après le chargement
 // (ex. "Mon carnet"/passeport) ne conclue à tort que l'utilisateur n'a aucune donnée.
 window.__authReady = new Promise(function (resolve) { window.__authReadyResolve = resolve; });
-function showAccountError(message){
+function showAccountError(message, bonneNouvelle){
   const el = document.getElementById("account-error");
   el.textContent = message;
+  el.style.color = bonneNouvelle ? "#2e7d32" : "#c0392b";   // avant, le vert de « Email envoyé » restait sur les erreurs suivantes
   el.style.display = "block";
 }
 function hideAccountError(){
   document.getElementById("account-error").style.display = "none";
 }
+// case vide : on dit laquelle, et on y place le curseur (1er janvier 2027 : des points gris d'exemple faisaient croire que le mot de passe était écrit)
+function champManquant(email, password, creation){
+  if (email && password) return false;
+  document.getElementById(email ? "account-password" : "account-email").focus();
+  showAccountError(!email ? "Écris ton email dans la case « Email »."
+    : creation ? "Choisis un mot de passe (6 caractères au moins) et écris-le dans la case « Mot de passe »."
+    : "Écris ton mot de passe dans la case « Mot de passe » : elle est vide. Compte créé avec Google ? Touche « Continuer avec Google ».");
+  return true;
+}
 function translateAuthError(err){
   const code = err && err.code;
   if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-    return "Aucun compte ne correspond à cet email et ce mot de passe. Si tu n'as pas encore de compte, utilise \"Créer un compte\".";
+    return "Cet email et ce mot de passe ne vont pas ensemble. Compte créé avec Google ? Touche « Continuer avec Google ». Mot de passe perdu ? Touche « Mot de passe oublié ? ». Pas encore de compte ? Touche « Créer un compte ».";
   }
   if (code === "auth/email-already-in-use") {
-    return "Un compte existe déjà avec cet email. Utilise \"Se connecter\" avec ton mot de passe.";
+    return "Un compte existe déjà avec cet email. Touche « Se connecter » avec ton mot de passe, ou « Continuer avec Google » s'il a été créé avec Google.";
   }
   if (code === "auth/weak-password") {
     return "Le mot de passe doit faire au moins 6 caractères.";
@@ -414,10 +424,22 @@ function whazupEnrichiToHtml(text){
   out = out.replace(/\n/g, "<br>");
   return out;
 }
+// Déjà connecté sur ce téléphone : Firebase met de 1 à 4 s à retrouver le compte. En attendant, « On retrouve ton compte… » au lieu du formulaire de connexion.
+// Sans réponse après 12 s (réseau perdu), le formulaire revient. Seule trace gardée sur le téléphone : « un compte était ouvert » (ni email, ni nom).
+let compteAttente = null;
+function compteCherche(oui){
+  const mot = document.getElementById("account-cherche"), form = document.getElementById("account-logged-out");
+  clearTimeout(compteAttente);
+  if (!mot || !form) return;
+  mot.classList.toggle("hidden", !oui); form.classList.toggle("hidden", oui);
+  if (oui) compteAttente = setTimeout(() => compteCherche(false), 12000);
+}
 function renderAccountState(user){
   const loggedOut = document.getElementById("account-logged-out");
   const loggedIn = document.getElementById("account-logged-in");
   const accountBtn = document.getElementById("btn-account");
+  compteCherche(false);
+  try { if (user && !user.isAnonymous) localStorage.setItem("wz_compte", "1"); else localStorage.removeItem("wz_compte"); } catch (e) {}
   if (user && !user.isAnonymous){
     loggedOut.classList.add("hidden");
     loggedIn.classList.remove("hidden");
@@ -1424,6 +1446,34 @@ const CITIES = {
 // — dates et lieux vérifiés le 21/08/2026. Quelques événements génériques (marchés) complètent la
 // liste pour la démonstration.
 const SEED_EVENTS = [
+  {
+    id: "fortdefrance-bwadjak-show-2027-01-09",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Divers",
+    title: "Bwadjak Show : voitures décorées à La Savane",
+    date: "2027-01-09",
+    time: "10:00",
+    place: "La Savane, 97200 Fort-de-France",
+    lat: 14.603771, lng: -61.066646,
+    price: "Gratuit",
+    thumb: "",
+    description: "Les vieilles voitures repeintes et décorées pour le carnaval, à voir de 10h à 16h. Source : agenda culturel de Martinique.",
+  },
+  {
+    id: "fortdefrance-bet-a-fe-2027-01-30",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Divers",
+    title: "Bèt a Fé : parade de nuit du carnaval",
+    date: "2027-01-30",
+    time: "18:00",
+    place: "La Savane, 97200 Fort-de-France",
+    lat: 14.603771, lng: -61.066646,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Parade lumineuse dans le centre-ville, autour de La Savane, de 18h à 22h. Source : Carnaval Martinique.",
+  },
   // ===== Villes peu fournies, lot 6 — 30 déc. 2026 (38 sorties, sources officielles ou agendas locaux, absentes des robots) =====
   {
     id: "fortdefrance-le-premier-homme-2027-01-07",
@@ -2357,7 +2407,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2371,7 +2421,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2385,7 +2435,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2399,7 +2449,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2413,7 +2463,7 @@ const SEED_EVENTS = [
     time: "18:30",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2841,9 +2891,9 @@ const SEED_EVENTS = [
     time: "17:30",
     place: "Médiathèque Centru Cità, rue Favalelli, 20200 Bastia",
     lat: 42.697676, lng: 9.447886,
-    price: "Prix à vérifier",
+    price: "Gratuit",
     thumb: "",
-    description: "Conférence à la médiathèque du centre-ville. Source : agenda culturel corse.",
+    description: "Conférence à la médiathèque du centre-ville. Source : agenda de la ville de Bastia.",
   },
   {
     id: "bastia-mai-pesce-et-alain-gherardi-2027-01-29",
@@ -2912,7 +2962,7 @@ const SEED_EVENTS = [
     time: "06:00",
     place: "Salle Cassin, Pré l'Évêque, 55100 Verdun",
     lat: 49.154732, lng: 5.379283,
-    price: "Prix à vérifier",
+    price: "1,50 €",
     thumb: "",
     description: "Vide-grenier de 6h à 17h, petite restauration sur place. Source : Brocabrac.",
   },
@@ -2982,13 +3032,13 @@ const SEED_EVENTS = [
     category: "Expo",
     title: "Pulsations",
     date: "2026-12-30",
-    dateDebut: "2026-12-12", dateFin: "2027-01-23",
+    dateDebut: "2026-12-12", dateFin: "2027-01-23", periodes: [["2026-12-12", "2026-12-31"], ["2027-01-05", "2027-01-23"]], jours: [2, 3, 4, 5, 6],
     time: "",
     place: "Centre culturel La Source, place du Champ de Mars, 50000 Saint-Lô",
     lat: 49.116634, lng: -1.087441,
     price: "Prix à vérifier",
     thumb: "",
-    description: "Exposition d'arts visuels et de musique au centre culturel La Source. Jours et heures d'ouverture à vérifier. Source : Normandie Tourisme.",
+    description: "Exposition d'arts visuels et de musique au centre culturel La Source. Du mardi au samedi, dès 10h le mercredi et le samedi, dès 11h les autres jours. Source : Normandie Tourisme.",
   },
   {
     id: "ajaccio-peindre-ajaccio-peindre-la-corse-2027-04-30",
@@ -3001,7 +3051,7 @@ const SEED_EVENTS = [
     time: "09:00",
     place: "Palais Fesch, musée des Beaux-Arts, 50-52 rue Cardinal Fesch, 20000 Ajaccio",
     lat: 41.922297, lng: 8.738457,
-    price: "Prix à vérifier",
+    price: "10 €, réduit 6 €",
     thumb: "",
     description: "Peintures, dessins et aquarelles de la Corse, dans les collections du musée. Musée fermé du 1er au 16 janvier. Source : agenda culturel de Corse.",
   },
@@ -3016,7 +3066,7 @@ const SEED_EVENTS = [
     time: "09:00",
     place: "Palais Fesch, musée des Beaux-Arts, 50-52 rue Cardinal Fesch, 20000 Ajaccio",
     lat: 41.922297, lng: 8.738457,
-    price: "Prix à vérifier",
+    price: "10 €, réduit 6 €",
     thumb: "",
     description: "Un voyage imaginaire vers un continent englouti, à travers des œuvres d'art. Musée fermé du 1er au 16 janvier. Source : agenda culturel de Corse.",
   },
@@ -3031,7 +3081,7 @@ const SEED_EVENTS = [
     time: "14:00",
     place: "Chapelle Sainte-Lucie, 79 cours Napoléon, 20000 Ajaccio",
     lat: 41.927689, lng: 8.738525,
-    price: "Prix à vérifier",
+    price: "Gratuit",
     thumb: "",
     description: "Crèches artisanales, à voir à partir de 14h. Source : agenda culturel de Corse.",
   },
@@ -3042,13 +3092,13 @@ const SEED_EVENTS = [
     category: "Expo",
     title: "Paréidolie, quand les arbres nous murmurent",
     date: "2026-12-30",
-    dateDebut: "2026-09-20", dateFin: "2027-01-27",
-    time: "",
+    dateDebut: "2026-09-20", dateFin: "2027-01-27", periodes: [["2026-09-20", "2026-12-31"], ["2027-01-04", "2027-01-27"]], jours: [1, 2, 3, 4, 5], horaires: { debut: "10:00", fin: "18:00" },
+    time: "10:00",
     place: "Ostal del Telh, 1 rue Jean Moulin, 15000 Aurillac",
     lat: 44.917798, lng: 2.426578,
     price: "Gratuit",
     thumb: "",
-    description: "Sculptures en bois de Michel Belda et gravures de la Société artistique du Cantal. Jours et heures d'ouverture à vérifier. Source : agenda culturel du Cantal.",
+    description: "Sculptures en bois de Michel Belda et gravures de la Société artistique du Cantal. Du lundi au vendredi, de 10h à 13h et de 14h à 18h. Source : agenda culturel du Cantal.",
   },
   {
     id: "aurillac-conference-musicale-pierre-biron-2027-01-14",
@@ -3357,7 +3407,7 @@ const SEED_EVENTS = [
     time: "19:30",
     place: "Cathédrale Santa Maria Assunta, Ajaccio",
     lat: 41.917381, lng: 8.737849,
-    price: "Payant",
+    price: "Dès 33 €",
     thumb: "",
     description: "Concert à la bougie dans la cathédrale, dès 8 ans. Source : agenda.corsica.",
   },
@@ -3371,7 +3421,7 @@ const SEED_EVENTS = [
     time: "21:30",
     place: "Cathédrale Santa Maria Assunta, Ajaccio",
     lat: 41.917381, lng: 8.737849,
-    price: "Payant",
+    price: "Dès 39,50 €",
     thumb: "",
     description: "Concert à la bougie dans la cathédrale, dès 8 ans. Source : agenda.corsica.",
   },
@@ -3441,7 +3491,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Théâtre l'Empire, 30 cours Napoléon, 20000 Ajaccio",
     lat: 41.921443, lng: 8.737444,
-    price: "Payant",
+    price: "33 €",
     thumb: "",
     description: "Le spectacle d'humour de José Cruz sur le Portugal. Source : agenda.corsica.",
   },
@@ -3539,7 +3589,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3553,7 +3603,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3567,7 +3617,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3581,7 +3631,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3595,7 +3645,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3609,7 +3659,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3679,7 +3729,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "27 à 44 €",
     thumb: "",
     description: "Pièce de Jean-Claude Grumberg avec Christine Murillo et Jean-Pierre Darroussin, 1h20. Source : programme d'Anthéa.",
   },
@@ -3693,7 +3743,7 @@ const SEED_EVENTS = [
     time: "16:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "27 à 44 €",
     thumb: "",
     description: "Pièce de Jean-Claude Grumberg avec Christine Murillo et Jean-Pierre Darroussin, 1h20. Source : programme d'Anthéa.",
   },
@@ -3707,7 +3757,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck. Source : programme d'Anthéa.",
   },
@@ -3721,7 +3771,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck. Source : programme d'Anthéa.",
   },
@@ -3735,7 +3785,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck. Source : programme d'Anthéa.",
   },
@@ -3763,7 +3813,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "49 à 71 €",
     thumb: "",
     description: "La pièce de Florian Zeller avec Pierre Arditi, 1h30. Source : programme d'Anthéa.",
   },
@@ -3777,7 +3827,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "49 à 71 €",
     thumb: "",
     description: "La pièce de Florian Zeller avec Pierre Arditi, 1h30. Source : programme d'Anthéa.",
   },
@@ -3791,7 +3841,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "49 à 71 €",
     thumb: "",
     description: "La pièce de Florian Zeller avec Pierre Arditi, 1h30. Source : programme d'Anthéa.",
   },
@@ -3819,7 +3869,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "27 à 44 €",
     thumb: "",
     description: "La pièce de Jean Genet par la Comédie-Française. Source : programme d'Anthéa.",
   },
@@ -3833,7 +3883,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "27 à 44 €",
     thumb: "",
     description: "La pièce de Jean Genet par la Comédie-Française. Source : programme d'Anthéa.",
   },
@@ -3889,7 +3939,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "25 €, réduit 21 €",
     thumb: "",
     description: "Une création de théâtre à La Passerelle. Source : Théâtre La Passerelle.",
   },
@@ -3903,7 +3953,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "25 €, réduit 21 €",
     thumb: "",
     description: "Clown et magie, deux soirs de suite. Source : Théâtre La Passerelle.",
   },
@@ -3917,7 +3967,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "25 €, réduit 21 €",
     thumb: "",
     description: "Clown et magie, deux soirs de suite. Source : Théâtre La Passerelle.",
   },
@@ -3931,7 +3981,7 @@ const SEED_EVENTS = [
     time: "18:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "18 €, réduit 14 €",
     thumb: "",
     description: "Théâtre à La Passerelle. Source : Théâtre La Passerelle.",
   },
@@ -3945,7 +3995,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "25 €, réduit 21 €",
     thumb: "",
     description: "Spectacle de danse à La Passerelle. Source : Théâtre La Passerelle.",
   },
@@ -3959,7 +4009,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "5 €",
     thumb: "",
     description: "Deux concerts : samedi soir et dimanche matin. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -3973,7 +4023,7 @@ const SEED_EVENTS = [
     time: "11:00",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "5 €",
     thumb: "",
     description: "Deux concerts : samedi soir et dimanche matin. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -3987,7 +4037,7 @@ const SEED_EVENTS = [
     time: "20:15",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "Gratuit",
     thumb: "",
     description: "Soirée de petits formats joués par des amateurs. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4001,7 +4051,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "10 à 16 €",
     thumb: "",
     description: "Spectacle de danse au Théâtre d'Aurillac. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4015,7 +4065,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "10 à 16 €",
     thumb: "",
     description: "Spectacle au Théâtre d'Aurillac. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4029,7 +4079,7 @@ const SEED_EVENTS = [
     time: "15:00",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "Gratuit",
     thumb: "",
     description: "Spectacle du dimanche après-midi. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4043,7 +4093,7 @@ const SEED_EVENTS = [
     time: "18:00",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "5 €",
     thumb: "",
     description: "Spectacle au Théâtre d'Aurillac. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4337,7 +4387,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Grand Carbet, parc culturel Aimé Césaire, place José-Marti, 97200 Fort-de-France",
     lat: 14.60898, lng: -61.07268,
-    price: "Payant",
+    price: "Dès 40,37 €",
     thumb: "",
     description: "Le spectacle de Nordine Ganso. Source : agenda culturel de Martinique.",
   },
@@ -4421,7 +4471,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "28 €, réduit 18 €",
     thumb: "",
     description: "D'après le roman de David Foenkinos, mise en scène de Sophie Accard, 1h30, dès 11 ans. Source : agenda culturel de la Manche.",
   },
@@ -4435,7 +4485,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "18 €, réduit 12 €",
     thumb: "",
     description: "Drame familial adapté de Rodogune, de Corneille, dès 12 ans. Source : agenda culturel de la Manche.",
   },
@@ -4520,7 +4570,7 @@ const SEED_EVENTS = [
     time: "17:00",
     place: "Salle Jean-Despas, 16 boulevard Vasserot, 83990 Saint-Tropez",
     lat: 43.270203, lng: 6.64048,
-    price: "Payant",
+    price: "25 €, moins de 16 ans 10 €",
     thumb: "",
     description: "Spectacle de mentalisme de Léo Brière. Source : office de tourisme de Saint-Tropez.",
   },
@@ -4531,12 +4581,12 @@ const SEED_EVENTS = [
     category: "Musique classique",
     title: "Clarissa Bevilacqua et Elise Bertrand : récital de violon",
     date: "2027-02-11",
-    time: "19:00",
+    time: "20:00",
     place: "Église Notre-Dame-de-l'Assomption, rue du Commandant Guichard, 83990 Saint-Tropez",
     lat: 43.272916, lng: 6.639822,
-    price: "Payant",
+    price: "20 €, moins de 16 ans 10 €",
     thumb: "",
-    description: "Récital de violon de la saison La Renaissance hors les murs. Source : office de tourisme de Saint-Tropez.",
+    description: "Récital de violon de la saison La Renaissance hors les murs. Source : billetterie de la saison.",
   },
   {
     id: "st-le-cid-2027-02-19",
@@ -4548,7 +4598,7 @@ const SEED_EVENTS = [
     time: "19:00",
     place: "Salle Jean-Despas, 16 boulevard Vasserot, 83990 Saint-Tropez",
     lat: 43.270203, lng: 6.64048,
-    price: "Payant",
+    price: "20 €, moins de 16 ans 10 €",
     thumb: "",
     description: "La pièce de Corneille, dans la saison La Renaissance hors les murs. Source : office de tourisme de Saint-Tropez.",
   },
@@ -4562,7 +4612,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Centre culturel Alb'Oru, 13 rue Saint-Exupéry, 20600 Bastia",
     lat: 42.677297, lng: 9.439836,
-    price: "Payant",
+    price: "Dès 5 €",
     thumb: "",
     description: "Concert de Marguerite au centre culturel Alb'Oru. Source : agenda de la ville de Bastia.",
   },
@@ -5052,7 +5102,7 @@ const SEED_EVENTS = [
     time: "19:00",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "18 €, réduit 12 €",
     thumb: "",
     description: "La compagnie L'Unijambiste au théâtre de Saint-Lô. Source : agenda culturel de la Manche.",
   },
@@ -5066,7 +5116,7 @@ const SEED_EVENTS = [
     time: "19:00",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "28 €, réduit 18 €",
     thumb: "",
     description: "Spectacle de danse de Marie-Claude Pietragalla autour de Barbara. Source : agenda culturel de la Manche.",
   },
@@ -5080,7 +5130,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "18 €, réduit 12 €",
     thumb: "",
     description: "Pièce avec Roger Dupré et Léonard Berthet-Rivière. Source : agenda culturel de la Manche.",
   },
@@ -5094,7 +5144,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Cirque de Marcelo Nunes, 50 minutes, suivi d'une rencontre avec les artistes. Source : programme de Transversales.",
   },
@@ -5108,7 +5158,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Centre social Cité Verte, 1 rue Georges Brassens, 55100 Verdun",
     lat: 49.160031, lng: 5.369301,
-    price: "Payant",
+    price: "15 €, réduit 6 €",
     thumb: "",
     description: "Concert de Salga la luna à la Cité Verte. Source : programme de Transversales.",
   },
@@ -5122,7 +5172,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Mathias Lévy en concert. Source : programme de Transversales.",
   },
@@ -5136,7 +5186,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "D'après le roman de Tanguy Viel, avec Emmanuel Noblet et Vincent Garanger. Source : programme de Transversales.",
   },
@@ -5150,7 +5200,7 @@ const SEED_EVENTS = [
     time: "15:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Danse de Sylvère Lamotte. Source : programme de Transversales.",
   },
@@ -5164,7 +5214,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Pièce du Théâtre de la Manufacture, mise en scène par Julia Vidit. Source : programme de Transversales.",
   },
@@ -5178,7 +5228,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Romain Dubois en concert. Source : programme de Transversales.",
   },
@@ -5222,7 +5272,7 @@ const SEED_EVENTS = [
     lat: 15.9944, lng: -61.7275,
     price: "Prix à vérifier",
     thumb: "",
-    description: "Deux soirs à L'Artchipel, salle Anacaona, les 26 et 27 février. Source : programme de L'Artchipel sur guadeloupe.net.",
+    description: "Séance à confirmer par L'Artchipel, vérifier avant de venir. Celle du 27 février est annoncée. Source : programme de L'Artchipel sur guadeloupe.net.",
   },
   {
     id: "basseterre-les-noctambules-2027-02-27",
@@ -5236,7 +5286,7 @@ const SEED_EVENTS = [
     lat: 15.9944, lng: -61.7275,
     price: "Prix à vérifier",
     thumb: "",
-    description: "Deux soirs à L'Artchipel, salle Anacaona, les 26 et 27 février. Source : programme de L'Artchipel sur guadeloupe.net.",
+    description: "Théâtre, salle Anacaona. Source : programme de L'Artchipel sur guadeloupe.net.",
   },
   {
     id: "stdenisreunion-kabary-sur-les-routes-du-maloya-2027-02-06",
@@ -5744,7 +5794,7 @@ const SEED_EVENTS = [
     place: "Alpexpo, Grenoble",
     lat: 45.1546344,
     lng: 5.7352277,
-    price: "Payant",
+    price: "38 à 42 €",
     thumb: "",
     description: "One-woman-show de Sarah Schwab, à Alpexpo Grenoble."
   },
@@ -5777,21 +5827,6 @@ const SEED_EVENTS = [
     price: "Payant",
     thumb: "",
     description: "Concert au musée Ingres Bourdelle (MIB) de Montauban."
-  },
-  {
-    id: "nanterre-rush-2027-02",
-    scene: "musique",
-    city: "nanterre",
-    category: "Musique",
-    title: "Rush",
-    date: "2027-02-19",
-    time: "20:00",
-    place: "Plenitude Arena, Nanterre",
-    lat: 48.895226,
-    lng: 2.229182,
-    price: "Payant",
-    thumb: "",
-    description: "Concert « Rush », à la Plenitude Arena de Nanterre."
   },
   {
     id: "lyon-disney-en-concert-2026-12",
@@ -7069,21 +7104,6 @@ const SEED_EVENTS = [
     description: "Concert du Dal Sasso Big Band, Africa Brass Revisited, au Théâtre Denis de Hyères.",
   },
   {
-    id: "laroche-fauxfaire-fauxvoir",
-    scene: "spectacle",
-    city: "laroche",
-    category: "Magie",
-    title: "FauxFaire FauxVoir",
-    date: "2027-01-07",
-    time: "20:30",
-    place: "Le Grand R, Place Jeannie-Mazurelle, La Roche-sur-Yon",
-    lat: 46.6705,
-    lng: -1.4266,
-    price: "Payant",
-    thumb: "",
-    description: "Spectacle de magie et mentalisme FauxFaire FauxVoir, au Grand R, Scène nationale de La Roche-sur-Yon.",
-  },
-  {
     id: "dieppe-phedre",
     scene: "spectacle",
     city: "dieppe",
@@ -7105,7 +7125,7 @@ const SEED_EVENTS = [
     category: "Humour",
     title: "Régis Mailhot — Nouveaux Ridicules",
     date: "2027-01-31",
-    time: "20:30",
+    time: "16:00",
     place: "Théâtre de la Ville d'Auch, Place de la Libération, Auch",
     lat: 43.6459,
     lng: 0.5860,
@@ -9309,14 +9329,14 @@ const SEED_EVENTS = [
     scene: "musique",
     city: "paris",
     category: "Musique",
-    title: "SCH",
+    title: "SCH - Complet",
     date: "2027-04-24",
     time: "20:00",
     place: "Stade de France, Saint-Denis",
     lat: 48.9244, lng: 2.3601,
-    price: "Payant",
+    price: "65 à 165 €",
     thumb: "",
-    description: "Concert du rappeur marseillais SCH au Stade de France.",
+    description: "Concert du rappeur marseillais SCH au Stade de France. La date du 24 avril est complète, une autre a été ajoutée le 23 avril. Source : Stade de France.",
   },
   {
     id: "paris-stadedefrance-oasis",
@@ -9325,13 +9345,13 @@ const SEED_EVENTS = [
     category: "Musique",
     title: "Oasis",
     date: "2027-07-20",
-    time: "20:00",
+    time: "",
     place: "Stade de France, Saint-Denis",
     lat: 48.9244, lng: 2.3601,
     price: "Payant",
     featured: true,
     thumb: "",
-    description: "Concert du groupe britannique Oasis au Stade de France, dans le cadre de leur tournée de retrouvailles.",
+    description: "Concert du groupe britannique Oasis au Stade de France, dans le cadre de leur tournée de retrouvailles. Heure à vérifier. Le 31 décembre, Live Nation n'avait plus de billets en vente. Source : Live Nation.",
   },
   {
     id: "lille-zenitharena-florent-pagny",
@@ -9555,8 +9575,8 @@ const SEED_EVENTS = [
     date: "2027-02-06",
     time: "20:00",
     place: "Zénith de Dijon",
-    lat: 47.3012, lng: 5.0109,
-    price: "Payant",
+    lat: 47.356341, lng: 5.058915,
+    price: "39 à 69 €",
     thumb: "",
     description: "Concert de Claudio Capeo au Zénith de Dijon.",
   },
@@ -9737,8 +9757,8 @@ const SEED_EVENTS = [
     date: "2027-01-09",
     time: "20:30",
     place: "Grand Auditorium, Palais des Festivals, Cannes",
-    lat: 43.5488, lng: 7.0174,
-    price: "Payant",
+    lat: 43.550654, lng: 7.018167,
+    price: "27 à 55 €",
     thumb: "",
     description: "Concert de Luz Casal au Grand Auditorium du Palais des Festivals de Cannes.",
   },
@@ -9807,8 +9827,8 @@ const SEED_EVENTS = [
     date: "2027-03-27",
     time: "20:30",
     place: "Paloma, Grande Salle, Nîmes",
-    lat: 43.8508, lng: 4.4002,
-    price: "Payant",
+    lat: 43.855801, lng: 4.405894,
+    price: "Dès 27 €",
     thumb: "",
     description: "Concert d'Adèle Castillon à la Grande Salle de Paloma, Nîmes.",
   },
@@ -9820,9 +9840,9 @@ const SEED_EVENTS = [
     title: "Hommage à France Gall",
     date: "2027-04-24",
     time: "20:00",
-    place: "Le Kursaal, Salle Europe, Dunkerque",
-    lat: 51.0505, lng: 2.3745,
-    price: "Payant",
+    place: "Le Kursaal, Salle Jean Bart, Dunkerque",
+    lat: 51.0491, lng: 2.388555,
+    price: "39 €",
     thumb: "",
     description: "Concert hommage à France Gall, au Kursaal de Dunkerque.",
   },
@@ -11721,9 +11741,9 @@ mode: "liste",
 }; 
  
 // ---- lieux emblématiques transformés en "événements toujours ouverts" ----
-function buildPlaceEvents(){
+function buildPlaceEvents(villes){   // sans liste : toutes ; min/app-villes.js ajoute les autres villes après l'accueil (alleger.js)
   const results = [];
-  Object.keys(CITY_INFO).forEach(cityKey => {
+  (villes || Object.keys(CITY_INFO)).forEach(cityKey => {
     const info = CITY_INFO[cityKey];
     const cityCoords = CITIES[cityKey];
     if (!info.tags || !cityCoords) return;
@@ -12272,9 +12292,9 @@ const CITY_MARKETS = {
     { title: "Marché des Halles", place: "Place du Marché, La Roche-sur-Yon", recurring: "Tous les jours sauf lundi et mercredi, 8h-13h (7h le samedi)", description: "Le plus grand marché de produits frais de Vendée, certifié Qualité Marché." },
   ],
 };
-function buildMarketEvents(){
+function buildMarketEvents(villes){
   const results = [];
-  Object.keys(CITY_MARKETS).forEach(cityKey => {
+  (villes || Object.keys(CITY_MARKETS)).forEach(cityKey => {
     const cityCoords = CITIES[cityKey];
     if (!cityCoords) return;
     CITY_MARKETS[cityKey].forEach((m, i) => {
@@ -12524,6 +12544,10 @@ function saveLocalEvents(){
 // au format AAAA-MM-JJ. Résultat gardé une minute (la fonction est appelée pour chaque événement).
 // (var : utilisable même si une fonction plus haut dans le fichier l'appelle pendant le chargement)
 var __parisFmt = null, __parisCache = null, __parisCacheMin = -1;
+// Outre-mer : un téléphone réglé à l'heure du territoire garde SA date. Avec celle de Paris, le site passait à « demain » dès 19 h aux Antilles et 20 h en Guyane (2 janvier 2027).
+// Ailleurs, rien ne change. Les noms en double sont ceux que certains téléphones donnent au même fuseau.
+var __OUTRE_MER = /^(America\/(Martinique|Guadeloupe|Port_of_Spain|Puerto_Rico|Marigot|St_Barthelemy|Cayenne|Miquelon)|Indian\/(Reunion|Mayotte)|Pacific\/(Noumea|Tahiti|Marquesas|Gambier|Wallis))$/;
+window.__wzFuseau = (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; return __OUTRE_MER.test(z) ? z : "Europe/Paris"; } catch (e) { return "Europe/Paris"; } })();
 function parisIsoDate(days){
   days = days || 0;
   const now = Date.now(), min = Math.floor(now / 60000);
@@ -12531,7 +12555,7 @@ function parisIsoDate(days){
   if (__parisCache[days]) return __parisCache[days];
   let y, m, d;
   try {
-    if (!__parisFmt) __parisFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
+    if (!__parisFmt) __parisFmt = new Intl.DateTimeFormat("en-CA", { timeZone: window.__wzFuseau || "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
     const parts = {};
     __parisFmt.formatToParts(new Date(now)).forEach(p => { parts[p.type] = p.value; });
     y = +parts.year; m = +parts.month; d = +parts.day;
@@ -13194,7 +13218,7 @@ function __nearMeShow(){
 function curatedCityKeys(){
   const keys = new Set();
   SEED_EVENTS.forEach(ev => keys.add(ev.city));
-  (window.__wzVillesPasse || []).forEach(k => keys.add(k));   // villes des sorties déjà passées, chargées plus tard (alleger.js)
+  (window.__wzVillesPasse || []).forEach(k => keys.add(k));   // villes dont les sorties et les lieux arrivent plus tard (alleger.js)
   if (typeof OPENAGENDA_SOURCES !== "undefined") OPENAGENDA_SOURCES.forEach(s => keys.add(s.cityKey));
   if (typeof PLACE_EVENTS !== "undefined") PLACE_EVENTS.forEach(ev => keys.add(ev.city));
   return keys;
@@ -13598,8 +13622,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
  
   let invite = false, connecte = false, deja = null;   // invite : session sans compte en cours ; deja : favoris du compte quitté pendant cette visite
-  auth.onAuthStateChanged(user => {
+  // Créer un compte garde la même session : Firebase ne prévient pas, il faut mettre l'écran à jour soi-même (compteCree).
+  // compte ouvert : le formulaire de connexion est remis à zéro
+  const oublierMotDePasse = () => {
+    const mdp = document.getElementById("account-password"); if (!mdp) return;
+    mdp.value = "";
+    if (mdp.type !== "password"){ const b = mdp.parentNode.querySelector(".wz-pw-btn"); if (b) b.click(); mdp.type = "password"; }   // « Afficher » avait été touché : son bouton suit (show-password.js)
+  };
+  const surEtat = user => {
   renderAccountState(user);
+  if (user && !user.isAnonymous) oublierMotDePasse();
   if (user) {
     loadFromCloud(user, invite && !user.isAnonymous, deja);
     invite = user.isAnonymous; connecte = !user.isAnonymous;
@@ -13612,7 +13644,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.__wzSoireeAuthFailed) window.__wzSoireeAuthFailed(e); // invité d'une soirée : écran de secours
     });
   }
-});
+};
+  try { if (localStorage.getItem("wz_compte")) compteCherche(true); } catch (e) {}
+  auth.onAuthStateChanged(surEtat);
+  const compteCree = () => { if (!connecte){ surEtat(auth.currentUser); document.dispatchEvent(new Event("wz-compte-cree")); } closeAccountModalAndResume(); if (typeof showShareToast === "function") showShareToast("✓ Tu es connecté"); };
  
   const accountModal = document.getElementById("account-modal");
   document.getElementById("btn-account").onclick = () => accountModal.classList.remove("hidden");
@@ -13635,10 +13670,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hideAccountError();
     const email = document.getElementById("account-email").value.trim();
     const password = document.getElementById("account-password").value;
-    if (!email || !password) {
-      showAccountError("Remplis ton email et ton mot de passe avant de valider.");
-      return;
-    }
+    if (champManquant(email, password)) return;
       auth.signInWithEmailAndPassword(email, password)
       .then(() => closeAccountModalAndResume())
       .catch(err => showAccountError(translateAuthError(err)));
@@ -13648,23 +13680,20 @@ document.addEventListener("DOMContentLoaded", () => {
     hideAccountError();
     const email = document.getElementById("account-email").value.trim();
     const password = document.getElementById("account-password").value;
-    if (!email || !password) {
-      showAccountError("Remplis ton email et ton mot de passe avant de valider.");
-      return;
-    }
+    if (champManquant(email, password, true)) return;
     const credential = firebase.auth.EmailAuthProvider.credential(email, password); 
     const current = auth.currentUser;
     const doSignup = (current && current.isAnonymous)
       ? current.linkWithCredential(credential)
       : auth.createUserWithEmailAndPassword(email, password);
        doSignup
-      .then(() => closeAccountModalAndResume())
+      .then(compteCree)
       .catch(err => {
         if (err.code === "auth/email-already-in-use" || err.code === "auth/credential-already-in-use") {
           auth.signInWithEmailAndPassword(email, password)
-            .then(() => closeAccountModalAndResume())
+            .then(compteCree)
             .catch(function(){
-              showAccountError("Un compte existe déjà avec cet email, mais ce mot de passe ne correspond pas. Utilise \"Mot de passe oublié ?\" juste au-dessus pour le réinitialiser.");
+              showAccountError("Un compte existe déjà avec cet email, mais ce mot de passe ne correspond pas. Compte créé avec Google ? Touche « Continuer avec Google ». Sinon, touche « Mot de passe oublié ? » juste au-dessus.");
             });
         } else {
           showAccountError(translateAuthError(err));
@@ -13676,20 +13705,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (forgotPasswordLink) {
     forgotPasswordLink.addEventListener("click", (e) => {
       e.preventDefault();
-      const errEl = document.getElementById("account-error");
       const email = document.getElementById("account-email").value.trim();
       if (!email) {
-        errEl.style.color = "#c0392b";
         showAccountError("Tape d'abord ton email ci-dessus, puis clique à nouveau sur \"Mot de passe oublié ?\".");
         return;
       }
       auth.sendPasswordResetEmail(email)
         .then(() => {
-          errEl.style.color = "#2e7d32";
-                 showAccountError("✓ Email envoyé ! S'il n'arrive pas sous 5 min, regarde dans tes spams : il vient de \"noreply@whazup-46bb4.firebaseapp.com\" avec pour objet \"Reset your password\" (en anglais, c'est normal).");  
+                 showAccountError("✓ Email envoyé ! S'il n'arrive pas sous 5 min, regarde dans tes spams : il vient de \"noreply@whazup-46bb4.firebaseapp.com\" avec pour objet \"Reset your password\" (en anglais, c'est normal).", true);  
         })
         .catch(err => {
-          errEl.style.color = "#c0392b";
           showAccountError(translateAuthError(err));
         });
     });
@@ -13703,11 +13728,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ? current.linkWithPopup(provider)
       : auth.signInWithPopup(provider);
        doGoogle
-      .then(() => closeAccountModalAndResume())
+      .then(compteCree)
       .catch(err => {
         if (err.code === "auth/credential-already-in-use") {
           auth.signInWithCredential(err.credential)
-            .then(() => closeAccountModalAndResume())
+            .then(compteCree)
             .catch(err2 => showAccountError(translateAuthError(err2)));
         } else if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
           showAccountError(translateAuthError(err));
@@ -13728,14 +13753,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Mettre une fiche en ligne : l'email et le contact de la personne partent dans « communityContacts » (administrateur seulement),
   // la fiche publique n'en garde rien. Les deux écritures passent ensemble, ou aucune.
+  // une photo jamais publiée ne reste pas dans une fiche refusée
+  function refus(s){ return { status: s, photoAttente: firebase.firestore.FieldValue.delete() }; }
   function validerFiche(id){
     const ref = db.collection("communityEvents").doc(id);
     return ref.get().then(d => {
-      const ev = d.data() || {}, prive = {}, maj = { status: "approved" }, lot = db.batch();
+      const ev = d.data() || {}, P = window.__wzPhotoFiche, t = P && P.sure(ev.photoAttente);
+      if (ev.photoAttente && !P) throw new Error("page pas encore prête");   // jamais de photo effacée sans avoir été rangée
+      return (t ? P.ranger(id, t) : Promise.resolve("")).then(url => [ev, url]);   // photo non rangée : la fiche n'est pas validée, on peut recommencer
+    }).then(([ev, url]) => {
+      const prive = {}, maj = { status: "approved" }, lot = db.batch();
+      if (url) maj.photo = url;
+      if ("photoAttente" in ev) maj.photoAttente = firebase.firestore.FieldValue.delete();
       ["authorEmail", "contact"].forEach(c => { if (c in ev){ if (ev[c]) prive[c] = ev[c]; maj[c] = firebase.firestore.FieldValue.delete(); } });
       if (Object.keys(prive).length) lot.set(db.collection("communityContacts").doc(id), prive, { merge: true });
       lot.update(ref, maj);
-      return lot.commit();
+      return lot.commit().catch(err => {
+        if (!url) throw err;
+        return window.__wzPhotoFiche.effacer(id).catch(e => console.error("Photo restée dans le stockage :", e)).then(() => { throw err; });
+      });
     });
   }
 
@@ -13756,7 +13792,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
         const idf = String(ev.id || doc.id), bar = idf.startsWith("community-lieu-"), resto = idf.startsWith("community-lieu-bar-");
         card.innerHTML =
-          (/^https:\/\//.test(ev.photo || "") ? '<img alt="" src="' + h(ev.photo) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
+          (/^https:\/\//.test(ev.photo || "") || (window.__wzPhotoFiche && window.__wzPhotoFiche.sure(ev.photoAttente)) ? '<img alt="" src="' + h(/^https:\/\//.test(ev.photo || "") ? ev.photo : ev.photoAttente) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
           '<div style="font-weight:700; font-size:14px;">' + (bar ? (resto ? "🍸 " : "🏛️ ") : "") + h(ev.title) + "</div>" +
           '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? (resto ? "Inscription d'un bar · " : "Inscription d'un lieu · ") + h(ev.place) : h(ev.category) + " · " + h(ev.commune || (CITIES[ev.city] ? CITIES[ev.city].name : ev.city)) + " · " + h(ev.date || "sans date") + " " + h(ev.time || "") + "<br>📍 " + h(ev.place) + "<br>💶 " + (/^(Voir sur place|Non précisé)$/.test(ev.price || "") || !ev.price ? "prix non donné" : h(ev.price))) + "</div>" +
           '<div style="font-size:13px; margin-bottom:8px; white-space:pre-line;">' + h(ev.description) + "</div>" +
@@ -13830,7 +13866,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function validatedClick(e){
     const b = e.target.closest("button"); if (!b) return;
-    const statut = (id, s, ok) => { b.disabled = true; (s === "approved" ? validerFiche(id) : db.collection("communityEvents").doc(id).update({ status: s })).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
+    const statut = (id, s, ok) => { b.disabled = true; (s === "approved" ? validerFiche(id) : db.collection("communityEvents").doc(id).update(refus(s))).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
     if (b.dataset.voir){
       const f = allEvents().find(x => x.id === b.dataset.voir || String(x.id).startsWith(b.dataset.voir + "~")) || findEventById(b.dataset.voir);   // « ~ » : soirée de bar qui revient chaque semaine
       if (!f){ b.textContent = "Fiche introuvable"; return; }
@@ -13900,7 +13936,7 @@ document.addEventListener("DOMContentLoaded", () => {
       validerFiche(approveId).then(() => { renderModerationList(); renderValidated(); })
         .catch(err => { e.target.disabled = false; e.target.textContent = "Échec, réessaie"; console.error("Modération :", err); });
     } else if (rejectId) {
-      db.collection("communityEvents").doc(rejectId).update({ status: "rejected" }).then(renderModerationList);
+      db.collection("communityEvents").doc(rejectId).update(refus("rejected")).then(renderModerationList);
     }
   });
 
@@ -13945,7 +13981,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/datatourisme-events.json")
     .then(res => (res.ok ? res.json() : []))
     .then(events => {
-      state.dataTourismeEvents = Array.isArray(events) ? events : [];
+      if (Array.isArray(events) && events.length) state.dataTourismeEvents = events;   // data-loader.js répond « vide » ici : ne jamais effacer les sorties de la ville déjà arrivées (Gap, 02/01/2027)
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des événements DataTourisme :", err));
@@ -13956,7 +13992,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/datatourisme-places.json")
     .then(res => (res.ok ? res.json() : []))
     .then(places => {
-      state.dataTourismePlaces = Array.isArray(places) ? places : [];
+      if (Array.isArray(places) && places.length) state.dataTourismePlaces = places;
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des lieux DataTourisme :", err));
@@ -13966,7 +14002,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/osm-bars.json")
     .then(res => (res.ok ? res.json() : []))
     .then(bars => {
-      state.osmBars = Array.isArray(bars) ? bars : [];
+      if (Array.isArray(bars) && bars.length) state.osmBars = bars;
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des bars OpenStreetMap :", err));
@@ -13994,7 +14030,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },   
       err => {
         btn.textContent = "📍 Ma position";
-        alert("Position indisponible (" + err.message + "). Tu peux choisir une ville manuellement.");
+        showShareToast("On n’a pas pu te localiser : choisis ta ville.");   // mêmes mots que geo-fallback.js
       },
       { enableHighAccuracy: true, timeout: 8000 }
     );
@@ -14205,14 +14241,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. on envoie la photo si l'utilisateur en a joint une.
-    let photoUrl = "";
+    // elle reste dans la fiche en attente et n'est rangée avec les photos publiques qu'à la validation (publier-evenement.js)
+    let photoAttente = "";
     if (publishPhotoFile) {
-      try {
-        const ref = firebase.storage().ref().child("communityEvents/" + eventId + ".jpg");
-        await ref.put(publishPhotoFile);
-        photoUrl = await ref.getDownloadURL();
-      } catch (err) {
-        console.error("Envoi de la photo impossible :", err);
+      try { photoAttente = await window.__wzPhotoFiche.reduire(publishPhotoFile); }
+      catch (err) {
+        console.error("Photo illisible :", err);
+        publishPhotoFile = null; if (publishPhotoInput) publishPhotoInput.value = ""; if (publishPhotoPreview) publishPhotoPreview.innerHTML = "";
+        if (submitBtn) submitBtn.disabled = false;
+        return showShareToast("Cette photo ne peut pas être lue. Choisis-en une autre, ou envoie sans photo.");
       }
     }
 
@@ -14231,13 +14268,14 @@ document.addEventListener("DOMContentLoaded", () => {
       lng: coords.lng,
       price: P ? P.prix(fd.get("price")) : fd.get("price") || "Voir sur place",
       thumb: "alt",
-      photo: photoUrl || null,
+      photo: null,
       description: fd.get("description") || "Événement publié par un utilisateur.",
       status: "pending",
       authorId: user.uid,
       authorEmail: user.email || null,
       createdAt: Date.now(),
     };
+    if (photoAttente) newEvent.photoAttente = photoAttente;
     if (commune) { newEvent.commune = commune.nom; if (commune.loin) newEvent.loin = true; }
 
     db.collection("communityEvents").doc(newEvent.id).set(newEvent)

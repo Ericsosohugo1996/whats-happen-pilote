@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"albi",s:[],i:{},l:{},m:{albi:[{title:"Marché Couvert d'Albi",place:"Rue Émile Grand, Albi",recurring:"Du mardi au dimanche, 7h-14h",description:"Le marché couvert d'Albi, dans le centre historique près de la cathédrale Sainte-Cécile."}]},d:{}};

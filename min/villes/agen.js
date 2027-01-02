@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"agen",s:[],i:{},l:{},m:{agen:[{title:"Marché fermier du Pin",place:"Halle du Pin, Agen",recurring:"Dimanche 8h-13h",description:"Le marché fermier du centre d'Agen."}]},d:{}};

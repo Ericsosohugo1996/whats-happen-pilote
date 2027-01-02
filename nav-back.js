@@ -10,7 +10,7 @@
   var MODALS = ["itinerary-modal", "account-modal", "moderation-modal", "newsletter-modal", "landmark-modal", "photo-lightbox"];
   var OVERLAYS = ["souvenirs-screen", "passport-screen", "friends-screen", "souvenir-dossier", "carnet-choix", "recap-overlay", "souvenirs-map-overlay", "explore-overlay", "explore-city-picker-overlay", "newfinds-overlay", "quest-overlay", "landing-mode-overlay", "layover-overlay"];
   // pages plein écran fermées par leur propre bouton (« ← Retour » ou « ✕ ») : bars, Noël, Nouvel An, Halloween, photo souvenir. Le retour quittait le site.
-  var PANNEAUX = ["wz-bars", "wz-nl-ov", "wz-ny-ov", "wz-hw-ov", "souvenir-modal", "souvenir-detail-modal", "souvenir-nom"];
+  var PANNEAUX = ["wz-bars", "wz-nl-ov", "wz-ny-ov", "wz-hw-ov", "souvenir-modal", "souvenir-detail-modal", "souvenir-nom", "wz-so"];   // « wz-so » : « Invite tes amis » et l'invitation reçue (soirees.js)
   var open = [];          // clés des couches ouvertes, dans l'ordre d'ouverture
   var bad = {};           // couches qu'on n'arrive pas à fermer : on ne les suit pas
   var pushed = 0;         // étapes ajoutées à l'historique
@@ -18,10 +18,16 @@
   var watched = new WeakSet();
   // fiche ouverte depuis une liste des pages « sorties/ » (visiteur venu de Google) : le retour ramène à cette liste, pas à l'accueil.
   // Seulement pour la première fiche : dès qu'elle est quittée autrement, le retour redevient celui de l'application.
+  // « /sorties/e/… » (lien partagé) laisse la place à la fiche sans rester dans l'historique : la page d'avant peut être une liste, mais aussi la messagerie
+  // ou un autre site, et « ← Retour » faisait quitter Whazup. Le navigateur dit si c'est bien une liste ; s'il ne le dit pas, on reste sur le site.
+  function listeAvant() {
+    if (document.referrer.indexOf(location.origin + "/sorties/e/") !== 0) return true;
+    try { var h = window.navigation, avant = h.entries()[h.currentEntry.index - 1]; return !!avant && avant.url.indexOf(location.origin + "/sorties/") === 0; } catch (e) { return false; }
+  }
   var depuisListe = (function () {
     try {
       var n = performance.getEntriesByType("navigation")[0];
-      return /[?&]ev=/.test(location.search) && document.referrer.indexOf(location.origin + "/sorties/") === 0 && history.length > 1 && !!n && n.type === "navigate";
+      return /[?&]ev=/.test(location.search) && document.referrer.indexOf(location.origin + "/sorties/") === 0 && history.length > 1 && !!n && n.type === "navigate" && listeAvant();
     } catch (e) { return false; }
   })(), ficheVue = false;
   function seuleFiche() { var c = current(); return c.length === 1 && c[0] === "view:detail"; }
@@ -74,7 +80,11 @@
     now.forEach(function (k) { if (open.indexOf(k) < 0) open.push(k); });
     if (open.indexOf("view:detail") >= 0) ficheVue = true; else if (ficheVue) depuisListe = false;
     var d = open.length;
-    while (pushed < d) { pushed++; try { history.pushState({ wz: pushed }, "", location.href); } catch (e) { pushed--; break; } }
+    // écran des bars ouvert par son lien direct : l'étape d'avant perd « #bars », sinon « Retour » retombe dessus et l'écran se rouvre aussitôt
+    var ici = location.href;
+    if (!pushed && d && /^#(bars|inscrire-bar|inscrire-lieu)$/.test(location.hash)) { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} }
+    if (!pushed && d && /[?&](ami|souvenir)=/.test(location.search)) { try { history.replaceState(history.state, "", location.pathname); } catch (e) {} }   // invitation, souvenir partagé : même chose
+    while (pushed < d) { pushed++; try { history.pushState({ wz: pushed }, "", ici); } catch (e) { pushed--; break; } }
     if (d === 0) rescue();
     if (pushed > d) { var diff = pushed - d; pushed = d; ignore += 1; try { history.go(-diff); } catch (e) { ignore = 0; } }
   }
@@ -127,10 +137,11 @@
     var top = open[open.length - 1];
     if (!top) return;
     if (depuisListe && idx === 0 && top === "view:detail") { depuisListe = false; history.back(); return; }
+    var so = document.getElementById("wz-so"), avant = so && so.innerHTML;
     var ok = closeLayer(top);
     setTimeout(function () {
       var still = current();
-      if (still.indexOf(top) >= 0) { bad[top] = 1; }   // impossible à fermer : on ne la suit plus
+      if (still.indexOf(top) >= 0 && !(top === "wz-so" && document.getElementById("wz-so") && document.getElementById("wz-so").innerHTML !== avant)) { bad[top] = 1; }   // impossible à fermer : on ne la suit plus
       rescue();
       schedule();
     }, 150);

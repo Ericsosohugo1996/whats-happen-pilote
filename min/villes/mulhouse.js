@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"mulhouse",s:[],i:{},l:{},m:{mulhouse:[{title:"Marché de Mulhouse",place:"Centre-ville, Mulhouse",recurring:"Mardi, jeudi et samedi, 6h-17h",description:"Le plus grand marché de l'Est de la France, selon les organisateurs."}]},d:{}};

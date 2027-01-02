@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"moulins",s:[],i:{},l:{},m:{moulins:[{title:"Marché du Quartier des Champins",place:"Quartier des Champins, Moulins",recurring:"Mardi matin",description:"Le marché hebdomadaire de Moulins, une vingtaine d'exposants."}]},d:{}};

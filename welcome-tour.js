@@ -6,8 +6,8 @@
   var KEY = "wz_tour_v1";
   var force = false, link = false;
   try { var q = new URLSearchParams(location.search); force = q.get("tour") === "1"; link = !!(q.get("ev") || q.get("ville")); } catch (e) {}
-  var seen = false, had = false;
-  try { seen = !!localStorage.getItem(KEY); had = !!localStorage.getItem("wz_last_open_v1"); } catch (e) {}
+  var seen = false, had = false; // ce fichier arrive après l'accueil : la visite en cours a déjà pu être notée (plus-tard.js)
+  try { seen = !!localStorage.getItem(KEY); had = window.__wzDejaVenu !== undefined ? window.__wzDejaVenu : !!localStorage.getItem("wz_last_open_v1"); } catch (e) {}
   if (link && !force) return;
   // les personnes qui utilisaient déjà Whazup n'ont pas besoin de la visite
   if (!force && had) { try { localStorage.setItem(KEY, "1"); } catch (e) {} return; }

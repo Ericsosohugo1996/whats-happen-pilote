@@ -781,3 +781,5 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(idxPath, JSON.stringify(index));
 // un seul petit fichier de photos par ville, au lieu de cinq listes à attendre avant d'afficher les sorties (voir photos-pretes.js)
 try { console.log("photos prêtes :", JSON.stringify(require("./photos-pretes.js").fabriquer(__dirname))); } catch (e) { console.log("photos prêtes : rien de changé,", e.message); }
+// hors de Paris : les premières cartes de l'accueil choisies à l'avance. Lancé à part : ces fichiers du site tournent à l'heure de Paris, pas à celle du robot. Un échec ne bloque rien.
+try { console.log(String(require("child_process").execFileSync(process.execPath, [path.join(__dirname, "premieres-villes.js")], { timeout: 180000, stdio: ["ignore", "pipe", "pipe"] })).trim()); } catch (e) { console.log("premières cartes des villes : rien de changé,", String(e.message).slice(0, 300)); }

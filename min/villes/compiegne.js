@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"compiegne",s:[],i:{},l:{},m:{compiegne:[{title:"Marché du centre-ville",place:"Rue Saint-Corneille, Compiègne",recurring:"Mercredi et samedi, 7h-13h",description:"Le marché alimentaire du centre-ville de Compiègne."}]},d:{}};

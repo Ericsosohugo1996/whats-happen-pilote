@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"auxerre",s:[],i:{},l:{},m:{auxerre:[{title:"Marché Place de l'Hôtel de Ville",place:"Place de l'Hôtel de Ville, Auxerre",recurring:"Mercredi 8h-12h30, samedi 8h-12h",description:"Le marché du centre-ville d'Auxerre, producteurs locaux."}]},d:{}};

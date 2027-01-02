@@ -85,14 +85,28 @@
     if (lointain) n -= Math.min(30, jours(lointain, e.date)) * 1.2;   // « toutes les dates » : d'abord bientôt
     return n;
   }
+  // Jusqu'à quelle minute de la journée proposer une sortie d'aujourd'hui (30/12 : un spectacle de 19 h 30 encore annoncé à 21 h 41).
+  // Concert, spectacle, match, visite guidée : 20 minutes après le début. Marché, expo, soirée dont on connaît la fin : tant qu'il reste 45 minutes sur place.
+  // null : heure inconnue. Lu aussi par premieres-cartes.js.
+  var SEANCE = /^(musique|musique classique|spectacles|sport)$/, LIEU = /^(expo|marche|brocante)/,
+    SEANCE_T = /\b(projection|conference|atelier|visites? guidees?)\b/, SCENE_T = /\b(concert|spectacle|cirque|theatre|cine|film|match)\b/;   // « Le cirque, fabrique de l'art » est une expo, ouverte jusqu'au soir
+  function minutes(t) { var m = /^(\d{1,2}):(\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; }
+  function limite(e) {
+    var d = e.time === "00:00" ? null : minutes(e.time), f = minutes(e.horaires && e.horaires.fin);
+    if (d === null) return null;
+    var c = fold(e.category), t = fold(e.title);
+    if (f === null || f === d || SEANCE.test(c) || SEANCE_T.test(t) || !LIEU.test(c) && SCENE_T.test(t)) return d + 20;
+    if (f < d) f += 1440;   // finit après minuit
+    return Math.max(d + 20, f - 45);
+  }
+  function maintenant() { try { return minutes(new Date(Date.now()).toLocaleTimeString("fr-FR", { timeZone: window.__wzFuseau || "Europe/Paris", hour: "2-digit", minute: "2-digit" })); } catch (e) { return null; } }
+  function passee(e, now) { var l = e.date === window.__wzIsoDay(0) && now !== null ? limite(e) : null; return l !== null && now > l; }   // déjà commencée, ou bientôt finie
   function choisir(list, periode, max) {
-    var D = window.__wzIsoDay, now = "", R = [], out = [], titres = {}, images = {}, creneau = {}, cats = {}, today = D(0);
-    try { now = new Date(Date.now() - 20 * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); } catch (e) {}
+    var D = window.__wzIsoDay, now = maintenant(), R = [], out = [], titres = {}, images = {}, creneau = {}, cats = {}, today = D(0);
     var jour = periode === "tomorrow" ? D(1) : /^\d{4}-\d{2}-\d{2}$/.test(periode || "") ? periode : "";
     list.forEach(function (e) {
       if (e.isPlace || e.isBar || !e.date || e.date < today) return;
-      var hf = e.horaires && e.horaires.fin;
-      if (e.date === today && !jour && e.time && e.time !== "00:00" && e.time < now && !(hf && hf > now)) return;   // déjà commencé
+      if (!jour && passee(e, now)) return;
       var n = note(e, periode ? "" : today); if (n === null) return;
       if (jour && e.date < jour) { e = Object.assign({}, e, { date: jour }); }   // sortie de plusieurs jours : le jour choisi sur la pastille
       R.push({ e: e, n: n });
@@ -114,5 +128,5 @@
     }
     return out.map(function (o) { return o.e; });
   }
-  window.WzSelection = { choisir: choisir, titre: titre, complet: complet, note: note, qualite: qualite };
+  window.WzSelection = { choisir: choisir, titre: titre, complet: complet, note: note, qualite: qualite, limite: limite, passee: function (e) { return e.date === window.__wzIsoDay(0) && passee(e, maintenant()); } };
 })();

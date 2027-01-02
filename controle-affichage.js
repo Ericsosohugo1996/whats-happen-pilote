@@ -73,5 +73,5 @@ function tout(dossier, jour, villes) {
   }
   return { controles: n, problemes: pb };
 }
-module.exports = { controle, tout };
+module.exports = { controle, tout, site };
 if (require.main === module) { const r = tout(__dirname, process.argv[2] || R.parisToday(0)); console.log("Affichage :", r.controles, "contrôles —", r.problemes.length, "problème(s)"); for (const p of r.problemes.slice(0, 15)) console.log(JSON.stringify(p)); }

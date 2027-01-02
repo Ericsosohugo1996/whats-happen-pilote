@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"chalons",s:[],i:{},l:{},m:{chalons:[{title:"Marché de Châlons-en-Champagne",place:"Place Godart (Halles du Marché), Châlons-en-Champagne",recurring:"Mercredi, samedi et dimanche matin",description:"Le marché couvert historique de Châlons-en-Champagne."}]},d:{}};

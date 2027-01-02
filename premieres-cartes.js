@@ -8,17 +8,17 @@
 const fs = require("fs"), path = require("path"), vm = require("vm"), REC = require("./recurrence.js");
 const VILLES = ["paris"], NOMBRE = 8, MINI = 6;   // l'accueil ne s'ouvre sur « Ce soir » qu'à partir de 6 sorties (openOnTonight, nouveau/nouveau.js)
 const HEURES = ["00:00"].concat(["17", "18", "19", "20", "21", "22", "23"].reduce((l, h) => l.concat(h + ":00", h + ":30"), []));
-const CHAMPS = ["id", "city", "category", "title", "date", "time", "place", "source", "photo", "photoCredit", "price", "recurring", "dateDebut", "dateFin", "dateEnd", "jours", "periodes", "horaires"];
+const CHAMPS = ["id", "city", "category", "title", "date", "time", "place", "source", "photo", "photoCredit", "price", "recurring", "dateDebut", "dateFin", "dateEnd", "jours", "periodes", "horaires"];   // et « lim » : la minute après laquelle la carte n'est plus montrée (selection.js)
 
 // la règle du site, lue dans son propre fichier, comme s'il était telle heure de tel jour à Paris
 function regle(racine, jour, heure) {
   const min = +heure.slice(0, 2) * 60 + +heure.slice(3);
   const w = { window: { __wzIsoDay: (n) => new Date(Date.parse(jour + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10) }, CITIES: {}, Math, RegExp, String, Object, Array, Date: { now: () => min * 6e4, parse: Date.parse } };
-  // selection.js retire 20 minutes à l'heure du moment : ici l'heure est déjà donnée, sans fuseau
+  // l'heure du moment est donnée, sans fuseau
   w.Date = function (t) { this.toLocaleTimeString = () => { const m = Math.max(0, Math.round(t / 6e4)); return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }; };
   w.Date.now = () => min * 6e4; w.Date.parse = Date.parse;
   vm.runInNewContext(fs.readFileSync(path.join(racine, "nouveau", "selection.js"), "utf8"), w);
-  return w.window.WzSelection.choisir;
+  return w.window.WzSelection;
 }
 // photos dont une copie réduite est chez nous (photo-cache.js) : marquées, pour que le téléphone demande tout de suite la bonne adresse (data-loader.js)
 function copies(racine) { try { return new Set(JSON.parse(fs.readFileSync(path.join(racine, "photos-local", "index.json"), "utf8")).h); } catch (e) { return new Set(); } }
@@ -42,9 +42,9 @@ function preparer(racine, liste, jours) {
   for (const jour of jours) {
     const l = liste.map((e) => auJour(e, jour)).filter((e) => e && soir(e, jour)), creneaux = [];
     for (const h of HEURES) {
-      const choix = regle(racine, jour, h)(l, "wz-tonight", NOMBRE); if (choix.length < MINI) { creneaux.push([h, []]); continue; }
+      const S = regle(racine, jour, h), choix = S.choisir(l, "wz-tonight", NOMBRE); if (choix.length < MINI) { creneaux.push([h, []]); continue; }
       const nos = Array.from(choix).map((e) => {
-        const k = jour + "|" + e.id; if (!place.has(k)) { const c = {}; CHAMPS.forEach((x) => { if (e[x] !== undefined && e[x] !== "") c[x] = e[x]; }); if (chezNous.has(cle(String(e.photo)))) c.local = 1; place.set(k, sorties.push(c) - 1); }
+        const k = jour + "|" + e.id; if (!place.has(k)) { const c = {}; CHAMPS.forEach((x) => { if (e[x] !== undefined && e[x] !== "") c[x] = e[x]; }); if (chezNous.has(cle(String(e.photo)))) c.local = 1; if (S.limite(e) !== null) c.lim = S.limite(e); place.set(k, sorties.push(c) - 1); }
         return place.get(k);
       });
       if (!creneaux.length || JSON.stringify(creneaux[creneaux.length - 1][1]) !== JSON.stringify(nos)) creneaux.push([h, nos]);
@@ -60,4 +60,4 @@ function ecrire(racine, ville, liste, jourDe) {
   if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== t) fs.writeFileSync(f, t);
   return p.e.length;
 }
-module.exports = { preparer, ecrire, VILLES };
+module.exports = { preparer, ecrire, VILLES, CHAMPS, copies, cle };

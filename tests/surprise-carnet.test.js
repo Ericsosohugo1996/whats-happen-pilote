@@ -9,7 +9,7 @@ function a(heure) {
   class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2026, 11, 27, heure, 0); } }
   const ctx = vm.createContext({ Date: D, D: jour, CITIES: { toulouse: { name: "Toulouse", lat: 43.6045, lng: 1.444 } }, haversineKm: (a, b, c, d) => Math.hypot(a - c, (b - d) * 0.72) * 111,
     localStorage: { getItem: (k) => garde[k] || null, setItem: (k, v) => { garde[k] = v; }, removeItem: (k) => { delete garde[k]; } }, window: { WzSelection: { titre: (e) => e.title.replace(/ - 26 Décembre$/, "") } }, mins: (t) => { const m = /^(\d+):(\d+)/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, nowM: () => heure * 60, api: () => ({ find: (id) => id === "ouvert" ? { fin: "18 h" } : null }), ouvert: (e) => e.fin || "", openFrom: (e) => e.category === "Expo", hh: (t) => t ? t.replace(":", " h ") : "", dayWord: (e) => e.date === jour(0) ? "Aujourd’hui" : "Demain" });
-  vm.runInContext(morceau("  function lieu(p)", "\n") + "\n" + morceau("  function titre(ev)", "  function free(ev)") + "\n" + morceau("  var SUIVI = ", "  window.__wzSurpriseSuivi") + "\n" + morceau("  function noterVu(", "  function question(") + "\nthis.t = { noterVu, aDemander, choisie, passees, retirer, remettre, salleDe, communeDe, suivi, prochaines, commencee, quand: jourProchain };", ctx);
+  vm.runInContext(morceau("  function lieu(p)", "\n") + "\n" + morceau("  function titre(ev)", "  function free(ev)") + "\n" + morceau("  var SUIVI = ", "  window.__wzSurpriseSuivi") + "\n" + morceau("  function noterVu(", "  function question(") + "\nthis.t = { noter, pastille, noterVu, aDemander, choisie, passees, retirer, remettre, salleDe, communeDe, suivi, prochaines, commencee, quand: jourProchain };", ctx);
   return ctx.t;
 }
 const choix = (id, date) => ({ ev: { id, title: "Concert " + id, date, time: "20:00", place: "Salle, Toulouse" }, src: "" });
@@ -44,4 +44,13 @@ for (const l of ["13 Rue de la Pleau, Toulouse", "Rue de la Paix, Paris", "Paris
 assert.strictEqual(salle("Le Bikini, Toulouse", "Soirée au Bikini : le Bikini fête Noël"), "", "le nom de la salle n'est pas répété");
 assert.strictEqual(t.communeDe({ lieu: "Salle, Toulouse", lat: 43.6, lng: 1.43 }), "");
 assert.strictEqual(t.communeDe({ lieu: "Salle sans commune", lat: 43.46, lng: 1.32 }), "", "commune jamais devinée");
+// « J'y vais » touché sur une fiche : gardé comme une surprise, seulement quand la sortie n'a qu'une date
+const fiche = (x) => ({ id: "f", title: "Concert", category: "Musique", date: "2026-12-27", time: "20:00", place: "Salle, Toulouse", ...x }), f = a(14), mot = (x) => (x.pastille() || {}).mot;
+assert.strictEqual(mot(f), undefined, "rien de choisi : pas de pastille");
+for (const x of [{ isPlace: true }, { category: "Marché" }, { jours: [0, 6] }, { periodes: [["2026-12-20", "2026-12-30"]] }, { dateFin: "2027-03-01" }, { date: "2026-12-26" }, { date: null }]) assert.strictEqual(f.noter(fiche(x)), false, "jour de la visite inconnu ou passé : " + JSON.stringify(x));
+assert.strictEqual(f.suivi().length, 0); assert.strictEqual(f.noter(fiche()), true); f.noter(fiche()); assert.strictEqual(f.suivi().length, 1, "touché deux fois : une seule ligne"); assert.strictEqual(f.suivi()[0].fiche, 1);
+assert.strictEqual(mot(f), "ce soir"); const g = a(21); g.noter(fiche()); assert.strictEqual(mot(g), "en ce moment");
+const plusTard = a(14); plusTard.noter(fiche({ date: "2026-12-30", dateFin: "2026-12-30" })); assert.strictEqual(mot(plusTard), "ta sortie");
+const apresCoup = a(10); apresCoup.choisie(choix("hier", "2026-12-26")); assert.strictEqual(mot(apresCoup), "tu y étais ?"); assert.notStrictEqual(apresCoup.pastille().cle, g.pastille().cle, "une nouvelle pastille le lendemain, même si celle du jour a été vue");
+const deja = a(14); deja.choisie(choix("f", "2026-12-27")); deja.noter(fiche()); assert.strictEqual(deja.suivi()[0].fiche, undefined, "choisie dans une enveloppe : elle reste une surprise");
 console.log("Surprends-moi et le carnet : tests réussis");

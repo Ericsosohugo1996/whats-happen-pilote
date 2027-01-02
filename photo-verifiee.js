@@ -51,7 +51,7 @@
   var pretP = {};
   function prete(city, f) {
     if (!city) return Promise.resolve(null);
-    return pretP[city] || (pretP[city] = f("/data/photos-pretes/" + encodeURIComponent(city) + ".json").then(function (r) { return r.ok ? r.json() : null; })
+    return pretP[city] || (pretP[city] = (window.__wzTete && window.__wzTete.ville === city || city === "paris" && window.__wzParisTete ? new Promise(window.__wzApresPhoto) : Promise.resolve()).then(function () { return f("/data/photos-pretes/" + encodeURIComponent(city) + ".json"); }).then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; }).then(function (d) { return d && d.v && d.g ? d : null; }));
   }
   window.__wzPhotosPretes = function (city) { return origFetch ? prete(city, origFetch) : Promise.resolve(null); };   // photo-du-lieu.js
@@ -366,6 +366,7 @@
   }
   // dessin Whazup : l'image porte la marque « Illustration Whazup » (voir dessins-whazup.js)
   function isDessin(s) { return !!s && s.indexOf("data:image/svg+xml") === 0 && s.indexOf("Illustration%20Whazup") > 0; }
+  window.__wzMentionnee = function (s) { return isDessin(s) || isAmb(s) || !!commune(s); };   // cette image aura une mention (nouveau/nouveau.js)
   function tag(el, text) {
     var host = el.tagName === "IMG" ? el.parentElement : el;
     if (!host) return;

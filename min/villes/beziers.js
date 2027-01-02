@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"beziers",s:[],i:{},l:{},m:{beziers:[{title:"Les Halles de Béziers",place:"Place Pierre Sémard, Béziers",recurring:"Du mardi au dimanche, 8h-14h (fermé le lundi)",description:"Le marché couvert de Béziers."}]},d:{}};

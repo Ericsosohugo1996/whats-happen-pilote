@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"nanterre",s:[],i:{},l:{},m:{nanterre:[{title:"Marché du Centre",place:"Place du Maréchal Foch, Nanterre",recurring:"Mardi, jeudi et dimanche, 8h-13h30",description:"Le marché du centre-ville de Nanterre."}]},d:{}};

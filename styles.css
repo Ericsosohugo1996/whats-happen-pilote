@@ -951,7 +951,7 @@ input[type="range"]{ width:100%; accent-color:var(--primary); }
   color:#fff;
 }
 #view-discover .locate-bar::before{
-  content:""; position:absolute; top:-30px; right:-20px; width:90px; height:90px; border-radius:50%;
+  content:""; position:absolute; top:-30px; right:-16px; width:90px; height:90px; border-radius:50%;
   background:radial-gradient(circle, rgba(242,134,75,0.4), transparent 70%); filter:blur(24px); pointer-events:none;
 }
 #view-discover .locate-bar::after{
@@ -980,3 +980,5 @@ input[type="range"]{ width:100%; accent-color:var(--primary); }
 /* ---- carte d'itinéraire à pied intégrée ---- */
 .itinerary-map{ width:100%; height:260px; border-radius:16px; overflow:hidden; background:var(--line); margin-top:4px; }
 .itinerary-status{ font-size:13px; color:#14213D; font-weight:600; margin-top:10px; text-align:center; }
+/* ---- iPhone : Safari agrandit la page quand on touche un champ écrit en moins de 16 px, et elle reste agrandie ---- */
+@media (pointer:coarse){ input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select{ font-size:16px !important; } }

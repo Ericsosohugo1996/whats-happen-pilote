@@ -187,7 +187,7 @@
     var x, y;
     if (!/apres[- ]midi/.test(q)) q = q.replace(/\bmidi\b/, "12h");
     q = q.replace(/\bminuit\b/, "24h");
-    if ((m = new RegExp("\\bdans (une|un|\\d{1,2}) ?h(?:eures?)?\\b").exec(q))) { var n = new Date(); try { n = new Date(n.toLocaleString("en-US", { timeZone: "Europe/Paris" })); } catch (e) {} x = n.getHours() * 60 + n.getMinutes() + (+m[1] || 1) * 60; if (x < 1440) { if (!r.p) r.p = "today"; pose(x - 30, x + 60, "vers " + dit(Math.round(x / 30) * 30)); } return q; }
+    if ((m = new RegExp("\\bdans (une|un|\\d{1,2}) ?h(?:eures?)?\\b").exec(q))) { var n = new Date(); try { n = new Date(n.toLocaleString("en-US", { timeZone: window.__wzFuseau || "Europe/Paris" })); } catch (e) {} x = n.getHours() * 60 + n.getMinutes() + (+m[1] || 1) * 60; if (x < 1440) { if (!r.p) r.p = "today"; pose(x - 30, x + 60, "vers " + dit(Math.round(x / 30) * 30)); } return q; }
     if ((m = new RegExp("\\b(?:entre|de) (\\d{1,2}) ?(?:h(?:eures?)?|:)? ?(\\d{2})? (?:et|a) " + H).exec(q))) { x = soir(mn(m[1], m[2])); y = soir(mn(m[3], m[4])); if (x != null && y != null && x < y) { pose(x, y, "entre " + dit(x) + " et " + dit(y)); return q; } }
     if ((m = new RegExp("\\b(a partir de|des|apres|avant|jusqu'?a|vers|autour de|a|pour)? ?(?:les )?" + H).exec(q)) || (m = /\b(vers|apres|avant|a partir de) (\d{1,2})()(?! ?(ans?|euros?|e|km|min|minutes?|jours?)\b)(?![\d€\/])\b/.exec(q))) {
       x = soir(mn(m[2], m[3])); if (x == null || !m[1] && /^ ?(de|du|des|non)\b/.test(q.slice(m.index + m[0].length))) return q;   // « 24h du Mans », « 2h de marche » : pas une heure
@@ -322,5 +322,8 @@
     var s = l.join(" · "); return s.charAt(0).toUpperCase() + s.slice(1);
     function court(i) { return +i.slice(8) + " " + MOISF[+i.slice(5, 7) - 1]; }
   }
-  window.WzRecherche = { lire: lire, garde: garde, dire: dire, proches: proches, sur: sur };
+  // chargé après l'accueil (plus-tard.js) : l'objet de recherche-attente.js est gardé, ceux qui le tiennent déjà ont les vraies fonctions
+  window.WzRecherche = Object.assign(window.WzRecherche || {}, { lire: lire, garde: garde, dire: dire, proches: proches, sur: sur, attente: false });
+  // une phrase déjà commencée est relue
+  if (typeof document !== "undefined" && document.querySelectorAll) [].forEach.call(document.querySelectorAll("#nv-q,#nv-rq"), function (i) { if (i.value.trim()) i.dispatchEvent(new Event("input", { bubbles: true })); });
 })();

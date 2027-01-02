@@ -44,7 +44,7 @@
   function photo(ev) {
     var u = String(ev.photo || ""); if (!u) return Promise.resolve(null);
     u = window.__wzPhotoReduite && window.__wzPhotoReduite(u) || u;   // Wikimedia refuse ses images en taille d'origine
-    var small = /^https?:/i.test(u) && !/wsrv\.nl|whazup\.fr/i.test(u) ? "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=900&we&output=webp&q=78" : "";   // même service de réduction que les cartes
+    var small = /^https?:/i.test(u) && !/wsrv\.nl|whazup\.fr|firebase/i.test(u) ? "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=900&we&output=webp&q=78" : "";   // même service de réduction que les cartes
     if (!small) return load(u, 4000);
     return new Promise(function (ok) {   // image réduite d'abord ; si elle échoue ou traîne, l'image d'origine part aussi : la première arrivée gagne
       var left = 1, started = false;
@@ -172,7 +172,20 @@
   function ecrire(l) { try { if (l.length) localStorage.setItem(SUIVI, JSON.stringify(l.slice(-5))); else localStorage.removeItem(SUIVI); } catch (e) {} }
   function choisie(x) {
     var ev = x.ev; if (!ev.date) return;
-    ecrire(suivi().filter(function (s) { return s.id !== ev.id; }).concat([{ id: ev.id, titre: String(ev.title || ""), date: ev.date, heure: ev.time || "", lieu: ev.place || "", lat: ev.lat || null, lng: ev.lng || null, genre: ev.category || "", photo: /^https?:/.test(x.src || "") ? x.src : "" }]));
+    ecrire(suivi().filter(function (s) { return s.id !== ev.id; }).concat([{ id: ev.id, titre: String(ev.title || ""), date: ev.date, heure: ev.time || "", lieu: ev.place || "", lat: ev.lat || null, lng: ev.lng || null, genre: ev.category || "", photo: /^https?:/.test(x.src || "") ? x.src : "", fiche: x.fiche ? 1 : undefined }]));
+  }
+  // « J'y vais » touché sur une fiche : la même suite que dans l'enveloppe. Seulement une sortie à une seule date : pour une expo ou un marché, le jour de la visite n'est pas connu, on ne le devine pas.
+  function noter(ev) {
+    if (!ev || ev.isPlace || ev.isBar || !ev.date || ev.date < D(0) || ev.category === "Marché" || ev.jours && ev.jours.length || ev.periodes || (ev.dateFin || ev.dateEnd || ev.date) !== ev.date) return false;
+    if (suivi().some(function (s) { return s.id === ev.id && s.date === ev.date; })) return true;   // déjà choisie : rien ne change
+    choisie({ ev: ev, src: api() && api().vraie && api().vraie(ev) ? ev.photo : "", fiche: true }); return true;
+  }
+  // la pastille de « Mon carnet » (carnet-promo.js) : une seule à la fois, le jour même ou ensuite ; elle part dès que le carnet a été ouvert
+  function pastille() {
+    var l = prochaines(), p = passees()[0], j = l.filter(function (s) { return s.date <= D(0); })[0];
+    if (j) return { cle: j.id + ":jour", mot: commencee(j) ? "en ce moment" : mins(j.heure) >= 17 * 60 ? "ce soir" : "aujourd’hui" };
+    if (p) return { cle: p.id + ":apres", mot: "tu y étais ?" };
+    return l.length ? { cle: l[0].id + ":note", mot: "ta sortie" } : null;
   }
   function retirer(id) { var l = suivi(); ecrire(l.filter(function (s) { return s.id !== id; })); return l.filter(function (s) { return s.id === id; })[0]; }
   function remettre(s) { if (s) ecrire([s].concat(suivi().filter(function (y) { return y.id !== s.id; }))); }   // « Annuler », dans le carnet
@@ -208,7 +221,7 @@
     });
     return true;
   }
-  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, remettre: remettre, jour: jourPasse, prochaines: prochaines, commencee: commencee, quand: jourProchain, ou: function (s) { return lieu(s.lieu); } };   // pour le carnet (souvenirs.js)
+  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, remettre: remettre, jour: jourPasse, prochaines: prochaines, noter: noter, pastille: pastille, commencee: commencee, quand: jourProchain, ou: function (s) { return lieu(s.lieu); } };   // pour le carnet (souvenirs.js)
 
   // ---------- écran ----------
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}' +
@@ -421,7 +434,7 @@
   function question(s) {
     noterVu(s.id, (s.vu || 0) + 1);
     run++; only("page"); $("#menu").hidden = true; G.passee = s.id;
-    page("Alors, cette surprise ?", "Tu l’avais choisie. Réponds si tu veux, ou passe.", '<div class="hier">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(jourPasse(s).replace(/^./, function (c) { return c.toUpperCase(); })) + "</small><b>" + esc(s.titre) + "</b><small>" + esc(lieu(s.lieu)) + "</small></span></div>",
+    page(s.fiche ? "Alors, cette sortie ?" : "Alors, cette surprise ?", "Tu l’avais choisie. Réponds si tu veux, ou passe.", '<div class="hier">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(jourPasse(s).replace(/^./, function (c) { return c.toUpperCase(); })) + "</small><b>" + esc(s.titre) + "</b><small>" + esc(lieu(s.lieu)) + "</small></span></div>",
       '<button type="button" class="go" data-a="garder">J’y étais, je garde un souvenir</button><button type="button" class="lien" data-a="pasla">Je n’y étais pas</button><button type="button" class="lien" data-a="suite">Passer, montre-moi une surprise</button>');
     var im = $(".hier img"); if (im) im.onerror = function () { im.remove(); };
     aim(".go");
@@ -565,13 +578,17 @@
   };
   // lien reçu d'un ami : ?ev=…&v=…&surprise=1 → l'enveloppe fermée au lieu de la fiche (une seule fois)
   try {
-    var q = new URLSearchParams(location.search), wait = q.get("surprise") === "1" && (q.get("ev") || "").trim();
+    var q = new URLSearchParams(location.search), wait = q.get("surprise") === "1" && (q.get("ev") || "").trim(), debut = 0;
     if (wait) {
       var wrap = function () {
         var o = window.openDetail; if (!wait || typeof o !== "function" || o.__wzSur) return;
         var w = function (id) {
           if (!wait || String(id) !== wait) return o.apply(this, arguments);
-          wait = ""; var ev = api() && api().find(id); if (!ev) return o.apply(this, arguments);
+          if (!api()) {   // idea.js pas encore arrivé : la fiche s'ouvrait et la surprise était gâchée. On l'attend, 6 s au plus
+            if (!debut) { debut = Date.now(); (function voir() { if (!api() && Date.now() - debut < 6000) return void setTimeout(voir, 80); if (!api()) wait = ""; w(id); })(); }
+            return;
+          }
+          wait = ""; var ev = api().find(id); if (!ev) return o.apply(this, arguments);
           G = { ami: true, ids: [], seen: {}, list: [], ratees: [], jours: [], next: (api().montrable(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { return { ev: ev, src: good(im) ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0 }; }) };
           build(); envelope();
         };

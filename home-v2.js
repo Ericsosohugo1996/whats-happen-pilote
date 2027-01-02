@@ -612,10 +612,19 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         pub.removeAttribute("data-view");
         pub.classList.add("wz-cam");
         var d = pub.querySelector(".dot"); if (d) d.textContent = "📸";
-        lab(pub, "Photo");
+        lab(pub, "Photo souvenir");
         pub.onclick = function () { var f = document.getElementById("souvenir-fab"); if (f) f.click(); };
         // ordre : Sortir, Favoris, Photo, Mon carnet
         if (fav && fav.nextSibling !== pub) nav.insertBefore(fav, pub);
+      }
+      // « Une idée ? » : posée ici, avant que la page se montre. Ajoutée après, elle décalait la barre sous le doigt (vidéo du 30/12).
+      if (!document.getElementById("nav-idea")) {
+        var b = document.createElement("button");
+        b.type = "button"; b.id = "nav-idea"; b.className = "nav-item";
+        b.innerHTML = '<span class="dot">💡</span><span class="nav-label">Une idée ?</span>';
+        nav.insertBefore(b, nav.firstChild);
+        // touché avant que l'écran (idea.js) soit arrivé : on l'ouvre dès qu'il est là
+        b.addEventListener("click", function () { if (window.__wzIdee) return; var n = 0, t = setInterval(function () { if (window.__wzIdee || ++n > 50) { clearInterval(t); if (window.__wzIdee) b.click(); } }, 100); });
       }
       var fab = document.getElementById("souvenir-fab");
       if (fab) fab.style.setProperty("display", "none", "important");
@@ -648,5 +657,5 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
 (function(){try{var s=document.createElement("script");s.src="soiree-order.js?v=1";document.body.appendChild(s);}catch(e){}})();
 (function(){try{var s=document.createElement("script");s.src="city-picker.js?v=1";document.body.appendChild(s);}catch(e){}})();
 (function(){try{var s=document.createElement("script");s.src="finish.js?v=1";document.body.appendChild(s);}catch(e){}})();
-(function(){try{var s=document.createElement("script");s.src="min/idea.js";document.body.appendChild(s);}catch(e){}})();
+(function(){try{var f=function(){var s=document.createElement("script");s.src="min/idea.js";document.body.appendChild(s);};if(window.__wzApresPhoto)window.__wzApresPhoto(f);else f();}catch(e){}})();   // après la première photo (data-loader.js)
 (function(){try{var s=document.createElement("script");s.src="carnet-promo.js?v=1";document.body.appendChild(s);}catch(e){}})();

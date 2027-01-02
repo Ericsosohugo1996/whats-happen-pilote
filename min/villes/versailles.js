@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"versailles",s:[],i:{},l:{},m:{versailles:[{title:"Marché Notre-Dame",place:"Place du Marché Notre-Dame, Versailles",recurring:"Halles : mar.-sam. 7h-13h30 et 15h-19h30, dim. 7h-14h ; carreau plein air mar./ven./dim. 7h30-14h",description:"Le marché historique du quartier Notre-Dame à Versailles."}]},d:{}};

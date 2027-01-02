@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"foix",s:[],i:{},l:{},m:{foix:[{title:"Marché du vendredi",place:"Allées Villote, Halle Saint-Volusien et Place Violet, Foix",recurring:"Vendredi, 8h-13h",description:"Le grand marché hebdomadaire du centre de Foix."}]},d:{}};

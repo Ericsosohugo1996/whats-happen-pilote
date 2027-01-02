@@ -22,6 +22,20 @@ const ev = (o) => Object.assign({ title: "Concert", category: "Musique", date: J
 const expo = (o) => ev(Object.assign({ title: "Exposition Matisse", category: "Expo", time: "10:00", horaires: { debut: "10:00", fin: "18:00" } }, o));
 const tests = [], test = (n, f) => tests.push([n, f]), midi = a("12:15");
 
+test("« Plus tard » : aucun jour sauté d'ici la fin du week-end, et 25 km comme l'écran le dit", () => {
+  const bout = morceau("  function mins(t)", "\n") + "\n" + morceau("  function nowMin()", "\n") + "\n" + morceau("  function hh(t)", "\n") + "\n" + morceau("  function weekendDates()", "  function esc(s)") + "\n" + morceau("  function timing(ev) {", " // Règles de qualité des surprises");
+  for (const [lundi, decalage] of [["2027-01-04", 0], ["2027-01-05", 1], ["2027-01-06", 2], ["2027-01-07", 3], ["2027-01-08", 4], ["2027-01-09", 5]]) {
+    const j = (n) => new Date(Date.parse(lundi + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+    class D extends Date { constructor(...x) { if (x.length) super(...x); else super(2027, 0, 4 + decalage, 14, 30); } }
+    const ctx = vm.createContext({ Date: D, S: {}, today: () => j(0), plus: j }); vm.runInContext(bout + "\nthis.timing = timing;", ctx);
+    for (let n = 1; n <= 6 - decalage; n++) {
+      const quand = ["tomorrow", "entre", "weekend"].filter((w) => { ctx.S.when = w; return ctx.timing({ date: j(n), time: "20:00", category: "Musique" }); });
+      assert.ok(quand.length >= 1, "jour sauté : " + j(n) + " vu depuis " + lundi); assert.ok(quand.indexOf("entre") === -1 || quand.length === 1, "jour compté deux fois");
+    }
+  }
+  const liste = morceau("  function envList(", "  // ---- « Un programme »"); assert.strictEqual(liste.split('"entre", "weekend"').length, 4); assert.ok(liste.includes("loin: 25") && liste.includes("now ? 10 : 25"));
+  assert.ok(src.includes("S.loin || 20)) return;"));
+});
 test("exposition déjà ouverte, fermeture connue : proposée", () => { assert.strictEqual(midi.etat(expo()), "ouvert"); assert.ok(midi.faisable(expo())); });
 test("exposition sans heure de fermeture : horaires inconnus, jamais « Maintenant »", () => { const e = expo({ horaires: { debut: "10:00" } }); assert.strictEqual(midi.etat(e), "inconnu"); assert.ok(!midi.faisable(e)); });
 test("exposition fermée ce jour-là d'après la fiche : jamais", () => assert.ok(!midi.faisable(expo({ jours: [2, 3] }))));

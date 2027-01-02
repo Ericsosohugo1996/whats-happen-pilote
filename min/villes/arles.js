@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"arles",s:[],i:{},l:{},m:{arles:[{title:"Marché du Boulevard des Lices",place:"Boulevard des Lices, Arles",recurring:"Samedi 8h-12h45",description:"L'un des plus grands marchés de Provence, sur les boulevards des Lices et Clemenceau."}]},d:{}};

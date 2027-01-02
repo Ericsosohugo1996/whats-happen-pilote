@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"clermont",s:[],i:{},l:{},m:{clermont:[{title:"Marché Saint-Pierre",place:"Place Saint-Pierre, Clermont-Ferrand",recurring:"Du lundi au samedi, 7h-19h",description:"Marché alimentaire du centre-ville de Clermont-Ferrand, une quarantaine de commerçants."}]},d:{}};

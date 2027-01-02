@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"toulon",s:[],i:{},l:{},m:{toulon:[{title:"Marché du Cours Lafayette",place:"Cours Lafayette, Toulon",recurring:"Du mardi au dimanche, 7h30-12h30 (fermé le lundi hors saison)",description:"Le grand marché provençal de Toulon, alimentaire et non-alimentaire."}]},d:{}};

@@ -170,7 +170,8 @@
       window.addEventListener(ev, function (e) {
         if (!e.isTrusted) return;   // seulement un vrai geste : le site clique lui-même sur « Choisir une ville » au démarrage
         // e.timeStamp = l'heure réelle du geste : sur un téléphone occupé, il peut être traité bien après. Marge pour ceux qui tapotent plusieurs fois.
-        var up = !!veil || (leftAt && (e.timeStamp || performance.now()) - leftAt < (skip ? 500 : 100));
+        // Le bonhomme s'efface en 350 ms, mais l'accueil se voit tout de suite : un bouton touché pendant ce fondu était ignoré (01/01/2027). Compté depuis le début du fondu.
+        var up = !!veil || (leftAt && (e.timeStamp || performance.now()) - leftAt < (skip ? 500 : 150));
         if (ev === "pointerdown") held = up;
         if (!up && !(held && ev !== "keydown")) return;
         if (ev === "keydown" && (e.ctrlKey || e.metaKey || e.altKey)) return;
@@ -179,8 +180,8 @@
     });
     function voir() {
       if (!veil) return;
-      var played = direct || skip || (began && Date.now() - began > (still ? 1500 : revient ? 1300 : 2900));
-      if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = Infinity; gone.style.opacity = 0; setTimeout(function () { gone.remove(); requestAnimationFrame(function () { leftAt = performance.now(); }); }, 450); return; }
+      var played = direct || skip || (began && Date.now() - began > (still ? 1500 : revient ? 1300 : 2000));
+      if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = performance.now(); gone.style.pointerEvents = "none"; gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
     }
     (function chk() { voir(); if (veil) setTimeout(chk, 25); })();
     // l'accueil vient d'être prêt : on ouvre tout de suite, sans attendre une minuterie (après warm-theme.js, qui peut remettre le voile)
