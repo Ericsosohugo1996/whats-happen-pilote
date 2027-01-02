@@ -9,7 +9,7 @@
   function plus(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function titre(iso, auj) {
     if (iso < auj) return "";
-    var d = new Date(iso + "T12:00:00Z"), b = J[d.getUTCDay()] + " " + d.getUTCDate() + " " + M[d.getUTCMonth()];
+    var d = new Date(iso + "T12:00:00Z"), b = J[d.getUTCDay()] + " " + (d.getUTCDate() === 1 ? "1er" : d.getUTCDate()) + " " + M[d.getUTCMonth()];
     return iso === auj ? "Aujourd’hui · " + b : iso === plus(auj, 1) ? "Demain · " + b : b.charAt(0).toUpperCase() + b.slice(1);
   }
   if (typeof module !== "undefined" && module.exports) { module.exports = { titre: titre }; return; }
