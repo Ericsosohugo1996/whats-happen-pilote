@@ -92,7 +92,7 @@ function reunir(sorties, o) {
     const noms = [...g.noms].filter(([n]) => !/^[^a-z]+$/.test(n) || g.noms.size === 1);
     const hors = new Set([...g.noms.keys(), g.commune, o.cities[plus(g.villes)]].flatMap((x) => cle(x).split(" ")));
     const un = []; for (const e of ordre(g.ev)) { let d = -1; for (let i = un.length - 1; i >= 0 && un[i].date === e.date; i--) if (double(un[i], e, hors)) { d = i; break; } if (d < 0) un.push(e); else if (!un[d].time && e.time) un[d] = e; }
-    return { nom: plus(noms.length ? noms : g.noms, accents), commune: g.commune, dept: g.dept, cle: plus(g.villes), lat: g.lat, lng: g.lng, ev: un, part: un.length ? un.filter((e) => SPECTACLE.test(e.category)).length / un.length : 0 };
+    return { nom: plus(noms.length ? noms : g.noms, accents), commune: g.commune, dept: g.dept, cle: plus(g.villes), lat: g.lat, lng: g.lng, ids: g.ev.map((e) => e.id), ev: un, part: un.length ? un.filter((e) => SPECTACLE.test(e.category)).length / un.length : 0 };
   });
 }
 function lire(dossier) { try { return JSON.parse(fs.readFileSync(path.join(dossier, DOSSIER, FICHIER), "utf8")); } catch (e) { return {}; } }
@@ -153,4 +153,16 @@ function relier({ parVille, villes, cities, esc, OUT, MAX = 12 }) {
   }
   return n;
 }
-module.exports = { nom, mots, memes, reunir, lire, pages, relier, double, MIN, MIN_GOOGLE };
+// fiche d'une sortie : sous le lieu, un lien vers le programme de sa salle ; adresse(id) = la page de cette sortie
+function relierFiches({ liste, adresse, esc, OUT }) {
+  const but = new Map(); let n = 0;
+  for (const s of liste) if (s.google) for (const id of s.ids) { const h = adresse(id); if (h) but.set(h, but.has(h) && but.get(h) !== s ? null : s); }
+  for (const [h, s] of but) {
+    if (!s) continue;   // une même page pour deux salles : aucun lien plutôt qu'un faux
+    const f = path.join(OUT, h.split("/").slice(2).join("/") + ".html"); if (!fs.existsSync(f)) continue;
+    const t = fs.readFileSync(f, "utf8"), d = t.search(/<h2>Où(\s|&nbsp;)*\?<\/h2>/), i = d < 0 ? -1 : t.indexOf("</p>", d); if (i < 0) continue;
+    fs.writeFileSync(f, t.slice(0, i) + "<br><a href=\"/" + OUT + "/" + DOSSIER + "/" + s.slug + "/\">" + esc(s.nom) + " : " + s.l.length + " rendez-vous à venir</a>" + t.slice(i)); n++;
+  }
+  return n;
+}
+module.exports = { nom, mots, memes, reunir, lire, pages, relier, relierFiches, double, MIN, MIN_GOOGLE };
