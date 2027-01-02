@@ -1420,5 +1420,9 @@
   {"id":"dt-31537b39-e232-3a0a-a838-ae36caec0e8a","date":"2027-01-26","prix":"Gratuit","heure":"13:15","titre":"Courses à Pau, entrée offerte, heure du calendrier officiel","preuve":"https://www.hippodrome-pau.com/les-courses/","vu":"2027-01-02"},
   {"id":"dt-b615b936-f569-3740-8a23-e073b9f1ab6c","date":"2027-02-05","prix":"De 10 à 37 €","titre":"Saison culturelle - OLDELAF","preuve":"https://spectacles-envelay.com/programmation/oldelaf/","vu":"2027-01-02"},
   {"id":"dt-edf63067-306d-3f45-ae6d-6b407aa256fc","date":"2027-02-12","prix":"De 10 à 38 €","titre":"Saison culturelle - Eric Fraticelli, seul en scène","preuve":"https://spectacles-envelay.com/programmation/eric-fraticelli/","vu":"2027-01-02"},
-  {"id":"dt-f3ce4132-d1cd-35fa-ad47-59bee8ff292e","date":"2027-01-07","prix":"17 €","titre":"Juste un peu de soleil sur des capots de voiture - Compagnie La Récipr","preuve":"https://www.jardindeverre.fr/spectacles/juste-un-peu-de-soleil-sur-des-capots-de-voiture/","vu":"2027-01-02"}
+  {"id":"dt-f3ce4132-d1cd-35fa-ad47-59bee8ff292e","date":"2027-01-07","prix":"17 €","titre":"Juste un peu de soleil sur des capots de voiture - Compagnie La Récipr","preuve":"https://www.jardindeverre.fr/spectacles/juste-un-peu-de-soleil-sur-des-capots-de-voiture/","vu":"2027-01-02"},
+  {"id":"oa-46544252-2027-01-14","date":"2027-01-14","complet":true,"titre":"La Rue Kétanou, Le Bikini","preuve":"https://lebikini.com/programmation","vu":"2027-01-02"},
+  {"id":"sg-547998","date":"2027-01-23","complet":true,"titre":"Marguerite, Le Bikini","preuve":"https://lebikini.com/programmation","vu":"2027-01-02"},
+  {"id":"sg-543208","date":"2027-01-30","complet":true,"titre":"Adèle Castillon, Le Bikini","preuve":"https://lebikini.com/programmation","vu":"2027-01-02"},
+  {"id":"tm-ZkyMmBwZ1A7uebU","date":"2027-01-29","prix":"Dès 24,50 €","titre":"Kid Francescoli, Le Bikini","preuve":"https://lebikini.com/programmation","vu":"2027-01-02"}
 ]
