@@ -25,6 +25,8 @@ const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (
 const SITE = "https://whazup.fr";
 const MIN_EVENTS = 15;          // page principale d'une ville : minimum de sorties
 const MIN_COMMUNE = 12;         // page principale d'une commune (hors grandes villes)
+const MIN_VARIEE = 8;           // commune pas encore en ligne : 8 sorties suffisent si la liste est variée (6 titres différents, la moitié au moins hors marchés et « Divers »)
+const variee = (l) => new Set(l.map((e) => nameKey(e.title))).size >= 6 && l.filter((e) => e.category && !/^(Marché|Brocante|Divers)$/.test(e.category)).length * 2 >= l.length;
 const MIN_NA = 3;              // page « Nouvel An » : minimum de sorties (3 au lieu de 5, car c'est la recherche la plus demandée)
 const MIN_THEME = 5;            // page ciblée : minimum de sorties
 const MIN_THEME_GARDE = 3;      // page ciblée déjà proposée à Google : elle garde son adresse tant qu'il reste 3 sorties
@@ -507,7 +509,7 @@ async function main() {
     ents.push({ kind: "ville", slug, name: cities[key], key, ev: hubs[key], evLong: hubsLong[key] || [], evLoin: hubsLoin[key] || [] });
   }
   for (const o of [...com.values()].sort((a, b) => b.ev.length - a.ev.length)) {
-    if (o.ev.length < STABLES.minimum(connus.villes, slugify(o.name), o.dept, MIN_COMMUNE)) continue;
+    if (o.ev.length < STABLES.minimum(connus.villes, slugify(o.name), o.dept, variee(o.ev) ? MIN_VARIEE : MIN_COMMUNE)) continue;
     const key = Object.entries(o.src).sort((a, b) => b[1] - a[1])[0][0];
     const slug = take(o.name, o.dept); if (!slug) continue;
     ents.push({ kind: "commune", slug, name: o.name, dept: o.dept, key, loin: o.ev.filter((e) => e.loin).length * 2 > o.ev.length, ev: sortEv(o.ev) });
