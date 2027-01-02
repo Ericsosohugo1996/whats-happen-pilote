@@ -383,6 +383,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // ---- « Voir ma soirée / journée complète » : on enchaîne, à pied, ce qui suit la première idée ----
   var PLAN_MAX_STOPS = 4, PLAN_MAX_KM = 2.0, PLAN_LAST_START = 23 * 60 + 30;
   function durOf(ev) { if (ev.dureeProg) return ev.dureeProg; var c = ev.category; return c === "Expo" ? 60 : (c === "Musique" || c === "Spectacles" || c === "Soirée" || c === "Festival") ? 120 : 90; }
+  // adresse connue à peu près seulement (« approx ») : ni distance ni temps
+  function aller(ev) { return ev.approx || ev.distance == null ? "" : ev.distance <= 3 ? Math.max(2, Math.round(ev.distance * 12 / 5) * 5) + " min à pied" : ev.distance.toFixed(1).replace(".", ",") + " km"; }
   function walkMin(km) { return Math.max(2, Math.round(km * 1.3 / 0.08)); }
   // une « soirée » avant 18 h s'appelle plutôt un événement de l'après-midi
   function catLabel(ev) {
@@ -724,16 +726,16 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function card(x, big) {
     var ev = x.ev, color = (typeof CATEGORY_COLORS !== "undefined" && CATEGORY_COLORS[ev.category]) || "#6C757D", icon = ev.category === "Resto" ? "🍽️" : (typeof CATEGORY_ICONS !== "undefined" && CATEGORY_ICONS[ev.category]) || "📍";
     var price = typeof eventPriceType === "function" ? eventPriceType(ev) : "";
-    var dist = ev.distance <= 3 ? Math.max(2, Math.round(ev.distance * 12 / 5) * 5) + " min à pied" : ev.distance.toFixed(1).replace(".", ",") + " km";
+    var dist = aller(ev);
     var venue = ev.place ? String(ev.place).split(",")[0] : "";
     return '<button type="button" class="wz-i-card' + (big ? " big" : "") + '" data-i="open" data-id="' + esc(ev.id) + '"><div class="wz-i-ph">' + phHTML(ev) +
       '<span class="wz-i-pill" style="--c:' + color + '">' + icon + " " + esc(catLabel(ev).toUpperCase()) + (price === "free" ? " · Gratuit" : "") + '</span></div>' +
-      '<div class="wz-i-bd"><div class="wz-i-t">' + esc(ev.title) + '</div><div class="wz-i-v">' + esc(venue) + (venue ? " · " : "") + dist + '</div>' + (ev.category === "Resto" && ev.description ? '<div style="margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.8">' + esc(shortDesc(ev.description)) + '</div>' : '') + (isSocial(ev) ? '<div class="wz-i-soc" style="display:inline-block;margin:6px 0 0;padding:4px 10px;border-radius:999px;background:#E6F4F2;color:#13655F;font:800 12px inherit;font-family:inherit">🤝 Facile d’y aller seul(e)</div>' : '') + '<div class="wz-i-why">' + esc(x.label) + '</div>' + (big && whyText(x, price) ? '<div class="wz-i-why2" style="margin-top:6px;font-size:12.5px;font-weight:600;line-height:1.4;opacity:.85">Pourquoi cette idée : ' + esc(whyText(x, price)) + '</div>' : '') + (ev.lat && ev.lng ? '<span role="button" tabindex="0" class="wz-i-route" data-i="route" data-id="' + esc(ev.id) + '" style="display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#E85D3D;color:#fff;font:800 13px inherit;font-family:inherit;cursor:pointer">🚶 Itinéraire</span>' : "") + "</div></button>";
+      '<div class="wz-i-bd"><div class="wz-i-t">' + esc(ev.title) + '</div><div class="wz-i-v">' + esc(venue) + (venue && dist ? " · " : "") + dist + '</div>' + (ev.category === "Resto" && ev.description ? '<div style="margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.8">' + esc(shortDesc(ev.description)) + '</div>' : '') + (isSocial(ev) ? '<div class="wz-i-soc" style="display:inline-block;margin:6px 0 0;padding:4px 10px;border-radius:999px;background:#E6F4F2;color:#13655F;font:800 12px inherit;font-family:inherit">🤝 Facile d’y aller seul(e)</div>' : '') + '<div class="wz-i-why">' + esc(x.label) + '</div>' + (big && whyText(x, price) ? '<div class="wz-i-why2" style="margin-top:6px;font-size:12.5px;font-weight:600;line-height:1.4;opacity:.85">Pourquoi cette idée : ' + esc(whyText(x, price)) + '</div>' : '') + (ev.lat && ev.lng ? '<span role="button" tabindex="0" class="wz-i-route" data-i="route" data-id="' + esc(ev.id) + '" style="display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#E85D3D;color:#fff;font:800 13px inherit;font-family:inherit;cursor:pointer">🚶 Itinéraire</span>' : "") + "</div></button>";
   }
   function tuile(x, big) {
     var ev = x.ev, venue = ev.place ? String(ev.place).split(",")[0] : "", titre = ev.title;
     try { titre = window.WzSelection.titre(ev) || titre; } catch (e) {}
-    var d = ev.distance <= 3 ? Math.max(2, Math.round(ev.distance * 12 / 5) * 5) + " min à pied" : ev.distance.toFixed(1).replace(".", ",") + " km", free = !ev.isPlace && typeof eventPriceType === "function" && eventPriceType(ev) === "free";
+    var d = aller(ev), free = !ev.isPlace && typeof eventPriceType === "function" && eventPriceType(ev) === "free";
     var lab = String(x.label || ""), verif = / · vérifie les horaires$/.test(lab); lab = lab.replace(/ · vérifie les horaires$/, "").replace(/ h 00$/, " h");
     return '<button type="button" class="nv-aff id-c' + (big ? " id-big" : "") + (ev.mystery ? " id-mys" : "") + '" data-i="open" data-id="' + esc(ev.id) + '" data-src="' + esc(ev.source || "") + '"><span class="thumb">' + phHTML(ev) + '</span><span class="nv-top"><span class="nv-when">' + esc(lab) + "</span>" + (free && big ? '<span class="dist free">Gratuit</span>' : "") +
       '</span><span class="info"><span class="cat">' + esc(catLabel(ev)) + (free && !big ? " · Gratuit" : "") + '</span><span class="title">' + esc(titre) + '</span><span class="nv-l"><span>' + esc(big ? [venue, d].filter(Boolean).join(" · ") : d) + "</span></span>" +
@@ -917,7 +919,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var ev = x.ev, t = ev.title, lab = String(x.label || "").replace(/ · vérifie les horaires$/, "").replace(/ h 00$/, " h"), v = ev.place ? String(ev.place).split(",")[0].trim() : "";
     try { t = window.WzSelection.titre(ev) || t; } catch (e) {}
     if (!/[a-zà-ÿ]{3}/i.test(v) || normT(v) === normT(ev.city)) v = "";
-    var d = ev.distance <= 3 ? Math.max(2, Math.round(ev.distance * 12 / 5) * 5) + " min à pied" : ev.distance.toFixed(1).replace(".", ",") + " km";
+    var d = aller(ev);
     var im = '<i aria-hidden="true">' + (EMO[ev.category] || "✨") + "</i>" + (ev.photo && !ev.photoGeneric && !ev.mystery ? eventPhotoHTML(ev) : "");
     return '<button type="button" class="id-r" data-i="open" data-id="' + esc(ev.id) + '" data-src="' + esc(ev.source || "") + '"><span class="id-ri">' + im + '</span><span class="id-rt"><b>' + esc(t) + "</b><small>" + esc([lab, v, d].filter(Boolean).join(" · ")) + "</small></span></button>";
   }
@@ -1505,7 +1507,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var s0 = S, j = demain ? plus(1) : today(), l;
     S = { when: "prog", jour: j, want: ["any"], zone: "city", planSkip: [] };
     try {
-      l = rank(pool().map(function (ev) { return demain ? prochaine(ev, "tomorrow") : ev; })).filter(function (x) { var t = String(x.ev.title || ""); return !SLOW_RE.test(t) && !PRATIQUE_RE.test(t) && !A_VERIFIER_RE.test(t) && !horsHabitude(x.ev, nowMin()) && !sansAdresse(x.ev) && x.ev.distance <= 12; });
+      l = rank(pool().map(function (ev) { return demain ? prochaine(ev, "tomorrow") : ev; })).filter(function (x) { var t = String(x.ev.title || ""); return !SLOW_RE.test(t) && !PRATIQUE_RE.test(t) && !A_VERIFIER_RE.test(t) && !horsHabitude(x.ev, nowMin()) && !sansAdresse(x.ev) && !x.ev.approx && x.ev.distance <= 12; });
       l = l.filter(function (x) { return (x.k = creneau(x.ev, j)); });   // les marchés sans date sont aussi dans la liste : pas ici
       return enchaine(l, demain ? null : nowMin(), duree).map(function (st) {
         // une vraie pause à l'heure d'un repas : une adresse choisie à la main, sur le chemin (horaires à vérifier)

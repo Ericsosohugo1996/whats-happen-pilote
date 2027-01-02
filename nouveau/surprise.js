@@ -92,7 +92,7 @@
   function when(ev) { return ouvert(ev) ? "Ouvert jusqu’à " + ouvert(ev) : dayWord(ev) + (openFrom(ev) ? ", dès " : ", ") + hh(ev.time); }
   function far(km) { return km == null || isNaN(km) ? "" : km < .95 ? "À " + Math.max(100, Math.round(km * 10) * 100) + "\u00a0m" : "À " + (km < 10 ? String(Math.round(km * 10) / 10).replace(".", ",") : Math.round(km)) + "\u00a0km"; }
   // sans position, la distance part du centre de la ville : on le dit, et qu'elle est approximative (en dessous de 300 m, l'adresse n'est peut-être connue qu'à peu près)
-  function dist(ev) { var f = far(ev.distance); return !f || moi() ? f : ev.distance < .3 ? "Vers le centre" : f.replace("À ", "À environ ") + " du centre"; }
+  function dist(ev) { var f = ev.approx ? "" : far(ev.distance); return !f || moi() ? f : ev.distance < .3 ? "Vers le centre" : f.replace("À ", "À environ ") + " du centre"; }
   function lieu(p) { var a = String(p || "").split(",").map(function (s) { return s.replace(/\b\d{5}\b/, "").trim(); }).filter(function (s) { return s && s !== "France"; }), z = a[a.length - 1]; return a.length < 2 || a[0].indexOf(z) !== -1 ? a[0] || "" : a[0] + ", " + z; }
   // le titre, sans le nom du lieu répété à la fin (« Le Bourgeois Gentilhomme - Comédie Tour Eiffel, Paris ») : le lieu est écrit juste en dessous
   function titre(ev) {
@@ -141,7 +141,7 @@
     if (end && end > ev.date && (new Date(end) - new Date(D(0))) / 864e5 <= 10) return "Bientôt fini : " + (end === D(1) ? "jusqu’à demain" : "jusqu’au " + dateWord(end));
     if (ev.date === D(0) && !openFrom(ev)) { var n = new Date(), d = mins(ev.time) - n.getHours() * 60 - n.getMinutes(); if (d > 0 && d < 120) return "Ça commence dans " + (d < 60 ? d + " minutes" : "1 h" + (d > 60 ? " " + String(d - 60).padStart(2, "0") : "")) + (moi() && tropJuste(ev) ? " : trop juste à pied" : ""); }
     if (ouvert(ev)) return "Ouvert jusqu’à " + ouvert(ev);
-    if (moi() && ev.distance < 1) return "Tout près : " + far(ev.distance).replace("À ", "à ");
+    if (moi() && !ev.approx && ev.distance < 1) return "Tout près : " + far(ev.distance).replace("À ", "à ");
     return "";
   }
   function accordGouts() { return api() && api().gouts ? api().gouts.accord() : ""; }
@@ -150,7 +150,7 @@
   // sur la surprise ouverte, toujours une raison : la plus forte si on la connaît, sinon ce que disent le prix, la distance ou le genre, et le jour
   function raison(x) {
     var w = why(x); if (w) return w;
-    var ev = x.ev, j = dayWord(ev), k = j.charAt(0).toLowerCase() + j.slice(1), km = G.ami ? null : ev.distance;
+    var ev = x.ev, j = dayWord(ev), k = j.charAt(0).toLowerCase() + j.slice(1), km = G.ami || ev.approx ? null : ev.distance;
     if (x.gout && !G.ami && accordGouts() === "oui" && AIME[ev.category]) return "Tu aimes " + AIME[ev.category] + ", et c’est " + k;
     if (free(ev)) return "Gratuit, et c’est " + k;
     if (km != null && moi() && km <= 3) return far(km) + " de toi, " + k;
@@ -167,9 +167,9 @@
   // une ligne pour le jour, l'heure et la distance, une autre pour le lieu
   // au-delà de 2 km, l'ordre de grandeur du trajet, seulement si la position est connue (4,8 min par km à vol d'oiseau, arrondi aux 5 min du dessus)
   // à 2 km ou moins, seulement si on arriverait après le début en marchant
-  function velo(ev) { return moi() && (ev.distance > 2 || tropJuste(ev)) && ev.distance <= 10 ? ", environ\u00a0" + Math.ceil(ev.distance * 4.8 / 5) * 5 + "\u00a0min\u00a0à\u00a0vélo" : ""; }
+  function velo(ev) { return moi() && !ev.approx && (ev.distance > 2 || tropJuste(ev)) && ev.distance <= 10 ? ", environ\u00a0" + Math.ceil(ev.distance * 4.8 / 5) * 5 + "\u00a0min\u00a0à\u00a0vélo" : ""; }
   // une sortie à heure fixe, aujourd'hui, où l'on n'arrive pas à temps à pied (idea.js : à vélo ou en transport, si)
-  function tropJuste(ev) { return !!(api() && api().aPied) && !ev.isPlace && ev.date === D(0) && !openFrom(ev) && mins(ev.time) > nowM() && ev.distance <= 2 && nowM() + api().aPied(ev.distance) > mins(ev.time); }
+  function tropJuste(ev) { return !ev.approx && !!(api() && api().aPied) && !ev.isPlace && ev.date === D(0) && !openFrom(ev) && mins(ev.time) > nowM() && ev.distance <= 2 && nowM() + api().aPied(ev.distance) > mins(ev.time); }
   function quand(ev) { return ev.duSoir ? dist(ev) + velo(ev) : [dayWord(ev) + (hh(ev.time) ? (openFrom(ev) ? ", dès " : ", ") + hh(ev.time) : ""), G.ami ? "" : dist(ev).replace(/^À/, "à").replace(/^V/, "v") + velo(ev)].filter(Boolean).join(" · "); }
 
   // ---------- la suite : une surprise choisie, puis passée, peut rejoindre le carnet ----------
@@ -376,7 +376,7 @@
       if (me !== run) return; only("page"); G.vide = G.mode;
       // des sorties sont annoncées, mais sans heure : on les montre et on le dit, au lieu d'écrire qu'il n'y a rien
       var a = p.annonces || [], loin = suite ? [] : p.loin || [], maj = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
-      var l = loin.map(function (x) { return row(x.ev, (x.fin ? "Jusqu’" + (x.fin === D(1) ? "à demain" : "au " + dateWord(x.fin)) : maj(dateWord(x.ev.date))) + " · " + (x.km < 1.5 ? "sur place" : "à " + Math.round(x.km) + " km"), x.fin ? "Horaires à vérifier avant d’y aller" : x.heure ? "À " + x.heure.replace(/^0/, "").replace(":", " h ").replace(/ 00$/, "") + (/[a-zà-ÿ]{3}/i.test(lieu(x.ev.place)) ? ", " + lieu(x.ev.place) : "") : "Heure à vérifier auprès de l’organisateur", x.photo); }).join("") + a.map(function (x) { return row(x.ev, (x.fin ? "Jusqu’" + (x.fin === D(1) ? "à demain" : x.fin === D(0) ? "à aujourd’hui" : "au " + dateWord(x.fin)) : dateWord(x.ev.date).replace(/^./, function (c) { return c.toUpperCase(); })) + " · " + dist({ distance: x.km }).toLowerCase(), (x.fin ? "Jours et heures" : "Heure") + " à vérifier auprès de l’organisateur", x.photo); }).join("") + (p.cours || []).map(function (x) { return row(x.ev, (x.fin === D(1) ? "Jusqu’à demain" : "Jusqu’au " + dateWord(x.fin)) + " · " + dist({ distance: x.km }).toLowerCase(), "Horaires à vérifier avant d’y aller", x.photo); }).join("") + p.lieux.map(function (x) { return row(x.ev, dist({ distance: x.km }) + " · lieu à voir", "Horaires à vérifier avant d’y aller", x.photo); }).join("") +
+      var l = loin.map(function (x) { return row(x.ev, (x.fin ? "Jusqu’" + (x.fin === D(1) ? "à demain" : "au " + dateWord(x.fin)) : maj(dateWord(x.ev.date))) + (x.ev.approx ? "" : x.km < 1.5 ? " · sur place" : " · à " + Math.round(x.km) + " km"), x.fin ? "Horaires à vérifier avant d’y aller" : x.heure ? "À " + x.heure.replace(/^0/, "").replace(":", " h ").replace(/ 00$/, "") + (/[a-zà-ÿ]{3}/i.test(lieu(x.ev.place)) ? ", " + lieu(x.ev.place) : "") : "Heure à vérifier auprès de l’organisateur", x.photo); }).join("") + a.map(function (x) { return row(x.ev, (x.fin ? "Jusqu’" + (x.fin === D(1) ? "à demain" : x.fin === D(0) ? "à aujourd’hui" : "au " + dateWord(x.fin)) : dateWord(x.ev.date).replace(/^./, function (c) { return c.toUpperCase(); })) + aKm(x).toLowerCase(), (x.fin ? "Jours et heures" : "Heure") + " à vérifier auprès de l’organisateur", x.photo); }).join("") + (p.cours || []).map(function (x) { return row(x.ev, (x.fin === D(1) ? "Jusqu’à demain" : "Jusqu’au " + dateWord(x.fin)) + aKm(x).toLowerCase(), "Horaires à vérifier avant d’y aller", x.photo); }).join("") + p.lieux.map(function (x) { return row(x.ev, (aKm(x).slice(3) + " · lieu à voir").replace(/^ · l/, "L"), "Horaires à vérifier avant d’y aller", x.photo); }).join("") +
         (p.table ? '<button type="button" class="nu" data-a="ancien" data-id="dinner"><span><b>' + (p.table === "diner" ? "Dîner" : "Déjeuner") + " surprise</b><small>Une adresse à moins de 15 min à pied. Horaires à vérifier.</small></span></button>" : "");
       page(suite ? "Rien tout de suite près d’ici" : a.length ? "Des sorties, mais sans heure" : loin.length ? (loin.some(function (x) { return x.km <= 10; }) ? "Rien ce week-end, mais bientôt" : "Rien à côté, mais ça vaut la route") : "Pas de sortie annoncée près d’ici",
         (suite ? "Aucune sortie sûre dans les deux heures, à moins de 10 km." : a.length ? "L’heure n’est pas indiquée, alors je ne peux pas te promettre que tu arriveras à temps." : "Aucune sortie datée d’ici la fin du week-end, à moins de 25 km.") + (a.length ? " Voici ce qui est annoncé :" : loin.length ? " Dans les deux semaines, le plus près de toi :" : l ? " En attendant, tu peux découvrir :" : ""), l,
@@ -447,6 +447,7 @@
   }
   // ---------- 3. « J'y vais » : la fiche complète (« Un programme » reste dans « Autres idées ») ----------
   function go() { api().track("surprise_go"); if (!G.ami) { choisie(G.x); mesure("s-jyvais"); } detail(G.x.ev.id); }
+  function aKm(x) { var d = dist({ distance: x.km, approx: x.ev.approx }); return d ? " · " + d : ""; }   // rien quand l’adresse n’est connue qu’à peu près
   function row(ev, h, sub, src) { return '<button type="button" class="' + (src ? "" : "nu") + '" data-a="fiche" data-id="' + esc(ev.id) + '">' + (src ? '<img src="' + esc(src) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(h) + "</small><b>" + esc(ev.title) + "</b><small>" + esc(sub) + "</small></span></button>"; }
   function page(t, p, list, bas) { $("#page").innerHTML = '<div class="t"><h1>' + t + "</h1><p>" + p + '</p></div><div class="l">' + list + '</div><div class="bas">' + bas + "</div>"; $("#page").scrollTop = 0; }
   // ---------- 4. toutes les enveloppes sont ouvertes ----------
