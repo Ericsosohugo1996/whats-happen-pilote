@@ -216,9 +216,9 @@
     var s = suivi().filter(function (y) { return y.id === id; })[0]; if (!s || !window.__openAddSouvenirModal) return false;
     var m = mins(s.heure), d = new Date(s.date + "T00:00:00"); d.setMinutes(m == null ? 720 : m);
     window.__openAddSouvenirModal({
-      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: s.date === D(0) ? undefined : d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), lieu: salleDe(s), deuxPhotos: true,
+      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: s.date === D(0) ? undefined : d.getTime(), importKey: (s.fiche ? "fiche-" : "surprise-") + s.id, ville: communeDe(s), lieu: salleDe(s), deuxPhotos: true,
       category: /Musique|Soirée|Festival/.test(s.genre) ? "Soirée" : /Expo|Spectacles|Théâtre/.test(s.genre) ? "Culture" : "Autre",
-      onSaved: function () { retirer(s.id); mesure("s-souvenir"); }
+      onSaved: function () { retirer(s.id); if (!s.fiche) mesure("s-souvenir"); }
     });
     return true;
   }

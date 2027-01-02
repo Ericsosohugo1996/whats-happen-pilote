@@ -564,7 +564,7 @@
 
     async function doShare() {
       if (navigator.share) {
-        try { await navigator.share({ title: "Un souvenir Whazup", text: shareText, url: shareLink }); return; } catch (e) {}
+        try { await navigator.share({ title: "Un souvenir Whazup", text: shareText, url: shareLink }); return; } catch (e) { if (e && e.name === "AbortError") return; }   // menu refermé : rien d'autre à demander
       }
       try {
         await navigator.clipboard.writeText(shareLink);
@@ -594,15 +594,21 @@
     // Si le navigateur ne sait pas envoyer un fichier, ou ne peut pas le lire, on retombe sur le lien.
     const sendBtn = document.getElementById("souvenir-detail-sendphoto");
     if (sendBtn) {
+      // sur un réseau lent, la photo arrive trop longtemps après le toucher : le téléphone refuse alors d'ouvrir son menu (2 janvier 2027).
+      // Elle est gardée, et le bouton demande un second toucher, sans attente
+      let prete = null;
       sendBtn.addEventListener("click", async function () {
-        const label = sendBtn.textContent;
+        const label = "📤 Envoyer la photo à un ami", deja = !!prete;
         sendBtn.textContent = "Préparation de la photo…";
         sendBtn.disabled = true;
         try {
-          const resp = await fetch(s.photoUrl);
-          if (!resp.ok) throw new Error("http " + resp.status);
-          const blob = await resp.blob();
-          const file = new File([blob], "whazup-souvenir.jpg", { type: blob.type || "image/jpeg" });
+          if (!prete) {
+            const resp = await fetch(s.photoUrl);
+            if (!resp.ok) throw new Error("http " + resp.status);
+            const blob = await resp.blob();
+            prete = new File([blob], "whazup-souvenir.jpg", { type: blob.type || "image/jpeg" });
+          }
+          const file = prete;
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({ files: [file], text: (s.placeName ? s.placeName + " · " : "") + "whazup.fr" });
             sendBtn.textContent = label; sendBtn.disabled = false;
@@ -610,6 +616,7 @@
           }
         } catch (e) {
           if (e && e.name === "AbortError") { sendBtn.textContent = label; sendBtn.disabled = false; return; }
+          if (e && e.name === "NotAllowedError" && prete && !deja) { sendBtn.textContent = "📤 Photo prête, touche pour l’envoyer"; sendBtn.disabled = false; return; }
           console.error("Envoi de la photo impossible, on partage le lien :", e);
         }
         sendBtn.textContent = label; sendBtn.disabled = false;
