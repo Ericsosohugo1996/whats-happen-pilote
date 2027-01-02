@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { dates, complets, details, doublons } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
 const { fiabiliser } = require("../fiabilite.js");
 test("chaque ligne de la table a sa page officielle et le jour où on l'a lue", () => {
-  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe || x.nouveauTitre || x.lieu || x.lienPerime); }
+  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe || x.nouveauTitre || x.lieu || x.lienPerime || x.jours); }
 });
 test("la date fausse est corrigée, et plus touchée si la source l'a changée", () => {
   const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
@@ -69,4 +69,11 @@ test("un lieu corrigé vient avec sa position", () => { for (const x of table) i
 test("lien coupé par des points de suspension : retiré, les autres gardés", () => {
   const l = [{ link: "https://www.helloasso.com/.../bain" }, { link: "https://a.fr/501970-q..." }, { link: "https://lamaisondutheatre.com/fiche_517_Valse+avec+W....htm" }, {}];
   assert.strictEqual(require("../vu-organisateur.js").liensCoupes(l), 2); assert.ok(l[2].link && !l[0].link && !l[1].link);
+});
+
+test("« jours » : la source a saisi le jour de fermeture (lundi), la table remet les jours d'ouverture", () => {
+  const { details } = require("../vu-organisateur.js");
+  const e = { id: "dt-x", title: "Vacances au musée", date: "2027-02-22", dateFin: "2027-03-07", jours: [1] };
+  details([e], [{ id: "dt-x", date: "2027-02-22", jusqua: "2027-03-07", jours: [0, 2, 3, 4, 5, 6] }]);
+  assert.deepStrictEqual(e.jours, [0, 2, 3, 4, 5, 6]);
 });
