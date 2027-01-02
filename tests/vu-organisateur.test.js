@@ -88,3 +88,10 @@ test("sortie d'un seul jour, passée, que la source étale sur un an : retirée 
   assert.strictEqual(reste("2027-06-15"), 0);
   assert.strictEqual(reste("2027-12-20"), 1);
 });
+test("série de dates : la date affichée est la prochaine de la série, pas le jour de la fabrication", () => {
+  const { details } = require("../vu-organisateur.js"), voir = (date, x) => { const e = { id: "a", title: "Visite", date, dateFin: "2027-07-16" }; details([e], [Object.assign({ id: "a", date: "2026-12-31", jusqua: "2027-07-16" }, x)]); return e.date; };
+  const periodes = [["2027-01-02", "2027-01-02"], ["2027-07-16", "2027-07-16"]];
+  assert.strictEqual(voir("2027-01-02", { periodes }), "2027-01-02");
+  assert.strictEqual(voir("2027-01-03", { periodes }), "2027-07-16");
+  assert.strictEqual(voir("2027-01-05", { jours: [1, 4] }), "2027-01-07");
+});

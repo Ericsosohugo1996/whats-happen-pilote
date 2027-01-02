@@ -7,6 +7,7 @@
 //    Seulement si la table le dit, ou si le texte de l'organisateur commence par « COMPLET » en capitales. Le texte n'est pas changé.
 // Pour annuler : retirer les deux lignes « vu-organisateur.js » de split-data.js.
 "use strict";
+const REC = require("./recurrence.js");
 const DEBUT = /^[^A-Za-zÀ-ÿ0-9]*COMPLET(?![A-Za-zÀ-ÿ])(?!\s*(?:\d|:|le |les |pour |à ))/;
 const DEJA = /\bcomplets?\b|sold ?out/i;
 // une série d'OpenAgenda porte dans son identifiant la date du prochain jour, qui change chaque matin : la table écrit « oa-123-*-h1900 »
@@ -38,6 +39,8 @@ function details(items, table) {
     if (x.prix) e.price = x.prix;
     if (x.periodes) { const seul = !e.dateFin; e.periodes = x.periodes; e.dateDebut = x.periodes[0][0]; e.dateFin = e.dateEnd = x.periodes[x.periodes.length - 1][1]; if (jourDe(e) < e.dateDebut || seul) e.date = e.dateDebut; }   // dates exactes d'une série
     if (x.jours) e.jours = x.jours;   // la source a saisi le jour de fermeture à la place des jours d'ouverture
+    // la date affichée est le prochain jour de la série, et non le jour de la fabrication (3 janvier, pour une visite des 2 janvier et 16 juillet)
+    if (x.periodes || x.jours) { const d = REC.nextOpening(e, jourDe(e)); if (d) e.date = d; }
     if (x.heure) { e.time = x.heure; if (e.horaires || x.fin) e.horaires = x.fin ? { debut: x.heure, fin: x.fin } : { debut: x.heure }; }
     if (x.note) e.description = x.note + "\n\n" + String(e.description || "");
     n++;
