@@ -899,6 +899,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
 <!-- ce que app.js sait de la ville demandée ; les autres villes arrivent après l'accueil (alleger.js, parVille). Lien vers une sortie, position, commune : tout, tout de suite -->
 <script id="wz-ville">(function(){var k="",tout=location.hash.length>1;try{new URLSearchParams(location.search).forEach(function(v,n){if(n==="ville")k=v;else if(!/^(page|utm_\w+|fbclid|gclid)$/.test(n))tout=true});if(!k&&!tout){var d=JSON.parse(localStorage.getItem("wz_last_open_v1")||"null");if(d&&d.city){k=d.city;if(d.pos)tout=true}}}catch(e){tout=true}
 if(/[?&]ev=.*&v=/.test(location.search)&&window.fetch)window.__wzLienAttendu=true,window.__wzIndexVu=fetch("/data/index.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});/* lien vers une sortie : la liste des villes est lue pendant que les fichiers du site arrivent (data-loader.js), et l'accueil n'est pas dessiné sous le voile avant la fiche (share-event.js) */
+if(tout&&location.hash.length<2){var l=/^\?ev=(?:oa|dt|tm|sg|pq|onoel|pfidee|nice|pbroc)-[\w.%-]+&v=([a-z0-9-]+)(?:&d=[\d-]+)?$/.exec(location.search);if(l){k=l[1];tout=false}}/* sortie trouvée par un robot : sa ville suffit */
 if(tout)k="app-villes";else if(/^[a-z0-9-]+$/.test(k))k="villes/"+k;else return;document.write('<script defer src="min/'+k+'.js"><\/script>')})()</script>
 <script defer src="min/app.js"></script>
  <script defer src="min/lot-2.js"></script>

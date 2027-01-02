@@ -7,7 +7,8 @@ assert.deepStrictEqual(ouvrir("?ev=dt-1&v=limoges&d=2027-01-30"), [true, "/data/
 // l'accueil n'est pas dessiné avant la fiche, mais il l'est toujours : fiche ouverte, ville inconnue, sortie qui tarde, scripts absents
 const lien = lire("share-event.js");
 assert(/function renderDiscover\(\)\{\n  if \(window\.__wzLienAttendu\) return;/.test(lire("app.js")));
-assert(/done = true; window\.__wzLienAttendu = false;/.test(lien) && /if \(!done\) \{ window\.__wzLienAttendu = false; try \{ renderDiscover\(\);/.test(lien) && /!CITIES\[vKey\] \? 0 : Math\.max\(0, 11000/.test(lien));
+assert(/if \(!ouverte\) setTimeout\(derriere, 0\);/.test(lien) && /classList\.contains\("wz-boot"\) \|\| \+\+n > 30\) setTimeout\(derriere, 600\)/.test(lien) && /addEventListener\("pointerdown", function \(\) \{ setTimeout\(derriere/.test(lien));   // une fois le voile parti, pas avant
+assert(/if \(!done\) \{ window\.__wzLienAttendu = false; try \{ renderDiscover\(\);/.test(lien) && /!CITIES\[vKey\] \? 0 : Math\.max\(0, 11000/.test(lien));
 // les autres fichiers partent une fois la fiche affichée, au premier toucher, ou après 12 s
 const pt = lire("plus-tard.js"); assert(/if \(fiche\) \{\n    document\.addEventListener\("pointerdown", charger/.test(pt) && /\+\+tours > 60\) return charger\(\)/.test(pt));
 console.log("fiche par un lien : bon");
