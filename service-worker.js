@@ -49,7 +49,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME && key !== CODE_CACHE).map((key) => caches.delete(key)))
+      Promise.all(keys.filter((key) => key !== CACHE_NAME && key !== CODE_CACHE && key !== PHOTOS).map((key) => caches.delete(key)))
     ).then(() => rangerCode())
   );
   self.clients.claim();
@@ -108,6 +108,27 @@ async function rangerCode() {
   } catch (e) {}
 }
 
+// ---- photos hébergées chez nous : une photo déjà vue s'affiche tout de suite ----
+// Leur nom vient de leur adresse d'origine et leur contenu ne change pas (photo-cache.js). Avant : chaque publication
+// d'un robot les faisait retélécharger. Relues en ligne après 3 jours, 80 au plus dans le téléphone, les plus anciennes partent d'abord.
+const PHOTOS = "whazup-photos-v1", PHOTOS_MAX = 80;
+async function rendrePhoto(event) {
+  const c = await caches.open(PHOTOS), garde = await c.match(event.request.url);
+  if (garde && Date.now() - Number(garde.headers.get("X-Garde")) < CODE_MAX) return garde;
+  try {
+    const r = await fetch(event.request);
+    if (!r.ok) return r;   // photo retirée du site : l'ancienne n'est pas remontrée
+    const copie = r.clone();
+    event.waitUntil(copie.arrayBuffer().then(async (b) => {
+      await c.delete(event.request.url);
+      await c.put(event.request.url, new Response(b, { headers: { "Content-Type": copie.headers.get("Content-Type") || "", "X-Garde": String(Date.now()) } }));
+      const l = await c.keys();
+      for (const k of l.slice(0, Math.max(0, l.length - PHOTOS_MAX))) await c.delete(k);
+    }).catch(() => {}));
+    return r;
+  } catch (e) { return garde || (await caches.match(event.request)) || Response.error(); }
+}
+
 // Pour tout le reste, "réseau d'abord, cache en secours" :
 // on va toujours chercher la dernière version en ligne, et on ne se
 // rabat sur le cache que si la requête réseau échoue (hors connexion).
@@ -144,7 +165,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   const code = event.request.mode === "navigate" ? url.pathname === "/" || url.pathname === "/index.html"
     : /^\/(min\/)?(nouveau\/|villes\/)?[\w-]+\.(js|css)$|^\/nouveau\/bonhomme\/|^\/polices\/[\w-]+\.woff2$|^\/logo\.svg$/.test(url.pathname);   // tout ce que liste empreinte.js (tests/empreinte.test.js le vérifie)
-  event.respondWith(code ? rendreCode(event, nomCode(url)) : reseauDabord(event));
+  event.respondWith(code ? rendreCode(event, nomCode(url)) : /^\/photos-local\/\w+\.webp$|^\/photo-[\w-]+\.jpg$/.test(url.pathname) && event.request.mode !== "navigate" ? rendrePhoto(event) : reseauDabord(event));
 });
 
 self.addEventListener("notificationclick", (event) => {

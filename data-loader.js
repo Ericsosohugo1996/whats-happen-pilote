@@ -308,7 +308,7 @@
     var job;
     if (hasSoon) {
       // Paris : d'abord quelques centaines de sorties, les meilleures (premier-paquet.js), remplacées par le petit paquet dès qu'il est là
-      var premieres = null, tete = index.vite && index.vite[key] && !lointain && !avance["/data/events/" + key + ".soon.json"] ? lire("/data/events-vite/" + key + ".json").catch(function () { return null; }).then(function (l) {
+      var premieres = null, tete = index.vite && index.vite[key] && !lointain && !avance["/data/events/" + key + ".soon.json"] ? (window.__wzParisTete && key === "paris" ? new Promise(window.__wzApresPhoto) : Promise.resolve()).then(function () { return lire("/data/events-vite/" + key + ".json"); }).catch(function () { return null; }).then(function (l) {
         if (!Array.isArray(l) || !l.length) return;
         premieres = new Set(l); state[sk] = state[sk].concat(l); window.__wzPremieres = key;
         rerender();
