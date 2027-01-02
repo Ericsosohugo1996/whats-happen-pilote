@@ -1,7 +1,7 @@
 // Tests de agenda-pages.js — aucun accès réseau.  Lancer :  node tests/agenda-pages.test.js
 "use strict";
 const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path");
-const { agenda, PAR_PAGE } = require("../agenda-pages.js");
+const { agenda, anciennes, renvoyer, PAR_PAGE } = require("../agenda-pages.js");
 const ici = process.cwd(), d = fs.mkdtempSync(path.join(os.tmpdir(), "agenda-")); process.chdir(d);
 try {
   const s = (i, date, fin) => ({ titre: "Sortie <" + i + ">", href: "/sorties/evenement/s-" + i, date, fin: fin || "", lieu: "Salle" });
@@ -16,5 +16,13 @@ try {
   for (const x of grande.map((g) => g.href).concat("/sorties/evenement/s-deja", "/sorties/evenement/s-v")) assert.strictEqual(tout.split("\"" + x + "\"").length, 2, x);
   assert.ok(/jusqu’au 2027-03-01/.test(lire("lyon/2026-12")));                      // déjà commencée : rangée dans le mois en cours
   assert.ok(!/<g0>/.test(tout) && /agenda\/lyon\/"/.test(lire("")) && !/vide/.test(lire("")));
+  // un mois disparu, ou une ville partie, renvoie vers une vraie page ; une page encore servie n'est jamais remplacée
+  const shell = (o) => "<meta charset=\"utf-8\">" + o.canonical + o.body, avant = lire("lyon/2027-01");
+  fs.mkdirSync("sorties/agenda/vichy/2026-11", { recursive: true });
+  const rels = anciennes("sorties"); assert.ok(["lyon", "lyon/2027-01", "vichy/2026-11", "tours/2027-01"].every((r) => rels.includes(r)));
+  const n = renvoyer({ rels: ["lyon", "lyon/2027-01", "vichy/2026-11", "partie", "partie/2026-12"], shell, SITE: "https://whazup.fr", OUT: "sorties" });
+  assert.strictEqual(n, 3); assert.strictEqual(lire("lyon/2027-01"), avant);
+  assert.ok(/noindex/.test(lire("vichy/2026-11")) && /url=\/sorties\/agenda\/vichy\/"/.test(lire("vichy/2026-11")));
+  assert.ok(/url=\/sorties\/agenda\/"/.test(lire("partie")) && /url=\/sorties\/agenda\/"/.test(lire("partie/2026-12")));
 } finally { process.chdir(ici); fs.rmSync(d, { recursive: true }); }
 console.log("tests agenda-pages réussis");
