@@ -1,13 +1,13 @@
 {
  "jour": "2027-01-02",
  "toutes": {
-  "sorties": 15134,
+  "sorties": 15133,
   "heure": 86.6,
-  "prix": 47.1,
+  "prix": 47.2,
   "photo": 66.7,
   "texte": 93.2,
   "lien": 98.9,
-  "completes": 31.1
+  "completes": 31.2
  },
  "sources": {
   "datatourisme": {
@@ -17,7 +17,7 @@
    "photo": 38.5,
    "texte": 96.7,
    "lien": 98,
-   "completes": 17.4
+   "completes": 17.5
   },
   "ticketmaster": {
    "sorties": 1010,
@@ -29,22 +29,22 @@
    "completes": 9.3
   },
   "shotgun": {
-   "sorties": 1310,
+   "sorties": 1309,
    "heure": 99.8,
-   "prix": 72.7,
+   "prix": 72.8,
    "photo": 100,
-   "texte": 97.3,
+   "texte": 97.2,
    "lien": 100,
    "completes": 70.8
   },
   "openagenda": {
    "sorties": 4256,
    "heure": 98.8,
-   "prix": 42.2,
+   "prix": 42.4,
    "photo": 99.2,
    "texte": 96.9,
    "lien": 99.6,
-   "completes": 39.7
+   "completes": 39.9
   },
   "paris-opendata": {
    "sorties": 1064,
@@ -66,7 +66,7 @@
   "drag": 71,
   "moug": 31,
   "mart": 92,
-  "paris": 3126,
+  "paris": 3125,
   "nantes": 348,
   "rennes": 222,
   "brest": 148,
