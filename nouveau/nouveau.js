@@ -739,7 +739,9 @@
       '<button type="button" data-fb="btn-share" aria-label="Partager">' + ic("send", 23) + "</button>" +
       '<button type="button" class="nv-big nv-coral" data-fb="btn-itinerary">J’y vais</button>');
     vd.appendChild(bar);
-    bar.addEventListener("click", function (e) { var b = e.target.closest("[data-fb]"), t = b && document.getElementById(b.getAttribute("data-fb")); if (t) t.click(); });
+    bar.addEventListener("click", function (e) { var b = e.target.closest("[data-fb]"), t = b && document.getElementById(b.getAttribute("data-fb")); if (t) t.click(); if (b && b.getAttribute("data-fb") === "btn-itinerary") noterSortie(findEventById(state.currentEventId)); });
+    // « J'y vais » : la sortie attend dans le carnet, sur ce téléphone seulement (surprise.js, qui arrive parfois un peu après)
+    function noterSortie(ev) { var n = 0; (function f() { var s = window.__wzSurpriseSuivi; if (s) s.noter(ev); else if (++n < 30) setTimeout(f, 400); })(); }
     // la hauteur suit l'image : une affiche en hauteur est grande, une photo en largeur n'a plus de bandes floues
     var hero = $("#detail-hero");
     function fit(im) { if (im && im.naturalWidth > 1 && im.parentNode === hero) hero.style.setProperty("--hh", "calc(" + Math.min(135, Math.max(56, 100 * im.naturalHeight / im.naturalWidth)).toFixed(1) + "vw + 28px)"); }
