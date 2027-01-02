@@ -21,6 +21,7 @@ const villesEmail = require("./villes-email.js");   // EMAIL : prévenir à l'in
 const { enFamille } = require("./en-famille.js");   // FAMILLE : sorties à faire avec des enfants
 const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
+const VOISINES = require("./communes-voisines.js");
 const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
 const SITE = "https://whazup.fr";
@@ -231,7 +232,7 @@ function itemsHtml(ev, today, max) {
   for (const e of ev.slice(0, max)) {
     const dbl = e.date + (e.time || "") + hrefOf(e); if (vus.has(dbl)) continue; vus.add(dbl);   // même sortie venue de deux sources
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\" data-j=\"" + esc(e.date) + "\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
-    const meta = [MARCHES.mention(e), e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
+    const meta = [MARCHES.mention(e), e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", e.__ou || lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
     const pg = PAGES.get(e.id);
     const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10), c = sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: TITRES.clair(e), meta });
     html += /^\d{4}-\d\d-\d\d$/.test(fin) && fin > e.date ? c.replace("<li ", "<li data-f=\"" + fin + "\" ") : c;   // dernier jour : lu par jour-exact.js
@@ -535,8 +536,10 @@ async function main() {
       .sort((a, b) => a.d - b.d || a.x.name.localeCompare(b.x.name, "fr"))
       .filter((y, i) => i < NEAR_MIN || (i < NEAR_MAX && y.d <= NEAR_KM));
     if (near.length < NEAR_MIN) return agendaHtml(E);
-    return agendaHtml(E) + "<h2>Villes proches</h2>\n<ul class=\"cities\">\n" + near.map(({ x }) => "<li><a href=\"/" + OUT + "/" + x.slug + "/\">" + esc(x.name) + "</a></li>").join("\n") + "\n</ul>\n";
+    return agendaHtml(E) + "<h2>Villes proches</h2>\n<ul class=\"cities\">\n" + near.map(({ x }) => "<li><a href=\"/" + OUT + "/" + x.slug + "/\">" + esc(x.name) + "</a></li>").join("\n") + "\n</ul>\n" + voisines.communesAutour(E);
   };
+  // COMMUNES : sorties proches et pages voisines au bas des pages de communes (communes-voisines.js)
+  const voisines = VOISINES.creer({ ents, coords, byName, sorties: [...all.values(), ...lointaines], outils: { km, nameKey, titleKey, venueOf, locate, pickSpread, itemsHtml, esc, isUrl, skipReason, incertaine: (e) => e.__jourInconnu || MARCHES.mention(e), today, last, OUT } });
   const fetesHtml = (E) => SAISON.liensFetes(memoireSaison, E.slug, { esc, OUT });   // SAISON
   let wdCache = {};
   const famousKeys = (key) => { if (wdCache[key]) return wdCache[key]; let wd = []; try { wd = JSON.parse(fs.readFileSync(path.join("data", "wikidata", key + ".json"), "utf8")); } catch (e) { wd = []; } return (wdCache[key] = (Array.isArray(wd) ? wd : []).map((w) => nameKey(w.title)).filter((k) => k.length >= 6)); };
@@ -612,6 +615,7 @@ async function main() {
     if (reste > 0) html += "<p class=\"lead\">… et " + reste + " autres sorties sur Whazup.</p>\n<a class=\"cta\" href=\"" + cta + "\">" + (E.loin ? "Chercher autour de moi" : "Tout voir") + " sur Whazup</a>\n";
     if (pl.length >= MIN_PLACES) html += "<h2>À voir " + esc(A.a(name)) + "</h2>\n" + placesHtml(pl, 5) + "<a class=\"cta\" href=\"/" + OUT + "/" + slug + "/a-voir/\">Tous les lieux à visiter " + esc(A.a(name)) + "</a>\n";
     if (E.kind === "ville") html += inscrire(key, name) + nearbyHtml(E) + fetesHtml(E);
+    else html += voisines.autour(E) + voisines.liens(E);
     const canonical = SITE + "/" + OUT + "/" + slug + "/";
     write(slug, shell({
       title: "Que faire " + A.a(name) + " cette semaine ?" + (enTitre(ev) ? " " + enTitre(ev) : "") + " | Whazup",
@@ -839,7 +843,7 @@ async function main() {
 
   // 4 bis. adresses déjà en ligne qui n'ont plus assez de sorties : page légère ou renvoi, jamais une page introuvable (voir pages-stables.js)
   try {
-    const n = STABLES.completer({ dossier: OUT, connus, ents, communes, cities, hubs, coords, lointaines: lointaines.map((x) => x.e), propres: (nom, dept) => sortEv((com.get(nom + "|" + dept) || { ev: [] }).ev),
+    const n = STABLES.completer({ dossier: OUT, connus, voisines: voisines.liens, ents, communes, cities, hubs, coords, lointaines: lointaines.map((x) => x.e), propres: (nom, dept) => sortEv((com.get(nom + "|" + dept) || { ev: [] }).ev),
       outils: { shell, esc, km, itemsHtml, nameKey, sortEv, today, SITE, DAYS } });
     console.log("adresses gardées : pages légères", n.legeres, "· renvois", n.renvois);
   } catch (e) { console.log("adresses gardées : non faites cette fois (les autres pages continuent) :", e.message); }
