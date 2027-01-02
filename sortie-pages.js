@@ -30,7 +30,7 @@ function texte(e) {
   return t;
 }
 
-async function build({ inscrire, cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }) {
+async function build({ communeDe, inscrire, cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }) {
   const longDate = (d) => longue(d).replace(/ 1 /, " 1er ") + (d >= addDays(today, 300) && !/\b20\d\d$/.test(longue(d)) ? " " + String(d).slice(0, 4) : "");   // loin : l'année est dite (voir recurrence.js)
   const lire = lecteur(), last = addDays(today, JOURS), byId = new Map();
   for (const key of Object.keys(cities)) {
@@ -71,8 +71,13 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
   // titre pour Google ; deux pages au même titre (même atelier dans deux médiathèques) : le lieu les départage
   const dateDe = ({ e, l }) => { const j = [...new Set(l.map((y) => y.e.date))].sort(), fin = l.map((y) => finDe(y.e) || y.e.date).sort().pop();
     return l.some((y) => finDe(y.e) > y.e.date) ? "jusqu’au " + longDate(fin) : j.length > 1 ? "du " + longDate(j[0]) + " au " + longDate(j[j.length - 1]) : longDate(e.date); };
-  const pourGoogle = (p, lieu, entier) => { const quoi = plat(TITRES.clair(p.e)), v = cities[p.key]; return GOOGLE.titre({ quoi, ville: TITRES.commune(p.e) || nameKey(quoi).includes(nameKey(v)) ? "" : v, quand: dateDe(p), lieu, entier }); };
-  for (const p of pages) p.google = pourGoogle(p);
+  // la vraie commune (commune-fiche.js) : « Molsheim », jamais la grande ville voisine à sa place ; la grande ville est rappelée si tout tient
+  const ouEst = (p) => { const quoi = plat(TITRES.clair(p.e)), v = cities[p.key]; return communeDe ? communeDe(p.e, p.key, quoi) : { nom: v, grande: "", dit: nameKey(quoi).includes(nameKey(v)) }; };
+  const pourGoogle = (p, lieu, entier) => {
+    const quoi = plat(TITRES.clair(p.e)), o = p.ou, faire = (ville) => GOOGLE.titre({ quoi, ville: TITRES.commune(p.e) || o.dit ? "" : ville, quand: dateDe(p), lieu, entier });
+    const long = o.grande ? faire(o.nom + " (" + o.grande + ")") : ""; return long && long.length <= GOOGLE.MAX && !long.includes("…") ? long : faire(o.nom);
+  };
+  for (const p of pages) { p.ou = ouEst(p); p.google = pourGoogle(p); }
   // d'abord le nom complet, puis le lieu, puis les deux : on garde ce qui rend chaque titre du groupe unique
   const groupe = new Map(); for (const p of pages) { if (!groupe.has(p.google)) groupe.set(p.google, []); groupe.get(p.google).push(p); }
   for (const g of groupe.values()) if (g.length > 1) for (const [avecLieu, entier] of [[0, 1], [1, 0], [1, 1]]) {
@@ -121,17 +126,17 @@ async function build({ inscrire, cities, coords, citySlug, today, addDays, longD
       const v = y.e, o = { "@type": "Event", name: plat(TITRES.clair(v)), url, startDate: (long ? debut : v.date) + (!long && hm(v.time) ? "T" + v.time : ""), eventStatus: statusOf(v), eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: venue, address: { "@type": "PostalAddress", streetAddress: adresse || venue, addressCountry: "FR" } } };
       const pc = String(v.place).match(/\b\d{5}\b/); if (pc) o.location.address.postalCode = pc[0];
-      const lo = commune(v.place, ville, v.source); if (lo) o.location.address.addressLocality = lo;
+      const lo = commune(v.place, ville, v.source) || (p.ou.sure ? p.ou.nom : ""); if (lo) o.location.address.addressLocality = lo;
       if (v.lat && v.lng) o.location.geo = { "@type": "GeoCoordinates", latitude: Number(v.lat), longitude: Number(v.lng) };
       const end = long ? finDe(v) : endDateOf(v); if (end) o.endDate = end;
       if (p.desc) o.description = clip(p.desc, 300); if (p.photo) o.image = [p.photo];
       const of = offerOf(v); if (of) o.offers = TITRES.complet(v) ? { ...of, availability: "https://schema.org/SoldOut" } : of;
       graph.push(o);
     }
-    const quoi = plat(TITRES.clair(e)), ou = TITRES.commune(e) || nameKey(quoi).includes(nameKey(ville)) ? "" : " – " + ville;
+    const ou = TITRES.commune(e) || (p.ou.dit || nameKey(venue).includes(nameKey(p.ou.nom))) && !p.ou.grande ? "" : p.ou.nom + (p.ou.grande ? ", près " + A.de(p.ou.grande) : "");
     fs.writeFileSync(path.join(OUT, DIR, p.slug + ".html"), shell({
       title: p.google,
-      desc: clip(maj(court) + (meme && h && lignes.length < 2 ? " à " + h : "") + ", " + venue + (ou ? " (" + ville + ")" : "") + ". " + (prix ? clip(prix, 40).replace(/[.\s]+$/, "") + ". " : "") + p.desc, 158),
+      desc: clip(maj(court) + (meme && h && lignes.length < 2 ? " à " + h : "") + ", " + venue + (ou ? " (" + ou + ")" : "") + ". " + (prix ? clip(prix, 40).replace(/[.\s]+$/, "") + ". " : "") + p.desc, 158),
       canonical: url, body, ld: { "@context": "https://schema.org", "@graph": graph }, image: p.photo || undefined
     }));
   }
