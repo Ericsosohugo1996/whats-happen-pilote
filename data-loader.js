@@ -235,10 +235,10 @@
     if (backCity === "paris" && !new URLSearchParams(location.search).get("ev") && !window.__wzTete) origFetch("/data/premieres/paris.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var jour = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });   // AAAA-MM-JJ : app.js, et son calcul du jour, ne sont pas encore là
       var creneaux = d && d.j && d.j[jour]; if (!creneaux || !creneaux.length) return;
-      var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, now = h(20), ici = creneaux[0];
+      var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, now = h(20), mn = +h(0).slice(0, 2) * 60 + +h(0).slice(3), ici = creneaux[0];
       creneaux.forEach(function (c) { if (c[0] <= h(0)) ici = c; });
-      // une sortie commencée depuis plus de 20 minutes n'est jamais montrée, même règle que nouveau/selection.js
-      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && !(e.time < now && !(e.horaires && e.horaires.fin > now)); });
+      // une sortie commencée ou bientôt finie n'est jamais montrée : « lim », calculé par le robot avec la règle de nouveau/selection.js
+      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && (e.lim ? mn <= e.lim : !(e.time < now)); });
       if (l.length < 2) return;
       window.__wzTete = { ville: "paris", jour: jour, l: l, quand: Date.now() };
       l.slice(2).forEach(function (e) { window.__wzAdressePhoto(e.photo, e.local); });
