@@ -12,7 +12,7 @@
   // position des images dans le dessin de 540 × 960 : x, y, largeur, hauteur
   var PIC = {"body": [138.33, 260.42, 263.33, 373.75], "body-noel": [138.33, 260.42, 263.33, 373.75], "eye": [246.67, 370.0, 46.67, 52.08], "pupil": [255.83, 381.67, 28.33, 34.58], "wink": [241.25, 382.08, 57.5, 23.75], "mouth": [226.25, 434.17, 87.5, 29.58], "hat": [119.58, 125.42, 353.33, 264.58], "pom": [408.33, 254.17, 100.0, 99.17]};
   var names = ["body", "eye", "pupil", "wink", "mouth"].concat(noel ? ["hat", "pom"] : []);
-  function file(n) { return DIR + (n === "body" && noel ? "body-noel" : n) + ".webp"; }
+  function file(n) { return (window.__m3dans || {})[n === "body" && noel ? "body-noel" : n] || DIR + (n === "body" && noel ? "body-noel" : n) + ".webp"; }
 
   var css = document.createElement("style");
   css.textContent =
@@ -181,7 +181,7 @@
     function voir() {
       if (!veil) return;
       var played = direct || skip || (began && Date.now() - began > (still ? 1500 : revient ? 1300 : 2000));
-      if ((played && !root.classList.contains("wz-boot")) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = performance.now(); gone.style.pointerEvents = "none"; gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
+      if ((played && (!root.classList.contains("wz-boot") || (window.__wzPrem && began && Date.now() - began >= window.__wzPrem))) || Date.now() - born > 12500) { var gone = veil; veil = null; leftAt = performance.now(); gone.style.pointerEvents = "none"; gone.style.opacity = 0; setTimeout(function () { gone.remove(); }, 450); return; }
     }
     (function chk() { voir(); if (veil) setTimeout(chk, 25); })();
     // l'accueil vient d'être prêt : on ouvre tout de suite, sans attendre une minuterie (après warm-theme.js, qui peut remettre le voile)
