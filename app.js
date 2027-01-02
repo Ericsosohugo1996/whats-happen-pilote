@@ -13994,7 +13994,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },   
       err => {
         btn.textContent = "📍 Ma position";
-        alert("Position indisponible (" + err.message + "). Tu peux choisir une ville manuellement.");
+        showShareToast("On n’a pas pu te localiser : choisis ta ville.");   // mêmes mots que geo-fallback.js
       },
       { enableHighAccuracy: true, timeout: 8000 }
     );
