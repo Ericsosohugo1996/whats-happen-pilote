@@ -500,6 +500,12 @@
     return groups;
   }
 
+  // la place de la photo est gardée avant son arrivée, sinon les boutons descendent sous le doigt : sa vraie forme si elle est déjà à l'écran (la vignette touchée), un carré en attendant sinon
+  function formeConnue(url) {
+    const im = Array.from(document.images).find(function (x) { return x.getAttribute("src") === url && x.naturalWidth; });
+    return im ? im.naturalWidth + " / " + im.naturalHeight : "auto 1 / 1";
+  }
+
   function openSouvenirDetail(s) {
     const existing = document.getElementById("souvenir-detail-modal");
     if (existing) existing.remove();
@@ -515,7 +521,7 @@
       '<button id="souvenir-detail-close" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(255,255,255,0.15);color:#fff;font-size:14px;cursor:pointer;">✕</button>' +
       '</div>' +
       '<div style="background:#fff;border-radius:16px;padding:14px 14px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,0.5);">' +
-      (s.photoUrl ? '<img data-prive src="' + esc(s.photoUrl) + '" style="width:100%;border-radius:10px;max-height:280px;object-fit:cover;display:block;" />' : '') +
+      (s.photoUrl ? '<img data-prive src="' + esc(s.photoUrl) + '" style="width:100%;aspect-ratio:' + formeConnue(s.photoUrl) + ';background:#F1ECE4;border-radius:10px;max-height:280px;object-fit:cover;display:block;" />' : '') +
       (s.text ? '<div style="font-family:\'Fraunces\', Georgia, serif; font-style:italic; font-size:14.5px; color:#333; margin-top:14px; line-height:1.5;">' + esc(s.text) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#999;">' + (s.placeName ? '📍 ' + esc(s.placeName) + ' · ' : '') + (s.lieu ? esc(s.lieu) + ' · ' : '') + (villeDe(s) ? esc(villeDe(s)) + ' · ' : '') + dateStr + (s.weatherIcon ? ' · ' + s.weatherIcon + ' ' + s.weatherTemp + '°C' : '') + '</div>' +
       (trouveeParSurprise(s) ? '<div style="margin-top:6px;font-size:12.5px;color:#666;">✉️ Trouvée avec Surprends-moi</div>' : '') +
@@ -534,6 +540,8 @@
       '<button id="souvenir-detail-delete" style="width:100%;margin-top:10px;padding:10px;border-radius:999px;border:none;background:none;color:rgba(255,255,255,0.6);font-size:12px;cursor:pointer;">🗑️ Supprimer ce souvenir</button>' +
       '</div>';
     document.body.appendChild(overlay);
+    const photo = overlay.querySelector("img[data-prive]");
+    if (photo) photo.addEventListener("error", function () { photo.style.aspectRatio = "auto"; });
     document.getElementById("souvenir-detail-close").addEventListener("click", function () { overlay.remove(); });
     overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.remove(); });
 
