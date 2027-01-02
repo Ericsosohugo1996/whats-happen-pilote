@@ -6,6 +6,7 @@
 // - Photo : la même que sur la fiche (règles de partage-pages.js). Photo d'illustration : pas de photo.
 // Les mini-pages de partage (sorties/e/) ne changent pas.
 // POUR ANNULER : dans city-pages.js, remplacer l'appel à build() par « new Map() », et retirer sorties/sitemap.xml de robots.txt.
+const SAISIES = require("./saisies.js");
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const A = require("./a-ville.js");   // « à Lyon », « au Havre »
 const GOOGLE = require("./titre-google.js");   // titre court pour Google : la ville et la date toujours lisibles
@@ -32,7 +33,8 @@ function texte(e) {
 
 async function build({ communeDe, inscrire, cities, coords, citySlug, today, addDays, longDate: longue, km, slugify, nameKey, titleKey, venueOf, offerOf, statusOf, endDateOf, skipReason, esc, clip, isUrl, shell, SITE, OUT, avant }) {
   const longDate = (d) => longue(d).replace(/ 1 /, " 1er ") + (d >= addDays(today, 300) && !/\b20\d\d$/.test(longue(d)) ? " " + String(d).slice(0, 4) : "");   // loin : l'année est dite (voir recurrence.js)
-  const lire = lecteur(), last = addDays(today, JOURS), byId = new Map();
+  const robots = lecteur(), lire = async (key) => SAISIES.ajouter(key, await robots(key).catch(() => null), today);   // SAISIES : sorties saisies à la main
+  const last = addDays(today, JOURS), byId = new Map();
   for (const key of Object.keys(cities)) {
     let l; try { l = await lire(key); } catch (e) { continue; }
     for (const e of Array.isArray(l) ? l : []) {

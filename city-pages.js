@@ -14,6 +14,7 @@ const COMMUNE_FICHE = require("./commune-fiche.js");   // la vraie commune dans 
 const photoPartage = require("./photo-partage.js");
 let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
 const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
+const SAISIES = require("./saisies.js");   // SAISIES : sorties saisies à la main, absentes des données des robots
 const AGENDA = require("./agenda-pages.js");   // AGENDA : un mois disparu renvoie vers l'agenda de la ville
 const STABLES = require("./pages-stables.js");   // une page déjà en ligne garde son adresse
 const SAISON = require("./pages-saison.js");   // Noël et Halloween : la page garde son adresse toute l'année
@@ -264,7 +265,7 @@ function ldList(name, ev, label) {
   };
 }
 // --- Lot B : outils de la nouvelle page principale (villes de PILOT) ---
-const CAT_PLURAL = { "Soirée": "soirées", "Spectacles": "spectacles", "Musique": "concerts", "Expo": "expositions", "Exposition": "expositions", "Sport": "événements sportifs", "Famille": "sorties en famille", "Marché": "marchés", "Brocante": "brocantes", "Festival": "festivals" };
+const CAT_PLURAL = { "Soirée": "soirées", "Spectacles": "spectacles", "Musique": "concerts", "Expo": "expositions", "Exposition": "expositions", "Sport": "événements sportifs", "Famille": "sorties en famille", "Marché": "marchés", "Brocante": "brocantes", "Festival": "festivals", "Cinéma": "séances de cinéma", "Visite guidée": "visites guidées", "Littérature": "rencontres littéraires" };
 const longDate = (iso) => { const d = new Date(iso + "T12:00:00Z"); return DAYS_FR[d.getUTCDay()] + " " + (d.getUTCDate() === 1 ? "1er" : d.getUTCDate()) + " " + MONTHS_FR[d.getUTCMonth()]; };
 // rubriques les plus présentes dans la liste, jamais une rubrique absente : « expositions, concerts et marchés »
 const rubriques = (l, n) => { const m = new Map(); for (const e of l) { const c = e.category; if (!c || c === "Divers") continue; const x = CAT_PLURAL[c] || String(c).toLowerCase(); m.set(x, (m.get(x) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n || 3).map((x) => x[0]); };
@@ -463,10 +464,16 @@ async function main() {
   // 1. lecture de tous les fichiers de villes
   const noelOuvert = {};   // SAISON : sorties de Noël déjà commencées et encore ouvertes, à leur prochain jour d'ouverture
   const hubs = {}, hubsLong = {}, hubsLoin = {}, loin = addDays(today, JOURS_LOIN); const all = new Map(); // all : événements dédoublonnés, avec la ville source
+  const COORDS = readCityCoords(), saisiesLoin = [];
   for (const key of Object.keys(cities)) {
     let list = [];
-    try { list = JSON.parse(fs.readFileSync(path.join("data", "events", key + ".json"), "utf8")); } catch (e) { continue; }
+    try { list = JSON.parse(fs.readFileSync(path.join("data", "events", key + ".json"), "utf8")); } catch (e) { list = null; }
+    list = SAISIES.ajouter(key, list, today);   // SAISIES : sorties saisies à la main, comme sur le site
     if (!Array.isArray(list)) continue;
+    // à plus de 50 km de la ville (Calvi pour Bastia), la limite des robots : pas dans la liste de la ville, seulement sur la page de sa commune
+    const centre = COORDS[key], hors = (e) => e && e.saisie && centre && km(centre[0], centre[1], e.lat, e.lng) > 50;
+    for (const e of list.filter(hors)) if (e.date <= last) saisiesLoin.push({ e, src: key });
+    list = list.filter((e) => !hors(e));
     list = list.filter((e) => !(e && /openagenda\.com\/randodate\//i.test(e.link || "")));   // annonces en série masquées, comme sur le site
     list = MARCHES.corriger(list, today);   // MARCHÉS
     const ev = sortEv(list.filter((e) => e && e.title && e.date && e.date >= today && e.date <= last));
@@ -481,7 +488,7 @@ async function main() {
   // 1 bis. sorties loin de nos villes (Royan, Montluçon, Chamonix… : data/events-loin/, voir tourisme-loin.js) : elles servent SEULEMENT aux pages de communes.
   // Une activité annoncée toute l'année sans jour précis (dentelle, bistrot mémoire) n'est pas comptée ; un marché, si.
   // Pour annuler : remplacer « lointaines » par [] dans la boucle des communes.
-  const lointaines = [];
+  const lointaines = saisiesLoin;
   for (const key of Object.keys(cities)) {
     let l = []; try { l = JSON.parse(fs.readFileSync(path.join("data", "events-loin", key + ".json"), "utf8")); } catch (e) { continue; }
     if (!Array.isArray(l)) continue;
@@ -900,7 +907,7 @@ async function main() {
   let salles = 0;
   try {
     const tout = [];
-    for (const d of ["events", "events-loin"]) for (const key of Object.keys(cities)) { try { const l = JSON.parse(fs.readFileSync(path.join("data", d, key + ".json"), "utf8")); if (Array.isArray(l)) tout.push(...l.filter((e) => e && e.title && e.date && e.date >= today)); } catch (e) {} }
+    for (const d of ["events", "events-loin"]) for (const key of Object.keys(cities)) { try { let l = null; try { l = JSON.parse(fs.readFileSync(path.join("data", d, key + ".json"), "utf8")); } catch (e) {} if (d === "events") l = SAISIES.ajouter(key, l, today); if (Array.isArray(l)) tout.push(...l.filter((e) => e && e.title && e.date && e.date >= today)); } catch (e) {} }
     const villes = {}; for (const x of ents) if (x.kind === "ville") villes[x.key] = "/" + OUT + "/" + x.slug + "/"; else villes[x.name + "|" + x.dept] = "/" + OUT + "/" + x.slug + "/";
     const hab = new Map(); try { for (const c of JSON.parse(fs.readFileSync("communes-recherche.json", "utf8"))) { const k = nameKey(c[0]); hab.set(k + "|" + c[1], c[4]); hab.set(k, Math.max(hab.get(k) || 0, c[4])); } } catch (e) {}
     const habitants = (nom, dept) => { for (const k of [nameKey(nom), nameKey(nom).replace(/^(le|la|les|l) /, "")]) { const n = hab.get(k + (dept ? "|" + dept : "")); if (n) return n; } return 0; };   // « près de Toulouse » : seulement si la ville est bien plus grande
