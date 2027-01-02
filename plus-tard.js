@@ -56,9 +56,19 @@
   });
 
   // tout de suite si l'adresse demande autre chose que l'accueil d'une ville
-  var direct = location.hash.length > 1;
+  var direct = location.hash.length > 1, fiche = false;
   try { new URLSearchParams(location.search).forEach(function (v, k) { if (!/^(ville|page|utm_\w+|fbclid|gclid)$/.test(k) || (k === "page" && v !== "accueil")) direct = true; }); } catch (e) { direct = true; }
   try { if (localStorage.getItem("wz_pending_soiree")) direct = true; } catch (e) {}   // invitation à une soirée en attente
+  // lien vers une sortie (Google, message d'un ami) : la fiche d'abord. Ces fichiers partageaient le réseau avec les sorties de la ville et la retardaient (janvier 2027)
+  try { var lien = new URLSearchParams(location.search); fiche = direct && location.hash.length < 2 && !!lien.get("ev") && !!lien.get("v") && !Array.from(lien.keys()).some(function (k) { return !/^(ev|v|d|utm_\w+|fbclid|gclid)$/.test(k); }) && !localStorage.getItem("wz_pending_soiree"); } catch (e) {}
+  if (fiche) {
+    document.addEventListener("pointerdown", charger, { once: true, capture: true, passive: true });
+    var tours = 0; return void (function voir() {
+      var d = document.getElementById("view-detail"), i = d && d.querySelector("#detail-hero img"), vue = d && !d.classList.contains("hidden") && !document.documentElement.classList.contains("wz-boot");
+      if ((vue && (!i || i.complete)) || ++tours > 60) return charger();   // fiche et photo affichées, 12 s au plus
+      setTimeout(voir, 200);
+    })();
+  }
   if (direct) return void document.addEventListener("DOMContentLoaded", charger);
   // sinon dès que l'accueil est affiché, ou au premier toucher (18 s au plus)
   document.addEventListener("pointerdown", charger, { once: true, capture: true, passive: true });

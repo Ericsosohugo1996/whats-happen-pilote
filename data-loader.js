@@ -53,8 +53,7 @@
   function setLoading() { window.__wzDataLoading = pending > 0 || (!index && !fallbackDone); }
   function getIndex() {
     if (indexPromise) return indexPromise;
-    indexPromise = origFetch("/data/index.json", { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.json() : null; })
+    indexPromise = (window.__wzIndexVu || Promise.resolve()).then(function (vu) { return vu || origFetch("/data/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }); })   // lien vers une sortie : déjà demandée par index.html
       .catch(function () { return null; })
       .then(function (idx) {
         if (idx && idx.events) index = idx; else fallback = true;
@@ -274,7 +273,7 @@
   }
   function partirEnAvance() {
     var v = ""; try { v = ql.get("ev") ? ql.get("v") || "" : ""; } catch (e) {}
-    if (!v || v !== backCity || !index || !index.events[v]) return;
+    if (!v || v !== villeDepart || !index || !index.events[v]) return;
     var path = "/data/events/" + v + (index.soon && index.soon[v] && lointain !== v ? ".soon" : "") + ".json";
     avance[path] = lire(path); avance[path].catch(function () {});
   }

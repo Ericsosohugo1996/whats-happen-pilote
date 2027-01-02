@@ -15200,6 +15200,7 @@ function featuredCardHTML(ev){
 }
 
 function renderDiscover(){
+  if (window.__wzLienAttendu) return;   // lien vers une sortie : la fiche d'abord, puis share-event.js dessine l'accueil derrière
   const events = visibleEvents();
   const listEl = document.getElementById("event-list");
   const featuredEl = document.getElementById("event-list-featured");
