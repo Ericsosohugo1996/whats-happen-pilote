@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"lyon",s:[],i:{},l:{},m:{lyon:[{title:"Marché de la Croix-Rousse",place:"Boulevard de la Croix-Rousse, Lyon",recurring:"Tous les jours sauf lundi, 6h-13h (6h-13h30 mar./ven./sam./dim.)",description:"L'un des marchés les plus réputés de Lyon, jusqu'à 95 exposants le week-end."}]},d:{}};

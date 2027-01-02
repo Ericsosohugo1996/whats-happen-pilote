@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"valence",s:[],i:{},l:{},m:{valence:[{title:"Marché Place des Clercs",place:"Place des Clercs, Valence",recurring:"Jeudi 7h-12h30, samedi 7h-14h",description:"Le marché alimentaire du centre-ville de Valence."}]},d:{}};

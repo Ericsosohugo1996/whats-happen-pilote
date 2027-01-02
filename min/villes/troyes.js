@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"troyes",s:[],i:{},l:{},m:{troyes:[{title:"Marché central des Halles",place:"Rue Claude Huez, Troyes",recurring:"Lun.-jeu. 8h-13h et 15h30-19h, ven.-sam. 7h-19h (non-stop), dim. matin",description:"Le marché couvert central de Troyes, une trentaine de commerces alimentaires."}]},d:{}};

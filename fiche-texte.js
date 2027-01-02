@@ -90,6 +90,12 @@
     }).catch(function () { delete PAQUETS[ev.texte]; });
   }
 
+  // La phrase d'alerte (tempete.js) ou la précision (vu-organisateur.json) est en tête du texte court : elle reste en tête du texte entier.
+  function alerte(ev) {
+    var p = String(ev.description || "").split("\n\n")[0];
+    return p.length < 200 && /tempête|^Fortes pluies annoncées|jour exact à vérifier|^Programme de l'année/i.test(p) && COMPLETS[ev.id].indexOf(p) < 0 ? p + "\n\n" : "";
+  }
+
   var bouton = null;
   function bouton_() {
     if (bouton) return bouton;
@@ -111,7 +117,7 @@
     var brut = d.textContent;
     if (brut === dernier) return;   // déjà traité (c'est nous qui venons d'écrire)
     var ev = evCourant();
-    var src = ev && COMPLETS[ev.id] ? COMPLETS[ev.id] : ev && typeof ev.description === "string" ? ev.description : brut;
+    var src = ev && COMPLETS[ev.id] ? alerte(ev) + COMPLETS[ev.id] : ev && typeof ev.description === "string" ? ev.description : brut;
     if (ev && !COMPLETS[ev.id]) texteEntier(ev);
     var t = terminer(src, ev && ev.title);
     dernier = t;

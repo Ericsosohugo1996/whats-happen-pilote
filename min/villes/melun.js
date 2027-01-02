@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"melun",s:[],i:{},l:{},m:{melun:[{title:"Marché Gaillardon",place:"Place Gaillardon, Melun",recurring:"Mercredi et samedi, 7h-13h30",description:"Le plus grand des marchés de Melun, plus de 50 commerçants alimentaires."}]},d:{}};

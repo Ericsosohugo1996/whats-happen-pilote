@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"pau",s:[],i:{},l:{},m:{pau:[{title:"Les Halles de Pau",place:"Les Halles, Pau",recurring:"Mardi au samedi 7h-15h, dimanche 9h-15h",description:"Le marché couvert central de Pau."}]},d:{}};

@@ -85,6 +85,9 @@ document.addEventListener("click", (e) => {
   var q, evId, vKey;
   try { q = new URLSearchParams(location.search); evId = (q.get("ev") || "").trim(); vKey = (q.get("v") || "").trim(); } catch (e) { return; }
   if (!evId) return;
+  var fermee = q.get("surprise") === "1";   // surprise envoyée par un ami : l'enveloppe d'abord
+  // ses deux fichiers sont demandés tout de suite ; d'habitude ils attendent l'accueil. Les vrais <script> (plus-tard.js, home-v2.js) les retrouvent déjà arrivés
+  if (fermee) ["min/nouveau/surprise.js", "min/idea.js"].forEach(function (f) { var l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = f; document.head.appendChild(l); });
   var hide = document.createElement("style");
   hide.id = "wz-evlink-hide";
   hide.textContent = "#wz-intro,#splash-screen,#brand-intro-screen,#choice-screen,#wz-ob,#arrival-overlay{display:none!important}";
@@ -110,12 +113,17 @@ document.addEventListener("click", (e) => {
     window.__wzLienAttendu = true;   // data-loader.js ne redessine pas l'accueil pour rien pendant l'attente
     try { if (window.__wzEnsureData) window.__wzEnsureData(); } catch (e) {}
     // petit mot si la sortie tarde (téléphone lent, grande ville) ; il part dès que la fiche s'ouvre
-    var done = false, mot = null, motT = setTimeout(function () {
-      if (done) return;
-      mot = document.createElement("div"); mot.id = "wz-evlink-mot"; mot.setAttribute("role", "status"); mot.textContent = "On ouvre la sortie…";
-      mot.style.cssText = "position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99999;padding:13px 20px;border-radius:14px;background:#0B0D24;color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px -8px rgba(11,13,36,.6);white-space:nowrap";
+    // surprise envoyée par un ami : l'enveloppe (nouveau/surprise.js, idea.js) arrive après la page. Sur un réseau lent, la fiche s'ouvrait avant elle et dévoilait la surprise
+    var t0 = Date.now();
+    function enveloppe() { return !fermee || !!(window.__wzSurpriseApi && window.__wzEnveloppe) || Date.now() - t0 > 30000; }   // 30 s au plus, puis la fiche
+    var done = false, mot = null, motT = setTimeout(function () { if (!done) poser(fermee ? "Ta surprise arrive…" : "On ouvre la sortie…"); }, 700);
+    function poser(texte) {
+      mot = document.createElement("div"); mot.id = "wz-evlink-mot"; mot.setAttribute("role", "status"); mot.textContent = texte;
+      mot.style.cssText = "position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99999;padding:13px 20px;border-radius:14px;background:#0B0D24;color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px -8px rgba(11,13,36,.6);width:max-content;max-width:88vw;text-align:center";
       document.body.appendChild(mot);
-    }, 700);
+    }
+    // sortie retirée : on le dit, au lieu de laisser la personne sur l'accueil sans explication
+    function dire(texte) { finMot(); poser(texte); var m = mot; setTimeout(function () { m.remove(); }, 6000); }
     function finMot() { clearTimeout(motT); if (mot) { mot.remove(); mot = null; } }
     // cherche la sortie (ou son ancien identifiant), seulement quand de nouvelles données sont arrivées : relire toute la liste coûte cher
     var vu = -1, oui = false, court = evId.replace(/^(pq-.+)-\d{4}-\d{2}-\d{2}$/, "$1");
@@ -135,8 +143,10 @@ document.addEventListener("click", (e) => {
     function ailleurs() { try { return (vKey && CITIES[vKey] && state.city !== vKey) || document.getElementById("view-discover").classList.contains("hidden"); } catch (e) { return false; } }
     function fire() {
       if (done) return; done = true; window.__wzLienAttendu = false; finMot();
+      setTimeout(function () { window.__wzLienVu = 1; }, 0);   // index.html peut lever le voile : la fiche est dessous, pas l'accueil
       var ouverte = false;
       try { if (la() && !ailleurs()) { openDetail(evId); ouverte = true; } } catch (e) {}
+      if (!ouverte && !ailleurs()) dire(navigator.onLine === false ? "Pas de réseau : la sortie n'a pas pu s'ouvrir." : window.__wzComplet && window.__wzComplet[vKey] ? "Cette sortie n'est plus dans notre liste. Voici les autres." : "La sortie n'a pas pu s'ouvrir. Réessaie dans un instant.");
       unhide();
       // l'accueil se dessine derrière la fiche, une fois celle-ci à l'écran
       setTimeout(function () { try { if (typeof renderDiscover === "function") renderDiscover(); } catch (e) {} }, ouverte ? 600 : 0);
@@ -144,12 +154,14 @@ document.addEventListener("click", (e) => {
     (function () {   // on regarde tout de suite, sans attendre les bars et les lieux
       var n = 0;
       (function wait() {
-        var fini = window.__wzComplet && window.__wzComplet[vKey];   // tout est chargé et la sortie n'y est pas : elle a été retirée
-        if (la() || ailleurs() || (fini && n > 3) || n++ > 160) fire(); else setTimeout(wait, 250);   // 40 s au plus : le reste des sorties d'une grande ville peut tarder
+        var fini = !/^(community|bar)/.test(evId) && window.__wzComplet && window.__wzComplet[vKey];   // tout est chargé et la sortie n'y est pas : elle a été retirée
+        if (la() && enveloppe() || ailleurs() || (fini && n > 3) || n++ > (/^(community|bar)/.test(evId) ? 48 : 160)) fire(); else setTimeout(wait, 250);   // 40 s au plus : le reste des sorties d'une grande ville peut tarder
       })();
     })();
     setTimeout(fire, 45000);
   }
-  if (document.readyState === "complete") setTimeout(start, 50);
-  else window.addEventListener("load", function () { setTimeout(start, 50); });
+  // dès que les scripts de la page ont tourné. Avant, on attendait aussi toutes les images de l'accueil, qui passait 2,5 s avant la fiche (téléphone lent, 02/01/2027)
+  var nav = window.performance && performance.timing;
+  if (document.readyState === "complete" || (nav && nav.domContentLoadedEventEnd > 0)) setTimeout(start, 50);
+  else document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 50); });
 })();

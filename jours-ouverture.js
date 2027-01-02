@@ -24,7 +24,15 @@ const MUSEE = /\b(musees?|museums?|palais|philharmonie|monnaie de paris|cinemat\
 const jourDe = (t) => (Date.parse(String(t).slice(0, 10) + "T00:00:00Z") / 864e5);
 
 // "ferme" (les jours donnés sont des jours de fermeture), "inconnu" (on ne sait pas), ou "" (rien à changer)
+// un festival du mercredi au dimanche dont la fiche ne garde que « dimanche » (Salon de l'Automobile de Lyon, Shen Yun, Nuits Sonores, 31/12/2026) : le jour
+// d'ouverture lui-même n'y est pas, sans aucune heure. Ces jours ne disent pas quand on peut venir : on garde les dates de l'office, « jours à vérifier »
+function courteSansDebut(e) {
+  if (!e || e.source !== "datatourisme" || !Array.isArray(e.jours) || !e.jours.length || e.time || e.horaires || !e.dateDebut || !e.dateFin || /\bmarches?\b|\bbrocantes?\b/.test(net(e.title))) return false;
+  const duree = jourDe(e.dateFin) - jourDe(e.dateDebut);
+  return duree >= 1 && duree <= 8 && !e.jours.includes(new Date(e.dateDebut + "T12:00:00Z").getUTCDay()) && !(e.periodes || []).length;
+}
 function cas(e) {
+  if (courteSansDebut(e)) return "inconnu";
   if (!e || e.source !== "datatourisme" || !Array.isArray(e.jours) || e.category === "Marché" || e.category === "Brocante") return "";
   const k = [...new Set(e.jours)].sort((a, b) => a - b).join(","), titre = net(e.title), texte = net(e.description);
   if (!FERMES.has(k) && !PEUT_ETRE.has(k)) return "";

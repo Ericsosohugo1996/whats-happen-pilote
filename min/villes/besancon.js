@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"besancon",s:[],i:{},l:{},m:{besancon:[{title:"Marché de la Révolution",place:"Place de la Révolution, Besançon",recurring:"Mardi et vendredi 7h-13h, samedi 7h-18h",description:"Le grand marché de plein air du centre de Besançon."}]},d:{}};

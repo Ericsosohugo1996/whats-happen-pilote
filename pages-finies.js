@@ -8,6 +8,7 @@
 // Pour annuler : dans city-pages.js, retirer « avant » de l'appel à build().
 "use strict";
 const fs = require("fs"), path = require("path");
+const A = require("./a-ville.js");   // « à Lyon », « au Havre »
 const GARDE = 30, MARQUE = /<!--wz (\{.*?\})-->/;
 const marque = (o) => "<!--wz " + JSON.stringify(o).replace(/--/g, "-\\u002d").replace(/>/g, "\\u003e") + "-->\n";
 const brut = (s) => String(s || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\u00a0/g, " ").replace(/&amp;/g, "&");
@@ -41,8 +42,8 @@ function ecrire({ avant, faites, versPage, parVille, cities, citySlug, today, ad
     n[passee ? "terminees" : "retirees"]++;
     const body = "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › <a href=\"" + vUrl + "\">" + esc(ville) + "</a></p>\n<h1 class=\"ev\">" + esc(p.titre) + "</h1>\n<p class=\"lead\"><b>" + phrase + "</b>" +
       (passee ? "" : " Vérifie auprès de l’organisateur.") + "</p>\n" + (p.lieu ? "<h2>Où ?</h2>\n<p><b>" + esc(p.lieu) + "</b></p>\n" : "") +
-      (autres.length ? "<h2>À venir à " + esc(ville) + "</h2>\n<ul>\n" + autres.map((q) => carte(q)).join("") + "</ul>\n" : "") + "<a class=\"cta\" href=\"" + vUrl + "\">Toutes les sorties à " + esc(ville) + "</a>\n" + cache;
-    fs.writeFileSync(fichier, shell({ title: clip(p.titre, 60) + (passee ? " (terminé)" : "") + " | Whazup", desc: phrase + " Découvre les autres sorties à " + ville + ".", canonical: SITE + base + slug, body }).replace("</title>\n", "</title>\n<meta name=\"robots\" content=\"noindex,follow\">\n"));
+      (autres.length ? "<h2>À venir " + esc(A.a(ville)) + "</h2>\n<ul>\n" + autres.map((q) => carte(q)).join("") + "</ul>\n" : "") + "<a class=\"cta\" href=\"" + vUrl + "\">Toutes les sorties " + esc(A.a(ville)) + "</a>\n" + cache;
+    fs.writeFileSync(fichier, shell({ title: clip(p.titre, 60) + (passee ? " (terminé)" : "") + " | Whazup", desc: phrase + " Découvre les autres sorties " + A.a(ville) + ".", canonical: SITE + base + slug, body }).replace("</title>\n", "</title>\n<meta name=\"robots\" content=\"noindex,follow\">\n"));
   }
   return n;
 }

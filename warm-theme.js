@@ -206,6 +206,7 @@
   function ready() {
     var b = document.body;
     if (!b || !b.classList.contains("wz-v2")) return false;
+    if (/[?&]ev=[^&]/.test(location.search) && !window.__wzLienVu && Date.now() - t0 < 9000) return false;   // lien vers une sortie : la fiche d'abord (share-event.js)
     if (b.classList.contains("wz-nocity")) {
       if (/[?&]ville=[^&]/.test(location.search) && !window.__wzVilleVue) return false;   // lien vers une ville : elle arrive (deeplink.js), jamais l'écran de choix entrevu avant
       if (geoOk) return false;   // position déjà autorisée : l'appli va trouver la ville toute seule, on attend l'accueil

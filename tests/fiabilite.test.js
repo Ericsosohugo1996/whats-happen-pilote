@@ -81,3 +81,23 @@ test("lieux « À voir » : ni gîtes, ni appart-hôtels, ni salles à louer ; l
   for (const t of ["Comédie-Française - Studio-Théâtre", "Château de Chanteloup et ses gîtes", "Hôtel de Caumont", "Résidence préfectorale", "Vestiges du Temple de mercure à Orcines", "Location de kayaks au moulin de Vilaine", "Musée Paul Ricard", "Château de Miromesnil", "Appartement témoin Perret"]) assert(garde(t), t);
 });
 console.log(n + " tests réussis");
+test("fin de nuit coupée à minuit, la veille au soir vendue par une autre billetterie : une seule fiche", () => {
+  const lieu = { city: "nantes", lat: 47.2, lng: -1.573 };
+  const a = { ...lieu, id: "tm-1", title: "Nantes Rave Techno W Anetha", date: "2027-01-22", time: "23:55" };
+  const b = { ...lieu, id: "oa-2-2027-01-22-hx", title: "Nantes Rave Techno w/ Anetha & more", date: "2027-01-23", time: "" };
+  assert.deepStrictEqual(passe(a, b).map((e) => e.id), ["tm-1"]);
+  assert.strictEqual(passe({ ...a, lat: 47.3 }, b).length, 2);   // autre lieu : deux sorties
+  assert.strictEqual(passe({ ...a, title: "Nuit du disco à Nantes" }, b).length, 2);
+});
+
+test("année mal écrite dans le texte : corrigée seulement si le jour de la semaine le prouve", () => {
+  const { anneeFautive } = require("../fiabilite.js"), f = (description, date, dateFin) => { const e = { description, date, dateFin }; anneeFautive(e); return e.description; };
+  assert.strictEqual(f("Le vendredi 22 janvier 2026 au Louroux", "2027-01-22"), "Le vendredi 22 janvier 2027 au Louroux");
+  assert.strictEqual(f("les samedi 9 et dimanche 10 janvier 2026", "2027-01-09", "2027-01-10"), "les samedi 9 et dimanche 10 janvier 2027");
+  for (const t of ["le samedi 24 janvier 2026", "le vendredi 15 janvier 2026", "le dimanche 24 janvier 2027"]) assert.strictEqual(f(t, "2027-01-24"), t);   // vrai texte de 2026, autre jour, déjà juste
+});
+test("l'organisateur écrit que le public n'entre pas : retiré ; adhérents, tarif scolaire et public réservé restent", () => {
+  for (const price of ["Scolaires", "Représentation scolaire", "Scolaires (24) pour CE2 et cycles 3 (CM1-CM2)", "Séance réservée aux élèves et parents", "Visitorat strictement professionnel", "Sur réservation - Représentations scolaires", "Réservé aux résidents du foyer", "Invitation pour les professionnels"]) assert.strictEqual(passe({ price }).length, 0, price);
+  assert.strictEqual(passe({ price: "Tarif scolaire 5,50€", description: "Représentation scolaire - Danse" }).length, 0);
+  for (const price of ["Sur inscription; réservé aux adhérents", "Plein 22 €, groupes scolaires 5 €", "Public réservé", "Gratuit", "Sur réservation"]) assert.strictEqual(passe({ price, description: "Concert" }).length, 1, price);
+});

@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { dates, complets, details, doublons } = require("../vu-organisateur.js"), table = require("../vu-organisateur.json");
 const { fiabiliser } = require("../fiabilite.js");
 test("chaque ligne de la table a sa page officielle et le jour où on l'a lue", () => {
-  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe); }
+  for (const x of table) { assert.ok(x.id && /^https:\/\//.test(x.preuve) && /^\d{4}-\d\d-\d\d$/.test(x.vu) && /^\d{4}-\d\d-\d\d$/.test(x.date), JSON.stringify(x)); assert.ok(x.nouvelleDate || x.complet || x.prix || x.heure || x.note || x.periodes || x.reportee || x.doublonDe || x.nouveauTitre || x.lieu || x.lienPerime || x.jours); }
 });
 test("la date fausse est corrigée, et plus touchée si la source l'a changée", () => {
   const T = [{ id: "a", date: "2027-01-09", nouvelleDate: "2028-01-09" }], l = [{ id: "a", date: "2027-01-09" }, { id: "a", date: "2027-02-01" }, { id: "b", date: "2027-01-09" }];
@@ -50,4 +50,53 @@ test("sortie reportée : nouvelle date et nouvelle heure ; heure vide si elle n'
   const { dates } = require("../vu-organisateur.js"), l = [{ id: "a", date: "2027-01-01", time: "17:30", horaires: { debut: "17:30", fin: "20:00" }, description: "Bal" }, { id: "b", date: "2027-01-01", time: "13:00" }];
   assert.strictEqual(dates(l, [{ id: "a", date: "2027-01-01", nouvelleDate: "2027-01-03", heure: "15:30", note: "Reporté." }, { id: "b", date: "2027-01-01", nouvelleDate: "2027-01-10", heure: "" }]), 2);
   assert.deepStrictEqual([l[0].date, l[0].time, l[0].horaires, l[0].description, l[1].date, l[1].time], ["2027-01-03", "15:30", { debut: "15:30" }, "Reporté.\n\nBal", "2027-01-10", ""]);
+});
+test("série d'OpenAgenda : la ligne suit l'identifiant, dont la date change chaque matin", () => {
+  const T = [{ id: "oa-1-*-h1900", date: "2027-01-07", jusqua: "2027-01-16", note: "Complet du 8 au 16." }], l = [{ id: "oa-1-2026-12-31-h1900", date: "2027-01-07" }, { id: "oa-1-2027-01-08-h1900", date: "2027-01-08" }, { id: "oa-1-2026-12-31-h1800", date: "2027-01-07" }, { id: "oa-12-2026-12-31-h1900", date: "2027-01-07" }];
+  assert.strictEqual(details(l, T), 2);
+});
+test("titre recopié d'un autre spectacle : corrigé ce jour-là seulement", () => {
+  const l = [{ id: "a", date: "2027-01-22", title: "Les bouffons" }, { id: "a", date: "2027-01-23", title: "Les bouffons" }];
+  assert.strictEqual(details(l, [{ id: "a", date: "2027-01-22", nouveauTitre: "Peau de cigale" }]), 1);
+  assert.deepStrictEqual(l.map((e) => e.title), ["Peau de cigale", "Les bouffons"]);
+});
+test("lieu corrigé et lien périmé retiré : seulement à la date de la ligne", () => {
+  const l = [{ id: "a", date: "2027-01-10", place: "Bègles", lat: 1, lng: 1, link: "x" }, { id: "a", date: "2027-01-11", place: "Bègles", link: "x" }];
+  assert.strictEqual(details(l, [{ id: "a", date: "2027-01-10", lieu: "Bordeaux", lat: 2, lng: 3, lienPerime: true }]), 1);
+  assert.deepStrictEqual(l, [{ id: "a", date: "2027-01-10", place: "Bordeaux", lat: 2, lng: 3 }, { id: "a", date: "2027-01-11", place: "Bègles", link: "x" }]);
+});
+test("un lieu corrigé vient avec sa position", () => { for (const x of table) if (x.lieu) assert.ok(isFinite(x.lat) && isFinite(x.lng), x.id); });
+test("lien coupé par des points de suspension : retiré, les autres gardés", () => {
+  const l = [{ link: "https://www.helloasso.com/.../bain" }, { link: "https://a.fr/501970-q..." }, { link: "https://lamaisondutheatre.com/fiche_517_Valse+avec+W....htm" }, {}];
+  assert.strictEqual(require("../vu-organisateur.js").liensCoupes(l), 2); assert.ok(l[2].link && !l[0].link && !l[1].link);
+});
+
+test("« jours » : la source a saisi le jour de fermeture (lundi), la table remet les jours d'ouverture", () => {
+  const { details } = require("../vu-organisateur.js");
+  const e = { id: "dt-x", title: "Vacances au musée", date: "2027-02-22", dateFin: "2027-03-07", jours: [1] };
+  details([e], [{ id: "dt-x", date: "2027-02-22", jusqua: "2027-03-07", jours: [0, 2, 3, 4, 5, 6] }]);
+  assert.deepStrictEqual(e.jours, [0, 2, 3, 4, 5, 6]);
+});
+test("doublon d'une fiche elle-même réunie à une autre : on suit l'ancien identifiant, sans jamais se retirer soi-même", () => {
+  const T = [{ id: "a", date: "2027-01-30", doublonDe: "b" }], ids = (l) => require("../vu-organisateur.js").doublons(l, T, () => {}).map((e) => e.id).join();
+  assert.strictEqual(ids([{ id: "a", date: "2027-01-30" }, { id: "c", date: "2027-01-30", anciensIds: ["b"] }]), "c");
+  assert.strictEqual(ids([{ id: "a", date: "2027-01-30", anciensIds: ["b"] }]), "a");
+});
+test("sortie d'un seul jour, passée, que la source étale sur un an : retirée chaque jour jusqu'à « jusqua », sans toucher l'édition suivante", () => {
+  const T = [{ id: "a", date: "2026-12-31", jusqua: "2027-12-19", reportee: true }], reste = (date) => require("../vu-organisateur.js").doublons([{ id: "a", date }], T, () => {}).length;
+  assert.strictEqual(reste("2027-01-02"), 0);
+  assert.strictEqual(reste("2027-06-15"), 0);
+  assert.strictEqual(reste("2027-12-20"), 1);
+});
+test("série de dates : la date affichée est la prochaine de la série, pas le jour de la fabrication", () => {
+  const { details } = require("../vu-organisateur.js"), voir = (date, x) => { const e = { id: "a", title: "Visite", date, dateFin: "2027-07-16" }; details([e], [Object.assign({ id: "a", date: "2026-12-31", jusqua: "2027-07-16" }, x)]); return e.date; };
+  const periodes = [["2027-01-02", "2027-01-02"], ["2027-07-16", "2027-07-16"]];
+  assert.strictEqual(voir("2027-01-02", { periodes }), "2027-01-02");
+  assert.strictEqual(voir("2027-01-03", { periodes }), "2027-07-16");
+  assert.strictEqual(voir("2027-01-05", { jours: [1, 4] }), "2027-01-07");
+});
+test("« prochaine » : seulement la prochaine date annoncée, comme une sortie d'un jour", () => {
+  const { details } = require("../vu-organisateur.js"), voir = (date) => { const e = { id: "a", title: "Visite", date, dateDebut: date, dateFin: "2027-07-16", dateEnd: "2027-07-16" }; details([e], [{ id: "a", date: "2026-12-31", jusqua: "2027-07-16", prochaine: ["2027-01-09", "2027-07-16"] }]); return e; };
+  assert.deepStrictEqual(voir("2027-01-02"), { id: "a", title: "Visite", date: "2027-01-09" });
+  assert.strictEqual(voir("2027-01-10").date, "2027-07-16");
 });

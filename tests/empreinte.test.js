@@ -30,6 +30,10 @@ const liste = (s) => JSON.stringify({ fichiers: { "index.html": E.empreinte(s["/
     assert.strictEqual((await tel.visite())[1], "code 2"); site["/app.js"] = "code 3"; assert.strictEqual((await tel.visite())[1], "code 3"); });
   await t("les données ne sont jamais prises dans la réserve", async () => { await tel.demander("/data.json"); site["/data.json"] = "b"; assert.strictEqual(await tel.demander("/data.json"), "b"); });
   await t("liste en panne depuis plus de 3 jours : le code est relu en ligne", async () => { site["/app.js"] = "code 4"; tel.avancer(4 * 864e5); assert.strictEqual((await tel.visite())[1], "code 4"); });
+  await t("les fiches des villes (min/villes/) : pas téléchargées d'avance, gardées une fois demandées", async () => {
+    const s2 = { "/": "p", "/app.js": "c", "/min/villes/paris.js": "v1", "/min/villes/lyon.js": "v2" }; s2["/empreinte.json"] = JSON.stringify({ fichiers: { "index.html": E.empreinte("p"), "app.js": E.empreinte("c"), "min/villes/paris.js": E.empreinte("v1"), "min/villes/lyon.js": E.empreinte("v2") } });
+    const t2 = telephone(s2); await t2.activer(); assert.ok(t2.lus.includes("/app.js") && !t2.lus.some((x) => x.includes("villes")), t2.lus.join());
+    assert.strictEqual(await t2.demander("/min/villes/paris.js"), "v1"); t2.lus.length = 0; assert.strictEqual(await t2.demander("/min/villes/paris.js"), "v1"); assert.deepStrictEqual(t2.lus, []); });
   await t("sans réseau : le site s'ouvre quand même", async () => { site["/empreinte.json"] = liste(site); await tel.visite(); tel.couper(true); assert.deepStrictEqual(await tel.visite(), ["page 1", "code 4"]); tel.couper(false); });
   await t("liste retirée du site : tout se recharge comme avant", async () => { const l = site["/empreinte.json"]; delete site["/empreinte.json"]; assert.deepStrictEqual(await tel.visite(), ["page 1", "code 4"]); assert.ok(tel.lus.includes("/app.js")); site["/empreinte.json"] = l; });
   await t("mise à jour : les anciennes versions gardées sont jetées", async () => { tel.avancer(36e5); await tel.activer(); assert.deepStrictEqual([...tel.boites["whazup-code-v1"].keys()].sort(), ["/app.js?empreinte=" + E.empreinte("code 4"), "/empreinte.json", "/index.html?empreinte=" + E.empreinte("page 1")]); });
@@ -41,5 +45,13 @@ const liste = (s) => JSON.stringify({ fichiers: { "index.html": E.empreinte(s["/
     const robot = fs.readFileSync(path.join(RACINE, ".github/workflows/empreinte.yml"), "utf8"); for (const d of new Set(l.filter((f) => f.includes("/")).map((f) => f.split("/")[0]))) assert(new RegExp("^ +" + d + "$", "m").test(robot), "dossier que le robot ne reçoit pas : " + d);
     assert.deepStrictEqual(t2.lus, []); assert(l.includes("polices/inter.woff2") && l.filter((f) => /^min\//.test(f)).length > 40);
   });
+  await t("une photo hébergée chez nous déjà vue n'est pas retéléchargée ; relue après 3 jours ; retirée du site, elle n'est plus montrée ; 80 au plus", async () => {
+    const s = { "/photos-local/aa.webp": "photo", "/photo-paris.jpg": "ville" }, p = telephone(s), u = "/photos-local/aa.webp";
+    await p.demander(u); await p.demander("/photo-paris.jpg"); p.lus.length = 0;
+    assert.strictEqual(await p.demander(u), "photo"); assert.strictEqual(await p.demander("/photo-paris.jpg"), "ville"); assert.deepStrictEqual(p.lus, []);
+    p.avancer(4 * 864e5); p.couper(true); assert.strictEqual(await p.demander(u), "photo"); p.couper(false);
+    delete s[u]; assert.strictEqual(await p.demander(u), "404");
+    for (let i = 0; i < 100; i++) { s["/photos-local/p" + i + ".webp"] = "x"; await p.demander("/photos-local/p" + i + ".webp"); } assert.strictEqual(p.boites["whazup-photos-v1"].size, 80);
+    await p.activer(); assert.ok(p.boites["whazup-photos-v1"]); });
   await t("la liste couvre le code de l'accueil, chargé tout de suite ou après", () => { const l = E.liste(RACINE); for (const f of ["index.html", "min/app.js", "min/home-v2.js", "min/idea.js", "city-picker.js", "min/lot-6.js", "nouveau/bonhomme/body.webp"]) assert.ok(l.includes(f), f); assert.ok(!l.includes("split-data.js") && !l.includes("service-worker.js")); });
 })();

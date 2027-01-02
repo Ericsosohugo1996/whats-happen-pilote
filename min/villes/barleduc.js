@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"barleduc",s:[],i:{},l:{},m:{barleduc:[{title:"Marché couvert de Bar-le-Duc",place:"Marché couvert, Bar-le-Duc",recurring:"Mardi, jeudi et samedi, 7h15-12h30",description:"Le marché couvert de la préfecture de la Meuse."}]},d:{}};

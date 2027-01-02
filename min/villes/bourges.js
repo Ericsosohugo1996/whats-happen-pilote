@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"bourges",s:[],i:{},l:{},m:{bourges:[{title:"Marché de la Chancellerie",place:"Avenue Gustave Eiffel, Bourges",recurring:"Mercredi 7h30-12h30",description:"Marché hebdomadaire du quartier de la Chancellerie à Bourges."}]},d:{}};

@@ -106,7 +106,8 @@ if ("serviceWorker" in navigator) {
   };
   // déc. 2026 : quand le bonhomme 3D joue (nouveau/ouverture-3d.js, il couvre tout l'écran jusqu'à la fin de son animation),
   // l'accueil se prépare derrière lui dès que tous les scripts sont prêts, au lieu d'attendre 3,4 s de plus.
-  if (document.getElementById("wz-veil-mascot")) {
+  // __wzPrem : accueil rapide (nouveau/premier-ecran.js), le bonhomme est déjà reparti quand ce fichier arrive ; sans cela, les boutons attendaient 3,4 s de trop (2 janvier 2027).
+  if (document.getElementById("wz-veil-mascot") || window.__wzPrem) {
     if (document.readyState === "complete") setTimeout(finSplash, 60);
     else document.addEventListener("DOMContentLoaded", () => setTimeout(finSplash, 60));
   } else setTimeout(finSplash, 3400);
@@ -310,21 +311,31 @@ const { auth, db } = window.__wzFirebase(firebaseConfig);
 // auth.currentUser — sert à éviter qu'un écran lisant Firestore juste après le chargement
 // (ex. "Mon carnet"/passeport) ne conclue à tort que l'utilisateur n'a aucune donnée.
 window.__authReady = new Promise(function (resolve) { window.__authReadyResolve = resolve; });
-function showAccountError(message){
+function showAccountError(message, bonneNouvelle){
   const el = document.getElementById("account-error");
   el.textContent = message;
+  el.style.color = bonneNouvelle ? "#2e7d32" : "#c0392b";   // avant, le vert de « Email envoyé » restait sur les erreurs suivantes
   el.style.display = "block";
 }
 function hideAccountError(){
   document.getElementById("account-error").style.display = "none";
 }
+// case vide : on dit laquelle, et on y place le curseur (1er janvier 2027 : des points gris d'exemple faisaient croire que le mot de passe était écrit)
+function champManquant(email, password, creation){
+  if (email && password) return false;
+  document.getElementById(email ? "account-password" : "account-email").focus();
+  showAccountError(!email ? "Écris ton email dans la case « Email »."
+    : creation ? "Choisis un mot de passe (6 caractères au moins) et écris-le dans la case « Mot de passe »."
+    : "Écris ton mot de passe dans la case « Mot de passe » : elle est vide. Compte créé avec Google ? Touche « Continuer avec Google ».");
+  return true;
+}
 function translateAuthError(err){
   const code = err && err.code;
   if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-    return "Aucun compte ne correspond à cet email et ce mot de passe. Si tu n'as pas encore de compte, utilise \"Créer un compte\".";
+    return "Cet email et ce mot de passe ne vont pas ensemble. Compte créé avec Google ? Touche « Continuer avec Google ». Mot de passe perdu ? Touche « Mot de passe oublié ? ». Pas encore de compte ? Touche « Créer un compte ».";
   }
   if (code === "auth/email-already-in-use") {
-    return "Un compte existe déjà avec cet email. Utilise \"Se connecter\" avec ton mot de passe.";
+    return "Un compte existe déjà avec cet email. Touche « Se connecter » avec ton mot de passe, ou « Continuer avec Google » s'il a été créé avec Google.";
   }
   if (code === "auth/weak-password") {
     return "Le mot de passe doit faire au moins 6 caractères.";
@@ -414,10 +425,22 @@ function whazupEnrichiToHtml(text){
   out = out.replace(/\n/g, "<br>");
   return out;
 }
+// Déjà connecté sur ce téléphone : Firebase met de 1 à 4 s à retrouver le compte. En attendant, « On retrouve ton compte… » au lieu du formulaire de connexion.
+// Sans réponse après 12 s (réseau perdu), le formulaire revient. Seule trace gardée sur le téléphone : « un compte était ouvert » (ni email, ni nom).
+let compteAttente = null;
+function compteCherche(oui){
+  const mot = document.getElementById("account-cherche"), form = document.getElementById("account-logged-out");
+  clearTimeout(compteAttente);
+  if (!mot || !form) return;
+  mot.classList.toggle("hidden", !oui); form.classList.toggle("hidden", oui);
+  if (oui) compteAttente = setTimeout(() => compteCherche(false), 12000);
+}
 function renderAccountState(user){
   const loggedOut = document.getElementById("account-logged-out");
   const loggedIn = document.getElementById("account-logged-in");
   const accountBtn = document.getElementById("btn-account");
+  compteCherche(false);
+  try { if (user && !user.isAnonymous) localStorage.setItem("wz_compte", "1"); else localStorage.removeItem("wz_compte"); } catch (e) {}
   if (user && !user.isAnonymous){
     loggedOut.classList.add("hidden");
     loggedIn.classList.remove("hidden");
@@ -1424,6 +1447,95 @@ const CITIES = {
 // — dates et lieux vérifiés le 21/08/2026. Quelques événements génériques (marchés) complètent la
 // liste pour la démonstration.
 const SEED_EVENTS = [
+  // ===== Idées pour Paris, janvier 2027 (4 sorties, sites des organisateurs, absentes des robots) =====
+  {
+    id: "paris-traversee-hivernale-2027-01-10",
+    scene: "festif",
+    city: "paris",
+    category: "Divers",
+    title: "Traversée de Paris hivernale en véhicules anciens",
+    date: "2027-01-10",
+    dateDebut: "2027-01-10", dateFin: "2027-01-10", horaires: { debut: "07:15", fin: "17:00" },
+    time: "07:15",
+    place: "Départ : parvis sud du château de Vincennes, 94300 Vincennes",
+    lat: 48.842681, lng: 2.435792,
+    price: "Gratuit",
+    thumb: "",
+    description: "Voitures, motos et autocars d'autrefois défilent dans les rues de Paris. Premiers départs à 7h15, passages estimés vers 9h au pont Mirabeau et 9h30 à l'Étoile. Gratuit depuis le trottoir. Source : Vincennes en Anciennes, organisateur.",
+  },
+  {
+    id: "paris-vieux-le-festival-2027-01-15",
+    scene: "festival",
+    city: "paris",
+    category: "Festival",
+    title: "VIEUX, le festival",
+    date: "2027-01-15",
+    dateDebut: "2027-01-15", dateFin: "2027-01-15", horaires: { debut: "17:00", fin: "23:00" },
+    time: "17:00",
+    place: "Grande Halle de la Villette, 211 avenue Jean-Jaurès, 75019 Paris",
+    lat: 48.888952, lng: 2.392454,
+    price: "12 € la journée, 19 € les 2 jours, 25 € les 3 jours",
+    thumb: "",
+    description: "Rencontres, débats et concerts pour bien vivre après 50 ans. Vendredi, de 17h à 23h. Source : site du festival.",
+  },
+  {
+    id: "paris-vieux-le-festival-2027-01-16",
+    scene: "festival",
+    city: "paris",
+    category: "Festival",
+    title: "VIEUX, le festival",
+    date: "2027-01-16",
+    dateDebut: "2027-01-16", dateFin: "2027-01-16", horaires: { debut: "10:00", fin: "22:00" },
+    time: "10:00",
+    place: "Grande Halle de la Villette, 211 avenue Jean-Jaurès, 75019 Paris",
+    lat: 48.888952, lng: 2.392454,
+    price: "12 € la journée, 19 € les 2 jours, 25 € les 3 jours",
+    thumb: "",
+    description: "Rencontres, débats et concerts pour bien vivre après 50 ans. Samedi, de 10h à 22h. Source : site du festival.",
+  },
+  {
+    id: "paris-vieux-le-festival-2027-01-17",
+    scene: "festival",
+    city: "paris",
+    category: "Festival",
+    title: "VIEUX, le festival",
+    date: "2027-01-17",
+    dateDebut: "2027-01-17", dateFin: "2027-01-17", horaires: { debut: "10:00", fin: "20:00" },
+    time: "10:00",
+    place: "Grande Halle de la Villette, 211 avenue Jean-Jaurès, 75019 Paris",
+    lat: 48.888952, lng: 2.392454,
+    price: "12 € la journée, 19 € les 2 jours, 25 € les 3 jours",
+    thumb: "",
+    description: "Rencontres, débats et concerts pour bien vivre après 50 ans. Dimanche, de 10h à 20h. Source : site du festival.",
+  },
+  {
+    id: "fortdefrance-bwadjak-show-2027-01-09",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Divers",
+    title: "Bwadjak Show : voitures décorées à La Savane",
+    date: "2027-01-09",
+    time: "10:00",
+    place: "La Savane, 97200 Fort-de-France",
+    lat: 14.603771, lng: -61.066646,
+    price: "Gratuit",
+    thumb: "",
+    description: "Les vieilles voitures repeintes et décorées pour le carnaval, à voir de 10h à 16h. Source : agenda culturel de Martinique.",
+  },
+  {
+    id: "fortdefrance-bet-a-fe-2027-01-30",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Divers",
+    title: "Bèt a Fé : parade de nuit du carnaval",
+    date: "2027-01-30",
+    time: "18:00",
+    place: "La Savane, 97200 Fort-de-France",
+    lat: 14.603771, lng: -61.066646,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Parade lumineuse dans le centre-ville, autour de La Savane, de 18h à 22h. Source : Carnaval Martinique.",
+  },
   // ===== Villes peu fournies, lot 6 — 30 déc. 2026 (38 sorties, sources officielles ou agendas locaux, absentes des robots) =====
   {
     id: "fortdefrance-le-premier-homme-2027-01-07",
@@ -1432,6 +1544,20 @@ const SEED_EVENTS = [
     category: "Théâtre",
     title: "Le Premier Homme",
     date: "2027-01-07",
+    time: "19:30",
+    place: "Théâtre Aimé Césaire, rue Victor Sévère, 97200 Fort-de-France",
+    lat: 14.606168, lng: -61.070015,
+    price: "Dès 12 €",
+    thumb: "",
+    description: "Comédie : la conjointe d'un professeur de philosophie devient ministre, et leur couple vacille. Source : agenda culturel de Martinique.",
+  },
+  {
+    id: "fortdefrance-le-premier-homme-2027-01-08",
+    scene: "spectacle",
+    city: "fortdefrance",
+    category: "Théâtre",
+    title: "Le Premier Homme",
+    date: "2027-01-08",
     time: "19:30",
     place: "Théâtre Aimé Césaire, rue Victor Sévère, 97200 Fort-de-France",
     lat: 14.606168, lng: -61.070015,
@@ -1475,6 +1601,20 @@ const SEED_EVENTS = [
     category: "Théâtre",
     title: "Voltige",
     date: "2027-01-21",
+    time: "19:30",
+    place: "Théâtre Aimé Césaire, rue Victor Sévère, 97200 Fort-de-France",
+    lat: 14.606168, lng: -61.070015,
+    price: "Dès 12 €",
+    thumb: "",
+    description: "L'histoire de Dorine Bourneton, pilote de voltige paraplégique. Théâtre et danse, dès 12 ans, suivi d'un échange avec le public. Source : agenda culturel de Martinique.",
+  },
+  {
+    id: "fortdefrance-voltige-2027-01-22",
+    scene: "spectacle",
+    city: "fortdefrance",
+    category: "Théâtre",
+    title: "Voltige",
+    date: "2027-01-22",
     time: "19:30",
     place: "Théâtre Aimé Césaire, rue Victor Sévère, 97200 Fort-de-France",
     lat: 14.606168, lng: -61.070015,
@@ -1863,18 +2003,18 @@ const SEED_EVENTS = [
     description: "Photos et art urbain, par Pauline Thollet et Pandaman avec des jeunes de la maison d'enfants Rimedo. Heures à vérifier auprès de CIRCa. Source : agenda culturel du Gers.",
   },
   {
-    id: "auch-extras-terrestres-ou-nos-petites-m-2027-01-18",
+    id: "auch-extras-terrestres-ou-nos-petites-m-2027-01-21",
     scene: "spectacle",
     city: "auch",
     category: "Spectacle",
     title: "Extras terrestres ou Nos petites métamorphoses",
-    date: "2027-01-18",
+    date: "2027-01-21",
     time: "19:00",
     place: "CIRCa, salle Bernard Turin, 32000 Auch",
     lat: 43.6524, lng: 0.59321,
     price: "Gratuit",
     thumb: "",
-    description: "Cirque et théâtre participatif sur notre lien avec la nature, par la compagnie La Sensitive. Source : agenda culturel du Gers.",
+    description: "Cirque et théâtre participatif sur notre lien avec la nature, par la compagnie La Sensitive. Source : CIRCa.",
   },
   {
     id: "auch-derriere-2027-01-20",
@@ -1886,9 +2026,9 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "CIRCa, Dôme de Gascogne, 32000 Auch",
     lat: 43.6524, lng: 0.59321,
-    price: "Dès 12 €",
+    price: "16 €, réduit 12 €",
     thumb: "",
-    description: "Deux danseurs enchaînent les numéros ratés. Danse et humour, dès 10 ans, 1h15. Source : agenda culturel du Gers.",
+    description: "Deux danseurs enchaînent les numéros ratés. Danse et humour, dès 10 ans, 1h10. Source : CIRCa.",
   },
   {
     id: "auch-la-toute-petite-vague-2027-01-27",
@@ -1902,7 +2042,7 @@ const SEED_EVENTS = [
     lat: 43.6524, lng: 0.59321,
     price: "8 €",
     thumb: "",
-    description: "Danse au bord de la mer, dès 2 ans, puis improvisation avec le public. Source : agenda culturel du Gers.",
+    description: "Danse au bord de la mer, dès 2 ans, puis improvisation avec le public. Source : CIRCa.",
   },
   {
     id: "auch-abysses-2027-02-04",
@@ -1914,9 +2054,9 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "CIRCa, salle Bernard Turin, 32000 Auch",
     lat: 43.6524, lng: 0.59321,
-    price: "Dès 12 €",
+    price: "16 €, réduit 12 €",
     thumb: "",
-    description: "Théâtre contemporain, dès 15 ans. Source : agenda culturel du Gers.",
+    description: "Théâtre contemporain, dès 15 ans, 1h20. Source : CIRCa.",
   },
   {
     id: "stdenisreunion-traite-de-bave-et-d-eternite-2027-01-30",
@@ -2357,7 +2497,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2371,7 +2511,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2385,7 +2525,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2399,7 +2539,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2413,7 +2553,7 @@ const SEED_EVENTS = [
     time: "18:30",
     place: "Alp'Arena, boulevard Pierre et Marie Curie, 05000 Gap",
     lat: 44.560487, lng: 6.085631,
-    price: "Prix à vérifier",
+    price: "Dès 20 €",
     thumb: "",
     description: "Match des Rapaces de Gap à la patinoire Alp'Arena. Source : office de tourisme Gap Tallard Durance.",
   },
@@ -2693,13 +2833,13 @@ const SEED_EVENTS = [
     category: "Expo",
     title: "Pentes",
     date: "2026-12-30",
-    dateDebut: "2026-12-30", dateFin: "2027-02-07", periodes: [["2026-12-30", "2026-12-31"], ["2027-01-02", "2027-02-07"]], jours: [2, 3, 4, 5, 6], horaires: { debut: "14:00", fin: "18:00" },
+    dateDebut: "2026-12-30", dateFin: "2027-02-27", periodes: [["2026-12-30", "2026-12-31"], ["2027-01-02", "2027-02-27"]], jours: [2, 3, 4, 5, 6], horaires: { debut: "14:00", fin: "18:00" },
     time: "14:00",
     place: "Les Écuries, jardin des Carmes, 35 rue des Carmes, 15000 Aurillac",
     lat: 44.925836, lng: 2.442468,
     price: "Gratuit",
     thumb: "",
-    description: "Une découverte scientifique et sensible des pentes du Cantal. Du mardi au samedi, de 14h à 18h. Source : Cantal Destination.",
+    description: "Une découverte scientifique et sensible des pentes du Cantal. Du mardi au samedi, de 14h à 18h. Source : office de tourisme du Pays d'Aurillac.",
   },
   {
     id: "aurillac-aurillac-photographies-de-joseph-b-2027-02-13",
@@ -2740,9 +2880,9 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Le Canotier, 18 rue du Buis, 15000 Aurillac",
     lat: 44.930702, lng: 2.448731,
-    price: "Dès 5 €",
+    price: "5 €",
     thumb: "",
-    description: "Soirée d'humour et de stand-up au Canotier. Source : agenda culturel du Cantal.",
+    description: "Soirée d'humour et de stand-up. Ouverture des portes à 18h30, formules avec repas en plus. Source : office de tourisme du Pays d'Aurillac.",
   },
   {
     id: "stlo-blanc-comme-neige-2027-01-11",
@@ -2841,9 +2981,9 @@ const SEED_EVENTS = [
     time: "17:30",
     place: "Médiathèque Centru Cità, rue Favalelli, 20200 Bastia",
     lat: 42.697676, lng: 9.447886,
-    price: "Prix à vérifier",
+    price: "Gratuit",
     thumb: "",
-    description: "Conférence à la médiathèque du centre-ville. Source : agenda culturel corse.",
+    description: "Conférence à la médiathèque du centre-ville. Source : agenda de la ville de Bastia.",
   },
   {
     id: "bastia-mai-pesce-et-alain-gherardi-2027-01-29",
@@ -2912,7 +3052,7 @@ const SEED_EVENTS = [
     time: "06:00",
     place: "Salle Cassin, Pré l'Évêque, 55100 Verdun",
     lat: 49.154732, lng: 5.379283,
-    price: "Prix à vérifier",
+    price: "1,50 €",
     thumb: "",
     description: "Vide-grenier de 6h à 17h, petite restauration sur place. Source : Brocabrac.",
   },
@@ -2982,13 +3122,13 @@ const SEED_EVENTS = [
     category: "Expo",
     title: "Pulsations",
     date: "2026-12-30",
-    dateDebut: "2026-12-12", dateFin: "2027-01-23",
+    dateDebut: "2026-12-12", dateFin: "2027-01-23", periodes: [["2026-12-12", "2026-12-31"], ["2027-01-05", "2027-01-23"]], jours: [2, 3, 4, 5, 6],
     time: "",
     place: "Centre culturel La Source, place du Champ de Mars, 50000 Saint-Lô",
     lat: 49.116634, lng: -1.087441,
     price: "Prix à vérifier",
     thumb: "",
-    description: "Exposition d'arts visuels et de musique au centre culturel La Source. Jours et heures d'ouverture à vérifier. Source : Normandie Tourisme.",
+    description: "Exposition d'arts visuels et de musique au centre culturel La Source. Du mardi au samedi, dès 10h le mercredi et le samedi, dès 11h les autres jours. Source : Normandie Tourisme.",
   },
   {
     id: "ajaccio-peindre-ajaccio-peindre-la-corse-2027-04-30",
@@ -3001,7 +3141,7 @@ const SEED_EVENTS = [
     time: "09:00",
     place: "Palais Fesch, musée des Beaux-Arts, 50-52 rue Cardinal Fesch, 20000 Ajaccio",
     lat: 41.922297, lng: 8.738457,
-    price: "Prix à vérifier",
+    price: "10 €, réduit 6 €",
     thumb: "",
     description: "Peintures, dessins et aquarelles de la Corse, dans les collections du musée. Musée fermé du 1er au 16 janvier. Source : agenda culturel de Corse.",
   },
@@ -3016,7 +3156,7 @@ const SEED_EVENTS = [
     time: "09:00",
     place: "Palais Fesch, musée des Beaux-Arts, 50-52 rue Cardinal Fesch, 20000 Ajaccio",
     lat: 41.922297, lng: 8.738457,
-    price: "Prix à vérifier",
+    price: "10 €, réduit 6 €",
     thumb: "",
     description: "Un voyage imaginaire vers un continent englouti, à travers des œuvres d'art. Musée fermé du 1er au 16 janvier. Source : agenda culturel de Corse.",
   },
@@ -3031,7 +3171,7 @@ const SEED_EVENTS = [
     time: "14:00",
     place: "Chapelle Sainte-Lucie, 79 cours Napoléon, 20000 Ajaccio",
     lat: 41.927689, lng: 8.738525,
-    price: "Prix à vérifier",
+    price: "Gratuit",
     thumb: "",
     description: "Crèches artisanales, à voir à partir de 14h. Source : agenda culturel de Corse.",
   },
@@ -3042,13 +3182,13 @@ const SEED_EVENTS = [
     category: "Expo",
     title: "Paréidolie, quand les arbres nous murmurent",
     date: "2026-12-30",
-    dateDebut: "2026-09-20", dateFin: "2027-01-27",
-    time: "",
+    dateDebut: "2026-09-20", dateFin: "2027-01-27", periodes: [["2026-09-20", "2026-12-31"], ["2027-01-04", "2027-01-27"]], jours: [1, 2, 3, 4, 5], horaires: { debut: "10:00", fin: "18:00" },
+    time: "10:00",
     place: "Ostal del Telh, 1 rue Jean Moulin, 15000 Aurillac",
     lat: 44.917798, lng: 2.426578,
     price: "Gratuit",
     thumb: "",
-    description: "Sculptures en bois de Michel Belda et gravures de la Société artistique du Cantal. Jours et heures d'ouverture à vérifier. Source : agenda culturel du Cantal.",
+    description: "Sculptures en bois de Michel Belda et gravures de la Société artistique du Cantal. Du lundi au vendredi, de 10h à 13h et de 14h à 18h. Source : agenda culturel du Cantal.",
   },
   {
     id: "aurillac-conference-musicale-pierre-biron-2027-01-14",
@@ -3213,12 +3353,12 @@ const SEED_EVENTS = [
     category: "Soirée",
     title: "Les jeudis du carnaval avec les Blue Stars",
     date: "2027-01-07",
-    time: "21:00",
+    time: "",
     place: "Vibes Club, 127 route du Tigre, 97300 Cayenne",
     lat: 4.917327, lng: -52.310418,
     price: "Dès 18 €",
     thumb: "",
-    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Source : agenda culturel de Guyane.",
+    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Début à 21h ou 22h selon les agendas, à vérifier avant de venir. Source : agenda culturel de Guyane.",
   },
   {
     id: "cayenne-les-jeudis-du-carnaval-avec-les-bl-2027-01-14",
@@ -3227,12 +3367,12 @@ const SEED_EVENTS = [
     category: "Soirée",
     title: "Les jeudis du carnaval avec les Blue Stars",
     date: "2027-01-14",
-    time: "21:00",
+    time: "",
     place: "Vibes Club, 127 route du Tigre, 97300 Cayenne",
     lat: 4.917327, lng: -52.310418,
     price: "Dès 18 €",
     thumb: "",
-    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Source : agenda culturel de Guyane.",
+    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Début à 21h ou 22h selon les agendas, à vérifier avant de venir. Source : agenda culturel de Guyane.",
   },
   {
     id: "cayenne-les-jeudis-du-carnaval-avec-les-bl-2027-01-21",
@@ -3241,12 +3381,12 @@ const SEED_EVENTS = [
     category: "Soirée",
     title: "Les jeudis du carnaval avec les Blue Stars",
     date: "2027-01-21",
-    time: "21:00",
+    time: "",
     place: "Vibes Club, 127 route du Tigre, 97300 Cayenne",
     lat: 4.917327, lng: -52.310418,
     price: "Dès 18 €",
     thumb: "",
-    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Source : agenda culturel de Guyane.",
+    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Début à 21h ou 22h selon les agendas, à vérifier avant de venir. Source : agenda culturel de Guyane.",
   },
   {
     id: "cayenne-les-jeudis-du-carnaval-avec-les-bl-2027-01-28",
@@ -3255,12 +3395,12 @@ const SEED_EVENTS = [
     category: "Soirée",
     title: "Les jeudis du carnaval avec les Blue Stars",
     date: "2027-01-28",
-    time: "21:00",
+    time: "",
     place: "Vibes Club, 127 route du Tigre, 97300 Cayenne",
     lat: 4.917327, lng: -52.310418,
     price: "Dès 18 €",
     thumb: "",
-    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Source : agenda culturel de Guyane.",
+    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Début à 21h ou 22h selon les agendas, à vérifier avant de venir. Source : agenda culturel de Guyane.",
   },
   {
     id: "cayenne-les-jeudis-du-carnaval-avec-les-bl-2027-02-04",
@@ -3269,12 +3409,12 @@ const SEED_EVENTS = [
     category: "Soirée",
     title: "Les jeudis du carnaval avec les Blue Stars",
     date: "2027-02-04",
-    time: "21:00",
+    time: "",
     place: "Vibes Club, 127 route du Tigre, 97300 Cayenne",
     lat: 4.917327, lng: -52.310418,
     price: "Dès 18 €",
     thumb: "",
-    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Source : agenda culturel de Guyane.",
+    description: "L'orchestre Blue Stars en concert chaque jeudi du carnaval. Entrée gratuite avant 23h le 7 janvier. Début à 21h ou 22h selon les agendas, à vérifier avant de venir. Source : agenda culturel de Guyane.",
   },
   // ===== Villes peu fournies, suite — 28 déc. 2026 (64 sorties, sources officielles ou billetteries, absentes des robots) =====
   {
@@ -3357,7 +3497,7 @@ const SEED_EVENTS = [
     time: "19:30",
     place: "Cathédrale Santa Maria Assunta, Ajaccio",
     lat: 41.917381, lng: 8.737849,
-    price: "Payant",
+    price: "Dès 33 €",
     thumb: "",
     description: "Concert à la bougie dans la cathédrale, dès 8 ans. Source : agenda.corsica.",
   },
@@ -3371,7 +3511,7 @@ const SEED_EVENTS = [
     time: "21:30",
     place: "Cathédrale Santa Maria Assunta, Ajaccio",
     lat: 41.917381, lng: 8.737849,
-    price: "Payant",
+    price: "Dès 39,50 €",
     thumb: "",
     description: "Concert à la bougie dans la cathédrale, dès 8 ans. Source : agenda.corsica.",
   },
@@ -3441,7 +3581,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Théâtre l'Empire, 30 cours Napoléon, 20000 Ajaccio",
     lat: 41.921443, lng: 8.737444,
-    price: "Payant",
+    price: "33 €",
     thumb: "",
     description: "Le spectacle d'humour de José Cruz sur le Portugal. Source : agenda.corsica.",
   },
@@ -3539,7 +3679,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3553,7 +3693,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3567,7 +3707,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3581,7 +3721,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3595,7 +3735,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3609,7 +3749,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck, du 5 au 15 janvier. Source : programme d'Anthéa.",
   },
@@ -3651,7 +3791,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre Antibéa, 15 rue Georges Clemenceau, 06600 Antibes",
     lat: 43.581555, lng: 7.126697,
-    price: "Dès 14 €",
+    price: "Prix à vérifier",
     thumb: "",
     description: "Comédie jouée jusqu'au 24 janvier. Source : agenda culturel des Alpes-Maritimes.",
   },
@@ -3679,7 +3819,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "27 à 44 €",
     thumb: "",
     description: "Pièce de Jean-Claude Grumberg avec Christine Murillo et Jean-Pierre Darroussin, 1h20. Source : programme d'Anthéa.",
   },
@@ -3693,7 +3833,7 @@ const SEED_EVENTS = [
     time: "16:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "27 à 44 €",
     thumb: "",
     description: "Pièce de Jean-Claude Grumberg avec Christine Murillo et Jean-Pierre Darroussin, 1h20. Source : programme d'Anthéa.",
   },
@@ -3707,7 +3847,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck. Source : programme d'Anthéa.",
   },
@@ -3721,7 +3861,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck. Source : programme d'Anthéa.",
   },
@@ -3735,7 +3875,7 @@ const SEED_EVENTS = [
     time: "21:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "31 €, réduit 20 €",
     thumb: "",
     description: "Pièce jouée salle Pierre Vaneck. Source : programme d'Anthéa.",
   },
@@ -3763,7 +3903,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "49 à 71 €",
     thumb: "",
     description: "La pièce de Florian Zeller avec Pierre Arditi, 1h30. Source : programme d'Anthéa.",
   },
@@ -3777,7 +3917,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "49 à 71 €",
     thumb: "",
     description: "La pièce de Florian Zeller avec Pierre Arditi, 1h30. Source : programme d'Anthéa.",
   },
@@ -3791,7 +3931,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "49 à 71 €",
     thumb: "",
     description: "La pièce de Florian Zeller avec Pierre Arditi, 1h30. Source : programme d'Anthéa.",
   },
@@ -3819,7 +3959,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "27 à 44 €",
     thumb: "",
     description: "La pièce de Jean Genet par la Comédie-Française. Source : programme d'Anthéa.",
   },
@@ -3833,7 +3973,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Anthéa, Théâtre d'Antibes, 260 avenue Jules Grec, 06600 Antibes",
     lat: 43.594867, lng: 7.115161,
-    price: "Payant",
+    price: "27 à 44 €",
     thumb: "",
     description: "La pièce de Jean Genet par la Comédie-Française. Source : programme d'Anthéa.",
   },
@@ -3889,7 +4029,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "25 €, réduit 21 €",
     thumb: "",
     description: "Une création de théâtre à La Passerelle. Source : Théâtre La Passerelle.",
   },
@@ -3903,7 +4043,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "25 €, réduit 21 €",
     thumb: "",
     description: "Clown et magie, deux soirs de suite. Source : Théâtre La Passerelle.",
   },
@@ -3917,7 +4057,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "25 €, réduit 21 €",
     thumb: "",
     description: "Clown et magie, deux soirs de suite. Source : Théâtre La Passerelle.",
   },
@@ -3931,7 +4071,7 @@ const SEED_EVENTS = [
     time: "18:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "18 €, réduit 14 €",
     thumb: "",
     description: "Théâtre à La Passerelle. Source : Théâtre La Passerelle.",
   },
@@ -3945,7 +4085,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre La Passerelle, 137 boulevard Georges Pompidou, 05000 Gap",
     lat: 44.555545, lng: 6.078166,
-    price: "Prix à vérifier",
+    price: "25 €, réduit 21 €",
     thumb: "",
     description: "Spectacle de danse à La Passerelle. Source : Théâtre La Passerelle.",
   },
@@ -3959,7 +4099,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "5 €",
     thumb: "",
     description: "Deux concerts : samedi soir et dimanche matin. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -3973,7 +4113,7 @@ const SEED_EVENTS = [
     time: "11:00",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "5 €",
     thumb: "",
     description: "Deux concerts : samedi soir et dimanche matin. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -3987,7 +4127,7 @@ const SEED_EVENTS = [
     time: "20:15",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "Gratuit",
     thumb: "",
     description: "Soirée de petits formats joués par des amateurs. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4001,7 +4141,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "10 à 16 €",
     thumb: "",
     description: "Spectacle de danse au Théâtre d'Aurillac. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4015,7 +4155,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "10 à 16 €",
     thumb: "",
     description: "Spectacle au Théâtre d'Aurillac. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4029,7 +4169,7 @@ const SEED_EVENTS = [
     time: "15:00",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "Gratuit",
     thumb: "",
     description: "Spectacle du dimanche après-midi. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4043,7 +4183,7 @@ const SEED_EVENTS = [
     time: "18:00",
     place: "Théâtre d'Aurillac, 4 rue de la Coste, 15000 Aurillac",
     lat: 44.930749, lng: 2.444188,
-    price: "Prix à vérifier",
+    price: "5 €",
     thumb: "",
     description: "Spectacle au Théâtre d'Aurillac. Source : billetterie du Théâtre d'Aurillac.",
   },
@@ -4155,9 +4295,9 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "L'EnCRe, auditorium, route de Montabo, 97300 Cayenne",
     lat: 4.938379, lng: -52.300226,
-    price: "Dès 15 €",
+    price: "20 €, moins de 12 ans 15 €",
     thumb: "",
-    description: "Quatre professeurs de guitare, du baroque au contemporain. Source : agenda culturel de Guyane.",
+    description: "Quatre professeurs de guitare, du baroque au contemporain. Source : Les Trois Fleuves.",
   },
   {
     id: "cayenne-election-des-mini-roi-et-mini-rein-2027-01-16",
@@ -4185,7 +4325,7 @@ const SEED_EVENTS = [
     lat: 4.938379, lng: -52.300226,
     price: "Gratuit",
     thumb: "",
-    description: "9e édition de cette soirée de danse. Source : agenda culturel de Guyane.",
+    description: "9e édition de cette soirée de danse. Réservation obligatoire. Source : Les Trois Fleuves.",
   },
   {
     id: "cayenne-entendez-nous-2027-01-23",
@@ -4197,9 +4337,9 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "L'EnCRe, auditorium, route de Montabo, 97300 Cayenne",
     lat: 4.938379, lng: -52.300226,
-    price: "Dès 15 €",
+    price: "20 €, moins de 12 ans 15 €",
     thumb: "",
-    description: "Pièce de théâtre à L'EnCRe. Source : agenda culturel de Guyane.",
+    description: "Pièce de théâtre à L'EnCRe. Source : Les Trois Fleuves.",
   },
   {
     id: "cayenne-live-therapy-2027-01-26",
@@ -4227,7 +4367,7 @@ const SEED_EVENTS = [
     lat: 4.938379, lng: -52.300226,
     price: "Gratuit",
     thumb: "",
-    description: "Spectacle de danse en entrée libre. Source : agenda culturel de Guyane.",
+    description: "Spectacle de danse en entrée libre. Réservation obligatoire. Source : Les Trois Fleuves.",
   },
   {
     id: "cayenne-nordine-ganso-dr-love-2027-02-19",
@@ -4253,9 +4393,9 @@ const SEED_EVENTS = [
     time: "19:30",
     place: "Tropiques Atrium, 6 rue Jacques Cazotte, 97200 Fort-de-France",
     lat: 14.605586, lng: -61.067299,
-    price: "Dès 20 €",
+    price: "20 à 40 €",
     thumb: "",
-    description: "Raúl Paz en concert à Tropiques Atrium. Source : agenda culturel de Martinique.",
+    description: "Raúl Paz en concert à Tropiques Atrium. Source : Tropiques Atrium.",
   },
   {
     id: "fortdefrance-vide-ko-w-parade-autour-de-la-sava-2027-01-10",
@@ -4337,7 +4477,7 @@ const SEED_EVENTS = [
     time: "20:00",
     place: "Grand Carbet, parc culturel Aimé Césaire, place José-Marti, 97200 Fort-de-France",
     lat: 14.60898, lng: -61.07268,
-    price: "Payant",
+    price: "Dès 40,37 €",
     thumb: "",
     description: "Le spectacle de Nordine Ganso. Source : agenda culturel de Martinique.",
   },
@@ -4393,9 +4533,9 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre des Miroirs, rue Martin Luther King, La Glacerie, 50470 Cherbourg-en-Cotentin",
     lat: 49.621395, lng: -1.621492,
-    price: "Dès 12 €",
+    price: "16 €, réduit 13 €",
     thumb: "",
-    description: "La pièce d'après Oscar Wilde, les 6 et 7 janvier. Source : agenda culturel de la Manche.",
+    description: "La pièce d'après Oscar Wilde, les 6 et 7 janvier. Source : ville de Cherbourg-en-Cotentin.",
   },
   {
     id: "cherbourg-le-portrait-de-dorian-gray-2027-01-07",
@@ -4407,9 +4547,9 @@ const SEED_EVENTS = [
     time: "19:30",
     place: "Théâtre des Miroirs, rue Martin Luther King, La Glacerie, 50470 Cherbourg-en-Cotentin",
     lat: 49.621395, lng: -1.621492,
-    price: "Dès 12 €",
+    price: "16 €, réduit 13 €",
     thumb: "",
-    description: "La pièce d'après Oscar Wilde, les 6 et 7 janvier. Source : agenda culturel de la Manche.",
+    description: "La pièce d'après Oscar Wilde, les 6 et 7 janvier. Source : ville de Cherbourg-en-Cotentin.",
   },
   {
     id: "stlo-numero-deux-2027-01-27",
@@ -4421,7 +4561,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "28 €, réduit 18 €",
     thumb: "",
     description: "D'après le roman de David Foenkinos, mise en scène de Sophie Accard, 1h30, dès 11 ans. Source : agenda culturel de la Manche.",
   },
@@ -4435,7 +4575,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "18 €, réduit 12 €",
     thumb: "",
     description: "Drame familial adapté de Rodogune, de Corneille, dès 12 ans. Source : agenda culturel de la Manche.",
   },
@@ -4520,7 +4660,7 @@ const SEED_EVENTS = [
     time: "17:00",
     place: "Salle Jean-Despas, 16 boulevard Vasserot, 83990 Saint-Tropez",
     lat: 43.270203, lng: 6.64048,
-    price: "Payant",
+    price: "25 €, moins de 16 ans 10 €",
     thumb: "",
     description: "Spectacle de mentalisme de Léo Brière. Source : office de tourisme de Saint-Tropez.",
   },
@@ -4531,12 +4671,12 @@ const SEED_EVENTS = [
     category: "Musique classique",
     title: "Clarissa Bevilacqua et Elise Bertrand : récital de violon",
     date: "2027-02-11",
-    time: "19:00",
+    time: "20:00",
     place: "Église Notre-Dame-de-l'Assomption, rue du Commandant Guichard, 83990 Saint-Tropez",
     lat: 43.272916, lng: 6.639822,
-    price: "Payant",
+    price: "20 €, moins de 16 ans 10 €",
     thumb: "",
-    description: "Récital de violon de la saison La Renaissance hors les murs. Source : office de tourisme de Saint-Tropez.",
+    description: "Récital de violon de la saison La Renaissance hors les murs. Source : billetterie de la saison.",
   },
   {
     id: "st-le-cid-2027-02-19",
@@ -4548,7 +4688,7 @@ const SEED_EVENTS = [
     time: "19:00",
     place: "Salle Jean-Despas, 16 boulevard Vasserot, 83990 Saint-Tropez",
     lat: 43.270203, lng: 6.64048,
-    price: "Payant",
+    price: "20 €, moins de 16 ans 10 €",
     thumb: "",
     description: "La pièce de Corneille, dans la saison La Renaissance hors les murs. Source : office de tourisme de Saint-Tropez.",
   },
@@ -4562,7 +4702,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Centre culturel Alb'Oru, 13 rue Saint-Exupéry, 20600 Bastia",
     lat: 42.677297, lng: 9.439836,
-    price: "Payant",
+    price: "Dès 5 €",
     thumb: "",
     description: "Concert de Marguerite au centre culturel Alb'Oru. Source : agenda de la ville de Bastia.",
   },
@@ -4716,7 +4856,7 @@ const SEED_EVENTS = [
     time: "18:30",
     place: "Espace Diamant, boulevard Pascal Rossini, 20000 Ajaccio",
     lat: 41.915921, lng: 8.730903,
-    price: "7 €",
+    price: "7 €, jeune public 3 €",
     thumb: "",
     description: "La pièce d'Alfred Jarry pour le jeune public, dès 7 ans. Source : programme de l'Espace Diamant.",
   },
@@ -4730,7 +4870,7 @@ const SEED_EVENTS = [
     time: "18:30",
     place: "Conservatoire Henri Tomasi, Ajaccio",
     lat: 41.937086, lng: 8.743618,
-    price: "7 €",
+    price: "7 €, jeune public 3 €",
     thumb: "",
     description: "Spectacle de l'INTI Théâtre, dès 13 ans, 1h15. Source : programme de l'Espace Diamant.",
   },
@@ -5052,7 +5192,7 @@ const SEED_EVENTS = [
     time: "19:00",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "18 €, réduit 12 €",
     thumb: "",
     description: "La compagnie L'Unijambiste au théâtre de Saint-Lô. Source : agenda culturel de la Manche.",
   },
@@ -5066,7 +5206,7 @@ const SEED_EVENTS = [
     time: "19:00",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "28 €, réduit 18 €",
     thumb: "",
     description: "Spectacle de danse de Marie-Claude Pietragalla autour de Barbara. Source : agenda culturel de la Manche.",
   },
@@ -5080,7 +5220,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Théâtre Roger Ferdinand, rue Octave Feuillet, 50000 Saint-Lô",
     lat: 49.114414, lng: -1.090331,
-    price: "Prix à vérifier",
+    price: "18 €, réduit 12 €",
     thumb: "",
     description: "Pièce avec Roger Dupré et Léonard Berthet-Rivière. Source : agenda culturel de la Manche.",
   },
@@ -5094,7 +5234,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Cirque de Marcelo Nunes, 50 minutes, suivi d'une rencontre avec les artistes. Source : programme de Transversales.",
   },
@@ -5108,7 +5248,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Centre social Cité Verte, 1 rue Georges Brassens, 55100 Verdun",
     lat: 49.160031, lng: 5.369301,
-    price: "Payant",
+    price: "15 €, réduit 6 €",
     thumb: "",
     description: "Concert de Salga la luna à la Cité Verte. Source : programme de Transversales.",
   },
@@ -5122,7 +5262,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Mathias Lévy en concert. Source : programme de Transversales.",
   },
@@ -5136,7 +5276,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "D'après le roman de Tanguy Viel, avec Emmanuel Noblet et Vincent Garanger. Source : programme de Transversales.",
   },
@@ -5150,7 +5290,7 @@ const SEED_EVENTS = [
     time: "15:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Danse de Sylvère Lamotte. Source : programme de Transversales.",
   },
@@ -5164,7 +5304,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Pièce du Théâtre de la Manufacture, mise en scène par Julia Vidit. Source : programme de Transversales.",
   },
@@ -5178,7 +5318,7 @@ const SEED_EVENTS = [
     time: "20:30",
     place: "Église Jeanne d'Arc, 6 place Georges Guérin, 55100 Verdun",
     lat: 49.160969, lng: 5.371739,
-    price: "Payant",
+    price: "17 €, réduit 14 €",
     thumb: "",
     description: "Romain Dubois en concert. Source : programme de Transversales.",
   },
@@ -5222,7 +5362,7 @@ const SEED_EVENTS = [
     lat: 15.9944, lng: -61.7275,
     price: "Prix à vérifier",
     thumb: "",
-    description: "Deux soirs à L'Artchipel, salle Anacaona, les 26 et 27 février. Source : programme de L'Artchipel sur guadeloupe.net.",
+    description: "Séance à confirmer par L'Artchipel, vérifier avant de venir. Celle du 27 février est annoncée. Source : programme de L'Artchipel sur guadeloupe.net.",
   },
   {
     id: "basseterre-les-noctambules-2027-02-27",
@@ -5236,7 +5376,7 @@ const SEED_EVENTS = [
     lat: 15.9944, lng: -61.7275,
     price: "Prix à vérifier",
     thumb: "",
-    description: "Deux soirs à L'Artchipel, salle Anacaona, les 26 et 27 février. Source : programme de L'Artchipel sur guadeloupe.net.",
+    description: "Théâtre, salle Anacaona. Source : programme de L'Artchipel sur guadeloupe.net.",
   },
   {
     id: "stdenisreunion-kabary-sur-les-routes-du-maloya-2027-02-06",
@@ -5394,6 +5534,20 @@ const SEED_EVENTS = [
     description: "Le groupe La Banda Jankler anime les jeudis du carnaval Chez Nana, de 20h à minuit, du 7 janvier au 4 février 2027. Source : Yanaways, d'après Sabouj.",
   },
   {
+    id: "cayenne-banda-jankler-2027-01-28",
+    scene: "musique",
+    city: "cayenne",
+    category: "Musique",
+    title: "La Banda Jankler Chez Nana",
+    date: "2027-01-28",
+    time: "20:00",
+    place: "Chez Nana, 35 rue du 14 et 22 juin 1962, 97300 Cayenne",
+    lat: 4.934239, lng: -52.326997,
+    price: "Dès 15 €",
+    thumb: "",
+    description: "Le groupe La Banda Jankler anime les jeudis du carnaval Chez Nana, de 20h à minuit, du 7 janvier au 4 février 2027. Source : Yanaways, d'après Sabouj.",
+  },
+  {
     id: "cayenne-willem-2027-01-23",
     scene: "spectacle",
     city: "cayenne",
@@ -5406,6 +5560,710 @@ const SEED_EVENTS = [
     price: "Dès 36,23 €",
     thumb: "",
     description: "L'humoriste Willem revient à Cayenne avec son spectacle, de 20h à 22h. Source : Yanaways, d'après Bizouk.",
+  },
+  // ===== La Réunion, février 2027 (billetteries officielles, absentes des robots) =====
+  {
+    id: "stdenisreunion-kabary-waro-remanindry-2027-02-10",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique",
+    title: "Kabary : Danyèl Waro et Remanindry",
+    date: "2027-02-10",
+    time: "19:00",
+    place: "Léspas culturel Leconte de Lisle, 5 rue Eugène Dayot, 97460 Saint-Paul",
+    lat: -21.0072, lng: 55.272668,
+    price: "13 € en prévente, réduit 11 €, guichet 16 €",
+    thumb: "",
+    description: "Danyèl Waro et Remanindry, patriarche antandroy, partagent la scène : huit musiciens entre maloya et chants du sud de Madagascar. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-kabary-waro-remanindry-2027-02-12",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique",
+    title: "Kabary : Danyèl Waro et Remanindry",
+    date: "2027-02-12",
+    time: "19:30",
+    place: "Théâtre Luc Donat, 20 rue Victor le Vigoureux, 97430 Le Tampon",
+    lat: -21.280149, lng: 55.520279,
+    price: "10 €",
+    thumb: "",
+    description: "Danyèl Waro et Remanindry, patriarche antandroy, partagent la scène : huit musiciens entre maloya et chants du sud de Madagascar. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-kabary-waro-remanindry-2027-02-13",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique",
+    title: "Kabary : Danyèl Waro et Remanindry",
+    date: "2027-02-13",
+    time: "19:00",
+    place: "Salle Gramoun Lélé, conservatoire, 97470 Saint-Benoît",
+    lat: -21.048214, lng: 55.715827,
+    price: "15 €",
+    thumb: "",
+    description: "Danyèl Waro et Remanindry, patriarche antandroy, partagent la scène : huit musiciens entre maloya et chants du sud de Madagascar. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-10",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-10",
+    time: "19:30",
+    place: "Église de la Trinité, 97400 Saint-Denis",
+    lat: -20.894868, lng: 55.467217,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-11",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-11",
+    time: "19:30",
+    place: "Église Saint-Jean-Baptiste, 97412 Bras-Panon",
+    lat: -20.994949, lng: 55.675513,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-12",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-12",
+    time: "19:30",
+    place: "Église Sainte-Rose-de-Lima, 97439 Sainte-Rose",
+    lat: -21.127584, lng: 55.791911,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-13",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-13",
+    time: "19:30",
+    place: "Église Saint-François-de-Sales, 97430 Le Tampon",
+    lat: -21.281887, lng: 55.519491,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-14",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-14",
+    time: "17:30",
+    place: "Église Saint-Augustin, Ravine des Cabris, 97410 Saint-Pierre",
+    lat: -21.286419, lng: 55.46986,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-17",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-17",
+    time: "19:30",
+    place: "Église Notre-Dame-de-la-Salette, 97436 Saint-Leu",
+    lat: -21.167073, lng: 55.288217,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-19",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-19",
+    time: "19:30",
+    place: "Église de la Conversion, 97460 Saint-Paul",
+    lat: -21.014051, lng: 55.270715,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-20",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-20",
+    time: "19:30",
+    place: "Église Sainte-Thérèse-d'Avila, 97419 La Possession",
+    lat: -20.952005, lng: 55.340631,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-petits-chanteurs-croix-de-bois-2027-02-21",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique classique",
+    title: "Les Petits Chanteurs à la Croix de Bois",
+    date: "2027-02-21",
+    time: "17:30",
+    place: "Église de la Trinité, 97400 Saint-Denis",
+    lat: -20.894868, lng: 55.467217,
+    price: "23 €, de 3 à 18 ans 8 €",
+    thumb: "",
+    description: "Le célèbre chœur de garçons en tournée à La Réunion. Placement libre. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-willem-fait-le-comique-2027-02-13",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Humour",
+    title: "Willem fait le comique",
+    date: "2027-02-13",
+    time: "20:00",
+    place: "Auditorium du musée Stella Matutina, 97436 Saint-Leu",
+    lat: -21.202588, lng: 55.295082,
+    price: "Dès 35 €",
+    thumb: "",
+    description: "L'humoriste raconte sa vie et les contradictions du quotidien. Déconseillé aux moins de 14 ans. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-christophe-mae-2027-02-20",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique",
+    title: "Christophe Maé",
+    date: "2027-02-20",
+    time: "20:00",
+    place: "Petit Stade de l'Est, 97490 Saint-Denis",
+    lat: -20.89503, lng: 55.50148,
+    price: "De 42 € à 73,50 €",
+    thumb: "",
+    description: "Le chanteur est en concert à Saint-Denis, environ deux heures. Dernières places annoncées. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-anne-roumanoff-2027-02-22",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Humour",
+    title: "Anne Roumanoff : L'âge libre",
+    date: "2027-02-22",
+    time: "20:00",
+    place: "Théâtre Luc Donat, 20 rue Victor le Vigoureux, 97430 Le Tampon",
+    lat: -21.280149, lng: 55.520279,
+    price: "46,50 €",
+    thumb: "",
+    description: "Le nouveau spectacle d'humour d'Anne Roumanoff, pendant le Réunion Comedy Fest. Source : Théâtre Luc Donat.",
+  },
+  {
+    id: "stdenisreunion-troupe-jamel-comedy-club-2027-02-26",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Humour",
+    title: "La troupe du Jamel Comedy Club",
+    date: "2027-02-26",
+    time: "20:00",
+    place: "Théâtre Luc Donat, 20 rue Victor le Vigoureux, 97430 Le Tampon",
+    lat: -21.280149, lng: 55.520279,
+    price: "46,50 €",
+    thumb: "",
+    description: "Une soirée de stand-up pendant le Réunion Comedy Fest. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-apolonia-koudzok-2027-02-26",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique",
+    title: "Apolonia : 35 ans de séga",
+    date: "2027-02-26",
+    time: "20:00",
+    place: "Espace culturel Guy Agénor, rue de la République, 97431 La Plaine-des-Palmistes",
+    lat: -21.135338, lng: 55.626434,
+    price: "Dès 12 €",
+    thumb: "",
+    description: "Le groupe fête ses 35 ans avec le spectacle Koudzok. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-kali-cine-concert-2027-02-26",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique",
+    title: "Kali : ciné-concert",
+    date: "2027-02-26",
+    time: "19:00",
+    place: "Léspas culturel Leconte de Lisle, 5 rue Eugène Dayot, 97460 Saint-Paul",
+    lat: -21.0072, lng: 55.272668,
+    price: "3,50 €",
+    thumb: "",
+    description: "Quarante minutes de musique et d'images entre Lituanie, La Réunion et Inde. Source : Monticket.",
+  },
+  // ===== Outre-mer et Ramatuelle, janvier 2027 (sites des organisateurs et billetteries, absentes des robots) =====
+  {
+    id: "stdenisreunion-miel-vert-2027-01-08",
+    scene: "festival",
+    city: "stdenisreunion",
+    category: "Festival",
+    title: "Miel Vert 2027",
+    date: "2027-01-08",
+    dateDebut: "2027-01-08", dateFin: "2027-01-17", jours: [0, 1, 2, 3, 4, 5, 6], horaires: { debut: "09:00", fin: "22:30" },
+    time: "09:00",
+    place: "Site de Miel Vert, 23e km, 97418 La Plaine des Cafres",
+    lat: -21.224642, lng: 55.552283,
+    price: "5 € maximum le soir, gratuit le lundi 11 janvier",
+    thumb: "",
+    description: "La grande fête agricole du Tampon, 43e édition : animaux de la ferme, producteurs, animations de rue et concerts le soir, tous les jours de 9h à 22h30. Journée des enfants le mercredi 13, week-end du chien les 16 et 17 janvier. Le programme détaillé des soirées est à vérifier auprès de la ville. Source : ville du Tampon.",
+  },
+  {
+    id: "stdenisreunion-festi-saint-paul-2027-01-08",
+    scene: "festival",
+    city: "stdenisreunion",
+    category: "Festival",
+    title: "Festi' Saint-Paul 2027",
+    date: "2027-01-08",
+    dateDebut: "2027-01-08", dateFin: "2027-01-17", jours: [0, 1, 2, 3, 4, 5, 6], horaires: { debut: "13:00", fin: "23:59" },
+    time: "13:00",
+    place: "Parc Expobat, 97460 Saint-Paul",
+    lat: -20.982948, lng: 55.291309,
+    price: "6 € en prévente, gratuit de 13h à 14h",
+    thumb: "",
+    description: "Dix jours de manèges, de spectacles pour enfants et de concerts, tous les jours de 13h à minuit. Comédie musicale pour les enfants chaque soir à 18h. Sur place, l'entrée se paie en espèces. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-grand-bal-2e-3e-jeunesse-2027-01-10",
+    scene: "festif",
+    city: "stdenisreunion",
+    category: "Danse",
+    title: "Grand bal de la 2e et 3e jeunesse",
+    date: "2027-01-10",
+    time: "08:30",
+    place: "Parc Expobat, 97460 Saint-Paul",
+    lat: -20.982948, lng: 55.291309,
+    price: "6 € en prévente",
+    thumb: "",
+    description: "Une journée de danse pour les seniors pendant Festi' Saint-Paul, avec l'orchestre Tropikadance, de 8h30 à 17h. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-nuit-de-la-street-2027-01-15",
+    scene: "musique",
+    city: "stdenisreunion",
+    category: "Musique",
+    title: "La Nuit de la Street",
+    date: "2027-01-15",
+    time: "19:00",
+    place: "Parc Expobat, 97460 Saint-Paul",
+    lat: -20.982948, lng: 55.291309,
+    price: "6 € en prévente",
+    thumb: "",
+    description: "Soirée rap pendant Festi' Saint-Paul, avec treize artistes de l'île dont K-Rim, TLK et Saiyan, et DJ Sebb aux platines. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-bout-show-2027-01-17",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Spectacle jeune public",
+    title: "Le Bout'Show : compagnie Zag Zag Zag",
+    date: "2027-01-17",
+    time: "15:00",
+    place: "Cité du Volcan, RN3, Bourg-Murat, 97418 La Plaine des Cafres",
+    lat: -21.202859, lng: 55.574419,
+    price: "10 €, 14 € avec la visite du musée",
+    thumb: "",
+    description: "Spectacle de clown de 40 minutes pour les enfants de 2 à 6 ans. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-kafouyaz-2027-01-22",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Spectacle jeune public",
+    title: "Kafouyaz : compagnie Ola Kala",
+    date: "2027-01-22",
+    time: "14:00",
+    place: "Quartier Araucarias, 41 boulevard Michel Debré, 97430 Le Tampon",
+    lat: -21.267004, lng: 55.516995,
+    price: "Gratuit",
+    thumb: "",
+    description: "Duo de cirque en plein air, 50 minutes, dès 2 ans. Entrée libre. Source : Théâtre Luc Donat.",
+  },
+  {
+    id: "stdenisreunion-kafouyaz-2027-01-29",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Spectacle jeune public",
+    title: "Kafouyaz : compagnie Ola Kala",
+    date: "2027-01-29",
+    time: "14:00",
+    place: "Quartier La Chatoire, 2 rue d'Autriche, 97430 Le Tampon",
+    lat: -21.277433, lng: 55.505388,
+    price: "Gratuit",
+    thumb: "",
+    description: "Duo de cirque en plein air, 50 minutes, dès 2 ans. Entrée libre. Source : Théâtre Luc Donat.",
+  },
+  {
+    id: "stdenisreunion-il-etait-une-fois-madore-2027-01-30",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Spectacle",
+    title: "Il était une fois Madoré",
+    date: "2027-01-30",
+    time: "20:00",
+    place: "Salle Gramoun Lélé, conservatoire, 97470 Saint-Benoît",
+    lat: -21.048214, lng: 55.715827,
+    price: "20 €",
+    thumb: "",
+    description: "Nicole Dambreville rend hommage à Henri Madoré, dernier chanteur de rue réunionnais. Huitième édition du Bourbon All Stars. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-ballet-jazz-art-45-ans-2027-02-05",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Danse",
+    title: "Ballet Jazz Art : 45 ans de danse et de passion",
+    date: "2027-02-05",
+    time: "20:00",
+    place: "Centre Ismaël Aboudou, 8 rue de la Fraternité, 97490 Sainte-Clotilde",
+    lat: -20.901695, lng: 55.500787,
+    price: "28 €, réduit 18 €, enfant 15 €",
+    thumb: "",
+    description: "L'école de danse de Sainte-Clotilde fête ses 45 ans sur scène. Placement libre, dès 3 ans. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-ballet-jazz-art-45-ans-2027-02-06",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Danse",
+    title: "Ballet Jazz Art : 45 ans de danse et de passion",
+    date: "2027-02-06",
+    time: "20:00",
+    place: "Centre Ismaël Aboudou, 8 rue de la Fraternité, 97490 Sainte-Clotilde",
+    lat: -20.901695, lng: 55.500787,
+    price: "28 €, réduit 18 €, enfant 15 €",
+    thumb: "",
+    description: "L'école de danse de Sainte-Clotilde fête ses 45 ans sur scène. Placement libre, dès 3 ans. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-ballet-jazz-art-45-ans-2027-02-07",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Danse",
+    title: "Ballet Jazz Art : 45 ans de danse et de passion",
+    date: "2027-02-07",
+    time: "17:00",
+    place: "Centre Ismaël Aboudou, 8 rue de la Fraternité, 97490 Sainte-Clotilde",
+    lat: -20.901695, lng: 55.500787,
+    price: "28 €, réduit 18 €, enfant 15 €",
+    thumb: "",
+    description: "L'école de danse de Sainte-Clotilde fête ses 45 ans sur scène. Placement libre, dès 3 ans. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-ballet-jazz-art-45-ans-2027-02-10",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Danse",
+    title: "Ballet Jazz Art : 45 ans de danse et de passion",
+    date: "2027-02-10",
+    time: "20:00",
+    place: "Centre Ismaël Aboudou, 8 rue de la Fraternité, 97490 Sainte-Clotilde",
+    lat: -20.901695, lng: 55.500787,
+    price: "28 €, réduit 18 €, enfant 15 €",
+    thumb: "",
+    description: "L'école de danse de Sainte-Clotilde fête ses 45 ans sur scène. Placement libre, dès 3 ans. Source : Monticket.",
+  },
+  {
+    id: "stdenisreunion-femmes-cent-cibles-2027-02-07",
+    scene: "spectacle",
+    city: "stdenisreunion",
+    category: "Spectacle",
+    title: "Les Femmes Cent Cibles : Johny Guichard",
+    date: "2027-02-07",
+    time: "15:00",
+    place: "Cité du Volcan, RN3, Bourg-Murat, 97418 La Plaine des Cafres",
+    lat: -21.202859, lng: 55.574419,
+    price: "19 €, 22 € avec la visite du musée",
+    thumb: "",
+    description: "Spectacle d'environ 1h15, placement libre. Source : Monticket.",
+  },
+  {
+    id: "fortdefrance-capit-all-show-2027-01-09",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Festival",
+    title: "Capit All Show : parade de nuit du Robert",
+    date: "2027-01-09",
+    time: "19:00",
+    place: "Centre-ville, 97231 Le Robert",
+    lat: 14.677633, lng: -60.939161,
+    price: "Gratuit",
+    thumb: "",
+    description: "Les groupes de carnaval défilent de nuit dans le centre-ville, de 19h à 22h. Source : Carnaval Martinique.",
+  },
+  {
+    id: "fortdefrance-parade-sainte-anne-2027-01-16",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Festival",
+    title: "Parade de Sainte-Anne",
+    date: "2027-01-16",
+    time: "15:00",
+    place: "Centre-ville, 97227 Sainte-Anne",
+    lat: 14.435011, lng: -60.881205,
+    price: "Gratuit",
+    thumb: "",
+    description: "Les groupes de carnaval défilent dans le centre-ville, de 15h à 18h. Source : Carnaval Martinique.",
+  },
+  {
+    id: "fortdefrance-karavel-parade-2027-01-17",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Festival",
+    title: "Karavel Parade de La Trinité",
+    date: "2027-01-17",
+    time: "15:00",
+    place: "Centre-ville, 97220 La Trinité",
+    lat: 14.738629, lng: -60.963159,
+    price: "Gratuit",
+    thumb: "",
+    description: "Les groupes à pied défilent dans les rues de la ville, de 15h à 18h. Lieu de départ à vérifier. Source : Carnaval Martinique.",
+  },
+  {
+    id: "fortdefrance-soley-sud-show-2027-01-23",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Festival",
+    title: "Carnival Soley Sud Show by Night",
+    date: "2027-01-23",
+    time: "20:00",
+    place: "Centre-ville, 97211 Rivière-Pilote",
+    lat: 14.486676, lng: -60.903311,
+    price: "Gratuit",
+    thumb: "",
+    description: "Parade de nuit du carnaval dans le centre-ville, de 20h à 22h. Source : Carnaval Martinique.",
+  },
+  {
+    id: "fortdefrance-parade-du-marin-2027-01-24",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Festival",
+    title: "Parade du Marin",
+    date: "2027-01-24",
+    time: "15:00",
+    place: "Centre-ville, 97290 Le Marin",
+    lat: 14.471358, lng: -60.870666,
+    price: "Gratuit",
+    thumb: "",
+    description: "Les groupes de carnaval défilent dans le centre-ville, de 15h à 18h. Source : Carnaval Martinique.",
+  },
+  {
+    id: "fortdefrance-noctan-vibes-parade-2027-01-29",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Festival",
+    title: "Noctan Vibes Parade du Vauclin",
+    date: "2027-01-29",
+    time: "19:30",
+    place: "Centre-ville, 97280 Le Vauclin",
+    lat: 14.545072, lng: -60.840045,
+    price: "Gratuit",
+    thumb: "",
+    description: "Parade de nuit du carnaval dans le centre-ville, de 19h30 à 22h. Source : Carnaval Martinique.",
+  },
+  {
+    id: "fortdefrance-tikadans-kreol-2027-01-30",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Festival",
+    title: "Tour de chauffe de TiKadans Kreol",
+    date: "2027-01-30",
+    time: "16:00",
+    place: "Lotissement Place d'Armes, 97232 Le Lamentin",
+    lat: 14.616934, lng: -60.991604,
+    price: "Gratuit",
+    thumb: "",
+    description: "Le groupe de carnaval défile dans le quartier, de 16h à 18h30. Source : Carnaval Martinique.",
+  },
+  {
+    id: "fortdefrance-grande-parade-lorrain-2027-01-31",
+    scene: "festif",
+    city: "fortdefrance",
+    category: "Festival",
+    title: "La Grande Parade du Lorrain",
+    date: "2027-01-31",
+    time: "14:00",
+    place: "Centre-ville, 97214 Le Lorrain",
+    lat: 14.832729, lng: -61.055638,
+    price: "Gratuit",
+    thumb: "",
+    description: "Les groupes de carnaval du nord défilent dans le centre-ville, de 14h à 18h. Source : Carnaval Martinique.",
+  },
+  {
+    id: "basseterre-edgar-yves-vigilance-2027-01-05",
+    scene: "spectacle",
+    city: "basseterre",
+    category: "Humour",
+    title: "Edgar-Yves : Vigilance",
+    date: "2027-01-05",
+    time: "20:00",
+    place: "Palais des Sports du Gosier, 97190 Le Gosier",
+    lat: 16.219417, lng: -61.520085,
+    price: "Dès 46,58 €",
+    thumb: "",
+    description: "L'humoriste est de passage en Guadeloupe. Ouverture des portes à 18h30. Source : Bizouk.",
+  },
+  {
+    id: "basseterre-masanblaj-2027-01-10",
+    scene: "festif",
+    city: "basseterre",
+    category: "Festival",
+    title: "Masanblaj : parade de Sainte-Anne",
+    date: "2027-01-10",
+    time: "15:00",
+    place: "Centre-ville, 97180 Sainte-Anne",
+    lat: 16.22546, lng: -61.385962,
+    price: "Gratuit",
+    thumb: "",
+    description: "Parade du carnaval de Guadeloupe à Sainte-Anne. Départ et parcours à vérifier auprès de la ville. Source : agenda culturel de Guadeloupe.",
+  },
+  {
+    id: "basseterre-mario-canonge-trio-2027-01-22",
+    scene: "musique",
+    city: "basseterre",
+    category: "Musique",
+    title: "Mario Canonge Trio : Caldeira",
+    date: "2027-01-22",
+    time: "20:00",
+    place: "Ciné-Théâtre, cité Jean Jaurès, 97129 Lamentin",
+    lat: 16.2714, lng: -61.6369,
+    price: "25 €",
+    thumb: "",
+    description: "Le pianiste Mario Canonge joue avec Michel Alibo à la basse et Arnaud Dolmen à la batterie. Source : Bizouk.",
+  },
+  {
+    id: "cayenne-miremonde-concert-silencieux-2027-01-08",
+    scene: "musique",
+    city: "cayenne",
+    category: "Musique",
+    title: "Miremonde : concert silencieux",
+    date: "2027-01-08",
+    time: "19:30",
+    place: "Espace Pluri'Ailes, avenue Saint-Ange Méthon, 97354 Rémire-Montjoly",
+    lat: 4.912367, lng: -52.278793,
+    price: "25 €, moins de 16 ans 10 €",
+    thumb: "",
+    description: "La chanteuse Miremonde avec Aymerick Létard au piano, et Chris Combette parmi les invités. Source : Bizouk.",
+  },
+  {
+    id: "cayenne-defile-prince-armire-2027-01-23",
+    scene: "festif",
+    city: "cayenne",
+    category: "Festival",
+    title: "Défilé du Prince Armire",
+    date: "2027-01-23",
+    time: "17:00",
+    place: "Gymnase du collège Auguste-Dédé, 97354 Rémire-Montjoly",
+    lat: 4.907328, lng: -52.280113,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Défilé de carnaval sur le thème « An tan lontan ». Départ à 17h du gymnase du collège, jusqu'à 21h. Source : France-Guyane.",
+  },
+  {
+    id: "cayenne-jiji-dans-ma-tete-2027-01-30",
+    scene: "spectacle",
+    city: "cayenne",
+    category: "Humour",
+    title: "JiJi : Dans ma tête",
+    date: "2027-01-30",
+    time: "20:00",
+    place: "Espace culturel Joseph Ho-Ten-You, rue du Vieux Chemin, 97354 Rémire-Montjoly",
+    lat: 4.911465, lng: -52.275537,
+    price: "Dès 15 €",
+    thumb: "",
+    description: "Le premier spectacle de l'humoriste JiJi, environ 1h30, pour toute la famille. Ouverture des portes à 19h30. Source : Bizouk.",
+  },
+  {
+    id: "ram-soiree-jeux-guilde-des-plaisirs-2027-01-23",
+    scene: "village",
+    city: "ram",
+    category: "Divers",
+    title: "Soirée jeux de société : la Guilde des plaisirs",
+    date: "2027-01-23",
+    time: "20:00",
+    place: "Espace culturel Albert-Raphaël, 11 chemin de la Calade, 83350 Ramatuelle",
+    lat: 43.214688, lng: 6.614466,
+    price: "4 €",
+    thumb: "",
+    description: "Jeux de société entre joueurs, à partir de 16 ans, de 20h à minuit. Source : office de tourisme.",
+  },
+  {
+    id: "ram-soiree-jeux-guilde-des-plaisirs-2027-02-06",
+    scene: "village",
+    city: "ram",
+    category: "Divers",
+    title: "Soirée jeux de société : la Guilde des plaisirs",
+    date: "2027-02-06",
+    time: "20:00",
+    place: "Espace culturel Albert-Raphaël, 11 chemin de la Calade, 83350 Ramatuelle",
+    lat: 43.214688, lng: 6.614466,
+    price: "4 €",
+    thumb: "",
+    description: "Jeux de société entre joueurs, à partir de 16 ans, de 20h à minuit. Source : office de tourisme.",
+  },
+  {
+    id: "ram-soiree-jeux-guilde-des-plaisirs-2027-02-20",
+    scene: "village",
+    city: "ram",
+    category: "Divers",
+    title: "Soirée jeux de société : la Guilde des plaisirs",
+    date: "2027-02-20",
+    time: "20:00",
+    place: "Espace culturel Albert-Raphaël, 11 chemin de la Calade, 83350 Ramatuelle",
+    lat: 43.214688, lng: 6.614466,
+    price: "4 €",
+    thumb: "",
+    description: "Jeux de société entre joueurs, à partir de 16 ans, de 20h à minuit. Source : office de tourisme.",
+  },
+  {
+    id: "ram-soiree-jeux-guilde-des-plaisirs-2027-03-06",
+    scene: "village",
+    city: "ram",
+    category: "Divers",
+    title: "Soirée jeux de société : la Guilde des plaisirs",
+    date: "2027-03-06",
+    time: "20:00",
+    place: "Espace culturel Albert-Raphaël, 11 chemin de la Calade, 83350 Ramatuelle",
+    lat: 43.214688, lng: 6.614466,
+    price: "4 €",
+    thumb: "",
+    description: "Jeux de société entre joueurs, à partir de 16 ans, de 20h à minuit. Source : office de tourisme.",
+  },
+  {
+    id: "ram-soiree-jeux-guilde-des-plaisirs-2027-03-20",
+    scene: "village",
+    city: "ram",
+    category: "Divers",
+    title: "Soirée jeux de société : la Guilde des plaisirs",
+    date: "2027-03-20",
+    time: "20:00",
+    place: "Espace culturel Albert-Raphaël, 11 chemin de la Calade, 83350 Ramatuelle",
+    lat: 43.214688, lng: 6.614466,
+    price: "4 €",
+    thumb: "",
+    description: "Jeux de société entre joueurs, à partir de 16 ans, de 20h à minuit. Source : office de tourisme.",
   },
   {
     id: "mamoudzou-concours-mbiwi-2026-12-26",
@@ -5744,9 +6602,999 @@ const SEED_EVENTS = [
     place: "Alpexpo, Grenoble",
     lat: 45.1546344,
     lng: 5.7352277,
-    price: "Payant",
+    price: "38 à 42 €",
     thumb: "",
     description: "One-woman-show de Sarah Schwab, à Alpexpo Grenoble."
+  },
+  {
+    id: "ajaccio-porto-vecchio-marguerite-2027-01-07",
+    scene: "musique",
+    city: "ajaccio",
+    category: "Musique",
+    title: "Marguerite en concert, à Porto-Vecchio",
+    date: "2027-01-07",
+    time: "20:00",
+    place: "La Salle Rouge, rue Fred Scamaroni, 20137 Porto-Vecchio",
+    lat: 41.591482,
+    lng: 9.278383,
+    price: "Dès 15 €",
+    thumb: "",
+    description: "La chanteuse Marguerite en concert à Porto-Vecchio. Source : ville de Porto-Vecchio, et agendaculturel.fr pour le prix."
+  },
+  {
+    id: "ajaccio-sartene-andaghjina-rose-2027-01-08",
+    scene: "musique",
+    city: "ajaccio",
+    category: "Musique",
+    title: "L'Andaghjina di l'Artisti invite Rose, à Sartène",
+    date: "2027-01-08",
+    time: "21:00",
+    place: "Auditorium du Centre d'art polyphonique, rue Antoine Croce, 20100 Sartène",
+    lat: 41.620431,
+    lng: 8.973102,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Concert de Rose : reprises et compositions. Source : Agenda culturel corse."
+  },
+  {
+    id: "ajaccio-propriano-mai-pesce-2027-01-09",
+    scene: "musique",
+    city: "ajaccio",
+    category: "Musique",
+    title: "Maì Pesce, Felì et Alain Gherardi, à Propriano",
+    date: "2027-01-09",
+    time: "21:00",
+    place: "Théâtre de Propriano, 20110 Propriano",
+    lat: 41.671182,
+    lng: 8.915792,
+    price: "35 €",
+    thumb: "",
+    description: "Trois voix corses réunies sur scène. Source : agendaculturel.fr, Corse-du-Sud."
+  },
+  {
+    id: "ajaccio-porto-vecchio-l-avare-2027-01-09",
+    scene: "spectacle",
+    city: "ajaccio",
+    category: "Théâtre",
+    title: "L'Avare : Théâtre de la Tempête, à Porto-Vecchio",
+    date: "2027-01-09",
+    time: "20:00",
+    place: "La Salle Rouge, rue Fred Scamaroni, 20137 Porto-Vecchio",
+    lat: 41.591482,
+    lng: 9.278383,
+    price: "Dès 10 €",
+    thumb: "",
+    description: "La pièce de Molière dans une mise en scène participative de Clément Poirée. Source : ville de Porto-Vecchio, et agendaculturel.fr pour le prix."
+  },
+  {
+    id: "ajaccio-jakez-orkeztra-2027-01-09",
+    scene: "musique",
+    city: "ajaccio",
+    category: "Musique",
+    title: "Jakez Orkeztra",
+    date: "2027-01-09",
+    time: "21:00",
+    place: "Le Temple, 2 avenue de la Grande Armée, 20000 Ajaccio",
+    lat: 41.9272,
+    lng: 8.735036,
+    price: "Prix libre",
+    thumb: "",
+    description: "Groupe corse de folk, de rock et de java, avec accordéon, violon et clarinette. Jusqu'à 1 h du matin. Réservation au 06 18 47 39 02. Source : Scena Corsa."
+  },
+  {
+    id: "bastia-scopre-musica-musique-de-l-ombre-2027-01-09",
+    scene: "musique",
+    city: "bastia",
+    category: "Musique",
+    title: "Scopre Musica : la musique de l'ombre",
+    date: "2027-01-09",
+    time: "10:00",
+    place: "Médiathèque Barberine Duriani, 13 rue Saint-Exupéry, 20600 Bastia",
+    lat: 42.677297,
+    lng: 9.439836,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Conférence musicale d'Emmanuelle Mariini. Renseignements au 04 95 47 47 00. Source : Scena Corsa."
+  },
+  {
+    id: "bastia-monticello-cantu-imaginariu-2027-01-09",
+    scene: "spectacle",
+    city: "bastia",
+    category: "Divers",
+    title: "Cantu e imaginariu isulanu, à Monticello",
+    date: "2027-01-09",
+    time: "17:00",
+    place: "Monticello (salle à vérifier), 20220 Monticello",
+    lat: 42.623326,
+    lng: 8.953604,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Conférence de Patrizia Gattacecca sur le chant et l'imaginaire de l'île, dans le cycle I Scontri di U Monticellu. Source : Agenda de Balagne."
+  },
+  {
+    id: "bastia-corte-felures-2027-01-14",
+    scene: "spectacle",
+    city: "bastia",
+    category: "Théâtre",
+    title: "Fêlures, à Corte",
+    date: "2027-01-14",
+    time: "18:30",
+    place: "Spaziu Natale Luciani, université de Corse, 7 avenue Jean Nicoli, 20250 Corte",
+    lat: 42.306578,
+    lng: 9.1521,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Pièce de Vanina Marchetti : quatre femmes se retrouvent dans un espace clos. Source : Agenda culturel corse."
+  },
+  {
+    id: "ajaccio-cargese-diana-di-l-alba-2027-01-15",
+    scene: "musique",
+    city: "ajaccio",
+    category: "Musique",
+    title: "Diana di l'Alba, à Cargèse",
+    date: "2027-01-15",
+    time: "20:00",
+    place: "Spaziu culturale Natale Rochiccioli, chemin de la Sarra, 20130 Cargèse",
+    lat: 42.1354478,
+    lng: 8.5941546,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Concert de la tournée d'hiver du groupe corse. Source : Scena Corsa et Agenda culturel corse."
+  },
+  {
+    id: "bastia-calvi-mai-pesce-2027-01-15",
+    scene: "musique",
+    city: "bastia",
+    category: "Musique",
+    title: "Maì Pesce et Alain Gherardi, à Calvi",
+    date: "2027-01-15",
+    time: "20:30",
+    place: "Salle de spectacle Calvi-Balagne, lieu-dit L'Oasis, 20260 Calvi",
+    lat: 42.550023,
+    lng: 8.7666,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Deux voix corses sur la même scène. Source : Agenda de Balagne et Agenda culturel corse."
+  },
+  {
+    id: "bastia-corte-echo-des-iles-canaries-2027-01-19",
+    scene: "spectacle",
+    city: "bastia",
+    category: "Danse",
+    title: "Écho des îles Canaries, à Corte",
+    date: "2027-01-19",
+    time: "18:30",
+    place: "Spaziu Natale Luciani, université de Corse, 7 avenue Jean Nicoli, 20250 Corte",
+    lat: 42.306578,
+    lng: 9.1521,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Spectacle de danse-théâtre à l'université de Corse. Source : Agenda culturel corse."
+  },
+  {
+    id: "bastia-corte-nous-sommes-la-somme-de-nous-2027-01-21",
+    scene: "musique",
+    city: "bastia",
+    category: "Musique",
+    title: "Nous sommes la somme de nous : Cora Laba, à Corte",
+    date: "2027-01-21",
+    time: "18:30",
+    place: "Spaziu Natale Luciani, université de Corse, 7 avenue Jean Nicoli, 20250 Corte",
+    lat: 42.306578,
+    lng: 9.1521,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "La chanteuse Cora Laba, partie de Kyiv en 2022, et son trio. Source : Agenda culturel corse."
+  },
+  {
+    id: "bastia-calvi-i-messageri-2027-01-21",
+    scene: "musique",
+    city: "bastia",
+    category: "Musique",
+    title: "I Messageri, à Calvi",
+    date: "2027-01-21",
+    time: "20:30",
+    place: "Salle de spectacle Calvi-Balagne, lieu-dit L'Oasis, 20260 Calvi",
+    lat: 42.550023,
+    lng: 8.7666,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Concert du groupe corse I Messageri. Source : Agenda de Balagne et Agenda culturel corse."
+  },
+  {
+    id: "bastia-pigna-cora-laba-2027-01-23",
+    scene: "musique",
+    city: "bastia",
+    category: "Musique",
+    title: "Cora Laba & The Modern Cats, à Pigna",
+    date: "2027-01-23",
+    time: "18:30",
+    place: "Auditorium de Pigna, centre Voce, 20220 Pigna",
+    lat: 42.602176,
+    lng: 8.890758,
+    price: "Gratuit",
+    thumb: "",
+    description: "Concert d'environ 1 h 15 au centre national de création musicale Voce. Source : Agenda de Balagne."
+  },
+  {
+    id: "bastia-biguglia-joe-hisaishi-2027-01-23",
+    scene: "musique",
+    city: "bastia",
+    category: "Musique",
+    title: "Rêver avec Joe Hisaishi, à Biguglia",
+    date: "2027-01-23",
+    time: "10:30",
+    place: "Spaziu Carlu Rocchi, piazza di l'Albore, 20620 Biguglia",
+    lat: 42.618822,
+    lng: 9.436137,
+    price: "Gratuit",
+    thumb: "",
+    description: "Conférence musicale d'Emmanuelle Mariini, pour les adultes. Source : Agenda culturel corse."
+  },
+  {
+    id: "bastia-corte-spartera-2027-01-28",
+    scene: "musique",
+    city: "bastia",
+    category: "Musique",
+    title: "Spartera : Purtà u cantu, à Corte",
+    date: "2027-01-28",
+    time: "18:30",
+    place: "Spaziu Natale Luciani, université de Corse, 7 avenue Jean Nicoli, 20250 Corte",
+    lat: 42.306578,
+    lng: 9.1521,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Cinq chanteurs et musiciens corses, polyphonies et guitares. Source : Agenda culturel corse."
+  },
+  {
+    id: "ajaccio-porto-vecchio-atelier-theatre-2027-01-30",
+    scene: "spectacle",
+    city: "ajaccio",
+    category: "Famille",
+    title: "Atelier théâtre parents-enfants, à Porto-Vecchio",
+    date: "2027-01-30",
+    time: "10:30",
+    place: "La Salle Rouge, rue Fred Scamaroni, 20137 Porto-Vecchio",
+    lat: 41.591482,
+    lng: 9.278383,
+    price: "Gratuit",
+    thumb: "",
+    description: "Des jeux de théâtre à faire ensemble, à partir de 7 ans, autour de « Je suis trop vert ». Source : ville de Porto-Vecchio."
+  },
+  {
+    id: "ajaccio-porto-vecchio-the-dansant-2027-01-31",
+    scene: "festif",
+    city: "ajaccio",
+    category: "Divers",
+    title: "Thé dansant à Porto-Vecchio",
+    date: "2027-01-31",
+    time: "14:30",
+    place: "Salle polyvalente de la Marine, 20137 Porto-Vecchio",
+    lat: 41.582755,
+    lng: 9.263941,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Après-midi dansant du CCAS, jusqu'à 18 h. Renseignements au 04 95 70 37 49. Source : ville de Porto-Vecchio."
+  },
+  {
+    id: "ajaccio-porto-vecchio-cuscenza-2027-02-12",
+    scene: "musique",
+    city: "ajaccio",
+    category: "Musique",
+    title: "Cuscenza en concert, à Porto-Vecchio",
+    date: "2027-02-12",
+    time: "20:00",
+    place: "La Salle Rouge, rue Fred Scamaroni, 20137 Porto-Vecchio",
+    lat: 41.591482,
+    lng: 9.278383,
+    price: "Dès 15 €",
+    thumb: "",
+    description: "Concert du groupe corse Cuscenza. Source : ville de Porto-Vecchio, et agendaculturel.fr pour le prix."
+  },
+  {
+    id: "stlo-avranches-concert-d-hiver-evib-2027-01-09",
+    scene: "musique",
+    city: "stlo",
+    category: "Musique",
+    title: "Concert d'hiver de l'EVIB, à Avranches",
+    date: "2027-01-09",
+    time: "20:30",
+    place: "Basilique Saint-Gervais, place Saint-Gervais, 50300 Avranches",
+    lat: 48.686549,
+    lng: -1.359115,
+    price: "Dès 8 €",
+    thumb: "",
+    description: "Réservation au 06 83 38 88 92. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "stlo-avranches-salikorn-2027-01-09",
+    scene: "musique",
+    city: "stlo",
+    category: "Musique",
+    title: "Salikorn en concert, à Avranches",
+    date: "2027-01-09",
+    time: "21:00",
+    place: "Café solidaire Le Ti'Boussa, 3 rue de la Liberté, 50300 Avranches",
+    lat: 48.689622,
+    lng: -1.359528,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Concert au café solidaire Le Ti'Boussa. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "stlo-avranches-soiree-brassens-2027-01-16",
+    scene: "musique",
+    city: "stlo",
+    category: "Musique",
+    title: "Soirée Brassens, à Avranches",
+    date: "2027-01-16",
+    time: "21:00",
+    place: "Café solidaire Le Ti'Boussa, 3 rue de la Liberté, 50300 Avranches",
+    lat: 48.689622,
+    lng: -1.359528,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Une soirée autour des chansons de Georges Brassens. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "cherbourg-valognes-sieste-acoustique-2027-01-16",
+    scene: "musique",
+    city: "cherbourg",
+    category: "Musique",
+    title: "La Sieste acoustique de Bastien Lallemant, à Valognes",
+    date: "2027-01-16",
+    time: "15:00",
+    place: "Espace culturel de l'Hôtel-Dieu, rue de l'Hôtel-Dieu, 50700 Valognes",
+    lat: 49.5059,
+    lng: -1.476099,
+    price: "Dès 6,20 €",
+    thumb: "",
+    description: "Concert à écouter au calme, un samedi après-midi. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "stlo-granville-frederic-zeitoun-2027-01-16",
+    scene: "musique",
+    city: "stlo",
+    category: "Musique",
+    title: "Frédéric Zeitoun en concert, à Granville",
+    date: "2027-01-16",
+    time: "15:00",
+    place: "Théâtre de l'Archipel, place Maréchal Foch, 50400 Granville",
+    lat: 48.83901,
+    lng: -1.598452,
+    price: "10 €",
+    thumb: "",
+    description: "Le chanteur et chroniqueur Frédéric Zeitoun à l'Archipel. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "stlo-saint-jean-le-thomas-acoustic-session-2027-01-17",
+    scene: "musique",
+    city: "stlo",
+    category: "Musique",
+    title: "Acoustic Session, à Saint-Jean-le-Thomas",
+    date: "2027-01-17",
+    time: "15:00",
+    place: "Salle de convivialité, 56 rue du Général de Gaulle, 50530 Saint-Jean-le-Thomas",
+    lat: 48.730122,
+    lng: -1.514719,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "La nouvelle année en chansons. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "cherbourg-valognes-benoit-doremus-2027-01-29",
+    scene: "musique",
+    city: "cherbourg",
+    category: "Musique",
+    title: "Benoît Dorémus, à Valognes",
+    date: "2027-01-29",
+    time: "20:45",
+    place: "Espace culturel de l'Hôtel-Dieu, rue de l'Hôtel-Dieu, 50700 Valognes",
+    lat: 49.5059,
+    lng: -1.476099,
+    price: "Dès 8,30 €",
+    thumb: "",
+    description: "Réservation au 02 33 21 62 70. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "stlo-brehal-alma-rechtman-tom-poisson-2027-01-29",
+    scene: "musique",
+    city: "stlo",
+    category: "Musique",
+    title: "Alma Rechtman et Tom Poisson, à Bréhal",
+    date: "2027-01-29",
+    time: "21:00",
+    place: "Halle au Blé, 50290 Bréhal",
+    lat: 48.89907,
+    lng: -1.512127,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Le concert du mois à la Halle au Blé. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "stlo-granville-nuit-des-conservatoires-2027-01-30",
+    scene: "musique",
+    city: "stlo",
+    category: "Musique",
+    title: "La Nuit des conservatoires, à Granville",
+    date: "2027-01-30",
+    time: "14:30",
+    place: "Théâtre de l'Archipel, place Maréchal Foch, 50400 Granville",
+    lat: 48.83901,
+    lng: -1.598452,
+    price: "Gratuit",
+    thumb: "",
+    description: "Les élèves et les professeurs du conservatoire à l'Archipel. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "stlo-agon-cine-concert-robocop-2027-01-30",
+    scene: "cinema",
+    city: "stlo",
+    category: "Cinéma",
+    title: "Ciné-concert Robocop, à Agon-Coutainville",
+    date: "2027-01-30",
+    time: "20:30",
+    place: "Espace culturel, 2 avenue du Président Roosevelt, 50230 Agon-Coutainville",
+    lat: 49.048427,
+    lng: -1.5963,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Le film accompagné par des musiciens, dans le cycle Après la vague. Source : agendaculturel.fr, Manche."
+  },
+  {
+    id: "basseterre-goyave-mouvman-kalite-2027-01-09",
+    scene: "musique",
+    city: "basseterre",
+    category: "Musique",
+    title: "Mouvman Kalité, à Goyave",
+    date: "2027-01-09",
+    time: "19:00",
+    place: "Brasserie Lékouz, route de l'Habitation, Sainte-Claire, 97128 Goyave",
+    lat: 16.12519,
+    lng: -61.58182,
+    price: "Entrée libre, consommation obligatoire",
+    thumb: "",
+    description: "Un groupe à po ouvre la saison du carnaval à la brasserie, jusqu'à 22 h. Source : Bizouk."
+  },
+  {
+    id: "basseterre-goyave-imperial-2027-01-16",
+    scene: "musique",
+    city: "basseterre",
+    category: "Musique",
+    title: "Impérial, à Goyave",
+    date: "2027-01-16",
+    time: "19:00",
+    place: "Brasserie Lékouz, route de l'Habitation, Sainte-Claire, 97128 Goyave",
+    lat: 16.12519,
+    lng: -61.58182,
+    price: "Entrée libre, consommation obligatoire",
+    thumb: "",
+    description: "Un groupe à caisse claire joue à la brasserie, jusqu'à 22 h. Source : Bizouk."
+  },
+  {
+    id: "basseterre-goyave-guimbo-all-star-2027-01-23",
+    scene: "musique",
+    city: "basseterre",
+    category: "Musique",
+    title: "Guimbo All Star, à Goyave",
+    date: "2027-01-23",
+    time: "19:00",
+    place: "Brasserie Lékouz, route de l'Habitation, Sainte-Claire, 97128 Goyave",
+    lat: 16.12519,
+    lng: -61.58182,
+    price: "Entrée libre, consommation obligatoire",
+    thumb: "",
+    description: "Tambours et caisses claires du carnaval à la brasserie, jusqu'à 22 h. Source : Bizouk."
+  },
+  {
+    id: "basseterre-goyave-chenn-la-2027-01-30",
+    scene: "musique",
+    city: "basseterre",
+    category: "Musique",
+    title: "Chenn La, à Goyave",
+    date: "2027-01-30",
+    time: "19:00",
+    place: "Brasserie Lékouz, route de l'Habitation, Sainte-Claire, 97128 Goyave",
+    lat: 16.12519,
+    lng: -61.58182,
+    price: "Entrée libre, consommation obligatoire",
+    thumb: "",
+    description: "Un groupe à po joue à la brasserie, jusqu'à 22 h. Source : Bizouk."
+  },
+  {
+    id: "basseterre-lamentin-escales-manioka-2027-01-17",
+    scene: "musique",
+    city: "basseterre",
+    category: "Musique",
+    title: "Escales Manioka, au Lamentin",
+    date: "2027-01-17",
+    time: "17:00",
+    place: "Pineapple, Castel-Faugas, 97129 Lamentin",
+    lat: 16.258783,
+    lng: -61.672392,
+    price: "10,99 € en prévente, 15 € sur place",
+    thumb: "",
+    description: "Concert à 17 h avec Gwladys Mathély, Blunt Aya, Majad et Backtoroots. Village d'artisans gratuit de 9 h à 15 h. Source : Bizouk."
+  },
+  {
+    id: "basseterre-baie-mahault-dejeuner-musical-2027-01-30",
+    scene: "festif",
+    city: "basseterre",
+    category: "Famille",
+    title: "Grand déjeuner musical intergénérationnel, à Baie-Mahault",
+    date: "2027-01-30",
+    time: "12:30",
+    place: "Villa Gold, impasse Roquelaure, Calvaire, 97122 Baie-Mahault",
+    lat: 16.240677,
+    lng: -61.628702,
+    price: "30 € en prévente, enfant 15 €, gratuit avant 4 ans",
+    thumb: "",
+    description: "Déjeuner avec l'orchestre Kilibibi, Jean-Marc Ferdinand et un DJ, organisé par Les Enfants du Soleil. Frais de réservation en plus. Source : Bizouk."
+  },
+  {
+    id: "grenoble-apero-mix-maldito-latino-2027-01-05",
+    scene: "festif",
+    city: "grenoble",
+    category: "Soirée",
+    title: "Apéromix : Maldito Latino",
+    date: "2027-01-05",
+    time: "20:00",
+    place: "La Face B, 42 boulevard Clemenceau, 38100 Grenoble",
+    lat: 45.182806,
+    lng: 5.736174,
+    price: "Gratuit",
+    thumb: "",
+    description: "DJ sets latins et électroniques (cumbia, reggaeton, baile funk) avec le collectif Maldito Latino, Diego Escobar et Adrian Sage. Source : La Belle Électrique."
+  },
+  {
+    id: "grenoble-ouverture-face-b-2027-01-08",
+    scene: "musique",
+    city: "grenoble",
+    category: "Musique",
+    title: "Inauguration de la salle de La Face B, 1er soir",
+    date: "2027-01-08",
+    time: "19:00",
+    place: "La Face B, 42 boulevard Clemenceau, 38100 Grenoble",
+    lat: 45.182806,
+    lng: 5.736174,
+    price: "Gratuit",
+    thumb: "",
+    description: "Première soirée dans la nouvelle salle de concert : Caos.808, Aziz Konkrite et DJ sets, jusqu'à 2h. Entrée dans la limite des places disponibles. Source : La Belle Électrique et Grenoble Mag."
+  },
+  {
+    id: "grenoble-ouverture-face-b-2027-01-09",
+    scene: "musique",
+    city: "grenoble",
+    category: "Musique",
+    title: "Inauguration de la salle de La Face B, 2e soir",
+    date: "2027-01-09",
+    time: "19:00",
+    place: "La Face B, 42 boulevard Clemenceau, 38100 Grenoble",
+    lat: 45.182806,
+    lng: 5.736174,
+    price: "Gratuit",
+    thumb: "",
+    description: "Deuxième soirée dans la nouvelle salle de concert : The Velvet Brothers, Foncedalle et DJ sets, jusqu'à 2h. Entrée dans la limite des places disponibles. Source : La Belle Électrique et Grenoble Mag."
+  },
+  {
+    id: "grenoble-grabuge-a-la-belle-2027-01-09",
+    scene: "festif",
+    city: "grenoble",
+    category: "Soirée",
+    title: "Grabuge à La Belle #2",
+    date: "2027-01-09",
+    time: "23:00",
+    place: "La Belle Électrique, 12 esplanade Andry-Farcy, 38000 Grenoble",
+    lat: 45.18747,
+    lng: 5.704746,
+    price: "De 13 à 18 €",
+    thumb: "",
+    description: "Nuit hardtrance, hardtechno et hardcore du collectif Grabuge, de 23h à 5h30. Interdit aux moins de 18 ans. Source : La Belle Électrique."
+  },
+  {
+    id: "grenoble-apero-mix-xtra-vision-2027-01-12",
+    scene: "festif",
+    city: "grenoble",
+    category: "Soirée",
+    title: "Apéromix : Xtra Vision",
+    date: "2027-01-12",
+    time: "20:30",
+    place: "La Face B, 42 boulevard Clemenceau, 38100 Grenoble",
+    lat: 45.182806,
+    lng: 5.736174,
+    price: "Gratuit",
+    thumb: "",
+    description: "Soirée de DJ sets afrobeat, hip-hop et électro avec le collectif Xtra Vision. Source : La Belle Électrique."
+  },
+  {
+    id: "grenoble-acidpach-enko-2027-01-23",
+    scene: "festif",
+    city: "grenoble",
+    category: "Soirée",
+    title: "Acidpach + Enko vs Ind + GS.Esk + Kateu",
+    date: "2027-01-23",
+    time: "23:00",
+    place: "La Belle Électrique, 12 esplanade Andry-Farcy, 38000 Grenoble",
+    lat: 45.18747,
+    lng: 5.704746,
+    price: "De 13 à 25 €",
+    thumb: "",
+    description: "Nuit tekno et électro, de 23h à 5h30. Interdit aux moins de 18 ans. Source : La Belle Électrique."
+  },
+  {
+    id: "lille-aero-teenage-tour-2027-01-08",
+    scene: "musique",
+    city: "lille",
+    category: "Musique",
+    title: "Aero Teenage Tour : concert de restitution",
+    date: "2027-01-08",
+    time: "20:00",
+    place: "L'Aéronef, 168 avenue Willy Brandt, 59777 Euralille, Lille",
+    lat: 50.636908,
+    lng: 3.073372,
+    price: "Gratuit",
+    thumb: "",
+    description: "Une vingtaine de lycéens musiciens de sept lycées de la région montent sur scène après une résidence artistique. Source : L'Aéronef."
+  },
+  {
+    id: "lille-takfarinas-2027-01-16",
+    scene: "musique",
+    city: "lille",
+    category: "Musique",
+    title: "Takfarinas",
+    date: "2027-01-16",
+    time: "20:00",
+    place: "L'Aéronef, 168 avenue Willy Brandt, 59777 Euralille, Lille",
+    lat: 50.636908,
+    lng: 3.073372,
+    price: "40 €",
+    thumb: "",
+    description: "Concert du chanteur et musicien algérien de musique kabyle. Source : L'Aéronef."
+  },
+  {
+    id: "lille-inouis-printemps-de-bourges-2027-01-20",
+    scene: "musique",
+    city: "lille",
+    category: "Musique",
+    title: "Les iNOUïS du Printemps de Bourges",
+    date: "2027-01-20",
+    time: "20:00",
+    place: "L'Aéronef, 168 avenue Willy Brandt, 59777 Euralille, Lille",
+    lat: 50.636908,
+    lng: 3.073372,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Auditions régionales avec MOMA Elle, OJ Billz, Nûr et Downterra. Source : L'Aéronef."
+  },
+  {
+    id: "lille-johnny-jane-2027-01-23",
+    scene: "musique",
+    city: "lille",
+    category: "Musique",
+    title: "Johnny Jane",
+    date: "2027-01-23",
+    time: "20:00",
+    place: "L'Aéronef, 168 avenue Willy Brandt, 59777 Euralille, Lille",
+    lat: 50.636908,
+    lng: 3.073372,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "Concert de Johnny Jane, avec une première partie. Source : L'Aéronef."
+  },
+  {
+    id: "marseille-ej-cest-le-s-2027-01-20",
+    scene: "musique",
+    city: "marseille",
+    category: "Musique",
+    title: "L'EJ c'est le S : François Virot et Sasha Vaughan",
+    date: "2027-01-20",
+    time: "20:00",
+    place: "Café Julien, 39 cours Julien, 13006 Marseille",
+    lat: 43.2942047,
+    lng: 5.383522,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "François Virot présente son deuxième album solo, entre folk et pop ; Sasha Vaughan, autrice et chanteuse rock de Marseille, joue avec son groupe. Concert debout. Source : Espace Julien."
+  },
+  {
+    id: "nancy-inouis-printemps-de-bourges-2027-01-26",
+    scene: "musique",
+    city: "nancy",
+    category: "Musique",
+    title: "Les iNOUïS du Printemps de Bourges : audition régionale",
+    date: "2027-01-26",
+    time: "19:30",
+    place: "L'Autre Canal, 45 boulevard d'Austrasie, 54000 Nancy",
+    lat: 48.694322,
+    lng: 6.198738,
+    price: "Gratuit sur réservation",
+    thumb: "",
+    description: "Cinq groupes de la région : Idées Fatales, Ladies in Tears, Amper, Aibohphobia et April's Fish. Source : L'Autre Canal."
+  },
+  {
+    id: "clermont-inouis-printemps-de-bourges-2027-01-23",
+    scene: "musique",
+    city: "clermont",
+    category: "Musique",
+    title: "Les iNOUïS du Printemps de Bourges",
+    date: "2027-01-23",
+    time: "20:00",
+    place: "La Coopérative de Mai, Petite Coopé, rue Serge Gainsbourg, 63100 Clermont-Ferrand",
+    lat: 45.788112,
+    lng: 3.099416,
+    price: "Gratuit sur invitation",
+    thumb: "",
+    description: "Auditions régionales. Invitations à retirer sur le site de la salle, dans la limite des places disponibles. Source : La Coopérative de Mai."
+  },
+  {
+    id: "toulouse-gayguette-back-to-basic-2027-01-17",
+    scene: "festif",
+    city: "toulouse",
+    category: "Soirée",
+    title: "La Gayguette : Back to Basic #3",
+    date: "2027-01-17",
+    time: "18:00",
+    place: "Le Bikini, rue Théodore Monod, 31520 Ramonville-Saint-Agne",
+    lat: 43.5491,
+    lng: 1.48566,
+    price: "10 €, sur place uniquement",
+    thumb: "",
+    description: "Soirée électro et queer avec Mika Rambar, Louis Louis, Belladonna et Chic Type. Interdit aux moins de 18 ans. Source : Le Bikini."
+  },
+  {
+    id: "lille-ballet-of-lights-2027-01-03",
+    scene: "spectacle",
+    city: "lille",
+    category: "Spectacles",
+    title: "Ballet of Lights : La Belle au bois dormant",
+    date: "2027-01-03",
+    time: "17:00",
+    place: "Théâtre Sébastopol, place Sébastopol, 59000 Lille",
+    lat: 50.628846,
+    lng: 3.058748,
+    price: "De 25 à 44 €",
+    thumb: "",
+    description: "Ballet classique avec six danseurs, costumes phosphorescents et effets lumineux. Environ une heure, conseillé dès 5 ans. Ouverture des portes une heure avant ; les retardataires ne sont pas admis. Prix relevés en octobre, à vérifier à la réservation. Source : Théâtre Sébastopol et Lille Évasion."
+  },
+  {
+    id: "basseterre-marie-galante-ouverture-carnaval-2027-01-09",
+    scene: "festif",
+    city: "basseterre",
+    category: "Festival",
+    title: "Ouverture du carnaval de Marie-Galante",
+    date: "2027-01-09",
+    time: "19:00",
+    place: "Centre-ville, 97140 Capesterre-de-Marie-Galante",
+    lat: 15.892296,
+    lng: -61.22111,
+    price: "Gratuit",
+    thumb: "",
+    description: "Cérémonie d'ouverture du carnaval à Capesterre-de-Marie-Galante. Sur l'île de Marie-Galante, à rejoindre en bateau. Organisé par le Comité Carnaval de Marie-Galante. Source : Ça bouge à Marie-Galante."
+  },
+  {
+    id: "basseterre-marie-galante-defile-grand-bourg-2027-01-10",
+    scene: "festif",
+    city: "basseterre",
+    category: "Festival",
+    title: "Défilé du carnaval à Grand-Bourg de Marie-Galante",
+    date: "2027-01-10",
+    time: "16:00",
+    place: "Centre-ville, 97112 Grand-Bourg, Marie-Galante",
+    lat: 15.882648,
+    lng: -61.316365,
+    price: "Gratuit",
+    thumb: "",
+    description: "Défilé des groupes de carnaval. Sur l'île de Marie-Galante, à rejoindre en bateau. Organisé par le Comité Carnaval de Marie-Galante. Source : Ça bouge à Marie-Galante."
+  },
+  {
+    id: "basseterre-marie-galante-woy-mi-mas-2027-01-16",
+    scene: "festif",
+    city: "basseterre",
+    category: "Festival",
+    title: "Woy Mi Mas : parade de Marie-Galante",
+    date: "2027-01-16",
+    time: "14:00",
+    place: "Centre-ville, 97112 Grand-Bourg, Marie-Galante",
+    lat: 15.882648,
+    lng: -61.316365,
+    price: "Gratuit",
+    thumb: "",
+    description: "Parade du carnaval à Grand-Bourg, après un village carnaval de 8 h à 11 h. Sur l'île de Marie-Galante, à rejoindre en bateau. Organisé par le Comité Carnaval de Marie-Galante. Source : Ça bouge à Marie-Galante."
+  },
+  {
+    id: "basseterre-marie-galante-defile-capesterre-2027-01-17",
+    scene: "festif",
+    city: "basseterre",
+    category: "Festival",
+    title: "Défilé du carnaval à Capesterre-de-Marie-Galante",
+    date: "2027-01-17",
+    time: "16:00",
+    place: "Centre-ville, 97140 Capesterre-de-Marie-Galante",
+    lat: 15.892296,
+    lng: -61.22111,
+    price: "Gratuit",
+    thumb: "",
+    description: "Défilé des groupes de carnaval. Sur l'île de Marie-Galante, à rejoindre en bateau. Organisé par le Comité Carnaval de Marie-Galante. Source : Ça bouge à Marie-Galante."
+  },
+  {
+    id: "basseterre-marie-galante-defile-saint-louis-2027-01-24",
+    scene: "festif",
+    city: "basseterre",
+    category: "Festival",
+    title: "Défilé du carnaval à Saint-Louis de Marie-Galante",
+    date: "2027-01-24",
+    time: "16:00",
+    place: "Place Camille Soprane, 97134 Saint-Louis, Marie-Galante",
+    lat: 15.953865,
+    lng: -61.318983,
+    price: "Gratuit",
+    thumb: "",
+    description: "Défilé des groupes de carnaval. Sur l'île de Marie-Galante, à rejoindre en bateau. Organisé par le Comité Carnaval de Marie-Galante. Source : Ça bouge à Marie-Galante."
+  },
+  {
+    id: "basseterre-marie-galante-defile-grand-bourg-2027-01-31",
+    scene: "festif",
+    city: "basseterre",
+    category: "Festival",
+    title: "Défilé du carnaval à Grand-Bourg de Marie-Galante",
+    date: "2027-01-31",
+    time: "16:00",
+    place: "Centre-ville, 97112 Grand-Bourg, Marie-Galante",
+    lat: 15.882648,
+    lng: -61.316365,
+    price: "Gratuit",
+    thumb: "",
+    description: "Défilé des groupes de carnaval. Sur l'île de Marie-Galante, à rejoindre en bateau. Organisé par le Comité Carnaval de Marie-Galante. Source : Ça bouge à Marie-Galante."
+  },
+  {
+    id: "cayenne-show-carnaval-as-mo-2027-01-08",
+    scene: "spectacle",
+    city: "cayenne",
+    category: "Spectacle",
+    title: "Le Show Carnaval de l'AS MO",
+    date: "2027-01-08",
+    time: "19:00",
+    place: "Espace culturel Joseph Ho-Ten-You, rue du Vieux Chemin, 97354 Rémire-Montjoly",
+    lat: 4.911465,
+    lng: -52.275537,
+    price: "15 €",
+    thumb: "",
+    description: "Les costumes 2027 de Touloulous et de Tololos, en musique et en danse. Source : Carnaval de Guyane."
+  },
+  {
+    id: "cayenne-atelier-masques-touloulou-2027-01-09",
+    scene: "festif",
+    city: "cayenne",
+    category: "Divers",
+    title: "Atelier masques et accessoires de Touloulou",
+    date: "2027-01-09",
+    time: "08:30",
+    place: "La Fabrique du Dégrad, Dégrad des Cannes, 97354 Rémire-Montjoly",
+    lat: 4.856418,
+    lng: -52.274996,
+    price: "12 €, plus l'adhésion",
+    thumb: "",
+    description: "Atelier de La MAAC jusqu'à 12 h, dès 15 ans, 12 places, sur réservation. Attestation d'assurance demandée. Source : Carnaval de Guyane."
+  },
+  {
+    id: "cayenne-macouria-garden-carnival-2027-01-10",
+    scene: "festif",
+    city: "cayenne",
+    category: "Soirée",
+    title: "La Garden Carnival 4, à Macouria",
+    date: "2027-01-10",
+    time: "18:00",
+    place: "La Maison Blanche, 505 rue de l'École de 7ème, 97355 Macouria",
+    lat: 4.944817,
+    lng: -52.417151,
+    price: "20 € en prévente jusqu'au 4 janvier",
+    thumb: "",
+    description: "Soirée non masquée avec Mécènes, Blue Stars, Karnivor et Alyans sur deux scènes. Source : Carnaval de Guyane."
+  },
+  {
+    id: "cayenne-macouria-blue-garden-2027-01-17",
+    scene: "festif",
+    city: "cayenne",
+    category: "Soirée",
+    title: "La Blue Garden, à Macouria",
+    date: "2027-01-17",
+    time: "17:00",
+    place: "La Maison Blanche, 505 rue de l'École de 7ème, 97355 Macouria",
+    lat: 4.944817,
+    lng: -52.417151,
+    price: "25 € en prévente, 30 € sur place",
+    thumb: "",
+    description: "Soirée non masquée, tenue bleue, avec Blue Stars, Mécènes, Alyans et Ti Coco Ké Lè Blada. Source : Carnaval de Guyane."
+  },
+  {
+    id: "cayenne-macouria-royal-garden-2027-01-24",
+    scene: "festif",
+    city: "cayenne",
+    category: "Soirée",
+    title: "La Royal Garden, à Macouria",
+    date: "2027-01-24",
+    time: "17:00",
+    place: "La Maison Blanche, 505 rue de l'École de 7ème, 97355 Macouria",
+    lat: 4.944817,
+    lng: -52.417151,
+    price: "Dès 20,99 €, 30 € sur place",
+    thumb: "",
+    description: "Soirée non masquée avec Blue Stars, Chwitteurs, Renato Decater, Lexios et DJ Seven. Source : Carnaval de Guyane, et agendaculturel.fr pour le prix."
+  },
+  {
+    id: "cayenne-macouria-yanaval-2027-01-31",
+    scene: "festif",
+    city: "cayenne",
+    category: "Soirée",
+    title: "Yanaval, à Macouria",
+    date: "2027-01-31",
+    time: "16:00",
+    place: "Le Grand Blanc, PK22 route nationale 1, 97355 Macouria",
+    lat: 4.973375,
+    lng: -52.442635,
+    price: "Dès 20 €",
+    thumb: "",
+    description: "Soirée non masquée avec Blue Stars, Karnivor et Mécènes. Entrée côté lac Maillard. Source : Carnaval de Guyane, et agendaculturel.fr pour le prix."
+  },
+  {
+    id: "stlo-brehal-trail-des-vikings-2027-01-10",
+    scene: "sport",
+    city: "stlo",
+    category: "Sport",
+    title: "Trail des Vikings, à Bréhal",
+    date: "2027-01-10",
+    time: "10:00",
+    place: "Hippodrome, avenue de l'Hippodrome, 50290 Bréhal",
+    lat: 48.899793,
+    lng: -1.561595,
+    price: "Prix à vérifier",
+    thumb: "",
+    description: "5,1 km à 10 h, 9,2 km à 11 h, 13,7 km à 11 h 15, randonnée à 10 h 10, courses enfants à 14 h et 14 h 30. Source : commune de Bréhal."
+  },
+  {
+    id: "stlo-granville-petites-cailles-du-president-2027-01-23",
+    scene: "spectacle",
+    city: "stlo",
+    category: "Théâtre",
+    title: "Les petites cailles du Président, à Granville",
+    date: "2027-01-23",
+    time: "20:30",
+    place: "Théâtre de l'Archipel, place Maréchal Foch, 50400 Granville",
+    lat: 48.83901,
+    lng: -1.598452,
+    price: "10 €, gratuit avant 12 ans",
+    thumb: "",
+    description: "Comédie jouée par la troupe amateur Entre Scène et Mer, au profit d'une bonne cause. Source : L'Archipel."
+  },
+  {
+    id: "bastia-pioggiola-dimanches-cirque-2027-01-17",
+    scene: "spectacle",
+    city: "bastia",
+    category: "Famille",
+    title: "Les Dimanches cirque, à Pioggiola",
+    date: "2027-01-17",
+    time: "10:00",
+    place: "A Stazzona, 20259 Pioggiola",
+    lat: 42.536361,
+    lng: 8.996023,
+    price: "25 € la séance, 8 € de 2 à 5 ans",
+    thumb: "",
+    description: "Atelier de cirque de L'Aria jusqu'à 16 h (12 h pour les 2 à 5 ans), débutants compris. Prévoir un pique-nique. Inscription au 04 95 61 93 99. Source : Agenda de Balagne."
+  },
+  {
+    id: "bastia-algajola-l-eau-en-corse-2027-01-24",
+    scene: "spectacle",
+    city: "bastia",
+    category: "Divers",
+    title: "L'eau et l'agriculture en Corse, à Algajola",
+    date: "2027-01-24",
+    time: "10:30",
+    place: "Salle de l'AFCA, place de la gare, 20220 Algajola",
+    lat: 42.607779,
+    lng: 8.859837,
+    price: "Gratuit",
+    thumb: "",
+    description: "Conférence de Pierre-André Cancel, suivie d'une discussion et d'un casse-croûte. Source : Agenda de Balagne."
   },
   {
     id: "amiens-candlelight-noel-2026-12",
@@ -5777,21 +7625,6 @@ const SEED_EVENTS = [
     price: "Payant",
     thumb: "",
     description: "Concert au musée Ingres Bourdelle (MIB) de Montauban."
-  },
-  {
-    id: "nanterre-rush-2027-02",
-    scene: "musique",
-    city: "nanterre",
-    category: "Musique",
-    title: "Rush",
-    date: "2027-02-19",
-    time: "20:00",
-    place: "Plenitude Arena, Nanterre",
-    lat: 48.895226,
-    lng: 2.229182,
-    price: "Payant",
-    thumb: "",
-    description: "Concert « Rush », à la Plenitude Arena de Nanterre."
   },
   {
     id: "lyon-disney-en-concert-2026-12",
@@ -7069,21 +8902,6 @@ const SEED_EVENTS = [
     description: "Concert du Dal Sasso Big Band, Africa Brass Revisited, au Théâtre Denis de Hyères.",
   },
   {
-    id: "laroche-fauxfaire-fauxvoir",
-    scene: "spectacle",
-    city: "laroche",
-    category: "Magie",
-    title: "FauxFaire FauxVoir",
-    date: "2027-01-07",
-    time: "20:30",
-    place: "Le Grand R, Place Jeannie-Mazurelle, La Roche-sur-Yon",
-    lat: 46.6705,
-    lng: -1.4266,
-    price: "Payant",
-    thumb: "",
-    description: "Spectacle de magie et mentalisme FauxFaire FauxVoir, au Grand R, Scène nationale de La Roche-sur-Yon.",
-  },
-  {
     id: "dieppe-phedre",
     scene: "spectacle",
     city: "dieppe",
@@ -7105,7 +8923,7 @@ const SEED_EVENTS = [
     category: "Humour",
     title: "Régis Mailhot — Nouveaux Ridicules",
     date: "2027-01-31",
-    time: "20:30",
+    time: "16:00",
     place: "Théâtre de la Ville d'Auch, Place de la Libération, Auch",
     lat: 43.6459,
     lng: 0.5860,
@@ -9309,14 +11127,14 @@ const SEED_EVENTS = [
     scene: "musique",
     city: "paris",
     category: "Musique",
-    title: "SCH",
+    title: "SCH - Complet",
     date: "2027-04-24",
     time: "20:00",
     place: "Stade de France, Saint-Denis",
     lat: 48.9244, lng: 2.3601,
-    price: "Payant",
+    price: "65 à 165 €",
     thumb: "",
-    description: "Concert du rappeur marseillais SCH au Stade de France.",
+    description: "Concert du rappeur marseillais SCH au Stade de France. La date du 24 avril est complète, une autre a été ajoutée le 23 avril. Source : Stade de France.",
   },
   {
     id: "paris-stadedefrance-oasis",
@@ -9325,13 +11143,13 @@ const SEED_EVENTS = [
     category: "Musique",
     title: "Oasis",
     date: "2027-07-20",
-    time: "20:00",
+    time: "",
     place: "Stade de France, Saint-Denis",
     lat: 48.9244, lng: 2.3601,
     price: "Payant",
     featured: true,
     thumb: "",
-    description: "Concert du groupe britannique Oasis au Stade de France, dans le cadre de leur tournée de retrouvailles.",
+    description: "Concert du groupe britannique Oasis au Stade de France, dans le cadre de leur tournée de retrouvailles. Heure à vérifier. Le 31 décembre, Live Nation n'avait plus de billets en vente. Source : Live Nation.",
   },
   {
     id: "lille-zenitharena-florent-pagny",
@@ -9555,8 +11373,8 @@ const SEED_EVENTS = [
     date: "2027-02-06",
     time: "20:00",
     place: "Zénith de Dijon",
-    lat: 47.3012, lng: 5.0109,
-    price: "Payant",
+    lat: 47.356341, lng: 5.058915,
+    price: "39 à 69 €",
     thumb: "",
     description: "Concert de Claudio Capeo au Zénith de Dijon.",
   },
@@ -9737,8 +11555,8 @@ const SEED_EVENTS = [
     date: "2027-01-09",
     time: "20:30",
     place: "Grand Auditorium, Palais des Festivals, Cannes",
-    lat: 43.5488, lng: 7.0174,
-    price: "Payant",
+    lat: 43.550654, lng: 7.018167,
+    price: "27 à 55 €",
     thumb: "",
     description: "Concert de Luz Casal au Grand Auditorium du Palais des Festivals de Cannes.",
   },
@@ -9807,8 +11625,8 @@ const SEED_EVENTS = [
     date: "2027-03-27",
     time: "20:30",
     place: "Paloma, Grande Salle, Nîmes",
-    lat: 43.8508, lng: 4.4002,
-    price: "Payant",
+    lat: 43.855801, lng: 4.405894,
+    price: "Dès 27 €",
     thumb: "",
     description: "Concert d'Adèle Castillon à la Grande Salle de Paloma, Nîmes.",
   },
@@ -9820,9 +11638,9 @@ const SEED_EVENTS = [
     title: "Hommage à France Gall",
     date: "2027-04-24",
     time: "20:00",
-    place: "Le Kursaal, Salle Europe, Dunkerque",
-    lat: 51.0505, lng: 2.3745,
-    price: "Payant",
+    place: "Le Kursaal, Salle Jean Bart, Dunkerque",
+    lat: 51.0491, lng: 2.388555,
+    price: "39 €",
     thumb: "",
     description: "Concert hommage à France Gall, au Kursaal de Dunkerque.",
   },
@@ -11499,6 +13317,7 @@ async function fetchOpenAgendaCityEvents(source){
           lat: ev.location.latitude,
           lng: ev.location.longitude,
                    price: "Voir sur place",
+          source: "openagenda-direct",   // comparée aux autres robots par dedupe.js
           thumb: "",
           photo: photo,
           createdAt: ev.updatedAt ? Date.parse(ev.updatedAt) : (ev.createdAt ? Date.parse(ev.createdAt) : Date.now()),
@@ -11721,9 +13540,9 @@ mode: "liste",
 }; 
  
 // ---- lieux emblématiques transformés en "événements toujours ouverts" ----
-function buildPlaceEvents(){
+function buildPlaceEvents(villes){   // sans liste : toutes ; min/app-villes.js ajoute les autres villes après l'accueil (alleger.js)
   const results = [];
-  Object.keys(CITY_INFO).forEach(cityKey => {
+  (villes || Object.keys(CITY_INFO)).forEach(cityKey => {
     const info = CITY_INFO[cityKey];
     const cityCoords = CITIES[cityKey];
     if (!info.tags || !cityCoords) return;
@@ -12272,9 +14091,9 @@ const CITY_MARKETS = {
     { title: "Marché des Halles", place: "Place du Marché, La Roche-sur-Yon", recurring: "Tous les jours sauf lundi et mercredi, 8h-13h (7h le samedi)", description: "Le plus grand marché de produits frais de Vendée, certifié Qualité Marché." },
   ],
 };
-function buildMarketEvents(){
+function buildMarketEvents(villes){
   const results = [];
-  Object.keys(CITY_MARKETS).forEach(cityKey => {
+  (villes || Object.keys(CITY_MARKETS)).forEach(cityKey => {
     const cityCoords = CITIES[cityKey];
     if (!cityCoords) return;
     CITY_MARKETS[cityKey].forEach((m, i) => {
@@ -12316,8 +14135,22 @@ function sansSerie(list){
 // Gardée pour son lien partagé et les favoris (sa fiche : findEventById). nouveau/vitesse.js refait la liste quand cette réponse change.
 const LIEN_EV = new URLSearchParams(location.search).get("ev");
 function communeVisible(e){ return !e.loin || !!state.userPos || e.id === LIEN_EV || state.favorites.has(e.id); }
+// Agendas OpenAgenda lus en direct (« oa-123 ») : la même sortie est souvent déjà dans nos fichiers (« oa-123-2027-01-05 »), avec son prix, ses vraies dates
+// et nos corrections. On garde alors seulement celle de nos fichiers ; une sortie donnée par deux agendas n'est montrée qu'une fois (2 janv. 2027).
+// Un ancien favori ou un lien partagé « oa-123 » ouvre la fiche gardée (findEventById). Pour annuler : remettre sansSerie(state.openAgendaEvents) ci-dessous.
+const OA_NOS_FICHES = /^(oa-\d+)-\d{4}-\d{2}-\d{2}/, OA_DIRECT = /^oa-\d+$/;
+let __directs = { a: null, b: null, n: -1, l: [] };
+function directsNouveaux(){
+  const a = state.openAgendaEvents, b = state.dataTourismeEvents;
+  if (__directs.a === a && __directs.b === b && __directs.n === b.length) return __directs.l;
+  const vus = new Set();
+  if (a.length) for (const e of b) for (const i of eventIdsOf(e)) { const m = OA_NOS_FICHES.exec(i); if (m) vus.add(m[1]); }
+  const l = sansSerie(a).filter(e => { if (!OA_DIRECT.test(e.id)) return true; if (vus.has(e.id)) return false; vus.add(e.id); return true; });
+  __directs = { a, b, n: b.length, l };
+  return l;
+}
 function allEvents(){
-  return [...SEED_EVENTS, ...state.localEvents, ...sansSerie(state.openAgendaEvents), ...state.communityEvents.filter(communeVisible), ...state.brocanteEvents, ...sansSerie(state.dataTourismeEvents), ...state.dataTourismePlaces, ...state.osmBars, ...PLACE_EVENTS, ...MARKET_EVENTS];
+  return [...SEED_EVENTS, ...state.localEvents, ...directsNouveaux(), ...state.communityEvents.filter(communeVisible), ...state.brocanteEvents, ...sansSerie(state.dataTourismeEvents), ...state.dataTourismePlaces, ...state.osmBars, ...PLACE_EVENTS, ...MARKET_EVENTS];
 }
  
 // ---- geo helpers ----
@@ -12482,6 +14315,7 @@ function findEventById(id){
   const all = allEvents();
   const hit = all.find(e => e.id === id) || eventAliasMap().get(String(id)) || state.dataTourismeEvents.find(e => e.id === id) || state.communityEvents.find(e => e.loin && e.id === id);
   if (hit) return hit;
+  if (OA_DIRECT.test(id)) return all.filter(e => eventIdsOf(e).some(i => String(i).startsWith(id + "-"))).sort((a, b) => String(a.date).localeCompare(String(b.date)))[0] || null;
   const m = PQ_DATED.exec(String(id));
   return m ? (all.find(e => e.id === m[1]) || null) : null;
 }
@@ -12490,7 +14324,7 @@ function eventIdsOf(ev){ return ev ? [ev.id].concat(Array.isArray(ev.anciensIds)
 // la liste (favoris, « j'y suis allé »…) contient-elle cette fiche, sous son identifiant ou un ancien ?
 function setHasEvent(set, ev){
   if (!ev) return false;
-  if (eventIdsOf(ev).some(i => set.has(i))) return true;
+  if (eventIdsOf(ev).some(i => { if (set.has(i)) return true; const m = OA_NOS_FICHES.exec(i); return !!m && set.has(m[1]); })) return true;
   if (!/^pq-/.test(ev.id) || PQ_DATED.test(ev.id) || !set.size) return false;
   const pre = ev.id + "-";
   for (const x of set) if (typeof x === "string" && x.startsWith(pre) && /^\d{4}-\d{2}-\d{2}$/.test(x.slice(pre.length))) return true;
@@ -12524,6 +14358,10 @@ function saveLocalEvents(){
 // au format AAAA-MM-JJ. Résultat gardé une minute (la fonction est appelée pour chaque événement).
 // (var : utilisable même si une fonction plus haut dans le fichier l'appelle pendant le chargement)
 var __parisFmt = null, __parisCache = null, __parisCacheMin = -1;
+// Outre-mer : un téléphone réglé à l'heure du territoire garde SA date. Avec celle de Paris, le site passait à « demain » dès 19 h aux Antilles et 20 h en Guyane (2 janvier 2027).
+// Ailleurs, rien ne change. Les noms en double sont ceux que certains téléphones donnent au même fuseau.
+var __OUTRE_MER = /^(America\/(Martinique|Guadeloupe|Port_of_Spain|Puerto_Rico|Marigot|St_Barthelemy|Cayenne|Miquelon)|Indian\/(Reunion|Mayotte)|Pacific\/(Noumea|Tahiti|Marquesas|Gambier|Wallis))$/;
+window.__wzFuseau = (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; return __OUTRE_MER.test(z) ? z : "Europe/Paris"; } catch (e) { return "Europe/Paris"; } })();
 function parisIsoDate(days){
   days = days || 0;
   const now = Date.now(), min = Math.floor(now / 60000);
@@ -12531,7 +14369,7 @@ function parisIsoDate(days){
   if (__parisCache[days]) return __parisCache[days];
   let y, m, d;
   try {
-    if (!__parisFmt) __parisFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
+    if (!__parisFmt) __parisFmt = new Intl.DateTimeFormat("en-CA", { timeZone: window.__wzFuseau || "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
     const parts = {};
     __parisFmt.formatToParts(new Date(now)).forEach(p => { parts[p.type] = p.value; });
     y = +parts.year; m = +parts.month; d = +parts.day;
@@ -13194,7 +15032,7 @@ function __nearMeShow(){
 function curatedCityKeys(){
   const keys = new Set();
   SEED_EVENTS.forEach(ev => keys.add(ev.city));
-  (window.__wzVillesPasse || []).forEach(k => keys.add(k));   // villes des sorties déjà passées, chargées plus tard (alleger.js)
+  (window.__wzVillesPasse || []).forEach(k => keys.add(k));   // villes dont les sorties et les lieux arrivent plus tard (alleger.js)
   if (typeof OPENAGENDA_SOURCES !== "undefined") OPENAGENDA_SOURCES.forEach(s => keys.add(s.cityKey));
   if (typeof PLACE_EVENTS !== "undefined") PLACE_EVENTS.forEach(ev => keys.add(ev.city));
   return keys;
@@ -13598,8 +15436,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
  
   let invite = false, connecte = false, deja = null;   // invite : session sans compte en cours ; deja : favoris du compte quitté pendant cette visite
-  auth.onAuthStateChanged(user => {
+  // Créer un compte garde la même session : Firebase ne prévient pas, il faut mettre l'écran à jour soi-même (compteCree).
+  // compte ouvert : le formulaire de connexion est remis à zéro
+  const oublierMotDePasse = () => {
+    const mdp = document.getElementById("account-password"); if (!mdp) return;
+    mdp.value = "";
+    if (mdp.type !== "password"){ const b = mdp.parentNode.querySelector(".wz-pw-btn"); if (b) b.click(); mdp.type = "password"; }   // « Afficher » avait été touché : son bouton suit (show-password.js)
+  };
+  const surEtat = user => {
   renderAccountState(user);
+  if (user && !user.isAnonymous) oublierMotDePasse();
   if (user) {
     loadFromCloud(user, invite && !user.isAnonymous, deja);
     invite = user.isAnonymous; connecte = !user.isAnonymous;
@@ -13612,7 +15458,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.__wzSoireeAuthFailed) window.__wzSoireeAuthFailed(e); // invité d'une soirée : écran de secours
     });
   }
-});
+};
+  try { if (localStorage.getItem("wz_compte")) compteCherche(true); } catch (e) {}
+  auth.onAuthStateChanged(surEtat);
+  const compteCree = () => { if (!connecte){ surEtat(auth.currentUser); document.dispatchEvent(new Event("wz-compte-cree")); } closeAccountModalAndResume(); if (typeof showShareToast === "function") showShareToast("✓ Tu es connecté"); };
  
   const accountModal = document.getElementById("account-modal");
   document.getElementById("btn-account").onclick = () => accountModal.classList.remove("hidden");
@@ -13635,10 +15484,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hideAccountError();
     const email = document.getElementById("account-email").value.trim();
     const password = document.getElementById("account-password").value;
-    if (!email || !password) {
-      showAccountError("Remplis ton email et ton mot de passe avant de valider.");
-      return;
-    }
+    if (champManquant(email, password)) return;
       auth.signInWithEmailAndPassword(email, password)
       .then(() => closeAccountModalAndResume())
       .catch(err => showAccountError(translateAuthError(err)));
@@ -13648,23 +15494,20 @@ document.addEventListener("DOMContentLoaded", () => {
     hideAccountError();
     const email = document.getElementById("account-email").value.trim();
     const password = document.getElementById("account-password").value;
-    if (!email || !password) {
-      showAccountError("Remplis ton email et ton mot de passe avant de valider.");
-      return;
-    }
+    if (champManquant(email, password, true)) return;
     const credential = firebase.auth.EmailAuthProvider.credential(email, password); 
     const current = auth.currentUser;
     const doSignup = (current && current.isAnonymous)
       ? current.linkWithCredential(credential)
       : auth.createUserWithEmailAndPassword(email, password);
        doSignup
-      .then(() => closeAccountModalAndResume())
+      .then(compteCree)
       .catch(err => {
         if (err.code === "auth/email-already-in-use" || err.code === "auth/credential-already-in-use") {
           auth.signInWithEmailAndPassword(email, password)
-            .then(() => closeAccountModalAndResume())
+            .then(compteCree)
             .catch(function(){
-              showAccountError("Un compte existe déjà avec cet email, mais ce mot de passe ne correspond pas. Utilise \"Mot de passe oublié ?\" juste au-dessus pour le réinitialiser.");
+              showAccountError("Un compte existe déjà avec cet email, mais ce mot de passe ne correspond pas. Compte créé avec Google ? Touche « Continuer avec Google ». Sinon, touche « Mot de passe oublié ? » juste au-dessus.");
             });
         } else {
           showAccountError(translateAuthError(err));
@@ -13676,20 +15519,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (forgotPasswordLink) {
     forgotPasswordLink.addEventListener("click", (e) => {
       e.preventDefault();
-      const errEl = document.getElementById("account-error");
       const email = document.getElementById("account-email").value.trim();
       if (!email) {
-        errEl.style.color = "#c0392b";
         showAccountError("Tape d'abord ton email ci-dessus, puis clique à nouveau sur \"Mot de passe oublié ?\".");
         return;
       }
       auth.sendPasswordResetEmail(email)
         .then(() => {
-          errEl.style.color = "#2e7d32";
-                 showAccountError("✓ Email envoyé ! S'il n'arrive pas sous 5 min, regarde dans tes spams : il vient de \"noreply@whazup-46bb4.firebaseapp.com\" avec pour objet \"Reset your password\" (en anglais, c'est normal).");  
+                 showAccountError("✓ Email envoyé ! S'il n'arrive pas sous 5 min, regarde dans tes spams : il vient de \"noreply@whazup-46bb4.firebaseapp.com\" avec pour objet \"Reset your password\" (en anglais, c'est normal).", true);  
         })
         .catch(err => {
-          errEl.style.color = "#c0392b";
           showAccountError(translateAuthError(err));
         });
     });
@@ -13703,11 +15542,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ? current.linkWithPopup(provider)
       : auth.signInWithPopup(provider);
        doGoogle
-      .then(() => closeAccountModalAndResume())
+      .then(compteCree)
       .catch(err => {
         if (err.code === "auth/credential-already-in-use") {
           auth.signInWithCredential(err.credential)
-            .then(() => closeAccountModalAndResume())
+            .then(compteCree)
             .catch(err2 => showAccountError(translateAuthError(err2)));
         } else if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
           showAccountError(translateAuthError(err));
@@ -13728,14 +15567,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Mettre une fiche en ligne : l'email et le contact de la personne partent dans « communityContacts » (administrateur seulement),
   // la fiche publique n'en garde rien. Les deux écritures passent ensemble, ou aucune.
+  // une photo jamais publiée ne reste pas dans une fiche refusée
+  function refus(s){ return { status: s, photoAttente: firebase.firestore.FieldValue.delete() }; }
   function validerFiche(id){
     const ref = db.collection("communityEvents").doc(id);
     return ref.get().then(d => {
-      const ev = d.data() || {}, prive = {}, maj = { status: "approved" }, lot = db.batch();
+      const ev = d.data() || {}, P = window.__wzPhotoFiche, t = P && P.sure(ev.photoAttente);
+      if (ev.photoAttente && !P) throw new Error("page pas encore prête");   // jamais de photo effacée sans avoir été rangée
+      return (t ? P.ranger(id, t) : Promise.resolve("")).then(url => [ev, url]);   // photo non rangée : la fiche n'est pas validée, on peut recommencer
+    }).then(([ev, url]) => {
+      const prive = {}, maj = { status: "approved" }, lot = db.batch();
+      if (url) maj.photo = url;
+      if ("photoAttente" in ev) maj.photoAttente = firebase.firestore.FieldValue.delete();
       ["authorEmail", "contact"].forEach(c => { if (c in ev){ if (ev[c]) prive[c] = ev[c]; maj[c] = firebase.firestore.FieldValue.delete(); } });
       if (Object.keys(prive).length) lot.set(db.collection("communityContacts").doc(id), prive, { merge: true });
       lot.update(ref, maj);
-      return lot.commit();
+      return lot.commit().catch(err => {
+        if (!url) throw err;
+        return window.__wzPhotoFiche.effacer(id).catch(e => console.error("Photo restée dans le stockage :", e)).then(() => { throw err; });
+      });
     });
   }
 
@@ -13753,7 +15603,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const h = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
         const idf = String(ev.id || doc.id), bar = idf.startsWith("community-lieu-"), resto = idf.startsWith("community-lieu-bar-");
         card.innerHTML =
-          (/^https:\/\//.test(ev.photo || "") ? '<img alt="" src="' + h(ev.photo) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
+          (/^https:\/\//.test(ev.photo || "") || (window.__wzPhotoFiche && window.__wzPhotoFiche.sure(ev.photoAttente)) ? '<img alt="" src="' + h(/^https:\/\//.test(ev.photo || "") ? ev.photo : ev.photoAttente) + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">' : "") +
           '<div style="font-weight:700; font-size:14px;">' + (bar ? (resto ? "🍸 " : "🏛️ ") : "") + h(ev.title) + "</div>" +
           '<div style="font-size:12px; color:#666; margin:4px 0;">' + (bar ? (resto ? "Inscription d'un bar · " : "Inscription d'un lieu · ") + h(ev.place) : h(ev.category) + " · " + h(ev.commune || (CITIES[ev.city] ? CITIES[ev.city].name : ev.city)) + " · " + h(ev.date || "sans date") + " " + h(ev.time || "") + "<br>📍 " + h(ev.place) + "<br>💶 " + (/^(Voir sur place|Non précisé)$/.test(ev.price || "") || !ev.price ? "prix non donné" : h(ev.price))) + "</div>" +
           '<div style="font-size:13px; margin-bottom:8px; white-space:pre-line;">' + h(ev.description) + "</div>" +
@@ -13827,7 +15677,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function validatedClick(e){
     const b = e.target.closest("button"); if (!b) return;
-    const statut = (id, s, ok) => { b.disabled = true; (s === "approved" ? validerFiche(id) : db.collection("communityEvents").doc(id).update({ status: s })).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
+    const statut = (id, s, ok) => { b.disabled = true; (s === "approved" ? validerFiche(id) : db.collection("communityEvents").doc(id).update(refus(s))).then(ok).catch(err => { b.disabled = false; b.textContent = "Échec, réessaie"; console.error("Modération :", err); }); };
     if (b.dataset.voir){
       const f = allEvents().find(x => x.id === b.dataset.voir || String(x.id).startsWith(b.dataset.voir + "~")) || findEventById(b.dataset.voir);   // « ~ » : soirée de bar qui revient chaque semaine
       if (!f){ b.textContent = "Fiche introuvable"; return; }
@@ -13897,7 +15747,7 @@ document.addEventListener("DOMContentLoaded", () => {
       validerFiche(approveId).then(() => { renderModerationList(); renderValidated(); })
         .catch(err => { e.target.disabled = false; e.target.textContent = "Échec, réessaie"; console.error("Modération :", err); });
     } else if (rejectId) {
-      db.collection("communityEvents").doc(rejectId).update({ status: "rejected" }).then(renderModerationList);
+      db.collection("communityEvents").doc(rejectId).update(refus("rejected")).then(renderModerationList);
     }
   });
 
@@ -13942,7 +15792,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/datatourisme-events.json")
     .then(res => (res.ok ? res.json() : []))
     .then(events => {
-      state.dataTourismeEvents = Array.isArray(events) ? events : [];
+      if (Array.isArray(events) && events.length) state.dataTourismeEvents = events;   // data-loader.js répond « vide » ici : ne jamais effacer les sorties de la ville déjà arrivées (Gap, 02/01/2027)
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des événements DataTourisme :", err));
@@ -13953,7 +15803,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/datatourisme-places.json")
     .then(res => (res.ok ? res.json() : []))
     .then(places => {
-      state.dataTourismePlaces = Array.isArray(places) ? places : [];
+      if (Array.isArray(places) && places.length) state.dataTourismePlaces = places;
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des lieux DataTourisme :", err));
@@ -13963,7 +15813,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("/osm-bars.json")
     .then(res => (res.ok ? res.json() : []))
     .then(bars => {
-      state.osmBars = Array.isArray(bars) ? bars : [];
+      if (Array.isArray(bars) && bars.length) state.osmBars = bars;
       renderDiscover();
     })
     .catch(err => console.error("Erreur de chargement des bars OpenStreetMap :", err));
@@ -13991,7 +15841,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },   
       err => {
         btn.textContent = "📍 Ma position";
-        alert("Position indisponible (" + err.message + "). Tu peux choisir une ville manuellement.");
+        showShareToast("On n’a pas pu te localiser : choisis ta ville.");   // mêmes mots que geo-fallback.js
       },
       { enableHighAccuracy: true, timeout: 8000 }
     );
@@ -14071,7 +15921,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = state.currentEventId;
     if (needAccountFor("🔒 Crée un compte gratuit pour garder tes favoris ♥ et les retrouver sur tous tes appareils.", id)) return;
     // retirer : on enlève aussi les anciens identifiants de la fiche (sinon le cœur resterait rouge)
-    const favIds = eventIdsOf(findEventById(id));
+    const favIds = eventIdsOf(findEventById(id)).flatMap(i => { const m = OA_NOS_FICHES.exec(i); return m ? [i, m[1]] : [i]; });
     if (favIds.some(i => state.favorites.has(i))) favIds.forEach(i => state.favorites.delete(i));
     else if (state.favorites.has(id)) state.favorites.delete(id);
     else state.favorites.add(id);
@@ -14202,14 +16052,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. on envoie la photo si l'utilisateur en a joint une.
-    let photoUrl = "";
+    // elle reste dans la fiche en attente et n'est rangée avec les photos publiques qu'à la validation (publier-evenement.js)
+    let photoAttente = "";
     if (publishPhotoFile) {
-      try {
-        const ref = firebase.storage().ref().child("communityEvents/" + eventId + ".jpg");
-        await ref.put(publishPhotoFile);
-        photoUrl = await ref.getDownloadURL();
-      } catch (err) {
-        console.error("Envoi de la photo impossible :", err);
+      try { photoAttente = await window.__wzPhotoFiche.reduire(publishPhotoFile); }
+      catch (err) {
+        console.error("Photo illisible :", err);
+        publishPhotoFile = null; if (publishPhotoInput) publishPhotoInput.value = ""; if (publishPhotoPreview) publishPhotoPreview.innerHTML = "";
+        if (submitBtn) submitBtn.disabled = false;
+        return showShareToast("Cette photo ne peut pas être lue. Choisis-en une autre, ou envoie sans photo.");
       }
     }
 
@@ -14228,13 +16079,14 @@ document.addEventListener("DOMContentLoaded", () => {
       lng: coords.lng,
       price: P ? P.prix(fd.get("price")) : fd.get("price") || "Voir sur place",
       thumb: "alt",
-      photo: photoUrl || null,
+      photo: null,
       description: fd.get("description") || "Événement publié par un utilisateur.",
       status: "pending",
       authorId: user.uid,
       authorEmail: user.email || null,
       createdAt: Date.now(),
     };
+    if (photoAttente) newEvent.photoAttente = photoAttente;
     if (commune) { newEvent.commune = commune.nom; if (commune.loin) newEvent.loin = true; }
 
     db.collection("communityEvents").doc(newEvent.id).set(newEvent)

@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"tarbes",s:[],i:{},l:{},m:{tarbes:[{title:"Halle Brauhauban",place:"Halle Brauhauban, Tarbes",recurring:"Tous les jours, 7h-13h30 (commerces jusqu'à 20h en semaine)",description:"Le marché gourmand couvert de Tarbes."}]},d:{}};

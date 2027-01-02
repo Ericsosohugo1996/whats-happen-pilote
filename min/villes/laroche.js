@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"laroche",s:[],i:{},l:{},m:{laroche:[{title:"Marché des Halles",place:"Place du Marché, La Roche-sur-Yon",recurring:"Tous les jours sauf lundi et mercredi, 8h-13h (7h le samedi)",description:"Le plus grand marché de produits frais de Vendée, certifié Qualité Marché."}]},d:{}};

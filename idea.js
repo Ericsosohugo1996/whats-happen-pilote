@@ -131,7 +131,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       var vois = !state.userPos && ev.city !== state.city; if (vois && (!S.large || ev.isPlace || ev.isBar)) return;
       if (vois && (nb = nb || (window.__wzNeighbors ? window.__wzNeighbors(state.city) || [] : [])).indexOf(ev.city) < 0) return;
       var d = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); if (vois && d > 15) return;
-      if (state.userPos && d > Math.max(state.radiusKm || 20, 20)) return;
+      if (state.userPos && d > Math.max(state.radiusKm || 20, S.loin || 20)) return;
       if (S.zone === "near" && d > 2) return;
       var o = {}; for (var k in ev) o[k] = ev[k]; o.distance = d; out.push(o);
     });
@@ -257,6 +257,10 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       if (m < 9 * 60) return null;
       return { label: "Demain · " + hh(ev.time), score: 300 + m / 10 };
     }
+    if (S.when === "entre") {   // « Plus tard », du lundi au mercredi : les jours entre demain et le week-end, sautés jusqu'au 2 janvier 2027
+      if (m == null || m < 9 * 60 || ev.date <= plus(1) || ev.date >= weekendDates()[0]) return null;
+      return { label: "", score: 300 + (new Date(ev.date) - new Date(plus(2))) / 864e5 * 100 + m / 10 };
+    }
     if (S.when === "weekend") {
       var wk = weekendDates(); if (wk.indexOf(ev.date) === -1 || m == null || m < 9 * 60) return null;
       var day = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long" });
@@ -275,7 +279,8 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   // complet / annulé / reporté : on ne propose pas une sortie qu'on ne peut pas faire
   var CLOSED_START_RE = /^\s*\W*(complet|annul[ée]e?|report[ée]e?|sold.?out)(?![a-zà-ÿ])/i, CLOSED_CAPS_RE = /\b(COMPLET|ANNUL[ÉE]E?|REPORT[ÉE]E?)(?![A-Za-zÀ-ÿ])/;   // \b ne marche pas après « É » : « Concert ANNULÉ » passait
   var CLOSED_DESC_RE = /^\W*(COMPLET|ANNUL[ÉE]E?|REPORT[ÉE]E?)(?![A-Za-zÀ-ÿ])/;   // l'organisateur l'écrit en tête de son texte
-  function isClosed(t) { t = String(t || ""); return CLOSED_START_RE.test(t) || CLOSED_CAPS_RE.test(t); }
+  var CLOSED_END_RE = /[:|(\[\-–—]\s*(complet|sold.?out|annul[ée]e?|report[ée]e?)\W*$/i;   // « Bal du Nouvel An : Complet »
+  function isClosed(t) { t = String(t || ""); return CLOSED_START_RE.test(t) || CLOSED_CAPS_RE.test(t) || CLOSED_END_RE.test(t); }
   var BENEV_RE = /(b[ée]n[ée]vol|cherche (son|ses) |recherche de volontaires|\bstaff\b)/i;
   // liste à compléter : mots du titre qu'on ne veut jamais voir dans « Surprends-moi » (ils restent visibles dans la liste complète)
   var SKIP_RE = /(\bagenda\s+20\d\d\b|visite\s+coquine|maisons?\s+closes)/i;
@@ -284,6 +289,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     if (ev.isPlace) return !JUNK_PLACE_RE.test(String(ev.title || ""));
     if (ev.category === "Divers" && JOB_RE.test(String(ev.title || "") + " " + String(ev.place || ""))) return false;
     if (BENEV_RE.test(String(ev.title || "")) || isClosed(ev.title) || CLOSED_DESC_RE.test(String(ev.description || "")) || /^(Date à vérifier : |Jours d'ouverture à vérifier)/.test(String(ev.description || ""))) return false;   // en doute : voir fiabilite.js et jours-ouverture.js
+    if (/^\W*fermeture\b/i.test(String(ev.title || "")) || window.WzMarches && WzMarches.pasSure && WzMarches.pasSure(ev, today())) return false;   // réservation close, vente terminée, lieu fermé ce jour-là (jours-marche.js)
     if (STAGE_RE.test(String(ev.title || ""))) return false;
     if (DATING_RE.test(String(ev.title || ""))) return false;
     var m = mins(ev.time);
@@ -1292,7 +1298,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     var d = (w === "tomorrow" ? [plus(1)] : weekendDates()).filter(function (j) { return j > ev.date && j <= fin && ev.jours.indexOf(new Date(j + "T12:00:00").getDay()) !== -1 && (!ev.periodes || ev.periodes.some(function (p) { return j >= p[0] && j <= p[1]; })) && !horsHabitude(Object.assign({}, ev, { date: j }), 0); })[0];
     return d ? Object.assign({}, ev, { date: d }) : ev;
   }
-  var A_VERIFIER_RE = /jour (exact |férié : )?à (vérifier|confirmer)/i;   // jour pas sûr, ou jour férié (jours-marche.js) : jamais une surprise. Dans la liste « Horaires à vérifier », un jour férié reste montré.
+  var A_VERIFIER_RE = /(jour (exact |férié : )?|dates 2027 )à (vérifier|confirmer)/i;   // jour pas sûr, ou jour férié (jours-marche.js) : jamais une surprise. Dans la liste « Horaires à vérifier », un jour férié reste montré.
   // Le soir, quand il y a moins de trois sorties faisables tout de suite : un bar de caractère à moins de 2 km, dont les heures sont écrites dans OpenStreetMap
   // (data/bars-plus/<ville>.json, déjà utilisé par surprise-me.js). Un seul par jour, toujours après les vraies sorties.
   var barsVille = {}, barsSoir = {}, JOUR_OSM = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -1416,9 +1422,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function goutBonus(n) { return n ? Math.min(60 * n, 180) : 0; }
   function envList(skip, mode) {
     restosLoad(); wxPrefetch();
-    var h = new Date().getHours(), now = mode === "now", order = now ? ["env"] : mode && mode !== "later" ? [mode] : (h >= 22 || h < 5) ? ["tomorrow", "weekend"] : h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["today", "tomorrow", "weekend"];
+    var h = new Date().getHours(), now = mode === "now", order = now ? ["env"] : mode && mode !== "later" ? [mode] : (h >= 22 || h < 5) ? ["tomorrow", "entre", "weekend"] : h >= 17 ? ["tonight", "tomorrow", "entre", "weekend"] : ["today", "tomorrow", "entre", "weekend"];
     var out = [], got = {}, n = nowMin(), aime = gouts();
-    S = { when: order[0], want: [], sw: loadWant(), zone: "city", offset: 0, ranked: [], refine: false };
+    S = { when: order[0], want: [], sw: loadWant(), zone: "city", offset: 0, ranked: [], refine: false, loin: 25 };   // « Plus tard » va jusqu'à 25 km, comme l'écran le dit : avec une position, on s'arrêtait à 20. Au-delà de 20, seulement après tout le reste (score)
     if (["resto", "bar", "musee"].indexOf(S.sw) !== -1) S.sw = "any";   // des lieux, pas des sorties datées
     order.forEach(function (w, wi) {
       if (wi && out.length >= 40) return;
@@ -1433,7 +1439,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         // ce qui dure des semaines (expo, marché…) passe après ce qui n'a lieu que maintenant
         var end = ev.dateFin || ev.dateEnd, long = !end || end <= ev.date ? 0 : (new Date(end) - new Date(ev.date)) / 864e5;
         got[k] = 1; out.push({ ev: ev, label: x.label, gout: !!aime[ev.category], when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie && !endroit,
-          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : (now ? 60 : 200) / (endroit ? 2 : 1)) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) - goutBonus(aime[ev.category]) });
+          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : (now ? 60 : 200) / (endroit ? 2 : 1)) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 20 ? 600 : ev.distance > 10 ? 150 : 0) - goutBonus(aime[ev.category]) });
       });
     });
     out.sort(function (a, b) { return a.score - b.score; });
@@ -1519,7 +1525,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   function heureAVerifier() {
     var s0 = S, vus = {}, t = today(), we = weekendDates(), fin = we[we.length - 1];
-    S = { when: "env", want: ["any"], sw: "any", zone: "city", offset: 0, ranked: [], refine: false };
+    S = { when: "env", want: ["any"], sw: "any", zone: "city", offset: 0, ranked: [], refine: false, loin: 25 };
     try {
       return pool().filter(function (ev) { return sansHeureOk(ev, t, fin) && wantOk(ev); })
         .map(function (ev) { var f = ev.dateFin || ev.dateEnd; return { ev: ev, km: ev.distance, fin: f > ev.date ? f : "", photo: vraiePhoto(ev) ? ev.photo : "" }; })

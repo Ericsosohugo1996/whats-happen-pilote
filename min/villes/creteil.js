@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"creteil",s:[],i:{},l:{},m:{creteil:[{title:"Marché du Village",place:"Place de l'Abbaye, Créteil",recurring:"Mercredi et samedi, 7h-13h30",description:"Le marché du quartier de l'Abbaye à Créteil."}]},d:{}};

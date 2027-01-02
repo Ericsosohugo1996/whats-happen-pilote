@@ -112,10 +112,11 @@
     return new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
   }
   // les dates qui restent, quand la fiche donne ses périodes ou ses jours d'ouverture ET une date de fin
+  // on cherche jusqu'à la date de fin : en s'arrêtant à 40 jours, une sortie mensuelle annonçait « dernière date » à tort
   function left(ev) {
     var end = ev.dateFin || ev.dateEnd; if (!end || !(ev.periodes || (ev.jours && ev.jours.length))) return null;
     var out = [], d = new Date(ev.date + "T12:00:00Z");
-    for (var i = 0; i < 40 && out.length < 5; i++, d.setUTCDate(d.getUTCDate() + 1)) {
+    for (var i = 0; i < 800 && out.length < 5; i++, d.setUTCDate(d.getUTCDate() + 1)) {
       var iso = d.toISOString().slice(0, 10); if (iso > end) break;
       if (ev.jours && ev.jours.length && ev.jours.indexOf(d.getUTCDay()) === -1) continue;
       if (ev.periodes && !ev.periodes.some(function (p) { return iso >= p[0] && iso <= p[1]; })) continue;
@@ -123,9 +124,16 @@
     }
     return out;
   }
+  // une fiche par heure de début (« tms-spectacle-2000 », « oa-123-2026-12-10 » et « oa-123-2026-12-10-h2000 ») : d'autres dates peuvent être sur l'autre fiche, on n'annonce alors aucune fin
+  function autreHeure(ev) {
+    function base(id) { return String(id).replace(/^(tms-.+)-\d+$/, "$1").replace(/-h\d{4}$/, ""); }
+    var moi = base(ev.id);
+    try { return allEvents().some(function (e) { return e.id !== ev.id && base(e.id) === moi && (e.dateFin || e.dateEnd || e.date) >= D(0); }); } catch (e) { return false; }
+  }
   function why(x) {
     var ev = x.ev, marche = ev.category === "Marché", l = marche ? null : left(ev), end = marche ? "" : ev.dateFin || ev.dateEnd;   // un marché revient : jamais « dernière date »
     if (G && G.mode === "now" && ouvert(ev)) return "Ouvert jusqu’à " + ouvert(ev);
+    if ((l || end) && autreHeure(ev)) l = end = null;
     if (l && l[0] === ev.date) {
       if (l.length === 1) return "Dernière date annoncée : " + dateWord(l[0]);
       if (l.length <= 3) return "Plus que " + l.length + " dates : " + l.slice(0, -1).map(dateWord).join(", ") + " et " + dateWord(l[l.length - 1]);
@@ -166,13 +174,43 @@
 
   // ---------- la suite : une surprise choisie, puis passée, peut rejoindre le carnet ----------
   var SUIVI = "wz-surprise-suivi";
+  // « wz-surprise-deja » : ce que la personne a déjà choisi (numéro, titre, jour) n'est plus proposé comme une surprise pendant 14 jours, même après sa réponse. Rien n'est envoyé.
+  var DEJA = "wz-surprise-deja";
+  function mots(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(function (m) { return m.length > 2; }); }
+  // le même titre, ou un titre contenu dans l'autre, salle comprise (« Noël au Cirque Imagine » et « Noël au Cirque - Edition 2026 » au Cirque Imagine) ; un seul mot doit être identique
+  function memeNom(a, b) {
+    var x = mots(a.t), y = mots(b.t);
+    function dans(u, v, salle) { var l = v.concat(mots(String(salle || "").split(",")[0])); return u.length > 1 && v.some(function (m) { return u.indexOf(m) !== -1; }) && u.every(function (m) { return l.indexOf(m) !== -1; }); }
+    return x.length > 0 && x.join() === y.join() || dans(x, y, b.l) || dans(y, x, a.l);
+  }
+  function dejaLus() { try { var l = JSON.parse(localStorage.getItem(DEJA) || "[]"), min = D(-14); return Array.isArray(l) ? l.filter(function (x) { return x && x.i && x.j >= min; }) : []; } catch (e) { return []; } }
+  function dejaNoter(s) { try { localStorage.setItem(DEJA, JSON.stringify(dejaLus().filter(function (x) { return x.i !== s.id; }).concat([{ i: s.id, t: s.titre, l: s.lieu, j: D(0) }]).slice(-20))); } catch (e) {} }
+  // les sorties à proposer. Un bar du soir reste possible un autre jour : on y retourne.
+  function liste(skip, mode) {
+    var ids = {}, noms = []; dejaLus().forEach(function (x) { ids[x.i] = 1; noms.push(x); }); suivi().forEach(function (s) { ids[s.id] = 1; noms.push({ t: s.titre, l: lieu(s.lieu) }); });
+    return api().list(skip, mode).filter(function (x) { var ev = x.ev; if (ev.duSoir) return true; if (ids[ev.id]) return false; var t = { t: titre(ev), l: lieu(ev.place) }; return !noms.some(function (n) { return memeNom(t, n); }); });
+  }
   function suivi() { try { var l = JSON.parse(localStorage.getItem(SUIVI) || "[]"), min = D(-14); return Array.isArray(l) ? l.filter(function (s) { return s && s.id && s.titre && s.date >= min; }).map(nomme) : []; } catch (e) { return []; } }
   // le même titre que sur la fiche (sans la date répétée), aussi pour les choix déjà gardés : la question, le carnet et le souvenir prérempli
   function nomme(s) { s.titre = titre({ title: s.titre, place: s.lieu, date: s.date, category: s.genre }) || s.titre; return s; }
   function ecrire(l) { try { if (l.length) localStorage.setItem(SUIVI, JSON.stringify(l.slice(-5))); else localStorage.removeItem(SUIVI); } catch (e) {} }
   function choisie(x) {
     var ev = x.ev; if (!ev.date) return;
-    ecrire(suivi().filter(function (s) { return s.id !== ev.id; }).concat([{ id: ev.id, titre: String(ev.title || ""), date: ev.date, heure: ev.time || "", lieu: ev.place || "", lat: ev.lat || null, lng: ev.lng || null, genre: ev.category || "", photo: /^https?:/.test(x.src || "") ? x.src : "" }]));
+    dejaNoter({ id: ev.id, titre: titre(ev), lieu: lieu(ev.place).split(",")[0] });
+    ecrire(suivi().filter(function (s) { return s.id !== ev.id; }).concat([{ id: ev.id, titre: String(ev.title || ""), date: ev.date, heure: ev.time || "", lieu: ev.place || "", lat: ev.lat || null, lng: ev.lng || null, genre: ev.category || "", photo: /^https?:/.test(x.src || "") ? x.src : "", fiche: x.fiche ? 1 : undefined }]));
+  }
+  // « J'y vais » touché sur une fiche : la même suite que dans l'enveloppe. Seulement une sortie à une seule date : pour une expo ou un marché, le jour de la visite n'est pas connu, on ne le devine pas.
+  function noter(ev) {
+    if (!ev || ev.isPlace || ev.isBar || !ev.date || ev.date < D(0) || ev.category === "Marché" || ev.jours && ev.jours.length || ev.periodes || (ev.dateFin || ev.dateEnd || ev.date) !== ev.date) return false;
+    if (suivi().some(function (s) { return s.id === ev.id && s.date === ev.date; })) return true;   // déjà choisie : rien ne change
+    choisie({ ev: ev, src: api() && api().vraie && api().vraie(ev) ? ev.photo : "", fiche: true }); return true;
+  }
+  // la pastille de « Mon carnet » (carnet-promo.js) : une seule à la fois, le jour même ou ensuite ; elle part dès que le carnet a été ouvert
+  function pastille() {
+    var l = prochaines(), p = passees()[0], j = l.filter(function (s) { return s.date <= D(0); })[0];
+    if (j) return { cle: j.id + ":jour", mot: commencee(j) ? "en ce moment" : mins(j.heure) >= 17 * 60 ? "ce soir" : "aujourd’hui" };
+    if (p) return { cle: p.id + ":apres", mot: "tu y étais ?" };
+    return l.length ? { cle: l[0].id + ":note", mot: "ta sortie" } : null;
   }
   function retirer(id) { var l = suivi(); ecrire(l.filter(function (s) { return s.id !== id; })); return l.filter(function (s) { return s.id === id; })[0]; }
   function remettre(s) { if (s) ecrire([s].concat(suivi().filter(function (y) { return y.id !== s.id; }))); }   // « Annuler », dans le carnet
@@ -202,13 +240,13 @@
     var s = suivi().filter(function (y) { return y.id === id; })[0]; if (!s || !window.__openAddSouvenirModal) return false;
     var m = mins(s.heure), d = new Date(s.date + "T00:00:00"); d.setMinutes(m == null ? 720 : m);
     window.__openAddSouvenirModal({
-      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: s.date === D(0) ? undefined : d.getTime(), importKey: "surprise-" + s.id, ville: communeDe(s), lieu: salleDe(s), deuxPhotos: true,
+      placeName: s.titre.slice(0, 120), placeId: s.id, lat: s.lat, lng: s.lng, createdAt: s.date === D(0) ? undefined : d.getTime(), importKey: (s.fiche ? "fiche-" : "surprise-") + s.id, ville: communeDe(s), lieu: salleDe(s), deuxPhotos: true,
       category: /Musique|Soirée|Festival/.test(s.genre) ? "Soirée" : /Expo|Spectacles|Théâtre/.test(s.genre) ? "Culture" : "Autre",
-      onSaved: function () { retirer(s.id); mesure("s-souvenir"); }
+      onSaved: function () { retirer(s.id); if (!s.fiche) mesure("s-souvenir"); }
     });
     return true;
   }
-  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, remettre: remettre, jour: jourPasse, prochaines: prochaines, commencee: commencee, quand: jourProchain, ou: function (s) { return lieu(s.lieu); } };   // pour le carnet (souvenirs.js)
+  window.__wzSurpriseSuivi = { passees: passees, garder: garder, retirer: retirer, remettre: remettre, jour: jourPasse, prochaines: prochaines, noter: noter, pastille: pastille, commencee: commencee, quand: jourProchain, ou: function (s) { return lieu(s.lieu); } };   // pour le carnet (souvenirs.js)
 
   // ---------- écran ----------
   var CSS = ':host{all:initial}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}' +
@@ -249,6 +287,8 @@
     '#page .dur{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:24px;background:#F1E2CB}#page .l .dur button{display:block;width:auto;min-height:44px;padding:0 6px;border-radius:20px;background:none;box-shadow:none;text-align:center;font-size:15px;font-weight:600;color:#0B0D24}#page .l .dur [aria-pressed=true]{background:#0B0D24;color:#fff}' +
     '#page .prog{list-style:none;margin:0;padding:0}#page .prog .hop{margin:0 0 0 30px;padding:9px 0 9px 16px;border-left:2px dashed #D9B68F;font-size:14px;color:#5B5048}#page .im{position:relative;display:block;width:76px;height:86px;border-radius:14px;overflow:hidden}#page .im .nv-des{position:absolute;inset:0;background:linear-gradient(140deg,var(--a),var(--b));color:#fff}#page .im .nv-des svg{position:absolute;display:block}#page .im .nv-des>svg:first-child{width:70%;height:70%;left:15%;top:15%}#page .im .nv-bon{display:none}#page .im img{position:absolute;inset:0}#page .l button.repas{background:none;box-shadow:none;border:2px dashed #D9B68F;padding:12px 16px}#page .duo2{display:grid;grid-template-columns:1fr 1fr}#page .l .note{text-align:left}' +
     '.clair #haut button{background:#fff;color:#0B0D24}' +
+    // l'icône whazup de l'iPhone affiche le site jusqu'au bord, sans dire la place de la barre d'accueil (env = 0) : les boutons du bas restent au-dessus d'elle
+    '@media(min-height:740px){#page{padding-bottom:max(44px,calc(env(safe-area-inset-bottom) + 18px))}#txt{padding-bottom:max(34px,env(safe-area-inset-bottom))}}' +
     '@media(max-height:680px){#ferme{padding-top:62px;padding-bottom:10px}#ferme h1{font-size:25px}#quand{margin-bottom:1.2cqh}#quand button,#jours button{height:40px}#indices li{padding:6px 11px;font-size:14px}}' +
     '@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#neige{display:none}}';
   function bon() {
@@ -307,7 +347,7 @@
       if (me !== run) return;
       if (!x) return G.mode === "now" ? plusTard(true) : n ? done() : rien();
       G.x = x; var tot = MAX;
-      if (!G.ami && n + 1 + G.list.length + G.ratees.length < MAX) tot = Math.min(MAX, n + 1 + G.list.length + G.ratees.length + (G.mode === "later" ? 0 : api().list(G.ids.concat(x.ev.id), "later").length));
+      if (!G.ami && n + 1 + G.list.length + G.ratees.length < MAX) tot = Math.min(MAX, n + 1 + G.list.length + G.ratees.length + (G.mode === "later" ? 0 : liste(G.ids.concat(x.ev.id), "later").length));
       if (!G.ami) $("#titre").textContent = G.bascule ? (n ? "Et pour plus tard ?" : "Rien tout de suite, mais plus tard…") : TON[x.ev.category] || (n ? "Et celle-ci ?" : "J’ai une idée pour toi");
       if (G.ami) $("#compte").textContent = "Une surprise de la part d’un ami";
       else { var h = ""; for (var i = 0; i < tot; i++) h += '<i class="' + (i < n ? "vu" : "") + '"></i>'; $("#compte").innerHTML = h + "<span>" + (tot - n > 1 ? (n ? "Encore " : "") + (tot - n) + " surprises aujourd’hui" : "Ta dernière surprise du jour") + "</span>"; }
@@ -321,17 +361,17 @@
   }
   // ---------- « Maintenant » ou « Plus tard » (ce soir, demain, ce week-end) ----------
   var JOURS = { tonight: "Ce soir", tomorrow: "Demain", weekend: "Ce week-end" };
-  function choisir(mode) { G.mode = mode; G.next = null; G.ratees = []; G.list = G.ids.length < MAX ? api().list(G.ids, mode) : []; }
+  function choisir(mode) { G.mode = mode; G.next = null; G.ratees = []; G.list = G.ids.length < MAX ? liste(G.ids, mode) : []; }
   function maintenant(auto) { G.bascule = false; choisir("now"); if (G.list.length) envelope(); else if (auto) plusTard(true); else rien(); }
   // auto : rien n'est faisable tout de suite, l'enveloppe le dit et propose la suite. Un moment sans aucune sortie n'est pas proposé.
   function plusTard(auto, jour) {
     if (G.ids.length >= MAX) return done(); G.bascule = !!auto;
-    if (!G.jours.length) G.jours = Object.keys(JOURS).filter(function (j) { var h = new Date().getHours(); return !(j === "tonight" && (h >= 22 || h < 5)) && api().list(G.ids, j).length; });
+    if (!G.jours.length) G.jours = Object.keys(JOURS).filter(function (j) { var h = new Date().getHours(); return !(j === "tonight" && (h >= 22 || h < 5)) && liste(G.ids, j).length; });
     choisir(jour || "later"); if (G.list.length) envelope(); else if (G.ids.length) done(); else rien();
   }
   // rien de prévu : on le dit clairement, et on montre un lieu ou une table à proximité, sans promettre qu'ils sont ouverts
   function rien() {
-    var me = ++run, suite = G.mode === "now" && api().list(G.ids, "later").length; voyons("Voyons voir…");
+    var me = ++run, suite = G.mode === "now" && liste(G.ids, "later").length; voyons("Voyons voir…");
     function dire(p) {
       if (me !== run) return; only("page"); G.vide = G.mode;
       // des sorties sont annoncées, mais sans heure : on les montre et on le dit, au lieu d'écrire qu'il n'y a rien
@@ -415,13 +455,13 @@
     var l = G.ids.map(function (id) { var ev = G.seen[id] ? G.seen[id].ev : api().find(id); return ev && ev.date >= D(0) ? row(ev, when(ev), lieu(ev.place), G.seen[id] ? G.seen[id].src : api().vraie(ev) ? ev.photo : "").replace('data-a="fiche"', 'data-a="revoir"') : ""; }).join("");
     page("Tes surprises du jour", "Les prochaines enveloppes arrivent demain.", l, '<button type="button" class="go" data-a="liste">Voir toutes les sorties</button><button type="button" class="lien" data-a="menu">Autres idées</button>');
   }
-  // une surprise d'un jour passé : une seule question ; « Passer » suffit, sinon (fenêtre fermée sans répondre) elle revient une dernière fois. Elle reste ensuite dans le carnet.
+  // une surprise d'un jour passé : une seule question ; « Passer » ou la croix suffisent ; elle ne revient, une dernière fois, que si le site a été quitté sans rien toucher. Elle reste ensuite dans le carnet.
   function noterVu(id, n) { ecrire(suivi().map(function (y) { if (y.id === id) y.vu = n; return y; })); }
   function aDemander() { return passees().filter(function (s) { return !(s.vu >= 2); })[0]; }
   function question(s) {
     noterVu(s.id, (s.vu || 0) + 1);
     run++; only("page"); $("#menu").hidden = true; G.passee = s.id;
-    page("Alors, cette surprise ?", "Tu l’avais choisie. Réponds si tu veux, ou passe.", '<div class="hier">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(jourPasse(s).replace(/^./, function (c) { return c.toUpperCase(); })) + "</small><b>" + esc(s.titre) + "</b><small>" + esc(lieu(s.lieu)) + "</small></span></div>",
+    page(s.fiche ? "Alors, cette sortie ?" : "Alors, cette surprise ?", "Tu l’avais choisie. Réponds si tu veux, ou passe.", '<div class="hier">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="" referrerpolicy="no-referrer">' : "") + '<span><small class="h">' + esc(jourPasse(s).replace(/^./, function (c) { return c.toUpperCase(); })) + "</small><b>" + esc(s.titre) + "</b><small>" + esc(lieu(s.lieu)) + "</small></span></div>",
       '<button type="button" class="go" data-a="garder">J’y étais, je garde un souvenir</button><button type="button" class="lien" data-a="pasla">Je n’y étais pas</button><button type="button" class="lien" data-a="suite">Passer, montre-moi une surprise</button>');
     var im = $(".hier img"); if (im) im.onerror = function () { im.remove(); };
     aim(".go");
@@ -504,9 +544,10 @@
     if (navigator.share) return navigator.share({ title: nom || "Une surprise pour toi", text: txt + "\n\n" + url }).catch(function () {});
     if (navigator.clipboard) navigator.clipboard.writeText(txt + " " + url).then(function () { var b = $("#page").hidden ? $(".lien") : $("#page .go"); if (b) b.textContent = "Lien copié"; }).catch(function () {});
   }
+  function fermer() { if (G && G.passee) noterVu(G.passee, 2); shut(); }   // fermer la question, c'est passer : elle ne revient pas
   function click(e) {
     var b = e.target.closest("[data-a]"); if (!b) return; var a = b.dataset.a, id = b.dataset.id;
-    if (a === "x") return shut();
+    if (a === "x") return fermer();
     if (a === "ouvre") return unseal();
     if (a === "now" || a === "later" || JOURS[a]) { if (G.opening || (a === G.mode && $("#page").hidden)) return;
       if (!G.pret) { G.mode = a; voyons($("#titre").textContent); return; }   // touché pendant la recherche : ce moment-là sera proposé dès que c'est prêt
@@ -539,7 +580,7 @@
     if (a === "liste") { shut(true); var t = document.querySelector('[data-nv="explore"]'); if (t) t.click(); }
   }
   document.addEventListener("keydown", function (e) {
-    clavier = true; if (!host) return; if (e.key === "Escape") { e.stopPropagation(); return shut(); }
+    clavier = true; if (!host) return; if (e.key === "Escape") { e.stopPropagation(); return fermer(); }
     if (e.key !== "Tab") return;   // le clavier reste dans l'écran ouvert
     var f = [].filter.call(R.querySelectorAll("button"), function (b) { return b.offsetParent; }), i = f.indexOf(R.activeElement); if (!f.length) return;
     e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
@@ -565,13 +606,17 @@
   };
   // lien reçu d'un ami : ?ev=…&v=…&surprise=1 → l'enveloppe fermée au lieu de la fiche (une seule fois)
   try {
-    var q = new URLSearchParams(location.search), wait = q.get("surprise") === "1" && (q.get("ev") || "").trim();
+    var q = new URLSearchParams(location.search), wait = q.get("surprise") === "1" && (q.get("ev") || "").trim(), debut = 0;
     if (wait) {
       var wrap = function () {
         var o = window.openDetail; if (!wait || typeof o !== "function" || o.__wzSur) return;
         var w = function (id) {
           if (!wait || String(id) !== wait) return o.apply(this, arguments);
-          wait = ""; var ev = api() && api().find(id); if (!ev) return o.apply(this, arguments);
+          if (!api()) {   // idea.js pas encore arrivé : la fiche s'ouvrait et la surprise était gâchée. On l'attend, 6 s au plus
+            if (!debut) { debut = Date.now(); (function voir() { if (!api() && Date.now() - debut < 6000) return void setTimeout(voir, 80); if (!api()) wait = ""; w(id); })(); }
+            return;
+          }
+          wait = ""; var ev = api().find(id); if (!ev) return o.apply(this, arguments);
           G = { ami: true, ids: [], seen: {}, list: [], ratees: [], jours: [], next: (api().montrable(ev) ? photo(ev) : Promise.resolve(null)).then(function (im) { return { ev: ev, src: good(im) ? im.src : "", ratio: im ? im.naturalWidth / im.naturalHeight : 0 }; }) };
           build(); envelope();
         };

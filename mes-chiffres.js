@@ -29,11 +29,15 @@
 
   // partages et clics vers les billetteries (retours.js) : rien tant que le nouveau programme n'est pas collé dans Cloudflare
   var SORTES = { accueil: "Dans l’appli", ville: "Pages de villes", fiche: "Pages de sorties", "nouvel-an": "Pages Nouvel An" };
+  var BILLETTERIES = { "b-shotgun": "Shotgun", "b-ticketmaster": "Ticketmaster", "b-fnac": "Fnac Spectacles", "b-autre": "Les autres" };
+  function parBilletterie(l) {   // rien tant que le programme Cloudflare n'est pas recollé, ou qu'aucun clic n'est arrivé
+    return l ? "<h3>Par billetterie, sur 4 semaines</h3><ul>" + l.map(function (x) { return "<li><span>" + BILLETTERIES[x[0]] + "</span><b>" + nb(x[3]) + "</b></li>"; }).join("") + "</ul><p>Cette semaine : " + l.map(function (x) { return BILLETTERIES[x[0]] + " " + nb(x[1]); }).join(", ") + ". Ce compte a commencé plus tard que le total.</p>" : "";
+  }
   function gestes(g) {
     if (!g) return "";
     var h = "<h2>Partages et billetteries</h2>"; if (g.erreur) return h + panne("Partages et billetteries", g.erreur);
     function bloc(t, x) { return "<h3>" + t + "</h3><ul><li><span>Cette semaine</span><b>" + nb(x.cette) + "</b></li><li><span>La semaine d’avant</span><b>" + nb(x.avant) + "</b></li></ul>" + (x.pages.length ? "<p>Sur 4 semaines : " + x.pages.map(function (p) { return SORTES[p[0]] + " " + nb(p[1]); }).join(", ") + ".</p>" : ""); }
-    return h + bloc("Boutons « partager » touchés", g.partage) + bloc("Clics vers une billetterie", g.billet) + "<p>Un partage ouvert n’est pas toujours envoyé, et un clic n’est pas un achat. Les semaines vont du lundi au dimanche.</p>";
+    return h + bloc("Boutons « partager » touchés", g.partage) + bloc("Clics vers une billetterie", g.billet) + parBilletterie(g.billetteries) + "<p>Un partage ouvert n’est pas toujours envoyé, et un clic n’est pas un achat. Les semaines vont du lundi au dimanche.</p>";
   }
 
   // « Surprends-moi » : rien tant qu'aucun geste n'est arrivé

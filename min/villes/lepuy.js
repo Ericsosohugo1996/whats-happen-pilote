@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"lepuy",s:[],i:{},l:{},m:{lepuy:[{title:"Marché du Puy-en-Velay",place:"Place du Plot et Place du Marché Couvert, Le Puy-en-Velay",recurring:"Samedi matin",description:"Le grand marché hebdomadaire du centre historique du Puy-en-Velay."}]},d:{}};

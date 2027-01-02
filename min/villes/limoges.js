@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"limoges",s:[],i:{},l:{},m:{limoges:[{title:"Halles Centrales",place:"Halles Centrales, Limoges",recurring:"Mar.-mer. 7h-14h, jeu.-dim. 7h-15h",description:"Le marché couvert historique de Limoges, une trentaine de commerçants."}]},d:{}};

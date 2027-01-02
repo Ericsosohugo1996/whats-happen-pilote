@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"chalonsursaone",s:[],i:{},l:{},m:{chalonsursaone:[{title:"Marché Place Saint-Vincent",place:"Place Saint-Vincent, Chalon-sur-Saône",recurring:"Vendredi et dimanche, 8h-13h",description:"Une institution chalonnaise, marché alimentaire du centre historique."}]},d:{}};

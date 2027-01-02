@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"stbrieuc",s:[],i:{},l:{},m:{stbrieuc:[{title:"Marché du centre-ville",place:"Centre-ville, Saint-Brieuc",recurring:"Mercredi et samedi",description:"Le marché principal du centre-ville de Saint-Brieuc."}]},d:{}};

@@ -111,9 +111,11 @@
 
   // « id » : le même à chaque essai d'une même fenêtre, pour qu'un second essai ne crée pas un second souvenir
   async function saveSouvenir({ id, file, text, placeName, placeId, lat, lng, category, city, createdAt, skipWeather, importKey, sharedFrom, ville, lieu, maxSide }) {
+    // carnet à peine ouvert : le compte se rétablit encore, on l'attend au lieu de demander de se connecter
+    if (!auth.currentUser && window.__authReady) await auPlus(window.__authReady, 8000).catch(function () {});
     const user = auth.currentUser;
     if (!user) {
-      alert("Connecte-toi pour enregistrer un souvenir.");
+      alert(messageErreur(horsReseau()));   // sans compte aussi, le carnet marche : s'il n'y en a aucun ici, c'est le réseau
       return null;
     }
     const col = souvenirsCollection();
@@ -292,7 +294,7 @@
       (prefill.deuxPhotos ? '<input type="file" id="souvenir-photo2-input" accept="image/*" style="display:none;" /><button type="button" id="souvenir-photo2" hidden style="width:100%;min-height:44px;margin:-4px 0 14px;border:1px solid #ddd;border-radius:12px;background:#fff;color:#14213D;font-size:13px;font-weight:700;">📷 Ajouter une 2e photo (facultatif)</button>' : '') +
       '<div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#f7f7f9;border-radius:12px;margin-bottom:14px;">' +
       '<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#333;">📍 <span id="souvenir-place-label" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span><input id="souvenir-place-input" type="text" maxlength="80" placeholder="Nom du lieu (ex. Chez Paul)" style="display:none;flex:1;min-width:0;border:1px solid #ddd;border-radius:10px;padding:7px 9px;font-size:13px;font-family:inherit;box-sizing:border-box;" /><button id="souvenir-place-edit" type="button" style="border:none;background:none;color:#E85D3D;font-size:12px;font-weight:700;cursor:pointer;padding:2px 4px;">Changer</button></div>' +
-      (prefill.ville || cityName ? '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;padding-left:24px;">' + esc((prefill.lieu ? prefill.lieu + ", " : "") + (prefill.ville || cityName)) + '</div>' : '') +
+      (prefill.ville || cityName ? '<div id="souvenir-ville" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;padding-left:24px;">' + esc((prefill.lieu ? prefill.lieu + ", " : "") + (prefill.ville || cityName)) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;">📅 <span id="souvenir-date-label">' + nowStr + '</span></div>' +
       '</div>' +
       '<textarea id="souvenir-text-input" placeholder="Écris ta pensée du moment..." style="width:100%;min-height:80px;border:1px solid #ddd;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;margin-bottom:12px;box-sizing:border-box;"></textarea>' +
@@ -434,6 +436,21 @@
         btn.disabled = false;
       }
     });
+
+    // position trouvée après l'ouverture : complète le souvenir, sans toucher au lieu que le visiteur a écrit ni à une fenêtre fermée ou en cours d'enregistrement
+    return function situer(ou) {
+      if (!overlay.isConnected || prefill.lat || document.getElementById("souvenir-save-btn").disabled) return;
+      prefill.lat = ou.lat; prefill.lng = ou.lng;
+      const cle = nearestCityForCoords(ou.lat, ou.lng), ville = document.getElementById("souvenir-ville");
+      if (ville && cle && CITIES[cle]) ville.textContent = CITIES[cle].name;
+      if (placeEdited || placeInput.style.display !== "none" || !ou.placeName) return;
+      chosenPlace = ou.placeName; prefill.placeId = ou.placeId; showPlaceLabel();
+    };
+  }
+
+  function lieuProche(lat, lng) {
+    const place = findNearestPlace(lat, lng) || {};
+    return { lat: lat, lng: lng, placeName: place.placeName, placeId: place.placeId };
   }
 
  function ensureFloatingButton() {
@@ -442,55 +459,15 @@
       btn.id = "souvenir-fab";
       btn.textContent = "📸";
           btn.style.cssText = "position:fixed;right:18px;bottom:108px;width:54px;height:54px;border-radius:999px;background:#E85D3D;color:#fff;font-size:22px;border:none;box-shadow:0 4px 14px rgba(0,0,0,0.3);z-index:500;display:none;"; // jamais montré (la barre du bas a son bouton photo) : il apparaissait un instant par-dessus le bonhomme
+      // la fenêtre s'ouvre tout de suite ; le lieu s'y ajoute quand le téléphone l'a trouvé. Avant, rien ne bougeait pendant cette recherche, jusqu'à 6 s (janvier 2027)
       btn.addEventListener("click", function () {
-        if (btn.disabled) return;
-        btn.disabled = true;
-        const originalText = btn.textContent;
-        btn.textContent = "…";
-        let settled = false;
-        // Filet de sécurité : si la géolocalisation ne répond jamais (popup
-        // ignorée, permission bloquée silencieusement, etc.), on ne laisse
-        // pas le bouton bloqué indéfiniment sur "…".
-        const safetyTimer = setTimeout(function () {
-          if (settled) return;
-          settled = true;
-          openAddSouvenirModal({});
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }, 6000);
-        function finish() {
-          if (settled) return true;
-          settled = true;
-          clearTimeout(safetyTimer);
-          return false;
-        }
-        function openWithCoords(lat, lng) {
-          if (finish()) return;
-          const place = findNearestPlace(lat, lng) || {};
-          openAddSouvenirModal({ lat: lat, lng: lng, placeName: place.placeName, placeId: place.placeId });
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }
-        if (state.userPos) {
-          openWithCoords(state.userPos.lat, state.userPos.lng);
-        } else if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(
-            function (pos) { openWithCoords(pos.coords.latitude, pos.coords.longitude); },
-            function () {
-              if (finish()) return;
-              openAddSouvenirModal({});
-              btn.disabled = false;
-              btn.textContent = originalText;
-            },
-            { enableHighAccuracy: true, timeout: 5000 }
-          );
-        } else {
-          if (!finish()) {
-            openAddSouvenirModal({});
-            btn.disabled = false;
-            btn.textContent = originalText;
-          }
-        }
+        if (state.userPos) return openAddSouvenirModal(lieuProche(state.userPos.lat, state.userPos.lng));
+        const situer = openAddSouvenirModal({});
+        if (navigator.geolocation) navigator.geolocation.getCurrentPosition(
+          function (pos) { situer(lieuProche(pos.coords.latitude, pos.coords.longitude)); },
+          function () {},
+          { enableHighAccuracy: true, timeout: 5000 }
+        );
       });
           document.body.appendChild(btn);
     }
@@ -562,7 +539,7 @@
 
     async function doShare() {
       if (navigator.share) {
-        try { await navigator.share({ title: "Un souvenir Whazup", text: shareText, url: shareLink }); return; } catch (e) {}
+        try { await navigator.share({ title: "Un souvenir Whazup", text: shareText, url: shareLink }); return; } catch (e) { if (e && e.name === "AbortError") return; }   // menu refermé : rien d'autre à demander
       }
       try {
         await navigator.clipboard.writeText(shareLink);
@@ -592,15 +569,21 @@
     // Si le navigateur ne sait pas envoyer un fichier, ou ne peut pas le lire, on retombe sur le lien.
     const sendBtn = document.getElementById("souvenir-detail-sendphoto");
     if (sendBtn) {
+      // sur un réseau lent, la photo arrive trop longtemps après le toucher : le téléphone refuse alors d'ouvrir son menu (2 janvier 2027).
+      // Elle est gardée, et le bouton demande un second toucher, sans attente
+      let prete = null;
       sendBtn.addEventListener("click", async function () {
-        const label = sendBtn.textContent;
+        const label = "📤 Envoyer la photo à un ami", deja = !!prete;
         sendBtn.textContent = "Préparation de la photo…";
         sendBtn.disabled = true;
         try {
-          const resp = await fetch(s.photoUrl);
-          if (!resp.ok) throw new Error("http " + resp.status);
-          const blob = await resp.blob();
-          const file = new File([blob], "whazup-souvenir.jpg", { type: blob.type || "image/jpeg" });
+          if (!prete) {
+            const resp = await fetch(s.photoUrl);
+            if (!resp.ok) throw new Error("http " + resp.status);
+            const blob = await resp.blob();
+            prete = new File([blob], "whazup-souvenir.jpg", { type: blob.type || "image/jpeg" });
+          }
+          const file = prete;
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({ files: [file], text: (s.placeName ? s.placeName + " · " : "") + "whazup.fr" });
             sendBtn.textContent = label; sendBtn.disabled = false;
@@ -608,6 +591,7 @@
           }
         } catch (e) {
           if (e && e.name === "AbortError") { sendBtn.textContent = label; sendBtn.disabled = false; return; }
+          if (e && e.name === "NotAllowedError" && prete && !deja) { sendBtn.textContent = "📤 Photo prête, touche pour l’envoyer"; sendBtn.disabled = false; return; }
           console.error("Envoi de la photo impossible, on partage le lien :", e);
         }
         sendBtn.textContent = label; sendBtn.disabled = false;
@@ -1013,6 +997,18 @@
     const suivi = window.__wzSurpriseSuivi, prochaine = suivi && suivi.prochaines && carteProchaines(screen, suivi);
     if (prochaine) screen.insertBefore(prochaine, tabsEl);
 
+    // une surprise choisie avec « Surprends-moi », passée et pas encore gardée : une seule à la fois. Elle est sur le téléphone, elle n'attend pas non plus :
+    // sur un réseau faible, « tu y étais ? » menait à des cases grises, puis à « Ton carnet ne répond pas », sans la question (2 janvier 2027)
+    const passee = suivi && suivi.passees()[0];
+    if (passee) {
+      const b = document.createElement("div");
+      b.className = "cn-info cn-surp";
+      b.innerHTML = "<span>✉️ Ta " + (passee.fiche ? "sortie" : "surprise") + ", " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
+      screen.insertBefore(b, prochaine && prochaine.isConnected ? prochaine : tabsEl);
+      b.querySelector("[data-oui]").addEventListener("click", function () { suivi.garder(passee.id); });
+      b.querySelector("[data-non]").addEventListener("click", function () { b.replaceWith(retiree(suivi, suivi.retirer(passee.id))); });
+    }
+
     const lus = await loadSouvenirs(), list = lus && avecVille(lus);
     if (!screen.isConnected) return; // carnet refermé ou rouvert entre-temps
     window.__souvenirsList = list;
@@ -1036,17 +1032,6 @@
         const accountModal = document.getElementById("account-modal");
         if (accountModal) accountModal.classList.remove("hidden");
       });
-    }
-
-    // une surprise choisie avec « Surprends-moi », passée et pas encore gardée : une seule à la fois
-    const passee = list && suivi && suivi.passees()[0];
-    if (passee) {
-      const b = document.createElement("div");
-      b.className = "cn-info cn-surp";
-      b.innerHTML = "<span>✉️ Ta surprise, " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
-      screen.insertBefore(b, prochaine && prochaine.isConnected ? prochaine : tabsEl);
-      b.querySelector("[data-oui]").addEventListener("click", function () { suivi.garder(passee.id); });
-      b.querySelector("[data-non]").addEventListener("click", function () { b.replaceWith(retiree(suivi, suivi.retirer(passee.id))); });
     }
 
     const garde = vientDeGarder; vientDeGarder = false;
@@ -1397,6 +1382,7 @@
       const s = doc.data();
       const dateStr = new Date(s.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
       const overlay = document.createElement("div");
+      overlay.id = "souvenir-partage"; overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-label", "Souvenir partagé");   // le retour du téléphone le ferme (nav-back.js) au lieu de quitter le site
       overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;";
       overlay.innerHTML = '<div style="background:#fff;border-radius:20px;padding:20px;max-width:380px;width:100%;">' +
         '<div style="font-size:10px;color:#E85D3D;font-weight:700;margin-bottom:10px;">✨ SOUVENIR PARTAGÉ SUR WHAZUP</div>' +

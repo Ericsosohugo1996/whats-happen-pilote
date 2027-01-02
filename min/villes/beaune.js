@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"beaune",s:[],i:{},l:{},m:{beaune:[{title:"Marché de Beaune",place:"Halles de Beaune, Place de la Halle, Place Fleury, Beaune",recurring:"Samedi, 8h-12h",description:"Le grand marché de Beaune, environ 180 exposants."}]},d:{}};
