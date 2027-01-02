@@ -13743,7 +13743,10 @@ document.addEventListener("DOMContentLoaded", () => {
       ["authorEmail", "contact"].forEach(c => { if (c in ev){ if (ev[c]) prive[c] = ev[c]; maj[c] = firebase.firestore.FieldValue.delete(); } });
       if (Object.keys(prive).length) lot.set(db.collection("communityContacts").doc(id), prive, { merge: true });
       lot.update(ref, maj);
-      return lot.commit();
+      return lot.commit().catch(err => {
+        if (!url) throw err;
+        return window.__wzPhotoFiche.effacer(id).catch(e => console.error("Photo restée dans le stockage :", e)).then(() => { throw err; });
+      });
     });
   }
 
