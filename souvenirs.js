@@ -111,9 +111,11 @@
 
   // « id » : le même à chaque essai d'une même fenêtre, pour qu'un second essai ne crée pas un second souvenir
   async function saveSouvenir({ id, file, text, placeName, placeId, lat, lng, category, city, createdAt, skipWeather, importKey, sharedFrom, ville, lieu, maxSide }) {
+    // carnet à peine ouvert : le compte se rétablit encore, on l'attend au lieu de demander de se connecter
+    if (!auth.currentUser && window.__authReady) await auPlus(window.__authReady, 8000).catch(function () {});
     const user = auth.currentUser;
     if (!user) {
-      alert("Connecte-toi pour enregistrer un souvenir.");
+      alert(messageErreur(horsReseau()));   // sans compte aussi, le carnet marche : s'il n'y en a aucun ici, c'est le réseau
       return null;
     }
     const col = souvenirsCollection();
@@ -1013,6 +1015,18 @@
     const suivi = window.__wzSurpriseSuivi, prochaine = suivi && suivi.prochaines && carteProchaines(screen, suivi);
     if (prochaine) screen.insertBefore(prochaine, tabsEl);
 
+    // une surprise choisie avec « Surprends-moi », passée et pas encore gardée : une seule à la fois. Elle est sur le téléphone, elle n'attend pas non plus :
+    // sur un réseau faible, « tu y étais ? » menait à des cases grises, puis à « Ton carnet ne répond pas », sans la question (2 janvier 2027)
+    const passee = suivi && suivi.passees()[0];
+    if (passee) {
+      const b = document.createElement("div");
+      b.className = "cn-info cn-surp";
+      b.innerHTML = "<span>✉️ Ta " + (passee.fiche ? "sortie" : "surprise") + ", " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
+      screen.insertBefore(b, prochaine && prochaine.isConnected ? prochaine : tabsEl);
+      b.querySelector("[data-oui]").addEventListener("click", function () { suivi.garder(passee.id); });
+      b.querySelector("[data-non]").addEventListener("click", function () { b.replaceWith(retiree(suivi, suivi.retirer(passee.id))); });
+    }
+
     const lus = await loadSouvenirs(), list = lus && avecVille(lus);
     if (!screen.isConnected) return; // carnet refermé ou rouvert entre-temps
     window.__souvenirsList = list;
@@ -1036,17 +1050,6 @@
         const accountModal = document.getElementById("account-modal");
         if (accountModal) accountModal.classList.remove("hidden");
       });
-    }
-
-    // une surprise choisie avec « Surprends-moi », passée et pas encore gardée : une seule à la fois
-    const passee = list && suivi && suivi.passees()[0];
-    if (passee) {
-      const b = document.createElement("div");
-      b.className = "cn-info cn-surp";
-      b.innerHTML = "<span>✉️ Ta " + (passee.fiche ? "sortie" : "surprise") + ", " + esc(suivi.jour(passee)) + "<b>" + esc(passee.titre) + '</b></span><div><button type="button" data-oui>J’y étais, je la garde</button><button type="button" data-non>Je n’y étais pas</button></div>';
-      screen.insertBefore(b, prochaine && prochaine.isConnected ? prochaine : tabsEl);
-      b.querySelector("[data-oui]").addEventListener("click", function () { suivi.garder(passee.id); });
-      b.querySelector("[data-non]").addEventListener("click", function () { b.replaceWith(retiree(suivi, suivi.retirer(passee.id))); });
     }
 
     const garde = vientDeGarder; vientDeGarder = false;
