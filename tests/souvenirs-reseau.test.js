@@ -26,6 +26,12 @@ const S = o => ctx.saveSouvenir({ id: "a1", placeName: "Expo", lat: 48, lng: 2, 
   etat.photo = "lente"; await S({ file: {} });   // plus long que la limite, mais la photo avance : pas abandonnée
   etat.photo = "muette"; err = null; await S({ file: {} }).catch(e => { err = e; }); assert.strictEqual(err.code, "wz-reseau"); assert.strictEqual(etat.annules, 1);
   await ctx.saveSouvenir({ placeName: "Autre" }); assert.strictEqual(base.size, 2, "sans « id », un nouveau souvenir");
+  // carnet à peine ouvert : on attend le compte ; aucun compte au bout de 8 s : c'est le réseau, on ne demande pas de se connecter
+  const u = ctx.auth.currentUser, dit = []; ctx.alert = m => dit.push(m); ctx.auth.currentUser = null;
+  ctx.window.__authReady = new Promise(ok => setTimeout(() => { ctx.auth.currentUser = u; ok(); }, 10)); assert(await S({ id: "a3" })); assert.strictEqual(dit.length, 0);
+  ctx.auth.currentUser = null; ctx.window.__authReady = new Promise(() => {}); assert.strictEqual(await S({ id: "a4" }), null); assert(/trop faible/.test(dit[0]));
+  // la sortie d'hier est sur le téléphone : la question est posée avant d'attendre les souvenirs
+  assert(src.indexOf("suivi.passees()[0]") < src.indexOf("await loadSouvenirs(), list"));
   // la photo d'origine (qui peut contenir l'endroit exact) n'est jamais envoyée quand la copie a réussi
   assert(!/blob\.size < file\.size/.test(src));
   console.log("Souvenirs et réseau faible : tests réussis");
