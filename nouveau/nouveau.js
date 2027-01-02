@@ -182,11 +182,13 @@
     // petit écran : « autour de Lyon » (déjà écrit en haut) s'efface (nouveau.css), sinon le chiffre passait sur deux lignes et toute la page descendait
     setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "").replace(/ autour de .*$/, "<i>$&</i>") : "Les sorties " + esc(where().replace(/, jusqu’à \d+ km$/, "")));   // la distance est dite juste au-dessus et dans le titre de la liste
 
+    // cartes préparées déjà à l'écran (« À ne pas manquer ce soir ») : leur moment est enfoncé tout de suite, sans attendre que les sorties arrivent
+    var pv = !p && !opened && tete(p) ? window.__wzTete.p : p;
     $$(".nv-seg button", hero).forEach(function (b) {
-      var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === p && x[0] !== "cal"; });
-      var on = k === "cal" ? !std : k === p;
+      var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === pv && x[0] !== "cal"; });
+      var on = k === "cal" ? !std : k === pv;
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
-      if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(p) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
+      if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(pv) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
       else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres && !enRoute() ? chipN(k).toLocaleString("fr-FR") : "");
     });
     var qi = $("#nv-q"); if (document.activeElement !== qi && qi.value !== q) qi.value = q;
