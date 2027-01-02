@@ -205,12 +205,10 @@
     try {
       var id = "community-bar-" + Date.now();
       var coords = await geocode(address, CITIES[city].name) || { lat: CITIES[city].lat, lng: CITIES[city].lng };
-      var photo = "";
+      var photo = "", rate = false;
       if (photoFile) {
-        try {
-          var ref = firebase.storage().ref().child("communityEvents/" + id + ".jpg");
-          await ref.put(photoFile); photo = await ref.getDownloadURL();
-        } catch (e) { console.error("Envoi de l'affiche impossible :", e); }
+        try { photo = await window.__wzPhotoFiche.reduire(photoFile); }   // gardée dans la fiche en attente, voir publier-evenement.js
+        catch (e) { rate = true; console.error("Affiche illisible :", e); }
       }
       var extra = String(fd.get("desc") || "").trim();
       var head = "✓ Publié par le bar · " + kindLabel + (wd >= 0 ? " · 🔁 Chaque " + DAYS[wd] : "");
@@ -219,10 +217,11 @@
         id: id, city: city, category: kind === "concert" ? "Musique" : "Soirée",
         scene: (typeof CATEGORY_SCENE !== "undefined" && CATEGORY_SCENE[kind === "concert" ? "Musique" : "Soirée"]) || "village",
         title: title, isPlace: false, date: date, time: time, place: bar + ", " + address + ", " + CITIES[city].name,
-        lat: coords.lat, lng: coords.lng, price: price || "Voir sur place", thumb: "alt", photo: photo || null,
+        lat: coords.lat, lng: coords.lng, price: price || "Voir sur place", thumb: "alt", photo: null,
         description: head + (extra ? "\n" + extra : ""), status: "pending", authorId: user.uid,
         authorEmail: user.email || contact, createdAt: Date.now()
       };
+      if (photo) base.photoAttente = photo;
       var full = {}; for (var k in base) full[k] = base[k];
       full.byVenue = true; full.barName = bar; full.kind = kind; full.contact = contact; if (wd >= 0) full.repeatDay = wd;
       try { await db.collection("communityEvents").doc(id).set(full); }
@@ -230,7 +229,7 @@
       track("bars_sent");
       var r = root();
       r.innerHTML = '<div class="wb-in">' + TOP + '<div class="wb-ok"><div class="wb-big">🎉</div><h3>Soirée envoyée !</h3>' +
-        '<p style="color:#6B7280;font-size:14px;line-height:1.5">Elle sera visible sur Whazup après vérification (généralement sous 24 h).' + (wd >= 0 ? "<br>Elle s'affichera ensuite <b>chaque " + DAYS[wd] + "</b>, automatiquement." : "") + "</p></div></div>" +
+        '<p style="color:#6B7280;font-size:14px;line-height:1.5">Elle sera visible sur Whazup après vérification (généralement sous 24 h).' + (wd >= 0 ? "<br>Elle s'affichera ensuite <b>chaque " + DAYS[wd] + "</b>, automatiquement." : "") + (rate ? "<br>L’affiche n’a pas pu être lue : elle n’est pas partie." : "") + "</p></div></div>" +
         '<button type="button" class="wb-cta" data-wb="form">Publier une autre soirée</button>';
     } catch (e) {
       console.error(e); btn.disabled = false; btn.textContent = "Envoyer ma soirée";
