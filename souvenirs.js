@@ -294,7 +294,7 @@
       (prefill.deuxPhotos ? '<input type="file" id="souvenir-photo2-input" accept="image/*" style="display:none;" /><button type="button" id="souvenir-photo2" hidden style="width:100%;min-height:44px;margin:-4px 0 14px;border:1px solid #ddd;border-radius:12px;background:#fff;color:#14213D;font-size:13px;font-weight:700;">📷 Ajouter une 2e photo (facultatif)</button>' : '') +
       '<div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#f7f7f9;border-radius:12px;margin-bottom:14px;">' +
       '<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#333;">📍 <span id="souvenir-place-label" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span><input id="souvenir-place-input" type="text" maxlength="80" placeholder="Nom du lieu (ex. Chez Paul)" style="display:none;flex:1;min-width:0;border:1px solid #ddd;border-radius:10px;padding:7px 9px;font-size:13px;font-family:inherit;box-sizing:border-box;" /><button id="souvenir-place-edit" type="button" style="border:none;background:none;color:#E85D3D;font-size:12px;font-weight:700;cursor:pointer;padding:2px 4px;">Changer</button></div>' +
-      (prefill.ville || cityName ? '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;padding-left:24px;">' + esc((prefill.lieu ? prefill.lieu + ", " : "") + (prefill.ville || cityName)) + '</div>' : '') +
+      (prefill.ville || cityName ? '<div id="souvenir-ville" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;padding-left:24px;">' + esc((prefill.lieu ? prefill.lieu + ", " : "") + (prefill.ville || cityName)) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;">📅 <span id="souvenir-date-label">' + nowStr + '</span></div>' +
       '</div>' +
       '<textarea id="souvenir-text-input" placeholder="Écris ta pensée du moment..." style="width:100%;min-height:80px;border:1px solid #ddd;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;margin-bottom:12px;box-sizing:border-box;"></textarea>' +
@@ -436,6 +436,21 @@
         btn.disabled = false;
       }
     });
+
+    // position trouvée après l'ouverture : complète le souvenir, sans toucher au lieu que le visiteur a écrit ni à une fenêtre fermée ou en cours d'enregistrement
+    return function situer(ou) {
+      if (!overlay.isConnected || prefill.lat || document.getElementById("souvenir-save-btn").disabled) return;
+      prefill.lat = ou.lat; prefill.lng = ou.lng;
+      const cle = nearestCityForCoords(ou.lat, ou.lng), ville = document.getElementById("souvenir-ville");
+      if (ville && cle && CITIES[cle]) ville.textContent = CITIES[cle].name;
+      if (placeEdited || placeInput.style.display !== "none" || !ou.placeName) return;
+      chosenPlace = ou.placeName; prefill.placeId = ou.placeId; showPlaceLabel();
+    };
+  }
+
+  function lieuProche(lat, lng) {
+    const place = findNearestPlace(lat, lng) || {};
+    return { lat: lat, lng: lng, placeName: place.placeName, placeId: place.placeId };
   }
 
  function ensureFloatingButton() {
@@ -444,55 +459,15 @@
       btn.id = "souvenir-fab";
       btn.textContent = "📸";
           btn.style.cssText = "position:fixed;right:18px;bottom:108px;width:54px;height:54px;border-radius:999px;background:#E85D3D;color:#fff;font-size:22px;border:none;box-shadow:0 4px 14px rgba(0,0,0,0.3);z-index:500;display:none;"; // jamais montré (la barre du bas a son bouton photo) : il apparaissait un instant par-dessus le bonhomme
+      // la fenêtre s'ouvre tout de suite ; le lieu s'y ajoute quand le téléphone l'a trouvé. Avant, rien ne bougeait pendant cette recherche, jusqu'à 6 s (janvier 2027)
       btn.addEventListener("click", function () {
-        if (btn.disabled) return;
-        btn.disabled = true;
-        const originalText = btn.textContent;
-        btn.textContent = "…";
-        let settled = false;
-        // Filet de sécurité : si la géolocalisation ne répond jamais (popup
-        // ignorée, permission bloquée silencieusement, etc.), on ne laisse
-        // pas le bouton bloqué indéfiniment sur "…".
-        const safetyTimer = setTimeout(function () {
-          if (settled) return;
-          settled = true;
-          openAddSouvenirModal({});
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }, 6000);
-        function finish() {
-          if (settled) return true;
-          settled = true;
-          clearTimeout(safetyTimer);
-          return false;
-        }
-        function openWithCoords(lat, lng) {
-          if (finish()) return;
-          const place = findNearestPlace(lat, lng) || {};
-          openAddSouvenirModal({ lat: lat, lng: lng, placeName: place.placeName, placeId: place.placeId });
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }
-        if (state.userPos) {
-          openWithCoords(state.userPos.lat, state.userPos.lng);
-        } else if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(
-            function (pos) { openWithCoords(pos.coords.latitude, pos.coords.longitude); },
-            function () {
-              if (finish()) return;
-              openAddSouvenirModal({});
-              btn.disabled = false;
-              btn.textContent = originalText;
-            },
-            { enableHighAccuracy: true, timeout: 5000 }
-          );
-        } else {
-          if (!finish()) {
-            openAddSouvenirModal({});
-            btn.disabled = false;
-            btn.textContent = originalText;
-          }
-        }
+        if (state.userPos) return openAddSouvenirModal(lieuProche(state.userPos.lat, state.userPos.lng));
+        const situer = openAddSouvenirModal({});
+        if (navigator.geolocation) navigator.geolocation.getCurrentPosition(
+          function (pos) { situer(lieuProche(pos.coords.latitude, pos.coords.longitude)); },
+          function () {},
+          { enableHighAccuracy: true, timeout: 5000 }
+        );
       });
           document.body.appendChild(btn);
     }
