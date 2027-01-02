@@ -360,7 +360,7 @@ html.wz-boot body::after{content:"Whazup";position:fixed;left:0;right:0;top:42%;
   function cible(e){ return e.target.closest&&e.target.closest("[data-q]"); }
   R.addEventListener("pointerdown",function(e){ var t=cible(e); appui=t; if(t) marque(t); },{passive:true});
   R.addEventListener("pointercancel",function(){ appui=null; if(!q) marque(null); },{passive:true});
-  R.addEventListener("click",function(e){ e.preventDefault(); var t=cible(e); appui=null; if(!t) return; q=t.getAttribute("data-q"); champ=t.tagName==="INPUT"?t:null; marque(t); window.__wzTouche=Math.round(performance.now()); });
+  R.addEventListener("click",function(e){ e.preventDefault(); var t=cible(e); appui=null; if(!t) return; q=t.getAttribute("data-q"); champ=t.tagName==="INPUT"?t:null; marque(t); window.__wzTouche=Math.round(performance.now()); if(/surprise|idea|sur-top/.test(q)) ["min/nouveau/surprise.js","min/idea.js"].forEach(function(f){ var l=document.createElement("link"); l.rel="preload"; l.as="script"; l.href=f; document.head.appendChild(l); }); });
   var H=R.querySelector(".wz-nocity")&&R.querySelector("x-html"),haut=0,doigt=0;
   if(H){ H.addEventListener("touchmove",function(){ doigt=Date.now(); },{passive:true}); H.addEventListener("scroll",function(){ if(!H.scrollTop&&haut>40&&Date.now()-doigt>800) H.scrollTop=haut; else haut=H.scrollTop; },{passive:true}); }
   function partir(){ if(haut>0){ window.dispatchEvent(new Event("wheel")); window.scrollTo({top:haut,behavior:"instant"}); } P.remove(); }
