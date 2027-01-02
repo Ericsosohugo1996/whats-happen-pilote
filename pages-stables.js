@@ -13,7 +13,7 @@ const fs = require("fs");
 const path = require("path");
 const A = require("./a-ville.js");   // « à Lyon », « au Havre »
 const FICHIER = "communes.json", MIN_GARDE = 5, RAYONS_KM = [20, 50], MAX_AUTOUR = 20;
-const RESERVES = new Set(["e", "carnaval", "evenement", "agenda", "nouvel-an"]);
+const RESERVES = new Set(["e", "carnaval", "evenement", "salle", "agenda", "nouvel-an"]);
 
 function lire(dossier) {
   let villes = {}; const sous = [];

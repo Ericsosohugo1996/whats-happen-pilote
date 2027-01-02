@@ -106,7 +106,8 @@ if ("serviceWorker" in navigator) {
   };
   // déc. 2026 : quand le bonhomme 3D joue (nouveau/ouverture-3d.js, il couvre tout l'écran jusqu'à la fin de son animation),
   // l'accueil se prépare derrière lui dès que tous les scripts sont prêts, au lieu d'attendre 3,4 s de plus.
-  if (document.getElementById("wz-veil-mascot")) {
+  // __wzPrem : accueil rapide (nouveau/premier-ecran.js), le bonhomme est déjà reparti quand ce fichier arrive ; sans cela, les boutons attendaient 3,4 s de trop (2 janvier 2027).
+  if (document.getElementById("wz-veil-mascot") || window.__wzPrem) {
     if (document.readyState === "complete") setTimeout(finSplash, 60);
     else document.addEventListener("DOMContentLoaded", () => setTimeout(finSplash, 60));
   } else setTimeout(finSplash, 3400);
