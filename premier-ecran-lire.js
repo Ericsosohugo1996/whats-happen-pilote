@@ -1,17 +1,17 @@
 // premier-ecran-lire.js — lit le vrai accueil dans un navigateur et rend le gabarit de premier-ecran.json. Lancé par « node premier-ecran.js lire http://localhost:8080 ».
 "use strict";
-const lire=async()=>{
-  const sel=['.nv-head, header#nv-head','#nv-aurora','#nv-hero','#wz-nav'],garde=sel.map(s=>document.querySelector(s));
+const lire=async(rien)=>{   // rien : l'écran « Que fais-tu aujourd'hui ? » de la première visite, avant le choix d'une ville
+  const sel=['.nv-head, header#nv-head','#nv-aurora',rien?'.locate-bar':'#nv-hero','#wz-nav'],garde=sel.map(s=>document.querySelector(s)).filter(Boolean);
   const H=new Map();   // vrai élément -> copie
   const balise=e=>e===document.documentElement?'x-html':e===document.body?'x-body':e.tagName.toLowerCase();
-  const ATT=/^(class|id|type|aria-.*|data-nv|data-when|data-mag|data-view|data-i18n|data-wznav|placeholder|role|width|height|viewBox|d|fill|stroke.*|src|alt|href|style|hidden|cx|cy|r|x|y|rx|ry|x1|x2|y1|y2|points|transform)$/;
-  const copie=(e,profond)=>{const n=document.createElementNS(e.namespaceURI,balise(e));for(const a of e.attributes)if(ATT.test(a.name)&&!(a.name==='style'&&(e===document.body||e===document.documentElement)))n.setAttribute(a.name,a.value);H.set(e,n);if(profond)for(const c of e.childNodes){if(c.nodeType===3)n.appendChild(document.createTextNode(c.data));else if(c.nodeType===1&&!/^(SCRIPT|STYLE|TEMPLATE)$/.test(c.tagName))n.appendChild(copie(c,true))}return n};
+  const ATT=/^(class|id|type|aria-.*|data-nv|data-when|data-mag|data-view|data-i18n|data-wznav|data-city|data-wz-moment|placeholder|role|width|height|viewBox|d|fill|stroke.*|src|alt|href|style|hidden|cx|cy|r|x|y|rx|ry|x1|x2|y1|y2|points|transform)$/;
+  const copie=(e,profond)=>{const n=document.createElementNS(e.namespaceURI,balise(e));for(const a of e.attributes)if(ATT.test(a.name)&&!(a.name==='style'&&(e===document.body||e===document.documentElement)))n.setAttribute(a.name,a.value);H.set(e,n);if(profond)for(const c of e.childNodes){if(c.nodeType===3)n.appendChild(document.createTextNode(c.data));else if(c.nodeType===1&&!/^(SCRIPT|STYLE|TEMPLATE)$/.test(c.tagName)&&!(rien&&c.closest('.locate-bar')&&getComputedStyle(c).display==='none'))n.appendChild(copie(c,true))}return n};
   const racine=copie(document.documentElement,false);
   const place=e=>{if(H.has(e))return H.get(e);const p=place(e.parentElement),n=copie(e,false);p.appendChild(n);return n};
   garde.forEach(e=>{const p=place(e.parentElement);p.appendChild(copie(e,true))});
   // ordre du document
-  // règles utiles
-  const els=[...H.keys()],net=s=>s.replace(/::?(before|after|placeholder|marker|selection|first-letter|first-line|-webkit-[\w-]+(\([^)]*\))?|-moz-[\w-]+|backdrop|file-selector-button)/g,'').replace(/:(hover|focus-visible|focus-within|focus|active|visited|disabled|checked|placeholder-shown)(?![\w-])/g,'');
+  // règles utiles (celles de tous les moments de la journée, pas seulement du moment de la lecture)
+  const els=[...H.keys()],net=s=>s.replace(/\[data-wz-moment=[^\]]*\]/g,'[data-wz-moment]').replace(/::?(before|after|placeholder|marker|selection|first-letter|first-line|-webkit-[\w-]+(\([^)]*\))?|-moz-[\w-]+|backdrop|file-selector-button)/g,'').replace(/:(hover|focus-visible|focus-within|focus|active|visited|disabled|checked|placeholder-shown)(?![\w-])/g,'');
   const utile=s=>{let t=net(s).trim();if(!t||/[>+~]$/.test(t))t+='*';t=t.replace(/([\s>+~])$/,'$1*');try{return els.some(e=>e.matches(t))}catch(x){return false}};
   const coupe=s=>{const o=[];let p=0,c='';for(const k of s){if('(['.includes(k))p++;if(')]'.includes(k))p--;if(k===','&&!p){o.push(c);c=''}else c+=k}o.push(c);return o};
   const nom=s=>s.replace(/(^|[\s>+~,(])html(?=[\s.#:\[>+~,)]|$)/g,'$1x-html').replace(/(^|[\s>+~,(])body(?=[\s.#:\[>+~,)]|$)/g,'$1x-body').replace(/:root/g,'x-html');
@@ -25,5 +25,8 @@ module.exports = async (adresse) => {
   const { chromium } = require("playwright"), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 800 }, locale: "fr-FR", timezoneId: "Europe/Paris" });
   await p.route(/firestore|identitytoolkit|whazup-chiffres/, (r) => r.abort());
   await p.goto(adresse + "/?ville=lyon&page=accueil"); await p.waitForFunction(() => document.body.classList.contains("wz-v2") && document.querySelector("#nv-mq .nv-min[data-ev]") && !document.documentElement.classList.contains("wz-boot") && !document.getElementById("wz-prem"), null, { timeout: 30000 });
-  await p.waitForTimeout(3000); const g = await p.evaluate(lire); g.noms = await p.evaluate(() => Object.fromEntries(Object.keys(CITIES).map((k) => [k, CITIES[k].name]))); await b.close(); return g;
+  await p.waitForTimeout(3000); const g = await p.evaluate(lire); g.noms = await p.evaluate(() => Object.fromEntries(Object.keys(CITIES).map((k) => [k, CITIES[k].name])));
+  const q = await (await b.newContext({ viewport: { width: 360, height: 800 }, locale: "fr-FR", timezoneId: "Europe/Paris" })).newPage(); await q.route(/firestore|identitytoolkit|whazup-chiffres/, (r) => r.abort());
+  await q.goto(adresse + "/"); await q.waitForFunction(() => document.body.classList.contains("wz-nocity") && document.getElementById("wz-pop-cities") && document.getElementById("wz-regions-btn") && !document.documentElement.classList.contains("wz-boot"), null, { timeout: 30000 });
+  await q.waitForTimeout(3000); g.rien = await q.evaluate(lire, true); await b.close(); return g;
 };

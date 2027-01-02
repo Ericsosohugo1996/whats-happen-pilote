@@ -8,6 +8,10 @@ assert(/ data-q="#nav-idea"/.test(b) && / data-q="#nav-carnet-btn"/.test(b) && /
 const t = /<template id="wz-prem-t">([\s\S]*?)<\/template>/.exec(b)[1]; assert(!/<button(?![^>]*data-q)/.test(t.replace(/<button[^>]*hidden[^>]*>|<button[^>]*data-view[^>]*>/g, "")), "un bouton sans correspondance");
 // aucune sortie, aucun compteur ni aucune ville figés dans la page
 assert(!/data-ev|nv-when">|\d+ sorties|photos-local\//.test(t) && /nv-city"><\/span>/.test(t)); const noms = JSON.parse(lire("premier-ecran.json")).noms; assert(Object.keys(noms).length > 130);
+// première visite sans ville : tous les boutons mènent à un vrai bouton, la question de chaque moment de la journée est là, aucune sortie figée
+const r = /<template id="wz-prem-r">([\s\S]*?)<\/template>/.exec(b)[1]; assert(!/<button(?![^>]*data-q)/.test(r.replace(/<button[^>]*hidden[^>]*>|<button[^>]*data-view[^>]*>/g, "")), "première visite : un bouton sans correspondance");
+assert(/ data-q="#wz-locate-top"/.test(r) && / data-q="#wz-regions-btn"/.test(r) && /wz-nocity/.test(r) && !/data-ev|\d+ sorties|photos-local\//.test(r));
+for (const m of ["matin", "aprem", "nuit"]) assert(new RegExp('\\[data-wz-moment="?' + m + '"?\\]').test(r), "question du moment « " + m + " » absente : relire avec premier-ecran-lire.js");
 assert(/"ti"|\.ti = /.test(lire("premieres-villes.js")) && /\.ti = /.test(lire("premieres-cartes.js")));
 // le bonhomme parti avant l'arrivée d'app.js : le vrai accueil se prépare tout de suite, sans l'attente de 3,4 s
 assert(/getElementById\("wz-veil-mascot"\) \|\| window\.__wzPrem\) \{/.test(lire("app.js")) && /window\.__wzPrem=1600/.test(b), "l'accueil rapide ne doit pas attendre l'ancienne minuterie");
