@@ -13,4 +13,6 @@ const r = /<template id="wz-prem-r">([\s\S]*?)<\/template>/.exec(b)[1]; assert(!
 assert(/ data-q="#wz-locate-top"/.test(r) && / data-q="#wz-regions-btn"/.test(r) && /wz-nocity/.test(r) && !/data-ev|\d+ sorties|photos-local\//.test(r));
 for (const m of ["matin", "aprem", "nuit"]) assert(new RegExp('\\[data-wz-moment="?' + m + '"?\\]').test(r), "question du moment « " + m + " » absente : relire avec premier-ecran-lire.js");
 assert(/"ti"|\.ti = /.test(lire("premieres-villes.js")) && /\.ti = /.test(lire("premieres-cartes.js")));
+// le bonhomme parti avant l'arrivée d'app.js : le vrai accueil se prépare tout de suite, sans l'attente de 3,4 s
+assert(/getElementById\("wz-veil-mascot"\) \|\| window\.__wzPrem\) \{/.test(lire("app.js")) && /window\.__wzPrem=1600/.test(b), "l'accueil rapide ne doit pas attendre l'ancienne minuterie");
 console.log("premier-ecran : tout est bon");

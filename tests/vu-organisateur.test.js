@@ -82,3 +82,9 @@ test("doublon d'une fiche elle-même réunie à une autre : on suit l'ancien ide
   assert.strictEqual(ids([{ id: "a", date: "2027-01-30" }, { id: "c", date: "2027-01-30", anciensIds: ["b"] }]), "c");
   assert.strictEqual(ids([{ id: "a", date: "2027-01-30", anciensIds: ["b"] }]), "a");
 });
+test("sortie d'un seul jour, passée, que la source étale sur un an : retirée chaque jour jusqu'à « jusqua », sans toucher l'édition suivante", () => {
+  const T = [{ id: "a", date: "2026-12-31", jusqua: "2027-12-19", reportee: true }], reste = (date) => require("../vu-organisateur.js").doublons([{ id: "a", date }], T, () => {}).length;
+  assert.strictEqual(reste("2027-01-02"), 0);
+  assert.strictEqual(reste("2027-06-15"), 0);
+  assert.strictEqual(reste("2027-12-20"), 1);
+});

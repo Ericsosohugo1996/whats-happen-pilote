@@ -23,6 +23,8 @@ const { enFamille } = require("./en-famille.js");   // FAMILLE : sorties à fair
 const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const VACANCES = require("./vacances-hiver.js");   // vacances d'hiver : dates par zone
+const SALLES = require("./salles.js");   // SALLES : le programme de chaque salle, sorties/salle/
+const CARNAVAL = require("./carnaval.js");   // CARNAVAL : les dates déjà annoncées, sorties/carnaval/
 const VALENTIN = require("./saint-valentin.js");   // Saint-Valentin : sorties prévues pour l'occasion, puis idées du 12 au 14 février
 const VOISINES = require("./communes-voisines.js");
 const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
@@ -236,7 +238,7 @@ function itemsHtml(ev, today, max) {
   for (const e of ev.slice(0, max)) {
     const dbl = e.date + (e.time || "") + hrefOf(e); if (vus.has(dbl)) continue; vus.add(dbl);   // même sortie venue de deux sources
     if (e.date !== curDay) { if (curDay) html += "</ul>\n"; curDay = e.date; html += "<div class=\"day\" data-j=\"" + esc(e.date) + "\">" + esc(dayLabel(e.date, today)) + "</div>\n<ul>\n"; }
-    const meta = [MARCHES.mention(e), e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", e.__ou || lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
+    const meta = [MARCHES.mention(e), e.time ? e.time.replace(":", "h") : e.horaires && e.horaires.debut ? "" : "Horaire : voir avec l'organisateur", e.__ou != null ? e.__ou : lieu(e.place).slice(0, 60), e.price && !/voir sur place|non pr/i.test(e.price) ? prixCourt(e.price) : "", e.__n > 1 ? e.__n + " dates jusqu'au " + shortDate(e.__fin).replace(/^1 /, "1er ") : ""].filter(Boolean).join(" · ");
     const pg = PAGES.get(e.id);
     const fin = String(e.dateFin || e.dateEnd || "").slice(0, 10), c = sortiePages.carte({ esc, href: hrefOf(e), photo: pg && pg.photo, tag: e.category || "Sortie", titre: TITRES.clair(e), meta });
     html += /^\d{4}-\d\d-\d\d$/.test(fin) && fin > e.date ? c.replace("<li ", "<li data-f=\"" + fin + "\" ") : c;   // dernier jour : lu par jour-exact.js
@@ -446,6 +448,7 @@ async function main() {
   // pages ciblées que Google peut lire aujourd'hui (pas un simple renvoi) : relevées avant que sorties/ soit refait
   const lisibles = new Set(connus.sous.filter((r) => { try { return !/name="robots" content="noindex/.test(fs.readFileSync(path.join(OUT, r, "index.html"), "utf8").slice(0, 3000)); } catch (e) { return false; } }));
   const enLigne = (ville, page) => !/^(noel|halloween|carnaval|saint-valentin|nuits-de-la-lecture|vacances-d-hiver)$/.test(page) && lisibles.has(ville + "/" + page);   // les fêtes ont leur propre règle (pages-saison.js)
+  const sallesAvant = SALLES.lire(OUT);   // SALLES : adresses déjà données
   const memoireNA = nouvelAn.lireMemoire(OUT);   // soirées du dernier 31 décembre, pour les pages d'attente
   const memoireSaison = SAISON.lire(OUT);   // SAISON : titres des dernières pages Noël et Halloween
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -872,6 +875,31 @@ async function main() {
   } catch (e) { console.log("fêtes gardées : non faites cette fois (les autres pages continuent) :", e.message); }
   SAISON.ecrire(OUT, memoireSaison);
 
+  // CARNAVAL : une page pour toute la France, avec la commune et le département de chaque carnaval
+  let carnavals = 0;
+  try {
+    const loinC = []; for (const key of Object.keys(cities)) { try { const l = JSON.parse(fs.readFileSync(path.join("data", "events-loin", key + ".json"), "utf8")); if (Array.isArray(l)) loinC.push(...l.filter((e) => e && e.title && CARNAVAL.vrai(e.title))); } catch (e) {} }
+    const debut = SITE + "/" + OUT + "/", faites = new Set(urls.map((x) => x.u));
+    const r = CARNAVAL.page(Object.values(hubsLong).flat().concat(loinC), { byName, nameKey, km, coords, cities, today, shell, esc, itemsHtml, shortDate, SITE, OUT, doute: (e) => MARCHES.mention(e) || skipReason(e),
+      villes: ents.filter((E) => faites.has(debut + E.slug + "/carnaval/")).map((E) => ({ nom: E.name, href: "/" + OUT + "/" + E.slug + "/carnaval/" })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
+    write("carnaval", r.html); if (r.google) { urls.push({ u: debut + "carnaval/", p: "0.7" }); carnavals = r.n; }
+    console.log("carnavals en France :", r.n, "dans", r.lieux, "communes");
+  } catch (e) { console.log("page des carnavals : non faite cette fois (les autres pages continuent) :", e.message); }
+
+  // SALLES : une page par salle assez fournie, avec tout ce que le catalogue connaît (pas seulement 14 ou 90 jours)
+  let salles = 0;
+  try {
+    const tout = [];
+    for (const d of ["events", "events-loin"]) for (const key of Object.keys(cities)) { try { const l = JSON.parse(fs.readFileSync(path.join("data", d, key + ".json"), "utf8")); if (Array.isArray(l)) tout.push(...l.filter((e) => e && e.title && e.date && e.date >= today)); } catch (e) {} }
+    const villes = {}; for (const x of ents) if (x.kind === "ville") villes[x.key] = "/" + OUT + "/" + x.slug + "/"; else villes[x.name + "|" + x.dept] = "/" + OUT + "/" + x.slug + "/";
+    const hab = new Map(); try { for (const c of JSON.parse(fs.readFileSync("communes-recherche.json", "utf8"))) { const k = nameKey(c[0]); hab.set(k + "|" + c[1], c[4]); hab.set(k, Math.max(hab.get(k) || 0, c[4])); } } catch (e) {}
+    const habitants = (nom, dept) => { for (const k of [nameKey(nom), nameKey(nom).replace(/^(le|la|les|l) /, "")]) { const n = hab.get(k + (dept ? "|" + dept : "")); if (n) return n; } return 0; };   // « près de Toulouse » : seulement si la ville est bien plus grande
+    const r = SALLES.pages({ sorties: tout, connus: sallesAvant, villes, o: { shell, esc, itemsHtml, parMois, rubriques, joinFr, shortDate, slugify, ldList: (n, l) => Object.assign(ldList(n, l, ""), { name: n }), today, km, coords, cities, habitants, SITE, OUT, ordre: sortEv, doute: (e) => MARCHES.mention(e) || skipReason(e),
+      communes: byName, nameKey, commune: (e) => CARNAVAL.commune(e, { byName, nameKey, km, coords, cities }), regrouper: (l, v) => regrouper(l, { titleKey, nameKey, venueOf: () => "", ville: v }) } });
+    urls.push(...r.urls.map((u) => ({ u, p: "0.6" }))); salles = r.urls.length;
+    console.log("salles :", r.liste.length, "pages,", r.urls.length, "proposées à Google · reliées depuis", SALLES.relier({ parVille: r.parVille, villes, cities, esc, OUT }), "pages de villes");
+  } catch (e) { console.log("pages des salles : non faites cette fois (les autres pages continuent) :", e.message); }
+
   // 4 bis. adresses déjà en ligne qui n'ont plus assez de sorties : page légère ou renvoi, jamais une page introuvable (voir pages-stables.js)
   try {
     const n = STABLES.completer({ dossier: OUT, connus, voisines: voisines.liens, ents, communes, cities, hubs, coords, lointaines: lointaines.map((x) => x.e), propres: (nom, dept) => sortEv((com.get(nom + "|" + dept) || { ev: [] }).ev),
@@ -891,6 +919,8 @@ async function main() {
     canonical: SITE + "/" + OUT + "/",
     body: "<h1>Sorties en France, ville par ville</h1>\n<p class=\"lead\">Choisis ta ville pour voir les sorties des prochains jours.</p>\n" +
       (NA.urls.length ? "<p class=\"lead\"><a href=\"/" + OUT + "/nouvel-an/\">Nouvel An : les soirées du 31 décembre, ville par ville</a></p>\n" : "") +
+      (carnavals ? "<p class=\"lead\"><a href=\"/" + OUT + "/carnaval/\">Carnaval : " + carnavals + " dates déjà annoncées</a></p>\n" : "") +
+      (salles ? "<p class=\"lead\"><a href=\"/" + OUT + "/salle/\">Salles de concert et théâtres : leur programme</a></p>\n" : "") +
       ((PAGES.agenda || []).length ? "<p class=\"lead\"><a href=\"/" + OUT + "/agenda/\">L’agenda complet, mois par mois</a></p>\n" : "") + lis(V) +
       (C.length ? "<h2>Autres communes</h2>\n" + lis(C) : "")
   }));

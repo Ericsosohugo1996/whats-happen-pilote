@@ -296,10 +296,13 @@ for (const { kind, file } of SOURCES) {
   }
   // le dernier jour oublié par le fichier officiel du tourisme (« du 14 au 17 janvier » noté jeudi, vendredi, samedi) : voir dernier-jour.js
   if (kind === "events") console.log("tourisme : dernier jour rétabli :", require("./dernier-jour.js").completer(items));
+  let billetsParis = null;
   // événements officiels de la Ville de Paris (paris-events-sync.js) : on les ajoute, sans doublon avec DATAtourisme
   if (kind === "events" && fs.existsSync("paris-events.json")) {
     try {
-      const extra = JSON.parse(fs.readFileSync("paris-events.json", "utf8"));
+      let extra = JSON.parse(fs.readFileSync("paris-events.json", "utf8"));
+      // spectacles dont la billetterie connaît les séances : plus affichés les jours où ils ne jouent pas (voir seances-paris.js)
+      try { billetsParis = JSON.parse(fs.readFileSync("ticketmaster-events.json", "utf8")); const r = require("./seances-paris.js").remplacer(extra, billetsParis, rememberOldId, REC.parisToday(0)); extra = r.paris; const r2 = require("./seances-paris.js").remplacer(items, billetsParis, rememberOldId, REC.parisToday(0)); items = r2.paris; console.log("spectacles de Paris montrés seulement les jours de séance :", r.n, "de paris.fr,", r2.n, "de l'office de tourisme"); } catch (e) { billetsParis = null; console.log("seances-paris.js, ignoré :", e.message); }
       const fold = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const added = ajouterSource(items, extra, (e) => (e.city === "paris" ? fold(e.title) + "|" + e.date : null));
       console.log("événements Ville de Paris ajoutés :", added);
@@ -338,7 +341,7 @@ for (const { kind, file } of SOURCES) {
   // concerts, soirées et sport via Ticketmaster (ticketmaster-sync.js) : on les ajoute, sans doublon (même ville, même titre, même jour)
   if (kind === "events" && fs.existsSync("ticketmaster-events.json")) {
     try {
-      const extra = JSON.parse(fs.readFileSync("ticketmaster-events.json", "utf8"));
+      const extra = billetsParis || JSON.parse(fs.readFileSync("ticketmaster-events.json", "utf8"));   // déjà complétées par seances-paris.js
       const fold2 = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       // lot 2A : la recherche Ticketmaster autour d'une ville (rayon 40 km) peut ranger une salle de Paris à Melun.
       // Si une autre ville Whazup est plus proche d'au moins 10 km, on range l'événement dans la ville la plus proche.
