@@ -28,5 +28,8 @@ test("« 19h00-19h00 » : seul le début reste", () => assert.deepEqual(un({ tit
 test("adresse écrite deux fois", () => {
   assert.equal(tidyPlace("Place du 8 Mai, Place du 8 Mai, 41160 Morée"), "Place du 8 Mai, 41160 Morée");
   assert.equal(tidyPlace("Manziat, Manziat"), "Manziat, Manziat");
+  assert.equal(tidyPlace("Zénith de Dijon null Rue de Colchide, Dijon"), "Zénith de Dijon, Rue de Colchide, Dijon");
+  assert.equal(tidyPlace("Salle, null, Belfort"), "Salle, Belfort"); assert.equal(tidyPlace("null, Belfort"), "Belfort");
+  assert.equal(tidyPlace("Bar Null, Paris"), "Bar Null, Paris"); assert.equal(tidyPlace("Rue de la Nullité, Paris"), "Rue de la Nullité, Paris");
   assert.equal(tidyPlace("Paris, 75011 Paris"), "Paris, 75011 Paris");
 });
