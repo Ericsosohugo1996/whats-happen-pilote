@@ -128,9 +128,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
     }
     allEvents().forEach(function (ev) {
       if (!ev.lat || !ev.lng) return;
-      var vois = !state.userPos && ev.city !== state.city; if (vois && (!S.large || ev.isPlace || ev.isBar)) return;
-      if (vois && (nb = nb || (window.__wzNeighbors ? window.__wzNeighbors(state.city) || [] : [])).indexOf(ev.city) < 0) return;
-      var d = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); if (vois && d > 15) return;
+      var vois = !state.userPos && ev.city !== state.city; if (vois && (!(S.large || S.loin) || ev.isPlace || ev.isBar)) return;   // Surprends-moi (S.loin) : sans position, une sortie de la ville voisine compte aussi, comme avec une position
+      if (vois && !S.loin && (nb = nb || (window.__wzNeighbors ? window.__wzNeighbors(state.city) || [] : [])).indexOf(ev.city) < 0) return;
+      var d = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); if (vois && d > (S.loin || 15)) return;
       if (state.userPos && d > Math.max(state.radiusKm || 20, S.loin || 20)) return;
       if (S.zone === "near" && d > 2) return;
       var o = {}; for (var k in ev) o[k] = ev[k]; o.distance = d; out.push(o);
