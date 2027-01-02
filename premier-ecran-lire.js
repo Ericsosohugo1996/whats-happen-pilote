@@ -1,7 +1,7 @@
 // premier-ecran-lire.js — lit le vrai accueil dans un navigateur et rend le gabarit de premier-ecran.json. Lancé par « node premier-ecran.js lire http://localhost:8080 ».
 "use strict";
 const lire=async()=>{
-  const sel=['.nv-head, header#nv-head','#nv-hero','#wz-nav'],garde=sel.map(s=>document.querySelector(s));
+  const sel=['.nv-head, header#nv-head','#nv-aurora','#nv-hero','#wz-nav'],garde=sel.map(s=>document.querySelector(s));
   const H=new Map();   // vrai élément -> copie
   const balise=e=>e===document.documentElement?'x-html':e===document.body?'x-body':e.tagName.toLowerCase();
   const ATT=/^(class|id|type|aria-.*|data-nv|data-when|data-mag|data-view|data-i18n|data-wznav|placeholder|role|width|height|viewBox|d|fill|stroke.*|src|alt|href|style|hidden|cx|cy|r|x|y|rx|ry|x1|x2|y1|y2|points|transform)$/;
