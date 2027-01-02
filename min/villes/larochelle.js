@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"larochelle",s:[],i:{},l:{},m:{larochelle:[{title:"Marché Central des Halles",place:"17 rue Léonce Vieljeux, La Rochelle",recurring:"Tous les matins 8h-13h30 (7j/7) ; extension mer./sam. 7h-13h30 ; marché du soir vendredi place de Verdun 13h30-19h30",description:"Le marché couvert central de La Rochelle, ouvert tous les matins de l'année."}]},d:{}};

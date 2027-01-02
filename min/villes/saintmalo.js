@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"saintmalo",s:[],i:{},l:{},m:{saintmalo:[{title:"Halle de Rocabey",place:"Rocabey, Saint-Malo",recurring:"Lundi, jeudi et samedi, 8h-12h30",description:"Le marché couvert du quartier de Rocabey à Saint-Malo."}]},d:{}};

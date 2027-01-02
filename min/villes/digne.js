@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"digne",s:[],i:{},l:{},m:{digne:[{title:"Marché provençal de Digne-les-Bains",place:"Place du Général de Gaulle et Boulevard Gassendi, Digne-les-Bains",recurring:"Mercredi et samedi matin",description:"Élu plus beau marché de la région PACA et 7e de France en 2022."}]},d:{}};

@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"montdemarsan",s:[],i:{},l:{},m:{montdemarsan:[{title:"Marché Saint-Roch",place:"Marché Saint-Roch, Mont-de-Marsan",recurring:"Mardi et samedi matin",description:"Le marché traditionnel de Mont-de-Marsan, avec les Arènes le mardi."}]},d:{}};

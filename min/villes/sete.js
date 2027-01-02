@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"sete",s:[],i:{},l:{},m:{sete:[{title:"Marché du centre-ville",place:"Centre-ville, Sète",recurring:"Lundi, mercredi et vendredi matin",description:"Les marchés hebdomadaires du centre-ville de Sète."}]},d:{}};

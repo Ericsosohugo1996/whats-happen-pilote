@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"bourgenbresse",s:[],i:{},l:{},m:{bourgenbresse:[{title:"Petite Halle",place:"Jean Macé, Bourg-en-Bresse",recurring:"Du mardi au dimanche, 8h-13h",description:"Le marché couvert de Bourg-en-Bresse, ouvert toute la semaine."}]},d:{}};

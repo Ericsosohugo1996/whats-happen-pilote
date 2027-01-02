@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"nancy",s:[],i:{},l:{},m:{nancy:[{title:"Marché Central",place:"Place Henri Mengin, Nancy",recurring:"Du mardi au samedi 7h-19h, dimanche 9h-13h30 (fermé le lundi)",description:"Le marché couvert central de Nancy, alimentation, fleurs et livres."}]},d:{}};

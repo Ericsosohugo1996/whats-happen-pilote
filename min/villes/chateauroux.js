@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"chateauroux",s:[],i:{},l:{},m:{chateauroux:[{title:"Marché Place Monestier",place:"Place Monestier, Châteauroux",recurring:"Du mardi au samedi, 7h-13h",description:"Le marché du centre-ville de Châteauroux, produits fermiers et artisanaux."}]},d:{}};

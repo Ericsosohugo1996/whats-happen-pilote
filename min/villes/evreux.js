@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"evreux",s:[],i:{},l:{},m:{evreux:[{title:"Marché Place Clemenceau",place:"Place Clemenceau, Évreux",recurring:"Mercredi et samedi, 8h-13h",description:"Le marché principal du centre-ville d'Évreux."}]},d:{}};

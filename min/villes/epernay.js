@@ -1,0 +1,1 @@
+window.__wzV=window.__wzV||{v:"epernay",s:[],i:{},l:{},m:{epernay:[{title:"Halle Saint-Thibault",place:"Halle Saint-Thibault, Épernay",recurring:"Mercredi matin (petit marché), samedi matin (grand marché, environ 50 commerçants)",description:"Le marché couvert principal d'Épernay, capitale du Champagne."}]},d:{}};
