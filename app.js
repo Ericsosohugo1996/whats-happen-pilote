@@ -13636,7 +13636,8 @@ const LANDMARK_INFO = {
   "Les Halles": {
     scene: "marche",
     caption: "Marché couvert du centre-ville depuis le XIᵉ siècle : boucherie, fromagerie, maraîchers et fleuriste, du mardi au samedi.",
-  },  "Cathédrale Notre-Dame de Rouen": {
+  },
+  "Cathédrale Notre-Dame de Rouen": {
     scene: "village",
     photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Cath%C3%A9drale_de_Rouen.jpg",
     caption: "Chef-d'œuvre gothique immortalisé par Claude Monet dans sa célèbre série de tableaux peints sous différentes lumières.",
