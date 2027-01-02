@@ -22,6 +22,7 @@ const { enFamille } = require("./en-famille.js");   // FAMILLE : sorties à fair
 const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const VACANCES = require("./vacances-hiver.js");   // vacances d'hiver : dates par zone
+const VALENTIN = require("./saint-valentin.js");   // Saint-Valentin : sorties prévues pour l'occasion, puis idées du 12 au 14 février
 const VOISINES = require("./communes-voisines.js");
 const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
 
@@ -265,6 +266,7 @@ const rubriques = (l, n) => { const m = new Map(); for (const e of l) { const c 
 // pour le titre Google : toujours dans le même ordre, pour qu'il ne change pas chaque nuit, et seulement des rubriques bien présentes (3 sorties au moins, ou 1 dans une petite liste)
 const ORDRE_TITRE = [["Musique", "concerts"], ["Expo", "expos"], ["Spectacles", "spectacles"], ["Soirée", "soirées"], ["Marché", "marchés"], ["Famille", "famille"], ["Sport", "sport"], ["Brocante", "brocantes"]];
 const enTitre = (ev) => { const min = ev.length >= 30 ? 3 : 1; return ORDRE_TITRE.filter(([c]) => ev.filter((e) => e.category === c).length >= min).slice(0, 3).map((x) => x[1]).join(", ").replace(/^./, (c) => c.toUpperCase()); };
+const pluriel = (n, un, des) => n + " " + (n > 1 ? des : un);
 const nFr = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 const isUrl = (u) => /^https?:\/\/\S+$/i.test(String(u || ""));
 const venueOf = (e) => lieu(e.place);
@@ -564,6 +566,10 @@ async function main() {
       if (T.places) { if (pl.length >= MIN_PLACES) tp.push({ T, sub: pl, from: today, to: last }); continue; }
       let sub, from = today, to = last;
       if (T.weekend) { sub = ev.filter((e) => e.date >= wkA && e.date <= wkB); from = wkA; to = wkB; }
+      else if (T.slug === "saint-valentin") {
+        const v = E.kind === "ville" ? VALENTIN.trier(E.evLong, { an: today.slice(0, 4), estDe: T.test, doute: (e) => MARCHES.mention(e) || skipReason(e) }) : null;
+        if (v) tp.push({ T, sub: v.special.concat(v.idees), from: v.du, to: v.au, V: v }); continue;
+      }
       else if (T.long) { if (E.kind !== "ville") continue; sub = uneFois(E.evLong.filter((e) => e.date <= T.long && T.test(e, E))); to = T.long; }   // un marché qui dure 20 jours n'apparaît qu'une fois (à sa première date)
       else if (E.kind === "ville" && LOIN_THEMES.has(T.slug)) { sub = regrouper(E.evLoin.filter(T.test), { titleKey, nameKey, venueOf, ville: name }); to = loin; }
       else sub = ev.filter(T.test);
@@ -633,7 +639,7 @@ async function main() {
 
     // pages ciblées ; formulaire de l'email du jeudi : seulement pour les villes du site, qui ont une sélection
     const mail = E.kind === "ville" && hubs[key] ? inscrire(key, name) : "";
-    for (const { T, sub, from, to } of tp) {
+    for (const { T, sub, from, to, V } of tp) {
       if (T.external) continue;
       if (T.places) {
         const can = SITE + "/" + OUT + "/" + slug + "/a-voir/";
@@ -675,6 +681,13 @@ async function main() {
           desc = "Où fêter le Nouvel An " + A.a(name) + " ? " + n + " réveillons, soirées et sorties de la Saint-Sylvestre. Dates, horaires et lieux.";
           intro2 = n + " réveillons et soirées du Nouvel An " + A.a(name) + ".";
         }
+      } else if (T.slug === "saint-valentin") {
+        const an = today.slice(0, 4), q = duAu(V.du, V.au), k = V.special.length;
+        h1 = "Que faire pour la Saint-Valentin " + an + " " + A.a(name) + " ?";
+        title = "Saint-Valentin " + an + " " + A.a(name) + " : " + n + " idées de sortie à deux | Whazup";
+        desc = "Que faire pour la Saint-Valentin " + A.a(name) + " ? " + n + " concerts, spectacles et soirées " + A.a(name) + " et autour, " + q + ". Dates, horaires, lieux et prix quand ils sont connus.";
+        intro2 = (k ? pluriel(k, "sortie prévue", "sorties prévues") + " spécialement pour la Saint-Valentin " + A.a(name) + " et autour" + (V.idees.length ? ", et " + pluriel(V.idees.length, "autre idée", "autres idées") + " " + q : "")
+          : "Aucune sortie annoncée spécialement pour la Saint-Valentin " + A.a(name) + " pour l’instant, à notre connaissance. Voici " + n + " idées pour sortir à deux " + q) + ".";
       } else if (T.slug === "vacances-d-hiver") {
         const v = VACANCES.de(key, today), an = today.slice(0, 4), q = duAu(v.du, v.au), z = v.zone === "Corse" ? "Corse" : "zone " + v.zone;
         h1 = "Vacances d’hiver " + an + " " + A.a(name) + " : que faire avec les enfants ?";
@@ -729,6 +742,10 @@ async function main() {
           (others.length ? "<h2>Autres animations de Noël</h2>\n" + itemsHtml(others, today, b) : "");
         rest = n - a - b;
         ordered = mkts.concat(others);
+      } else if (V) {
+        const reste1 = Math.max(0, MAX_THEME_LISTED - V.special.length);
+        listing = (V.special.length ? "<h2>Prévues pour la Saint-Valentin</h2>\n" + itemsHtml(V.special, today, MAX_THEME_LISTED) : "") + (V.idees.length ? "<h2>" + (V.special.length ? "Autres idées" : "Idées") + " de sortie à deux, " + esc(duAu(V.du, V.au)) + "</h2>\n" + itemsHtml(V.idees, today, reste1) : "");
+        rest = V.idees.length - reste1;
       } else if (E.kind === "ville" && LOIN_THEMES.has(T.slug)) {
         const M = parMois(sub), id = (x) => slugify(x.titre);
         listing = (M.length > 1 ? "<ul class=\"chips\" aria-label=\"Aller au mois\">\n" + M.map((x) => "<li><a href=\"#" + id(x) + "\">" + esc(x.titre.split(" ")[0]) + " (" + nFr(x.l.length + x.reste) + ")</a></li>").join("\n") + "\n</ul>\n" : "") +

@@ -20,7 +20,7 @@ const FETES = {
   // janvier à avril : une page seulement dans les villes où au moins 5 vraies sorties sont annoncées (city-pages.js), jamais avant
   "nuits-de-la-lecture": { nom: "Nuits de la lecture", de: "des Nuits de la lecture", debut: "01-02", fin: "01-31", suite: "", quoi: "lectures, contes et animations", des: "début janvier", passe: (y) => "Les Nuits de la lecture " + y + " sont passées.", test: /nuits? de la lecture/ },
   "carnaval": { nom: "Carnaval", de: "de carnaval", debut: "01-02", fin: "04-15", suite: "", quoi: "défilés, bals et animations", des: "début janvier", passe: (y) => "Le carnaval " + y + " est passé.", test: /(^|[^a-z])carnaval([^a-z]|$)/ },
-  "saint-valentin": { nom: "Saint-Valentin", de: "de la Saint-Valentin", debut: "01-10", fin: "02-15", suite: "", quoi: "concerts, dîners et spectacles", des: "mi-janvier", passe: (y) => "La Saint-Valentin " + y + " est passée.", test: /(^|[^a-z])(saint|st)[ .-]{1,2}valentin/ },
+  "saint-valentin": { nom: "Saint-Valentin", de: "de la Saint-Valentin", debut: "01-02", fin: "02-15", suite: "", quoi: "concerts, dîners et spectacles", des: "début janvier", passe: (y) => "La Saint-Valentin " + y + " est passée.", test: /(^|[^a-z])(saint|st)[ .-]{1,2}valentin/ },
   // vacances scolaires d'hiver : dates de la zone de chaque ville, sorties pour les enfants seulement (vacances-hiver.js)
   "vacances-d-hiver": { nom: "Vacances d’hiver", de: "des vacances d’hiver", debut: "01-02", fin: "03-07", suite: "", quoi: "que faire avec les enfants ?", des: "début janvier", passe: (y) => "Les vacances d’hiver " + y + " sont passées.",
     finie: (ici, y) => "Vacances d’hiver " + ici + " : celles de " + y + " sont passées", zone: true, test: VACANCES.pendant }
