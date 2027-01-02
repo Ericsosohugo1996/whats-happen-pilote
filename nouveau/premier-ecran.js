@@ -42,7 +42,7 @@
   function cible(e){ return e.target.closest&&e.target.closest("[data-q]"); }
   R.addEventListener("pointerdown",function(e){ var t=cible(e); appui=t; if(t) marque(t); },{passive:true});
   R.addEventListener("pointercancel",function(){ appui=null; if(!q) marque(null); },{passive:true});
-  R.addEventListener("click",function(e){ e.preventDefault(); var t=cible(e); appui=null; if(!t) return; q=t.getAttribute("data-q"); champ=t.tagName==="INPUT"?t:null; marque(t); window.__wzTouche=Math.round(performance.now()); if(/surprise|idea|sur-top/.test(q)) ["min/nouveau/surprise.js","min/idea.js"].forEach(function(f){ var l=document.createElement("link"); l.rel="preload"; l.as="script"; l.href=f; document.head.appendChild(l); }); });   // « Surprends-moi » et « Une idée ? » : leurs fichiers partent au toucher, sans attendre la première photo
+  R.addEventListener("click",function(e){ e.preventDefault(); var t=cible(e); appui=null; if(!t) return; q=t.getAttribute("data-q"); champ=t.tagName==="INPUT"?t:null; marque(t); window.__wzTouche=Math.round(performance.now()); if(/surprise|idea|sur-top/.test(q)) ["nouveau/surprise","idea"].forEach(function(f){ var l=document.createElement("link"); l.rel="preload"; l.as="script"; l.href="min/"+f+".js"; document.head.appendChild(l); }); });   // « Surprends-moi » et « Une idée ? » : leurs fichiers partent au toucher, sans attendre la première photo
   // la première visite peut déjà faire défiler l'écran écrit : le vrai reprend à la même hauteur
   // (pendant qu'il se prépare, la page s'élargit un instant et cet écran revenait tout en haut : un saut sans doigt posé est annulé)
   var H=R.querySelector(".wz-nocity")&&R.querySelector("x-html"),haut=0,doigt=0;

@@ -4,7 +4,7 @@ const source = lire("nouveau/premier-ecran.js"), ligne = source.split("\n").find
 const regle = new RegExp(/if\(\/([^/]+)\/\.test\(q\)\)/.exec(ligne)[1]);
 ["[data-nv=surprise]", "#wz-sur-top", "#nav-idea"].forEach((q) => assert(regle.test(q), q));
 ["#nv-q", "#nav-carnet-btn", "#wz-nav .wz-cam", "[data-nv=city]"].forEach((q) => assert(!regle.test(q), q));
-["min/nouveau/surprise.js", "min/idea.js"].forEach((f) => { assert(ligne.includes(f)); assert(fs.existsSync(path.join(__dirname, "..", f))); });
+["nouveau/surprise", "idea"].forEach((f) => { assert(ligne.includes(`"${f}"`)); assert(fs.existsSync(path.join(__dirname, "..", "min", f + ".js"))); });
 assert(lire("index.html").includes("surprise|idea|sur-top"), "lancer node premier-ecran.js");
 assert(/__wzApresPhoto&&!window\.__wzTouche&&/.test(lire("home-v2.js")));
 console.log("surprise touchée tôt : bon");
