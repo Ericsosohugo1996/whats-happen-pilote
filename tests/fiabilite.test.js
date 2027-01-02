@@ -96,12 +96,6 @@ test("année mal écrite dans le texte : corrigée seulement si le jour de la se
   assert.strictEqual(f("les samedi 9 et dimanche 10 janvier 2026", "2027-01-09", "2027-01-10"), "les samedi 9 et dimanche 10 janvier 2027");
   for (const t of ["le samedi 24 janvier 2026", "le vendredi 15 janvier 2026", "le dimanche 24 janvier 2027"]) assert.strictEqual(f(t, "2027-01-24"), t);   // vrai texte de 2026, autre jour, déjà juste
 });
-test("« Rando-resto » publiées en série par une application : retirées ; les vraies randonnées restent", () => {
-  const link = "https://openagenda.com/randodate/events/x";
-  assert.strictEqual(passe({ title: "Rando-resto — Marmande", link }).length, 0);
-  assert.strictEqual(passe({ title: "Rando-galette des rois", link }).length, 1);
-  assert.strictEqual(passe({ title: "Rando-resto — Marmande", link: "https://openagenda.com/club-de-marche/events/x" }).length, 1);
-});
 test("l'organisateur écrit que le public n'entre pas : retiré ; adhérents, tarif scolaire et public réservé restent", () => {
   for (const price of ["Scolaires", "Représentation scolaire", "Scolaires (24) pour CE2 et cycles 3 (CM1-CM2)", "Séance réservée aux élèves et parents", "Visitorat strictement professionnel", "Sur réservation - Représentations scolaires", "Réservé aux résidents du foyer", "Invitation pour les professionnels"]) assert.strictEqual(passe({ price }).length, 0, price);
   assert.strictEqual(passe({ price: "Tarif scolaire 5,50€", description: "Représentation scolaire - Danse" }).length, 0);
