@@ -131,7 +131,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       var vois = !state.userPos && ev.city !== state.city; if (vois && (!S.large || ev.isPlace || ev.isBar)) return;
       if (vois && (nb = nb || (window.__wzNeighbors ? window.__wzNeighbors(state.city) || [] : [])).indexOf(ev.city) < 0) return;
       var d = haversineKm(ref.lat, ref.lng, ev.lat, ev.lng); if (vois && d > 15) return;
-      if (state.userPos && d > Math.max(state.radiusKm || 20, 20)) return;
+      if (state.userPos && d > Math.max(state.radiusKm || 20, S.loin || 20)) return;
       if (S.zone === "near" && d > 2) return;
       var o = {}; for (var k in ev) o[k] = ev[k]; o.distance = d; out.push(o);
     });
@@ -256,6 +256,10 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
       if (ev.date !== plus(1) || m == null) return null;
       if (m < 9 * 60) return null;
       return { label: "Demain · " + hh(ev.time), score: 300 + m / 10 };
+    }
+    if (S.when === "entre") {   // « Plus tard », du lundi au mercredi : les jours entre demain et le week-end, sautés jusqu'au 2 janvier 2027
+      if (m == null || m < 9 * 60 || ev.date <= plus(1) || ev.date >= weekendDates()[0]) return null;
+      return { label: "", score: 300 + (new Date(ev.date) - new Date(plus(2))) / 864e5 * 100 + m / 10 };
     }
     if (S.when === "weekend") {
       var wk = weekendDates(); if (wk.indexOf(ev.date) === -1 || m == null || m < 9 * 60) return null;
@@ -1418,9 +1422,9 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   function goutBonus(n) { return n ? Math.min(60 * n, 180) : 0; }
   function envList(skip, mode) {
     restosLoad(); wxPrefetch();
-    var h = new Date().getHours(), now = mode === "now", order = now ? ["env"] : mode && mode !== "later" ? [mode] : (h >= 22 || h < 5) ? ["tomorrow", "weekend"] : h >= 17 ? ["tonight", "tomorrow", "weekend"] : ["today", "tomorrow", "weekend"];
+    var h = new Date().getHours(), now = mode === "now", order = now ? ["env"] : mode && mode !== "later" ? [mode] : (h >= 22 || h < 5) ? ["tomorrow", "entre", "weekend"] : h >= 17 ? ["tonight", "tomorrow", "entre", "weekend"] : ["today", "tomorrow", "entre", "weekend"];
     var out = [], got = {}, n = nowMin(), aime = gouts();
-    S = { when: order[0], want: [], sw: loadWant(), zone: "city", offset: 0, ranked: [], refine: false };
+    S = { when: order[0], want: [], sw: loadWant(), zone: "city", offset: 0, ranked: [], refine: false, loin: 25 };   // « Plus tard » va jusqu'à 25 km, comme l'écran le dit : avec une position, on s'arrêtait à 20. Au-delà de 20, seulement après tout le reste (score)
     if (["resto", "bar", "musee"].indexOf(S.sw) !== -1) S.sw = "any";   // des lieux, pas des sorties datées
     order.forEach(function (w, wi) {
       if (wi && out.length >= 40) return;
@@ -1435,7 +1439,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
         // ce qui dure des semaines (expo, marché…) passe après ce qui n'a lieu que maintenant
         var end = ev.dateFin || ev.dateEnd, long = !end || end <= ev.date ? 0 : (new Date(end) - new Date(ev.date)) / 864e5;
         got[k] = 1; out.push({ ev: ev, label: x.label, gout: !!aime[ev.category], when: now ? "now" : w === "today" ? (m >= 1020 ? "tonight" : "now") : w, sansPhoto: !vraie && !endroit,
-          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : (now ? 60 : 200) / (endroit ? 2 : 1)) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 10 ? 150 : 0) - goutBonus(aime[ev.category]) });
+          score: x.score + wi * (w === "tonight" ? 40 : 160) + Math.min(long, 30) * 2 + (open ? 40 : 0) + (vraie ? 0 : (now ? 60 : 200) / (endroit ? 2 : 1)) + (now ? (ev.distance > 2 ? 400 : 0) : ev.distance > 20 ? 600 : ev.distance > 10 ? 150 : 0) - goutBonus(aime[ev.category]) });
       });
     });
     out.sort(function (a, b) { return a.score - b.score; });
@@ -1521,7 +1525,7 @@ window.__wzIsTonight = window.__wzIsTonight || function (ev, today) {
   }
   function heureAVerifier() {
     var s0 = S, vus = {}, t = today(), we = weekendDates(), fin = we[we.length - 1];
-    S = { when: "env", want: ["any"], sw: "any", zone: "city", offset: 0, ranked: [], refine: false };
+    S = { when: "env", want: ["any"], sw: "any", zone: "city", offset: 0, ranked: [], refine: false, loin: 25 };
     try {
       return pool().filter(function (ev) { return sansHeureOk(ev, t, fin) && wantOk(ev); })
         .map(function (ev) { var f = ev.dateFin || ev.dateEnd; return { ev: ev, km: ev.distance, fin: f > ev.date ? f : "", photo: vraiePhoto(ev) ? ev.photo : "" }; })
