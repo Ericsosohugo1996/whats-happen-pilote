@@ -290,6 +290,7 @@
       return;
     }
     const overlay = document.createElement("div");
+    overlay.id = "ami-invite"; overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-label", tt("Invitation"));   // le retour du téléphone ferme l'invitation (nav-back.js) au lieu de quitter le site
     overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;";
     overlay.innerHTML = '<div style="background:#fff;border-radius:24px;padding:26px 22px 20px;max-width:360px;width:100%;text-align:center;font-family:inherit;">' +
       '<div style="font-family:Georgia,serif;font-weight:700;font-size:20px;color:#14213D;margin-bottom:10px;">Wha<span style="color:#E8655A">zup</span></div>' +
@@ -297,7 +298,7 @@
       '<div style="font-family:Georgia,serif;font-size:22px;font-weight:700;color:#14213D;margin-bottom:8px;">' + otherName.replace(/[<>&"]/g, "") + ' ' + tt("t'invite !") + '</div>' +
       '<div style="font-size:13px;color:#5B6B7A;line-height:1.5;margin-bottom:18px;">' + tt("Retrouve toutes les sorties près de chez toi et partage tes souvenirs avec") + ' ' + otherName.replace(/[<>&"]/g, "") + '.</div>' +
       '<button id="friend-invite-accept" style="width:100%;padding:13px;border-radius:999px;border:none;background:#E8655A;color:#fff;font-size:14px;font-weight:700;margin-bottom:8px;cursor:pointer;">' + tt("Accepter et rejoindre") + '</button>' +
-      '<button id="friend-invite-dismiss" style="width:100%;padding:10px;border:none;background:none;color:#5B6B7A;font-size:12.5px;cursor:pointer;">' + tt("Voir d'abord les sorties") + '</button>' +
+      '<button id="friend-invite-dismiss" class="wz-close" style="width:100%;padding:10px;border:none;background:none;color:#5B6B7A;font-size:12.5px;cursor:pointer;">' + tt("Voir d'abord les sorties") + '</button>' +
       '</div>';
     document.body.appendChild(overlay);
     function closeOverlay() {
