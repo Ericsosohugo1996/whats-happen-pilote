@@ -14,8 +14,8 @@ const CURATED_BARS = [];
     s.onerror = function () { parti = false; };
     document.body.appendChild(s);
   }
-  // lien direct vers une fiche : elle peut être l'un de ces bars, on n'attend pas
-  if (/[?&]ev=/.test(location.search)) return void document.addEventListener("DOMContentLoaded", charger);
+  // lien direct vers une fiche : elle peut être l'un de ces bars, on n'attend pas (sauf une sortie trouvée par un robot : même liste que share-event.js)
+  if (/[?&]ev=/.test(location.search) && !/[?&]ev=(oa|dt|tm|sg|pq|onoel|pfidee|nice|pbroc)-[^&]*&v=/.test(location.search)) return void document.addEventListener("DOMContentLoaded", charger);
   // sinon, dès que l'accueil est affiché (18 s au plus)
   let essais = 0, affiche = 0;
   (function voir() {

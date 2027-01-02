@@ -30,7 +30,7 @@ assert.strictEqual(A.parVille("sans liste").code, "sans liste");
 
 // la balise de index.html : quel fichier, pour quelle adresse
 const balise = /<script id="wz-ville">([\s\S]*?)<\/script>\n/.exec(fs.readFileSync(path.join(R, "index.html"), "utf8"))[1].replace("<\\/script>", "FIN");
-const demande = (search, hash, garde) => { let d = ""; vm.runInNewContext(balise, { URLSearchParams, location: { search, hash: hash || "" }, localStorage: { getItem: () => garde ? JSON.stringify(garde) : null }, document: { write: (h) => { d = /src="min\/([^"]+)\.js"/.exec(h)[1]; } } }); return d; };
+const demande = (search, hash, garde) => { let d = ""; vm.runInNewContext(balise, { window: {}, URLSearchParams, location: { search, hash: hash || "" }, localStorage: { getItem: () => garde ? JSON.stringify(garde) : null }, document: { write: (h) => { d = /src="min\/([^"]+)\.js"/.exec(h)[1]; } } }); return d; };
 assert.strictEqual(demande("?ville=paris&page=accueil"), "villes/paris"); assert.strictEqual(demande("", "", { city: "lyon" }), "villes/lyon"); assert.strictEqual(demande("?ville=paris", "", { city: "lyon", pos: true }), "villes/paris");
 assert.strictEqual(demande("", "", { city: "lyon", pos: true }), "app-villes"); assert.strictEqual(demande("?ev=x&v=paris"), "app-villes"); assert.strictEqual(demande("", "#evenement"), "app-villes"); assert.strictEqual(demande("?intro=1"), "app-villes");
 assert.strictEqual(demande(""), ""); assert.strictEqual(demande('?ville="><x>'), "");
