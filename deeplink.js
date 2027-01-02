@@ -178,6 +178,7 @@
     "paris-opendata": { t: "Source : Ville de Paris, « Que faire à Paris ? » (données ouvertes, licence ODbL)", u: "https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/" },
     "datatourisme": { t: "Source : DATAtourisme (licence ouverte)", u: "https://www.datatourisme.fr/" },
     "openagenda": { t: "Source : OpenAgenda (agendas publics des collectivités et organisateurs)", u: "https://openagenda.com/" },
+    "openagenda-direct": { t: "Source : OpenAgenda (agendas publics des collectivités et organisateurs)", u: "https://openagenda.com/" },
     "localrun": { t: "Source : Localrun.fr (licence ouverte)", u: "https://localrun.fr/calendrier-des-courses/" },
     "clermont-ferrand": { t: "Source : Ville de Clermont-Ferrand (licence ouverte)", u: "https://opendata.clermontmetropole.eu/explore/dataset/agenda-vcf/" },
     "ticketmaster": { t: "Source : Ticketmaster", u: "https://www.ticketmaster.fr/" }

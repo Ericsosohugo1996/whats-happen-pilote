@@ -13107,6 +13107,7 @@ async function fetchOpenAgendaCityEvents(source){
           lat: ev.location.latitude,
           lng: ev.location.longitude,
                    price: "Voir sur place",
+          source: "openagenda-direct",   // comparée aux autres robots par dedupe.js
           thumb: "",
           photo: photo,
           createdAt: ev.updatedAt ? Date.parse(ev.updatedAt) : (ev.createdAt ? Date.parse(ev.createdAt) : Date.now()),
@@ -13924,8 +13925,22 @@ function sansSerie(list){
 // Gardée pour son lien partagé et les favoris (sa fiche : findEventById). nouveau/vitesse.js refait la liste quand cette réponse change.
 const LIEN_EV = new URLSearchParams(location.search).get("ev");
 function communeVisible(e){ return !e.loin || !!state.userPos || e.id === LIEN_EV || state.favorites.has(e.id); }
+// Agendas OpenAgenda lus en direct (« oa-123 ») : la même sortie est souvent déjà dans nos fichiers (« oa-123-2027-01-05 »), avec son prix, ses vraies dates
+// et nos corrections. On garde alors seulement celle de nos fichiers ; une sortie donnée par deux agendas n'est montrée qu'une fois (2 janv. 2027).
+// Un ancien favori ou un lien partagé « oa-123 » ouvre la fiche gardée (findEventById). Pour annuler : remettre sansSerie(state.openAgendaEvents) ci-dessous.
+const OA_NOS_FICHES = /^(oa-\d+)-\d{4}-\d{2}-\d{2}/, OA_DIRECT = /^oa-\d+$/;
+let __directs = { a: null, b: null, n: -1, l: [] };
+function directsNouveaux(){
+  const a = state.openAgendaEvents, b = state.dataTourismeEvents;
+  if (__directs.a === a && __directs.b === b && __directs.n === b.length) return __directs.l;
+  const vus = new Set();
+  if (a.length) for (const e of b) for (const i of eventIdsOf(e)) { const m = OA_NOS_FICHES.exec(i); if (m) vus.add(m[1]); }
+  const l = sansSerie(a).filter(e => { if (!OA_DIRECT.test(e.id)) return true; if (vus.has(e.id)) return false; vus.add(e.id); return true; });
+  __directs = { a, b, n: b.length, l };
+  return l;
+}
 function allEvents(){
-  return [...SEED_EVENTS, ...state.localEvents, ...sansSerie(state.openAgendaEvents), ...state.communityEvents.filter(communeVisible), ...state.brocanteEvents, ...sansSerie(state.dataTourismeEvents), ...state.dataTourismePlaces, ...state.osmBars, ...PLACE_EVENTS, ...MARKET_EVENTS];
+  return [...SEED_EVENTS, ...state.localEvents, ...directsNouveaux(), ...state.communityEvents.filter(communeVisible), ...state.brocanteEvents, ...sansSerie(state.dataTourismeEvents), ...state.dataTourismePlaces, ...state.osmBars, ...PLACE_EVENTS, ...MARKET_EVENTS];
 }
  
 // ---- geo helpers ----
@@ -14090,6 +14105,7 @@ function findEventById(id){
   const all = allEvents();
   const hit = all.find(e => e.id === id) || eventAliasMap().get(String(id)) || state.dataTourismeEvents.find(e => e.id === id) || state.communityEvents.find(e => e.loin && e.id === id);
   if (hit) return hit;
+  if (OA_DIRECT.test(id)) return all.filter(e => eventIdsOf(e).some(i => String(i).startsWith(id + "-"))).sort((a, b) => String(a.date).localeCompare(String(b.date)))[0] || null;
   const m = PQ_DATED.exec(String(id));
   return m ? (all.find(e => e.id === m[1]) || null) : null;
 }
@@ -14098,7 +14114,7 @@ function eventIdsOf(ev){ return ev ? [ev.id].concat(Array.isArray(ev.anciensIds)
 // la liste (favoris, « j'y suis allé »…) contient-elle cette fiche, sous son identifiant ou un ancien ?
 function setHasEvent(set, ev){
   if (!ev) return false;
-  if (eventIdsOf(ev).some(i => set.has(i))) return true;
+  if (eventIdsOf(ev).some(i => { if (set.has(i)) return true; const m = OA_NOS_FICHES.exec(i); return !!m && set.has(m[1]); })) return true;
   if (!/^pq-/.test(ev.id) || PQ_DATED.test(ev.id) || !set.size) return false;
   const pre = ev.id + "-";
   for (const x of set) if (typeof x === "string" && x.startsWith(pre) && /^\d{4}-\d{2}-\d{2}$/.test(x.slice(pre.length))) return true;
@@ -15698,7 +15714,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = state.currentEventId;
     if (needAccountFor("🔒 Crée un compte gratuit pour garder tes favoris ♥ et les retrouver sur tous tes appareils.", id)) return;
     // retirer : on enlève aussi les anciens identifiants de la fiche (sinon le cœur resterait rouge)
-    const favIds = eventIdsOf(findEventById(id));
+    const favIds = eventIdsOf(findEventById(id)).flatMap(i => { const m = OA_NOS_FICHES.exec(i); return m ? [i, m[1]] : [i]; });
     if (favIds.some(i => state.favorites.has(i))) favIds.forEach(i => state.favorites.delete(i));
     else if (state.favorites.has(id)) state.favorites.delete(id);
     else state.favorites.add(id);
