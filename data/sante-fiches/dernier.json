@@ -1,19 +1,19 @@
 {
  "jour": "2027-01-02",
  "toutes": {
-  "sorties": 15169,
-  "heure": 86.4,
+  "sorties": 15137,
+  "heure": 86.6,
   "prix": 47.1,
-  "photo": 66.8,
+  "photo": 66.7,
   "texte": 93.2,
   "lien": 98.9,
-  "completes": 31
+  "completes": 31.1
  },
  "sources": {
   "datatourisme": {
    "sorties": 7397,
    "heure": 77.3,
-   "prix": 44.2,
+   "prix": 44.3,
    "photo": 38.5,
    "texte": 96.7,
    "lien": 98,
@@ -47,13 +47,13 @@
    "completes": 39.7
   },
   "paris-opendata": {
-   "sorties": 1096,
-   "heure": 74.6,
-   "prix": 85.4,
+   "sorties": 1064,
+   "heure": 76.9,
+   "prix": 85.2,
    "photo": 99.9,
    "texte": 99.2,
    "lien": 100,
-   "completes": 63.3
+   "completes": 65.2
   }
  },
  "villes": {
@@ -66,7 +66,7 @@
   "drag": 71,
   "moug": 31,
   "mart": 92,
-  "paris": 3158,
+  "paris": 3126,
   "nantes": 348,
   "rennes": 222,
   "brest": 148,
