@@ -57,6 +57,8 @@
       try { history.replaceState(history.state, "", "/?ville=" + encodeURIComponent(key) + "&page=accueil"); } catch (e) {}
       // la personne a déjà ouvert autre chose, ou changé de ville : on ne la dérange pas
       try { if (state.city !== key || document.getElementById("view-discover").classList.contains("hidden") || document.getElementById("wz-sur")) return; } catch (e) {}
+      // la ville vient du lien : la marque « pas encore de ville » (home-v2.js) part parfois un instant après, et Surprends-moi se refermait alors en demandant de choisir une ville
+      document.body.classList.remove("wz-nocity");
       window.__wzSurpriseOpen();
     })();
   }
