@@ -104,13 +104,17 @@ document.addEventListener("click", (e) => {
     tries++;
     var ok = false;
     try { ok = typeof state !== "undefined" && typeof CITIES !== "undefined" && typeof allEvents === "function" && typeof openDetail === "function"; } catch (e) {}
-    if (!ok) { if (tries < 100) return setTimeout(start, 100); return unhide(); }
+    if (!ok) { if (tries < 100) return setTimeout(start, 100); window.__wzLienAttendu = false; return unhide(); }
     try { if (vKey && CITIES[vKey]) { state.city = vKey; state.userPos = null; } } catch (e) {}
     try { __hasPickedCity = true; } catch (e) {}
     try { hideBrandIntroScreen(); } catch (e) {}
     ["wz-intro", "splash-screen", "wz-ob", "arrival-overlay"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
     var cs = document.getElementById("choice-screen"); if (cs) cs.classList.add("hidden");
     window.__wzLienAttendu = true;   // data-loader.js ne redessine pas l'accueil pour rien pendant l'attente
+    // ni lui ni les autres fichiers : l'accueil était calculé une à deux fois sous le voile avant la fiche, plus d'une seconde sur un téléphone lent. fire() le dessine ensuite
+    if (typeof renderDiscover === "function" && !renderDiscover.__lien) { var dessine = renderDiscover; window.renderDiscover = function () { if (!window.__wzLienAttendu) return dessine.apply(this, arguments); }; window.renderDiscover.__lien = true; }
+    // ville du lien inconnue, ou sortie qui tarde : le voile va se lever (12 s), l'accueil ne doit pas être vide dessous
+    setTimeout(function () { if (!done) { window.__wzLienAttendu = false; try { renderDiscover(); } catch (e) {} } }, !vKey || !CITIES[vKey] ? 0 : Math.max(0, 11000 - performance.now()));
     try { if (window.__wzEnsureData) window.__wzEnsureData(); } catch (e) {}
     // petit mot si la sortie tarde (téléphone lent, grande ville) ; il part dès que la fiche s'ouvre
     // surprise envoyée par un ami : l'enveloppe (nouveau/surprise.js, idea.js) arrive après la page. Sur un réseau lent, la fiche s'ouvrait avant elle et dévoilait la surprise
