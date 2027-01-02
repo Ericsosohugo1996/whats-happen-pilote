@@ -18,6 +18,7 @@ const SAISON = require("./pages-saison.js");   // Noël et Halloween : la page g
 const TITRES = require("./titres-clairs.js");   // TITRES : « Marché » devient « Marché – Kilstett » (commune écrite par la source)
 const MARCHES = require("./jours-marche.js");   // MARCHÉS : un marché n'est annoncé qu'à un jour prouvé, sinon « jour à vérifier »
 const villesEmail = require("./villes-email.js");   // EMAIL : prévenir à l'inscription là où l'email part rarement
+const { enFamille } = require("./en-famille.js");   // FAMILLE : sorties à faire avec des enfants
 const { choisir } = require("./weekend-email.js");   // WEEK-END : même choix que l'email du jeudi, une sortie par ambiance
 const LOIN_THEMES = new Set(["concerts", "spectacles"]);
 const { lieu, nextOpening } = require("./recurrence.js"); // nom court du lieu (jamais un numéro de rue tout seul)
@@ -80,6 +81,7 @@ const THEMES = [
   { slug: "concerts", label: "Concerts", one: "concerts", test: (e) => e.category === "Musique" },
   { slug: "expos", label: "Expos", one: "expositions", test: (e) => e.category === "Expo" },
   { slug: "spectacles", label: "Spectacles", one: "spectacles", test: (e) => e.category === "Spectacles" },
+  { slug: "en-famille", label: "En famille", one: "sorties en famille", test: enFamille },   // en-famille.js : seulement si le titre ou le texte le dit
   { slug: "marches", label: "Marchés", one: "marchés et brocantes", test: (e) => e.category === "Marché" || e.category === "Brocante" },
   { slug: "gratuit", label: "Sorties gratuites", one: "sorties gratuites", test: (e) => /^(gratuit(?! sous)|entr[ée]e libre|acc[èe]s libre)/i.test(String(e.price || "").trim()) },
   { slug: "a-voir", label: "À voir", places: true },
@@ -676,6 +678,11 @@ async function main() {
         title = "Halloween " + yr + " " + A.a(name) + " : " + n + " soirées et sorties | Whazup";
         desc = "Que faire pour Halloween " + A.a(name) + " ? " + n + " soirées, fêtes et sorties Halloween jusqu'au 1er novembre : clubs, bars, animations en famille.";
         intro2 = n + " soirées et sorties Halloween " + A.a(name) + (places.length ? ", notamment " + joinFr(places) : "") + ".";
+      } else if (T.slug === "en-famille") {
+        h1 = "Que faire avec des enfants " + A.a(name) + " ?";
+        title = "Que faire avec des enfants " + A.a(name) + " ? " + n + " sorties en famille | Whazup";
+        desc = n + " sorties avec des enfants " + A.a(name) + " et autour dans les " + DAYS + " prochains jours : spectacles jeune public, ateliers, contes, visites. L’âge conseillé est à vérifier auprès de l’organisateur.";
+        intro2 = n + " sorties pour les enfants ou à faire en famille " + A.a(name) + " et autour dans les " + DAYS + " prochains jours. L’âge conseillé est à vérifier auprès de l’organisateur.";
       } else if (T.slug === "gratuit") {
         h1 = "Sorties gratuites " + A.a(name);
         title = "Sorties gratuites " + A.a(name) + " : " + n + " idées à venir | Whazup";
