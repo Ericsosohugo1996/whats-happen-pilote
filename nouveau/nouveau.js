@@ -464,7 +464,7 @@
   // jamais une sortie complète, annulée ou reportée, même quand la rangée reprend les cartes de la liste (à Lons, le 31/12 : « Bal Réveillon : Complet »)
   function digne(e) { return !!e && (!window.WzSelection || WzSelection.note(e, "") !== null); }
   function strip(p) {
-    var prets = tete(p); if (prets && prets.length >= 2) { var tp = window.__wzTete.p; strip.lieu = S().city + "|" + tp; return poser(tp, retenir(tp, prets).map(mini).join("")); }
+    var prets = tete(p); if (prets && prets.length >= 2) { var tp = window.__wzTete.p; strip.lieu = S().city + "|" + tp; retenir(tp, prets); if (window.__wzTete.b) suivantes = { k: strip.lieu, ids: montrees.ids }; return poser(tp, prets.map(mini).join(""), window.__wzTete.b && " bientôt"); }   // b : peu de sorties pour ce moment, le robot a pris les plus belles à venir
     // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
     // (31/12/2026 : à l'ouverture aussi, et tant que le moment, « ce soir » ou « demain », n'est pas choisi ; à Gap et à Alençon, des dates lointaines passaient avant celles du jour)
     // autour d'une commune proche de Paris, le premier paquet de Paris ne compte pas : on attend le bon rayon

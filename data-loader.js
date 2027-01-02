@@ -255,9 +255,9 @@
       var h = function (moins) { return new Date(Date.now() - moins * 6e4).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }); }, mn = +h(0).slice(0, 2) * 60 + +h(0).slice(3), now = mn < 20 ? "00:00" : h(20), ici = creneaux[0];
       creneaux.forEach(function (c) { if (c[0] <= h(0)) ici = c; });
       // une sortie commencée ou bientôt finie n'est jamais montrée : « lim », calculé par le robot avec la règle de nouveau/selection.js
-      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && (e.lim ? mn <= e.lim : !(e.time < now)); });
+      var l = ici[1].map(function (i) { return d.e[i]; }).filter(function (e) { return e && (e.date > jour || (e.lim ? mn <= e.lim : !(e.time < now))); });
       if (l.length < 2) return;
-      window.__wzTete = { ville: vt, p: ici[2] || "wz-tonight", jour: jour, l: l, quand: Date.now() };
+      window.__wzTete = { ville: vt, p: ici[2] || "wz-tonight", b: ici[3], jour: jour, l: l, quand: Date.now() };
       l.slice(2).forEach(function (e) { window.__wzAdressePhoto(e.photo, e.local); });
       l.slice(0, 2).forEach(function (e, i) { var p = document.createElement("link"); p.rel = "preload"; p.as = "image"; p.referrerPolicy = "no-referrer"; p.fetchPriority = i ? "auto" : "high"; p.href = window.__wzAdressePhoto(e.photo, e.local); document.head.appendChild(p); });   // l'adresse que la carte affichera : demander l'originale la téléchargeait pour rien
       if (window.__nvTete) window.__nvTete();
