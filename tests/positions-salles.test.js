@@ -14,3 +14,17 @@ test("salle d'une autre région : la sortie rejoint la bonne ville", () => {
   assert.deepStrictEqual(S.corriger([e], T, V, km), { corrigees: 1, autreVille: 1 }); assert.strictEqual(e.city, "annecy");
 });
 test("table : positions en France", () => { for (const [k, p] of Object.entries(T)) assert.ok(p[0] > 41 && p[0] < 51.5 && p[1] > -5.5 && p[1] < 10, k); });
+const N = require("../positions-salles-noms.json"), TOURS = { tours: [47.39, 0.69] };
+test("salle reconnue à son nom, écrite de plusieurs façons", () => {
+  const l = ["Auditorium Espace Malraux, Parc des Bretonnieres, 37300 Joue Les Tours", "Espace Malraux / Auditorium, Parc des Bretonnières, 37300, Joué-Lès-Tours", "Espace Malraux, 67, Place François Mitterrand, 73000, Chambery"]
+    .map((place, i) => ({ id: "oa-" + i, city: "tours", lat: 47.3441, lng: 0.6609, place }));
+  assert.deepStrictEqual(S.parNom(l, N, TOURS, km), { corrigees: 2, autreVille: 0 });
+  assert.strictEqual(l[0].lat, l[1].lat); assert.strictEqual(l[0].lng, l[1].lng); assert.strictEqual(l[2].lat, 47.3441);
+});
+test("office de tourisme : corrigé seulement au-delà de 1 km", () => {
+  const p = "Rue du Zénith Zénith du Grand Nancy, Maxéville", l = [{ id: "dt-1", city: "nancy", lat: 48.7161, lng: 6.1706, place: p }, { id: "dt-2", city: "nancy", lat: 48.7100, lng: 6.1400, place: p }];
+  assert.strictEqual(S.parNom(l, N, { nancy: [48.69, 6.18] }, km).corrigees, 1); assert.strictEqual(l[0].lat, 48.711787); assert.strictEqual(l[1].lat, 48.71);
+});
+test("table des noms : écrite comme elle est comparée, en France, avec sa source", () => {
+  for (const [nom, adr, lat, lng, source] of N) { assert.ok(/^[a-z0-9 ]+$/.test(nom + adr), nom); assert.ok(lat > 41 && lat < 51.5 && lng > -5.5 && lng < 10, nom); assert.ok(source, nom); }
+});

@@ -47,9 +47,11 @@ function details(items, table) {
 // 4) doublons() : deux fiches de la même soirée, titres trop différents pour doublons.js ; l'ancien lien ouvre la fiche gardée
 function doublons(items, table, garderId) {
   const t = new Map(table.filter((x) => x.doublonDe).map((x) => [x.id, x])), par = new Map(items.map((e) => [e.id, e]));
+  // la fiche gardée a pu être elle-même réunie à une autre : on suit ses anciens identifiants, sinon la copie réapparaît (2 janv. 2027)
+  for (const e of items) for (const a of e.anciensIds || []) if (!par.has(a)) par.set(a, e);
   const reportees = new Map(table.filter((x) => x.reportee).map((x) => [x.id, x]));   // reportée sans nouvelle date : la date de la source est fausse, la fiche attend la nouvelle
   items = items.filter((e) => { const x = ligne(reportees, e); return !(x && jourDe(e) === x.date); });
-  return items.filter((e) => { const x = ligne(t, e), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
+  return items.filter((e) => { const x = ligne(t, e), g = x && vaut(x, e) && par.get(x.doublonDe); if (!g || g === e || jourDe(g) !== jourDe(e)) return true; garderId(g, e); return false; });
 }
 // 5) liensCoupes() : « helloasso.com/.../titre », lien recopié avec ses points de suspension : il n'ouvre rien
 function liensCoupes(items) { let n = 0; for (const e of items) for (const k of ["link", "billetterie"]) if (/\/(\.\.\.|…)\/|(\.\.\.|…)$/.test(e[k] || "")) { delete e[k]; n++; } return n; }

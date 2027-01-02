@@ -77,3 +77,8 @@ test("« jours » : la source a saisi le jour de fermeture (lundi), la table rem
   details([e], [{ id: "dt-x", date: "2027-02-22", jusqua: "2027-03-07", jours: [0, 2, 3, 4, 5, 6] }]);
   assert.deepStrictEqual(e.jours, [0, 2, 3, 4, 5, 6]);
 });
+test("doublon d'une fiche elle-même réunie à une autre : on suit l'ancien identifiant, sans jamais se retirer soi-même", () => {
+  const T = [{ id: "a", date: "2027-01-30", doublonDe: "b" }], ids = (l) => require("../vu-organisateur.js").doublons(l, T, () => {}).map((e) => e.id).join();
+  assert.strictEqual(ids([{ id: "a", date: "2027-01-30" }, { id: "c", date: "2027-01-30", anciensIds: ["b"] }]), "c");
+  assert.strictEqual(ids([{ id: "a", date: "2027-01-30", anciensIds: ["b"] }]), "a");
+});
