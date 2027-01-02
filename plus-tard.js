@@ -62,6 +62,7 @@
   if (direct) return void document.addEventListener("DOMContentLoaded", charger);
   // sinon dès que l'accueil est affiché, ou au premier toucher (18 s au plus)
   document.addEventListener("pointerdown", charger, { once: true, capture: true, passive: true });
+  if (window.__wzTouche) return charger();   // déjà touché sur le premier écran écrit dans la page (nouveau/premier-ecran.js), avant que ce fichier soit là
   var essais = 0, affiche = 0;
   (function voir() {
     // l'accueil est affiché et les sorties de la ville sont arrivées (6 s au plus après l'affichage : visiteur qui n'a pas encore choisi de ville)
