@@ -95,3 +95,8 @@ test("série de dates : la date affichée est la prochaine de la série, pas le 
   assert.strictEqual(voir("2027-01-03", { periodes }), "2027-07-16");
   assert.strictEqual(voir("2027-01-05", { jours: [1, 4] }), "2027-01-07");
 });
+test("« prochaine » : seulement la prochaine date annoncée, comme une sortie d'un jour", () => {
+  const { details } = require("../vu-organisateur.js"), voir = (date) => { const e = { id: "a", title: "Visite", date, dateDebut: date, dateFin: "2027-07-16", dateEnd: "2027-07-16" }; details([e], [{ id: "a", date: "2026-12-31", jusqua: "2027-07-16", prochaine: ["2027-01-09", "2027-07-16"] }]); return e; };
+  assert.deepStrictEqual(voir("2027-01-02"), { id: "a", title: "Visite", date: "2027-01-09" });
+  assert.strictEqual(voir("2027-01-10").date, "2027-07-16");
+});
