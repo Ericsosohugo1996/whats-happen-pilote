@@ -99,7 +99,7 @@
     if (f < d) f += 1440;   // finit après minuit
     return Math.max(d + 20, f - 45);
   }
-  function maintenant() { try { return minutes(new Date(Date.now()).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })); } catch (e) { return null; } }
+  function maintenant() { try { return minutes(new Date(Date.now()).toLocaleTimeString("fr-FR", { timeZone: window.__wzFuseau || "Europe/Paris", hour: "2-digit", minute: "2-digit" })); } catch (e) { return null; } }
   function passee(e, now) { var l = e.date === window.__wzIsoDay(0) && now !== null ? limite(e) : null; return l !== null && now > l; }   // déjà commencée, ou bientôt finie
   function choisir(list, periode, max) {
     var D = window.__wzIsoDay, now = maintenant(), R = [], out = [], titres = {}, images = {}, creneau = {}, cats = {}, today = D(0);

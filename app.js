@@ -12544,6 +12544,10 @@ function saveLocalEvents(){
 // au format AAAA-MM-JJ. Résultat gardé une minute (la fonction est appelée pour chaque événement).
 // (var : utilisable même si une fonction plus haut dans le fichier l'appelle pendant le chargement)
 var __parisFmt = null, __parisCache = null, __parisCacheMin = -1;
+// Outre-mer : un téléphone réglé à l'heure du territoire garde SA date. Avec celle de Paris, le site passait à « demain » dès 19 h aux Antilles et 20 h en Guyane (2 janvier 2027).
+// Ailleurs, rien ne change. Les noms en double sont ceux que certains téléphones donnent au même fuseau.
+var __OUTRE_MER = /^(America\/(Martinique|Guadeloupe|Port_of_Spain|Puerto_Rico|Marigot|St_Barthelemy|Cayenne|Miquelon)|Indian\/(Reunion|Mayotte)|Pacific\/(Noumea|Tahiti|Marquesas|Gambier|Wallis))$/;
+window.__wzFuseau = (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; return __OUTRE_MER.test(z) ? z : "Europe/Paris"; } catch (e) { return "Europe/Paris"; } })();
 function parisIsoDate(days){
   days = days || 0;
   const now = Date.now(), min = Math.floor(now / 60000);
@@ -12551,7 +12555,7 @@ function parisIsoDate(days){
   if (__parisCache[days]) return __parisCache[days];
   let y, m, d;
   try {
-    if (!__parisFmt) __parisFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
+    if (!__parisFmt) __parisFmt = new Intl.DateTimeFormat("en-CA", { timeZone: window.__wzFuseau || "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
     const parts = {};
     __parisFmt.formatToParts(new Date(now)).forEach(p => { parts[p.type] = p.value; });
     y = +parts.year; m = +parts.month; d = +parts.day;

@@ -104,7 +104,7 @@
     var auj = window.__wzIsoDay(0), debut = ev.dateDebut && ev.dateDebut < ev.date ? ev.dateDebut : ev.date, fin = ev.dateFin || ev.dateEnd || ev.date, h = heure(ev.time);
     if (fin < auj) return "finie";
     if (debut > auj) return "avenir";
-    var n = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
+    var n = new Date(new Date().toLocaleString("en-US", { timeZone: window.__wzFuseau || "Europe/Paris" }));
     return debut === auj && h && h.m > n.getHours() * 60 + n.getMinutes() ? "avenir" : "";
   }
   function utiles(ev) { var m = moment(ev); vd.classList.toggle("nv-avenir", m === "avenir"); vd.classList.toggle("nv-finie", m === "finie"); }
