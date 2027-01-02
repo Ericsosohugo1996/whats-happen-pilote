@@ -39,8 +39,8 @@
   function lancer(){ var fin=Date.now()+4000; (function voir(){ var t=document.querySelector(q);
       if(t&&!P.contains(t)){ window.dispatchEvent(new Event("wheel")); if(champ){ var v=champ.value; t.focus({preventScroll:true}); if(v&&!t.value){ t.value=v; t.dispatchEvent(new Event("input",{bubbles:true})); } t.click(); } else t.click(); window.__wzLance=Math.round(performance.now()); q=""; P.remove(); return; }
       if(Date.now()<fin) setTimeout(voir,30); else P.remove(); })(); }
-  // la place n'est rendue qu'à un accueil qui montre la même ville et ses deux photos (2 s au plus) : rien ne change sous les yeux
-  function pareil(){ var n=R.querySelector(".nv-city"),c=document.querySelector("#nv-head .nv-city"),i=document.querySelectorAll("#nv-mq .nv-min[data-ev] img"); return !document.body.classList.contains("wz-nocity")&&!!c&&!!n&&c.textContent.trim()===n.textContent.trim()&&!!document.querySelector("[data-when][aria-pressed=true]")&&i.length>1&&i[0].complete&&i[1].complete; }
+  // la place n'est rendue qu'à un accueil qui montre la même ville et, si des cartes sont dessinées, les mêmes avec leurs photos (2 s au plus) : rien ne change sous les yeux
+  function pareil(){ var n=R.querySelector(".nv-city"),c=document.querySelector("#nv-head .nv-city"),i=document.querySelectorAll("#nv-mq .nv-min[data-ev] img"); return !document.body.classList.contains("wz-nocity")&&!!c&&!!n&&c.textContent.trim()===n.textContent.trim()&&(!R.querySelector(".nv-aff:not(.nv-sk)")||!!document.querySelector("[data-when][aria-pressed=true]")&&i.length>1&&i[0].complete&&i[1].complete); }
   function pret(){ if(fini||h.classList.contains("wz-boot")) return; fini=true; o.disconnect(); requestAnimationFrame(function(){ var fin=Date.now()+600,tard=Date.now()+2000; (function voir(){ if(appui&&Date.now()<fin||Date.now()<tard&&!pareil()) return setTimeout(voir,20); if(q) lancer(); else P.remove(); })(); }); }
   var o=new MutationObserver(pret); o.observe(h,{attributes:true,attributeFilter:["class"]});
 })();
