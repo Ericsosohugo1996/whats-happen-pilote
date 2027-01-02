@@ -74,7 +74,10 @@
     now.forEach(function (k) { if (open.indexOf(k) < 0) open.push(k); });
     if (open.indexOf("view:detail") >= 0) ficheVue = true; else if (ficheVue) depuisListe = false;
     var d = open.length;
-    while (pushed < d) { pushed++; try { history.pushState({ wz: pushed }, "", location.href); } catch (e) { pushed--; break; } }
+    // écran des bars ouvert par son lien direct : l'étape d'avant perd « #bars », sinon « Retour » retombe dessus et l'écran se rouvre aussitôt
+    var ici = location.href;
+    if (!pushed && d && /^#(bars|inscrire-bar|inscrire-lieu)$/.test(location.hash)) { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} }
+    while (pushed < d) { pushed++; try { history.pushState({ wz: pushed }, "", ici); } catch (e) { pushed--; break; } }
     if (d === 0) rescue();
     if (pushed > d) { var diff = pushed - d; pushed = d; ignore += 1; try { history.go(-diff); } catch (e) { ignore = 0; } }
   }
