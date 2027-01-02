@@ -124,10 +124,11 @@
     }
     return out;
   }
-  // la billetterie fait une fiche par heure de début (« tms-spectacle-heure ») : d'autres dates peuvent être sur l'autre fiche, on n'annonce alors aucune fin
+  // une fiche par heure de début (« tms-spectacle-2000 », « oa-123-2026-12-10 » et « oa-123-2026-12-10-h2000 ») : d'autres dates peuvent être sur l'autre fiche, on n'annonce alors aucune fin
   function autreHeure(ev) {
-    var m = /^(tms-.+-)\d+$/.exec(String(ev.id)); if (!m) return false;
-    try { return allEvents().some(function (e) { return e.id !== ev.id && String(e.id).indexOf(m[1]) === 0 && /^\d+$/.test(String(e.id).slice(m[1].length)) && (e.dateFin || e.dateEnd || e.date) >= D(0); }); } catch (e) { return false; }
+    function base(id) { return String(id).replace(/^(tms-.+)-\d+$/, "$1").replace(/-h\d{4}$/, ""); }
+    var moi = base(ev.id);
+    try { return allEvents().some(function (e) { return e.id !== ev.id && base(e.id) === moi && (e.dateFin || e.dateEnd || e.date) >= D(0); }); } catch (e) { return false; }
   }
   function why(x) {
     var ev = x.ev, marche = ev.category === "Marché", l = marche ? null : left(ev), end = marche ? "" : ev.dateFin || ev.dateEnd;   // un marché revient : jamais « dernière date »

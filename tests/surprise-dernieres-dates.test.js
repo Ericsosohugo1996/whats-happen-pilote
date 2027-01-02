@@ -22,4 +22,7 @@ const claque = { id: "tms-1ysu03d-2000", date: "2027-01-03", dateFin: "2027-01-1
 assert.strictEqual(autre([claque, { id: "tms-1ysu03d-1900", date: "2027-02-06" }], claque), true);
 assert.strictEqual(autre([claque, { id: "tms-1ysu03d-1900", date: "2026-12-20" }, { id: "tms-autre-1900", date: "2027-02-06" }], claque), false, "fiche passée ou autre spectacle");
 assert.strictEqual(autre([claque, { id: "oa-1", date: "2027-02-06" }], { id: "oa-2" }), false);
-console.log("Dernières dates : 7 cas réussis");
+const f = (id) => ({ id, date: "2027-01-24" }), oa = ["oa-91388769-2026-12-10", "oa-91388769-2026-12-10-h2000", "oa-91388769-2026-12-10-h2100"].map(f), pq = [f("pq-116528"), f("pq-116528-h1500")];
+oa.concat(pq).forEach((e) => assert.strictEqual(autre(oa.concat(pq), e), true, e.id));
+assert.strictEqual(autre([f("pq-116528"), f("pq-116529-h1500"), f("oa-913887-2026-12-10")], f("pq-116528")), false, "une autre sortie ne compte pas");
+console.log("Dernières dates : 9 cas réussis");
