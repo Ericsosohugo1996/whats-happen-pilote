@@ -39,7 +39,7 @@ const de = (nom) => (/^[aeiouyàâéèêëîïôœh]/i.test(nom) ? "d’" : "de 
 const sansGoogle = (html, plus) => html.replace("<meta name=\"theme-color\"", "<meta name=\"robots\" content=\"noindex,follow\">\n" + (plus || "") + "<meta name=\"theme-color\"");
 
 // pages légères et renvois ; rend le nombre de chaque
-function completer({ dossier, connus, ents, communes, cities, hubs, coords, lointaines, propres, outils }) {
+function completer({ dossier, connus, ents, communes, cities, hubs, coords, lointaines, propres, voisines, outils }) {
   const { shell, esc, km, itemsHtml, nameKey, sortEv, today, SITE, DAYS } = outils;
   const faites = new Set(ents.map((E) => E.slug)), n = { legeres: 0, renvois: 0 };
   const existe = (rel) => fs.existsSync(path.join(dossier, rel, "index.html"));
@@ -59,7 +59,8 @@ function completer({ dossier, connus, ents, communes, cities, hubs, coords, loin
     const body = "<p class=\"crumb\"><a href=\"/sorties/\">Sorties</a> › " + esc(name) + "</p>\n<h1>Sorties " + esc(A.a(name)) + " et autour</h1>\n<p class=\"lead\">" + esc(lead) + " Mise à jour chaque jour.</p>\n" + cta +
       (ici.length ? itemsHtml(ici, today, MAX_AUTOUR) : "") +
       (autour.length ? "<h2>À moins de " + rayon + " km " + esc(de(name)) + "</h2>\n" + itemsHtml(autour, today, MAX_AUTOUR) : "") +
-      (faites.size && !ville && ents.some((E) => E.kind === "ville" && E.key === proche) ? "<a class=\"cta\" href=\"/sorties/" + ents.find((E) => E.kind === "ville" && E.key === proche).slug + "/\">Toutes les sorties " + esc(A.a(cities[proche])) + "</a>\n" : "");
+      (faites.size && !ville && ents.some((E) => E.kind === "ville" && E.key === proche) ? "<a class=\"cta\" href=\"/sorties/" + ents.find((E) => E.kind === "ville" && E.key === proche).slug + "/\">Toutes les sorties " + esc(A.a(cities[proche])) + "</a>\n" : "") +
+      (voisines ? voisines(ville ? { kind: "ville", key: dept, name, slug } : { kind: "commune", name, dept, slug }) : "");
     poser(slug, sansGoogle(shell({ title: "Sorties " + A.a(name) + " et autour | Whazup", desc: "Les sorties " + A.a(name) + " et dans les communes voisines, mises à jour chaque jour.", canonical: SITE + "/sorties/" + slug + "/", body })));
     n.legeres++;
   }
