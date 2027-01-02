@@ -27,7 +27,10 @@ const CARTE = ".nv-aff", COEUR = '#nv-fb button[aria-label*="avori"], #nv-fb but
 async function ouvrirFiche(p) { await toucher(p, "la première sortie", CARTE); await voir(p, "La fiche", "#view-detail #detail-title"); if (!(await texte(p, "#detail-title"))) throw new Error("la fiche s'ouvre sans titre"); }
 
 const GESTES = {
-  "Accueil": async (p) => { await voir(p, "La recherche", "#nv-q"); await attendre(p, "moins de 3 sorties sur l'accueil", () => [...document.querySelectorAll(".nv-aff")].filter((x) => x.offsetWidth && x.textContent.trim()).length >= 3); },
+  "Accueil": async (p) => { await voir(p, "La recherche", "#nv-q"); await attendre(p, "moins de 3 sorties sur l'accueil", () => [...document.querySelectorAll(".nv-aff")].filter((x) => x.offsetWidth && x.textContent.trim()).length >= 3);
+    // personne ne touche à rien : la page doit se reposer. Une mention enlevée et remise sans fin occupait le téléphone (2 janv. 2027)
+    const n = await p.evaluate(() => new Promise((ok) => { let n = 0; const m = new MutationObserver((l) => l.forEach((r) => r.addedNodes.forEach((x) => { if (x.className === "wz-amb-tag") n++; }))); m.observe(document.body, { childList: true, subtree: true }); setTimeout(() => { m.disconnect(); ok(n); }, 3000); }));
+    if (n > 90) throw new Error("la page travaille sans arrêt (" + n + " mentions remises en 3 s)"); },
   "Fiche et retour": async (p) => { await ouvrirFiche(p); await voir(p, "« J'y vais »", "#nv-fb button", { texte: /J.y vais/ }); await toucher(p, "« Retour »", "#btn-back-detail"); await voir(p, "L'accueil après « Retour »", "#nv-q"); },
   "Changer de ville": async (p) => {
     await toucher(p, "le nom de la ville", '[aria-label="Changer de ville"]'); await toucher(p, AUTRE, "button.row", AUTRE); await toucher(p, "« Voir les sorties »", "button.go");

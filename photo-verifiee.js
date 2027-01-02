@@ -374,7 +374,7 @@
       var double = host.querySelector(":scope > .wz-amb-tag"); if (double) double.remove(); return;
     }
     var old = host.querySelector(":scope > .wz-amb-tag");
-    if (old) { if (old.title === text && !old.__wzCache) return; if (old.title !== text) old.remove(); }
+    if (old) { if (old.title === text && (!old.__wzCache || !host.offsetWidth)) return; if (old.title !== text) old.remove(); }
     if ((text === MENTION || /^(Photo|Quartier) : /.test(text)) && host.closest && host.closest("#detail-hero")) return;   // la fiche affiche déjà la mention dans son crédit
     var t = document.createElement("span"); t.className = "wz-amb-tag"; t.textContent = t.title = text;
     aPoser.push([host, t]);
@@ -382,6 +382,10 @@
   // les mentions sont posées toutes ensemble : d'abord on lit les styles, ensuite on écrit
   // (lire puis écrire image par image obligeait le téléphone à recalculer la page à chaque fois)
   var aPoser = [];
+  // une image cachée garde sa mention : on la mesure quand elle apparaît, une seule fois. Avant, elle était enlevée et remise
+  // à chaque passage, ce qui relançait un passage, sans fin : le téléphone travaillait en permanence (2 janv. 2027)
+  var guet = window.ResizeObserver ? new ResizeObserver(function (l) { l.forEach(function (x) { if (x.target.offsetWidth) { guet.unobserve(x.target); later(); } }); }) : null;
+  function guetter(h) { if (guet) guet.observe(h); }
   function poser() {
     var l = aPoser; aPoser = [];
     // petite vignette : le nom de la commune n'y tient pas, et il est déjà écrit juste à côté, dans l'adresse
@@ -390,7 +394,7 @@
     l.map(function (x) { var w = x[0].offsetWidth; return { fixe: getComputedStyle(x[0]).position === "static", mini: w > 0 && w < 120, cache: !w }; }).forEach(function (m, i) {
       if (m.fixe) l[i][0].style.position = "relative";
       if (m.mini) { l[i][1].className += " wz-mini"; l[i][1].textContent = "Illustration"; }
-      l[i][1].__wzCache = m.cache;
+      l[i][1].__wzCache = m.cache; if (m.cache) guetter(l[i][0]);
       var deja = l[i][0].querySelector(":scope > .wz-amb-tag"); if (deja) deja.remove();   // deux images dans le même cadre : une seule mention
       l[i][0].appendChild(l[i][1]);
     });
