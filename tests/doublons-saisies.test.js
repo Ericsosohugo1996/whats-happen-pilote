@@ -18,4 +18,10 @@ const tm = { ...ici, source: "ticketmaster", title: "Le Bourgeois Gentilhomme de
 const oa = { ...ici, source: "openagenda", title: "Le Bourgeois Gentilhomme (Avec Jean-Paul Rouve) - Tournée", place: "Palais des Congrès - Salle Ravel, Place de l'Hermitage, 62520, Paris" };
 assert.ok(memeSortie(tm, oa), "l'auteur en fin de titre ne distingue pas deux sorties");
 assert.ok(!memeSortie({ ...tm, title: "L'Avare de Molière" }, oa), "deux pièces de Molière : deux sorties");
-console.log("6 tests réussis");
+// le prix connu d'une seule des deux fiches n'est pas perdu (Yves Duteil à Béziers, Luz Casal à Cannes)
+const prix = (a, b) => { const r = { ...robot, price: a }; voir([{ ...saisie, price: b }], [r]); return r.price; };
+assert.strictEqual(prix("Voir sur place", "27 à 55 €"), "27 à 55 €", "le prix de la fiche cachée passe sur la fiche gardée");
+assert.strictEqual(prix("Dès 8 €", "17 €"), "Dès 8 €", "un prix déjà écrit n'est pas remplacé");
+assert.strictEqual(prix("Voir sur place", "Payant"), "Voir sur place", "une fiche cachée sans vrai prix ne change rien");
+assert.strictEqual(prix("Sur réservation", "Gratuit"), "Sur réservation", "une précision utile n'est pas effacée");
+console.log("10 tests réussis");
