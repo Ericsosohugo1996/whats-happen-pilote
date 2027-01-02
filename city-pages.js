@@ -13,6 +13,7 @@ const sortiePages = require("./sortie-pages.js");
 const photoPartage = require("./photo-partage.js");
 let PAGES = new Map();   // identifiant de sortie -> { href, photo } de sa page (sortie-pages.js)
 const { JOURS_LOIN, regrouper, parMois } = require("./loin-pages.js");   // concerts et spectacles : 90 jours
+const AGENDA = require("./agenda-pages.js");   // AGENDA : un mois disparu renvoie vers l'agenda de la ville
 const STABLES = require("./pages-stables.js");   // une page déjà en ligne garde son adresse
 const SAISON = require("./pages-saison.js");   // Noël et Halloween : la page garde son adresse toute l'année
 const TITRES = require("./titres-clairs.js");   // TITRES : « Marché » devient « Marché – Kilstett » (commune écrite par la source)
@@ -441,6 +442,7 @@ async function main() {
   const [wkA, wkB] = weekendRange(today);
   const avant = require("./pages-finies.js").lire(path.join(OUT, "evenement"));   // pages de la nuit dernière, relues avant d'être effacées
   const connus = STABLES.lire(OUT);   // adresses déjà en ligne
+  const agendaAvant = AGENDA.anciennes(OUT);   // pages d'agenda déjà servies : aucune adresse perdue
   // pages ciblées que Google peut lire aujourd'hui (pas un simple renvoi) : relevées avant que sorties/ soit refait
   const lisibles = new Set(connus.sous.filter((r) => { try { return !/name="robots" content="noindex/.test(fs.readFileSync(path.join(OUT, r, "index.html"), "utf8").slice(0, 3000)); } catch (e) { return false; } }));
   const enLigne = (ville, page) => !/^(noel|halloween|carnaval|saint-valentin|nuits-de-la-lecture|vacances-d-hiver)$/.test(page) && lisibles.has(ville + "/" + page);   // les fêtes ont leur propre règle (pages-saison.js)
@@ -877,6 +879,7 @@ async function main() {
     console.log("adresses gardées : pages légères", n.legeres, "· renvois", n.renvois);
   } catch (e) { console.log("adresses gardées : non faites cette fois (les autres pages continuent) :", e.message); }
   STABLES.ecrire(OUT, connus.villes, ents);
+  console.log("anciennes pages d'agenda renvoyées :", AGENDA.renvoyer({ rels: agendaAvant, shell, SITE, OUT }));
 
   // 5. page « toutes les villes »
   const byAlpha = (a, b) => a.name.localeCompare(b.name, "fr");

@@ -182,11 +182,13 @@
     // petit écran : « autour de Lyon » (déjà écrit en haut) s'efface (nouveau.css), sinon le chiffre passait sur deux lignes et toute la page descendait
     setHTML($(".nv-count", hero), vis && wc.innerHTML ? wc.innerHTML.replace(/^✨\s*/, "").replace(/ autour de .*$/, "<i>$&</i>") : "Les sorties " + esc(where().replace(/, jusqu’à \d+ km$/, "")));   // la distance est dite juste au-dessus et dans le titre de la liste
 
+    // cartes préparées déjà à l'écran (« À ne pas manquer ce soir ») : leur moment est enfoncé tout de suite, sans attendre que les sorties arrivent
+    var pv = !p && !opened && tete(p) ? window.__wzTete.p : p;
     $$(".nv-seg button", hero).forEach(function (b) {
-      var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === p && x[0] !== "cal"; });
-      var on = k === "cal" ? !std : k === p;
+      var k = b.getAttribute("data-when"), std = SEG.some(function (x) { return x[0] === pv && x[0] !== "cal"; });
+      var on = k === "cal" ? !std : k === pv;
       if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
-      if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(p) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
+      if (k === "cal") { var l = ""; try { l = on ? window.__wzWhenLabel(pv) : ""; } catch (e) {} setText($("span", b), l || "Date"); }
       else if (k) setText($("em", b), chipN(k) && !window.__wzPremieres && !enRoute() ? chipN(k).toLocaleString("fr-FR") : "");
     });
     var qi = $("#nv-q"); if (document.activeElement !== qi && qi.value !== q) qi.value = q;
@@ -464,7 +466,7 @@
   // jamais une sortie complète, annulée ou reportée, même quand la rangée reprend les cartes de la liste (à Lons, le 31/12 : « Bal Réveillon : Complet »)
   function digne(e) { return !!e && (!window.WzSelection || WzSelection.note(e, "") !== null); }
   function strip(p) {
-    var prets = tete(p); if (prets && prets.length >= 2) { var tp = window.__wzTete.p; strip.lieu = S().city + "|" + tp; return poser(tp, retenir(tp, prets).map(mini).join("")); }
+    var prets = tete(p); if (prets && prets.length >= 2) { var tp = window.__wzTete.p; strip.lieu = S().city + "|" + tp; retenir(tp, prets); if (window.__wzTete.b) suivantes = { k: strip.lieu, ids: montrees.ids }; return poser(tp, prets.map(mini).join(""), window.__wzTete.b && " bientôt"); }   // b : peu de sorties pour ce moment, le robot a pris les plus belles à venir
     // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
     // (31/12/2026 : à l'ouverture aussi, et tant que le moment, « ce soir » ou « demain », n'est pas choisi ; à Gap et à Alençon, des dates lointaines passaient avant celles du jour)
     // autour d'une commune proche de Paris, le premier paquet de Paris ne compte pas : on attend le bon rayon

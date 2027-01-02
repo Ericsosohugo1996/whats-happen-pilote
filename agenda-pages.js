@@ -41,4 +41,27 @@ function agenda({ villes, today, longDate, esc, shell, SITE, OUT }) {
     body: "<p class=\"crumb\"><a href=\"/" + OUT + "/\">Sorties</a> › Agenda</p>\n<h1>Agenda des sorties, ville par ville</h1>\n<ul class=\"cities\">\n" + faites.map((v) => "<li><a href=\"" + base + v.slug + "/\">" + esc(v.nom) + "</a></li>").join("\n") + "\n</ul>\n" });
   return urls;
 }
-module.exports = { agenda, PAR_PAGE, MIN_GOOGLE };
+// Une page de mois disparaît quand le mois est fini, ou quand la ville passe sous PAR_PAGE sorties (Tours, 2 janv. 2027) : son adresse, connue de Google,
+// menait à « Page introuvable ». Elle renvoie maintenant vers l'agenda de la ville, hors de Google. PERDUES : celles disparues avant cette règle (déc. 2026 et 1er janv. 2027).
+const PERDUES = ["aix-en-provence", "bobigny", "bordeaux", "brest", "caen", "clermont-ferrand", "colmar", "deauville", "lille", "marseille", "metz", "montpellier", "nancy", "nantes", "orleans", "rennes", "rouen", "saint-nazaire", "strasbourg", "toulouse", "valence", "versailles"].map((s) => s + "/2026-12").concat(["bayonne/2026-12", "bayonne/2027-01", "bayonne/2027-02", "beziers/2026-12", "beziers/2027-01", "beziers/2027-02", "la-rochelle/2026-12", "la-rochelle/2027-01", "la-rochelle/2027-02", "lyon/2026-12", "lyon/2026-12-2", "paris/2026-12", "paris/2026-12-2", "paris/2026-12-3", "paris/2026-12-4", "paris/2026-12-5", "paris/2026-12-6", "paris/2026-12-7", "paris/2026-12-8", "ramatuelle", "tours/2026-12", "tours/2027-01", "tours/2027-02", "tours/2027-03"]);
+// adresses déjà servies, à lire avant que sorties/ soit effacé : « tours/2027-01 »
+function anciennes(dossier) {
+  const d = path.join(dossier, "agenda"), sous = (x) => { try { return fs.readdirSync(x, { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name); } catch (e) { return []; } };
+  return [...new Set(PERDUES.concat(sous(d).flatMap((s) => [s].concat(sous(path.join(d, s)).map((m) => s + "/" + m)))))];
+}
+function renvoyer({ rels, shell, SITE, OUT }) {
+  const existe = (x) => fs.existsSync(path.join(OUT, x, "index.html")); let n = 0;
+  const neuves = rels.filter((r) => !existe("agenda/" + r));
+  const cible = (s) => ["agenda/" + s, s, "agenda"].find(existe);   // l'agenda de la ville, sinon sa page, sinon la liste des villes
+  const buts = new Map(neuves.map((r) => [r, cible(r.split("/")[0])]));   // choisis avant d'écrire : jamais un renvoi vers un renvoi
+  for (const [r, but] of buts) {
+    if (!but) continue;
+    const url = "/" + OUT + "/" + but + "/", dir = path.join(OUT, "agenda", r); fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), shell({ title: "Agenda des sorties | Whazup", desc: "L’agenda des sorties, mis à jour chaque jour.", canonical: SITE + url,
+      body: "<h1>Agenda des sorties</h1>\n<p class=\"lead\">Cette page a changé d’adresse.</p>\n<a class=\"cta\" href=\"" + url + "\">Voir les sorties à venir</a>\n" })
+      .replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex,follow\">\n<meta http-equiv=\"refresh\" content=\"0;url=" + url + "\">"));
+    n++;
+  }
+  return n;
+}
+module.exports = { agenda, anciennes, renvoyer, PAR_PAGE, MIN_GOOGLE };

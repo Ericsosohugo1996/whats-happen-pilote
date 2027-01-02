@@ -44,7 +44,7 @@ function preparer(racine, liste, jours) {
     for (const h of HEURES) {
       const S = regle(racine, jour, h), choix = S.choisir(l, "wz-tonight", NOMBRE); if (choix.length < MINI) { creneaux.push([h, []]); continue; }
       const nos = Array.from(choix).map((e) => {
-        const k = jour + "|" + e.id; if (!place.has(k)) { const c = {}; CHAMPS.forEach((x) => { if (e[x] !== undefined && e[x] !== "") c[x] = e[x]; }); if (chezNous.has(cle(String(e.photo)))) c.local = 1; if (S.limite(e) !== null) c.lim = S.limite(e); place.set(k, sorties.push(c) - 1); }
+        const k = jour + "|" + e.id; if (!place.has(k)) { const c = {}; CHAMPS.forEach((x) => { if (e[x] !== undefined && e[x] !== "") c[x] = e[x]; }); if (S.titre(e) !== e.title) c.ti = S.titre(e); if (chezNous.has(cle(String(e.photo)))) c.local = 1; if (S.limite(e) !== null) c.lim = S.limite(e); place.set(k, sorties.push(c) - 1); }
         return place.get(k);
       });
       if (!creneaux.length || JSON.stringify(creneaux[creneaux.length - 1][1]) !== JSON.stringify(nos)) creneaux.push([h, nos]);
