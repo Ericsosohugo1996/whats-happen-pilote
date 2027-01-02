@@ -578,6 +578,8 @@ for (const { kind, file } of SOURCES) {
     console.log("prix lus dans les textes, troisième lecture :", JSON.stringify(require("./prix-textes.js").completer(items)));
     // fiche OpenAgenda presque vide : début du texte complet de l'organisateur, après la lecture des prix et des heures (voir textes-organisateur.js)
     console.log("textes de l'organisateur :", require("./textes-organisateur.js").appliquer(items));
+    // prix écrits dans ces textes et relus un par un (voir prix-du-texte.js)
+    { const PT = require("./prix-du-texte.js"); console.log("prix du texte, relus :", PT.appliquer(items, PT.charger(), require("./jours-texte.js").long)); }
     // « hors vacances scolaires » : plus montré pendant les vacances de sa zone (voir hors-vacances.js et sa table) ; après la réunion des doublons, qui compare les jours
     { const HV = require("./hors-vacances.js"); console.log("activités hors vacances scolaires :", HV.appliquer(items, HV.charger(), REC.parisToday(0))); }
     // spectacle complet, dit par la page officielle ou par la première ligne du texte (voir vu-organisateur.js)
