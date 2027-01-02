@@ -15,4 +15,6 @@ for (const m of ["matin", "aprem", "nuit"]) assert(new RegExp('\\[data-wz-moment
 assert(/"ti"|\.ti = /.test(lire("premieres-villes.js")) && /\.ti = /.test(lire("premieres-cartes.js")));
 // le bonhomme parti avant l'arrivée d'app.js : le vrai accueil se prépare tout de suite, sans l'attente de 3,4 s
 assert(/getElementById\("wz-veil-mascot"\) \|\| window\.__wzPrem\) \{/.test(lire("app.js")) && /window\.__wzPrem=1600/.test(b), "l'accueil rapide ne doit pas attendre l'ancienne minuterie");
+// sans cette échelle minimale, Chrome sur Android élargissait la page (879 px au lieu de 360) un instant pendant que le vrai accueil se préparait : l'écran écrit changeait de taille et un toucher tombait à côté
+assert(/<meta name="viewport" content="width=device-width, initial-scale=1\.0, minimum-scale=1">/.test(html), "échelle minimale absente");
 console.log("premier-ecran : tout est bon");
