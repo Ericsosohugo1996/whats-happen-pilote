@@ -85,6 +85,9 @@ document.addEventListener("click", (e) => {
   var q, evId, vKey;
   try { q = new URLSearchParams(location.search); evId = (q.get("ev") || "").trim(); vKey = (q.get("v") || "").trim(); } catch (e) { return; }
   if (!evId) return;
+  var fermee = q.get("surprise") === "1";   // surprise envoyée par un ami : l'enveloppe d'abord
+  // ses deux fichiers sont demandés tout de suite ; d'habitude ils attendent l'accueil. Les vrais <script> (plus-tard.js, home-v2.js) les retrouvent déjà arrivés
+  if (fermee) ["min/nouveau/surprise.js", "min/idea.js"].forEach(function (f) { var l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = f; document.head.appendChild(l); });
   var hide = document.createElement("style");
   hide.id = "wz-evlink-hide";
   hide.textContent = "#wz-intro,#splash-screen,#brand-intro-screen,#choice-screen,#wz-ob,#arrival-overlay{display:none!important}";
@@ -110,7 +113,10 @@ document.addEventListener("click", (e) => {
     window.__wzLienAttendu = true;   // data-loader.js ne redessine pas l'accueil pour rien pendant l'attente
     try { if (window.__wzEnsureData) window.__wzEnsureData(); } catch (e) {}
     // petit mot si la sortie tarde (téléphone lent, grande ville) ; il part dès que la fiche s'ouvre
-    var done = false, mot = null, motT = setTimeout(function () { if (!done) poser("On ouvre la sortie…"); }, 700);
+    // surprise envoyée par un ami : l'enveloppe (nouveau/surprise.js, idea.js) arrive après la page. Sur un réseau lent, la fiche s'ouvrait avant elle et dévoilait la surprise
+    var t0 = Date.now();
+    function enveloppe() { return !fermee || !!(window.__wzSurpriseApi && window.__wzEnveloppe) || Date.now() - t0 > 30000; }   // 30 s au plus, puis la fiche
+    var done = false, mot = null, motT = setTimeout(function () { if (!done) poser(fermee ? "Ta surprise arrive…" : "On ouvre la sortie…"); }, 700);
     function poser(texte) {
       mot = document.createElement("div"); mot.id = "wz-evlink-mot"; mot.setAttribute("role", "status"); mot.textContent = texte;
       mot.style.cssText = "position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99999;padding:13px 20px;border-radius:14px;background:#0B0D24;color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px -8px rgba(11,13,36,.6);width:max-content;max-width:88vw;text-align:center";
@@ -149,7 +155,7 @@ document.addEventListener("click", (e) => {
       var n = 0;
       (function wait() {
         var fini = !/^(community|bar)/.test(evId) && window.__wzComplet && window.__wzComplet[vKey];   // tout est chargé et la sortie n'y est pas : elle a été retirée
-        if (la() || ailleurs() || (fini && n > 3) || n++ > (/^(community|bar)/.test(evId) ? 48 : 160)) fire(); else setTimeout(wait, 250);   // 40 s au plus : le reste des sorties d'une grande ville peut tarder
+        if (la() && enveloppe() || ailleurs() || (fini && n > 3) || n++ > (/^(community|bar)/.test(evId) ? 48 : 160)) fire(); else setTimeout(wait, 250);   // 40 s au plus : le reste des sorties d'une grande ville peut tarder
       })();
     })();
     setTimeout(fire, 45000);
