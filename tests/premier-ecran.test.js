@@ -1,0 +1,12 @@
+// premier écran écrit dans index.html : à jour avec ses fichiers, et chaque bouton mène à un vrai bouton. Lancer : node tests/premier-ecran.test.js
+const assert = require("assert"), fs = require("fs"), path = require("path"), R = path.join(__dirname, ".."), lire = (f) => fs.readFileSync(path.join(R, f), "utf8");
+const html = lire("index.html"), { ecrire, bloc } = require("../premier-ecran.js"), b = bloc();
+assert.strictEqual(ecrire(html), html, "index.html n'est plus à jour : lancer « node premier-ecran.js »");
+assert(html.indexOf("premier-ecran:debut") < html.indexOf('rel="stylesheet" href="min/styles.css"'), "le premier écran passe avant les feuilles de style");
+const nv = lire("nouveau/nouveau.js"); for (const m of b.matchAll(/data-q='[^']*\[data-(nv|when)="([\w-]*)"\]'/g)) assert(m[1] === "nv" ? nv.includes('data-nv="' + m[2] + '"') : nv.includes('["' + m[2] + '"'), m[0]);
+assert(/ data-q="#nav-idea"/.test(b) && / data-q="#nav-carnet-btn"/.test(b) && / data-q="#wz-nav \.wz-cam"/.test(b) && /data-q="#nv-q"/.test(b));
+const t = /<template id="wz-prem-t">([\s\S]*?)<\/template>/.exec(b)[1]; assert(!/<button(?![^>]*data-q)/.test(t.replace(/<button[^>]*hidden[^>]*>|<button[^>]*data-view[^>]*>/g, "")), "un bouton sans correspondance");
+// aucune sortie, aucun compteur ni aucune ville figés dans la page
+assert(!/data-ev|nv-when">|\d+ sorties|photos-local\//.test(t) && /nv-city"><\/span>/.test(t)); const noms = JSON.parse(lire("premier-ecran.json")).noms; assert(Object.keys(noms).length > 130);
+assert(/"ti"|\.ti = /.test(lire("premieres-villes.js")) && /\.ti = /.test(lire("premieres-cartes.js")));
+console.log("premier-ecran : tout est bon");
