@@ -433,14 +433,16 @@
     return '<button type="button" class="nv-aff nv-min" data-ev="' + esc(ev.id) + '" data-src="' + esc(ev.source || "") + '"><span class="thumb"><img alt="" decoding="async" referrerpolicy="no-referrer"' + (i > 1 ? ' loading="lazy"' : "") + ' src="' + esc(ev.photo) + '"></span><span class="nv-top">' + (w.pill ? '<span class="nv-when">' + esc(w.pill) + "</span>" : "") + '</span><span class="info"><span class="cat">' + esc(ev.category) + '</span><span class="title">' + esc(WzSelection.titre(ev)) + '</span><span class="nv-l">' + ic("pin", 15) + "<span>" + esc([String(ev.place || "").split(",")[0], km].filter(Boolean).join(" · ")) + "</span></span>" + (ev.photoCredit ? '<span class="nv-k">📷 ' + esc(ev.photoCredit) + "</span>" : "") + "</span></button>";
   }
   window.__nvMini = mini; window.__nvForme = shape;   // aussi pour le bas de la fiche (fiche.js)
-  // Paris : les cartes choisies par le robot (premieres-cartes.js), montrées en attendant le calendrier complet, 20 s au plus. Seulement
+  // les cartes choisies par le robot (premieres-cartes.js pour Paris, premieres-villes.js ailleurs), montrées en attendant le calendrier complet, 20 s au plus. Seulement
   // pour « Ce soir » (ou avant que ce moment soit choisi tout seul, voir openOnTonight) sans filtre, recherche ni position ; celle qui manque dans les sorties reçues (annulée, retirée, doublon) s'en va, les autres ne bougent pas.
   var teteFinie = false;
   function tete(p) {
     var t = window.__wzTete, s = S(); if (!t || teteFinie) return null;
     if (window.__wzCalendrier === t.ville || Date.now() - t.quand > 20000 || s.city !== t.ville || t.jour !== window.__wzIsoDay(0)) { teteFinie = true; return null; }
-    if (p !== "wz-tonight" && (p || opened) || s.userPos || (s.selectedCategories && s.selectedCategories.size) || s.selectedArrondissement || query()) return null;
+    if (p !== t.p && (p || opened) || s.userPos || (s.selectedCategories && s.selectedCategories.size) || s.selectedArrondissement || query()) return null;
     if (window.__wzSortiesLa && !t.vu) { t.vu = true; t.l = t.l.filter(function (e) { return evOf(e.id); }); if (t.l.length < 2) { teteFinie = true; return null; } }
+    // ailleurs qu'à Paris, toutes les sorties du moment sont déjà là : le choix habituel reprend, en gardant ces cartes devant et en complétant la rangée
+    if (t.vu && opened && t.ville !== "paris") { teteFinie = true; return null; }
     return t.l.filter(function (e) { return !bad[e.id]; });
   }
   window.__nvTete = function () { sync(); };
@@ -462,12 +464,16 @@
   // jamais une sortie complète, annulée ou reportée, même quand la rangée reprend les cartes de la liste (à Lons, le 31/12 : « Bal Réveillon : Complet »)
   function digne(e) { return !!e && (!window.WzSelection || WzSelection.note(e, "") !== null); }
   function strip(p) {
-    var prets = tete(p); if (prets && prets.length >= 2) { strip.lieu = S().city + "|wz-tonight"; return poser("wz-tonight", retenir("wz-tonight", prets).map(mini).join("")); }
+    var prets = tete(p); if (prets && prets.length >= 2) { var tp = window.__wzTete.p; strip.lieu = S().city + "|" + tp; return poser(tp, retenir(tp, prets).map(mini).join("")); }
     // changement de ville : cases vides, pas les deux ou trois sorties saisies à la main, remplacées une seconde plus tard
     // (31/12/2026 : à l'ouverture aussi, et tant que le moment, « ce soir » ou « demain », n'est pas choisi ; à Gap et à Alençon, des dates lointaines passaient avant celles du jour)
     // autour d'une commune proche de Paris, le premier paquet de Paris ne compte pas : on attend le bon rayon
     if (S().userPos && enRoute() || !window.__wzPremieres && (enRoute() || !p && !opened && charge())) { strip.lieu = S().city + "|" + p; return poser(p, VIDES); }
-    var choix = best(p), lieu = S().city + "|" + p; if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, retenir(p, choix).map(mini).join("")); }
+    var choix = best(p), lieu = S().city + "|" + p;
+    // « bientôt » déjà à l'écran quand d'autres sorties du moment arrivent (Rennes, Rouen, 01/01/2027, 3 s après l'ouverture) : les deux cartes vues restent, les nouvelles passent derrière
+    var vues = strip.lieu === lieu && suivantes.k === lieu && $(".nv-min[data-ev]", mq) ? bientot(p, lieu) : [];
+    if (vues.length > 1) { var tete2 = vues.slice(0, 2); return poser(p, tete2.concat((choix || []).concat(vues).filter(function (e, i, t) { return ![].concat(tete2, t.slice(0, i)).some(function (g) { return g.id === e.id; }); })).slice(0, 8).map(mini).join(""), " bientôt"); }
+    if (choix && choix.length >= 2) { strip.lieu = lieu; return poser(p, retenir(p, choix).map(mini).join("")); }
     // cartes de la liste : seulement celles de la ville et du moment choisis (jamais celles de Paris sous « Lyon », ni 16 h sous « ce soir »)
     var cb = lieu + "|" + allEvents().length + "|" + query(), bons = strip.cb === cb ? strip.bons : {};
     if (strip.cb !== cb) { try { baseVisibleEvents().forEach(function (e) { if (matchesPeriod(e, p || null) && (/^\d{4}-/.test(p || "") || !window.WzSelection || !WzSelection.passee(e))) bons[e.id] = 1; }); } catch (e) {} strip.cb = cb; strip.bons = bons; }
@@ -506,8 +512,10 @@
     try {
       var fin = window.__wzIsoDay(30), tous = baseVisibleEvents().filter(function (e) { return !bad[e.id] && !e.isPlace && e.photo && e.date <= fin && digne(e) && !WzSelection.passee(e) && !(window.__wzMentionnee && window.__wzMentionnee(e.photo)); }), par = {};
       tous.forEach(function (e) { par[e.id] = e; });
-      var gard = suivantes.k === lieu ? suivantes.ids.map(function (id) { return par[id]; }).filter(Boolean) : tous.filter(function (e) { return matchesPeriod(e, p || null); }).slice(0, 1);
-      var l = gard.concat(WzSelection.choisir(tous, null, 8).filter(function (e) { return gard.indexOf(e) < 0; })).slice(0, 8);
+      // les cartes préparées par le robot restent devant ; une sortie de plusieurs jours garde la date du robot tant que ongoing-events.js ne l'a pas remise au jour
+      var D = window.__wzIsoDay(0), T = window.__wzTete, sienne = function (id) { var e = par[id]; return e && e.date >= D ? e : T && T.ville === s.city && T.jour === D && !bad[id] && evOf(id) ? T.l.filter(function (x) { return x.id === id; })[0] : null; };
+      var dejaLa = suivantes.k === lieu ? suivantes.ids : montrees.k === memeVue(p) ? montrees.ids : [], gard = dejaLa.length ? dejaLa.map(sienne).filter(Boolean) : tous.filter(function (e) { return matchesPeriod(e, p || null); }).slice(0, 1);
+      var l = gard.concat(WzSelection.choisir(tous, null, 8).filter(function (e) { return !gard.some(function (g) { return g.id === e.id; }); })).slice(0, 8);
       suivantes = { k: lieu, ids: l.map(function (e) { return e.id; }) }; return l;
     } catch (e) { return []; }
   }
@@ -664,8 +672,10 @@
     var s = S(); if (opened || !s || noCity() || !ready()) return;
     if (window.__wzCityPending && window.__wzCityPending()) return;   // visiteur qui revient : fast-open.js remet sa ville et efface le moment choisi ; avant, « Ce soir » sautait une fois sur deux
     if (s.selectedPeriod || query() || (s.selectedCategories && s.selectedCategories.size)) { opened = true; return; }
-    var k = chipN("wz-tonight") >= 6 ? "wz-tonight" : charge() ? "" : ["today", "tomorrow", "wz-weekend"].filter(function (x) { return chipN(x) >= 6; })[0] ||   // soir calme : le moment le mieux rempli
-      ["wz-tonight", "wz-weekend"].filter(function (x) { return chipN(x) >= 3; })[0] || "-";
+    // des cartes choisies par le robot sont à l'écran : la page s'ouvre sur leur moment, elles ne changent pas
+    var r = window.__wzTete, deja = r && r.ville === s.city && r.l.length > 1 && !s.userPos && r.jour === window.__wzIsoDay(0) && chipN(r.p) >= 3 ? r.p : "";
+    var k = deja || (chipN("wz-tonight") >= 6 ? "wz-tonight" : charge() ? "" : ["today", "tomorrow", "wz-weekend"].filter(function (x) { return chipN(x) >= 6; })[0] ||   // soir calme : le moment le mieux rempli
+      ["wz-tonight", "wz-weekend"].filter(function (x) { return chipN(x) >= 3; })[0] || "-");
     if (!k) return; opened = true;
     if (k !== "-") { s.selectedPeriod = k; renderDiscover(); }
   }
